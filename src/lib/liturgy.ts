@@ -1192,9 +1192,12 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
  * Obtiene la información litúrgica oficial del día desde Calapi.
  * Devuelve un objeto completamente serializable para componentes cliente.
  */
-export async function getDailyLiturgy(locale: string = 'es'): Promise<DailyLiturgy> {
-  const today = new Date();
-  const dateIso = today.toISOString().split('T')[0];
+export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date): Promise<DailyLiturgy> {
+  const today = targetDate || new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  const dateIso = `${year}-${month}-${day}`;
   const formattedDate = formatLiturgicalDate(today, locale);
   const cycle = getLiturgicalCycle(today, locale);
 
@@ -1202,7 +1205,11 @@ export async function getDailyLiturgy(locale: string = 'es'): Promise<DailyLitur
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 4000);
 
-    const res = await fetch('http://calapi.inadiutorium.cz/api/v0/en/calendars/default/today', {
+    const calapiUrl = targetDate
+      ? `http://calapi.inadiutorium.cz/api/v0/en/calendars/default/${year}/${parseInt(month, 10)}/${parseInt(day, 10)}`
+      : 'http://calapi.inadiutorium.cz/api/v0/en/calendars/default/today';
+
+    const res = await fetch(calapiUrl, {
       signal: controller.signal,
       next: { revalidate: 3600 }
     });

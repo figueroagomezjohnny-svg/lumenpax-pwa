@@ -559,6 +559,84 @@ export function getTodayMMDD(date: Date = new Date()): string {
   return `${mm}-${dd}`
 }
 
+export const COUNTRY_TIMEZONE_MAP: Record<string, string> = {
+  MX: 'America/Mexico_City',
+  AR: 'America/Argentina/Buenos_Aires',
+  CO: 'America/Bogota',
+  ES: 'Europe/Madrid',
+  BR: 'America/Sao_Paulo',
+  PE: 'America/Lima',
+  CL: 'America/Santiago',
+  VE: 'America/Caracas',
+  CU: 'America/Havana',
+  US: 'America/New_York',
+  PL: 'Europe/Warsaw',
+  IT: 'Europe/Rome',
+  FR: 'Europe/Paris',
+}
+
+/**
+ * Resuelve la zona horaria del usuario a partir del encabezado `x-vercel-ip-timezone`
+ * o deduce la zona más representativa según el país `x-vercel-ip-country`.
+ */
+export function resolveTimezone(tzHeader?: string | null, countryCode?: string | null): string {
+  if (tzHeader && typeof tzHeader === 'string' && tzHeader.trim().length > 0) {
+    return tzHeader.trim()
+  }
+  const code = (countryCode || '').trim().toUpperCase()
+  if (code && COUNTRY_TIMEZONE_MAP[code]) {
+    return COUNTRY_TIMEZONE_MAP[code]
+  }
+  return 'America/Mexico_City'
+}
+
+/**
+ * Calcula la fecha actual en la zona horaria del usuario para evitar desfases con UTC.
+ * Genera el identificador 'MM-DD', la fecha ISO y un objeto Date centrado a mediodía UTC.
+ */
+export function getUserLocalDate(timeZone: string = 'UTC', baseDate: Date = new Date()): {
+  year: number;
+  month: string;
+  day: string;
+  mmdd: string;
+  isoDate: string;
+  dateObj: Date;
+  timeZone: string;
+} {
+  try {
+    const formatter = new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour12: false,
+    })
+    const parts = formatter.formatToParts(baseDate)
+    const getPart = (type: string) => parts.find(p => p.type === type)?.value || ''
+    const year = parseInt(getPart('year'), 10) || baseDate.getUTCFullYear()
+    const month = getPart('month') || String(baseDate.getUTCMonth() + 1).padStart(2, '0')
+    const day = getPart('day') || String(baseDate.getUTCDate()).padStart(2, '0')
+    const mmdd = `${month}-${day}`
+    const isoDate = `${year}-${month}-${day}`
+    // Mediodía UTC para preservar el día sin corrimientos por horario de verano
+    const dateObj = new Date(Date.UTC(year, parseInt(month, 10) - 1, parseInt(day, 10), 12, 0, 0))
+    return { year, month, day, mmdd, isoDate, dateObj, timeZone }
+  } catch {
+    const mm = String(baseDate.getUTCMonth() + 1).padStart(2, '0')
+    const dd = String(baseDate.getUTCDate()).padStart(2, '0')
+    const yyyy = baseDate.getUTCFullYear()
+    return {
+      year: yyyy,
+      month: mm,
+      day: dd,
+      mmdd: `${mm}-${dd}`,
+      isoDate: `${yyyy}-${mm}-${dd}`,
+      dateObj: baseDate,
+      timeZone: 'UTC',
+    }
+  }
+}
+
 /**
  * Consulta el catálogo de santos en Supabase uniendo saints_catalog y saints_translations!inner,
  * filtrando estrictamente la tabla relacionada mediante `language_code.eq(locale)`.

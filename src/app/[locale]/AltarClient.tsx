@@ -153,7 +153,6 @@ export default function AltarClient({
   const [newText, setNewText] = useState("");
   
   const [personalIntentionsSheetOpen, setPersonalIntentionsSheetOpen] = useState(false);
-  const [rosaryOptionsOpen, setRosaryOptionsOpen] = useState(false);
   const [missionOpen, setMissionOpen] = useState(false);
   const [liturgyModalOpen, setLiturgyModalOpen] = useState(false);
   const [calendarConfirmation, setCalendarConfirmation] = useState<{
@@ -754,12 +753,12 @@ export default function AltarClient({
           </div>
         </div>
 
-        {/* Acciones principales del Altar - Separación armónica con mt-4 y gap-3 */}
+        {/* Bloque de Acciones Principales del Altar - Tres botones de igual jerarquía casados con el motor de intercesión */}
         <div className="flex flex-col gap-3 w-full max-w-xs sm:max-w-sm z-10 mt-2 sm:mt-4">
           {/* Botón 1: Cirio Pascual / Lámpara Votiva */}
           <button 
             onClick={() => openIntentions('cirio')} 
-            className={`w-full py-3 sm:py-3.5 px-4 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 min-h-[48px] sm:min-h-[52px] ${
+            className={`w-full py-3.5 px-4 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 min-h-[52px] sm:min-h-[56px] shadow-sm ${
               isCandleLit
                 ? "bg-[#D4AF37]/20 border-2 border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:bg-[#D4AF37]/30"
                 : "bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 shadow-[0_4px_18px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_24px_rgba(212,175,55,0.45)]"
@@ -776,35 +775,33 @@ export default function AltarClient({
             </span>
           </button>
           
-          {/* Botón 2: Santo Rosario */}
+          {/* Botón 2: Santo Rosario - Casado con el motor de intercesión */}
           <button 
-            onClick={() => setRosaryOptionsOpen(true)} 
-            className="w-full py-3 sm:py-3.5 px-4 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 bg-white/80 dark:bg-[#1a1a1e] border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] text-zinc-900 dark:text-zinc-100 hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 dark:hover:bg-[#D4AF37]/15 shadow-sm hover:shadow-[0_4px_16px_rgba(212,175,55,0.18)] min-h-[48px] sm:min-h-[52px]"
+            onClick={() => openIntentions('rosario')} 
+            className="w-full py-3.5 px-4 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 bg-white/80 dark:bg-[#1a1a1e] border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] text-zinc-900 dark:text-zinc-100 hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 dark:hover:bg-[#D4AF37]/15 shadow-sm hover:shadow-[0_4px_16px_rgba(212,175,55,0.18)] min-h-[52px] sm:min-h-[56px]"
           >
             <RosaryIcon size={20} className="text-[#78540B] dark:text-[#D4AF37]" />
             <span>{dict.Altar?.pray_rosary || "Santo Rosario"}</span>
           </button>
-          
-          {/* Fila de acciones complementarias: Novena y Mis Peticiones */}
-          <div className="grid grid-cols-2 gap-2.5 w-full">
-            <button 
-              onClick={() => openIntentions('novena')} 
-              className="py-2 px-3 rounded-xl font-semibold text-xs transition-all duration-300 flex justify-center items-center gap-1.5 cursor-pointer active:scale-95 bg-white/60 dark:bg-[#18181b] border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/60 text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] min-h-[40px]"
-              title={t('start_novena')}
-            >
-              <CalendarClock size={16} className="text-[#78540B] dark:text-[#D4AF37] shrink-0" />
-              <span className="truncate">{t('start_novena')}</span>
-            </button>
 
-            <button 
-              onClick={() => setPersonalIntentionsSheetOpen(true)} 
-              className="py-2 px-3 text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors flex items-center justify-center gap-1.5 rounded-xl bg-white/60 dark:bg-[#18181b] border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/60 cursor-pointer min-h-[40px]"
-              title={t('my_petitions')}
-            >
-              <ListTodo size={16} className="text-[#78540B] dark:text-[#D4AF37] shrink-0" />
-              <span className="truncate">{t('my_petitions')} ({personalIntentions.length})</span>
-            </button>
-          </div>
+          {/* Botón 3: Iniciar Novena - Igual jerarquía y casado con intercesión */}
+          <button 
+            onClick={() => openIntentions('novena')} 
+            className="w-full py-3.5 px-4 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 bg-white/80 dark:bg-[#1a1a1e] border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] text-zinc-900 dark:text-zinc-100 hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 dark:hover:bg-[#D4AF37]/15 shadow-sm hover:shadow-[0_4px_16px_rgba(212,175,55,0.18)] min-h-[52px] sm:min-h-[56px]"
+          >
+            <CalendarClock size={20} className="text-[#78540B] dark:text-[#D4AF37]" />
+            <span>{t('start_novena')}</span>
+          </button>
+          
+          {/* Acceso a Mis Peticiones Personales */}
+          <button 
+            onClick={() => setPersonalIntentionsSheetOpen(true)} 
+            className="w-full py-2.5 px-3 text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors flex items-center justify-center gap-2 rounded-xl bg-white/60 dark:bg-[#18181b] border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/60 cursor-pointer min-h-[42px] mt-1 shadow-xs active:scale-95"
+            title={t('my_petitions')}
+          >
+            <ListTodo size={15} className="text-[#78540B] dark:text-[#D4AF37] shrink-0" />
+            <span className="truncate">{t('my_petitions')} ({personalIntentions.length})</span>
+          </button>
 
           {/* Invitación Sacramental Solemne */}
           <div className="w-full text-center mt-2 p-3 sm:p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[#D4AF37]/25 shadow-xs">
@@ -826,59 +823,6 @@ export default function AltarClient({
           </div>
         </div>
       </main>
-
-      {/* MODAL 1: ELECCIÓN RÁPIDA DE ROSARIO */}
-      {rosaryOptionsOpen && (
-        <div className="fixed inset-0 z-[120] flex flex-col justify-end sm:justify-center sm:items-center pointer-events-auto">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setRosaryOptionsOpen(false)}></div>
-          
-          <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white rounded-t-3xl sm:rounded-3xl p-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pb-6 w-full max-w-md border-t sm:border border-[#D4AF37]/30 shadow-2xl animate-in slide-in-from-bottom-full duration-200">
-            <button onClick={() => setRosaryOptionsOpen(false)} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
-              <X size={22} />
-            </button>
-            
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37]">
-                <RosaryIcon size={24} />
-              </div>
-              <h3 className="font-serif text-[#D4AF37] text-2xl font-bold">{dict.Altar?.pray_rosary || "Holy Rosary"}</h3>
-            </div>
-            <p className="text-zinc-600 dark:text-zinc-300 text-sm mb-6">{t('rosary_modal_q')}</p>
-            
-            <div className="flex flex-col gap-3">
-              <button 
-                onClick={() => { 
-                  if (typeof window !== 'undefined') localStorage.removeItem('lumenpax_active_rosary_intention');
-                  setRosaryOptionsOpen(false); 
-                  router.push(`/${locale}/rezo`); 
-                }}
-                className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black p-4 rounded-2xl flex items-center gap-4 transition-all text-left shadow-lg active:scale-95 group min-h-[56px] cursor-pointer"
-              >
-                <div className="w-10 h-10 rounded-full bg-black/15 flex items-center justify-center text-black shrink-0 font-bold">
-                  <Sparkles size={20} />
-                </div>
-                <div>
-                  <h4 className="font-bold text-base leading-tight">{t('pray_directly')}</h4>
-                  <p className="text-xs text-zinc-800 leading-tight mt-0.5">{t('pray_directly_d')}</p>
-                </div>
-              </button>
-              
-              <button 
-                onClick={() => { setRosaryOptionsOpen(false); openIntentions('rosario'); }}
-                className="w-full bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#DFD8C9] dark:hover:bg-[#323236] border border-[#D4AF37]/40 text-text-main p-4 rounded-2xl flex items-center gap-4 transition-all text-left active:scale-95 cursor-pointer"
-              >
-                <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0 font-bold">
-                  <Edit2 size={18} />
-                </div>
-                <div>
-                  <h4 className="font-bold text-base text-[#D4AF37] leading-tight">{t('pray_with_intention')}</h4>
-                  <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-tight mt-0.5">{t('pray_with_intention_d')}</p>
-                </div>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* MODAL 2: SELECTOR VISUAL DE SANTOS Y ADVOCACIONES */}
       {saintPickerType && (
@@ -1011,7 +955,19 @@ export default function AltarClient({
               <X size={22} />
             </button>
             
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex flex-col gap-0.5 mb-1">
+              <span className="text-[11px] uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+                {pendingAction === 'cirio' && <Flame size={14} className="text-amber-500 fill-amber-500" />}
+                {pendingAction === 'rosario' && <RosaryIcon size={14} className="text-[#D4AF37]" />}
+                {pendingAction === 'novena' && <CalendarClock size={14} className="text-[#D4AF37]" />}
+                <span>
+                  {pendingAction === 'cirio' 
+                    ? (dict.Altar?.light_candle || "Encender Cirio") 
+                    : pendingAction === 'rosario'
+                    ? (dict.Altar?.pray_rosary || "Santo Rosario")
+                    : (t('start_novena') || "Iniciar Novena")}
+                </span>
+              </span>
               <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-2xl font-bold">{t('sheet_title')}</h3>
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs mb-5 flex items-center gap-1.5">

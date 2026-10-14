@@ -49,12 +49,16 @@ export default function SantoralClient({
   country,
   liturgy,
   initialSaints = [],
-  locale = 'es'
+  locale = 'es',
+  todayMMDD,
+  userTimezone
 }: { 
   country: string,
   liturgy?: DailyLiturgy,
   initialSaints?: SaintRecord[],
-  locale?: string
+  locale?: string,
+  todayMMDD?: string,
+  userTimezone?: string
 }) {
   const [search, setSearch] = useState("")
   const [category, setCategory] = useState("Todos")
@@ -104,18 +108,18 @@ export default function SantoralClient({
     return list;
   }, [allSaints, search, category, localDevotions]);
 
-  // Festividad de Hoy o más próxima según fecha 'MM-DD'
+  // Festividad de Hoy o más próxima sincronizada con la zona horaria del usuario ('MM-DD')
   const { todaySaint, isExactToday } = useMemo(() => {
-    const todayMMDD = getTodayMMDD();
-    const exactMatch = allSaints.find(s => s.feast_date === todayMMDD);
+    const targetMMDD = todayMMDD || getTodayMMDD();
+    const exactMatch = allSaints.find(s => s.feast_date === targetMMDD);
     if (exactMatch) return { todaySaint: exactMatch, isExactToday: true };
 
     // Si hoy no hay santo exacto en la lista, mostrar el de la festividad más próxima en el calendario
-    const upcoming = allSaints.find(s => s.feast_date >= todayMMDD);
+    const upcoming = allSaints.find(s => s.feast_date >= targetMMDD);
     if (upcoming) return { todaySaint: upcoming, isExactToday: false };
 
     return { todaySaint: allSaints[0] || BASE_SAINTS_FALLBACK[0], isExactToday: false };
-  }, [allSaints]);
+  }, [allSaints, todayMMDD]);
 
   const loaderRef = useRef<HTMLDivElement>(null)
   
