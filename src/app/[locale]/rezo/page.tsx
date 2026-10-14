@@ -247,7 +247,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       <header className="relative w-full flex justify-between items-center px-4 py-3 sm:px-6 sm:py-3.5 z-40 bg-background/95 dark:bg-[#121214]/95 border-b border-black/5 dark:border-white/5 backdrop-blur-md shrink-0 transition-colors">
         <div className="flex items-center gap-3">
           <Link 
-            href={`/${displayLocale}`}
+            href={`/${params.locale}`}
             className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-[#1a1a1c]/90 hover:bg-black/10 dark:hover:bg-[#27272a] border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-all shadow-md active:scale-95"
             title={t('back_to_altar')}
           >
@@ -617,7 +617,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
             <div className="flex flex-col gap-3 w-full">
               <Link
-                href={`/${displayLocale}`}
+                href={`/${params.locale}`}
                 className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
               >
                 <ChevronLeft size={18} />

@@ -403,7 +403,8 @@ const PROHIBITED_ROOTS: { root: string; matchType: 'exact_word' | 'contains' }[]
  */
 const MALICIOUS_SEMANTIC_PATTERNS: RegExp[] = [
   // Español (España, USA, Latinoamérica):
-  /(que|ojala|espero\s+que|deseo\s+que|quiero\s+que)\s+(se\s+muera|se\s+pudra|le\s+vaya\s+mal|sufra|reviente|le\s+pase\s+algo\s+malo|se\s+arruine|fracase|lo\s+maten|la\s+maten|se\s+estrelle|le\s+de\s+(cancer|un\s+infarto|un\s+tiro))/i,
+  /(que|ojala|espero\s+que|deseo\s+que|quiero\s+que)\s+((se|te|os|les|le)?\s*)?(muera[sn]?|pudra[sn]?|vaya[sn]?\s+mal|sufra[sn]?|reviente[sn]?|pase\s+algo\s+malo|arruine[sn]?|fracase[sn]?|maten|estrelle[sn]?|(le\s+)?de\s+(cancer|un\s+infarto|un\s+tiro))/i,
+  /(muere(te)?|mueran(se)?|pudrete|pudranse|te\s+voy\s+a\s+matar|voy\s+a\s+matar)/i,
   /(maldigo\s+a|maldicion\s+(para|sobre)|arruina(le)?\s+la\s+vida|que\s+le\s+de\s+un\s+(infarto|derrame|paro)|que\s+lo\s+atropellen|venganza\s+contra)/i,
   /(muerte\s+a|quiero\s+que\s+(muera|sufra|pague)|que\s+arda\s+en\s+el\s+infierno|castiga\s+y\s+destruye\s+a)/i,
   /(te\s+odio|lo\s+odio|la\s+odio|ojala\s+desaparezca|deseo\s+la\s+muerte\s+de)/i,

@@ -8,7 +8,7 @@ import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Sparkles
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import type { DailyLiturgy } from '@/lib/liturgy';
-import { countryDevotionMap, type SaintRecord } from '@/lib/saints';
+import { countryDevotionMap, type SaintRecord, formatSaintTitle } from '@/lib/saints';
 import { supabase } from '@/lib/supabase';
 import { trackCandleLit } from '@/app/actions';
 import LiturgyModal from '@/components/LiturgyModal';
@@ -625,13 +625,13 @@ export default function AltarClient({
             onClick={() => handleGoToFicha('patron')}
             role="button"
             tabIndex={0}
-            title={`Ver ficha devocional de ${patronTitle}`}
+            title={`Ver ficha devocional de ${formatSaintTitle(patronTitle, locale)}`}
           >
              <div className="w-16 sm:w-20 h-28 sm:h-32 bg-[#27272A] border border-[#D4AF37]/30 rounded-t-full flex items-center justify-center group-hover:border-[#D4AF37] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] transition-all shadow-xl relative overflow-hidden">
                 {patronImageUrl ? (
                   <LiturgicalImage 
                     src={patronImageUrl} 
-                    alt={patronTitle} 
+                    alt={formatSaintTitle(patronTitle, locale)} 
                     containerClassName="rounded-t-full"
                   />
                 ) : (
@@ -642,7 +642,7 @@ export default function AltarClient({
              </div>
              
              <span className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-300 font-bold uppercase tracking-wider mt-2.5 h-9 text-center leading-tight line-clamp-2 w-24 group-hover:text-[#D4AF37] transition-colors">
-               {patronTitle}
+               {formatSaintTitle(patronTitle, locale)}
              </span>
              <button
                type="button"
@@ -721,13 +721,13 @@ export default function AltarClient({
             onClick={() => handleGoToFicha('marian')}
             role="button"
             tabIndex={0}
-            title={`Ver ficha devocional de ${marianTitle}`}
+            title={`Ver ficha devocional de ${formatSaintTitle(marianTitle, locale)}`}
           >
              <div className="w-16 sm:w-20 h-28 sm:h-32 bg-[#27272A] border border-[#D4AF37]/30 rounded-t-full flex items-center justify-center group-hover:border-[#D4AF37] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] transition-all shadow-xl relative overflow-hidden">
                 {marianImageUrl ? (
                   <LiturgicalImage 
                     src={marianImageUrl} 
-                    alt={marianTitle} 
+                    alt={formatSaintTitle(marianTitle, locale)} 
                     containerClassName="rounded-t-full"
                   />
                 ) : (
@@ -738,7 +738,7 @@ export default function AltarClient({
              </div>
              
              <span className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-300 font-bold uppercase tracking-wider mt-2.5 h-9 text-center leading-tight line-clamp-2 w-24 group-hover:text-[#D4AF37] transition-colors">
-               {marianTitle}
+               {formatSaintTitle(marianTitle, locale)}
              </span>
              <button
                type="button"
@@ -980,7 +980,7 @@ export default function AltarClient({
                       onClick={() => selectSaint(item)}
                       className="p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center justify-between cursor-pointer"
                     >
-                      <span className="truncate">{item}</span>
+                      <span className="truncate">{formatSaintTitle(item, locale)}</span>
                     </button>
                   ));
                 })()}
