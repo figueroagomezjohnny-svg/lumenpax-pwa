@@ -401,9 +401,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 </radialGradient>
               </defs>
               
-              {/* Hilos conectores (Cadenas) */}
-              <path d={pendantPath} stroke="#27272A" strokeWidth="1.5" fill="none" />
-              <path d={loopPath} stroke="#27272A" strokeWidth="1.5" fill="none" />
+              {/* Hilos conectores (Cadenas) visibles y sutiles en modo oscuro */}
+              <path d={pendantPath} stroke="#71717A" strokeWidth="1.5" strokeOpacity="0.65" fill="none" />
+              <path d={loopPath} stroke="#71717A" strokeWidth="1.5" strokeOpacity="0.65" fill="none" />
               
               {/* Cuentas y Medallas */}
               {visualNodes.map(node => {
@@ -447,9 +447,23 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   );
                 }
                 
-                // Cuentas normales: solo la luz dorada #D4AF37 avanza por las cuentas
-                const beadFill = isActive ? "url(#gold-radial)" : isPast ? "rgba(212,175,55,0.3)" : "#27272A";
-                const beadStroke = isActive ? "#FFFFFF" : isPast ? "rgba(212,175,55,0.45)" : "#3F3F46";
+                // Cuentas normales: diferenciación clara entre Ave María y Padre Nuestro con alta visibilidad
+                const isLarge = node.type === 'large';
+                const beadFill = isActive 
+                  ? "url(#gold-radial)" 
+                  : isPast 
+                    ? "rgba(212,175,55,0.4)" 
+                    : isLarge 
+                      ? "#52525B" 
+                      : "#3F3F46";
+                const beadStroke = isActive 
+                  ? "#FFFFFF" 
+                  : isPast 
+                    ? "rgba(212,175,55,0.7)" 
+                    : isLarge 
+                      ? "rgba(212,175,55,0.5)" 
+                      : "#71717A";
+                const beadStrokeWidth = isActive ? 1.5 : isLarge ? 1.5 : 1;
                 
                 return (
                   <g
@@ -472,7 +486,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         fill="none"
                         stroke="#D4AF37"
                         strokeWidth={1.5}
-                        strokeOpacity={0.7}
+                        strokeOpacity={0.8}
                         filter="url(#glow)"
                         className="animate-pulse"
                       />
@@ -483,7 +497,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                       r={isActive ? node.r * 1.6 : node.r} 
                       fill={beadFill} 
                       stroke={beadStroke}
-                      strokeWidth={isActive ? 1 : 1}
+                      strokeWidth={beadStrokeWidth}
                       className="transition-all duration-500"
                       filter={isActive ? "url(#glow)" : ""}
                     />
@@ -502,10 +516,23 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
         {/* Flujo vertical 2D de oraciones */}
         <ol className="w-full max-w-md flex flex-col gap-2 relative mt-2" aria-label="Secuencia del Santo Rosario">
-          <span className="absolute left-[11px] top-2 bottom-2 w-px bg-[#27272A]" aria-hidden />
+          <span className="absolute left-[11px] top-2 bottom-2 w-px bg-zinc-500/40" aria-hidden />
           {rosarySequence.map((item, i) => {
             const isActive = i === beadIndex;
             const isPast = i < beadIndex;
+            const isOurFather = item.audioKey === 'pater_noster';
+            const isHailMary = item.audioKey === 'ave_maria';
+
+            const beadStyle = isActive
+              ? "w-6 h-6 bg-[#D4AF37] shadow-[0_0_12px_#D4AF37]"
+              : isPast
+                ? "w-3.5 h-3.5 mx-[5px] bg-[#D4AF37]/45 border border-[#D4AF37]/60"
+                : isOurFather
+                  ? "w-3.5 h-3.5 mx-[5px] bg-zinc-600 border border-[#D4AF37]/40 shadow-sm"
+                  : isHailMary
+                    ? "w-3 h-3 mx-[6px] bg-zinc-700 border border-zinc-500/50"
+                    : "w-3 h-3 mx-[6px] bg-zinc-700 border border-zinc-500/50";
+
             return (
               <li key={i} data-bead={i}>
                 <button
@@ -515,9 +542,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   className={`relative w-full flex items-center gap-3 text-left pl-0 pr-3 py-2 rounded-xl transition-all duration-500 cursor-pointer ${isActive ? 'bg-[#D4AF37]/10 scale-[1.02]' : 'opacity-70 hover:opacity-100'}`}
                 >
                   <span
-                    className={`relative z-10 shrink-0 rounded-full transition-all duration-500 ${isActive ? 'w-6 h-6 bg-[#D4AF37] shadow-[0_0_18px_6px_rgba(212,175,55,0.55)]' : isPast ? 'w-3 h-3 mx-[6px] bg-[#D4AF37]/35' : 'w-3 h-3 mx-[6px] bg-[#27272A]'}`}
+                    className={`relative z-10 shrink-0 rounded-full transition-all duration-500 ${beadStyle}`}
                   />
-                  <span className={`text-xs sm:text-sm font-serif truncate ${isActive ? 'text-[#D4AF37] font-bold' : isPast ? 'text-[#A1A1AA]' : 'text-[#A1A1AA]/70'}`}>
+                  <span className={`text-xs sm:text-sm font-serif truncate ${isActive ? 'text-[#D4AF37] font-bold' : isPast ? 'text-[#A1A1AA]' : 'text-zinc-700 dark:text-zinc-300'}`}>
                     {item.name}
                   </span>
                 </button>
@@ -639,35 +666,37 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 }
 
 function CrucifixG({ active, isPast }: { active: boolean, isPast: boolean }) {
-  const color = active ? "#D4AF37" : isPast ? "#a1a1aa" : "#52525b";
-  const crossColor = active ? "#2c2c2e" : "#1a1a1c";
+  const color = active ? "#D4AF37" : isPast ? "#D4AF37" : "#F4F4F5";
+  const crossColor = active ? "#2c2c2e" : "#27272A";
+  const strokeColor = active ? "#D4AF37" : isPast ? "#D4AF37" : "#71717A";
   return (
     <>
-      <rect x="33" y="0" width="4" height="110" rx="1" fill={crossColor} stroke="#3a3a3c" strokeWidth="0.5" />
-      <rect x="15" y="25" width="40" height="4" rx="1" fill={crossColor} stroke="#3a3a3c" strokeWidth="0.5" />
+      <rect x="33" y="0" width="4" height="110" rx="1" fill={crossColor} stroke={strokeColor} strokeWidth="1" />
+      <rect x="15" y="25" width="40" height="4" rx="1" fill={crossColor} stroke={strokeColor} strokeWidth="1" />
       {active && <circle cx="35" cy="27" r="18" fill="none" stroke="#D4AF37" strokeWidth="1.5" strokeOpacity="0.8" filter="url(#glow)" />}
-      <circle cx="35" cy="19" r="2.5" fill={color} fillOpacity="0.9" />
-      <path d="M35 24 C 25 24, 18 26, 18 26 L 18 27 C 22 26, 30 25, 35 25 C 40 25, 48 26, 52 27 L 52 26 C 52 26, 45 24, 35 24 Z" fill={color} fillOpacity="0.9" />
-      <path d="M34 24 H 36 L 35.5 45 H 34.5 Z" fill={color} fillOpacity="0.9" />
-      <path d="M34.5 45 H 35.5 L 35 60 H 35 Z" stroke={color} strokeWidth="1" strokeOpacity="0.9" strokeLinecap="round" />
+      <circle cx="35" cy="19" r="2.5" fill={color} fillOpacity="0.95" />
+      <path d="M35 24 C 25 24, 18 26, 18 26 L 18 27 C 22 26, 30 25, 35 25 C 40 25, 48 26, 52 27 L 52 26 C 52 26, 45 24, 35 24 Z" fill={color} fillOpacity="0.95" />
+      <path d="M34 24 H 36 L 35.5 45 H 34.5 Z" fill={color} fillOpacity="0.95" />
+      <path d="M34.5 45 H 35.5 L 35 60 H 35 Z" stroke={color} strokeWidth="1.5" strokeOpacity="0.95" strokeLinecap="round" />
     </>
   );
 }
 
 function MedalG({ active, isPast }: { active: boolean, isPast: boolean }) {
-  const color = active ? "#D4AF37" : isPast ? "#a1a1aa" : "#52525b";
+  const color = active ? "#D4AF37" : isPast ? "#D4AF37" : "#F4F4F5";
+  const strokeColor = active ? "#D4AF37" : isPast ? "#D4AF37" : "#71717A";
   return (
     <>
-      <circle cx="30" cy="5" r="4" fill="#121214" stroke="#3a3a3c" strokeWidth="1.5" />
-      <circle cx="30" cy="65" r="4" fill="#121214" stroke="#3a3a3c" strokeWidth="1.5" />
-      <ellipse cx="30" cy="35" rx="22" ry="26" fill="#1c1c1e" stroke="#3a3a3c" strokeWidth="1.5" />
-      <ellipse cx="30" cy="35" rx="20" ry="24" fill="#121214" stroke={color} strokeWidth="1.5" strokeDasharray={active ? "none" : "2 2"} />
+      <circle cx="30" cy="5" r="4" fill="#27272A" stroke={strokeColor} strokeWidth="1.5" />
+      <circle cx="30" cy="65" r="4" fill="#27272A" stroke={strokeColor} strokeWidth="1.5" />
+      <ellipse cx="30" cy="35" rx="22" ry="26" fill="#27272A" stroke={strokeColor} strokeWidth="1.5" />
+      <ellipse cx="30" cy="35" rx="20" ry="24" fill="#1C1C1E" stroke={color} strokeWidth="1.5" strokeDasharray={active ? "none" : "2 2"} />
       {active && <circle cx="30" cy="28" r="10" fill="none" stroke="#D4AF37" strokeWidth="1.5" strokeOpacity="0.8" filter="url(#glow)" />}
-      <path d="M24 45 C 24 35, 26 28, 30 28 C 34 28, 36 35, 36 45 Z" fill={color} fillOpacity="0.8" />
-      <circle cx="30" cy="26" r="4" fill={color} fillOpacity="0.9" />
-      <path d="M34 43 C 34 38, 35 34, 37 34 C 39 34, 40 38, 40 43 Z" fill={color} fillOpacity="0.7" />
-      <circle cx="37" cy="32" r="2.5" fill={color} fillOpacity="0.9" />
-      <path d="M22 47 Q 30 50 38 47" stroke={color} strokeWidth="1" fill="none" strokeOpacity="0.5" />
+      <path d="M24 45 C 24 35, 26 28, 30 28 C 34 28, 36 35, 36 45 Z" fill={color} fillOpacity="0.9" />
+      <circle cx="30" cy="26" r="4" fill={color} fillOpacity="0.95" />
+      <path d="M34 43 C 34 38, 35 34, 37 34 C 39 34, 40 38, 40 43 Z" fill={color} fillOpacity="0.85" />
+      <circle cx="37" cy="32" r="2.5" fill={color} fillOpacity="0.95" />
+      <path d="M22 47 Q 30 50 38 47" stroke={color} strokeWidth="1" fill="none" strokeOpacity="0.7" />
     </>
   );
 }

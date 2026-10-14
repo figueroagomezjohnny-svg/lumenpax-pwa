@@ -65,7 +65,7 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col pb-20 font-sans bg-background text-text-main transition-colors duration-300">
+      <body className="min-h-full flex flex-col font-sans bg-background text-text-main transition-colors duration-300">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
