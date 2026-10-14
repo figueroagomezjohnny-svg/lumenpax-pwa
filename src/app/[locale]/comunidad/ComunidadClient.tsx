@@ -744,7 +744,7 @@ export default function ComunidadClient({
                         : (dict.Community?.start_novena || "Compromiso de Novenario")}
                     </h4>
                     <span className="text-[11px] text-zinc-600 dark:text-zinc-400">
-                      9 días de oración constante y vigilia litúrgica
+                      9 días de oración constante e intercesión litúrgica
                     </span>
                   </div>
                 </div>

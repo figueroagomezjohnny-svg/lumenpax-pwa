@@ -15,6 +15,7 @@ import { trackCandleLit } from '@/app/actions';
 import LiturgyModal from '@/components/LiturgyModal';
 import LiturgicalImage from '@/components/LiturgicalImage';
 import { getCustodyTexts } from '@/lib/custody-i18n';
+import Onboarding from '@/components/Onboarding';
 
 
 const POPULAR_PATRONS = [
@@ -84,6 +85,7 @@ export default function AltarClient({
   const [userName, setUserName] = useState("");
   const [isEditingName, setIsEditingName] = useState(false);
   const [nameInput, setNameInput] = useState("");
+  const [showOnboarding, setShowOnboarding] = useState(false);
 
   const [patronTitle, setPatronTitle] = useState("San Padre Pío de Pietrelcina");
   const [patronImageUrl, setPatronImageUrl] = useState<string | null>(null);
@@ -175,7 +177,12 @@ export default function AltarClient({
   ];
 
   useEffect(() => {
-    const storedName = localStorage.getItem('user_name');
+    const onboardingDone = localStorage.getItem('lumenpax_onboarding_completed') === 'true';
+    if (!onboardingDone) {
+      setShowOnboarding(true);
+    }
+
+    const storedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
     if (storedName) {
       queueMicrotask(() => {
         setUserName(storedName);
@@ -346,9 +353,36 @@ export default function AltarClient({
     e.preventDefault();
     if (nameInput.trim()) {
       localStorage.setItem('user_name', nameInput.trim());
+      localStorage.setItem('lumenpax_user_name', nameInput.trim());
       setUserName(nameInput.trim());
     }
     setIsEditingName(false);
+  };
+
+  const handleOnboardingComplete = (data: {
+    userName: string;
+    patronTitle: string;
+    patronImageUrl?: string | null;
+    patronId?: string | null;
+    marianTitle: string;
+    marianImageUrl?: string | null;
+    marianId?: string | null;
+  }) => {
+    if (data.userName) {
+      setUserName(data.userName);
+      setNameInput(data.userName);
+    }
+    if (data.patronTitle) {
+      setPatronTitle(data.patronTitle);
+      setPatronImageUrl(data.patronImageUrl || null);
+      setPatronId(data.patronId || null);
+    }
+    if (data.marianTitle) {
+      setMarianTitle(data.marianTitle);
+      setMarianImageUrl(data.marianImageUrl || null);
+      setMarianId(data.marianId || null);
+    }
+    setShowOnboarding(false);
   };
 
   const handleCancelName = () => {
@@ -1321,6 +1355,16 @@ export default function AltarClient({
           onClose={() => setLiturgyModalOpen(false)}
           liturgy={liturgy}
           locale={locale}
+        />
+      )}
+
+      {/* FLUJO DE ONBOARDING Y BIENVENIDA SOLEMNE (Solo la primera vez) */}
+      {showOnboarding && (
+        <Onboarding
+          locale={locale}
+          country={country}
+          initialSaints={initialSaints}
+          onComplete={handleOnboardingComplete}
         />
       )}
     </div>

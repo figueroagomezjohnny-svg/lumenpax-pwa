@@ -101,7 +101,7 @@ const S = {
   custom_saint_placeholder: { es: 'Ej. Santa Rosa de Lima', en: 'E.g. Saint Thérèse of Lisieux', pt: 'Ex.: Santa Dulce dos Pobres', it: 'Es. Santa Rita da Cascia', fr: 'Ex. Sainte Jeanne d’Arc', pl: 'Np. Święty Stanisław Kostka' },
   choose_btn: { es: 'Elegir', en: 'Choose', pt: 'Escolher', it: 'Scegli', fr: 'Choisir', pl: 'Wybierz' },
   change_btn: { es: 'Cambiar', en: 'Change', pt: 'Alterar', it: 'Cambia', fr: 'Changer', pl: 'Zmień' },
-  active_vigils: { es: 'vigilias en comunión', en: 'vigils in communion', pt: 'vigílias em comunhão', it: 'veglie in comunione', fr: 'veilles en communion', pl: 'czuwań we wspólnocie' },
+  active_vigils: { es: 'oraciones en comunión', en: 'prayers in communion', pt: 'orações em comunhão', it: 'preghiere in comunione', fr: 'prières en communion', pl: 'modlitw we wspólnocie' },
 } satisfies Record<string, Entry>;
 
 export type UiKey = keyof typeof S;
