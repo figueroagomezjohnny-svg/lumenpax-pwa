@@ -61,7 +61,7 @@ function VariantASection({
       <div>
         <div className="flex items-center justify-between mb-4">
           <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35">
-            Compromiso Fraterno
+            {t.variantA.badge}
           </span>
           <Sparkles size={18} className="text-[#D4AF37]" />
         </div>
@@ -78,7 +78,7 @@ function VariantASection({
         <div className="rounded-xl bg-white/70 dark:bg-[#202024]/70 border border-[#D4AF37]/30 p-4.5 mb-6 space-y-3">
           <h4 className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
             <CheckCircle2 size={14} />
-            <span>Beneficios del Compromiso de Custodio:</span>
+            <span>{t.variantA.benefitsHeader}</span>
           </h4>
           <ul className="space-y-3 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
             <li className="flex items-start gap-2.5">
@@ -114,15 +114,15 @@ function VariantASection({
           <div className="p-4 rounded-xl border border-[#D4AF37]/40 bg-[#EAE4D7]/50 dark:bg-[#202024] flex flex-col justify-between">
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <span className="font-serif font-bold text-base text-zinc-900 dark:text-zinc-100">Custodia Personal</span>
+                <span className="font-serif font-bold text-base text-zinc-900 dark:text-zinc-100">{t.variantA.tierPersonalTitle}</span>
                 <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 px-2 py-0.5 rounded-full">$5 USD</span>
               </div>
               <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mb-3">
-                Ofrenda voluntaria para el sostenimiento del altar y oración continua.
+                {t.variantA.tierPersonalDesc}
               </p>
               <div className="flex items-center gap-2 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] mb-3">
                 <KeyRound size={14} />
-                <span>5 Llaves de Acompañamiento</span>
+                <span>{t.variantA.tierPersonalKeys}</span>
               </div>
             </div>
             <button
@@ -138,19 +138,19 @@ function VariantASection({
           {/* Nivel 2: Custodia Comunitaria - $10 USD (15 llaves) */}
           <div className="p-4 rounded-xl border-2 border-[#D4AF37] bg-[#EAE4D7] dark:bg-[#27272a] flex flex-col justify-between relative shadow-md">
             <span className="absolute -top-2.5 right-3 text-[9px] uppercase font-bold tracking-widest text-zinc-950 bg-[#D4AF37] px-2 py-0.5 rounded-full shadow-sm">
-              Recomendada
+              {t.variantA.tierCommunityBadge}
             </span>
             <div>
               <div className="flex justify-between items-center mb-1.5">
-                <span className="font-serif font-bold text-base text-zinc-900 dark:text-zinc-100">Custodia Comunitaria</span>
+                <span className="font-serif font-bold text-base text-zinc-900 dark:text-zinc-100">{t.variantA.tierCommunityTitle}</span>
                 <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 px-2 py-0.5 rounded-full">$10 USD</span>
               </div>
               <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mb-3">
-                Ofrenda fraterna para familias extendidas y pequeños grupos de oración.
+                {t.variantA.tierCommunityDesc}
               </p>
               <div className="flex items-center gap-2 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] mb-3">
                 <KeyRound size={14} />
-                <span>15 Llaves de Acompañamiento</span>
+                <span>{t.variantA.tierCommunityKeys}</span>
               </div>
             </div>
             <button
@@ -626,13 +626,13 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                         {t.variantC.panelTitle(availableKeys, maxKeys)}
                       </h2>
                       <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
-                        Uso Directo Parroquial
+                        {t.variantC.badge}
                       </span>
                     </div>
                   </div>
 
                   <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
-                    {availableKeys} de {maxKeys} disponibles
+                    {t.variantC.availableBadge(availableKeys, maxKeys)}
                   </span>
                 </div>
 
@@ -642,9 +642,9 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                   </p>
 
                   <div className="flex justify-between items-center text-xs font-medium text-[#1C1917] dark:text-[#F4F4F5]">
-                    <span>Cupos Pastorales Parroquiales</span>
+                    <span>{t.variantC.quotaLabel}</span>
                     <span className="text-zinc-500 font-mono">
-                      {redeemedKeys} compartidas / {maxKeys} totales
+                      {t.variantC.quotaStats(redeemedKeys, maxKeys)}
                     </span>
                   </div>
 
@@ -664,8 +664,8 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                     {isSharing ? <RefreshCw size={16} className="animate-spin" /> : <Share2 size={16} />}
                     <span>
                       {availableKeys > 0
-                        ? "Compartir Llave Pastoral a un Feligrés o Enfermo"
-                        : "Cupos Pastorales Agotados"}
+                        ? t.variantC.btnShareAvailable
+                        : t.variantC.btnShareEmpty}
                     </span>
                   </button>
 
@@ -705,7 +705,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                         className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#D4AF37] hover:text-[#121214] text-[#1C1917] dark:text-[#F4F4F5] border border-[#D4AF37]/40 font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5"
                       >
                         <Flame size={14} />
-                        <span>[ Custodia Personal · 5 llaves ($5/mes) ]</span>
+                        <span>{t.variantC.tierPersonalBtn}</span>
                       </button>
                       <button
                         type="button"
@@ -713,7 +713,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                         className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5"
                       >
                         <Flame size={14} />
-                        <span>[ Custodia Comunitaria · 15 llaves ($10/mes) ]</span>
+                        <span>{t.variantC.tierCommunityBtn}</span>
                       </button>
                     </div>
                   )}
@@ -729,10 +729,10 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
                     <HeartHandshake size={12} className="text-[#D4AF37]" />
-                    Fondo Fraterno Activo
+                    {t.variantB.badge}
                   </span>
                   <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
-                    Acceso Pleno & 100% Libre
+                    {t.variantB.freeAccess}
                   </span>
                 </div>
 
@@ -806,21 +806,21 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                         {t.donorPanel.availableHeader(availableKeys, maxKeys)}
                       </h2>
                       <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
-                        Custodia Titular Activa
+                        {t.donorPanel.badge}
                       </span>
                     </div>
                   </div>
 
                   <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
-                    {availableKeys} de {maxKeys} disponibles
+                    {t.donorPanel.availableBadge(availableKeys, maxKeys)}
                   </span>
                 </div>
 
                 <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3.5">
                   <div className="flex justify-between items-center text-xs font-medium text-[#1C1917] dark:text-[#F4F4F5]">
-                    <span>Llaves Fraternas para Familiares</span>
+                    <span>{t.donorPanel.quotaLabel}</span>
                     <span className="text-zinc-500 font-mono">
-                      {redeemedKeys} compartidas / {maxKeys} totales
+                      {t.donorPanel.quotaStats(redeemedKeys, maxKeys)}
                     </span>
                   </div>
 
@@ -845,7 +845,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                     <span>
                       {availableKeys > 0
                         ? t.donorPanel.btnShare
-                        : "Cupos de Acompañamiento Agotados"}
+                        : t.donorPanel.btnShareEmpty}
                     </span>
                   </button>
 
@@ -873,7 +873,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                         {t.donorPanel.missionaryTitle}
                       </h3>
                       <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
-                        Comunión con Iglesias Sufrientes
+                        {t.donorPanel.missionarySubtitle}
                       </span>
                     </div>
                   </div>
@@ -881,6 +881,14 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                   <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
                     {t.donorPanel.missionaryDesc}
                   </p>
+
+                  {/* Reflexión Fraterna */}
+                  <div className="rounded-xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#D4AF37]/30 p-3.5 sm:p-4 flex items-start gap-3">
+                    <Sparkles size={16} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                    <p className="text-xs font-serif italic text-[#78540B] dark:text-[#EAE4D7] leading-relaxed">
+                      &ldquo;{t.donorPanel.missionaryReflection}&rdquo;
+                    </p>
+                  </div>
 
                   <div className="p-4 rounded-xl bg-white/80 dark:bg-[#18181B]/80 border border-[#E5DFD3] dark:border-[#27272A] space-y-3">
                     <label className="block text-xs font-semibold text-[#1C1917] dark:text-[#F4F4F5]">
@@ -898,7 +906,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                         className="w-24 bg-white dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-lg px-3 py-2 text-sm font-mono text-[#1C1917] dark:text-[#F4F4F5] text-center focus:outline-none focus:border-[#D4AF37] disabled:opacity-50"
                       />
                       <span className="text-xs text-zinc-500 font-sans">
-                        de {availableKeys} llave(s) disponibles
+                        {t.donorPanel.availableOf(availableKeys)}
                       </span>
                     </div>
 
@@ -933,7 +941,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
           <section className="space-y-5">
             <div className="text-center pb-1">
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-                Sostener el Santuario Digital
+                {t.variantA.title}
               </h2>
             </div>
 
