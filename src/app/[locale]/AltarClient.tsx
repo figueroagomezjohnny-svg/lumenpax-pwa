@@ -16,6 +16,7 @@ import LiturgyModal from '@/components/LiturgyModal';
 import LiturgicalImage from '@/components/LiturgicalImage';
 import { getCustodyTexts } from '@/lib/custody-i18n';
 import Onboarding from '@/components/Onboarding';
+import DelayedInstallToast from '@/components/DelayedInstallToast';
 
 
 const POPULAR_PATRONS = [
@@ -1367,6 +1368,9 @@ export default function AltarClient({
           onComplete={handleOnboardingComplete}
         />
       )}
+
+      {/* RECORDATORIO DE INSTALACIÓN PWA DIFERIDO Y NO INTRUSIVO (>= 3 sesiones) */}
+      {!showOnboarding && <DelayedInstallToast locale={locale} />}
     </div>
   )
 }
