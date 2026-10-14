@@ -175,7 +175,7 @@ export default function SantoralClient({
           </div>
           
           {/* Categorías Oficiales */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
+          <div className="flex items-center overflow-x-auto whitespace-nowrap gap-2 pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
             <Filter size={14} className="text-zinc-500 flex-shrink-0 ml-1 mr-1" />
             {CATEGORY_KEYS.map(cat => {
               const label = cat === 'Todos' ? 'Todos' : (CATEGORY_LABELS[cat]?.[locale] || cat);
