@@ -86,5 +86,13 @@
     "pause_choral": "Pausar Audio Coral",
     "lockscreen_caption": "Acompañamiento continuo activo: puedes bloquear tu teléfono o guardar la pantalla en el bolsillo; la oración y el paso de las cuentas continuarán sin interrupción.",
     "recollection_tip": "Consejo para tu oración: Te sugerimos silenciar las notificaciones o activar el modo \"No Molestar\" de tu teléfono mientras realizas el Santo Rosario, para resguardar tu recogimiento."
+  },
+  "Calendar": {
+    "add_reminder_9days": "[ 📅 Añadir recordatorio a mi calendario (9 Días) ]",
+    "schedule_9days": "[ 📅 Agendar mis 9 días de oración ]",
+    "novena_event_title": "LumenPax — Novena: {title}",
+    "candle_event_title": "LumenPax — Cirio de Oración (9 Días)",
+    "event_description": "Momento diario de recogimiento y oración. Abre tu altar:",
+    "event_scheduled": "¡Recordatorio añadido a tu calendario!"
   }
 }

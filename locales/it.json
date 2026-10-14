@@ -86,5 +86,13 @@
     "pause_choral": "Pausa Audio Corale",
     "lockscreen_caption": "Accompagnamento continuo attivo: puoi bloccare il telefono o tenerlo in tasca; la preghiera e lo scorrimento dei grani continueranno senza interruzione.",
     "recollection_tip": "Consiglio per la tua preghiera: Ti suggeriamo di silenziare le notifiche o attivare la modalità \"Non Disturbare\" del tuo telefono durante il Santo Rosario, per custodire il tuo raccoglimento."
+  },
+  "Calendar": {
+    "add_reminder_9days": "[ 📅 Aggiungi promemoria al mio calendario (9 Giorni) ]",
+    "schedule_9days": "[ 📅 Pianifica i miei 9 giorni di preghiera ]",
+    "novena_event_title": "LumenPax — Novena: {title}",
+    "candle_event_title": "LumenPax — Cero di Preghiera (9 Giorni)",
+    "event_description": "Momento quotidiano di raccoglimento e preghiera. Apri il tuo altare:",
+    "event_scheduled": "Promemoria aggiunto al tuo calendario!"
   }
 }

@@ -86,5 +86,13 @@
     "pause_choral": "Pausar Áudio Coral",
     "lockscreen_caption": "Acompanhamento contínuo ativo: você pode bloquear o celular ou colocá-lo no bolso; a oração e o avanço das contas continuarão sem interrupção.",
     "recollection_tip": "Conselho para sua oração: Sugerimos silenciar as notificações ou ativar o modo \"Não Perturbe\" do seu celular enquanto reza o Santo Rosário, para preservar seu recolhimento."
+  },
+  "Calendar": {
+    "add_reminder_9days": "[ 📅 Adicionar lembrete ao meu calendário (9 Dias) ]",
+    "schedule_9days": "[ 📅 Agendar meus 9 dias de oração ]",
+    "novena_event_title": "LumenPax — Novena: {title}",
+    "candle_event_title": "LumenPax — Vela de Oração (9 Dias)",
+    "event_description": "Momento diário de recolhimento e oração. Abra seu altar:",
+    "event_scheduled": "Lembrete adicionado ao seu calendário!"
   }
 }

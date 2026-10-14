@@ -86,6 +86,14 @@
     "pause_choral": "Wstrzymaj Audio Chóralne",
     "lockscreen_caption": "Ciągłe towarzyszenie aktywne: możesz zablokować telefon lub schować go do kieszeni; modlitwa i przesuwanie paciorków będą kontynuowane bez przerw.",
     "recollection_tip": "Wskazówka modlitewna: Sugerujemy wyciszenie powiadomień lub włączenie trybu „Nie przeszkadzać” w telefonie podczas odmawiania Różańca, aby zachować skupienie."
+  },
+  "Calendar": {
+    "add_reminder_9days": "[ 📅 Dodaj przypomnienie do kalendarza (9 Dni) ]",
+    "schedule_9days": "[ 📅 Zaplanuj moje 9 dni modlitwy ]",
+    "novena_event_title": "LumenPax — Nowenna: {title}",
+    "candle_event_title": "LumenPax — Świeca Modlitewna (9 Dni)",
+    "event_description": "Codzienna chwila skupienia i modlitwy. Otwórz swój ołtarz:",
+    "event_scheduled": "Przypomnienie dodane do Twojego kalendarza!"
   }
 }
 

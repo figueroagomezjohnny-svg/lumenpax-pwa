@@ -2,13 +2,14 @@
 
 import React, { useState, useEffect } from 'react'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
-import { Share2, Heart, Plus, X, Flame, CalendarClock, CalendarPlus, Check, ChevronDown, Download, Loader2, Trash2, ShieldAlert, Sparkles } from 'lucide-react'
+import { Share2, Heart, Plus, X, Flame, CalendarClock, CalendarPlus, Check, ChevronDown, Download, Loader2, Trash2, ShieldAlert, Sparkles, Calendar } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import RosaryIcon from '@/components/RosaryIcon'
 import { validateIntention } from '@/lib/moderation'
 import { createIntentionAction, deleteIntentionAction, incrementPrayerCountAction } from './actions'
 import { generatePrayerIcs, downloadIcsFile, getDefaultPrayerDate } from '@/lib/ics'
+import { downloadCalendarEvent } from '@/lib/calendar'
 import ThemeToggle from '@/components/ThemeToggle'
 
 interface Intention {
@@ -61,6 +62,7 @@ export default function ComunidadClient({
   
   // Modal de acción solidaria (acompañar intención)
   const [activeIntention, setActiveIntention] = useState<Intention | null>(null)
+  const [selectedCommitmentType, setSelectedCommitmentType] = useState<'cirio' | 'novenario' | null>(null)
   const [showCalendarOptions, setShowCalendarOptions] = useState(false)
   const [calendarMode, setCalendarMode] = useState<'today_night' | 'tomorrow_morning' | 'novena' | 'custom'>('today_night')
   const [customDateTime, setCustomDateTime] = useState('')
@@ -275,6 +277,7 @@ export default function ComunidadClient({
 
   const openIntentionModal = async (item: Intention) => {
     setActiveIntention(item);
+    setSelectedCommitmentType(null);
     setShowCalendarOptions(false);
     setCalendarSuccess(false);
     setCalendarMode('today_night');
@@ -728,45 +731,133 @@ export default function ComunidadClient({
               )}
             </div>
 
-            <div className="flex flex-col gap-3">
-              <button 
-                onClick={() => handlePrayerAction('cirio')}
-                className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 shadow-sm cursor-pointer"
-              >
-                <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center text-black shrink-0">
-                  <Flame size={20} />
+            {selectedCommitmentType ? (
+              <div className="flex flex-col gap-3 animate-in fade-in duration-200">
+                <div className="flex items-center gap-2.5 mb-1">
+                  <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+                    {selectedCommitmentType === 'cirio' ? <Flame size={20} /> : <CalendarClock size={20} />}
+                  </div>
+                  <div>
+                    <h4 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-lg font-bold">
+                      {selectedCommitmentType === 'cirio' 
+                        ? (dict.Altar?.light_candle || "Oración de Altar (Cirio)") 
+                        : (dict.Community?.start_novena || "Compromiso de Novenario")}
+                    </h4>
+                    <span className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                      9 días de oración constante y vigilia litúrgica
+                    </span>
+                  </div>
                 </div>
-                <div className="text-left">
-                  <div className="font-bold">{dict.Altar?.light_candle || "Encender Cirio"}</div>
-                  <div className="text-[11px] opacity-80 font-normal">Ofrece la llama de la fe en tu altar</div>
-                </div>
-              </button>
 
-              <button 
-                onClick={() => handlePrayerAction('rosario')}
-                className="w-full bg-surface dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-text-main font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 cursor-pointer"
-              >
-                <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
-                  <RosaryIcon size={20} />
+                <div className="bg-[#EAE4D7] dark:bg-black/40 border border-black/5 dark:border-white/5 rounded-2xl p-4 my-2">
+                  <p className="text-xs italic text-zinc-800 dark:text-zinc-200 font-serif leading-relaxed">
+                    &quot;{activeIntention.title || activeIntention.description}&quot;
+                  </p>
                 </div>
-                <div className="text-left">
-                  <div className="font-bold text-[#78540B] dark:text-[#D4AF37]">{dict.Altar?.pray_rosary || "Santo Rosario"}</div>
-                  <div className="text-[11px] text-zinc-600 dark:text-zinc-400 font-normal">Dedica esta oración a esta intención</div>
-                </div>
-              </button>
 
-              <button 
-                onClick={() => handlePrayerAction('novenario')}
-                className="w-full bg-surface dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-text-main font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 cursor-pointer"
-              >
-                <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
-                  <CalendarClock size={20} />
-                </div>
-                <div className="text-left">
-                  <div className="font-bold text-[#78540B] dark:text-[#D4AF37]">{dict.Community?.start_novena || "Iniciar Novenario"}</div>
-                  <div className="text-[11px] text-zinc-600 dark:text-zinc-400 font-normal">9 días de oración constante</div>
-                </div>
-              </button>
+                {/* Botón: Agendar mis 9 días de oración */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const causeTitle = activeIntention.title || activeIntention.description || 'Intención Comunitaria';
+                    const novenaTitle = `LumenPax — Novena: ${causeTitle}`;
+                    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.app';
+                    const desc = `Momento diario de recogimiento y oración. Abre tu altar: ${origin}`;
+                    downloadCalendarEvent({
+                      title: novenaTitle,
+                      description: desc,
+                      url: origin,
+                      days: 9,
+                    });
+                    setToastMessage(dict?.Calendar?.event_scheduled || "¡Compromiso añadido a tu calendario!");
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
+                >
+                  <Calendar size={16} className="text-[#D4AF37]" />
+                  <span>{dict?.Calendar?.schedule_9days || "[ 📅 Agendar mis 9 días de oración ]"}</span>
+                </button>
+
+                {/* Botón Principal para confirmar y redirigir */}
+                <button
+                  type="button"
+                  onClick={() => handlePrayerAction(selectedCommitmentType)}
+                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-transform active:scale-95 shadow-md flex items-center justify-center cursor-pointer"
+                >
+                  {selectedCommitmentType === 'cirio' ? "Continuar a mi Altar" : "Comenzar el Novenario"}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedCommitmentType(null)}
+                  className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300 py-1 text-center underline cursor-pointer"
+                >
+                  ← Volver a opciones
+                </button>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3">
+                <button 
+                  onClick={() => setSelectedCommitmentType('cirio')}
+                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 shadow-sm cursor-pointer"
+                >
+                  <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center text-black shrink-0">
+                    <Flame size={20} />
+                  </div>
+                  <div className="text-left">
+                    <div className="font-bold">{dict.Altar?.light_candle || "Encender Cirio"}</div>
+                    <div className="text-[11px] opacity-80 font-normal">Ofrece la llama de la fe en tu altar</div>
+                  </div>
+                </button>
+
+                <button 
+                  onClick={() => handlePrayerAction('rosario')}
+                  className="w-full bg-surface dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-text-main font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 cursor-pointer"
+                >
+                  <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+                    <RosaryIcon size={20} />
+                  </div>
+                  <div className="text-left">
+                    <div className="font-bold text-[#78540B] dark:text-[#D4AF37]">{dict.Altar?.pray_rosary || "Santo Rosario"}</div>
+                    <div className="text-[11px] text-zinc-600 dark:text-zinc-400 font-normal">Dedica esta oración a esta intención</div>
+                  </div>
+                </button>
+
+                <button 
+                  onClick={() => setSelectedCommitmentType('novenario')}
+                  className="w-full bg-surface dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-text-main font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 cursor-pointer"
+                >
+                  <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+                    <CalendarClock size={20} />
+                  </div>
+                  <div className="text-left">
+                    <div className="font-bold text-[#78540B] dark:text-[#D4AF37]">{dict.Community?.start_novena || "Iniciar Novenario"}</div>
+                    <div className="text-[11px] text-zinc-600 dark:text-zinc-400 font-normal">9 días de oración constante</div>
+                  </div>
+                </button>
+
+                {/* Opción directa: Agendar mis 9 días de oración */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const causeTitle = activeIntention.title || activeIntention.description || 'Intención Comunitaria';
+                    const novenaTitle = `LumenPax — Novena: ${causeTitle}`;
+                    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.app';
+                    const desc = `Momento diario de recogimiento y oración. Abre tu altar: ${origin}`;
+                    downloadCalendarEvent({
+                      title: novenaTitle,
+                      description: desc,
+                      url: origin,
+                      days: 9,
+                    });
+                    setToastMessage(dict?.Calendar?.event_scheduled || "¡Compromiso añadido a tu calendario!");
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-black/10 dark:border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-white/5 transition-all cursor-pointer active:scale-98 shadow-sm"
+                >
+                  <Calendar size={15} className="text-[#D4AF37]" />
+                  <span>{dict?.Calendar?.schedule_9days || "[ 📅 Agendar mis 9 días de oración ]"}</span>
+                </button>
+              </div>
+            )}
 
               {/* Botón y Panel Expandible: Agendar en Calendario (.ics) */}
               <div className="flex flex-col gap-2 pt-1 border-t border-black/5 dark:border-white/5">
@@ -884,8 +975,7 @@ export default function ComunidadClient({
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
 
       {/* Toast litúrgico y sobrio */}
       {toastMessage && (

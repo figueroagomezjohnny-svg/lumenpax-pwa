@@ -86,5 +86,13 @@
     "pause_choral": "Pause Choral Audio",
     "lockscreen_caption": "Continuous accompaniment active: you can lock your phone or keep it in your pocket; prayer and the movement of beads will continue uninterrupted.",
     "recollection_tip": "Tip for your prayer: We suggest muting notifications or turning on \"Do Not Disturb\" on your phone while praying the Holy Rosary, to protect your inner recollection."
+  },
+  "Calendar": {
+    "add_reminder_9days": "[ 📅 Add reminder to my calendar (9 Days) ]",
+    "schedule_9days": "[ 📅 Schedule my 9 days of prayer ]",
+    "novena_event_title": "LumenPax — Novena: {title}",
+    "candle_event_title": "LumenPax — Prayer Candle (9 Days)",
+    "event_description": "Daily moment of recollection and prayer. Open your altar:",
+    "event_scheduled": "Reminder added to your calendar!"
   }
 }

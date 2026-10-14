@@ -4,8 +4,9 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Sparkles, Info, User, Search, Pencil, MapPin } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Sparkles, Info, User, Search, Pencil, MapPin, Calendar } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
+import { downloadCalendarEvent } from '@/lib/calendar';
 import { ui, type UiKey } from '@/lib/ui';
 import type { DailyLiturgy } from '@/lib/liturgy';
 import { countryDevotionMap, type SaintRecord, formatSaintTitle } from '@/lib/saints';
@@ -155,6 +156,13 @@ export default function AltarClient({
   const [rosaryOptionsOpen, setRosaryOptionsOpen] = useState(false);
   const [missionOpen, setMissionOpen] = useState(false);
   const [liturgyModalOpen, setLiturgyModalOpen] = useState(false);
+  const [calendarConfirmation, setCalendarConfirmation] = useState<{
+    isOpen: boolean;
+    type: 'cirio' | 'novena';
+    title: string;
+    description: string;
+  } | null>(null);
+  const [calendarToast, setCalendarToast] = useState(false);
 
   const categories = [
     { id: 'health', label: dict?.Categories?.health || 'Salud y Sanación' },
@@ -452,8 +460,25 @@ export default function AltarClient({
      setIntentionsSheetOpen(false);
      setNewText("");
      
-     if (pendingAction === 'rosario') router.push(`/${locale}/rezo`);
-     else if (pendingAction === 'novena') router.push(`/${locale}/novena`);
+     if (pendingAction === 'cirio') {
+       setCalendarConfirmation({
+         isOpen: true,
+         type: 'cirio',
+         title: dict?.Calendar?.candle_event_title || "LumenPax — Cirio de Oración (9 Días)",
+         description: text,
+       });
+     } else if (pendingAction === 'novena') {
+       setCalendarConfirmation({
+         isOpen: true,
+         type: 'novena',
+         title: dict?.Calendar?.novena_event_title
+           ? dict.Calendar.novena_event_title.replace('{title}', text || 'Intención')
+           : `LumenPax — Novena: ${text || 'Intención'}`,
+         description: text,
+       });
+     } else if (pendingAction === 'rosario') {
+       router.push(`/${locale}/rezo`);
+     }
   }
 
   return (
@@ -1033,6 +1058,34 @@ export default function AltarClient({
                 <Plus size={18} strokeWidth={3} />
                 {isSaving ? t('sheet_saving') : t('sheet_confirm')}
               </button>
+
+              {(pendingAction === 'cirio' || pendingAction === 'novena') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const causeTitle = newText.trim() || t('sheet_title');
+                    const title = pendingAction === 'novena'
+                      ? (dict?.Calendar?.novena_event_title ? dict.Calendar.novena_event_title.replace('{title}', causeTitle) : `LumenPax — Novena: ${causeTitle}`)
+                      : (dict?.Calendar?.candle_event_title || 'LumenPax — Cirio de Oración (9 Días)');
+                    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.app';
+                    const desc = dict?.Calendar?.event_description
+                      ? `${dict.Calendar.event_description} ${origin}`
+                      : `Momento diario de recogimiento y oración. Abre tu altar: ${origin}`;
+                    downloadCalendarEvent({
+                      title,
+                      description: desc,
+                      url: origin,
+                      days: 9,
+                    });
+                    setCalendarToast(true);
+                    setTimeout(() => setCalendarToast(false), 4000);
+                  }}
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-black/30 transition-all cursor-pointer active:scale-95"
+                >
+                  <Calendar size={15} className="text-[#D4AF37]" />
+                  <span>{dict?.Calendar?.add_reminder_9days || "[ 📅 Añadir recordatorio a mi calendario (9 Días) ]"}</span>
+                </button>
+              )}
               {(saveError || !newText.trim()) && (
                 <p role="alert" className={`text-xs text-center ${saveError ? 'text-red-500' : 'text-zinc-500 dark:text-zinc-400'}`}>
                   {saveError || t('sheet_required')}
@@ -1040,6 +1093,126 @@ export default function AltarClient({
               )}
             </div>
           </div>
+        </div>
+      )}
+
+      {/* MODAL: CONFIRMACIÓN Y RECORDATORIO DE CALENDARIO (9 DÍAS) */}
+      {calendarConfirmation && calendarConfirmation.isOpen && (
+        <div className="fixed inset-0 z-[125] flex flex-col justify-end sm:justify-center sm:items-center pointer-events-auto animate-in fade-in duration-200">
+          <div 
+            className="absolute inset-0 bg-black/75 backdrop-blur-sm" 
+            onClick={() => {
+              if (calendarConfirmation.type === 'novena') {
+                router.push(`/${locale}/novena`);
+              }
+              setCalendarConfirmation(null);
+            }} 
+          />
+          
+          <div className="relative bg-[#F3EFE6] dark:bg-[#18181B] text-[#1C1917] dark:text-white rounded-t-3xl sm:rounded-3xl p-6 sm:p-7 w-full max-w-md border-t sm:border border-[#D4AF37]/30 shadow-2xl animate-in slide-in-from-bottom-full duration-300">
+            <button 
+              onClick={() => {
+                if (calendarConfirmation.type === 'novena') {
+                  router.push(`/${locale}/novena`);
+                }
+                setCalendarConfirmation(null);
+              }} 
+              className="absolute top-4 right-4 text-zinc-500 hover:text-black dark:hover:text-white p-2 cursor-pointer"
+            >
+              <X size={20} />
+            </button>
+
+            <div className="flex items-center gap-2.5 mb-2">
+              <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+                {calendarConfirmation.type === 'cirio' ? (
+                  <Flame size={20} />
+                ) : (
+                  <CalendarClock size={20} />
+                )}
+              </div>
+              <div>
+                <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-xl font-bold">
+                  {calendarConfirmation.type === 'cirio'
+                    ? (dict?.Altar?.candle_lit_title || "Cirio Encendido en tu Altar")
+                    : (dict?.Altar?.novena_started_title || "Novenario Encomendado")}
+                </h3>
+                <span className="text-[11px] text-zinc-600 dark:text-zinc-400 font-medium">
+                  {calendarConfirmation.type === 'cirio'
+                    ? "Tu ofrenda arde ante el Señor y los santos"
+                    : "9 días de oración constante"}
+                </span>
+              </div>
+            </div>
+
+            {calendarConfirmation.description && (
+              <div className="bg-[#EAE4D7] dark:bg-black/40 border border-black/5 dark:border-white/5 rounded-2xl p-4 my-4">
+                <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block mb-1">
+                  Intención Encomendada:
+                </span>
+                <p className="text-xs sm:text-sm italic text-zinc-800 dark:text-zinc-200 font-serif leading-relaxed">
+                  &quot;{calendarConfirmation.description}&quot;
+                </p>
+              </div>
+            )}
+
+            <div className="flex flex-col gap-2.5 mt-4">
+              {/* Botón Secundario: Añadir recordatorio a mi calendario (9 Días) */}
+              <button
+                type="button"
+                onClick={() => {
+                  const title = calendarConfirmation.type === 'novena'
+                    ? (dict?.Calendar?.novena_event_title 
+                        ? dict.Calendar.novena_event_title.replace('{title}', calendarConfirmation.description || 'Intención')
+                        : `LumenPax — Novena: ${calendarConfirmation.description || 'Intención'}`)
+                    : (dict?.Calendar?.candle_event_title || "LumenPax — Cirio de Oración (9 Días)");
+                  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.app';
+                  const desc = dict?.Calendar?.event_description
+                    ? `${dict.Calendar.event_description} ${origin}`
+                    : `Momento diario de recogimiento y oración. Abre tu altar: ${origin}`;
+                  downloadCalendarEvent({
+                    title,
+                    description: desc,
+                    url: origin,
+                    days: 9,
+                  });
+                  setCalendarToast(true);
+                  setTimeout(() => setCalendarToast(false), 4000);
+                }}
+                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
+              >
+                <Calendar size={16} className="text-[#D4AF37]" />
+                <span>{dict?.Calendar?.add_reminder_9days || "[ 📅 Añadir recordatorio a mi calendario (9 Días) ]"}</span>
+              </button>
+
+              {/* Botón Principal: Continuar */}
+              <button
+                type="button"
+                onClick={() => {
+                  if (calendarConfirmation.type === 'novena') {
+                    router.push(`/${locale}/novena`);
+                  }
+                  setCalendarConfirmation(null);
+                }}
+                className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-transform active:scale-95 shadow-md flex items-center justify-center cursor-pointer"
+              >
+                {calendarConfirmation.type === 'cirio' 
+                  ? (dict?.Altar?.continue_in_altar || "Continuar en mi Altar") 
+                  : (dict?.Altar?.go_to_novena || "Comenzar el Rezo del Novenario")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Toast de confirmación de calendario */}
+      {calendarToast && (
+        <div 
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[140] bg-[#18181B]/95 text-[#F4F4F5] border border-[#D4AF37]/50 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md px-5 py-3 rounded-full flex items-center gap-2.5 text-xs sm:text-sm font-medium animate-in fade-in slide-in-from-bottom-3 duration-300 pointer-events-none"
+        >
+          <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+          <span>{dict?.Calendar?.event_scheduled || "¡Recordatorio añadido a tu calendario!"}</span>
         </div>
       )}
 

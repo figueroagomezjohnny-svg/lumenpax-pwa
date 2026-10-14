@@ -86,6 +86,14 @@
     "pause_choral": "Mettre en Pause l'Audio Choral",
     "lockscreen_caption": "Accompagnement continu actif : vous pouvez verrouiller votre téléphone ou garder l'écran dans votre poche ; la prière et l'égrènement du chapelet continueront sans interruption.",
     "recollection_tip": "Conseil pour votre prière : Nous vous suggérons de couper les notifications ou d'activer le mode « Ne pas déranger » de votre téléphone pendant la récitation du Saint Rosaire, afin de préserver votre recueillement."
+  },
+  "Calendar": {
+    "add_reminder_9days": "[ 📅 Ajouter un rappel à mon calendrier (9 Jours) ]",
+    "schedule_9days": "[ 📅 Programmer mes 9 jours de prière ]",
+    "novena_event_title": "LumenPax — Neuvaine: {title}",
+    "candle_event_title": "LumenPax — Cierge de Prière (9 Jours)",
+    "event_description": "Moment quotidien de recueillement et de prière. Ouvrez votre autel :",
+    "event_scheduled": "Rappel ajouté à votre calendrier !"
   }
 }
 
