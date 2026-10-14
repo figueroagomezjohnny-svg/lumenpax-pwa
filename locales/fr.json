@@ -32,7 +32,12 @@
     "calendar_novena_9days": "Neuvaine (9 jours consécutifs)",
     "calendar_custom_time": "Personnaliser date et heure",
     "calendar_download_btn": "Télécharger l'événement .ics",
-    "calendar_success": "Engagement de prière ajouté à votre calendrier !"
+    "calendar_success": "Engagement de prière ajouté à votre calendrier !",
+    "share_cause": "Partager la Cause",
+    "share_title": "LumenPax — Chaîne de Prière",
+    "share_message_with_name": "${userName} vous invite à vous unir dans une chaîne de prière sur LumenPax : \"${title}\". Rejoignez-nous pour allumer un cierge ou prier pour cette cause ici :",
+    "share_message_without_name": "Je vous invite à vous unir dans une chaîne de prière sur LumenPax pour cette intention : \"${title}\". Rejoignez-nous ici :",
+    "share_clipboard_copied": "Lien de la cause copié dans le presse-papiers pour le partage."
   },
   "Categories": {
     "church_mission": "Pour l'Église et le Pape",

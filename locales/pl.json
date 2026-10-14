@@ -32,7 +32,12 @@
     "calendar_novena_9days": "Nowenna (9 kolejnych dni)",
     "calendar_custom_time": "Własna data i godzina",
     "calendar_download_btn": "Pobierz wydarzenie .ics",
-    "calendar_success": "Zobowiązanie modlitewne dodane do Twojego kalendarza!"
+    "calendar_success": "Zobowiązanie modlitewne dodane do Twojego kalendarza!",
+    "share_cause": "Udostępnij Sprawę",
+    "share_title": "LumenPax — Łańcuch Modlitwy",
+    "share_message_with_name": "${userName} zaprasza Cię do dołączenia do łańcucha modlitwy w LumenPax: \"${title}\". Dołącz do nas, aby zapalić znicz lub pomodlić się w tej intencji tutaj:",
+    "share_message_without_name": "Zapraszam Cię do dołączenia do łańcucha modlitwy w LumenPax w tej intencji: \"${title}\". Dołącz do nas tutaj:",
+    "share_clipboard_copied": "Link do intencji został skopiowany do schowka, aby go udostępnić."
   },
   "Categories": {
     "church_mission": "Za Kościół i Papieża",

@@ -32,7 +32,12 @@
     "calendar_novena_9days": "Novena (9 dias consecutivos)",
     "calendar_custom_time": "Personalizar data e hora",
     "calendar_download_btn": "Baixar evento .ics",
-    "calendar_success": "Compromisso de oração agendado no seu calendário!"
+    "calendar_success": "Compromisso de oração agendado no seu calendário!",
+    "share_cause": "Compartilhar Causa",
+    "share_title": "LumenPax — Corrente de Oração",
+    "share_message_with_name": "${userName} convida você a se unir em corrente de oração no LumenPax: \"${title}\". Acompanhe-nos acendendo uma vela ou orando por esta causa aqui:",
+    "share_message_without_name": "Convido você a se unir em corrente de oração no LumenPax por esta intenção: \"${title}\". Acompanhe-nos aqui:",
+    "share_clipboard_copied": "Link da causa copiado para a área de transferência para compartilhar."
   },
   "Categories": {
     "church_mission": "Pela Igreja e pelo Papa",

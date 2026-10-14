@@ -32,7 +32,12 @@
     "calendar_novena_9days": "Novena (9 consecutive days)",
     "calendar_custom_time": "Custom date and time",
     "calendar_download_btn": "Download .ics event",
-    "calendar_success": "Prayer commitment scheduled in your calendar!"
+    "calendar_success": "Prayer commitment scheduled in your calendar!",
+    "share_cause": "Share Cause",
+    "share_title": "LumenPax — Prayer Chain",
+    "share_message_with_name": "${userName} invites you to join a prayer chain on LumenPax: \"${title}\". Join us in lighting a candle or praying for this cause here:",
+    "share_message_without_name": "I invite you to join a prayer chain on LumenPax for this intention: \"${title}\". Join us here:",
+    "share_clipboard_copied": "Cause link copied to clipboard for sharing."
   },
   "Categories": {
     "church_mission": "For the Church & the Pope",
