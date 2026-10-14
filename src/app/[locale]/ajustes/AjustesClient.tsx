@@ -99,6 +99,10 @@ function VariantASection({
             </li>
             <li className="flex items-start gap-2.5">
               <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+              <span className="leading-relaxed">{t.variantA.devotional}</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
               <span className="leading-relaxed">{t.variantA.intentions}</span>
             </li>
             <li className="flex items-start gap-2.5">

@@ -19,6 +19,7 @@ export interface CustodyTexts {
     familyKeys: string;
     candle: string;
     audio: string;
+    devotional: string;
     intentions: string;
     media: string;
     tierPersonalTitle: string;
@@ -100,6 +101,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       familyKeys: 'Llaves de Acompañamiento Familiar: 5 llaves ($5/mes) o 15 llaves ($10/mes) de uso directo para bendecir a tus familiares y círculos de oración (quienes las reciben no generan llaves derivadas).',
       candle: 'Lámpara Votiva Continua (Cirio encendido perpetuo sin caducidad de 7 días).',
       audio: 'Audio coral asistido en segundo plano para el Santo Rosario (incluso con pantalla bloqueada).',
+      devotional: 'Devocionario Personal (Alba y Ocaso): Modo de lectura inmersiva para oraciones matutinas y nocturnas. Diseñado para el recogimiento de mayores y enfermos, y como una herramienta ideal para cultivar el hábito de oración en niños y adolescentes.',
       intentions: 'Hasta 3 intenciones simultáneas en oración permanente en tu altar.',
       media: 'Acervo gráfico litúrgico diario para estados de redes sociales y recogimiento.',
       tierPersonalTitle: 'Custodia Personal',
@@ -176,6 +178,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       familyKeys: 'Family Accompaniment Keys: 5 keys ($5/month) or 15 keys ($10/month) for direct use to bless your family and prayer circles (recipients do not generate derivative keys).',
       candle: 'Perpetual Votive Lamp (Continuous burning candle without 7-day expiration).',
       audio: 'Background choral assistance for the Holy Rosary (even with your screen locked).',
+      devotional: 'Personal Devotional (Dawn & Dusk): Immersive reading mode for morning and evening prayers. Ideal for the elderly and sick, and for building daily prayer habits in children and teens.',
       intentions: 'Up to 3 simultaneous permanent prayer intentions on your altar.',
       media: 'Daily liturgical artwork for social media and spiritual recollection.',
       tierPersonalTitle: 'Personal Custody',
@@ -252,6 +255,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       familyKeys: 'Chaves de Acompanhamento Familiar: 5 chaves ($5/mês) ou 15 chaves ($10/mês) de uso direto para abençoar seus familiares e círculos de oração (quem as recebe não gera chaves derivadas).',
       candle: 'Lâmpada Votiva Contínua (Vela acesa perpétua sem expiração de 7 dias).',
       audio: 'Áudio coral assistido em segundo plano para o Santo Rosário (mesmo com tela bloqueada).',
+      devotional: 'Devocionário Pessoal (Alvorecer e Entardecer): Modo de leitura imersiva para orações da manhã e da noite. Ideal para idosos e enfermos, e para cultivar o hábito de oração em crianças e jovens.',
       intentions: 'Até 3 intenções simultâneas em oração permanente no seu altar.',
       media: 'Acervo gráfico litúrgico diário para status de redes sociais e recolhimento.',
       tierPersonalTitle: 'Custódia Pessoal',
@@ -328,6 +332,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       familyKeys: 'Chiavi di Accompagnamento Familiare: 5 chiavi ($5/mese) o 15 chiavi ($10/mese) per uso diretto a favore di familiari e gruppi di preghiera (chi le riceve non genera chiavi derivate).',
       candle: 'Lampada Votiva Perpetua (Cero acceso continuo senza scadenza di 7 giorni).',
       audio: 'Audio corale assistito in sottofondo per il Santo Rosario (anche a schermo bloccato).',
+      devotional: 'Devozionario Personale (Alba e Tramonto): Modalità di lettura immersiva per le preghiere del mattino e della sera. Ideale per anziani e malati, e per coltivare l\'abitudine alla preghiera in bambini e adolescenti.',
       intentions: 'Fino a 3 intenzioni simultanee in preghiera permanente sul tuo altare.',
       media: 'Materiale grafico liturgico quotidiano per i social e il raccoglimento.',
       tierPersonalTitle: 'Custodia Personale',
@@ -404,6 +409,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       familyKeys: 'Clés d\'Accompagnement Familial : 5 clés (5 $/mois) ou 15 clés (10 $/mois) d\'usage direct pour bénir votre famille et vos groupes de prière (les bénéficiaires ne génèrent pas de clés dérivées).',
       candle: 'Lampe Votive Perpétuelle (Cierge allumé en continu sans expiration de 7 jours).',
       audio: 'Audio choral assisté en arrière-plan pour le Saint Rosaire (même avec l\'écran verrouillé).',
+      devotional: 'Dévotionnaire Personnel (Aube et Crépuscule): Mode de lecture immersive pour les prières du matin et du soir. Idéal pour les aînés et malades, et pour ancrer l\'habitude de la prière chez les enfants et adolescents.',
       intentions: 'Jusqu\'à 3 intentions simultanées en prière permanente sur votre autel.',
       media: 'Fonds graphiques liturgiques quotidiens pour les réseaux sociaux et le recueillement.',
       tierPersonalTitle: 'Custodie Personnelle',
@@ -480,6 +486,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       familyKeys: 'Klucze Towarzyszenia Rodzinnego: 5 kluczy ($5/miesiąc) lub 15 kluczy ($10/miesiąc) do bezpośredniego użytku, aby pobłogosławić rodzinę i kręgi modlitewne (odbiorcy nie tworzą kolejnych kluczy).',
       candle: 'Wieczna Lampka Wotywna (Niegasnący znicz bez 7-dniowego wygasania).',
       audio: 'Wspomagający podkład chóralny w tle do Świętego Różańca (nawet przy zablokowanym ekranie).',
+      devotional: 'Osobisty Modlitewnik (Świt i Zmierzch): Tryb czytania modlitw porannych i wieczornych. Idealny dla osób starszych i chorych oraz do budowania nawyku modlitwy u dzieci i młodzieży.',
       intentions: 'Do 3 jednoczesnych intencji w stałej modlitwie na twoim ołtarzu.',
       media: 'Codzienne liturgiczne zbiory graficzne do mediów społecznościowych i skupienia.',
       tierPersonalTitle: 'Kustodia Osobista',
