@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Shield, Sparkles, ChevronRight, ChevronLeft, Flame, CalendarClock, Check, HeartHandshake } from "lucide-react";
 import RosaryIcon from "@/components/RosaryIcon";
 import type { SaintRecord } from "@/lib/saints";
+import InstallPrompt from "@/components/InstallPrompt";
 
 interface OnboardingProps {
   locale: string;
@@ -81,6 +82,7 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_title: "La Novena",
     novena_desc: "Un ciclo de perseverancia de nueve días, originado en el Cenáculo (Hch 1:14).",
     final_btn: "Entrar a mi Altar",
+    step3_next_btn: "Consagrar Santuario",
     step_indicator: "Paso {current} de 3",
     back_btn: "Atrás",
   },
@@ -106,6 +108,7 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_title: "The Novena",
     novena_desc: "A nine-day cycle of perseverance, rooted in the Upper Room (Acts 1:14).",
     final_btn: "Enter My Altar",
+    step3_next_btn: "Consecrate Sanctuary",
     step_indicator: "Step {current} of 3",
     back_btn: "Back",
   },
@@ -131,6 +134,7 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_title: "A Novena",
     novena_desc: "Um ciclo de perseverança de nove dias, originado no Cenáculo (At 1:14).",
     final_btn: "Entrar no meu Altar",
+    step3_next_btn: "Consagrar Santuário",
     step_indicator: "Passo {current} de 3",
     back_btn: "Voltar",
   },
@@ -156,6 +160,7 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_title: "La Novena",
     novena_desc: "Un ciclo di perseveranza di nove giorni, nato nel Cenacolo (At 1,14).",
     final_btn: "Entra nel mio Altare",
+    step3_next_btn: "Consacra Santuario",
     step_indicator: "Passo {current} di 3",
     back_btn: "Indietro",
   },
@@ -181,6 +186,7 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_title: "La Neuvaine",
     novena_desc: "Un cycle de persévérance de neuf jours, né au Cénacle (Ac 1:14).",
     final_btn: "Entrer dans mon Autel",
+    step3_next_btn: "Consacrer le Sanctuaire",
     step_indicator: "Étape {current} sur 3",
     back_btn: "Retour",
   },
@@ -206,6 +212,7 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_title: "Nowenna",
     novena_desc: "Dziewięciodniowy cykl wytrwałości, zrodzony w Wieczerniku (Dz 1, 14).",
     final_btn: "Wejdź do mojego Ołtarza",
+    step3_next_btn: "Poświęć Sanktuarium",
     step_indicator: "Krok {current} z 3",
     back_btn: "Wstecz",
   }
@@ -217,7 +224,8 @@ export default function Onboarding({
   initialSaints = [],
   onComplete
 }: OnboardingProps) {
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [isStandalone, setIsStandalone] = useState(false);
   const [userName, setUserName] = useState("");
   const [patron, setPatron] = useState("San Padre Pío de Pietrelcina");
   const [customPatron, setCustomPatron] = useState("");
@@ -225,6 +233,18 @@ export default function Onboarding({
   const [customMarian, setCustomMarian] = useState("");
 
   const texts = ONBOARDING_I18N[locale] || ONBOARDING_I18N.es;
+
+  // Detectar si la app ya corre en modo standalone
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      const standalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (window.navigator as any).standalone === true ||
+        document.referrer.includes("android-app://");
+      setIsStandalone(standalone);
+    }
+  }, []);
 
   // Adaptación devocional según país al inicio
   React.useEffect(() => {
@@ -293,6 +313,8 @@ export default function Onboarding({
     });
   };
 
+  const totalSteps = isStandalone ? 3 : 4;
+
   return (
     <div className="fixed inset-0 z-[150] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-in fade-in duration-300">
       <div className="relative w-full max-w-lg bg-[#18181B] border border-[#D4AF37]/35 rounded-3xl shadow-[0_0_50px_rgba(212,175,55,0.18)] p-6 sm:p-8 flex flex-col justify-between max-h-[92vh] overflow-y-auto text-[#F4F4F5]">
@@ -306,7 +328,7 @@ export default function Onboarding({
             </span>
           </div>
           <span className="text-xs font-mono text-zinc-400">
-            {texts.step_indicator.replace("{current}", String(step))}
+            {texts.step_indicator.replace("{current}", String(step)).replace("3", String(totalSteps))}
           </span>
         </div>
 
@@ -547,15 +569,38 @@ export default function Onboarding({
                 <ChevronLeft size={16} />
                 <span>{texts.back_btn}</span>
               </button>
-              <button
-                type="button"
-                onClick={handleFinish}
-                className="flex-1 bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 font-bold font-serif py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 shadow-[0_4px_24px_rgba(212,175,55,0.4)] text-sm sm:text-base cursor-pointer"
-              >
-                <Check size={18} strokeWidth={3} />
-                <span>{texts.final_btn}</span>
-              </button>
+              {isStandalone ? (
+                <button
+                  type="button"
+                  onClick={handleFinish}
+                  className="flex-1 bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 font-bold font-serif py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 shadow-[0_4px_24px_rgba(212,175,55,0.4)] text-sm sm:text-base cursor-pointer"
+                >
+                  <Check size={18} strokeWidth={3} />
+                  <span>{texts.final_btn}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setStep(4)}
+                  className="flex-1 bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 font-bold font-serif py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 shadow-[0_4px_24px_rgba(212,175,55,0.4)] text-sm sm:text-base cursor-pointer"
+                >
+                  <span>{texts.step3_next_btn || "Consagrar Santuario"}</span>
+                  <ChevronRight size={18} />
+                </button>
+              )}
             </div>
+          </div>
+        )}
+
+        {/* ── PANTALLA 4: CONSAGRA TU SANTUARIO (INSTALL PWA - Solo si no es standalone) ── */}
+        {step === 4 && !isStandalone && (
+          <div className="animate-in fade-in slide-in-from-right-4 duration-200">
+            <InstallPrompt
+              locale={locale}
+              onInstallSuccess={handleFinish}
+              onContinueInBrowser={handleFinish}
+              onBack={() => setStep(3)}
+            />
           </div>
         )}
 

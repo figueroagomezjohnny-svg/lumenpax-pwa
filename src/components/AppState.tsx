@@ -22,6 +22,20 @@ export default function AppState() {
           });
       });
     }
+
+    // Capturar evento de instalación nativo antes de que se pierda
+    const handleBeforeInstallPrompt = (e: Event) => {
+      e.preventDefault();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      (window as any).__lumenpax_deferred_prompt = e;
+      window.dispatchEvent(new CustomEvent('lumenpax_beforeinstallprompt_ready'));
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    };
   }, [])
   return null
 }
