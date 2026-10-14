@@ -1,0 +1,73 @@
+{
+  "Altar": {
+    "mission": "Misión",
+    "light_candle": "Encender Cirio",
+    "pray_rosary": "Santo Rosario",
+    "find_church": "Encuentra tu iglesia católica más cercana",
+    "unnamed_altar": "Altar de",
+    "name_placeholder": "¿Cómo deseas ser llamado aquí?"
+  },
+  "Nav": {
+    "altar": "Altar",
+    "pray": "Oración",
+    "community": "Comunidad",
+    "saints": "Santoral",
+    "settings": "Custodia"
+  },
+  "Community": {
+    "wall": "Muro Comunitario",
+    "my_intentions": "Mis Intenciones",
+    "new_petition": "+ Nueva Petición",
+    "join_prayer": "Me uno en oración",
+    "share": "Compartir",
+    "choose_action": "¿Cómo deseas acompañar esta intención?",
+    "start_novena": "Iniciar Novenario",
+    "schedule_calendar": "Agendar en Calendario (.ics)",
+    "schedule_calendar_desc": "Añade un recordatorio en Apple Calendar, Google o Outlook",
+    "calendar_today_night": "Hoy a las 20:00 (Noche)",
+    "calendar_tomorrow_morning": "Mañana a las 08:00 (Mañana)",
+    "calendar_novena_9days": "Novenario (9 días consecutivos)",
+    "calendar_custom_time": "Personalizar fecha y hora",
+    "calendar_download_btn": "Descargar evento .ics",
+    "calendar_success": "¡Compromiso agendado en tu calendario!"
+  },
+  "Categories": {
+    "church_mission": "Por la Iglesia y el Papa",
+    "world_peace_wisdom": "Paz Mundial y Sabiduría",
+    "health": "Salud y Sanación",
+    "thanksgiving": "Acción de Gracias",
+    "peace_family": "Familia y Reconciliación",
+    "work_needs": "Trabajo y Necesidades",
+    "departed": "Eterno Descanso",
+    "special": "Intención Especial"
+  },
+  "Saints": {
+    "title": "Santoral y Vidas",
+    "prefix_san": "San",
+    "prefix_santa": "Santa",
+    "prefix_santo": "Santo",
+    "prefix_our_lady": "Nuestra Señora",
+    "prefix_virgin": "Virgen",
+    "prefix_blessed_m": "Beato",
+    "prefix_blessed_f": "Beata"
+  },
+  "Custody": {
+    "title": "Custodia & Sostenimiento",
+    "missionary_fund": "Mecenazgo Misionero & Fondo Fraterno",
+    "crisis_countries": "Palestina, Ucrania, Sudán, Cuba, Líbano, R. D. del Congo, Siria, Nicaragua, Sudán del Sur, Haití, Mozambique y Venezuela",
+    "commit_custodian": "Comprometerme como Custodio",
+    "community_custody": "Custodia Comunitaria",
+    "altar_sustained": "Altar Sostenido por la Bondad Fraterna",
+    "altar_sustained_desc": "Disfrutas de todas las opciones abiertas (Audio Coral del Rosario con pantalla bloqueada, Lámpara Votiva continua y Arte Sacro) gracias al apoyo generoso y la bondad de los Custodios de otros países que sostienen esta misión. Este regalo espiritual es de uso personal directo y no incluye la generación de llaves para familiares.",
+    "altar_gratitude_notice": "Gracias al apoyo, la bondad y el compromiso fraterno de Custodios de otros países, tu altar ha sido sostenido. El acompañamiento en audio coral del Santo Rosario (incluso con pantalla bloqueada) y la lámpara continua están encendidos para ti.",
+    "share_keys_prompt": "¿Deseas compartir llaves con tu familia o apoyar a otros?",
+    "pastoral_keys_title": "Llaves Pastorales Parroquiales",
+    "offer_to_fund": "Ofrendar al Fondo Fraterno"
+  },
+  "Rosary": {
+    "play_choral": "Reproducir Rosario en Audio Coral",
+    "pause_choral": "Pausar Audio Coral",
+    "lockscreen_caption": "Acompañamiento continuo activo: puedes bloquear tu teléfono o guardar la pantalla en el bolsillo; la oración y el paso de las cuentas continuarán sin interrupción.",
+    "recollection_tip": "Consejo para tu oración: Te sugerimos silenciar las notificaciones o activar el modo \"No Molestar\" de tu teléfono mientras realizas el Santo Rosario, para resguardar tu recogimiento."
+  }
+}

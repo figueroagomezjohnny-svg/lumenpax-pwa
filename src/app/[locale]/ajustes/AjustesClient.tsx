@@ -1,0 +1,1156 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import {
+  ChevronLeft,
+  Shield,
+  QrCode,
+  Check,
+  KeyRound,
+  Flame,
+  Sparkles,
+  Mail,
+  Copy,
+  CheckCircle2,
+  RefreshCw,
+  Share2,
+  Church,
+  Users,
+  Handshake,
+  HeartHandshake,
+  Globe2
+} from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription
+} from "@/components/ui/dialog";
+import LiturgicalQrCode from "@/components/LiturgicalQrCode";
+import ThemeToggle from "@/components/ThemeToggle";
+import { getCustodyTexts, type CustodyTexts } from "@/lib/custody-i18n";
+
+interface AjustesClientProps {
+  locale: string;
+}
+
+type CustodyRole = "custodio" | "pastoral" | "invitado";
+
+interface KeyStatusResponse {
+  ok: boolean;
+  key: string;
+  role: CustodyRole;
+  max_keys: number;
+  redeemed_keys?: number;
+}
+
+// Componente VARIANTE A (Usuario sin llave activa en países regulares)
+function VariantASection({
+  t,
+  onComprometer
+}: {
+  t: CustodyTexts;
+  onComprometer: (keysCount: number) => void;
+}) {
+  return (
+    <div className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full shadow-lg relative overflow-hidden transition-colors">
+      <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-80" />
+
+      <div>
+        <div className="flex items-center justify-between mb-4">
+          <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35">
+            Compromiso Fraterno
+          </span>
+          <Sparkles size={18} className="text-[#D4AF37]" />
+        </div>
+
+        <h3 className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2 flex items-center gap-2">
+          <span>{t.variantA.title}</span>
+        </h3>
+
+        <p className="text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mb-6 font-sans">
+          {t.variantA.description}
+        </p>
+
+        {/* Lista completa de beneficios encabezada por mecenazgo misionero en países en guerra/crisis */}
+        <div className="rounded-xl bg-white/70 dark:bg-[#202024]/70 border border-[#D4AF37]/30 p-4.5 mb-6 space-y-3">
+          <h4 className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+            <CheckCircle2 size={14} />
+            <span>Beneficios del Compromiso de Custodio:</span>
+          </h4>
+          <ul className="space-y-3 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
+            <li className="flex items-start gap-2.5">
+              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+              <span className="leading-relaxed">{t.variantA.missionary}</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+              <span className="leading-relaxed">{t.variantA.familyKeys}</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+              <span className="leading-relaxed">{t.variantA.candle}</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+              <span className="leading-relaxed">{t.variantA.audio}</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+              <span className="leading-relaxed">{t.variantA.intentions}</span>
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+              <span className="leading-relaxed">{t.variantA.media}</span>
+            </li>
+          </ul>
+        </div>
+
+        {/* Dos niveles de compromiso pastoral */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Nivel 1: Custodia Personal - $5 USD (5 llaves) */}
+          <div className="p-4 rounded-xl border border-[#D4AF37]/40 bg-[#EAE4D7]/50 dark:bg-[#202024] flex flex-col justify-between">
+            <div>
+              <div className="flex justify-between items-center mb-1.5">
+                <span className="font-serif font-bold text-base text-zinc-900 dark:text-zinc-100">Custodia Personal</span>
+                <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 px-2 py-0.5 rounded-full">$5 USD</span>
+              </div>
+              <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mb-3">
+                Ofrenda voluntaria para el sostenimiento del altar y oración continua.
+              </p>
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] mb-3">
+                <KeyRound size={14} />
+                <span>5 Llaves de Acompañamiento</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => onComprometer(5)}
+              className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
+            >
+              <Flame size={14} />
+              <span>{t.variantA.btn5}</span>
+            </button>
+          </div>
+
+          {/* Nivel 2: Custodia Comunitaria - $10 USD (15 llaves) */}
+          <div className="p-4 rounded-xl border-2 border-[#D4AF37] bg-[#EAE4D7] dark:bg-[#27272a] flex flex-col justify-between relative shadow-md">
+            <span className="absolute -top-2.5 right-3 text-[9px] uppercase font-bold tracking-widest text-zinc-950 bg-[#D4AF37] px-2 py-0.5 rounded-full shadow-sm">
+              Recomendada
+            </span>
+            <div>
+              <div className="flex justify-between items-center mb-1.5">
+                <span className="font-serif font-bold text-base text-zinc-900 dark:text-zinc-100">Custodia Comunitaria</span>
+                <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 px-2 py-0.5 rounded-full">$10 USD</span>
+              </div>
+              <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mb-3">
+                Ofrenda fraterna para familias extendidas y pequeños grupos de oración.
+              </p>
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] mb-3">
+                <KeyRound size={14} />
+                <span>15 Llaves de Acompañamiento</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => onComprometer(15)}
+              className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
+            >
+              <Flame size={14} />
+              <span>{t.variantA.btn10}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function AjustesClient({ locale }: AjustesClientProps) {
+  const t = getCustodyTexts(locale);
+
+  // Estado para la llave de recuperación anónima
+  const [keyInput, setKeyInput] = useState("");
+  const [activeCustodioKey, setActiveCustodioKey] = useState<string | null>(null);
+  const [keyValidationStatus, setKeyValidationStatus] = useState<"idle" | "success" | "error">("idle");
+  const [statusMessage, setStatusMessage] = useState("");
+  const [showQrCode, setShowQrCode] = useState(false);
+  const [copiedKey, setCopiedKey] = useState(false);
+
+  // Estado para alternar formulario de restauración cuando ya se tiene una llave activa
+  const [showAlternativeKeyForm, setShowAlternativeKeyForm] = useState(false);
+
+  // Estado para el modal de custodia
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogType, setDialogType] = useState<"custodio" | null>(null);
+
+  // Rol de custodia y cupos de llaves de acompañamiento
+  const [custodyRole, setCustodyRole] = useState<CustodyRole | null>(null);
+  const [maxKeys, setMaxKeys] = useState(0);
+  const [redeemedKeys, setRedeemedKeys] = useState(0);
+  const [isValidating, setIsValidating] = useState(false);
+  const [isSharing, setIsSharing] = useState(false);
+  const [shareFeedback, setShareFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  // Estado para ofrenda al Fondo Fraterno / Mecenazgo Misionero
+  const [donateKeysCount, setDonateKeysCount] = useState(1);
+  const [isDonating, setIsDonating] = useState(false);
+  const [donateFeedback, setDonateFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  // Estado para desplegar opciones de custodia personal en rol pastoral
+  const [showPastoralPersonalOptions, setShowPastoralPersonalOptions] = useState(false);
+
+  const applyKeyData = (data: KeyStatusResponse) => {
+    setActiveCustodioKey(data.key);
+    setCustodyRole(data.role);
+    setMaxKeys(data.max_keys);
+    setRedeemedKeys(data.redeemed_keys ?? 0);
+    localStorage.setItem("lumenpax_custodio_key", data.key);
+    localStorage.setItem("lumenpax_is_custodio", "true");
+    localStorage.setItem("lumenpax_custody_role", data.role);
+    localStorage.setItem("lumenpax_max_keys", String(data.max_keys));
+  };
+
+  const fetchKeyStatus = async (key: string): Promise<KeyStatusResponse> => {
+    const res = await fetch("/api/keys/status", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo validar la llave.");
+    return data as KeyStatusResponse;
+  };
+
+  // Leer llave de custodia activa al montar sin bloquear render inicial
+  useEffect(() => {
+    try {
+      const savedKey = localStorage.getItem("lumenpax_custodio_key");
+      if (!savedKey) return;
+      const savedRole = localStorage.getItem("lumenpax_custody_role") as CustodyRole | null;
+      const savedMax = Number(localStorage.getItem("lumenpax_max_keys") || "0");
+      queueMicrotask(() => {
+        setActiveCustodioKey(savedKey);
+        if (savedRole) setCustodyRole(savedRole);
+        setMaxKeys(savedMax);
+      });
+      // Sincronizar cupos reales con el servidor (silencioso si falla)
+      fetchKeyStatus(savedKey).then(applyKeyData).catch(() => {});
+    } catch (e) {
+      console.error(e);
+    }
+  }, []);
+
+  // Validación / restauración de llave (PASTOR- → pastoral 50, LUMEN- → custodio 5, LP- → invitado 0)
+  const handleValidateKey = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const cleanKey = keyInput.trim().toUpperCase();
+
+    if (!cleanKey) {
+      setKeyValidationStatus("error");
+      setStatusMessage("Por favor ingresa tu llave de recuperación de custodio.");
+      return;
+    }
+
+    if (cleanKey.length < 5) {
+      setKeyValidationStatus("error");
+      setStatusMessage("La llave ingresada debe contener al menos 5 caracteres (ej. LUMEN-7742 o PASTOR-SANPEDRO).");
+      return;
+    }
+
+    setIsValidating(true);
+    try {
+      const data = await fetchKeyStatus(cleanKey);
+      applyKeyData(data);
+      setKeyValidationStatus("success");
+      setStatusMessage(
+        data.role === "pastoral"
+          ? "✓ Llave Pastoral validada. Tu ministerio dispone de 50 llaves parroquiales para acompañar a tu comunidad."
+          : data.role === "invitado"
+          ? "✓ Llave de Acompañamiento restaurada con éxito. Los privilegios de custodia están activos en este altar."
+          : "✓ Llave de Custodio validada con éxito. Los privilegios anónimos y tus llaves de acompañamiento han sido restaurados."
+      );
+      setKeyInput("");
+      setShowAlternativeKeyForm(false);
+    } catch (err) {
+      setKeyValidationStatus("error");
+      setStatusMessage(err instanceof Error ? err.message : "No se pudo validar la llave.");
+    } finally {
+      setIsValidating(false);
+    }
+  };
+
+  const handleRemoveKey = () => {
+    try {
+      localStorage.removeItem("lumenpax_custodio_key");
+      localStorage.removeItem("lumenpax_is_custodio");
+      localStorage.removeItem("lumenpax_custody_role");
+      localStorage.removeItem("lumenpax_max_keys");
+      setActiveCustodioKey(null);
+      setCustodyRole(null);
+      setMaxKeys(0);
+      setRedeemedKeys(0);
+      setKeyValidationStatus("idle");
+      setStatusMessage("");
+      setShowQrCode(false);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  // Generar llave automática al comprometerse como custodio
+  const handleComprometermeCustodio = (keysCount: number = 5) => {
+    const randomSuffix = Math.random().toString(36).substring(2, 6).toUpperCase();
+    const randomNum = Math.floor(1000 + Math.random() * 9000);
+    const newKey = `LUMEN-${randomSuffix}-${randomNum}`;
+    
+    try {
+      localStorage.setItem("lumenpax_custodio_key", newKey);
+      localStorage.setItem("lumenpax_is_custodio", "true");
+      localStorage.setItem("lumenpax_custody_role", "custodio");
+      localStorage.setItem("lumenpax_max_keys", String(keysCount));
+      setActiveCustodioKey(newKey);
+      setCustodyRole("custodio");
+      setMaxKeys(keysCount);
+      setRedeemedKeys(0);
+      // Registrar la llave en el servidor
+      fetchKeyStatus(newKey).then(applyKeyData).catch(() => {});
+    } catch (e) {
+      console.error(e);
+    }
+
+    setDialogType("custodio");
+    setDialogOpen(true);
+  };
+
+  // Compartir una llave de acompañamiento (invitación LP-) exclusiva para custodios
+  const handleShareKey = async () => {
+    if (!activeCustodioKey) return;
+    setIsSharing(true);
+    setShareFeedback(null);
+    try {
+      const res = await fetch("/api/keys/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ owner_key: activeCustodioKey }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo generar la llave.");
+
+      const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
+      const url = `${origin}/${locale}/invitacion?key=${data.key}`;
+      const text = "Te comparto una llave de custodia para acompañar este altar en oración:";
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "LumenPax · Llave de Custodia", text, url });
+          setShareFeedback({ type: "success", text: "Llave compartida. Quedará reservada hasta que sea aceptada en el altar de tu familiar." });
+        } catch (shareErr) {
+          if ((shareErr as DOMException)?.name === "AbortError") return;
+          // Fallback a portapapeles si compartir falla
+          await navigator.clipboard.writeText(`${text} ${url}`);
+          setShareFeedback({ type: "success", text: `Enlace copiado al portapapeles: ${data.key}` });
+        }
+      } else {
+        await navigator.clipboard.writeText(`${text} ${url}`);
+        setShareFeedback({ type: "success", text: `Enlace copiado al portapapeles: ${data.key}` });
+      }
+
+      // Actualizar cupos en pantalla
+      fetchKeyStatus(activeCustodioKey).then(applyKeyData).catch(() => {});
+    } catch (err) {
+      setShareFeedback({ type: "error", text: err instanceof Error ? err.message : "No se pudo compartir la llave." });
+    } finally {
+      setIsSharing(false);
+    }
+  };
+
+  const handleCopyText = (text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedKey(true);
+    setTimeout(() => setCopiedKey(false), 2500);
+  };
+
+  // Ofrendar llaves de acompañamiento al Fondo Fraterno / Mecenazgo Misionero
+  const handleDonateToMissionary = async () => {
+    if (!activeCustodioKey) return;
+    const available = Math.max(0, maxKeys - redeemedKeys);
+    if (donateKeysCount <= 0 || donateKeysCount > available) {
+      setDonateFeedback({
+        type: "error",
+        text: `Por favor ingresa una cantidad entre 1 y ${available} llave(s).`,
+      });
+      return;
+    }
+
+    setIsDonating(true);
+    setDonateFeedback(null);
+    try {
+      const userToken = typeof window !== "undefined" ? localStorage.getItem("lumenpax_user_token") || "" : "";
+      const res = await fetch("/api/custodians/donate-keys", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          owner_key: activeCustodioKey,
+          user_token: userToken,
+          keys_count: donateKeysCount,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        throw new Error(data.error || "No se pudo realizar la ofrenda fraterna.");
+      }
+
+      setDonateFeedback({
+        type: "success",
+        text: t.donorPanel.donateSuccess(donateKeysCount),
+      });
+
+      // Actualizar estado local inmediatamente
+      setRedeemedKeys((prev) => prev + donateKeysCount);
+      setDonateKeysCount(1);
+
+      // Re-sincronizar con el servidor
+      fetchKeyStatus(activeCustodioKey).then(applyKeyData).catch(() => {});
+    } catch (err) {
+      setDonateFeedback({
+        type: "error",
+        text: err instanceof Error ? err.message : "Error al ofrendar las llaves.",
+      });
+    } finally {
+      setIsDonating(false);
+    }
+  };
+
+  // Determinar si el usuario actual es un Custodio activo (o Pastor / Invitado)
+  const isCustodioActive = Boolean(activeCustodioKey);
+  const availableKeys = Math.max(0, maxKeys - redeemedKeys);
+  const isGuestRole = isCustodioActive && (custodyRole === "invitado" || maxKeys === 0);
+
+  return (
+    <main className="min-h-screen bg-background text-text-main pb-28 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main">
+      {/* Barra Superior Litúrgica Adaptativa */}
+      <nav className="sticky top-0 z-30 bg-background/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-4 py-3 transition-colors">
+        <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
+          <Link
+            href={`/${locale}`}
+            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1 px-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 active:scale-95"
+          >
+            <ChevronLeft size={18} className="text-[#D4AF37]" />
+            <span>Volver al Altar</span>
+          </Link>
+
+          <div className="flex items-center gap-2.5">
+            <span className="text-[10px] uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
+              Custodia & Sostenimiento
+            </span>
+            <ThemeToggle />
+          </div>
+        </div>
+      </nav>
+
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 flex flex-col gap-8 sm:gap-10">
+        {/* Encabezado General */}
+        <header className="text-center space-y-2">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D4AF37]/40 mb-2 shadow-inner">
+            <Shield size={22} className="text-[#D4AF37]" />
+          </div>
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1917] dark:text-[#F4F4F5]">
+            Santuario & Sostenimiento
+          </h1>
+          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] font-serif italic max-w-md mx-auto">
+            Preservando un espacio sagrado de comunión y oración sin publicidad ni algoritmos.
+          </p>
+        </header>
+
+        {/* 1. SECCIÓN DE MISIÓN Y PRIVACIDAD (TRANSPARENCIA) */}
+        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden transition-colors">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+              La Misión de LumenPax
+            </h2>
+          </div>
+
+          <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans mb-6">
+            Este altar digital nace para unir en oración a los católicos del mundo. Es un espacio libre de publicidad, algoritmos y recolección de datos personales. El anonimato de tus intenciones está protegido por diseño.
+          </p>
+
+          <div className="pt-4 border-t border-[#E5DFD3] dark:border-[#27272A] flex items-center justify-between flex-wrap gap-3">
+            <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
+              ✦ Custodia y fraternidad comunitaria
+            </span>
+            <a
+              href="mailto:buzon@lumenpax.com"
+              className="text-xs text-[#57534E] dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] underline underline-offset-4 transition-colors inline-flex items-center gap-1.5 font-medium"
+            >
+              <Mail size={13} className="text-[#D4AF37]" />
+              <span>Sugerencias a los custodios</span>
+            </a>
+          </div>
+        </section>
+
+        {/* 2. ESTADO DE CUSTODIO VS COMPROMISO INICIAL */}
+        {isCustodioActive ? (
+          <div className="space-y-8">
+            {/* Tarjeta de Llave Activa Vinculada y Privilegios Litúrgicos */}
+            <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
+              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
+
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
+                  <Flame size={12} className="text-[#D4AF37]" />
+                  {custodyRole === "pastoral"
+                    ? "Ministerio Pastoral Parroquial"
+                    : maxKeys === 0
+                    ? "Altar Sostenido · Fondo Fraterno"
+                    : "Custodia Silenciosa Activa"}
+                </span>
+
+                <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
+                  100% Anónimo & Protegido
+                </span>
+              </div>
+
+              <div>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2 flex items-center gap-2.5">
+                  <span>Tu Altar está en Comunión Sagrada</span>
+                </h2>
+                <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {custodyRole === "pastoral"
+                    ? "Este altar ejerce ministerio pastoral parroquial y puede compartir llaves solemnes con sus fieles."
+                    : maxKeys === 0
+                    ? "Gozas de la comunión fraterna sostenida por un custodio. Todos los beneficios litúrgicos están encendidos en tu altar."
+                    : "Gracias a tu fidelidad, este santuario permanece encendido y tus oraciones se custodian de forma perpetua."}
+                </p>
+              </div>
+
+              {/* Llave Activa vinculada */}
+              <div className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#27272A]/70 border border-[#D4AF37]/40 flex items-center justify-between flex-wrap gap-3">
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
+                    ✦ Llave de Custodio Vinculada
+                  </span>
+                  <span className="font-mono text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                    {activeCustodioKey}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCopyText(activeCustodioKey || "")}
+                    className="px-3 py-2 rounded-lg bg-[#EAE4D7] dark:bg-black/40 hover:bg-[#ded6c7] dark:hover:bg-black/60 border border-black/5 dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold active:scale-95"
+                  >
+                    {copiedKey ? <Check size={14} /> : <Copy size={14} />}
+                    <span>{copiedKey ? "Copiada" : "Copiar"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowQrCode((prev) => !prev)}
+                    className="px-3 py-2 rounded-lg bg-[#EAE4D7] dark:bg-black/40 hover:bg-[#ded6c7] dark:hover:bg-black/60 border border-black/5 dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold active:scale-95"
+                  >
+                    <QrCode size={14} />
+                    <span>{showQrCode ? "Ocultar QR" : "Ver QR"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleRemoveKey}
+                    className="px-2.5 py-2 text-xs text-zinc-500 hover:text-red-600 dark:hover:text-red-400 transition-colors underline underline-offset-2 cursor-pointer"
+                    title="Desvincular esta llave de este dispositivo"
+                  >
+                    Desvincular
+                  </button>
+                </div>
+              </div>
+
+              {showQrCode && (
+                <div className="pt-1">
+                  <LiturgicalQrCode
+                    value={activeCustodioKey || ""}
+                    label="Escanea desde otro dispositivo para restaurar tus privilegios anónimos"
+                  />
+                </div>
+              )}
+
+              {/* Privilegios Silenciosos Confirmados */}
+              <div className="rounded-xl bg-[#EAE4D7]/70 dark:bg-black/30 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3">
+                <h4 className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+                  <CheckCircle2 size={14} />
+                  <span>Privilegios Activos en tu Altar:</span>
+                </h4>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
+                  <li className="flex items-center gap-2">
+                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <span>Lámpara Votiva continua sin caducidad</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <span>Hasta 3 intenciones activas simultáneas</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <span>Acompañamiento coral del Rosario</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <span>Descargas litúrgicas diarias para estados</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <span>Acervo sacro en alta resolución</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <span>Modo Monástico de recogimiento nocturno</span>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            {/* VARIANTE C: Sacerdote / Ministerio Pastoral (role === 'pastoral') */}
+            {custodyRole === "pastoral" && (
+              <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+                      <Church size={16} className="text-[#D4AF37]" />
+                    </div>
+                    <div>
+                      <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                        {t.variantC.panelTitle(availableKeys, maxKeys)}
+                      </h2>
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                        Uso Directo Parroquial
+                      </span>
+                    </div>
+                  </div>
+
+                  <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
+                    {availableKeys} de {maxKeys} disponibles
+                  </span>
+                </div>
+
+                <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3.5">
+                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                    {t.variantC.panelClarification}
+                  </p>
+
+                  <div className="flex justify-between items-center text-xs font-medium text-[#1C1917] dark:text-[#F4F4F5]">
+                    <span>Cupos Pastorales Parroquiales</span>
+                    <span className="text-zinc-500 font-mono">
+                      {redeemedKeys} compartidas / {maxKeys} totales
+                    </span>
+                  </div>
+
+                  <div className="h-2 w-full rounded-full bg-[#E5DFD3] dark:bg-[#121214] overflow-hidden">
+                    <div
+                      className="h-full bg-[#D4AF37] transition-all duration-500 rounded-full"
+                      style={{ width: `${maxKeys > 0 ? (availableKeys / maxKeys) * 100 : 0}%` }}
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleShareKey}
+                    disabled={isSharing || availableKeys <= 0}
+                    className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    {isSharing ? <RefreshCw size={16} className="animate-spin" /> : <Share2 size={16} />}
+                    <span>
+                      {availableKeys > 0
+                        ? "Compartir Llave Pastoral a un Feligrés o Enfermo"
+                        : "Cupos Pastorales Agotados"}
+                    </span>
+                  </button>
+
+                  {shareFeedback && (
+                    <div
+                      className={`p-3.5 rounded-xl text-xs leading-relaxed ${
+                        shareFeedback.type === "success"
+                          ? "bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37]"
+                          : "bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300"
+                      }`}
+                    >
+                      {shareFeedback.text}
+                    </div>
+                  )}
+                </div>
+
+                {/* Nota sobria sobre llaves familiares personales */}
+                <div className="rounded-xl bg-[#EAE4D7]/60 dark:bg-[#202024] border border-[#D4AF37]/30 p-5 space-y-3">
+                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                    {t.variantC.personalNote}
+                  </p>
+
+                  {!showPastoralPersonalOptions ? (
+                    <button
+                      type="button"
+                      onClick={() => setShowPastoralPersonalOptions(true)}
+                      className="text-xs uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37] hover:underline flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Sparkles size={14} />
+                      <span>{t.variantC.btnUpgrade}</span>
+                    </button>
+                  ) : (
+                    <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => handleComprometermeCustodio(5)}
+                        className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#D4AF37] hover:text-[#121214] text-[#1C1917] dark:text-[#F4F4F5] border border-[#D4AF37]/40 font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                      >
+                        <Flame size={14} />
+                        <span>[ Custodia Personal · 5 llaves ($5/mes) ]</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleComprometermeCustodio(15)}
+                        className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                      >
+                        <Flame size={14} />
+                        <span>[ Custodia Comunitaria · 15 llaves ($10/mes) ]</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </section>
+            )}
+
+            {/* VARIANTE B: Usuario en País con Opciones Libres (Fondo Fraterno) o Invitado por Llave (max_keys === 0) */}
+            {custodyRole !== "pastoral" && maxKeys === 0 && (
+              <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
+                <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
+
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
+                    <HeartHandshake size={12} className="text-[#D4AF37]" />
+                    Fondo Fraterno Activo
+                  </span>
+                  <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
+                    Uso Personal Directo
+                  </span>
+                </div>
+
+                <div>
+                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2 flex items-center gap-2.5">
+                    <span>{t.variantB.title}</span>
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                    {t.variantB.description}
+                  </p>
+                </div>
+
+                {/* Sección explicativa para asumir Custodia y compartir con la familia */}
+                <div className="rounded-xl bg-white/80 dark:bg-[#202024]/70 border border-[#D4AF37]/40 p-5 sm:p-6 space-y-4">
+                  <div className="flex items-center gap-2">
+                    <Sparkles size={16} className="text-[#D4AF37]" />
+                    <h3 className="font-serif text-base font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                      {t.variantB.upgradeQuestion}
+                    </h3>
+                  </div>
+
+                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                    Al asumir un compromiso de Custodio titular habilitarás beneficios exclusivos:
+                  </p>
+
+                  <ul className="space-y-3 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
+                    <li className="flex items-start gap-2.5">
+                      <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+                      <span className="leading-relaxed">{t.variantB.benefitFamily}</span>
+                    </li>
+                    <li className="flex items-start gap-2.5">
+                      <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+                      <span className="leading-relaxed">{t.variantB.benefitMissionary}</span>
+                    </li>
+                  </ul>
+
+                  <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                      type="button"
+                      onClick={() => handleComprometermeCustodio(5)}
+                      className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#D4AF37] hover:text-[#121214] text-[#1C1917] dark:text-[#F4F4F5] border border-[#D4AF37]/40 font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
+                    >
+                      <Flame size={14} className="text-[#D4AF37]" />
+                      <span>{t.variantB.btn5}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleComprometermeCustodio(15)}
+                      className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
+                    >
+                      <Flame size={14} />
+                      <span>{t.variantB.btn10}</span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* PANEL DE CUSTODIO DONANTE ACTIVO (role === 'custodio' y max_keys > 0) */}
+            {custodyRole !== "pastoral" && maxKeys > 0 && (
+              <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
+                <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
+
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+                      <Users size={16} className="text-[#D4AF37]" />
+                    </div>
+                    <div>
+                      <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                        {t.donorPanel.availableHeader(availableKeys, maxKeys)}
+                      </h2>
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                        Custodia Titular Activa
+                      </span>
+                    </div>
+                  </div>
+
+                  <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
+                    {availableKeys} de {maxKeys} disponibles
+                  </span>
+                </div>
+
+                <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3.5">
+                  <div className="flex justify-between items-center text-xs font-medium text-[#1C1917] dark:text-[#F4F4F5]">
+                    <span>Llaves Fraternas para Familiares</span>
+                    <span className="text-zinc-500 font-mono">
+                      {redeemedKeys} compartidas / {maxKeys} totales
+                    </span>
+                  </div>
+
+                  <div className="h-2 w-full rounded-full bg-[#E5DFD3] dark:bg-[#121214] overflow-hidden">
+                    <div
+                      className="h-full bg-[#D4AF37] transition-all duration-500 rounded-full"
+                      style={{ width: `${maxKeys > 0 ? (availableKeys / maxKeys) * 100 : 0}%` }}
+                    />
+                  </div>
+
+                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                    {t.donorPanel.directUseReminder}
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={handleShareKey}
+                    disabled={isSharing || availableKeys <= 0}
+                    className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    {isSharing ? <RefreshCw size={16} className="animate-spin" /> : <Share2 size={16} />}
+                    <span>
+                      {availableKeys > 0
+                        ? t.donorPanel.btnShare
+                        : "Cupos de Acompañamiento Agotados"}
+                    </span>
+                  </button>
+
+                  {shareFeedback && (
+                    <div
+                      className={`p-3.5 rounded-xl text-xs leading-relaxed ${
+                        shareFeedback.type === "success"
+                          ? "bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37]"
+                          : "bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300"
+                      }`}
+                    >
+                      {shareFeedback.text}
+                    </div>
+                  )}
+                </div>
+
+                {/* Sub-sección Mecenazgo Misionero & Fondo Fraterno */}
+                <div className="rounded-xl bg-[#EAE4D7]/60 dark:bg-[#202024] border border-[#D4AF37]/40 p-5 sm:p-6 space-y-4">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
+                      <Globe2 size={16} className="text-[#78540B] dark:text-[#D4AF37]" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                        {t.donorPanel.missionaryTitle}
+                      </h3>
+                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                        Comunión con Iglesias Sufrientes
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                    {t.donorPanel.missionaryDesc}
+                  </p>
+
+                  <div className="p-4 rounded-xl bg-white/80 dark:bg-[#18181B]/80 border border-[#E5DFD3] dark:border-[#27272A] space-y-3">
+                    <label className="block text-xs font-semibold text-[#1C1917] dark:text-[#F4F4F5]">
+                      {t.donorPanel.donateLabel}
+                    </label>
+
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="number"
+                        min={1}
+                        max={Math.max(1, availableKeys)}
+                        value={donateKeysCount}
+                        onChange={(e) => setDonateKeysCount(Math.max(1, Math.min(availableKeys, parseInt(e.target.value) || 1)))}
+                        disabled={availableKeys <= 0 || isDonating}
+                        className="w-24 bg-white dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-lg px-3 py-2 text-sm font-mono text-[#1C1917] dark:text-[#F4F4F5] text-center focus:outline-none focus:border-[#D4AF37] disabled:opacity-50"
+                      />
+                      <span className="text-xs text-zinc-500 font-sans">
+                        de {availableKeys} llave(s) disponibles
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleDonateToMissionary}
+                      disabled={isDonating || availableKeys <= 0}
+                      className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-4 rounded-lg text-xs uppercase tracking-wider transition-all active:scale-98 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-sm flex items-center justify-center gap-2"
+                    >
+                      {isDonating ? <RefreshCw size={14} className="animate-spin" /> : <Flame size={14} />}
+                      <span>{isDonating ? t.donorPanel.donating : t.donorPanel.btnDonate}</span>
+                    </button>
+
+                    {donateFeedback && (
+                      <div
+                        className={`p-3 rounded-lg text-xs leading-relaxed ${
+                          donateFeedback.type === "success"
+                            ? "bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37]"
+                            : "bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300"
+                        }`}
+                      >
+                        {donateFeedback.text}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </section>
+            )}
+          </div>
+        ) : (
+          /* VARIANTE A: NO ES CUSTODIO (EN PAÍSES REGULARES) */
+          <section className="space-y-5">
+            <div className="text-center pb-1">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                Sostener el Santuario Digital
+              </h2>
+            </div>
+
+            <VariantASection t={t} onComprometer={handleComprometermeCustodio} />
+          </section>
+        )}
+
+        {/* 4. SECCIÓN DE RESTAURACIÓN DE LLAVE */}
+        {/* Si no es custodio activo, se muestra siempre para poder restaurar un dispositivo nuevo */}
+        {/* Si ya es custodio activo, se ofrece como opción alternativa discreta */}
+        {!isCustodioActive || showAlternativeKeyForm ? (
+          <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 transition-colors">
+            <div className="flex items-center justify-between flex-wrap gap-2">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+                  <KeyRound size={16} className="text-[#D4AF37]" />
+                </div>
+                <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                  Restaurar mi Altar y Beneficios
+                </h2>
+              </div>
+
+              {isCustodioActive && (
+                <button
+                  type="button"
+                  onClick={() => setShowAlternativeKeyForm(false)}
+                  className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 underline cursor-pointer"
+                >
+                  Cancelar
+                </button>
+              )}
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans">
+              Si ya eres Custodio o recibiste una llave de acompañamiento y cambiaste de dispositivo, ingresa tu llave para restaurar tus privilegios de forma 100% anónima.
+            </p>
+
+            {/* Formulario de Validación */}
+            <form onSubmit={handleValidateKey} className="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <input
+                type="text"
+                value={keyInput}
+                onChange={(e) => {
+                  setKeyInput(e.target.value);
+                  if (keyValidationStatus !== "idle") setKeyValidationStatus("idle");
+                }}
+                placeholder="LUMEN-XXXX o PASTOR-XXXX"
+                aria-label="Llave de recuperación de custodio"
+                className="flex-1 bg-white/80 dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-4 py-3 text-sm font-mono uppercase tracking-wider text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none transition-colors"
+              />
+              <button
+                type="submit"
+                disabled={isValidating}
+                className="bg-[#EAE4D7] dark:bg-transparent hover:bg-[#ded6c7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 text-[#1C1917] dark:text-[#F4F4F5] font-semibold px-5 py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+              >
+                <RefreshCw size={14} className={`text-[#D4AF37] ${isValidating ? "animate-spin" : ""}`} />
+                <span>{isValidating ? "Validando..." : "Validar Llave"}</span>
+              </button>
+            </form>
+
+            {/* Mensajes de Feedback */}
+            {statusMessage && (
+              <div
+                className={`p-3.5 rounded-xl text-xs leading-relaxed transition-all ${
+                  keyValidationStatus === "success"
+                    ? "bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37]"
+                    : "bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300"
+                }`}
+              >
+                {statusMessage}
+              </div>
+            )}
+          </section>
+        ) : (
+          <div className="text-center pt-1">
+            <button
+              type="button"
+              onClick={() => setShowAlternativeKeyForm(true)}
+              className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors underline underline-offset-4 cursor-pointer inline-flex items-center gap-1.5"
+            >
+              <KeyRound size={13} />
+              <span>¿Deseas restaurar otra llave o ingresar una Llave Pastoral?</span>
+            </button>
+          </div>
+        )}
+
+        {/* 5. ALIANZAS INSTITUCIONALES */}
+        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm transition-colors">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] flex items-center justify-center shrink-0">
+              <Handshake size={16} className="text-[#D4AF37]" />
+            </div>
+            <h3 className="font-serif text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+              Alianzas Institucionales
+            </h3>
+          </div>
+          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+            Si representas a una diócesis, congregación, parroquia u obra católica y deseas colaborar con el santuario, escríbenos.
+          </p>
+          <a
+            href="mailto:buzon@lumenpax.com?subject=Alianza%20Institucional%20%E2%80%94%20LumenPax"
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 hover:bg-black/5 dark:hover:bg-[#27272A]/50 px-4 py-2.5 rounded-xl transition-all"
+          >
+            <Mail size={14} />
+            <span>Escribir a buzon@lumenpax.com</span>
+          </a>
+        </section>
+
+        {/* 6. MINISTERIO PASTORAL & SACERDOTES */}
+        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm transition-colors">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] flex items-center justify-center shrink-0">
+              <Church size={16} className="text-[#D4AF37]" />
+            </div>
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+              Ministerio Pastoral & Parroquias
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+            Si eres sacerdote o párroco y deseas acompañar a tu comunidad parroquial con LumenPax, solicita tus 50 llaves gratuitas escribiendo a buzon@lumenpax.com.
+          </p>
+          <a
+            href="mailto:buzon@lumenpax.com?subject=Solicitud%20de%20Llave%20Pastoral%20%E2%80%94%20LumenPax&body=Paz%20y%20bien.%20Soy%20el%20Padre%20[Nombre],%20sacerdote%20en%20la%20Parroquia%20[Nombre%20del%20templo]%20en%20[Ciudad,%20Pa%C3%ADs].%20Solicito%20la%20activaci%C3%B3n%20de%20llaves%20pastorales%20para%20acompa%C3%B1ar%20a%20mi%20comunidad."
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 hover:bg-black/5 dark:hover:bg-[#27272A]/50 px-4 py-2.5 rounded-xl transition-all"
+          >
+            <Mail size={14} />
+            <span>Solicitar Llaves Pastorales</span>
+          </a>
+        </section>
+
+        {/* 7. TÉRMINOS LEGALES Y CONDICIONES (DISCLAIMER AL PIE) */}
+        <footer className="pt-6 border-t border-[#E5DFD3] dark:border-[#27272A] text-center">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed font-sans max-w-xl mx-auto">
+            LumenPax es una plataforma devocional independiente. El compromiso de custodia es un acompañamiento voluntario que sostiene la infraestructura de este santuario digital.
+          </p>
+        </footer>
+      </div>
+
+      {/* Modal Dialog Litúrgico para Custodia Nueva */}
+      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+        <DialogContent className="max-w-md bg-[#FDFBF7] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] text-[#1C1917] dark:text-[#F4F4F5] p-6 sm:p-7 rounded-2xl shadow-2xl">
+          <DialogHeader className="text-left space-y-1">
+            <DialogTitle className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
+              {dialogType === "custodio" && (
+                <>
+                  <Flame className="text-[#D4AF37]" size={22} />
+                  <span>Compromiso de Custodia</span>
+                </>
+              )}
+            </DialogTitle>
+
+            <DialogDescription className="text-xs text-[#57534E] dark:text-[#A1A1AA] font-sans">
+              Tu compromiso permite mantener encendida la luz de este santuario digital.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="py-3 space-y-4 font-sans text-sm">
+            {dialogType === "custodio" && (
+              <div className="space-y-4">
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  Se ha generado y vinculado tu <strong className="text-[#1C1917] dark:text-[#F4F4F5]">Llave de Custodio Única</strong>. Guárdala en un lugar seguro para restaurar tus privilegios en cualquier dispositivo de forma 100% anónima:
+                </p>
+
+                <div className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D4AF37]/40 flex items-center justify-between gap-3">
+                  <div className="space-y-0.5">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                      Tu Llave Anónima
+                    </span>
+                    <span className="font-mono text-base font-bold text-[#1C1917] dark:text-[#F4F4F5] block">
+                      {activeCustodioKey || "LUMEN-CUSTODIO"}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopyText(activeCustodioKey || "LUMEN-CUSTODIO")}
+                    className="p-2.5 rounded-lg bg-black/5 dark:bg-black/40 hover:bg-black/10 dark:hover:bg-black/60 border border-black/10 dark:border-white/5 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
+                  >
+                    {copiedKey ? <Check size={14} /> : <Copy size={14} />}
+                    <span>{copiedKey ? "Copiada" : "Copiar"}</span>
+                  </button>
+                </div>
+
+                <LiturgicalQrCode
+                  value={activeCustodioKey || "LUMEN-CUSTODIO"}
+                  label="Escanea para respaldar o transferir tu llave"
+                />
+
+                <div className="p-3.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-xs text-zinc-800 dark:text-zinc-200 space-y-1.5">
+                  <p className="font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+                    <CheckCircle2 size={14} />
+                    <span>Privilegios Silenciosos activados en este altar:</span>
+                  </p>
+                  <ul className="text-[11px] text-[#57534E] dark:text-[#A1A1AA] list-disc list-inside space-y-0.5 pl-1">
+                    <li>Cirio encendido continuo sin caducidad de 7 días</li>
+                    <li>Hasta 3 intenciones activas en oración simultánea</li>
+                    <li>5 Llaves de acompañamiento para familiares</li>
+                    <li>Material descargable diario para estados</li>
+                    <li>Acervo sacro en alta resolución</li>
+                    <li>Modo Monástico nocturno</li>
+                  </ul>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => setDialogOpen(false)}
+              className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#ded6c7] dark:hover:bg-[#323238] text-zinc-900 dark:text-zinc-200 font-semibold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              Cerrar
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </main>
+  );
+}

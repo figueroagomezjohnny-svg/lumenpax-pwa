@@ -1,0 +1,74 @@
+{
+  "Altar": {
+    "mission": "Mission",
+    "light_candle": "Allumer un Cierge",
+    "pray_rosary": "Saint Rosaire",
+    "find_church": "Trouvez votre église catholique la plus proche",
+    "unnamed_altar": "Autel de",
+    "name_placeholder": "Comment souhaitez-vous être appelé ici ?"
+  },
+  "Nav": {
+    "altar": "Autel",
+    "pray": "Prière",
+    "community": "Communauté",
+    "saints": "Saints",
+    "settings": "Custodie"
+  },
+  "Community": {
+    "wall": "Mur Communautaire",
+    "my_intentions": "Mes Intentions",
+    "new_petition": "+ Nouvelle Pétition",
+    "join_prayer": "Je m'unis en prière",
+    "share": "Partager",
+    "choose_action": "Comment souhaitez-vous accompagner cette intention ?",
+    "start_novena": "Commencer Neuvaine",
+    "schedule_calendar": "Ajouter au Calendrier (.ics)",
+    "schedule_calendar_desc": "Ajouter un rappel dans Apple Calendar, Google ou Outlook",
+    "calendar_today_night": "Ce soir à 20:00 (Soir)",
+    "calendar_tomorrow_morning": "Demain à 08:00 (Matin)",
+    "calendar_novena_9days": "Neuvaine (9 jours consécutifs)",
+    "calendar_custom_time": "Personnaliser date et heure",
+    "calendar_download_btn": "Télécharger l'événement .ics",
+    "calendar_success": "Engagement de prière ajouté à votre calendrier !"
+  },
+  "Categories": {
+    "church_mission": "Pour l'Église et le Pape",
+    "world_peace_wisdom": "Paix Mondiale et Sagesse",
+    "health": "Santé et Guérison",
+    "thanksgiving": "Action de Grâce",
+    "peace_family": "Famille et Réconciliation",
+    "work_needs": "Travail et Besoins",
+    "departed": "Repos Éternel",
+    "special": "Intention Spéciale"
+  },
+  "Saints": {
+    "title": "Santoral et Vies",
+    "prefix_san": "Saint",
+    "prefix_santa": "Sainte",
+    "prefix_santo": "Saint",
+    "prefix_our_lady": "Notre-Dame",
+    "prefix_virgin": "Vierge",
+    "prefix_blessed_m": "Bienheureux",
+    "prefix_blessed_f": "Bienheureuse"
+  },
+  "Custody": {
+    "title": "Custodie & Soutien",
+    "missionary_fund": "Mécénat Missionnaire & Fonds Fraternel",
+    "crisis_countries": "Palestine, Ukraine, Soudan, Cuba, Liban, R. D. du Congo, Syrie, Nicaragua, Soudan du Sud, Haïti, Mozambique et Venezuela",
+    "commit_custodian": "M'engager comme Gardien",
+    "community_custody": "Custodie Communautaire",
+    "altar_sustained": "Autel Soutenu par la Bonté Fraternelle",
+    "altar_sustained_desc": "Vous bénéficiez de toutes les fonctionnalités ouvertes (Audio Choral du Rosaire écran verrouillé, Lampe Votive perpétuelle et Art Sacré) grâce au soutien généreux et à la bonté des Custodes d'autres pays soutenant cette mission. Ce don spirituel est réservé à un usage personnel direct et n'inclut pas la génération de clés pour vos proches.",
+    "altar_gratitude_notice": "Grâce au soutien, à la bonté et à l'engagement fraternel de Custodes d'autres pays, votre autel a été soutenu. L'accompagnement en audio choral du Saint Rosaire (même écran verrouillé) et la lampe perpétuelle sont allumés pour vous.",
+    "share_keys_prompt": "Souhaitez-vous partager des clés avec votre famille ou soutenir d'autres frères ?",
+    "pastoral_keys_title": "Clés Pastorales Paroissiales",
+    "offer_to_fund": "Offrir au Fonds Fraternel"
+  },
+  "Rosary": {
+    "play_choral": "Écouter le Rosaire en Audio Choral",
+    "pause_choral": "Mettre en Pause l'Audio Choral",
+    "lockscreen_caption": "Accompagnement continu actif : vous pouvez verrouiller votre téléphone ou garder l'écran dans votre poche ; la prière et l'égrènement du chapelet continueront sans interruption.",
+    "recollection_tip": "Conseil pour votre prière : Nous vous suggérons de couper les notifications ou d'activer le mode « Ne pas déranger » de votre téléphone pendant la récitation du Saint Rosaire, afin de préserver votre recueillement."
+  }
+}
+

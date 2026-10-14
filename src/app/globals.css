@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FDFBF7;
+  --surface: #F3EFE6;
+  --primary: #D4AF37;
+  --text-main: #1C1917;
+  --text-muted: #57534E;
+  --border-color: #E5DFD3;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #121214;
+  --surface: #27272A;
+  --primary: #D4AF37;
+  --text-main: #F4F4F5;
+  --text-muted: #A1A1AA;
+  --border-color: rgba(255, 255, 255, 0.1);
+  color-scheme: dark;
 }
 
 @theme inline {
   --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border-color);
+
+  /* Colores Litúrgicos Sagrados */
+  --color-liturgy-green: #1D5A3A;
+  --color-liturgy-purple: #582A6E;
+  --color-liturgy-red: #8B1E1E;
+  --color-liturgy-white: #D4AF37;
+  --color-liturgy-gold: #D4AF37;
+  --color-liturgy-rose: #9E4770;
+
+  /* Fonts */
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+
+  /* Animations */
+  --animate-flicker: flicker 3s ease-in-out infinite alternate;
+  --animate-float: float 6s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  background-color: var(--background);
+  color: var(--text-main);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--background);
+  color: var(--text-main);
+}
+
+@keyframes flicker {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  25% { transform: translateX(-51%) scale(1.05) skewX(2deg); opacity: 0.85; }
+  50% { transform: translateX(-49%) scale(0.95) skewX(-2deg); opacity: 0.95; }
+  75% { transform: translateX(-50%) scale(1.02) skewX(1deg); opacity: 0.9; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }

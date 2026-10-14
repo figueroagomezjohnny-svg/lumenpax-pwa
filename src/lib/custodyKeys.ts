@@ -1,0 +1,65 @@
+// Uso exclusivo en servidor (route handlers de /api/keys). Nunca importar desde componentes cliente.
+import { supabaseAdmin } from '@/lib/supabase/server';
+
+export type CustodyKind = 'custodio' | 'pastoral' | 'invitacion';
+
+export interface CustodianRow {
+  id: string;
+  user_token: string | null;
+  restoration_key: string;
+  is_active: boolean;
+  valid_until: string | null;
+  created_at: string;
+  role: string;
+  max_keys: number;
+  redeemed_keys: number;
+}
+
+export interface SharedKeyRow {
+  id: string;
+  creator_token: string | null;
+  key_code: string;
+  role_granted: string;
+  is_redeemed: boolean;
+  redeemed_by_token: string | null;
+  created_at: string;
+  redeemed_at: string | null;
+}
+
+export const CUSTODIO_MAX_KEYS = 5;
+export const PASTORAL_MAX_KEYS = 50;
+
+export { supabaseAdmin };
+
+export function normalizeKey(raw: unknown): string {
+  return typeof raw === 'string' ? raw.trim().toUpperCase() : '';
+}
+
+export function generateInvitationKey(): string {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const chars = Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
+  return `LP-${chars.slice(0, 4)}-${chars.slice(4)}`;
+}
+
+/** Busca un custodio por su restoration_key */
+export async function findCustodianByKey(key: string): Promise<CustodianRow | null> {
+  const { data, error } = await supabaseAdmin
+    .from('custodians')
+    .select('*')
+    .eq('restoration_key', key)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data as CustodianRow) || null;
+}
+
+/** Busca una llave de acompañamiento compartida por su key_code */
+export async function findSharedKey(keyCode: string): Promise<SharedKeyRow | null> {
+  const { data, error } = await supabaseAdmin
+    .from('shared_custodian_keys')
+    .select('*')
+    .eq('key_code', keyCode)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data as SharedKeyRow) || null;
+}

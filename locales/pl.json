@@ -1,0 +1,74 @@
+{
+  "Altar": {
+    "mission": "Misja",
+    "light_candle": "Zapal Świecę",
+    "pray_rosary": "Różaniec Święty",
+    "find_church": "Znajdź najbliższy kościół katolicki",
+    "unnamed_altar": "Ołtarz",
+    "name_placeholder": "Jak chcesz, aby Cię tu nazywano?"
+  },
+  "Nav": {
+    "altar": "Ołtarz",
+    "pray": "Modlitwa",
+    "community": "Wspólnota",
+    "saints": "Święci",
+    "settings": "Kustodia"
+  },
+  "Community": {
+    "wall": "Ściana Wspólnoty",
+    "my_intentions": "Moje Intencje",
+    "new_petition": "+ Nowa Prośba",
+    "join_prayer": "Dołączam do modlitwy",
+    "share": "Udostępnij",
+    "choose_action": "Jak chcesz towarzyszyć tej intencji?",
+    "start_novena": "Rozpocznij Nowennę",
+    "schedule_calendar": "Zaplanuj w Kalendarzu (.ics)",
+    "schedule_calendar_desc": "Dodaj przypomnienie w Apple Calendar, Google lub Outlook",
+    "calendar_today_night": "Dziś o 20:00 (Wieczór)",
+    "calendar_tomorrow_morning": "Jutro o 08:00 (Rano)",
+    "calendar_novena_9days": "Nowenna (9 kolejnych dni)",
+    "calendar_custom_time": "Własna data i godzina",
+    "calendar_download_btn": "Pobierz wydarzenie .ics",
+    "calendar_success": "Zobowiązanie modlitewne dodane do Twojego kalendarza!"
+  },
+  "Categories": {
+    "church_mission": "Za Kościół i Papieża",
+    "world_peace_wisdom": "Pokój na Świecie i Mądrość",
+    "health": "Zdrowie i Uzdrowienie",
+    "thanksgiving": "Dziękczynienie",
+    "peace_family": "Rodzina i Pojednanie",
+    "work_needs": "Praca i Potrzeby",
+    "departed": "Wieczny Odpoczynek",
+    "special": "Specjalna Intencja"
+  },
+  "Saints": {
+    "title": "Żywoty Świętych",
+    "prefix_san": "Święty",
+    "prefix_santa": "Święta",
+    "prefix_santo": "Święty",
+    "prefix_our_lady": "Matka Boża",
+    "prefix_virgin": "Dziewica",
+    "prefix_blessed_m": "Błogosławiony",
+    "prefix_blessed_f": "Błogosławiona"
+  },
+  "Custody": {
+    "title": "Kustodia & Wsparcie",
+    "missionary_fund": "Mecenat Misyjny & Fundusz Braterski",
+    "crisis_countries": "Palestyna, Ukraina, Sudan, Kuba, Liban, DR Konga, Syria, Nikaragua, Sudan Południowy, Haiti, Mozambik i Wenezuela",
+    "commit_custodian": "Zobowiąż się jako Kustosz",
+    "community_custody": "Kustodia Wspólnotowa",
+    "altar_sustained": "Ołtarz Podtrzymywany przez Braterską Dobroć",
+    "altar_sustained_desc": "Cieszysz się wszystkimi otwartymi opcjami (Audio Chóralne Różańca przy zablokowanym ekranie, ciągła Lampka Wotywna i Sztuka Sakralna) dzięki hojnemu wsparciu i dobroci Kustoszów z innych krajów podtrzymujących tę misję. Ten duchowy dar jest do bezpośredniego użytku osobistego i nie obejmuje generowania kluczy dla krewnych.",
+    "altar_gratitude_notice": "Dzięki wsparciu, dobroci i braterskiemu zaangażowaniu Kustoszów z innych krajów, Twój ołtarz został podtrzymany. Chóralne towarzyszenie modlitewne w Świętym Różańcu (nawet przy zablokowanym ekranie) oraz wieczna lampka płoną dla Ciebie.",
+    "share_keys_prompt": "Czy chcesz dzielić się kluczami z rodziną lub wspierać innych?",
+    "pastoral_keys_title": "Parafialne Klucze Duszpasterskie",
+    "offer_to_fund": "Ofiaruj do Funduszu Braterskiego"
+  },
+  "Rosary": {
+    "play_choral": "Odtwórz Różaniec w Audio Chóralnym",
+    "pause_choral": "Wstrzymaj Audio Chóralne",
+    "lockscreen_caption": "Ciągłe towarzyszenie aktywne: możesz zablokować telefon lub schować go do kieszeni; modlitwa i przesuwanie paciorków będą kontynuowane bez przerw.",
+    "recollection_tip": "Wskazówka modlitewna: Sugerujemy wyciszenie powiadomień lub włączenie trybu „Nie przeszkadzać” w telefonie podczas odmawiania Różańca, aby zachować skupienie."
+  }
+}
+

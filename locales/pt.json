@@ -1,0 +1,73 @@
+{
+  "Altar": {
+    "mission": "Missão",
+    "light_candle": "Acender Vela",
+    "pray_rosary": "Santo Terço",
+    "find_church": "Encontre a igreja católica mais próxima",
+    "unnamed_altar": "Altar de",
+    "name_placeholder": "Como deseja ser chamado aqui?"
+  },
+  "Nav": {
+    "altar": "Altar",
+    "pray": "Oração",
+    "community": "Comunidade",
+    "saints": "Santos",
+    "settings": "Custódia"
+  },
+  "Community": {
+    "wall": "Muro Comunitário",
+    "my_intentions": "Minhas Intenções",
+    "new_petition": "+ Nova Petição",
+    "join_prayer": "Uno-me em oração",
+    "share": "Compartilhar",
+    "choose_action": "Como deseja acompanhar esta intenção?",
+    "start_novena": "Iniciar Novena",
+    "schedule_calendar": "Agendar no Calendário (.ics)",
+    "schedule_calendar_desc": "Adicione um lembrete no Apple Calendar, Google ou Outlook",
+    "calendar_today_night": "Hoje às 20:00 (Noite)",
+    "calendar_tomorrow_morning": "Amanhã às 08:00 (Manhã)",
+    "calendar_novena_9days": "Novena (9 dias consecutivos)",
+    "calendar_custom_time": "Personalizar data e hora",
+    "calendar_download_btn": "Baixar evento .ics",
+    "calendar_success": "Compromisso de oração agendado no seu calendário!"
+  },
+  "Categories": {
+    "church_mission": "Pela Igreja e pelo Papa",
+    "world_peace_wisdom": "Paz Mundial e Sabedoria",
+    "health": "Saúde e Cura",
+    "thanksgiving": "Ação de Graças",
+    "peace_family": "Família e Reconciliação",
+    "work_needs": "Trabalho e Necessidades",
+    "departed": "Descanso Eterno",
+    "special": "Intenção Especial"
+  },
+  "Saints": {
+    "title": "Santoral e Vidas",
+    "prefix_san": "São",
+    "prefix_santa": "Santa",
+    "prefix_santo": "Santo",
+    "prefix_our_lady": "Nossa Senhora",
+    "prefix_virgin": "Virgem",
+    "prefix_blessed_m": "Beato",
+    "prefix_blessed_f": "Beata"
+  },
+  "Custody": {
+    "title": "Custódia & Sustento",
+    "missionary_fund": "Mecenato Missionário & Fundo Fraterno",
+    "crisis_countries": "Palestina, Ucrânia, Sudão, Cuba, Líbano, R. D. do Congo, Síria, Nicarágua, Sudão do Sul, Haiti, Moçambique e Venezuela",
+    "commit_custodian": "Comprometer-me como Custódio",
+    "community_custody": "Custódia Comunitária",
+    "altar_sustained": "Altar Sustentado pela Bondade Fraterna",
+    "altar_sustained_desc": "Você desfruta de todas as opções abertas (Áudio Coral do Rosário com tela bloqueada, Lâmpada Votiva contínua e Arte Sacra) graças ao apoio generoso e à bondade dos Custódios de outros países que sustentam esta missão. Este presente espiritual é de uso pessoal direto e não inclui a geração de chaves para familiares.",
+    "altar_gratitude_notice": "Graças ao apoio, à bondade e ao compromisso fraterno de Custódios de outros países, seu altar foi sustentado. O acompanhamento em áudio coral do Santo Rosário (mesmo com a tela bloqueada) e a lâmpada contínua estão acesos para você.",
+    "share_keys_prompt": "Deseja compartilhar chaves com sua família ou apoiar outros?",
+    "pastoral_keys_title": "Chaves Pastorais Paroquiais",
+    "offer_to_fund": "Ofertar ao Fundo Fraterno"
+  },
+  "Rosary": {
+    "play_choral": "Reproduzir Rosário em Áudio Coral",
+    "pause_choral": "Pausar Áudio Coral",
+    "lockscreen_caption": "Acompanhamento contínuo ativo: você pode bloquear o celular ou colocá-lo no bolso; a oração e o avanço das contas continuarão sem interrupção.",
+    "recollection_tip": "Conselho para sua oração: Sugerimos silenciar as notificações ou ativar o modo \"Não Perturbe\" do seu celular enquanto reza o Santo Rosário, para preservar seu recolhimento."
+  }
+}

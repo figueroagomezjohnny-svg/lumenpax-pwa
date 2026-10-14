@@ -1,0 +1,73 @@
+{
+  "Altar": {
+    "mission": "Mission",
+    "light_candle": "Light Candle",
+    "pray_rosary": "Holy Rosary",
+    "find_church": "Find your nearest Catholic church",
+    "unnamed_altar": "Altar of",
+    "name_placeholder": "How do you wish to be called here?"
+  },
+  "Nav": {
+    "altar": "Altar",
+    "pray": "Prayer",
+    "community": "Community",
+    "saints": "Saints",
+    "settings": "Custody"
+  },
+  "Community": {
+    "wall": "Community Wall",
+    "my_intentions": "My Intentions",
+    "new_petition": "+ New Petition",
+    "join_prayer": "Join in prayer",
+    "share": "Share",
+    "choose_action": "How do you wish to accompany this intention?",
+    "start_novena": "Start Novena",
+    "schedule_calendar": "Schedule in Calendar (.ics)",
+    "schedule_calendar_desc": "Add a reminder in Apple Calendar, Google or Outlook",
+    "calendar_today_night": "Today at 20:00 (Evening)",
+    "calendar_tomorrow_morning": "Tomorrow at 08:00 (Morning)",
+    "calendar_novena_9days": "Novena (9 consecutive days)",
+    "calendar_custom_time": "Custom date and time",
+    "calendar_download_btn": "Download .ics event",
+    "calendar_success": "Prayer commitment scheduled in your calendar!"
+  },
+  "Categories": {
+    "church_mission": "For the Church & the Pope",
+    "world_peace_wisdom": "World Peace & Wisdom",
+    "health": "Health & Healing",
+    "thanksgiving": "Thanksgiving",
+    "peace_family": "Family & Reconciliation",
+    "work_needs": "Work & Needs",
+    "departed": "Eternal Rest",
+    "special": "Special Intention"
+  },
+  "Saints": {
+    "title": "Saints and Feasts",
+    "prefix_san": "Saint",
+    "prefix_santa": "Saint",
+    "prefix_santo": "Saint",
+    "prefix_our_lady": "Our Lady",
+    "prefix_virgin": "Virgin",
+    "prefix_blessed_m": "Blessed",
+    "prefix_blessed_f": "Blessed"
+  },
+  "Custody": {
+    "title": "Custody & Stewardship",
+    "missionary_fund": "Missionary Patronage & Fraternal Fund",
+    "crisis_countries": "Palestine, Ukraine, Sudan, Cuba, Lebanon, DR Congo, Syria, Nicaragua, South Sudan, Haiti, Mozambique, and Venezuela",
+    "commit_custodian": "Commit as a Custodian",
+    "community_custody": "Community Custody",
+    "altar_sustained": "Altar Sustained by Fraternal Kindness",
+    "altar_sustained_desc": "You enjoy all open options (Choral Audio of the Rosary with locked screen, continuous Votive Lamp, and Sacred Art) thanks to the generous support and kindness of Custodians from other countries sustaining this mission. This spiritual gift is for direct personal use and does not include generating keys for relatives.",
+    "altar_gratitude_notice": "Thanks to the support, kindness, and fraternal commitment of Custodians from other countries, your altar has been sustained. The choral audio accompaniment of the Holy Rosary (even with your screen locked) and the continuous lamp are lit for you.",
+    "share_keys_prompt": "Would you like to share keys with your family or support others?",
+    "pastoral_keys_title": "Parish Pastoral Keys",
+    "offer_to_fund": "Offer to the Fraternal Fund"
+  },
+  "Rosary": {
+    "play_choral": "Play Rosary with Choral Audio",
+    "pause_choral": "Pause Choral Audio",
+    "lockscreen_caption": "Continuous accompaniment active: you can lock your phone or keep it in your pocket; prayer and the movement of beads will continue uninterrupted.",
+    "recollection_tip": "Tip for your prayer: We suggest muting notifications or turning on \"Do Not Disturb\" on your phone while praying the Holy Rosary, to protect your inner recollection."
+  }
+}

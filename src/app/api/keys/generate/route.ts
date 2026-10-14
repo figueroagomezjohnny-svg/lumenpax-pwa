@@ -1,0 +1,74 @@
+import {
+  supabaseAdmin,
+  findCustodianByKey,
+  normalizeKey,
+  generateInvitationKey,
+} from '@/lib/custodyKeys';
+
+/**
+ * POST /api/keys/generate  { owner_key }
+ * Genera (o reutiliza una pendiente no canjeada) una llave de acompañamiento LP- para un custodio o sacerdote activo.
+ * Se asegura que nunca se emitan más invitaciones que cupos disponibles (max_keys - redeemed_keys).
+ */
+export async function POST(request: Request) {
+  try {
+    const body = await request.json().catch(() => ({}));
+    const ownerKey = normalizeKey(body.owner_key);
+
+    const owner = ownerKey ? await findCustodianByKey(ownerKey) : null;
+    if (
+      !owner ||
+      !owner.is_active ||
+      (owner.role !== 'custodio' && owner.role !== 'custodian' && owner.role !== 'pastoral')
+    ) {
+      return Response.json(
+        { ok: false, error: 'Las llaves de acompañamiento son un beneficio exclusivo para custodios activos.' },
+        { status: 403 }
+      );
+    }
+
+    const available = owner.max_keys - owner.redeemed_keys;
+    if (available <= 0) {
+      return Response.json(
+        { ok: false, error: 'Has alcanzado el límite de llaves de acompañamiento disponibles.', available: 0 },
+        { status: 409 }
+      );
+    }
+
+    // Reutilizar una invitación aún no canjeada para no dispersar cupos
+    const { data: pending, error: pendingError } = await supabaseAdmin
+      .from('shared_custodian_keys')
+      .select('key_code')
+      .eq('creator_token', owner.restoration_key)
+      .eq('is_redeemed', false)
+      .limit(1)
+      .maybeSingle();
+    if (pendingError) throw new Error(pendingError.message);
+
+    if (pending?.key_code) {
+      return Response.json({ ok: true, key: pending.key_code, reused: true, available });
+    }
+
+    // Crear una nueva llave única LP-
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const key = generateInvitationKey();
+      const { error } = await supabaseAdmin
+        .from('shared_custodian_keys')
+        .insert({
+          key_code: key,
+          creator_token: owner.restoration_key,
+          role_granted: 'custodian',
+          is_redeemed: false,
+        });
+      if (!error) {
+        return Response.json({ ok: true, key, reused: false, available });
+      }
+      if (error.code !== '23505') throw new Error(error.message);
+    }
+
+    return Response.json({ ok: false, error: 'No se pudo generar la llave.' }, { status: 500 });
+  } catch (err) {
+    console.error('[keys/generate]', err);
+    return Response.json({ ok: false, error: 'Error del servidor al generar la llave.' }, { status: 500 });
+  }
+}

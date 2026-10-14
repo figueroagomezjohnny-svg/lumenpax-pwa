@@ -1,0 +1,56 @@
+"use client"
+import React, { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { Shield, Sparkles } from 'lucide-react'
+
+export default function DevotionAltarAction({
+  title,
+  category,
+  locale
+}: {
+  title: string
+  category: string
+  locale: string
+}) {
+  const router = useRouter()
+  const [assigned, setAssigned] = useState(false)
+
+  const handlePlaceOnAltar = () => {
+    if (category === 'mariana') {
+      localStorage.setItem('marian_devotion', title)
+    } else {
+      localStorage.setItem('patron_saint', title)
+    }
+    setAssigned(true)
+  }
+
+  return (
+    <div className="flex justify-center items-center gap-2 mt-4">
+      {assigned ? (
+        <div className="flex items-center gap-2">
+          <span className="bg-[#D4AF37]/20 border border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm">
+            <Shield size={14} /> Colocado en tu Altar
+          </span>
+          <button 
+            onClick={() => router.push(`/${locale}`)}
+            className="bg-[#D4AF37] hover:bg-[#ebd074] text-black text-xs font-bold px-4 py-2.5 rounded-xl transition-all cursor-pointer shadow-sm active:scale-95"
+          >
+            Ir al Altar
+          </button>
+        </div>
+      ) : (
+        <button 
+          onClick={handlePlaceOnAltar}
+          className="bg-surface dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 hover:border-[#D4AF37] text-[#1C1917] dark:text-zinc-200 text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all active:scale-95 shadow-sm cursor-pointer"
+        >
+          <Sparkles size={14} className="text-[#D4AF37]" />
+          <span>
+            {category === 'mariana' 
+              ? 'Colocar como Advocación Mariana en mi Altar' 
+              : 'Colocar como Santo Patrono en mi Altar'}
+          </span>
+        </button>
+      )}
+    </div>
+  )
+}

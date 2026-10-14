@@ -1,0 +1,15 @@
+{
+  "nav": {
+    "altar": "Altare",
+    "pray": "Oratio",
+    "comunidad": "Communitas",
+    "santoral": "Sanctorum"
+  },
+  "buttons": {
+    "encender_cirio": "Accendere Cereum",
+    "orar_rosario": "Orare Rosarium"
+  },
+  "Nav": {
+    "pray": "Oratio"
+  }
+}
