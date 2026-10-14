@@ -27,6 +27,7 @@ export interface CustodyTexts {
     title: string;
     description: string;
     upgradeQuestion: string;
+    optionalCustody: string;
     benefitFamily: string;
     benefitMissionary: string;
     btnUpgrade: string;
@@ -59,8 +60,8 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     countriesList: 'Palestina, Ucrania, Sudán, Cuba, Líbano, R. D. del Congo, Siria, Nicaragua, Sudán del Sur, Haití, Mozambique y Venezuela',
     altarModal: {
       badge: 'LumenPax · Comunión Fraterna',
-      title: 'Altar Sostenido por la Bondad Fraterna',
-      message: 'Gracias al apoyo, la bondad y el compromiso fraterno de Custodios de otros países, tu altar ha sido sostenido. El acompañamiento en audio coral del Santo Rosario (incluso con pantalla bloqueada) y la lámpara continua están encendidos para ti.',
+      title: 'Tu Altar está Plenamente Sostenido por la Caridad Fraterna',
+      message: 'Por encontrarte en una zona bajo conflicto o emergencia humanitaria, dispones de acceso total e irrestricto a todas las herramientas de LumenPax: acompañamiento en audio coral del Santo Rosario (incluso con pantalla bloqueada), lámpara votiva continua y arte sacro. No requieres realizar aportes económicos, donaciones ni asumir compromisos de custodia para rezar con plenitud.',
       btnAction: '[ Entrar en Oración ]',
     },
     variantA: {
@@ -76,9 +77,10 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       btn10: '[ Custodia Comunitaria ($10/mes — 15 llaves) ]',
     },
     variantB: {
-      title: 'Altar Sostenido por la Bondad Fraterna',
-      description: 'Disfrutas de todas las opciones abiertas (Audio Coral del Rosario con pantalla bloqueada, Lámpara Votiva continua y Arte Sacro) gracias al apoyo generoso y la bondad de los Custodios de otros países que sostienen esta misión. Este regalo espiritual es de uso personal directo y no incluye la generación de llaves para familiares.',
-      upgradeQuestion: '¿Deseas compartir llaves con tu familia o apoyar a otros?',
+      title: 'Tu Altar está Plenamente Sostenido por la Caridad Fraterna',
+      description: 'Por encontrarte en una zona bajo conflicto o emergencia humanitaria, dispones de acceso total e irrestricto a todas las herramientas de LumenPax: acompañamiento en audio coral del Santo Rosario (incluso con pantalla bloqueada), lámpara votiva continua y arte sacro. No requieres realizar aportes económicos, donaciones ni asumir compromisos de custodia para rezar con plenitud.',
+      upgradeQuestion: '¿Deseas asumir una custodia voluntaria para compartir con tus familiares?',
+      optionalCustody: 'Este altar es sostenido por la bondad de custodios de otros países. Si en algún momento tu condición te lo permite y deseas asumir una custodia voluntaria para generar llaves propias y compartirlas con tus familiares, puedes hacerlo libremente.',
       benefitFamily: 'Habilita la entrega de 5 llaves ($5/mes) o 15 llaves ($10/mes) de uso directo para bendecir a tus familiares y amigos (quienes las reciben no generan nuevas llaves).',
       benefitMissionary: 'Permite sumar tu propio apoyo al Fondo Fraterno para hermanos en países en guerra y crisis humanitaria (Palestina, Ucrania, Sudán, Cuba, Líbano, R. D. del Congo, Siria, Nicaragua, Sudán del Sur, Haití, Mozambique y Venezuela).',
       btnUpgrade: '[ Asumir Compromiso de Custodio para Compartir Llaves ]',
@@ -107,8 +109,8 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     countriesList: 'Palestine, Ukraine, Sudan, Cuba, Lebanon, DR Congo, Syria, Nicaragua, South Sudan, Haiti, Mozambique, and Venezuela',
     altarModal: {
       badge: 'LumenPax · Fraternal Communion',
-      title: 'Altar Sustained by Fraternal Kindness',
-      message: 'Thanks to the support, kindness, and fraternal commitment of Custodians from other countries, your altar has been sustained. The choral audio accompaniment of the Holy Rosary (even with your screen locked) and the continuous lamp are lit for you.',
+      title: 'Your Altar is Fully Sustained by Fraternal Charity',
+      message: 'Because you are in an area experiencing conflict or humanitarian crisis, you have full and unrestricted access to all LumenPax tools: choral audio accompaniment for the Holy Rosary (even with your screen locked), perpetual votive lamp, and sacred art. You are not required to make financial contributions, donations, or take on custody commitments to pray in fullness.',
       btnAction: '[ Enter into Prayer ]',
     },
     variantA: {
@@ -124,9 +126,10 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       btn10: '[ Community Custody ($10/mo — 15 keys) ]',
     },
     variantB: {
-      title: 'Altar Sustained by Fraternal Kindness',
-      description: 'You enjoy all open options (Choral Audio of the Rosary with locked screen, continuous Votive Lamp, and Sacred Art) thanks to the generous support and kindness of Custodians from other countries sustaining this mission. This spiritual gift is for direct personal use and does not include generating keys for relatives.',
-      upgradeQuestion: 'Would you like to share keys with your family or support others?',
+      title: 'Your Altar is Fully Sustained by Fraternal Charity',
+      description: 'Because you are in an area experiencing conflict or humanitarian crisis, you have full and unrestricted access to all LumenPax tools: choral audio accompaniment for the Holy Rosary (even with your screen locked), perpetual votive lamp, and sacred art. You are not required to make financial contributions, donations, or take on custody commitments to pray in fullness.',
+      upgradeQuestion: 'Would you like to take on voluntary custody to share with your family?',
+      optionalCustody: 'This altar is sustained by the kindness of custodians from other countries. If at any point your circumstances allow and you wish to take on voluntary custody to generate your own keys and share them with family members, you are free to do so.',
       benefitFamily: 'Enables gifting 5 keys ($5/month) or 15 keys ($10/month) for direct use to bless your family and friends (recipients do not generate further keys).',
       benefitMissionary: 'Allows adding your own support to the Fraternal Fund for brothers and sisters in countries facing war and humanitarian crisis (Palestine, Ukraine, Sudan, Cuba, Lebanon, DR Congo, Syria, Nicaragua, South Sudan, Haiti, Mozambique, and Venezuela).',
       btnUpgrade: '[ Commit as a Custodian to Share Keys ]',
@@ -155,8 +158,8 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     countriesList: 'Palestina, Ucrânia, Sudão, Cuba, Líbano, R. D. do Congo, Síria, Nicarágua, Sudão do Sul, Haiti, Moçambique e Venezuela',
     altarModal: {
       badge: 'LumenPax · Comunhão Fraterna',
-      title: 'Altar Sustentado pela Bondade Fraterna',
-      message: 'Graças ao apoio, à bondade e ao compromisso fraterno de Custódios de outros países, seu altar foi sustentado. O acompanhamento em áudio coral do Santo Rosário (mesmo com a tela bloqueada) e a lâmpada contínua estão acesos para você.',
+      title: 'Seu Altar está Plenamente Sustentado pela Caridade Fraterna',
+      message: 'Por você estar em uma região em conflito ou emergência humanitária, você dispõe de acesso total e irrestrito a todas as ferramentas do LumenPax: acompanhamento em áudio coral do Santo Rosário (mesmo com a tela bloqueada), lâmpada votiva contínua e arte sacra. Você não precisa fazer contribuições financeiras, doações nem assumir compromissos de custódia para rezar plenamente.',
       btnAction: '[ Entrar em Oração ]',
     },
     variantA: {
@@ -172,9 +175,10 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       btn10: '[ Custódia Comunitária ($10/mês — 15 chaves) ]',
     },
     variantB: {
-      title: 'Altar Sustentado pela Bondade Fraterna',
-      description: 'Você desfruta de todas as opções abertas (Áudio Coral do Rosário com tela bloqueada, Lâmpada Votiva contínua e Arte Sacra) graças ao apoio generoso e à bondade dos Custódios de outros países que sustentam esta missão. Este presente espiritual é de uso pessoal direto e não inclui a geração de chaves para familiares.',
-      upgradeQuestion: 'Deseja compartilhar chaves com sua família ou apoiar outros?',
+      title: 'Seu Altar está Plenamente Sustentado pela Caridade Fraterna',
+      description: 'Por você estar em uma região em conflito ou emergência humanitária, você dispõe de acesso total e irrestrito a todas as ferramentas do LumenPax: acompanhamento em áudio coral do Santo Rosário (mesmo com a tela bloqueada), lâmpada votiva contínua e arte sacra. Você não precisa fazer contribuições financeiras, doações nem assumir compromissos de custódia para rezar plenamente.',
+      upgradeQuestion: 'Deseja assumir uma custódia voluntária para compartilhar com seus familiares?',
+      optionalCustody: 'Este altar é sustentado pela bondade de custódios de outros países. Se em algum momento sua condição permitir e você desejar assumir uma custódia voluntária para gerar chaves próprias e compartilhá-las com seus familiares, sinta-se livre para fazê-lo.',
       benefitFamily: 'Habilita a entrega de 5 chaves ($5/mês) ou 15 chaves ($10/mês) de uso direto para abençoar seus familiares e amigos (os que as recebem não geram novas chaves).',
       benefitMissionary: 'Permite somar seu próprio apoio ao Fundo Fraterno para irmãos em países em guerra e crise humanitária (Palestina, Ucrânia, Sudão, Cuba, Líbano, R. D. do Congo, Síria, Nicarágua, Sudão do Sul, Haiti, Moçambique e Venezuela).',
       btnUpgrade: '[ Assumir Compromisso de Custódio para Compartilhar Chaves ]',
@@ -203,8 +207,8 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     countriesList: 'Palestina, Ucraina, Sudan, Cuba, Libano, R. D. del Congo, Siria, Nicaragua, Sud Sudan, Haiti, Mozambico e Venezuela',
     altarModal: {
       badge: 'LumenPax · Comunione Fraterna',
-      title: 'Altare Sostenuto dalla Bontà Fraterna',
-      message: 'Grazie al sostegno, alla bontà e all\'impegno fraterno dei Custodi di altri paesi, il tuo altare è stato sostenuto. L\'accompagnamento in audio corale del Santo Rosario (anche a schermo bloccato) e la lampada continua sono accesi per te.',
+      title: 'Il tuo Altare è Pienamente Sostenuto dalla Carità Fraterna',
+      message: 'Trovandoti in una zona colpita da conflitto o emergenza umanitaria, hai accesso totale e illimitato a tutti gli strumenti di LumenPax: accompagnamento audio corale del Santo Rosario (anche a schermo bloccato), lampada votiva perpetua e arte sacra. Non è richiesto alcun contributo economico, donazione o impegno di custodia per pregare in pienezza.',
       btnAction: '[ Entra in Preghiera ]',
     },
     variantA: {
@@ -220,9 +224,10 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       btn10: '[ Custodia Comunitaria ($10/mese — 15 chiavi) ]',
     },
     variantB: {
-      title: 'Altare Sostenuto dalla Bontà Fraterna',
-      description: 'Godi di tutte le opzioni aperte (Audio Corale del Rosario con schermo bloccato, Lampada Votiva continua e Arte Sacra) grazie al generoso sostegno e alla bontà dei Custodi di altri paesi che sostengono questa missione. Questo dono spirituale è per uso personale diretto e non include la generazione di chiavi per familiari.',
-      upgradeQuestion: 'Desideri condividere chiavi con la tua famiglia o sostenere altri?',
+      title: 'Il tuo Altare è Pienamente Sostenuto dalla Carità Fraterna',
+      description: 'Trovandoti in una zona colpita da conflitto o emergenza umanitaria, hai accesso totale e illimitato a tutti gli strumenti di LumenPax: accompagnamento audio corale del Santo Rosario (anche a schermo bloccato), lampada votiva perpetua e arte sacra. Non è richiesto alcun contributo economico, donazione o impegno di custodia per pregare in pienezza.',
+      upgradeQuestion: 'Desideri assumere una custodia volontaria per condividere con i tuoi familiari?',
+      optionalCustody: 'Questo altare è sostenuto dalla bontà dei custodi di altri paesi. Se in qualsiasi momento la tua situazione lo permetterà e desideri assumere una custodia volontaria per generare chiavi proprie e condividerle con i tuoi familiari, puoi farlo liberamente.',
       benefitFamily: 'Abilita la consegna di 5 chiavi ($5/mese) o 15 chiavi ($10/mese) di uso diretto per benedire familiari e amici (coloro che le ricevono non generano nuove chiavi).',
       benefitMissionary: 'Permette di unire il tuo sostegno al Fondo Fraterno per i fratelli in paesi in guerra e crisi umanitaria (Palestina, Ucraina, Sudan, Cuba, Libano, R. D. del Congo, Siria, Nicaragua, Sud Sudan, Haiti, Mozambico e Venezuela).',
       btnUpgrade: '[ Assumi l\'Impegno di Custode per Condividere Chiavi ]',
@@ -251,8 +256,8 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     countriesList: 'Palestine, Ukraine, Soudan, Cuba, Liban, R. D. du Congo, Syrie, Nicaragua, Soudan du Sud, Haïti, Mozambique et Venezuela',
     altarModal: {
       badge: 'LumenPax · Communion Fraternelle',
-      title: 'Autel Soutenu par la Bonté Fraternelle',
-      message: 'Grâce au soutien, à la bonté et à l\'engagement fraternel de Custodes d\'autres pays, votre autel a été soutenu. L\'accompagnement en audio choral du Saint Rosaire (même écran verrouillé) et la lampe perpétuelle sont allumés pour vous.',
+      title: 'Votre Autel est Pleinement Soutenu par la Charité Fraternelle',
+      message: 'Parce que vous vous trouvez dans une région en conflit ou en situation d\'urgence humanitaire, vous bénéficiez d\'un accès total et sans restriction à tous les outils de LumenPax : accompagnement en audio choral du Saint Rosaire (même écran verrouillé), lampe votive perpétuelle et art sacré. Aucun apport financier, don ou engagement de custodie n\'est requis pour prier en plénitude.',
       btnAction: '[ Entrer en Prière ]',
     },
     variantA: {
@@ -268,9 +273,10 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       btn10: '[ Custodie Communautaire (10 $/mois — 15 clés) ]',
     },
     variantB: {
-      title: 'Autel Soutenu par la Bonté Fraternelle',
-      description: 'Vous bénéficiez de toutes les fonctionnalités ouvertes (Audio Choral du Rosaire écran verrouillé, Lampe Votive perpétuelle et Art Sacré) grâce au soutien généreux et à la bonté des Custodes d\'autres pays soutenant cette mission. Ce don spirituel est réservé à un usage personnel direct et n\'inclut pas la génération de clés pour vos proches.',
-      upgradeQuestion: 'Souhaitez-vous partager des clés avec votre famille ou soutenir d\'autres frères ?',
+      title: 'Votre Autel est Pleinement Soutenu par la Charité Fraternelle',
+      description: 'Parce que vous vous trouvez dans une région en conflit ou en situation d\'urgence humanitaire, vous bénéficiez d\'un accès total et sans restriction à tous les outils de LumenPax : accompagnement en audio choral du Saint Rosaire (même écran verrouillé), lampe votive perpétuelle et art sacré. Aucun apport financier, don ou engagement de custodie n\'est requis pour prier en plénitude.',
+      upgradeQuestion: 'Souhaitez-vous souscrire une custodie volontaire pour partager avec vos proches ?',
+      optionalCustody: 'Cet autel est soutenu par la bonté des custodes d\'autres pays. Si à tout moment votre situation vous le permet et que vous souhaitez souscrire une custodie volontaire pour générer vos propres clés et les partager avec vos proches, vous pouvez le faire librement.',
       benefitFamily: 'Permet d\'offrir 5 clés (5 $/mois) ou 15 clés (10 $/mois) d\'usage direct pour bénir votre famille et vos proches (les bénéficiaires ne génèrent pas de clés dérivées).',
       benefitMissionary: 'Permet d\'apporter votre propre soutien au Fonds Fraternel pour les frères dans les pays en guerre et crise humanitaire (Palestine, Ukraine, Soudan, Cuba, Liban, R. D. du Congo, Syrie, Nicaragua, Soudan du Sud, Haïti, Mozambique et Venezuela).',
       btnUpgrade: '[ S\'engager comme Custode pour Partager des Clés ]',
@@ -299,8 +305,8 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     countriesList: 'Palestyna, Ukraina, Sudan, Kuba, Liban, DR Konga, Syria, Nikaragua, Sudan Południowy, Haiti, Mozambik i Wenezuela',
     altarModal: {
       badge: 'LumenPax · Wspólnota Braterska',
-      title: 'Ołtarz Podtrzymywany przez Braterską Dobroć',
-      message: 'Dzięki wsparciu, dobroci i braterskiemu zaangażowaniu Kustoszów z innych krajów, Twój ołtarz został podtrzymany. Chóralne towarzyszenie modlitewne w Świętym Różańcu (nawet przy zablokowanym ekranie) oraz wieczna lampka płoną dla Ciebie.',
+      title: 'Twój Ołtarz jest w Pełni Podtrzymywany przez Braterską Miłość',
+      message: 'Ponieważ znajdujesz się w rejonie objętym konfliktem zbrojnym lub kryzysem humanitarnym, masz pełny i nieograniczony dostęp do wszystkich narzędzi LumenPax: chóralnego towarzyszenia audio w Świętym Różańcu (nawet przy zablokowanym ekranie), wiecznej lampki wotywnej i sztuki sakralnej. Nie wymaga się od Ciebie żadnych wpłat, darowizn ani podejmowania zobowiązań kustosza, by modlić się w pełni.',
       btnAction: '[ Wejdź w Modlitwę ]',
     },
     variantA: {
@@ -316,9 +322,10 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       btn10: '[ Kustodia Wspólnotowa ($10/miesiąc — 15 kluczy) ]',
     },
     variantB: {
-      title: 'Ołtarz Podtrzymywany przez Braterską Dobroć',
-      description: 'Cieszysz się wszystkimi otwartymi opcjami (Audio Chóralne Różańca przy zablokowanym ekranie, ciągła Lampka Wotywna i Sztuka Sakralna) dzięki hojnemu wsparciu i dobroci Kustoszów z innych krajów podtrzymujących tę misję. Ten duchowy dar jest do bezpośredniego użytku osobistego i nie obejmuje generowania kluczy dla krewnych.',
-      upgradeQuestion: 'Czy chcesz dzielić się kluczami z rodziną lub wspierać innych?',
+      title: 'Twój Ołtarz jest w Pełni Podtrzymywany przez Braterską Miłość',
+      description: 'Ponieważ znajdujesz się w rejonie objętym konfliktem zbrojnym lub kryzysem humanitarnym, masz pełny i nieograniczony dostęp do wszystkich narzędzi LumenPax: chóralnego towarzyszenia audio w Świętym Różańcu (nawet przy zablokowanym ekranie), wiecznej lampki wotywnej i sztuki sakralnej. Nie wymaga się od Ciebie żadnych wpłat, darowizn ani podejmowania zobowiązań kustosza, by modlić się w pełni.',
+      upgradeQuestion: 'Czy chcesz podjąć dobrowolną kustodię, aby podzielić się z bliskimi?',
+      optionalCustody: 'Ten ołtarz jest podtrzymywany dzięki dobroci kustoszów z innych krajów. Jeśli kiedykolwiek Twoje możliwości na to pozwolą i zechcesz podjąć dobrowolną kustodię, aby wygenerować własne klucze i podzielić się nimi z rodziną, możesz to uczynić w pełni swobodnie.',
       benefitFamily: 'Umożliwia przekazanie 5 kluczy ($5/miesiąc) lub 15 kluczy ($10/miesiąc) bezpośredniego użytku, aby pobłogosławić bliskich (odbiorcy nie generują kolejnych kluczy).',
       benefitMissionary: 'Pozwala dołączyć Twoje wsparcie do Funduszu Braterskiego dla braci w krajach ogarniętych wojną i kryzysem humanitarnym (Palestyna, Ukraina, Sudan, Kuba, Liban, DR Konga, Syria, Nikaragua, Sudan Południowy, Haiti, Mozambik i Wenezuela).',
       btnUpgrade: '[ Podejmij Zobowiązanie Kustosza, aby Dzielić się Kluczami ]',

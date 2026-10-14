@@ -4,7 +4,7 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Sparkles, Info, User, Search } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Sparkles, Info, User, Search, Pencil, MapPin } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import type { DailyLiturgy } from '@/lib/liturgy';
@@ -522,7 +522,7 @@ export default function AltarClient({
       </header>
 
       {/* Contenido principal */}
-      <main className="flex-1 flex flex-col items-center justify-between px-3 sm:px-6 py-1 sm:py-3 relative overflow-hidden min-h-0">
+      <main className="flex-1 flex flex-col items-center justify-between px-3 sm:px-6 py-1 sm:py-3 relative overflow-y-auto sm:overflow-hidden scrollbar-none min-h-0">
         {/* Halo resplandeciente central del altar */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[420px] h-[340px] sm:h-[420px] bg-[#D4AF37]/15 dark:bg-[#D4AF37]/5 rounded-full blur-[80px] sm:blur-[100px] pointer-events-none transition-opacity duration-500"></div>
 
@@ -594,41 +594,44 @@ export default function AltarClient({
         <div className="relative z-10 grid grid-cols-3 gap-1.5 sm:gap-3 w-full max-w-sm sm:max-w-lg items-end my-auto py-1 sm:py-2 min-h-[160px] max-h-[220px] sm:max-h-[280px] shrink-0">
           
           {/* Lado Izquierdo: Santo Patrono */}
-          <div 
-            className="flex flex-col items-center justify-end h-full group cursor-pointer relative" 
-            onClick={() => handleGoToFicha('patron')}
-            role="button"
-            tabIndex={0}
-            title={`Ver ficha devocional de ${formatSaintTitle(patronTitle, locale)}`}
-          >
-             <div className="w-14 sm:w-20 h-24 sm:h-32 bg-[#27272A] border border-[#D4AF37]/30 rounded-t-full flex items-center justify-center group-hover:border-[#D4AF37] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] transition-all shadow-xl relative overflow-hidden">
-                {patronImageUrl ? (
-                  <LiturgicalImage 
-                    src={patronImageUrl} 
-                    alt={formatSaintTitle(patronTitle, locale)} 
-                    containerClassName="rounded-t-full"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-[#27272A] rounded-t-full flex items-center justify-center">
-                    <User size={28} className="text-[#A1A1AA] group-hover:scale-110 transition-transform" />
-                  </div>
-                )}
-             </div>
+          <div className="flex flex-col items-center justify-end h-full relative">
+            {/* Hornacina / Arco interactivo con micro-icono dorado */}
+            <div 
+              className="w-14 sm:w-20 h-24 sm:h-32 bg-[#27272A] border border-[#D4AF37]/30 rounded-t-full flex items-center justify-center hover:border-[#D4AF37] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all shadow-xl relative overflow-hidden cursor-pointer active:scale-95 transition-transform group"
+              onClick={() => setSaintPickerType('patron')}
+              role="button"
+              tabIndex={0}
+              title={`Toca para cambiar Santo Patrono (${formatSaintTitle(patronTitle, locale)})`}
+            >
+              {patronImageUrl ? (
+                <LiturgicalImage 
+                  src={patronImageUrl} 
+                  alt={formatSaintTitle(patronTitle, locale)} 
+                  containerClassName="rounded-t-full"
+                />
+              ) : (
+                <div className="w-full h-full bg-[#27272A] rounded-t-full flex items-center justify-center">
+                  <User size={28} className="text-[#A1A1AA] group-hover:scale-110 transition-transform" />
+                </div>
+              )}
+              {/* Micro-icono minimalista en dorado #D4AF37 */}
+              <div 
+                className="absolute bottom-1 right-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-black/70 border border-[#D4AF37]/60 text-[#D4AF37] flex items-center justify-center shadow-md backdrop-blur-xs pointer-events-none group-hover:scale-110 transition-transform"
+                title="Cambiar devoción"
+              >
+                <Pencil size={10} className="text-[#D4AF37]" />
+              </div>
+            </div>
              
-             <span className="text-[11px] sm:text-sm text-zinc-800 dark:text-zinc-300 font-bold uppercase tracking-wider mt-1 sm:mt-2 h-7 sm:h-9 text-center leading-tight line-clamp-2 w-20 sm:w-24 group-hover:text-[#D4AF37] transition-colors">
-               {formatSaintTitle(patronTitle, locale)}
-             </span>
-             <button
-               type="button"
-               onClick={(e) => {
-                 e.stopPropagation();
-                 setSaintPickerType('patron');
-               }}
-               className="text-[10px] sm:text-xs text-[#78540B] dark:text-[#D4AF37] hover:text-black dark:hover:text-white bg-[#D4AF37]/20 hover:bg-[#D4AF37]/35 dark:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37]/30 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-[#D4AF37]/40 transition-all mt-0.5 sm:mt-1 font-semibold cursor-pointer active:scale-95 shadow-sm"
-               title="Cambiar Santo Patrono"
-             >
-               {t('change_btn')}
-             </button>
+            {/* Título debajo del arco sin márgenes parásitos */}
+            <button
+              type="button"
+              onClick={() => handleGoToFicha('patron')}
+              className="truncate max-w-[105px] sm:max-w-[120px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 text-center mt-1 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+              title={`Ver ficha devocional de ${formatSaintTitle(patronTitle, locale)}`}
+            >
+              {formatSaintTitle(patronTitle, locale)}
+            </button>
           </div>
 
           {/* Centro: Crucifijo y Cirio Pascual */}
@@ -685,41 +688,44 @@ export default function AltarClient({
           </div>
 
           {/* Lado Derecho: Advocación Mariana */}
-          <div 
-            className="flex flex-col items-center justify-end h-full group cursor-pointer relative" 
-            onClick={() => handleGoToFicha('marian')}
-            role="button"
-            tabIndex={0}
-            title={`Ver ficha devocional de ${formatSaintTitle(marianTitle, locale)}`}
-          >
-             <div className="w-14 sm:w-20 h-24 sm:h-32 bg-[#27272A] border border-[#D4AF37]/30 rounded-t-full flex items-center justify-center group-hover:border-[#D4AF37] group-hover:shadow-[0_0_20px_rgba(212,175,55,0.2)] transition-all shadow-xl relative overflow-hidden">
-                {marianImageUrl ? (
-                  <LiturgicalImage 
-                    src={marianImageUrl} 
-                    alt={formatSaintTitle(marianTitle, locale)} 
-                    containerClassName="rounded-t-full"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-[#27272A] rounded-t-full flex items-center justify-center">
-                    <Sparkles size={28} className="text-[#A1A1AA] group-hover:scale-110 transition-transform" />
-                  </div>
-                )}
-             </div>
+          <div className="flex flex-col items-center justify-end h-full relative">
+            {/* Hornacina / Arco interactivo con micro-icono dorado */}
+            <div 
+              className="w-14 sm:w-20 h-24 sm:h-32 bg-[#27272A] border border-[#D4AF37]/30 rounded-t-full flex items-center justify-center hover:border-[#D4AF37] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all shadow-xl relative overflow-hidden cursor-pointer active:scale-95 transition-transform group"
+              onClick={() => setSaintPickerType('marian')}
+              role="button"
+              tabIndex={0}
+              title={`Toca para cambiar Advocación Mariana (${formatSaintTitle(marianTitle, locale)})`}
+            >
+              {marianImageUrl ? (
+                <LiturgicalImage 
+                  src={marianImageUrl} 
+                  alt={formatSaintTitle(marianTitle, locale)} 
+                  containerClassName="rounded-t-full"
+                />
+              ) : (
+                <div className="w-full h-full bg-[#27272A] rounded-t-full flex items-center justify-center">
+                  <Sparkles size={28} className="text-[#A1A1AA] group-hover:scale-110 transition-transform" />
+                </div>
+              )}
+              {/* Micro-icono minimalista en dorado #D4AF37 */}
+              <div 
+                className="absolute bottom-1 right-1 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-black/70 border border-[#D4AF37]/60 text-[#D4AF37] flex items-center justify-center shadow-md backdrop-blur-xs pointer-events-none group-hover:scale-110 transition-transform"
+                title="Cambiar devoción"
+              >
+                <Pencil size={10} className="text-[#D4AF37]" />
+              </div>
+            </div>
              
-             <span className="text-[11px] sm:text-sm text-zinc-800 dark:text-zinc-300 font-bold uppercase tracking-wider mt-1 sm:mt-2 h-7 sm:h-9 text-center leading-tight line-clamp-2 w-20 sm:w-24 group-hover:text-[#D4AF37] transition-colors">
-               {formatSaintTitle(marianTitle, locale)}
-             </span>
-             <button
-               type="button"
-               onClick={(e) => {
-                 e.stopPropagation();
-                 setSaintPickerType('marian');
-               }}
-               className="text-[10px] sm:text-xs text-[#78540B] dark:text-[#D4AF37] hover:text-black dark:hover:text-white bg-[#D4AF37]/20 hover:bg-[#D4AF37]/35 dark:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37]/30 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border border-[#D4AF37]/40 transition-all mt-0.5 sm:mt-1 font-semibold cursor-pointer active:scale-95 shadow-sm"
-               title="Cambiar Advocación Mariana"
-             >
-               {t('change_btn')}
-             </button>
+            {/* Título debajo del arco sin márgenes parásitos */}
+            <button
+              type="button"
+              onClick={() => handleGoToFicha('marian')}
+              className="truncate max-w-[105px] sm:max-w-[120px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 text-center mt-1 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+              title={`Ver ficha devocional de ${formatSaintTitle(marianTitle, locale)}`}
+            >
+              {formatSaintTitle(marianTitle, locale)}
+            </button>
           </div>
         </div>
 
@@ -775,15 +781,22 @@ export default function AltarClient({
             </button>
           </div>
 
-          {/* Enlace sutil de proximidad parroquial */}
-          <div className="text-center pt-0.5">
+          {/* Invitación Sacramental Solemne */}
+          <div className="w-full text-center mt-1 p-2 sm:p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[#D4AF37]/25 shadow-xs">
+            <h4 className="text-[11px] sm:text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] leading-tight">
+              {dict.Altar?.sacramental_call_title || "La gracia sacramental te espera en el templo físico."}
+            </h4>
+            <p className="text-[10px] sm:text-[11px] font-serif text-zinc-600 dark:text-zinc-300 leading-snug mt-1 max-w-xs mx-auto">
+              {dict.Altar?.sacramental_call_desc || "LumenPax acompaña tu oración cotidiana, pero la plenitud de la vida cristiana vive en la Santa Misa, la Sagrada Comunión y el Sacramento de la Reconciliación (Confesión)."}
+            </p>
             <a 
               href="https://maps.google.com/search?q=iglesia+catolica+mas+cercana" 
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1 text-[11px] font-medium text-zinc-500 dark:text-zinc-400 hover:text-[#D4AF37] transition-colors py-0.5 px-2 rounded-md"
+              className="inline-flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] hover:text-amber-700 dark:hover:text-[#F3EFE6] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 px-3 py-1 rounded-full mt-1.5 transition-all active:scale-95 shadow-xs"
             >
-              <span>📍 {dict.Altar?.find_church || "Encuentra tu iglesia católica más cercana"}</span>
+              <MapPin size={12} className="text-[#78540B] dark:text-[#D4AF37] shrink-0" />
+              <span>{dict.Altar?.find_church_btn || "[ Localizar Iglesia Católica más cercana ]"}</span>
             </a>
           </div>
         </div>

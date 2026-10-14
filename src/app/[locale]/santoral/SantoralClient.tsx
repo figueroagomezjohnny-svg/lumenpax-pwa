@@ -151,13 +151,6 @@ export default function SantoralClient({
             Santoral y Vidas
           </h1>
           <div className="flex items-center gap-2">
-            <Link
-              href={`/${locale}/admin`}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-semibold transition-all active:scale-95 shadow-sm cursor-pointer"
-              title="Administrar o agregar nuevos santos"
-            >
-              <span>⚙ Curaduría / Admin</span>
-            </Link>
             <ThemeToggle />
           </div>
         </div>

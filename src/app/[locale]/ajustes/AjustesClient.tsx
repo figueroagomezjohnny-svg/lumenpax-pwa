@@ -732,7 +732,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                     Fondo Fraterno Activo
                   </span>
                   <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
-                    Uso Personal Directo
+                    Acceso Pleno & 100% Libre
                   </span>
                 </div>
 
@@ -754,8 +754,8 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                     </h3>
                   </div>
 
-                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                    Al asumir un compromiso de Custodio titular habilitarás beneficios exclusivos:
+                  <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                    {t.variantB.optionalCustody}
                   </p>
 
                   <ul className="space-y-3 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
