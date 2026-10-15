@@ -21,6 +21,7 @@ import {
   HeartHandshake,
   Globe2
 } from "lucide-react";
+import ShareButton from "@/components/ShareButton";
 import {
   Dialog,
   DialogContent,
@@ -330,8 +331,8 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
   };
 
   // Compartir una llave de acompañamiento (invitación LP-) exclusiva para custodios
-  const handleShareKey = async () => {
-    if (!activeCustodioKey) return;
+  const handlePrepareShareKey = async (): Promise<{ title: string; text: string; url: string } | null> => {
+    if (!activeCustodioKey) return null;
     setIsSharing(true);
     setShareFeedback(null);
     try {
@@ -346,26 +347,16 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
       const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
       const url = `${origin}/${locale}/invitacion?key=${data.key}`;
       const text = "Te comparto una llave de custodia para acompañar este altar en oración:";
-
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "LumenPax · Llave de Custodia", text, url });
-          setShareFeedback({ type: "success", text: "Llave compartida. Quedará reservada hasta que sea aceptada en el altar de tu familiar." });
-        } catch (shareErr) {
-          if ((shareErr as DOMException)?.name === "AbortError") return;
-          // Fallback a portapapeles si compartir falla
-          await navigator.clipboard.writeText(`${text} ${url}`);
-          setShareFeedback({ type: "success", text: `Enlace copiado al portapapeles: ${data.key}` });
-        }
-      } else {
-        await navigator.clipboard.writeText(`${text} ${url}`);
-        setShareFeedback({ type: "success", text: `Enlace copiado al portapapeles: ${data.key}` });
-      }
+      const title = "LumenPax · Llave de Custodia";
 
       // Actualizar cupos en pantalla
       fetchKeyStatus(activeCustodioKey).then(applyKeyData).catch(() => {});
+      setShareFeedback({ type: "success", text: `Llave generada (${data.key}). Enlace listo para compartir.` });
+
+      return { title, text, url };
     } catch (err) {
       setShareFeedback({ type: "error", text: err instanceof Error ? err.message : "No se pudo compartir la llave." });
+      return null;
     } finally {
       setIsSharing(false);
     }
@@ -659,9 +650,12 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                     />
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleShareKey}
+                  <ShareButton
+                    title="LumenPax · Llave de Custodia"
+                    text="Te comparto una llave de custodia para acompañar este altar en oración:"
+                    url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
+                    onShareStart={handlePrepareShareKey}
+                    fallbackMessage="Enlace de invitación copiado al portapapeles para compartir."
                     disabled={isSharing || availableKeys <= 0}
                     className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
                   >
@@ -671,7 +665,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                         ? t.variantC.btnShareAvailable
                         : t.variantC.btnShareEmpty}
                     </span>
-                  </button>
+                  </ShareButton>
 
                   {shareFeedback && (
                     <div
@@ -839,9 +833,12 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                     {t.donorPanel.directUseReminder}
                   </p>
 
-                  <button
-                    type="button"
-                    onClick={handleShareKey}
+                  <ShareButton
+                    title="LumenPax · Llave de Custodia"
+                    text="Te comparto una llave de custodia para acompañar este altar en oración:"
+                    url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
+                    onShareStart={handlePrepareShareKey}
+                    fallbackMessage="Enlace de invitación copiado al portapapeles para compartir."
                     disabled={isSharing || availableKeys <= 0}
                     className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
                   >
@@ -851,7 +848,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                         ? t.donorPanel.btnShare
                         : t.donorPanel.btnShareEmpty}
                     </span>
-                  </button>
+                  </ShareButton>
 
                   {shareFeedback && (
                     <div

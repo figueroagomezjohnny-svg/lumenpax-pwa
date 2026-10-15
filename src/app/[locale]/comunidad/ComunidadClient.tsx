@@ -11,6 +11,7 @@ import { createIntentionAction, deleteIntentionAction, incrementPrayerCountActio
 import { generatePrayerIcs, downloadIcsFile, getDefaultPrayerDate } from '@/lib/ics'
 import { downloadCalendarEvent } from '@/lib/calendar'
 import ThemeToggle from '@/components/ThemeToggle'
+import ShareButton from '@/components/ShareButton'
 
 interface Intention {
   id: string;
@@ -499,26 +500,39 @@ export default function ComunidadClient({
               </button>
             </div>
           ) : (
-            myIntentionsList.map((item) => (
-              <IntentionCard 
-                key={item.id}
-                id={item.id}
-                author={userName || "Tú"}
-                title={item.title}
-                text={item.description || item.title || ''}
-                categoryKey={item.category_key}
-                categories={categories}
-                prayers={item.prayers_count || 1}
-                joinPrayerText={dict.Community?.join_prayer || "Me uno en oración"}
-                shareText={dict.Community?.share || "Compartir"}
-                shareCauseText={dict.Community?.share_cause ? `[ ${dict.Community.share_cause} ]` : "[ Compartir Causa ]"}
-                onShare={() => shareIntention(item)}
-                onPray={() => openIntentionModal(item)}
-                onDelete={() => handleDeleteIntention(item.id)}
-                isDeleting={deletingId === item.id}
-                isHighlighted={highlightedId === item.id}
-              />
-            ))
+            myIntentionsList.map((item) => {
+              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+              const intentionTitle = item.title || item.description || 'Intención de oración';
+              const shareUrl = `${origin}/${locale}/comunidad/${item.id}`;
+              const shareTitle = dict.Community?.share_title || 'LumenPax — Cadena de Oración';
+              const shareMessage = userName && userName.trim()
+                ? `${userName.trim()} te invita a unirte en oración comunitaria en el altar de LumenPax: "${intentionTitle}".`
+                : `Te comparto esta intención para unirnos en oración comunitaria en LumenPax: "${intentionTitle}".`;
+
+              return (
+                <IntentionCard 
+                  key={item.id}
+                  id={item.id}
+                  author={userName || "Tú"}
+                  title={item.title}
+                  text={item.description || item.title || ''}
+                  categoryKey={item.category_key}
+                  categories={categories}
+                  prayers={item.prayers_count || 1}
+                  joinPrayerText={dict.Community?.join_prayer || "Me uno en oración"}
+                  shareText={dict.Community?.share || "Compartir"}
+                  shareCauseText={dict.Community?.share_cause ? `[ ${dict.Community.share_cause} ]` : "[ Compartir Causa ]"}
+                  shareUrl={shareUrl}
+                  shareTitle={shareTitle}
+                  shareMessage={shareMessage}
+                  fallbackMessage={dict.Community?.share_clipboard_copied || 'Enlace copiado al portapapeles para compartir.'}
+                  onPray={() => openIntentionModal(item)}
+                  onDelete={() => handleDeleteIntention(item.id)}
+                  isDeleting={deletingId === item.id}
+                  isHighlighted={highlightedId === item.id}
+                />
+              );
+            })
           )}
         </TabsContent>
 
@@ -541,26 +555,39 @@ export default function ComunidadClient({
               </button>
             </div>
           ) : (
-            sortedCommunityList.map((item) => (
-              <IntentionCard 
-                key={item.id}
-                id={item.id}
-                author={item.author || (item.user_token === userToken ? (userName || "Tú") : "Un miembro de la comunidad")}
-                title={item.title}
-                text={item.description || item.title || ''}
-                categoryKey={item.category_key}
-                categories={categories}
-                prayers={item.prayers_count || 1}
-                joinPrayerText={dict.Community?.join_prayer || "Me uno en oración"}
-                shareText={dict.Community?.share || "Compartir"}
-                shareCauseText={dict.Community?.share_cause ? `[ ${dict.Community.share_cause} ]` : "[ Compartir Causa ]"}
-                onShare={() => shareIntention(item)}
-                onPray={() => openIntentionModal(item)}
-                onDelete={item.user_token && item.user_token === userToken ? () => handleDeleteIntention(item.id) : undefined}
-                isDeleting={deletingId === item.id}
-                isHighlighted={highlightedId === item.id}
-              />
-            ))
+            sortedCommunityList.map((item) => {
+              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+              const intentionTitle = item.title || item.description || 'Intención de oración';
+              const shareUrl = `${origin}/${locale}/comunidad/${item.id}`;
+              const shareTitle = dict.Community?.share_title || 'LumenPax — Cadena de Oración';
+              const shareMessage = userName && userName.trim()
+                ? `${userName.trim()} te invita a unirte en oración comunitaria en el altar de LumenPax: "${intentionTitle}".`
+                : `Te comparto esta intención para unirnos en oración comunitaria en LumenPax: "${intentionTitle}".`;
+
+              return (
+                <IntentionCard 
+                  key={item.id}
+                  id={item.id}
+                  author={item.author || (item.user_token === userToken ? (userName || "Tú") : "Un miembro de la comunidad")}
+                  title={item.title}
+                  text={item.description || item.title || ''}
+                  categoryKey={item.category_key}
+                  categories={categories}
+                  prayers={item.prayers_count || 1}
+                  joinPrayerText={dict.Community?.join_prayer || "Me uno en oración"}
+                  shareText={dict.Community?.share || "Compartir"}
+                  shareCauseText={dict.Community?.share_cause ? `[ ${dict.Community.share_cause} ]` : "[ Compartir Causa ]"}
+                  shareUrl={shareUrl}
+                  shareTitle={shareTitle}
+                  shareMessage={shareMessage}
+                  fallbackMessage={dict.Community?.share_clipboard_copied || 'Enlace copiado al portapapeles para compartir.'}
+                  onPray={() => openIntentionModal(item)}
+                  onDelete={item.user_token && item.user_token === userToken ? () => handleDeleteIntention(item.id) : undefined}
+                  isDeleting={deletingId === item.id}
+                  isHighlighted={highlightedId === item.id}
+                />
+              );
+            })
           )}
         </TabsContent>
       </Tabs>
@@ -1003,7 +1030,10 @@ function IntentionCard({
   joinPrayerText,
   shareText,
   shareCauseText,
-  onShare, 
+  shareUrl,
+  shareTitle,
+  shareMessage,
+  fallbackMessage,
   onPray,
   onDelete,
   isDeleting,
@@ -1019,7 +1049,10 @@ function IntentionCard({
   joinPrayerText: string,
   shareText: string,
   shareCauseText?: string,
-  onShare: () => void, 
+  shareUrl: string,
+  shareTitle: string,
+  shareMessage: string,
+  fallbackMessage?: string,
   onPray: () => void,
   onDelete?: () => void,
   isDeleting?: boolean,
@@ -1088,15 +1121,16 @@ function IntentionCard({
           {joinPrayerText} ({prayers})
         </button>
         
-        <button 
-          onClick={onShare}
-          title={shareCauseText || "[ Compartir Causa ]"}
-          aria-label={shareCauseText || "[ Compartir Causa ]"}
+        <ShareButton
+          title={shareTitle}
+          text={shareMessage}
+          url={shareUrl}
+          fallbackMessage={fallbackMessage}
           className="flex items-center gap-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] border border-black/10 dark:border-zinc-700/60 hover:border-[#D4AF37]/50 px-3 py-1.5 rounded-xl transition-all duration-200 font-medium min-h-[40px] hover:bg-[#D4AF37]/10 active:scale-95 cursor-pointer"
         >
           <Share2 size={15} className="text-zinc-400 dark:text-zinc-400 group-hover:text-[#D4AF37] transition-colors" />
           <span className="tracking-wide">{shareCauseText || "[ Compartir Causa ]"}</span>
-        </button>
+        </ShareButton>
       </div>
     </div>
   )

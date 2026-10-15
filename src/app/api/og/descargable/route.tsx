@@ -62,6 +62,7 @@ const FORMAT_CONFIGS: Record<string, FormatConfig> = {
   tarjeta: { width: 1080, height: 1620, maxChars: 620, titleSize: 82, dateSize: 34, bodySize: 38, crossWidth: 52, crossHeight: 82, isStory: false, isMinimal: false, paddingBottom: 130 },
   square: { width: 1080, height: 1080, maxChars: 300, titleSize: 70, dateSize: 30, bodySize: 32, crossWidth: 42, crossHeight: 66, isStory: false, isMinimal: false, paddingBottom: 90 },
   post: { width: 1080, height: 1080, maxChars: 300, titleSize: 70, dateSize: 30, bodySize: 32, crossWidth: 42, crossHeight: 66, isStory: false, isMinimal: false, paddingBottom: 90 },
+  og: { width: 1200, height: 630, maxChars: 240, titleSize: 62, dateSize: 26, bodySize: 30, crossWidth: 42, crossHeight: 66, isStory: false, isMinimal: false, paddingBottom: 50 },
 };
 
 /**
@@ -502,11 +503,41 @@ export async function GET(request: Request) {
     const isMinimal = rawMode === 'minimal' || rawMode === 'wallpaper' || fmt.isMinimal;
     const isBio = rawMode === 'biography' || rawMode === 'vida';
 
-    // 1. Resolver el santo del catálogo
-    const saint = await resolveSaint(idParam, dateParam, locale);
+    const customTitle = searchParams.get('title');
+    const customText = searchParams.get('text') || searchParams.get('description');
+    const customSubtitle = searchParams.get('subtitle') || searchParams.get('badge');
+
+    // 1. Resolver el santo del catálogo o construir devoción/intención personalizada
+    let saint = await resolveSaint(idParam, dateParam, locale);
+    if (!saint && customTitle) {
+      saint = {
+        id: idParam || 'og-custom',
+        canonical_name: customTitle,
+        title: customTitle,
+        feast_date: dateParam || '01-01',
+        formattedDate: customSubtitle || 'Altar Litúrgico Digital',
+        prayer: customText || '',
+        biography: customText || '',
+        patronage: customSubtitle || 'Comunión de Oración',
+        image_url: searchParams.get('image_url') || '',
+        category: 'Intención',
+        saints_translations: [],
+        language_code: locale,
+      };
+    } else if (saint && customTitle) {
+      saint = {
+        ...saint,
+        title: customTitle,
+        canonical_name: customTitle,
+        formattedDate: customSubtitle || saint.formattedDate,
+        prayer: customText || saint.prayer,
+        patronage: customSubtitle || saint.patronage,
+      };
+    }
+
     if (!saint) {
       return Response.json(
-        { ok: false, error: 'No se encontró ninguna devoción en el Santoral.' },
+        { ok: false, error: 'No se encontró ninguna devoción o intención en el Santoral.' },
         { status: 404 }
       );
     }
