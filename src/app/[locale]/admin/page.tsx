@@ -27,6 +27,7 @@ import {
   ExternalLink, 
   User, 
   Sparkles, 
+  Crown,
   RefreshCw, 
   ArrowLeft,
   AlertCircle,
@@ -1138,7 +1139,7 @@ export default function SaintsAdminPage() {
                       ) : (
                         <div className="flex items-center justify-center w-full h-full bg-[#27272A]">
                           {isMarian ? (
-                            <Sparkles size={18} className="text-[#A1A1AA]" />
+                            <Crown size={18} className="text-[#A1A1AA]" />
                           ) : (
                             <User size={18} className="text-[#A1A1AA]" />
                           )}

@@ -4,7 +4,7 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Sparkles, Info, User, Search, Pencil, MapPin, Calendar } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Crown, Info, User, Search, Pencil, MapPin, Calendar } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { downloadCalendarEvent } from '@/lib/calendar';
 import { ui, type UiKey } from '@/lib/ui';
@@ -764,7 +764,7 @@ export default function AltarClient({
                 />
               ) : (
                 <div className="w-full h-full bg-[#27272A] rounded-t-full flex items-center justify-center">
-                  <Sparkles size={28} className="text-[#A1A1AA] group-hover:scale-110 transition-transform" />
+                  <Crown size={28} className="text-[#A1A1AA] group-hover:scale-110 transition-transform" />
                 </div>
               )}
               {/* Micro-icono minimalista en dorado #D4AF37 */}
@@ -942,7 +942,7 @@ export default function AltarClient({
                             {saintPickerType === 'patron' ? (
                               <User size={13} className="text-[#A1A1AA]" />
                             ) : (
-                              <Sparkles size={13} className="text-[#A1A1AA]" />
+                              <Crown size={13} className="text-[#A1A1AA]" />
                             )}
                           </div>
                         )}
