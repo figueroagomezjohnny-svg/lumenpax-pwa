@@ -6,11 +6,18 @@ import { Shield, Sparkles } from 'lucide-react'
 export default function DevotionAltarAction({
   title,
   category,
-  locale
+  locale,
+  dict
 }: {
   title: string
   category: string
   locale: string
+  dict?: {
+    placed_on_altar?: string
+    go_to_altar?: string
+    place_marian?: string
+    place_patron?: string
+  }
 }) {
   const router = useRouter()
   const [assigned, setAssigned] = useState(false)
@@ -29,13 +36,13 @@ export default function DevotionAltarAction({
       {assigned ? (
         <div className="flex items-center gap-2">
           <span className="bg-[#D4AF37]/20 border border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm">
-            <Shield size={14} /> Colocado en tu Altar
+            <Shield size={14} /> {dict?.placed_on_altar || "Colocado en tu Altar"}
           </span>
           <button 
             onClick={() => router.push(`/${locale}`)}
             className="bg-[#D4AF37] hover:bg-[#ebd074] text-black text-xs font-bold px-4 py-2.5 rounded-xl transition-all cursor-pointer shadow-sm active:scale-95"
           >
-            Ir al Altar
+            {dict?.go_to_altar || "Ir al Altar"}
           </button>
         </div>
       ) : (
@@ -46,8 +53,8 @@ export default function DevotionAltarAction({
           <Sparkles size={14} className="text-[#D4AF37]" />
           <span>
             {category === 'mariana' 
-              ? 'Colocar como Advocación Mariana en mi Altar' 
-              : 'Colocar como Santo Patrono en mi Altar'}
+              ? (dict?.place_marian || 'Colocar como Advocación Mariana en mi Altar') 
+              : (dict?.place_patron || 'Colocar como Santo Patrono en mi Altar')}
           </span>
         </button>
       )}

@@ -35,6 +35,7 @@ import { getCustodyTexts, type CustodyTexts } from "@/lib/custody-i18n";
 
 interface AjustesClientProps {
   locale: string;
+  dict?: any;
 }
 
 type CustodyRole = "custodio" | "pastoral" | "invitado";
@@ -173,8 +174,9 @@ function VariantASection({
   );
 }
 
-export default function AjustesClient({ locale }: AjustesClientProps) {
+export default function AjustesClient({ locale, dict }: AjustesClientProps) {
   const t = getCustodyTexts(locale);
+  const cDict = dict?.Custody || {};
 
   // Estado para la llave de recuperación anónima
   const [keyInput, setKeyInput] = useState("");
@@ -435,12 +437,12 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
             className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1 px-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 active:scale-95"
           >
             <ChevronLeft size={18} className="text-[#D4AF37]" />
-            <span>Volver al Altar</span>
+            <span>{cDict.back_to_altar || "Volver al Altar"}</span>
           </Link>
 
           <div className="flex items-center gap-2.5">
             <span className="text-[10px] uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
-              Custodia & Sostenimiento
+              {cDict.title || "Custodia & Sostenimiento"}
             </span>
             <ThemeToggle />
           </div>
@@ -454,10 +456,10 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
             <Shield size={22} className="text-[#D4AF37]" />
           </div>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1917] dark:text-[#F4F4F5]">
-            Santuario & Sostenimiento
+            {cDict.sanctuary_stewardship || "Santuario & Sostenimiento"}
           </h1>
           <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] font-serif italic max-w-md mx-auto">
-            Preservando un espacio sagrado de comunión y oración sin publicidad ni algoritmos.
+            {cDict.sanctuary_subtitle || "Preservando un espacio sagrado de comunión y oración sin publicidad ni algoritmos."}
           </p>
         </header>
 
@@ -466,24 +468,24 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
           <div className="flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-              La Misión de LumenPax
+              {cDict.mission_title || "La Misión de LumenPax"}
             </h2>
           </div>
 
           <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans mb-6">
-            Este altar digital nace para unir en oración a los católicos del mundo. Es un espacio libre de publicidad, algoritmos y recolección de datos personales. El anonimato de tus intenciones está protegido por diseño.
+            {cDict.mission_desc || "Este altar digital nace para unir en oración a los católicos del mundo. Es un espacio libre de publicidad, algoritmos y recolección de datos personales. El anonimato de tus intenciones está protegido por diseño."}
           </p>
 
           <div className="pt-4 border-t border-[#E5DFD3] dark:border-[#27272A] flex items-center justify-between flex-wrap gap-3">
             <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
-              ✦ Custodia y fraternidad comunitaria
+              {cDict.custody_fraternity || "✦ Custodia y fraternidad comunitaria"}
             </span>
             <a
               href="mailto:buzon@lumenpax.com"
               className="text-xs text-[#57534E] dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] underline underline-offset-4 transition-colors inline-flex items-center gap-1.5 font-medium"
             >
               <Mail size={13} className="text-[#D4AF37]" />
-              <span>Sugerencias a los custodios</span>
+              <span>{cDict.custodian_suggestions || "Sugerencias a los custodios"}</span>
             </a>
           </div>
         </section>
@@ -499,27 +501,27 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                 <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
                   <Flame size={12} className="text-[#D4AF37]" />
                   {custodyRole === "pastoral"
-                    ? "Ministerio Pastoral Parroquial"
+                    ? (cDict.pastoral_parish_ministry || "Ministerio Pastoral Parroquial")
                     : maxKeys === 0
-                    ? "Altar Sostenido · Fondo Fraterno"
-                    : "Custodia Silenciosa Activa"}
+                    ? (cDict.sustained_altar_fund || "Altar Sostenido · Fondo Fraterno")
+                    : (cDict.silent_custody_active || "Custodia Silenciosa Activa")}
                 </span>
 
                 <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
-                  100% Anónimo & Protegido
+                  {cDict.anonymous_protected || "100% Anónimo & Protegido"}
                 </span>
               </div>
 
               <div>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2 flex items-center gap-2.5">
-                  <span>Tu Altar está en Comunión Sagrada</span>
+                  <span>{cDict.active_altar_title || "Tu Altar está en Comunión Sagrada"}</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
                   {custodyRole === "pastoral"
-                    ? "Este altar ejerce ministerio pastoral parroquial y puede compartir llaves solemnes con sus fieles."
+                    ? (cDict.pastoral_altar_desc || "Este altar ejerce ministerio pastoral parroquial y puede compartir llaves solemnes con sus fieles.")
                     : maxKeys === 0
-                    ? "Gozas de la comunión fraterna sostenida por un custodio. Todos los beneficios litúrgicos están encendidos en tu altar."
-                    : "Gracias a tu fidelidad, este santuario permanece encendido y tus oraciones se custodian de forma perpetua."}
+                    ? (cDict.altar_sustained_desc || "Gozas de la comunión fraterna sostenida por un custodio. Todos los beneficios litúrgicos están encendidos en tu altar.")
+                    : (cDict.custody_desc || "Gracias a tu fidelidad, este santuario permanece encendido y tus oraciones se custodian de forma perpetua.")}
                 </p>
               </div>
 
@@ -527,7 +529,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
               <div className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#27272A]/70 border border-[#D4AF37]/40 flex items-center justify-between flex-wrap gap-3">
                 <div className="space-y-1">
                   <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
-                    ✦ Llave de Custodio Vinculada
+                    ✦ {cDict.linked_custodian_key || "Llave de Custodio Vinculada"}
                   </span>
                   <span className="font-mono text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5]">
                     {activeCustodioKey}
@@ -541,7 +543,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                     className="px-3 py-2 rounded-lg bg-[#EAE4D7] dark:bg-black/40 hover:bg-[#ded6c7] dark:hover:bg-black/60 border border-black/5 dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold active:scale-95"
                   >
                     {copiedKey ? <Check size={14} /> : <Copy size={14} />}
-                    <span>{copiedKey ? "Copiada" : "Copiar"}</span>
+                    <span>{copiedKey ? (cDict.copied || "Copiada") : (cDict.copy || "Copiar")}</span>
                   </button>
 
                   <button
@@ -550,16 +552,16 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                     className="px-3 py-2 rounded-lg bg-[#EAE4D7] dark:bg-black/40 hover:bg-[#ded6c7] dark:hover:bg-black/60 border border-black/5 dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold active:scale-95"
                   >
                     <QrCode size={14} />
-                    <span>{showQrCode ? "Ocultar QR" : "Ver QR"}</span>
+                    <span>{showQrCode ? (cDict.hide_qr || "Ocultar QR") : (cDict.show_qr || "Ver QR")}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleRemoveKey}
                     className="px-2.5 py-2 text-xs text-zinc-500 hover:text-red-600 dark:hover:text-red-400 transition-colors underline underline-offset-2 cursor-pointer"
-                    title="Desvincular esta llave de este dispositivo"
+                    title={cDict.unlink_title || "Desvincular esta llave de este dispositivo"}
                   >
-                    Desvincular
+                    {cDict.unlink || "Desvincular"}
                   </button>
                 </div>
               </div>
@@ -568,7 +570,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                 <div className="pt-1">
                   <LiturgicalQrCode
                     value={activeCustodioKey || ""}
-                    label="Escanea desde otro dispositivo para restaurar tus privilegios anónimos"
+                    label={cDict.scan_qr_desc || "Escanea desde otro dispositivo para restaurar tus privilegios anónimos"}
                   />
                 </div>
               )}
@@ -577,32 +579,32 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
               <div className="rounded-xl bg-[#EAE4D7]/70 dark:bg-black/30 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3">
                 <h4 className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
                   <CheckCircle2 size={14} />
-                  <span>Privilegios Activos en tu Altar:</span>
+                  <span>{cDict.active_privileges_header || "Privilegios Activos en tu Altar:"}</span>
                 </h4>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
                   <li className="flex items-center gap-2">
                     <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
-                    <span>Lámpara Votiva continua sin caducidad</span>
+                    <span>{cDict.privilege_candle || "Lámpara Votiva continua sin caducidad"}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
-                    <span>Hasta 3 intenciones activas simultáneas</span>
+                    <span>{cDict.privilege_intentions || "Hasta 3 intenciones activas simultáneas"}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
-                    <span>Acompañamiento coral del Rosario</span>
+                    <span>{cDict.privilege_audio || "Acompañamiento coral del Rosario"}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
-                    <span>Descargas litúrgicas diarias para estados</span>
+                    <span>{cDict.privilege_downloads || "Descargas litúrgicas diarias para estados"}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
-                    <span>Acervo sacro en alta resolución</span>
+                    <span>{cDict.privilege_heritage || "Acervo sacro en alta resolución"}</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
-                    <span>Modo Monástico de recogimiento nocturno</span>
+                    <span>{cDict.privilege_monastic || "Modo Monástico de recogimiento nocturno"}</span>
                   </li>
                 </ul>
               </div>
@@ -940,12 +942,6 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
         ) : (
           /* VARIANTE A: NO ES CUSTODIO (EN PAÍSES REGULARES) */
           <section className="space-y-5">
-            <div className="text-center pb-1">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-                {t.variantA.title}
-              </h2>
-            </div>
-
             <VariantASection t={t} onComprometer={handleComprometermeCustodio} />
           </section>
         )}
@@ -961,7 +957,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                   <KeyRound size={16} className="text-[#D4AF37]" />
                 </div>
                 <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-                  Restaurar mi Altar y Beneficios
+                  {cDict.restore_title || "Restaurar mi Altar y Beneficios"}
                 </h2>
               </div>
 
@@ -971,13 +967,13 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                   onClick={() => setShowAlternativeKeyForm(false)}
                   className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 underline cursor-pointer"
                 >
-                  Cancelar
+                  {cDict.cancel || "Cancelar"}
                 </button>
               )}
             </div>
 
             <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans">
-              Si ya eres Custodio o recibiste una llave de acompañamiento y cambiaste de dispositivo, ingresa tu llave para restaurar tus privilegios de forma 100% anónima.
+              {cDict.restore_desc || "Si ya eres Custodio o recibiste una llave de acompañamiento y cambiaste de dispositivo, ingresa tu llave para restaurar tus privilegios de forma 100% anónima."}
             </p>
 
             {/* Formulario de Validación */}
@@ -999,7 +995,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                 className="bg-[#EAE4D7] dark:bg-transparent hover:bg-[#ded6c7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 text-[#1C1917] dark:text-[#F4F4F5] font-semibold px-5 py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <RefreshCw size={14} className={`text-[#D4AF37] ${isValidating ? "animate-spin" : ""}`} />
-                <span>{isValidating ? "Validando..." : "Validar Llave"}</span>
+                <span>{isValidating ? (cDict.validating || "Validando...") : (cDict.validate_key || "Validar Llave")}</span>
               </button>
             </form>
 
@@ -1024,7 +1020,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
               className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors underline underline-offset-4 cursor-pointer inline-flex items-center gap-1.5"
             >
               <KeyRound size={13} />
-              <span>¿Deseas restaurar otra llave o ingresar una Llave Pastoral?</span>
+              <span>{cDict.restore_alt_prompt || "¿Deseas restaurar otra llave o ingresar una Llave Pastoral?"}</span>
             </button>
           </div>
         )}
@@ -1036,18 +1032,18 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
               <Handshake size={16} className="text-[#D4AF37]" />
             </div>
             <h3 className="font-serif text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-              Alianzas Institucionales
+              {cDict.alliances_title || "Alianzas Institucionales"}
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-            Si representas a una diócesis, congregación, parroquia u obra católica y deseas colaborar con el santuario, escríbenos.
+            {cDict.alliances_desc || "Si representas a una diócesis, congregación, parroquia u obra católica y deseas colaborar con el santuario, escríbenos."}
           </p>
           <a
             href="mailto:buzon@lumenpax.com?subject=Alianza%20Institucional%20%E2%80%94%20LumenPax"
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 hover:bg-black/5 dark:hover:bg-[#27272A]/50 px-4 py-2.5 rounded-xl transition-all"
           >
             <Mail size={14} />
-            <span>Escribir a buzon@lumenpax.com</span>
+            <span>{cDict.write_to_email || "Escribir a buzon@lumenpax.com"}</span>
           </a>
         </section>
 
@@ -1058,25 +1054,25 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
               <Church size={16} className="text-[#D4AF37]" />
             </div>
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-              Ministerio Pastoral & Parroquias
+              {cDict.pastoral_ministry || "Ministerio Pastoral & Parroquias"}
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-            Si eres sacerdote o párroco y deseas acompañar a tu comunidad parroquial con LumenPax, solicita tus 50 llaves gratuitas escribiendo a buzon@lumenpax.com.
+            {cDict.pastoral_desc || "Si eres sacerdote o párroco y deseas acompañar a tu comunidad parroquial con LumenPax, solicita tus 50 llaves gratuitas escribiendo a buzon@lumenpax.com."}
           </p>
           <a
             href="mailto:buzon@lumenpax.com?subject=Solicitud%20de%20Llave%20Pastoral%20%E2%80%94%20LumenPax&body=Paz%20y%20bien.%20Soy%20el%20Padre%20[Nombre],%20sacerdote%20en%20la%20Parroquia%20[Nombre%20del%20templo]%20en%20[Ciudad,%20Pa%C3%ADs].%20Solicito%20la%20activaci%C3%B3n%20de%20llaves%20pastorales%20para%20acompa%C3%B1ar%20a%20mi%20comunidad."
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 hover:bg-black/5 dark:hover:bg-[#27272A]/50 px-4 py-2.5 rounded-xl transition-all"
           >
             <Mail size={14} />
-            <span>Solicitar Llaves Pastorales</span>
+            <span>{cDict.pastoral_btn || "Solicitar Llaves Pastorales"}</span>
           </a>
         </section>
 
         {/* 7. TÉRMINOS LEGALES Y CONDICIONES (DISCLAIMER AL PIE) */}
         <footer className="pt-6 border-t border-[#E5DFD3] dark:border-[#27272A] text-center">
           <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed font-sans max-w-xl mx-auto">
-            LumenPax es una plataforma devocional independiente. El compromiso de custodia es un acompañamiento voluntario que sostiene la infraestructura de este santuario digital.
+            {cDict.legal_disclaimer || "LumenPax es una plataforma devocional independiente. El compromiso de custodia es un acompañamiento voluntario que sostiene la infraestructura de este santuario digital."}
           </p>
         </footer>
       </div>
@@ -1089,13 +1085,13 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
               {dialogType === "custodio" && (
                 <>
                   <Flame className="text-[#D4AF37]" size={22} />
-                  <span>Compromiso de Custodia</span>
+                  <span>{cDict.dialog_custody_title || "Compromiso de Custodia"}</span>
                 </>
               )}
             </DialogTitle>
 
             <DialogDescription className="text-xs text-[#57534E] dark:text-[#A1A1AA] font-sans">
-              Tu compromiso permite mantener encendida la luz de este santuario digital.
+              {cDict.dialog_custody_desc || "Tu compromiso permite mantener encendida la luz de este santuario digital."}
             </DialogDescription>
           </DialogHeader>
 
@@ -1103,13 +1099,13 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
             {dialogType === "custodio" && (
               <div className="space-y-4">
                 <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                  Se ha generado y vinculado tu <strong className="text-[#1C1917] dark:text-[#F4F4F5]">Llave de Custodio Única</strong>. Guárdala en un lugar seguro para restaurar tus privilegios en cualquier dispositivo de forma 100% anónima:
+                  {cDict.dialog_unique_key_intro || "Se ha generado y vinculado tu Llave de Custodio Única. Guárdala en un lugar seguro para restaurar tus privilegios en cualquier dispositivo de forma 100% anónima:"}
                 </p>
 
                 <div className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D4AF37]/40 flex items-center justify-between gap-3">
                   <div className="space-y-0.5">
                     <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
-                      Tu Llave Anónima
+                      {cDict.dialog_anonymous_key_label || "Tu Llave Anónima"}
                     </span>
                     <span className="font-mono text-base font-bold text-[#1C1917] dark:text-[#F4F4F5] block">
                       {activeCustodioKey || "LUMEN-CUSTODIO"}
@@ -1122,27 +1118,27 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
                     className="p-2.5 rounded-lg bg-black/5 dark:bg-black/40 hover:bg-black/10 dark:hover:bg-black/60 border border-black/10 dark:border-white/5 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
                   >
                     {copiedKey ? <Check size={14} /> : <Copy size={14} />}
-                    <span>{copiedKey ? "Copiada" : "Copiar"}</span>
+                    <span>{copiedKey ? (cDict.copied || "Copiada") : (cDict.copy || "Copiar")}</span>
                   </button>
                 </div>
 
                 <LiturgicalQrCode
                   value={activeCustodioKey || "LUMEN-CUSTODIO"}
-                  label="Escanea para respaldar o transferir tu llave"
+                  label={cDict.dialog_qr_label || "Escanea para respaldar o transferir tu llave"}
                 />
 
                 <div className="p-3.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-xs text-zinc-800 dark:text-zinc-200 space-y-1.5">
                   <p className="font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
                     <CheckCircle2 size={14} />
-                    <span>Privilegios Silenciosos activados en este altar:</span>
+                    <span>{cDict.dialog_privileges_active || "Privilegios Silenciosos activados en este altar:"}</span>
                   </p>
                   <ul className="text-[11px] text-[#57534E] dark:text-[#A1A1AA] list-disc list-inside space-y-0.5 pl-1">
-                    <li>Cirio encendido continuo sin caducidad de 7 días</li>
-                    <li>Hasta 3 intenciones activas en oración simultánea</li>
-                    <li>5 Llaves de acompañamiento para familiares</li>
-                    <li>Material descargable diario para estados</li>
-                    <li>Acervo sacro en alta resolución</li>
-                    <li>Modo Monástico nocturno</li>
+                    <li>{cDict.privilege_candle || "Cirio encendido continuo sin caducidad de 7 días"}</li>
+                    <li>{cDict.privilege_intentions || "Hasta 3 intenciones activas en oración simultánea"}</li>
+                    <li>{cDict.benefit_family_keys || "5 Llaves de acompañamiento para familiares"}</li>
+                    <li>{cDict.privilege_downloads || "Material descargable diario para estados"}</li>
+                    <li>{cDict.privilege_heritage || "Acervo sacro en alta resolución"}</li>
+                    <li>{cDict.privilege_monastic || "Modo Monástico nocturno"}</li>
                   </ul>
                 </div>
               </div>
@@ -1155,7 +1151,7 @@ export default function AjustesClient({ locale }: AjustesClientProps) {
               onClick={() => setDialogOpen(false)}
               className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#ded6c7] dark:hover:bg-[#323238] text-zinc-900 dark:text-zinc-200 font-semibold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-colors cursor-pointer"
             >
-              Cerrar
+              {cDict.close || "Cerrar"}
             </button>
           </div>
         </DialogContent>

@@ -3,9 +3,11 @@
 import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
 import { PRAYERS, getMysteryOfTheDay } from '../rezo/prayers';
-import { CheckCircle2, ChevronLeft, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ArrowLeft, ArrowRight, Sparkles, Bell } from 'lucide-react';
 import { trackNovenaStart } from '@/app/actions';
 import ThemeToggle from '@/components/ThemeToggle';
+import ReminderConsentModal from '@/components/ReminderConsentModal';
+import { getReminders, markReminderDayCompleted } from '@/lib/PrayerReminders';
 
 const SAINTS = [
   "Virgen del Carmen",
@@ -27,6 +29,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   const [novenaMode, setNovenaMode] = useState<'solo' | 'rosario'>('solo');
   const [fontSizeLevel, setFontSizeLevel] = useState<number>(1);
   const [activeIntention, setActiveIntention] = useState<string | null>(null);
+  const [showReminderModal, setShowReminderModal] = useState(false);
   
   // Rosary config
   const [beadIndex, setBeadIndex] = useState(0);
@@ -249,9 +252,19 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
           </div>
         </div>
 
+        {/* Botón: Activar recordatorio en la app */}
+        <button 
+          type="button"
+          onClick={() => setShowReminderModal(true)}
+          className="mt-4 w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-black/10 dark:border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-white/5 transition-all cursor-pointer active:scale-98 shadow-sm"
+        >
+          <Bell size={16} className="text-[#D4AF37]" />
+          <span>[ 🔔 Activar recordatorio en la app ]</span>
+        </button>
+
         <button 
           onClick={handleStart}
-          className="mt-8 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-4 rounded-2xl font-bold uppercase tracking-wider text-sm active:scale-95 transition-all shadow-[0_0_20px_rgba(212,175,55,0.25)] w-full flex justify-center items-center gap-2 min-h-[52px] cursor-pointer"
+          className="mt-4 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-4 rounded-2xl font-bold uppercase tracking-wider text-sm active:scale-95 transition-all shadow-[0_0_20px_rgba(212,175,55,0.25)] w-full flex justify-center items-center gap-2 min-h-[52px] cursor-pointer"
         >
           Iniciar Día 1
           <ArrowRight size={18} strokeWidth={2.5} />
@@ -431,7 +444,16 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
 
         <div className="fixed bottom-0 left-0 w-full p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] bg-gradient-to-t from-background via-background/95 to-transparent dark:from-[#121214] dark:via-[#121214]/95 dark:to-transparent flex justify-center z-40">
           <button 
-            onClick={() => setFlowState('completed')}
+            onClick={() => {
+              try {
+                const list = getReminders();
+                const novenas = list.filter(r => r.type === 'novena' && r.enabled);
+                novenas.forEach(r => markReminderDayCompleted(r.id));
+              } catch (e) {
+                console.warn(e);
+              }
+              setFlowState('completed');
+            }}
             className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm active:scale-95 transition-all shadow-[0_0_25px_rgba(212,175,55,0.35)] flex items-center gap-2 min-h-[52px] cursor-pointer"
           >
             <CheckCircle2 size={18} />
@@ -465,11 +487,36 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
             </Link>
           </div>
         </div>
+
+        {/* Modal de Consentimiento de Recordatorios */}
+        {showReminderModal && (
+          <ReminderConsentModal
+            isOpen={showReminderModal}
+            onClose={() => setShowReminderModal(false)}
+            type="novena"
+            title={`Novena: ${selectedSaint}`}
+            intention={activeIntention || undefined}
+            locale={displayLocale}
+          />
+        )}
       </main>
     );
   }
 
-  return null;
+  return (
+    <>
+      {showReminderModal && (
+        <ReminderConsentModal
+          isOpen={showReminderModal}
+          onClose={() => setShowReminderModal(false)}
+          type="novena"
+          title={`Novena: ${selectedSaint}`}
+          intention={activeIntention || undefined}
+          locale={displayLocale}
+        />
+      )}
+    </>
+  );
 }
 
 // Componentes SVG del Rosario

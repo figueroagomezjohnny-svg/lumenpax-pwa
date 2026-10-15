@@ -4,9 +4,8 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Crown, Info, User, Search, Pencil, MapPin, Calendar } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Crown, Info, User, Search, Pencil, MapPin, Calendar, Sun, Moon, Bell } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
-import { downloadCalendarEvent } from '@/lib/calendar';
 import { ui, type UiKey } from '@/lib/ui';
 import type { DailyLiturgy } from '@/lib/liturgy';
 import { countryDevotionMap, type SaintRecord, formatSaintTitle } from '@/lib/saints';
@@ -17,6 +16,17 @@ import LiturgicalImage from '@/components/LiturgicalImage';
 import { getCustodyTexts } from '@/lib/custody-i18n';
 import Onboarding from '@/components/Onboarding';
 import DelayedInstallToast from '@/components/DelayedInstallToast';
+import DevocionarioModal from '@/components/DevocionarioModal';
+import ReminderConsentModal from '@/components/ReminderConsentModal';
+import RemindersManagerModal from '@/components/RemindersManagerModal';
+import { 
+  getReminders, 
+  calculateReminderProgress, 
+  markReminderDayCompleted, 
+  startPrayerRemindersTicker, 
+  REMINDERS_CHANGED_EVENT, 
+  type PrayerReminder 
+} from '@/lib/PrayerReminders';
 
 
 const POPULAR_PATRONS = [
@@ -164,7 +174,47 @@ export default function AltarClient({
     title: string;
     description: string;
   } | null>(null);
-  const [calendarToast, setCalendarToast] = useState(false);
+  // Estados de Recordatorios y Notificaciones de Oración
+  const [remindersModalOpen, setRemindersModalOpen] = useState(false);
+  const [reminderConsentTarget, setReminderConsentTarget] = useState<{
+    isOpen: boolean;
+    type: 'novena' | 'candle' | 'rosary';
+    title: string;
+    intention?: string;
+  } | null>(null);
+  const [activeReminders, setActiveReminders] = useState<PrayerReminder[]>([]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    setActiveReminders(getReminders());
+    const handleSync = () => setActiveReminders(getReminders());
+    window.addEventListener(REMINDERS_CHANGED_EVENT, handleSync);
+    const stopTicker = startPrayerRemindersTicker(locale);
+    return () => {
+      window.removeEventListener(REMINDERS_CHANGED_EVENT, handleSync);
+      stopTicker();
+    };
+  }, [locale]);
+
+  // Estado del Devocionario Personal (Mañana y Noche)
+  const [isMorningHour, setIsMorningHour] = useState<boolean>(true);
+  const [devocionarioOpen, setDevocionarioOpen] = useState(false);
+  const [devocionarioMode, setDevocionarioMode] = useState<'morning' | 'night'>('morning');
+
+  useEffect(() => {
+    const updateHour = () => {
+      const h = new Date().getHours();
+      setIsMorningHour(h >= 5 && h < 18);
+    };
+    updateHour();
+    const interval = setInterval(updateHour, 60000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const openDevocionario = (mode: 'morning' | 'night') => {
+    setDevocionarioMode(mode);
+    setDevocionarioOpen(true);
+  };
 
   const categories = [
     { id: 'health', label: dict?.Categories?.health || 'Salud y Sanación' },
@@ -561,12 +611,24 @@ export default function AltarClient({
           </div>
         </div>
 
-        {/* Agrupación a la derecha: Toggle de Luz Alabastro / Noche Basalto, Selector de Idioma y [🌿 Misión] */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <ThemeToggle />
-            <LanguageSelector currentLocale={locale} />
-          </div>
+        {/* Agrupación a la derecha: Toggle de Luz Alabastro / Noche Basalto, Recordatorios, Selector de Idioma y [🌿 Misión] */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5">
+          <ThemeToggle />
+
+          {/* Botón de Gestión de Recordatorios de Oración */}
+          <button
+            type="button"
+            onClick={() => setRemindersModalOpen(true)}
+            className="relative p-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer"
+            title={dict?.Reminders?.reminders_panel_title || "Recordatorios de Oración"}
+          >
+            <Bell size={17} className={activeReminders.some(r => r.enabled) ? "text-[#78540B] dark:text-[#D4AF37]" : ""} />
+            {activeReminders.some(r => r.enabled && !calculateReminderProgress(r).isCompletedToday) && (
+              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#D4AF37] shadow-[0_0_6px_#D4AF37] animate-pulse" />
+            )}
+          </button>
+
+          <LanguageSelector currentLocale={locale} />
 
           <button
             type="button"
@@ -682,11 +744,11 @@ export default function AltarClient({
               </div>
             </div>
              
-            {/* Título debajo del arco con margen limpio */}
+            {/* Título debajo del arco con margen limpio sin truncar */}
             <button
               type="button"
               onClick={() => handleGoToFicha('patron')}
-              className="truncate max-w-[105px] sm:max-w-[125px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 text-center mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+              className="text-center leading-tight line-clamp-2 max-w-[145px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
               title={`Ver ficha devocional de ${formatSaintTitle(patronTitle, locale)}`}
             >
               {formatSaintTitle(patronTitle, locale)}
@@ -776,11 +838,11 @@ export default function AltarClient({
               </div>
             </div>
              
-            {/* Título debajo del arco con margen limpio */}
+            {/* Título debajo del arco con margen limpio sin truncar */}
             <button
               type="button"
               onClick={() => handleGoToFicha('marian')}
-              className="truncate max-w-[105px] sm:max-w-[125px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 text-center mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+              className="text-center leading-tight line-clamp-2 max-w-[145px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
               title={`Ver ficha devocional de ${formatSaintTitle(marianTitle, locale)}`}
             >
               {formatSaintTitle(marianTitle, locale)}
@@ -827,6 +889,118 @@ export default function AltarClient({
             <CalendarClock size={20} className="text-[#78540B] dark:text-[#D4AF37]" />
             <span>{t('start_novena')}</span>
           </button>
+
+          {/* BANNER DE "COMPROMISO PENDIENTE DE HOY" EN EL ALTAR */}
+          {(() => {
+            const pendingOrActive = activeReminders
+              .filter(r => r.enabled)
+              .map(r => ({ reminder: r, progress: calculateReminderProgress(r) }))
+              .filter(item => !item.progress.isExpired)
+              .sort((a, b) => (a.progress.isCompletedToday === b.progress.isCompletedToday ? 0 : a.progress.isCompletedToday ? 1 : -1));
+
+            if (pendingOrActive.length === 0) return null;
+            const { reminder: r, progress } = pendingOrActive[0];
+
+            return (
+              <div 
+                key={r.id} 
+                className="w-full rounded-2xl bg-[#18181B] text-[#F4F4F5] border border-[#D4AF37]/50 p-3 sm:p-3.5 shadow-md flex items-center justify-between gap-3 animate-in fade-in transition-all"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-9 h-9 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+                    <Bell size={18} className={!progress.isCompletedToday ? "animate-bounce" : ""} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-serif text-xs sm:text-sm font-bold text-zinc-100 truncate">
+                      {progress.totalDays > 0 ? (
+                        <>Día {progress.currentDay} de {progress.totalDays}: {r.title}</>
+                      ) : (
+                        <>{r.title}</>
+                      )}
+                    </p>
+                    <span className="text-[11px] text-[#D4AF37] font-serif block truncate mt-0.5">
+                      {progress.isCompletedToday
+                        ? (dict?.Reminders?.day_completed ? dict.Reminders.day_completed.replace('{day}', String(progress.currentDay)) : `✓ Día ${progress.currentDay} completado en paz`)
+                        : (dict?.Reminders?.pending_commitment || "Compromiso de oración pendiente para hoy")}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {!progress.isCompletedToday ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (r.type === 'novena') {
+                          router.push(`/${locale}/novena`);
+                        } else if (r.type === 'candle') {
+                          setPersonalIntentionsSheetOpen(true);
+                        } else if (r.type === 'devotional_morning') {
+                          openDevocionario('morning');
+                        } else if (r.type === 'devotional_evening') {
+                          openDevocionario('night');
+                        } else if (r.type === 'rosary') {
+                          router.push(`/${locale}/rezo`);
+                        }
+                        markReminderDayCompleted(r.id);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold text-xs uppercase tracking-wider transition-transform active:scale-95 cursor-pointer shadow-sm flex items-center gap-1"
+                    >
+                      <span>{dict?.Reminders?.pray_today || "Orar hoy →"}</span>
+                    </button>
+                  ) : (
+                    <span className="text-emerald-400 font-serif text-xs font-bold flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-xl">
+                      <Check size={13} />
+                      <span className="hidden sm:inline">Completado</span>
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
+          
+          {/* DÍPTICO DEL DEVOCIONARIO EN EL ALTAR (Mañana y Noche) */}
+          <div className="grid grid-cols-2 gap-3 w-full">
+            {/* Izquierda: Oración de la Mañana */}
+            <button
+              type="button"
+              onClick={() => openDevocionario('morning')}
+              className={`p-3 rounded-xl sm:rounded-2xl transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[58px] sm:min-h-[64px] shadow-sm ${
+                isMorningHour
+                  ? "border-2 border-[#D4AF37] bg-[#D4AF37]/15 dark:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#F3EFE6] shadow-[0_0_16px_rgba(212,175,55,0.25)] hover:bg-[#D4AF37]/25"
+                  : "border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/60 bg-white/70 dark:bg-[#1a1a1e] text-zinc-800 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37]"
+              }`}
+              title={dict.Devocionario?.morning_title || "Oración de la Mañana"}
+            >
+              <div className="flex items-center gap-1.5 font-bold font-serif text-xs sm:text-sm leading-tight">
+                <Sun size={16} className={isMorningHour ? "text-amber-500 fill-amber-500/20" : "text-[#78540B] dark:text-[#D4AF37]"} />
+                <span>{dict.Devocionario?.morning_title || "Oración de la Mañana"}</span>
+              </div>
+              <span className="text-[10px] sm:text-[11px] font-sans opacity-80 mt-0.5">
+                {dict.Devocionario?.morning_subtitle || "Al despertar"}
+              </span>
+            </button>
+
+            {/* Derecha: Oración de la Noche */}
+            <button
+              type="button"
+              onClick={() => openDevocionario('night')}
+              className={`p-3 rounded-xl sm:rounded-2xl transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[58px] sm:min-h-[64px] shadow-sm ${
+                !isMorningHour
+                  ? "border-2 border-[#D4AF37] bg-indigo-950/40 dark:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#F3EFE6] shadow-[0_0_16px_rgba(212,175,55,0.25)] hover:bg-[#D4AF37]/25"
+                  : "border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/60 bg-white/70 dark:bg-[#1a1a1e] text-zinc-800 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37]"
+              }`}
+              title={dict.Devocionario?.night_title || "Oración de la Noche"}
+            >
+              <div className="flex items-center gap-1.5 font-bold font-serif text-xs sm:text-sm leading-tight">
+                <Moon size={16} className={!isMorningHour ? "text-indigo-400 fill-indigo-400/20" : "text-[#78540B] dark:text-[#D4AF37]"} />
+                <span>{dict.Devocionario?.night_title || "Oración de la Noche"}</span>
+              </div>
+              <span className="text-[10px] sm:text-[11px] font-sans opacity-80 mt-0.5">
+                {dict.Devocionario?.night_subtitle || "Antes de dormir"}
+              </span>
+            </button>
+          </div>
           
           {/* Acceso a Mis Peticiones Personales */}
           <button 
@@ -907,7 +1081,7 @@ export default function AltarClient({
             </form>
             
             <div className="overflow-y-auto flex-1 pr-1 flex flex-col gap-2 mb-2">
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {(() => {
                   const query = customSaintText.trim().toLowerCase();
                   const dbList = initialSaints?.filter(s => 
@@ -922,7 +1096,7 @@ export default function AltarClient({
 
                     if (filteredDb.length === 0) {
                       return (
-                        <div className="col-span-2 text-center py-6 text-xs text-zinc-500 dark:text-zinc-400">
+                        <div className="col-span-1 sm:col-span-2 text-center py-6 text-xs text-zinc-500 dark:text-zinc-400">
                           <p className="mb-1 font-medium text-zinc-800 dark:text-zinc-200">No se encontraron resultados en el catálogo</p>
                           <p>Pulsa &ldquo;Elegir&rdquo; para colocar &ldquo;{customSaintText}&rdquo; como devoción en tu altar.</p>
                         </div>
@@ -933,7 +1107,7 @@ export default function AltarClient({
                       <button
                         key={saint.id}
                         onClick={() => selectSaint(saint)}
-                        className="p-2.5 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center gap-2 cursor-pointer"
+                        className="p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center gap-2.5 cursor-pointer py-3 h-auto min-h-[48px]"
                       >
                         {saint.image_url ? (
                           <img src={saint.image_url} alt={saint.title} className="w-6 h-6 rounded-full object-cover shrink-0" />
@@ -946,7 +1120,7 @@ export default function AltarClient({
                             )}
                           </div>
                         )}
-                        <span className="truncate">{saint.title}</span>
+                        <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">{saint.title}</span>
                       </button>
                     ));
                   }
@@ -957,7 +1131,7 @@ export default function AltarClient({
 
                   if (filteredPopular.length === 0) {
                     return (
-                      <div className="col-span-2 text-center py-6 text-xs text-zinc-500 dark:text-zinc-400">
+                      <div className="col-span-1 sm:col-span-2 text-center py-6 text-xs text-zinc-500 dark:text-zinc-400">
                         <p className="mb-1 font-medium text-zinc-800 dark:text-zinc-200">No se encontraron resultados</p>
                         <p>Pulsa &ldquo;Elegir&rdquo; para colocar &ldquo;{customSaintText}&rdquo; como devoción en tu altar.</p>
                       </div>
@@ -968,9 +1142,9 @@ export default function AltarClient({
                     <button
                       key={item}
                       onClick={() => selectSaint(item)}
-                      className="p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center justify-between cursor-pointer"
+                      className="p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center justify-between cursor-pointer py-3 h-auto min-h-[48px]"
                     >
-                      <span className="truncate">{formatSaintTitle(item, locale)}</span>
+                      <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">{formatSaintTitle(item, locale)}</span>
                     </button>
                   ));
                 })()}
@@ -1050,33 +1224,7 @@ export default function AltarClient({
                 {isSaving ? t('sheet_saving') : t('sheet_confirm')}
               </button>
 
-              {(pendingAction === 'cirio' || pendingAction === 'novena') && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    const causeTitle = newText.trim() || t('sheet_title');
-                    const title = pendingAction === 'novena'
-                      ? (dict?.Calendar?.novena_event_title ? dict.Calendar.novena_event_title.replace('{title}', causeTitle) : `LumenPax — Novena: ${causeTitle}`)
-                      : (dict?.Calendar?.candle_event_title || 'LumenPax — Cirio de Oración (9 Días)');
-                    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.app';
-                    const desc = dict?.Calendar?.event_description
-                      ? `${dict.Calendar.event_description} ${origin}`
-                      : `Momento diario de recogimiento y oración. Abre tu altar: ${origin}`;
-                    downloadCalendarEvent({
-                      title,
-                      description: desc,
-                      url: origin,
-                      days: 9,
-                    });
-                    setCalendarToast(true);
-                    setTimeout(() => setCalendarToast(false), 4000);
-                  }}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-black/30 transition-all cursor-pointer active:scale-95"
-                >
-                  <Calendar size={15} className="text-[#D4AF37]" />
-                  <span>{dict?.Calendar?.add_reminder_9days || "[ 📅 Añadir recordatorio a mi calendario (9 Días) ]"}</span>
-                </button>
-              )}
+
               {(saveError || !newText.trim()) && (
                 <p role="alert" className={`text-xs text-center ${saveError ? 'text-red-500' : 'text-zinc-500 dark:text-zinc-400'}`}>
                   {saveError || t('sheet_required')}
@@ -1147,32 +1295,25 @@ export default function AltarClient({
             )}
 
             <div className="flex flex-col gap-2.5 mt-4">
-              {/* Botón Secundario: Añadir recordatorio a mi calendario (9 Días) */}
+              {/* Botón: Activar recordatorio en la app */}
               <button
                 type="button"
                 onClick={() => {
-                  const title = calendarConfirmation.type === 'novena'
-                    ? (dict?.Calendar?.novena_event_title 
-                        ? dict.Calendar.novena_event_title.replace('{title}', calendarConfirmation.description || 'Intención')
-                        : `LumenPax — Novena: ${calendarConfirmation.description || 'Intención'}`)
-                    : (dict?.Calendar?.candle_event_title || "LumenPax — Cirio de Oración (9 Días)");
-                  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.app';
-                  const desc = dict?.Calendar?.event_description
-                    ? `${dict.Calendar.event_description} ${origin}`
-                    : `Momento diario de recogimiento y oración. Abre tu altar: ${origin}`;
-                  downloadCalendarEvent({
-                    title,
-                    description: desc,
-                    url: origin,
-                    days: 9,
+                  const targetTitle = calendarConfirmation.type === 'novena'
+                    ? (calendarConfirmation.description ? `Novena por ${calendarConfirmation.description}` : "Novena de Oración")
+                    : (calendarConfirmation.description ? `Cirio por ${calendarConfirmation.description}` : "Cirio de Oración");
+                  setReminderConsentTarget({
+                    isOpen: true,
+                    type: calendarConfirmation.type === 'novena' ? 'novena' : 'candle',
+                    title: targetTitle,
+                    intention: calendarConfirmation.description
                   });
-                  setCalendarToast(true);
-                  setTimeout(() => setCalendarToast(false), 4000);
+                  setCalendarConfirmation(null);
                 }}
-                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
+                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-[#D4AF37]/50 hover:border-[#D4AF37] text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
               >
-                <Calendar size={16} className="text-[#D4AF37]" />
-                <span>{dict?.Calendar?.add_reminder_9days || "[ 📅 Añadir recordatorio a mi calendario (9 Días) ]"}</span>
+                <Bell size={16} className="text-[#D4AF37]" />
+                <span>{dict?.Reminders?.activate_btn || "[ 🔔 Activar recordatorio en la app ]"}</span>
               </button>
 
               {/* Botón Principal: Continuar */}
@@ -1195,17 +1336,6 @@ export default function AltarClient({
         </div>
       )}
 
-      {/* Toast de confirmación de calendario */}
-      {calendarToast && (
-        <div 
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[140] bg-[#18181B]/95 text-[#F4F4F5] border border-[#D4AF37]/50 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md px-5 py-3 rounded-full flex items-center gap-2.5 text-xs sm:text-sm font-medium animate-in fade-in slide-in-from-bottom-3 duration-300 pointer-events-none"
-        >
-          <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
-          <span>{dict?.Calendar?.event_scheduled || "¡Recordatorio añadido a tu calendario!"}</span>
-        </div>
-      )}
 
       {/* MODAL 4: MIS PETICIONES PERSONALES */}
       {personalIntentionsSheetOpen && (
@@ -1371,6 +1501,41 @@ export default function AltarClient({
 
       {/* RECORDATORIO DE INSTALACIÓN PWA DIFERIDO Y NO INTRUSIVO (>= 3 sesiones) */}
       {!showOnboarding && <DelayedInstallToast locale={locale} />}
+
+      {/* LECTOR Y GESTOR DEL DEVOCIONARIO PERSONAL */}
+      <DevocionarioModal
+        isOpen={devocionarioOpen}
+        onClose={() => setDevocionarioOpen(false)}
+        initialMode={devocionarioMode}
+        locale={locale}
+        patronTitle={patronTitle}
+        patronPrayer={initialSaints?.find(s => s.title.toLowerCase() === patronTitle.toLowerCase() || s.canonical_name.toLowerCase() === patronTitle.toLowerCase())?.prayer || null}
+        marianTitle={marianTitle}
+        marianPrayer={initialSaints?.find(s => s.title.toLowerCase() === marianTitle.toLowerCase() || s.canonical_name.toLowerCase() === marianTitle.toLowerCase())?.prayer || null}
+      />
+
+      {/* MODAL DE CONSENTIMIENTO DE RECORDATORIOS */}
+      {reminderConsentTarget && reminderConsentTarget.isOpen && (
+        <ReminderConsentModal
+          isOpen={reminderConsentTarget.isOpen}
+          onClose={() => setReminderConsentTarget(null)}
+          type={reminderConsentTarget.type}
+          title={reminderConsentTarget.title}
+          intention={reminderConsentTarget.intention}
+          locale={locale}
+          dict={dict}
+        />
+      )}
+
+      {/* PANEL DE GESTIÓN DE RECORDATORIOS DEL USUARIO */}
+      {remindersModalOpen && (
+        <RemindersManagerModal
+          isOpen={remindersModalOpen}
+          onClose={() => setRemindersModalOpen(false)}
+          locale={locale}
+          dict={dict}
+        />
+      )}
     </div>
   )
 }

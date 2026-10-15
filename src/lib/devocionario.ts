@@ -1,0 +1,507 @@
+import { CATECHISM_PRAYERS, getCatechismPrayerData, CatechismPrayer } from './catechismPrayers';
+
+export interface DevocionarioRoutineConfig {
+  signum_crucis?: boolean;
+  morning_offering?: boolean;
+  pater_noster?: boolean;
+  ave_maria?: boolean;
+  gloria_patri?: boolean;
+  credo?: boolean;
+  salve_regina?: boolean;
+  guardian_angel?: boolean;
+  act_of_contrition?: boolean;
+  angelus?: boolean;
+  anima_christi?: boolean;
+  veni_sancte_spiritus?: boolean;
+  sub_tuum_praesidium?: boolean;
+  patron_saint?: boolean;
+  marian_devotion?: boolean;
+  examination_conscience?: boolean;
+  night_rest?: boolean;
+  psalm_91?: boolean;
+  [key: string]: boolean | undefined;
+}
+
+export interface DevocionarioConfig {
+  morning: DevocionarioRoutineConfig;
+  night: DevocionarioRoutineConfig;
+}
+
+export const DEFAULT_DEVOCIONARIO_CONFIG: DevocionarioConfig = {
+  morning: {
+    signum_crucis: true,
+    morning_offering: true,
+    pater_noster: true,
+    ave_maria: true,
+    gloria_patri: true,
+    guardian_angel: true,
+    sub_tuum_praesidium: true,
+    patron_saint: true,
+    credo: false,
+    salve_regina: false,
+    act_of_contrition: false,
+    angelus: false,
+    anima_christi: false,
+    veni_sancte_spiritus: false,
+  },
+  night: {
+    signum_crucis: true,
+    act_of_contrition: true,
+    pater_noster: true,
+    ave_maria: true,
+    gloria_patri: true,
+    guardian_angel: true,
+    salve_regina: true,
+    marian_devotion: true,
+    examination_conscience: false,
+    night_rest: false,
+    psalm_91: false,
+    credo: false,
+    angelus: false,
+    anima_christi: false,
+    veni_sancte_spiritus: false,
+    sub_tuum_praesidium: false,
+  },
+};
+
+export const DEVOCIONARIO_STORAGE_KEY = "lumenpax_devocionario_config";
+
+export function getDevocionarioConfig(): DevocionarioConfig {
+  if (typeof window === "undefined") return DEFAULT_DEVOCIONARIO_CONFIG;
+  try {
+    const raw = localStorage.getItem(DEVOCIONARIO_STORAGE_KEY);
+    if (!raw) return DEFAULT_DEVOCIONARIO_CONFIG;
+    const parsed = JSON.parse(raw);
+    return {
+      morning: {
+        ...DEFAULT_DEVOCIONARIO_CONFIG.morning,
+        ...(parsed.morning || {}),
+      },
+      night: {
+        ...DEFAULT_DEVOCIONARIO_CONFIG.night,
+        ...(parsed.night || {}),
+      },
+    };
+  } catch {
+    return DEFAULT_DEVOCIONARIO_CONFIG;
+  }
+}
+
+export function saveDevocionarioConfig(config: DevocionarioConfig): void {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(DEVOCIONARIO_STORAGE_KEY, JSON.stringify(config));
+  } catch (e) {
+    console.error("Error saving devocionario config", e);
+  }
+}
+
+export interface DevocionarioLocaleTexts {
+  morningTitle: string;
+  morningSubtitle: string;
+  nightTitle: string;
+  nightSubtitle: string;
+  configureBtn: string;
+  manageTitle: string;
+  catechismTitle: string;
+  catechismSubtitle: string;
+  morningRoutine: string;
+  nightRoutine: string;
+  saveBtn: string;
+  savedToast: string;
+  closeBtn: string;
+  goToSaintsBtn: string;
+  patronFallbackTitle: string;
+  marianFallbackTitle: string;
+  amen: string;
+  latinSwitch: string;
+  tabReader: string;
+  tabCatechism: string;
+  tabConfigure: string;
+  addMorningBtn: string;
+  removeMorningBtn: string;
+  addNightBtn: string;
+  removeNightBtn: string;
+  inMorningBadge: string;
+  inNightBadge: string;
+  morningPrayers: {
+    morning_offering: { title: string; content: string };
+    guardian_angel: { title: string; content: string };
+    patron_saint: { titleTemplate: string; defaultContent: string };
+  };
+  nightPrayers: {
+    examination_conscience: { title: string; content: string };
+    night_rest: { title: string; content: string };
+    psalm_91: { title: string; content: string };
+    marian_devotion: { titleTemplate: string; defaultContent: string };
+  };
+}
+
+export const DEVOCIONARIO_TEXTS: Record<string, DevocionarioLocaleTexts> = {
+  es: {
+    morningTitle: "Oración de la Mañana",
+    morningSubtitle: "Al despertar",
+    nightTitle: "Oración de la Noche",
+    nightSubtitle: "Antes de dormir",
+    configureBtn: "Configurar",
+    manageTitle: "Gestionar mi Devocionario",
+    catechismTitle: "Oraciones del Catecismo",
+    catechismSubtitle: "Las 12 oraciones tradicionales de la Iglesia Católica",
+    morningRoutine: "Rutina del Alba",
+    nightRoutine: "Rutina del Ocaso",
+    saveBtn: "Guardar Cambios",
+    savedToast: "Devocionario actualizado con éxito",
+    closeBtn: "Cerrar",
+    goToSaintsBtn: "Ver oraciones en el Santoral",
+    patronFallbackTitle: "Santo Patrono",
+    marianFallbackTitle: "Santísima Virgen María",
+    amen: "Amén.",
+    latinSwitch: "Latín",
+    tabReader: "Lector",
+    tabCatechism: "Catecismo",
+    tabConfigure: "Configurar",
+    addMorningBtn: "+ Mañana",
+    removeMorningBtn: "✓ En Mañana",
+    addNightBtn: "+ Noche",
+    removeNightBtn: "✓ En Noche",
+    inMorningBadge: "En Mañana",
+    inNightBadge: "En Noche",
+    morningPrayers: {
+      morning_offering: {
+        title: "Ofrecimiento del Día",
+        content: "Señor mío y Dios mío, en el silencio de este nuevo día que nace, vengo a pedirte paz, sabiduría y fortaleza. Te ofrezco mis pensamientos, palabras, trabajos, alegrías y sufrimientos de esta jornada, en unión con el Sacrificio de Cristo en la Santa Misa. Concédeme vivirla bajo tu santa mirada y en caridad con mis hermanos."
+      },
+      guardian_angel: {
+        title: "Ángel de la Guarda",
+        content: "Ángel de Dios, que eres mi custodio, pues la piedad divina me ha encomendado a ti: ilumíname, guárdame, rígeme y gobiérname en este día. Líbrame del pecado y guíame en el camino del Señor."
+      },
+      patron_saint: {
+        titleTemplate: "Oración a {name}",
+        defaultContent: "Glorioso intercesor mío, que gozas de la presencia celestial de Dios: encomiendo a tu custodia mi vocación, mi familia y mi trabajo en este día. Alcánzame la gracia de imitar tus virtudes de fidelidad, humildad y devoción, y asísteme en la hora de la dificultad."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Breve Examen de Conciencia",
+        content: "Señor Jesús, Luz del mundo, al caer la noche me pongo en tu presencia. Te doy gracias por la vida, el pan y las bendiciones de hoy. Pido humildemente tu perdón por las faltas de amor, paciencia, perdón o fidelidad que haya cometido. Purifica mi corazón y renueva en mí un espíritu recto."
+      },
+      night_rest: {
+        title: "Oración de Descanso",
+        content: "En tus manos, Señor, encomiendo mi espíritu; Tú nos has redimido, Señor, Dios fiel. Guarda, Señor, nuestro sueño; vela sobre nosotros mientras descansamos, para que velemos con Cristo y descansemos en su paz. Concédenos una noche tranquila y una santa muerte."
+      },
+      psalm_91: {
+        title: "Salmo 91 — El Amparo del Altísimo",
+        content: "Tú que habitas al amparo del Altísimo, y resides a la sombra del Todopoderoso, di al Señor: «Refugio mío, alcázar mío, Dios mío en quien confío». Te cubrirá con sus plumas, bajo sus alas te refugiarás: su fidelidad es escudo y armadura. No temerás el espanto nocturno ni la flecha que vuela de día."
+      },
+      marian_devotion: {
+        titleTemplate: "Oración a {name}",
+        defaultContent: "Bajo tu amparo nos acogemos, Santa Madre de Dios; no desprecies las súplicas que te dirigimos en nuestras necesidades, antes bien, líbranos de todo peligro, ¡oh Virgen gloriosa y bendita! Ruega por nosotros para que seamos dignos de alcanzar las promesas de Nuestro Señor Jesucristo."
+      }
+    }
+  },
+  en: {
+    morningTitle: "Morning Prayer",
+    morningSubtitle: "Upon waking",
+    nightTitle: "Night Prayer",
+    nightSubtitle: "Before sleeping",
+    configureBtn: "Configure",
+    manageTitle: "Manage Devotional",
+    catechismTitle: "Catechism Prayers",
+    catechismSubtitle: "The 12 traditional prayers of the Catholic Church",
+    morningRoutine: "Dawn Routine",
+    nightRoutine: "Dusk Routine",
+    saveBtn: "Save Changes",
+    savedToast: "Devotional updated successfully",
+    closeBtn: "Close",
+    goToSaintsBtn: "Explore prayers in the Saints Catalog",
+    patronFallbackTitle: "Patron Saint",
+    marianFallbackTitle: "Blessed Virgin Mary",
+    amen: "Amen.",
+    latinSwitch: "Latin",
+    tabReader: "Reader",
+    tabCatechism: "Catechism",
+    tabConfigure: "Configure",
+    addMorningBtn: "+ Morning",
+    removeMorningBtn: "✓ In Morning",
+    addNightBtn: "+ Night",
+    removeNightBtn: "✓ In Night",
+    inMorningBadge: "In Morning",
+    inNightBadge: "In Night",
+    morningPrayers: {
+      morning_offering: {
+        title: "Morning Offering",
+        content: "My Lord and my God, in the stillness of this new day, I come to ask You for peace, wisdom, and strength. I offer You all my prayers, works, joys, and sufferings of this day, united with the Sacrifice of Christ in the Holy Mass. Grant that I may walk throughout this day in Your holy presence and in charity toward all."
+      },
+      guardian_angel: {
+        title: "Guardian Angel",
+        content: "Angel of God, my guardian dear, to whom God's love commits me here: ever this day be at my side, to light and guard, to rule and guide. Deliver me from all sin and direct my steps along the way of the Lord."
+      },
+      patron_saint: {
+        titleTemplate: "Prayer to {name}",
+        defaultContent: "Glorious intercessor, standing in the heavenly presence of God: I entrust to your care my vocation, my home, and my work this day. Obtain for me the grace to imitate your faith, humility, and steadfast love, and assist me in every moment of need."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Brief Examination of Conscience",
+        content: "Lord Jesus, Light of the world, as darkness falls I place myself in Your holy presence. I thank You for life, bread, and every grace bestowed today. I humbly ask forgiveness for any failure of charity, patience, or faith. Cleanse my heart and renew within me a steadfast spirit."
+      },
+      night_rest: {
+        title: "Night Rest Prayer",
+        content: "Into Your hands, Lord, I commend my spirit; You have redeemed us, Lord, faithful God. Protect us, Lord, while awake, and watch over us while asleep, that we may keep watch with Christ and rest in His peace. Grant us a quiet night and a holy death."
+      },
+      psalm_91: {
+        title: "Psalm 91 — Shelter of the Most High",
+        content: "You who dwell in the shelter of the Most High, who abide in the shadow of the Almighty, say to the Lord, «My refuge, my fortress, my God in whom I trust». He will conceal you with His pinions, and under His wings you will find refuge: His faithfulness is a shield and buckler. You will not fear the terror of the night nor the arrow that flies by day."
+      },
+      marian_devotion: {
+        titleTemplate: "Prayer to {name}",
+        defaultContent: "We fly to thy protection, O Holy Mother of God; despise not our petitions in our necessities, but deliver us always from all dangers, O glorious and blessed Virgin. Pray for us, that we may be made worthy of the promises of Christ."
+      }
+    }
+  },
+  pt: {
+    morningTitle: "Oração da Manhã",
+    morningSubtitle: "Ao acordar",
+    nightTitle: "Oração da Noite",
+    nightSubtitle: "Antes de dormir",
+    configureBtn: "Configurar",
+    manageTitle: "Gerenciar Devocionário",
+    catechismTitle: "Orações do Catecismo",
+    catechismSubtitle: "As 12 orações tradicionais da Igreja Católica",
+    morningRoutine: "Rotina da Manhã",
+    nightRoutine: "Rotina da Noite",
+    saveBtn: "Salvar Alterações",
+    savedToast: "Devocionário atualizado com sucesso",
+    closeBtn: "Fechar",
+    goToSaintsBtn: "Ver orações no Santoral",
+    patronFallbackTitle: "Santo Padroeiro",
+    marianFallbackTitle: "Santíssima Virgem Maria",
+    amen: "Amém.",
+    latinSwitch: "Latim",
+    tabReader: "Leitor",
+    tabCatechism: "Catecismo",
+    tabConfigure: "Configurar",
+    addMorningBtn: "+ Manhã",
+    removeMorningBtn: "✓ Na Manhã",
+    addNightBtn: "+ Noite",
+    removeNightBtn: "✓ Na Noite",
+    inMorningBadge: "Na Manhã",
+    inNightBadge: "Na Noite",
+    morningPrayers: {
+      morning_offering: {
+        title: "Oferecimento do Dia",
+        content: "Meu Senhor e meu Deus, no silêncio deste novo dia, venho pedir-Vos paz, sabedoria e fortaleza. Ofereço-Vos meus pensamentos, palavras, obras, alegrias e sofrimentos deste dia, em união com o Santo Sacrifício de Cristo no altar. Concedei-me viver sob Vosso olhar paterno e em caridade para com o próximo."
+      },
+      guardian_angel: {
+        title: "Santo Anjo da Guarda",
+        content: "Santo Anjo do Senhor, meu zeloso guardião, se a ti me confiou a piedade divina, sempre me rege, me guarda, me governa e me ilumina. Afasta-me do pecado e conduz meus passos no caminho da salvação."
+      },
+      patron_saint: {
+        titleTemplate: "Oração a {name}",
+        defaultContent: "Glorioso intercessor, que contemplais a face de Deus no Céu: entrego aos vossos cuidados minha família, meu trabalho e minha vida neste dia. Alcançai-me a graça de seguir vosso exemplo de fé e santidade, e socorrei-me em minhas provações."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Breve Exame de Consciência",
+        content: "Senhor Jesus, Luz do mundo, ao cair da noite coloco-me em Vossa santa presença. Dou-Vos graças pela vida, pelo sustento e pelas bênçãos deste dia. Peço perdão por todas as minhas faltas de amor, paciência e pureza. Lavai o meu coração e dai-me a Vossa graça."
+      },
+      night_rest: {
+        title: "Oração de Descanso",
+        content: "Em vossas mãos, Senhor, entrego o meu espírito; Vós nos redimistes, Senhor, Deus fiel. Guardai-nos, Senhor, ao despertar e protegei-nos ao dormir, para que vigiemos com Cristo e descansemos na sua paz. Concedei-nos uma noite tranquila e um fim abençoado."
+      },
+      psalm_91: {
+        title: "Salmo 91 — Refúgio do Altíssimo",
+        content: "Aquele que habita no esconderijo do Altíssimo, à sombra do Onipotente descansará. Direi do Senhor: «Ele é o meu refúgio e a minha fortaleza, o meu Deus, em quem confio». Ele te cobrirá com as suas penas, e debaixo das suas asas te confiarás: a sua verdade é escudo e broquel. Não terás medo do terror da noite nem da seta que voa de dia."
+      },
+      marian_devotion: {
+        titleTemplate: "Oração a {name}",
+        defaultContent: "À vossa proteção recorremos, Santa Mãe de Deus; não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita. Rogai por nós, para que sejamos dignos das promessas de Cristo."
+      }
+    }
+  },
+  it: {
+    morningTitle: "Preghiera del Mattino",
+    morningSubtitle: "Al risveglio",
+    nightTitle: "Preghiera della Notte",
+    nightSubtitle: "Prima di dormire",
+    configureBtn: "Configura",
+    manageTitle: "Gestisci Devozionale",
+    catechismTitle: "Preghiere del Catechismo",
+    catechismSubtitle: "Le 12 preghiere tradizionali della Chiesa Cattolica",
+    morningRoutine: "Routine dell'Alba",
+    nightRoutine: "Routine del Tramonto",
+    saveBtn: "Salva Modifiche",
+    savedToast: "Devozionale aggiornato con successo",
+    closeBtn: "Chiudi",
+    goToSaintsBtn: "Vedi preghiere nel Santorale",
+    patronFallbackTitle: "Santo Patrono",
+    marianFallbackTitle: "Beata Vergine Maria",
+    amen: "Amen.",
+    latinSwitch: "Latino",
+    tabReader: "Lettore",
+    tabCatechism: "Catechismo",
+    tabConfigure: "Configura",
+    addMorningBtn: "+ Mattino",
+    removeMorningBtn: "✓ Al Mattino",
+    addNightBtn: "+ Notte",
+    removeNightBtn: "✓ Alla Notte",
+    inMorningBadge: "Al Mattino",
+    inNightBadge: "Alla Notte",
+    morningPrayers: {
+      morning_offering: {
+        title: "Offerta del Giorno",
+        content: "Signore mio e Dio mio, nel silenzio di questo nuovo giorno vengo a chiederti pace, sapienza e forza. Ti offro i miei pensieri, le mie parole, le mie azioni, le gioie e le sofferenze di questa giornata, unito al Santo Sacrificio di Cristo. Donami di vivere oggi sotto il tuo sguardo di misericordia e in fraterna carità."
+      },
+      guardian_angel: {
+        title: "Angelo di Dio",
+        content: "Angelo di Dio, che sei il mio custode, illumina, custodisci, reggi e governa me, che ti fui affidato dalla pietà celeste. Proteggimi da ogni male e guidami per i sentieri del Signore."
+      },
+      patron_saint: {
+        titleTemplate: "Preghiera a {name}",
+        defaultContent: "Glorioso mio intercessore, che contempli la luce di Dio nel Cielo: affido alla tua protezione la mia vita, la mia casa e le mie fatiche di oggi. Ottienimi la grazia di camminare sulle tue orme di santità e umiltà, e assistimi in ogni necessità."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Breve Esame di Coscienza",
+        content: "Signore Gesù, Luce vera, al tramonto del sole mi pongo davanti a Te. Ti ringrazio per i doni e le grazie che oggi mi hai elargito. Ti chiedo perdono per ogni mancanza di amore, di pazienza e di speranza. Rinnova il mio cuore e custodiscimi nella tua pace."
+      },
+      night_rest: {
+        title: "Preghiera di Riposo",
+        content: "Nelle tue mani, Signore, raccomando il mio spirito; Tu ci hai redenti, Signore, Dio di verità. Custodiscici, Signore, nel vegliare e proteggici nel dormire, per vegliare con Cristo e riposare nella pace. Donaci una notte serena e un riposo ristoratore."
+      },
+      psalm_91: {
+        title: "Salmo 91 — Il Rifugio dell'Altissimo",
+        content: "Tu che abiti al riparo dell'Altissimo e dimori all'ombra dell'Onnipotente, di' al Signore: «Mio rifugio e mia fortezza, mio Dio in cui confido». Egli ti coprirà con le sue penne, sotto le sue ali troverai rifugio: la sua fedeltà è scudo e corazza. Non temerai il terrore della notte né la freccia che vola di giorno."
+      },
+      marian_devotion: {
+        titleTemplate: "Preghiera a {name}",
+        defaultContent: "Sotto la tua protezione cerchiamo rifugio, Santa Madre di Dio; non disprezzare le suppliche di noi che siamo nella prova, ma liberaci da ogni pericolo, o Vergine gloriosa e benedetta. Prega per noi, affinché siamo resi degni delle promesse di Cristo."
+      }
+    }
+  },
+  fr: {
+    morningTitle: "Prière du Matin",
+    morningSubtitle: "Au réveil",
+    nightTitle: "Prière du Soir",
+    nightSubtitle: "Avant de dormir",
+    configureBtn: "Configurer",
+    manageTitle: "Gérer le Dévotionnaire",
+    catechismTitle: "Prières du Catéchisme",
+    catechismSubtitle: "Les 12 prières traditionnelles de l'Église Catholique",
+    morningRoutine: "Routine de l'Aube",
+    nightRoutine: "Routine du Crépuscule",
+    saveBtn: "Enregistrer les modifications",
+    savedToast: "Dévotionnaire mis à jour avec succès",
+    closeBtn: "Fermer",
+    goToSaintsBtn: "Voir les prières dans le Sanctoral",
+    patronFallbackTitle: "Saint Patron",
+    marianFallbackTitle: "Très Sainte Vierge Marie",
+    amen: "Amen.",
+    latinSwitch: "Latin",
+    tabReader: "Lecteur",
+    tabCatechism: "Catéchisme",
+    tabConfigure: "Configurer",
+    addMorningBtn: "+ Matin",
+    removeMorningBtn: "✓ Au Matin",
+    addNightBtn: "+ Soir",
+    removeNightBtn: "✓ Au Soir",
+    inMorningBadge: "Au Matin",
+    inNightBadge: "Au Soir",
+    morningPrayers: {
+      morning_offering: {
+        title: "Offrande du Jour",
+        content: "Mon Seigneur et mon Dieu, dans le silence de ce jour naissant, je viens te demander la paix, la sagesse et la force. Je t'offre mes pensées, mes paroles, mes travaux, mes joies et mes peines de cette journée, en union avec le Sacrifice du Christ à la Messe. Accorde-moi de vivre cette journée sous ton regard d'amour et dans la charité."
+      },
+      guardian_angel: {
+        title: "Ange Gardien",
+        content: "Ange de Dieu, qui es mon gardien, et à qui la bonté divine m'a confié: éclaire-moi, protège-moi, guide-moi et gouverne-moi en ce jour. Préserve-moi de tout péché et conduis-moi vers le Seigneur."
+      },
+      patron_saint: {
+        titleTemplate: "Prière à {name}",
+        defaultContent: "Glorieux intercesseur, qui contemplez la gloire de Dieu au Ciel: je confie à votre bienveillante garde ma journée, mes proches et mes devoirs. Obtenez-moi la grâce d'imiter votre ferveur et votre fidélité, et soutenez-moi dans l'épreuve."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Bref Examen de Conscience",
+        content: "Seigneur Jésus, Lumière du monde, au terme de ce jour je me place devant Toi. Je te rends grâce pour la vie, le pain et chaque bienfait reçu aujourd'hui. Je te demande humblement pardon pour mes manquements à l'amour, à la patience et à la vérité. Purifie mon cœur et donne-moi ta paix."
+      },
+      night_rest: {
+        title: "Prière de Repos",
+        content: "En tes mains, Seigneur, je remets mon esprit; Tu nous as rachetés, Seigneur, Dieu de vérité. Garde-nous, Seigneur, éveillés et protège-nous endormis, pour veiller avec le Christ et reposer en paix. Accorde-nous une nuit calme et une fin sainte."
+      },
+      psalm_91: {
+        title: "Psaume 91 — L'Abri du Très-Haut",
+        content: "Toi qui habites sous l'abri du Très-Haut et reposes à l'ombre du Tout-Puissant, dis au Seigneur: «Mon refuge, mon rempart, mon Dieu en qui je me confie». Il te couvrira de ses ailes, tu trouveras un refuge sous ses plumes: sa fidélité est une armure et un bouclier. Tu ne craindras ni les terreurs de la nuit, ni la flèche qui vole de jour."
+      },
+      marian_devotion: {
+        titleTemplate: "Prière à {name}",
+        defaultContent: "Sous l'abri de ta miséricorde, nous nous réfugions, Sainte Mère de Dieu; ne méprise pas nos prières dans nos détresses, mais délivre-nous toujours de tout danger, ô Vierge glorieuse et bénie. Prie pour nous, afin que nous devenions dignes des promesses du Christ."
+      }
+    }
+  },
+  pl: {
+    morningTitle: "Modlitwa Poranna",
+    morningSubtitle: "Po przebudzeniu",
+    nightTitle: "Modlitwa Wieczorna",
+    nightSubtitle: "Przed snem",
+    configureBtn: "Konfiguruj",
+    manageTitle: "Zarządzaj Modlitewnikiem",
+    catechismTitle: "Modlitwy Katechizmu",
+    catechismSubtitle: "12 tradycyjnych modlitw Kościoła Katolickiego",
+    morningRoutine: "Modlitwy Świtu",
+    nightRoutine: "Modlitwy Zmierzchu",
+    saveBtn: "Zapisz Zmiany",
+    savedToast: "Modlitewnik został pomyślnie zaktualizowany",
+    closeBtn: "Zamknij",
+    goToSaintsBtn: "Zobacz modlitwy w Kalendarzu Świętych",
+    patronFallbackTitle: "Święty Patron",
+    marianFallbackTitle: "Najświętsza Maryja Panna",
+    amen: "Amen.",
+    latinSwitch: "Łacina",
+    tabReader: "Czytnik",
+    tabCatechism: "Katechizm",
+    tabConfigure: "Konfiguruj",
+    addMorningBtn: "+ Poranek",
+    removeMorningBtn: "✓ W Poranku",
+    addNightBtn: "+ Wieczór",
+    removeNightBtn: "✓ W Wieczorze",
+    inMorningBadge: "W Poranku",
+    inNightBadge: "W Wieczorze",
+    morningPrayers: {
+      morning_offering: {
+        title: "Ofiarowanie Dnia",
+        content: "Panie mój i Boże mój, w ciszy rozpoczynającego się dnia przychodzę prosić Cię o pokój, mądrość i siłę. Ofiaruję Ci moje myśli, słowa, czyny, radości i cierpienia tego dnia w zjednoczeniu z Ofiarą Chrystusa we Mszy Świętej. Spraw, abym żył dzisiaj w Twojej świętej obecności i w miłości ku bliźnim."
+      },
+      guardian_angel: {
+        title: "Anioł Stróż",
+        content: "Aniele Boży, Stróżu mój, Ty zawsze przy mnie stój. Rano, w wieczór, we dnie, w nocy bądź mi zawsze ku pomocy. Strzeż duszy i ciała mego i zaprowadź mnie do żywota wiecznego."
+      },
+      patron_saint: {
+        titleTemplate: "Modlitwa do {name}",
+        defaultContent: "Chwalebny orędowniku mój, przebywający przed tronem Boga w Niebie: powierzam Twojej opiece moje powołanie, moją rodzinę i moją pracę w tym dniu. Uproś mi łaskę naśladowania Twoich cnót wiary, pokory i miłości, i wspieraj mnie w chwilach próby."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Krótki Rachunek Sumienia",
+        content: "Panie Jezu, Światłości świata, gdy zapada noc staję w Twojej obecności. Dziękuję Ci za dar życia, chleb powszedni i wszelkie dobro otrzymane dzisiaj. Pokornie przepraszam za moje grzechy przeciwko miłości, cierpliwości i wierze. Oczyść moje serce i obdarz mnie swoim pokojem."
+      },
+      night_rest: {
+        title: "Modlitwa o Spoczynek",
+        content: "W ręce Twoje, Panie, powierzam ducha mojego; Ty nas odkupiłeś, Panie, Boże wierny. Strzeż nas, Panie, gdy czuwamy, chroń nas, gdy śpimy, abyśmy czuwali z Chrystusem i odpoczywali w Jego pokoju. Udziel nam spokojnej nocy i świętej śmierci."
+      },
+      psalm_91: {
+        title: "Psalm 91 — Pod Osłoną Najwyższego",
+        content: "Kto mieszka pod osłoną Najwyższego i w cieniu Wszechmocnego spoczywa, mówi do Pana: «Ucieczko moja i twierdzo moja, Boże mój, w którym pokładam nadzieję». On sam cię wyzwoli z sideł myśliwego i od zgubnego słowa. Okryje cię swymi piórami i schronisz się pod Jego skrzydła. Nie ulękniesz się strachu nocnego ani strzały lecącej we dnie."
+      },
+      marian_devotion: {
+        titleTemplate: "Modlitwa do {name}",
+        defaultContent: "Pod Twoją obronę uciekamy się, Święta Boża Rodzicielko, naszymi prośbami racz nie gardzić w potrzebach naszych, ale od wszelakich złych przygód racz nas zawsze wybawiać, Panno chwalebna i błogosławiona. Módl się za nami, abyśmy się stali godnymi obietnic Chrystusowych."
+      }
+    }
+  }
+};

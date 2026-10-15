@@ -19,7 +19,7 @@ export default function BottomNav({ locale, dict }: { locale: string, dict: Reco
   if (hideNav) return null;
 
   return (
-    <nav className="fixed bottom-0 left-0 w-full bg-[#F3EFE6] dark:bg-[#1c1c1e] border-t border-[#E5DFD3] dark:border-white/10 pb-[env(safe-area-inset-bottom)] z-50 shadow-[0_-5px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-5px_20px_rgba(0,0,0,0.5)] transition-colors duration-300">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#F3EFE6]/95 dark:bg-[#18181B]/95 backdrop-blur-md border-t border-[#E5DFD3] dark:border-[#27272A] pb-[env(safe-area-inset-bottom)] shadow-[0_-5px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-5px_20px_rgba(0,0,0,0.5)] transition-colors duration-300">
       <div className="flex justify-around items-center py-2 px-1 max-w-lg mx-auto">
         <Link href={`/${locale}`} className={`flex flex-col items-center gap-1 py-1 px-3 min-w-[62px] min-h-[48px] justify-center rounded-xl transition-all ${isAltar ? 'text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15' : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200'}`}>
           <Church size={22} strokeWidth={isAltar ? 2.5 : 2} />

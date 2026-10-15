@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import AjustesClient from './AjustesClient';
+import { getDictionary } from '../dictionaries';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -50,5 +51,6 @@ export default async function AjustesPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  return <AjustesClient locale={locale} />;
+  const dict = await getDictionary(locale);
+  return <AjustesClient locale={locale} dict={dict} />;
 }

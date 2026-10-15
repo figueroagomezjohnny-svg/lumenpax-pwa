@@ -89,3 +89,34 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+// Soporte de Notificaciones PWA y Recordatorios Litúrgicos
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const urlToOpen = event.notification.data?.url || '/';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if (client.url && 'focus' in client) {
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow(urlToOpen);
+      }
+    })
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SHOW_NOTIFICATION') {
+    const { title, options } = event.data;
+    if (self.registration && self.registration.showNotification) {
+      self.registration.showNotification(title, {
+        icon: '/icons/icon-192.png',
+        badge: '/icons/icon-192.png',
+        ...options
+      });
+    }
+  }
+});

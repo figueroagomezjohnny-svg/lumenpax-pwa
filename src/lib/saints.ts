@@ -48,6 +48,14 @@ export function countryDevotionMap(c: string = 'ES'): { s: string; m: string } {
 }
 
 export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
+  catecismo: {
+    es: '✝️ Oraciones del Catecismo',
+    en: '✝️ Catechism Prayers',
+    pt: '✝️ Orações do Catecismo',
+    it: '✝️ Preghiere del Catechismo',
+    fr: '✝️ Prières du Catéchisme',
+    pl: '✝️ Modlitwy Katechizmu'
+  },
   mariana: {
     es: 'Advocaciones Marianas',
     en: 'Marian Devotions',
@@ -255,6 +263,27 @@ const KNOWN_SAINT_NAMES: Record<string, Record<string, string>> = {
     it: 'San Pio da Pietrelcina',
     fr: 'Saint Pio de Pietrelcina',
     pl: 'Święty Ojciec Pio'
+  },
+  'Nuestra Señora de Coromoto': {
+    en: 'Our Lady of Coromoto',
+    pt: 'Nossa Senhora de Coromoto',
+    it: 'Nostra Signora di Coromoto',
+    fr: 'Notre-Dame de Coromoto',
+    pl: 'Matka Boża z Coromoto'
+  },
+  'San Lucas Evangelista': {
+    en: 'Saint Luke the Evangelist',
+    pt: 'São Lucas Evangelista',
+    it: 'San Luca Evangelista',
+    fr: 'Saint Luc l\'Évangéliste',
+    pl: 'Święty Łukasz Ewangelista'
+  },
+  'Santos Cosme y Damián': {
+    en: 'Saints Cosmas and Damian',
+    pt: 'Santos Cosme e Damião',
+    it: 'Santi Cosma e Damiano',
+    fr: 'Saints Côme et Damien',
+    pl: 'Święci Kosma i Damian'
   }
 }
 
@@ -547,10 +576,532 @@ export function formatFeastDate(feast_date: string, locale: string = 'es'): stri
   if (locale === 'en') {
     return `${monthName} ${dd}`
   }
-  if (locale === 'pl') {
+  if (locale === 'it' || locale === 'fr' || locale === 'pl') {
     return `${dd} ${monthName}`
   }
   return `${dd} de ${monthName}`
+}
+
+const KNOWN_PATRONAGES: Record<string, Record<string, string>> = {
+  'Patrona de Venezuela': {
+    it: 'Patrona del Venezuela',
+    en: 'Patroness of Venezuela',
+    pt: 'Padroeira da Venezuela',
+    fr: 'Patronne du Venezuela',
+    pl: 'Patronka Wenezueli'
+  },
+  'Patrona de Venezuela y de su pueblo': {
+    it: 'Patrona del Venezuela',
+    en: 'Patroness of Venezuela',
+    pt: 'Padroeira da Venezuela',
+    fr: 'Patronne du Venezuela',
+    pl: 'Patronka Wenezueli'
+  },
+  'Patrono de los médicos': {
+    it: 'Patrono dei medici',
+    en: 'Patron of physicians',
+    pt: 'Padroeiro dos médicos',
+    fr: 'Patron des médecins',
+    pl: 'Patron lekarzy'
+  },
+  'Patrona de los médicos': {
+    it: 'Patrona dei medici',
+    en: 'Patroness of physicians',
+    pt: 'Padroeira dos médicos',
+    fr: 'Patronne des médecins',
+    pl: 'Patronka lekarzy'
+  },
+  'Patrona de América y México, protectora de los no nacidos.': {
+    it: 'Patrona delle Americhe e del Messico, protettrice dei nascituri.',
+    en: 'Patroness of the Americas and Mexico, protector of the unborn.',
+    pt: 'Padroeira das Américas e do México, protetora dos nascituros.',
+    fr: 'Patronne des Amériques et du Mexique, protectrice des enfants à naître.',
+    pl: 'Patronka Ameryki i Meksyku, obrończyni nienarodzonych.'
+  },
+  'Patrono de las familias y de la Jornada Mundial de la Juventud.': {
+    it: 'Patrono delle famiglie e della Giornata Mondiale della Gioventù.',
+    en: 'Patron of families and World Youth Day.',
+    pt: 'Padroeiro das famílias e da Jornada Mundial da Juventude.',
+    fr: 'Patron des familles et des Journées Mondiales de la Jeunesse.',
+    pl: 'Patron rodzin i Światowych Dni Młodzieży.'
+  },
+  'Patrono de la ecología, los animales y la paz.': {
+    it: 'Patrono dell\'ecologia, degli animali e della pace.',
+    en: 'Patron of ecology, animals, and peace.',
+    pt: 'Padroeiro da ecologia, dos animais e da paz.',
+    fr: 'Patron de l\'écologie, des animaux et de la paix.',
+    pl: 'Patron ekologii, zwierząt i pokoju.'
+  },
+  'Patrona de las misiones y de los floristas.': {
+    it: 'Patrona delle missioni e dei fioristi.',
+    en: 'Patroness of missions and florists.',
+    pt: 'Padroeira das missões e dos floristas.',
+    fr: 'Patronne des missions et des fleuristes.',
+    pl: 'Patronka misji i kwiaciarzy.'
+  }
+}
+
+export function formatSaintPatronage(
+  idOrName: string,
+  formattedTitle: string,
+  patronage?: string | null,
+  locale: string = 'es'
+): string {
+  if (!patronage) return ''
+  const trimmed = patronage.trim()
+  if (locale === 'es') return trimmed
+
+  if (KNOWN_PATRONAGES[trimmed]?.[locale]) {
+    return KNOWN_PATRONAGES[trimmed][locale]
+  }
+
+  for (const [key, mapping] of Object.entries(KNOWN_PATRONAGES)) {
+    if (trimmed.toLowerCase().includes(key.toLowerCase()) && mapping[locale]) {
+      return mapping[locale]
+    }
+  }
+
+  if (/venezuela/i.test(trimmed)) {
+    if (locale === 'it') return 'Patrona del Venezuela'
+    if (locale === 'en') return 'Patroness of Venezuela'
+    if (locale === 'pt') return 'Padroeira da Venezuela'
+    if (locale === 'fr') return 'Patronne du Venezuela'
+    if (locale === 'pl') return 'Patronka Wenezueli'
+  }
+
+  if (/m[eé]dicos/i.test(trimmed)) {
+    if (locale === 'it') return 'Patrono dei medici'
+    if (locale === 'en') return 'Patron of physicians'
+    if (locale === 'pt') return 'Padroeiro dos médicos'
+    if (locale === 'fr') return 'Patron des médecins'
+    if (locale === 'pl') return 'Patron lekarzy'
+  }
+
+  let res = trimmed
+  if (locale === 'it') {
+    res = res
+      .replace(/^Patrona de las /i, 'Patrona delle ')
+      .replace(/^Patrona de los /i, 'Patrona dei ')
+      .replace(/^Patrona de la /i, 'Patrona della ')
+      .replace(/^Patrona del /i, 'Patrona del ')
+      .replace(/^Patrona de /i, 'Patrona di ')
+      .replace(/^Patrono de las /i, 'Patrono delle ')
+      .replace(/^Patrono de los /i, 'Patrono dei ')
+      .replace(/^Patrono de la /i, 'Patrono della ')
+      .replace(/^Patrono del /i, 'Patrono del ')
+      .replace(/^Patrono de /i, 'Patrono di ')
+      .replace(/^Protector de los /i, 'Protettore dei ')
+      .replace(/^Protectora de los /i, 'Protettrice dei ')
+      .replace(/^Abogado de los /i, 'Avvocato dei ')
+      .replace(/ y de la paz/i, ' e della pace')
+      .replace(/ y de la /i, ' e della ')
+      .replace(/ y de los /i, ' e dei ')
+      .replace(/ y de /i, ' e di ')
+  } else if (locale === 'en') {
+    res = res
+      .replace(/^Patrona de (las?|los?|la|l)?\s*/i, 'Patroness of ')
+      .replace(/^Patrono de (las?|los?|la|l)?\s*/i, 'Patron of ')
+      .replace(/^Protector(a)? de (las?|los?|la|l)?\s*/i, 'Protector of ')
+  } else if (locale === 'pt') {
+    res = res
+      .replace(/^Patrona de las /i, 'Padroeira das ')
+      .replace(/^Patrona de los /i, 'Padroeira dos ')
+      .replace(/^Patrona de la /i, 'Padroeira da ')
+      .replace(/^Patrona del /i, 'Padroeira do ')
+      .replace(/^Patrona de /i, 'Padroeira de ')
+      .replace(/^Patrono de las /i, 'Padroeiro das ')
+      .replace(/^Patrono de los /i, 'Padroeiro dos ')
+      .replace(/^Patrono de la /i, 'Padroeiro da ')
+      .replace(/^Patrono del /i, 'Padroeiro do ')
+      .replace(/^Patrono de /i, 'Padroeiro de ')
+  } else if (locale === 'fr') {
+    res = res
+      .replace(/^Patrona de (las|los) /i, 'Patronne des ')
+      .replace(/^Patrona de la /i, 'Patronne de la ')
+      .replace(/^Patrona del /i, 'Patronne du ')
+      .replace(/^Patrona de /i, 'Patronne de ')
+      .replace(/^Patrono de (las|los) /i, 'Patron des ')
+      .replace(/^Patrono de la /i, 'Patron de la ')
+      .replace(/^Patrono del /i, 'Patron du ')
+      .replace(/^Patrono de /i, 'Patron de ')
+  } else if (locale === 'pl') {
+    res = res
+      .replace(/^Patrona de (las?|los?|la|l)?\s*/i, 'Patronka ')
+      .replace(/^Patrono de (las?|los?|la|l)?\s*/i, 'Patron ')
+  }
+
+  return res
+}
+
+const KNOWN_PRAYERS: Record<string, Record<string, string>> = {
+  's-guadalupe': {
+    es: `Virgen Santísima de Guadalupe, Madre del verdadero Dios por quien se vive.
+En estos momentos, como hijos tuyos, nos postramos con devoción ante tu sagrada imagen.
+Guarda a nuestras familias en la paz y la concordia cristiana,
+protege el don divino de la vida desde su concepción,
+consuela a los enfermos, a los afligidos y a los más necesitados,
+y cobíjanos siempre bajo el manto bendito de tu protección maternal.
+Santa María de Guadalupe, Reina de México y Emperatriz de América, ruega por nosotros. Amén.`,
+    en: `Holy Virgin of Guadalupe, Mother of the true God for Whom we live.
+As your children, we prostrate ourselves with devotion before your sacred image.
+Guard our families in Christian peace and concord,
+protect the divine gift of life from conception,
+comfort the sick, the afflicted, and the needy,
+and shelter us always beneath the holy mantle of your maternal protection.
+Holy Mary of Guadalupe, Queen of Mexico and Empress of the Americas, pray for us. Amen.`,
+    it: `Vergine Santissima di Guadalupe, Madre del vero Dio per cui si vive.
+Come tuoi figli, ci prostriamo con devozione dinanzi alla tua sacra immagine.
+Custodisci le nostre famiglie nella pace e nella concordia cristiana,
+proteggi il dono divino della vita fin dal concepimento,
+consola i malati, gli afflitti e i bisognosi,
+e accoglici sempre sotto il manto benedetto della tua materna protezione.
+Santa Maria di Guadalupe, Regina del Messico e Imperatrice delle Americhe, prega per noi. Amen.`,
+    pt: `Santíssima Virgem de Guadalupe, Mãe do verdadeiro Deus por Quem se vive.
+Como vossos filhos, nos prostramos com devoção diante da vossa sagrada imagem.
+Guardai nossas famílias na paz e na concórdia cristã,
+protegei o dom divino da vida desde a concepção,
+consolai os enfermos, os aflitos e os mais necessitados,
+e acolhei-nos sempre sob o manto bendito da vossa proteção maternal.
+Santa Maria de Guadalupe, Rainha do México e Imperatriz das Américas, rogai por nós. Amém.`,
+    fr: `Très Sainte Vierge de Guadalupe, Mère du vrai Dieu par Qui l'on vit.
+Comme vos enfants, nous nous prosternons avec dévotion devant votre sainte image.
+Gardez nos familles dans la paix et la concorde chrétienne,
+protégez le don divin de la vie dès la conception,
+consolez les malades, les affligés et les nécessiteux,
+et abritez-nous toujours sous le manteau béni de votre maternelle protection.
+Sainte Marie de Guadalupe, Reine du Mexique et Impératrice des Amériques, priez pour nous. Amen.`,
+    pl: `Najświętsza Dziewico z Guadalupe, Matko prawdziwego Boga, dla Którego żyjemy.
+Jako Twoje dzieci z nabożeństwem upadamy przed Twym świętym obrazem.
+Strzeż naszych rodzin w chrześcijańskim pokoju i zgodzie,
+chroń boski dar życia od poczęcia,
+pocieszaj chorych, strapionych i potrzebujących,
+i przygarnij nas pod błogosławiony płaszcz Twej macierzyńskiej opieki.
+Święta Mario z Guadalupe, Królowo Meksyku i Cesarzowo Ameryk, módl się za nami. Amen.`
+  },
+  's-jp2': {
+    es: `¡Oh San Juan Pablo II, vicario de Cristo y pastor incansable de la Iglesia!
+Desde la ventana del cielo derrama tu bendición sobre nuestras familias, nuestros pueblos y la juventud del mundo.
+Tú que proclamaste con valentía: "¡No tengáis miedo, abrid de par en par las puertas a Cristo!",
+infunde en nuestros corazones el coraje de anunciar el Evangelio sin titubeos.
+Intercede ante la Virgen María, a quien te consagraste con tu "Totus Tuus",
+para que crezcamos en la fe, la esperanza y el amor fraternal. Amén.`,
+    en: `O Saint John Paul II, vicar of Christ and untiring shepherd of the Church!
+From heaven's window pour down your blessing upon our families, our nations, and the youth of the world.
+You who proclaimed with courage: "Do not be afraid, open wide the doors to Christ!",
+instill in our hearts the bravery to proclaim the Gospel without hesitation.
+Intercede before the Virgin Mary, to whom you consecrated yourself with your "Totus Tuus",
+that we may grow in faith, hope, and fraternal love. Amen.`,
+    it: `O San Giovanni Paolo II, vicario di Cristo e pastore instancabile della Chiesa!
+Dalla finestra del cielo effondi la tua benedizione sulle nostre famiglie, sui nostri popoli e sui giovani del mondo.
+Tu che hai proclamato con coraggio: "Non abbiate paura, aprite, anzi, spalancate le porte a Cristo!",
+infondi nei nostri cuori l'ardore di annunciare il Vangelo senza esitazione.
+Intercedi presso la Vergine Maria, a cui ti sei consacrato con il tuo "Totus Tuus",
+affinché cresciamo nella fede, nella speranza e nell'amore fraterno. Amen.`,
+    pt: `Ó São João Paulo II, vigário de Cristo e pastor incansável da Igreja!
+Da janela do céu derramai vossa bênção sobre nossas famílias, nossos povos e a juventude do mundo.
+Vós que proclamastes com coragem: "Não tenhais medo, abri de par em par as portas a Cristo!",
+infundi em nossos corações a coragem de anunciar o Evangelho sem hesitação.
+Intercedei junto à Virgem Maria, a quem vos consagrastes com vosso "Totus Tuus",
+para que cresçamos na fé, na esperança e no amor fraterno. Amém.`,
+    fr: `Ô Saint Jean-Paul II, vicaire du Christ et pasteur infatigable de l'Église !
+De la fenêtre du ciel, répands ta bénédiction sur nos familles, nos nations et la jeunesse du monde.
+Toi qui as proclamé avec courage : "N'ayez pas peur, ouvrez toutes grandes les portes au Christ !",
+mets dans nos cœurs le zèle d'annoncer l'Évangile sans hésitation.
+Intercède auprès de la Vierge Marie, à qui tu t'es consacré avec ton "Totus Tuus",
+afin que nous grandissions dans la foi, l'espérance et la charité fraternelle. Amen.`,
+    pl: `O Święty Janie Pawle II, namiestniku Chrystusa i niestrudzony pasterzu Kościoła!
+Z okna niebios ześlij swe błogosławieństwo na nasze rodziny, nasze narody i młodzież całego świata.
+Ty, który odważnie wołałeś: "Nie lękajcie się, otwórzcie na oścież drzwi Chrystusowi!",
+wlej w nasze serca męstwo głoszenia Ewangelii bez wahania.
+Wstawiaj się u Maryi, której oddałeś się całkowicie przez "Totus Tuus",
+abyśmy wzrastali w wierze, nadziei i braterskiej miłości. Amen.`
+  },
+  's-francisco': {
+    es: `Señor, haz de mí un instrumento de tu paz:
+donde haya odio, siembre yo amor;
+donde haya ofensa, perdón;
+donde haya discordia, unión;
+donde haya error, verdad;
+donde haya duda, fe;
+donde haya desesperación, esperanza;
+donde haya tinieblas, luz;
+donde haya tristeza, alegría.
+¡Oh Maestro!, que no busque yo tanto ser consolado, como consolar;
+ser comprendido, como comprender;
+ser amado, como amar.
+Porque dando, es como se recibe;
+olvidándose de sí, es como se encuentra;
+perdonando, es como se es perdonado;
+y muriendo, es como se resucita a la vida eterna. Amén.`,
+    en: `Lord, make me an instrument of your peace:
+where there is hatred, let me sow love;
+where there is injury, pardon;
+where there is doubt, faith;
+where there is despair, hope;
+where there is darkness, light;
+where there is sadness, joy.
+O Divine Master, grant that I may not so much seek to be consoled as to console,
+to be understood as to understand,
+to be loved as to love.
+For it is in giving that we receive,
+it is in pardoning that we are pardoned,
+and it is in dying that we are born to eternal life. Amen.`,
+    it: `Signore, fa' di me uno strumento della tua pace:
+dove c'è odio, che io porti l'amore;
+dove c'è offesa, il perdono;
+dove c'è discordia, l'unione;
+dove c'è dubbio, la fede;
+dove c'è errore, la verità;
+dove c'è disperazione, la speranza;
+dove c'è tristezza, la gioia;
+dove ci sono le tenebre, la luce.
+O Maestro, fa' che io non cerchi tanto di essere consolato, quanto di consolare;
+di essere compreso, quanto di comprendere;
+di essere amato, quanto di amare.
+Poiché è dando che si riceve,
+perdonando che si è perdonati,
+morendo che si risuscita a vita eterna. Amen.`,
+    pt: `Senhor, fazei-me um instrumento de vossa paz:
+onde houver ódio, que eu leve o amor;
+onde houver ofensa, que eu leve o perdão;
+onde houver discórdia, que eu leve a união;
+onde houver dúvida, que eu leve a fé;
+onde houver erro, que eu leve a verdade;
+onde houver desespero, que eu leve a esperança;
+onde houver tristeza, que eu leve a alegria;
+onde houver trevas, que eu leve a luz.
+Ó Mestre, fazei que eu procure mais consolar que ser consolado;
+compreender que ser compreendido;
+amar que ser amado.
+Pois é dando que se recebe,
+é perdoando que se é perdoado,
+e é morrendo que se ressuscita para a vida eterna. Amém.`,
+    fr: `Seigneur, fais de moi un instrument de ta paix :
+là où est la haine, que je mette l'amour ;
+là où est l'offense, que je mette le pardon ;
+là où est la discorde, que je mette l'union ;
+là où est l'erreur, que je mette la vérité ;
+là où est le doute, que je mette la foi ;
+là où est le désespoir, que je mette l'espérance ;
+là où sont les ténèbres, que je mette la lumière ;
+là où est la tristesse, que je mette la joie.
+Ô Maître, que je ne cherche pas tant à être consolé qu'à consoler,
+à être compris qu'à comprendre,
+à être aimé qu'à aimer.
+Car c'est en donnant que l'on reçoit,
+c'est en pardonnant que l'on est pardonné,
+c'est en mourant que l'on ressuscite à la vie éternelle. Amen.`,
+    pl: `O Panie, uczyń ze mnie narzędzie Twego pokoju:
+tam, gdzie jest nienawiść, niech sieję miłość;
+tam, gdzie krzywda, przebaczenie;
+tam, gdzie zwątpienie, wiarę;
+tam, gdzie rozpacz, nadzieję;
+tam, gdzie ciemność, światło;
+tam, gdzie smutek, radość.
+O Boski Mistrzu, spraw, abym nie tyle szukał pocieszenia, co pocieszał;
+nie tyle szukał zrozumienia, co rozumiał;
+nie tyle szukał miłości, co kochał.
+Albowiem dając, otrzymujemy;
+przebaczając, zyskujemy przebaczenie;
+a umierając, rodzimy się do życia wiecznego. Amen.`
+  },
+  's-teresita': {
+    es: `Santa Teresita del Niño Jesús y de la Santa Faz,
+Doctora de la Iglesia y patrona de las misiones:
+Tú que prometiste pasar tu cielo haciendo el bien en la tierra
+y derramando una incesante lluvia de rosas sobre las almas,
+alcánzame del Señor la gracia de amar con la sencillez, abandono y confianza de un niño pequeño.
+Guíame por tu caminito de santidad cotidiana
+para que toda mi vida sea una ofrenda agradable al amor misericordioso de Jesús. Amén.`,
+    en: `Saint Thérèse of the Child Jesus and the Holy Face,
+Doctor of the Church and patroness of the missions:
+You who promised to spend your heaven doing good on earth,
+letting fall a shower of roses upon souls:
+obtain for me from the Lord the grace to love with simplicity, abandon, and trust of a little child.
+Guide me along your Little Way of daily holiness
+so that my whole life may be an offering pleasing to Jesus' merciful love. Amen.`,
+    it: `Santa Teresa del Bambin Gesù e del Santo Volto,
+Dottore della Chiesa e patrona delle missioni:
+Tu che hai promesso di trascorrere il tuo cielo facendo del bene sulla terra
+e facendo scendere una pioggia di rose sulle anime:
+ottienimi dal Signore la grazia di amare con la semplicità, l'abbandono e la fiducia di un piccolo bambino.
+Guidami lungo la tua piccola via di santità quotidiana
+affinché tutta la mia vita sia un'offerta gradita all'amore misericordioso di Gesù. Amen.`,
+    pt: `Santa Teresinha do Menino Jesus e da Sagrada Face,
+Doutora da Igreja e padroeira das missões:
+Vós que prometestes passar o vosso céu fazendo o bem sobre a terra
+e derramando uma chuva de rosas sobre as almas:
+alcançai-me do Senhor a graça de amar com a simplicidade, abandono e confiança de uma criancinha.
+Guiai-me pelo vosso pequeno caminho de santidade cotidiana
+para que toda a minha vida seja uma oferta agradável ao amor misericordioso de Jesus. Amém.`,
+    fr: `Sainte Thérèse de l'Enfant-Jésus et de la Sainte-Face,
+Docteur de l'Église et patronne des missions :
+Toi qui as promis de passer ton ciel à faire du bien sur la terre
+en répandant une pluie de roses sur les âmes :
+obtiens-moi du Seigneur la grâce d'aimer avec la simplicité, l'abandon et la confiance d'un petit enfant.
+Guide-moi sur ta petite voie de sainteté quotidienne
+pour que toute ma vie soit une offrande agréable à l'amour miséricordieux de Jésus. Amen.`,
+    pl: `Święta Tereso od Dzieciątka Jezus i Najświętszego Oblicza,
+Doktorze Kościoła i patronko misji:
+Ty, która obiecałaś spędzić swe niebo czyniąc dobro na ziemi
+i zsyłając deszcz róż na dusze:
+uproś mi u Pana łaskę miłowania z prostotą, oddaniem i ufnością małego dziecka.
+Prowadź mnie swą małą drogą codziennej świętości,
+aby całe moje życie stało się miłą ofiarą miłosiernej miłości Jezusa. Amen.`
+  },
+  'coromoto': {
+    es: `Bella Señora María, Virgen Madre del Redentor y Patrona de Venezuela:
+con filial afecto nos consagramos a tu maternal protección.
+Renueva en nuestros corazones la fe viva que sembraste en el cacique Coromoto,
+aleja de nuestras tierras la discordia y el odio,
+y concédenos vivir en la concordia fraterna, la justicia y la paz de Jesucristo.
+Nuestra Señora de Coromoto, renueva la fe en toda nuestra patria y en el mundo entero. Amén.`,
+    en: `Beautiful Lady Mary, Virgin Mother of the Redeemer and Patroness of Venezuela:
+with filial affection we consecrate ourselves to your maternal protection.
+Renew in our hearts the living faith you planted in the chief Coromoto,
+turn away from our lands all discord and hatred,
+and grant us to live in fraternal concord, justice, and the peace of Jesus Christ.
+Our Lady of Coromoto, renew the faith throughout our homeland and the whole world. Amen.`,
+    it: `Bella Signora Maria, Vergine Madre del Redentore e Patrona del Venezuela:
+con affetto filiale ci consacriamo alla tua materna protezione.
+Rinnova nei nostri cuori la fede viva che hai seminato nel cacicco Coromoto,
+allontana dalle nostre terre ogni discordia e odio,
+e concedici di vivere nella concordia fraterna, nella giustizia e nella pace di Gesù Cristo.
+Nostra Signora di Coromoto, rinnova la fede in tutta la nostra patria e nel mondo intero. Amen.`,
+    pt: `Bela Senhora Maria, Virgem Mãe do Redentor e Padroeira da Venezuela:
+com afeto filial nos consagramos à vossa maternal proteção.
+Renovai em nossos corações a fé viva que semeastes no cacique Coromoto,
+afastai de nossas terras a discórdia e o ódio,
+e concedei-nos viver na concórdia fraterna, na justiça e na paz de Jesus Cristo.
+Nossa Senhora de Coromoto, renovai a fé em toda a nossa pátria e no mundo inteiro. Amém.`,
+    fr: `Belle Dame Marie, Vierge Mère du Rédempteur et Patronne du Venezuela :
+avec une affection filiale, nous nous consacrons à votre maternelle protection.
+Renouvelez en nos cœurs la foi vivante que vous avez semée chez le cacique Coromoto,
+éloignez de nos terres toute discorde et haine,
+et accordez-nous de vivre dans la concorde fraternelle, la justice et la paix de Jésus-Christ.
+Notre-Dame de Coromoto, renouvelez la foi dans notre patrie et dans le monde entier. Amen.`,
+    pl: `Piękna Pani Mario, Dziewico Matko Odkupiciela i Patronko Wenezueli:
+z synowską miłością poświęcamy się Twojej macierzyńskiej opiece.
+Odnów w naszych sercach żywą wiarę, którą zasiałaś u wodza Coromoto,
+oddal od naszych ziem wszelką niezgodę i nienawiść,
+i daj nam żyć w braterskiej zgodzie, sprawiedliwości i pokoju Jezusa Chrystusa.
+Matko Boża z Coromoto, odnów wiarę w naszej ojczyźnie i na całym świecie. Amen.`
+  }
+}
+
+export function formatSaintPrayer(
+  idOrName: string,
+  formattedTitle: string,
+  prayer?: string | null,
+  locale: string = 'es'
+): string {
+  if (locale === 'es') return prayer || ''
+
+  if (KNOWN_PRAYERS[idOrName]?.[locale]) {
+    return KNOWN_PRAYERS[idOrName][locale]
+  }
+
+  const lower = idOrName.toLowerCase()
+  if (lower.includes('guadalupe') && KNOWN_PRAYERS['s-guadalupe']?.[locale]) {
+    return KNOWN_PRAYERS['s-guadalupe'][locale]
+  }
+  if ((lower.includes('juan pablo') || lower.includes('john paul')) && KNOWN_PRAYERS['s-jp2']?.[locale]) {
+    return KNOWN_PRAYERS['s-jp2'][locale]
+  }
+  if ((lower.includes('francisco') || lower.includes('francis')) && KNOWN_PRAYERS['s-francisco']?.[locale]) {
+    return KNOWN_PRAYERS['s-francisco'][locale]
+  }
+  if ((lower.includes('teresita') || lower.includes('teresa de lisieux')) && KNOWN_PRAYERS['s-teresita']?.[locale]) {
+    return KNOWN_PRAYERS['s-teresita'][locale]
+  }
+  if (lower.includes('coromoto') && KNOWN_PRAYERS['coromoto']?.[locale]) {
+    return KNOWN_PRAYERS['coromoto'][locale]
+  }
+
+  if (prayer && !/\b(ruega por nosotros|Dios te salve|Virgen Santísima|Señor Dios|Señor Jesús|intercede por nosotros|glorioso|bienaventurado|alcánzanos|Amén)\b/i.test(prayer)) {
+    return prayer
+  }
+
+  const prayerTemplates: Record<string, string> = {
+    it: `O glorioso ${formattedTitle}, intercedi per noi presso il trono dell'Altissimo. Proteggi le nostre famiglie, donaci fortezza nella fede, speranza nelle prove e ardente carità verso i fratelli. Per Cristo nostro Signore. Amen.`,
+    en: `O glorious ${formattedTitle}, intercede for us before the throne of the Almighty. Protect our families, grant us strength in faith, hope in trials, and fervent charity towards all. Through Christ our Lord. Amen.`,
+    pt: `Ó glorioso ${formattedTitle}, intercedei por nós junto ao trono do Altíssimo. Protegei nossas famílias, dai-nos fortaleza na fé, esperança nas provações e ardente caridade para com todos. Por Cristo nosso Senhor. Amém.`,
+    fr: `Ô glorieux ${formattedTitle}, intercède pour nous devant le trône du Très-Haut. Protège nos familles, donne-nous la force dans la foi, l'espérance dans les épreuves et une ardente charité envers tous. Par le Christ notre Seigneur. Amen.`,
+    pl: `O chwalebny ${formattedTitle}, wstawiaj się za nami przed tronem Najwyższego. Strzeż naszych rodzin, obdarz nas siłą w wierze, nadzieją w doświadczeniach i żarliwą miłością do bliźnich. Przez Chrystusa, Pana naszego. Amen.`
+  }
+
+  return prayerTemplates[locale] || prayer || ''
+}
+
+export function formatSaintBiography(
+  idOrName: string,
+  formattedTitle: string,
+  biography?: string | null,
+  locale: string = 'es'
+): string {
+  if (locale === 'es') return biography || ''
+  const lower = idOrName.toLowerCase()
+
+  if (lower.includes('guadalupe')) {
+    const bios: Record<string, string> = {
+      en: 'Empress of the Americas. She appeared to St. Juan Diego on Tepeyac Hill in 1531, miraculously leaving her image imprinted on his tilma.',
+      it: 'Imperatrice delle Americhe. Apparve a San Juan Diego sulla collina del Tepeyac nel 1531, lasciando la sua immagine miracolosamente impressa sulla tilma.',
+      pt: 'Imperatriz das Américas. Apareceu a São Juan Diego na colina do Tepeyac em 1531, deixando sua imagem milagrosamente estampada em sua tilma.',
+      fr: 'Impératrice des Amériques. Elle est apparue à saint Juan Diego sur la colline de Tepeyac en 1531, laissant son image miraculeusement imprimée sur sa tilma.',
+      pl: 'Cesarzowa Ameryk. Ukazała się świętemu Janowi Diego na wzgórzu Tepeyac w 1531 roku, pozostawiając swój cudowny wizerunek na tilmie.'
+    }
+    if (bios[locale]) return bios[locale]
+  }
+
+  if (lower.includes('juan pablo') || lower.includes('jp2') || lower.includes('john paul')) {
+    const bios: Record<string, string> = {
+      en: 'The Pilgrim Pope. He led the Catholic Church for 26 years, carrying the message of Divine Mercy and hope to all corners of the world.',
+      it: 'Il Papa pellegrino. Ha guidato la Chiesa Cattolica per 26 anni, portando il messaggio della Divina Misericordia e della speranza in ogni angolo della terra.',
+      pt: 'O Papa peregrino. Conduziu a Igreja Católica durante 26 anos, levando a mensagem da Divina Misericórdia e a esperança a todos os cantos do mundo.',
+      fr: 'Le Pape pèlerin. Il a guidé l\'Église catholique pendant 26 ans, portant le message de la Miséricorde divine et de l\'espérance aux quatre coins du monde.',
+      pl: 'Papież pielgrzym. Prowadził Kościół katolicki przez 26 lat, niosąc orędzie Bożego Miłosierdzia i nadzieję do wszystkich zakątków świata.'
+    }
+    if (bios[locale]) return bios[locale]
+  }
+
+  if (lower.includes('francisco') || lower.includes('francis')) {
+    const bios: Record<string, string> = {
+      en: 'The Poverello of Assisi. He embraced evangelical poverty, founded the Franciscan order, and promoted peace and care for creation.',
+      it: 'Il Poverello d\'Assisi. Rinunciò alle ricchezze per abbracciare la povertà evangelica, fondando l\'ordine francescano e promuovendo la pace e la custodia del creato.',
+      pt: 'O Pobrezinho de Assis. Renunciou às suas riquezas para abraçar a pobreza evangélica, fundando a ordem franciscana e promovendo a paz e o cuidado da criação.',
+      fr: 'Le Poverello d\'Assise. Il renonça à ses richesses pour embrasser la pauvreté évangélique, fondant l\'ordre franciscain et promouvant la paix et le soin de la création.',
+      pl: 'Biedaczyna z Asyżu. Zrzekł się bogactwa, by przyjąć ubóstwo ewangeliczne, zakładając zakon franciszkanów oraz krzewiąc pokój i troskę o stworzenie.'
+    }
+    if (bios[locale]) return bios[locale]
+  }
+
+  if (lower.includes('teresita') || lower.includes('teresa de lisieux')) {
+    const bios: Record<string, string> = {
+      en: 'Doctor of the Church. Her spiritual "Little Way" teaches doing small things with great love and absolute trust in God.',
+      it: 'Dottore della Chiesa. La sua "piccola via" spirituale insegna a fare piccole cose con immenso amore e assoluta fiducia in Dio.',
+      pt: 'Doutora da Igreja. O seu "pequeno caminho" espiritual ensina a fazer as pequenas coisas com grande amor e absoluta confiança em Deus.',
+      fr: 'Docteur de l\'Église. Sa "petite voie" spirituelle consiste à accomplir de petites choses avec un grand amour et une confiance absolue en Dieu.',
+      pl: 'Doktor Kościoła. Jej duchowa "mała droga" uczy czynienia małych rzeczy z wielką miłością i bezgranicznym zaufaniem Bogu.'
+    }
+    if (bios[locale]) return bios[locale]
+  }
+
+  if (lower.includes('coromoto')) {
+    const bios: Record<string, string> = {
+      en: 'Patroness of Venezuela. In 1652, the Mother of God appeared to the indigenous chief Coromoto and his family, inviting them to receive baptism and embrace the Christian faith.',
+      it: 'Patrona del Venezuela. Nel 1652 la Madre di Dio apparve al capo indigeno Coromoto e alla sua famiglia, invitandoli a ricevere il battesimo e ad abbracciare la fede cristiana.',
+      pt: 'Padroeira da Venezuela. Em 1652, a Mãe de Deus apareceu ao cacique indígena Coromoto e sua família, convidando-os a receber o batismo e abraçar a fé cristã.',
+      fr: 'Patronne du Venezuela. En 1652, la Mère de Dieu est apparue au chef indigène Coromoto et à sa famille, les invitant à recevoir le baptême et à embrasser la foi chrétienne.',
+      pl: 'Patronka Wenezueli. W 1652 roku Matka Boża ukazała się wodzowi Coromoto i jego rodzinie, wzywając ich do przyjęcia chrztu świętego i wiary chrześcijańskiej.'
+    }
+    if (bios[locale]) return bios[locale]
+  }
+
+  if (biography && !/\b(apareció|nació|murió|doctora de la iglesia|fundó|papa|orden|se celebra)\b/i.test(biography)) {
+    return biography
+  }
+
+  return biography || ''
 }
 
 export function getTodayMMDD(date: Date = new Date()): string {
@@ -686,9 +1237,9 @@ export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintReco
     const records: SaintRecord[] = rows.map((item) => {
       const translation = item.saints_translations?.[0]
       const formattedTitle = formatSaintTitle(translation?.title || item.canonical_name, locale)
-      const prayer = translation?.prayer || ''
-      const biography = translation?.biography || ''
-      const patronage = translation?.patronage || ''
+      const prayer = formatSaintPrayer(item.id, formattedTitle, translation?.prayer, locale)
+      const biography = formatSaintBiography(item.id, formattedTitle, translation?.biography, locale)
+      const patronage = formatSaintPatronage(item.id, formattedTitle, translation?.patronage, locale)
 
       const translationRecord: SaintTranslationRecord = {
         language_code: translation?.language_code || locale,
@@ -723,32 +1274,10 @@ export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintReco
 
 function getLocalizedFallback(locale: string): SaintRecord[] {
   return BASE_SAINTS_FALLBACK.map(s => {
-    let title = formatSaintTitle(s.title, locale)
-    let biography = s.biography
-    let patronage = s.patronage
-    let prayer = s.prayer
-
-    if (locale === 'en') {
-      if (s.id === 's-guadalupe') {
-        title = 'Our Lady of Guadalupe'
-        biography = 'Empress of the Americas. She appeared to St. Juan Diego on Tepeyac Hill in 1531, miraculously leaving her image imprinted on his tilma.'
-        patronage = 'Patroness of the Americas and Mexico, protector of the unborn.'
-        prayer = 'Holy Virgin of Guadalupe, Mother of God, we ask you to intercede for us and shelter our families under your maternal mantle.'
-      } else if (s.id === 's-jp2') {
-        title = 'Pope Saint John Paul II'
-        biography = 'The Pilgrim Pope. He led the Catholic Church for 26 years, spreading the message of Divine Mercy and hope to all corners of the world.'
-        patronage = 'Patron of families and World Youth Day.'
-        prayer = 'O Saint John Paul, from the window of heaven, grant us your blessing and pray for peace in the world.'
-      } else if (s.id === 's-francisco') {
-        title = 'Saint Francis of Assisi'
-        biography = 'The Poverello of Assisi. He embraced evangelical poverty, founded the Franciscan order, and promoted peace and care for creation.'
-        patronage = 'Patron of ecology, animals, and peace.'
-      } else if (s.id === 's-teresita') {
-        title = 'Saint Thérèse of Lisieux'
-        biography = 'Doctor of the Church. Her spiritual "Little Way" teaches doing little things with great love.'
-        patronage = 'Patroness of the missions and florists.'
-      }
-    }
+    const title = formatSaintTitle(s.title, locale)
+    const biography = formatSaintBiography(s.id, title, s.biography, locale)
+    const patronage = formatSaintPatronage(s.id, title, s.patronage, locale)
+    const prayer = formatSaintPrayer(s.id, title, s.prayer, locale)
 
     const translationRecord: SaintTranslationRecord = {
       language_code: locale,
@@ -877,9 +1406,9 @@ export async function getSaintById(id: string, locale: string = 'es'): Promise<S
     const row = data as unknown as RawCatalogRow
     const translation = row.saints_translations?.[0]
     const formattedTitle = formatSaintTitle(translation?.title || row.canonical_name, locale)
-    const prayer = translation?.prayer || ''
-    const biography = translation?.biography || ''
-    const patronage = translation?.patronage || ''
+    const prayer = formatSaintPrayer(row.id, formattedTitle, translation?.prayer, locale)
+    const biography = formatSaintBiography(row.id, formattedTitle, translation?.biography, locale)
+    const patronage = formatSaintPatronage(row.id, formattedTitle, translation?.patronage, locale)
 
     const translationRecord: SaintTranslationRecord = {
       language_code: translation?.language_code || locale,

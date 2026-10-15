@@ -2,16 +2,15 @@
 
 import React, { useState, useEffect } from 'react'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
-import { Share2, Heart, Plus, X, Flame, CalendarClock, CalendarPlus, Check, ChevronDown, Download, Loader2, Trash2, ShieldAlert, Sparkles, Calendar } from 'lucide-react'
+import { Share2, Heart, Plus, X, Flame, CalendarClock, Check, Loader2, Trash2, ShieldAlert, Sparkles, Bell } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import RosaryIcon from '@/components/RosaryIcon'
 import { validateIntention } from '@/lib/moderation'
 import { createIntentionAction, deleteIntentionAction, incrementPrayerCountAction } from './actions'
-import { generatePrayerIcs, downloadIcsFile, getDefaultPrayerDate } from '@/lib/ics'
-import { downloadCalendarEvent } from '@/lib/calendar'
 import ThemeToggle from '@/components/ThemeToggle'
 import ShareButton from '@/components/ShareButton'
+import ReminderConsentModal from '@/components/ReminderConsentModal'
 
 interface Intention {
   id: string;
@@ -64,10 +63,12 @@ export default function ComunidadClient({
   // Modal de acción solidaria (acompañar intención)
   const [activeIntention, setActiveIntention] = useState<Intention | null>(null)
   const [selectedCommitmentType, setSelectedCommitmentType] = useState<'cirio' | 'novenario' | null>(null)
-  const [showCalendarOptions, setShowCalendarOptions] = useState(false)
-  const [calendarMode, setCalendarMode] = useState<'today_night' | 'tomorrow_morning' | 'novena' | 'custom'>('today_night')
-  const [customDateTime, setCustomDateTime] = useState('')
-  const [calendarSuccess, setCalendarSuccess] = useState(false)
+  const [reminderTarget, setReminderTarget] = useState<{
+    isOpen: boolean;
+    type: 'novena' | 'candle';
+    title: string;
+    intention?: string;
+  } | null>(null);
   
   // Modal de Crear Petición
   const [isCreating, setIsCreating] = useState(false)
@@ -279,78 +280,6 @@ export default function ComunidadClient({
   const openIntentionModal = async (item: Intention) => {
     setActiveIntention(item);
     setSelectedCommitmentType(null);
-    setShowCalendarOptions(false);
-    setCalendarSuccess(false);
-    setCalendarMode('today_night');
-    const def = getDefaultPrayerDate();
-    const pad = (n: number) => String(n).padStart(2, '0');
-    const isoLocal = `${def.getFullYear()}-${pad(def.getMonth() + 1)}-${pad(def.getDate())}T${pad(def.getHours())}:${pad(def.getMinutes())}`;
-    setCustomDateTime(isoLocal);
-
-    // Incremento real en Supabase con antispam local (evitar votos duplicados por usuario)
-    const storageKey = `lumenpax_prayed_${item.id}`;
-    if (typeof window !== 'undefined' && !localStorage.getItem(storageKey)) {
-      try {
-        localStorage.setItem(storageKey, 'true');
-        setIntentions(prev => prev.map(i => i.id === item.id ? { ...i, prayers_count: (i.prayers_count || 0) + 1 } : i));
-        await incrementPrayerCountAction({ id: item.id, user_token: userToken });
-      } catch (err) {
-        console.warn('Aviso al registrar unión en oración:', err);
-      }
-    }
-  };
-
-  const handleDownloadIcs = (overrideMode?: 'today_night' | 'tomorrow_morning' | 'novena' | 'custom') => {
-    if (!activeIntention) return;
-
-    const mode = overrideMode || calendarMode;
-    let targetDate = new Date();
-    let isNovena = false;
-
-    if (mode === 'today_night') {
-      targetDate.setHours(20, 0, 0, 0);
-      if (targetDate.getTime() < Date.now()) {
-        targetDate = new Date(Date.now() + 60 * 60 * 1000);
-      }
-    } else if (mode === 'tomorrow_morning') {
-      targetDate.setDate(targetDate.getDate() + 1);
-      targetDate.setHours(8, 0, 0, 0);
-    } else if (mode === 'novena') {
-      targetDate.setHours(20, 0, 0, 0);
-      if (targetDate.getTime() < Date.now()) {
-        targetDate.setDate(targetDate.getDate() + 1);
-      }
-      isNovena = true;
-    } else if (mode === 'custom' && customDateTime) {
-      const parsed = new Date(customDateTime);
-      if (!isNaN(parsed.getTime())) {
-        targetDate = parsed;
-      }
-    }
-
-    const titleText = activeIntention.title || activeIntention.description || 'Intención Comunitaria';
-    const icsContent = generatePrayerIcs({
-      title: titleText,
-      description: activeIntention.description || activeIntention.title,
-      author: activeIntention.author,
-      startDate: targetDate,
-      durationMinutes: 30,
-      isNovena: isNovena,
-      locale: locale,
-      url: typeof window !== 'undefined' ? window.location.href : undefined,
-    });
-
-    const slug = (activeIntention.title || 'oracion')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .substring(0, 30);
-    const filename = `lumenpax-${isNovena ? 'novena' : 'oracion'}-${slug || 'comunidad'}.ics`;
-
-    downloadIcsFile(filename, icsContent);
-    setCalendarSuccess(true);
-    setTimeout(() => {
-      setCalendarSuccess(false);
-    }, 4500);
   };
 
   const handleSubmitIntention = async () => {
@@ -430,7 +359,7 @@ export default function ComunidadClient({
   const myIntentionsList = intentions.filter(item => item.user_token && item.user_token === userToken);
 
   return (
-    <main className="min-h-[100dvh] flex flex-col font-sans bg-background text-text-main p-4 pb-[calc(5rem+env(safe-area-inset-bottom))] transition-colors duration-300">
+    <main className="min-h-[100dvh] flex flex-col font-sans bg-background text-text-main p-4 pb-28 transition-colors duration-300">
       {/* Header */}
       <header className="mb-6 flex flex-col gap-2 relative">
         <div className="flex items-center justify-between">
@@ -478,7 +407,7 @@ export default function ComunidadClient({
       )}
 
       <Tabs defaultValue="muro" className="w-full flex flex-col items-center flex-1">
-        <TabsList className="w-full max-w-md mb-6 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 p-1 rounded-xl">
+        <TabsList className="w-full max-w-md mb-4 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 p-1 rounded-xl">
           <TabsTrigger value="mis-intenciones" className="flex-1 py-2.5 text-xs font-semibold rounded-lg data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black transition-all">
             {dict.Community?.my_intentions || "Mis Intenciones"} ({myIntentionsList.length})
           </TabsTrigger>
@@ -486,6 +415,18 @@ export default function ComunidadClient({
             {dict.Community?.wall || "Muro Comunitario"}
           </TabsTrigger>
         </TabsList>
+
+        {/* Botón de ancho completo limpio para Nueva Petición */}
+        <div className="w-full max-w-md mb-6">
+          <button
+            type="button"
+            onClick={() => setIsCreating(true)}
+            className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.99] transition-all font-bold uppercase tracking-wider text-xs min-h-[48px] cursor-pointer"
+          >
+            <Plus size={18} strokeWidth={2.5} />
+            <span>{(dict.Community?.new_petition || "Nueva Petición").replace(/^\+\s*/, '')}</span>
+          </button>
+        </div>
 
         {/* PESTAÑA: MIS INTENCIONES */}
         <TabsContent value="mis-intenciones" className="w-full max-w-md flex flex-col gap-4">
@@ -496,7 +437,7 @@ export default function ComunidadClient({
                 onClick={() => setIsCreating(true)}
                 className="text-xs text-[#78540B] dark:text-[#D4AF37] font-semibold uppercase tracking-wider hover:underline cursor-pointer"
               >
-                {dict.Community?.new_petition || "+ Nueva Petición"}
+                + {(dict.Community?.new_petition || "Nueva Petición").replace(/^\+\s*/, '')}
               </button>
             </div>
           ) : (
@@ -551,7 +492,7 @@ export default function ComunidadClient({
                 onClick={() => setIsCreating(true)}
                 className="text-xs text-[#78540B] dark:text-[#D4AF37] font-semibold uppercase tracking-wider hover:underline cursor-pointer"
               >
-                {dict.Community?.new_petition || "+ Nueva Petición"}
+                + {(dict.Community?.new_petition || "Nueva Petición").replace(/^\+\s*/, '')}
               </button>
             </div>
           ) : (
@@ -592,18 +533,7 @@ export default function ComunidadClient({
         </TabsContent>
       </Tabs>
 
-      {/* FAB: Botón para Nueva Petición */}
-      {!isCreating && (
-        <button 
-          onClick={() => setIsCreating(true)}
-          className="fixed bottom-[calc(6.5rem+env(safe-area-inset-bottom))] right-6 z-40 bg-[#D4AF37] text-black h-14 pl-5 pr-6 rounded-full flex items-center justify-center gap-2 shadow-[0_5px_25px_rgba(212,175,55,0.4)] hover:scale-105 active:scale-95 transition-all group min-h-[52px]"
-        >
-          <Plus size={22} strokeWidth={3} className="group-hover:rotate-90 transition-transform" />
-          <span className="font-bold uppercase tracking-wider text-xs">
-            {dict.Community?.new_petition || "+ Nueva Petición"}
-          </span>
-        </button>
-      )}
+
 
       {/* Modal / Bottom Sheet para Crear Nueva Petición */}
       {isCreating && (
@@ -782,26 +712,22 @@ export default function ComunidadClient({
                   </p>
                 </div>
 
-                {/* Botón: Agendar mis 9 días de oración */}
+                {/* Botón: Activar recordatorio en la app */}
                 <button
                   type="button"
                   onClick={() => {
                     const causeTitle = activeIntention.title || activeIntention.description || 'Intención Comunitaria';
-                    const novenaTitle = `LumenPax — Novena: ${causeTitle}`;
-                    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.app';
-                    const desc = `Momento diario de recogimiento y oración. Abre tu altar: ${origin}`;
-                    downloadCalendarEvent({
-                      title: novenaTitle,
-                      description: desc,
-                      url: origin,
-                      days: 9,
+                    setReminderTarget({
+                      isOpen: true,
+                      type: selectedCommitmentType === 'cirio' ? 'candle' : 'novena',
+                      title: causeTitle,
+                      intention: activeIntention.description || activeIntention.title,
                     });
-                    setToastMessage(dict?.Calendar?.event_scheduled || "¡Compromiso añadido a tu calendario!");
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-black/10 dark:border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
                 >
-                  <Calendar size={16} className="text-[#D4AF37]" />
-                  <span>{dict?.Calendar?.schedule_9days || "[ 📅 Agendar mis 9 días de oración ]"}</span>
+                  <Bell size={16} className="text-[#D4AF37]" />
+                  <span>{dict?.Reminders?.activate_btn || "[ 🔔 Activar recordatorio en la app ]"}</span>
                 </button>
 
                 {/* Botón Principal para confirmar y redirigir */}
@@ -862,147 +788,41 @@ export default function ComunidadClient({
                   </div>
                 </button>
 
-                {/* Opción directa: Agendar mis 9 días de oración */}
+                {/* Opción directa: Activar recordatorio en la app */}
                 <button
                   type="button"
                   onClick={() => {
                     const causeTitle = activeIntention.title || activeIntention.description || 'Intención Comunitaria';
-                    const novenaTitle = `LumenPax — Novena: ${causeTitle}`;
-                    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.app';
-                    const desc = `Momento diario de recogimiento y oración. Abre tu altar: ${origin}`;
-                    downloadCalendarEvent({
-                      title: novenaTitle,
-                      description: desc,
-                      url: origin,
-                      days: 9,
+                    setReminderTarget({
+                      isOpen: true,
+                      type: 'novena',
+                      title: causeTitle,
+                      intention: activeIntention.description || activeIntention.title,
                     });
-                    setToastMessage(dict?.Calendar?.event_scheduled || "¡Compromiso añadido a tu calendario!");
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-black/10 dark:border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-white/5 transition-all cursor-pointer active:scale-98 shadow-sm"
+                  className="w-full flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border border-black/10 dark:border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/10 transition-all cursor-pointer active:scale-98 shadow-sm"
                 >
-                  <Calendar size={15} className="text-[#D4AF37]" />
-                  <span>{dict?.Calendar?.schedule_9days || "[ 📅 Agendar mis 9 días de oración ]"}</span>
+                  <Bell size={16} className="text-[#D4AF37]" />
+                  <span>{dict?.Reminders?.activate_btn || "[ 🔔 Activar recordatorio en la app ]"}</span>
                 </button>
               </div>
             )}
-
-              {/* Botón y Panel Expandible: Agendar en Calendario (.ics) */}
-              <div className="flex flex-col gap-2 pt-1 border-t border-black/5 dark:border-white/5">
-                <button 
-                  type="button"
-                  onClick={() => setShowCalendarOptions(!showCalendarOptions)}
-                  className={`w-full border rounded-xl p-3.5 flex items-center justify-between transition-all active:scale-98 cursor-pointer ${
-                    showCalendarOptions 
-                      ? 'bg-[#D4AF37]/15 border-[#D4AF37] text-text-main shadow-md' 
-                      : 'bg-surface dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 border-black/10 dark:border-white/10 text-text-main'
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
-                      <CalendarPlus size={20} />
-                    </div>
-                    <div className="text-left">
-                      <div className="font-bold text-[#78540B] dark:text-[#D4AF37] text-sm">
-                        {dict.Community?.schedule_calendar || "Agendar en Calendario (.ics)"}
-                      </div>
-                      <div className="text-[11px] text-zinc-600 dark:text-zinc-400 font-normal">
-                        {dict.Community?.schedule_calendar_desc || "Añade un recordatorio en Apple Calendar, Google o Outlook"}
-                      </div>
-                    </div>
-                  </div>
-                  <ChevronDown 
-                    size={18} 
-                    className={`text-zinc-500 transition-transform duration-300 shrink-0 ${showCalendarOptions ? 'rotate-180 text-[#D4AF37]' : ''}`} 
-                  />
-                </button>
-
-                {/* Sub-panel expandible con selector de horarios y botón de descarga directa */}
-                {showCalendarOptions && (
-                  <div className="bg-[#EAE4D7] dark:bg-black/50 border border-[#D4AF37]/30 rounded-2xl p-4 flex flex-col gap-3 animate-in fade-in slide-in-from-top-2 duration-200">
-                    <span className="text-[11px] uppercase tracking-wider font-bold text-zinc-600 dark:text-zinc-400">
-                      Selecciona cuándo deseas orar:
-                    </span>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setCalendarMode('today_night')}
-                        className={`p-2.5 rounded-xl text-xs font-semibold border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
-                          calendarMode === 'today_night'
-                            ? 'bg-[#D4AF37] text-black border-[#D4AF37] shadow-sm font-bold'
-                            : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/50'
-                        }`}
-                      >
-                        <span className="text-sm">🌙</span>
-                        <span>{dict.Community?.calendar_today_night || "Hoy 20:00"}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setCalendarMode('tomorrow_morning')}
-                        className={`p-2.5 rounded-xl text-xs font-semibold border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
-                          calendarMode === 'tomorrow_morning'
-                            ? 'bg-[#D4AF37] text-black border-[#D4AF37] shadow-sm font-bold'
-                            : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/50'
-                        }`}
-                      >
-                        <span className="text-sm">☀️</span>
-                        <span>{dict.Community?.calendar_tomorrow_morning || "Mañana 08:00"}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setCalendarMode('novena')}
-                        className={`p-2.5 rounded-xl text-xs font-semibold border flex flex-col items-center justify-center gap-1 transition-all cursor-pointer ${
-                          calendarMode === 'novena'
-                            ? 'bg-[#D4AF37] text-black border-[#D4AF37] shadow-sm font-bold'
-                            : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/50'
-                        }`}
-                      >
-                        <span className="text-sm">🕊️</span>
-                        <span>{dict.Community?.calendar_novena_9days || "Novenario (9d)"}</span>
-                      </button>
-                    </div>
-
-                    {/* Opción personalizada si el usuario desea otra fecha/hora */}
-                    <div className="pt-1">
-                      <label className="text-[11px] text-zinc-600 dark:text-zinc-400 block mb-1">
-                        O elige fecha y hora exacta:
-                      </label>
-                      <input
-                        type="datetime-local"
-                        value={customDateTime}
-                        onChange={(e) => {
-                          setCustomDateTime(e.target.value);
-                          setCalendarMode('custom');
-                        }}
-                        className="w-full bg-[#F3EFE6] dark:bg-black/60 border border-black/10 dark:border-white/10 rounded-xl px-3 py-2 text-xs text-[#1C1917] dark:text-white focus:outline-none focus:border-[#D4AF37]"
-                      />
-                    </div>
-
-                    {/* Botón de Descarga del archivo .ics */}
-                    <button
-                      type="button"
-                      onClick={() => handleDownloadIcs()}
-                      className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold uppercase tracking-wider text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all cursor-pointer mt-1"
-                    >
-                      <Download size={15} />
-                      <span>{dict.Community?.calendar_download_btn || "Descargar evento .ics"}</span>
-                    </button>
-                  </div>
-                )}
-
-                {/* Banner de Confirmación */}
-                {calendarSuccess && (
-                  <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 dark:text-emerald-300 text-xs flex items-center gap-2.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                    <Check size={16} className="text-emerald-500 shrink-0" />
-                    <span>{dict.Community?.calendar_success || "¡Compromiso agendado en tu calendario!"}</span>
-                  </div>
-                )}
-              </div>
             </div>
           </div>
         )}
+
+      {/* Modal de Consentimiento de Recordatorios */}
+      {reminderTarget && reminderTarget.isOpen && (
+        <ReminderConsentModal
+          isOpen={reminderTarget.isOpen}
+          onClose={() => setReminderTarget(null)}
+          type={reminderTarget.type}
+          title={reminderTarget.title}
+          intention={reminderTarget.intention}
+          locale={locale}
+          dict={dict}
+        />
+      )}
 
       {/* Toast litúrgico y sobrio */}
       {toastMessage && (

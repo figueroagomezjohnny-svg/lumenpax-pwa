@@ -13,6 +13,7 @@ import {
 import { getSaintById, CATEGORY_LABELS, formatSaintTitle } from '@/lib/saints'
 import DevotionAltarAction from './DevotionAltarAction'
 import LiturgicalImage from '@/components/LiturgicalImage'
+import { getDictionary } from '../../dictionaries'
 
 export async function generateMetadata({
   params
@@ -20,12 +21,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string; id: string }>
 }): Promise<Metadata> {
   const { locale, id } = await params
-  const saint = await getSaintById(id, locale)
+  const [saint, dict] = await Promise.all([
+    getSaintById(id, locale),
+    getDictionary(locale)
+  ])
+  const sDict = dict.Saints || {}
 
   if (!saint || !saint.saints_translations?.[0]) {
     return {
-      title: 'Ficha de Devoción | LumenPax',
-      description: 'Santoral y Vidas de la Iglesia Católica'
+      title: `${sDict.devotion_card || 'Ficha de Devoción'} | LumenPax`,
+      description: sDict.title || 'Santoral y Vidas de la Iglesia Católica'
     }
   }
 
@@ -33,10 +38,10 @@ export async function generateMetadata({
   const title = formatSaintTitle(saint.saints_translations[0].title, locale)
   const description = saint.saints_translations[0].patronage || 
     saint.saints_translations[0].biography?.slice(0, 160) || 
-    'Oración e intercesión litúrgica'
+    sDict.intercession_prayer || 'Oración e intercesión litúrgica'
 
   return {
-    title: `${title} | Ficha de Devoción | LumenPax`,
+    title: `${title} | ${sDict.devotion_card || 'Ficha de Devoción'} | LumenPax`,
     description,
   }
 }
@@ -50,7 +55,11 @@ export default async function SaintDevotionPage({
   params: Promise<{ locale: string; id: string }>
 }) {
   const { locale, id } = await params
-  const saint = await getSaintById(id, locale)
+  const [saint, dict] = await Promise.all([
+    getSaintById(id, locale),
+    getDictionary(locale)
+  ])
+  const sDict = dict.Saints || {}
 
   if (!saint || !saint.saints_translations || saint.saints_translations.length === 0) {
     notFound()
@@ -65,7 +74,23 @@ export default async function SaintDevotionPage({
   const saintPatronage = activeTranslation.patronage
 
   const catLabel = CATEGORY_LABELS[saint.category]?.[locale] || saint.category
-  const mapsSearchQuery = encodeURIComponent(`iglesia catolica ${saintTitle} cerca de mi`)
+  const churchQueries: Record<string, string> = {
+    it: 'chiesa cattolica',
+    en: 'catholic church',
+    pt: 'igreja catolica',
+    fr: 'eglise catholique',
+    pl: 'kosciol katolicki',
+    es: 'iglesia catolica'
+  }
+  const nearMeMap: Record<string, string> = {
+    it: 'vicino a me',
+    en: 'near me',
+    pt: 'perto de mim',
+    fr: 'pres de moi',
+    pl: 'blisko mnie',
+    es: 'cerca de mi'
+  }
+  const mapsSearchQuery = encodeURIComponent(`${churchQueries[locale] || 'catholic church'} ${saintTitle} ${nearMeMap[locale] || 'near me'}`)
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsSearchQuery}`
 
   return (
@@ -78,7 +103,7 @@ export default async function SaintDevotionPage({
             className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1.5 px-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95"
           >
             <ChevronLeft size={18} className="text-[#D4AF37]" />
-            <span>Volver al Santoral</span>
+            <span>{sDict.back_to_saints || "Volver al Santoral"}</span>
           </Link>
 
           <span className="text-[11px] uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
@@ -113,6 +138,12 @@ export default async function SaintDevotionPage({
             title={saint.saints_translations[0].title ? saintTitle : ''} 
             category={saint.category} 
             locale={locale} 
+            dict={{
+              placed_on_altar: sDict.placed_on_altar,
+              go_to_altar: sDict.go_to_altar,
+              place_marian: sDict.place_marian,
+              place_patron: sDict.place_patron
+            }}
           />
         </header>
 
@@ -151,7 +182,7 @@ export default async function SaintDevotionPage({
             <section className="bg-[#F3EFE6] dark:bg-[#18181B] p-5 sm:p-7 rounded-2xl border border-black/5 dark:border-white/5 shadow-sm">
               <h2 className="text-xs uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold mb-3 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37]" />
-                <span>Hagiografía y Vida</span>
+                <span>{sDict.hagiography_header || "Hagiografía y Vida"}</span>
               </h2>
               <div className="text-zinc-800 dark:text-[#F4F4F5] text-base sm:text-lg leading-relaxed font-serif">
                 <p>{saintBiography}</p>
@@ -164,7 +195,7 @@ export default async function SaintDevotionPage({
             <section className="p-6 sm:p-8 rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 shadow-xl relative overflow-hidden">
               <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#D4AF37] via-[#D4AF37]/60 to-transparent" />
               <h2 className="text-xs uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold mb-3 text-center flex items-center justify-center gap-2">
-                <span>✦ Oración de Intercesión ✦</span>
+                <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión ✦"}</span>
               </h2>
               <div className="font-serif text-center italic text-zinc-900 dark:text-[#F4F4F5] text-base sm:text-lg leading-relaxed whitespace-pre-line max-w-lg mx-auto">
                 {saint.saints_translations[0].prayer}
@@ -176,7 +207,7 @@ export default async function SaintDevotionPage({
         {/* 4. BOTONES DE RECURSOS GRÁFICOS (OUTLINE) */}
         <section className="pt-2">
           <h3 className="text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-400 font-bold mb-3 text-center">
-            Recursos y Estampas de Devoción
+            {sDict.resources_header || "Recursos y Estampas de Devoción"}
           </h3>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -188,7 +219,7 @@ export default async function SaintDevotionPage({
               className="border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] bg-transparent hover:bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] rounded-2xl py-3.5 px-4 font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2.5 active:scale-98 shadow-sm cursor-pointer group text-center"
             >
               <Smartphone size={16} className="text-[#D4AF37] group-hover:scale-110 transition-transform" />
-              <span>[ ↓ Descargar Fondo Móvil ]</span>
+              <span>{sDict.download_wallpaper || "[ ↓ Descargar Fondo Móvil ]"}</span>
             </a>
 
             <a
@@ -199,7 +230,7 @@ export default async function SaintDevotionPage({
               className="border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] bg-transparent hover:bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] rounded-2xl py-3.5 px-4 font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2.5 active:scale-98 shadow-sm cursor-pointer group text-center"
             >
               <Sparkles size={16} className="text-[#D4AF37] group-hover:scale-110 transition-transform" />
-              <span>[ ↓ Descargar Estampa ]</span>
+              <span>{sDict.download_stamp || "[ ↓ Descargar Estampa ]"}</span>
             </a>
           </div>
         </section>
@@ -213,7 +244,7 @@ export default async function SaintDevotionPage({
             className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold tracking-wide text-zinc-600 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-3 px-4 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-center active:scale-98"
           >
             <MapPin size={16} className="text-[#D4AF37]" />
-            <span>Buscar templos dedicados a este santo cerca de ti</span>
+            <span>{sDict.find_churches || "Buscar templos dedicados a este santo cerca de ti"}</span>
           </a>
         </footer>
       </article>

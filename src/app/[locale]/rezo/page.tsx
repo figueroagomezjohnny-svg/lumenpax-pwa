@@ -244,45 +244,40 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   return (
     <main className="fixed inset-0 z-[60] flex flex-col font-sans bg-background text-text-main overflow-hidden transition-colors duration-300">
       {/* Header Accesible con botón para volver al Altar */}
-      <header className="relative w-full flex justify-between items-center px-4 py-3 sm:px-6 sm:py-3.5 z-40 bg-background/95 dark:bg-[#121214]/95 border-b border-black/5 dark:border-white/5 backdrop-blur-md shrink-0 transition-colors">
-        <div className="flex items-center gap-3">
+      <header className="relative w-full flex items-center justify-between px-3 py-2.5 gap-2 z-40 bg-background/95 dark:bg-[#121214]/95 border-b border-black/5 dark:border-white/5 backdrop-blur-md shrink-0 transition-colors">
+        <div className="flex items-center gap-2 min-w-0">
           <Link 
             href={`/${params.locale}`}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-[#1a1a1c]/90 hover:bg-black/10 dark:hover:bg-[#27272a] border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-all shadow-md active:scale-95"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-[#1a1a1c]/90 hover:bg-black/10 dark:hover:bg-[#27272a] border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-all shadow-sm active:scale-95 shrink-0"
             title={t('back_to_altar')}
           >
-            <ChevronLeft size={20} className="text-[#D4AF37]" />
-            <span className="text-xs sm:text-sm font-semibold">{t('altar_short')}</span>
+            <ChevronLeft size={16} className="text-[#D4AF37]" />
+            <span className="text-xs font-semibold">{t('altar_short')}</span>
           </Link>
           
-          <div className="flex flex-col">
-            <h1 className="text-lg sm:text-xl font-serif text-[#D4AF37] tracking-wider uppercase drop-shadow-md leading-tight">
-              {texts.title}
-            </h1>
-            <span className="text-[11px] sm:text-xs text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">
-              {mysteryNames[mysteryType] || "Santo Rosario"}
-            </span>
-          </div>
+          <h1 className="text-xs sm:text-sm font-serif text-[#D4AF37] tracking-wider uppercase font-bold truncate">
+            {texts.title}
+          </h1>
         </div>
         
-        {/* Controles de Accesibilidad: Tamaño de Letra y Lenguaje */}
-        <div className="flex items-center gap-2">
+        {/* Controles de Accesibilidad: Tamaño de Letra, Idioma y Reinicio */}
+        <div className="flex items-center gap-1.5 shrink-0">
           {/* Ajuste de Letra A- / A+ */}
-          <div className="flex items-center bg-black/5 dark:bg-[#1a1a1c]/90 rounded-xl border border-black/10 dark:border-white/10 p-0.5 shadow-md">
+          <div className="flex items-center bg-black/5 dark:bg-[#1a1a1c]/90 rounded-lg border border-black/10 dark:border-white/10 p-0.5 shadow-sm">
             <button 
               onClick={() => changeFontSize(-1)}
               disabled={fontSizeLevel <= 0}
-              className="min-w-[44px] min-h-[44px] px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 transition-colors rounded-lg cursor-pointer"
+              className="px-2 py-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 transition-colors rounded cursor-pointer"
               title={t('font_smaller')}
               aria-label={t('font_smaller')}
             >
               A-
             </button>
-            <span className="w-[1px] h-3.5 bg-black/10 dark:bg-white/10"></span>
+            <span className="w-[1px] h-3 bg-black/10 dark:bg-white/10"></span>
             <button 
               onClick={() => changeFontSize(1)}
               disabled={fontSizeLevel >= 3}
-              className="min-w-[44px] min-h-[44px] px-2.5 py-1.5 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 transition-colors rounded-lg cursor-pointer"
+              className="px-2 py-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 transition-colors rounded cursor-pointer"
               title={t('font_larger')}
               aria-label={t('font_larger')}
             >
@@ -290,89 +285,91 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             </button>
           </div>
 
-          {/* Conmutador litúrgico [ LAT / IDIOMA ACTUAL ] */}
+          {/* Conmutador litúrgico [ LAT / IDIOMA ] */}
           <button
             type="button"
             onClick={() => setDisplayLocale(l => (l === 'la' ? params.locale : 'la'))}
-            className="bg-black/5 dark:bg-[#1a1a1c]/90 backdrop-blur-md rounded-xl border border-black/10 dark:border-white/10 shadow-md px-3 py-2 text-xs uppercase tracking-wider font-bold cursor-pointer active:scale-95 transition-all"
+            className="bg-black/5 dark:bg-[#1a1a1c]/90 rounded-lg border border-black/10 dark:border-white/10 shadow-sm px-2 py-1 text-[10px] uppercase tracking-wider font-bold cursor-pointer active:scale-95 transition-all"
             aria-label={t('lang_toggle')}
             aria-pressed={displayLocale === 'la'}
           >
-            <span>[ </span>
             <span className={displayLocale === 'la' ? 'text-[#D4AF37]' : 'text-zinc-500'}>LAT</span>
-            <span className="text-zinc-500"> / </span>
+            <span className="text-zinc-500">/</span>
             <span className={displayLocale !== 'la' ? 'text-[#D4AF37]' : 'text-zinc-500'}>{params.locale.toUpperCase()}</span>
-            <span> ]</span>
           </button>
 
           {/* Reiniciar */}
           <button 
             onClick={reset} 
-            className="text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center bg-black/5 dark:bg-[#1a1a1c]/90 rounded-xl border border-black/10 dark:border-white/10 active:scale-95 shadow-md cursor-pointer"
+            className="text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors p-1.5 flex items-center justify-center bg-black/5 dark:bg-[#1a1a1c]/90 rounded-lg border border-black/10 dark:border-white/10 active:scale-95 shadow-sm cursor-pointer"
             title={t('restart')}
             aria-label={t('restart')}
           >
-            <RotateCcw size={16} />
+            <RotateCcw size={14} />
           </button>
         </div>
       </header>
 
-      {/* Tarjeta de Control Prominente de Audio Coral y Sugerencia de Silenciar Notificaciones */}
-      <section className="w-full bg-[#18181B] border-b border-[#D4AF37]/40 px-4 py-3 sm:py-3.5 z-30 shadow-lg shrink-0 transition-colors">
-        <div className="max-w-2xl mx-auto flex flex-col gap-2.5">
+      {/* Tarjeta de Control de Audio Coral y Avisos Informativos Compactos */}
+      <section className="w-full bg-[#18181B] border-b border-[#D4AF37]/30 px-3 py-2 sm:px-4 sm:py-2.5 z-30 shadow-md shrink-0 transition-colors">
+        <div className="max-w-2xl mx-auto flex flex-col gap-1.5">
           {/* Botón principal de reproducción coral */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={toggleAudio}
-              className={`w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-300 shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer ${
                 audioOn
-                  ? "bg-[#D4AF37] text-zinc-950 hover:bg-[#ebd074] shadow-[0_0_20px_rgba(212,175,55,0.4)]"
-                  : "bg-[#27272A] hover:bg-[#323238] border border-[#D4AF37]/50 text-[#F4F4F5] hover:text-[#D4AF37]"
+                  ? "bg-[#D4AF37] text-zinc-950 hover:bg-[#ebd074] shadow-[0_0_15px_rgba(212,175,55,0.4)]"
+                  : "bg-[#27272A] hover:bg-[#323238] border border-[#D4AF37]/40 text-[#F4F4F5] hover:text-[#D4AF37]"
               }`}
               aria-label={audioOn ? t('rosary_audio_pause') : t('rosary_audio_play')}
               aria-pressed={audioOn}
             >
               {audioOn ? (
                 <>
-                  <Pause size={16} className="text-zinc-950" />
+                  <Pause size={14} className="text-zinc-950" />
                   <span>[ ⏸ {t('rosary_audio_pause')} ]</span>
                 </>
               ) : (
                 <>
-                  <Headphones size={16} className="text-[#D4AF37]" />
+                  <Headphones size={14} className="text-[#D4AF37]" />
                   <span>[ 🎧 {t('rosary_audio_play')} ]</span>
                 </>
               )}
             </button>
 
-            {audioError && (
-              <span className="text-[11px] text-red-400 font-sans italic">
+            {audioError ? (
+              <span className="text-[10px] text-red-400 font-sans italic truncate">
                 {t('audio_unavailable')}
+              </span>
+            ) : (
+              <span className="text-[10px] text-[#A1A1AA] font-sans truncate">
+                {beadIndex >= 1 ? "Acompañamiento en segundo plano activo" : (mysteryNames[mysteryType] || "Santo Rosario")}
               </span>
             )}
           </div>
 
-          {/* Leyenda explicativa: pantalla bloqueada y bolsillo */}
-          <p className="text-[11px] sm:text-xs text-[#A1A1AA] font-sans leading-relaxed flex items-start gap-1.5">
-            <Sparkles size={13} className="text-[#D4AF37] shrink-0 mt-0.5" />
-            <span>{t('rosary_lockscreen_caption')}</span>
-          </p>
-
-          {/* Sugerencia de Recogimiento: Modo No Molestar */}
-          <div className="pt-2 border-t border-[#27272A] flex items-start gap-2 text-[11px] sm:text-xs text-[#F4F4F5]">
-            <BellOff size={14} className="text-[#D4AF37] shrink-0 mt-0.5" />
-            <span className="leading-relaxed">
-              {t('rosary_recollection_tip')}
-            </span>
-          </div>
+          {/* Avisos informativos compactos: visibles al inicio (cuenta 1) o colapsados al avanzar */}
+          {beadIndex === 0 && (
+            <div className="space-y-1 pt-1 border-t border-[#27272A]/80 text-[10px] text-[#A1A1AA] font-sans">
+              <p className="leading-tight flex items-start gap-1">
+                <Sparkles size={11} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                <span>{t('rosary_lockscreen_caption')}</span>
+              </p>
+              <p className="leading-tight flex items-start gap-1 text-zinc-400">
+                <BellOff size={11} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                <span>{t('rosary_recollection_tip')}</span>
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
       {/* Flujo vertical 2D con Collar del Rosario Sticky y Auto-Scroll */}
       <div
         ref={listRef}
-        className="flex-1 overflow-y-auto flex flex-col items-center pb-[46vh] w-full relative z-10 px-4 scroll-smooth scroll-pt-[230px] sm:scroll-pt-[270px] scroll-pb-[44vh]"
+        className="flex-1 overflow-y-auto flex flex-col items-center pb-64 w-full relative z-10 px-4 scroll-smooth scroll-pb-64"
       >
         {/* Gráfico Sticky del Rosario: se mantiene estático mientras la lista se desplaza */}
         <div className="sticky top-0 z-20 w-full flex flex-col items-center shrink-0 pt-1 pb-3 px-2 bg-gradient-to-b from-background via-background/95 to-transparent dark:from-[#121214] dark:via-[#121214]/95 dark:to-transparent backdrop-blur-sm transition-colors pointer-events-auto">
