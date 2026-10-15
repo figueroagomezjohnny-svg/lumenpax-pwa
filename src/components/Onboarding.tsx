@@ -22,6 +22,7 @@ import {
   saveDevocionarioConfig,
   getDevocionarioConfig
 } from "@/lib/devocionario";
+import { triggerSilentPreferencesBackup } from "@/lib/altarSync";
 
 interface OnboardingProps {
   locale: string;
@@ -466,6 +467,7 @@ export default function Onboarding({
       localStorage.setItem("patron_saint", JSON.stringify(patronData));
       localStorage.setItem("marian_devotion", JSON.stringify(marianData));
       localStorage.setItem("lumenpax_onboarding_completed", "true");
+      triggerSilentPreferencesBackup(500);
     }
 
     onComplete({

@@ -27,6 +27,7 @@ import {
   REMINDERS_CHANGED_EVENT, 
   type PrayerReminder 
 } from '@/lib/PrayerReminders';
+import { triggerSilentPreferencesBackup, ALTAR_RESTORED_EVENT } from '@/lib/altarSync';
 
 
 const POPULAR_PATRONS = [
@@ -226,6 +227,37 @@ export default function AltarClient({
     { id: 'church_mission', label: dict?.Categories?.church_mission || 'Por la Iglesia y el Papa' },
     { id: 'world_peace_wisdom', label: dict?.Categories?.world_peace_wisdom || 'Paz Mundial y Sabiduría' }
   ];
+
+  // Sincronización silenciosa y restauración de preferencias del Altar
+  useEffect(() => {
+    triggerSilentPreferencesBackup(2500);
+
+    const onAltarRestored = () => {
+      try {
+        const rawP = localStorage.getItem('patron_saint');
+        if (rawP) {
+          const p = JSON.parse(rawP);
+          if (p.title) setPatronTitle(p.title);
+          if (p.image_url) setPatronImageUrl(p.image_url);
+          if (p.id) setPatronId(p.id);
+        }
+        const rawM = localStorage.getItem('marian_devotion');
+        if (rawM) {
+          const m = JSON.parse(rawM);
+          if (m.title) setMarianTitle(m.title);
+          if (m.image_url) setMarianImageUrl(m.image_url);
+          if (m.id) setMarianId(m.id);
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    window.addEventListener(ALTAR_RESTORED_EVENT, onAltarRestored);
+    return () => {
+      window.removeEventListener(ALTAR_RESTORED_EVENT, onAltarRestored);
+    };
+  }, []);
 
   useEffect(() => {
     const onboardingDone = localStorage.getItem('lumenpax_onboarding_completed') === 'true';
@@ -458,11 +490,13 @@ export default function AltarClient({
       setPatronImageUrl(chosenImg);
       setPatronId(chosenId);
       localStorage.setItem('patron_saint', JSON.stringify({ id: chosenId, title: chosenTitle, image_url: chosenImg }));
+      triggerSilentPreferencesBackup();
     } else if (saintPickerType === 'marian') {
       setMarianTitle(chosenTitle);
       setMarianImageUrl(chosenImg);
       setMarianId(chosenId);
       localStorage.setItem('marian_devotion', JSON.stringify({ id: chosenId, title: chosenTitle, image_url: chosenImg }));
+      triggerSilentPreferencesBackup();
     }
     setSaintPickerType(null);
     setCustomSaintText("");

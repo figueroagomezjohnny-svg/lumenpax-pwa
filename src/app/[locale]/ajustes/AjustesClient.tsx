@@ -32,6 +32,7 @@ import {
 import LiturgicalQrCode from "@/components/LiturgicalQrCode";
 import ThemeToggle from "@/components/ThemeToggle";
 import { getCustodyTexts, type CustodyTexts } from "@/lib/custody-i18n";
+import { saveKeyToDeviceKeychain, applyRestoredPreferences, getClientUserToken } from "@/lib/altarSync";
 
 interface AjustesClientProps {
   locale: string;
@@ -209,6 +210,11 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
   // Estado para desplegar opciones de custodia personal en rol pastoral
   const [showPastoralPersonalOptions, setShowPastoralPersonalOptions] = useState(false);
 
+  // Estados de Respaldo Anónimo, Vínculo Familiar y Llavero
+  const [userRestorationKey, setUserRestorationKey] = useState<string | null>(null);
+  const [restoreAsParent, setRestoreAsParent] = useState(false);
+  const [keychainSavedToast, setKeychainSavedToast] = useState(false);
+
   const applyKeyData = (data: KeyStatusResponse) => {
     setActiveCustodioKey(data.key);
     setCustodyRole(data.role);
@@ -234,6 +240,9 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
   // Leer llave de custodia activa al montar sin bloquear render inicial
   useEffect(() => {
     try {
+      const savedAnon = localStorage.getItem("lumenpax_restoration_key");
+      if (savedAnon) setUserRestorationKey(savedAnon);
+
       const savedKey = localStorage.getItem("lumenpax_custodio_key");
       if (!savedKey) return;
       const savedRole = localStorage.getItem("lumenpax_custody_role") as CustodyRole | null;
@@ -250,7 +259,16 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
     }
   }, []);
 
-  // Validación / restauración de llave (PASTOR- → pastoral 50, LUMEN- → custodio 5, LP- → invitado 0)
+  const handleSaveKeychain = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    const keyToSave = activeCustodioKey || userRestorationKey;
+    if (!keyToSave) return;
+    await saveKeyToDeviceKeychain(keyToSave);
+    setKeychainSavedToast(true);
+    setTimeout(() => setKeychainSavedToast(false), 3000);
+  };
+
+  // Validación / restauración de llave (LUMEN-, PASTOR-, o LP- con rescate de titular)
   const handleValidateKey = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const cleanKey = keyInput.trim().toUpperCase();
@@ -263,23 +281,47 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
 
     if (cleanKey.length < 5) {
       setKeyValidationStatus("error");
-      setStatusMessage("La llave ingresada debe contener al menos 5 caracteres (ej. LUMEN-7742 o PASTOR-SANPEDRO).");
+      setStatusMessage("La llave ingresada debe contener al menos 5 caracteres (ej. LUMEN-7742, PASTOR-SANPEDRO o LP-XXXX).");
       return;
     }
 
     setIsValidating(true);
     try {
-      const data = await fetchKeyStatus(cleanKey);
+      const res = await fetch("/api/keys/restore", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          key: cleanKey,
+          restore_as_parent: restoreAsParent,
+          user_token: getClientUserToken(),
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo restaurar la llave.");
+
+      // Aplicar preferencias litúrgicas respaldadas en el Altar y Devocionario
+      if (data.preferences && Object.keys(data.preferences).length > 0) {
+        applyRestoredPreferences(data.preferences);
+      }
+
+      if (data.user_token) {
+        localStorage.setItem("lumenpax_user_token", data.user_token);
+      }
+
       applyKeyData(data);
       setKeyValidationStatus("success");
       setStatusMessage(
-        data.role === "pastoral"
+        data.restored_as_titular
+          ? (cDict.restore_success_titular || "✓ Altar y privilegios del titular restaurados con éxito a través del vínculo familiar.")
+          : data.role === "pastoral"
           ? "✓ Llave Pastoral validada. Tu ministerio dispone de 50 llaves parroquiales para acompañar a tu comunidad."
           : data.role === "invitado"
           ? "✓ Llave de Acompañamiento restaurada con éxito. Los privilegios de custodia están activos en este altar."
-          : "✓ Llave de Custodio validada con éxito. Los privilegios anónimos y tus llaves de acompañamiento han sido restaurados."
+          : "✓ Llave de Custodio validada con éxito. Los privilegios anónimos y tus oraciones han sido restaurados."
       );
       setKeyInput("");
+      setRestoreAsParent(false);
       setShowAlternativeKeyForm(false);
     } catch (err) {
       setKeyValidationStatus("error");
@@ -525,46 +567,106 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                 </p>
               </div>
 
-              {/* Llave Activa vinculada */}
-              <div className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#27272A]/70 border border-[#D4AF37]/40 flex items-center justify-between flex-wrap gap-3">
-                <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
-                    ✦ {cDict.linked_custodian_key || "Llave de Custodio Vinculada"}
-                  </span>
-                  <span className="font-mono text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-                    {activeCustodioKey}
-                  </span>
+              {/* Formulario semántico compatible con iCloud Keychain y Google Password Manager */}
+              <form id="lumenpax-keychain-form" onSubmit={handleSaveKeychain} className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#27272A]/70 border border-[#D4AF37]/40 flex flex-col gap-3">
+                <div className="flex items-center justify-between flex-wrap gap-3">
+                  <div className="space-y-1">
+                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
+                      ✦ {cDict.linked_custodian_key || "Llave de Custodio Vinculada"}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        name="lumenpax_key"
+                        autoComplete="username"
+                        value={activeCustodioKey || ""}
+                        readOnly
+                        aria-label="Llave de custodio"
+                        className="font-mono text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5] bg-transparent outline-none border-none p-0 cursor-default select-all"
+                      />
+                      <input
+                        type="password"
+                        name="password"
+                        autoComplete="current-password"
+                        value={activeCustodioKey || ""}
+                        readOnly
+                        className="sr-only"
+                        aria-hidden="true"
+                        tabIndex={-1}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleCopyText(activeCustodioKey || "")}
+                      className="px-3 py-2 rounded-lg bg-[#EAE4D7] dark:bg-black/40 hover:bg-[#ded6c7] dark:hover:bg-black/60 border border-black/5 dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold active:scale-95"
+                    >
+                      {copiedKey ? <Check size={14} /> : <Copy size={14} />}
+                      <span>{copiedKey ? (cDict.copied || "Copiada") : (cDict.copy || "Copiar")}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowQrCode((prev) => !prev)}
+                      className="px-3 py-2 rounded-lg bg-[#EAE4D7] dark:bg-black/40 hover:bg-[#ded6c7] dark:hover:bg-black/60 border border-black/5 dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold active:scale-95"
+                    >
+                      <QrCode size={14} />
+                      <span>{showQrCode ? (cDict.hide_qr || "Ocultar QR") : (cDict.show_qr || "Ver QR")}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleRemoveKey}
+                      className="px-2.5 py-2 text-xs text-zinc-500 hover:text-red-600 dark:hover:text-red-400 transition-colors underline underline-offset-2 cursor-pointer"
+                      title={cDict.unlink_title || "Desvincular esta llave de este dispositivo"}
+                    >
+                      {cDict.unlink || "Desvincular"}
+                    </button>
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                {/* Botón para guardar en el llavero de iOS / Android */}
+                <div className="pt-2 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
+                  <button
+                    type="submit"
+                    className="w-full sm:w-auto py-2.5 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-serif font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer flex items-center justify-center gap-2 shadow-xs active:scale-98"
+                  >
+                    <Shield size={14} className="text-[#D4AF37]" />
+                    <span>{cDict.keychain_save_btn || "[ Guardar llave en el llavero de mi teléfono ]"}</span>
+                  </button>
+
+                  {keychainSavedToast && (
+                    <span className="text-xs font-serif text-emerald-700 dark:text-emerald-400 flex items-center gap-1 animate-in fade-in">
+                      <Check size={13} />
+                      <span>{cDict.keychain_saved_toast || "Llave guardada en el llavero seguro de tu dispositivo"}</span>
+                    </span>
+                  )}
+                </div>
+              </form>
+
+              {/* Código de vínculo familiar de emergencia (para usuarios con llave compartida) */}
+              {maxKeys === 0 && (
+                <div className="p-3.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/35 text-xs font-serif text-zinc-800 dark:text-zinc-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in">
+                  <div className="space-y-0.5 min-w-0">
+                    <span className="font-bold text-[#78540B] dark:text-[#D4AF37] block">
+                      {cDict.family_link_code_label || "Código de vínculo familiar:"} <span className="font-mono text-sm">{activeCustodioKey}</span>
+                    </span>
+                    <span className="text-[11px] text-zinc-600 dark:text-zinc-400 block leading-relaxed">
+                      ({cDict.family_link_code_desc || "Útil si tu familiar custodio necesita recuperar su altar en un teléfono nuevo"})
+                    </span>
+                  </div>
                   <button
                     type="button"
                     onClick={() => handleCopyText(activeCustodioKey || "")}
-                    className="px-3 py-2 rounded-lg bg-[#EAE4D7] dark:bg-black/40 hover:bg-[#ded6c7] dark:hover:bg-black/60 border border-black/5 dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold active:scale-95"
+                    className="px-3 py-1.5 rounded-lg bg-black/5 dark:bg-white/10 hover:bg-[#D4AF37]/20 border border-black/10 dark:border-white/10 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] transition-all flex items-center gap-1.5 shrink-0 cursor-pointer self-end sm:self-center"
                   >
-                    {copiedKey ? <Check size={14} /> : <Copy size={14} />}
+                    {copiedKey ? <Check size={13} /> : <Copy size={13} />}
                     <span>{copiedKey ? (cDict.copied || "Copiada") : (cDict.copy || "Copiar")}</span>
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setShowQrCode((prev) => !prev)}
-                    className="px-3 py-2 rounded-lg bg-[#EAE4D7] dark:bg-black/40 hover:bg-[#ded6c7] dark:hover:bg-black/60 border border-black/5 dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold active:scale-95"
-                  >
-                    <QrCode size={14} />
-                    <span>{showQrCode ? (cDict.hide_qr || "Ocultar QR") : (cDict.show_qr || "Ver QR")}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleRemoveKey}
-                    className="px-2.5 py-2 text-xs text-zinc-500 hover:text-red-600 dark:hover:text-red-400 transition-colors underline underline-offset-2 cursor-pointer"
-                    title={cDict.unlink_title || "Desvincular esta llave de este dispositivo"}
-                  >
-                    {cDict.unlink || "Desvincular"}
-                  </button>
                 </div>
-              </div>
+              )}
 
               {showQrCode && (
                 <div className="pt-1">
@@ -942,6 +1044,37 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
         ) : (
           /* VARIANTE A: NO ES CUSTODIO (EN PAÍSES REGULARES) */
           <section className="space-y-5">
+            {/* Tarjeta de Respaldo Anónimo para usuario gratuito */}
+            {userRestorationKey && !isCustodioActive && (
+              <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-[#1f1f23] border border-[#D4AF37]/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
+                <div className="space-y-1">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
+                    ✦ {cDict.anonymous_backup_key_label || "Llave de Respaldo Anónimo del Altar"}
+                  </span>
+                  <span className="font-mono text-base font-bold text-zinc-900 dark:text-zinc-100">
+                    {userRestorationKey}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleSaveKeychain}
+                    className="py-2 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-serif font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5"
+                  >
+                    <Shield size={14} className="text-[#D4AF37]" />
+                    <span>{cDict.keychain_save_btn || "Guardar en Llavero"}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyText(userRestorationKey)}
+                    className="py-2 px-3 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] transition-all flex items-center gap-1.5 cursor-pointer"
+                  >
+                    {copiedKey ? <Check size={14} /> : <Copy size={14} />}
+                    <span>{copiedKey ? (cDict.copied || "Copiada") : (cDict.copy || "Copiar")}</span>
+                  </button>
+                </div>
+              </div>
+            )}
             <VariantASection t={t} onComprometer={handleComprometermeCustodio} />
           </section>
         )}
@@ -976,27 +1109,56 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
               {cDict.restore_desc || "Si ya eres Custodio o recibiste una llave de acompañamiento y cambiaste de dispositivo, ingresa tu llave para restaurar tus privilegios de forma 100% anónima."}
             </p>
 
-            {/* Formulario de Validación */}
-            <form onSubmit={handleValidateKey} className="flex flex-col sm:flex-row gap-2.5 pt-1">
-              <input
-                type="text"
-                value={keyInput}
-                onChange={(e) => {
-                  setKeyInput(e.target.value);
-                  if (keyValidationStatus !== "idle") setKeyValidationStatus("idle");
-                }}
-                placeholder="LUMEN-XXXX o PASTOR-XXXX"
-                aria-label="Llave de recuperación de custodio"
-                className="flex-1 bg-white/80 dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-4 py-3 text-sm font-mono uppercase tracking-wider text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none transition-colors"
-              />
-              <button
-                type="submit"
-                disabled={isValidating}
-                className="bg-[#EAE4D7] dark:bg-transparent hover:bg-[#ded6c7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 text-[#1C1917] dark:text-[#F4F4F5] font-semibold px-5 py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
-              >
-                <RefreshCw size={14} className={`text-[#D4AF37] ${isValidating ? "animate-spin" : ""}`} />
-                <span>{isValidating ? (cDict.validating || "Validando...") : (cDict.validate_key || "Validar Llave")}</span>
-              </button>
+            {/* Formulario de Validación y Restauración */}
+            <form onSubmit={handleValidateKey} className="flex flex-col gap-2.5 pt-1">
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  type="text"
+                  name="lumenpax_key"
+                  autoComplete="username"
+                  value={keyInput}
+                  onChange={(e) => {
+                    setKeyInput(e.target.value);
+                    if (keyValidationStatus !== "idle") setKeyValidationStatus("idle");
+                  }}
+                  placeholder="LUMEN-XXXX, PASTOR-XXXX o LP-XXXX"
+                  aria-label="Llave de recuperación de custodio"
+                  className="flex-1 bg-white/80 dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-4 py-3 text-sm font-mono uppercase tracking-wider text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none transition-colors"
+                />
+                <input
+                  type="password"
+                  name="password"
+                  autoComplete="current-password"
+                  value={keyInput}
+                  readOnly
+                  className="sr-only"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                />
+                <button
+                  type="submit"
+                  disabled={isValidating}
+                  className="bg-[#EAE4D7] dark:bg-transparent hover:bg-[#ded6c7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 text-[#1C1917] dark:text-[#F4F4F5] font-semibold px-5 py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                >
+                  <RefreshCw size={14} className={`text-[#D4AF37] ${isValidating ? "animate-spin" : ""}`} />
+                  <span>{isValidating ? (cDict.validating || "Validando...") : (cDict.validate_key || "Validar Llave")}</span>
+                </button>
+              </div>
+
+              {/* Opción de rescate familiar si la llave es LP- */}
+              {keyInput.trim().toUpperCase().startsWith("LP-") && (
+                <label className="flex items-center gap-2.5 p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[#D4AF37]/35 text-xs font-serif text-zinc-800 dark:text-zinc-200 cursor-pointer animate-in fade-in">
+                  <input
+                    type="checkbox"
+                    checked={restoreAsParent}
+                    onChange={(e) => setRestoreAsParent(e.target.checked)}
+                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                  />
+                  <span>
+                    {cDict.restore_as_parent_checkbox || "Restaurar como titular a través de un familiar (si perdiste tu teléfono)"}
+                  </span>
+                </label>
+              )}
             </form>
 
             {/* Mensajes de Feedback */}

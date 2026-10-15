@@ -19,6 +19,7 @@ import {
 import Link from "next/link";
 import ReminderConsentModal from "./ReminderConsentModal";
 import { getReminders, markReminderDayCompleted } from "@/lib/PrayerReminders";
+import { triggerSilentPreferencesBackup, ALTAR_RESTORED_EVENT } from "@/lib/altarSync";
 import { 
   DevocionarioConfig, 
   getDevocionarioConfig, 
@@ -71,6 +72,12 @@ export default function DevocionarioModal({
       setConfig(getDevocionarioConfig());
       setLatinOverrides({});
     }
+
+    const onRestored = () => {
+      setConfig(getDevocionarioConfig());
+    };
+    window.addEventListener(ALTAR_RESTORED_EVENT, onRestored);
+    return () => window.removeEventListener(ALTAR_RESTORED_EVENT, onRestored);
   }, [isOpen, initialMode]);
 
   if (!isOpen) return null;
@@ -92,6 +99,7 @@ export default function DevocionarioModal({
         }
       };
       saveDevocionarioConfig(updated);
+      triggerSilentPreferencesBackup();
       triggerToast(
         !currentVal 
           ? (routine === 'morning' ? `Añadida a la Mañana` : `Añadida a la Noche`)
