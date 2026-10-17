@@ -10,9 +10,9 @@ export interface AltarPreferencesPayload {
   marianAdvocationId?: string | null;
   marianTitle?: string | null;
   marianImageUrl?: string | null;
-  morningPrayers?: any;
-  eveningPrayers?: any;
-  devocionarioConfig?: any;
+  morningPrayers?: Record<string, boolean> | null;
+  eveningPrayers?: Record<string, boolean> | null;
+  devocionarioConfig?: Record<string, Record<string, boolean>> | null;
 }
 
 export const ALTAR_RESTORED_EVENT = 'lumenpax_altar_restored';
@@ -24,12 +24,21 @@ let syncTimeout: NodeJS.Timeout | null = null;
  */
 export function getClientUserToken(): string {
   if (typeof window === 'undefined') return '';
-  let token = localStorage.getItem('lumenpax_user_token');
+  let token = '';
+  try {
+    token = localStorage.getItem('lumenpax_user_token') || '';
+  } catch {
+    token = '';
+  }
   if (!token) {
     token = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
       ? crypto.randomUUID()
       : 'lumenpax_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
-    localStorage.setItem('lumenpax_user_token', token);
+    try {
+      localStorage.setItem('lumenpax_user_token', token);
+    } catch {
+      // Storage unavailable
+    }
   }
   return token;
 }
@@ -39,11 +48,15 @@ export function getClientUserToken(): string {
  */
 export function getClientRestorationKey(): string | null {
   if (typeof window === 'undefined') return null;
-  return (
-    localStorage.getItem('lumenpax_custodio_key') ||
-    localStorage.getItem('lumenpax_restoration_key') ||
-    null
-  );
+  try {
+    return (
+      localStorage.getItem('lumenpax_custodio_key') ||
+      localStorage.getItem('lumenpax_restoration_key') ||
+      null
+    );
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -78,15 +91,15 @@ export function collectLocalPreferences(): AltarPreferencesPayload {
     }
   } catch {}
 
-  let devocionarioConfig: any = null;
-  let morningPrayers: any = null;
-  let eveningPrayers: any = null;
+  let devocionarioConfig: Record<string, Record<string, boolean>> | null = null;
+  let morningPrayers: Record<string, boolean> | null = null;
+  let eveningPrayers: Record<string, boolean> | null = null;
   try {
     const rawDev = localStorage.getItem('lumenpax_devocionario_config');
     if (rawDev) {
       devocionarioConfig = JSON.parse(rawDev);
-      morningPrayers = devocionarioConfig.morning || null;
-      eveningPrayers = devocionarioConfig.night || null;
+      morningPrayers = devocionarioConfig?.morning || null;
+      eveningPrayers = devocionarioConfig?.night || null;
     }
   } catch {}
 
@@ -135,7 +148,11 @@ export function triggerSilentPreferencesBackup(delayMs: number = 600): void {
 
       // Si el servidor asignó una nueva llave anónima para este usuario gratuito, la guardamos
       if (data && data.restoration_key && !restorationKey) {
-        localStorage.setItem('lumenpax_restoration_key', data.restoration_key);
+        try {
+          localStorage.setItem('lumenpax_restoration_key', data.restoration_key);
+        } catch {
+          // Storage unavailable
+        }
       }
     } catch (err) {
       // Sincronización silenciosa: no bloquea ni muestra errores intrusivos al usuario
@@ -144,10 +161,29 @@ export function triggerSilentPreferencesBackup(delayMs: number = 600): void {
   }, delayMs);
 }
 
+export interface RestoredPreferences {
+  patronSaintId?: string | null;
+  patron_saint_id?: string | null;
+  patronTitle?: string | null;
+  patron_title?: string | null;
+  patronImageUrl?: string | null;
+  patron_image_url?: string | null;
+  marianAdvocationId?: string | null;
+  marian_advocation_id?: string | null;
+  marianTitle?: string | null;
+  marian_title?: string | null;
+  marianImageUrl?: string | null;
+  marian_image_url?: string | null;
+  devocionarioConfig?: Record<string, Record<string, boolean>> | null;
+  morningPrayers?: Record<string, boolean> | null;
+  eveningPrayers?: Record<string, boolean> | null;
+  [key: string]: unknown;
+}
+
 /**
  * Aplica en localStorage las preferencias restauradas desde el backend
  */
-export function applyRestoredPreferences(preferences: Record<string, any>): void {
+export function applyRestoredPreferences(preferences: RestoredPreferences): void {
   if (typeof window === 'undefined' || !preferences) return;
 
   try {
@@ -208,12 +244,12 @@ export async function saveKeyToDeviceKeychain(key: string): Promise<boolean> {
   // Intentar mediante Credential Management API si el navegador la soporta
   if (
     typeof window !== 'undefined' &&
-    typeof (window as any).PasswordCredential !== 'undefined' &&
+    typeof window.PasswordCredential !== 'undefined' &&
     navigator.credentials &&
     typeof navigator.credentials.store === 'function'
   ) {
     try {
-      const cred = new (window as any).PasswordCredential({
+      const cred = new window.PasswordCredential({
         id: cleanKey,
         password: cleanKey,
         name: 'LumenPax Altar Key',

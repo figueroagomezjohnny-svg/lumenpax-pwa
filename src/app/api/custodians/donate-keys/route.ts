@@ -1,29 +1,40 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/server';
 import type { CustodianRow } from '@/lib/custodyKeys';
+import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
+import { isValidKeyFormat, isValidUserToken } from '@/lib/security';
 
 /**
  * POST /api/custodians/donate-keys
  * Permite a un custodio activo ofrendar parte de sus cupos de llaves al Fondo Fraterno / Mecenazgo Misionero.
+ * Protegido con Rate Limiting: Máximo 10 peticiones por minuto por IP.
  * Recibe: { user_token, keys_count, owner_key? }
  */
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(ip, 'custodians_donate', 10, 60);
+    if (!limit.allowed) {
+      return rateLimitResponse('es', limit.resetSeconds);
+    }
+
     const body = await request.json().catch(() => ({}));
-    const userToken = typeof body.user_token === 'string' ? body.user_token.trim() : '';
-    const ownerKey = typeof body.owner_key === 'string' ? body.owner_key.trim().toUpperCase() : '';
+    const rawUserToken = typeof body.user_token === 'string' ? body.user_token.trim() : '';
+    const rawOwnerKey = typeof body.owner_key === 'string' ? body.owner_key.trim().toUpperCase() : '';
+    const userToken = rawUserToken && isValidUserToken(rawUserToken) ? rawUserToken : '';
+    const ownerKey = rawOwnerKey && isValidKeyFormat(rawOwnerKey) ? rawOwnerKey : '';
     const keysCount = Math.floor(Number(body.keys_count) || 0);
 
-    if (keysCount <= 0) {
+    if (keysCount <= 0 || keysCount > 50) {
       return NextResponse.json(
-        { success: false, error: 'La cantidad de llaves a ofrendar debe ser al menos 1.' },
+        { success: false, error: 'La cantidad de llaves a ofrendar debe estar entre 1 y 50.' },
         { status: 400 }
       );
     }
 
     if (!userToken && !ownerKey) {
       return NextResponse.json(
-        { success: false, error: 'Identificador de custodio no proporcionado.' },
+        { success: false, error: 'Identificador de custodio no válido o no proporcionado.' },
         { status: 400 }
       );
     }

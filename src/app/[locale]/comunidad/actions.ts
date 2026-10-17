@@ -1,11 +1,14 @@
 "use server";
 
+import { headers } from 'next/headers';
 import { supabaseAdmin } from '@/lib/supabase/server';
 import { 
   validateIntention, 
   checkServerSemanticModeration,
   LOCALIZED_MODERATION_WARNINGS 
 } from '@/lib/moderation';
+import { checkRateLimit, getClientIp, getRateLimitMessage } from '@/lib/rateLimit';
+import { validateIntentionInput, sanitizeText } from '@/lib/security';
 
 export interface CreateIntentionInput {
   user_token: string;
@@ -26,7 +29,8 @@ export interface CreateIntentionResponse {
 
 /**
  * Server Action obligatorio para registrar peticiones con moderación estricta NLP y semántica.
- * Si detecta lenguaje prohibido, evasión o intención maliciosa, devuelve 400 Bad Request y rechaza la inserción permanentemente.
+ * Protegido con Rate Limiting: Máximo 5 peticiones por minuto por IP.
+ * Sanitiza entradas contra XSS e inyecciones y ejecuta validación semántica en Servidor.
  */
 export async function createIntentionAction(
   input: CreateIntentionInput
@@ -36,12 +40,37 @@ export async function createIntentionAction(
     LOCALIZED_MODERATION_WARNINGS[locale.substring(0, 2)] ||
     LOCALIZED_MODERATION_WARNINGS.es;
 
-  // 1. Ejecución del motor de normalización y validación semántica en Servidor
-  const validation = validateIntention(input.title, input.description, locale);
+  // 1. Rate Limiting anti-spam (5 peticiones por minuto por IP)
+  try {
+    const headersList = await headers();
+    const ip = getClientIp(headersList);
+    const limit = checkRateLimit(ip, 'create_intention', 5, 60);
+    if (!limit.allowed) {
+      return {
+        success: false,
+        status: 429,
+        error: getRateLimitMessage(locale),
+      };
+    }
+  } catch {
+    // Si falla la lectura de cabeceras en edge, continuar de forma segura
+  }
+
+  // 2. Validación de esquema y sanitización XSS estricta
+  const schemaValidation = validateIntentionInput(input);
+  if (!schemaValidation.isValid) {
+    return {
+      success: false,
+      status: 400,
+      error: schemaValidation.error || 'Datos de la causa no válidos.',
+    };
+  }
+
+  const { cleanTitle, cleanDescription, cleanCategory, cleanUserToken } = schemaValidation;
+
+  // 3. Ejecución del motor de normalización y validación semántica en Servidor
+  const validation = validateIntention(cleanTitle, cleanDescription, locale);
   if (!validation.isValid) {
-    console.warn(
-      `[LumenPax Moderation] Inserción rechazada por el servidor (400 Bad Request): ${validation.reason} [${validation.matchedTerm || ''}]`
-    );
     return {
       success: false,
       status: 400,
@@ -50,13 +79,10 @@ export async function createIntentionAction(
     };
   }
 
-  // 2. Comprobación opcional con API de Moderación Externa (si OPENAI_API_KEY está configurada)
-  const combinedText = `${input.title} ${input.description}`.trim();
+  // 4. Comprobación opcional con API de Moderación Externa (si OPENAI_API_KEY está configurada)
+  const combinedText = `${cleanTitle} ${cleanDescription}`.trim();
   const aiCheck = await checkServerSemanticModeration(combinedText);
   if (aiCheck.flagged) {
-    console.warn(
-      `[LumenPax Moderation] Inserción rechazada por IA Moderation API (400 Bad Request)`
-    );
     return {
       success: false,
       status: 400,
@@ -65,16 +91,16 @@ export async function createIntentionAction(
     };
   }
 
-  // 3. Inserción en Supabase con bypass de RLS de Service Role
+  // 5. Inserción en Supabase con bypass de RLS de Service Role
   try {
     const { data, error } = await supabaseAdmin
       .from('intentions')
       .insert([
         {
-          user_token: input.user_token,
-          category_key: input.category_key,
-          title: input.title.trim(),
-          description: input.description.trim(),
+          user_token: cleanUserToken,
+          category_key: cleanCategory,
+          title: cleanTitle,
+          description: cleanDescription,
           language_code: locale.substring(0, 2),
           is_public: true,
           prayers_count: 1,
@@ -146,15 +172,12 @@ export async function deleteIntentionAction({
       .eq('id', id);
 
     if (deleteError) {
-      console.error('[LumenPax Community] Error al eliminar:', deleteError);
-      return { success: false, error: deleteError.message };
+      return { success: false, error: 'Error al retirar la petición de la base de datos.' };
     }
 
     return { success: true };
-  } catch (err: unknown) {
-    console.error('[LumenPax Community] Excepción en deleteIntentionAction:', err);
-    const message = err instanceof Error ? err.message : 'Error al retirar la intención';
-    return { success: false, error: message };
+  } catch {
+    return { success: false, error: 'Error inesperado al retirar la intención.' };
   }
 }
 
@@ -193,8 +216,7 @@ export async function incrementPrayerCountAction({
       .eq('id', id);
 
     if (updateError) {
-      console.error('[LumenPax Community] Error incrementando prayers_count:', updateError);
-      return { success: false, error: updateError.message };
+      return { success: false, error: 'Error al actualizar el contador de oración.' };
     }
 
     // 3. Registrar analítica silenciosa en daily_metrics si es posible

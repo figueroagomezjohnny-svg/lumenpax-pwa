@@ -120,8 +120,7 @@ export default function InstallPrompt({
 }: InstallPromptProps) {
   const [isStandalone, setIsStandalone] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
   const [isInstalling, setIsInstalling] = useState(false);
 
@@ -133,8 +132,7 @@ export default function InstallPrompt({
     // 1. Detectar si ya está en modo standalone (instalado)
     const checkStandalone = () => {
       const standaloneMQ = window.matchMedia("(display-mode: standalone)").matches;
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const navStandalone = (window.navigator as any).standalone === true;
+      const navStandalone = window.navigator.standalone === true;
       const androidApp = document.referrer.includes("android-app://");
       return standaloneMQ || navStandalone || androidApp;
     };
@@ -148,33 +146,27 @@ export default function InstallPrompt({
     setIsIOS(isIosDevice);
 
     // 3. Capturar o recuperar prompt diferido (Android / Chrome / Desktop)
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    if ((window as any).__lumenpax_deferred_prompt) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      setDeferredPrompt((window as any).__lumenpax_deferred_prompt);
+    if (window.__lumenpax_deferred_prompt) {
+      setDeferredPrompt(window.__lumenpax_deferred_prompt);
     }
 
     const onPromptReady = () => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      if ((window as any).__lumenpax_deferred_prompt) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        setDeferredPrompt((window as any).__lumenpax_deferred_prompt);
+      if (window.__lumenpax_deferred_prompt) {
+        setDeferredPrompt(window.__lumenpax_deferred_prompt);
       }
     };
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const onBeforeInstall = (e: any) => {
+    const onBeforeInstall = (e: Event) => {
       e.preventDefault();
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window as any).__lumenpax_deferred_prompt = e;
-      setDeferredPrompt(e);
+      const promptEvent = e as BeforeInstallPromptEvent;
+      window.__lumenpax_deferred_prompt = promptEvent;
+      setDeferredPrompt(promptEvent);
     };
 
     const onAppInstalled = () => {
       setInstalled(true);
       setDeferredPrompt(null);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window as any).__lumenpax_deferred_prompt = null;
+      window.__lumenpax_deferred_prompt = null;
       if (onInstallSuccess) onInstallSuccess();
     };
 
@@ -195,8 +187,7 @@ export default function InstallPrompt({
   }
 
   const handleInstallClick = async () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const promptEvent = deferredPrompt || (window as any).__lumenpax_deferred_prompt;
+    const promptEvent = deferredPrompt || window.__lumenpax_deferred_prompt;
     if (promptEvent) {
       setIsInstalling(true);
       try {
@@ -211,8 +202,7 @@ export default function InstallPrompt({
       } finally {
         setIsInstalling(false);
         setDeferredPrompt(null);
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        (window as any).__lumenpax_deferred_prompt = null;
+        window.__lumenpax_deferred_prompt = null;
       }
     } else {
       // Si el navegador no disparó el evento o ya lo tiene en menú

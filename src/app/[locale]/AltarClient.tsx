@@ -9,14 +9,15 @@ import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import type { DailyLiturgy } from '@/lib/liturgy';
 import { countryDevotionMap, type SaintRecord, formatSaintTitle } from '@/lib/saints';
-import { supabase } from '@/lib/supabase';
-import { trackCandleLit } from '@/app/actions';
+import { trackCandleLit, lightCandleAction } from '@/app/actions';
+import { supabase } from '@/lib/supabase/client';
 import LiturgyModal from '@/components/LiturgyModal';
 import LiturgicalImage from '@/components/LiturgicalImage';
 import { getCustodyTexts } from '@/lib/custody-i18n';
 import Onboarding from '@/components/Onboarding';
 import DelayedInstallToast from '@/components/DelayedInstallToast';
 import DevocionarioModal from '@/components/DevocionarioModal';
+import ToolsGuideModal from '@/components/ToolsGuideModal';
 import ReminderConsentModal from '@/components/ReminderConsentModal';
 import RemindersManagerModal from '@/components/RemindersManagerModal';
 import { 
@@ -169,6 +170,7 @@ export default function AltarClient({
   const [personalIntentionsSheetOpen, setPersonalIntentionsSheetOpen] = useState(false);
   const [missionOpen, setMissionOpen] = useState(false);
   const [liturgyModalOpen, setLiturgyModalOpen] = useState(false);
+  const [toolsGuideModalOpen, setToolsGuideModalOpen] = useState(false);
   const [calendarConfirmation, setCalendarConfirmation] = useState<{
     isOpen: boolean;
     type: 'cirio' | 'novena';
@@ -260,17 +262,21 @@ export default function AltarClient({
   }, []);
 
   useEffect(() => {
-    const onboardingDone = localStorage.getItem('lumenpax_onboarding_completed') === 'true';
-    if (!onboardingDone) {
-      setShowOnboarding(true);
-    }
+    try {
+      const onboardingDone = localStorage.getItem('lumenpax_onboarding_completed') === 'true';
+      if (!onboardingDone) {
+        setShowOnboarding(true);
+      }
 
-    const storedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
-    if (storedName) {
-      queueMicrotask(() => {
-        setUserName(storedName);
-        setNameInput(storedName);
-      });
+      const storedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
+      if (storedName) {
+        queueMicrotask(() => {
+          setUserName(storedName);
+          setNameInput(storedName);
+        });
+      }
+    } catch {
+      // Ignorar fallos de acceso a localStorage en modo incógnito
     }
 
     const devotions = countryDevotionMap(country);
@@ -282,9 +288,9 @@ export default function AltarClient({
       .from('candles')
       .select('*', { count: 'exact', head: true })
       .eq('is_active', true)
-      .then(({ count, error }) => {
-        if (!error && typeof count === 'number') {
-          setActiveCandlesCount(count);
+      .then((res: { count: number | null; error: unknown }) => {
+        if (!res.error && typeof res.count === 'number') {
+          setActiveCandlesCount(res.count);
         }
       });
 
@@ -395,40 +401,46 @@ export default function AltarClient({
   // Mecenazgo Misionero / Fondo Fraterno para comunidades en crisis
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const isCustodio = localStorage.getItem('lumenpax_is_custodio') === 'true';
-    const modalAlreadyShown = localStorage.getItem('lumenpax_missionary_modal_shown') === 'true';
-    const savedKey = localStorage.getItem('lumenpax_custodio_key') || '';
+    try {
+      const isCustodio = localStorage.getItem('lumenpax_is_custodio') === 'true';
+      const modalAlreadyShown = localStorage.getItem('lumenpax_missionary_modal_shown') === 'true';
+      const savedKey = localStorage.getItem('lumenpax_custodio_key') || '';
 
-    let token = localStorage.getItem('lumenpax_user_token');
-    if (!token) {
-      token = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID()
-        : 'lumenpax_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
-      localStorage.setItem('lumenpax_user_token', token);
-    }
+      let token = localStorage.getItem('lumenpax_user_token');
+      if (!token) {
+        token = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : 'lumenpax_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
+        localStorage.setItem('lumenpax_user_token', token);
+      }
 
-    if (isCustodio && savedKey.startsWith('LP-MIS-') && !modalAlreadyShown) {
-      queueMicrotask(() => setShowMissionaryNotice(true));
-      return;
-    }
+      if (isCustodio && savedKey.startsWith('LP-MIS-') && !modalAlreadyShown) {
+        queueMicrotask(() => setShowMissionaryNotice(true));
+        return;
+      }
 
-    if (!isCustodio && country) {
-      fetch('/api/custodians/claim-missionary', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ country, user_token: token }),
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.ok && data.granted && data.key) {
-            localStorage.setItem('lumenpax_is_custodio', 'true');
-            localStorage.setItem('lumenpax_custodio_key', data.key);
-            localStorage.setItem('lumenpax_custody_role', 'custodian');
-            localStorage.setItem('lumenpax_max_keys', '0');
-            setShowMissionaryNotice(true);
-          }
+      if (!isCustodio && country) {
+        fetch('/api/custodians/claim-missionary', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ country, user_token: token }),
         })
-        .catch((err) => console.warn('[missionary claim check error]', err));
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.ok && data.granted && data.key) {
+              try {
+                localStorage.setItem('lumenpax_is_custodio', 'true');
+                localStorage.setItem('lumenpax_custodio_key', data.key);
+                localStorage.setItem('lumenpax_custody_role', 'custodian');
+                localStorage.setItem('lumenpax_max_keys', '0');
+              } catch {}
+              setShowMissionaryNotice(true);
+            }
+          })
+          .catch(() => {});
+      }
+    } catch {
+      // Modo incógnito sin acceso a localStorage
     }
   }, [country]);
 
@@ -553,15 +565,13 @@ export default function AltarClient({
                 : 'lumenpax_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
               localStorage.setItem('lumenpax_user_token', token);
             }
-            supabase.from('candles').insert({
-              user_token: token,
-              is_perpetual: isCustodio,
-              expires_at: new Date(Date.now() + candleDurationMs).toISOString(),
-              is_active: true
-            }).then(() => {
-              setActiveCandlesCount(prev => prev + 1);
-            });
-            trackCandleLit(country).catch(console.error);
+            lightCandleAction({ user_token: token, customCountry: country })
+              .then((res) => {
+                if (res.success) {
+                  setActiveCandlesCount(prev => prev + 1);
+                }
+              })
+              .catch(() => {});
         } else if (pendingAction === 'rosario') {
             localStorage.setItem('lumenpax_active_rosary_intention', text);
         } else if (pendingAction === 'novena') {
@@ -778,11 +788,11 @@ export default function AltarClient({
               </div>
             </div>
              
-            {/* Título debajo del arco con margen limpio sin truncar */}
+            {/* Título debajo del arco con margen limpio y contención tipográfica */}
             <button
               type="button"
               onClick={() => handleGoToFicha('patron')}
-              className="text-center leading-tight line-clamp-2 max-w-[145px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+              className="text-center leading-tight line-clamp-2 truncate max-w-[105px] sm:max-w-[130px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
               title={`Ver ficha devocional de ${formatSaintTitle(patronTitle, locale)}`}
             >
               {formatSaintTitle(patronTitle, locale)}
@@ -872,11 +882,11 @@ export default function AltarClient({
               </div>
             </div>
              
-            {/* Título debajo del arco con margen limpio sin truncar */}
+            {/* Título debajo del arco con margen limpio y contención tipográfica */}
             <button
               type="button"
               onClick={() => handleGoToFicha('marian')}
-              className="text-center leading-tight line-clamp-2 max-w-[145px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+              className="text-center leading-tight line-clamp-2 truncate max-w-[105px] sm:max-w-[130px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
               title={`Ver ficha devocional de ${formatSaintTitle(marianTitle, locale)}`}
             >
               {formatSaintTitle(marianTitle, locale)}
@@ -1033,6 +1043,19 @@ export default function AltarClient({
               <span className="text-[10px] sm:text-[11px] font-sans opacity-80 mt-0.5">
                 {dict.Devocionario?.night_subtitle || "Antes de dormir"}
               </span>
+            </button>
+          </div>
+
+          {/* Botón formativo discreto para conocer las herramientas */}
+          <div className="flex justify-center w-full my-0.5">
+            <button
+              type="button"
+              onClick={() => setToolsGuideModalOpen(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border border-[#D4AF37]/30 text-xs font-serif text-[#78540B] dark:text-[#D4AF37] transition-all active:scale-95 cursor-pointer shadow-xs"
+              title="Conoce el sentido sagrado y litúrgico de las herramientas de LumenPax"
+            >
+              <Info size={13} className="text-[#D4AF37]" />
+              <span>[ ℹ️ {dict.Altar?.discover_tools || "Conocer las Herramientas"} ]</span>
             </button>
           </div>
           
@@ -1570,6 +1593,13 @@ export default function AltarClient({
           dict={dict}
         />
       )}
+
+      {/* MODAL FORMATIVO: CONOCER LAS HERRAMIENTAS */}
+      <ToolsGuideModal
+        isOpen={toolsGuideModalOpen}
+        onClose={() => setToolsGuideModalOpen(false)}
+        locale={locale}
+      />
     </div>
   )
 }

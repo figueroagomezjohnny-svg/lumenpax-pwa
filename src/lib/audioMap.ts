@@ -47,7 +47,7 @@ export type RosaryCanonicalAudioKey =
   | 'mystery_luminous_4'
   | 'mystery_luminous_5';
 
-/** Identificadores de oración usados por la secuencia del Rosario (canónicos + alias legacy). */
+/** Identificadores de oración usados por el Rosario y Catecismo (canónicos + alias). */
 export type PrayerAudioKey =
   | RosaryCanonicalAudioKey
   | 'signOfCross'
@@ -57,18 +57,32 @@ export type PrayerAudioKey =
   | 'gloryBe'
   | 'fatima'
   | 'salveRegina'
-  | 'litany';
+  | 'litany'
+  | 'gloria_patri'
+  | 'guardian_angel'
+  | 'act_of_contrition'
+  | 'angelus'
+  | 'anima_christi'
+  | 'veni_sancte_spiritus'
+  | 'sub_tuum_praesidium';
 
 /** Nombre de archivo .mp3 exacto esperado para cada clave. */
 export const AUDIO_FILES: Record<PrayerAudioKey, string> = {
-  // Claves canónicas exactas de scripts/rosary-texts.json
+  // Claves canónicas exactas de scripts/rosary-texts.json y Catecismo
   signum_crucis: 'signum_crucis.mp3',
   credo: 'credo.mp3',
   pater_noster: 'pater_noster.mp3',
   ave_maria: 'ave_maria.mp3',
   gloria: 'gloria.mp3',
+  gloria_patri: 'gloria.mp3',
   fatima_jaculatory: 'fatima_jaculatory.mp3',
   salve_regina: 'salve_regina.mp3',
+  guardian_angel: 'guardian_angel.mp3',
+  act_of_contrition: 'act_of_contrition.mp3',
+  angelus: 'angelus.mp3',
+  anima_christi: 'anima_christi.mp3',
+  veni_sancte_spiritus: 'veni_sancte_spiritus.mp3',
+  sub_tuum_praesidium: 'sub_tuum_praesidium.mp3',
 
   // Misterios
   mystery_joyful_1: 'mystery_joyful_1.mp3',

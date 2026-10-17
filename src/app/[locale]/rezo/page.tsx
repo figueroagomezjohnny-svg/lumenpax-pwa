@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef, use } from 'react';
 import Link from 'next/link';
 import { PRAYERS, getMysteryOfTheDay } from './prayers';
-import { RotateCcw, ChevronLeft, ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Volume2, VolumeX, Headphones, Pause, BellOff } from 'lucide-react';
+import { RotateCcw, ChevronLeft, ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Volume2, VolumeX, Headphones, Pause, BellOff, X, Shield } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import { mysteryAudioKey, type PrayerAudioKey } from '@/lib/audioMap';
@@ -19,40 +19,45 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const [fontSizeLevel, setFontSizeLevel] = useState<number>(1); // 0: 16px, 1: 18px, 2: 21px, 3: 24px
   const [activeIntention, setActiveIntention] = useState<string | null>(null);
   const [isCompleted, setIsCompleted] = useState<boolean>(false);
+  const [showAccompaniedModal, setShowAccompaniedModal] = useState<boolean>(false);
   
   useEffect(() => {
-    // Cargar preferencia de tamaño de fuente
-    const savedFontSize = localStorage.getItem('lumenpax_prayer_font_size');
-    if (savedFontSize !== null) {
-      const parsed = parseInt(savedFontSize, 10);
-      if (!isNaN(parsed) && parsed >= 0 && parsed <= 3) {
-        queueMicrotask(() => setFontSizeLevel(parsed));
-      }
-    }
-    
-    // Cargar intención activa
-    const directIntention = localStorage.getItem('lumenpax_active_rosary_intention');
-    if (directIntention) {
-      queueMicrotask(() => setActiveIntention(directIntention));
-    } else {
-      const dedicated = localStorage.getItem('dedicated_intention');
-      if (dedicated) {
-        try {
-          const parsed = JSON.parse(dedicated);
-          if (parsed && parsed.text && (parsed.type === 'rosario' || !parsed.type)) {
-            queueMicrotask(() => setActiveIntention(parsed.text));
-          }
-        } catch (e) {
-          console.error(e);
+    try {
+      // Cargar preferencia de tamaño de fuente
+      const savedFontSize = localStorage.getItem('lumenpax_prayer_font_size');
+      if (savedFontSize !== null) {
+        const parsed = parseInt(savedFontSize, 10);
+        if (!isNaN(parsed) && parsed >= 0 && parsed <= 3) {
+          queueMicrotask(() => setFontSizeLevel(parsed));
         }
       }
+      
+      // Cargar intención activa
+      const directIntention = localStorage.getItem('lumenpax_active_rosary_intention');
+      if (directIntention) {
+        queueMicrotask(() => setActiveIntention(directIntention));
+      } else {
+        const dedicated = localStorage.getItem('dedicated_intention');
+        if (dedicated) {
+          try {
+            const parsed = JSON.parse(dedicated);
+            if (parsed && parsed.text && (parsed.type === 'rosario' || !parsed.type)) {
+              queueMicrotask(() => setActiveIntention(parsed.text));
+            }
+          } catch {}
+        }
+      }
+    } catch {
+      // Modo incógnito
     }
   }, []);
 
   const changeFontSize = (delta: number) => {
     setFontSizeLevel(prev => {
       const next = Math.max(0, Math.min(3, prev + delta));
-      localStorage.setItem('lumenpax_prayer_font_size', String(next));
+      try {
+        localStorage.setItem('lumenpax_prayer_font_size', String(next));
+      } catch {}
       return next;
     });
   };
@@ -208,6 +213,23 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     },
   });
 
+  const handleToggleAccompanied = () => {
+    let isCustodio = false;
+    try {
+      isCustodio = typeof window !== 'undefined' && (
+        localStorage.getItem('lumenpax_is_custodio') === 'true' ||
+        Boolean(localStorage.getItem('lumenpax_custodio_key'))
+      );
+    } catch {
+      isCustodio = false;
+    }
+    if (!isCustodio && !audioOn) {
+      setShowAccompaniedModal(true);
+      return;
+    }
+    toggleAudio();
+  };
+
   const nextBead = () => {
     if (beadIndex < rosarySequence.length - 1) {
       if (typeof window !== 'undefined' && window.navigator && window.navigator.vibrate) {
@@ -317,7 +339,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
-              onClick={toggleAudio}
+              onClick={handleToggleAccompanied}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm active:scale-95 flex items-center justify-center gap-1.5 cursor-pointer ${
                 audioOn
                   ? "bg-[#D4AF37] text-zinc-950 hover:bg-[#ebd074] shadow-[0_0_15px_rgba(212,175,55,0.4)]"
@@ -653,6 +675,60 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 className="w-full bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#DFD8C9] dark:hover:bg-[#323236] text-zinc-800 dark:text-zinc-300 font-semibold py-3 px-6 rounded-2xl text-xs uppercase tracking-wider border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
               >
                 {t('prayer_again')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Sheet Pedagógico: Oración en Comunidad Coral para usuarios sin llave */}
+      {showAccompaniedModal && (
+        <div 
+          className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-xs p-0 sm:p-4 animate-in fade-in duration-200"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="w-full max-w-lg bg-[#18181B] border border-[#D4AF37]/40 rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 space-y-5 text-[#F4F4F5] shadow-[0_0_50px_rgba(212,175,55,0.25)] animate-in slide-in-from-bottom duration-300">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 flex items-center gap-1.5">
+                <Headphones size={13} className="text-[#D4AF37]" />
+                <span>Comunión Coral</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowAccompaniedModal(false)}
+                className="p-1 rounded-lg text-zinc-400 hover:text-white transition-colors cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#F4F4F5]">
+                Oración en Comunidad Coral
+              </h3>
+              <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-sans">
+                El acompañamiento coral continuo y en segundo plano (incluso con la pantalla bloqueada) es sostenido por la comunión fraterna de los Custodios de LumenPax.
+              </p>
+              <p className="text-xs text-[#A1A1AA] leading-relaxed font-sans">
+                Puedes acceder a este modo asumiendo un compromiso de Custodio en tu santuario o canjeando una Llave Fraterna o Parroquial entregada por un familiar o sacerdote.
+              </p>
+            </div>
+
+            <div className="pt-2 flex flex-col gap-2.5">
+              <Link
+                href={`/${params.locale}/ajustes`}
+                className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider text-center transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <Shield size={15} />
+                <span>[ Conocer Custodia o Ingresar Llave ]</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setShowAccompaniedModal(false)}
+                className="w-full bg-[#27272A] hover:bg-[#323238] border border-white/10 text-zinc-300 hover:text-white font-medium py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                [ Continuar en Oración Silenciosa ]
               </button>
             </div>
           </div>

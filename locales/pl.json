@@ -8,14 +8,16 @@
     "sacramental_call_desc": "LumenPax towarzyszy Twojej codziennej modlitwie, lecz pełnia życia chrześcijańskiego tętni w Świętej Mszy, Komunii Świętej i Sakramencie Pokuty i Pojednania (Spowiedzi).",
     "find_church_btn": "[ Zlokalizuj najbliższy Kościół Katolicki ]",
     "unnamed_altar": "Ołtarz",
-    "name_placeholder": "Jak chcesz, aby Cię tu nazywano?"
+    "name_placeholder": "Jak chcesz, aby Cię tu nazywano?",
+    "discover_tools": "Poznaj Narzędzia"
   },
   "Nav": {
     "altar": "Ołtarz",
     "pray": "Modlitwa",
     "community": "Wspólnota",
     "saints": "Święci",
-    "settings": "Kustodia"
+    "settings": "Kustosze",
+    "custodians": "Kustosze"
   },
   "Community": {
     "wall": "Ściana Wspólnoty",

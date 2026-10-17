@@ -1,0 +1,401 @@
+"use client";
+
+import React from "react";
+import { 
+  X, 
+  Church, 
+  Flame, 
+  CalendarClock, 
+  Sun, 
+  Moon, 
+  Users, 
+  Shield, 
+  BookOpen, 
+  Sparkles,
+  Check
+} from "lucide-react";
+import RosaryIcon from "@/components/RosaryIcon";
+
+interface ToolsGuideModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  locale?: string;
+}
+
+const GUIDE_TEXTS: Record<string, {
+  badge: string;
+  title: string;
+  subtitle: string;
+  closeBtn: string;
+  actionBtn: string;
+  tools: Array<{
+    title: string;
+    description: string;
+    category: string;
+  }>;
+}> = {
+  es: {
+    badge: "Guía Formativa · LumenPax",
+    title: "Herramientas de Oración y su Sentido Sacro",
+    subtitle: "El origen litúrgico y espiritual de cada elemento presente en tu santuario",
+    closeBtn: "Cerrar",
+    actionBtn: "[ Entendido · Entrar en Oración ]",
+    tools: [
+      {
+        category: "Centro Litúrgico",
+        title: "El Altar y el Tríptico Sagrado",
+        description: "Presidido por la Cruz pascual de Cristo, este tríptico evoca la cantería sacra contemporánea. A su izquierda acoge a tu Santo Patrono como intercesor diario, y a su derecha a la Santísima Virgen María en su advocación predilecta."
+      },
+      {
+        category: "Comunión Votiva",
+        title: "El Cirio de Oración (Lámpara Continua)",
+        description: "Signo vivo de fe y oración. Al encenderlo, tu ofrenda se une en comunión espiritual a miles de cirios encendidos por hermanos en todo el mundo, sin algoritmos ni publicidad invasiva."
+      },
+      {
+        category: "Devoción Canónica",
+        title: "El Santo Rosario Meditado",
+        description: "Secuencia canónica de misterios (Gozosos, Dolorosos, Gloriosos y Luminosos) con collar visual estático, iluminación de cuentas doradas, respuesta háptica, acompañamiento coral y conmutador litúrgico en latín."
+      },
+      {
+        category: "Tiempo de Gracia",
+        title: "El Novenario de Intercesión",
+        description: "Nueve días continuos de oración perseverante por una causa de salud, familia o necesidad urgente, con recordatorios discretos que te asisten en la perseverancia cotidiana."
+      },
+      {
+        category: "Oración Diaria",
+        title: "Devocionario Personal (Alba y Ocaso)",
+        description: "Lectura inmersiva en letra grande para consagrar la mañana al despertar y dar gracias antes del descanso nocturno, con acceso íntegro a las 12 Oraciones Fundamentales del Catecismo de la Iglesia Católica."
+      },
+      {
+        category: "Caridad Viva",
+        title: "Muro de Comunidad e Intercesión",
+        description: "Espacio fraterno donde encomendar tus peticiones o unirte con un toque en cadena de oración a las causas de otros hermanos, compartiendo enlaces universales de intercesión."
+      },
+      {
+        category: "Sostenimiento Sagrado",
+        title: "Custodia & Fondo Fraterno",
+        description: "Compromiso de sostenimiento anónimo que prescinde de cuentas y correos, compartiendo llaves con familiares y sosteniendo de forma gratuita el altar de comunidades en zonas de guerra y crisis humanitaria."
+      }
+    ]
+  },
+  en: {
+    badge: "Formative Guide · LumenPax",
+    title: "Sacred Prayer Tools & Their Meaning",
+    subtitle: "The liturgical and spiritual purpose of each element in your sanctuary",
+    closeBtn: "Close",
+    actionBtn: "[ Understood · Enter into Prayer ]",
+    tools: [
+      {
+        category: "Liturgical Core",
+        title: "The Altar & Sacred Triptych",
+        description: "Anchored by the Easter Cross of Christ, this triptych evokes contemporary sacred masonry. On the left it welcomes your Patron Saint as a daily intercessor, and on the right the Blessed Virgin Mary under your cherished devotion."
+      },
+      {
+        category: "Votive Communion",
+        title: "The Prayer Candle (Continuous Lamp)",
+        description: "A living sign of faith and prayer. When lit, your offering joins in spiritual communion with thousands of candles lit by brothers and sisters worldwide, free from algorithms and invasive ads."
+      },
+      {
+        category: "Canonical Devotion",
+        title: "The Contemplative Holy Rosary",
+        description: "Canonical sequence of mysteries (Joyful, Sorrowful, Glorious, and Luminous) featuring a static visual bead ring, sequential gold illumination, haptic response, choral accompaniment, and liturgical Latin toggle."
+      },
+      {
+        category: "Season of Grace",
+        title: "The Intercessory Novena",
+        description: "Nine continuous days of persevering prayer for health, family, or urgent needs, accompanied by discrete device reminders to foster daily perseverance."
+      },
+      {
+        category: "Daily Prayer",
+        title: "Personal Devotional (Dawn & Dusk)",
+        description: "Immersive large-font reading mode to consecrate the morning upon waking and give thanks before night rest, with full access to the 12 Fundamental Prayers of the Catechism of the Catholic Church."
+      },
+      {
+        category: "Living Charity",
+        title: "Community & Intercession Wall",
+        description: "A fraternal space to entrust your intentions or join with a single touch in a chain of prayer for others, sharing universal intercession links."
+      },
+      {
+        category: "Sacred Stewardship",
+        title: "Custody & Fraternal Fund",
+        description: "An anonymous stewardship model free from emails and accounts, sharing keys with family and freely sustaining the altars of communities in war and humanitarian crisis zones."
+      }
+    ]
+  },
+  pt: {
+    badge: "Guia Formativo · LumenPax",
+    title: "Ferramentas de Oração e seu Sentido Sacro",
+    subtitle: "O propósito litúrgico e espiritual de cada elemento em seu santuário",
+    closeBtn: "Fechar",
+    actionBtn: "[ Compreendido · Entrar em Oração ]",
+    tools: [
+      {
+        category: "Centro Litúrgico",
+        title: "O Altar e o Tríptico Sagrado",
+        description: "Presidido pela Cruz pascal de Cristo, este tríptico acolhe seu Santo Padroeiro à esquerda e a Santíssima Virgem Maria à direita sob a sua invocação predileta."
+      },
+      {
+        category: "Comunhão Votiva",
+        title: "A Vela de Oração (Lâmpada Contínua)",
+        description: "Sinal vivo de fé e oração. Sua luz se une em comunhão a milhares de velas acesas no mundo, livre de algoritmos e anúncios."
+      },
+      {
+        category: "Devoção Canônica",
+        title: "O Santo Rosário Meditado",
+        description: "Mistérios canônicos com anel visual estático, contas douradas, resposta tátil, áudio coral em segundo plano e alternador litúrgico em latim."
+      },
+      {
+        category: "Tempo de Graça",
+        title: "A Novena de Intercessão",
+        description: "Nove dias contínuos de oração perseverante com lembretes discretos para saúde, família ou causas urgentes."
+      },
+      {
+        category: "Oração Diária",
+        title: "Devocionário Pessoal (Alba e Ocaso)",
+        description: "Modo de leitura com letras grandes para a manhã e a noite, incluindo as 12 Orações Fundamentais do Catecismo da Igreja Católica."
+      },
+      {
+        category: "Caridade Viva",
+        title: "Muro Comunitário de Intercessão",
+        description: "Espaço fraterno para encomendar preces e unir-se com um toque à oração de outros irmãos com links universais."
+      },
+      {
+        category: "Sustentação Sagrada",
+        title: "Custódia & Fundo Fraterno",
+        description: "Sustentação anônima sem cadastros que compartilha chaves familiares e mantém altares em zonas de guerra e crise humanitária."
+      }
+    ]
+  },
+  it: {
+    badge: "Guida Formativa · LumenPax",
+    title: "Strumenti di Preghiera e il loro Senso Sacro",
+    subtitle: "L'origine liturgica e spirituale di ogni elemento del tuo santuario",
+    closeBtn: "Chiudi",
+    actionBtn: "[ Compreso · Entrare in Preghiera ]",
+    tools: [
+      {
+        category: "Centro Liturgico",
+        title: "L'Altare e il Trittico Sacro",
+        description: "Presieduto dalla Croce pasquale di Cristo, accoglie il tuo Santo Patrono a sinistra e la Beata Vergine Maria a destra."
+      },
+      {
+        category: "Comunione Votiva",
+        title: "Il Cero di Preghiera (Lampada Continua)",
+        description: "Segno vivente di fede unito in comunione spirituale a migliaia di ceri nel mondo, senza algoritmi né pubblicità."
+      },
+      {
+        category: "Devozione Canonica",
+        title: "Il Santo Rosario Meditato",
+        description: "Misteri canonici con anello visivo statico, illuminazione dorata, risposta aptica, audio corale e commutatore in latino."
+      },
+      {
+        category: "Tempo di Grazia",
+        title: "La Novena di Intercessione",
+        description: "Nove giorni consecutivi di preghiera perseverante con promemoria discreti sul tuo dispositivo."
+      },
+      {
+        category: "Preghiera Quotidiana",
+        title: "Devozionario Personale (Alba e Tramonto)",
+        description: "Lettura immersiva a caratteri grandi con le 12 Preghiere Fondamentali del Catechismo della Chiesa Cattolica."
+      },
+      {
+        category: "Carità Vivente",
+        title: "Bacheca di Comunità e Intercessione",
+        description: "Spazio fraterno per affidare intenzioni e unirsi in preghiera con un solo tocco a beneficio di altri fratelli."
+      },
+      {
+        category: "Sostegno Sacro",
+        title: "Custodia & Fondo Fraterno",
+        description: "Sostegno anonimo senza registrazione che condivide chiavi e sostiene altari in zone di guerra e crisi umanitaria."
+      }
+    ]
+  },
+  fr: {
+    badge: "Guide Formatif · LumenPax",
+    title: "Outils de Prière et leur Sens Sacré",
+    subtitle: "La vocation liturgique et spirituelle de chaque élément de votre sanctuaire",
+    closeBtn: "Fermer",
+    actionBtn: "[ Compris · Entrer en Prière ]",
+    tools: [
+      {
+        category: "Cœur Liturgique",
+        title: "L'Autel et le Triptyque Sacré",
+        description: "Présidé par la Croix pascale du Christ, ce triptyque accueille votre Saint Patron à gauche et la Très Sainte Vierge Marie à droite."
+      },
+      {
+        category: "Communion Votive",
+        title: "Le Cierge de Prière (Lampe Continue)",
+        description: "Signe vivant de foi et de prière uni en communion spirituelle à des milliers de cierges dans le monde entier."
+      },
+      {
+        category: "Dévotion Canonique",
+        title: "Le Saint Rosaire Médité",
+        description: "Mystères canoniques avec collier visuel fixe, grains dorés, retour haptique, audio choral et bascule liturgique en latin."
+      },
+      {
+        category: "Temps de Grâce",
+        title: "La Neuvaine d'Intercession",
+        description: "Neuf jours consécutifs de prière persévérante avec rappels discrets pour vos intentions urgentes."
+      },
+      {
+        category: "Prière Quotidienne",
+        title: "Dévotionnaire Personnel (Aube et Crépuscule)",
+        description: "Lecture immersive en grands caractères comprenant les 12 Prières Fondamentales du Catéchisme de l'Église Catholique."
+      },
+      {
+        category: "Charité Vivante",
+        title: "Mur Communautaire d'Intercession",
+        description: "Espace fraternel pour confier des intentions et rejoindre en un geste une chaîne de prière fraternelle."
+      },
+      {
+        category: "Soutien Sacré",
+        title: "Custodie & Fonds Fraternel",
+        description: "Soutien anonyme sans compte ni courriel pour partager des clés et soutenir des autels en zones de crise."
+      }
+    ]
+  },
+  pl: {
+    badge: "Przewodnik Formacyjny · LumenPax",
+    title: "Narzędzia Modlitwy i ich Święty Sens",
+    subtitle: "Liturgiczne i duchowe znaczenie każdego elementu Twojego sanktuarium",
+    closeBtn: "Zamknij",
+    actionBtn: "[ Zrozumiałem · Wejdź w Modlitwę ]",
+    tools: [
+      {
+        category: "Serce Liturgiczne",
+        title: "Ołtarz i Święty Tryptyk",
+        description: "Ołtarz z paschalnym Krzyżem Chrystusa, goszczący po lewej Świętego Patrona, a po prawej Matkę Bożą."
+      },
+      {
+        category: "Komunia Wotywna",
+        title: "Znicz Modlitewny (Niegasnąca Lampka)",
+        description: "Żywy znak modlitwy i wiary łączący w duchowej komunii tysiące płomieni na świecie, wolny od algorytmów i reklam."
+      },
+      {
+        category: "Dewocja Kanoniczna",
+        title: "Rozważany Święty Różaniec",
+        description: "Sekwencja tajemnic ze statycznym wieńcem, złotym podświetleniem, wibracją, podkładem chóralnym i łaciną."
+      },
+      {
+        category: "Czas Łaski",
+        title: "Nowenna Wstawiennicza",
+        description: "Dziewięć dni nieustannej modlitwy z dyskretnymi powiadomieniami wspierającymi wierność modlitwie."
+      },
+      {
+        category: "Codzienna Modlitwa",
+        title: "Osobisty Modlitewnik (Świt i Zmierzch)",
+        description: "Tryb czytania dużą czcionką z 12 Podstawowymi Modlitwami Katechizmu Kościoła Katolickiego."
+      },
+      {
+        category: "Żywa Miłość",
+        title: "Ściana Wspólnoty i Wstawiennictwa",
+        description: "Braterska przestrzeń do powierzania intencji i dołączania jednym dotknięciem do łańcucha modlitewnego."
+      },
+      {
+        category: "Święte Podtrzymanie",
+        title: "Kustodia & Fundusz Braterski",
+        description: "Anonimowe wsparcie bez e-maili i kont, dzielące się kluczami i podtrzymujące ołtarze w strefach wojen."
+      }
+    ]
+  }
+};
+
+const ICONS = [
+  Church,
+  Flame,
+  RosaryIcon,
+  CalendarClock,
+  BookOpen,
+  Users,
+  Shield
+];
+
+export default function ToolsGuideModal({
+  isOpen,
+  onClose,
+  locale = 'es'
+}: ToolsGuideModalProps) {
+  if (!isOpen) return null;
+
+  const t = GUIDE_TEXTS[locale] || GUIDE_TEXTS.es;
+
+  return (
+    <div 
+      className="fixed inset-0 z-[140] flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="tools-guide-title"
+    >
+      <div className="relative w-full max-w-xl bg-[#18181B] border border-[#D4AF37]/40 rounded-3xl shadow-[0_0_50px_rgba(212,175,55,0.22)] flex flex-col max-h-[90vh] overflow-hidden text-[#F4F4F5] animate-in zoom-in-95 duration-200">
+        {/* Cabecera */}
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10 bg-[#1f1f23]">
+          <div className="min-w-0 pr-2">
+            <span className="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 inline-block mb-1">
+              {t.badge}
+            </span>
+            <h2 id="tools-guide-title" className="text-base sm:text-lg font-serif font-bold text-[#F4F4F5] leading-tight">
+              {t.title}
+            </h2>
+            <p className="text-[11px] font-sans text-zinc-400 truncate mt-0.5">
+              {t.subtitle}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            aria-label={t.closeBtn}
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        {/* Lista de Herramientas */}
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+          {t.tools.map((item, idx) => {
+            const IconComponent = ICONS[idx] || Sparkles;
+            return (
+              <div 
+                key={idx}
+                className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#D4AF37]/40 transition-colors space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 flex items-center justify-center text-[#D4AF37] shrink-0">
+                      <IconComponent size={17} className="text-[#D4AF37]" />
+                    </div>
+                    <div>
+                      <h3 className="font-serif text-sm sm:text-base font-bold text-zinc-100">
+                        {item.title}
+                      </h3>
+                      <span className="text-[10px] font-sans uppercase tracking-wider text-[#D4AF37] font-semibold">
+                        {item.category}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Pie con botón de cierre solemne */}
+        <div className="p-4 sm:p-5 border-t border-white/10 bg-[#1f1f23]/80">
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2"
+          >
+            <Check size={15} />
+            <span>{t.actionBtn}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

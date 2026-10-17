@@ -6,21 +6,27 @@ import {
   CUSTODIO_MAX_KEYS,
   type CustodianRow,
 } from '@/lib/custodyKeys';
+import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
+import { isValidKeyFormat, sanitizeOrCreateUserToken } from '@/lib/security';
 
 /**
  * POST /api/keys/status  { key, user_token? }
- * Valida / restaura una llave en Supabase:
- *  - PASTOR-  : debe haber sido emitida por el admin (existir en `custodians`) -> pastoral, 50 llaves
- *  - LUMEN-   : custodia activa; si no existe se registra con 5 llaves de acompañamiento
- *  - LP-      : invitación canjeada -> custodio invitado, 0 llaves
+ * Valida / consulta el estado de una llave en Supabase.
+ * Protegido con Rate Limiting: Máximo 15 peticiones por minuto por IP.
  */
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(ip, 'keys_status', 15, 60);
+    if (!limit.allowed) {
+      return rateLimitResponse('es', limit.resetSeconds);
+    }
+
     const body = await request.json().catch(() => ({}));
     const key = normalizeKey(body.key);
 
-    if (!key || key.length < 5) {
-      return Response.json({ ok: false, error: 'Llave inválida.' }, { status: 400 });
+    if (!key || !isValidKeyFormat(key)) {
+      return Response.json({ ok: false, error: 'Formato de llave inválido.' }, { status: 400 });
     }
 
     if (key.startsWith('PASTOR-')) {
@@ -50,10 +56,7 @@ export async function POST(request: Request) {
             role: 'custodio',
             max_keys: CUSTODIO_MAX_KEYS,
             redeemed_keys: 0,
-            user_token:
-              typeof body.user_token === 'string' && body.user_token.trim()
-                ? body.user_token.trim()
-                : `anon_${key.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
+            user_token: sanitizeOrCreateUserToken(body.user_token),
           })
           .select('*')
           .single();

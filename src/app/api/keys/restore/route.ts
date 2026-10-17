@@ -1,30 +1,43 @@
 import {
-  supabaseAdmin,
   findCustodianByKey,
   findSharedKey,
   findCustodianByCreatorToken,
   normalizeKey,
-  CUSTODIO_MAX_KEYS,
   type CustodianRow,
 } from '@/lib/custodyKeys';
+import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
+import { isValidKeyFormat, isValidUserToken } from '@/lib/security';
 
 /**
  * POST /api/keys/restore
  * Acepta Llave Maestra (LUMEN-XXXX / PASTOR-XXXX) o Llave Familiar (LP-XXXX-XXXX / LP-FAM-XXXX).
- * 
- * Si restore_as_parent === true con una llave familiar:
- * Localiza al Custodio titular (padre/creador) y devuelve su user_token, restoration_key,
- * privilegios activos y su preferences_json completo para restaurar su Altar y Devocionario.
+ * Protegido con Rate Limiting anti-fuerza bruta: Máximo 5 intentos por minuto por IP.
  */
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(ip, 'keys_restore', 5, 60);
+    if (!limit.allowed) {
+      return rateLimitResponse('es', limit.resetSeconds);
+    }
+
     const body = await request.json().catch(() => ({}));
     const key = normalizeKey(body.key);
     const restoreAsParent = Boolean(body.restore_as_parent);
     const userToken = typeof body.user_token === 'string' ? body.user_token.trim() : '';
 
-    if (!key || key.length < 5) {
-      return Response.json({ ok: false, error: 'Llave inválida o incompleta.' }, { status: 400 });
+    if (!key || !isValidKeyFormat(key)) {
+      return Response.json(
+        { ok: false, error: 'Formato de llave inválido. Debe contener entre 6 y 25 caracteres alfanuméricos.' },
+        { status: 400 }
+      );
+    }
+
+    if (userToken && !isValidUserToken(userToken)) {
+      return Response.json(
+        { ok: false, error: 'Identificador de usuario inválido.' },
+        { status: 400 }
+      );
     }
 
     // 1. LLAVE PASTORAL (PASTOR-)
@@ -51,25 +64,12 @@ export async function POST(request: Request) {
 
     // 2. LLAVE CUSTODIO MAESTRA (LUMEN-)
     if (key.startsWith('LUMEN-')) {
-      let custodio = await findCustodianByKey(key);
+      const custodio = await findCustodianByKey(key);
       if (!custodio) {
-        // Registrar en Supabase el nuevo custodio activo con sus 5 llaves
-        const { data, error } = await supabaseAdmin
-          .from('custodians')
-          .insert({
-            restoration_key: key,
-            is_active: true,
-            role: 'custodio',
-            max_keys: CUSTODIO_MAX_KEYS,
-            redeemed_keys: 0,
-            user_token: userToken || `anon_${key.toLowerCase().replace(/[^a-z0-9]/g, '_')}`,
-            preferences_json: {},
-          })
-          .select('*')
-          .single();
-
-        if (error) throw new Error(error.message);
-        custodio = data as CustodianRow;
+        return Response.json(
+          { ok: false, error: 'Esta llave de custodio no existe en el santuario.' },
+          { status: 404 }
+        );
       }
 
       return Response.json({

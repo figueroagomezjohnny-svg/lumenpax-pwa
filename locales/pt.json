@@ -8,14 +8,16 @@
     "sacramental_call_desc": "LumenPax acompanha sua oração diária, mas a plenitude da vida cristã vive na Santa Missa, na Sagrada Comunhão e no Sacramento da Reconciliação (Confissão).",
     "find_church_btn": "[ Localizar Igreja Católica mais próxima ]",
     "unnamed_altar": "Altar de",
-    "name_placeholder": "Como deseja ser chamado aqui?"
+    "name_placeholder": "Como deseja ser chamado aqui?",
+    "discover_tools": "Conhecer as Ferramentas"
   },
   "Nav": {
     "altar": "Altar",
     "pray": "Oração",
     "community": "Comunidade",
     "saints": "Santos",
-    "settings": "Custódia"
+    "settings": "Custódios",
+    "custodians": "Custódios"
   },
   "Community": {
     "wall": "Muro Comunitário",

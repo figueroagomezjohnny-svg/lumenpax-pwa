@@ -17,14 +17,13 @@ export async function updateSaintImageUrlAction(id: string, imageUrl: string | n
 
     if (error) {
       console.error('[LumenPax Admin] Error actualizando image_url:', error);
-      return { success: false, error: error.message };
+      return { success: false, error: 'No se pudo actualizar la imagen de la devoción' };
     }
 
     return { success: true };
   } catch (err: unknown) {
     console.error('[LumenPax Admin] Excepción al actualizar:', err);
-    const message = err instanceof Error ? err.message : 'Error desconocido';
-    return { success: false, error: message };
+    return { success: false, error: 'Error interno al procesar la actualización' };
   }
 }
 
@@ -76,7 +75,7 @@ export async function createSaintDevotionAction(input: CreateSaintDevotionInput)
 
     if (catalogError || !catalogData) {
       console.error('[LumenPax Admin] Error insertando en saints_catalog:', catalogError);
-      return { success: false, error: catalogError?.message || 'Error al crear santo en el catálogo' };
+      return { success: false, error: 'Error al registrar la devoción en el catálogo' };
     }
 
     const newSaintId = catalogData.id;
@@ -121,7 +120,7 @@ export async function createSaintDevotionAction(input: CreateSaintDevotionInput)
         console.error('[LumenPax Admin] Error insertando en saints_translations:', transError);
         return { 
           success: false, 
-          error: `Santo creado pero falló la traducción masiva: ${transError.message}`, 
+          error: 'Devoción creada en catálogo pero falló el registro de traducciones', 
           saint: catalogData 
         };
       }
@@ -133,8 +132,7 @@ export async function createSaintDevotionAction(input: CreateSaintDevotionInput)
     };
   } catch (err: unknown) {
     console.error('[LumenPax Admin] Excepción en createSaintDevotionAction:', err);
-    const message = err instanceof Error ? err.message : 'Error inesperado al crear la devoción';
-    return { success: false, error: message };
+    return { success: false, error: 'Error inesperado al crear la devoción' };
   }
 }
 
@@ -179,7 +177,8 @@ export async function upsertSaintTranslationAction(input: UpsertSaintTranslation
         .eq('id', existing.id);
 
       if (updateError) {
-        return { success: false, error: updateError.message };
+        console.error('[LumenPax Admin] Error actualizando traducción:', updateError);
+        return { success: false, error: 'No se pudo actualizar la traducción' };
       }
       return { success: true, mode: 'updated' as const };
     } else {
@@ -195,14 +194,14 @@ export async function upsertSaintTranslationAction(input: UpsertSaintTranslation
         });
 
       if (insertError) {
-        return { success: false, error: insertError.message };
+        console.error('[LumenPax Admin] Error insertando traducción:', insertError);
+        return { success: false, error: 'No se pudo registrar la traducción' };
       }
       return { success: true, mode: 'inserted' as const };
     }
   } catch (err: unknown) {
     console.error('[LumenPax Admin] Excepción en upsertSaintTranslationAction:', err);
-    const message = err instanceof Error ? err.message : 'Error inesperado al guardar la traducción';
-    return { success: false, error: message };
+    return { success: false, error: 'Error inesperado al guardar la traducción' };
   }
 }
 
@@ -219,14 +218,13 @@ export async function deleteIntentionAction(id: string) {
 
     if (error) {
       console.error('[LumenPax Admin] Error eliminando intención:', error);
-      return { success: false, error: error.message };
+      return { success: false, error: 'No se pudo eliminar la intención' };
     }
 
     return { success: true };
   } catch (err: unknown) {
     console.error('[LumenPax Admin] Excepción eliminando intención:', err);
-    const message = err instanceof Error ? err.message : 'Error desconocido al eliminar intención';
-    return { success: false, error: message };
+    return { success: false, error: 'Error interno al procesar la moderación' };
   }
 }
 

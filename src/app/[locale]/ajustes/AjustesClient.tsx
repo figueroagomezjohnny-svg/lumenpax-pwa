@@ -36,7 +36,7 @@ import { saveKeyToDeviceKeychain, applyRestoredPreferences, getClientUserToken }
 
 interface AjustesClientProps {
   locale: string;
-  dict?: any;
+  dict?: Record<string, Record<string, string>>;
 }
 
 type CustodyRole = "custodio" | "pastoral" | "invitado";
@@ -47,6 +47,48 @@ interface KeyStatusResponse {
   role: CustodyRole;
   max_keys: number;
   redeemed_keys?: number;
+}
+
+// Tarjeta unificada de 7 pilares y beneficios de custodia
+function CustodyBenefitsCard({ t }: { t: CustodyTexts }) {
+  return (
+    <div className="rounded-xl bg-white/70 dark:bg-[#202024]/70 border border-[#D4AF37]/30 p-4.5 mb-6 space-y-3">
+      <h4 className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+        <CheckCircle2 size={14} className="text-[#D4AF37]" />
+        <span>{t.variantA.benefitsHeader}</span>
+      </h4>
+      <ul className="space-y-3 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
+        <li className="flex items-start gap-2.5">
+          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+          <span className="leading-relaxed">{t.variantA.missionary}</span>
+        </li>
+        <li className="flex items-start gap-2.5">
+          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+          <span className="leading-relaxed">{t.variantA.familyKeys}</span>
+        </li>
+        <li className="flex items-start gap-2.5">
+          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+          <span className="leading-relaxed">{t.variantA.devotional}</span>
+        </li>
+        <li className="flex items-start gap-2.5">
+          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+          <span className="leading-relaxed">{t.variantA.candle}</span>
+        </li>
+        <li className="flex items-start gap-2.5">
+          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+          <span className="leading-relaxed">{t.variantA.audio}</span>
+        </li>
+        <li className="flex items-start gap-2.5">
+          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+          <span className="leading-relaxed">{t.variantA.intentions}</span>
+        </li>
+        <li className="flex items-start gap-2.5">
+          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+          <span className="leading-relaxed">{t.variantA.media}</span>
+        </li>
+      </ul>
+    </div>
+  );
 }
 
 // Componente VARIANTE A (Usuario sin llave activa en países regulares)
@@ -77,43 +119,8 @@ function VariantASection({
           {t.variantA.description}
         </p>
 
-        {/* Lista completa de beneficios encabezada por mecenazgo misionero en países en guerra/crisis */}
-        <div className="rounded-xl bg-white/70 dark:bg-[#202024]/70 border border-[#D4AF37]/30 p-4.5 mb-6 space-y-3">
-          <h4 className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
-            <CheckCircle2 size={14} />
-            <span>{t.variantA.benefitsHeader}</span>
-          </h4>
-          <ul className="space-y-3 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
-            <li className="flex items-start gap-2.5">
-              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-              <span className="leading-relaxed">{t.variantA.missionary}</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-              <span className="leading-relaxed">{t.variantA.familyKeys}</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-              <span className="leading-relaxed">{t.variantA.candle}</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-              <span className="leading-relaxed">{t.variantA.audio}</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-              <span className="leading-relaxed">{t.variantA.devotional}</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-              <span className="leading-relaxed">{t.variantA.intentions}</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-              <span className="leading-relaxed">{t.variantA.media}</span>
-            </li>
-          </ul>
-        </div>
+        {/* Lista completa de los 7 beneficios encabezada por mecenazgo misionero */}
+        <CustodyBenefitsCard t={t} />
 
         {/* Dos niveles de compromiso pastoral */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -220,10 +227,12 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
     setCustodyRole(data.role);
     setMaxKeys(data.max_keys);
     setRedeemedKeys(data.redeemed_keys ?? 0);
-    localStorage.setItem("lumenpax_custodio_key", data.key);
-    localStorage.setItem("lumenpax_is_custodio", "true");
-    localStorage.setItem("lumenpax_custody_role", data.role);
-    localStorage.setItem("lumenpax_max_keys", String(data.max_keys));
+    try {
+      localStorage.setItem("lumenpax_custodio_key", data.key);
+      localStorage.setItem("lumenpax_is_custodio", "true");
+      localStorage.setItem("lumenpax_custody_role", data.role);
+      localStorage.setItem("lumenpax_max_keys", String(data.max_keys));
+    } catch {}
   };
 
   const fetchKeyStatus = async (key: string): Promise<KeyStatusResponse> => {
@@ -306,7 +315,9 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
       }
 
       if (data.user_token) {
-        localStorage.setItem("lumenpax_user_token", data.user_token);
+        try {
+          localStorage.setItem("lumenpax_user_token", data.user_token);
+        } catch {}
       }
 
       applyKeyData(data);
@@ -785,10 +796,12 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                 </div>
 
                 {/* Nota sobria sobre llaves familiares personales */}
-                <div className="rounded-xl bg-[#EAE4D7]/60 dark:bg-[#202024] border border-[#D4AF37]/30 p-5 space-y-3">
+                <div className="rounded-xl bg-[#EAE4D7]/60 dark:bg-[#202024] border border-[#D4AF37]/30 p-5 space-y-4">
                   <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
                     {t.variantC.personalNote}
                   </p>
+
+                  <CustodyBenefitsCard t={t} />
 
                   {!showPastoralPersonalOptions ? (
                     <button
@@ -860,16 +873,7 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                     {t.variantB.optionalCustody}
                   </p>
 
-                  <ul className="space-y-3 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
-                    <li className="flex items-start gap-2.5">
-                      <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-                      <span className="leading-relaxed">{t.variantB.benefitFamily}</span>
-                    </li>
-                    <li className="flex items-start gap-2.5">
-                      <Check size={14} className="text-[#78540B] dark:text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-                      <span className="leading-relaxed">{t.variantB.benefitMissionary}</span>
-                    </li>
-                  </ul>
+                  <CustodyBenefitsCard t={t} />
 
                   <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <button

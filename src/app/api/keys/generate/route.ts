@@ -4,16 +4,31 @@ import {
   normalizeKey,
   generateInvitationKey,
 } from '@/lib/custodyKeys';
+import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
+import { isValidKeyFormat } from '@/lib/security';
 
 /**
  * POST /api/keys/generate  { owner_key }
  * Genera (o reutiliza una pendiente no canjeada) una llave de acompañamiento LP- para un custodio o sacerdote activo.
- * Se asegura que nunca se emitan más invitaciones que cupos disponibles (max_keys - redeemed_keys).
+ * Protegido con Rate Limiting: Máximo 10 peticiones por minuto por IP.
  */
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(ip, 'keys_generate', 10, 60);
+    if (!limit.allowed) {
+      return rateLimitResponse('es', limit.resetSeconds);
+    }
+
     const body = await request.json().catch(() => ({}));
     const ownerKey = normalizeKey(body.owner_key);
+
+    if (!ownerKey || !isValidKeyFormat(ownerKey)) {
+      return Response.json(
+        { ok: false, error: 'Formato de llave titular inválido.' },
+        { status: 400 }
+      );
+    }
 
     const owner = ownerKey ? await findCustodianByKey(ownerKey) : null;
     if (

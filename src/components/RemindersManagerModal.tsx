@@ -22,7 +22,7 @@ interface RemindersManagerModalProps {
   isOpen: boolean;
   onClose: () => void;
   locale?: string;
-  dict?: any;
+  dict?: Record<string, Record<string, string>>;
 }
 
 export default function RemindersManagerModal({
@@ -175,7 +175,7 @@ export default function RemindersManagerModal({
                           </h4>
                           {progress.totalDays > 0 ? (
                             <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/25 font-bold">
-                              {rDict.day_progress ? rDict.day_progress.replace('{day}', progress.currentDay).replace('{total}', progress.totalDays) : `Día ${progress.currentDay} de ${progress.totalDays}`}
+                              {rDict.day_progress ? rDict.day_progress.replace('{day}', String(progress.currentDay)).replace('{total}', String(progress.totalDays)) : `Día ${progress.currentDay} de ${progress.totalDays}`}
                             </span>
                           ) : (
                             <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 text-zinc-500 border border-black/5 dark:border-white/5">

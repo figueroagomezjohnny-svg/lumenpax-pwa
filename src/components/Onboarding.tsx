@@ -406,8 +406,7 @@ export default function Onboarding({
     if (typeof window !== "undefined") {
       const standalone =
         window.matchMedia("(display-mode: standalone)").matches ||
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        (window.navigator as any).standalone === true ||
+        window.navigator.standalone === true ||
         document.referrer.includes("android-app://");
       setIsStandalone(standalone);
     }
@@ -462,11 +461,13 @@ export default function Onboarding({
     };
 
     if (typeof window !== "undefined") {
-      localStorage.setItem("lumenpax_user_name", finalName);
-      localStorage.setItem("user_name", finalName);
-      localStorage.setItem("patron_saint", JSON.stringify(patronData));
-      localStorage.setItem("marian_devotion", JSON.stringify(marianData));
-      localStorage.setItem("lumenpax_onboarding_completed", "true");
+      try {
+        localStorage.setItem("lumenpax_user_name", finalName);
+        localStorage.setItem("user_name", finalName);
+        localStorage.setItem("patron_saint", JSON.stringify(patronData));
+        localStorage.setItem("marian_devotion", JSON.stringify(marianData));
+        localStorage.setItem("lumenpax_onboarding_completed", "true");
+      } catch {}
       triggerSilentPreferencesBackup(500);
     }
 

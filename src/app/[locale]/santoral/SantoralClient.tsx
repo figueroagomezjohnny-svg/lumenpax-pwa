@@ -75,7 +75,7 @@ export default function SantoralClient({
   locale?: string,
   todayMMDD?: string,
   userTimezone?: string,
-  dict?: any
+  dict?: Record<string, Record<string, string>>;
 }) {
   const sDict = dict?.Saints || {};
   const [search, setSearch] = useState("")
@@ -671,7 +671,7 @@ export default function SantoralClient({
   )
 }
 
-function SaintDetail({ saint, onBack, locale = 'es', dict }: { saint: SaintRecord, onBack: () => void, locale?: string, dict?: any }) {
+function SaintDetail({ saint, onBack, locale = 'es', dict }: { saint: SaintRecord, onBack: () => void, locale?: string, dict?: Record<string, Record<string, string>> }) {
   const router = useRouter();
   const [assigned, setAssigned] = useState(false);
   const sDict = dict?.Saints || {};
@@ -811,7 +811,7 @@ function CatechismPrayerDetail({
   prayer: CatechismPrayer;
   onClose: () => void;
   locale?: string;
-  dict?: any;
+  dict?: Record<string, Record<string, string>>;
   devConfig: DevocionarioConfig | null;
   onToggleRoutine: (id: string, routine: 'morning' | 'night') => void;
 }) {

@@ -21,7 +21,7 @@ interface ReminderConsentModalProps {
   totalDays?: number;
   intention?: string;
   locale?: string;
-  dict?: any;
+  dict?: Record<string, Record<string, string>>;
   onSuccess?: (time: string) => void;
 }
 

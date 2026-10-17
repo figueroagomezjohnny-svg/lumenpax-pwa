@@ -62,8 +62,7 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
   const [isVisible, setIsVisible] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [showIOSGuide, setShowIOSGuide] = useState(false);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   const t = TOAST_I18N[locale] || TOAST_I18N.es;
 
@@ -73,15 +72,18 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
     // Condición a: No estar ya instalada (modo navegador)
     const isStandalone =
       window.matchMedia("(display-mode: standalone)").matches ||
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (window.navigator as any).standalone === true ||
+      window.navigator.standalone === true ||
       document.referrer.includes("android-app://");
 
     // Condición b: Sesiones >= 3
-    const sessions = parseInt(localStorage.getItem("lumenpax_sessions") || "0", 10);
-
-    // Condición c: No haber descartado previamente el recordatorio
-    const dismissed = localStorage.getItem("lumenpax_install_dismissed") === "true";
+    let sessions = 0;
+    let dismissed = false;
+    try {
+      sessions = parseInt(localStorage.getItem("lumenpax_sessions") || "0", 10);
+      dismissed = localStorage.getItem("lumenpax_install_dismissed") === "true";
+    } catch {
+      // Safari Private Browsing o storage bloqueado
+    }
 
     // Detectar iOS
     const ua = window.navigator.userAgent || "";
@@ -91,17 +93,13 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
     setIsIOS(isIosDevice);
 
     // Recuperar prompt diferido si existe
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    if ((window as any).__lumenpax_deferred_prompt) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      setDeferredPrompt((window as any).__lumenpax_deferred_prompt);
+    if (window.__lumenpax_deferred_prompt) {
+      setDeferredPrompt(window.__lumenpax_deferred_prompt);
     }
 
     const onPromptReady = () => {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      if ((window as any).__lumenpax_deferred_prompt) {
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        setDeferredPrompt((window as any).__lumenpax_deferred_prompt);
+      if (window.__lumenpax_deferred_prompt) {
+        setDeferredPrompt(window.__lumenpax_deferred_prompt);
       }
     };
 
@@ -126,7 +124,11 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
 
   const handleDismiss = () => {
     if (typeof window !== "undefined") {
-      localStorage.setItem("lumenpax_install_dismissed", "true");
+      try {
+        localStorage.setItem("lumenpax_install_dismissed", "true");
+      } catch {
+        // Storage bloqueado
+      }
     }
     setIsVisible(false);
   };
@@ -137,8 +139,7 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
       return;
     }
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const promptEvent = deferredPrompt || (window as any).__lumenpax_deferred_prompt;
+    const promptEvent = deferredPrompt || window.__lumenpax_deferred_prompt;
     if (promptEvent) {
       try {
         await promptEvent.prompt();

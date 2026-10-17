@@ -36,25 +36,29 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   const [mysteryType] = useState<'joyful'|'sorrowful'|'glorious'|'luminous'>(() => getMysteryOfTheDay(new Date()));
 
   useEffect(() => {
-    // Check local storage for active novena
-    const saved = localStorage.getItem('active_novena');
-    if (saved) {
-      try {
-        const data = JSON.parse(saved);
-        queueMicrotask(() => {
-          if (data.saint) setSelectedSaint(data.saint);
-          if (data.mode) setNovenaMode(data.mode);
-        });
-      } catch {
-        // ignore json parse errors
+    try {
+      // Check local storage for active novena
+      const saved = localStorage.getItem('active_novena');
+      if (saved) {
+        try {
+          const data = JSON.parse(saved);
+          queueMicrotask(() => {
+            if (data.saint) setSelectedSaint(data.saint);
+            if (data.mode) setNovenaMode(data.mode);
+          });
+        } catch {
+          // ignore json parse errors
+        }
       }
-    }
 
-    const novenaIntention = localStorage.getItem('lumenpax_active_novena_intention');
-    if (novenaIntention) {
-      queueMicrotask(() => {
-        setActiveIntention(novenaIntention);
-      });
+      const novenaIntention = localStorage.getItem('lumenpax_active_novena_intention');
+      if (novenaIntention) {
+        queueMicrotask(() => {
+          setActiveIntention(novenaIntention);
+        });
+      }
+    } catch {
+      // Navegación privada
     }
   }, []);
 
@@ -63,10 +67,12 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   };
 
   const handleStart = () => {
-    localStorage.setItem('active_novena', JSON.stringify({ saint: selectedSaint, mode: novenaMode, day: 1 }));
+    try {
+      localStorage.setItem('active_novena', JSON.stringify({ saint: selectedSaint, mode: novenaMode, day: 1 }));
+    } catch {}
     
     // Petición silenciosa al Server Action para métricas cookieless
-    trackNovenaStart(novenaMode).catch(console.error);
+    trackNovenaStart(novenaMode).catch(() => {});
 
     if (novenaMode === 'rosario') {
       setFlowState('rosario');

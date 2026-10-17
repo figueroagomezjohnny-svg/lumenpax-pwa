@@ -2,6 +2,8 @@
 
 import { headers } from 'next/headers';
 import { supabaseAdmin } from '@/lib/supabase/server';
+import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
+import { isValidUserToken } from '@/lib/security';
 
 /**
  * Registra eventos de oración anónimos y sin cookies en daily_metrics.
@@ -17,6 +19,73 @@ export async function trackPrayerJoined(customCountry?: string) {
 
 export async function trackCandleLit(customCountry?: string) {
   return recordDailyMetric('candle_lit', customCountry);
+}
+
+/**
+ * Server Action seguro para encender un Cirio de Oración.
+ * - Rate Limiting: Máximo 5 encendidos por minuto por IP.
+ * - Verificación criptográfica en servidor: Confirma si el user_token es verdaderamente
+ *   un custodio activo en Supabase antes de otorgar perpetuidad (is_perpetual).
+ */
+export async function lightCandleAction({
+  user_token,
+  customCountry,
+}: {
+  user_token: string;
+  customCountry?: string;
+}): Promise<{ success: boolean; is_perpetual: boolean; error?: string }> {
+  try {
+    const headersList = await headers();
+    const ip = getClientIp(headersList);
+    const limit = checkRateLimit(ip, 'light_candle', 5, 60);
+    if (!limit.allowed) {
+      return { success: false, is_perpetual: false, error: 'Demasiadas solicitudes. Espera un minuto.' };
+    }
+
+    if (!user_token || !isValidUserToken(user_token)) {
+      return { success: false, is_perpetual: false, error: 'Token de usuario no válido.' };
+    }
+
+    // 1. Verificación del rol en el servidor (NUNCA confiar en localStorage)
+    const { data: custodian } = await supabaseAdmin
+      .from('custodians')
+      .select('is_active, role')
+      .eq('user_token', user_token)
+      .maybeSingle();
+
+    const isCustodio = Boolean(
+      custodian &&
+      custodian.is_active &&
+      (custodian.role === 'custodio' || custodian.role === 'custodian' || custodian.role === 'pastoral')
+    );
+
+    const candleDurationMs = isCustodio
+      ? 100 * 365 * 24 * 60 * 60 * 1000 // Perpetuo para custodios
+      : 7 * 24 * 60 * 60 * 1000;         // 7 días estándar
+
+    const expiresAt = new Date(Date.now() + candleDurationMs).toISOString();
+
+    // 2. Inserción con Service Role en la tabla candles
+    const { error: insertError } = await supabaseAdmin
+      .from('candles')
+      .insert({
+        user_token,
+        is_perpetual: isCustodio,
+        expires_at: expiresAt,
+        is_active: true,
+      });
+
+    if (insertError) {
+      return { success: false, is_perpetual: false, error: 'Error al registrar el cirio.' };
+    }
+
+    // 3. Registrar analítica silenciosa
+    await recordDailyMetric('candle_lit', customCountry);
+
+    return { success: true, is_perpetual: isCustodio };
+  } catch (err) {
+    return { success: false, is_perpetual: false, error: 'Error interno al encender el cirio.' };
+  }
 }
 
 async function recordDailyMetric(type: 'prayer_joined' | 'candle_lit', customCountry?: string) {

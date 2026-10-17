@@ -357,7 +357,7 @@ export function isIOS(): boolean {
 
 export function isIOSStandalone(): boolean {
   if (typeof window === 'undefined') return false;
-  return Boolean((window.navigator as any).standalone) || 
+  return Boolean(window.navigator.standalone) || 
     window.matchMedia('(display-mode: standalone)').matches;
 }
 
@@ -461,7 +461,7 @@ export async function checkAndTriggerDueReminders(locale: string = 'es'): Promis
   return triggeredCount;
 }
 
-let tickerInterval: any = null;
+let tickerInterval: NodeJS.Timeout | number | null = null;
 
 export function startPrayerRemindersTicker(locale: string = 'es'): () => void {
   if (typeof window === 'undefined') return () => {};

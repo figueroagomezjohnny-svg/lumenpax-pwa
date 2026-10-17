@@ -85,7 +85,7 @@ const SUPPORTED_LOCALES = [
   { code: 'it', label: 'Italiano', flag: '🇮🇹' },
   { code: 'fr', label: 'Français', flag: '🇫🇷' },
   { code: 'pl', label: 'Polski', flag: '🇵🇱' },
-];
+] as const;
 
 const LANGUAGE_OPTIONS = [
   { value: 'es', label: 'Español (es)' },
@@ -167,28 +167,36 @@ export default function SaintsAdminPage() {
   const [accessError, setAccessError] = useState<string | null>(null);
 
   useEffect(() => {
-    const unlocked =
-      sessionStorage.getItem('lumenpax_admin_unlocked') === 'true' ||
-      localStorage.getItem('lumenpax_is_custodio') === 'true';
+    const unlocked = sessionStorage.getItem('lumenpax_admin_unlocked') === 'true';
     if (unlocked) {
       setIsUnlocked(true);
     }
   }, []);
 
-  const handleUnlock = (e: React.FormEvent) => {
+  const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanKey = accessKeyInput.trim().toUpperCase();
-    if (
-      cleanKey.startsWith('PASTOR-') ||
-      cleanKey.startsWith('LUMEN-') ||
-      cleanKey === 'PAX2026' ||
-      cleanKey === 'ADMIN'
-    ) {
-      setIsUnlocked(true);
-      sessionStorage.setItem('lumenpax_admin_unlocked', 'true');
-      setAccessError(null);
-    } else {
+    if (!cleanKey || cleanKey.length < 6) {
       setAccessError('Llave no autorizada para el panel de custodia.');
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/keys/status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: cleanKey }),
+      });
+      const data = await res.json();
+      if (res.ok && data.ok && data.role === 'pastoral') {
+        setIsUnlocked(true);
+        sessionStorage.setItem('lumenpax_admin_unlocked', 'true');
+        setAccessError(null);
+      } else {
+        setAccessError('Llave no autorizada para el panel de custodia pastoral.');
+      }
+    } catch {
+      setAccessError('Error al validar la llave de custodia.');
     }
   };
 
@@ -938,7 +946,7 @@ export default function SaintsAdminPage() {
                         <button
                           type="button"
                           key={code}
-                          onClick={() => setFormLangTab(code as any)}
+                          onClick={() => setFormLangTab(code)}
                           className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold tracking-wider transition-all cursor-pointer whitespace-nowrap ${
                             isActive
                               ? 'bg-[#D4AF37] text-black shadow-md font-bold'

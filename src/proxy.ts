@@ -33,6 +33,23 @@ const COUNTRY_TO_LOCALE: Record<string, string> = {
   SG: 'en', IN: 'en', PH: 'en', NG: 'en', KE: 'en', GH: 'en', UG: 'en'
 }
 
+/**
+ * Comparación segura en tiempo constante que previene ataques de canal lateral (timing attacks).
+ */
+function timingSafeEqualStr(a: string, b: string): boolean {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const aLen = a.length;
+  const bLen = b.length;
+  let mismatch = aLen === bLen ? 0 : 1;
+  const maxLen = Math.max(aLen, bLen);
+  for (let i = 0; i < maxLen; i++) {
+    const charA = i < aLen ? a.charCodeAt(i) : 0;
+    const charB = i < bLen ? b.charCodeAt(i) : 0;
+    mismatch |= charA ^ charB;
+  }
+  return mismatch === 0;
+}
+
 function getLocale(request: NextRequest): string {
   // 1. Detectar el país de conexión a través de las cabeceras GeoIP de los proveedores o edge
   const countryHeader = 
@@ -87,24 +104,26 @@ export function proxy(request: NextRequest) {
   const stagingPassword = process.env.STAGING_PASSWORD
 
   // MODO INTERRUPTOR: Solo se activa si ambas variables están definidas y no están vacías
-  const isAuthEnabled = Boolean(
-    stagingUser &&
-    stagingPassword &&
-    stagingUser.trim() !== '' &&
-    stagingPassword.trim() !== ''
-  )
-
-  if (isAuthEnabled) {
+  if (stagingUser && stagingPassword && stagingUser.trim() !== '' && stagingPassword.trim() !== '') {
     const authHeader = request.headers.get('authorization')
     let authenticated = false
 
     if (authHeader && authHeader.startsWith('Basic ')) {
       try {
-        const base64Credentials = authHeader.split(' ')[1]
+        const base64Credentials = authHeader.split(' ')[1] || ''
         const credentials = Buffer.from(base64Credentials, 'base64').toString('utf-8')
-        const [user, password] = credentials.split(':')
-        if (user === stagingUser && password === stagingPassword) {
-          authenticated = true
+        const colonIndex = credentials.indexOf(':')
+        if (colonIndex !== -1) {
+          const user = credentials.substring(0, colonIndex)
+          const password = credentials.substring(colonIndex + 1)
+          
+          // Comparación en tiempo constante para mitigar ataques de canal lateral (timing attacks)
+          const isUserMatch = timingSafeEqualStr(user, stagingUser)
+          const isPasswordMatch = timingSafeEqualStr(password, stagingPassword)
+          
+          if (isUserMatch && isPasswordMatch) {
+            authenticated = true
+          }
         }
       } catch {
         authenticated = false

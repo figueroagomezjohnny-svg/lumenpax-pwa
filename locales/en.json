@@ -8,14 +8,16 @@
     "sacramental_call_desc": "LumenPax accompanies your daily prayer, but the fullness of Christian life lives in the Holy Mass, Holy Communion, and the Sacrament of Reconciliation (Confession).",
     "find_church_btn": "[ Locate Nearest Catholic Church ]",
     "unnamed_altar": "Altar of",
-    "name_placeholder": "How do you wish to be called here?"
+    "name_placeholder": "How do you wish to be called here?",
+    "discover_tools": "Discover the Tools"
   },
   "Nav": {
     "altar": "Altar",
     "pray": "Prayer",
     "community": "Community",
     "saints": "Saints",
-    "settings": "Custody"
+    "settings": "Custodians",
+    "custodians": "Custodians"
   },
   "Community": {
     "wall": "Community Wall",

@@ -3,35 +3,37 @@ import {
   findCustodianByTokenOrKey,
   generateLumenKey,
   normalizeKey,
-  type CustodianRow,
 } from '@/lib/custodyKeys';
+import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
+import { 
+  isValidKeyFormat, 
+  sanitizeOrCreateUserToken, 
+  validateAndSanitizePreferences 
+} from '@/lib/security';
 
 /**
  * POST /api/keys/backup
- * Sincronización silenciosa en segundo plano de las preferencias del Altar y Devocionario
- * {
- *   user_token: string,
- *   restoration_key?: string,
- *   preferences: {
- *     patronSaintId?: string,
- *     marianAdvocationId?: string,
- *     morningPrayers?: any,
- *     eveningPrayers?: any,
- *     ...
- *   }
- * }
+ * Sincronización silenciosa en segundo plano de las preferencias del Altar y Devocionario.
+ * Protegido con Rate Limiting: Máximo 10 peticiones por minuto por IP.
+ * Valida esquema estricto (máx 4KB, solo campos litúrgicos permitidos).
  */
 export async function POST(request: Request) {
   try {
-    const body = await request.json().catch(() => ({}));
-    const rawToken = typeof body.user_token === 'string' ? body.user_token.trim() : '';
-    const key = normalizeKey(body.restoration_key || body.key);
-    const preferences = body.preferences && typeof body.preferences === 'object' ? body.preferences : {};
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(ip, 'keys_backup', 10, 60);
+    if (!limit.allowed) {
+      return rateLimitResponse('es', limit.resetSeconds);
+    }
 
-    // Si el usuario no tiene token todavía, crear uno seguro y anónimo
-    const userToken = rawToken || (typeof crypto !== 'undefined' && crypto.randomUUID
-      ? `anon_${crypto.randomUUID()}`
-      : `anon_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`);
+    const body = await request.json().catch(() => ({}));
+    const userToken = sanitizeOrCreateUserToken(body.user_token);
+    const rawKey = normalizeKey(body.restoration_key || body.key);
+    const key = rawKey && isValidKeyFormat(rawKey) ? rawKey : '';
+
+    const { isValid, sanitized: preferences, error: prefError } = validateAndSanitizePreferences(body.preferences);
+    if (!isValid) {
+      return Response.json({ ok: false, error: prefError || 'Preferencias inválidas.' }, { status: 400 });
+    }
 
     let custodian = await findCustodianByTokenOrKey(userToken, key);
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { 
   X, 
   Sun, 
@@ -14,8 +14,12 @@ import {
   ShieldCheck,
   Scroll,
   Plus,
-  Bell
+  Bell,
+  Headphones,
+  Pause,
+  Shield
 } from "lucide-react";
+import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from "@/lib/audioMap";
 import Link from "next/link";
 import ReminderConsentModal from "./ReminderConsentModal";
 import { getReminders, markReminderDayCompleted } from "@/lib/PrayerReminders";
@@ -63,6 +67,12 @@ export default function DevocionarioModal({
   const [showToast, setShowToast] = useState<string | null>(null);
   const [reminderModalTarget, setReminderModalTarget] = useState<'devotional_morning' | 'devotional_evening' | null>(null);
 
+  // Modo Acompañado de Audio Coral en Segundo Plano
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [currentAudioIndex, setCurrentAudioIndex] = useState(0);
+  const [showAccompaniedModal, setShowAccompaniedModal] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
   const texts = DEVOCIONARIO_TEXTS[locale] || DEVOCIONARIO_TEXTS.es;
 
   useEffect(() => {
@@ -71,6 +81,8 @@ export default function DevocionarioModal({
       setViewTab('reader');
       setConfig(getDevocionarioConfig());
       setLatinOverrides({});
+      setCurrentAudioIndex(0);
+      setIsPlayingAudio(false);
     }
 
     const onRestored = () => {
@@ -79,6 +91,32 @@ export default function DevocionarioModal({
     window.addEventListener(ALTAR_RESTORED_EVENT, onRestored);
     return () => window.removeEventListener(ALTAR_RESTORED_EVENT, onRestored);
   }, [isOpen, initialMode]);
+
+  // Audio Cleanup on close or unmount
+  useEffect(() => {
+    if (!isOpen && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.removeAttribute('src');
+      setIsPlayingAudio(false);
+    }
+
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.removeAttribute('src');
+        audioRef.current = null;
+      }
+      if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
+        (['play', 'pause', 'nexttrack', 'previoustrack'] as const).forEach(a => {
+          try {
+            navigator.mediaSession.setActionHandler(a, null);
+          } catch {
+            // No-op
+          }
+        });
+      }
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -172,6 +210,138 @@ export default function DevocionarioModal({
   // Filtrar las oraciones activas
   const activePrayers = currentSequence.filter(item => Boolean(currentConfig[item.id]));
 
+  // Reproducción coral en segundo plano con Media Session API
+  useEffect(() => {
+    if (!isPlayingAudio || activePrayers.length === 0) {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'paused';
+      }
+      return;
+    }
+
+    const currentItem = activePrayers[currentAudioIndex];
+    if (!currentItem) {
+      setIsPlayingAudio(false);
+      return;
+    }
+
+    const isLatin = isPrayerInLatin(currentItem.id);
+    const audioLocale = isLatin ? 'la' : locale;
+    const audioKey = currentItem.id as PrayerAudioKey;
+
+    let audio = audioRef.current;
+    if (!audio) {
+      audio = new Audio();
+      audioRef.current = audio;
+    }
+
+    let cancelled = false;
+
+    const giveUp = () => {
+      if (cancelled) return;
+      if (currentAudioIndex < activePrayers.length - 1) {
+        setCurrentAudioIndex(prev => prev + 1);
+      } else {
+        setIsPlayingAudio(false);
+      }
+    };
+
+    const attempt = () => {
+      if (cancelled || !audio) return;
+      const src = nextAvailableAudio(audioLocale, audioKey);
+      if (!src) return giveUp();
+
+      audio.onerror = () => {
+        markAudioMissing(src);
+        attempt();
+      };
+
+      audio.onended = () => {
+        if (currentAudioIndex < activePrayers.length - 1) {
+          setCurrentAudioIndex(prev => prev + 1);
+        } else {
+          setIsPlayingAudio(false);
+        }
+      };
+
+      audio.src = src;
+      audio.play().then(() => {
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.playbackState = 'playing';
+        }
+      }).catch(() => {
+        giveUp();
+      });
+    };
+
+    attempt();
+
+    // Metadatos de pantalla de bloqueo
+    if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+      try {
+        let prayerTitle = currentItem.id;
+        if (currentItem.type === 'catechism') {
+          const pData = getCatechismPrayerData(currentItem.id, locale, isLatin);
+          if (pData) prayerTitle = pData.title;
+        } else if (currentItem.id === 'morning_offering') {
+          prayerTitle = texts.morningPrayers.morning_offering.title;
+        } else if (currentItem.id === 'patron_saint') {
+          prayerTitle = texts.morningPrayers.patron_saint.titleTemplate.replace("{name}", formattedPatronTitle);
+        }
+
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: prayerTitle,
+          artist: 'LumenPax',
+          album: `${isMorning ? texts.morningTitle : texts.nightTitle} · ${currentAudioIndex + 1}/${activePrayers.length}`,
+          artwork: [
+            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+          ],
+        });
+
+        navigator.mediaSession.setActionHandler('play', () => setIsPlayingAudio(true));
+        navigator.mediaSession.setActionHandler('pause', () => setIsPlayingAudio(false));
+        navigator.mediaSession.setActionHandler('nexttrack', () => {
+          if (currentAudioIndex < activePrayers.length - 1) {
+            setCurrentAudioIndex(prev => prev + 1);
+          }
+        });
+        navigator.mediaSession.setActionHandler('previoustrack', () => {
+          if (currentAudioIndex > 0) {
+            setCurrentAudioIndex(prev => prev - 1);
+          }
+        });
+      } catch {
+        // Ignorar fallos de metadatos en navegadores antiguos
+      }
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isPlayingAudio, currentAudioIndex, activePrayers, locale, globalLatin, latinOverrides, isMorning, texts, formattedPatronTitle]);
+
+  const handleToggleAccompanied = () => {
+    let isCustodio = false;
+    if (typeof window !== 'undefined') {
+      try {
+        isCustodio =
+          localStorage.getItem('lumenpax_is_custodio') === 'true' ||
+          Boolean(localStorage.getItem('lumenpax_custodio_key'));
+      } catch {
+        isCustodio = false;
+      }
+    }
+    if (!isCustodio && !isPlayingAudio) {
+      setShowAccompaniedModal(true);
+      return;
+    }
+    setIsPlayingAudio(prev => !prev);
+  };
+
   return (
     <div 
       className="fixed inset-0 z-[120] flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200"
@@ -205,6 +375,21 @@ export default function DevocionarioModal({
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Botón Modo Acompañado [ 🎧 ] */}
+            <button
+              type="button"
+              onClick={handleToggleAccompanied}
+              className={`px-2.5 py-1.5 rounded-xl border text-xs font-serif font-bold tracking-wider transition-all cursor-pointer flex items-center gap-1.5 ${
+                isPlayingAudio
+                  ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.4)]"
+                  : "bg-white/5 hover:bg-white/10 border-white/15 text-zinc-300 hover:text-[#D4AF37]"
+              }`}
+              title="Acompañamiento coral en segundo plano"
+            >
+              {isPlayingAudio ? <Pause size={13} className="text-zinc-950" /> : <Headphones size={13} className="text-[#D4AF37]" />}
+              <span className="hidden sm:inline">[ {isPlayingAudio ? "Pausar" : "Modo Acompañado"} ]</span>
+            </button>
+
             {/* Conmutador global de Latín [ LAT ] */}
             <button
               type="button"
@@ -226,7 +411,13 @@ export default function DevocionarioModal({
 
             <button
               type="button"
-              onClick={onClose}
+              onClick={() => {
+                if (audioRef.current) {
+                  audioRef.current.pause();
+                }
+                setIsPlayingAudio(false);
+                onClose();
+              }}
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
               aria-label={texts.closeBtn}
             >
@@ -810,6 +1001,60 @@ export default function DevocionarioModal({
             locale={locale}
             onSuccess={() => triggerToast("Recordatorio configurado")}
           />
+        )}
+
+        {/* Bottom Sheet Pedagógico: Oración en Comunidad Coral */}
+        {showAccompaniedModal && (
+          <div 
+            className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-xs p-0 sm:p-4 animate-in fade-in duration-200"
+            role="dialog"
+            aria-modal="true"
+          >
+            <div className="w-full max-w-lg bg-[#18181B] border border-[#D4AF37]/40 rounded-t-3xl sm:rounded-3xl p-6 sm:p-8 space-y-5 text-[#F4F4F5] shadow-[0_0_50px_rgba(212,175,55,0.25)] animate-in slide-in-from-bottom duration-300">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 flex items-center gap-1.5">
+                  <Headphones size={13} className="text-[#D4AF37]" />
+                  <span>Comunión Coral</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowAccompaniedModal(false)}
+                  className="p-1 rounded-lg text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="space-y-2">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#F4F4F5]">
+                  Oración en Comunidad Coral
+                </h3>
+                <p className="text-xs sm:text-sm text-[#A1A1AA] leading-relaxed font-sans">
+                  El acompañamiento coral continuo y en segundo plano (incluso con la pantalla bloqueada) para el devocionario y las oraciones del Catecismo es sostenido por la comunión fraterna de los Custodios de LumenPax.
+                </p>
+                <p className="text-xs text-[#A1A1AA] leading-relaxed font-sans">
+                  Puedes acceder a este modo asumiendo un compromiso de Custodio en tu santuario o canjeando una Llave Fraterna o Parroquial entregada por un familiar o sacerdote.
+                </p>
+              </div>
+
+              <div className="pt-2 flex flex-col gap-2.5">
+                <Link
+                  href={`/${locale}/ajustes`}
+                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider text-center transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <Shield size={15} />
+                  <span>[ Conocer Custodia o Ingresar Llave ]</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setShowAccompaniedModal(false)}
+                  className="w-full bg-[#27272A] hover:bg-[#323238] border border-white/10 text-zinc-300 hover:text-white font-medium py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  [ Continuar en Oración Silenciosa ]
+                </button>
+              </div>
+            </div>
+          </div>
         )}
       </div>
     </div>

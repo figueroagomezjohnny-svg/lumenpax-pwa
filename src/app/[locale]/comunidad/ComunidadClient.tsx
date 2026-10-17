@@ -27,14 +27,37 @@ interface Intention {
 
 function getOrCreateUserToken(): string {
   if (typeof window === 'undefined') return '';
-  let token = localStorage.getItem('lumenpax_user_token');
-  if (!token) {
-    token = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-      ? crypto.randomUUID()
-      : 'lumenpax_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
-    localStorage.setItem('lumenpax_user_token', token);
+  try {
+    let token = localStorage.getItem('lumenpax_user_token');
+    if (!token) {
+      token = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : 'lumenpax_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
+      localStorage.setItem('lumenpax_user_token', token);
+    }
+    return token;
+  } catch {
+    return 'anon_guest_' + Math.random().toString(36).substring(2, 10);
   }
-  return token;
+}
+
+function getShareMessage(locale: string, userName: string | null, intentionTitle: string): string {
+  const name = userName && userName.trim() ? userName.trim() : null;
+  switch (locale) {
+    case 'en':
+      return `${name ? name + ' invites you' : 'I invite you'} to join in a prayer chain on LumenPax: "${intentionTitle}". Join us here:`;
+    case 'pt':
+      return `${name ? name + ' convida você' : 'Convido você'} a se unir em cadeia de oração no LumenPax: "${intentionTitle}". Junte-se a nós aqui:`;
+    case 'it':
+      return `${name ? name + ' ti invita' : 'Ti invito'} a unirti in una catena di preghiera su LumenPax: "${intentionTitle}". Unisciti a noi qui:`;
+    case 'fr':
+      return `${name ? name + ' vous invite' : 'Je vous invite'} à vous joindre à une chaîne de prière sur LumenPax : « ${intentionTitle} ». Rejoignez-nous ici :`;
+    case 'pl':
+      return `${name ? name + ' zaprasza Cię' : 'Zapraszam Cię'} do dołączenia do łańcucha modlitwy w LumenPax: „${intentionTitle}”. Dołącz do nas tutaj:`;
+    case 'es':
+    default:
+      return `${name ? name + ' te invita' : 'Te invito'} a unirte en cadena de oración en LumenPax: "${intentionTitle}". Acompáñanos aquí:`;
+  }
 }
 
 export default function ComunidadClient({ 
@@ -121,10 +144,12 @@ export default function ComunidadClient({
   };
 
   useEffect(() => {
-    const savedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
-    if (savedName) {
-      queueMicrotask(() => setUserName(savedName));
-    }
+    try {
+      const savedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
+      if (savedName) {
+        queueMicrotask(() => setUserName(savedName));
+      }
+    } catch {}
     
     const token = getOrCreateUserToken();
     queueMicrotask(() => setUserToken(token));
@@ -144,10 +169,13 @@ export default function ComunidadClient({
   useEffect(() => {
     if (!highlightedId) return;
 
+    let timer1: NodeJS.Timeout | null = null;
+    let timer2: NodeJS.Timeout | null = null;
+
     const found = intentions.find(i => i.id === highlightedId);
     if (found) {
       openIntentionModal(found);
-      setTimeout(() => {
+      timer1 = setTimeout(() => {
         const el = document.getElementById(`intention-card-${found.id}`);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -168,7 +196,7 @@ export default function ComunidadClient({
               return [fetched, ...prev];
             });
             openIntentionModal(fetched);
-            setTimeout(() => {
+            timer2 = setTimeout(() => {
               const el = document.getElementById(`intention-card-${fetched.id}`);
               if (el) {
                 el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -177,14 +205,21 @@ export default function ComunidadClient({
           }
         });
     }
+
+    return () => {
+      if (timer1) clearTimeout(timer1);
+      if (timer2) clearTimeout(timer2);
+    };
   }, [highlightedId, intentions, isLoading]);
 
   const saveName = (e: React.FormEvent) => {
     e.preventDefault();
     const clean = userName.trim();
     if (clean) {
-      localStorage.setItem('lumenpax_user_name', clean);
-      localStorage.setItem('user_name', clean);
+      try {
+        localStorage.setItem('lumenpax_user_name', clean);
+        localStorage.setItem('user_name', clean);
+      } catch {}
       setIsEditingName(false);
     }
   };
@@ -228,11 +263,10 @@ export default function ComunidadClient({
           url: shareUrl,
         });
         return;
-      } catch (err: any) {
-        if (err?.name === 'AbortError') {
+      } catch (err: unknown) {
+        if ((err as Error)?.name === 'AbortError') {
           return; // Usuario canceló diálogo nativo
         }
-        console.warn('navigator.share no completado, recurriendo al portapapeles:', err);
       }
     }
 
@@ -262,11 +296,13 @@ export default function ComunidadClient({
     if (!activeIntention) return;
     
     const textToSave = activeIntention.description || activeIntention.title || 'Intención comunitaria';
-    localStorage.setItem('dedicated_intention', JSON.stringify({
-      text: textToSave,
-      type: type,
-      date: new Date().toISOString()
-    }));
+    try {
+      localStorage.setItem('dedicated_intention', JSON.stringify({
+        text: textToSave,
+        type: type,
+        date: new Date().toISOString()
+      }));
+    } catch {}
     
     if (type === 'cirio') {
       router.push(`/${locale}`);
@@ -444,11 +480,9 @@ export default function ComunidadClient({
             myIntentionsList.map((item) => {
               const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
               const intentionTitle = item.title || item.description || 'Intención de oración';
-              const shareUrl = `${origin}/${locale}/comunidad/${item.id}`;
+              const shareUrl = `${origin}/${locale}/comunidad?id=${item.id}`;
               const shareTitle = dict.Community?.share_title || 'LumenPax — Cadena de Oración';
-              const shareMessage = userName && userName.trim()
-                ? `${userName.trim()} te invita a unirte en oración comunitaria en el altar de LumenPax: "${intentionTitle}".`
-                : `Te comparto esta intención para unirnos en oración comunitaria en LumenPax: "${intentionTitle}".`;
+              const shareMessage = getShareMessage(locale, userName, intentionTitle);
 
               return (
                 <IntentionCard 
@@ -499,11 +533,9 @@ export default function ComunidadClient({
             sortedCommunityList.map((item) => {
               const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
               const intentionTitle = item.title || item.description || 'Intención de oración';
-              const shareUrl = `${origin}/${locale}/comunidad/${item.id}`;
+              const shareUrl = `${origin}/${locale}/comunidad?id=${item.id}`;
               const shareTitle = dict.Community?.share_title || 'LumenPax — Cadena de Oración';
-              const shareMessage = userName && userName.trim()
-                ? `${userName.trim()} te invita a unirte en oración comunitaria en el altar de LumenPax: "${intentionTitle}".`
-                : `Te comparto esta intención para unirnos en oración comunitaria en LumenPax: "${intentionTitle}".`;
+              const shareMessage = getShareMessage(locale, userName, intentionTitle);
 
               return (
                 <IntentionCard 
@@ -885,7 +917,7 @@ function IntentionCard({
       id={id ? `intention-card-${id}` : undefined}
       className={`bg-[#F3EFE6] dark:bg-[#1a1a1c] rounded-2xl p-5 flex flex-col gap-2 relative overflow-hidden group shadow-sm transition-all duration-500 ${
         isHighlighted
-          ? 'border-2 border-[#D4AF37]/80 dark:border-[#D4AF37]/70 shadow-[0_0_25px_rgba(212,175,55,0.22)] ring-1 ring-[#D4AF37]/40 scale-[1.01]'
+          ? 'border-2 border-[#D4AF37]/60 shadow-[0_0_25px_rgba(212,175,55,0.22)] ring-1 ring-[#D4AF37]/40 scale-[1.01]'
           : 'border border-black/10 dark:border-white/5'
       }`}
     >

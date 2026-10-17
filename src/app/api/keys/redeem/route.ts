@@ -4,18 +4,27 @@ import {
   findCustodianByKey,
   normalizeKey,
 } from '@/lib/custodyKeys';
+import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
+import { isValidKeyFormat, isValidUserToken } from '@/lib/security';
 
 /**
  * POST /api/keys/redeem  { key, user_token }
  * Canjea una llave de acompañamiento LP- en el altar del invitado. Es de un solo uso.
+ * Protegido con Rate Limiting: Máximo 5 intentos por minuto por IP.
  */
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(ip, 'keys_redeem', 5, 60);
+    if (!limit.allowed) {
+      return rateLimitResponse('es', limit.resetSeconds);
+    }
+
     const body = await request.json().catch(() => ({}));
     const key = normalizeKey(body.key);
     const userToken = typeof body.user_token === 'string' ? body.user_token.trim().slice(0, 100) : '';
 
-    if (!key.startsWith('LP-') || !userToken) {
+    if (!key.startsWith('LP-') || !isValidKeyFormat(key) || !isValidUserToken(userToken)) {
       return Response.json({ ok: false, error: 'Llave o identificador de usuario inválido.' }, { status: 400 });
     }
 
