@@ -2,7 +2,7 @@ import React from 'react';
 import { headers } from 'next/headers';
 import SantoralClient from './SantoralClient';
 import { getDailyLiturgy } from '@/lib/liturgy';
-import { getSaintsCatalog, resolveTimezone, getUserLocalDate } from '@/lib/saints';
+import { getSaintsCatalog, resolveTimezone, getUserLocalDate, sortSaintsChronologically } from '@/lib/saints';
 
 import { getDictionary } from '../dictionaries';
 
@@ -21,9 +21,13 @@ export default async function SantoralPage({ params }: { params?: Promise<{ loca
   // Obtener liturgia con la fecha exacta en la zona horaria del usuario
   const liturgy = await getDailyLiturgy(locale, localDateInfo.dateObj);
 
-  // 1. Lógica de Consulta: Consulta a Supabase filtrando estrictamente la tabla relacionada
-  // saints_translations con language_code.eq(locale) y join saints_translations!inner(...)
-  const initialSaints = await getSaintsCatalog(locale);
+  // 1. Consulta a Supabase filtrando la tabla relacionada saints_translations por idioma
+  const rawSaints = await getSaintsCatalog(locale);
+
+  // 2. Ordenamiento cronológico dinámico en el servidor:
+  // Festividades del día de "hoy" y días inmediatamente posteriores (orden ascendente),
+  // enviando al fondo de la lista las fechas de los meses que ya transcurrieron en el año en curso.
+  const initialSaints = sortSaintsChronologically(rawSaints, localDateInfo.mmdd);
 
   return (
     <SantoralClient 

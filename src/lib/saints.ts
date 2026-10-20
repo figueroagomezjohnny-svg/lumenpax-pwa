@@ -568,9 +568,15 @@ const MONTH_NAMES: Record<string, string[]> = {
   pl: ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia']
 }
 
-export function formatFeastDate(feast_date: string, locale: string = 'es'): string {
-  if (!feast_date || !feast_date.includes('-')) return feast_date
-  const [mm, dd] = feast_date.split('-').map(Number)
+export function formatFeastDate(feast_date?: string | null, locale: string = 'es'): string {
+  if (!feast_date || typeof feast_date !== 'string' || !feast_date.includes('-')) return feast_date || ''
+  const clean = feast_date.trim()
+  const parts = clean.split('-')
+  if (parts.length < 2) return clean
+  const mm = parseInt(parts[0], 10)
+  const dd = parseInt(parts[1], 10)
+  if (isNaN(mm) || isNaN(dd) || mm < 1 || mm > 12) return clean
+
   const months = MONTH_NAMES[locale] || MONTH_NAMES.es
   const monthName = months[mm - 1] || ''
 
@@ -582,6 +588,38 @@ export function formatFeastDate(feast_date: string, locale: string = 'es'): stri
   }
   return `${dd} de ${monthName}`
 }
+
+/**
+ * Ordena un catálogo de santos cronológicamente a partir de la fecha de "hoy" ('MM-DD'):
+ * 1. Festividades de "hoy" y días inmediatamente posteriores (orden ascendente MM-DD hasta fin de año).
+ * 2. Festividades de los meses que ya transcurrieron en el año, desplazadas al fondo (orden ascendente desde enero).
+ */
+export function sortSaintsChronologically(saints: SaintRecord[], todayMMDD?: string): SaintRecord[] {
+  if (!saints || !Array.isArray(saints) || saints.length === 0) return []
+  const referenceMMDD = (todayMMDD || getTodayMMDD()).trim()
+  if (!referenceMMDD || !referenceMMDD.includes('-')) return [...saints]
+
+  return [...saints].sort((a, b) => {
+    const aDate = (a.feast_date || '99-99').trim()
+    const bDate = (b.feast_date || '99-99').trim()
+
+    const aIsUpcoming = aDate >= referenceMMDD
+    const bIsUpcoming = bDate >= referenceMMDD
+
+    // Si 'a' es de hoy o futuro próximo y 'b' es del pasado del año, 'a' va primero
+    if (aIsUpcoming && !bIsUpcoming) return -1
+    // Si 'b' es de hoy o futuro próximo y 'a' es del pasado del año, 'b' va primero
+    if (!aIsUpcoming && bIsUpcoming) return 1
+
+    // Si ambos pertenecen al mismo ciclo temporal, ordenar ascendentemente por fecha (MM-DD)
+    const dateComparison = aDate.localeCompare(bDate)
+    if (dateComparison !== 0) return dateComparison
+
+    // En caso de coincidencia en la misma fecha, ordenar alfabéticamente por título o nombre canónico
+    return (a.title || a.canonical_name).localeCompare(b.title || b.canonical_name)
+  })
+}
+
 
 const KNOWN_PATRONAGES: Record<string, Record<string, string>> = {
   'Patrona de Venezuela': {
@@ -1280,6 +1318,15 @@ export const getSaintsCatalog = unstable_cache(
   ['saints_catalog_cache'],
   { revalidate: 86400, tags: ['saints', 'saints_catalog'] }
 )
+
+/**
+ * Retorna el catálogo del santoral obtenido de Supabase y ordenado dinámicamente
+ * a partir de la fecha de hoy ('MM-DD') en la zona horaria del usuario.
+ */
+export async function getChronologicalSaintsCatalog(locale: string = 'es', todayMMDD?: string): Promise<SaintRecord[]> {
+  const catalog = await getSaintsCatalog(locale)
+  return sortSaintsChronologically(catalog, todayMMDD)
+}
 
 function getLocalizedFallback(locale: string): SaintRecord[] {
   return BASE_SAINTS_FALLBACK.map(s => {

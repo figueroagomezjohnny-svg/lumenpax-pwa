@@ -15,7 +15,8 @@ import {
   formatSaintTitle,
   formatSaintPatronage,
   formatSaintBiography,
-  formatSaintPrayer
+  formatSaintPrayer,
+  sortSaintsChronologically
 } from '@/lib/saints'
 import { CATECHISM_PRAYERS, getCatechismPrayerData, type CatechismPrayer } from '@/lib/catechismPrayers'
 import { getDevocionarioConfig, saveDevocionarioConfig, type DevocionarioConfig } from '@/lib/devocionario'
@@ -117,13 +118,11 @@ export default function SantoralClient({
   // Devociones del país del usuario
   const localDevotions = useMemo(() => countryDevotionMap(country), [country]);
 
-  // Lista unificada: datos de Supabase + respaldo
+  // Lista unificada: datos de Supabase + respaldo, garantizando orden cronológico desde hoy
   const allSaints = useMemo(() => {
-    if (initialSaints && initialSaints.length > 0) {
-      return initialSaints;
-    }
-    return BASE_SAINTS_FALLBACK;
-  }, [initialSaints]);
+    const list = (initialSaints && initialSaints.length > 0) ? initialSaints : BASE_SAINTS_FALLBACK;
+    return sortSaintsChronologically(list, todayMMDD || getTodayMMDD());
+  }, [initialSaints, todayMMDD]);
 
   // Filtrado de Oraciones del Catecismo (si se selecciona categoría o se busca por texto)
   const filteredCatechismPrayers = useMemo(() => {
@@ -159,12 +158,12 @@ export default function SantoralClient({
     return [];
   }, [category, search, locale]);
 
-  // Filtrado y Ordenamiento de Santos
+  // Filtrado de Santos preservando la estricta secuencia cronológica
   const filteredSaints = useMemo(() => {
     if (category === 'catecismo') return [];
 
-    let list = allSaints.filter(s => {
-      const q = search.toLowerCase().trim();
+    const q = search.toLowerCase().trim();
+    return allSaints.filter(s => {
       const trTitle = formatSaintTitle(s.saints_translations?.[0]?.title || s.title, locale);
       const trPatronage = s.saints_translations?.[0]?.patronage || s.patronage || '';
       const trBio = s.saints_translations?.[0]?.biography || s.biography || '';
@@ -177,32 +176,20 @@ export default function SantoralClient({
       const matchCat = category === "Todos" || s.category === category;
       return matchSearch && matchCat;
     });
-
-    // Priorizar patronos locales cuando no hay búsqueda
-    if (!search && category === "Todos") {
-      list = list.slice().sort((a, b) => {
-        const aIsLocal = a.canonical_name === localDevotions.s || a.canonical_name === localDevotions.m;
-        const bIsLocal = b.canonical_name === localDevotions.s || b.canonical_name === localDevotions.m;
-        if (aIsLocal && !bIsLocal) return -1;
-        if (!aIsLocal && bIsLocal) return 1;
-        return 0;
-      });
-    }
-
-    return list;
-  }, [allSaints, search, category, localDevotions, locale]);
+  }, [allSaints, search, category, locale]);
 
   // Festividad de Hoy o más próxima sincronizada con la zona horaria del usuario ('MM-DD')
   const { todaySaint, isExactToday } = useMemo(() => {
-    const targetMMDD = todayMMDD || getTodayMMDD();
+    const targetMMDD = (todayMMDD || getTodayMMDD()).trim();
     const exactMatch = allSaints.find(s => s.feast_date === targetMMDD);
     if (exactMatch) return { todaySaint: exactMatch, isExactToday: true };
 
-    // Si hoy no hay santo exacto en la lista, mostrar el de la festividad más próxima en el calendario
-    const upcoming = allSaints.find(s => s.feast_date >= targetMMDD);
+    // Si hoy no hay santo exacto en la lista, mostrar el de la festividad más próxima en el calendario.
+    // Como allSaints ya está ordenado cronológicamente desde hoy, allSaints[0] es la festividad inmediata.
+    const upcoming = allSaints[0];
     if (upcoming) return { todaySaint: upcoming, isExactToday: false };
 
-    return { todaySaint: allSaints[0] || BASE_SAINTS_FALLBACK[0], isExactToday: false };
+    return { todaySaint: BASE_SAINTS_FALLBACK[0], isExactToday: false };
   }, [allSaints, todayMMDD]);
 
   const loaderRef = useRef<HTMLDivElement>(null)
