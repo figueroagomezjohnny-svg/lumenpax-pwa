@@ -8,7 +8,7 @@ import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Crown, I
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import type { DailyLiturgy } from '@/lib/liturgy';
-import { countryDevotionMap, type SaintRecord, formatSaintTitle } from '@/lib/saints';
+import { countryDevotionMap, type SaintRecord, formatSaintTitle, applyPinnedSaintsOrder, fuzzySearchSaints, fuzzySearchStrings } from '@/lib/saints';
 import { trackCandleLit, lightCandleAction } from '@/app/actions';
 import { supabase } from '@/lib/supabase/client';
 import LiturgyModal from '@/components/LiturgyModal';
@@ -630,25 +630,25 @@ export default function AltarClient({
   }
 
   return (
-    <div className="flex-1 flex flex-col h-[100dvh] overflow-hidden font-sans bg-background text-text-main relative transition-colors duration-300">
+    <div className="min-h-[100dvh] supports-[-webkit-touch-callout:none]:min-h-[-webkit-fill-available] flex flex-col w-full overflow-hidden font-sans bg-background text-text-main relative transition-colors duration-300">
       {/* Header / Barra Superior */}
       <header className="flex justify-between items-center px-4 py-2.5 sm:py-3.5 border-b border-[#E5DFD3] dark:border-white/5 relative z-20 backdrop-blur-md bg-background/90 dark:bg-[#121214]/90 shrink-0 transition-colors duration-300">
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
              {isEditingName ? (
                <form onSubmit={handleSaveName} className="flex gap-2 items-center">
-                  <span className="text-sm text-[#1C1917] dark:text-zinc-300 font-serif font-semibold">{dict.Altar?.unnamed_altar || "Altar de"}</span>
+                  <span className="text-sm text-[#1C1917] dark:text-zinc-300 font-serif font-semibold shrink-0">{dict.Altar?.unnamed_altar || "Altar de"}</span>
                   <input 
                     autoFocus 
                     type="text" 
                     value={nameInput}
                     onChange={(e) => setNameInput(e.target.value)}
                     placeholder={dict.Altar?.name_placeholder || "¿Cómo deseas ser llamado aquí?"} 
-                    className="bg-[#E5DFD3] dark:bg-black/60 border border-[#D4AF37] rounded-lg px-2.5 py-1 text-sm text-[#1C1917] dark:text-[#D4AF37] font-semibold w-40 outline-none focus:ring-2 focus:ring-[#D4AF37]" 
+                    className="bg-[#E5DFD3] dark:bg-black/60 border border-[#D4AF37] rounded-lg px-2.5 py-1 text-sm text-[#1C1917] dark:text-[#D4AF37] font-semibold w-32 sm:w-40 outline-none focus:ring-2 focus:ring-[#D4AF37]" 
                   />
                   <button 
                     type="submit" 
-                    className="bg-[#D4AF37] text-black p-1.5 rounded-lg hover:bg-[#ebd074] transition-colors cursor-pointer"
+                    className="bg-[#D4AF37] text-black p-1.5 rounded-lg hover:bg-[#ebd074] transition-colors cursor-pointer shrink-0"
                     title="Guardar nombre"
                   >
                     <Check size={16} strokeWidth={2.5} />
@@ -656,27 +656,33 @@ export default function AltarClient({
                   <button 
                     type="button" 
                     onClick={handleCancelName}
-                    className="bg-surface dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-zinc-700 transition-colors cursor-pointer"
+                    className="bg-surface dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-zinc-700 transition-colors cursor-pointer shrink-0"
                     title="Cancelar"
                   >
                     <X size={16} />
                   </button>
                </form>
              ) : (
-               <button 
-                 onClick={() => { setNameInput(userName || ""); setIsEditingName(true); }} 
-                 className="group flex items-center gap-2 text-lg sm:text-xl font-serif tracking-wider text-[#1C1917] dark:text-[#D4AF37] hover:text-[#78540B] dark:hover:text-[#ebd074] transition-colors cursor-pointer font-bold"
-                 title="Toca para cambiar nombre"
-               >
-                 <span>{dict.Altar?.unnamed_altar || "Altar de"} {userName || "Mi Hogar"}</span>
-                 <Edit2 size={15} className="text-[#78540B] dark:text-zinc-400 group-hover:text-[#1C1917] dark:group-hover:text-[#D4AF37] transition-colors" />
-               </button>
+               <div className="flex items-center gap-2 min-w-0">
+                 <span className="text-base sm:text-xl font-serif tracking-wider text-[#1C1917] dark:text-[#D4AF37] font-bold truncate">
+                   {dict.Altar?.unnamed_altar || "Altar de"} {userName || "Mi Hogar"}
+                 </span>
+                 <button
+                   type="button"
+                   onClick={() => { setNameInput(userName || ""); setIsEditingName(true); }}
+                   className="p-1.5 sm:p-2 rounded-lg text-zinc-400 hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+                   title="Toca para cambiar nombre"
+                   aria-label="Editar nombre del altar"
+                 >
+                   <Pencil size={15} />
+                 </button>
+               </div>
              )}
           </div>
         </div>
 
         {/* Agrupación a la derecha: Toggle de Luz Alabastro / Noche Basalto, Recordatorios, Selector de Idioma y [🌿 Misión] */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <ThemeToggle />
 
           {/* Botón de Gestión de Recordatorios de Oración */}
@@ -707,7 +713,7 @@ export default function AltarClient({
       </header>
 
       {/* Contenido principal scrolleable con flujo natural y separación litúrgica */}
-      <main className="flex-1 overflow-y-auto px-4 py-6 flex flex-col gap-6 pb-28 items-center relative w-full scrollbar-none">
+      <main className="flex-1 min-h-0 overflow-y-auto px-4 py-6 flex flex-col gap-6 pb-32 items-center relative w-full scrollbar-none [-webkit-overflow-scrolling:touch]">
         {/* Halo resplandeciente central del altar */}
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[440px] h-[340px] sm:h-[440px] bg-[#D4AF37]/15 dark:bg-[#D4AF37]/5 rounded-full blur-[80px] sm:blur-[100px] pointer-events-none transition-opacity duration-500"></div>
 
@@ -1000,9 +1006,9 @@ export default function AltarClient({
                         } else if (r.type === 'candle') {
                           setPersonalIntentionsSheetOpen(true);
                         } else if (r.type === 'devotional_morning') {
-                          openDevocionario('morning');
+                          router.push(`/${locale}/devocionario?turno=manana`);
                         } else if (r.type === 'devotional_evening') {
-                          openDevocionario('night');
+                          router.push(`/${locale}/devocionario?turno=noche`);
                         } else if (r.type === 'rosary') {
                           router.push(`/${locale}/rezo`);
                         }
@@ -1026,9 +1032,8 @@ export default function AltarClient({
           {/* DÍPTICO DEL DEVOCIONARIO EN EL ALTAR (Mañana y Noche) */}
           <div className="grid grid-cols-2 gap-3 w-full">
             {/* Izquierda: Oración de la Mañana */}
-            <button
-              type="button"
-              onClick={() => openDevocionario('morning')}
+            <Link
+              href={`/${locale}/devocionario?turno=manana`}
               className={`p-3 rounded-xl sm:rounded-2xl transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[58px] sm:min-h-[64px] shadow-sm ${
                 isMorningHour
                   ? "border-2 border-[#D4AF37] bg-[#D4AF37]/15 dark:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#F3EFE6] shadow-[0_0_16px_rgba(212,175,55,0.25)] hover:bg-[#D4AF37]/25"
@@ -1043,12 +1048,11 @@ export default function AltarClient({
               <span className="text-[10px] sm:text-[11px] font-sans opacity-80 mt-0.5">
                 {dict.Devocionario?.morning_subtitle || "Al despertar"}
               </span>
-            </button>
+            </Link>
 
             {/* Derecha: Oración de la Noche */}
-            <button
-              type="button"
-              onClick={() => openDevocionario('night')}
+            <Link
+              href={`/${locale}/devocionario?turno=noche`}
               className={`p-3 rounded-xl sm:rounded-2xl transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[58px] sm:min-h-[64px] shadow-sm ${
                 !isMorningHour
                   ? "border-2 border-[#D4AF37] bg-indigo-950/40 dark:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#F3EFE6] shadow-[0_0_16px_rgba(212,175,55,0.25)] hover:bg-[#D4AF37]/25"
@@ -1063,7 +1067,7 @@ export default function AltarClient({
               <span className="text-[10px] sm:text-[11px] font-sans opacity-80 mt-0.5">
                 {dict.Devocionario?.night_subtitle || "Antes de dormir"}
               </span>
-            </button>
+            </Link>
           </div>
 
           {/* Botón formativo discreto para conocer las herramientas */}
@@ -1094,7 +1098,7 @@ export default function AltarClient({
             <h4 className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] leading-tight">
               {dict.Altar?.sacramental_call_title || "La gracia sacramental te espera en el templo físico."}
             </h4>
-            <p className="text-[11px] sm:text-xs font-serif text-zinc-600 dark:text-zinc-300 leading-relaxed mt-1.5 max-w-xs mx-auto">
+            <p className="text-[11px] sm:text-xs font-serif text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mt-1.5 max-w-xs mx-auto">
               {dict.Altar?.sacramental_call_desc || "LumenPax acompaña tu oración cotidiana, pero la plenitud de la vida cristiana vive en la Santa Misa, la Sagrada Comunión y el Sacramento de la Reconciliación (Confesión)."}
             </p>
             <a 
@@ -1160,15 +1164,17 @@ export default function AltarClient({
             <div className="overflow-y-auto flex-1 pr-1 flex flex-col gap-2 mb-2">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {(() => {
-                  const query = customSaintText.trim().toLowerCase();
-                  const dbList = initialSaints?.filter(s => 
+                  const query = customSaintText.trim();
+                  const rawDbList = initialSaints?.filter(s => 
                     saintPickerType === 'patron' ? s.category !== 'mariana' : s.category === 'mariana'
                   ) || [];
                   const popularList = saintPickerType === 'patron' ? POPULAR_PATRONS : POPULAR_MARIAN;
 
-                  if (dbList.length > 0) {
+                  if (rawDbList.length > 0) {
+                    // Orden de prioridad fijo: San Pío de primero en Santos; Nuestra Señora del Socorro de primera en Marianas
+                    const dbList = applyPinnedSaintsOrder(rawDbList, saintPickerType === 'patron' ? 'santos' : 'mariana');
                     const filteredDb = query
-                      ? dbList.filter(s => s.title.toLowerCase().includes(query))
+                      ? fuzzySearchSaints(dbList, query, locale)
                       : dbList;
 
                     if (filteredDb.length === 0) {
@@ -1203,7 +1209,7 @@ export default function AltarClient({
                   }
 
                   const filteredPopular = query
-                    ? popularList.filter(item => item.toLowerCase().includes(query))
+                    ? fuzzySearchStrings(popularList, query, locale)
                     : popularList;
 
                   if (filteredPopular.length === 0) {

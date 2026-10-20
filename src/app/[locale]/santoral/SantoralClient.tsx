@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Search, Filter, ChevronLeft, Sparkles, Shield, BookmarkCheck, Info, BookOpen, Plus, Check, X } from 'lucide-react'
+import { Search, Filter, ChevronLeft, Sparkles, Shield, BookmarkCheck, Info, BookOpen, Plus, Check, X, Headphones, Pause, Volume2 } from 'lucide-react'
 import type { DailyLiturgy } from '@/lib/liturgy'
 import LiturgyModal from '@/components/LiturgyModal'
 import ThemeToggle from '@/components/ThemeToggle'
@@ -16,10 +16,15 @@ import {
   formatSaintPatronage,
   formatSaintBiography,
   formatSaintPrayer,
-  sortSaintsChronologically
+  sortSaintsChronologically,
+  applyPinnedSaintsOrder,
+  fuzzySearchSaints,
+  normalizeSearchText
 } from '@/lib/saints'
+import Fuse from 'fuse.js'
 import { CATECHISM_PRAYERS, getCatechismPrayerData, type CatechismPrayer } from '@/lib/catechismPrayers'
 import { getDevocionarioConfig, saveDevocionarioConfig, type DevocionarioConfig } from '@/lib/devocionario'
+import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from '@/lib/audioMap'
 
 // Devociones patronales regionales según país (alineadas con el catálogo de Supabase)
 const countryDevotionMap = (c: string) => {
@@ -44,7 +49,6 @@ const countryDevotionMap = (c: string) => {
 // Categorías del Catálogo Oficial
 const CATEGORY_KEYS = [
   'Todos',
-  'catecismo',
   'mariana',
   'apostol',
   'martir',
@@ -124,58 +128,97 @@ export default function SantoralClient({
     return sortSaintsChronologically(list, todayMMDD || getTodayMMDD());
   }, [initialSaints, todayMMDD]);
 
-  // Filtrado de Oraciones del Catecismo (si se selecciona categoría o se busca por texto)
+  // Filtrado de Oraciones del Catecismo (con soporte de búsqueda difusa)
   const filteredCatechismPrayers = useMemo(() => {
-    const q = search.toLowerCase().trim();
-    if (category === 'catecismo') {
-      if (!q) return CATECHISM_PRAYERS;
-      return CATECHISM_PRAYERS.filter(p => {
-        const data = getCatechismPrayerData(p.id, locale);
-        const latinData = p.translations.la;
-        return (data?.title || '').toLowerCase().includes(q) ||
-          (data?.subtitle || '').toLowerCase().includes(q) ||
-          (data?.content || '').toLowerCase().includes(q) ||
-          p.canonical_name.toLowerCase().includes(q) ||
-          p.latin_name.toLowerCase().includes(q) ||
-          (latinData?.content || '').toLowerCase().includes(q);
-      });
+    const rawQ = search.trim();
+    if (category !== 'catecismo' && (category !== "Todos" || !rawQ)) {
+      return [];
     }
 
-    // Si la categoría es Todos y el usuario escribe en el buscador
-    if (category === "Todos" && q.length > 0) {
-      return CATECHISM_PRAYERS.filter(p => {
-        const data = getCatechismPrayerData(p.id, locale);
-        const latinData = p.translations.la;
-        return (data?.title || '').toLowerCase().includes(q) ||
-          (data?.subtitle || '').toLowerCase().includes(q) ||
-          (data?.content || '').toLowerCase().includes(q) ||
-          p.canonical_name.toLowerCase().includes(q) ||
-          p.latin_name.toLowerCase().includes(q) ||
-          (latinData?.title || '').toLowerCase().includes(q);
-      });
-    }
+    if (!rawQ) return CATECHISM_PRAYERS;
 
-    return [];
+    const normQ = normalizeSearchText(rawQ);
+
+    const enrichedPrayers = CATECHISM_PRAYERS.map((p) => {
+      const data = getCatechismPrayerData(p.id, locale);
+      const latinData = p.translations.la;
+      const title = data?.title || p.canonical_name;
+      const subtitle = data?.subtitle || '';
+      const content = data?.content || '';
+      return {
+        prayer: p,
+        title,
+        subtitle,
+        canonical_name: p.canonical_name,
+        latin_name: p.latin_name,
+        content,
+        normTitle: normalizeSearchText(title),
+        normCanonical: normalizeSearchText(p.canonical_name),
+        normLatin: normalizeSearchText(p.latin_name),
+        normContent: normalizeSearchText(content),
+      };
+    });
+
+    const exact: CatechismPrayer[] = [];
+    const seenIds = new Set<string>();
+
+    enrichedPrayers.forEach((item) => {
+      if (
+        item.normTitle.includes(normQ) ||
+        item.normCanonical.includes(normQ) ||
+        item.normLatin.includes(normQ) ||
+        item.normContent.includes(normQ)
+      ) {
+        exact.push(item.prayer);
+        seenIds.add(item.prayer.id);
+      }
+    });
+
+    const fuse = new Fuse(enrichedPrayers, {
+      keys: [
+        { name: 'normTitle', weight: 0.7 },
+        { name: 'title', weight: 0.6 },
+        { name: 'normCanonical', weight: 0.5 },
+        { name: 'normLatin', weight: 0.4 },
+        { name: 'normContent', weight: 0.2 },
+      ],
+      threshold: 0.45,
+      ignoreLocation: true,
+      minMatchCharLength: 2,
+    });
+
+    const fuzzyResults = fuse.search(normQ);
+    const results = [...exact];
+    fuzzyResults.forEach((r) => {
+      if (!seenIds.has(r.item.prayer.id)) {
+        seenIds.add(r.item.prayer.id);
+        results.push(r.item.prayer);
+      }
+    });
+
+    return results;
   }, [category, search, locale]);
 
-  // Filtrado de Santos preservando la estricta secuencia cronológica
+  // Filtrado de Santos con orden de prioridad fijo por defecto y búsqueda difusa (Fuse.js)
   const filteredSaints = useMemo(() => {
     if (category === 'catecismo') return [];
 
-    const q = search.toLowerCase().trim();
-    return allSaints.filter(s => {
-      const trTitle = formatSaintTitle(s.saints_translations?.[0]?.title || s.title, locale);
-      const trPatronage = s.saints_translations?.[0]?.patronage || s.patronage || '';
-      const trBio = s.saints_translations?.[0]?.biography || s.biography || '';
-      const matchSearch = !q || 
-        trTitle.toLowerCase().includes(q) ||
-        s.canonical_name.toLowerCase().includes(q) ||
-        trPatronage.toLowerCase().includes(q) ||
-        trBio.toLowerCase().includes(q);
+    const categorySaints = category === "Todos" 
+      ? allSaints 
+      : allSaints.filter(s => s.category === category);
 
-      const matchCat = category === "Todos" || s.category === category;
-      return matchSearch && matchCat;
-    });
+    const q = search.trim();
+
+    // 1. ORDEN DE PRIORIDAD FIJO: cuando el buscador está vacío
+    // - San Pío de Pietrelcina SIEMPRE de primero en la lista general y de santos
+    // - Nuestra Señora del Socorro SIEMPRE de primera cuando se filtran/muestran las advocaciones marianas
+    // - El resto del catálogo continúa a continuación
+    if (!q) {
+      return applyPinnedSaintsOrder(categorySaints, category);
+    }
+
+    // 2. BÚSQUEDA DIFUSA (FUZZY SEARCH) TOLERANTE A ERRORES Y TILDES CON FUSE.JS
+    return fuzzySearchSaints(categorySaints, q, locale);
   }, [allSaints, search, category, locale]);
 
   // Festividad de Hoy o más próxima sincronizada con la zona horaria del usuario ('MM-DD')
@@ -236,7 +279,7 @@ export default function SantoralClient({
       <header className="mb-4">
         <div className="flex items-center justify-between gap-2 mb-1">
           <h1 className="font-serif text-[#1C1917] dark:text-[#D4AF37] text-2xl font-bold">
-            {sDict.title || "Santoral y Vidas"}
+            {sDict.title || "Santoral y Oraciones"}
           </h1>
           <div className="flex items-center gap-2">
             <ThemeToggle />
@@ -257,6 +300,54 @@ export default function SantoralClient({
               className="w-full bg-[#EAE4D7] dark:bg-[#27272A] text-text-main text-sm border border-black/10 dark:border-transparent rounded-2xl pl-11 pr-4 py-3 outline-none placeholder:text-zinc-500 focus:border-[#D4AF37]/50 transition-colors"
             />
           </div>
+
+          {/* Tarjeta destacada exclusiva para Oraciones del Catecismo */}
+          <button
+            type="button"
+            onClick={() => setCategory(category === 'catecismo' ? 'Todos' : 'catecismo')}
+            className={`w-full text-left p-3.5 sm:p-4 rounded-2xl border transition-all duration-300 cursor-pointer shadow-sm active:scale-[0.99] group relative overflow-hidden flex items-center justify-between gap-3 ${
+              category === 'catecismo'
+                ? 'bg-gradient-to-r from-[#D4AF37]/20 via-[#D4AF37]/10 to-transparent border-[#D4AF37] shadow-[0_0_18px_rgba(212,175,55,0.22)]'
+                : 'bg-[#EAE4D7]/70 dark:bg-[#1c1c1f]/80 hover:bg-[#EAE4D7] dark:hover:bg-[#222226] border-[#D4AF37]/35 dark:border-[#D4AF37]/25 hover:border-[#D4AF37]/60'
+            }`}
+            title="Toca para ver las 12 oraciones tradicionales del Catecismo"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <div className={`w-9 h-9 rounded-xl flex items-center justify-center font-serif text-lg font-bold shrink-0 transition-colors ${
+                category === 'catecismo'
+                  ? 'bg-[#D4AF37] text-zinc-950 shadow-sm'
+                  : 'bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/30 group-hover:bg-[#D4AF37]/25'
+              }`}>
+                ✝
+              </div>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <h2 className="font-serif text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors leading-tight">
+                    {sDict.catechism_prayers_title || "Oraciones del Catecismo"}
+                  </h2>
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded-full border border-[#D4AF37]/30 shrink-0">
+                    12
+                  </span>
+                </div>
+                <p className="text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-400 font-serif line-clamp-1 mt-0.5">
+                  {sDict.catechism_prayers_desc || "Las 12 oraciones fundamentales de la Iglesia Católica"}
+                </p>
+              </div>
+            </div>
+
+            <div className="shrink-0 flex items-center">
+              {category === 'catecismo' ? (
+                <span className="text-[11px] font-serif font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 border border-[#D4AF37]/40 px-2.5 py-1 rounded-full flex items-center gap-1">
+                  <Check size={12} />
+                  <span>Activo</span>
+                </span>
+              ) : (
+                <span className="text-[11px] font-serif font-semibold text-zinc-500 dark:text-zinc-400 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors">
+                  Rezar →
+                </span>
+              )}
+            </div>
+          </button>
           
           {/* Categorías Oficiales */}
           <div className="flex items-center overflow-x-auto whitespace-nowrap gap-2 pb-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
@@ -553,7 +644,7 @@ export default function SantoralClient({
         {category === 'Todos' && filteredCatechismPrayers.length > 0 && filteredSaints.length > 0 && (
           <div className="flex items-center gap-2 px-1 mt-3 mb-1">
             <span className="text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-bold">
-              ✦ {sDict.title || "Santoral y Vidas"}
+              ✦ {sDict.title || "Santoral y Oraciones"}
             </span>
           </div>
         )}
@@ -803,7 +894,11 @@ function CatechismPrayerDetail({
   onToggleRoutine: (id: string, routine: 'morning' | 'night') => void;
 }) {
   const [useLatin, setUseLatin] = useState(false);
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+
   const sDict = dict?.Saints || {};
+  const devDict = dict?.Devocionario || {};
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
@@ -830,6 +925,98 @@ function CatechismPrayerDetail({
   const btnInMorning = sDict.in_morning || '✓ En Mañana';
   const btnInNight = sDict.in_night || '✓ En Noche';
 
+  // Audio Litúrgico con Media Session API y caché offline
+  useEffect(() => {
+    let audio = audioRef.current;
+    if (!audio) {
+      audio = new Audio();
+      audioRef.current = audio;
+    }
+
+    if (!isPlayingAudio) {
+      audio.pause();
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'paused';
+      }
+      return;
+    }
+
+    let cancelled = false;
+    const audioLocale = useLatin ? 'la' : locale;
+    const audioKey = prayer.id as PrayerAudioKey;
+
+    const giveUp = () => {
+      if (cancelled) return;
+      setIsPlayingAudio(false);
+    };
+
+    const attempt = () => {
+      if (cancelled || !audio) return;
+      const src = nextAvailableAudio(audioLocale, audioKey);
+      if (!src) return giveUp();
+
+      audio.onerror = () => {
+        markAudioMissing(src);
+        attempt();
+      };
+
+      audio.onended = () => {
+        setIsPlayingAudio(false);
+      };
+
+      audio.src = src;
+      audio.play().then(() => {
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.playbackState = 'playing';
+        }
+      }).catch(() => {
+        giveUp();
+      });
+    };
+
+    attempt();
+
+    // Metadatos Media Session API para pantalla de bloqueo
+    if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: activeTitle,
+          artist: 'LumenPax',
+          album: sDict.catechism_prayers_title || 'Oraciones del Catecismo',
+          artwork: [
+            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }
+          ]
+        });
+
+        navigator.mediaSession.setActionHandler('play', () => setIsPlayingAudio(true));
+        navigator.mediaSession.setActionHandler('pause', () => setIsPlayingAudio(false));
+      } catch {}
+    }
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isPlayingAudio, useLatin, locale, prayer.id, activeTitle, sDict]);
+
+  // Limpieza total del elemento de audio al desmontar o cerrar
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.removeAttribute('src');
+        audioRef.current = null;
+      }
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'none';
+      }
+    };
+  }, []);
+
+  const toggleAudio = () => {
+    setIsPlayingAudio(prev => !prev);
+  };
+
   return (
     <div className="fixed inset-0 z-[100] bg-background text-text-main flex flex-col overflow-hidden animate-in slide-in-from-right-8 duration-300">
       <header className="flex items-center justify-between p-4 border-b border-[#E5DFD3] dark:border-white/5 bg-background/95 dark:bg-[#121214] z-10">
@@ -841,20 +1028,35 @@ function CatechismPrayerDetail({
           <span className="text-xs font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
         </button>
 
-        {/* Conmutador Latín */}
-        <button
-          onClick={() => setUseLatin(prev => !prev)}
-          className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all border cursor-pointer ${
-            useLatin
-              ? 'bg-[#D4AF37] text-black border-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.35)]'
-              : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50'
-          }`}
-          title="Ver en Latín"
-        >
-          LAT {useLatin ? '✓' : ''}
-        </button>
-
         <div className="flex items-center gap-2">
+          {/* Botón de Audio Litúrgico */}
+          <button
+            onClick={toggleAudio}
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold tracking-wider transition-all border cursor-pointer flex items-center gap-1.5 ${
+              isPlayingAudio
+                ? 'bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.35)] animate-pulse'
+                : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50'
+            }`}
+            title={isPlayingAudio ? "Pausar audio litúrgico" : "Reproducir audio litúrgico"}
+            aria-label={isPlayingAudio ? "Pausar audio litúrgico" : "Reproducir audio litúrgico"}
+          >
+            {isPlayingAudio ? <Pause size={14} /> : <Headphones size={14} />}
+            <span className="hidden sm:inline">{isPlayingAudio ? "Pausar" : "Audio"}</span>
+          </button>
+
+          {/* Conmutador Latín */}
+          <button
+            onClick={() => setUseLatin(prev => !prev)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all border cursor-pointer ${
+              useLatin
+                ? 'bg-[#D4AF37] text-black border-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.35)]'
+                : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50'
+            }`}
+            title="Ver en Latín"
+          >
+            LAT {useLatin ? '✓' : ''}
+          </button>
+
           <ThemeToggle />
           <button
             onClick={onClose}
@@ -886,7 +1088,7 @@ function CatechismPrayerDetail({
           </p>
 
           {/* Botones de Integración al Devocionario */}
-          <div className="flex items-center justify-center gap-2.5 mb-6 w-full max-w-sm">
+          <div className="flex items-center justify-center gap-2.5 mb-5 w-full max-w-sm">
             <button
               type="button"
               onClick={() => onToggleRoutine(prayer.id, 'morning')}
@@ -911,6 +1113,26 @@ function CatechismPrayerDetail({
             >
               {inNight ? <Check size={14} className="text-[#D4AF37]" /> : <Plus size={14} />}
               <span>{inNight ? btnInNight : btnNight}</span>
+            </button>
+          </div>
+
+          {/* Botón destacado de Reproducción Litúrgica */}
+          <div className="flex items-center justify-center gap-2 mb-6">
+            <button
+              type="button"
+              onClick={toggleAudio}
+              className={`px-4 py-2 rounded-full border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer shadow-sm active:scale-98 ${
+                isPlayingAudio
+                  ? 'bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-[0_0_16px_rgba(212,175,55,0.4)]'
+                  : 'bg-[#EAE4D7] dark:bg-[#1c1c1f] border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/60'
+              }`}
+            >
+              {isPlayingAudio ? <Pause size={14} /> : <Volume2 size={14} className="text-[#D4AF37]" />}
+              <span>
+                {isPlayingAudio 
+                  ? "Pausar Oración en Audio" 
+                  : (devDict.liturgical_audio_available || "Audio litúrgico disponible")}
+              </span>
             </button>
           </div>
 

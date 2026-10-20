@@ -399,7 +399,7 @@ export default function BunkerAdminPage() {
     setSavingCause(false);
 
     if (res.success && res.cause) {
-      setToast({ type: 'success', message: '✓ Causa Oficial del Mundo creada con éxito.' });
+      setToast({ type: 'success', message: '✓ Intención del Santo Padre registrada con éxito.' });
       setIsNewCauseOpen(false);
       setNewCauseTitle('');
       setNewCauseDesc('');
@@ -843,7 +843,7 @@ export default function BunkerAdminPage() {
             <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex-1 max-w-md">
                 <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">
-                  Seleccionar Intención o Causa a Difundir
+                  Seleccionar Intención del Santo Padre a Difundir
                 </label>
                 <select
                   value={selectedCause?.id || ''}
@@ -855,11 +855,14 @@ export default function BunkerAdminPage() {
                 >
                   {intentions.map((i) => (
                     <option key={i.id} value={i.id}>
-                      {i.is_global_cause ? '🌍 [Oficial] ' : ''}
+                      {i.is_global_cause ? '🌍 [Papa] ' : ''}
                       {i.title} ({i.prayers_count || 0} oraciones)
                     </option>
                   ))}
                 </select>
+                <p className="text-[11px] text-zinc-400 mt-1.5 font-serif">
+                  Aquí se cargarán exclusivamente las peticiones oficiales de la Red Mundial de Oración del Papa y sus llamados de urgencia (ej. Ángelus, X/Twitter).
+                </p>
               </div>
 
               <div className="flex items-center gap-2 flex-wrap">
@@ -869,7 +872,7 @@ export default function BunkerAdminPage() {
                   className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
                 >
                   <Plus size={14} />
-                  <span>+ Crear Causa Oficial del Mundo</span>
+                  <span>+ Registrar Intención del Santo Padre</span>
                 </button>
               </div>
             </div>
@@ -1495,17 +1498,17 @@ export default function BunkerAdminPage() {
       </div>
 
       {/* ===================================================================== */}
-      {/* DIÁLOGO: CREAR CAUSA OFICIAL DEL MUNDO (ESTACIÓN 1)                  */}
+      {/* DIÁLOGO: REGISTRAR INTENCIÓN DEL SANTO PADRE (ESTACIÓN 1)             */}
       {/* ===================================================================== */}
       <Dialog open={isNewCauseOpen} onOpenChange={setIsNewCauseOpen}>
         <DialogContent className="max-w-xl bg-[#18181B] border border-[#D4AF37]/40 text-[#F4F4F5]">
           <DialogHeader>
             <DialogTitle className="font-serif text-xl font-bold flex items-center gap-2">
               <Globe size={18} className="text-[#D4AF37]" />
-              <span>Crear Causa Oficial del Mundo (6 Idiomas)</span>
+              <span>Registrar Intención del Santo Padre (6 Idiomas)</span>
             </DialogTitle>
             <DialogDescription className="text-xs text-zinc-400">
-              Registra una intención comunitaria oficial visible en todo el santuario y lista para difusión en redes sociales.
+              Registra una petición oficial de la Red Mundial de Oración del Papa o un llamado de urgencia pontificio (ej. Ángelus, X/Twitter), visible en todo el santuario y lista para difusión en 6 idiomas.
             </DialogDescription>
           </DialogHeader>
 
@@ -1620,7 +1623,7 @@ export default function BunkerAdminPage() {
                 disabled={savingCause}
                 className="bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold px-5 py-2 rounded-xl text-xs uppercase tracking-wider shadow-md disabled:opacity-50"
               >
-                {savingCause ? 'Guardando Causa...' : 'Guardar Causa Oficial'}
+                {savingCause ? 'Guardando Intención...' : 'Guardar Intención Pontificia'}
               </button>
             </div>
           </form>

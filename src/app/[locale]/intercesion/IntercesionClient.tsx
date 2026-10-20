@@ -468,7 +468,7 @@ export default function IntercesionClient({
   };
 
   return (
-    <main className="min-h-screen bg-[#121214] text-[#F4F4F5] pb-28 pt-6 px-4 max-w-3xl mx-auto selection:bg-[#D4AF37]/30 selection:text-[#F4F4F5] font-sans">
+    <main className="min-h-screen bg-[#121214] text-[#F4F4F5] pb-36 pt-6 px-4 max-w-3xl mx-auto selection:bg-[#D4AF37]/30 selection:text-[#F4F4F5] font-sans">
       {/* Toast de compartir */}
       {shareFeedback && (
         <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[150] bg-[#D4AF37] text-zinc-950 font-bold px-4 py-2 rounded-full shadow-lg text-xs uppercase tracking-wider animate-in fade-in slide-in-from-top-2">
@@ -559,7 +559,7 @@ export default function IntercesionClient({
           }`}
         >
           <Globe size={16} />
-          <span>Causas del Mundo</span>
+          <span>{dict?.Community?.holy_father_intentions || 'Intenciones del Santo Padre'}</span>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#27272A] text-zinc-300">
             {globalCauses.length}
           </span>
@@ -582,13 +582,13 @@ export default function IntercesionClient({
         </button>
       </div>
 
-      {/* CONTENIDO PESTAÑA 1: CAUSAS DEL MUNDO */}
+      {/* CONTENIDO PESTAÑA 1: INTENCIONES DEL SANTO PADRE */}
       {activeTab === 'global' && (
         <div className="space-y-4">
           <div className="bg-[#18181B] border border-[#27272A] rounded-xl p-3.5 flex items-center gap-3 text-xs text-[#A1A1AA]">
             <Shield size={16} className="text-[#D4AF37] shrink-0" />
             <span>
-              Causas universales curadas y sostenidas por LumenPax. Las oraciones de los fieles arden en comunión perpetua.
+              {dict?.Community?.holy_father_desc || 'Únete a las intenciones mensuales y llamados urgentes del Papa Francisco. Las oraciones de los fieles arden en comunión con el Sucesor de Pedro.'}
             </span>
           </div>
 

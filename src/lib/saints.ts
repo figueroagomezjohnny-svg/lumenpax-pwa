@@ -1,5 +1,6 @@
 import { supabase } from './supabase'
 import { unstable_cache } from 'next/cache'
+import Fuse from 'fuse.js'
 
 export type SaintCategory = 'mariana' | 'apostol' | 'martir' | 'doctor' | 'contemporaneo'
 
@@ -264,6 +265,20 @@ const KNOWN_SAINT_NAMES: Record<string, Record<string, string>> = {
     it: 'San Pio da Pietrelcina',
     fr: 'Saint Pio de Pietrelcina',
     pl: 'Święty Ojciec Pio'
+  },
+  'Nuestra Señora del Socorro': {
+    en: 'Our Lady of Perpetual Help',
+    pt: 'Nossa Senhora do Perpétuo Socorro',
+    it: 'Nostra Signora del Perpetuo Soccorso',
+    fr: 'Notre-Dame du Perpétuel Secours',
+    pl: 'Matka Boża Nieustającej Pomocy'
+  },
+  'Virgen del Socorro': {
+    en: 'Our Lady of Perpetual Help',
+    pt: 'Nossa Senhora do Perpétuo Socorro',
+    it: 'Nostra Signora del Perpetuo Soccorso',
+    fr: 'Notre-Dame du Perpétuel Secours',
+    pl: 'Matka Boża Nieustającej Pomocy'
   },
   'Nuestra Señora de Coromoto': {
     en: 'Our Lady of Coromoto',
@@ -556,6 +571,66 @@ Guíame por tu caminito de santidad cotidiana
 para que toda mi vida sea una ofrenda agradable al amor misericordioso de Jesús. Amén.`
       }
     ]
+  },
+  {
+    id: 's-padre-pio',
+    canonical_name: 'San Pío de Pietrelcina',
+    feast_date: '09-23',
+    category: 'contemporaneo',
+    image_url: '/images/saint_default.jpg',
+    title: 'San Pío de Pietrelcina',
+    biography: 'El santo de los estigmas de San Giovanni Rotondo. Religioso capuchino y sacerdote que dedicó su vida a la oración incesante, la dirección espiritual y el sacramento de la reconciliación.',
+    patronage: 'Patrono de los enfermos, los confesores, el alivio del sufrimiento y los grupos de oración.',
+    prayer: `Quédate conmigo, Señor, porque es necesario tenerte presente para no olvidarte.
+Tú sabes con qué facilidad desfallezco y te abandono.
+Quédate conmigo, Señor, porque soy débil y necesito tu fortaleza para no caer en la tentación.
+Quédate conmigo, Señor, porque tú eres mi vida, mi luz y mi salvación.
+San Pío de Pietrelcina, que llevaste en tu carne las señales sagradas de la Cruz,
+ayúdanos a orar sin desmayar, a confiar plenamente en Dios y a encontrar la paz en su perdón. Amén.`,
+    language_code: 'es',
+    saints_translations: [
+      {
+        language_code: 'es',
+        title: 'San Pío de Pietrelcina',
+        biography: 'El santo de los estigmas de San Giovanni Rotondo. Religioso capuchino y sacerdote que dedicó su vida a la oración incesante, la dirección espiritual y el sacramento de la reconciliación.',
+        patronage: 'Patrono de los enfermos, los confesores, el alivio del sufrimiento y los grupos de oración.',
+        prayer: `Quédate conmigo, Señor, porque es necesario tenerte presente para no olvidarte.
+Tú sabes con qué facilidad desfallezco y te abandono.
+Quédate conmigo, Señor, porque soy débil y necesito tu fortaleza para no caer en la tentación.
+Quédate conmigo, Señor, porque tú eres mi vida, mi luz y mi salvación.
+San Pío de Pietrelcina, que llevaste en tu carne las señales sagradas de la Cruz,
+ayúdanos a orar sin desmayar, a confiar plenamente en Dios y a encontrar la paz en su perdón. Amén.`
+      }
+    ]
+  },
+  {
+    id: 's-socorro',
+    canonical_name: 'Nuestra Señora del Socorro',
+    feast_date: '11-13',
+    category: 'mariana',
+    image_url: '/images/marian_default.jpg',
+    title: 'Nuestra Señora del Socorro',
+    biography: 'Advocación mariana multisecular que invoca a la Santísima Virgen María como auxilio incesante y socorro maternal en las tribulaciones corporales y espirituales de los fieles.',
+    patronage: 'Patrona del amparo celestial en la angustia, alivio de las aflicciones y socorro perpetuo de los cristianos.',
+    prayer: `Virgen del Socorro, Madre bondadosa y consuelo inagotable:
+Bajo tu amparo maternal nos acogemos en nuestras tribulaciones y necesidades cotidianas.
+No desoigas las súplicas que te dirigimos con fe humilde,
+antes bien, líbranos de todo peligro del alma y del cuerpo.
+Madre del Socorro, extiende tus manos protectoras sobre nosotros hoy y en la hora de nuestra muerte. Amén.`,
+    language_code: 'es',
+    saints_translations: [
+      {
+        language_code: 'es',
+        title: 'Nuestra Señora del Socorro',
+        biography: 'Advocación mariana multisecular que invoca a la Santísima Virgen María como auxilio incesante y socorro maternal en las tribulaciones corporales y espirituales de los fieles.',
+        patronage: 'Patrona del amparo celestial en la angustia, alivio de las aflicciones y socorro perpetuo de los cristianos.',
+        prayer: `Virgen del Socorro, Madre bondadosa y consuelo inagotable:
+Bajo tu amparo maternal nos acogemos en nuestras tribulaciones y necesidades cotidianas.
+No desoigas las súplicas que te dirigimos con fe humilde,
+antes bien, líbranos de todo peligro del alma y del cuerpo.
+Madre del Socorro, extiende tus manos protectoras sobre nosotros hoy y en la hora de nuestra muerte. Amén.`
+      }
+    ]
   }
 ]
 
@@ -620,6 +695,212 @@ export function sortSaintsChronologically(saints: SaintRecord[], todayMMDD?: str
   })
 }
 
+/**
+ * Normaliza una cadena removiendo tildes y diacríticos y convirtiéndola a minúsculas
+ */
+export function normalizeSearchText(str: string): string {
+  return (str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim()
+}
+
+/**
+ * Identifica si un registro o cadena corresponde a San Pío de Pietrelcina
+ */
+export function isSanPioRecord(s: SaintRecord | string): boolean {
+  const text = typeof s === 'string'
+    ? s
+    : `${s.id || ''} ${s.title || ''} ${s.canonical_name || ''} ${s.saints_translations?.[0]?.title || ''}`
+  const norm = normalizeSearchText(text)
+  return norm.includes('pietrelcina') ||
+    norm.includes('padre pio') ||
+    norm.includes('padrepio') ||
+    (norm.includes('pio') && (norm.includes('san') || norm.includes('saint') || norm.includes('sao') || norm.includes('ojciec')))
+}
+
+/**
+ * Identifica si un registro o cadena corresponde a Nuestra Señora del Socorro
+ */
+export function isSocorroRecord(s: SaintRecord | string): boolean {
+  const text = typeof s === 'string'
+    ? s
+    : `${s.id || ''} ${s.title || ''} ${s.canonical_name || ''} ${s.saints_translations?.[0]?.title || ''}`
+  const norm = normalizeSearchText(text)
+  return norm.includes('socorro') ||
+    norm.includes('soccorso') ||
+    norm.includes('secours') ||
+    norm.includes('succour') ||
+    (norm.includes('perpetual') && norm.includes('help')) ||
+    (norm.includes('nieustajac') && norm.includes('pomoc'))
+}
+
+/**
+ * Aplica el orden de prioridad fijo exigido:
+ * - Cuando se filtran/muestran las advocaciones marianas: "Nuestra Señora del Socorro" SIEMPRE de primera.
+ * - En la lista general ('Todos') y santos: "San Pío de Pietrelcina" SIEMPRE de primero.
+ * - El resto del catálogo continúa en su orden cronológico habitual.
+ */
+export function applyPinnedSaintsOrder(saints: SaintRecord[], category?: string): SaintRecord[] {
+  if (!saints || !Array.isArray(saints) || saints.length === 0) return []
+  const list = [...saints]
+
+  if (category === 'mariana') {
+    const socorroIdx = list.findIndex(isSocorroRecord)
+    if (socorroIdx > 0) {
+      const [socorroItem] = list.splice(socorroIdx, 1)
+      list.unshift(socorroItem)
+    }
+    return list
+  }
+
+  const pioIdx = list.findIndex(isSanPioRecord)
+  if (pioIdx > 0) {
+    const [pioItem] = list.splice(pioIdx, 1)
+    list.unshift(pioItem)
+  }
+  return list
+}
+
+/**
+ * Búsqueda difusa tolerante a errores tipográficos y sin tildes con Fuse.js para SaintRecord[].
+ * Tolera errores como "pio", "pietresina", "gregrorio", "socoro", etc.
+ */
+export function fuzzySearchSaints(saints: SaintRecord[], query: string, locale: string = 'es'): SaintRecord[] {
+  const rawQ = (query || '').trim()
+  if (!rawQ) return saints
+
+  const q = normalizeSearchText(rawQ)
+  if (!q) return saints
+
+  const enriched = saints.map((s) => {
+    const trTitle = formatSaintTitle(s.saints_translations?.[0]?.title || s.title || s.canonical_name, locale)
+    const trPatronage = s.saints_translations?.[0]?.patronage || s.patronage || ''
+    const trBio = s.saints_translations?.[0]?.biography || s.biography || ''
+    return {
+      record: s,
+      title: trTitle,
+      canonical_name: s.canonical_name,
+      patronage: trPatronage,
+      biography: trBio,
+      normTitle: normalizeSearchText(trTitle),
+      normCanonical: normalizeSearchText(s.canonical_name),
+      normPatronage: normalizeSearchText(trPatronage),
+      normBio: normalizeSearchText(trBio),
+    }
+  })
+
+  // 1. Coincidencias exactas / prefijo / token completo (máxima prioridad)
+  const exactMatches: SaintRecord[] = []
+  const seenIds = new Set<string>()
+  const queryTokens = q.split(/\s+/).filter(Boolean)
+
+  enriched.forEach((item) => {
+    const matchesAllTokens = queryTokens.length > 0 && queryTokens.every(tok =>
+      item.normTitle.includes(tok) ||
+      item.normCanonical.includes(tok) ||
+      item.normPatronage.includes(tok) ||
+      item.normBio.includes(tok)
+    )
+
+    if (
+      item.normTitle.includes(q) ||
+      item.normCanonical.includes(q) ||
+      matchesAllTokens
+    ) {
+      exactMatches.push(item.record)
+      seenIds.add(item.record.id)
+    }
+  })
+
+  // 2. Búsqueda difusa (Fuzzy Search) tolerante a aproximaciones y faltas tipográficas
+  const fuse = new Fuse(enriched, {
+    keys: [
+      { name: 'normTitle', weight: 0.7 },
+      { name: 'title', weight: 0.6 },
+      { name: 'normCanonical', weight: 0.5 },
+      { name: 'canonical_name', weight: 0.4 },
+      { name: 'normPatronage', weight: 0.25 },
+      { name: 'normBio', weight: 0.1 },
+    ],
+    threshold: 0.45,
+    ignoreLocation: true,
+    minMatchCharLength: 2,
+  })
+
+  const fuzzyResults = fuse.search(q)
+  const results: SaintRecord[] = [...exactMatches]
+
+  fuzzyResults.forEach((res) => {
+    if (!seenIds.has(res.item.record.id)) {
+      seenIds.add(res.item.record.id)
+      results.push(res.item.record)
+    }
+  })
+
+  return results
+}
+
+/**
+ * Búsqueda difusa para listas de texto simple (ej. POPULAR_PATRONS, POPULAR_MARIAN).
+ */
+export function fuzzySearchStrings(items: string[], query: string, locale: string = 'es'): string[] {
+  const rawQ = (query || '').trim()
+  if (!rawQ) return items
+
+  const q = normalizeSearchText(rawQ)
+  if (!q) return items
+
+  const enriched = items.map((item) => {
+    const formatted = formatSaintTitle(item, locale)
+    return {
+      original: item,
+      formatted,
+      normOriginal: normalizeSearchText(item),
+      normFormatted: normalizeSearchText(formatted),
+    }
+  })
+
+  const exact: string[] = []
+  const seen = new Set<string>()
+  const queryTokens = q.split(/\s+/).filter(Boolean)
+
+  enriched.forEach((it) => {
+    const matchesAllTokens = queryTokens.length > 0 && queryTokens.every(tok =>
+      it.normOriginal.includes(tok) || it.normFormatted.includes(tok)
+    )
+
+    if (it.normOriginal.includes(q) || it.normFormatted.includes(q) || matchesAllTokens) {
+      exact.push(it.original)
+      seen.add(it.original)
+    }
+  })
+
+  const fuse = new Fuse(enriched, {
+    keys: [
+      { name: 'normFormatted', weight: 0.7 },
+      { name: 'normOriginal', weight: 0.7 },
+      { name: 'formatted', weight: 0.5 },
+      { name: 'original', weight: 0.5 },
+    ],
+    threshold: 0.45,
+    ignoreLocation: true,
+    minMatchCharLength: 2,
+  })
+
+  const fuzzyResults = fuse.search(q)
+  const results: string[] = [...exact]
+
+  fuzzyResults.forEach((res) => {
+    if (!seen.has(res.item.original)) {
+      seen.add(res.item.original)
+      results.push(res.item.original)
+    }
+  })
+
+  return results
+}
 
 const KNOWN_PATRONAGES: Record<string, Record<string, string>> = {
   'Patrona de Venezuela': {

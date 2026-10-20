@@ -30,7 +30,7 @@ export async function generateMetadata({
   if (!saint || !saint.saints_translations?.[0]) {
     return {
       title: `${sDict.devotion_card || 'Ficha de Devoción'} | LumenPax`,
-      description: sDict.title || 'Santoral y Vidas de la Iglesia Católica'
+      description: sDict.title || 'Santoral y Oraciones de la Iglesia Católica'
     }
   }
 

@@ -21,28 +21,28 @@ export async function generateMetadata({
 
   const titles: Record<string, { base: string; desc: string }> = {
     es: {
-      base: 'Intercesión Litúrgica & Causas del Mundo | LumenPax',
-      desc: 'Únete en oración ante el altar por las causas de la Iglesia, los enfermos y las intenciones del pueblo de Dios.',
+      base: 'Intercesión Litúrgica & Intenciones del Santo Padre | LumenPax',
+      desc: 'Únete en comunión con el Papa Francisco y la Iglesia Universal ante el altar de oración.',
     },
     en: {
-      base: 'Liturgical Intercession & World Causes | LumenPax',
-      desc: 'Join in prayer at the altar for the causes of the Church, the sick, and the intentions of the people of God.',
+      base: "Liturgical Intercession & Holy Father's Intentions | LumenPax",
+      desc: 'Join in communion with Pope Francis and the Universal Church at the altar of prayer.',
     },
     pt: {
-      base: 'Intercessão Litúrgica & Causas do Mundo | LumenPax',
-      desc: 'Una-se em oração diante do altar pelas causas da Igreja, enfermos e intenções do povo de Deus.',
+      base: 'Intercessão Litúrgica & Intenções do Santo Padre | LumenPax',
+      desc: 'Una-se em comunhão com o Papa Francisco e a Igreja Universal diante do altar de oração.',
     },
     it: {
-      base: 'Intercessione Liturgica & Cause del Mondo | LumenPax',
-      desc: "Unisciti in preghiera davanti all'altare per le cause della Chiesa, i malati e le intenzioni del popolo di Dio.",
+      base: 'Intercessione Liturgica & Intenzioni del Santo Padre | LumenPax',
+      desc: "Unisciti in comunione con Papa Francesco e la Chiesa Universale davanti all'altare di preghiera.",
     },
     fr: {
-      base: "Intercession Liturgique & Causes du Monde | LumenPax",
-      desc: "Unissez-vous dans la prière devant l'autel pour les causes de l'Église, les malades et les intentions du peuple de Dieu.",
+      base: "Intercession Liturgique & Intentions du Saint-Père | LumenPax",
+      desc: "Unissez-vous en communion avec le Pape François et l'Église Universelle devant l'autel de prière.",
     },
     pl: {
-      base: 'Wstawiennictwo Liturgiczne & Sprawy Świata | LumenPax',
-      desc: 'Zjednocz się w modlitwie przed ołtarzem w intencjach Kościoła, chorych i całego ludu Bożego.',
+      base: 'Wstawiennictwo Liturgiczne & Intencje Ojca Świętego | LumenPax',
+      desc: 'Zjednocz się w komunii z Papieżem Franciszkiem i Kościołem Powszechnym przed ołtarzem modlitwy.',
     },
   };
 

@@ -12,7 +12,7 @@ const STATIC_PRECACHE = [
 ];
 
 // Rutas principales (se intentan cachear una a una; un fallo no aborta la instalación)
-const ROUTES = ['', '/rezo', '/santoral', '/comunidad', '/novena', '/ajustes'];
+const ROUTES = ['', '/rezo', '/santoral', '/comunidad', '/intercesion', '/devocionario', '/novena', '/ajustes'];
 const PRECACHE_LOCALES = ['es', 'en'];
 const ROUTE_PRECACHE = PRECACHE_LOCALES.flatMap((l) => ROUTES.map((r) => `/${l}${r}`));
 
@@ -75,12 +75,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Para assets estáticos (_next, fuentes, iconos): Cache-First con Network Fallback
+  // Para assets estáticos (_next, fuentes, iconos, audios mp3): Cache-First con Network Fallback
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (response.status === 200 && (url.pathname.startsWith('/_next/') || url.pathname.match(/\.(png|jpg|jpeg|svg|webp|woff2|ico)$/))) {
+        if (response.status === 200 && (url.pathname.startsWith('/_next/') || url.pathname.match(/\.(png|jpg|jpeg|svg|webp|woff2|ico|mp3)$/))) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }

@@ -12,7 +12,9 @@ import {
   Shield, 
   BookOpen, 
   Sparkles,
-  Check
+  Check,
+  Headphones,
+  Volume2
 } from "lucide-react";
 import RosaryIcon from "@/components/RosaryIcon";
 
@@ -28,10 +30,12 @@ const GUIDE_TEXTS: Record<string, {
   subtitle: string;
   closeBtn: string;
   actionBtn: string;
+  audioBadge: string;
   tools: Array<{
     title: string;
     description: string;
     category: string;
+    hasAudio?: boolean;
   }>;
 }> = {
   es: {
@@ -39,7 +43,8 @@ const GUIDE_TEXTS: Record<string, {
     title: "Herramientas de Oración y su Sentido Sacro",
     subtitle: "El origen litúrgico y espiritual de cada elemento presente en tu santuario",
     closeBtn: "Cerrar",
-    actionBtn: "[ Entendido · Entrar en Oración ]",
+    actionBtn: "[ ENTRAR EN ORACIÓN ]",
+    audioBadge: "Audio litúrgico disponible",
     tools: [
       {
         category: "Centro Litúrgico",
@@ -64,7 +69,8 @@ const GUIDE_TEXTS: Record<string, {
       {
         category: "Oración Diaria",
         title: "Devocionario Personal (Alba y Ocaso)",
-        description: "Lectura inmersiva en letra grande para consagrar la mañana al despertar y dar gracias antes del descanso nocturno, con acceso íntegro a las 12 Oraciones Fundamentales del Catecismo de la Iglesia Católica."
+        description: "Lectura inmersiva en letra grande para consagrar la mañana al despertar y dar gracias antes del descanso nocturno, con acceso íntegro a las 12 Oraciones Fundamentales del Catecismo de la Iglesia Católica.",
+        hasAudio: true
       },
       {
         category: "Caridad Viva",
@@ -83,7 +89,8 @@ const GUIDE_TEXTS: Record<string, {
     title: "Sacred Prayer Tools & Their Meaning",
     subtitle: "The liturgical and spiritual purpose of each element in your sanctuary",
     closeBtn: "Close",
-    actionBtn: "[ Understood · Enter into Prayer ]",
+    actionBtn: "[ ENTER INTO PRAYER ]",
+    audioBadge: "Liturgical audio available",
     tools: [
       {
         category: "Liturgical Core",
@@ -108,7 +115,8 @@ const GUIDE_TEXTS: Record<string, {
       {
         category: "Daily Prayer",
         title: "Personal Devotional (Dawn & Dusk)",
-        description: "Immersive large-font reading mode to consecrate the morning upon waking and give thanks before night rest, with full access to the 12 Fundamental Prayers of the Catechism of the Catholic Church."
+        description: "Immersive large-font reading mode to consecrate the morning upon waking and give thanks before night rest, with full access to the 12 Fundamental Prayers of the Catechism of the Catholic Church.",
+        hasAudio: true
       },
       {
         category: "Living Charity",
@@ -127,7 +135,8 @@ const GUIDE_TEXTS: Record<string, {
     title: "Ferramentas de Oração e seu Sentido Sacro",
     subtitle: "O propósito litúrgico e espiritual de cada elemento em seu santuário",
     closeBtn: "Fechar",
-    actionBtn: "[ Compreendido · Entrar em Oração ]",
+    actionBtn: "[ ENTRAR EM ORAÇÃO ]",
+    audioBadge: "Áudio litúrgico disponível",
     tools: [
       {
         category: "Centro Litúrgico",
@@ -152,7 +161,8 @@ const GUIDE_TEXTS: Record<string, {
       {
         category: "Oração Diária",
         title: "Devocionário Pessoal (Alba e Ocaso)",
-        description: "Modo de leitura com letras grandes para a manhã e a noite, incluindo as 12 Orações Fundamentais do Catecismo da Igreja Católica."
+        description: "Modo de leitura com letras grandes para a manhã e a noite, incluindo as 12 Orações Fundamentais do Catecismo da Igreja Católica.",
+        hasAudio: true
       },
       {
         category: "Caridade Viva",
@@ -171,7 +181,8 @@ const GUIDE_TEXTS: Record<string, {
     title: "Strumenti di Preghiera e il loro Senso Sacro",
     subtitle: "L'origine liturgica e spirituale di ogni elemento del tuo santuario",
     closeBtn: "Chiudi",
-    actionBtn: "[ Compreso · Entrare in Preghiera ]",
+    actionBtn: "[ ENTRARE IN PREGHIERA ]",
+    audioBadge: "Audio liturgico disponibile",
     tools: [
       {
         category: "Centro Liturgico",
@@ -196,7 +207,8 @@ const GUIDE_TEXTS: Record<string, {
       {
         category: "Preghiera Quotidiana",
         title: "Devozionario Personale (Alba e Tramonto)",
-        description: "Lettura immersiva a caratteri grandi con le 12 Preghiere Fondamentali del Catechismo della Chiesa Cattolica."
+        description: "Lettura immersiva a caratteri grandi con le 12 Preghiere Fondamentali del Catechismo della Chiesa Cattolica.",
+        hasAudio: true
       },
       {
         category: "Carità Vivente",
@@ -215,7 +227,8 @@ const GUIDE_TEXTS: Record<string, {
     title: "Outils de Prière et leur Sens Sacré",
     subtitle: "La vocation liturgique et spirituelle de chaque élément de votre sanctuaire",
     closeBtn: "Fermer",
-    actionBtn: "[ Compris · Entrer en Prière ]",
+    actionBtn: "[ ENTRER EN PRIÈRE ]",
+    audioBadge: "Audio liturgique disponible",
     tools: [
       {
         category: "Cœur Liturgique",
@@ -240,7 +253,8 @@ const GUIDE_TEXTS: Record<string, {
       {
         category: "Prière Quotidienne",
         title: "Dévotionnaire Personnel (Aube et Crépuscule)",
-        description: "Lecture immersive en grands caractères comprenant les 12 Prières Fondamentales du Catéchisme de l'Église Catholique."
+        description: "Lecture immersive en grands caractères comprenant les 12 Prières Fondamentales du Catéchisme de l'Église Catholique.",
+        hasAudio: true
       },
       {
         category: "Charité Vivante",
@@ -259,7 +273,8 @@ const GUIDE_TEXTS: Record<string, {
     title: "Narzędzia Modlitwy i ich Święty Sens",
     subtitle: "Liturgiczne i duchowe znaczenie każdego elementu Twojego sanktuarium",
     closeBtn: "Zamknij",
-    actionBtn: "[ Zrozumiałem · Wejdź w Modlitwę ]",
+    actionBtn: "[ WEJDŹ W MODLITWĘ ]",
+    audioBadge: "Dostępny dźwięk liturgiczny",
     tools: [
       {
         category: "Serce Liturgiczne",
@@ -284,7 +299,8 @@ const GUIDE_TEXTS: Record<string, {
       {
         category: "Codzienna Modlitwa",
         title: "Osobisty Modlitewnik (Świt i Zmierzch)",
-        description: "Tryb czytania dużą czcionką z 12 Podstawowymi Modlitwami Katechizmu Kościoła Katolickiego."
+        description: "Tryb czytania dużą czcionką z 12 Podstawowymi Modlitwami Katechizmu Kościoła Katolickiego.",
+        hasAudio: true
       },
       {
         category: "Żywa Miłość",
@@ -379,6 +395,13 @@ export default function ToolsGuideModal({
                 <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed">
                   {item.description}
                 </p>
+
+                {item.hasAudio && (
+                  <div className="inline-flex items-center gap-1.5 mt-1 px-2.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25 text-[10px] sm:text-[11px] font-sans font-medium text-[#D4AF37]">
+                    <Volume2 size={12} className="text-[#D4AF37] shrink-0" />
+                    <span>{t.audioBadge}</span>
+                  </div>
+                )}
               </div>
             );
           })}

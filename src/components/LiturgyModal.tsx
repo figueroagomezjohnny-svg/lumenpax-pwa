@@ -88,7 +88,7 @@ export default function LiturgyModal({
         </div>
 
         {/* Contenido scrolleable */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-4">
+        <div className="p-5 sm:p-6 pb-24 overflow-y-auto space-y-4">
           
           {/* Tarjeta de Celebración del Día */}
           <div 

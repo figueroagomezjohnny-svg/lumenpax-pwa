@@ -1,0 +1,386 @@
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { 
+  ChevronLeft, 
+  ShieldCheck, 
+  Scale, 
+  HeartHandshake, 
+  Lock, 
+  EyeOff, 
+  HardDrive, 
+  CreditCard,
+  Church,
+  Users,
+  ShieldAlert,
+  Clock,
+  Sparkles,
+  Info
+} from 'lucide-react';
+import ThemeToggle from '@/components/ThemeToggle';
+import { getDictionary } from '../dictionaries';
+
+export const revalidate = 86400;
+
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const titles: Record<string, { title: string; description: string }> = {
+    es: {
+      title: 'Términos, Privacidad & Sostenimiento | LumenPax',
+      description: 'Marco ético, arquitectura Zero-Knowledge y transparencia del santuario digital LumenPax.',
+    },
+    en: {
+      title: 'Terms, Privacy & Stewardship | LumenPax',
+      description: 'Ethical framework, Zero-Knowledge architecture, and transparency of the LumenPax digital sanctuary.',
+    },
+    pt: {
+      title: 'Termos, Privacidade & Sustento | LumenPax',
+      description: 'Marco ético, arquitetura Zero-Knowledge e transparência do santuário digital LumenPax.',
+    },
+    it: {
+      title: 'Termini, Privacy & Sostegno | LumenPax',
+      description: 'Quadro etico, architettura Zero-Knowledge e trasparenza del santuario digitale LumenPax.',
+    },
+    fr: {
+      title: 'Conditions, Confidentialité & Soutien | LumenPax',
+      description: 'Cadre éthique, architecture Zero-Knowledge et transparence du sanctuaire numérique LumenPax.',
+    },
+    pl: {
+      title: 'Warunki, Prywatność & Wsparcie | LumenPax',
+      description: 'Ramy etyczne, architektura Zero-Knowledge i przejrzystość cyfrowego sanktuarium LumenPax.',
+    },
+  };
+  const meta = titles[locale] || titles.es;
+  return {
+    title: meta.title,
+    description: meta.description,
+  };
+}
+
+export default async function LegalesPage({
+  params
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const dict = await getDictionary(locale);
+  const lDict = dict.Legal || {};
+
+  return (
+    <main className="min-h-[100dvh] flex flex-col font-sans bg-[#FDFBF7] dark:bg-[#121214] text-[#1C1917] dark:text-[#F4F4F5] transition-colors duration-300 pb-36">
+      {/* 1. BARRA SUPERIOR DE NAVEGACIÓN LITÚRGICA */}
+      <header className="sticky top-0 z-40 bg-[#FDFBF7]/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-4 py-3 transition-colors">
+        <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
+          <Link
+            href={`/${locale}/ajustes`}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] hover:text-black dark:hover:text-white py-1.5 px-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
+          >
+            <ChevronLeft size={18} />
+            <span>{lDict.back_to_settings || "Volver a Custodia"}</span>
+          </Link>
+
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:inline text-[11px] font-mono text-[#57534E] dark:text-[#A1A1AA] border border-[#E5DFD3] dark:border-[#27272A] px-2.5 py-1 rounded-full">
+              {lDict.last_updated || "Revisión: Octubre 2026"}
+            </span>
+            <ThemeToggle />
+          </div>
+        </div>
+
+        {/* Barra de anclas directas para lectura rápida */}
+        <div className="max-w-3xl mx-auto pt-2 pb-0.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <a
+            href="#privacidad"
+            className="shrink-0 text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-[#F3EFE6] dark:bg-[#18181B] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all flex items-center gap-1.5"
+          >
+            <ShieldCheck size={13} className="text-[#D4AF37]" />
+            <span>{lDict.nav_privacy || "Privacidad Zero-Knowledge"}</span>
+          </a>
+          <a
+            href="#terminos"
+            className="shrink-0 text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-[#F3EFE6] dark:bg-[#18181B] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all flex items-center gap-1.5"
+          >
+            <Scale size={13} className="text-[#D4AF37]" />
+            <span>{lDict.nav_terms || "Términos de Servicio"}</span>
+          </a>
+          <a
+            href="#sostenimiento"
+            className="shrink-0 text-[11px] font-semibold uppercase tracking-wider px-3 py-1.5 rounded-lg bg-[#F3EFE6] dark:bg-[#18181B] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all flex items-center gap-1.5"
+          >
+            <HeartHandshake size={13} className="text-[#D4AF37]" />
+            <span>{lDict.nav_stewardship || "Aviso Legal & Sostenimiento"}</span>
+          </a>
+        </div>
+      </header>
+
+      {/* 2. ENCABEZADO MONOLÍTICO TIPO CANTERÍA */}
+      <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 pt-8 pb-6 text-center space-y-3">
+        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 px-3.5 py-1 rounded-full border border-[#D4AF37]/30">
+          <Sparkles size={13} />
+          <span>LumenPax — Transparencia Litúrgica</span>
+        </div>
+
+        <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#1C1917] dark:text-[#F4F4F5] leading-tight">
+          {lDict.title || "Términos, Privacidad & Sostenimiento"}
+        </h1>
+
+        <p className="text-sm sm:text-base font-serif italic text-[#57534E] dark:text-[#A1A1AA] max-w-xl mx-auto leading-relaxed">
+          {lDict.subtitle || "Marco ético, soberanía de datos y transparencia del santuario digital LumenPax."}
+        </p>
+      </div>
+
+      {/* 3. SECCIONES ANCLA */}
+      <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 space-y-12">
+        {/* ======================================================== */}
+        {/* SECCIÓN A: POLÍTICA DE PRIVACIDAD (ZERO-KNOWLEDGE) */}
+        {/* ======================================================== */}
+        <section id="privacidad" className="scroll-mt-28 space-y-5">
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] space-y-6 shadow-sm transition-colors">
+            <div className="flex items-center justify-between gap-3 border-b border-[#E5DFD3] dark:border-[#27272A] pb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#EAE4D7] dark:bg-[#27272A] flex items-center justify-center text-[#D4AF37] shadow-sm">
+                  <ShieldCheck size={22} />
+                </div>
+                <div>
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                    {lDict.privacy_title || "1. Política de Privacidad & Arquitectura Zero-Knowledge"}
+                  </h2>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                    {lDict.privacy_tag || "Soberanía de Datos & Cero Rastreo"}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans">
+              {lDict.privacy_intro || "LumenPax ha sido concebido desde sus cimientos arquitectónicos como un espacio sagrado de recogimiento interior. Tu relación con Dios y tu vida de oración pertenecen exclusivamente a tu fuero íntimo. Por ello, operamos bajo un principio estricto de Conocimiento Cero (Zero-Knowledge)."}
+            </p>
+
+            {/* Cuadrícula de 4 pilares de privacidad */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <EyeOff size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.privacy_p1_title || "Cero Cookies de Terceros y Cero Publicidad:"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.privacy_p1_desc || "No insertamos píxeles de seguimiento, herramientas de telemetría invasiva, analítica publicitaria de terceros ni rastreadores de comportamiento. No comercializamos, perfilamos ni cedemos jamás los hábitos de los fieles."}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <Lock size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.privacy_p2_title || "Sin Registro de Correos ni Contraseñas:"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.privacy_p2_desc || "LumenPax no solicita tu correo electrónico, número telefónico ni credenciales para orar. Tu sesión en el santuario se mantiene de forma 100% anónima mediante un token criptográfico generado localmente en tu propio dispositivo."}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <HardDrive size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.privacy_p3_title || "Almacenamiento en tu Dispositivo (localStorage):"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.privacy_p3_desc || "El nombre con el que te identificas ante el altar, tus intenciones personales de oración, tus novenas activas y la configuración de tu devocionario residen única y exclusivamente en la memoria local de tu dispositivo. Jamás se transmiten a nuestros servidores salvo que decidas explícitamente compartirlas en una causa comunitaria pública."}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <CreditCard size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.privacy_p4_title || "Privacidad en Pasarelas de Pago:"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.privacy_p4_desc || "Cuando un bienhechor asume un compromiso voluntario de Custodio, la pasarela financiera procesa la transacción de forma aislada. La vinculación a tu dispositivo se realiza mediante un identificador criptográfico opaco (user_token), sin asociar tu fe a perfiles públicos."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ======================================================== */}
+        {/* SECCIÓN B: TÉRMINOS Y CONDICIONES DE USO */}
+        {/* ======================================================== */}
+        <section id="terminos" className="scroll-mt-28 space-y-5">
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] space-y-6 shadow-sm transition-colors">
+            <div className="flex items-center justify-between gap-3 border-b border-[#E5DFD3] dark:border-[#27272A] pb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#EAE4D7] dark:bg-[#27272A] flex items-center justify-center text-[#D4AF37] shadow-sm">
+                  <Scale size={22} />
+                </div>
+                <div>
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                    {lDict.terms_title || "2. Términos y Condiciones de Uso del Santuario"}
+                  </h2>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                    {lDict.terms_tag || "Convivencia Sacra & Muro Comunitario"}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans">
+              {lDict.terms_intro || "El acceso a LumenPax implica la aceptación de estas normas fraternas, cuyo único propósito es resguardar la santidad, serenidad y veracidad litúrgica de la comunidad de oración."}
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <Church size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.terms_p1_title || "Propósito Devocional y Sagrado:"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.terms_p1_desc || "LumenPax está destinado exclusivamente a la oración cristiana, la intercesión por los afligidos, la devoción mariana y la comunión eclesial en fidelidad a las enseñanzas de la Santa Iglesia Católica. Queda prohibido utilizar la plataforma para fines comerciales, proselitismo ideológico, controversias mundanas o lucro personal."}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <Users size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.terms_p2_title || "Reglas del Muro de Intercesión y Círculos:"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.terms_p2_desc || "Al compartir peticiones, el usuario se compromete a formular intenciones dignas, respetuosas y verídicas. Queda estrictamente prohibida la inclusión de datos personales de terceros sin su consentimiento, expresiones de odio, lenguaje soez o contenidos contrarios a la doctrina cristiana."}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <ShieldAlert size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.terms_p3_title || "Facultad de Moderación y Purga:"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.terms_p3_desc || "Para proteger el recogimiento de los fieles, el equipo de administración y los custodios pastorales se reservan el derecho irrestricto de moderar, ocultar o purgar de manera definitiva cualquier causa, intención o mensaje que desvirtúe el propósito espiritual del santuario, sin necesidad de notificación previa."}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <Clock size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.terms_p4_title || "Disponibilidad del Servicio:"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.terms_p4_desc || "LumenPax se ofrece con esmero y vocación de servicio continuo. No obstante, por labores de mantenimiento técnico o contingencias de red ajenas al santuario, el servicio puede experimentar interrupciones temporales sin generar responsabilidades contractuales."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ======================================================== */}
+        {/* SECCIÓN C: AVISO LEGAL Y SOSTENIMIENTO */}
+        {/* ======================================================== */}
+        <section id="sostenimiento" className="scroll-mt-28 space-y-5">
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] space-y-6 shadow-sm transition-colors">
+            <div className="flex items-center justify-between gap-3 border-b border-[#E5DFD3] dark:border-[#27272A] pb-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#EAE4D7] dark:bg-[#27272A] flex items-center justify-center text-[#D4AF37] shadow-sm">
+                  <HeartHandshake size={22} />
+                </div>
+                <div>
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                    {lDict.stewardship_title || "3. Aviso Legal, Naturaleza Canónica & Sostenimiento"}
+                  </h2>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                    {lDict.stewardship_tag || "Transparencia & Independencia"}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans">
+              {lDict.stewardship_intro || "La fraternidad y la caridad cristiana se fundamentan en la verdad. A continuación declaramos el estatus legal y la naturaleza de las ofrendas en este santuario digital:"}
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <Church size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.stewardship_p1_title || "Iniciativa Independiente:"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.stewardship_p1_desc || "LumenPax es una obra digital devocional promovida por fieles laicos católicos e ingenieros cristianos. No constituye una entidad jurídica oficial de la Santa Sede, ni órgano de representación episcopal o diocesana, actuando en filial comunión con el Magisterio de la Iglesia Católica."}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <CreditCard size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.stewardship_p2_title || "Carácter del Compromiso de Custodia ($10 USD / mes):"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.stewardship_p2_desc || "Los aportes mensuales de los Custodios Titulares no constituyen compras de servicios comerciales ni pagos por la gracia sacramental (la cual es siempre gratuita e infinita en Cristo). Su naturaleza es la de una ofrenda voluntaria de sostenimiento destinada íntegramente a cubrir costos de servidores cloud de alta disponibilidad, seguridad criptográfica, ancho de banda de audio coral y desarrollo continuo."}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <Info size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.stewardship_p3_title || "Tratamiento Fiscal y Descargo:"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.stewardship_p3_desc || "Al ser LumenPax un proyecto tecnológico independiente autogestionado, las aportaciones de los Custodios no constituyen donaciones legalmente deducibles de impuestos bajo regímenes de beneficencia o entidades sin ánimo de lucro oficiales, salvo disposición explícita en jurisdicciones concretas."}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <Sparkles size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.stewardship_p4_title || "Acceso Universal Gratuito:"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.stewardship_p4_desc || "El acceso al Altar, al Santo Rosario completo con audio coral, al Santoral dinámico, a las oraciones del catecismo y a las causas comunitarias es y será siempre 100% gratuito y sin barreras económicas para todo fiel en cualquier lugar del mundo."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 4. CIERRE CON RETORNO A CUSTODIA */}
+        <div className="text-center pt-4 pb-8 space-y-3">
+          <Link
+            href={`/${locale}/ajustes`}
+            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] hover:text-black dark:hover:text-white border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 px-5 py-3 rounded-xl transition-all shadow-sm"
+          >
+            <ChevronLeft size={16} />
+            <span>{lDict.back_to_settings || "Volver a Custodia & Sostenimiento"}</span>
+          </Link>
+          <p className="text-[11px] text-[#57534E] dark:text-[#A1A1AA] font-sans">
+            LumenPax — Pax et Bonum
+          </p>
+        </div>
+      </div>
+    </main>
+  );
+}

@@ -86,7 +86,7 @@ const S = {
   sheet_confirm: { es: 'Confirmar y Ofrecer', en: 'Confirm and Offer', pt: 'Confirmar e Oferecer', it: 'Conferma e Offri', fr: 'Confirmer et Offrir', pl: 'Potwierdź i Ofiaruj' },
   sheet_select_existing: { es: 'Elegir Intención', en: 'Select Intention', pt: 'Escolher Intenção', it: 'Scegli Intenzione', fr: 'Choisir Intention', pl: 'Wybierz Intencję' },
   sheet_write_new: { es: 'Nueva Petición', en: 'New Petition', pt: 'Nova Petição', it: 'Nuova Richiesta', fr: 'Nouvelle Demande', pl: 'Nowa Intencja' },
-  sheet_world_causes: { es: 'Causas del Mundo', en: 'World Causes', pt: 'Causas do Mundo', it: 'Cause del Mondo', fr: 'Causes du Monde', pl: 'Sprawy Świata' },
+  sheet_world_causes: { es: 'Intenciones del Santo Padre', en: "Holy Father's Intentions", pt: 'Intenções do Santo Padre', it: 'Intenzioni del Santo Padre', fr: 'Intentions du Saint-Père', pl: 'Intencje Ojca Świętego' },
   sheet_my_intentions: { es: 'Mis Intenciones', en: 'My Intentions', pt: 'Minhas Intenções', it: 'Le mie Intenzioni', fr: 'Mes Intentions', pl: 'Moje Intencje' },
   sheet_closed_circles: { es: 'Círculos Cerrados', en: 'Closed Circles', pt: 'Círculos Fechados', it: 'Cerchi Chiusi', fr: 'Cercles Fermés', pl: 'Zamknięte Kręgi' },
   sheet_saving: { es: 'Guardando…', en: 'Saving…', pt: 'Salvando…', it: 'Salvataggio…', fr: 'Enregistrement…', pl: 'Zapisywanie…' },

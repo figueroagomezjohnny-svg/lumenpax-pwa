@@ -73,6 +73,10 @@ export default function DevocionarioModal({
   const [showAccompaniedModal, setShowAccompaniedModal] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+  // Audio individual para oraciones del Catecismo
+  const [activeSingleAudioId, setActiveSingleAudioId] = useState<string | null>(null);
+  const singleAudioRef = useRef<HTMLAudioElement | null>(null);
+
   const texts = DEVOCIONARIO_TEXTS[locale] || DEVOCIONARIO_TEXTS.es;
 
   useEffect(() => {
@@ -83,6 +87,7 @@ export default function DevocionarioModal({
       setLatinOverrides({});
       setCurrentAudioIndex(0);
       setIsPlayingAudio(false);
+      setActiveSingleAudioId(null);
     }
 
     const onRestored = () => {
@@ -94,10 +99,17 @@ export default function DevocionarioModal({
 
   // Audio Cleanup on close or unmount
   useEffect(() => {
-    if (!isOpen && audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.removeAttribute('src');
+    if (!isOpen) {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.removeAttribute('src');
+      }
+      if (singleAudioRef.current) {
+        singleAudioRef.current.pause();
+        singleAudioRef.current.removeAttribute('src');
+      }
       setIsPlayingAudio(false);
+      setActiveSingleAudioId(null);
     }
 
     return () => {
@@ -105,6 +117,11 @@ export default function DevocionarioModal({
         audioRef.current.pause();
         audioRef.current.removeAttribute('src');
         audioRef.current = null;
+      }
+      if (singleAudioRef.current) {
+        singleAudioRef.current.pause();
+        singleAudioRef.current.removeAttribute('src');
+        singleAudioRef.current = null;
       }
       if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
         (['play', 'pause', 'nexttrack', 'previoustrack'] as const).forEach(a => {
@@ -342,6 +359,81 @@ export default function DevocionarioModal({
     setIsPlayingAudio(prev => !prev);
   };
 
+  const handlePlayCatechismAudio = (prayerId: string, prayerTitle: string, isLatin: boolean) => {
+    if (activeSingleAudioId === prayerId && singleAudioRef.current) {
+      singleAudioRef.current.pause();
+      setActiveSingleAudioId(null);
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'paused';
+      }
+      return;
+    }
+
+    if (isPlayingAudio) {
+      setIsPlayingAudio(false);
+      if (audioRef.current) audioRef.current.pause();
+    }
+
+    let audio = singleAudioRef.current;
+    if (!audio) {
+      audio = new Audio();
+      singleAudioRef.current = audio;
+    }
+
+    const audioLocale = isLatin ? 'la' : locale;
+    const src = nextAvailableAudio(audioLocale, prayerId as PrayerAudioKey);
+    if (!src) return;
+
+    audio.onerror = () => {
+      markAudioMissing(src);
+      setActiveSingleAudioId(null);
+    };
+
+    audio.onended = () => {
+      setActiveSingleAudioId(null);
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'none';
+      }
+    };
+
+    audio.src = src;
+    audio.play().then(() => {
+      setActiveSingleAudioId(prayerId);
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.playbackState = 'playing';
+      }
+    }).catch(() => {
+      setActiveSingleAudioId(null);
+    });
+
+    if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: prayerTitle,
+          artist: 'LumenPax',
+          album: texts.catechismTitle || 'Oraciones del Catecismo',
+          artwork: [
+            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+            { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }
+          ]
+        });
+
+        navigator.mediaSession.setActionHandler('play', () => {
+          if (singleAudioRef.current) {
+            singleAudioRef.current.play();
+            setActiveSingleAudioId(prayerId);
+          }
+        });
+        navigator.mediaSession.setActionHandler('pause', () => {
+          if (singleAudioRef.current) {
+            singleAudioRef.current.pause();
+            setActiveSingleAudioId(null);
+          }
+        });
+      } catch {}
+    }
+  };
+
   return (
     <div 
       className="fixed inset-0 z-[120] flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200"
@@ -529,19 +621,35 @@ export default function DevocionarioModal({
                             <h3>{prayerData.title}</h3>
                           </div>
                           
-                          {/* Micro-botón LAT para alternar solo esta oración */}
-                          <button
-                            type="button"
-                            onClick={() => togglePrayerLatin(item.id)}
-                            className={`px-2 py-0.5 rounded-md text-[10px] font-mono tracking-wider transition-colors cursor-pointer border ${
-                              latinActive 
-                                ? 'bg-[#D4AF37] text-zinc-950 font-bold border-[#D4AF37]' 
-                                : 'bg-black/30 text-zinc-400 hover:text-white border-white/10'
-                            }`}
-                            title="Alternar latín para esta oración"
-                          >
-                            LAT
-                          </button>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handlePlayCatechismAudio(item.id, prayerData.title, latinActive)}
+                              className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
+                                activeSingleAudioId === item.id
+                                  ? 'bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-sm animate-pulse'
+                                  : 'bg-black/30 text-zinc-400 hover:text-white border-white/10 hover:border-[#D4AF37]/50'
+                              }`}
+                              title={activeSingleAudioId === item.id ? "Pausar audio" : "Reproducir audio litúrgico"}
+                              aria-label={activeSingleAudioId === item.id ? "Pausar audio" : "Reproducir audio litúrgico"}
+                            >
+                              {activeSingleAudioId === item.id ? <Pause size={12} /> : <Headphones size={12} />}
+                            </button>
+
+                            {/* Micro-botón LAT para alternar solo esta oración */}
+                            <button
+                              type="button"
+                              onClick={() => togglePrayerLatin(item.id)}
+                              className={`px-2 py-0.5 rounded-md text-[10px] font-mono tracking-wider transition-colors cursor-pointer border ${
+                                latinActive 
+                                  ? 'bg-[#D4AF37] text-zinc-950 font-bold border-[#D4AF37]' 
+                                  : 'bg-black/30 text-zinc-400 hover:text-white border-white/10'
+                              }`}
+                              title="Alternar latín para esta oración"
+                            >
+                              LAT
+                            </button>
+                          </div>
                         </div>
 
                         {prayerData.subtitle && (
@@ -720,18 +828,34 @@ export default function DevocionarioModal({
                           </span>
                         </div>
 
-                        {/* Botón LAT de la tarjeta */}
-                        <button
-                          type="button"
-                          onClick={() => togglePrayerLatin(prayer.id)}
-                          className={`px-2 py-0.5 rounded-md text-[10px] font-mono tracking-wider transition-colors cursor-pointer border shrink-0 ${
-                            latinActive 
-                              ? 'bg-[#D4AF37] text-zinc-950 font-bold border-[#D4AF37]' 
-                              : 'bg-black/40 text-zinc-400 hover:text-white border-white/10'
-                          }`}
-                        >
-                          LAT
-                        </button>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => handlePlayCatechismAudio(prayer.id, pData?.title || prayer.canonical_name, latinActive)}
+                            className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
+                              activeSingleAudioId === prayer.id
+                                ? 'bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-sm animate-pulse'
+                                : 'bg-black/40 text-zinc-400 hover:text-white border-white/10 hover:border-[#D4AF37]/50'
+                            }`}
+                            title={activeSingleAudioId === prayer.id ? "Pausar audio" : "Reproducir audio litúrgico"}
+                            aria-label={activeSingleAudioId === prayer.id ? "Pausar audio" : "Reproducir audio litúrgico"}
+                          >
+                            {activeSingleAudioId === prayer.id ? <Pause size={12} /> : <Headphones size={12} />}
+                          </button>
+
+                          {/* Botón LAT de la tarjeta */}
+                          <button
+                            type="button"
+                            onClick={() => togglePrayerLatin(prayer.id)}
+                            className={`px-2 py-0.5 rounded-md text-[10px] font-mono tracking-wider transition-colors cursor-pointer border shrink-0 ${
+                              latinActive 
+                                ? 'bg-[#D4AF37] text-zinc-950 font-bold border-[#D4AF37]' 
+                                : 'bg-black/40 text-zinc-400 hover:text-white border-white/10'
+                            }`}
+                          >
+                            LAT
+                          </button>
+                        </div>
                       </div>
 
                       {/* Texto de la oración */}

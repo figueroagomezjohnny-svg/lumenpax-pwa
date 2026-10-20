@@ -20,6 +20,15 @@ const FOOTER_TEXTS: Record<string, string> = {
   pl: '🕯️ Czuwanie Aktywne w LumenPax • Dołącz do modlitwy',
 };
 
+const SUBTITLE_TEXTS: Record<string, string> = {
+  es: 'Intención del Santo Padre',
+  en: "Holy Father's Intention",
+  pt: 'Intenção do Santo Padre',
+  it: 'Intenzione del Santo Padre',
+  fr: 'Intention du Saint-Père',
+  pl: 'Intencje Ojca Świętego',
+};
+
 const CATEGORY_NAMES: Record<string, Record<string, string>> = {
   health: {
     es: 'Salud y Sanación',
@@ -196,6 +205,7 @@ export async function GET(request: Request) {
 
     const footerText = FOOTER_TEXTS[locale] || FOOTER_TEXTS.es;
     const prayersLabel = PRAYERS_LABEL[locale] || PRAYERS_LABEL.es;
+    const subtitleText = SUBTITLE_TEXTS[locale] || 'Intención del Santo Padre';
 
     // Calcular tamaño de fuente según longitud de título
     const titleLength = titleParam.length;
@@ -371,7 +381,7 @@ export async function GET(request: Request) {
                   marginBottom: 16,
                 }}
               >
-                Vigilia de Oración Comunitaria
+                {subtitleText}
               </div>
               <h1
                 style={{

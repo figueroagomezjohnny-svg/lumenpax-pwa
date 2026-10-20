@@ -161,7 +161,7 @@ function VariantASection({
             className="sm:shrink-0 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 px-5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-60"
           >
             {isCheckingOut ? <RefreshCw size={16} className="animate-spin" /> : <Flame size={16} />}
-            <span>{isCheckingOut ? "Conectando..." : t.variantA.btnCommit}</span>
+            <span>{isCheckingOut ? t.connecting : t.variantA.btnCommit}</span>
           </button>
         </div>
 
@@ -206,9 +206,6 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
   const [donateKeysCount, setDonateKeysCount] = useState(1);
   const [isDonating, setIsDonating] = useState(false);
   const [donateFeedback, setDonateFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
-
-  // Estado para desplegar opciones de custodia personal en rol pastoral
-  const [showPastoralPersonalOptions, setShowPastoralPersonalOptions] = useState(false);
 
   // Estados de Respaldo Anónimo, Vínculo Familiar y Llavero
   const [userRestorationKey, setUserRestorationKey] = useState<string | null>(null);
@@ -879,11 +876,11 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                   </div>
 
                   <ShareButton
-                    title="LumenPax · Llave de Custodia"
-                    text="Te comparto una llave de custodia para acompañar este altar en oración:"
+                    title={t.shareTitle}
+                    text={t.shareMessage}
                     url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
                     onShareStart={handlePrepareShareKey}
-                    fallbackMessage="Enlace de invitación copiado al portapapeles para compartir."
+                    fallbackMessage={t.shareFallbackCopied}
                     disabled={isSharing || availableKeys <= 0}
                     className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
                   >
@@ -914,29 +911,17 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                     {t.variantC.personalNote}
                   </p>
 
-                  <CustodyBenefitsCard t={t} />
-
-                  {!showPastoralPersonalOptions ? (
+                  <div className="pt-1">
                     <button
                       type="button"
-                      onClick={() => setShowPastoralPersonalOptions(true)}
-                      className="text-xs uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37] hover:underline flex items-center gap-1.5 cursor-pointer"
+                      disabled={isCheckingOut}
+                      onClick={() => handleComprometermeCustodio(15)}
+                      className="bg-transparent hover:bg-[#D4AF37]/15 border border-[#D4AF37]/50 text-[#78540B] dark:text-[#D4AF37] font-bold py-3 px-5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60 shadow-xs"
                     >
-                      <Sparkles size={14} />
-                      <span>{t.variantC.btnUpgrade}</span>
+                      {isCheckingOut ? <RefreshCw size={14} className="animate-spin" /> : <Sparkles size={14} />}
+                      <span>{isCheckingOut ? t.connecting : t.variantC.btnUpgrade}</span>
                     </button>
-                  ) : (
-                    <div className="pt-2">
-                      <button
-                        type="button"
-                        onClick={() => handleComprometermeCustodio(15)}
-                        className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm"
-                      >
-                        <Flame size={15} />
-                        <span>{t.variantC.btnCommit}</span>
-                      </button>
-                    </div>
-                  )}
+                  </div>
                 </div>
               </section>
             )}
@@ -974,20 +959,29 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                     </h3>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                    {t.variantB.optionalCustody}
-                  </p>
-
-                  <CustodyBenefitsCard t={t} />
+                  {/* Lista de beneficios si se hace Custodio (2 items específicos con check dorado) */}
+                  <div className="rounded-xl bg-white/70 dark:bg-[#18181B]/70 border border-[#D4AF37]/30 p-4 space-y-2.5">
+                    <ul className="space-y-2.5 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
+                      <li className="flex items-start gap-2.5">
+                        <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+                        <span className="leading-relaxed font-medium">{t.variantB.benefitFamily}</span>
+                      </li>
+                      <li className="flex items-start gap-2.5">
+                        <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+                        <span className="leading-relaxed font-medium">{t.variantB.benefitMissionary}</span>
+                      </li>
+                    </ul>
+                  </div>
 
                   <div className="pt-2">
                     <button
                       type="button"
+                      disabled={isCheckingOut}
                       onClick={() => handleComprometermeCustodio(15)}
-                      className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2"
+                      className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-60"
                     >
-                      <Flame size={15} />
-                      <span>{t.variantB.btnCommit}</span>
+                      {isCheckingOut ? <RefreshCw size={15} className="animate-spin" /> : <Flame size={15} />}
+                      <span>{isCheckingOut ? t.connecting : t.variantB.btnUpgrade}</span>
                     </button>
                   </div>
                 </div>
@@ -1039,11 +1033,11 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                   </p>
 
                   <ShareButton
-                    title="LumenPax · Llave de Custodia"
-                    text="Te comparto una llave de custodia para acompañar este altar en oración:"
+                    title={t.shareTitle}
+                    text={t.shareMessage}
                     url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
                     onShareStart={handlePrepareShareKey}
-                    fallbackMessage="Enlace de invitación copiado al portapapeles para compartir."
+                    fallbackMessage={t.shareFallbackCopied}
                     disabled={isSharing || availableKeys <= 0}
                     className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
                   >
@@ -1088,15 +1082,13 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                     {t.donorPanel.missionaryDesc}
                   </p>
 
-                  {/* Reflexión Fraterna */}
-                  <div className="rounded-xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#D4AF37]/30 p-3.5 sm:p-4 flex items-start gap-3">
-                    <Sparkles size={16} className="text-[#D4AF37] shrink-0 mt-0.5" />
-                    <p className="text-xs font-serif italic text-[#78540B] dark:text-[#EAE4D7] leading-relaxed">
-                      &ldquo;{t.donorPanel.missionaryReflection}&rdquo;
-                    </p>
-                  </div>
+                  <div className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#18181B]/80 border border-[#E5DFD3] dark:border-[#27272A] space-y-3.5">
+                    {/* Explicación en el selector numérico de donación de llaves */}
+                    <div className="flex items-start gap-2.5 text-xs text-[#57534E] dark:text-[#EAE4D7] leading-relaxed font-serif italic bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 p-3 rounded-lg border border-[#D4AF37]/30">
+                      <Sparkles size={15} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                      <span>{t.donorPanel.missionaryReflection}</span>
+                    </div>
 
-                  <div className="p-4 rounded-xl bg-white/80 dark:bg-[#18181B]/80 border border-[#E5DFD3] dark:border-[#27272A] space-y-3">
                     <label className="block text-xs font-semibold text-[#1C1917] dark:text-[#F4F4F5]">
                       {t.donorPanel.donateLabel}
                     </label>
@@ -1304,14 +1296,14 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
             </h3>
           </div>
           <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-            {cDict.alliances_desc || "Si representas a una diócesis, congregación, parroquia u obra católica y deseas colaborar con el santuario, escríbenos."}
+            {cDict.alliances_desc || "Si representas a una diócesis, universidad, colegio u obra católica, establece un convenio de mecenazgo con LumenPax. Dota a tus estudiantes, docentes o comunidades con lotes masivos de Llaves Fraternas para acompañar su vida de oración, impulsando unidos una misma misión evangelizadora."}
           </p>
           <a
-            href="mailto:buzon@lumenpax.com?subject=Alianza%20Institucional%20%E2%80%94%20LumenPax"
+            href="mailto:buzon@lumenpax.com?subject=Propuesta%20de%20Alianza%20Institucional%20-%20LumenPax"
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 hover:bg-black/5 dark:hover:bg-[#27272A]/50 px-4 py-2.5 rounded-xl transition-all"
           >
             <Mail size={14} />
-            <span>{cDict.write_to_email || "Escribir a buzon@lumenpax.com"}</span>
+            <span>{cDict.alliances_btn || cDict.write_to_email || "[ Proponer Alianza Institucional ]"}</span>
           </a>
         </section>
 
@@ -1338,9 +1330,32 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
         </section>
 
         {/* 7. TÉRMINOS LEGALES Y CONDICIONES (DISCLAIMER AL PIE) */}
-        <footer className="pt-6 border-t border-[#E5DFD3] dark:border-[#27272A] text-center">
+        <footer className="pt-6 border-t border-[#E5DFD3] dark:border-[#27272A] text-center space-y-2">
           <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed font-sans max-w-xl mx-auto">
             {cDict.legal_disclaimer || "LumenPax es una plataforma devocional independiente. El compromiso de custodia es un acompañamiento voluntario que sostiene la infraestructura de este santuario digital."}
+          </p>
+          <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] font-sans max-w-xl mx-auto leading-relaxed">
+            <span>{cDict.legal_notice_prefix || "Al utilizar LumenPax o asumir un compromiso de Custodia, aceptas nuestros"}{" "}</span>
+            <Link
+              href={`/${locale}/legales#terminos`}
+              className="text-[#1C1917] dark:text-[#F4F4F5] hover:text-[#78540B] dark:hover:text-[#D4AF37] underline underline-offset-4 transition-colors font-medium"
+            >
+              [ {cDict.legal_terms_link || "Términos de Servicio"} ]
+            </Link>{" "}
+            <span>{cDict.legal_and || "y"}{" "}</span>
+            <Link
+              href={`/${locale}/legales#privacidad`}
+              className="text-[#1C1917] dark:text-[#F4F4F5] hover:text-[#78540B] dark:hover:text-[#D4AF37] underline underline-offset-4 transition-colors font-medium"
+            >
+              [ {cDict.legal_privacy_link || "Políticas de Privacidad"} ]
+            </Link>{" "}
+            <span className="opacity-60">•</span>{" "}
+            <Link
+              href={`/${locale}/legales#sostenimiento`}
+              className="text-[#1C1917] dark:text-[#F4F4F5] hover:text-[#78540B] dark:hover:text-[#D4AF37] underline underline-offset-4 transition-colors font-medium"
+            >
+              [ {cDict.legal_stewardship_link || "Aviso Legal & Sostenimiento"} ]
+            </Link>
           </p>
         </footer>
       </div>

@@ -55,7 +55,7 @@ Decisión unánime: Se descartan de forma estricta los estilos de anticuario, mo
 
 ## 5. Módulo de Intercesión (`/[locale]/intercesion`)
 - **URL Canónica**: `/[locale]/intercesion` (antigua ruta `/comunidad` redirige de forma limpia preservando parámetros de consulta).
-- **Pestaña 1 ("Causas del Mundo")**: Creadas y moderadas por LumenPax (`is_global_cause = true`, `is_public = true`), ordenadas por volumen de fieles. Los usuarios no pueden publicar directamente en esta pestaña.
+- **Pestaña 1 ("Intenciones del Santo Padre")**: Creadas y moderadas por LumenPax (`is_global_cause = true`, `is_public = true`) para la Red Mundial de Oración del Papa y llamados de urgencia pontificios, ordenadas por volumen de fieles. Los usuarios no pueden publicar directamente en esta pestaña.
 - **Pestaña 2 ("Mis Intenciones & Círculos")**:
   - *Intenciones Personales*: Guardadas exclusivamente en `localStorage` (`lumenpax_personal_intentions`). Cero llamadas a BD. Compartir viral seguro por categoría oficial (`?cat=`) sin filtrar texto personal.
   - *Círculos Cerrados de Oración*: Peticiones privadas (`is_public = false`, `is_global_cause = false`) exclusivas para Custodios activos con contador grupal en vivo vía URL compartida (`?id=`).
