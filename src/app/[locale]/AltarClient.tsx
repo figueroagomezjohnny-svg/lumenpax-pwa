@@ -163,6 +163,9 @@ export default function AltarClient({
   
   // Modales
   const [intentionsSheetOpen, setIntentionsSheetOpen] = useState(false);
+  const [altarSheetTab, setAltarSheetTab] = useState<'existing' | 'new'>('existing');
+  const [altarGroupTab, setAltarGroupTab] = useState<'global' | 'personal' | 'circles'>('global');
+  const [altarCircles, setAltarCircles] = useState<Array<{ id: string; title: string; category_key: string }>>([]);
   const [pendingAction, setPendingAction] = useState<string>('cirio');
   const [newCat, setNewCat] = useState('health');
   const [newText, setNewText] = useState("");
@@ -286,8 +289,9 @@ export default function AltarClient({
     // Consultar el contador real de cirios activos en Supabase
     supabase
       .from('candles')
-      .select('*', { count: 'exact', head: true })
+      .select('id', { count: 'exact', head: true })
       .eq('is_active', true)
+      .limit(1)
       .then((res: { count: number | null; error: unknown }) => {
         if (!res.error && typeof res.count === 'number') {
           setActiveCandlesCount(res.count);
@@ -517,6 +521,21 @@ export default function AltarClient({
   const openIntentions = (action: string) => {
     setPendingAction(action);
     setSaveError(null);
+    try {
+      const rawCircles = localStorage.getItem('lumenpax_joined_circles');
+      if (rawCircles) {
+        const ids = JSON.parse(rawCircles);
+        if (Array.isArray(ids) && ids.length > 0) {
+          setAltarCircles(ids.map((id: string, i: number) => ({
+            id,
+            title: `Círculo de Oración #${i + 1}`,
+            category_key: 'family_peace',
+          })));
+        }
+      }
+    } catch {
+      // ignore
+    }
     setIntentionsSheetOpen(true);
   };
 
@@ -554,6 +573,7 @@ export default function AltarClient({
         
         const updatedIntentions = [...saved, newIntention];
         localStorage.setItem('personal_intentions', JSON.stringify(updatedIntentions));
+        localStorage.setItem('lumenpax_personal_intentions', JSON.stringify(updatedIntentions));
         setPersonalIntentions(updatedIntentions);
         
         if (pendingAction === 'cirio') {
@@ -1212,11 +1232,12 @@ export default function AltarClient({
       )}
 
       {/* MODAL 3: CREAR PETICIÓN DE ALTAR */}
+      {/* MODAL 3: CREAR / SELECCIONAR PETICIÓN DE ALTAR */}
       {intentionsSheetOpen && (
         <div className="fixed inset-0 z-[110] flex flex-col justify-end sm:justify-center sm:items-center pointer-events-auto">
           <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setIntentionsSheetOpen(false)}></div>
           
-          <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white rounded-t-3xl sm:rounded-3xl p-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pb-6 w-full max-w-md border-t sm:border border-[#D4AF37]/30 shadow-2xl animate-in slide-in-from-bottom-full duration-200">
+          <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white rounded-t-3xl sm:rounded-3xl p-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pb-6 w-full max-w-md border-t sm:border border-[#D4AF37]/30 shadow-2xl animate-in slide-in-from-bottom-full duration-200 max-h-[90vh] flex flex-col">
             <button onClick={() => setIntentionsSheetOpen(false)} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
               <X size={22} />
             </button>
@@ -1236,54 +1257,248 @@ export default function AltarClient({
               </span>
               <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-2xl font-bold">{t('sheet_title')}</h3>
             </div>
-            <p className="text-zinc-600 dark:text-zinc-400 text-xs mb-5 flex items-center gap-1.5">
+            <p className="text-zinc-600 dark:text-zinc-400 text-xs mb-3 flex items-center gap-1.5">
               <Shield size={14} className="text-[#78540B] dark:text-[#D4AF37]" />
               <span>{t('sheet_private')}</span>
             </p>
-            
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-col gap-1.5 relative">
-                <label className="text-xs uppercase tracking-wider text-zinc-700 dark:text-zinc-300 font-bold">{t('sheet_reason')}</label>
-                <div className="relative">
-                  <select 
-                    value={newCat} 
-                    onChange={e => setNewCat(e.target.value)}
-                    className="bg-[#E5DFD3] dark:bg-black/60 border border-black/10 dark:border-white/15 rounded-xl px-4 py-3.5 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#D4AF37] w-full appearance-none font-medium"
-                  >
-                    {categories.map(c => <option key={c.id} value={c.id} className="bg-[#F3EFE6] text-[#1C1917] dark:bg-[#1c1c1e] dark:text-white">{c.label}</option>)}
-                  </select>
-                  <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#D4AF37]">
-                    <svg width="12" height="8" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </div>
-                </div>
-              </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-xs uppercase tracking-wider text-zinc-700 dark:text-zinc-300 font-bold">{t('sheet_petition')}</label>
-                <textarea 
-                  value={newText}
-                  onChange={e => { setNewText(e.target.value); if (saveError) setSaveError(null); }}
-                  placeholder={t('sheet_placeholder')}
-                  aria-required="true"
-                  className="bg-[#E5DFD3] dark:bg-black/60 border border-black/10 dark:border-white/15 rounded-xl px-4 py-3.5 text-base text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#D4AF37] w-full resize-none h-28 leading-relaxed placeholder:text-zinc-500"
-                  maxLength={180}
-                />
-              </div>
-
-              <button 
-                onClick={executeAction} 
-                disabled={!newText.trim() || isSaving}
-                className="mt-2 bg-[#D4AF37] hover:bg-[#ebd074] text-black py-4 font-bold uppercase tracking-widest rounded-xl active:scale-95 transition-transform shadow-[0_4px_20px_rgba(212,175,55,0.3)] text-sm flex items-center justify-center gap-2 disabled:opacity-40 min-h-[52px] cursor-pointer"
+            {/* Selector de Modo: Elegir Intención Existente o Nueva */}
+            <div className="grid grid-cols-2 gap-2 bg-[#E5DFD3] dark:bg-black/40 p-1 rounded-xl mb-4 text-xs font-bold">
+              <button
+                type="button"
+                onClick={() => setAltarSheetTab('existing')}
+                className={`py-2 px-3 rounded-lg transition-all cursor-pointer ${
+                  altarSheetTab === 'existing'
+                    ? 'bg-[#D4AF37] text-zinc-950 shadow-sm'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
+                }`}
               >
-                <Plus size={18} strokeWidth={3} />
-                {isSaving ? t('sheet_saving') : t('sheet_confirm')}
+                {t('sheet_select_existing')}
               </button>
+              <button
+                type="button"
+                onClick={() => setAltarSheetTab('new')}
+                className={`py-2 px-3 rounded-lg transition-all cursor-pointer ${
+                  altarSheetTab === 'new'
+                    ? 'bg-[#D4AF37] text-zinc-950 shadow-sm'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100'
+                }`}
+              >
+                {t('sheet_write_new')}
+              </button>
+            </div>
+            
+            <div className="flex-1 overflow-y-auto pr-1">
+              {altarSheetTab === 'existing' ? (
+                <div className="space-y-3">
+                  {/* Pestañas de grupo */}
+                  <div className="flex border-b border-black/10 dark:border-white/10 text-[11px] font-bold">
+                    <button
+                      type="button"
+                      onClick={() => setAltarGroupTab('global')}
+                      className={`pb-2 px-2 transition-all cursor-pointer border-b-2 ${
+                        altarGroupTab === 'global'
+                          ? 'border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37]'
+                          : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                      }`}
+                    >
+                      {t('sheet_world_causes')}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAltarGroupTab('personal')}
+                      className={`pb-2 px-2 transition-all cursor-pointer border-b-2 ${
+                        altarGroupTab === 'personal'
+                          ? 'border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37]'
+                          : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                      }`}
+                    >
+                      {t('sheet_my_intentions')} ({personalIntentions.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAltarGroupTab('circles')}
+                      className={`pb-2 px-2 transition-all cursor-pointer border-b-2 ${
+                        altarGroupTab === 'circles'
+                          ? 'border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37]'
+                          : 'border-transparent text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200'
+                      }`}
+                    >
+                      {t('sheet_closed_circles')} ({altarCircles.length})
+                    </button>
+                  </div>
 
+                  {/* Grupo 1: Causas del Mundo */}
+                  {altarGroupTab === 'global' && (
+                    <div className="space-y-2 pt-1">
+                      {[
+                        { id: 'church', cat: 'church_mission', title: 'Por la Iglesia, el Papa León y sus ministros' },
+                        { id: 'peace', cat: 'world_peace_wisdom', title: 'Por la paz en las naciones en guerra y el consuelo de las víctimas' },
+                        { id: 'human', cat: 'special', title: 'Por los damnificados de catástrofes naturales y emergencias humanitarias' },
+                      ].map((cause) => {
+                        const isSelected = newText === cause.title;
+                        return (
+                          <button
+                            key={cause.id}
+                            type="button"
+                            onClick={() => {
+                              setNewCat(cause.cat);
+                              setNewText(cause.title);
+                              if (saveError) setSaveError(null);
+                            }}
+                            className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                              isSelected
+                                ? 'bg-[#D4AF37]/15 border-[#D4AF37] shadow-sm'
+                                : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40'
+                            }`}
+                          >
+                            <span className="text-[10px] uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
+                              {categories.find(c => c.id === cause.cat)?.label || 'Causa Universal'}
+                            </span>
+                            <span className="text-xs font-serif font-bold text-zinc-900 dark:text-zinc-100 line-clamp-2">
+                              {cause.title}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
 
-              {(saveError || !newText.trim()) && (
-                <p role="alert" className={`text-xs text-center ${saveError ? 'text-red-500' : 'text-zinc-500 dark:text-zinc-400'}`}>
+                  {/* Grupo 2: Mis Intenciones Personales */}
+                  {altarGroupTab === 'personal' && (
+                    <div className="space-y-2 pt-1">
+                      {personalIntentions.length === 0 ? (
+                        <p className="text-xs text-center py-4 text-zinc-500">
+                          Aún no has guardado peticiones personales. Puedes escribir una nueva en la otra pestaña.
+                        </p>
+                      ) : (
+                        personalIntentions.map((item) => {
+                          const isSelected = newText === item.text;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => {
+                                setNewCat(item.category);
+                                setNewText(item.text);
+                                if (saveError) setSaveError(null);
+                              }}
+                              className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#D4AF37]/15 border-[#D4AF37] shadow-sm'
+                                  : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40'
+                              }`}
+                            >
+                              <span className="text-[10px] uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
+                                {categories.find(c => c.id === item.category)?.label || 'Personal'}
+                              </span>
+                              <span className="text-xs font-serif italic text-zinc-900 dark:text-zinc-100 line-clamp-2">
+                                &quot;{item.text}&quot;
+                              </span>
+                            </button>
+                          );
+                        })
+                      )}
+                    </div>
+                  )}
+
+                  {/* Grupo 3: Círculos Cerrados */}
+                  {altarGroupTab === 'circles' && (
+                    <div className="space-y-2 pt-1">
+                      {altarCircles.length === 0 ? (
+                        <div className="text-xs text-center py-4 text-zinc-500 space-y-1">
+                          <p>No tienes Círculos Cerrados activos.</p>
+                          <Link href={`/${locale}/intercesion`} className="text-[#78540B] dark:text-[#D4AF37] underline block">
+                            Conocer Círculos de Intercesión →
+                          </Link>
+                        </div>
+                      ) : (
+                        altarCircles.map((circle) => {
+                          const isSelected = newText === circle.title;
+                          return (
+                            <button
+                              key={circle.id}
+                              type="button"
+                              onClick={() => {
+                                setNewCat(circle.category_key);
+                                setNewText(circle.title);
+                                if (saveError) setSaveError(null);
+                              }}
+                              className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                                isSelected
+                                  ? 'bg-[#D4AF37]/15 border-[#D4AF37] shadow-sm'
+                                  : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40'
+                              }`}
+                            >
+                              <span className="text-[10px] uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
+                                Círculo Cerrado
+                              </span>
+                              <span className="text-xs font-serif font-bold text-zinc-900 dark:text-zinc-100 line-clamp-2">
+                                {circle.title}
+                              </span>
+                            </button>
+                          );
+                        })
+                      )}
+                    </div>
+                  )}
+
+                  {/* Botón de Confirmación para selección existente */}
+                  <button 
+                    onClick={executeAction} 
+                    disabled={!newText.trim() || isSaving}
+                    className="mt-3 w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black py-3.5 font-bold uppercase tracking-widest rounded-xl active:scale-95 transition-transform shadow-[0_4px_20px_rgba(212,175,55,0.3)] text-xs flex items-center justify-center gap-2 disabled:opacity-40 min-h-[48px] cursor-pointer"
+                  >
+                    <Plus size={16} strokeWidth={3} />
+                    <span>{isSaving ? t('sheet_saving') : t('sheet_confirm')}</span>
+                  </button>
+                </div>
+              ) : (
+                /* Modo: Escribir Nueva Intención Rápida */
+                <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-1.5 relative">
+                    <label className="text-xs uppercase tracking-wider text-zinc-700 dark:text-zinc-300 font-bold">{t('sheet_reason')}</label>
+                    <div className="relative">
+                      <select 
+                        value={newCat} 
+                        onChange={e => setNewCat(e.target.value)}
+                        className="bg-[#E5DFD3] dark:bg-black/60 border border-black/10 dark:border-white/15 rounded-xl px-4 py-3.5 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#D4AF37] w-full appearance-none font-medium"
+                      >
+                        {categories.map(c => <option key={c.id} value={c.id} className="bg-[#F3EFE6] text-[#1C1917] dark:bg-[#1c1c1e] dark:text-white">{c.label}</option>)}
+                      </select>
+                      <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#D4AF37]">
+                        <svg width="12" height="8" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label className="text-xs uppercase tracking-wider text-zinc-700 dark:text-zinc-300 font-bold">{t('sheet_petition')}</label>
+                    <textarea 
+                      value={newText}
+                      onChange={e => { setNewText(e.target.value); if (saveError) setSaveError(null); }}
+                      placeholder={t('sheet_placeholder')}
+                      aria-required="true"
+                      className="bg-[#E5DFD3] dark:bg-black/60 border border-black/10 dark:border-white/15 rounded-xl px-4 py-3.5 text-base text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-[#D4AF37] w-full resize-none h-24 leading-relaxed placeholder:text-zinc-500"
+                      maxLength={180}
+                    />
+                  </div>
+
+                  <button 
+                    onClick={executeAction} 
+                    disabled={!newText.trim() || isSaving}
+                    className="mt-1 bg-[#D4AF37] hover:bg-[#ebd074] text-black py-3.5 font-bold uppercase tracking-widest rounded-xl active:scale-95 transition-transform shadow-[0_4px_20px_rgba(212,175,55,0.3)] text-xs flex items-center justify-center gap-2 disabled:opacity-40 min-h-[48px] cursor-pointer"
+                  >
+                    <Plus size={16} strokeWidth={3} />
+                    <span>{isSaving ? t('sheet_saving') : t('sheet_confirm')}</span>
+                  </button>
+                </div>
+              )}
+
+              {(saveError || (!newText.trim() && altarSheetTab === 'new')) && (
+                <p role="alert" className={`text-xs text-center mt-2 ${saveError ? 'text-red-500' : 'text-zinc-500 dark:text-zinc-400'}`}>
                   {saveError || t('sheet_required')}
                 </p>
               )}

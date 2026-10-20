@@ -1,3 +1,5 @@
+import { unstable_cache } from 'next/cache';
+
 export type LiturgicalColor = 'green' | 'purple' | 'red' | 'white' | 'rose';
 
 export interface LiturgicalColorData {
@@ -1192,12 +1194,15 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
  * Obtiene la información litúrgica oficial del día desde Calapi.
  * Devuelve un objeto completamente serializable para componentes cliente.
  */
-export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date): Promise<DailyLiturgy> {
-  const today = targetDate || new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, '0');
-  const day = String(today.getDate()).padStart(2, '0');
-  const dateIso = `${year}-${month}-${day}`;
+async function fetchDailyLiturgyFromSource(
+  locale: string,
+  dateIso: string,
+  year: number,
+  month: string,
+  day: string
+): Promise<DailyLiturgy> {
+  const parts = dateIso.split('-');
+  const today = new Date(Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 12, 0, 0));
   const formattedDate = formatLiturgicalDate(today, locale);
   const cycle = getLiturgicalCycle(today, locale);
 
@@ -1205,13 +1210,11 @@ export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date):
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 4000);
 
-    const calapiUrl = targetDate
-      ? `http://calapi.inadiutorium.cz/api/v0/en/calendars/default/${year}/${parseInt(month, 10)}/${parseInt(day, 10)}`
-      : 'http://calapi.inadiutorium.cz/api/v0/en/calendars/default/today';
+    const calapiUrl = `http://calapi.inadiutorium.cz/api/v0/en/calendars/default/${year}/${parseInt(month, 10)}/${parseInt(day, 10)}`;
 
     const res = await fetch(calapiUrl, {
       signal: controller.signal,
-      next: { revalidate: 3600 }
+      next: { revalidate: 86400 }
     });
 
     clearTimeout(timeoutId);
@@ -1267,23 +1270,23 @@ export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date):
     };
   } catch {
     // Fallback litúrgico robusto y seguro
-    const month = today.getMonth() + 1;
-    const day = today.getDate();
+    const m = today.getMonth() + 1;
+    const d = today.getDate();
     let fallbackColor: LiturgicalColor = 'green';
     let fallbackSeason = 'ordinary';
 
-    if (month === 12) {
-      if (day >= 25) {
+    if (m === 12) {
+      if (d >= 25) {
         fallbackColor = 'white';
         fallbackSeason = 'christmas';
       } else {
         fallbackColor = 'purple';
         fallbackSeason = 'advent';
       }
-    } else if (month === 1 && day <= 6) {
+    } else if (m === 1 && d <= 6) {
       fallbackColor = 'white';
       fallbackSeason = 'christmas';
-    } else if (month >= 2 && month <= 4) {
+    } else if (m >= 2 && m <= 4) {
       fallbackColor = 'purple';
       fallbackSeason = 'lent';
     }
@@ -1320,4 +1323,27 @@ export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date):
       spiritualAdvice: colorData.spiritualAdvice
     };
   }
+}
+
+const getCachedDailyLiturgy = unstable_cache(
+  async (locale: string, dateIso: string, year: number, month: string, day: string) => {
+    return fetchDailyLiturgyFromSource(locale, dateIso, year, month, day);
+  },
+  ['daily_liturgy_cache'],
+  { revalidate: 86400, tags: ['liturgy'] }
+);
+
+/**
+ * Obtiene la información litúrgica oficial del día desde Calapi.
+ * Devuelve un objeto completamente serializable para componentes cliente.
+ * Utiliza unstable_cache con revalidación de 24 horas para absorber picos de tráfico.
+ */
+export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date): Promise<DailyLiturgy> {
+  const today = targetDate || new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+  const dateIso = `${year}-${month}-${day}`;
+
+  return getCachedDailyLiturgy(locale, dateIso, year, month, day);
 }

@@ -42,3 +42,21 @@ Decisión unánime: Se descartan de forma estricta los estilos de anticuario, mo
 - Base de Datos: Supabase (PostgreSQL).
 - Privacidad: Sin registro de correos ni contraseñas. Se usa autenticación anónima y generación de `user_token` guardado en `localStorage`. Analítica cookieless.
 - Interacción: Prohibido el spam o newsletters. La viralidad ocurre vía `navigator.share` (Web Share API) traduciendo dinámicamente los mensajes al idioma del dispositivo emisor.
+
+## 4. Custodia y Sostenimiento Fraterno
+- **Cero Lenguaje Comercial**: Prohibido usar términos como "planes", "comprar", "checkout", "precios" u "ofertas". Se habla de ofrenda voluntaria, sostenimiento y compromiso fraterno.
+- **Cero Citas Bíblicas Persuasivas**: Prohibido utilizar pasajes bíblicos con fines de persuasión económica en las secciones de sostenimiento.
+- **Plan Único de Custodio ($10 USD / mes = 15 Llaves)**: Queda prohibida cualquier mención a planes de $5 USD, "Nivel 1", "Nivel 2", 5 o 10 llaves. En LumenPax existen únicamente 3 asignaciones canónicas de cupo (`max_keys`):
+  1. *Custodio Titular ($10 USD / mes)*: `role = 'custodian'`, `max_keys = 15` (única configuración de custodio donante).
+  2. *Ministerio Pastoral / Sacerdote*: `role = 'pastoral'`, `max_keys = 50`.
+  3. *Beneficiario Invitado o Fondo Misionero*: `role = 'custodian'`, `max_keys = 0` (acceso pleno a beneficios sin generar sub-llaves).
+- **Activación 100% Automatizada por Pago**: Los custodios regulares NO se aprueban por correo manual. Se activan de forma instantánea y automatizada mediante Webhook Server-to-Server criptográfico (`/api/webhooks/payments`) al confirmarse el pago por la pasarela financiera. La emisión manual en Admin queda reservada exclusivamente para Cortesía Pastoral / Mecenazgo Especial.
+- **Beneficios de Custodia**: Mecenazgo Misionero & Fondo Fraterno, 15 Llaves de Acompañamiento Familiar, Creación de Círculos Cerrados de Oración, Devocionario Personal (Alba y Ocaso), Lámpara Votiva Continua, Acompañamiento Coral en Segundo Plano, hasta 3 intenciones simultáneas en el altar y acervo litúrgico descargable.
+
+## 5. Módulo de Intercesión (`/[locale]/intercesion`)
+- **URL Canónica**: `/[locale]/intercesion` (antigua ruta `/comunidad` redirige de forma limpia preservando parámetros de consulta).
+- **Pestaña 1 ("Causas del Mundo")**: Creadas y moderadas por LumenPax (`is_global_cause = true`, `is_public = true`), ordenadas por volumen de fieles. Los usuarios no pueden publicar directamente en esta pestaña.
+- **Pestaña 2 ("Mis Intenciones & Círculos")**:
+  - *Intenciones Personales*: Guardadas exclusivamente en `localStorage` (`lumenpax_personal_intentions`). Cero llamadas a BD. Compartir viral seguro por categoría oficial (`?cat=`) sin filtrar texto personal.
+  - *Círculos Cerrados de Oración*: Peticiones privadas (`is_public = false`, `is_global_cause = false`) exclusivas para Custodios activos con contador grupal en vivo vía URL compartida (`?id=`).
+

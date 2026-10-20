@@ -7,7 +7,7 @@ import {
   type CustodianRow,
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
-import { isValidKeyFormat, sanitizeOrCreateUserToken } from '@/lib/security';
+import { isValidKeyFormat, isValidUserToken, sanitizeOrCreateUserToken } from '@/lib/security';
 
 /**
  * POST /api/keys/status  { key, user_token? }
@@ -24,8 +24,32 @@ export async function POST(request: Request) {
 
     const body = await request.json().catch(() => ({}));
     const key = normalizeKey(body.key);
+    const userToken = typeof body.user_token === 'string' ? body.user_token.trim() : '';
 
-    if (!key || !isValidKeyFormat(key)) {
+    // Si no se proporcionó llave pero se envía el user_token del dispositivo
+    if (!key) {
+      if (userToken && isValidUserToken(userToken)) {
+        const { data: custodianByToken } = await supabaseAdmin
+          .from('custodians')
+          .select('*')
+          .eq('user_token', userToken)
+          .eq('is_active', true)
+          .maybeSingle();
+
+        if (custodianByToken) {
+          return Response.json({
+            ok: true,
+            key: custodianByToken.restoration_key,
+            role: custodianByToken.role === 'pastoral' ? 'pastoral' : 'custodio',
+            max_keys: custodianByToken.max_keys,
+            redeemed_keys: custodianByToken.redeemed_keys,
+          });
+        }
+        return Response.json(
+          { ok: false, error: 'No se encontró custodia activa para este dispositivo.' },
+          { status: 404 }
+        );
+      }
       return Response.json({ ok: false, error: 'Formato de llave inválido.' }, { status: 400 });
     }
 
@@ -47,7 +71,7 @@ export async function POST(request: Request) {
     } else if (key.startsWith('LUMEN-')) {
       let custodio = await findCustodianByKey(key);
       if (!custodio) {
-        // Registrar en Supabase el nuevo custodio activo con sus 5 llaves
+        // Registrar en Supabase el nuevo custodio activo con sus 15 llaves
         const { data, error } = await supabaseAdmin
           .from('custodians')
           .insert({

@@ -19,7 +19,8 @@ import {
   Users,
   Handshake,
   HeartHandshake,
-  Globe2
+  Globe2,
+  ExternalLink
 } from "lucide-react";
 import ShareButton from "@/components/ShareButton";
 import {
@@ -33,6 +34,7 @@ import LiturgicalQrCode from "@/components/LiturgicalQrCode";
 import ThemeToggle from "@/components/ThemeToggle";
 import { getCustodyTexts, type CustodyTexts } from "@/lib/custody-i18n";
 import { saveKeyToDeviceKeychain, applyRestoredPreferences, getClientUserToken } from "@/lib/altarSync";
+import { checkAdminSessionAction, logoutAdminAction } from "../admin/actions";
 
 interface AjustesClientProps {
   locale: string;
@@ -49,7 +51,7 @@ interface KeyStatusResponse {
   redeemed_keys?: number;
 }
 
-// Tarjeta unificada de 7 pilares y beneficios de custodia
+// Tarjeta unificada de 8 pilares y beneficios de custodia
 function CustodyBenefitsCard({ t }: { t: CustodyTexts }) {
   return (
     <div className="rounded-xl bg-white/70 dark:bg-[#202024]/70 border border-[#D4AF37]/30 p-4.5 mb-6 space-y-3">
@@ -65,6 +67,10 @@ function CustodyBenefitsCard({ t }: { t: CustodyTexts }) {
         <li className="flex items-start gap-2.5">
           <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
           <span className="leading-relaxed">{t.variantA.familyKeys}</span>
+        </li>
+        <li className="flex items-start gap-2.5">
+          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
+          <span className="leading-relaxed">{t.variantA.closedCircles}</span>
         </li>
         <li className="flex items-start gap-2.5">
           <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
@@ -94,10 +100,14 @@ function CustodyBenefitsCard({ t }: { t: CustodyTexts }) {
 // Componente VARIANTE A (Usuario sin llave activa en países regulares)
 function VariantASection({
   t,
-  onComprometer
+  onComprometer,
+  isCheckingOut = false,
+  checkoutError = null,
 }: {
   t: CustodyTexts;
-  onComprometer: (keysCount: number) => void;
+  onComprometer: () => void;
+  isCheckingOut?: boolean;
+  checkoutError?: string | null;
 }) {
   return (
     <div className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full shadow-lg relative overflow-hidden transition-colors">
@@ -119,64 +129,47 @@ function VariantASection({
           {t.variantA.description}
         </p>
 
-        {/* Lista completa de los 7 beneficios encabezada por mecenazgo misionero */}
+        {/* Lista completa de los 8 beneficios encabezada por mecenazgo misionero */}
         <CustodyBenefitsCard t={t} />
 
-        {/* Dos niveles de compromiso pastoral */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* Nivel 1: Custodia Personal - $5 USD (5 llaves) */}
-          <div className="p-4 rounded-xl border border-[#D4AF37]/40 bg-[#EAE4D7]/50 dark:bg-[#202024] flex flex-col justify-between">
-            <div>
-              <div className="flex justify-between items-center mb-1.5">
-                <span className="font-serif font-bold text-base text-zinc-900 dark:text-zinc-100">{t.variantA.tierPersonalTitle}</span>
-                <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 px-2 py-0.5 rounded-full">$5 USD</span>
-              </div>
-              <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mb-3">
-                {t.variantA.tierPersonalDesc}
-              </p>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] mb-3">
-                <KeyRound size={14} />
-                <span>{t.variantA.tierPersonalKeys}</span>
-              </div>
+        {/* Compromiso Único de Custodio: $10 USD / mes (15 llaves) */}
+        <div className="p-5 sm:p-6 rounded-2xl border-2 border-[#D4AF37] bg-[#EAE4D7] dark:bg-[#202024] flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative shadow-md">
+          <span className="absolute -top-2.5 right-4 text-[9px] uppercase font-bold tracking-widest text-zinc-950 bg-[#D4AF37] px-2.5 py-0.5 rounded-full shadow-sm">
+            {t.variantA.planBadge}
+          </span>
+          <div className="space-y-1.5 max-w-md">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <span className="font-serif font-bold text-lg sm:text-xl text-zinc-900 dark:text-zinc-100">
+                {t.variantA.planTitle}
+              </span>
+              <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+                $10 USD / mes
+              </span>
             </div>
-            <button
-              type="button"
-              onClick={() => onComprometer(5)}
-              className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
-            >
-              <Flame size={14} />
-              <span>{t.variantA.btn5}</span>
-            </button>
-          </div>
-
-          {/* Nivel 2: Custodia Comunitaria - $10 USD (15 llaves) */}
-          <div className="p-4 rounded-xl border-2 border-[#D4AF37] bg-[#EAE4D7] dark:bg-[#27272a] flex flex-col justify-between relative shadow-md">
-            <span className="absolute -top-2.5 right-3 text-[9px] uppercase font-bold tracking-widest text-zinc-950 bg-[#D4AF37] px-2 py-0.5 rounded-full shadow-sm">
-              {t.variantA.tierCommunityBadge}
-            </span>
-            <div>
-              <div className="flex justify-between items-center mb-1.5">
-                <span className="font-serif font-bold text-base text-zinc-900 dark:text-zinc-100">{t.variantA.tierCommunityTitle}</span>
-                <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 px-2 py-0.5 rounded-full">$10 USD</span>
-              </div>
-              <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mb-3">
-                {t.variantA.tierCommunityDesc}
-              </p>
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] mb-3">
-                <KeyRound size={14} />
-                <span>{t.variantA.tierCommunityKeys}</span>
-              </div>
+            <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+              {t.variantA.planDesc}
+            </p>
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] pt-1">
+              <KeyRound size={15} />
+              <span>{t.variantA.planKeys}</span>
             </div>
-            <button
-              type="button"
-              onClick={() => onComprometer(15)}
-              className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
-            >
-              <Flame size={14} />
-              <span>{t.variantA.btn10}</span>
-            </button>
           </div>
+          <button
+            type="button"
+            disabled={isCheckingOut}
+            onClick={() => onComprometer()}
+            className="sm:shrink-0 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 px-5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-60"
+          >
+            {isCheckingOut ? <RefreshCw size={16} className="animate-spin" /> : <Flame size={16} />}
+            <span>{isCheckingOut ? "Conectando..." : t.variantA.btnCommit}</span>
+          </button>
         </div>
+
+        {checkoutError && (
+          <p className="text-xs text-red-600 dark:text-red-400 mt-2 font-medium">
+            {checkoutError}
+          </p>
+        )}
       </div>
     </div>
   );
@@ -222,6 +215,13 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
   const [restoreAsParent, setRestoreAsParent] = useState(false);
   const [keychainSavedToast, setKeychainSavedToast] = useState(false);
 
+  // Estado del Búnker Fantasma para el Equipo de LumenPax
+  const [isTeamDevice, setIsTeamDevice] = useState(false);
+
+  // Estados para automatización de pagos (Checkout Bridge)
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
+
   const applyKeyData = (data: KeyStatusResponse) => {
     setActiveCustodioKey(data.key);
     setCustodyRole(data.role);
@@ -249,6 +249,44 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
   // Leer llave de custodia activa al montar sin bloquear render inicial
   useEffect(() => {
     try {
+      // 1. Verificación de dispositivo del equipo de LumenPax
+      const isTeam = localStorage.getItem("lumenpax_team_device") === "true";
+      if (isTeam) {
+        setIsTeamDevice(true);
+      } else {
+        checkAdminSessionAction().then((res) => {
+          if (res.is_team_device) {
+            setIsTeamDevice(true);
+            try { localStorage.setItem("lumenpax_team_device", "true"); } catch {}
+          }
+        }).catch(() => {});
+      }
+
+      // 2. Sincronización automática de pago confirmado (Webhook -> Frontend)
+      const urlParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+      const isPaymentSuccess = urlParams?.get("payment") === "success";
+      const tokenInQuery = urlParams?.get("token");
+      const effectiveUserToken = tokenInQuery || getClientUserToken();
+
+      if (isPaymentSuccess) {
+        // Consultar estado por user_token de forma automática (resuelve la llave activada por el Webhook)
+        fetch("/api/keys/status", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_token: effectiveUserToken }),
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.ok && data.key) {
+              applyKeyData(data);
+              setDialogType("custodio");
+              setDialogOpen(true);
+              setStatusMessage("✓ Pago confirmado. Tu compromiso de Custodio con 15 llaves ha sido activado automáticamente.");
+            }
+          })
+          .catch(() => {});
+      }
+
       const savedAnon = localStorage.getItem("lumenpax_restoration_key");
       if (savedAnon) setUserRestorationKey(savedAnon);
 
@@ -268,6 +306,17 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
     }
   }, []);
 
+  const handleLogoutTeam = async () => {
+    try {
+      await logoutAdminAction();
+    } catch {}
+    setIsTeamDevice(false);
+    try {
+      localStorage.removeItem("lumenpax_team_device");
+    } catch {}
+    setStatusMessage("Sesión de equipo finalizada.");
+  };
+
   const handleSaveKeychain = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const keyToSave = activeCustodioKey || userRestorationKey;
@@ -277,18 +326,18 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
     setTimeout(() => setKeychainSavedToast(false), 3000);
   };
 
-  // Validación / restauración de llave (LUMEN-, PASTOR-, o LP- con rescate de titular)
+  // Validación / restauración de llave (LUMEN-, PASTOR-, LP- o Llave Maestra de Equipo)
   const handleValidateKey = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    const cleanKey = keyInput.trim().toUpperCase();
+    const rawKey = keyInput.trim();
 
-    if (!cleanKey) {
+    if (!rawKey) {
       setKeyValidationStatus("error");
       setStatusMessage("Por favor ingresa tu llave de recuperación de custodio.");
       return;
     }
 
-    if (cleanKey.length < 5) {
+    if (rawKey.length < 5) {
       setKeyValidationStatus("error");
       setStatusMessage("La llave ingresada debe contener al menos 5 caracteres (ej. LUMEN-7742, PASTOR-SANPEDRO o LP-XXXX).");
       return;
@@ -300,7 +349,7 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          key: cleanKey,
+          key: rawKey,
           restore_as_parent: restoreAsParent,
           user_token: getClientUserToken(),
         }),
@@ -308,6 +357,20 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
 
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo restaurar la llave.");
+
+      // Si es un acceso del equipo de LumenPax (Búnker Fantasma)
+      if (data.is_team_device) {
+        setIsTeamDevice(true);
+        try {
+          localStorage.setItem("lumenpax_team_device", "true");
+        } catch {}
+        setKeyValidationStatus("success");
+        setStatusMessage("🛡️ Acceso de equipo LumenPax verificado. Centro de Mando activado.");
+        setKeyInput("");
+        setRestoreAsParent(false);
+        setShowAlternativeKeyForm(false);
+        return;
+      }
 
       // Aplicar preferencias litúrgicas respaldadas en el Altar y Devocionario
       if (data.preferences && Object.keys(data.preferences).length > 0) {
@@ -360,29 +423,38 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
     }
   };
 
-  // Generar llave automática al comprometerse como custodio
-  const handleComprometermeCustodio = (keysCount: number = 5) => {
-    const randomSuffix = Math.random().toString(36).substring(2, 6).toUpperCase();
-    const randomNum = Math.floor(1000 + Math.random() * 9000);
-    const newKey = `LUMEN-${randomSuffix}-${randomNum}`;
-    
+  // Iniciar flujo de compromiso de custodio automatizado vía pasarela de pago ($10 USD = 15 llaves)
+  const handleComprometermeCustodio = async (_keysCount: number = 15) => {
+    setIsCheckingOut(true);
+    setCheckoutError(null);
     try {
-      localStorage.setItem("lumenpax_custodio_key", newKey);
-      localStorage.setItem("lumenpax_is_custodio", "true");
-      localStorage.setItem("lumenpax_custody_role", "custodio");
-      localStorage.setItem("lumenpax_max_keys", String(keysCount));
-      setActiveCustodioKey(newKey);
-      setCustodyRole("custodio");
-      setMaxKeys(keysCount);
-      setRedeemedKeys(0);
-      // Registrar la llave en el servidor
-      fetchKeyStatus(newKey).then(applyKeyData).catch(() => {});
-    } catch (e) {
-      console.error(e);
-    }
+      const userToken = getClientUserToken();
+      const res = await fetch("/api/payments/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_token: userToken,
+          locale,
+        }),
+      });
 
-    setDialogType("custodio");
-    setDialogOpen(true);
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "No se pudo conectar con la pasarela de pago.");
+      }
+
+      if (data.checkout_url) {
+        // Redirigir a la pasarela de pago para activación automática vía Webhook
+        window.location.href = data.checkout_url;
+      } else {
+        throw new Error("No se recibió la URL de la pasarela.");
+      }
+    } catch (err) {
+      console.error("[handleComprometermeCustodio]", err);
+      setCheckoutError(err instanceof Error ? err.message : "Error al conectar con la pasarela de sostenimiento.");
+    } finally {
+      setIsCheckingOut(false);
+    }
   };
 
   // Compartir una llave de acompañamiento (invitación LP-) exclusiva para custodios
@@ -503,6 +575,47 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
       </nav>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 flex flex-col gap-8 sm:gap-10">
+        {/* TARJETA FANTASMA — CENTRO DE MANDO EQUIPO LUMENPAX */}
+        {isTeamDevice && (
+          <div className="bg-[#18181B] border-2 border-[#D4AF37] rounded-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden transition-all animate-in fade-in slide-in-from-top-4">
+            <div className="absolute top-0 right-0 w-44 h-44 bg-[#D4AF37]/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+              <div className="flex items-center gap-3.5">
+                <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] text-2xl shrink-0 shadow-inner">
+                  🛡️
+                </div>
+                <div>
+                  <h2 className="text-base sm:text-lg font-bold text-[#F4F4F5] flex items-center gap-2">
+                    <span>🛡️ Centro de Mando — Equipo LumenPax</span>
+                    <span className="text-[10px] font-sans font-bold bg-[#D4AF37] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+                      Equipo
+                    </span>
+                  </h2>
+                  <p className="text-xs text-zinc-400 mt-0.5">
+                    Acceso búnker verificado: Difusión en 6 idiomas, moderación y telemetría litúrgica.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+                <Link
+                  href={`/${locale}/admin`}
+                  className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md active:scale-95"
+                >
+                  <span>Ir al Centro de Mando</span>
+                  <ExternalLink size={14} />
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleLogoutTeam}
+                  className="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium px-3.5 py-2.5 rounded-xl text-xs transition-colors cursor-pointer active:scale-95"
+                >
+                  [ Cerrar sesión de equipo ]
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Encabezado General */}
         <header className="text-center space-y-2">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D4AF37]/40 mb-2 shadow-inner">
@@ -813,22 +926,14 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                       <span>{t.variantC.btnUpgrade}</span>
                     </button>
                   ) : (
-                    <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <button
-                        type="button"
-                        onClick={() => handleComprometermeCustodio(5)}
-                        className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#D4AF37] hover:text-[#121214] text-[#1C1917] dark:text-[#F4F4F5] border border-[#D4AF37]/40 font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5"
-                      >
-                        <Flame size={14} />
-                        <span>{t.variantC.tierPersonalBtn}</span>
-                      </button>
+                    <div className="pt-2">
                       <button
                         type="button"
                         onClick={() => handleComprometermeCustodio(15)}
-                        className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                        className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm"
                       >
-                        <Flame size={14} />
-                        <span>{t.variantC.tierCommunityBtn}</span>
+                        <Flame size={15} />
+                        <span>{t.variantC.btnCommit}</span>
                       </button>
                     </div>
                   )}
@@ -875,22 +980,14 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
 
                   <CustodyBenefitsCard t={t} />
 
-                  <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button
-                      type="button"
-                      onClick={() => handleComprometermeCustodio(5)}
-                      className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#D4AF37] hover:text-[#121214] text-[#1C1917] dark:text-[#F4F4F5] border border-[#D4AF37]/40 font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
-                    >
-                      <Flame size={14} className="text-[#D4AF37]" />
-                      <span>{t.variantB.btn5}</span>
-                    </button>
+                  <div className="pt-2">
                     <button
                       type="button"
                       onClick={() => handleComprometermeCustodio(15)}
-                      className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-lg text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-sm flex items-center justify-center gap-1.5"
+                      className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2"
                     >
-                      <Flame size={14} />
-                      <span>{t.variantB.btn10}</span>
+                      <Flame size={15} />
+                      <span>{t.variantB.btnCommit}</span>
                     </button>
                   </div>
                 </div>
@@ -1079,7 +1176,12 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                 </div>
               </div>
             )}
-            <VariantASection t={t} onComprometer={handleComprometermeCustodio} />
+            <VariantASection
+              t={t}
+              onComprometer={handleComprometermeCustodio}
+              isCheckingOut={isCheckingOut}
+              checkoutError={checkoutError}
+            />
           </section>
         )}
 
@@ -1301,7 +1403,7 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                   <ul className="text-[11px] text-[#57534E] dark:text-[#A1A1AA] list-disc list-inside space-y-0.5 pl-1">
                     <li>{cDict.privilege_candle || "Cirio encendido continuo sin caducidad de 7 días"}</li>
                     <li>{cDict.privilege_intentions || "Hasta 3 intenciones activas en oración simultánea"}</li>
-                    <li>{cDict.benefit_family_keys || "5 Llaves de acompañamiento para familiares"}</li>
+                    <li>{cDict.benefit_family_keys || "15 Llaves de acompañamiento para familiares"}</li>
                     <li>{cDict.privilege_downloads || "Material descargable diario para estados"}</li>
                     <li>{cDict.privilege_heritage || "Acervo sacro en alta resolución"}</li>
                     <li>{cDict.privilege_monastic || "Modo Monástico nocturno"}</li>

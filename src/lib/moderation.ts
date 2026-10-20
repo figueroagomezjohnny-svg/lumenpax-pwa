@@ -21,6 +21,40 @@ export const LOCALIZED_MODERATION_WARNINGS: Record<string, string> = {
   la: 'Ad huius spatii sollemnitatem caritatemque servandam, quaesumus preces tuas recognoscas. Dicta contumeliosa aut malevola ad altare non admittuntur.',
 };
 
+/** Límite estricto de caracteres analizados para neutralizar ataques ReDoS por saturación */
+export const MAX_MODERATION_INPUT_LENGTH = 1500;
+
+// Expresiones regulares de normalización pre-compiladas fuera de la función (inmunes a re-instanciación)
+const DIACRITICS_REGEX = /[\u0300-\u036f]/g;
+const VV_REGEX = /vv/g;
+const UNSPACED_LETTERS_REGEX = /(?<=\b[a-z0-9])\s+(?=[a-z0-9]\b)/gi;
+const UNSPACED_PUNCT_REGEX = /(?<=\b[a-z0-9])[._\-~*#/\\]+(?=[a-z0-9]\b)/gi;
+const NON_ALPHA_REGEX = /[^a-z]/g;
+const DEDUP_LETTERS_REGEX = /(.)\1{2,}/g;
+
+const LEET_MAP: Record<string, string> = {
+  '@': 'a',
+  '4': 'a',
+  '^': 'a',
+  '8': 'b',
+  '3': 'e',
+  '€': 'e',
+  '&': 'e',
+  '1': 'i',
+  '!': 'i',
+  '|': 'i',
+  '¡': 'i',
+  '0': 'o',
+  '*': 'o',
+  '$': 's',
+  '5': 's',
+  '§': 's',
+  '7': 't',
+  '+': 't',
+  '2': 'z',
+  'vv': 'w',
+};
+
 /**
  * 1. Motor de Normalización Anti-Evasión
  * Transforma intentos de ofuscación ("p e n e", "p.e.n.e", "p3n3", "peeeeneee")
@@ -35,56 +69,36 @@ export function normalizeTextForModeration(input: string): {
     return { normalizedWords: '', collapsedText: '', dedupedCollapsed: '' };
   }
 
+  // 0. Acotar longitud máxima para blindar contra textos gigantescos / ReDoS
+  const safeInput = input.length > MAX_MODERATION_INPUT_LENGTH 
+    ? input.slice(0, MAX_MODERATION_INPUT_LENGTH) 
+    : input;
+
   // 1. Minúsculas
-  let text = input.toLowerCase();
+  let text = safeInput.toLowerCase();
 
   // 2. Descomponer y eliminar diacríticos / tildes
-  text = text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  text = text.normalize('NFD').replace(DIACRITICS_REGEX, '');
 
-  // 3. Sustitución de homoglifos y leetspeak comunes
-  const leetMap: Record<string, string> = {
-    '@': 'a',
-    '4': 'a',
-    '^': 'a',
-    '8': 'b',
-    '3': 'e',
-    '€': 'e',
-    '&': 'e',
-    '1': 'i',
-    '!': 'i',
-    '|': 'i',
-    '¡': 'i',
-    '0': 'o',
-    '*': 'o',
-    '$': 's',
-    '5': 's',
-    '§': 's',
-    '7': 't',
-    '+': 't',
-    '2': 'z',
-    'vv': 'w',
-  };
+  // 3. Sustitución de homoglifos y leetspeak
+  text = text.replace(VV_REGEX, 'w');
 
-  // Sustituir cadenas de más de 1 caracter primero
-  text = text.replace(/vv/g, 'w');
-
-  // Sustituir caracteres individuales
   let substituted = '';
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
-    substituted += leetMap[ch] !== undefined ? leetMap[ch] : ch;
+    substituted += LEET_MAP[ch] !== undefined ? LEET_MAP[ch] : ch;
   }
 
-  // 4. Compactación de letras separadas por espacios o puntuación aislada (ej: "p e n e" -> "pene", "f.u.c.k" -> "fuck")
+  // 4. Compactación de letras separadas por espacios o puntuación aislada
   const unspacedWords = substituted
-    .replace(/(?<=\b[a-z0-9])\s+(?=[a-z0-9]\b)/gi, '')
-    .replace(/(?<=\b[a-z0-9])[._\-~*#/\\]+(?=[a-z0-9]\b)/gi, '');
+    .replace(UNSPACED_LETTERS_REGEX, '')
+    .replace(UNSPACED_PUNCT_REGEX, '');
 
-  // 5. Versión colapsada: sólo letras a-z continuas (elimina todo signo de puntuación y espacios)
-  const collapsedText = substituted.replace(/[^a-z]/g, '');
+  // 5. Versión colapsada: sólo letras a-z continuas
+  const collapsedText = substituted.replace(NON_ALPHA_REGEX, '');
 
-  // 6. Deduplicación de repeticiones continuas de 3 o más letras (ej: "peeeeeneee" -> "pene", "fuuuck" -> "fuck")
-  const dedupedCollapsed = collapsedText.replace(/(.)\1{2,}/g, '$1');
+  // 6. Deduplicación de repeticiones continuas de 3 o más letras
+  const dedupedCollapsed = collapsedText.replace(DEDUP_LETTERS_REGEX, '$1');
 
   return {
     normalizedWords: unspacedWords,
@@ -403,7 +417,7 @@ const PROHIBITED_ROOTS: { root: string; matchType: 'exact_word' | 'contains' }[]
  */
 const MALICIOUS_SEMANTIC_PATTERNS: RegExp[] = [
   // Español (España, USA, Latinoamérica):
-  /(que|ojala|espero\s+que|deseo\s+que|quiero\s+que)\s+((se|te|os|les|le)?\s*)?(muera[sn]?|pudra[sn]?|vaya[sn]?\s+mal|sufra[sn]?|reviente[sn]?|pase\s+algo\s+malo|arruine[sn]?|fracase[sn]?|maten|estrelle[sn]?|(le\s+)?de\s+(cancer|un\s+infarto|un\s+tiro))/i,
+  /(que|ojala|espero\s+que|deseo\s+que|quiero\s+que)\s+((se|te|os|les|le)?\s*)?(muera[sn]?|pudra[sn]?|vaya[sn]?\s+(muy\s+)?mal|sufra[sn]?|reviente[sn]?|pase\s+algo\s+malo|arruine[sn]?|fracase[sn]?|maten|estrelle[sn]?|(le\s+)?de\s+(cancer|un\s+infarto|un\s+tiro))/i,
   /(muere(te)?|mueran(se)?|pudrete|pudranse|te\s+voy\s+a\s+matar|voy\s+a\s+matar)/i,
   /(maldigo\s+a|maldicion\s+(para|sobre)|arruina(le)?\s+la\s+vida|que\s+le\s+de\s+un\s+(infarto|derrame|paro)|que\s+lo\s+atropellen|venganza\s+contra)/i,
   /(muerte\s+a|quiero\s+que\s+(muera|sufra|pague)|que\s+arda\s+en\s+el\s+infierno|castiga\s+y\s+destruye\s+a)/i,
@@ -436,6 +450,23 @@ const MALICIOUS_SEMANTIC_PATTERNS: RegExp[] = [
   /(przeklinam|smierc\s+dla|niech\s+zginie|zycze\s+smierci)/i,
 ];
 
+// Raíces con búsqueda 'contains' para substrings
+const CONTAINS_ROOTS: string[] = PROHIBITED_ROOTS
+  .filter((item) => item.matchType === 'contains')
+  .map((item) => item.root);
+
+// Palabras exactas pre-compiladas en una única expresión regular optimizada (evita re-instanciación dinámica)
+function escapeRegex(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+const EXACT_WORDS_REGEX = new RegExp(
+  `\\b(?:${PROHIBITED_ROOTS.filter((item) => item.matchType === 'exact_word')
+    .map((item) => escapeRegex(item.root))
+    .join('|')})\\b`,
+  'i'
+);
+
 /**
  * Validador principal determinista para el cliente y el servidor.
  */
@@ -448,9 +479,9 @@ export function validateIntention(
   const localizedMessage =
     LOCALIZED_MODERATION_WARNINGS[normLocale] || LOCALIZED_MODERATION_WARNINGS.es;
 
-  const combinedText = `${title || ''} ${description || ''}`.trim();
+  const rawCombined = `${title || ''} ${description || ''}`.trim();
 
-  if (!combinedText) {
+  if (!rawCombined) {
     return {
       isValid: false,
       reason: 'empty_content',
@@ -458,40 +489,45 @@ export function validateIntention(
     };
   }
 
+  // Acotamiento estricto previo a la evaluación
+  const combinedText = rawCombined.length > MAX_MODERATION_INPUT_LENGTH
+    ? rawCombined.slice(0, MAX_MODERATION_INPUT_LENGTH)
+    : rawCombined;
+
   // 1. Normalización anti-evasión
   const { normalizedWords, collapsedText, dedupedCollapsed } =
     normalizeTextForModeration(combinedText);
 
-  // 2. Comprobación contra diccionario de términos prohibidos
-  for (const item of PROHIBITED_ROOTS) {
-    if (item.matchType === 'contains') {
-      if (
-        collapsedText.includes(item.root) ||
-        dedupedCollapsed.includes(item.root)
-      ) {
-        return {
-          isValid: false,
-          reason: 'prohibited_term',
-          matchedTerm: item.root,
-          localizedMessage,
-        };
-      }
-    } else {
-      // Coincidencia de palabra exacta para evitar falsos positivos
-      const wordRegex = new RegExp(`\\b${item.root}\\b`, 'i');
-      if (wordRegex.test(normalizedWords)) {
-        return {
-          isValid: false,
-          reason: 'prohibited_term',
-          matchedTerm: item.root,
-          localizedMessage,
-        };
-      }
+  // 2. Comprobación contra raíces continuas (contains)
+  for (let i = 0; i < CONTAINS_ROOTS.length; i++) {
+    const root = CONTAINS_ROOTS[i];
+    if (
+      collapsedText.includes(root) ||
+      dedupedCollapsed.includes(root)
+    ) {
+      return {
+        isValid: false,
+        reason: 'prohibited_term',
+        matchedTerm: root,
+        localizedMessage,
+      };
     }
   }
 
-  // 3. Comprobación semántica de intenciones maliciosas, maldiciones y deseos de daño
-  for (const pattern of MALICIOUS_SEMANTIC_PATTERNS) {
+  // 3. Comprobación de palabras exactas pre-compiladas (cero re-instanciación de RegExp)
+  const exactMatch = normalizedWords.match(EXACT_WORDS_REGEX);
+  if (exactMatch) {
+    return {
+      isValid: false,
+      reason: 'prohibited_term',
+      matchedTerm: exactMatch[0].toLowerCase(),
+      localizedMessage,
+    };
+  }
+
+  // 4. Comprobación semántica de intenciones maliciosas, maldiciones y deseos de daño
+  for (let i = 0; i < MALICIOUS_SEMANTIC_PATTERNS.length; i++) {
+    const pattern = MALICIOUS_SEMANTIC_PATTERNS[i];
     if (pattern.test(normalizedWords) || pattern.test(combinedText)) {
       return {
         isValid: false,
@@ -505,6 +541,15 @@ export function validateIntention(
     isValid: true,
     localizedMessage,
   };
+}
+
+/**
+ * Motor unificado de moderación determinista para textos individuales.
+ * Procesa entradas con normalización anti-evasión, detección de leetspeak,
+ * verificación contra raíces prohibidas y patrones semánticos maliciosos.
+ */
+export function normalizeAndCheck(text: string, locale = 'es'): ModerationResult {
+  return validateIntention('', text, locale);
 }
 
 /**

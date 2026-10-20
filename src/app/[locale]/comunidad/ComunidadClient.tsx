@@ -126,9 +126,9 @@ export default function ComunidadClient({
       setIsLoading(true);
       const { data, error } = await supabase
         .from('intentions')
-        .select('*')
+        .select('id, user_token, category_key, title, description, author, prayers_count, candles_count, created_at')
         .order('prayers_count', { ascending: false })
-        .limit(50);
+        .limit(30);
 
       if (error) {
         console.warn("Aviso Supabase intentions:", error.message);
@@ -185,9 +185,10 @@ export default function ComunidadClient({
       // Si la causa compartida no está en las primeras 50, se consulta directamente por id
       supabase
         .from('intentions')
-        .select('*')
+        .select('id, user_token, category_key, title, description, author, prayers_count, candles_count, created_at')
         .eq('id', highlightedId)
-        .single()
+        .limit(1)
+        .maybeSingle()
         .then(({ data, error }) => {
           if (data && !error) {
             const fetched = data as Intention;

@@ -27,8 +27,13 @@ export interface SharedKeyRow {
   redeemed_at: string | null;
 }
 
-export const CUSTODIO_MAX_KEYS = 5;
+// En LumenPax existen ÚNICAMENTE 3 asignaciones canónicas de cupo (max_keys):
+// 1. Custodio Titular ($10 USD / mes): role = 'custodian', max_keys = 15
+// 2. Ministerio Pastoral / Sacerdote: role = 'pastoral', max_keys = 50
+// 3. Beneficiario Invitado / Fondo Misionero: role = 'custodian', max_keys = 0
+export const CUSTODIO_MAX_KEYS = 15;
 export const PASTORAL_MAX_KEYS = 50;
+export const BENEFICIARY_MAX_KEYS = 0;
 
 export { supabaseAdmin };
 
@@ -48,6 +53,13 @@ export function generateLumenKey(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(8));
   const chars = Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
   return `LUMEN-${chars.slice(0, 4)}-${chars.slice(4)}`;
+}
+
+export function generatePastorKey(): string {
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const chars = Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
+  return `PASTOR-${chars.slice(0, 4)}-${chars.slice(4)}`;
 }
 
 /** Busca un custodio por su restoration_key */

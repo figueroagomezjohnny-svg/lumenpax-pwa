@@ -28,7 +28,7 @@ import { getSaintById, getSaintsCatalog, getTodayMMDD, type SaintRecord } from '
  */
 
 export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 86400;
 
 const FONT_DIR = join(process.cwd(), 'assets', 'fonts');
 const fontsPromise = Promise.all([
@@ -538,7 +538,7 @@ export async function GET(request: Request) {
     if (!saint) {
       return Response.json(
         { ok: false, error: 'No se encontró ninguna devoción o intención en el Santoral.' },
-        { status: 404 }
+        { status: 404, headers: { 'Cache-Control': 'no-store' } }
       );
     }
 
@@ -581,7 +581,7 @@ export async function GET(request: Request) {
           : undefined,
         headers: {
           'Content-Type': 'image/png',
-          'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800',
+          'Cache-Control': 'public, immutable, no-transform, s-maxage=86400, stale-while-revalidate=86400',
           ...(searchParams.get('download') === '1' || searchParams.get('download') === 'true'
             ? {
                 'Content-Disposition': `attachment; filename="lumen-pax-${saint.canonical_name
@@ -596,10 +596,13 @@ export async function GET(request: Request) {
 
     return image;
   } catch (err: unknown) {
+    if ((err as { digest?: string })?.digest === 'DYNAMIC_SERVER_USAGE') {
+      throw err;
+    }
     console.error('[api/og/descargable] Error generando material descargable:', err);
     return Response.json(
       { ok: false, error: 'Ocurrió un error al generar la imagen descargable.' },
-      { status: 500 }
+      { status: 500, headers: { 'Cache-Control': 'no-store' } }
     );
   }
 }

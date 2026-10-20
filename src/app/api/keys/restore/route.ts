@@ -1,3 +1,4 @@
+import { NextResponse } from 'next/server';
 import {
   findCustodianByKey,
   findSharedKey,
@@ -7,6 +8,13 @@ import {
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
 import { isValidKeyFormat, isValidUserToken } from '@/lib/security';
+import {
+  getAdminMasterKey,
+  createAdminSessionToken,
+  ADMIN_COOKIE_NAME,
+  ADMIN_COOKIE_MAX_AGE,
+  timingSafeEqualStr,
+} from '@/lib/adminAuth';
 
 /**
  * POST /api/keys/restore
@@ -22,9 +30,31 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json().catch(() => ({}));
+    const rawInputKey = typeof body.key === 'string' ? body.key.trim() : '';
     const key = normalizeKey(body.key);
     const restoreAsParent = Boolean(body.restore_as_parent);
     const userToken = typeof body.user_token === 'string' ? body.user_token.trim() : '';
+
+    // VERIFICACIÓN DEL BÚNKER DE ADMINISTRACIÓN (Acceso Fantasma de Equipo)
+    const masterKey = getAdminMasterKey();
+    if (masterKey && rawInputKey && (timingSafeEqualStr(rawInputKey, masterKey) || timingSafeEqualStr(key, masterKey))) {
+      const token = createAdminSessionToken();
+      const res = NextResponse.json({
+        ok: true,
+        is_team_device: true,
+        type: 'team',
+        role: 'admin',
+        message: '🛡️ Acceso de equipo LumenPax verificado. Centro de Mando activado.',
+      });
+      res.cookies.set(ADMIN_COOKIE_NAME, token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'strict',
+        path: '/',
+        maxAge: ADMIN_COOKIE_MAX_AGE,
+      });
+      return res;
+    }
 
     if (!key || !isValidKeyFormat(key)) {
       return Response.json(

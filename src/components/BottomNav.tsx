@@ -14,9 +14,17 @@ export default function BottomNav({ locale, dict }: { locale: string, dict: Reco
   // Determinar la ruta activa
   const isAltar = pathname === `/${locale}` || pathname === '/';
   const isOracion = pathname.startsWith(`/${locale}/rezo`);
-  const isComunidad = pathname.startsWith(`/${locale}/comunidad`);
+  const isIntercesion = pathname.startsWith(`/${locale}/intercesion`) || pathname.startsWith(`/${locale}/comunidad`);
   const isSantoral = pathname.startsWith(`/${locale}/santoral`);
   const isCustodios = pathname.startsWith(`/${locale}/ajustes`);
+
+  const intercessionLabel =
+    dict?.intercession ||
+    (locale === 'en' ? 'Intercession' :
+     locale === 'pt' ? 'Intercessão' :
+     locale === 'it' ? 'Intercessione' :
+     locale === 'fr' ? 'Intercession' :
+     locale === 'pl' ? 'Wstawiennictwo' : 'Intercesión');
 
   if (hideNav) return null;
 
@@ -33,9 +41,9 @@ export default function BottomNav({ locale, dict }: { locale: string, dict: Reco
           <span className="text-[11px] font-semibold tracking-wide">{dict?.pray || 'Oración'}</span>
         </Link>
 
-        <Link href={`/${locale}/comunidad`} className={`flex flex-col items-center gap-1 py-1 px-2.5 min-w-[56px] min-h-[48px] justify-center rounded-xl transition-all ${isComunidad ? 'text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15' : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200'}`}>
-          <Users size={22} strokeWidth={isComunidad ? 2.5 : 2} />
-          <span className="text-[11px] font-semibold tracking-wide">{dict?.community || dict?.comunidad || 'Comunidad'}</span>
+        <Link href={`/${locale}/intercesion`} className={`flex flex-col items-center gap-1 py-1 px-2.5 min-w-[56px] min-h-[48px] justify-center rounded-xl transition-all ${isIntercesion ? 'text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15' : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200'}`}>
+          <Users size={22} strokeWidth={isIntercesion ? 2.5 : 2} />
+          <span className="text-[11px] font-semibold tracking-wide">{intercessionLabel}</span>
         </Link>
         
         <Link href={`/${locale}/santoral`} className={`flex flex-col items-center gap-1 py-1 px-2.5 min-w-[56px] min-h-[48px] justify-center rounded-xl transition-all ${isSantoral ? 'text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15' : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200'}`}>

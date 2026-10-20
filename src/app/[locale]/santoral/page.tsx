@@ -6,8 +6,7 @@ import { getSaintsCatalog, resolveTimezone, getUserLocalDate } from '@/lib/saint
 
 import { getDictionary } from '../dictionaries';
 
-export const dynamic = 'force-dynamic';
-export const revalidate = 0;
+export const revalidate = 86400;
 
 export default async function SantoralPage({ params }: { params?: Promise<{ locale: string }> }) {
   const { locale } = params ? await params : { locale: 'es' };

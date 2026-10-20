@@ -1,0 +1,481 @@
+import { ImageResponse } from 'next/og';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+
+export const dynamic = 'force-dynamic';
+
+const FONT_DIR = join(process.cwd(), 'assets', 'fonts');
+const fontsPromise = Promise.all([
+  readFile(join(FONT_DIR, 'cormorant-garamond-latin-600-normal.woff')),
+  readFile(join(FONT_DIR, 'cormorant-garamond-latin-ext-600-normal.woff')),
+  readFile(join(FONT_DIR, 'cormorant-garamond-latin-500-italic.woff')),
+]).catch(() => null);
+
+const FOOTER_TEXTS: Record<string, string> = {
+  es: '🕯️ Vigilia Activa en LumenPax • Únete en oración',
+  en: '🕯️ Active Vigil on LumenPax • Join in prayer',
+  pt: '🕯️ Vigília Ativa no LumenPax • Junte-se em oração',
+  it: '🕯️ Veglia Attiva su LumenPax • Unisciti in preghiera',
+  fr: '🕯️ Veillée Active sur LumenPax • Rejoignez la prière',
+  pl: '🕯️ Czuwanie Aktywne w LumenPax • Dołącz do modlitwy',
+};
+
+const CATEGORY_NAMES: Record<string, Record<string, string>> = {
+  health: {
+    es: 'Salud y Sanación',
+    en: 'Health & Healing',
+    pt: 'Saúde e Cura',
+    it: 'Salute e Guarigione',
+    fr: 'Santé et Guérison',
+    pl: 'Zdrowie i Uzdrowienie',
+  },
+  world_peace_wisdom: {
+    es: 'Paz en el Mundo',
+    en: 'World Peace',
+    pt: 'Paz no Mundo',
+    it: 'Pace nel Mondo',
+    fr: 'Paix dans le Monde',
+    pl: 'Pokój na Świecie',
+  },
+  church_mission: {
+    es: 'Misión de la Iglesia',
+    en: 'Mission of the Church',
+    pt: 'Missão da Igreja',
+    it: 'Missione della Chiesa',
+    fr: 'Mission de l\'Église',
+    pl: 'Misja Kościoła',
+  },
+  family_peace: {
+    es: 'Paz en la Familia',
+    en: 'Family Peace',
+    pt: 'Paz na Família',
+    it: 'Pace in Famiglia',
+    fr: 'Paix Familiale',
+    pl: 'Pokój w Rodzinie',
+  },
+  peace_family: {
+    es: 'Paz en la Familia',
+    en: 'Family Peace',
+    pt: 'Paz na Família',
+    it: 'Pace in Famiglia',
+    fr: 'Paix Familiale',
+    pl: 'Pokój w Rodzinie',
+  },
+  work_needs: {
+    es: 'Trabajo y Necesidades',
+    en: 'Work & Needs',
+    pt: 'Trabalho e Necessidades',
+    it: 'Lavoro e Bisogni',
+    fr: 'Travail et Besoins',
+    pl: 'Praca i Potrzeby',
+  },
+  departed: {
+    es: 'Eterno Descanso',
+    en: 'Eternal Rest',
+    pt: 'Descanso Eterno',
+    it: 'Eterno Riposo',
+    fr: 'Repos Éternel',
+    pl: 'Wieczny Odpoczynek',
+  },
+  thanksgiving: {
+    es: 'Acción de Gracias',
+    en: 'Thanksgiving',
+    pt: 'Ação de Graças',
+    it: 'Ringraziamento',
+    fr: 'Action de Grâce',
+    pl: 'Dziękczynienie',
+  },
+  vocations: {
+    es: 'Vocaciones y Misión',
+    en: 'Vocations & Mission',
+    pt: 'Vocações e Missão',
+    it: 'Vocazioni e Missione',
+    fr: 'Vocations et Mission',
+    pl: 'Powołania i Misja',
+  },
+  special: {
+    es: 'Causa y Emergencia Humanitaria',
+    en: 'Humanitarian Emergency',
+    pt: 'Causa e Emergência Humanitária',
+    it: 'Causa ed Emergenza Umanitaria',
+    fr: 'Cause et Urgence Humanitaire',
+    pl: 'Pilna Sprawa Humanitarna',
+  },
+};
+
+const PRAYERS_LABEL: Record<string, string> = {
+  es: 'fieles unidos en vigilia',
+  en: 'faithful joined in vigil',
+  pt: 'fiéis unidos em vigília',
+  it: 'fedeli uniti in veglia',
+  fr: 'fidèles unis en veillée',
+  pl: 'wiernych zjednoczonych na czuwaniu',
+};
+
+/**
+ * Cruz Litúrgica en SVG puro para ImageResponse
+ */
+function AltarCross({ width = 56, height = 88 }: { width?: number; height?: number }) {
+  return (
+    <svg
+      width={width}
+      height={height}
+      viewBox="0 0 70 110"
+      fill="none"
+      style={{ display: 'flex' }}
+    >
+      <circle cx="35" cy="27" r="24" fill="rgba(212,175,55,0.18)" />
+      <rect x="33" y="0" width="4" height="110" rx="1" fill="#3D3734" stroke="#D4AF37" strokeWidth="0.6" />
+      <rect x="15" y="25" width="40" height="4" rx="1" fill="#3D3734" stroke="#D4AF37" strokeWidth="0.6" />
+      <circle cx="35" cy="27" r="14" stroke="#D4AF37" strokeWidth="0.8" strokeOpacity="0.85" />
+      <circle cx="35" cy="19" r="2.5" fill="#D4AF37" fillOpacity="0.95" />
+      <path
+        d="M35 24 C 25 24, 18 26, 18 26 L 18 27 C 22 26, 30 25, 35 25 C 40 25, 48 26, 52 27 L 52 26 C 52 26, 45 24, 35 24 Z"
+        fill="#D4AF37"
+        fillOpacity="0.95"
+      />
+      <path d="M34 24 H 36 L 35.5 45 H 34.5 Z" fill="#D4AF37" fillOpacity="0.95" />
+      <path
+        d="M34.5 45 H 35.5 L 35 60 H 35 Z"
+        stroke="#D4AF37"
+        strokeWidth="1.2"
+        strokeOpacity="0.95"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Llama Litúrgica en SVG puro
+ */
+function LiturgicalFlame({ size = 32 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      style={{ display: 'flex' }}
+    >
+      <path
+        d="M12 2C10.5 4.5 8 7 8 11C8 13.5 9.5 15.5 11 16.5C10.5 15 11 13.5 12 12.5C13 14 14.5 15 14.5 16.5C15.5 15.5 16 13.5 16 11C16 7 13.5 4.5 12 2Z"
+        fill="#D4AF37"
+      />
+      <path
+        d="M12 8C11.2 9.5 10 11 10 13C10 14.5 11 15.5 12 16C13 15.5 14 14.5 14 13C14 11 12.8 9.5 12 8Z"
+        fill="#FFD700"
+      />
+    </svg>
+  );
+}
+
+export async function GET(request: Request) {
+  try {
+    const { searchParams } = new URL(request.url);
+
+    const titleParam = searchParams.get('title') || 'Por la paz y el consuelo de los afligidos';
+    const categoryParam = (searchParams.get('category') || 'world_peace_wisdom').toLowerCase();
+    const localeParam = (searchParams.get('locale') || 'es').toLowerCase();
+    const locale = ['es', 'en', 'pt', 'it', 'fr', 'pl'].includes(localeParam) ? localeParam : 'es';
+    const prayersParam = parseInt(searchParams.get('prayers') || '0', 10);
+    const prayersCount = isNaN(prayersParam) || prayersParam < 0 ? 0 : prayersParam;
+    const formatParam = (searchParams.get('format') || 'post').toLowerCase();
+    const isDownload = searchParams.get('download') === '1' || searchParams.get('download') === 'true';
+
+    const isStory = formatParam === 'story';
+    const width = isStory ? 1080 : 1200;
+    const height = isStory ? 1920 : 1500;
+
+    const fontData = await fontsPromise;
+
+    const categoryText =
+      CATEGORY_NAMES[categoryParam]?.[locale] ||
+      CATEGORY_NAMES[categoryParam]?.es ||
+      CATEGORY_NAMES.world_peace_wisdom[locale];
+
+    const footerText = FOOTER_TEXTS[locale] || FOOTER_TEXTS.es;
+    const prayersLabel = PRAYERS_LABEL[locale] || PRAYERS_LABEL.es;
+
+    // Calcular tamaño de fuente según longitud de título
+    const titleLength = titleParam.length;
+    let titleFontSize = isStory ? 74 : 76;
+    if (titleLength > 120) {
+      titleFontSize = isStory ? 48 : 52;
+    } else if (titleLength > 70) {
+      titleFontSize = isStory ? 58 : 62;
+    }
+
+    const response = new ImageResponse(
+      (
+        <div
+          style={{
+            width,
+            height,
+            display: 'flex',
+            flexDirection: 'column',
+            backgroundColor: '#121214',
+            position: 'relative',
+            overflow: 'hidden',
+            fontFamily: fontData ? 'Cormorant Garamond, serif' : 'serif',
+          }}
+        >
+          {/* Fondo gradiente radial litúrgico */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              display: 'flex',
+              backgroundImage:
+                'radial-gradient(circle at 50% 35%, rgba(212,175,55,0.08) 0%, rgba(18,18,20,0.95) 75%)',
+            }}
+          />
+
+          {/* Marco exterior litúrgico de oro (#D4AF37) */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 36,
+              left: 36,
+              right: 36,
+              bottom: 36,
+              display: 'flex',
+              border: '2px solid rgba(212,175,55,0.45)',
+            }}
+          />
+
+          {/* Marco interior fino */}
+          <div
+            style={{
+              position: 'absolute',
+              top: 48,
+              left: 48,
+              right: 48,
+              bottom: 48,
+              display: 'flex',
+              border: '1px solid rgba(212,175,55,0.20)',
+            }}
+          />
+
+          {/* Estrellas litúrgicas en las cuatro esquinas interiores */}
+          <div style={{ position: 'absolute', top: 54, left: 58, display: 'flex', color: '#D4AF37', fontSize: 24 }}>✦</div>
+          <div style={{ position: 'absolute', top: 54, right: 58, display: 'flex', color: '#D4AF37', fontSize: 24 }}>✦</div>
+          <div style={{ position: 'absolute', bottom: 54, left: 58, display: 'flex', color: '#D4AF37', fontSize: 24 }}>✦</div>
+          <div style={{ position: 'absolute', bottom: 54, right: 58, display: 'flex', color: '#D4AF37', fontSize: 24 }}>✦</div>
+
+          {/* Contenido Central */}
+          <div
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              width: '100%',
+              height: '100%',
+              paddingTop: isStory ? 140 : 100,
+              paddingBottom: isStory ? 120 : 90,
+              paddingLeft: 80,
+              paddingRight: 80,
+              zIndex: 10,
+            }}
+          >
+            {/* Cabecera Superior: Sello y Cruz Litúrgica */}
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 16,
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 14,
+                }}
+              >
+                <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.4)' }} />
+                <span
+                  style={{
+                    color: '#D4AF37',
+                    fontSize: 20,
+                    letterSpacing: 8,
+                    textTransform: 'uppercase',
+                    fontFamily: 'sans-serif',
+                    fontWeight: 700,
+                  }}
+                >
+                  LUMEN PAX
+                </span>
+                <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.4)' }} />
+              </div>
+
+              {/* Cruz Canónica */}
+              <div style={{ display: 'flex', marginTop: 12 }}>
+                <AltarCross width={isStory ? 64 : 60} height={isStory ? 100 : 94} />
+              </div>
+
+              {/* Insignia de Categoría */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  backgroundColor: '#18181B',
+                  border: '1px solid rgba(212,175,55,0.4)',
+                  paddingTop: 8,
+                  paddingBottom: 8,
+                  paddingLeft: 20,
+                  paddingRight: 20,
+                  borderRadius: 9999,
+                  marginTop: 10,
+                }}
+              >
+                <LiturgicalFlame size={20} />
+                <span
+                  style={{
+                    color: '#E4E4E7',
+                    fontSize: 18,
+                    fontFamily: 'sans-serif',
+                    fontWeight: 600,
+                    letterSpacing: 2,
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  {categoryText}
+                </span>
+              </div>
+            </div>
+
+            {/* Título Central de la Vigilia */}
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
+                maxWidth: isStory ? 920 : 1000,
+                paddingLeft: 20,
+                paddingRight: 20,
+              }}
+            >
+              <div
+                style={{
+                  color: 'rgba(212,175,55,0.7)',
+                  fontSize: 24,
+                  fontFamily: 'sans-serif',
+                  letterSpacing: 4,
+                  textTransform: 'uppercase',
+                  marginBottom: 16,
+                }}
+              >
+                Vigilia de Oración Comunitaria
+              </div>
+              <h1
+                style={{
+                  color: '#F4F4F5',
+                  fontSize: titleFontSize,
+                  lineHeight: 1.25,
+                  textAlign: 'center',
+                  fontWeight: 600,
+                  margin: 0,
+                  textShadow: '0 4px 20px rgba(0,0,0,0.8)',
+                }}
+              >
+                «{titleParam}»
+              </h1>
+            </div>
+
+            {/* Bloque Inferior: Contador de Fieles + Pie de Vigilia */}
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 20,
+              }}
+            >
+              {prayersCount > 0 && (
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    backgroundColor: 'rgba(212,175,55,0.12)',
+                    border: '1px solid rgba(212,175,55,0.4)',
+                    paddingTop: 10,
+                    paddingBottom: 10,
+                    paddingLeft: 24,
+                    paddingRight: 24,
+                    borderRadius: 9999,
+                  }}
+                >
+                  <span style={{ fontSize: 20 }}>🙏</span>
+                  <span
+                    style={{
+                      color: '#F4F4F5',
+                      fontSize: 20,
+                      fontFamily: 'sans-serif',
+                      fontWeight: 600,
+                    }}
+                  >
+                    <strong style={{ color: '#D4AF37' }}>{prayersCount.toLocaleString(locale)}</strong> {prayersLabel}
+                  </span>
+                </div>
+              )}
+
+              {/* Pie Localizado */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 12,
+                }}
+              >
+                <div style={{ width: 32, height: 1, backgroundColor: 'rgba(212,175,55,0.3)' }} />
+                <span
+                  style={{
+                    color: '#A1A1AA',
+                    fontSize: 18,
+                    letterSpacing: 2,
+                    fontFamily: 'sans-serif',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  {footerText}
+                </span>
+                <div style={{ width: 32, height: 1, backgroundColor: 'rgba(212,175,55,0.3)' }} />
+              </div>
+            </div>
+          </div>
+        </div>
+      ),
+      {
+        width,
+        height,
+        fonts: fontData
+          ? [
+              { name: 'Cormorant Garamond', data: fontData[0], weight: 600, style: 'normal' },
+              { name: 'Cormorant Garamond', data: fontData[1], weight: 600, style: 'normal' },
+              { name: 'Cormorant Garamond', data: fontData[2], weight: 500, style: 'italic' },
+            ]
+          : undefined,
+        headers: isDownload
+          ? {
+              'Content-Disposition': `attachment; filename="vigilia-${categoryParam}-${locale}.png"`,
+              'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+            }
+          : {
+              'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+            },
+      }
+    );
+
+    return response;
+  } catch (err) {
+    console.error('Error generando tarjeta de causa comunitaria:', err);
+    return new Response('Error interno al generar tarjeta OG de causa', { status: 500 });
+  }
+}

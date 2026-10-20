@@ -9,24 +9,24 @@ interface RateLimitRecord {
   lastAccess: number;
 }
 
-// Límite máximo de IPs rastreadas simultáneamente en memoria
+// Límite máximo estricto de IPs rastreadas simultáneamente en RAM (protección contra OOM)
 const MAX_TRACKED_ENTRIES = 10000;
-const CLEANUP_INTERVAL_MS = 60 * 1000; // 1 minuto
+const CLEANUP_INTERVAL_MS = 60 * 1000; // Barrido cada 1 minuto
 
 const store = new Map<string, RateLimitRecord>();
 let lastCleanup = Date.now();
 
 /**
- * Poda periódica de entradas expiradas para prevenir fugas de memoria.
+ * Poda periódica amortizada de entradas expiradas para mantener la memoria limpia.
+ * Se ejecuta a intervalos regulares sin degradar la latencia de las peticiones concurrentes.
  */
 function pruneExpiredEntries(now: number, windowMs: number) {
-  if (now - lastCleanup < CLEANUP_INTERVAL_MS && store.size < MAX_TRACKED_ENTRIES) {
+  if (now - lastCleanup < CLEANUP_INTERVAL_MS) {
     return;
   }
   lastCleanup = now;
 
   for (const [key, record] of store.entries()) {
-    // Filtrar marcas de tiempo que cayeron fuera de la ventana
     const validTimestamps = record.timestamps.filter((ts) => now - ts < windowMs);
     if (validTimestamps.length === 0) {
       store.delete(key);
@@ -34,16 +34,17 @@ function pruneExpiredEntries(now: number, windowMs: number) {
       record.timestamps = validTimestamps;
     }
   }
+}
 
-  // Si aún excede el límite máximo (ataque distribuido de IPs), podar las más antiguas (LRU)
-  if (store.size > MAX_TRACKED_ENTRIES) {
-    const entries = Array.from(store.entries()).sort(
-      (a, b) => a[1].lastAccess - b[1].lastAccess
-    );
-    const toDeleteCount = store.size - MAX_TRACKED_ENTRIES;
-    for (let i = 0; i < toDeleteCount; i++) {
-      store.delete(entries[i][0]);
-    }
+/**
+ * Expulsa las entradas más antiguas (LRU) en tiempo O(1) aprovechando el orden
+ * de inserción del Map nativo de JavaScript sin crear arrays intermedios ni ordenar.
+ */
+function evictOldestEntriesIfNeeded() {
+  while (store.size >= MAX_TRACKED_ENTRIES) {
+    const oldestKey = store.keys().next().value;
+    if (!oldestKey) break;
+    store.delete(oldestKey);
   }
 }
 
@@ -103,12 +104,17 @@ export function checkRateLimit(
   pruneExpiredEntries(now, windowMs);
 
   let record = store.get(key);
-  if (!record) {
+  if (record) {
+    // Mover la clave al final del Map (más recientemente usada) O(1)
+    store.delete(key);
+    store.set(key, record);
+    record.lastAccess = now;
+  } else {
+    // Expulsar la más antigua si se alcanza el límite máximo
+    evictOldestEntriesIfNeeded();
     record = { timestamps: [], lastAccess: now };
     store.set(key, record);
   }
-
-  record.lastAccess = now;
 
   // Filtrar timestamps que siguen dentro de la ventana deslizante
   const recentTimestamps = record.timestamps.filter((ts) => now - ts < windowMs);
@@ -175,3 +181,18 @@ export function rateLimitResponse(locale = 'es', resetSeconds = 60): Response {
     }
   );
 }
+
+/**
+ * Devuelve el número actual de entradas almacenadas en RAM.
+ */
+export function getRateLimitStoreSize(): number {
+  return store.size;
+}
+
+/**
+ * Limpia el almacén de rate limit en memoria (útil para pruebas y reinicios).
+ */
+export function clearRateLimitStore(): void {
+  store.clear();
+}
+

@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { unstable_cache } from 'next/cache'
 
 export type SaintCategory = 'mariana' | 'apostol' | 'martir' | 'doctor' | 'contemporaneo'
 
@@ -1192,7 +1193,7 @@ export function getUserLocalDate(timeZone: string = 'UTC', baseDate: Date = new 
  * Consulta el catálogo de santos en Supabase uniendo saints_catalog y saints_translations!inner,
  * filtrando estrictamente la tabla relacionada mediante `language_code.eq(locale)`.
  */
-export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintRecord[]> {
+async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRecord[]> {
   try {
     const { data, error } = await supabase
       .from('saints_catalog')
@@ -1272,6 +1273,14 @@ export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintReco
   }
 }
 
+export const getSaintsCatalog = unstable_cache(
+  async (locale: string = 'es'): Promise<SaintRecord[]> => {
+    return fetchSaintsCatalogFromDb(locale)
+  },
+  ['saints_catalog_cache'],
+  { revalidate: 86400, tags: ['saints', 'saints_catalog'] }
+)
+
 function getLocalizedFallback(locale: string): SaintRecord[] {
   return BASE_SAINTS_FALLBACK.map(s => {
     const title = formatSaintTitle(s.title, locale)
@@ -1304,7 +1313,7 @@ function getLocalizedFallback(locale: string): SaintRecord[] {
  * Consulta un santo por ID en Supabase uniendo saints_catalog y saints_translations!inner,
  * filtrando estrictamente por el idioma solicitado (locale).
  */
-export async function getSaintById(id: string, locale: string = 'es'): Promise<SaintRecord | null> {
+async function fetchSaintByIdFromDb(id: string, locale: string = 'es'): Promise<SaintRecord | null> {
   try {
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
 
@@ -1437,3 +1446,11 @@ export async function getSaintById(id: string, locale: string = 'es'): Promise<S
     return null
   }
 }
+
+export const getSaintById = unstable_cache(
+  async (id: string, locale: string = 'es'): Promise<SaintRecord | null> => {
+    return fetchSaintByIdFromDb(id, locale)
+  },
+  ['saint_by_id_cache'],
+  { revalidate: 86400, tags: ['saints', 'saint_detail'] }
+)
