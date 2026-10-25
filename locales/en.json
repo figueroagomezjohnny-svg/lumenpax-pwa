@@ -57,7 +57,10 @@
   "Saints": {
     "title": "Saints and Prayers",
     "subtitle": "Intercessors, doctors, and models of holiness of the Universal Church.",
-    "search_placeholder": "Search saint, martyr, or patronage...",
+    "search_placeholder": "Search saint or Marian devotion...",
+    "search_by_name": "Search saint or Marian devotion...",
+    "saint_not_found": "Saint or Marian devotion not found",
+    "empty_state_desc": "We do not have this saint or Marian devotion on our list yet, but we are working to include more. Please check the spelling or try another search term.",
     "all_categories": "All",
     "catechism_prayers_title": "Catechism Prayers",
     "catechism_prayers_desc": "The 12 fundamental prayers of the Catholic Church",

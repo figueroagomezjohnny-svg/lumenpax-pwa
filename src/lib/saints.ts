@@ -843,6 +843,74 @@ export function fuzzySearchSaints(saints: SaintRecord[], query: string, locale: 
 }
 
 /**
+ * Búsqueda difusa limitada estrictamente al nombre de los santos (title, canonical_name).
+ * Excluye patronazgo, biografía u oraciones para cumplir con la regla de búsqueda exclusiva por nombre.
+ */
+export function searchSaintsByName(saints: SaintRecord[], query: string, locale: string = 'es'): SaintRecord[] {
+  const rawQ = (query || '').trim()
+  if (!rawQ) return saints
+
+  const q = normalizeSearchText(rawQ)
+  if (!q) return saints
+
+  const enriched = saints.map((s) => {
+    const trTitle = formatSaintTitle(s.saints_translations?.[0]?.title || s.title || s.canonical_name, locale)
+    return {
+      record: s,
+      title: trTitle,
+      canonical_name: s.canonical_name,
+      normTitle: normalizeSearchText(trTitle),
+      normCanonical: normalizeSearchText(s.canonical_name),
+    }
+  })
+
+  // 1. Coincidencias exactas por subcadena o tokens en el nombre
+  const exactMatches: SaintRecord[] = []
+  const seenIds = new Set<string>()
+  const queryTokens = q.split(/\s+/).filter(Boolean)
+
+  enriched.forEach((item) => {
+    const matchesAllTokens = queryTokens.length > 0 && queryTokens.every(tok =>
+      item.normTitle.includes(tok) || item.normCanonical.includes(tok)
+    )
+
+    if (
+      item.normTitle.includes(q) ||
+      item.normCanonical.includes(q) ||
+      matchesAllTokens
+    ) {
+      exactMatches.push(item.record)
+      seenIds.add(item.record.id)
+    }
+  })
+
+  // 2. Búsqueda difusa tolerante a errores tipográficos exclusivamente sobre los nombres
+  const fuse = new Fuse(enriched, {
+    keys: [
+      { name: 'normTitle', weight: 0.7 },
+      { name: 'title', weight: 0.6 },
+      { name: 'normCanonical', weight: 0.5 },
+      { name: 'canonical_name', weight: 0.4 },
+    ],
+    threshold: 0.4,
+    ignoreLocation: true,
+    minMatchCharLength: 2,
+  })
+
+  const fuzzyResults = fuse.search(q)
+  const results: SaintRecord[] = [...exactMatches]
+
+  fuzzyResults.forEach((res) => {
+    if (!seenIds.has(res.item.record.id)) {
+      seenIds.add(res.item.record.id)
+      results.push(res.item.record)
+    }
+  })
+
+  return results
+}
+
+/**
  * Búsqueda difusa para listas de texto simple (ej. POPULAR_PATRONS, POPULAR_MARIAN).
  */
 export function fuzzySearchStrings(items: string[], query: string, locale: string = 'es'): string[] {
