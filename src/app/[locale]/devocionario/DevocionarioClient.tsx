@@ -795,7 +795,7 @@ export default function DevocionarioClient({
                     }`}
                   >
                     <div className="min-w-0">
-                      <div className="font-serif font-bold text-sm truncate">
+                      <div className="font-serif font-bold text-sm line-clamp-2 leading-snug">
                         {data?.title || p.canonical_name}
                       </div>
                       <div className="text-[10px] font-mono opacity-70 truncate">

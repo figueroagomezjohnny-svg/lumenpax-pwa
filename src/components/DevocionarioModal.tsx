@@ -929,7 +929,7 @@ export default function DevocionarioModal({
                       className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
                     />
                     <div className="min-w-0">
-                      <span className="text-xs sm:text-sm font-serif font-bold text-[#D4AF37] block truncate">
+                      <span className="text-xs sm:text-sm font-serif font-bold text-[#D4AF37] block line-clamp-2 leading-snug">
                         {texts.morningPrayers.patron_saint.titleTemplate.replace("{name}", formattedPatronTitle)}
                       </span>
                     </div>
@@ -994,7 +994,7 @@ export default function DevocionarioModal({
                       className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
                     />
                     <div className="min-w-0">
-                      <span className="text-xs sm:text-sm font-serif font-bold text-indigo-300 block truncate">
+                      <span className="text-xs sm:text-sm font-serif font-bold text-indigo-300 block line-clamp-2 leading-snug">
                         {texts.nightPrayers.marian_devotion.titleTemplate.replace("{name}", formattedMarianTitle)}
                       </span>
                     </div>

@@ -1,8 +1,8 @@
 "use client"
-import React, { useState, useEffect, useRef, useMemo } from 'react'
+import React, { useState, useEffect, useRef, useMemo, useTransition } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Search, Filter, ChevronLeft, Sparkles, Shield, BookmarkCheck, Info, BookOpen, Plus, Check, X, Headphones, Pause, Volume2 } from 'lucide-react'
+import { Search, Filter, ChevronLeft, Sparkles, Shield, BookmarkCheck, Info, BookOpen, Plus, Check, X, Headphones, Pause, Volume2, Loader2 } from 'lucide-react'
 import type { DailyLiturgy } from '@/lib/liturgy'
 import LiturgyModal from '@/components/LiturgyModal'
 import ThemeToggle from '@/components/ThemeToggle'
@@ -83,7 +83,9 @@ export default function SantoralClient({
   dict?: Record<string, Record<string, string>>;
 }) {
   const sDict = dict?.Saints || {};
+  const [searchInput, setSearchInput] = useState("")
   const [search, setSearch] = useState("")
+  const [isPending, startTransition] = useTransition()
   const [category, setCategory] = useState("Todos")
   const [visibleCount, setVisibleCount] = useState(10)
   const [selectedSaint, setSelectedSaint] = useState<SaintRecord | null>(null)
@@ -291,14 +293,37 @@ export default function SantoralClient({
 
         <div className="flex flex-col gap-3">
           <div className="relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
             <input 
               type="text" 
               placeholder={sDict.search_placeholder || "Buscar santo, mártir o patronazgo..."}
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-[#EAE4D7] dark:bg-[#27272A] text-text-main text-sm border border-black/10 dark:border-transparent rounded-2xl pl-11 pr-4 py-3 outline-none placeholder:text-zinc-500 focus:border-[#D4AF37]/50 transition-colors"
+              value={searchInput}
+              onChange={(e) => {
+                const val = e.target.value;
+                setSearchInput(val);
+                startTransition(() => {
+                  setSearch(val);
+                });
+              }}
+              className="w-full bg-[#EAE4D7] dark:bg-[#27272A] text-text-main text-sm border border-black/10 dark:border-transparent rounded-2xl pl-11 pr-11 py-3 outline-none placeholder:text-zinc-500 focus:border-[#D4AF37]/50 transition-colors"
             />
+            {isPending ? (
+              <Loader2 size={18} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#D4AF37] animate-spin pointer-events-none" />
+            ) : searchInput ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchInput("");
+                  startTransition(() => {
+                    setSearch("");
+                  });
+                }}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 cursor-pointer transition-colors"
+                title="Limpiar búsqueda"
+              >
+                <X size={16} />
+              </button>
+            ) : null}
           </div>
 
           {/* Tarjeta destacada exclusiva para Oraciones del Catecismo */}
@@ -444,7 +469,7 @@ export default function SantoralClient({
 
             <div className="flex items-center justify-between gap-3 relative z-10">
               <div className="min-w-0">
-                <h3 className="text-sm sm:text-base font-serif font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors truncate">
+                <h3 className="text-sm sm:text-base font-serif font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors line-clamp-2 leading-snug">
                   {liturgy.celebrationTitle}
                 </h3>
                 <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5 flex items-center gap-1.5">
@@ -543,7 +568,12 @@ export default function SantoralClient({
       )}
 
       {/* Lista de Santos y Devociones */}
-      <div className="flex flex-col gap-2.5 mt-2">
+      <div 
+        key={`${search}_${category}`}
+        className={`flex flex-col gap-2.5 mt-2 animate-in fade-in duration-300 transition-opacity ${
+          isPending ? 'opacity-50' : 'opacity-100'
+        }`}
+      >
         {/* Cabecera cuando se buscan oraciones en modo 'Todos' */}
         {category === 'Todos' && filteredCatechismPrayers.length > 0 && (
           <div className="flex items-center gap-2 px-1 mt-1 mb-0.5">
@@ -664,11 +694,11 @@ export default function SantoralClient({
               }`}
             >
               <div className="flex flex-col gap-1.5 flex-1 min-w-0 pr-2">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className={`font-serif text-base transition-colors truncate ${isLocal ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37]'}`}>
+                <div className="flex items-start justify-between gap-2">
+                  <h3 className={`font-serif text-base transition-colors line-clamp-2 leading-snug ${isLocal ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37]'}`}>
                     {formatSaintTitle(s.saints_translations?.[0]?.title || s.title, locale)}
                   </h3>
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] shrink-0 bg-[#D4AF37]/10 px-2 py-0.5 rounded-full border border-[#D4AF37]/20">
+                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] shrink-0 bg-[#D4AF37]/10 px-2 py-0.5 rounded-full border border-[#D4AF37]/20 mt-0.5">
                     {s.formattedDate || formatFeastDate(s.feast_date, locale)}
                   </span>
                 </div>

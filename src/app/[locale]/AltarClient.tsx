@@ -1,10 +1,10 @@
 "use client"
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useTransition } from 'react';
 import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Crown, Info, User, Search, Pencil, MapPin, Calendar, Sun, Moon, Bell } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Crown, Info, User, Search, Pencil, MapPin, Calendar, Sun, Moon, Bell, Loader2 } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import type { DailyLiturgy } from '@/lib/liturgy';
@@ -151,6 +151,8 @@ export default function AltarClient({
 
   const [saintPickerType, setSaintPickerType] = useState<'patron' | 'marian' | null>(null);
   const [customSaintText, setCustomSaintText] = useState("");
+  const [saintSearchQuery, setSaintSearchQuery] = useState("");
+  const [isSaintSearchPending, startSaintSearchTransition] = useTransition();
 
   const t = (k: UiKey) => ui(locale, k);
   const [isSaving, setIsSaving] = useState(false);
@@ -516,6 +518,7 @@ export default function AltarClient({
     }
     setSaintPickerType(null);
     setCustomSaintText("");
+    setSaintSearchQuery("");
   };
 
   const openIntentions = (action: string) => {
@@ -633,18 +636,18 @@ export default function AltarClient({
     <div className="min-h-[100dvh] supports-[-webkit-touch-callout:none]:min-h-[-webkit-fill-available] flex flex-col w-full overflow-hidden font-sans bg-background text-text-main relative transition-colors duration-300">
       {/* Header / Barra Superior */}
       <header className="flex justify-between items-center px-4 py-2.5 sm:py-3.5 border-b border-[#E5DFD3] dark:border-white/5 relative z-20 backdrop-blur-md bg-background/90 dark:bg-[#121214]/90 shrink-0 transition-colors duration-300">
-        <div className="flex flex-col min-w-0">
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="flex flex-col min-w-0 flex-1 mr-2 sm:mr-4">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
              {isEditingName ? (
-               <form onSubmit={handleSaveName} className="flex gap-2 items-center">
-                  <span className="text-sm text-[#1C1917] dark:text-zinc-300 font-serif font-semibold shrink-0">{dict.Altar?.unnamed_altar || "Altar de"}</span>
+               <form onSubmit={handleSaveName} className="flex gap-1.5 sm:gap-2 items-center flex-wrap min-w-0">
+                  <span className="text-xs sm:text-sm text-[#1C1917] dark:text-zinc-300 font-serif font-semibold shrink-0">{dict.Altar?.unnamed_altar || "Altar de"}</span>
                   <input 
                     autoFocus 
                     type="text" 
                     value={nameInput}
                     onChange={(e) => setNameInput(e.target.value)}
                     placeholder={dict.Altar?.name_placeholder || "¿Cómo deseas ser llamado aquí?"} 
-                    className="bg-[#E5DFD3] dark:bg-black/60 border border-[#D4AF37] rounded-lg px-2.5 py-1 text-sm text-[#1C1917] dark:text-[#D4AF37] font-semibold w-32 sm:w-40 outline-none focus:ring-2 focus:ring-[#D4AF37]" 
+                    className="bg-[#E5DFD3] dark:bg-black/60 border border-[#D4AF37] rounded-lg px-2.5 py-1 text-xs sm:text-sm text-[#1C1917] dark:text-[#D4AF37] font-semibold w-28 sm:w-40 outline-none focus:ring-2 focus:ring-[#D4AF37]" 
                   />
                   <button 
                     type="submit" 
@@ -663,8 +666,8 @@ export default function AltarClient({
                   </button>
                </form>
              ) : (
-               <div className="flex items-center gap-2 min-w-0">
-                 <span className="text-base sm:text-xl font-serif tracking-wider text-[#1C1917] dark:text-[#D4AF37] font-bold truncate">
+               <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
+                 <span className="text-base sm:text-xl font-serif tracking-wider text-[#1C1917] dark:text-[#D4AF37] font-bold leading-tight break-words">
                    {dict.Altar?.unnamed_altar || "Altar de"} {userName || "Mi Hogar"}
                  </span>
                  <button
@@ -818,7 +821,7 @@ export default function AltarClient({
             <button
               type="button"
               onClick={() => handleGoToFicha('patron')}
-              className="text-center leading-tight line-clamp-2 truncate max-w-[105px] sm:max-w-[130px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+              className="text-center leading-snug line-clamp-2 max-w-[115px] sm:max-w-[140px] w-full text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
               title={`Ver ficha devocional de ${formatSaintTitle(patronTitle, locale)}`}
             >
               {formatSaintTitle(patronTitle, locale)}
@@ -912,7 +915,7 @@ export default function AltarClient({
             <button
               type="button"
               onClick={() => handleGoToFicha('marian')}
-              className="text-center leading-tight line-clamp-2 truncate max-w-[105px] sm:max-w-[130px] text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+              className="text-center leading-snug line-clamp-2 max-w-[115px] sm:max-w-[140px] w-full text-xs font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
               title={`Ver ficha devocional de ${formatSaintTitle(marianTitle, locale)}`}
             >
               {formatSaintTitle(marianTitle, locale)}
@@ -1117,10 +1120,10 @@ export default function AltarClient({
       {/* MODAL 2: SELECTOR VISUAL DE SANTOS Y ADVOCACIONES */}
       {saintPickerType && (
         <div className="fixed inset-0 z-[130] flex flex-col justify-end sm:justify-center sm:items-center pointer-events-auto">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setSaintPickerType(null)}></div>
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => { setSaintPickerType(null); setCustomSaintText(""); setSaintSearchQuery(""); }}></div>
           
           <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white rounded-t-3xl sm:rounded-3xl p-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pb-6 w-full max-w-md border-t sm:border border-[#D4AF37]/30 shadow-2xl animate-in slide-in-from-bottom-full duration-200 max-h-[85vh] flex flex-col">
-            <button onClick={() => setSaintPickerType(null)} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
+            <button onClick={() => { setSaintPickerType(null); setCustomSaintText(""); setSaintSearchQuery(""); }} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
               <X size={22} />
             </button>
             
@@ -1146,11 +1149,20 @@ export default function AltarClient({
                 <input
                   type="text"
                   value={customSaintText}
-                  onChange={(e) => setCustomSaintText(e.target.value)}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setCustomSaintText(val);
+                    startSaintSearchTransition(() => {
+                      setSaintSearchQuery(val);
+                    });
+                  }}
                   placeholder={saintPickerType === 'patron' ? "Buscar o escribir santo..." : "Buscar o escribir advocación..."}
-                  className="w-full bg-[#E5DFD3] dark:bg-black/50 border border-black/10 dark:border-white/10 rounded-xl pl-9 pr-3 py-2.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#E5DFD3] dark:bg-black/50 border border-black/10 dark:border-white/10 rounded-xl pl-9 pr-9 py-2.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#D4AF37]"
                   autoFocus
                 />
+                {isSaintSearchPending && (
+                  <Loader2 size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#D4AF37] animate-spin pointer-events-none" />
+                )}
               </div>
               <button
                 type="submit"
@@ -1162,9 +1174,14 @@ export default function AltarClient({
             </form>
             
             <div className="overflow-y-auto flex-1 pr-1 flex flex-col gap-2 mb-2">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div 
+                key={saintSearchQuery}
+                className={`grid grid-cols-1 sm:grid-cols-2 gap-2 animate-in fade-in duration-300 transition-opacity ${
+                  isSaintSearchPending ? 'opacity-50' : 'opacity-100'
+                }`}
+              >
                 {(() => {
-                  const query = customSaintText.trim();
+                  const query = saintSearchQuery.trim();
                   const rawDbList = initialSaints?.filter(s => 
                     saintPickerType === 'patron' ? s.category !== 'mariana' : s.category === 'mariana'
                   ) || [];
@@ -1193,7 +1210,7 @@ export default function AltarClient({
                         className="p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center gap-2.5 cursor-pointer py-3 h-auto min-h-[48px]"
                       >
                         {saint.image_url ? (
-                          <img src={saint.image_url} alt={saint.title} className="w-6 h-6 rounded-full object-cover shrink-0" />
+                          <img src={saint.image_url} alt={formatSaintTitle(saint.saints_translations?.[0]?.title || saint.title, locale)} className="w-6 h-6 rounded-full object-cover shrink-0" />
                         ) : (
                           <div className="w-6 h-6 rounded-full bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
                             {saintPickerType === 'patron' ? (
@@ -1203,7 +1220,7 @@ export default function AltarClient({
                             )}
                           </div>
                         )}
-                        <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">{saint.title}</span>
+                        <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">{formatSaintTitle(saint.saints_translations?.[0]?.title || saint.title, locale)}</span>
                       </button>
                     ));
                   }

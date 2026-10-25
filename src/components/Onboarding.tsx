@@ -671,7 +671,7 @@ export default function Onboarding({
                 <div className="w-8 h-12 rounded-t-full bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center text-[10px] text-[#D4AF37]">
                   †
                 </div>
-                <span className="text-[11px] font-serif text-zinc-300 mt-1 truncate max-w-[100px]">
+                <span className="text-[11px] font-serif text-zinc-300 mt-1 line-clamp-2 text-center leading-snug max-w-[110px]">
                   {effectivePatron}
                 </span>
               </div>
@@ -687,7 +687,7 @@ export default function Onboarding({
                 <div className="w-8 h-12 rounded-t-full bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center text-[10px] text-[#D4AF37]">
                   M
                 </div>
-                <span className="text-[11px] font-serif text-zinc-300 mt-1 truncate max-w-[100px]">
+                <span className="text-[11px] font-serif text-zinc-300 mt-1 line-clamp-2 text-center leading-snug max-w-[110px]">
                   {effectiveMarian}
                 </span>
               </div>
