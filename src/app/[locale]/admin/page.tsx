@@ -58,6 +58,7 @@ import {
   EyeOff,
   Star,
   Download,
+  Zap,
 } from 'lucide-react';
 
 interface SaintAdminItem {
@@ -191,6 +192,7 @@ export default function BunkerAdminPage() {
   const [saintsSearch, setSaintsSearch] = useState('');
   const [inputUrls, setInputUrls] = useState<Record<string, string>>({});
   const [savingStatus, setSavingStatus] = useState<Record<string, 'idle' | 'saving' | 'saved' | 'error'>>({});
+  const [isSyncingAllMissing, setIsSyncingAllMissing] = useState(false);
 
   // Diálogos de Santoral
   const [isSaintDialogOpen, setIsSaintDialogOpen] = useState(false);
@@ -485,20 +487,71 @@ export default function BunkerAdminPage() {
   // =========================================================================
   // HANDLERS SANTORAL
   // =========================================================================
+  const handleSyncMissingImages = async () => {
+    setIsSyncingAllMissing(true);
+    setToast({ type: 'success', message: 'Iniciando sincronización de retratos oficiales en segundo plano...' });
+    try {
+      const res = await fetch('/api/admin/saint-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ syncAllMissing: true }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setToast({
+          type: 'success',
+          message: data.message || `Sincronizados ${data.updatedCount || 0} retratos.`,
+        });
+        await loadSaints();
+      } else {
+        setToast({ type: 'error', message: data.error || 'Error al sincronizar imágenes.' });
+      }
+    } catch {
+      setToast({ type: 'error', message: 'Error de conexión al sincronizar imágenes.' });
+    } finally {
+      setIsSyncingAllMissing(false);
+    }
+  };
+
   const handleUpdateSaintImage = async (id: string) => {
     const cleanUrl = (inputUrls[id] || '').trim();
+    const saint = saints.find((s) => s.id === id);
     setSavingStatus((prev) => ({ ...prev, [id]: 'saving' }));
-    const res = await updateSaintImageUrlAction(id, cleanUrl || null);
-    if (res.success) {
-      setSaints((prev) =>
-        prev.map((s) => (s.id === id ? { ...s, image_url: cleanUrl || null } : s))
-      );
-      setSavingStatus((prev) => ({ ...prev, [id]: 'saved' }));
-      setToast({ type: 'success', message: 'URL de imagen actualizada correctamente.' });
-      setTimeout(() => setSavingStatus((prev) => ({ ...prev, [id]: 'idle' })), 2500);
-    } else {
+
+    try {
+      // Pasa siempre por /api/admin/saint-image para recortar inteligentemente a 3:4 centrado en rostro,
+      // optimizar a WebP y alojar en Supabase Storage (bucket sacred_art)
+      const res = await fetch('/api/admin/saint-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          saintId: id,
+          canonicalName: saint?.canonical_name || '',
+          customImageUrl: cleanUrl || undefined,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (data.success && data.imageUrl) {
+        setSaints((prev) =>
+          prev.map((s) => (s.id === id ? { ...s, image_url: data.imageUrl } : s))
+        );
+        setInputUrls((prev) => ({ ...prev, [id]: data.imageUrl }));
+        setSavingStatus((prev) => ({ ...prev, [id]: 'saved' }));
+        setToast({
+          type: 'success',
+          message: `✓ Imagen optimizada (600x800 WebP, ${data.sizeKb} KB) y guardada en sacred_art.`,
+        });
+        setTimeout(() => setSavingStatus((prev) => ({ ...prev, [id]: 'idle' })), 2500);
+      } else {
+        setSavingStatus((prev) => ({ ...prev, [id]: 'error' }));
+        setToast({ type: 'error', message: data.error || 'Error al procesar la imagen.' });
+      }
+    } catch (err: unknown) {
       setSavingStatus((prev) => ({ ...prev, [id]: 'error' }));
-      setToast({ type: 'error', message: res.error || 'Error al actualizar imagen.' });
+      const msg = err instanceof Error ? err.message : 'Error de conexión';
+      setToast({ type: 'error', message: `Fallo al optimizar imagen: ${msg}` });
     }
   };
 
@@ -1411,17 +1464,30 @@ export default function BunkerAdminPage() {
                     />
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setDevotionForm(INITIAL_DEVOTION_FORM);
-                      setIsSaintDialogOpen(true);
-                    }}
-                    className="bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
-                  >
-                    <Plus size={14} />
-                    <span>+ Nueva Devoción (6 Idiomas)</span>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleSyncMissingImages}
+                      disabled={isSyncingAllMissing}
+                      className="bg-amber-950/40 hover:bg-amber-900/60 border border-[#D4AF37]/60 text-[#D4AF37] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50"
+                      title="Sincronizar y optimizar retratos oficiales en 600x800 WebP para todos los santos sin foto"
+                    >
+                      <Zap size={14} className={isSyncingAllMissing ? 'animate-spin' : ''} />
+                      <span>{isSyncingAllMissing ? 'Sincronizando...' : '⚡ Sincronizar Imágenes Faltantes'}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDevotionForm(INITIAL_DEVOTION_FORM);
+                        setIsSaintDialogOpen(true);
+                      }}
+                      className="bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
+                    >
+                      <Plus size={14} />
+                      <span>+ Nueva Devoción (6 Idiomas)</span>
+                    </button>
+                  </div>
                 </div>
 
                 {/* Grid de Santos */}
@@ -1434,15 +1500,16 @@ export default function BunkerAdminPage() {
                         className="bg-[#18181B] border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between gap-4"
                       >
                         <div className="flex items-start gap-3">
-                          <div className="w-14 h-18 rounded-lg overflow-hidden bg-zinc-900 shrink-0 border border-zinc-700">
+                          {/* Miniatura con arco de Altar rounded-t-full a escala 3:4 */}
+                          <div className="w-12 h-16 rounded-t-full overflow-hidden bg-zinc-900 shrink-0 border border-[#D4AF37]/40 relative shadow-sm">
                             {saint.image_url ? (
                               <LiturgicalImage
                                 src={saint.image_url}
                                 alt={saint.canonical_name}
-                                className="w-full h-full object-cover"
+                                className="w-full h-full object-cover object-top"
                               />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center text-zinc-600 text-xs">
+                              <div className="w-full h-full flex items-center justify-center text-zinc-600 text-[10px] text-center px-1 font-serif">
                                 Sin foto
                               </div>
                             )}
