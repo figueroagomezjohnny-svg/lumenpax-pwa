@@ -38,36 +38,51 @@ export async function generateMetadata({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams?: Promise<{ id?: string; cat?: string }>;
+  searchParams?: Promise<{ id?: string; cat?: string; grace?: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
   const resolved = searchParams ? await searchParams : {};
   const intentionId = resolved.id;
   const categoryKey = resolved.cat;
+  const isGrace = resolved.grace === '1' || resolved.grace === 'true';
 
   const metaLocale = INTERCESSION_METADATA[locale] || INTERCESSION_METADATA.es;
   let pageTitle = metaLocale.base;
   let pageDesc = metaLocale.desc;
+  let ogCategory = categoryKey || 'world_peace_wisdom';
+  let prayersCount = 0;
 
   if (intentionId) {
     try {
       const intention = await getIntentionByIdAction(intentionId, locale);
       if (intention) {
-        pageTitle = `${intention.title} · Cadena de Oración | LumenPax`;
-        pageDesc = intention.description || pageDesc;
+        if (isGrace || intention.is_granted || intention.category_key === 'thanksgiving') {
+          pageTitle = `🕊️ Acción de Gracias: «${intention.title}» | LumenPax`;
+          pageDesc = `Damos gracias a Dios por los frutos de esta oración en LumenPax. Únete a nuestra alabanza comunitaria.`;
+        } else {
+          pageTitle = `${intention.title} · Cadena de Oración | LumenPax`;
+          pageDesc = intention.description || pageDesc;
+        }
+        ogCategory = intention.category_key || 'thanksgiving';
+        prayersCount = intention.prayers_count || 0;
       }
     } catch {
       // fallback
     }
   } else if (categoryKey) {
-    pageTitle = `Intención en Oración · LumenPax`;
+    if (isGrace) {
+      pageTitle = `🕊️ Acción de Gracias — Oración Escuchada · LumenPax`;
+      pageDesc = `Damos gracias a Dios por los frutos de la oración en LumenPax. Únete a nuestra alabanza.`;
+    } else {
+      pageTitle = `Intención en Oración · LumenPax`;
+    }
   }
 
-  const ogImageUrl = `/api/og/estampa?title=${encodeURIComponent(
+  const ogImageUrl = `/api/og/causa?title=${encodeURIComponent(
     pageTitle
-  )}&text=${encodeURIComponent(pageDesc)}&subtitle=${encodeURIComponent(
-    'Intercesión Litúrgica'
-  )}&format=og&locale=${locale}`;
+  )}&category=${encodeURIComponent(ogCategory)}&locale=${locale}&prayers=${prayersCount}${
+    isGrace ? '&grace=1' : ''
+  }`;
 
   return {
     title: pageTitle,
@@ -99,7 +114,7 @@ export default async function IntercesionPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams?: Promise<{ id?: string; cat?: string }>;
+  searchParams?: Promise<{ id?: string; cat?: string; grace?: string }>;
 }) {
   const { locale } = await params;
 

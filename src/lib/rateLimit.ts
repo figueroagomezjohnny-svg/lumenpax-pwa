@@ -145,20 +145,24 @@ export function checkRateLimit(
   };
 }
 
+import type { SupportedLocale } from '@/i18n';
+
 /**
- * Mensajes de rate limit sobrios y litúrgicos en los 6 idiomas oficiales.
+ * Mensajes de rate limit sobrios y litúrgicos en los 8 idiomas oficiales.
  */
-export const RATE_LIMIT_MESSAGES: Record<string, string> = {
+export const RATE_LIMIT_MESSAGES: Record<SupportedLocale, string> = {
   es: 'Demasiadas solicitudes. Por favor, espera un minuto antes de reintentar.',
   en: 'Too many requests. Please wait a minute before retrying.',
   pt: 'Muitas solicitações. Por favor, aguarde um minuto antes de tentar novamente.',
   it: 'Troppe richieste. Ti preghiamo di attendere un minuto prima di riprovare.',
   fr: 'Trop de requêtes. Veuillez patienter une minute avant de réessayer.',
   pl: 'Zbyt wiele żądań. Odczekaj minutę przed ponowną próbą.',
+  de: 'Zu viele Anfragen. Bitte warten Sie eine Minute, bevor Sie es erneut versuchen.',
+  tl: 'Masyadong maraming kahilingan. Mangyaring maghintay ng isang minuto bago sumubok muli.',
 };
 
 export function getRateLimitMessage(locale = 'es'): string {
-  const cleanLang = (locale || 'es').toLowerCase().substring(0, 2);
+  const cleanLang = (locale || 'es').toLowerCase().substring(0, 2) as SupportedLocale;
   return RATE_LIMIT_MESSAGES[cleanLang] || RATE_LIMIT_MESSAGES.es;
 }
 

@@ -81,16 +81,20 @@ export interface NewDevotionForm {
   translations: Record<string, TranslationFormData>;
 }
 
-const SUPPORTED_LOCALES = [
-  { code: 'es', label: 'Español', flag: '🇪🇸' },
-  { code: 'en', label: 'English', flag: '🇺🇸' },
-  { code: 'pt', label: 'Português', flag: '🇧🇷' },
-  { code: 'it', label: 'Italiano', flag: '🇮🇹' },
-  { code: 'fr', label: 'Français', flag: '🇫🇷' },
-  { code: 'pl', label: 'Polski', flag: '🇵🇱' },
-] as const;
+import {
+  SUPPORTED_LOCALES as CENTRAL_SUPPORTED_LOCALES,
+  type SupportedLocale,
+  LOCALE_NAMES,
+  LOCALE_FLAGS,
+} from '@/i18n';
 
-type SupportedLocaleCode = typeof SUPPORTED_LOCALES[number]['code'];
+const SUPPORTED_LOCALES = CENTRAL_SUPPORTED_LOCALES.map((code) => ({
+  code,
+  label: LOCALE_NAMES[code],
+  flag: LOCALE_FLAGS[code],
+}));
+
+type SupportedLocaleCode = SupportedLocale;
 
 const CATEGORY_LABELS: Record<string, string> = {
   health: 'Salud y Sanación',
@@ -354,9 +358,13 @@ export default function BunkerAdminPage() {
       case 'it':
         return `Accendiamo un cero in veglia per ${title}. Per quale fratello o familiare preghiamo oggi? Scrivi il suo nome qui sotto per unirlo alla nostra preghiera comunitaria.`;
       case 'fr':
-        return `Nous allumons un cierge en veillée pour ${title}. Pour quel proche ou membre de la famille prions-nous aujourd'hui ? Écrivez son nom ci-dessous pour l'unir à notre prière communautaire.`;
+        return `Nous allumons un cierge en veillée pour ${title}. Pour quel proche ou membre de la famille prions-nous aujourd'hui ? Écrivez son nom ci-dessous para l'unir à notre prière communautaire.`;
       case 'pl':
         return `Zapalamy świecę na czuwaniu w intencji ${title}. Za którego brata lub członka rodziny modlimy się dzisiaj? Napisz jego imię poniżej, aby dołączyć go do naszej wspólnej modlitwy.`;
+      case 'de':
+        return `Wir zünden eine Kerze zur Wache für ${title} an. Für welchen Angehörigen oder welches Familienmitglied beten wir heute? Schreiben Sie den Namen unten, um sich unserem Gemeinschaftsgebet anzuschließen.`;
+      case 'tl':
+        return `Nagsisindi tayo ng kandila sa pagbabantay para sa ${title}. Para sa sinong kapatid o miyembro ng pamilya tayo nananalangin ngayon? Isulat ang kanilang pangalan sa ibaba upang makasama sa ating pananalangin ng komunidad.`;
       case 'es':
       default:
         return `Encendemos un cirio en vigilia por ${title}. ¿Por qué hermano o familiar pedimos hoy? Escribe su nombre abajo para sumarlo a nuestra oración comunitaria.`;
@@ -376,6 +384,10 @@ export default function BunkerAdminPage() {
         return `Rejoignez la veillée et allumez votre cierge sur l'Autel Communautaire : ${url}`;
       case 'pl':
         return `Dołącz do czuwania i zapal swoją świecę na Ołtarzu Wspólnotowym: ${url}`;
+      case 'de':
+        return `Schließen Sie sich der Gebetswache an und zünden Sie Ihre Kerze am Gemeinschaftsaltar an: ${url}`;
+      case 'tl':
+        return `Sumali sa pagbabantay at sindihan ang iyong kandila sa Altar ng Komunidad: ${url}`;
       case 'es':
       default:
         return `Únete a la vigilia y enciende tu cirio en el Altar Comunitario: ${url}`;

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
 import { sanitizeOrCreateUserToken, isValidUserToken } from '@/lib/security';
+import { isSupportedLocale } from '@/i18n';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
 
     const body: CheckoutRequestBody = await request.json().catch(() => ({}));
     const rawLocale = typeof body.locale === 'string' ? body.locale.toLowerCase().trim() : 'es';
-    const locale = ['es', 'en', 'pt', 'it', 'fr', 'pl'].includes(rawLocale) ? rawLocale : 'es';
+    const locale = isSupportedLocale(rawLocale) ? rawLocale : 'es';
 
     const cleanUserToken = sanitizeOrCreateUserToken(body.user_token);
     if (!isValidUserToken(cleanUserToken)) {

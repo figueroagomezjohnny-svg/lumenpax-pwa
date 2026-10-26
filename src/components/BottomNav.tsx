@@ -4,19 +4,23 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Church, Users, BookOpen, Shield } from 'lucide-react';
 
-const INTERCESSION_FALLBACKS: Record<string, string> = {
+import { isSupportedLocale, type SupportedLocale } from '@/i18n';
+
+const INTERCESSION_FALLBACKS: Record<SupportedLocale, string> = {
   en: 'Intercession',
   pt: 'Intercessão',
   it: 'Intercessione',
   fr: 'Intercession',
   pl: 'Wstawiennictwo',
+  de: 'Fürbitte',
+  tl: 'Pamamagitan',
   es: 'Intercesión'
 };
 
 function getNavItemClassName(isActive: boolean): string {
   const activeStyles = 'text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15';
   const inactiveStyles = 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200';
-  return `flex flex-col items-center gap-1 py-1 px-1.5 w-full min-h-[48px] justify-center rounded-xl transition-all ${
+  return `flex flex-col items-center gap-1 py-1 px-1 w-full min-h-[48px] justify-center rounded-xl transition-all overflow-hidden ${
     isActive ? activeStyles : inactiveStyles
   }`;
 }
@@ -24,8 +28,12 @@ function getNavItemClassName(isActive: boolean): string {
 export default function BottomNav({ locale, dict }: { locale: string; dict: Record<string, string> }) {
   const pathname = usePathname();
 
-  // Pantallas de inmersión completa (Oración guiada e invitación): sin barra inferior (Early Return)
-  if (pathname.startsWith(`/${locale}/rezo`) || pathname.startsWith(`/${locale}/invitacion`)) {
+  // Pantallas de inmersión completa (Oración guiada, invitación y widgets embebidos): sin barra inferior (Early Return)
+  if (
+    pathname.startsWith(`/${locale}/rezo`) ||
+    pathname.startsWith(`/${locale}/invitacion`) ||
+    pathname.includes('/embed')
+  ) {
     return null;
   }
 
@@ -35,7 +43,9 @@ export default function BottomNav({ locale, dict }: { locale: string; dict: Reco
   const isSantoral = pathname.startsWith(`/${locale}/santoral`);
   const isCustodios = pathname.startsWith(`/${locale}/ajustes`);
 
-  const intercessionLabel = dict?.intercession || INTERCESSION_FALLBACKS[locale] || 'Intercesión';
+  const intercessionLabel =
+    dict?.intercession ||
+    (isSupportedLocale(locale) ? INTERCESSION_FALLBACKS[locale] : INTERCESSION_FALLBACKS.es);
   const custodiansLabel = dict?.custodians || dict?.settings || 'Custodios';
 
   return (
@@ -47,7 +57,7 @@ export default function BottomNav({ locale, dict }: { locale: string; dict: Reco
           className={getNavItemClassName(isAltar)}
         >
           <Church size={22} strokeWidth={isAltar ? 2.5 : 2} />
-          <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full">
+          <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full w-full block px-0.5">
             {dict?.altar || 'Altar'}
           </span>
         </Link>
@@ -58,7 +68,7 @@ export default function BottomNav({ locale, dict }: { locale: string; dict: Reco
           className={getNavItemClassName(isIntercesion)}
         >
           <Users size={22} strokeWidth={isIntercesion ? 2.5 : 2} />
-          <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full">
+          <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full w-full block px-0.5">
             {intercessionLabel}
           </span>
         </Link>
@@ -69,7 +79,7 @@ export default function BottomNav({ locale, dict }: { locale: string; dict: Reco
           className={getNavItemClassName(isSantoral)}
         >
           <BookOpen size={22} strokeWidth={isSantoral ? 2.5 : 2} />
-          <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full">
+          <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full w-full block px-0.5">
             {dict?.saints || dict?.santoral || 'Santoral'}
           </span>
         </Link>
@@ -82,7 +92,7 @@ export default function BottomNav({ locale, dict }: { locale: string; dict: Reco
           className={getNavItemClassName(isCustodios)}
         >
           <Shield size={22} strokeWidth={isCustodios ? 2.5 : 2} />
-          <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full">
+          <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full w-full block px-0.5">
             {custodiansLabel}
           </span>
         </Link>

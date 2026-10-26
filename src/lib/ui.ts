@@ -1,24 +1,24 @@
-/**
- * Cadenas de interfaz compartidas por los componentes cliente (Altar, Oración, ...).
- * Paridad: es, en, pt, it, fr, pl. Fallback automático a inglés (`en`).
- * El latín NO es idioma de interfaz (solo conmutador litúrgico de oraciones).
- * Terminología: toda acción de orar usa la raíz "Oración / Prayer / Oração / Preghiera / Prière / Modlitwa".
- */
+import { SUPPORTED_LOCALES, isSupportedLocale, type SupportedLocale } from '@/i18n';
 
-type Lang = 'es' | 'en' | 'pt' | 'it' | 'fr' | 'pl';
-type Entry = Record<Lang, string>;
+type Lang = SupportedLocale;
+type Entry = Partial<Record<SupportedLocale, string>> & Record<'es' | 'en', string>;
 
 const S = {
   // ── Módulo de la Oración (Rosario) ──────────────────────────────────────
   back_to_altar: { es: 'Volver al Altar', en: 'Back to the Altar', pt: 'Voltar ao Altar', it: "Torna all'Altare", fr: "Retour à l'Autel", pl: 'Wróć do Ołtarza' },
   altar_short: { es: 'Altar', en: 'Altar', pt: 'Altar', it: 'Altare', fr: 'Autel', pl: 'Ołtarz' },
   prayer_again: { es: 'Orar nuevamente', en: 'Pray again', pt: 'Orar novamente', it: 'Prega di nuovo', fr: 'Prier à nouveau', pl: 'Módl się ponownie' },
-  completed_title: { es: '¡Santo Rosario completado!', en: 'Holy Rosary completed!', pt: 'Santo Rosário concluído!', it: 'Santo Rosario completato!', fr: 'Saint Rosaire accompli !', pl: 'Święty Różaniec ukończony!' },
+  completed_title: { es: '¡Santo Rosario completado!', en: 'Holy Rosary completed!', pt: 'Santo Rosário concluído!', it: 'Santo Rosario completato!', fr: 'Saint Rosaire accompli !', pl: 'Święty Różaniec ukończony!', de: 'Heiliger Rosenkranz vollendet!', tl: 'Natapos ang Santo Rosaryo!' },
+  chaplet_completed_title: { es: '¡Coronilla de la Misericordia completada!', en: 'Divine Mercy Chaplet completed!', pt: 'Terço da Misericórdia concluído!', it: 'Coroncina della Misericordia completata!', fr: 'Chapelet de la Miséricorde accompli !', pl: 'Koronka do Miłosierdzia ukończona!', de: 'Barmherzigkeitsrosenkranz vollendet!', tl: 'Natapos ang Koronilya sa Banal na Awa!' },
   your_intention: { es: 'Tu intención ofrecida:', en: 'Your offered intention:', pt: 'Sua intenção oferecida:', it: 'La tua intenzione offerta:', fr: 'Ton intention offerte :', pl: 'Twoja ofiarowana intencja:' },
   offered_for: { es: 'Ofrecido por:', en: 'Offered for:', pt: 'Oferecido por:', it: 'Offerto per:', fr: 'Offert pour :', pl: 'Ofiarowane w intencji:' },
   next_bead: { es: 'Avanzar cuenta', en: 'Next bead', pt: 'Avançar conta', it: 'Avanti', fr: 'Grain suivant', pl: 'Następny paciorek' },
   prev_bead: { es: 'Anterior', en: 'Previous', pt: 'Anterior', it: 'Indietro', fr: 'Précédent', pl: 'Poprzedni' },
-  finish_rosary: { es: 'Concluir Santo Rosario', en: 'Finish Holy Rosary', pt: 'Concluir Santo Rosário', it: 'Concludi il Santo Rosario', fr: 'Conclure le Saint Rosaire', pl: 'Zakończ Święty Różaniec' },
+  finish_rosary: { es: 'Concluir Santo Rosario', en: 'Finish Holy Rosary', pt: 'Concluir Santo Rosário', it: 'Concludi il Santo Rosario', fr: 'Conclure le Saint Rosaire', pl: 'Zakończ Święty Różaniec', de: 'Rosenkranz abschließen', tl: 'Tapusin ang Santo Rosaryo' },
+  finish_chaplet: { es: 'Concluir Coronilla', en: 'Finish Chaplet', pt: 'Concluir Terço', it: 'Concludi la Coroncina', fr: 'Conclure le Chapelet', pl: 'Zakończ Koronkę', de: 'Barmherzigkeitsrosenkranz abschließen', tl: 'Tapusin ang Koronilya' },
+  chaplet_mode: { es: 'Divina Misericordia', en: 'Divine Mercy', pt: 'Divina Misericórdia', it: 'Divina Misericordia', fr: 'Divine Miséricorde', pl: 'Miłosierdzie Boże', de: 'Barmherzigkeit', tl: 'Banal na Awa' },
+  rosary_mode: { es: 'Santo Rosario', en: 'Holy Rosary', pt: 'Santo Rosário', it: 'Santo Rosario', fr: 'Saint Rosaire', pl: 'Święty Różaniec', de: 'Rosenkranz', tl: 'Santo Rosaryo' },
+  refuge_psalms: { es: 'Salmos de Consuelo y Protección', en: 'Psalms of Comfort & Protection', pt: 'Salmos de Consolo e Proteção', it: 'Salmi di Conforto e Protezione', fr: 'Psaumes de Réconfort et Protection', pl: 'Psalmy Pocieszenia i Ochrony', de: 'Zufluchtspsalmen', tl: 'Mga Salmo ng Kanlungan' },
   restart: { es: 'Reiniciar desde la primera cuenta', en: 'Restart from the first bead', pt: 'Reiniciar da primeira conta', it: 'Ricomincia dal primo grano', fr: 'Recommencer au premier grain', pl: 'Zacznij od pierwszego paciorka' },
   audio_toggle: { es: 'Audio coral', en: 'Choral audio', pt: 'Áudio coral', it: 'Audio corale', fr: 'Audio choral', pl: 'Audio chóralne' },
   audio_unavailable: { es: 'Audio coral aún no disponible', en: 'Choral audio not available yet', pt: 'Áudio coral ainda indisponível', it: 'Audio corale non ancora disponibile', fr: 'Audio choral pas encore disponible', pl: 'Audio chóralne jeszcze niedostępne' },
@@ -111,13 +111,12 @@ const S = {
 
 export type UiKey = keyof typeof S;
 
-const SUPPORTED: Lang[] = ['es', 'en', 'pt', 'it', 'fr', 'pl'];
-
 /** Idioma de interfaz válido; cualquier otro (incluido `la`) cae a inglés. */
-export function uiLang(locale: string): Lang {
-  return (SUPPORTED as string[]).includes(locale) ? (locale as Lang) : 'en';
+export function uiLang(locale: string): SupportedLocale {
+  return isSupportedLocale(locale) ? locale : 'en';
 }
 
 export function ui(locale: string, key: UiKey): string {
-  return S[key][uiLang(locale)] ?? S[key].en;
+  const entry = S[key] as Entry;
+  return entry[uiLang(locale)] ?? entry.en;
 }

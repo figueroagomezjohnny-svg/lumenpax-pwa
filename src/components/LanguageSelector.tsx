@@ -3,7 +3,7 @@
 import type { ChangeEvent } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 
-const SUPPORTED_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'la'] as const;
+import { SUPPORTED_LOCALES, type SupportedLocale } from '@/i18n';
 
 export default function LanguageSelector({ currentLocale }: { currentLocale: string }) {
   const router = useRouter();
@@ -37,7 +37,8 @@ export default function LanguageSelector({ currentLocale }: { currentLocale: str
         <option value="it" className="bg-[#F3EFE6] text-[#1C1917] dark:bg-[#121214] dark:text-white">IT</option>
         <option value="fr" className="bg-[#F3EFE6] text-[#1C1917] dark:bg-[#121214] dark:text-white">FR</option>
         <option value="pl" className="bg-[#F3EFE6] text-[#1C1917] dark:bg-[#121214] dark:text-white">PL</option>
-        <option value="la" className="bg-[#F3EFE6] text-[#1C1917] dark:bg-[#121214] dark:text-white">LA</option>
+        <option value="de" className="bg-[#F3EFE6] text-[#1C1917] dark:bg-[#121214] dark:text-white">DE</option>
+        <option value="tl" className="bg-[#F3EFE6] text-[#1C1917] dark:bg-[#121214] dark:text-white">TL</option>
       </select>
       <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-zinc-500 dark:text-zinc-400">
         <svg width="8" height="5" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">

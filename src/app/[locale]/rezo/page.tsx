@@ -2,12 +2,27 @@
 
 import React, { useState, useEffect, useRef, use } from 'react';
 import Link from 'next/link';
-import { PRAYERS, getMysteryOfTheDay } from './prayers';
-import { RotateCcw, ChevronLeft, ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Headphones, Pause, BellOff, X, Shield } from 'lucide-react';
+import { PRAYERS, getMysteryOfTheDay, DIVINE_MERCY_PRAYERS } from './prayers';
+import { RotateCcw, ChevronLeft, ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Headphones, Pause, BellOff, X, Shield, BookOpen } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import { mysteryAudioKey, type PrayerAudioKey } from '@/lib/audioMap';
 import { useRosaryAudio } from '@/hooks/useRosaryAudio';
+
+import { isSupportedLocale, type SupportedLocale } from '@/i18n';
+
+export type PrayerMode = 'rosary' | 'chaplet';
+
+const PRAYER_MODE_LABELS: Record<SupportedLocale, { rosary: string; chaplet: string }> = {
+  es: { rosary: 'Santo Rosario', chaplet: 'Divina Misericordia' },
+  en: { rosary: 'Holy Rosary', chaplet: 'Divine Mercy' },
+  pt: { rosary: 'Santo Rosário', chaplet: 'Divina Misericórdia' },
+  it: { rosary: 'Santo Rosario', chaplet: 'Divina Misericordia' },
+  fr: { rosary: 'Saint Rosaire', chaplet: 'Divine Miséricorde' },
+  pl: { rosary: 'Różaniec Święty', chaplet: 'Miłosierdzie Boże' },
+  de: { rosary: 'Rosenkranz', chaplet: 'Barmherzigkeit' },
+  tl: { rosary: 'Santo Rosaryo', chaplet: 'Banal na Awa' },
+};
 
 const MYSTERY_NAMES: Record<string, Record<string, string>> = {
   joyful: {
@@ -17,6 +32,8 @@ const MYSTERY_NAMES: Record<string, Record<string, string>> = {
     it: "Misteri Gaudiosi (Lunedì e Sabato)",
     fr: "Mystères Joyeux (Lundi et Samedi)",
     pl: "Tajemnice Radosne (Poniedziałek i Sobota)",
+    de: "Freudenreiche Geheimnisse (Montag & Samstag)",
+    tl: "Mahiwagang Tuwa (Lunes at Sabado)",
   },
   sorrowful: {
     es: "Misterios Dolorosos (Martes y Viernes)",
@@ -25,6 +42,8 @@ const MYSTERY_NAMES: Record<string, Record<string, string>> = {
     it: "Misteri Dolorosi (Martedì e Venerdì)",
     fr: "Mystères Douloureux (Mardi et Vendredi)",
     pl: "Tajemnice Bolesne (Wtorek i Piątek)",
+    de: "Schmerzhafte Geheimnisse (Dienstag & Freitag)",
+    tl: "Mahiwagang Hapis (Martes at Biyernes)",
   },
   glorious: {
     es: "Misterios Gloriosos (Miércoles y Domingo)",
@@ -33,6 +52,8 @@ const MYSTERY_NAMES: Record<string, Record<string, string>> = {
     it: "Misteri Gloriosi (Mercoledì e Domenica)",
     fr: "Mystères Glorieux (Mercredi et Dimanche)",
     pl: "Tajemnice Chwalebne (Środa i Niedziela)",
+    de: "Glorreiche Geheimnisse (Mittwoch & Sonntag)",
+    tl: "Mahiwagang Luwalhati (Miyerkules at Linggo)",
   },
   luminous: {
     es: "Misterios Luminosos (Jueves)",
@@ -41,6 +62,8 @@ const MYSTERY_NAMES: Record<string, Record<string, string>> = {
     it: "Misteri Luminosi (Giovedì)",
     fr: "Mystères Lumineux (Jeudi)",
     pl: "Tajemnice Światła (Czwartek)",
+    de: "Lichtreiche Geheimnisse (Donnerstag)",
+    tl: "Mahiwagang Liwanag (Huwebes)",
   },
 };
 
@@ -49,6 +72,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const t = (k: UiKey) => ui(params.locale, k);
   
   const [displayLocale, setDisplayLocale] = useState(params.locale);
+  const [prayerMode, setPrayerMode] = useState<PrayerMode>('rosary');
   const [beadIndex, setBeadIndex] = useState(0);
   const [mysteryType] = useState<'joyful'|'sorrowful'|'glorious'|'luminous'>(() => getMysteryOfTheDay(new Date()));
   const [fontSizeLevel, setFontSizeLevel] = useState<number>(1); // 0: 16px, 1: 18px, 2: 21px, 3: 24px
@@ -98,6 +122,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   };
 
   const texts = PRAYERS[displayLocale] || PRAYERS.es;
+  const dmTexts = DIVINE_MERCY_PRAYERS[displayLocale] || DIVINE_MERCY_PRAYERS.es;
+
+  const modeLabels = isSupportedLocale(params.locale) ? PRAYER_MODE_LABELS[params.locale] : PRAYER_MODE_LABELS.es;
+  const headerTitle = prayerMode === 'chaplet' ? dmTexts.title : texts.title;
 
   const activeLang = displayLocale === 'la' ? params.locale : displayLocale;
   const mysteryNames: Record<string, string> = {
@@ -137,6 +165,41 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     
     return seq;
   }, [texts, mysteryType, params.locale]);
+
+  // Estructura Canónica de Santa Faustina Kowalska para la Coronilla de la Divina Misericordia (79 estados)
+  const divineMercySequence = React.useMemo(() => {
+    const dm = DIVINE_MERCY_PRAYERS[displayLocale] || DIVINE_MERCY_PRAYERS.es;
+    const seq: { name: string; text: string; audioKey: PrayerAudioKey }[] = [];
+    const L = params.locale;
+    const u = (k: UiKey) => ui(L, k);
+
+    seq.push({ name: u('sign_of_cross'), text: dm.signOfCross, audioKey: 'signum_crucis' });
+    seq.push({ name: 'Oración Inicial (Santa Faustina)', text: `${dm.openingPrayer}\n\n${dm.bloodAndWater} (3x)`, audioKey: 'misericordia_opening' });
+    seq.push({ name: `${u('our_father')} (${u('initial')})`, text: dm.ourFather, audioKey: 'pater_noster' });
+    seq.push({ name: `${u('hail_mary')} (${u('faith')})`, text: dm.hailMary, audioKey: 'ave_maria' });
+    seq.push({ name: `${u('creed')} (${u('hope')})`, text: dm.creed, audioKey: 'credo' });
+    seq.push({ name: 'Oh Sangre y Agua (Jaculatoria)', text: dm.bloodAndWater, audioKey: 'misericordia_blood_water' });
+    seq.push({ name: 'Ofrecimiento a la Divina Misericordia', text: dm.eternalFather, audioKey: 'chaplet_eternal_father' });
+
+    for (let i = 0; i < 5; i++) {
+      const decadeName = dm.decades[i] || `Decena ${i + 1}`;
+      const num = i + 1;
+      seq.push({ name: decadeName, text: `${decadeName}\n\n"${dm.jesusITrustInYou}"`, audioKey: 'chaplet_eternal_father' });
+      seq.push({ name: `Cuenta Grande (Decena ${num}) · Padre Eterno`, text: dm.eternalFather, audioKey: 'chaplet_eternal_father' });
+      for (let a = 1; a <= 10; a++) {
+        seq.push({ name: `Decena ${num} • Dolorosa Pasión (${a}/10)`, text: dm.sorrowfulPassion, audioKey: 'chaplet_sorrowful_passion' });
+      }
+      seq.push({ name: `Decena ${num} • ${u('glory_be')}`, text: texts.gloryBe, audioKey: 'gloria' });
+      seq.push({ name: `Decena ${num} • ${dm.jesusITrustInYou}`, text: `${dm.bloodAndWater}\n\n${dm.jesusITrustInYou}`, audioKey: 'misericordia_blood_water' });
+    }
+
+    seq.push({ name: 'Santo Dios (Trisagio · 3 veces)', text: `${dm.holyGod}\n${dm.holyGod}\n${dm.holyGod}`, audioKey: 'chaplet_holy_god' });
+    seq.push({ name: 'Oración Conclusiva e Invocación', text: `${dm.closingPrayer}\n\n${dm.jesusITrustInYou} (3x)`, audioKey: 'misericordia_conclusion' });
+
+    return seq;
+  }, [displayLocale, params.locale, texts.gloryBe]);
+
+  const activeSequence = prayerMode === 'chaplet' ? divineMercySequence : rosarySequence;
 
   // Construcción Matemática de un Collar Físico de Rosario Completo
   const visualNodes = React.useMemo(() => {
@@ -186,7 +249,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const loopNodes = visualNodes.slice(7); // Todo después de la medalla
   const loopPath = `M 150 280 ` + loopNodes.map(n => `L ${n.cx} ${n.cy}`).join(' ') + ` L 150 280`;
 
-  const currentPrayer = rosarySequence[beadIndex] || { name: '', text: '', audioKey: '' as PrayerAudioKey };
+  const currentPrayer = activeSequence[beadIndex] || { name: '', text: '', audioKey: '' as PrayerAudioKey };
 
   const listRef = useRef<HTMLDivElement | null>(null);
 
@@ -197,15 +260,25 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   }, [beadIndex]);
 
   // Hook centralizado de audio coral con Media Session API y degradación elegante
+  const activeAudioKey = currentPrayer.audioKey;
+  const activePrayerName = currentPrayer.name;
+  const activeAlbumTitle = prayerMode === 'chaplet'
+    ? (dmTexts.title || 'Coronilla de la Divina Misericordia')
+    : (texts.title || 'Santo Rosario');
+
   const { audioOn, audioError, toggleAudio, setAudioOn } = useRosaryAudio({
     locale: displayLocale,
-    audioKey: currentPrayer.audioKey,
-    prayerName: currentPrayer.name,
-    albumTitle: texts.title,
+    audioKey: activeAudioKey,
+    prayerName: activePrayerName,
+    albumTitle: activeAlbumTitle,
     beadIndex,
-    totalBeads: rosarySequence.length,
-    onAdvance: () => setBeadIndex(b => Math.min(b + 1, rosarySequence.length - 1)),
-    onPrevious: () => setBeadIndex(b => Math.max(b - 1, 0)),
+    totalBeads: activeSequence.length,
+    onAdvance: () => {
+      setBeadIndex(b => Math.min(b + 1, activeSequence.length - 1));
+    },
+    onPrevious: () => {
+      setBeadIndex(b => Math.max(b - 1, 0));
+    },
     onComplete: () => {
       setIsCompleted(true);
     },
@@ -229,7 +302,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   };
 
   const nextBead = () => {
-    if (beadIndex < rosarySequence.length - 1) {
+    if (beadIndex < activeSequence.length - 1) {
       if (typeof window !== 'undefined' && window.navigator && window.navigator.vibrate) {
         window.navigator.vibrate(15);
       }
@@ -264,69 +337,118 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   return (
     <main className="fixed inset-0 z-[60] flex flex-col font-sans bg-background text-text-main overflow-hidden transition-colors duration-300">
       {/* Header Accesible con botón para volver al Altar */}
-      <header className="relative w-full flex items-center justify-between px-3 py-2.5 gap-2 z-40 bg-background/95 dark:bg-[#121214]/95 border-b border-black/5 dark:border-white/5 backdrop-blur-md shrink-0 transition-colors">
-        <div className="flex items-center gap-2 min-w-0">
-          <Link 
-            href={`/${params.locale}`}
-            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-[#1a1a1c]/90 hover:bg-black/10 dark:hover:bg-[#27272a] border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-all shadow-sm active:scale-95 shrink-0"
-            title={t('back_to_altar')}
-          >
-            <ChevronLeft size={16} className="text-[#D4AF37]" />
-            <span className="text-xs font-semibold">{t('altar_short')}</span>
-          </Link>
+      <header className="relative w-full flex flex-col z-40 bg-background/95 dark:bg-[#121214]/95 border-b border-black/5 dark:border-white/5 backdrop-blur-md shrink-0 transition-colors">
+        <div className="w-full flex items-center justify-between px-3 py-2 gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Link 
+              href={`/${params.locale}`}
+              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-[#1a1a1c]/90 hover:bg-black/10 dark:hover:bg-[#27272a] border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-all shadow-sm active:scale-95 shrink-0"
+              title={t('back_to_altar')}
+            >
+              <ChevronLeft size={16} className="text-[#D4AF37]" />
+              <span className="text-xs font-semibold">{t('altar_short')}</span>
+            </Link>
+            
+            <h1 className="text-xs sm:text-sm font-serif text-[#D4AF37] tracking-wider uppercase font-bold truncate">
+              {headerTitle}
+            </h1>
+          </div>
           
-          <h1 className="text-xs sm:text-sm font-serif text-[#D4AF37] tracking-wider uppercase font-bold truncate">
-            {texts.title}
-          </h1>
-        </div>
-        
-        {/* Controles de Accesibilidad: Tamaño de Letra, Idioma y Reinicio */}
-        <div className="flex items-center gap-1.5 shrink-0">
-          {/* Ajuste de Letra A- / A+ */}
-          <div className="flex items-center bg-black/5 dark:bg-[#1a1a1c]/90 rounded-lg border border-black/10 dark:border-white/10 p-0.5 shadow-sm">
-            <button 
-              onClick={() => changeFontSize(-1)}
-              disabled={fontSizeLevel <= 0}
-              className="px-2 py-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 transition-colors rounded cursor-pointer"
-              title={t('font_smaller')}
-              aria-label={t('font_smaller')}
+          {/* Controles de Accesibilidad: Tamaño de Letra, Idioma y Reinicio */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            {/* Ajuste de Letra A- / A+ */}
+            <div className="flex items-center bg-black/5 dark:bg-[#1a1a1c]/90 rounded-lg border border-black/10 dark:border-white/10 p-0.5 shadow-sm">
+              <button 
+                onClick={() => changeFontSize(-1)}
+                disabled={fontSizeLevel <= 0}
+                className="px-2 py-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 transition-colors rounded cursor-pointer"
+                title={t('font_smaller')}
+                aria-label={t('font_smaller')}
+              >
+                A-
+              </button>
+              <span className="w-[1px] h-3 bg-black/10 dark:bg-white/10"></span>
+              <button 
+                onClick={() => changeFontSize(1)}
+                disabled={fontSizeLevel >= 3}
+                className="px-2 py-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 transition-colors rounded cursor-pointer"
+                title={t('font_larger')}
+                aria-label={t('font_larger')}
+              >
+                A+
+              </button>
+            </div>
+
+            {/* Conmutador litúrgico [ LAT / IDIOMA ] */}
+            <button
+              type="button"
+              onClick={() => setDisplayLocale(l => (l === 'la' ? params.locale : 'la'))}
+              className="bg-black/5 dark:bg-[#1a1a1c]/90 rounded-lg border border-black/10 dark:border-white/10 shadow-sm px-2 py-1 text-[10px] uppercase tracking-wider font-bold cursor-pointer active:scale-95 transition-all"
+              aria-label={t('lang_toggle')}
+              aria-pressed={displayLocale === 'la'}
             >
-              A-
+              <span className={displayLocale === 'la' ? 'text-[#D4AF37]' : 'text-zinc-500'}>LAT</span>
+              <span className="text-zinc-500">/</span>
+              <span className={displayLocale !== 'la' ? 'text-[#D4AF37]' : 'text-zinc-500'}>{params.locale.toUpperCase()}</span>
             </button>
-            <span className="w-[1px] h-3 bg-black/10 dark:bg-white/10"></span>
+
+            {/* Reiniciar */}
             <button 
-              onClick={() => changeFontSize(1)}
-              disabled={fontSizeLevel >= 3}
-              className="px-2 py-1 text-[11px] font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 transition-colors rounded cursor-pointer"
-              title={t('font_larger')}
-              aria-label={t('font_larger')}
+              onClick={reset} 
+              className="text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors p-1.5 flex items-center justify-center bg-black/5 dark:bg-[#1a1a1c]/90 rounded-lg border border-black/10 dark:border-white/10 active:scale-95 shadow-sm cursor-pointer"
+              title={t('restart')}
+              aria-label={t('restart')}
             >
-              A+
+              <RotateCcw size={14} />
+            </button>
+          </div>
+        </div>
+
+        {/* Barra de Selección de Modo: Motor de Cuentas [ Santo Rosario | Divina Misericordia ] y Enlace a Salmos */}
+        <div className="w-full flex items-center justify-between px-3 pb-2 pt-0.5 gap-2 overflow-x-auto scrollbar-none border-t border-black/5 dark:border-white/5">
+          {/* Selector tipo píldora sobrio [ Santo Rosario | Divina Misericordia ] con bordes #27272A y texto activo en #D4AF37 */}
+          <div className="inline-flex items-center p-0.5 rounded-full bg-black/5 dark:bg-[#18181B] border border-[#27272A] shadow-inner shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setPrayerMode('rosary');
+                setBeadIndex(0);
+                setIsCompleted(false);
+              }}
+              className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer ${
+                prayerMode === 'rosary'
+                  ? 'bg-[#27272A] text-[#D4AF37] font-bold shadow-sm'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200'
+              }`}
+            >
+              {modeLabels.rosary}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setPrayerMode('chaplet');
+                setBeadIndex(0);
+                setIsCompleted(false);
+              }}
+              className={`px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer ${
+                prayerMode === 'chaplet'
+                  ? 'bg-[#27272A] text-[#D4AF37] font-bold shadow-sm'
+                  : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200'
+              }`}
+            >
+              {modeLabels.chaplet}
             </button>
           </div>
 
-          {/* Conmutador litúrgico [ LAT / IDIOMA ] */}
-          <button
-            type="button"
-            onClick={() => setDisplayLocale(l => (l === 'la' ? params.locale : 'la'))}
-            className="bg-black/5 dark:bg-[#1a1a1c]/90 rounded-lg border border-black/10 dark:border-white/10 shadow-sm px-2 py-1 text-[10px] uppercase tracking-wider font-bold cursor-pointer active:scale-95 transition-all"
-            aria-label={t('lang_toggle')}
-            aria-pressed={displayLocale === 'la'}
+          {/* Acceso a Salmos de Refugio en el Devocionario */}
+          <Link
+            href={`/${params.locale}/devocionario?turno=salmos`}
+            className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition-all cursor-pointer shrink-0 flex items-center gap-1.5 bg-black/5 dark:bg-[#18181B] border-[#27272A] text-zinc-600 dark:text-zinc-400 hover:text-[#D4AF37] hover:border-[#D4AF37]/50"
+            title={t('refuge_psalms')}
           >
-            <span className={displayLocale === 'la' ? 'text-[#D4AF37]' : 'text-zinc-500'}>LAT</span>
-            <span className="text-zinc-500">/</span>
-            <span className={displayLocale !== 'la' ? 'text-[#D4AF37]' : 'text-zinc-500'}>{params.locale.toUpperCase()}</span>
-          </button>
-
-          {/* Reiniciar */}
-          <button 
-            onClick={reset} 
-            className="text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors p-1.5 flex items-center justify-center bg-black/5 dark:bg-[#1a1a1c]/90 rounded-lg border border-black/10 dark:border-white/10 active:scale-95 shadow-sm cursor-pointer"
-            title={t('restart')}
-            aria-label={t('restart')}
-          >
-            <RotateCcw size={14} />
-          </button>
+            <BookOpen size={13} className="text-[#D4AF37]" />
+            <span>{t('refuge_psalms')}</span>
+          </Link>
         </div>
       </header>
 
@@ -365,7 +487,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               </span>
             ) : (
               <span className="text-[10px] text-[#A1A1AA] font-sans truncate">
-                {beadIndex >= 1 ? "Acompañamiento en segundo plano activo" : (mysteryNames[mysteryType] || "Santo Rosario")}
+                {beadIndex >= 1
+                  ? "Acompañamiento en segundo plano activo"
+                  : (prayerMode === 'chaplet' ? dmTexts.title : (mysteryNames[mysteryType] || "Santo Rosario"))}
               </span>
             )}
           </div>
@@ -386,10 +510,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
         </div>
       </section>
 
-      {/* Flujo vertical 2D con Collar del Rosario Sticky y Auto-Scroll */}
+      {/* Flujo Principal: Collar Físico del Rosario 2D Reutilizado */}
       <div
         ref={listRef}
-        className="flex-1 overflow-y-auto flex flex-col items-center pb-64 w-full relative z-10 px-4 scroll-smooth scroll-pb-64"
+        className="flex-1 overflow-y-auto flex flex-col items-center w-full relative z-10 px-4 scroll-smooth pb-64 scroll-pb-64"
       >
         {/* Gráfico Sticky del Rosario: se mantiene estático mientras la lista se desplaza */}
         <div className="sticky top-0 z-20 w-full flex flex-col items-center shrink-0 pt-1 pb-3 px-2 bg-gradient-to-b from-background via-background/95 to-transparent dark:from-[#121214] dark:via-[#121214]/95 dark:to-transparent backdrop-blur-sm transition-colors pointer-events-auto">
@@ -399,179 +523,179 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               viewBox="0 0 300 560"
               className="w-auto h-[175px] sm:h-[210px] md:h-[245px] max-w-[210px] shrink-0 object-contain drop-shadow-[0_8px_30px_rgba(0,0,0,0.5)] cursor-pointer select-none transition-transform duration-300 active:scale-95"
               onClick={nextBead}
-              aria-label="Collar del Santo Rosario interactivo"
+              aria-label={prayerMode === 'chaplet' ? "Collar de la Divina Misericordia" : "Collar del Santo Rosario interactivo"}
             >
-              <defs>
-                <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
-                  <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur1" />
-                  <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur2" />
-                  <feMerge>
-                    <feMergeNode in="blur1" />
-                    <feMergeNode in="blur2" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-                <radialGradient id="gold-radial" cx="35%" cy="35%" r="65%">
-                  <stop offset="0%" stopColor="#FFF8DC" />
-                  <stop offset="45%" stopColor="#D4AF37" />
-                  <stop offset="100%" stopColor="#AA820A" />
-                </radialGradient>
-              </defs>
-              
-              {/* Hilos conectores (Cadenas) visibles y sutiles en modo oscuro */}
-              <path d={pendantPath} stroke="#71717A" strokeWidth="1.5" strokeOpacity="0.65" fill="none" />
-              <path d={loopPath} stroke="#71717A" strokeWidth="1.5" strokeOpacity="0.65" fill="none" />
-              
-              {/* Cuentas y Medallas */}
-              {visualNodes.map(node => {
-                const isActive = node.states.includes(beadIndex);
-                const isPast = Math.max(...node.states) < beadIndex;
-                
-                if (node.type === 'cross') {
-                  return (
-                    <g 
-                      key={node.id} 
-                      transform={`translate(${node.cx - 35}, ${node.cy - 55})`} 
-                      className="transition-all duration-700 cursor-pointer"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (typeof window !== 'undefined' && window.navigator?.vibrate) {
-                          window.navigator.vibrate(12);
-                        }
-                        setBeadIndex(node.states[0]);
-                      }}
-                    >
-                       <CrucifixG active={isActive} isPast={isPast} />
-                    </g>
-                  );
-                }
-                if (node.type === 'medal') {
-                  return (
-                    <g 
-                      key={node.id} 
-                      transform={`translate(${node.cx - 30}, ${node.cy - 35})`} 
-                      className="transition-all duration-700 cursor-pointer"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (typeof window !== 'undefined' && window.navigator?.vibrate) {
-                          window.navigator.vibrate(12);
-                        }
-                        setBeadIndex(node.states[0]);
-                      }}
-                    >
-                       <MedalG active={isActive} isPast={isPast} />
-                    </g>
-                  );
-                }
-                
-                // Cuentas normales: diferenciación clara entre Ave María y Padre Nuestro con alta visibilidad
-                const isLarge = node.type === 'large';
-                const beadFill = isActive 
-                  ? "url(#gold-radial)" 
-                  : isPast 
-                    ? "rgba(212,175,55,0.4)" 
-                    : isLarge 
-                      ? "#52525B" 
-                      : "#3F3F46";
-                const beadStroke = isActive 
-                  ? "#FFFFFF" 
-                  : isPast 
-                    ? "rgba(212,175,55,0.7)" 
-                    : isLarge 
-                      ? "rgba(212,175,55,0.5)" 
-                      : "#71717A";
-                const beadStrokeWidth = isActive ? 1.5 : isLarge ? 1.5 : 1;
-                
+                  <defs>
+                    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+                      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur1" />
+                      <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur2" />
+                      <feMerge>
+                        <feMergeNode in="blur1" />
+                        <feMergeNode in="blur2" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <radialGradient id="gold-radial" cx="35%" cy="35%" r="65%">
+                      <stop offset="0%" stopColor="#FFF8DC" />
+                      <stop offset="45%" stopColor="#D4AF37" />
+                      <stop offset="100%" stopColor="#AA820A" />
+                    </radialGradient>
+                  </defs>
+                  
+                  {/* Hilos conectores (Cadenas) visibles y sutiles en modo oscuro */}
+                  <path d={pendantPath} stroke="#71717A" strokeWidth="1.5" strokeOpacity="0.65" fill="none" />
+                  <path d={loopPath} stroke="#71717A" strokeWidth="1.5" strokeOpacity="0.65" fill="none" />
+                  
+                  {/* Cuentas y Medallas */}
+                  {visualNodes.map(node => {
+                    const isActive = node.states.includes(beadIndex);
+                    const isPast = Math.max(...node.states) < beadIndex;
+                    
+                    if (node.type === 'cross') {
+                      return (
+                        <g 
+                          key={node.id} 
+                          transform={`translate(${node.cx - 35}, ${node.cy - 55})`} 
+                          className="transition-all duration-700 cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (typeof window !== 'undefined' && window.navigator?.vibrate) {
+                              window.navigator.vibrate(12);
+                            }
+                            setBeadIndex(node.states[0]);
+                          }}
+                        >
+                           <CrucifixG active={isActive} isPast={isPast} />
+                        </g>
+                      );
+                    }
+                    if (node.type === 'medal') {
+                      return (
+                        <g 
+                          key={node.id} 
+                          transform={`translate(${node.cx - 30}, ${node.cy - 35})`} 
+                          className="transition-all duration-700 cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (typeof window !== 'undefined' && window.navigator?.vibrate) {
+                              window.navigator.vibrate(12);
+                            }
+                            setBeadIndex(node.states[0]);
+                          }}
+                        >
+                           <MedalG active={isActive} isPast={isPast} />
+                        </g>
+                      );
+                    }
+                    
+                    // Cuentas normales: diferenciación clara entre cuentas grandes y pequeñas con alta visibilidad
+                    const isLarge = node.type === 'large';
+                    const beadFill = isActive 
+                      ? "url(#gold-radial)" 
+                      : isPast 
+                        ? "rgba(212,175,55,0.4)" 
+                        : isLarge 
+                          ? "#52525B" 
+                          : "#3F3F46";
+                    const beadStroke = isActive 
+                      ? "#FFFFFF" 
+                      : isPast 
+                        ? "rgba(212,175,55,0.7)" 
+                        : isLarge 
+                          ? "rgba(212,175,55,0.5)" 
+                          : "#71717A";
+                    const beadStrokeWidth = isActive ? 1.5 : isLarge ? 1.5 : 1;
+                    
+                    return (
+                      <g
+                        key={node.id}
+                        className="cursor-pointer transition-all duration-500"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (typeof window !== 'undefined' && window.navigator?.vibrate) {
+                            window.navigator.vibrate(12);
+                          }
+                          setBeadIndex(node.states[0]);
+                        }}
+                      >
+                        {/* Halo de luz dorada #D4AF37 sobre la cuenta activa */}
+                        {isActive && (
+                          <circle
+                            cx={node.cx}
+                            cy={node.cy}
+                            r={node.r * 2.2}
+                            fill="none"
+                            stroke="#D4AF37"
+                            strokeWidth={1.5}
+                            strokeOpacity={0.8}
+                            filter="url(#glow)"
+                            className="animate-pulse"
+                          />
+                        )}
+                        <circle 
+                          cx={node.cx} 
+                          cy={node.cy} 
+                          r={isActive ? node.r * 1.6 : node.r} 
+                          fill={beadFill} 
+                          stroke={beadStroke}
+                          strokeWidth={beadStrokeWidth}
+                          className="transition-all duration-500"
+                          filter={isActive ? "url(#glow)" : ""}
+                        />
+                      </g>
+                    );
+                  })}
+                </svg>
+
+                {/* Micro-indicador de cuenta activa bajo el collar */}
+                <div className="mt-1 flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/5 dark:bg-black/40 border border-black/5 dark:border-[#D4AF37]/20 backdrop-blur-sm text-[11px] font-mono tracking-wider text-[#D4AF37]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
+                  <span className="font-semibold">{beadIndex + 1} / {activeSequence.length}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Flujo vertical 2D de oraciones */}
+            <ol className="w-full max-w-md flex flex-col gap-2 relative mt-2" aria-label={prayerMode === 'chaplet' ? "Secuencia de la Coronilla" : "Secuencia del Santo Rosario"}>
+              <span className="absolute left-[11px] top-2 bottom-2 w-px bg-zinc-500/40" aria-hidden />
+              {activeSequence.map((item, i) => {
+                const isActive = i === beadIndex;
+                const isPast = i < beadIndex;
+                const isOurFather = item.audioKey === 'pater_noster' || item.audioKey === 'padre_eterno' || item.audioKey === 'chaplet_eternal_father';
+                const isHailMary = item.audioKey === 'ave_maria' || item.audioKey === 'por_su_dolorosa_pasion' || item.audioKey === 'chaplet_sorrowful_passion';
+
+                const beadStyle = isActive
+                  ? "w-6 h-6 bg-[#D4AF37] shadow-[0_0_12px_#D4AF37]"
+                  : isPast
+                    ? "w-3.5 h-3.5 mx-[5px] bg-[#D4AF37]/45 border border-[#D4AF37]/60"
+                    : isOurFather
+                      ? "w-3.5 h-3.5 mx-[5px] bg-zinc-600 border border-[#D4AF37]/40 shadow-sm"
+                      : isHailMary
+                        ? "w-3 h-3 mx-[6px] bg-zinc-700 border border-zinc-500/50"
+                        : "w-3 h-3 mx-[6px] bg-zinc-700 border border-zinc-500/50";
+
                 return (
-                  <g
-                    key={node.id}
-                    className="cursor-pointer transition-all duration-500"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (typeof window !== 'undefined' && window.navigator?.vibrate) {
-                        window.navigator.vibrate(12);
-                      }
-                      setBeadIndex(node.states[0]);
-                    }}
-                  >
-                    {/* Halo de luz dorada #D4AF37 sobre la cuenta activa */}
-                    {isActive && (
-                      <circle
-                        cx={node.cx}
-                        cy={node.cy}
-                        r={node.r * 2.2}
-                        fill="none"
-                        stroke="#D4AF37"
-                        strokeWidth={1.5}
-                        strokeOpacity={0.8}
-                        filter="url(#glow)"
-                        className="animate-pulse"
+                  <li key={i} data-bead={i}>
+                    <button
+                      type="button"
+                      onClick={() => setBeadIndex(i)}
+                      aria-current={isActive ? 'step' : undefined}
+                      className={`relative w-full flex items-center gap-3 text-left pl-0 pr-3 py-2 rounded-xl transition-all duration-500 cursor-pointer ${isActive ? 'bg-[#D4AF37]/10 scale-[1.02]' : 'opacity-70 hover:opacity-100'}`}
+                    >
+                      <span
+                        className={`relative z-10 shrink-0 rounded-full transition-all duration-500 ${beadStyle}`}
                       />
-                    )}
-                    <circle 
-                      cx={node.cx} 
-                      cy={node.cy} 
-                      r={isActive ? node.r * 1.6 : node.r} 
-                      fill={beadFill} 
-                      stroke={beadStroke}
-                      strokeWidth={beadStrokeWidth}
-                      className="transition-all duration-500"
-                      filter={isActive ? "url(#glow)" : ""}
-                    />
-                  </g>
+                      <span className={`text-xs sm:text-sm font-serif truncate ${isActive ? 'text-[#D4AF37] font-bold' : isPast ? 'text-[#A1A1AA]' : 'text-zinc-700 dark:text-zinc-300'}`}>
+                        {item.name}
+                      </span>
+                    </button>
+                  </li>
                 );
               })}
-            </svg>
-
-            {/* Micro-indicador de cuenta activa bajo el collar */}
-            <div className="mt-1 flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-black/5 dark:bg-black/40 border border-black/5 dark:border-[#D4AF37]/20 backdrop-blur-sm text-[11px] font-mono tracking-wider text-[#D4AF37]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] animate-pulse" />
-              <span className="font-semibold">{beadIndex + 1} / {rosarySequence.length}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Flujo vertical 2D de oraciones */}
-        <ol className="w-full max-w-md flex flex-col gap-2 relative mt-2" aria-label="Secuencia del Santo Rosario">
-          <span className="absolute left-[11px] top-2 bottom-2 w-px bg-zinc-500/40" aria-hidden />
-          {rosarySequence.map((item, i) => {
-            const isActive = i === beadIndex;
-            const isPast = i < beadIndex;
-            const isOurFather = item.audioKey === 'pater_noster';
-            const isHailMary = item.audioKey === 'ave_maria';
-
-            const beadStyle = isActive
-              ? "w-6 h-6 bg-[#D4AF37] shadow-[0_0_12px_#D4AF37]"
-              : isPast
-                ? "w-3.5 h-3.5 mx-[5px] bg-[#D4AF37]/45 border border-[#D4AF37]/60"
-                : isOurFather
-                  ? "w-3.5 h-3.5 mx-[5px] bg-zinc-600 border border-[#D4AF37]/40 shadow-sm"
-                  : isHailMary
-                    ? "w-3 h-3 mx-[6px] bg-zinc-700 border border-zinc-500/50"
-                    : "w-3 h-3 mx-[6px] bg-zinc-700 border border-zinc-500/50";
-
-            return (
-              <li key={i} data-bead={i}>
-                <button
-                  type="button"
-                  onClick={() => setBeadIndex(i)}
-                  aria-current={isActive ? 'step' : undefined}
-                  className={`relative w-full flex items-center gap-3 text-left pl-0 pr-3 py-2 rounded-xl transition-all duration-500 cursor-pointer ${isActive ? 'bg-[#D4AF37]/10 scale-[1.02]' : 'opacity-70 hover:opacity-100'}`}
-                >
-                  <span
-                    className={`relative z-10 shrink-0 rounded-full transition-all duration-500 ${beadStyle}`}
-                  />
-                  <span className={`text-xs sm:text-sm font-serif truncate ${isActive ? 'text-[#D4AF37] font-bold' : isPast ? 'text-[#A1A1AA]' : 'text-zinc-700 dark:text-zinc-300'}`}>
-                    {item.name}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+            </ol>
       </div>
 
-      {/* Tarjeta de Oración Inferior Accesible (Bottom Sheet) */}
+      {/* Tarjeta de Oración Inferior Accesible (Bottom Sheet) para Cuentas */}
       <div className="absolute bottom-0 left-0 w-full bg-[#F3EFE6]/95 dark:bg-[#18181B]/95 backdrop-blur-xl border-t border-[#E5DFD3] dark:border-[#D4AF37]/20 p-5 sm:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] z-50 rounded-t-3xl shadow-[0_-15px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_-15px_50px_rgba(0,0,0,0.9)] flex flex-col items-center text-center pointer-events-auto transition-colors">
         {/* Banner de Intención Dedicada si existe */}
         {activeIntention && (
@@ -587,7 +711,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             {currentPrayer.name}
           </span>
           <span className="text-[11px] text-zinc-600 dark:text-zinc-400 bg-black/5 dark:bg-black/40 px-2.5 py-0.5 rounded-full font-mono shrink-0 ml-2 border border-black/5 dark:border-white/5">
-            {beadIndex + 1} / {rosarySequence.length}
+            {beadIndex + 1} / {activeSequence.length}
           </span>
         </div>
         
@@ -612,7 +736,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             </button>
           )}
 
-          {beadIndex < rosarySequence.length - 1 ? (
+          {beadIndex < activeSequence.length - 1 ? (
             <button 
               onClick={nextBead} 
               className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-black px-8 py-3.5 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm active:scale-95 transition-all shadow-[0_4px_20px_rgba(212,175,55,0.3)] flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
@@ -625,14 +749,14 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               onClick={() => setIsCompleted(true)} 
               className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-black px-8 py-3.5 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm active:scale-95 transition-all shadow-[0_4px_20px_rgba(212,175,55,0.3)] flex items-center justify-center gap-2 min-h-[48px] cursor-pointer"
             >
-              <span>{t('finish_rosary')}</span>
+              <span>{prayerMode === 'chaplet' ? t('finish_chaplet') : t('finish_rosary')}</span>
               <CheckCircle2 size={18} />
             </button>
           )}
         </div>
       </div>
 
-      {/* Modal de Santo Rosario Completado */}
+      {/* Modal de Oración Completada */}
       {isCompleted && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-300">
           <div className="bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white border border-[#D4AF37]/40 rounded-3xl p-6 sm:p-8 max-w-md w-full text-center flex flex-col items-center shadow-2xl relative">
@@ -641,11 +765,15 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             </div>
 
             <h2 className="font-serif text-2xl sm:text-3xl text-[#D4AF37] font-bold mb-2">
-              {t('completed_title')}
+              {prayerMode === 'chaplet'
+                ? t('chaplet_completed_title')
+                : t('completed_title')}
             </h2>
 
             <p className="text-zinc-700 dark:text-zinc-300 text-sm sm:text-base leading-relaxed mb-4 font-serif italic">
-              &quot;Bajo tu amparo nos acogemos, Santa Madre de Dios; no deseches las súplicas que te dirigimos en nuestras necesidades...&quot;
+              {prayerMode === 'chaplet'
+                ? "«Santo Dios, Santo Fuerte, Santo Inmortal, ten piedad de nosotros y del mundo entero. ¡Jesús, en Ti confío!»"
+                : "«Bajo tu amparo nos acogemos, Santa Madre de Dios; no deseches las súplicas que te dirigimos en nuestras necesidades...»"}
             </p>
 
             {activeIntention && (

@@ -15,8 +15,12 @@ export default async function DevocionarioPage({
   ]);
   const dict = await getDictionary(locale);
 
-  const initialMode: 'morning' | 'night' =
-    resolvedSearchParams?.turno === 'noche' || resolvedSearchParams?.turno === 'night' ? 'night' : 'morning';
+  const initialMode: 'morning' | 'night' | 'psalms' =
+    resolvedSearchParams?.turno === 'salmos' || resolvedSearchParams?.turno === 'psalms'
+      ? 'psalms'
+      : resolvedSearchParams?.turno === 'noche' || resolvedSearchParams?.turno === 'night'
+      ? 'night'
+      : 'morning';
 
   return (
     <Suspense fallback={<div className="min-h-screen bg-background" />}>

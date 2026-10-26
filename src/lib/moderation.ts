@@ -18,6 +18,8 @@ export const LOCALIZED_MODERATION_WARNINGS: Record<string, string> = {
   it: 'Per preservare la solennità e la carità di questo spazio, ti chiediamo di rivedere la tua richiesta. Le espressioni offensive o malevole non sono permesse all\'altare.',
   fr: 'Pour préserver la solennité et la charité de cet espace, nous vous demandons de revoir votre intention. Les expressions offensantes ou malveillantes ne sont pas permises sur l\'autel.',
   pl: 'Aby zachować powagę i miłosierdzie tej przestrzeni, prosimy o zweryfikowanie swojej intencji. Obraźliwe lub złośliwe wyrażenia nie są dozwolone na ołtarzu.',
+  de: 'Um die Würde und Nächstenliebe dieses Ortes zu wahren, bitten wir dich, dein Anliegen zu überprüfen. Anstößige oder böswillige Ausdrücke sind am Altar nicht gestattet.',
+  tl: 'Upang mapanatili ang kabanalan at pagmamahal sa espasyong ito, mangyaring suriin ang iyong kahilingan. Ang mga nakakasakit o masasamang pahayag ay hindi pinahihintulutan sa dambana.',
   la: 'Ad huius spatii sollemnitatem caritatemque servandam, quaesumus preces tuas recognoscas. Dicta contumeliosa aut malevola ad altare non admittuntur.',
 };
 
@@ -409,6 +411,37 @@ const PROHIBITED_ROOTS: { root: string; matchType: 'exact_word' | 'contains' }[]
   { root: 'gowno', matchType: 'contains' },
   { root: 'dziwka', matchType: 'contains' },
   { root: 'cipa', matchType: 'contains' },
+
+  // --- ALEMÁN ---
+  { root: 'arschloch', matchType: 'contains' },
+  { root: 'hurensohn', matchType: 'contains' },
+  { root: 'fotze', matchType: 'contains' },
+  { root: 'schlampe', matchType: 'contains' },
+  { root: 'scheisse', matchType: 'contains' },
+  { root: 'scheiße', matchType: 'contains' },
+  { root: 'wixxer', matchType: 'contains' },
+  { root: 'wichser', matchType: 'contains' },
+  { root: 'miststueck', matchType: 'contains' },
+  { root: 'spast', matchType: 'exact_word' },
+  { root: 'verpiss', matchType: 'contains' },
+  { root: 'penner', matchType: 'exact_word' },
+
+  // --- TAGALO / FILIPINO ---
+  { root: 'putangina', matchType: 'contains' },
+  { root: 'tangina', matchType: 'contains' },
+  { root: 'gago', matchType: 'exact_word' },
+  { root: 'gaga', matchType: 'exact_word' },
+  { root: 'tarantado', matchType: 'contains' },
+  { root: 'ulol', matchType: 'exact_word' },
+  { root: 'punyeta', matchType: 'contains' },
+  { root: 'bwisit', matchType: 'contains' },
+  { root: 'buwisit', matchType: 'contains' },
+  { root: 'pakyu', matchType: 'contains' },
+  { root: 'pokpok', matchType: 'contains' },
+  { root: 'burat', matchType: 'contains' },
+  { root: 'puke', matchType: 'exact_word' },
+  { root: 'titi', matchType: 'exact_word' },
+  { root: 'leche', matchType: 'exact_word' },
 ];
 
 /**
@@ -448,6 +481,14 @@ const MALICIOUS_SEMANTIC_PATTERNS: RegExp[] = [
   // Polaco
   /(niech|oby)\s+(umrze|zdechl|zdechla|zdechnie|cierpi|smazy\s+sie\s+w\s+piekle|zgnije)/i,
   /(przeklinam|smierc\s+dla|niech\s+zginie|zycze\s+smierci)/i,
+
+  // Alemán
+  /(ich\s+)?(hoffe|wuensche)\s+(dass|dir|ihm|ihr|euch|ihnen)\s+.*(stirbt|verreckt|leidet|zur\s+hoelle|in\s+der\s+hoelle)/i,
+  /(verfluche|stirb|fahr\s+zur\s+hoelle|tod\s+fuer|tot\s+sehen)/i,
+
+  // Tagalo / Filipino
+  /(sana\s+)?(mamatay|masunog|mabulok|magdusa|maaksidente)\s+(ka|siya|sila|kayo)/i,
+  /(isinusumpa|sumpain|mamatay\s+ka\s+na|papatayin|puksain)/i,
 ];
 
 // Raíces con búsqueda 'contains' para substrings

@@ -64,7 +64,21 @@ export type PrayerAudioKey =
   | 'angelus'
   | 'anima_christi'
   | 'veni_sancte_spiritus'
-  | 'sub_tuum_praesidium';
+  | 'sub_tuum_praesidium'
+  | 'padre_eterno'
+  | 'por_su_dolorosa_pasion'
+  | 'santo_dios'
+  | 'chaplet_eternal_father'
+  | 'chaplet_sorrowful_passion'
+  | 'chaplet_holy_god'
+  | 'misericordia_opening'
+  | 'misericordia_blood_water'
+  | 'misericordia_conclusion'
+  | 'psalm_91'
+  | 'psalm_23'
+  | 'psalm_51'
+  | 'psalm_121'
+  | 'psalm_130';
 
 /** Nombre de archivo .mp3 exacto esperado para cada clave. */
 export const AUDIO_FILES: Record<PrayerAudioKey, string> = {
@@ -83,6 +97,24 @@ export const AUDIO_FILES: Record<PrayerAudioKey, string> = {
   anima_christi: 'anima_christi.mp3',
   veni_sancte_spiritus: 'veni_sancte_spiritus.mp3',
   sub_tuum_praesidium: 'sub_tuum_praesidium.mp3',
+
+  // Coronilla de la Divina Misericordia
+  padre_eterno: 'padre_eterno.mp3',
+  por_su_dolorosa_pasion: 'por_su_dolorosa_pasion.mp3',
+  santo_dios: 'santo_dios.mp3',
+  chaplet_eternal_father: 'padre_eterno.mp3',
+  chaplet_sorrowful_passion: 'por_su_dolorosa_pasion.mp3',
+  chaplet_holy_god: 'santo_dios.mp3',
+  misericordia_opening: 'misericordia_opening.mp3',
+  misericordia_blood_water: 'misericordia_blood_water.mp3',
+  misericordia_conclusion: 'misericordia_conclusion.mp3',
+
+  // Salmos de Consuelo y Protección
+  psalm_91: 'psalm_91.mp3',
+  psalm_23: 'psalm_23.mp3',
+  psalm_51: 'psalm_51.mp3',
+  psalm_121: 'psalm_121.mp3',
+  psalm_130: 'psalm_130.mp3',
 
   // Misterios
   mystery_joyful_1: 'mystery_joyful_1.mp3',

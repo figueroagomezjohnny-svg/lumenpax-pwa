@@ -15,6 +15,7 @@ import {
   Sparkles,
   X,
   ArrowRight,
+  Shield,
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { 
@@ -32,10 +33,14 @@ import {
 import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from "@/lib/audioMap";
 import { markReminderDayCompleted } from "@/lib/PrayerReminders";
 import { formatSaintTitle } from "@/lib/saints";
+import { REFUGE_PSALMS, type RefugePsalm } from "@/lib/prayers";
+import { ui } from "@/lib/ui";
+
+export type DevocionarioRoutine = "morning" | "night" | "psalms";
 
 interface DevocionarioClientProps {
   locale: string;
-  initialMode: "morning" | "night";
+  initialMode: DevocionarioRoutine;
   dict?: Record<string, Record<string, string>>;
 }
 
@@ -48,8 +53,10 @@ export default function DevocionarioClient({
   const searchParams = useSearchParams();
   const turnoQuery = searchParams.get("turno");
 
-  const [activeRoutine, setActiveRoutine] = useState<"morning" | "night">(
-    turnoQuery === "noche" || turnoQuery === "night" || (!turnoQuery && initialMode === "night")
+  const [activeRoutine, setActiveRoutine] = useState<DevocionarioRoutine>(
+    turnoQuery === "salmos" || turnoQuery === "psalms" || (!turnoQuery && initialMode === "psalms")
+      ? "psalms"
+      : turnoQuery === "noche" || turnoQuery === "night" || (!turnoQuery && initialMode === "night")
       ? "night"
       : "morning"
   );
@@ -109,7 +116,9 @@ export default function DevocionarioClient({
 
   // Actualizar modo si cambia el query param externamente
   useEffect(() => {
-    if (turnoQuery === "noche" || turnoQuery === "night") {
+    if (turnoQuery === "salmos" || turnoQuery === "psalms") {
+      setActiveRoutine("psalms");
+    } else if (turnoQuery === "noche" || turnoQuery === "night") {
       setActiveRoutine("night");
     } else if (turnoQuery === "manana" || turnoQuery === "morning") {
       setActiveRoutine("morning");
@@ -117,12 +126,12 @@ export default function DevocionarioClient({
   }, [turnoQuery]);
 
   // Cambiar rutina y sincronizar URL
-  const switchRoutine = (newRoutine: "morning" | "night") => {
+  const switchRoutine = (newRoutine: DevocionarioRoutine) => {
     setActiveRoutine(newRoutine);
     setCurrentAudioIndex(0);
     setIsPlayingAudio(false);
     setIsCompleted(false);
-    const paramVal = newRoutine === "morning" ? "manana" : "noche";
+    const paramVal = newRoutine === "morning" ? "manana" : newRoutine === "night" ? "noche" : "salmos";
     if (typeof window !== "undefined") {
       const newUrl = `/${locale}/devocionario?turno=${paramVal}`;
       window.history.replaceState({ ...window.history.state, as: newUrl, url: newUrl }, "", newUrl);
@@ -160,8 +169,18 @@ export default function DevocionarioClient({
 
   // Construir lista secuencial de oraciones según rutina activa
   const activePrayers = useMemo(() => {
+    if (activeRoutine === "psalms") {
+      const psalmsList = REFUGE_PSALMS[locale] || REFUGE_PSALMS.es;
+      return psalmsList.map((p) => ({
+        id: p.id,
+        type: "psalm" as const,
+        audioKey: p.audioKey as PrayerAudioKey,
+        psalm: p,
+      }));
+    }
+
     const routine = config[activeRoutine] || DEFAULT_DEVOCIONARIO_CONFIG[activeRoutine];
-    const list: Array<{ id: string; type: "catechism" | "builtin"; audioKey?: PrayerAudioKey }> = [];
+    const list: Array<{ id: string; type: "catechism" | "builtin" | "psalm"; audioKey?: PrayerAudioKey; psalm?: RefugePsalm }> = [];
 
     // 1. Señal de la Cruz
     if (routine.signum_crucis) {
@@ -221,7 +240,7 @@ export default function DevocionarioClient({
     }
 
     return list;
-  }, [config, activeRoutine, isMorning]);
+  }, [config, activeRoutine, isMorning, locale]);
 
   // Manejo de Audio Choral
   useEffect(() => {
@@ -294,12 +313,19 @@ export default function DevocionarioClient({
         if (currentItem.type === "catechism") {
           const pData = getCatechismPrayerData(currentItem.id, locale, isLatin);
           if (pData) prayerTitle = pData.title;
+        } else if (currentItem.type === "psalm" && currentItem.psalm) {
+          const pData = (isLatin ? REFUGE_PSALMS.la : (REFUGE_PSALMS[locale] || REFUGE_PSALMS.es))?.find(p => p.id === currentItem.id) || currentItem.psalm;
+          prayerTitle = `${pData.title} · «${pData.latinTitle}»`;
         }
+
+        const albumTitle = activeRoutine === "psalms"
+          ? `${ui(locale, 'refuge_psalms')} · ${currentAudioIndex + 1}/${activePrayers.length}`
+          : `${isMorning ? texts.morningTitle : texts.nightTitle} · ${currentAudioIndex + 1}/${activePrayers.length}`;
 
         navigator.mediaSession.metadata = new MediaMetadata({
           title: prayerTitle,
           artist: "LumenPax",
-          album: `${isMorning ? texts.morningTitle : texts.nightTitle} · ${currentAudioIndex + 1}/${activePrayers.length}`,
+          album: albumTitle,
           artwork: [
             { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
             { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }
@@ -314,7 +340,7 @@ export default function DevocionarioClient({
     return () => {
       cancelled = true;
     };
-  }, [isPlayingAudio, currentAudioIndex, activePrayers, locale, globalLatin, latinOverrides, isMorning, texts]);
+  }, [isPlayingAudio, currentAudioIndex, activePrayers, locale, globalLatin, latinOverrides, isMorning, texts, activeRoutine]);
 
   const handleToggleAccompanied = () => {
     let isCustodio = false;
@@ -346,22 +372,28 @@ export default function DevocionarioClient({
   // Concluir oración
   const handleCompleteDevocionario = () => {
     setIsCompleted(true);
-    const reminderId = isMorning ? "devotional_morning" : "devotional_evening";
+    const reminderId = activeRoutine === "psalms" ? "devotional_psalms" : isMorning ? "devotional_morning" : "devotional_evening";
     markReminderDayCompleted(reminderId);
-    setToastMessage("✦ Oración consagrada en el Altar. La paz del Señor quede contigo. ✦");
+    setToastMessage(
+      activeRoutine === "psalms"
+        ? "✦ Salmos de Refugio completados. Bajo el amparo del Altísimo estás seguro. ✦"
+        : "✦ Oración consagrada en el Altar. La paz del Señor quede contigo. ✦"
+    );
     setTimeout(() => setToastMessage(null), 4000);
   };
 
   // Guardar configuración modificada
   const togglePrayerInConfig = (prayerId: string) => {
-    const current = config[activeRoutine] || {};
+    if (activeRoutine === "psalms") return;
+    const routineKey: "morning" | "night" = activeRoutine;
+    const current = config[routineKey] || {};
     const updatedRoutine = {
       ...current,
       [prayerId]: !current[prayerId]
     };
     const newConfig: DevocionarioConfig = {
       ...config,
-      [activeRoutine]: updatedRoutine
+      [routineKey]: updatedRoutine
     };
     saveDevocionarioConfig(newConfig);
     setConfig(newConfig);
@@ -371,13 +403,13 @@ export default function DevocionarioClient({
   const formattedMarianTitle = formatSaintTitle(marianTitle, locale);
 
   return (
-    <main className="min-h-[100dvh] supports-[-webkit-touch-callout:none]:min-h-[-webkit-fill-available] flex flex-col w-full bg-background text-text-main font-sans transition-colors duration-300 pb-36 [-webkit-overflow-scrolling:touch]">
+    <main className="min-h-[100dvh] supports-[-webkit-touch-callout:none]:min-h-[-webkit-fill-available] flex flex-col w-full bg-[#FDFBF7] dark:bg-[#121214] text-text-main font-sans transition-colors duration-300 pb-36 [-webkit-overflow-scrolling:touch]">
       <audio ref={audioRef} preload="none" className="hidden" />
 
       {/* ══════════════════════════════════════════════════════════════════
           1. HEADER PRINCIPAL DEL DEVOCIONARIO
          ══════════════════════════════════════════════════════════════════ */}
-      <header className="sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-black/10 dark:border-white/10 px-4 py-3">
+      <header className="sticky top-0 z-40 bg-[#FDFBF7]/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-black/10 dark:border-white/10 px-4 py-3">
         <div className="max-w-xl mx-auto flex items-center justify-between gap-3">
           {/* Botón Volver al Altar */}
           <Link
@@ -391,10 +423,12 @@ export default function DevocionarioClient({
           {/* Título Central */}
           <div className="text-center min-w-0 flex-1">
             <h1 className="font-serif text-base font-bold text-zinc-900 dark:text-zinc-100 truncate">
-              {isMorning ? texts.morningTitle : texts.nightTitle}
+              {activeRoutine === "psalms" ? ui(locale, 'refuge_psalms') : isMorning ? texts.morningTitle : texts.nightTitle}
             </h1>
             <span className="text-[10px] font-sans tracking-wide text-zinc-500 dark:text-zinc-400 block truncate">
-              {isMorning ? texts.morningSubtitle : texts.nightSubtitle}
+              {activeRoutine === "psalms"
+                ? (locale === 'la' ? "Psalmi ad tutelam et fiduciam in Deo" : "5 Salmos de Consuelo, Amparo y Protección")
+                : isMorning ? texts.morningSubtitle : texts.nightSubtitle}
             </span>
           </div>
 
@@ -450,15 +484,17 @@ export default function DevocionarioClient({
               {isPlayingAudio ? <Pause size={14} /> : <Headphones size={14} />}
             </button>
 
-            {/* Configurar Rutina */}
-            <button
-              type="button"
-              onClick={() => setShowConfigModal(true)}
-              className="p-1.5 rounded-lg bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border border-black/10 dark:border-white/10 hover:text-[#D4AF37] transition-colors cursor-pointer"
-              title="Personalizar oraciones de la rutina"
-            >
-              <Settings2 size={14} />
-            </button>
+            {/* Configurar Rutina (Oculto en Salmos) */}
+            {activeRoutine !== "psalms" && (
+              <button
+                type="button"
+                onClick={() => setShowConfigModal(true)}
+                className="p-1.5 rounded-lg bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border border-black/10 dark:border-white/10 hover:text-[#D4AF37] transition-colors cursor-pointer"
+                title="Personalizar oraciones de la rutina"
+              >
+                <Settings2 size={14} />
+              </button>
+            )}
 
             <ThemeToggle />
           </div>
@@ -466,34 +502,47 @@ export default function DevocionarioClient({
       </header>
 
       {/* ══════════════════════════════════════════════════════════════════
-          2. SELECTOR DE TURNO (DÍPTICO MAÑANA / NOCHE)
+          2. SELECTOR DE TURNO (TRÍPTICO MAÑANA / NOCHE / SALMOS)
          ══════════════════════════════════════════════════════════════════ */}
       <div className="max-w-xl mx-auto w-full px-4 pt-4">
-        <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#EAE4D7]/70 dark:bg-[#1c1c1f] border border-black/5 dark:border-white/5 shadow-inner">
+        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#EAE4D7]/70 dark:bg-[#1c1c1f] border border-black/5 dark:border-white/5 shadow-inner">
           <button
             type="button"
             onClick={() => switchRoutine("morning")}
-            className={`py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 font-serif font-bold text-xs sm:text-sm transition-all cursor-pointer ${
-              isMorning
+            className={`py-2 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+              activeRoutine === "morning"
                 ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm"
                 : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
             }`}
           >
-            <Sun size={15} className={isMorning ? "text-amber-500 fill-amber-500/20" : ""} />
-            <span>{texts.morningTitle}</span>
+            <Sun size={14} className={activeRoutine === "morning" ? "text-amber-500 fill-amber-500/20 shrink-0" : "shrink-0"} />
+            <span className="truncate">{texts.morningTitle}</span>
           </button>
 
           <button
             type="button"
             onClick={() => switchRoutine("night")}
-            className={`py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 font-serif font-bold text-xs sm:text-sm transition-all cursor-pointer ${
-              !isMorning
+            className={`py-2 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+              activeRoutine === "night"
                 ? "bg-[#FAF8F5] dark:bg-[#27272A] text-indigo-700 dark:text-indigo-300 border border-indigo-400/40 shadow-sm"
                 : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
             }`}
           >
-            <Moon size={15} className={!isMorning ? "text-indigo-400 fill-indigo-400/20" : ""} />
-            <span>{texts.nightTitle}</span>
+            <Moon size={14} className={activeRoutine === "night" ? "text-indigo-400 fill-indigo-400/20 shrink-0" : "shrink-0"} />
+            <span className="truncate">{texts.nightTitle}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => switchRoutine("psalms")}
+            className={`py-2 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+              activeRoutine === "psalms"
+                ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm"
+                : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+            }`}
+          >
+            <Shield size={14} className={activeRoutine === "psalms" ? "text-[#D4AF37] fill-[#D4AF37]/20 shrink-0" : "shrink-0"} />
+            <span className="truncate">{ui(locale, 'refuge_psalms')}</span>
           </button>
         </div>
       </div>
@@ -570,6 +619,96 @@ export default function DevocionarioClient({
                 <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text whitespace-pre-line ${fontClasses}`}>
                   {prayerData.content}
                 </p>
+              </article>
+            );
+          }
+
+          // Salmos de Refugio
+          if (item.type === "psalm" && item.psalm) {
+            const latinActive = isPrayerInLatin(item.id);
+            const psalmData = (latinActive ? REFUGE_PSALMS.la : (REFUGE_PSALMS[locale] || REFUGE_PSALMS.es))?.find(p => p.id === item.id) || item.psalm;
+
+            return (
+              <article
+                key={item.id}
+                className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] dark:bg-[#18181B] border border-black/5 dark:border-white/5 shadow-sm space-y-4"
+              >
+                <div className="flex items-center justify-between gap-2 border-b border-black/5 dark:border-white/5 pb-2.5">
+                  <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-sm sm:text-base uppercase tracking-wider">
+                    <span>🛡️</span>
+                    <h2>{psalmData.title}</h2>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    {item.audioKey && (
+                      <button
+                        type="button"
+                        onClick={() => handlePlaySinglePrayer(idx)}
+                        className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
+                          isPlayingAudio && currentAudioIndex === idx
+                            ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-sm animate-pulse"
+                            : "bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-black/10 dark:border-white/10 hover:text-[#D4AF37]"
+                        }`}
+                        title={isPlayingAudio && currentAudioIndex === idx ? "Pausar audio" : "Reproducir audio litúrgico"}
+                        aria-label={isPlayingAudio && currentAudioIndex === idx ? "Pausar audio" : "Reproducir audio litúrgico"}
+                      >
+                        {isPlayingAudio && currentAudioIndex === idx ? <Pause size={12} /> : <Headphones size={12} />}
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => togglePrayerLatin(item.id)}
+                      className={`px-2 py-0.5 rounded-md text-[10px] font-mono tracking-wider transition-colors cursor-pointer border ${
+                        latinActive
+                          ? "bg-[#D4AF37] text-zinc-950 font-bold border-[#D4AF37]"
+                          : "bg-black/5 dark:bg-white/5 text-zinc-500 hover:text-black dark:hover:text-white border-black/10 dark:border-white/10"
+                      }`}
+                      title="Alternar latín para este salmo"
+                    >
+                      LAT
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <h3 className="font-serif italic text-sm text-[#78540B] dark:text-[#D4AF37]">
+                    «{psalmData.latinTitle}»
+                  </h3>
+                  {psalmData.subtitle && (
+                    <p className="text-xs font-serif text-zinc-500 dark:text-zinc-400">
+                      {psalmData.subtitle}
+                    </p>
+                  )}
+                </div>
+
+                {psalmData.antiphon && (
+                  <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/25 rounded-xl p-3 text-left">
+                    <span className="text-[10px] uppercase font-bold text-[#78540B] dark:text-[#D4AF37] tracking-wider block mb-0.5">
+                      {latinActive ? "Antiphona" : "Antífona Litúrgica"}
+                    </span>
+                    <p className="text-xs sm:text-sm font-serif italic text-zinc-800 dark:text-zinc-200">
+                      «{psalmData.antiphon}»
+                    </p>
+                  </div>
+                )}
+
+                <div className="space-y-3 pt-1">
+                  {psalmData.verses.map((verse) => (
+                    <div key={verse.num} className="flex items-start gap-2.5">
+                      <span className="w-5 h-5 rounded-full bg-black/5 dark:bg-[#27272A] border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                        {verse.num}
+                      </span>
+                      <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text leading-relaxed ${fontClasses}`}>
+                        {verse.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <span className="block text-xs font-serif text-[#78540B] dark:text-[#D4AF37] font-bold pt-1">
+                  {texts.amen}
+                </span>
               </article>
             );
           }
@@ -709,16 +848,18 @@ export default function DevocionarioClient({
               className="w-full py-4 px-6 rounded-2xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-sm sm:text-base tracking-wide transition-all active:scale-[0.99] cursor-pointer shadow-md flex items-center justify-center gap-2"
             >
               <Check size={18} />
-              <span>Concluir Oración Litúrgica</span>
+              <span>{activeRoutine === "psalms" ? "Concluir Salmos de Refugio" : "Concluir Oración Litúrgica"}</span>
             </button>
           ) : (
             <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-center font-serif space-y-2 animate-in zoom-in-95">
               <div className="flex items-center justify-center gap-2 font-bold text-sm sm:text-base">
                 <Check size={18} />
-                <span>Oración Consagrada en el Altar</span>
+                <span>{activeRoutine === "psalms" ? "Salmos de Refugio Completados" : "Oración Consagrada en el Altar"}</span>
               </div>
               <p className="text-xs opacity-90">
-                La paz del Señor quede contigo. Tu día ha sido iluminado con la gracia de la oración.
+                {activeRoutine === "psalms"
+                  ? "Bajo sus alas encuentras tu refugio. El Señor es tu amparo y tu fortaleza hoy y siempre."
+                  : "La paz del Señor quede contigo. Tu día ha sido iluminado con la gracia de la oración."}
               </p>
               <div className="pt-2">
                 <Link
@@ -777,7 +918,8 @@ export default function DevocionarioClient({
             <div className="flex-1 overflow-y-auto space-y-2 pr-1">
               {CATECHISM_PRAYERS.map((p) => {
                 const data = getCatechismPrayerData(p.id, locale);
-                const isSelected = Boolean(config[activeRoutine]?.[p.id]);
+                const routineKey: "morning" | "night" = activeRoutine === "night" ? "night" : "morning";
+                const isSelected = Boolean(config[routineKey]?.[p.id]);
 
                 return (
                   <button

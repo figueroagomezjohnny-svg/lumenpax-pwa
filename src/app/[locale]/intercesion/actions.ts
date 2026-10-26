@@ -21,6 +21,7 @@ export interface GlobalCauseItem {
   is_global_cause: boolean;
   is_public: boolean;
   translations_json?: Record<string, { title: string; description: string }> | null;
+  is_granted?: boolean;
 }
 
 export interface ClosedCircleItem {
@@ -33,6 +34,7 @@ export interface ClosedCircleItem {
   created_at: string;
   is_public: boolean;
   is_global_cause: boolean;
+  is_granted?: boolean;
 }
 
 const FALLBACK_GLOBAL_CAUSES: Record<string, Array<{
@@ -271,23 +273,30 @@ export async function getJoinedCirclesAction(ids: string[]): Promise<ClosedCircl
   try {
     const { data, error } = await supabaseAdmin
       .from('intentions')
-      .select('id, category_key, title, description, prayers_count, candles_count, created_at, is_public, is_global_cause')
+      .select('id, category_key, title, description, prayers_count, candles_count, created_at, is_public, is_global_cause, translations_json')
       .in('id', cleanIds)
       .eq('is_public', false);
 
     if (error || !data) return [];
 
-    return data.map((item) => ({
-      id: item.id,
-      category_key: item.category_key,
-      title: item.title,
-      description: item.description,
-      prayers_count: item.prayers_count || 1,
-      candles_count: item.candles_count || 1,
-      created_at: item.created_at,
-      is_public: false,
-      is_global_cause: false,
-    }));
+    return data.map((item) => {
+      const isGranted =
+        item.category_key === 'thanksgiving' ||
+        Boolean(item.translations_json && typeof item.translations_json === 'object' && (item.translations_json as any).is_granted);
+
+      return {
+        id: item.id,
+        category_key: item.category_key,
+        title: item.title,
+        description: item.description,
+        prayers_count: item.prayers_count || 1,
+        candles_count: item.candles_count || 1,
+        created_at: item.created_at,
+        is_public: false,
+        is_global_cause: false,
+        is_granted: isGranted,
+      };
+    });
   } catch (err) {
     console.error('[Intercesión] Error al consultar círculos cerrados:', err);
     return [];
@@ -315,6 +324,7 @@ export async function getIntentionByIdAction(
         is_global_cause: true,
         is_public: true,
         translations_json: null,
+        is_granted: false,
       };
     }
   }
@@ -340,6 +350,10 @@ export async function getIntentionByIdAction(
       }
     }
 
+    const isGranted =
+      data.category_key === 'thanksgiving' ||
+      Boolean(data.translations_json && typeof data.translations_json === 'object' && (data.translations_json as any).is_granted);
+
     return {
       id: data.id,
       category_key: data.category_key,
@@ -351,6 +365,7 @@ export async function getIntentionByIdAction(
       is_global_cause: Boolean(data.is_global_cause),
       is_public: Boolean(data.is_public),
       translations_json: data.translations_json,
+      is_granted: isGranted,
     };
   } catch (err) {
     console.error('[Intercesión] Error al consultar intención por ID:', err);
@@ -517,3 +532,57 @@ export async function joinPrayerCommitAction(input: {
     return { success: false, error: 'Error inesperado del servidor.' };
   }
 }
+
+/**
+ * Server Action para declarar una Gracia Concedida (Acción de Gracias)
+ * en intenciones y círculos cerrados en Supabase.
+ */
+export async function declareGraceGrantedAction(
+  id: string,
+  userToken?: string
+): Promise<{ success: boolean; error?: string }> {
+  if (!id || typeof id !== 'string') {
+    return { success: false, error: 'ID de intención inválido.' };
+  }
+
+  try {
+    const { data: current, error: getError } = await supabaseAdmin
+      .from('intentions')
+      .select('id, translations_json, category_key, user_token')
+      .eq('id', id)
+      .maybeSingle();
+
+    if (getError || !current) {
+      return { success: false, error: 'Intención no encontrada en el santuario.' };
+    }
+
+    const currentTrans = (current.translations_json && typeof current.translations_json === 'object')
+      ? current.translations_json
+      : {};
+
+    const updatedTranslations = {
+      ...currentTrans,
+      is_granted: true,
+      granted_at: new Date().toISOString(),
+    };
+
+    const { error: updateError } = await supabaseAdmin
+      .from('intentions')
+      .update({
+        translations_json: updatedTranslations,
+        category_key: 'thanksgiving',
+      })
+      .eq('id', id);
+
+    if (updateError) {
+      console.error('[Intercesión] Error al declarar gracia concedida:', updateError);
+      return { success: false, error: 'Error al actualizar el estado de gracia concedida.' };
+    }
+
+    return { success: true };
+  } catch (err) {
+    console.error('[Intercesión] Excepción en declareGraceGrantedAction:', err);
+    return { success: false, error: 'Error inesperado al declarar gracia.' };
+  }
+}
+

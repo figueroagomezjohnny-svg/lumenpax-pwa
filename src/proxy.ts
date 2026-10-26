@@ -1,20 +1,17 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-// Idiomas de interfaz. El latín ('la') NO es idioma de interfaz: solo conmutador litúrgico de oraciones.
-const LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl'] as const;
-type AppLocale = (typeof LOCALES)[number];
-const DEFAULT_LOCALE: AppLocale = 'en';
+import { SUPPORTED_LOCALES, DEFAULT_LOCALE, type SupportedLocale } from '@/i18n'
 
 // Mapeo oficial de códigos de país (ISO 3166-1 alpha-2) a sus idiomas correspondientes en LumenPax
-const COUNTRY_TO_LOCALE: Record<string, string> = {
+const COUNTRY_TO_LOCALE: Record<string, SupportedLocale> = {
   // Español (es)
   ES: 'es', MX: 'es', CO: 'es', AR: 'es', PE: 'es', VE: 'es', CL: 'es',
   EC: 'es', GT: 'es', CU: 'es', BO: 'es', DO: 'es', HN: 'es', PY: 'es',
   SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', PR: 'es', GQ: 'es',
 
   // Português (pt)
-  BR: 'pt', PT: 'pt', AO: 'pt', MZ: 'pt', CV: 'pt', GW: 'pt', ST: 'pt', TL: 'pt', MO: 'pt',
+  BR: 'pt', PT: 'pt', AO: 'pt', MZ: 'pt', CV: 'pt', GW: 'pt', ST: 'pt', MO: 'pt',
 
   // Italiano (it)
   IT: 'it', VA: 'it', SM: 'it',
@@ -28,10 +25,16 @@ const COUNTRY_TO_LOCALE: Record<string, string> = {
   // Polski (pl)
   PL: 'pl',
 
+  // Deutsch (de)
+  DE: 'de', AT: 'de', CH: 'de', LI: 'de',
+
+  // Tagalog (tl)
+  PH: 'tl',
+
   // English (en)
   US: 'en', GB: 'en', CA: 'en', AU: 'en', NZ: 'en', IE: 'en', ZA: 'en',
   JM: 'en', BS: 'en', BB: 'en', TT: 'en', GY: 'en', BZ: 'en', MT: 'en',
-  SG: 'en', IN: 'en', PH: 'en', NG: 'en', KE: 'en', GH: 'en', UG: 'en'
+  SG: 'en', IN: 'en', NG: 'en', KE: 'en', GH: 'en', UG: 'en'
 };
 
 /**
@@ -76,7 +79,7 @@ function getLocale(request: NextRequest): string {
       .split(',')
       .map(lang => lang.split(';')[0].trim().split('-')[0].toLowerCase());
     for (const lang of langs) {
-      if ((LOCALES as readonly string[]).includes(lang)) {
+      if ((SUPPORTED_LOCALES as readonly string[]).includes(lang)) {
         return lang;
       }
     }
@@ -147,7 +150,7 @@ export function proxy(request: NextRequest) {
   }
 
   // 4. Lógica de Enrutamiento e Idiomas (i18n)
-  const pathnameHasLocale = LOCALES.some(
+  const pathnameHasLocale = SUPPORTED_LOCALES.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   );
 

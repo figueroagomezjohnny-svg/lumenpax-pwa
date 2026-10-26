@@ -14,7 +14,7 @@ import {
   Moon
 } from "lucide-react";
 import RosaryIcon from "@/components/RosaryIcon";
-import type { SaintRecord } from "@/lib/saints";
+import { countryDevotionMap, type SaintRecord } from "@/lib/saints";
 import InstallPrompt from "@/components/InstallPrompt";
 import { 
   type DevocionarioConfig, 
@@ -380,14 +380,6 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
   }
 };
 
-const COUNTRY_DEVOTIONS: Record<string, { patron: string; marian: string }> = {
-  MX: { patron: "San Felipe de Jesús", marian: "Virgen de Guadalupe" },
-  AR: { patron: "San Martín de Tours", marian: "Virgen de Luján" },
-  CO: { patron: "San Pedro Claver", marian: "Virgen de Chiquinquirá" },
-  BR: { patron: "San Antonio de Padua", marian: "Nuestra Señora de Aparecida" },
-  VE: { patron: "San José Gregorio Hernández", marian: "Nuestra Señora de Coromoto" },
-};
-
 export default function Onboarding({
   locale = "es",
   country = "ES",
@@ -422,10 +414,10 @@ export default function Onboarding({
 
   // Adaptación devocional según país al inicio
   useEffect(() => {
-    const devotion = COUNTRY_DEVOTIONS[country];
+    const devotion = countryDevotionMap(country);
     if (devotion) {
-      setPatron(devotion.patron);
-      setMarian(devotion.marian);
+      setPatron(devotion.s);
+      setMarian(devotion.m);
     }
   }, [country]);
 

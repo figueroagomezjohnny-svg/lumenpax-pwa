@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 export const dynamic = 'force-dynamic';
 
-const SUPPORTED_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl'] as const;
+import { SUPPORTED_LOCALES, type SupportedLocale } from '@/i18n';
 
 const FONT_DIR = join(process.cwd(), 'assets', 'fonts');
 const fontsPromise = Promise.all([
@@ -14,6 +14,39 @@ const fontsPromise = Promise.all([
   readFile(join(FONT_DIR, 'cormorant-garamond-latin-500-italic.woff')),
 ]).catch(() => null);
 
+const GRACE_BADGE_TEXTS: Record<string, string> = {
+  es: '🕊️ Acción de Gracias — Oración Escuchada',
+  en: '🕊️ Thanksgiving — Prayer Answered',
+  pt: '🕊️ Ação de Graças — Oração Ouvida',
+  it: '🕊️ Ringraziamento — Preghiera Ascoltata',
+  fr: '🕊️ Action de Grâce — Prière Exaucée',
+  pl: '🕊️ Dziękczynienie — Modlitwa Wysłuchana',
+  de: '🕊️ Danksagung — Erhörtes Gebet',
+  tl: '🕊️ Pasasalamat — Dinirig na Panalangin',
+};
+
+const GRACE_SUBTITLE_TEXTS: Record<string, string> = {
+  es: 'Testimonio de Fe en LumenPax',
+  en: 'Testimony of Faith on LumenPax',
+  pt: 'Testemunho de Fé no LumenPax',
+  it: 'Testimonianza di Fede su LumenPax',
+  fr: 'Témoignage de Foi sur LumenPax',
+  pl: 'Świadectwo Wiary w LumenPax',
+  de: 'Glaubenszeugnis auf LumenPax',
+  tl: 'Patotoo ng Pananampalataya sa LumenPax',
+};
+
+const GRACE_FOOTER_TEXTS: Record<string, string> = {
+  es: '🕊️ Damos gracias a Dios en LumenPax • Únete a nuestra alabanza',
+  en: '🕊️ We give thanks to God on LumenPax • Join our praise',
+  pt: '🕊️ Damos graças a Deus no LumenPax • Junte-se ao nosso louvor',
+  it: '🕊️ Rendiamo grazie a Dio su LumenPax • Unisciti alla nostra lode',
+  fr: '🕊️ Nous rendons grâce à Dieu sur LumenPax • Rejoignez notre louange',
+  pl: '🕊️ Dziękujemy Bogu w LumenPax • Dołącz do dziękczynienia',
+  de: '🕊️ Wir danken Gott auf LumenPax • Schließe dich unserem Lobpreis an',
+  tl: '🕊️ Nagpapasalamat kami sa Diyos sa LumenPax • Makiisa sa aming papuri',
+};
+
 const FOOTER_TEXTS: Record<string, string> = {
   es: '🕯️ Vigilia Activa en LumenPax • Únete en oración',
   en: '🕯️ Active Vigil on LumenPax • Join in prayer',
@@ -21,6 +54,8 @@ const FOOTER_TEXTS: Record<string, string> = {
   it: '🕯️ Veglia Attiva su LumenPax • Unisciti in preghiera',
   fr: '🕯️ Veillée Active sur LumenPax • Rejoignez la prière',
   pl: '🕯️ Czuwanie Aktywne w LumenPax • Dołącz do modlitwy',
+  de: '🕯️ Aktive Gebetswache auf LumenPax • Schließe dich im Gebet an',
+  tl: '🕯️ Aktibong Panalangin sa LumenPax • Makiisa sa pananalangin',
 };
 
 const SUBTITLE_TEXTS: Record<string, string> = {
@@ -30,6 +65,8 @@ const SUBTITLE_TEXTS: Record<string, string> = {
   it: 'Intenzione del Santo Padre',
   fr: 'Intention du Saint-Père',
   pl: 'Intencje Ojca Świętego',
+  de: 'Gebetsanliegen des Heiligen Vaters',
+  tl: 'Intensiyon ng Santo Papa',
 };
 
 const FAMILY_PEACE_NAMES: Record<string, string> = {
@@ -39,6 +76,8 @@ const FAMILY_PEACE_NAMES: Record<string, string> = {
   it: 'Pace in Famiglia',
   fr: 'Paix Familiale',
   pl: 'Pokój w Rodzinie',
+  de: 'Familienfrieden',
+  tl: 'Kapayapaan sa Pamilya',
 };
 
 const CATEGORY_NAMES: Record<string, Record<string, string>> = {
@@ -49,6 +88,8 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     it: 'Salute e Guarigione',
     fr: 'Santé et Guérison',
     pl: 'Zdrowie i Uzdrowienie',
+    de: 'Gesundheit und Heilung',
+    tl: 'Kalusugan at Pagpapagaling',
   },
   world_peace_wisdom: {
     es: 'Paz en el Mundo',
@@ -57,6 +98,8 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     it: 'Pace nel Mondo',
     fr: 'Paix dans le Monde',
     pl: 'Pokój na Świecie',
+    de: 'Weltfrieden',
+    tl: 'Kapayapaan sa Daigdig',
   },
   church_mission: {
     es: 'Misión de la Iglesia',
@@ -65,6 +108,8 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     it: 'Missione della Chiesa',
     fr: 'Mission de l\'Église',
     pl: 'Misja Kościoła',
+    de: 'Sendung der Kirche',
+    tl: 'Misyon ng Simbahan',
   },
   family_peace: FAMILY_PEACE_NAMES,
   peace_family: FAMILY_PEACE_NAMES,
@@ -75,6 +120,8 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     it: 'Lavoro e Bisogni',
     fr: 'Travail et Besoins',
     pl: 'Praca i Potrzeby',
+    de: 'Arbeit und Nöte',
+    tl: 'Hanapbuhay at Pangangailangan',
   },
   departed: {
     es: 'Eterno Descanso',
@@ -83,6 +130,8 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     it: 'Eterno Riposo',
     fr: 'Repos Éternel',
     pl: 'Wieczny Odpoczynek',
+    de: 'Ewige Ruhe',
+    tl: 'Walang-hanggang Kapahingahan',
   },
   thanksgiving: {
     es: 'Acción de Gracias',
@@ -91,6 +140,8 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     it: 'Ringraziamento',
     fr: 'Action de Grâce',
     pl: 'Dziękczynienie',
+    de: 'Danksagung',
+    tl: 'Pasasalamat',
   },
   vocations: {
     es: 'Vocaciones y Misión',
@@ -99,6 +150,8 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     it: 'Vocazioni e Missione',
     fr: 'Vocations et Mission',
     pl: 'Powołania i Misja',
+    de: 'Berufungen und Sendung',
+    tl: 'Bokasyon at Misyon',
   },
   special: {
     es: 'Causa y Emergencia Humanitaria',
@@ -107,6 +160,8 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     it: 'Causa ed Emergenza Umanitaria',
     fr: 'Cause et Urgence Humanitaire',
     pl: 'Pilna Sprawa Humanitarna',
+    de: 'Humanitäre Notsituation',
+    tl: 'Kagipitang Pantao',
   },
 };
 
@@ -117,6 +172,8 @@ const PRAYERS_LABEL: Record<string, string> = {
   it: 'fedeli uniti in veglia',
   fr: 'fidèles unis en veillée',
   pl: 'wiernych zjednoczonych na czuwaniu',
+  de: 'Gläubige im Gebet vereint',
+  tl: 'mga mananampalatayang nagkakaisa sa panalangin',
 };
 
 /**
@@ -189,6 +246,12 @@ export async function GET(request: Request) {
     const prayersCount = isNaN(prayersParam) || prayersParam < 0 ? 0 : prayersParam;
     const formatParam = (searchParams.get('format') || 'post').toLowerCase();
     const isDownload = searchParams.get('download') === '1' || searchParams.get('download') === 'true';
+    const isGrace =
+      searchParams.get('grace') === '1' ||
+      searchParams.get('grace') === 'true' ||
+      searchParams.get('gracia') === '1' ||
+      searchParams.get('status') === 'gracia_concedida' ||
+      categoryParam === 'thanksgiving';
 
     const isStory = formatParam === 'story';
     const width = isStory ? 1080 : 1200;
@@ -196,14 +259,21 @@ export async function GET(request: Request) {
 
     const fontData = await fontsPromise;
 
-    const categoryText =
-      CATEGORY_NAMES[categoryParam]?.[locale] ||
-      CATEGORY_NAMES[categoryParam]?.es ||
-      CATEGORY_NAMES.world_peace_wisdom[locale];
+    const categoryText = isGrace
+      ? (GRACE_BADGE_TEXTS[locale] || GRACE_BADGE_TEXTS.es)
+      : (CATEGORY_NAMES[categoryParam]?.[locale] ||
+         CATEGORY_NAMES[categoryParam]?.es ||
+         CATEGORY_NAMES.world_peace_wisdom[locale]);
 
-    const footerText = FOOTER_TEXTS[locale] || FOOTER_TEXTS.es;
+    const footerText = isGrace
+      ? (GRACE_FOOTER_TEXTS[locale] || GRACE_FOOTER_TEXTS.es)
+      : (FOOTER_TEXTS[locale] || FOOTER_TEXTS.es);
+
     const prayersLabel = PRAYERS_LABEL[locale] || PRAYERS_LABEL.es;
-    const subtitleText = SUBTITLE_TEXTS[locale] || 'Intención del Santo Padre';
+
+    const subtitleText = isGrace
+      ? (GRACE_SUBTITLE_TEXTS[locale] || GRACE_SUBTITLE_TEXTS.es)
+      : (SUBTITLE_TEXTS[locale] || 'Intención del Santo Padre');
 
     // Calcular tamaño de fuente según longitud de título
     const titleLength = titleParam.length;
@@ -234,8 +304,9 @@ export async function GET(request: Request) {
               position: 'absolute',
               inset: 0,
               display: 'flex',
-              backgroundImage:
-                'radial-gradient(circle at 50% 35%, rgba(212,175,55,0.08) 0%, rgba(18,18,20,0.95) 75%)',
+              backgroundImage: isGrace
+                ? 'radial-gradient(circle at 50% 35%, rgba(212,175,55,0.16) 0%, rgba(18,18,20,0.95) 75%)'
+                : 'radial-gradient(circle at 50% 35%, rgba(212,175,55,0.08) 0%, rgba(18,18,20,0.95) 75%)',
             }}
           />
 
@@ -248,7 +319,7 @@ export async function GET(request: Request) {
               right: 36,
               bottom: 36,
               display: 'flex',
-              border: '2px solid rgba(212,175,55,0.45)',
+              border: isGrace ? '2px solid rgba(212,175,55,0.75)' : '2px solid rgba(212,175,55,0.45)',
             }}
           />
 
@@ -261,7 +332,7 @@ export async function GET(request: Request) {
               right: 48,
               bottom: 48,
               display: 'flex',
-              border: '1px solid rgba(212,175,55,0.20)',
+              border: isGrace ? '1px solid rgba(212,175,55,0.40)' : '1px solid rgba(212,175,55,0.20)',
             }}
           />
 
@@ -324,29 +395,33 @@ export async function GET(request: Request) {
                 <AltarCross width={isStory ? 64 : 60} height={isStory ? 100 : 94} />
               </div>
 
-              {/* Insignia de Categoría */}
+              {/* Insignia de Categoría o Gracia Concedida */}
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   gap: 8,
-                  backgroundColor: '#18181B',
-                  border: '1px solid rgba(212,175,55,0.4)',
+                  backgroundColor: isGrace ? 'rgba(212,175,55,0.18)' : '#18181B',
+                  border: isGrace ? '1.5px solid #D4AF37' : '1px solid rgba(212,175,55,0.4)',
                   paddingTop: 8,
                   paddingBottom: 8,
-                  paddingLeft: 20,
-                  paddingRight: 20,
+                  paddingLeft: 22,
+                  paddingRight: 22,
                   borderRadius: 9999,
                   marginTop: 10,
                 }}
               >
-                <LiturgicalFlame size={20} />
+                {isGrace ? (
+                  <span style={{ fontSize: 20 }}>🕊️</span>
+                ) : (
+                  <LiturgicalFlame size={20} />
+                )}
                 <span
                   style={{
-                    color: '#E4E4E7',
+                    color: isGrace ? '#D4AF37' : '#E4E4E7',
                     fontSize: 18,
                     fontFamily: 'sans-serif',
-                    fontWeight: 600,
+                    fontWeight: 700,
                     letterSpacing: 2,
                     textTransform: 'uppercase',
                   }}

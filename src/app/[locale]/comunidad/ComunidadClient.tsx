@@ -8,6 +8,7 @@ import { supabase } from '@/lib/supabase'
 import RosaryIcon from '@/components/RosaryIcon'
 import { validateIntention } from '@/lib/moderation'
 import { createIntentionAction, deleteIntentionAction } from './actions'
+import { declareGraceGrantedAction } from '../intercesion/actions'
 import ThemeToggle from '@/components/ThemeToggle'
 import ShareButton from '@/components/ShareButton'
 import ReminderConsentModal from '@/components/ReminderConsentModal'
@@ -24,9 +25,32 @@ interface Intention {
   prayers_count?: number;
   candles_count?: number;
   created_at?: string;
+  is_granted?: boolean;
 }
 
-function getShareMessage(locale: string, userName: string | null, intentionTitle: string): string {
+function getShareMessage(locale: string, userName: string | null, intentionTitle: string, isGrace?: boolean): string {
+  if (isGrace) {
+    switch (locale) {
+      case 'en':
+        return 'We give thanks to God for the fruits of this prayer on LumenPax. Join our praise here:';
+      case 'pt':
+        return 'Damos graças a Deus pelos frutos desta oração no LumenPax. Junte-se ao nosso louvor aqui:';
+      case 'it':
+        return 'Rendiamo grazie a Dio per i frutti di questa preghiera su LumenPax. Unisciti alla nostra lode qui:';
+      case 'fr':
+        return 'Nous rendons grâce à Dieu pour les fruits de cette prière sur LumenPax. Rejoignez notre louange ici :';
+      case 'pl':
+        return 'Dziękujemy Bogu za owoce tej modlitwy w LumenPax. Dołącz do naszego dziękczynienia tutaj:';
+      case 'de':
+        return 'Wir danken Gott für die Früchte dieses Gebets auf LumenPax. Schließe dich unserem Lobpreis hier an:';
+      case 'tl':
+        return 'Nagpapasalamat kami sa Diyos para sa mga bunga ng panalanging ito sa LumenPax. Makiisa sa aming papuri dito:';
+      case 'es':
+      default:
+        return 'Damos gracias a Dios por los frutos de esta oración en LumenPax. Únete a nuestra alabanza aquí:';
+    }
+  }
+
   const name = userName && userName.trim() ? userName.trim() : null;
   switch (locale) {
     case 'en':
@@ -39,6 +63,10 @@ function getShareMessage(locale: string, userName: string | null, intentionTitle
       return `${name ? name + ' vous invite' : 'Je vous invite'} à vous joindre à une chaîne de prière sur LumenPax : « ${intentionTitle} ». Rejoignez-nous ici :`;
     case 'pl':
       return `${name ? name + ' zaprasza Cię' : 'Zapraszam Cię'} do dołączenia do łańcucha modlitwy w LumenPax: „${intentionTitle}”. Dołącz do nas tutaj:`;
+    case 'de':
+      return `${name ? name + ' lädt dich ein' : 'Ich lade dich ein'}, dich einer Gebetskette auf LumenPax anzuschließen: „${intentionTitle}“. Begleite uns hier:`;
+    case 'tl':
+      return `Inaanyayahan ka ${name ? 'ni ' + name : 'ko'} na makiisa sa tanikala ng panalangin sa LumenPax: "${intentionTitle}". Samahan kami dito:`;
     case 'es':
     default:
       return `${name ? name + ' te invita' : 'Te invito'} a unirte en cadena de oración en LumenPax: "${intentionTitle}". Acompáñanos aquí:`;
@@ -61,6 +89,7 @@ export default function ComunidadClient({
   const [userToken, setUserToken] = useState("")
   
   const [intentions, setIntentions] = useState<Intention[]>([])
+  const [grantedIds, setGrantedIds] = useState<string[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [deletingId, setDeletingId] = useState<string | null>(null)
   
@@ -106,6 +135,26 @@ export default function ComunidadClient({
     return () => clearTimeout(timer);
   }, [toastMessage]);
 
+  const handleDeclareGrace = async (id: string) => {
+    setGrantedIds((prev) => {
+      const next = prev.includes(id) ? prev : [...prev, id];
+      try {
+        localStorage.setItem('lumenpax_granted_intentions', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+
+    setIntentions((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, is_granted: true, category_key: 'thanksgiving' } : item))
+    );
+
+    try {
+      await declareGraceGrantedAction(id, userToken);
+    } catch (e) {
+      console.error('[Comunidad] Error al declarar gracia:', e);
+    }
+  };
+
   const fetchIntentions = async () => {
     try {
       setIsLoading(true);
@@ -133,6 +182,10 @@ export default function ComunidadClient({
       const savedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
       if (savedName) {
         setUserName(savedName);
+      }
+      const rawGranted = localStorage.getItem('lumenpax_granted_intentions');
+      if (rawGranted) {
+        setGrantedIds(JSON.parse(rawGranted));
       }
     } catch {}
     
@@ -517,11 +570,13 @@ export default function ComunidadClient({
             </div>
           ) : (
             sortedCommunityList.map((item) => {
+              const isGrace = Boolean(item.is_granted || grantedIds.includes(item.id) || item.category_key === 'thanksgiving');
               const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
               const intentionTitle = item.title || item.description || 'Intención de oración';
-              const shareUrl = `${origin}/${locale}/comunidad?id=${item.id}`;
-              const shareTitle = dict.Community?.share_title || 'LumenPax — Cadena de Oración';
-              const shareMessage = getShareMessage(locale, userName, intentionTitle);
+              const shareUrl = `${origin}/${locale}/comunidad?id=${item.id}${isGrace ? '&grace=1' : ''}`;
+              const shareTitle = isGrace ? 'LumenPax — 🕊️ Acción de Gracias' : (dict.Community?.share_title || 'LumenPax — Cadena de Oración');
+              const shareMessage = getShareMessage(locale, userName, intentionTitle, isGrace);
+              const isMyIntention = Boolean(item.user_token && item.user_token === userToken);
 
               return (
                 <IntentionCard 
@@ -535,7 +590,7 @@ export default function ComunidadClient({
                   prayers={item.prayers_count || 1}
                   joinPrayerText={dict.Community?.join_prayer || "Me uno en oración"}
                   shareText={dict.Community?.share || "Compartir"}
-                  shareCauseText={dict.Community?.share_cause ? `[ ${dict.Community.share_cause} ]` : "[ Compartir Causa ]"}
+                  shareCauseText={isGrace ? "[ 🕊️ Compartir Testimonio ]" : (dict.Community?.share_cause ? `[ ${dict.Community.share_cause} ]` : "[ Compartir Causa ]")}
                   shareUrl={shareUrl}
                   shareTitle={shareTitle}
                   shareMessage={shareMessage}
@@ -544,6 +599,9 @@ export default function ComunidadClient({
                   onDelete={item.user_token && item.user_token === userToken ? () => handleDeleteIntention(item.id) : undefined}
                   isDeleting={deletingId === item.id}
                   isHighlighted={highlightedId === item.id}
+                  isGrace={isGrace}
+                  canDeclareGrace={isMyIntention}
+                  onDeclareGrace={() => handleDeclareGrace(item.id)}
                 />
               );
             })
@@ -875,7 +933,10 @@ function IntentionCard({
   onPray,
   onDelete,
   isDeleting,
-  isHighlighted
+  isHighlighted,
+  isGrace,
+  canDeclareGrace,
+  onDeclareGrace,
 }: { 
   id?: string,
   author?: string, 
@@ -894,7 +955,10 @@ function IntentionCard({
   onPray: () => void,
   onDelete?: () => void,
   isDeleting?: boolean,
-  isHighlighted?: boolean
+  isHighlighted?: boolean,
+  isGrace?: boolean,
+  canDeclareGrace?: boolean,
+  onDeclareGrace?: () => void,
 }) {
   const cat = categories.find(c => c.id === categoryKey);
 
@@ -902,11 +966,20 @@ function IntentionCard({
     <div 
       id={id ? `intention-card-${id}` : undefined}
       className={`bg-[#F3EFE6] dark:bg-[#1a1a1c] rounded-2xl p-5 flex flex-col gap-2 relative overflow-hidden group shadow-sm transition-all duration-500 ${
-        isHighlighted
+        isGrace
+          ? 'border border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.18)] ring-1 ring-[#D4AF37]/35'
+          : isHighlighted
           ? 'border-2 border-[#D4AF37]/60 shadow-[0_0_25px_rgba(212,175,55,0.22)] ring-1 ring-[#D4AF37]/40 scale-[1.01]'
           : 'border border-black/10 dark:border-white/5'
       }`}
     >
+      {/* Etiqueta superior de Gracia Concedida */}
+      {isGrace && (
+        <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full mb-1 w-fit animate-in fade-in">
+          <span>🕊️ Acción de Gracias — Oración Escuchada</span>
+        </div>
+      )}
+
       <div className="flex items-center justify-between">
         {author && (
           <div className="text-xs font-semibold tracking-wide text-zinc-600 dark:text-zinc-400">
@@ -949,6 +1022,26 @@ function IntentionCard({
       <p className="text-sm sm:text-base leading-relaxed italic text-zinc-800 dark:text-zinc-300">
         &quot;{text}&quot;
       </p>
+
+      {/* Botón discreto para Declarar Gracia Concedida en peticiones del usuario */}
+      {canDeclareGrace && onDeclareGrace && (
+        <div className="pt-1">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onDeclareGrace();
+            }}
+            className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+              isGrace
+                ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37]'
+                : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
+            }`}
+          >
+            <span>{isGrace ? '✓ Gracia Declarada' : '[ ✨ Declarar Gracia Concedida / Dar Gracias ]'}</span>
+          </button>
+        </div>
+      )}
       
       <div className="flex items-center justify-between mt-3 pt-3 border-t border-black/5 dark:border-white/5">
         <button 
@@ -966,7 +1059,11 @@ function IntentionCard({
           fallbackMessage={fallbackMessage}
           className="flex items-center gap-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] border border-black/10 dark:border-zinc-700/60 hover:border-[#D4AF37]/50 px-3 py-1.5 rounded-xl transition-all duration-200 font-medium min-h-[40px] hover:bg-[#D4AF37]/10 active:scale-95 cursor-pointer"
         >
-          <Share2 size={15} className="text-zinc-400 dark:text-zinc-400 group-hover:text-[#D4AF37] transition-colors" />
+          {isGrace ? (
+            <span className="text-base mr-1">🕊️</span>
+          ) : (
+            <Share2 size={15} className="text-zinc-400 dark:text-zinc-400 group-hover:text-[#D4AF37] transition-colors" />
+          )}
           <span className="tracking-wide">{shareCauseText || "[ Compartir Causa ]"}</span>
         </ShareButton>
       </div>

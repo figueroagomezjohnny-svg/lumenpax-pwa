@@ -38,7 +38,9 @@ const fontsPromise = Promise.all([
   readFile(join(FONT_DIR, 'cormorant-garamond-latin-500-italic.woff')),
 ]).catch(() => null);
 
-const SUPPORTED_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'la'] as const;
+import { SUPPORTED_LOCALES, type LiturgicalLocale } from '@/i18n';
+
+const ALL_OG_LOCALES = [...SUPPORTED_LOCALES, 'la'] as const;
 
 interface FormatConfig {
   width: number;
@@ -123,6 +125,8 @@ const INVOCATIONS: Record<string, string> = {
   it: 'Prega per noi',
   fr: 'Priez pour nous',
   pl: 'Módl się za nami',
+  de: 'Bitte für uns',
+  tl: 'Ipanalangin mo kami',
   la: 'Ora pro nobis',
 };
 
@@ -495,7 +499,7 @@ export async function GET(request: Request) {
     const idParam = searchParams.get('id');
     const dateParam = searchParams.get('date');
     const rawLocale = (searchParams.get('locale') || 'es').toLowerCase();
-    const locale = (SUPPORTED_LOCALES as readonly string[]).includes(rawLocale) ? rawLocale : 'es';
+    const locale = (ALL_OG_LOCALES as readonly string[]).includes(rawLocale) ? rawLocale : 'es';
 
     const rawFormat = (searchParams.get('format') || searchParams.get('tipo') || 'story').toLowerCase();
     const fmt = FORMAT_CONFIGS[rawFormat] || FORMAT_CONFIGS.story;

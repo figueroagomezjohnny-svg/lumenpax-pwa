@@ -416,6 +416,10 @@ function getLiturgicalCycle(date: Date, locale: string = 'es'): string {
     return `Cycle ${cycleLetter} • Année ${isEven ? 'II (Paire)' : 'I (Impaire)'}`;
   } else if (locale === 'pl') {
     return `Cykl ${cycleLetter} • Rok ${isEven ? 'II (Parzysty)' : 'I (Nieparzysty)'}`;
+  } else if (locale === 'de') {
+    return `Lesejahr ${cycleLetter} • Jahr ${isEven ? 'II (Gerade)' : 'I (Ungerade)'}`;
+  } else if (locale === 'tl') {
+    return `Siklo ${cycleLetter} • Taon ${isEven ? 'II (Pares)' : 'I (Guni)'}`;
   }
 
   return `Ciclo ${cycleLetter} • Año ${isEven ? 'II (Par)' : 'I (Impar)'}`;
@@ -453,13 +457,13 @@ function translateRank(rawRank: string | undefined, locale: string): string {
 }
 
 const LITURGICAL_WEEKDAYS: Record<string, Record<string, string>> = {
-  sunday: { es: 'Domingo', pt: 'Domingo', it: 'Domenica', fr: 'Dimanche', pl: 'Niedziela' },
-  monday: { es: 'Lunes', pt: 'Segunda-feira', it: 'Lunedì', fr: 'Lundi', pl: 'Poniedziałek' },
-  tuesday: { es: 'Martes', pt: 'Terça-feira', it: 'Martedì', fr: 'Mardi', pl: 'Wtorek' },
-  wednesday: { es: 'Miércoles', pt: 'Quarta-feira', it: 'Mercoledì', fr: 'Mercredi', pl: 'Środa' },
-  thursday: { es: 'Jueves', pt: 'Quinta-feira', it: 'Giovedì', fr: 'Jeudi', pl: 'Czwartek' },
-  friday: { es: 'Viernes', pt: 'Sexta-feira', it: 'Venerdì', fr: 'Vendredi', pl: 'Piątek' },
-  saturday: { es: 'Sábado', pt: 'Sábado', it: 'Sabato', fr: 'Samedi', pl: 'Sobota' }
+  sunday: { es: 'Domingo', en: 'Sunday', pt: 'Domingo', it: 'Domenica', fr: 'Dimanche', pl: 'Niedziela', de: 'Sonntag', tl: 'Linggo' },
+  monday: { es: 'Lunes', en: 'Monday', pt: 'Segunda-feira', it: 'Lunedì', fr: 'Lundi', pl: 'Poniedziałek', de: 'Montag', tl: 'Lunes' },
+  tuesday: { es: 'Martes', en: 'Tuesday', pt: 'Terça-feira', it: 'Martedì', fr: 'Mardi', pl: 'Wtorek', de: 'Dienstag', tl: 'Martes' },
+  wednesday: { es: 'Miércoles', en: 'Wednesday', pt: 'Quarta-feira', it: 'Mercoledì', fr: 'Mercredi', pl: 'Środa', de: 'Mittwoch', tl: 'Miyerkules' },
+  thursday: { es: 'Jueves', en: 'Thursday', pt: 'Quinta-feira', it: 'Giovedì', fr: 'Jeudi', pl: 'Czwartek', de: 'Donnerstag', tl: 'Huwebes' },
+  friday: { es: 'Viernes', en: 'Friday', pt: 'Sexta-feira', it: 'Venerdì', fr: 'Vendredi', pl: 'Piątek', de: 'Freitag', tl: 'Biyernes' },
+  saturday: { es: 'Sábado', en: 'Saturday', pt: 'Sábado', it: 'Sabato', fr: 'Samedi', pl: 'Sobota', de: 'Samstag', tl: 'Sabado' }
 };
 
 const FEASTS_TRANSLATIONS: Record<string, Record<string, string>> = {

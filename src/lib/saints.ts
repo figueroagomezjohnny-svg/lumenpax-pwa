@@ -32,19 +32,29 @@ export interface SaintRecord {
 export function countryDevotionMap(c: string = 'ES'): { s: string; m: string } {
   const code = (c || 'ES').trim().toUpperCase();
   switch (code) {
-    case 'MX': return { s: 'San Felipe de Jesús', m: 'Nuestra Señora de Guadalupe' };
-    case 'AR': return { s: 'San Martín de Tours', m: 'Virgen de Luján' };
-    case 'CO': return { s: 'San Pedro Claver', m: 'Virgen de Chiquinquirá' };
-    case 'ES': return { s: 'Santiago Apóstol', m: 'Virgen del Pilar' };
-    case 'BR': return { s: 'San Antonio de Padua', m: 'Nuestra Señora de Aparecida' };
-    case 'PE': return { s: 'San Martín de Porres', m: 'Santa Rosa de Lima' };
-    case 'CL': return { s: 'San Alberto Hurtado', m: 'Virgen del Carmen' };
+    case 'DE': return { s: 'San Bonifacio de Maguncia', m: 'Nuestra Señora de Altötting' };
+    case 'AT': return { s: 'San Leopoldo de Austria (Leopold III)', m: 'Nuestra Señora de Mariazell' };
+    case 'CH': return { s: 'San Nicolás de Flüe (Bruder Klaus)', m: 'Nuestra Señora de Einsiedeln' };
+    case 'PH': return { s: 'San Lorenzo Ruiz de Manila', m: 'Nuestra Señora de la Paz y Buen Viaje de Antipolo' };
     case 'VE': return { s: 'San José Gregorio Hernández', m: 'Nuestra Señora de Coromoto' };
-    case 'CU': return { s: 'San Juan Bosco', m: 'Virgen de la Caridad del Cobre' };
-    case 'US': return { s: 'St. Patrick', m: 'Immaculate Conception' };
+    case 'CU': return { s: 'San Cristóbal', m: 'Virgen de la Caridad del Cobre' };
+    case 'DO': return { s: 'Santo Domingo de Guzmán', m: 'Nuestra Señora de la Altagracia' };
+    case 'PE': return { s: 'San Martín de Porres', m: 'Santa Rosa de Lima' };
+    case 'CO': return { s: 'San Pedro Claver', m: 'Virgen de Chiquinquirá' };
+    case 'EC': return { s: 'Santa Mariana de Jesús', m: 'Nuestra Señora del Quinche' };
+    case 'BO': return { s: 'San Pedro Apóstol', m: 'Virgen de Copacabana' };
+    case 'PY': return { s: 'San Roque', m: 'Nuestra Señora de Caacupé' };
+    case 'CL': return { s: 'San Alberto Hurtado', m: 'Virgen del Carmen de Maipú' };
+    case 'MX': return { s: 'San Juan Diego Cuauhtlatoatzin', m: 'Nuestra Señora de Guadalupe' };
+    case 'AR': return { s: 'San José Gabriel Brochero', m: 'Nuestra Señora de Luján' };
+    case 'BR': return { s: 'San Antonio de Padua', m: 'Nuestra Señora de Aparecida' };
+    case 'UY': return { s: 'San Felipe Apóstol', m: 'Nuestra Señora de los Treinta y Tres' };
+    case 'HN': return { s: 'San Miguel Arcángel', m: 'Nuestra Señora de Suyapa' };
+    case 'ES': return { s: 'Santiago Apóstol', m: 'Nuestra Señora del Pilar' };
     case 'PL': return { s: 'San Juan Pablo II', m: 'Nuestra Señora de Czestochowa' };
     case 'IT': return { s: 'San Francisco de Asís', m: 'San Pío de Pietrelcina' };
     case 'FR': return { s: 'Santa Teresa de Lisieux', m: 'Nuestra Señora de Lourdes' };
+    case 'US': return { s: 'San Patricio', m: 'Inmaculada Concepción' };
     default: return { s: 'San Pío de Pietrelcina', m: 'Nuestra Señora del Socorro' };
   }
 }
@@ -56,7 +66,9 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     pt: '✝️ Orações do Catecismo',
     it: '✝️ Preghiere del Catechismo',
     fr: '✝️ Prières du Catéchisme',
-    pl: '✝️ Modlitwy Katechizmu'
+    pl: '✝️ Modlitwy Katechizmu',
+    de: '✝️ Grundgebete des Katechismus',
+    tl: '✝️ Mga Panalangin ng Katekismo'
   },
   mariana: {
     es: 'Advocaciones Marianas',
@@ -64,7 +76,9 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     pt: 'Invocações Marianas',
     it: 'Apparizioni Mariane',
     fr: 'Dévotions Mariales',
-    pl: 'Kult Maryjny'
+    pl: 'Kult Maryjny',
+    de: 'Marianische Andachten',
+    tl: 'Mga Pamimintuho kay Maria'
   },
   apostol: {
     es: 'Apóstoles',
@@ -72,7 +86,9 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     pt: 'Apóstolos',
     it: 'Apostoli',
     fr: 'Apôtres',
-    pl: 'Apostołowie'
+    pl: 'Apostołowie',
+    de: 'Apostel',
+    tl: 'Mga Apostol'
   },
   martir: {
     es: 'Mártires',
@@ -80,7 +96,9 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     pt: 'Mártires',
     it: 'Martiri',
     fr: 'Martyrs',
-    pl: 'Męczennicy'
+    pl: 'Męczennicy',
+    de: 'Märtyrer',
+    tl: 'Mga Martir'
   },
   doctor: {
     es: 'Doctores de la Iglesia',
@@ -88,7 +106,9 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     pt: 'Doutores da Igreja',
     it: 'Dottori della Chiesa',
     fr: 'Docteurs de l\'Église',
-    pl: 'Doktorzy Kościoła'
+    pl: 'Doktorzy Kościoła',
+    de: 'Kirchenlehrer',
+    tl: 'Mga Pantas ng Simbahan'
   },
   contemporaneo: {
     es: 'Santos Contemporáneos',
@@ -96,7 +116,9 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     pt: 'Santos Contemporâneos',
     it: 'Santi Contemporanei',
     fr: 'Saints Contemporains',
-    pl: 'Współcześni Święci'
+    pl: 'Współcześni Święci',
+    de: 'Zeitgenössische Heilige',
+    tl: 'Mga Makabagong Santo'
   }
 }
 
@@ -640,7 +662,9 @@ const MONTH_NAMES: Record<string, string[]> = {
   pt: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
   it: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'],
   fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
-  pl: ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia']
+  pl: ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'],
+  de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
+  tl: ['Enero', 'Pebrero', 'Marso', 'Abril', 'Mayo', 'Hunyo', 'Hulyo', 'Agosto', 'Setyembre', 'Oktubre', 'Nobyembre', 'Disyembre']
 }
 
 export function formatFeastDate(feast_date?: string | null, locale: string = 'es'): string {
@@ -655,8 +679,11 @@ export function formatFeastDate(feast_date?: string | null, locale: string = 'es
   const months = MONTH_NAMES[locale] || MONTH_NAMES.es
   const monthName = months[mm - 1] || ''
 
-  if (locale === 'en') {
+  if (locale === 'en' || locale === 'tl') {
     return `${monthName} ${dd}`
+  }
+  if (locale === 'de') {
+    return `${dd}. ${monthName}`
   }
   if (locale === 'it' || locale === 'fr' || locale === 'pl') {
     return `${dd} ${monthName}`
@@ -1544,13 +1571,49 @@ export function getUserLocalDate(timeZone: string = 'UTC', baseDate: Date = new 
   }
 }
 
+interface RawTranslation {
+  language_code: string;
+  title: string;
+  biography?: string | null;
+  patronage?: string | null;
+  prayer?: string | null;
+}
+
+interface RawCatalogRow {
+  id: string;
+  canonical_name: string;
+  feast_date: string;
+  category: string;
+  image_url?: string | null;
+  saints_translations: RawTranslation[];
+}
+
 /**
- * Consulta el catálogo de santos en Supabase uniendo saints_catalog y saints_translations!inner,
- * filtrando estrictamente la tabla relacionada mediante `language_code.eq(locale)`.
+ * Fallback limpio con early return para traducciones de santos:
+ * Garantiza que ningún santo devuelva datos vacíos seleccionando
+ * en orden de prioridad: translation[locale] ?? translation['en'] ?? translation['es']
+ */
+function resolveSaintTranslation(
+  translations: RawTranslation[] | undefined,
+  locale: string
+): RawTranslation | undefined {
+  if (!translations || translations.length === 0) return undefined;
+  const translation: Record<string, RawTranslation> = {};
+  for (const t of translations) {
+    if (t?.language_code) {
+      translation[t.language_code] = t;
+    }
+  }
+  return translation[locale] ?? translation['en'] ?? translation['es'] ?? translations[0];
+}
+
+/**
+ * Consulta el catálogo de santos en Supabase uniendo saints_catalog y saints_translations,
+ * con fallback limpio de traducción (locale -> en -> es).
  */
 async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRecord[]> {
   try {
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from('saints_catalog')
       .select(`
         id,
@@ -1569,29 +1632,61 @@ async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRec
       .eq('saints_translations.language_code', locale)
       .order('feast_date', { ascending: true })
 
-    if (error || !data || data.length === 0) {
-      return getLocalizedFallback(locale)
+    if ((error || !data || data.length === 0) && locale !== 'en') {
+      const resEn = await supabase
+        .from('saints_catalog')
+        .select(`
+          id,
+          canonical_name,
+          feast_date,
+          category,
+          image_url,
+          saints_translations!inner (
+            language_code,
+            title,
+            biography,
+            patronage,
+            prayer
+          )
+        `)
+        .eq('saints_translations.language_code', 'en')
+        .order('feast_date', { ascending: true })
+      if (!resEn.error && resEn.data && resEn.data.length > 0) {
+        data = resEn.data
+      }
     }
 
-    interface RawTranslation {
-      language_code: string;
-      title: string;
-      biography?: string | null;
-      patronage?: string | null;
-      prayer?: string | null;
+    if ((!data || data.length === 0) && locale !== 'es') {
+      const resEs = await supabase
+        .from('saints_catalog')
+        .select(`
+          id,
+          canonical_name,
+          feast_date,
+          category,
+          image_url,
+          saints_translations!inner (
+            language_code,
+            title,
+            biography,
+            patronage,
+            prayer
+          )
+        `)
+        .eq('saints_translations.language_code', 'es')
+        .order('feast_date', { ascending: true })
+      if (!resEs.error && resEs.data && resEs.data.length > 0) {
+        data = resEs.data
+      }
     }
-    interface RawCatalogRow {
-      id: string;
-      canonical_name: string;
-      feast_date: string;
-      category: string;
-      image_url?: string | null;
-      saints_translations: RawTranslation[];
+
+    if (!data || data.length === 0) {
+      return getLocalizedFallback(locale)
     }
 
     const rows = data as unknown as RawCatalogRow[]
     const records: SaintRecord[] = rows.map((item) => {
-      const translation = item.saints_translations?.[0]
+      const translation = resolveSaintTranslation(item.saints_translations, locale)
       const formattedTitle = formatSaintTitle(translation?.title || item.canonical_name, locale)
       const prayer = formatSaintPrayer(item.id, formattedTitle, translation?.prayer, locale)
       const biography = formatSaintBiography(item.id, formattedTitle, translation?.biography, locale)
@@ -1760,24 +1855,8 @@ async function fetchSaintByIdFromDb(id: string, locale: string = 'es'): Promise<
       return fallbackList.find(s => s.id === id || s.canonical_name.toLowerCase().includes(id.toLowerCase())) || null
     }
 
-    interface RawTranslation {
-      language_code: string;
-      title: string;
-      biography?: string | null;
-      patronage?: string | null;
-      prayer?: string | null;
-    }
-    interface RawCatalogRow {
-      id: string;
-      canonical_name: string;
-      feast_date: string;
-      category: string;
-      image_url?: string | null;
-      saints_translations: RawTranslation[];
-    }
-
     const row = data as unknown as RawCatalogRow
-    const translation = row.saints_translations?.[0]
+    const translation = resolveSaintTranslation(row.saints_translations, locale)
     const formattedTitle = formatSaintTitle(translation?.title || row.canonical_name, locale)
     const prayer = formatSaintPrayer(row.id, formattedTitle, translation?.prayer, locale)
     const biography = formatSaintBiography(row.id, formattedTitle, translation?.biography, locale)

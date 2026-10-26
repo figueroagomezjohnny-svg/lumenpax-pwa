@@ -4,7 +4,7 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Crown, Info, User, Search, Pencil, MapPin, Calendar, Sun, Moon, Bell, Loader2 } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Crown, Info, User, Search, Pencil, MapPin, Calendar, Sun, Moon, Bell, Loader2, ChevronDown, Copy } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import type { DailyLiturgy } from '@/lib/liturgy';
@@ -79,6 +79,57 @@ interface PersonalIntention {
   date: string;
   expiresAt?: string | null;
 }
+
+const EMBED_PARISH_LABELS: Record<string, { title: string; desc: string; copyBtn: string; copiedToast: string }> = {
+  es: {
+    title: 'Para Parroquias y Sitios Web: Integra el Altar del Día',
+    desc: 'Incrusta en tu boletín, blog parroquial o sitio diocesano el Altar y Santoral del día en tiempo real (320x180 px):',
+    copyBtn: 'Copiar código iframe',
+    copiedToast: '✓ Código copiado al portapapeles',
+  },
+  en: {
+    title: 'For Parishes and Websites: Embed Daily Altar',
+    desc: 'Embed the real-time daily Altar and Feast on your parish bulletin, blog, or diocesan site (320x180 px):',
+    copyBtn: 'Copy iframe code',
+    copiedToast: '✓ Code copied to clipboard',
+  },
+  pt: {
+    title: 'Para Paróquias e Sites: Integrar o Altar do Dia',
+    desc: 'Incorpore no boletim, blog paroquial ou site diocesano o Altar e Santoral do dia em tempo real (320x180 px):',
+    copyBtn: 'Copiar código iframe',
+    copiedToast: '✓ Código copiado para a área de transferência',
+  },
+  it: {
+    title: 'Per Parrocchie e Siti Web: Incorpora l\'Altare del Giorno',
+    desc: 'Incorpora nel bollettino, blog parrocchiale o sito diocesano l\'Altare e Santo del giorno in tempo reale (320x180 px):',
+    copyBtn: 'Copia codice iframe',
+    copiedToast: '✓ Codice copiato negli appunti',
+  },
+  fr: {
+    title: 'Pour Paroisses et Sites Web : Intégrer l\'Autel du Jour',
+    desc: 'Intégrez dans votre bulletin, blog paroissial ou site diocésain l\'Autel et le Saint du jour en temps réel (320x180 px) :',
+    copyBtn: 'Copier le code iframe',
+    copiedToast: '✓ Code copié dans le presse-papiers',
+  },
+  pl: {
+    title: 'Dla Parafii i Stron WWW: Osadź Ołtarz Dnia',
+    desc: 'Umieść w biuletynie, na blogu parafialnym lub stronie diecezjalnej Ołtarz Dnia w czasie rzeczywistym (320x180 px):',
+    copyBtn: 'Skopiuj kod iframe',
+    copiedToast: '✓ Kod skopiowany do schowka',
+  },
+  de: {
+    title: 'Für Pfarreien und Websites: Tagesaltar einbinden',
+    desc: 'Binden Sie den Altar und die Tagesheiligen in Echtzeit in Ihren Pfarrbrief, Blog oder Ihre Website ein (320x180 px):',
+    copyBtn: 'Iframe-Code kopieren',
+    copiedToast: '✓ Code in die Zwischenablage kopiert',
+  },
+  tl: {
+    title: 'Para sa mga Parokya at Website: Isama ang Altar ng Araw',
+    desc: 'I-embed sa iyong bulletin, blog ng parokya o website ng diyosesis ang Altar at Kapistahan ng araw sa real-time (320x180 px):',
+    copyBtn: 'Kopyahin ang iframe code',
+    copiedToast: '✓ Naikopya ang code sa clipboard',
+  },
+};
 
 export default function AltarClient({ 
   dict, 
@@ -180,6 +231,8 @@ export default function AltarClient({
   
   const [personalIntentionsSheetOpen, setPersonalIntentionsSheetOpen] = useState(false);
   const [missionOpen, setMissionOpen] = useState(false);
+  const [embedAccordionOpen, setEmbedAccordionOpen] = useState(false);
+  const [embedCopied, setEmbedCopied] = useState(false);
   const [liturgyModalOpen, setLiturgyModalOpen] = useState(false);
   const [toolsGuideModalOpen, setToolsGuideModalOpen] = useState(false);
   const [calendarConfirmation, setCalendarConfirmation] = useState<{
@@ -671,7 +724,7 @@ export default function AltarClient({
                </form>
              ) : (
                <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
-                 <span className="text-base sm:text-xl font-serif tracking-wider text-[#1C1917] dark:text-[#D4AF37] font-bold leading-tight break-words">
+                 <span className="text-base sm:text-xl font-serif tracking-wider text-[#1C1917] dark:text-[#D4AF37] font-bold leading-tight truncate">
                    {dict.Altar?.unnamed_altar || "Altar de"} {userName || "Mi Hogar"}
                  </span>
                  <button
@@ -1707,7 +1760,7 @@ export default function AltarClient({
       {/* MODAL 5: MISIÓN DE LUMENPAX */}
       {missionOpen && (
         <div className="fixed inset-0 z-[140] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white border border-[#D4AF37]/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative">
+          <div className="bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white border border-[#D4AF37]/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative max-h-[92vh] overflow-y-auto">
             <button 
               onClick={() => setMissionOpen(false)} 
               className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
@@ -1741,6 +1794,59 @@ export default function AltarClient({
             >
               ✦ Sostener el Santuario Digital
             </Link>
+
+            {/* Acordeón para Parroquias y Sitios Web: Integra el Altar del Día */}
+            {(() => {
+              const embedLabels = EMBED_PARISH_LABELS[locale] || EMBED_PARISH_LABELS.es;
+              return (
+                <div className="pt-2 border-t border-black/10 dark:border-white/10 text-left mb-3">
+                  <button
+                    type="button"
+                    onClick={() => setEmbedAccordionOpen((prev) => !prev)}
+                    className="w-full flex items-center justify-between gap-2 py-2 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] hover:underline cursor-pointer group"
+                  >
+                    <span className="flex items-center gap-1.5 text-left">
+                      <span>⛪</span>
+                      <span>{embedLabels.title}</span>
+                    </span>
+                    <ChevronDown
+                      size={15}
+                      className={`text-[#D4AF37] shrink-0 transition-transform duration-200 ${
+                        embedAccordionOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+
+                  {embedAccordionOpen && (
+                    <div className="mt-2 p-3 rounded-2xl bg-black/5 dark:bg-black/40 border border-[#D4AF37]/30 space-y-2.5 animate-in fade-in slide-in-from-top-1 duration-200">
+                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
+                        {embedLabels.desc}
+                      </p>
+
+                      <div className="relative">
+                        <pre className="p-2.5 rounded-xl bg-[#121214] border border-[#27272A] text-[10px] font-mono text-[#D4AF37] overflow-x-auto whitespace-pre-wrap break-all select-all leading-tight">
+                          {`<iframe src="https://lumenpax.com/${locale}/embed/altar" width="320" height="180" frameborder="0" style="border:none;border-radius:16px;overflow:hidden;" title="LumenPax — Altar Litúrgico"></iframe>`}
+                        </pre>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const snippet = `<iframe src="https://lumenpax.com/${locale}/embed/altar" width="320" height="180" frameborder="0" style="border:none;border-radius:16px;overflow:hidden;" title="LumenPax — Altar Litúrgico"></iframe>`;
+                          navigator.clipboard.writeText(snippet);
+                          setEmbedCopied(true);
+                          setTimeout(() => setEmbedCopied(false), 3000);
+                        }}
+                        className="w-full py-2 px-3 rounded-xl bg-[#27272A] hover:bg-[#323238] border border-[#D4AF37]/40 text-[#D4AF37] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer active:scale-98"
+                      >
+                        {embedCopied ? <Check size={13} /> : <Copy size={13} />}
+                        <span>{embedCopied ? embedLabels.copiedToast : embedLabels.copyBtn}</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
 
             <button
               onClick={() => setMissionOpen(false)}

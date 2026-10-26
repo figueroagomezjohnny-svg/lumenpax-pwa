@@ -20,7 +20,8 @@ import {
   Handshake,
   HeartHandshake,
   Globe2,
-  ExternalLink
+  ExternalLink,
+  Download
 } from "lucide-react";
 import ShareButton from "@/components/ShareButton";
 import {
@@ -33,6 +34,7 @@ import {
 import LiturgicalQrCode from "@/components/LiturgicalQrCode";
 import ThemeToggle from "@/components/ThemeToggle";
 import { getCustodyTexts, type CustodyTexts } from "@/lib/custody-i18n";
+import { saveSanctuaryOffline, checkSanctuaryOffline } from "@/lib/offlineCache";
 import { saveKeyToDeviceKeychain, applyRestoredPreferences, getClientUserToken } from "@/lib/altarSync";
 import { checkAdminSessionAction, logoutAdminAction } from "../admin/actions";
 
@@ -51,48 +53,161 @@ interface KeyStatusResponse {
   redeemed_keys?: number;
 }
 
-// Tarjeta unificada de 8 pilares y beneficios de custodia
+// Tarjeta de Beneficios Pastorales Destacados de la Custodia de Fraternidad
 function CustodyBenefitsCard({ t }: { t: CustodyTexts }) {
+  const p = t.variantA.pastoralBenefits || t.pastoralBenefits;
   return (
-    <div className="rounded-xl bg-white/70 dark:bg-[#202024]/70 border border-[#D4AF37]/30 p-4.5 mb-6 space-y-3">
-      <h4 className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
-        <CheckCircle2 size={14} className="text-[#D4AF37]" />
-        <span>{t.variantA.benefitsHeader}</span>
-      </h4>
+    <div className="rounded-xl bg-white/75 dark:bg-[#202024]/75 border border-[#D4AF37]/35 p-5 mb-6 space-y-4 shadow-xs">
+      <div className="flex items-center justify-between flex-wrap gap-2">
+        <h4 className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+          <CheckCircle2 size={15} className="text-[#D4AF37]" />
+          <span>{t.variantA.benefitsHeader}</span>
+        </h4>
+        <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+          15 Llaves · $10 USD / mes
+        </span>
+      </div>
+
+      {/* Los 4 Beneficios Pastorales Principales */}
       <ul className="space-y-3 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
         <li className="flex items-start gap-2.5">
-          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-          <span className="leading-relaxed">{t.variantA.missionary}</span>
+          <div className="w-5 h-5 rounded-full bg-[#D4AF37]/20 flex items-center justify-center shrink-0 mt-0.5 border border-[#D4AF37]/40">
+            <Check size={12} className="text-[#78540B] dark:text-[#D4AF37]" strokeWidth={3} />
+          </div>
+          <span className="leading-relaxed font-medium">{p.keys15}</span>
         </li>
         <li className="flex items-start gap-2.5">
-          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-          <span className="leading-relaxed">{t.variantA.familyKeys}</span>
+          <div className="w-5 h-5 rounded-full bg-[#D4AF37]/20 flex items-center justify-center shrink-0 mt-0.5 border border-[#D4AF37]/40">
+            <Check size={12} className="text-[#78540B] dark:text-[#D4AF37]" strokeWidth={3} />
+          </div>
+          <span className="leading-relaxed font-medium">{p.votiveLamp}</span>
         </li>
         <li className="flex items-start gap-2.5">
-          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-          <span className="leading-relaxed">{t.variantA.closedCircles}</span>
+          <div className="w-5 h-5 rounded-full bg-[#D4AF37]/20 flex items-center justify-center shrink-0 mt-0.5 border border-[#D4AF37]/40">
+            <Check size={12} className="text-[#78540B] dark:text-[#D4AF37]" strokeWidth={3} />
+          </div>
+          <span className="leading-relaxed font-medium">{p.sacredArt}</span>
         </li>
         <li className="flex items-start gap-2.5">
-          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-          <span className="leading-relaxed">{t.variantA.devotional}</span>
+          <div className="w-5 h-5 rounded-full bg-[#D4AF37]/20 flex items-center justify-center shrink-0 mt-0.5 border border-[#D4AF37]/40">
+            <Check size={12} className="text-[#78540B] dark:text-[#D4AF37]" strokeWidth={3} />
+          </div>
+          <span className="leading-relaxed font-medium">{p.fraternalFund}</span>
         </li>
         <li className="flex items-start gap-2.5">
-          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-          <span className="leading-relaxed">{t.variantA.candle}</span>
-        </li>
-        <li className="flex items-start gap-2.5">
-          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-          <span className="leading-relaxed">{t.variantA.audio}</span>
-        </li>
-        <li className="flex items-start gap-2.5">
-          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-          <span className="leading-relaxed">{t.variantA.intentions}</span>
-        </li>
-        <li className="flex items-start gap-2.5">
-          <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-          <span className="leading-relaxed">{t.variantA.media}</span>
+          <div className="w-5 h-5 rounded-full bg-[#D4AF37]/20 flex items-center justify-center shrink-0 mt-0.5 border border-[#D4AF37]/40">
+            <Check size={12} className="text-[#78540B] dark:text-[#D4AF37]" strokeWidth={3} />
+          </div>
+          <span className="leading-relaxed font-medium">{t.offlineSanctuary.benefit}</span>
         </li>
       </ul>
+
+      {/* Privilegios devocionales complementarios */}
+      <div className="pt-3 border-t border-black/5 dark:border-white/5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#57534E] dark:text-[#A1A1AA]">
+        <div className="flex items-center gap-1.5">
+          <Sparkles size={12} className="text-[#D4AF37] shrink-0" />
+          <span>{t.variantA.audio}</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <Sparkles size={12} className="text-[#D4AF37] shrink-0" />
+          <span>{t.variantA.devotional}</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <Sparkles size={12} className="text-[#D4AF37] shrink-0" />
+          <span>{t.variantA.closedCircles}</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <Sparkles size={12} className="text-[#D4AF37] shrink-0" />
+          <span>{t.variantA.intentions}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Fila elegante de "Santuario sin Conexión (Offline)" para Custodios y poseedores de llaves
+function OfflineSanctuaryRow({ t, locale }: { t: CustodyTexts; locale: string }) {
+  const [isReady, setIsReady] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    checkSanctuaryOffline(locale).then((ready) => setIsReady(ready));
+  }, [locale]);
+
+  const handleSave = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
+    setProgress(0);
+    try {
+      const res = await saveSanctuaryOffline(locale, (pct) => setProgress(pct));
+      if (res && res.success) {
+        setIsReady(true);
+      }
+    } catch (e) {
+      console.error("[OfflineSanctuary]", e);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  return (
+    <div className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#202024]/80 border border-[#D4AF37]/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 shadow-xs transition-colors">
+      <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+        <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 flex items-center justify-center shrink-0">
+          <Download size={20} className="text-[#D4AF37]" />
+        </div>
+        <div className="min-w-0 space-y-0.5">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="font-serif font-bold text-sm sm:text-base text-[#1C1917] dark:text-[#F4F4F5]">
+              {t.offlineSanctuary.title}
+            </span>
+            {isReady && (
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 dark:text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-sans animate-in fade-in">
+                <Check size={11} strokeWidth={3} />
+                <span>{t.offlineSanctuary.savedBadge}</span>
+              </span>
+            )}
+          </div>
+          <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans">
+            {t.offlineSanctuary.desc}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+        {isSaving ? (
+          <div className="inline-flex items-center gap-2 py-2.5 px-4 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] text-xs font-semibold">
+            <RefreshCw size={14} className="animate-spin text-[#D4AF37]" />
+            <span>{t.offlineSanctuary.saving} {progress}%</span>
+          </div>
+        ) : isReady ? (
+          <div className="flex items-center gap-2">
+            <div className="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] text-xs font-bold font-sans">
+              <Check size={14} className="text-[#D4AF37]" strokeWidth={3} />
+              <span>{t.offlineSanctuary.savedBadge}</span>
+            </div>
+            <button
+              type="button"
+              onClick={handleSave}
+              title={t.offlineSanctuary.updateBtn}
+              className="py-2.5 px-3 rounded-xl border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 text-xs text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-all cursor-pointer font-medium active:scale-95 flex items-center gap-1"
+            >
+              <RefreshCw size={12} />
+              <span className="hidden sm:inline">{t.offlineSanctuary.updateBtn}</span>
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={handleSave}
+            className="w-full sm:w-auto py-2.5 px-4 rounded-xl border border-[#D4AF37] bg-transparent hover:bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+          >
+            <Download size={14} className="text-[#D4AF37]" />
+            <span>{t.offlineSanctuary.btnSave}</span>
+          </button>
+        )}
+      </div>
     </div>
   );
 }
@@ -129,10 +244,10 @@ function VariantASection({
           {t.variantA.description}
         </p>
 
-        {/* Lista completa de los 8 beneficios encabezada por mecenazgo misionero */}
+        {/* Lista completa de los beneficios pastorales destacados */}
         <CustodyBenefitsCard t={t} />
 
-        {/* Compromiso Único de Custodio: $10 USD / mes (15 llaves) */}
+        {/* Plan Único de Custodia: Custodio de Fraternidad — $10 USD / mes */}
         <div className="p-5 sm:p-6 rounded-2xl border-2 border-[#D4AF37] bg-[#EAE4D7] dark:bg-[#202024] flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative shadow-md">
           <span className="absolute -top-2.5 right-4 text-[9px] uppercase font-bold tracking-widest text-zinc-950 bg-[#D4AF37] px-2.5 py-0.5 rounded-full shadow-sm">
             {t.variantA.planBadge}
@@ -141,9 +256,6 @@ function VariantASection({
             <div className="flex items-center gap-2.5 flex-wrap">
               <span className="font-serif font-bold text-lg sm:text-xl text-zinc-900 dark:text-zinc-100">
                 {t.variantA.planTitle}
-              </span>
-              <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
-                $10 USD / mes
               </span>
             </div>
             <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
@@ -827,8 +939,15 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                     <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
                     <span>{cDict.privilege_monastic || "Modo Monástico de recogimiento nocturno"}</span>
                   </li>
+                  <li className="flex items-center gap-2 sm:col-span-2">
+                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <span className="font-medium text-[#78540B] dark:text-[#D4AF37]">{t.offlineSanctuary.benefit}</span>
+                  </li>
                 </ul>
               </div>
+
+              {/* Interruptor "Santuario sin Conexión (Offline)" para Custodios y Llaves */}
+              <OfflineSanctuaryRow t={t} locale={locale} />
             </section>
 
             {/* VARIANTE C: Sacerdote / Ministerio Pastoral (role === 'pastoral') */}

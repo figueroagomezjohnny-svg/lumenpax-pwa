@@ -25,6 +25,7 @@ import {
   getIntentionByIdAction,
   createClosedCircleAction,
   joinPrayerCommitAction,
+  declareGraceGrantedAction,
 } from './actions';
 
 export interface IntercesionClientProps {
@@ -42,7 +43,41 @@ export interface LocalPersonalIntention {
   date: string;
   type?: 'cirio' | 'rosario' | 'novena';
   expiresAt?: string | null;
+  is_granted?: boolean;
 }
+
+export const GRATITUDE_SHARE_MESSAGES: Record<string, string> = {
+  es: 'Damos gracias a Dios por los frutos de esta oración en LumenPax. Únete a nuestra alabanza aquí:',
+  en: 'We give thanks to God for the fruits of this prayer on LumenPax. Join our praise here:',
+  pt: 'Damos graças a Deus pelos frutos desta oração no LumenPax. Junte-se ao nosso louvor aqui:',
+  it: 'Rendiamo grazie a Dio per i frutti di questa preghiera su LumenPax. Unisciti alla nostra lode qui:',
+  fr: 'Nous rendons grâce à Dieu pour les fruits de cette prière sur LumenPax. Rejoignez notre louange ici :',
+  pl: 'Dziękujemy Bogu za owoce tej modlitwy w LumenPax. Dołącz do naszego dziękczynienia tutaj:',
+  de: 'Wir danken Gott für die Früchte dieses Gebets auf LumenPax. Schließe dich unserem Lobpreis hier an:',
+  tl: 'Nagpapasalamat kami sa Diyos para sa mga bunga ng panalanging ito sa LumenPax. Makiisa sa aming papuri dito:',
+};
+
+export const GRACE_ANSWERED_BADGE: Record<string, string> = {
+  es: '🕊️ Acción de Gracias',
+  en: '🕊️ Thanksgiving',
+  pt: '🕊️ Ação de Graças',
+  it: '🕊️ Ringraziamento',
+  fr: '🕊️ Action de Grâce',
+  pl: '🕊️ Dziękczynienie',
+  de: '🕊️ Danksagung',
+  tl: '🕊️ Pasasalamat',
+};
+
+export const GRACE_BTN_TEXT: Record<string, { declare: string; declared: string }> = {
+  es: { declare: '[ ✨ Declarar Gracia Concedida / Dar Gracias ]', declared: '✓ Gracia Declarada' },
+  en: { declare: '[ ✨ Declare Grace Granted / Give Thanks ]', declared: '✓ Grace Declared' },
+  pt: { declare: '[ ✨ Declarar Graça Concedida / Dar Graças ]', declared: '✓ Graça Declarada' },
+  it: { declare: '[ ✨ Dichiarare Grazia Concessa / Rendere Grazie ]', declared: '✓ Grazia Dichiarata' },
+  fr: { declare: '[ ✨ Déclarer Grâce Accordée / Rendre Grâce ]', declared: '✓ Grâce Déclarée' },
+  pl: { declare: '[ ✨ Ogłoś Otrzymaną Łaskę / Dziękczynienie ]', declared: '✓ Łaska Ogłoszona' },
+  de: { declare: '[ ✨ Erhörte Gnade bezeugen / Dank sagen ]', declared: '✓ Gnade bezeugt' },
+  tl: { declare: '[ ✨ Ipahayag ang Biyayang Ipinagkaloob / Magpasalamat ]', declared: '✓ Biyaya ay Naipahayag' },
+};
 
 const CANONICAL_CATEGORIES = [
   'health',
@@ -78,6 +113,7 @@ export default function IntercesionClient({
   const [joinedCircleIds, setJoinedCircleIds] = useState<string[]>([]);
   const [joinedCircles, setJoinedCircles] = useState<ClosedCircleItem[]>([]);
   const [isLoadingCircles, setIsLoadingCircles] = useState(false);
+  const [grantedCircleIds, setGrantedCircleIds] = useState<string[]>([]);
 
   // Estatus de Custodio
   const [isCustodio, setIsCustodio] = useState(false);
@@ -166,12 +202,22 @@ export default function IntercesionClient({
           date: item.date || new Date().toISOString(),
           type: item.type || 'cirio',
           expiresAt: item.expiresAt || null,
+          is_granted: Boolean(item.is_granted || item.isGranted),
         }));
       }
     } catch {
       personalList = [];
     }
     setPersonalIntentions(personalList);
+
+    // Cargar intenciones con gracia concedida persistidas
+    try {
+      const rawGranted = localStorage.getItem('lumenpax_granted_intentions');
+      if (rawGranted) {
+        const parsedG = JSON.parse(rawGranted);
+        if (Array.isArray(parsedG)) setGrantedCircleIds(parsedG);
+      }
+    } catch {}
 
     // Cargar IDs de círculos cerrados
     let circleIds: string[] = [];
@@ -240,33 +286,83 @@ export default function IntercesionClient({
       });
   }, [joinedCircleIds]);
 
-  // Manejo de compartir intención personal con Palanca Viral segura (?cat=)
+  // Alternar estado de Gracia Concedida en Intención Personal (localStorage)
+  const handleToggleGracePersonal = (id: string) => {
+    const updated = personalIntentions.map((item) => {
+      if (item.id === id) {
+        return { ...item, is_granted: !item.is_granted };
+      }
+      return item;
+    });
+    setPersonalIntentions(updated);
+    try {
+      localStorage.setItem('lumenpax_personal_intentions', JSON.stringify(updated));
+      localStorage.setItem('personal_intentions', JSON.stringify(updated));
+    } catch {}
+  };
+
+  // Declarar Gracia Concedida en Círculo Cerrado (Supabase y localStorage)
+  const handleDeclareGraceCircle = async (circleId: string) => {
+    setGrantedCircleIds((prev) => {
+      const next = prev.includes(circleId) ? prev : [...prev, circleId];
+      try {
+        localStorage.setItem('lumenpax_granted_intentions', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+
+    setJoinedCircles((prev) =>
+      prev.map((c) => (c.id === circleId ? { ...c, is_granted: true, category_key: 'thanksgiving' } : c))
+    );
+
+    try {
+      await declareGraceGrantedAction(circleId, localUserName);
+    } catch (e) {
+      console.error('[Intercesión] Error al declarar gracia en círculo:', e);
+    }
+  };
+
+  // Manejo de compartir intención personal con Palanca Viral segura (?cat=) y testimonio de gracia (?grace=1)
   const handleSharePersonalViral = async (intention: LocalPersonalIntention) => {
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
     const cleanCat = resolveCategoryKey(intention.category) || 'health';
     const catName = categoryLabels[cleanCat] || categoryLabels.health;
-    const shareUrl = `${origin}/${locale}/intercesion?cat=${encodeURIComponent(cleanCat)}`;
+    const isGrace = Boolean(intention.is_granted);
+    const shareUrl = `${origin}/${locale}/intercesion?cat=${encodeURIComponent(cleanCat)}${isGrace ? '&grace=1' : ''}`;
     const displayName = localUserName.trim() || (locale === 'es' ? 'Un hermano en la fe' : 'A brother in faith');
 
     let shareText = '';
-    if (locale === 'en') {
-      shareText = `${displayName} has lit a candle on LumenPax for a ${catName} intention and invites you to join in prayer:`;
-    } else if (locale === 'pt') {
-      shareText = `${displayName} acendeu uma vela no LumenPax por uma intenção de ${catName} e convida você a acompanhá-lo em oração:`;
-    } else if (locale === 'it') {
-      shareText = `${displayName} ha acceso un cero su LumenPax per un'intenzione di ${catName} e ti invita ad accompagnarlo in preghiera:`;
-    } else if (locale === 'fr') {
-      shareText = `${displayName} a allumé un cierge sur LumenPax pour une intention de ${catName} et vous invite à vous unir en prière :`;
-    } else if (locale === 'pl') {
-      shareText = `${displayName} zapalił świecę na LumenPax w intencji: ${catName} i zaprasza Cię do wspólnej modlitwy:`;
+    if (isGrace) {
+      const gratitudeMsg = GRATITUDE_SHARE_MESSAGES[locale] || GRATITUDE_SHARE_MESSAGES.es;
+      shareText = `${gratitudeMsg} ${shareUrl}`;
     } else {
-      shareText = `${displayName} ha encendido un cirio en LumenPax por una intención de ${catName} y te invita a acompañarlo en oración:`;
+      if (locale === 'en') {
+        shareText = `${displayName} has lit a candle on LumenPax for a ${catName} intention and invites you to join in prayer:`;
+      } else if (locale === 'pt') {
+        shareText = `${displayName} acendeu uma vela no LumenPax por uma intenção de ${catName} e convida você a acompanhá-lo em oração:`;
+      } else if (locale === 'it') {
+        shareText = `${displayName} ha acceso un cero su LumenPax per un'intenzione di ${catName} e ti invita ad accompagnarlo in preghiera:`;
+      } else if (locale === 'fr') {
+        shareText = `${displayName} a allumé un cierge sur LumenPax pour une intention de ${catName} et vous invite à vous unir en prière :`;
+      } else if (locale === 'pl') {
+        shareText = `${displayName} zapalił świecę na LumenPax w intencji: ${catName} i zaprasza Cię do wspólnej modlitwy:`;
+      } else if (locale === 'de') {
+        shareText = `${displayName} hat auf LumenPax eine Kerze für das Anliegen «${catName}» entzündet und lädt dich zum Gebet ein:`;
+      } else if (locale === 'tl') {
+        shareText = `Nagsindi si ${displayName} ng kandila sa LumenPax para sa intensiyong ${catName} at inaanyayahan kang sumama sa panalangin:`;
+      } else {
+        shareText = `${displayName} ha encendido un cirio en LumenPax por una intención de ${catName} y te invita a acompañarlo en oración:`;
+      }
     }
+
+    const shareTitle = isGrace
+      ? `LumenPax · ${GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}`
+      : `LumenPax · ${catName}`;
 
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `LumenPax · ${catName}`,
+          title: shareTitle,
           text: shareText,
           url: shareUrl,
         });
@@ -280,16 +376,27 @@ export default function IntercesionClient({
     }
   };
 
-  // Manejo de compartir Causa del Mundo o Círculo Cerrado (?id=)
-  const handleShareById = async (id: string, title: string) => {
+  // Manejo de compartir Causa del Mundo o Círculo Cerrado (?id=) con soporte de testimonio de gracia (?grace=1)
+  const handleShareById = async (id: string, title: string, isGrace: boolean = false) => {
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
-    const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(id)}`;
-    const shareText = `LumenPax — Cadena de Oración: "${title}". Acompáñanos a orar por esta causa aquí:`;
+    const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(id)}${isGrace ? '&grace=1' : ''}`;
+    let shareText = '';
+
+    if (isGrace) {
+      const gratitudeMsg = GRATITUDE_SHARE_MESSAGES[locale] || GRATITUDE_SHARE_MESSAGES.es;
+      shareText = `LumenPax — ${title}\n\n${gratitudeMsg} ${shareUrl}`;
+    } else {
+      shareText = `LumenPax — Cadena de Oración: "${title}". Acompáñanos a orar por esta causa aquí:`;
+    }
+
+    const shareTitle = isGrace
+      ? `LumenPax · ${GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es} · ${title}`
+      : `LumenPax · ${title}`;
 
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `LumenPax · ${title}`,
+          title: shareTitle,
           text: shareText,
           url: shareUrl,
         });
@@ -684,11 +791,24 @@ export default function IntercesionClient({
               <div className="grid grid-cols-1 gap-3">
                 {personalIntentions.map((intent) => {
                   const catLabel = categoryLabels[intent.category] || categoryLabels.health;
+                  const isGrace = Boolean(intent.is_granted);
+
                   return (
                     <div
                       key={intent.id}
-                      className="bg-[#18181B] border border-[#27272A] rounded-xl p-4 space-y-3"
+                      className={`bg-[#18181B] rounded-xl p-4 space-y-3 transition-all duration-300 ${
+                        isGrace
+                          ? 'border border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.14)] ring-1 ring-[#D4AF37]/30'
+                          : 'border border-[#27272A]'
+                      }`}
                     >
+                      {/* Etiqueta superior de Gracia Concedida */}
+                      {isGrace && (
+                        <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full animate-in fade-in">
+                          <span>{GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
+                        </div>
+                      )}
+
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] uppercase font-bold tracking-wider text-[#D4AF37] bg-[#D4AF37]/10 px-2 py-0.5 rounded">
                           {catLabel}
@@ -702,20 +822,43 @@ export default function IntercesionClient({
                         &quot;{intent.text}&quot;
                       </p>
 
-                      <div className="pt-1 flex items-center justify-between">
-                        <span className="text-[10px] text-zinc-400 flex items-center gap-1">
-                          <Lock size={11} className="text-[#D4AF37]" />
-                          <span>Texto resguardado en tu dispositivo</span>
-                        </span>
+                      <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          {/* Botón discreto con borde dorado para declarar gracia */}
+                          <button
+                            type="button"
+                            onClick={() => handleToggleGracePersonal(intent.id)}
+                            className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                              isGrace
+                                ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37]'
+                                : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
+                            }`}
+                          >
+                            <span>
+                              {isGrace
+                                ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
+                                : (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declare}
+                            </span>
+                          </button>
+
+                          <span className="text-[10px] text-zinc-400 hidden sm:flex items-center gap-1">
+                            <Lock size={11} className="text-[#D4AF37]" />
+                            <span>Texto resguardado en tu dispositivo</span>
+                          </span>
+                        </div>
 
                         <button
                           type="button"
                           onClick={() => handleSharePersonalViral(intent)}
-                          className="bg-[#27272A] hover:bg-[#323238] border border-white/10 text-xs font-semibold text-[#F4F4F5] py-1.5 px-3 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer"
-                          title="Invita a acompañar en oración por esta categoría sin revelar tu texto íntimo"
+                          className={`border text-xs font-semibold py-1.5 px-3 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer self-end sm:self-auto ${
+                            isGrace
+                              ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] border-[#D4AF37] font-bold shadow-sm'
+                              : 'bg-[#27272A] hover:bg-[#323238] border-white/10 text-[#F4F4F5]'
+                          }`}
+                          title={isGrace ? 'Compartir testimonio de oración escuchada' : 'Invita a orar conmigo'}
                         >
-                          <Share2 size={13} className="text-[#D4AF37]" />
-                          <span>[ 📤 Invitar a orar conmigo ]</span>
+                          {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37]" />}
+                          <span>{isGrace ? '[ 🕊️ Compartir Testimonio ]' : '[ 📤 Invitar a orar conmigo ]'}</span>
                         </button>
                       </div>
                     </div>
@@ -780,11 +923,24 @@ export default function IntercesionClient({
               <div className="grid grid-cols-1 gap-4">
                 {joinedCircles.map((circle) => {
                   const catLabel = categoryLabels[circle.category_key] || categoryLabels.family_peace;
+                  const isGrace = Boolean(circle.is_granted || grantedCircleIds.includes(circle.id));
+
                   return (
                     <div
                       key={circle.id}
-                      className="bg-[#18181B] border-2 border-[#D4AF37]/40 rounded-2xl p-5 space-y-3 relative shadow-md"
+                      className={`bg-[#18181B] rounded-2xl p-5 space-y-3 relative shadow-md transition-all duration-300 ${
+                        isGrace
+                          ? 'border border-[#D4AF37] shadow-[0_0_25px_rgba(212,175,55,0.20)] ring-1 ring-[#D4AF37]/35'
+                          : 'border-2 border-[#D4AF37]/40'
+                      }`}
                     >
+                      {/* Etiqueta superior de Gracia Concedida */}
+                      {isGrace && (
+                        <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full animate-in fade-in">
+                          <span>{GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
+                        </div>
+                      )}
+
                       <div className="flex items-center justify-between flex-wrap gap-2">
                         <span className="text-[10px] uppercase font-bold tracking-wider text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded border border-[#D4AF37]/30">
                           {catLabel} · Círculo Cerrado
@@ -810,6 +966,25 @@ export default function IntercesionClient({
                         </p>
                       )}
 
+                      {/* Botón discreto para Declarar Gracia Concedida */}
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleDeclareGraceCircle(circle.id)}
+                          className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                            isGrace
+                              ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37]'
+                              : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
+                          }`}
+                        >
+                          <span>
+                            {isGrace
+                              ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
+                              : (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declare}
+                          </span>
+                        </button>
+                      </div>
+
                       <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-2">
                         <button
                           type="button"
@@ -831,11 +1006,15 @@ export default function IntercesionClient({
 
                         <button
                           type="button"
-                          onClick={() => handleShareById(circle.id, circle.title)}
-                          className="bg-[#27272A] hover:bg-[#323238] border border-white/10 text-[#F4F4F5] font-semibold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                          onClick={() => handleShareById(circle.id, circle.title, isGrace)}
+                          className={`py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer font-semibold ${
+                            isGrace
+                              ? 'bg-[#D4AF37]/20 border border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/30'
+                              : 'bg-[#27272A] hover:bg-[#323238] border border-white/10 text-[#F4F4F5]'
+                          }`}
                         >
-                          <Share2 size={13} className="text-[#D4AF37]" />
-                          <span>[ 📤 Invitar al Círculo ]</span>
+                          {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37]" />}
+                          <span>{isGrace ? '[ 🕊️ Compartir Testimonio ]' : '[ 📤 Invitar al Círculo ]'}</span>
                         </button>
                       </div>
                     </div>
