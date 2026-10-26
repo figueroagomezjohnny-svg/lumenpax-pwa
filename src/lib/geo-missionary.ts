@@ -6,7 +6,10 @@ import { supabaseAdmin } from '@/lib/supabase/server';
  */
 export const CRISIS_COUNTRIES = [
   'PS', 'UA', 'SD', 'CU', 'LB', 'CD', 'SY', 'NI', 'SS', 'HT', 'MZ', 'VE'
-];
+] as const;
+
+export type CrisisCountry = (typeof CRISIS_COUNTRIES)[number];
+const CRISIS_COUNTRIES_SET = new Set<string>(CRISIS_COUNTRIES);
 
 export interface MissionaryClaimResult {
   granted: boolean;
@@ -31,7 +34,7 @@ export async function checkAndClaimMissionaryKey(
       return { granted: false, reason: 'error', error: 'userToken is required' };
     }
 
-    if (!CRISIS_COUNTRIES.includes(normalizedCountry)) {
+    if (!CRISIS_COUNTRIES_SET.has(normalizedCountry)) {
       return { granted: false, reason: 'country_not_eligible' };
     }
 

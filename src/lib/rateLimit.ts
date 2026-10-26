@@ -1,3 +1,5 @@
+import { NextResponse } from 'next/server';
+
 /**
  * Sistema de Rate Limiting Ligero y Anti-Fuerza Bruta en Memoria para LumenPax.
  * Implementa ventana deslizante (sliding window) con poda automática de expirados
@@ -163,9 +165,9 @@ export function getRateLimitMessage(locale = 'es'): string {
 /**
  * Construye una respuesta estándar HTTP 429 Too Many Requests.
  */
-export function rateLimitResponse(locale = 'es', resetSeconds = 60): Response {
+export function rateLimitResponse(locale = 'es', resetSeconds = 60): NextResponse {
   const message = getRateLimitMessage(locale);
-  return Response.json(
+  return NextResponse.json(
     {
       ok: false,
       success: false,

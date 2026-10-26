@@ -1,4 +1,3 @@
-import React from 'react';
 import type { Metadata } from 'next';
 import { getDictionary } from '../dictionaries';
 import IntercesionClient from './IntercesionClient';
@@ -6,6 +5,33 @@ import { getGlobalCausesAction, getIntentionByIdAction } from './actions';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
+
+const INTERCESSION_METADATA: Record<string, { base: string; desc: string }> = {
+  es: {
+    base: 'Intercesión Litúrgica & Intenciones del Santo Padre | LumenPax',
+    desc: 'Únete en comunión con el Papa Francisco y la Iglesia Universal ante el altar de oración.',
+  },
+  en: {
+    base: "Liturgical Intercession & Holy Father's Intentions | LumenPax",
+    desc: 'Join in communion with Pope Francis and the Universal Church at the altar of prayer.',
+  },
+  pt: {
+    base: 'Intercessão Litúrgica & Intenções do Santo Padre | LumenPax',
+    desc: 'Una-se em comunhão com o Papa Francisco e a Igreja Universal diante do altar de oração.',
+  },
+  it: {
+    base: 'Intercessione Liturgica & Intenzioni del Santo Padre | LumenPax',
+    desc: "Unisciti in comunione con Papa Francesco e la Chiesa Universale davanti all'altare di preghiera.",
+  },
+  fr: {
+    base: "Intercession Liturgique & Intentions du Saint-Père | LumenPax",
+    desc: "Unissez-vous en communion avec le Pape François et l'Église Universelle devant l'autel de prière.",
+  },
+  pl: {
+    base: 'Wstawiennictwo Liturgiczne & Intencje Ojca Świętego | LumenPax',
+    desc: 'Zjednocz się w komunii z Papieżem Franciszkiem i Kościołem Powszechnym przed ołtarzem modlitwy.',
+  },
+};
 
 export async function generateMetadata({
   params,
@@ -19,34 +45,7 @@ export async function generateMetadata({
   const intentionId = resolved.id;
   const categoryKey = resolved.cat;
 
-  const titles: Record<string, { base: string; desc: string }> = {
-    es: {
-      base: 'Intercesión Litúrgica & Intenciones del Santo Padre | LumenPax',
-      desc: 'Únete en comunión con el Papa Francisco y la Iglesia Universal ante el altar de oración.',
-    },
-    en: {
-      base: "Liturgical Intercession & Holy Father's Intentions | LumenPax",
-      desc: 'Join in communion with Pope Francis and the Universal Church at the altar of prayer.',
-    },
-    pt: {
-      base: 'Intercessão Litúrgica & Intenções do Santo Padre | LumenPax',
-      desc: 'Una-se em comunhão com o Papa Francisco e a Igreja Universal diante do altar de oração.',
-    },
-    it: {
-      base: 'Intercessione Liturgica & Intenzioni del Santo Padre | LumenPax',
-      desc: "Unisciti in comunione con Papa Francesco e la Chiesa Universale davanti all'altare di preghiera.",
-    },
-    fr: {
-      base: "Intercession Liturgique & Intentions du Saint-Père | LumenPax",
-      desc: "Unissez-vous en communion avec le Pape François et l'Église Universelle devant l'autel de prière.",
-    },
-    pl: {
-      base: 'Wstawiennictwo Liturgiczne & Intencje Ojca Świętego | LumenPax',
-      desc: 'Zjednocz się w komunii z Papieżem Franciszkiem i Kościołem Powszechnym przed ołtarzem modlitwy.',
-    },
-  };
-
-  const metaLocale = (titles[locale] || titles.es);
+  const metaLocale = INTERCESSION_METADATA[locale] || INTERCESSION_METADATA.es;
   let pageTitle = metaLocale.base;
   let pageDesc = metaLocale.desc;
 
@@ -103,9 +102,13 @@ export default async function IntercesionPage({
   searchParams?: Promise<{ id?: string; cat?: string }>;
 }) {
   const { locale } = await params;
-  const resolvedSearchParams = searchParams ? await searchParams : {};
-  const dict = await getDictionary(locale);
-  const initialCauses = await getGlobalCausesAction(locale);
+
+  // Carga concurrente para evitar efecto cascada en SSR
+  const [resolvedSearchParams, dict, initialCauses] = await Promise.all([
+    searchParams ? searchParams : Promise.resolve({ id: undefined, cat: undefined }),
+    getDictionary(locale),
+    getGlobalCausesAction(locale),
+  ]);
 
   return (
     <IntercesionClient

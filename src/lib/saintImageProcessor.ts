@@ -1,12 +1,4 @@
-import {
-  fetchAndProcessSaintImageCore,
-  searchSaintImageUrl,
-  ensureSacredArtBucket,
-  processImageBuffer,
-  getSupabaseAdminClient,
-  WIKIMEDIA_USER_AGENT,
-  STORAGE_BUCKET,
-} from './saintImageProcessorCore.mjs';
+import { fetchAndProcessSaintImageCore } from './saintImageProcessorCore.mjs';
 
 export {
   searchSaintImageUrl,
@@ -15,7 +7,7 @@ export {
   getSupabaseAdminClient,
   WIKIMEDIA_USER_AGENT,
   STORAGE_BUCKET,
-};
+} from './saintImageProcessorCore.mjs';
 
 export interface FetchAndProcessResult {
   success: boolean;

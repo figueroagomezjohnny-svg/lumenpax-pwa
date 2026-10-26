@@ -6,7 +6,6 @@ import { QrCode as QrIcon, Check, Copy } from "lucide-react";
 
 interface LiturgicalQrCodeProps {
   value: string;
-  size?: number;
   label?: string;
 }
 
@@ -16,6 +15,7 @@ export default function LiturgicalQrCode({
 }: LiturgicalQrCodeProps) {
   const [svgContent, setSvgContent] = useState<string>("");
   const [copied, setCopied] = useState<boolean>(false);
+  const copyTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -40,10 +40,26 @@ export default function LiturgicalQrCode({
     };
   }, [value]);
 
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, []);
+
   const handleCopyValue = () => {
-    navigator.clipboard.writeText(value);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (!navigator?.clipboard?.writeText) return;
+    navigator.clipboard
+      .writeText(value)
+      .then(() => {
+        setCopied(true);
+        if (copyTimeoutRef.current) clearTimeout(copyTimeoutRef.current);
+        copyTimeoutRef.current = setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => {
+        // Ignorar fallo de portapapeles sin permisos o denegado
+      });
   };
 
   if (!value) return null;

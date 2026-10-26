@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import {
@@ -15,12 +15,10 @@ import {
   generatePastoralKeyAction,
   generateCustodianKeyAction,
   getAdminTelemetryAction,
-  updateSaintImageUrlAction,
   createSaintDevotionAction,
   upsertSaintTranslationAction,
   type IntentionItemAdmin,
   type TelemetryData,
-  type CreateSaintDevotionInput,
 } from './actions';
 import { supabase } from '@/lib/supabase';
 import { formatSaintTitle } from '@/lib/saints';
@@ -36,7 +34,6 @@ import {
   Search,
   Save,
   Check,
-  ExternalLink,
   RefreshCw,
   ArrowLeft,
   AlertCircle,

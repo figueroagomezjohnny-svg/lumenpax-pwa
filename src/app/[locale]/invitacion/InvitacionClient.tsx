@@ -4,18 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Flame, RefreshCw, AlertCircle } from "lucide-react";
-
-function getOrCreateUserToken(): string {
-  let token = localStorage.getItem("lumenpax_user_token");
-  if (!token) {
-    token =
-      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-        ? crypto.randomUUID()
-        : "lumenpax_" + Math.random().toString(36).substring(2, 15) + "_" + Date.now().toString(36);
-    localStorage.setItem("lumenpax_user_token", token);
-  }
-  return token;
-}
+import { getClientUserToken } from "@/lib/altarSync";
 
 export default function InvitacionClient({
   locale,
@@ -37,16 +26,20 @@ export default function InvitacionClient({
       const res = await fetch("/api/keys/redeem", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ key: invitationKey, user_token: getOrCreateUserToken() }),
+        body: JSON.stringify({ key: invitationKey, user_token: getClientUserToken() }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo aceptar la llave.");
 
       // Beneficios de custodia (cirio continuo, arte y temas) sin cupos para compartir
-      localStorage.setItem("lumenpax_custodio_key", invitationKey);
-      localStorage.setItem("lumenpax_is_custodio", "true");
-      localStorage.setItem("lumenpax_custody_role", "invitado");
-      localStorage.setItem("lumenpax_max_keys", "0");
+      try {
+        localStorage.setItem("lumenpax_custodio_key", invitationKey);
+        localStorage.setItem("lumenpax_is_custodio", "true");
+        localStorage.setItem("lumenpax_custody_role", "invitado");
+        localStorage.setItem("lumenpax_max_keys", "0");
+      } catch {
+        // Almacenamiento no disponible en navegación privada estricta
+      }
 
       router.push(`/${locale}`);
     } catch (err) {

@@ -1,16 +1,17 @@
 "use client";
 
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
-import { Share2, Heart, Plus, X, Flame, CalendarClock, Check, Loader2, Trash2, ShieldAlert, Sparkles, Bell } from 'lucide-react'
+import { Share2, Heart, Plus, X, Flame, CalendarClock, Loader2, Trash2, ShieldAlert, Bell } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import RosaryIcon from '@/components/RosaryIcon'
 import { validateIntention } from '@/lib/moderation'
-import { createIntentionAction, deleteIntentionAction, incrementPrayerCountAction } from './actions'
+import { createIntentionAction, deleteIntentionAction } from './actions'
 import ThemeToggle from '@/components/ThemeToggle'
 import ShareButton from '@/components/ShareButton'
 import ReminderConsentModal from '@/components/ReminderConsentModal'
+import { getClientUserToken } from '@/lib/altarSync'
 
 interface Intention {
   id: string;
@@ -23,22 +24,6 @@ interface Intention {
   prayers_count?: number;
   candles_count?: number;
   created_at?: string;
-}
-
-function getOrCreateUserToken(): string {
-  if (typeof window === 'undefined') return '';
-  try {
-    let token = localStorage.getItem('lumenpax_user_token');
-    if (!token) {
-      token = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-        ? crypto.randomUUID()
-        : 'lumenpax_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
-      localStorage.setItem('lumenpax_user_token', token);
-    }
-    return token;
-  } catch {
-    return 'anon_guest_' + Math.random().toString(36).substring(2, 10);
-  }
 }
 
 function getShareMessage(locale: string, userName: string | null, intentionTitle: string): string {
@@ -147,12 +132,12 @@ export default function ComunidadClient({
     try {
       const savedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
       if (savedName) {
-        queueMicrotask(() => setUserName(savedName));
+        setUserName(savedName);
       }
     } catch {}
     
-    const token = getOrCreateUserToken();
-    queueMicrotask(() => setUserToken(token));
+    const token = getClientUserToken();
+    setUserToken(token);
 
     // Si viene un id en la URL del navegador que no fue capturado por initialIntentionId
     if (typeof window !== 'undefined') {
@@ -335,7 +320,7 @@ export default function ComunidadClient({
     setIsSubmitting(true);
 
     try {
-      const token = getOrCreateUserToken();
+      const token = getClientUserToken();
       const catObj = categories.find(c => c.id === newCat);
       const catLabel = catObj ? catObj.label : 'Intención de oración';
       const baseTitle = newTitle.trim() || catLabel;

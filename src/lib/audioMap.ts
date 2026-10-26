@@ -134,7 +134,7 @@ export function audioUrl(locale: string, key: PrayerAudioKey): string {
  * (Duplicados eliminados.)
  */
 export function audioCandidates(locale: string, key: PrayerAudioKey): string[] {
-  const list = [locale, 'la'].filter((l, i, arr) => arr.indexOf(l) === i);
+  const list = locale === 'la' ? ['la'] : [locale, 'la'];
   return list.map((l) => audioUrl(l, key));
 }
 

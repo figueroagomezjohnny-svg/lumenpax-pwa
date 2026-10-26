@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/server';
-import type { CustodianRow } from '@/lib/custodyKeys';
+import { findCustodianByTokenOrKey } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
 import { isValidKeyFormat, isValidUserToken } from '@/lib/security';
 
@@ -40,25 +40,7 @@ export async function POST(request: Request) {
     }
 
     // 1. Buscar custodio donante por user_token o por restoration_key
-    let donor: CustodianRow | null = null;
-
-    if (ownerKey) {
-      const { data, error } = await supabaseAdmin
-        .from('custodians')
-        .select('*')
-        .eq('restoration_key', ownerKey)
-        .maybeSingle();
-      if (!error && data) donor = data as CustodianRow;
-    }
-
-    if (!donor && userToken) {
-      const { data, error } = await supabaseAdmin
-        .from('custodians')
-        .select('*')
-        .eq('user_token', userToken)
-        .maybeSingle();
-      if (!error && data) donor = data as CustodianRow;
-    }
+    const donor = await findCustodianByTokenOrKey(userToken, ownerKey);
 
     if (!donor || !donor.is_active || (donor.role !== 'custodian' && donor.role !== 'custodio')) {
       return NextResponse.json(

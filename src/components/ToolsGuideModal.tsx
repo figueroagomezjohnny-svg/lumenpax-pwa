@@ -1,19 +1,15 @@
 "use client";
 
-import React from "react";
 import { 
   X, 
   Church, 
   Flame, 
   CalendarClock, 
-  Sun, 
-  Moon, 
   Users, 
   Shield, 
   BookOpen, 
   Sparkles,
   Check,
-  Headphones,
   Volume2
 } from "lucide-react";
 import RosaryIcon from "@/components/RosaryIcon";

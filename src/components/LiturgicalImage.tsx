@@ -1,5 +1,3 @@
-import React from 'react';
-
 export interface LiturgicalImageProps {
   src: string;
   alt: string;

@@ -6,7 +6,12 @@ import {
   authenticateAdminAttempt,
   clearAdminSessionCookie,
 } from '@/lib/adminAuth';
-import { generateLumenKey, generatePastorKey } from '@/lib/custodyKeys';
+import {
+  generateLumenKey,
+  generatePastorKey,
+  CUSTODIO_MAX_KEYS,
+  PASTORAL_MAX_KEYS,
+} from '@/lib/custodyKeys';
 import { sanitizeText } from '@/lib/security';
 
 /**
@@ -285,7 +290,7 @@ export async function generatePastoralKeyAction() {
       .insert({
         restoration_key: key,
         role: 'pastoral',
-        max_keys: 50,
+        max_keys: PASTORAL_MAX_KEYS,
         redeemed_keys: 0,
         is_active: true,
       });
@@ -315,7 +320,7 @@ buzon@lumenpax.com`;
       success: true,
       key,
       role: 'pastoral' as const,
-      max_keys: 50,
+      max_keys: PASTORAL_MAX_KEYS,
       emailTemplate,
     };
   } catch (err: unknown) {
@@ -336,7 +341,6 @@ export async function generateCustodianKeyAction() {
   }
 
   try {
-    const maxKeys = 15;
     const key = generateLumenKey();
 
     const { error } = await supabaseAdmin
@@ -344,7 +348,7 @@ export async function generateCustodianKeyAction() {
       .insert({
         restoration_key: key,
         role: 'custodian',
-        max_keys: maxKeys,
+        max_keys: CUSTODIO_MAX_KEYS,
         redeemed_keys: 0,
         is_active: true,
       });
@@ -359,7 +363,7 @@ export async function generateCustodianKeyAction() {
 Agradecemos de corazón su generoso sostenimiento al santuario virtual y al Fondo Fraterno. Ponemos en sus manos su Llave de Custodio:
 
 LLAVE DE CUSTODIO: ${key}
-Privilegio: Custodio Titular (${maxKeys} Llaves de Acompañamiento)
+Privilegio: Custodio Titular (${CUSTODIO_MAX_KEYS} Llaves de Acompañamiento)
 
 Instrucciones de activación:
 1. Ingrese a https://lumenpax.com/es/ajustes
@@ -374,7 +378,7 @@ buzon@lumenpax.com`;
       success: true,
       key,
       role: 'custodian' as const,
-      max_keys: maxKeys,
+      max_keys: CUSTODIO_MAX_KEYS,
       emailTemplate,
     };
   } catch (err: unknown) {
@@ -642,15 +646,17 @@ export async function upsertSaintTranslationAction(input: UpsertSaintTranslation
       .eq('language_code', cleanLang)
       .maybeSingle();
 
+    const translationPayload = {
+      title: cleanTitle,
+      biography: cleanBio,
+      patronage: cleanPatronage,
+      prayer: cleanPrayer,
+    };
+
     if (existing?.id) {
       const { error: updateError } = await supabaseAdmin
         .from('saints_translations')
-        .update({
-          title: cleanTitle,
-          biography: cleanBio,
-          patronage: cleanPatronage,
-          prayer: cleanPrayer,
-        })
+        .update(translationPayload)
         .eq('id', existing.id);
 
       if (updateError) {
@@ -664,10 +670,7 @@ export async function upsertSaintTranslationAction(input: UpsertSaintTranslation
         .insert({
           saint_id: input.saint_id,
           language_code: cleanLang,
-          title: cleanTitle,
-          biography: cleanBio,
-          patronage: cleanPatronage,
-          prayer: cleanPrayer,
+          ...translationPayload,
         });
 
       if (insertError) {

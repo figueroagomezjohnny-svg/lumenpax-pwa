@@ -357,7 +357,8 @@ export function isIOS(): boolean {
 
 export function isIOSStandalone(): boolean {
   if (typeof window === 'undefined') return false;
-  return Boolean(window.navigator.standalone) || 
+  const nav = window.navigator as unknown as { standalone?: boolean };
+  return Boolean(nav.standalone) || 
     window.matchMedia('(display-mode: standalone)').matches;
 }
 
@@ -423,21 +424,27 @@ export async function checkAndTriggerDueReminders(locale: string = 'es'): Promis
       let notifPayload: { title: string; body: string } | null = null;
       let targetUrl = `/${locale}`;
 
-      if (r.type === 'novena') {
-        notifPayload = msgs.novena(progress.currentDay, progress.totalDays, r.title);
-        targetUrl = `/${locale}/novena`;
-      } else if (r.type === 'candle') {
-        notifPayload = msgs.candle(progress.currentDay, progress.totalDays, r.title);
-        targetUrl = `/${locale}`;
-      } else if (r.type === 'rosary') {
-        notifPayload = msgs.rosary(r.title);
-        targetUrl = `/${locale}/rezo`;
-      } else if (r.type === 'devotional_morning') {
-        notifPayload = msgs.devotional_morning();
-        targetUrl = `/${locale}`;
-      } else if (r.type === 'devotional_evening') {
-        notifPayload = msgs.devotional_evening();
-        targetUrl = `/${locale}`;
+      switch (r.type) {
+        case 'novena':
+          notifPayload = msgs.novena(progress.currentDay, progress.totalDays, r.title);
+          targetUrl = `/${locale}/novena`;
+          break;
+        case 'candle':
+          notifPayload = msgs.candle(progress.currentDay, progress.totalDays, r.title);
+          targetUrl = `/${locale}`;
+          break;
+        case 'rosary':
+          notifPayload = msgs.rosary(r.title);
+          targetUrl = `/${locale}/rezo`;
+          break;
+        case 'devotional_morning':
+          notifPayload = msgs.devotional_morning();
+          targetUrl = `/${locale}`;
+          break;
+        case 'devotional_evening':
+          notifPayload = msgs.devotional_evening();
+          targetUrl = `/${locale}`;
+          break;
       }
 
       if (notifPayload) {
@@ -462,6 +469,7 @@ export async function checkAndTriggerDueReminders(locale: string = 'es'): Promis
 }
 
 let tickerInterval: NodeJS.Timeout | number | null = null;
+let tickerSubscribers = 0;
 
 export function startPrayerRemindersTicker(locale: string = 'es'): () => void {
   if (typeof window === 'undefined') return () => {};
@@ -469,15 +477,18 @@ export function startPrayerRemindersTicker(locale: string = 'es'): () => void {
   // Ejecutar verificación inmediata al cargar
   checkAndTriggerDueReminders(locale);
 
-  if (tickerInterval) clearInterval(tickerInterval);
+  tickerSubscribers++;
 
-  // Verificar cada 45 segundos
-  tickerInterval = setInterval(() => {
-    checkAndTriggerDueReminders(locale);
-  }, 45000);
+  if (!tickerInterval) {
+    // Verificar cada 45 segundos
+    tickerInterval = setInterval(() => {
+      checkAndTriggerDueReminders(locale);
+    }, 45000);
+  }
 
   return () => {
-    if (tickerInterval) {
+    tickerSubscribers = Math.max(0, tickerSubscribers - 1);
+    if (tickerSubscribers === 0 && tickerInterval) {
       clearInterval(tickerInterval);
       tickerInterval = null;
     }

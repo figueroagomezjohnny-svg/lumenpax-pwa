@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
-import { supabaseAdmin, generateLumenKey } from '@/lib/custodyKeys';
+import { NextResponse } from 'next/server';
+import { supabaseAdmin, generateLumenKey, CUSTODIO_MAX_KEYS } from '@/lib/custodyKeys';
 import { isValidUserToken } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
@@ -177,7 +178,7 @@ export async function POST(request: Request) {
 
     if (!isConfirmed) {
       // Notificación de estado preliminar (ej. 'waiting', 'confirming')
-      return Response.json({ ok: true, status: 'pending_confirmation', received_status: status });
+      return NextResponse.json({ ok: true, status: 'pending_confirmation', received_status: status });
     }
 
     // Comprobar monto ($10 USD)
@@ -253,7 +254,7 @@ export async function POST(request: Request) {
           restoration_key: finalKey,
           is_active: true,
           role: 'custodian',
-          max_keys: 15,
+          max_keys: CUSTODIO_MAX_KEYS,
           valid_until: validUntilDate,
           preferences_json: updatedPrefs,
         })
@@ -274,7 +275,7 @@ export async function POST(request: Request) {
           restoration_key: finalKey,
           is_active: true,
           role: 'custodian',
-          max_keys: 15,
+          max_keys: CUSTODIO_MAX_KEYS,
           redeemed_keys: 0,
           valid_until: validUntilDate,
           preferences_json: {
@@ -313,14 +314,14 @@ export async function POST(request: Request) {
       // Registro de telemetría no bloqueante
     }
 
-    console.log(`[Webhooks/Payments] ✓ Custodio activado automáticamente con éxito. Llave: ${finalKey} (15 llaves)`);
+    console.log(`[Webhooks/Payments] ✓ Custodio activado automáticamente con éxito. Llave: ${finalKey} (${CUSTODIO_MAX_KEYS} llaves)`);
 
-    return Response.json({
+    return NextResponse.json({
       ok: true,
       activated: true,
       key: finalKey,
       role: 'custodian',
-      max_keys: 15,
+      max_keys: CUSTODIO_MAX_KEYS,
       valid_until: validUntilDate,
     });
   } catch (err: unknown) {

@@ -1,8 +1,11 @@
 import { ImageResponse } from 'next/og';
+import { NextResponse } from 'next/server';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 export const dynamic = 'force-dynamic';
+
+const SUPPORTED_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl'] as const;
 
 const FONT_DIR = join(process.cwd(), 'assets', 'fonts');
 const fontsPromise = Promise.all([
@@ -27,6 +30,15 @@ const SUBTITLE_TEXTS: Record<string, string> = {
   it: 'Intenzione del Santo Padre',
   fr: 'Intention du Saint-Père',
   pl: 'Intencje Ojca Świętego',
+};
+
+const FAMILY_PEACE_NAMES: Record<string, string> = {
+  es: 'Paz en la Familia',
+  en: 'Family Peace',
+  pt: 'Paz na Família',
+  it: 'Pace in Famiglia',
+  fr: 'Paix Familiale',
+  pl: 'Pokój w Rodzinie',
 };
 
 const CATEGORY_NAMES: Record<string, Record<string, string>> = {
@@ -54,22 +66,8 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     fr: 'Mission de l\'Église',
     pl: 'Misja Kościoła',
   },
-  family_peace: {
-    es: 'Paz en la Familia',
-    en: 'Family Peace',
-    pt: 'Paz na Família',
-    it: 'Pace in Famiglia',
-    fr: 'Paix Familiale',
-    pl: 'Pokój w Rodzinie',
-  },
-  peace_family: {
-    es: 'Paz en la Familia',
-    en: 'Family Peace',
-    pt: 'Paz na Família',
-    it: 'Pace in Famiglia',
-    fr: 'Paix Familiale',
-    pl: 'Pokój w Rodzinie',
-  },
+  family_peace: FAMILY_PEACE_NAMES,
+  peace_family: FAMILY_PEACE_NAMES,
   work_needs: {
     es: 'Trabajo y Necesidades',
     en: 'Work & Needs',
@@ -186,7 +184,7 @@ export async function GET(request: Request) {
     const titleParam = searchParams.get('title') || 'Por la paz y el consuelo de los afligidos';
     const categoryParam = (searchParams.get('category') || 'world_peace_wisdom').toLowerCase();
     const localeParam = (searchParams.get('locale') || 'es').toLowerCase();
-    const locale = ['es', 'en', 'pt', 'it', 'fr', 'pl'].includes(localeParam) ? localeParam : 'es';
+    const locale = (SUPPORTED_LOCALES as readonly string[]).includes(localeParam) ? localeParam : 'es';
     const prayersParam = parseInt(searchParams.get('prayers') || '0', 10);
     const prayersCount = isNaN(prayersParam) || prayersParam < 0 ? 0 : prayersParam;
     const formatParam = (searchParams.get('format') || 'post').toLowerCase();
@@ -486,6 +484,6 @@ export async function GET(request: Request) {
     return response;
   } catch (err) {
     console.error('Error generando tarjeta de causa comunitaria:', err);
-    return new Response('Error interno al generar tarjeta OG de causa', { status: 500 });
+    return new NextResponse('Error interno al generar tarjeta OG de causa', { status: 500 });
   }
 }

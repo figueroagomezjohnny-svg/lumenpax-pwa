@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { X, Calendar, Sparkles, Heart, Church } from 'lucide-react';
 import type { DailyLiturgy } from '@/lib/liturgy';
 

@@ -9,7 +9,7 @@ import { isValidUserToken } from '@/lib/security';
  * Registra eventos de oración anónimos y sin cookies en daily_metrics.
  * Cumple con RLS y la política estricta de privacidad de LumenPax.
  */
-export async function trackNovenaStart(mode: 'solo' | 'rosario') {
+export async function trackNovenaStart(_mode: 'solo' | 'rosario') {
   return recordDailyMetric('prayer_joined');
 }
 
@@ -83,7 +83,7 @@ export async function lightCandleAction({
     await recordDailyMetric('candle_lit', customCountry);
 
     return { success: true, is_perpetual: isCustodio };
-  } catch (err) {
+  } catch {
     return { success: false, is_perpetual: false, error: 'Error interno al encender el cirio.' };
   }
 }

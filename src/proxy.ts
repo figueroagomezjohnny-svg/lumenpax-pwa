@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
 // Idiomas de interfaz. El latín ('la') NO es idioma de interfaz: solo conmutador litúrgico de oraciones.
-const locales = ['es', 'en', 'pt', 'it', 'fr', 'pl']
-const defaultLocale = 'en'
+const LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl'] as const;
+type AppLocale = (typeof LOCALES)[number];
+const DEFAULT_LOCALE: AppLocale = 'en';
 
 // Mapeo oficial de códigos de país (ISO 3166-1 alpha-2) a sus idiomas correspondientes en LumenPax
 const COUNTRY_TO_LOCALE: Record<string, string> = {
@@ -31,7 +32,7 @@ const COUNTRY_TO_LOCALE: Record<string, string> = {
   US: 'en', GB: 'en', CA: 'en', AU: 'en', NZ: 'en', IE: 'en', ZA: 'en',
   JM: 'en', BS: 'en', BB: 'en', TT: 'en', GY: 'en', BZ: 'en', MT: 'en',
   SG: 'en', IN: 'en', PH: 'en', NG: 'en', KE: 'en', GH: 'en', UG: 'en'
-}
+};
 
 /**
  * Comparación segura en tiempo constante que previene ataques de canal lateral (timing attacks).
@@ -57,36 +58,36 @@ function getLocale(request: NextRequest): string {
     request.headers.get('cf-ipcountry') ||
     request.headers.get('x-country-code') ||
     (request as unknown as { geo?: { country?: string } }).geo?.country ||
-    ''
+    '';
 
-  const country = countryHeader.toUpperCase().trim()
+  const country = countryHeader.toUpperCase().trim();
 
   if (country) {
     if (COUNTRY_TO_LOCALE[country]) {
-      return COUNTRY_TO_LOCALE[country]
+      return COUNTRY_TO_LOCALE[country];
     }
-    return defaultLocale
+    return DEFAULT_LOCALE;
   }
 
   // 2. Si no hay encabezado de país (ej. desarrollo local), revisar Accept-Language del navegador
-  const acceptLang = request.headers.get('accept-language')
+  const acceptLang = request.headers.get('accept-language');
   if (acceptLang) {
     const langs = acceptLang
       .split(',')
-      .map(lang => lang.split(';')[0].trim().split('-')[0].toLowerCase())
+      .map(lang => lang.split(';')[0].trim().split('-')[0].toLowerCase());
     for (const lang of langs) {
-      if (['es', 'pt', 'it', 'fr', 'pl', 'en'].includes(lang)) {
-        return lang
+      if ((LOCALES as readonly string[]).includes(lang)) {
+        return lang;
       }
     }
   }
 
-  // 3. Fallback a inglés por defecto
-  return defaultLocale
+  // 3. Fallback a idioma por defecto (en)
+  return DEFAULT_LOCALE;
 }
 
 export function proxy(request: NextRequest) {
-  const { pathname } = request.nextUrl
+  const { pathname } = request.nextUrl;
 
   // 1. Exclusiones directas de recursos críticos, PWA, robots y audios
   if (
@@ -96,37 +97,37 @@ export function proxy(request: NextRequest) {
     pathname === '/manifest.json' ||
     pathname === '/robots.txt'
   ) {
-    return NextResponse.next()
+    return NextResponse.next();
   }
 
   // 2. CERROJO PROVISIONAL CON INTERRUPTOR (HTTP Basic Auth)
-  const stagingUser = process.env.STAGING_USER
-  const stagingPassword = process.env.STAGING_PASSWORD
+  const stagingUser = process.env.STAGING_USER;
+  const stagingPassword = process.env.STAGING_PASSWORD;
 
   // MODO INTERRUPTOR: Solo se activa si ambas variables están definidas y no están vacías
   if (stagingUser && stagingPassword && stagingUser.trim() !== '' && stagingPassword.trim() !== '') {
-    const authHeader = request.headers.get('authorization')
-    let authenticated = false
+    const authHeader = request.headers.get('authorization');
+    let authenticated = false;
 
     if (authHeader && authHeader.startsWith('Basic ')) {
       try {
-        const base64Credentials = authHeader.split(' ')[1] || ''
-        const credentials = Buffer.from(base64Credentials, 'base64').toString('utf-8')
-        const colonIndex = credentials.indexOf(':')
+        const base64Credentials = authHeader.split(' ')[1] || '';
+        const credentials = Buffer.from(base64Credentials, 'base64').toString('utf-8');
+        const colonIndex = credentials.indexOf(':');
         if (colonIndex !== -1) {
-          const user = credentials.substring(0, colonIndex)
-          const password = credentials.substring(colonIndex + 1)
+          const user = credentials.substring(0, colonIndex);
+          const password = credentials.substring(colonIndex + 1);
           
           // Comparación en tiempo constante para mitigar ataques de canal lateral (timing attacks)
-          const isUserMatch = timingSafeEqualStr(user, stagingUser)
-          const isPasswordMatch = timingSafeEqualStr(password, stagingPassword)
+          const isUserMatch = timingSafeEqualStr(user, stagingUser);
+          const isPasswordMatch = timingSafeEqualStr(password, stagingPassword);
           
           if (isUserMatch && isPasswordMatch) {
-            authenticated = true
+            authenticated = true;
           }
         }
       } catch {
-        authenticated = false
+        authenticated = false;
       }
     }
 
@@ -136,30 +137,30 @@ export function proxy(request: NextRequest) {
         headers: {
           'WWW-Authenticate': 'Basic realm="LumenPax Staging Privado"',
         },
-      })
+      });
     }
   }
 
   // 3. Ignorar endpoints de API y archivos estáticos con extensión
   if (pathname.startsWith('/api') || pathname.includes('.')) {
-    return NextResponse.next()
+    return NextResponse.next();
   }
 
   // 4. Lógica de Enrutamiento e Idiomas (i18n)
-  const pathnameHasLocale = locales.some(
+  const pathnameHasLocale = LOCALES.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
-  )
+  );
 
   if (pathnameHasLocale) {
-    return NextResponse.next()
+    return NextResponse.next();
   }
 
-  const locale = getLocale(request)
+  const locale = getLocale(request);
   // /la/... (latín) ya no es ruta de interfaz: se redirige al idioma detectado
-  const cleanPath = pathname === '/la' || pathname.startsWith('/la/') ? pathname.slice(3) : pathname
-  request.nextUrl.pathname = `/${locale}${cleanPath}`
+  const cleanPath = pathname === '/la' || pathname.startsWith('/la/') ? pathname.slice(3) : pathname;
+  request.nextUrl.pathname = `/${locale}${cleanPath}`;
 
-  return NextResponse.redirect(request.nextUrl)
+  return NextResponse.redirect(request.nextUrl);
 }
 
 // Compatibilidad de exportación para Next.js

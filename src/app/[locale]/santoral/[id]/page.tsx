@@ -35,9 +35,10 @@ export async function generateMetadata({
   }
 
   // Mapeo estricto del título traducido (nunca canonical_name)
-  const title = formatSaintTitle(saint.saints_translations[0].title, locale)
-  const description = saint.saints_translations[0].patronage || 
-    saint.saints_translations[0].biography?.slice(0, 160) || 
+  const activeTranslation = saint.saints_translations[0]
+  const title = formatSaintTitle(activeTranslation.title, locale)
+  const description = activeTranslation.patronage || 
+    activeTranslation.biography?.slice(0, 160) || 
     sDict.intercession_prayer || 'Oración e intercesión litúrgica'
 
   return {
@@ -47,6 +48,24 @@ export async function generateMetadata({
 }
 
 export const revalidate = 86400;
+
+const CHURCH_QUERIES: Record<string, string> = {
+  it: 'chiesa cattolica',
+  en: 'catholic church',
+  pt: 'igreja catolica',
+  fr: 'eglise catholique',
+  pl: 'kosciol katolicki',
+  es: 'iglesia catolica'
+}
+
+const NEAR_ME_MAP: Record<string, string> = {
+  it: 'vicino a me',
+  en: 'near me',
+  pt: 'perto de mim',
+  fr: 'pres de moi',
+  pl: 'blisko mnie',
+  es: 'cerca de mi'
+}
 
 export default async function SaintDevotionPage({
   params
@@ -73,23 +92,9 @@ export default async function SaintDevotionPage({
   const saintPatronage = activeTranslation.patronage
 
   const catLabel = CATEGORY_LABELS[saint.category]?.[locale] || saint.category
-  const churchQueries: Record<string, string> = {
-    it: 'chiesa cattolica',
-    en: 'catholic church',
-    pt: 'igreja catolica',
-    fr: 'eglise catholique',
-    pl: 'kosciol katolicki',
-    es: 'iglesia catolica'
-  }
-  const nearMeMap: Record<string, string> = {
-    it: 'vicino a me',
-    en: 'near me',
-    pt: 'perto de mim',
-    fr: 'pres de moi',
-    pl: 'blisko mnie',
-    es: 'cerca de mi'
-  }
-  const mapsSearchQuery = encodeURIComponent(`${churchQueries[locale] || 'catholic church'} ${saintTitle} ${nearMeMap[locale] || 'near me'}`)
+  const churchQuery = CHURCH_QUERIES[locale] || 'catholic church'
+  const nearMe = NEAR_ME_MAP[locale] || 'near me'
+  const mapsSearchQuery = encodeURIComponent(`${churchQuery} ${saintTitle} ${nearMe}`)
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsSearchQuery}`
 
   return (
@@ -122,7 +127,7 @@ export default async function SaintDevotionPage({
 
           {/* Título en tipografía serif grande - siempre saint.saints_translations[0].title */}
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-2 leading-tight">
-            {saint.saints_translations[0].title ? saintTitle : ''}
+            {saintTitle}
           </h1>
 
           {/* Patronazgo traducido */}
@@ -134,7 +139,7 @@ export default async function SaintDevotionPage({
 
           {/* Acción para fijar directamente en el Altar personal */}
           <DevotionAltarAction 
-            title={saint.saints_translations[0].title ? saintTitle : ''} 
+            title={saintTitle} 
             category={saint.category} 
             locale={locale} 
             dict={{
@@ -151,7 +156,7 @@ export default async function SaintDevotionPage({
           {saint.image_url ? (
             <LiturgicalImage 
               src={saint.image_url} 
-              alt={saint.saints_translations[0].title ? saintTitle : ''}
+              alt={saintTitle}
               containerClassName="rounded-3xl"
             />
           ) : (
@@ -165,7 +170,7 @@ export default async function SaintDevotionPage({
               </div>
               
               <span className="font-serif text-lg text-zinc-100 font-bold relative z-10">
-                {saint.saints_translations[0].title ? saintTitle : ''}
+                {saintTitle}
               </span>
               <span className="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold mt-1 relative z-10">
                 {catLabel}
@@ -197,7 +202,7 @@ export default async function SaintDevotionPage({
                 <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión ✦"}</span>
               </h2>
               <div className="font-serif text-center italic text-zinc-900 dark:text-[#F4F4F5] text-base sm:text-lg leading-relaxed whitespace-pre-line max-w-lg mx-auto">
-                {saint.saints_translations[0].prayer}
+                {saintPrayer}
               </div>
             </section>
           )}

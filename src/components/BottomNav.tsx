@@ -4,11 +4,30 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Church, Users, BookOpen, Shield } from 'lucide-react';
 
-export default function BottomNav({ locale, dict }: { locale: string, dict: Record<string, string> }) {
+const INTERCESSION_FALLBACKS: Record<string, string> = {
+  en: 'Intercession',
+  pt: 'Intercessão',
+  it: 'Intercessione',
+  fr: 'Intercession',
+  pl: 'Wstawiennictwo',
+  es: 'Intercesión'
+};
+
+function getNavItemClassName(isActive: boolean): string {
+  const activeStyles = 'text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15';
+  const inactiveStyles = 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200';
+  return `flex flex-col items-center gap-1 py-1 px-1.5 w-full min-h-[48px] justify-center rounded-xl transition-all ${
+    isActive ? activeStyles : inactiveStyles
+  }`;
+}
+
+export default function BottomNav({ locale, dict }: { locale: string; dict: Record<string, string> }) {
   const pathname = usePathname();
 
-  // Pantallas de inmersión completa (Oración guiada e invitación): sin barra inferior
-  const hideNav = pathname.startsWith(`/${locale}/rezo`) || pathname.startsWith(`/${locale}/invitacion`);
+  // Pantallas de inmersión completa (Oración guiada e invitación): sin barra inferior (Early Return)
+  if (pathname.startsWith(`/${locale}/rezo`) || pathname.startsWith(`/${locale}/invitacion`)) {
+    return null;
+  }
 
   // Determinar la ruta activa
   const isAltar = pathname === `/${locale}` || pathname === '/';
@@ -16,15 +35,8 @@ export default function BottomNav({ locale, dict }: { locale: string, dict: Reco
   const isSantoral = pathname.startsWith(`/${locale}/santoral`);
   const isCustodios = pathname.startsWith(`/${locale}/ajustes`);
 
-  const intercessionLabel =
-    dict?.intercession ||
-    (locale === 'en' ? 'Intercession' :
-     locale === 'pt' ? 'Intercessão' :
-     locale === 'it' ? 'Intercessione' :
-     locale === 'fr' ? 'Intercession' :
-     locale === 'pl' ? 'Wstawiennictwo' : 'Intercesión');
-
-  if (hideNav) return null;
+  const intercessionLabel = dict?.intercession || INTERCESSION_FALLBACKS[locale] || 'Intercesión';
+  const custodiansLabel = dict?.custodians || dict?.settings || 'Custodios';
 
   return (
     <nav className="fixed bottom-0 w-full pb-[env(safe-area-inset-bottom)] z-50 bg-[#F3EFE6]/95 dark:bg-[#18181B]/95 backdrop-blur-md border-t border-[#E5DFD3] dark:border-[#27272A] shadow-[0_-5px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-5px_20px_rgba(0,0,0,0.5)] transition-colors duration-300">
@@ -32,7 +44,7 @@ export default function BottomNav({ locale, dict }: { locale: string, dict: Reco
         {/* 1. Altar */}
         <Link 
           href={`/${locale}`} 
-          className={`flex flex-col items-center gap-1 py-1 px-1.5 w-full min-h-[48px] justify-center rounded-xl transition-all ${isAltar ? 'text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15' : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200'}`}
+          className={getNavItemClassName(isAltar)}
         >
           <Church size={22} strokeWidth={isAltar ? 2.5 : 2} />
           <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full">
@@ -43,7 +55,7 @@ export default function BottomNav({ locale, dict }: { locale: string, dict: Reco
         {/* 2. Intercesión */}
         <Link 
           href={`/${locale}/intercesion`} 
-          className={`flex flex-col items-center gap-1 py-1 px-1.5 w-full min-h-[48px] justify-center rounded-xl transition-all ${isIntercesion ? 'text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15' : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200'}`}
+          className={getNavItemClassName(isIntercesion)}
         >
           <Users size={22} strokeWidth={isIntercesion ? 2.5 : 2} />
           <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full">
@@ -54,7 +66,7 @@ export default function BottomNav({ locale, dict }: { locale: string, dict: Reco
         {/* 3. Santoral */}
         <Link 
           href={`/${locale}/santoral`} 
-          className={`flex flex-col items-center gap-1 py-1 px-1.5 w-full min-h-[48px] justify-center rounded-xl transition-all ${isSantoral ? 'text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15' : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200'}`}
+          className={getNavItemClassName(isSantoral)}
         >
           <BookOpen size={22} strokeWidth={isSantoral ? 2.5 : 2} />
           <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full">
@@ -65,13 +77,13 @@ export default function BottomNav({ locale, dict }: { locale: string, dict: Reco
         {/* 4. Custodios */}
         <Link 
           href={`/${locale}/ajustes`} 
-          title={dict?.custodians || dict?.settings || 'Custodios'}
-          aria-label={dict?.custodians || dict?.settings || 'Custodios'}
-          className={`flex flex-col items-center gap-1 py-1 px-1.5 w-full min-h-[48px] justify-center rounded-xl transition-all ${isCustodios ? 'text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15' : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200'}`}
+          title={custodiansLabel}
+          aria-label={custodiansLabel}
+          className={getNavItemClassName(isCustodios)}
         >
           <Shield size={22} strokeWidth={isCustodios ? 2.5 : 2} />
           <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full">
-            {dict?.custodians || dict?.settings || 'Custodios'}
+            {custodiansLabel}
           </span>
         </Link>
       </div>

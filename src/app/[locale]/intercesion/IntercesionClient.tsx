@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -11,30 +11,25 @@ import {
   Flame,
   KeyRound,
   Shield,
-  CheckCircle2,
   Lock,
-  Sparkles,
   Users,
   CalendarClock,
   X,
-  ExternalLink,
   ChevronRight,
-  BookOpen
 } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import {
   GlobalCauseItem,
   ClosedCircleItem,
-  getGlobalCausesAction,
   getJoinedCirclesAction,
   getIntentionByIdAction,
   createClosedCircleAction,
-  joinPrayerCommitAction
+  joinPrayerCommitAction,
 } from './actions';
 
 export interface IntercesionClientProps {
   locale: string;
-  dict: any;
+  dict: Record<string, any>;
   initialGlobalCauses: GlobalCauseItem[];
   viralCat?: string;
   viralId?: string;

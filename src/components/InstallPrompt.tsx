@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Download, Share, Smartphone, PlusSquare, Check, Flame, ChevronLeft } from "lucide-react";
 
 interface InstallPromptProps {
@@ -197,8 +197,8 @@ export default function InstallPrompt({
           setInstalled(true);
           if (onInstallSuccess) onInstallSuccess();
         }
-      } catch (err) {
-        console.warn("[LumenPax Install] error in prompt:", err);
+      } catch {
+        // Prompt cancelado o no soportado en este entorno
       } finally {
         setIsInstalling(false);
         setDeferredPrompt(null);

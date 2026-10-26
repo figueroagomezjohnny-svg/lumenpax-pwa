@@ -8,7 +8,7 @@ import {
   LOCALIZED_MODERATION_WARNINGS 
 } from '@/lib/moderation';
 import { checkRateLimit, getClientIp, getRateLimitMessage } from '@/lib/rateLimit';
-import { validateIntentionInput, sanitizeText } from '@/lib/security';
+import { validateIntentionInput } from '@/lib/security';
 
 export interface CreateIntentionInput {
   user_token: string;
@@ -186,7 +186,7 @@ export async function deleteIntentionAction({
  */
 export async function incrementPrayerCountAction({
   id,
-  user_token,
+  user_token: _user_token,
 }: {
   id: string;
   user_token?: string;

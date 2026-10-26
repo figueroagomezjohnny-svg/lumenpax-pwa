@@ -13,7 +13,7 @@ export interface CustodianRow {
   role: string;
   max_keys: number;
   redeemed_keys: number;
-  preferences_json?: Record<string, any> | null;
+  preferences_json?: Record<string, unknown> | null;
 }
 
 export interface SharedKeyRow {
@@ -41,25 +41,24 @@ export function normalizeKey(raw: unknown): string {
   return typeof raw === 'string' ? raw.trim().toUpperCase() : '';
 }
 
-export function generateInvitationKey(): string {
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+function generatePrefixedKey(prefix: string): string {
   const bytes = crypto.getRandomValues(new Uint8Array(8));
-  const chars = Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
-  return `LP-${chars.slice(0, 4)}-${chars.slice(4)}`;
+  const chars = Array.from(bytes, (b) => KEY_ALPHABET[b % KEY_ALPHABET.length]).join('');
+  return `${prefix}-${chars.slice(0, 4)}-${chars.slice(4)}`;
+}
+
+export function generateInvitationKey(): string {
+  return generatePrefixedKey('LP');
 }
 
 export function generateLumenKey(): string {
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const bytes = crypto.getRandomValues(new Uint8Array(8));
-  const chars = Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
-  return `LUMEN-${chars.slice(0, 4)}-${chars.slice(4)}`;
+  return generatePrefixedKey('LUMEN');
 }
 
 export function generatePastorKey(): string {
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  const bytes = crypto.getRandomValues(new Uint8Array(8));
-  const chars = Array.from(bytes, (b) => alphabet[b % alphabet.length]).join('');
-  return `PASTOR-${chars.slice(0, 4)}-${chars.slice(4)}`;
+  return generatePrefixedKey('PASTOR');
 }
 
 /** Busca un custodio por su restoration_key */
@@ -98,27 +97,8 @@ export async function findCustodianByTokenOrKey(token?: string | null, key?: str
 /** Busca un custodio titular a partir del creator_token guardado en shared_custodian_keys */
 export async function findCustodianByCreatorToken(creatorToken: string): Promise<CustodianRow | null> {
   if (!creatorToken) return null;
-
-  // El creator_token suele ser la restoration_key del titular o su user_token
-  const { data: byRestorationKey, error: err1 } = await supabaseAdmin
-    .from('custodians')
-    .select('*')
-    .eq('restoration_key', creatorToken)
-    .maybeSingle();
-
-  if (err1) throw new Error(err1.message);
-  if (byRestorationKey) return byRestorationKey as CustodianRow;
-
-  const { data: byUserToken, error: err2 } = await supabaseAdmin
-    .from('custodians')
-    .select('*')
-    .eq('user_token', creatorToken)
-    .maybeSingle();
-
-  if (err2) throw new Error(err2.message);
-  if (byUserToken) return byUserToken as CustodianRow;
-
-  return null;
+  // El creator_token puede ser la restoration_key del titular o su user_token
+  return findCustodianByTokenOrKey(creatorToken, creatorToken);
 }
 
 /** Busca una llave de acompañamiento compartida por su key_code */

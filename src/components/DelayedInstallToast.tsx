@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Flame, X, Share } from "lucide-react";
 
 interface DelayedInstallToastProps {
@@ -147,8 +147,8 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
         if (choice && choice.outcome === "accepted") {
           handleDismiss();
         }
-      } catch (err) {
-        console.warn("[LumenPax Toast] install error:", err);
+      } catch {
+        // Prompt cancelado o no soportado en este entorno
       }
     } else {
       // Si no hay evento diferido (ej. Chrome desktop que requiere menú)

@@ -1,17 +1,19 @@
-"use client"
-import React from 'react';
+"use client";
+
+import type { ChangeEvent } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
+
+const SUPPORTED_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'la'] as const;
 
 export default function LanguageSelector({ currentLocale }: { currentLocale: string }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+  const handleLanguageChange = (e: ChangeEvent<HTMLSelectElement>) => {
     const newLocale = e.target.value;
-    const locales = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'la'];
     const segments = pathname.split('/').filter(Boolean);
     
-    if (segments.length > 0 && locales.includes(segments[0])) {
+    if (segments.length > 0 && (SUPPORTED_LOCALES as readonly string[]).includes(segments[0])) {
       segments[0] = newLocale;
     } else {
       segments.unshift(newLocale);

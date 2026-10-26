@@ -4,6 +4,10 @@ import InvitacionClient from './InvitacionClient';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+function extractInvitationKey(key?: string | string[]): string {
+  return (Array.isArray(key) ? key[0] : key || '').trim().toUpperCase();
+}
+
 export async function generateMetadata({
   params,
   searchParams,
@@ -11,9 +15,8 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ key?: string | string[] }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const { key } = await searchParams;
-  const invitationKey = (Array.isArray(key) ? key[0] : key || '').trim().toUpperCase();
+  const [{ locale }, { key }] = await Promise.all([params, searchParams]);
+  const invitationKey = extractInvitationKey(key);
 
   const title = invitationKey
     ? `Llave de Acompañamiento (${invitationKey}) · LumenPax`
@@ -56,9 +59,8 @@ export default async function InvitacionPage({
   params: Promise<{ locale: string }>;
   searchParams: Promise<{ key?: string | string[] }>;
 }) {
-  const { locale } = await params;
-  const { key } = await searchParams;
-  const invitationKey = (Array.isArray(key) ? key[0] : key || '').trim().toUpperCase();
+  const [{ locale }, { key }] = await Promise.all([params, searchParams]);
+  const invitationKey = extractInvitationKey(key);
 
   return <InvitacionClient locale={locale} invitationKey={invitationKey} />;
 }

@@ -1,4 +1,3 @@
-import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { 
@@ -22,39 +21,40 @@ import { getDictionary } from '../dictionaries';
 
 export const revalidate = 86400;
 
+const LEGAL_METADATA_TITLES: Record<string, { title: string; description: string }> = {
+  es: {
+    title: 'Términos, Privacidad & Sostenimiento | LumenPax',
+    description: 'Marco ético, arquitectura Zero-Knowledge y transparencia del santuario digital LumenPax.',
+  },
+  en: {
+    title: 'Terms, Privacy & Stewardship | LumenPax',
+    description: 'Ethical framework, Zero-Knowledge architecture, and transparency of the LumenPax digital sanctuary.',
+  },
+  pt: {
+    title: 'Termos, Privacidade & Sustento | LumenPax',
+    description: 'Marco ético, arquitetura Zero-Knowledge e transparência do santuário digital LumenPax.',
+  },
+  it: {
+    title: 'Termini, Privacy & Sostegno | LumenPax',
+    description: 'Quadro etico, architettura Zero-Knowledge e trasparenza del santuario digitale LumenPax.',
+  },
+  fr: {
+    title: 'Conditions, Confidentialité & Soutien | LumenPax',
+    description: 'Cadre éthique, architecture Zero-Knowledge et transparence du sanctuaire numérique LumenPax.',
+  },
+  pl: {
+    title: 'Warunki, Prywatność & Wsparcie | LumenPax',
+    description: 'Ramy etyczne, architektura Zero-Knowledge i przejrzystość cyfrowego sanktuarium LumenPax.',
+  },
+};
+
 export async function generateMetadata({
   params
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const titles: Record<string, { title: string; description: string }> = {
-    es: {
-      title: 'Términos, Privacidad & Sostenimiento | LumenPax',
-      description: 'Marco ético, arquitectura Zero-Knowledge y transparencia del santuario digital LumenPax.',
-    },
-    en: {
-      title: 'Terms, Privacy & Stewardship | LumenPax',
-      description: 'Ethical framework, Zero-Knowledge architecture, and transparency of the LumenPax digital sanctuary.',
-    },
-    pt: {
-      title: 'Termos, Privacidade & Sustento | LumenPax',
-      description: 'Marco ético, arquitetura Zero-Knowledge e transparência do santuário digital LumenPax.',
-    },
-    it: {
-      title: 'Termini, Privacy & Sostegno | LumenPax',
-      description: 'Quadro etico, architettura Zero-Knowledge e trasparenza del santuario digitale LumenPax.',
-    },
-    fr: {
-      title: 'Conditions, Confidentialité & Soutien | LumenPax',
-      description: 'Cadre éthique, architecture Zero-Knowledge et transparence du sanctuaire numérique LumenPax.',
-    },
-    pl: {
-      title: 'Warunki, Prywatność & Wsparcie | LumenPax',
-      description: 'Ramy etyczne, architektura Zero-Knowledge i przejrzystość cyfrowego sanktuarium LumenPax.',
-    },
-  };
-  const meta = titles[locale] || titles.es;
+  const meta = LEGAL_METADATA_TITLES[locale] || LEGAL_METADATA_TITLES.es;
   return {
     title: meta.title,
     description: meta.description,

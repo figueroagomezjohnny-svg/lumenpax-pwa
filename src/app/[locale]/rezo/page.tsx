@@ -3,11 +3,46 @@
 import React, { useState, useEffect, useRef, use } from 'react';
 import Link from 'next/link';
 import { PRAYERS, getMysteryOfTheDay } from './prayers';
-import { RotateCcw, ChevronLeft, ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Volume2, VolumeX, Headphones, Pause, BellOff, X, Shield } from 'lucide-react';
+import { RotateCcw, ChevronLeft, ArrowLeft, ArrowRight, CheckCircle2, Sparkles, Headphones, Pause, BellOff, X, Shield } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import { mysteryAudioKey, type PrayerAudioKey } from '@/lib/audioMap';
 import { useRosaryAudio } from '@/hooks/useRosaryAudio';
+
+const MYSTERY_NAMES: Record<string, Record<string, string>> = {
+  joyful: {
+    es: "Misterios Gozosos (Lunes y Sábado)",
+    en: "Joyful Mysteries (Monday & Saturday)",
+    pt: "Mistérios Gozosos (Segunda e Sábado)",
+    it: "Misteri Gaudiosi (Lunedì e Sabato)",
+    fr: "Mystères Joyeux (Lundi et Samedi)",
+    pl: "Tajemnice Radosne (Poniedziałek i Sobota)",
+  },
+  sorrowful: {
+    es: "Misterios Dolorosos (Martes y Viernes)",
+    en: "Sorrowful Mysteries (Tuesday & Friday)",
+    pt: "Mistérios Dolorosos (Terça e Sexta)",
+    it: "Misteri Dolorosi (Martedì e Venerdì)",
+    fr: "Mystères Douloureux (Mardi et Vendredi)",
+    pl: "Tajemnice Bolesne (Wtorek i Piątek)",
+  },
+  glorious: {
+    es: "Misterios Gloriosos (Miércoles y Domingo)",
+    en: "Glorious Mysteries (Wednesday & Sunday)",
+    pt: "Mistérios Gloriosos (Quarta e Domingo)",
+    it: "Misteri Gloriosi (Mercoledì e Domenica)",
+    fr: "Mystères Glorieux (Mercredi et Dimanche)",
+    pl: "Tajemnice Chwalebne (Środa i Niedziela)",
+  },
+  luminous: {
+    es: "Misterios Luminosos (Jueves)",
+    en: "Luminous Mysteries (Thursday)",
+    pt: "Mistérios Luminosos (Quinta-feira)",
+    it: "Misteri Luminosi (Giovedì)",
+    fr: "Mystères Lumineux (Jeudi)",
+    pl: "Tajemnice Światła (Czwartek)",
+  },
+};
 
 export default function RezoPage(props: { params: Promise<{ locale: string }> }) {
   const params = use(props.params);
@@ -28,21 +63,21 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       if (savedFontSize !== null) {
         const parsed = parseInt(savedFontSize, 10);
         if (!isNaN(parsed) && parsed >= 0 && parsed <= 3) {
-          queueMicrotask(() => setFontSizeLevel(parsed));
+          setFontSizeLevel(parsed);
         }
       }
       
       // Cargar intención activa
       const directIntention = localStorage.getItem('lumenpax_active_rosary_intention');
       if (directIntention) {
-        queueMicrotask(() => setActiveIntention(directIntention));
+        setActiveIntention(directIntention);
       } else {
         const dedicated = localStorage.getItem('dedicated_intention');
         if (dedicated) {
           try {
             const parsed = JSON.parse(dedicated);
             if (parsed && parsed.text && (parsed.type === 'rosario' || !parsed.type)) {
-              queueMicrotask(() => setActiveIntention(parsed.text));
+              setActiveIntention(parsed.text);
             }
           } catch {}
         }
@@ -62,44 +97,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     });
   };
 
-  const texts = PRAYERS[displayLocale] && Object.keys(PRAYERS[displayLocale]).length > 0 
-    ? PRAYERS[displayLocale] 
-    : PRAYERS.es;
-
-  const MYSTERY_NAMES: Record<string, Record<string, string>> = {
-    joyful: {
-      es: "Misterios Gozosos (Lunes y Sábado)",
-      en: "Joyful Mysteries (Monday & Saturday)",
-      pt: "Mistérios Gozosos (Segunda e Sábado)",
-      it: "Misteri Gaudiosi (Lunedì e Sabato)",
-      fr: "Mystères Joyeux (Lundi et Samedi)",
-      pl: "Tajemnice Radosne (Poniedziałek i Sobota)",
-    },
-    sorrowful: {
-      es: "Misterios Dolorosos (Martes y Viernes)",
-      en: "Sorrowful Mysteries (Tuesday & Friday)",
-      pt: "Mistérios Dolorosos (Terça e Sexta)",
-      it: "Misteri Dolorosi (Martedì e Venerdì)",
-      fr: "Mystères Douloureux (Mardi et Vendredi)",
-      pl: "Tajemnice Bolesne (Wtorek i Piątek)",
-    },
-    glorious: {
-      es: "Misterios Gloriosos (Miércoles y Domingo)",
-      en: "Glorious Mysteries (Wednesday & Sunday)",
-      pt: "Mistérios Gloriosos (Quarta e Domingo)",
-      it: "Misteri Gloriosi (Mercoledì e Domenica)",
-      fr: "Mystères Glorieux (Mercredi et Dimanche)",
-      pl: "Tajemnice Chwalebne (Środa i Niedziela)",
-    },
-    luminous: {
-      es: "Misterios Luminosos (Jueves)",
-      en: "Luminous Mysteries (Thursday)",
-      pt: "Mistérios Luminosos (Quinta-feira)",
-      it: "Misteri Luminosi (Giovedì)",
-      fr: "Mystères Lumineux (Jeudi)",
-      pl: "Tajemnice Światła (Czwartek)",
-    },
-  };
+  const texts = PRAYERS[displayLocale] || PRAYERS.es;
 
   const activeLang = displayLocale === 'la' ? params.locale : displayLocale;
   const mysteryNames: Record<string, string> = {

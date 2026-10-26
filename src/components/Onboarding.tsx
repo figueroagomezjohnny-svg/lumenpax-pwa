@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
 import { 
   Shield, 
   Sparkles, 
@@ -17,7 +17,7 @@ import RosaryIcon from "@/components/RosaryIcon";
 import type { SaintRecord } from "@/lib/saints";
 import InstallPrompt from "@/components/InstallPrompt";
 import { 
-  DevocionarioConfig, 
+  type DevocionarioConfig, 
   DEFAULT_DEVOCIONARIO_CONFIG, 
   saveDevocionarioConfig,
   getDevocionarioConfig
@@ -380,6 +380,14 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
   }
 };
 
+const COUNTRY_DEVOTIONS: Record<string, { patron: string; marian: string }> = {
+  MX: { patron: "San Felipe de Jesús", marian: "Virgen de Guadalupe" },
+  AR: { patron: "San Martín de Tours", marian: "Virgen de Luján" },
+  CO: { patron: "San Pedro Claver", marian: "Virgen de Chiquinquirá" },
+  BR: { patron: "San Antonio de Padua", marian: "Nuestra Señora de Aparecida" },
+  VE: { patron: "San José Gregorio Hernández", marian: "Nuestra Señora de Coromoto" },
+};
+
 export default function Onboarding({
   locale = "es",
   country = "ES",
@@ -402,7 +410,7 @@ export default function Onboarding({
   const texts = ONBOARDING_I18N[locale] || ONBOARDING_I18N.es;
 
   // Detectar si la app ya corre en modo standalone
-  React.useEffect(() => {
+  useEffect(() => {
     if (typeof window !== "undefined") {
       const standalone =
         window.matchMedia("(display-mode: standalone)").matches ||
@@ -413,22 +421,11 @@ export default function Onboarding({
   }, []);
 
   // Adaptación devocional según país al inicio
-  React.useEffect(() => {
-    if (country === "MX") {
-      setPatron("San Felipe de Jesús");
-      setMarian("Virgen de Guadalupe");
-    } else if (country === "AR") {
-      setPatron("San Martín de Tours");
-      setMarian("Virgen de Luján");
-    } else if (country === "CO") {
-      setPatron("San Pedro Claver");
-      setMarian("Virgen de Chiquinquirá");
-    } else if (country === "BR") {
-      setPatron("San Antonio de Padua");
-      setMarian("Nuestra Señora de Aparecida");
-    } else if (country === "VE") {
-      setPatron("San José Gregorio Hernández");
-      setMarian("Nuestra Señora de Coromoto");
+  useEffect(() => {
+    const devotion = COUNTRY_DEVOTIONS[country];
+    if (devotion) {
+      setPatron(devotion.patron);
+      setMarian(devotion.marian);
     }
   }, [country]);
 

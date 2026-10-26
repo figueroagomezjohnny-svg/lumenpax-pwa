@@ -59,59 +59,42 @@ export function getClientRestorationKey(): string | null {
   }
 }
 
+function safeParseJson<T>(raw: string | null): T | null {
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+}
+
+interface SaintStorageItem {
+  id?: string;
+  title?: string;
+  image_url?: string;
+}
+
 /**
  * Lee el estado actual del Altar y Devocionario desde localStorage
  */
 export function collectLocalPreferences(): AltarPreferencesPayload {
   if (typeof window === 'undefined') return {};
 
-  let patronSaintId: string | null = null;
-  let patronTitle: string | null = null;
-  let patronImageUrl: string | null = null;
-  try {
-    const rawPatron = localStorage.getItem('patron_saint');
-    if (rawPatron) {
-      const p = JSON.parse(rawPatron);
-      patronSaintId = p.id || null;
-      patronTitle = p.title || null;
-      patronImageUrl = p.image_url || null;
-    }
-  } catch {}
-
-  let marianAdvocationId: string | null = null;
-  let marianTitle: string | null = null;
-  let marianImageUrl: string | null = null;
-  try {
-    const rawMarian = localStorage.getItem('marian_devotion');
-    if (rawMarian) {
-      const m = JSON.parse(rawMarian);
-      marianAdvocationId = m.id || null;
-      marianTitle = m.title || null;
-      marianImageUrl = m.image_url || null;
-    }
-  } catch {}
-
-  let devocionarioConfig: Record<string, Record<string, boolean>> | null = null;
-  let morningPrayers: Record<string, boolean> | null = null;
-  let eveningPrayers: Record<string, boolean> | null = null;
-  try {
-    const rawDev = localStorage.getItem('lumenpax_devocionario_config');
-    if (rawDev) {
-      devocionarioConfig = JSON.parse(rawDev);
-      morningPrayers = devocionarioConfig?.morning || null;
-      eveningPrayers = devocionarioConfig?.night || null;
-    }
-  } catch {}
+  const patron = safeParseJson<SaintStorageItem>(localStorage.getItem('patron_saint'));
+  const marian = safeParseJson<SaintStorageItem>(localStorage.getItem('marian_devotion'));
+  const devocionarioConfig = safeParseJson<Record<string, Record<string, boolean>>>(
+    localStorage.getItem('lumenpax_devocionario_config')
+  );
 
   return {
-    patronSaintId,
-    patronTitle,
-    patronImageUrl,
-    marianAdvocationId,
-    marianTitle,
-    marianImageUrl,
-    morningPrayers,
-    eveningPrayers,
+    patronSaintId: patron?.id || null,
+    patronTitle: patron?.title || null,
+    patronImageUrl: patron?.image_url || null,
+    marianAdvocationId: marian?.id || null,
+    marianTitle: marian?.title || null,
+    marianImageUrl: marian?.image_url || null,
+    morningPrayers: devocionarioConfig?.morning || null,
+    eveningPrayers: devocionarioConfig?.night || null,
     devocionarioConfig,
   };
 }
@@ -154,9 +137,8 @@ export function triggerSilentPreferencesBackup(delayMs: number = 600): void {
           // Storage unavailable
         }
       }
-    } catch (err) {
+    } catch {
       // Sincronización silenciosa: no bloquea ni muestra errores intrusivos al usuario
-      console.warn('[altarSync] Silent backup notice:', err);
     }
   }, delayMs);
 }
@@ -243,7 +225,6 @@ export async function saveKeyToDeviceKeychain(key: string): Promise<boolean> {
 
   // Intentar mediante Credential Management API si el navegador la soporta
   if (
-    typeof window !== 'undefined' &&
     typeof window.PasswordCredential !== 'undefined' &&
     navigator.credentials &&
     typeof navigator.credentials.store === 'function'
@@ -256,8 +237,8 @@ export async function saveKeyToDeviceKeychain(key: string): Promise<boolean> {
       });
       await navigator.credentials.store(cred);
       return true;
-    } catch (e) {
-      console.warn('[altarSync] Credential store notice:', e);
+    } catch {
+      // Credential store not supported or cancelled
     }
   }
 

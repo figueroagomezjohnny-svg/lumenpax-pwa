@@ -188,8 +188,8 @@ export function validateIntentionInput(input: {
   cleanUserToken: string;
   error?: string;
 } {
-  const cleanTitle = sanitizeText(input.title, MAX_TITLE_LENGTH);
-  const cleanDescription = sanitizeText(input.description, MAX_DESCRIPTION_LENGTH);
+  const cleanTitle = sanitizeText(input.title);
+  const cleanDescription = sanitizeText(input.description);
 
   if (!cleanTitle || cleanTitle.length < 3) {
     return {

@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { NextResponse } from 'next/server';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getSaintById, getSaintsCatalog, getTodayMMDD, type SaintRecord } from '@/lib/saints';
@@ -37,7 +38,7 @@ const fontsPromise = Promise.all([
   readFile(join(FONT_DIR, 'cormorant-garamond-latin-500-italic.woff')),
 ]).catch(() => null);
 
-const SUPPORTED_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'la'];
+const SUPPORTED_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'la'] as const;
 
 interface FormatConfig {
   width: number;
@@ -494,7 +495,7 @@ export async function GET(request: Request) {
     const idParam = searchParams.get('id');
     const dateParam = searchParams.get('date');
     const rawLocale = (searchParams.get('locale') || 'es').toLowerCase();
-    const locale = SUPPORTED_LOCALES.includes(rawLocale) ? rawLocale : 'es';
+    const locale = (SUPPORTED_LOCALES as readonly string[]).includes(rawLocale) ? rawLocale : 'es';
 
     const rawFormat = (searchParams.get('format') || searchParams.get('tipo') || 'story').toLowerCase();
     const fmt = FORMAT_CONFIGS[rawFormat] || FORMAT_CONFIGS.story;
@@ -536,7 +537,7 @@ export async function GET(request: Request) {
     }
 
     if (!saint) {
-      return Response.json(
+      return NextResponse.json(
         { ok: false, error: 'No se encontró ninguna devoción o intención en el Santoral.' },
         { status: 404, headers: { 'Cache-Control': 'no-store' } }
       );
@@ -600,7 +601,7 @@ export async function GET(request: Request) {
       throw err;
     }
     console.error('[api/og/descargable] Error generando material descargable:', err);
-    return Response.json(
+    return NextResponse.json(
       { ok: false, error: 'Ocurrió un error al generar la imagen descargable.' },
       { status: 500, headers: { 'Cache-Control': 'no-store' } }
     );

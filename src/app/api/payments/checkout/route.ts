@@ -1,3 +1,4 @@
+import { NextResponse } from 'next/server';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
 import { sanitizeOrCreateUserToken, isValidUserToken } from '@/lib/security';
 
@@ -24,15 +25,17 @@ export async function POST(request: Request) {
 
     const cleanUserToken = sanitizeOrCreateUserToken(body.user_token);
     if (!isValidUserToken(cleanUserToken)) {
-      return Response.json(
+      return NextResponse.json(
         { ok: false, error: 'Identificador anónimo de dispositivo inválido.' },
         { status: 400 }
       );
     }
 
     // Resolver URL base de la aplicación de forma segura
-    const origin = request.headers.get('origin') ||
-      request.headers.get('x-forwarded-host') ? `https://${request.headers.get('x-forwarded-host')}` :
+    const forwardedHost = request.headers.get('x-forwarded-host');
+    const origin =
+      request.headers.get('origin') ||
+      (forwardedHost ? `https://${forwardedHost}` : null) ||
       process.env.NEXT_PUBLIC_APP_URL ||
       'https://lumenpax.com';
 
@@ -41,11 +44,10 @@ export async function POST(request: Request) {
 
     const provider = (process.env.PAYMENT_PROVIDER || 'nowpayments').toLowerCase();
     const apiKey = process.env.PAYMENT_API_KEY;
-    const webhookSecret = process.env.PAYMENT_WEBHOOK_SECRET;
 
     // MODO SIMULACIÓN CONTROLADA: Si las claves de pasarela en producción aún no están activas en .env.local
     if (!apiKey || apiKey.trim().length === 0) {
-      return Response.json({
+      return NextResponse.json({
         ok: true,
         mode: 'preview_simulation',
         provider,
@@ -92,7 +94,7 @@ export async function POST(request: Request) {
 
         const nowData = await nowRes.json();
         if (nowRes.ok && nowData?.invoice_url) {
-          return Response.json({
+          return NextResponse.json({
             ok: true,
             provider: 'nowpayments',
             order_id: orderId,
@@ -133,7 +135,7 @@ export async function POST(request: Request) {
 
         const stripeData = await stripeRes.json();
         if (stripeRes.ok && stripeData?.url) {
-          return Response.json({
+          return NextResponse.json({
             ok: true,
             provider: 'stripe',
             order_id: orderId,
@@ -148,7 +150,7 @@ export async function POST(request: Request) {
     }
 
     // Fallback informativo si el proveedor remoto rechazó la llamada
-    return Response.json({
+    return NextResponse.json({
       ok: true,
       mode: 'fallback_simulation',
       provider,
@@ -158,7 +160,7 @@ export async function POST(request: Request) {
     });
   } catch (err) {
     console.error('[Payments/Checkout] Excepción global:', err);
-    return Response.json(
+    return NextResponse.json(
       { ok: false, error: 'Error interno al inicializar la pasarela de pago.' },
       { status: 500 }
     );

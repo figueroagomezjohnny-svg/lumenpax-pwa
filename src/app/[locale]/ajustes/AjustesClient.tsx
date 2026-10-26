@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, type FormEvent } from "react";
 import Link from "next/link";
 import {
   ChevronLeft,
@@ -291,11 +291,9 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
       if (!savedKey) return;
       const savedRole = localStorage.getItem("lumenpax_custody_role") as CustodyRole | null;
       const savedMax = Number(localStorage.getItem("lumenpax_max_keys") || "0");
-      queueMicrotask(() => {
-        setActiveCustodioKey(savedKey);
-        if (savedRole) setCustodyRole(savedRole);
-        setMaxKeys(savedMax);
-      });
+      setActiveCustodioKey(savedKey);
+      if (savedRole) setCustodyRole(savedRole);
+      setMaxKeys(savedMax);
       // Sincronizar cupos reales con el servidor (silencioso si falla)
       fetchKeyStatus(savedKey).then(applyKeyData).catch(() => {});
     } catch (e) {
@@ -314,7 +312,7 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
     setStatusMessage("Sesión de equipo finalizada.");
   };
 
-  const handleSaveKeychain = async (e?: React.FormEvent) => {
+  const handleSaveKeychain = async (e?: FormEvent) => {
     if (e) e.preventDefault();
     const keyToSave = activeCustodioKey || userRestorationKey;
     if (!keyToSave) return;

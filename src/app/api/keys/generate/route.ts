@@ -1,3 +1,4 @@
+import { NextResponse } from 'next/server';
 import {
   supabaseAdmin,
   findCustodianByKey,
@@ -24,19 +25,19 @@ export async function POST(request: Request) {
     const ownerKey = normalizeKey(body.owner_key);
 
     if (!ownerKey || !isValidKeyFormat(ownerKey)) {
-      return Response.json(
+      return NextResponse.json(
         { ok: false, error: 'Formato de llave titular inválido.' },
         { status: 400 }
       );
     }
 
-    const owner = ownerKey ? await findCustodianByKey(ownerKey) : null;
+    const owner = await findCustodianByKey(ownerKey);
     if (
       !owner ||
       !owner.is_active ||
       (owner.role !== 'custodio' && owner.role !== 'custodian' && owner.role !== 'pastoral')
     ) {
-      return Response.json(
+      return NextResponse.json(
         { ok: false, error: 'Las llaves de acompañamiento son un beneficio exclusivo para custodios activos.' },
         { status: 403 }
       );
@@ -44,7 +45,7 @@ export async function POST(request: Request) {
 
     const available = owner.max_keys - owner.redeemed_keys;
     if (available <= 0) {
-      return Response.json(
+      return NextResponse.json(
         { ok: false, error: 'Has alcanzado el límite de llaves de acompañamiento disponibles.', available: 0 },
         { status: 409 }
       );
@@ -61,7 +62,7 @@ export async function POST(request: Request) {
     if (pendingError) throw new Error(pendingError.message);
 
     if (pending?.key_code) {
-      return Response.json({ ok: true, key: pending.key_code, reused: true, available });
+      return NextResponse.json({ ok: true, key: pending.key_code, reused: true, available });
     }
 
     // Crear una nueva llave única LP-
@@ -76,14 +77,14 @@ export async function POST(request: Request) {
           is_redeemed: false,
         });
       if (!error) {
-        return Response.json({ ok: true, key, reused: false, available });
+        return NextResponse.json({ ok: true, key, reused: false, available });
       }
       if (error.code !== '23505') throw new Error(error.message);
     }
 
-    return Response.json({ ok: false, error: 'No se pudo generar la llave.' }, { status: 500 });
+    return NextResponse.json({ ok: false, error: 'No se pudo generar la llave.' }, { status: 500 });
   } catch (err) {
     console.error('[keys/generate]', err);
-    return Response.json({ ok: false, error: 'Error del servidor al generar la llave.' }, { status: 500 });
+    return NextResponse.json({ ok: false, error: 'Error del servidor al generar la llave.' }, { status: 500 });
   }
 }

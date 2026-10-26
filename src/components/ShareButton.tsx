@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState, useRef, useEffect, type ReactNode, type MouseEvent } from "react";
 import { Share2, Check } from "lucide-react";
 
 export interface ShareButtonProps {
@@ -9,11 +9,14 @@ export interface ShareButtonProps {
   url: string;
   fallbackMessage?: string;
   className?: string;
-  children?: React.ReactNode;
+  children?: ReactNode;
   disabled?: boolean;
   onShareStart?: () => Promise<{ title?: string; text?: string; url: string } | null | void>;
   onSuccess?: () => void;
 }
+
+const DEFAULT_BUTTON_CLASSES =
+  "flex items-center gap-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] border border-black/10 dark:border-zinc-700/60 hover:border-[#D4AF37]/50 px-3 py-1.5 rounded-xl transition-all duration-200 font-medium min-h-[40px] hover:bg-[#D4AF37]/10 active:scale-95 cursor-pointer";
 
 export default function ShareButton({
   title,
@@ -24,19 +27,40 @@ export default function ShareButton({
   children,
   disabled = false,
   onShareStart,
-  onSuccess
+  onSuccess,
 }: ShareButtonProps) {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
+  const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimeoutRef.current) {
+        clearTimeout(toastTimeoutRef.current);
+      }
+    };
+  }, []);
 
   const showToast = (msg: string) => {
+    if (toastTimeoutRef.current) {
+      clearTimeout(toastTimeoutRef.current);
+    }
     setToastMessage(msg);
-    setTimeout(() => {
+    toastTimeoutRef.current = setTimeout(() => {
       setToastMessage(null);
+      toastTimeoutRef.current = null;
     }, 3000);
   };
 
-  const handleShare = async (e: React.MouseEvent) => {
+  const copyToClipboardFallback = async (finalUrl: string) => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      await navigator.clipboard.writeText(finalUrl);
+      showToast(fallbackMessage);
+      onSuccess?.();
+    }
+  };
+
+  const handleShare = async (e: MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
     e.stopPropagation();
 
@@ -64,44 +88,32 @@ export default function ShareButton({
         ? targetUrl
         : `${origin}${targetUrl.startsWith("/") ? "" : "/"}${targetUrl}`;
 
-      // 1. Intentar Web Share API nativo si está soportado
+      // 1. Intentar Web Share API nativo si está disponible
       if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
         try {
           await navigator.share({
             title: targetTitle,
             text: targetText,
-            url: finalUrl
+            url: finalUrl,
           });
-          if (onSuccess) onSuccess();
+          onSuccess?.();
+          return;
         } catch (err: unknown) {
-          // Si el usuario cancela la ventana de compartir nativa (AbortError), no hacemos nada
+          // Si el usuario cancela la ventana nativa (AbortError), retornar sin forzar portapapeles
           if ((err as DOMException)?.name === "AbortError") {
             return;
           }
-          // Fallback a portapapeles si la API falla
-          if (navigator.clipboard) {
-            await navigator.clipboard.writeText(finalUrl);
-            showToast(fallbackMessage);
-            if (onSuccess) onSuccess();
-          }
-        }
-      } else {
-        // 2. Fallback de escritorio: Copiar al portapapeles y notificar
-        if (typeof navigator !== "undefined" && navigator.clipboard) {
-          await navigator.clipboard.writeText(finalUrl);
-          showToast(fallbackMessage);
-          if (onSuccess) onSuccess();
         }
       }
-    } catch (err) {
-      console.warn("[ShareButton] Error al compartir:", err);
+
+      // 2. Fallback: Copiar al portapapeles y notificar
+      await copyToClipboardFallback(finalUrl);
+    } catch {
+      // Ignorar fallas silenciosamente para evitar alertar falsamente al usuario
     } finally {
       setIsProcessing(false);
     }
   };
-
-  const defaultClasses =
-    "flex items-center gap-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] border border-black/10 dark:border-zinc-700/60 hover:border-[#D4AF37]/50 px-3 py-1.5 rounded-xl transition-all duration-200 font-medium min-h-[40px] hover:bg-[#D4AF37]/10 active:scale-95 cursor-pointer";
 
   return (
     <>
@@ -111,7 +123,7 @@ export default function ShareButton({
         disabled={disabled || isProcessing}
         title={title}
         aria-label={title}
-        className={className || defaultClasses}
+        className={className || DEFAULT_BUTTON_CLASSES}
       >
         {children || (
           <>

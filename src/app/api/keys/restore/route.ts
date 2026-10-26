@@ -4,7 +4,6 @@ import {
   findSharedKey,
   findCustodianByCreatorToken,
   normalizeKey,
-  type CustodianRow,
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
 import { isValidKeyFormat, isValidUserToken } from '@/lib/security';
@@ -57,14 +56,14 @@ export async function POST(request: Request) {
     }
 
     if (!key || !isValidKeyFormat(key)) {
-      return Response.json(
+      return NextResponse.json(
         { ok: false, error: 'Formato de llave inválido. Debe contener entre 6 y 25 caracteres alfanuméricos.' },
         { status: 400 }
       );
     }
 
     if (userToken && !isValidUserToken(userToken)) {
-      return Response.json(
+      return NextResponse.json(
         { ok: false, error: 'Identificador de usuario inválido.' },
         { status: 400 }
       );
@@ -74,12 +73,12 @@ export async function POST(request: Request) {
     if (key.startsWith('PASTOR-')) {
       const pastor = await findCustodianByKey(key);
       if (!pastor || pastor.role !== 'pastoral') {
-        return Response.json(
+        return NextResponse.json(
           { ok: false, error: 'Esta llave pastoral no ha sido emitida por los custodios de LumenPax.' },
           { status: 404 }
         );
       }
-      return Response.json({
+      return NextResponse.json({
         ok: true,
         type: 'master',
         key: pastor.restoration_key,
@@ -96,13 +95,13 @@ export async function POST(request: Request) {
     if (key.startsWith('LUMEN-')) {
       const custodio = await findCustodianByKey(key);
       if (!custodio) {
-        return Response.json(
+        return NextResponse.json(
           { ok: false, error: 'Esta llave de custodio no existe en el santuario.' },
           { status: 404 }
         );
       }
 
-      return Response.json({
+      return NextResponse.json({
         ok: true,
         type: 'master',
         key: custodio.restoration_key,
@@ -119,7 +118,7 @@ export async function POST(request: Request) {
     if (key.startsWith('LP-')) {
       const shared = await findSharedKey(key);
       if (!shared) {
-        return Response.json(
+        return NextResponse.json(
           { ok: false, error: 'Esta llave familiar o de acompañamiento no existe.' },
           { status: 404 }
         );
@@ -128,7 +127,7 @@ export async function POST(request: Request) {
       // CASO ESPECIAL: RESTAURACIÓN DEL TITULAR A TRAVÉS DE UN FAMILIAR
       if (restoreAsParent) {
         if (!shared.creator_token) {
-          return Response.json(
+          return NextResponse.json(
             { ok: false, error: 'Esta llave familiar no tiene un custodio titular asociado.' },
             { status: 404 }
           );
@@ -136,13 +135,13 @@ export async function POST(request: Request) {
 
         const titular = await findCustodianByCreatorToken(shared.creator_token);
         if (!titular) {
-          return Response.json(
+          return NextResponse.json(
             { ok: false, error: 'No se encontró al custodio titular en el santuario.' },
             { status: 404 }
           );
         }
 
-        return Response.json({
+        return NextResponse.json({
           ok: true,
           type: 'family_rescued_titular',
           restored_as_titular: true,
@@ -159,13 +158,13 @@ export async function POST(request: Request) {
 
       // CASO ESTÁNDAR: FAMILIAR RESTAURANDO SU PROPIO ACCESO
       if (!shared.is_redeemed) {
-        return Response.json(
+        return NextResponse.json(
           { ok: false, error: 'Esta llave familiar aún no ha sido canjeada. Utiliza el enlace de invitación original.' },
           { status: 400 }
         );
       }
 
-      return Response.json({
+      return NextResponse.json({
         ok: true,
         type: 'family_member',
         key: shared.key_code,
@@ -177,9 +176,9 @@ export async function POST(request: Request) {
       });
     }
 
-    return Response.json({ ok: false, error: 'Formato de llave no reconocido.' }, { status: 400 });
+    return NextResponse.json({ ok: false, error: 'Formato de llave no reconocido.' }, { status: 400 });
   } catch (err) {
     console.error('[keys/restore]', err);
-    return Response.json({ ok: false, error: 'Error del servidor al restaurar la llave.' }, { status: 500 });
+    return NextResponse.json({ ok: false, error: 'Error del servidor al restaurar la llave.' }, { status: 500 });
   }
 }

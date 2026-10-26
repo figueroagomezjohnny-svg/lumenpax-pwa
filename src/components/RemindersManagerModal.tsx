@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { Bell, BellOff, Clock, Trash2, X, Check, Smartphone, Sparkles, Volume2 } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Bell, BellOff, Clock, Trash2, X, Check, Smartphone, Volume2 } from 'lucide-react';
 import {
   type PrayerReminder,
   getReminders,
-  saveReminders,
   deleteReminder,
   toggleReminder,
   updateReminderTime,
@@ -36,10 +35,19 @@ export default function RemindersManagerModal({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editTimeVal, setEditTimeVal] = useState<string>('20:00');
   const [testSent, setTestSent] = useState(false);
+  const testTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   const loadList = () => {
     setReminders(getReminders());
   };
+
+  useEffect(() => {
+    return () => {
+      if (testTimerRef.current) {
+        clearTimeout(testTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
@@ -60,12 +68,10 @@ export default function RemindersManagerModal({
 
   const handleToggle = (id: string) => {
     toggleReminder(id);
-    loadList();
   };
 
   const handleDelete = (id: string) => {
     deleteReminder(id);
-    loadList();
   };
 
   const handleStartTimeEdit = (r: PrayerReminder) => {
@@ -76,7 +82,6 @@ export default function RemindersManagerModal({
   const handleSaveTimeEdit = (id: string) => {
     updateReminderTime(id, editTimeVal);
     setEditingId(null);
-    loadList();
   };
 
   const handleTestNotification = async () => {
@@ -91,7 +96,8 @@ export default function RemindersManagerModal({
     );
     if (success) {
       setTestSent(true);
-      setTimeout(() => setTestSent(false), 2500);
+      if (testTimerRef.current) clearTimeout(testTimerRef.current);
+      testTimerRef.current = setTimeout(() => setTestSent(false), 2500);
     }
   };
 

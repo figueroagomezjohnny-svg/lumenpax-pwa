@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import { 
   X, 
   Sun, 
@@ -8,16 +8,13 @@ import {
   Settings2, 
   Check, 
   BookOpen, 
-  ChevronLeft, 
   ExternalLink,
-  Sparkles,
-  ShieldCheck,
-  Scroll,
-  Plus,
-  Bell,
-  Headphones,
-  Pause,
-  Shield
+  Scroll, 
+  Plus, 
+  Bell, 
+  Headphones, 
+  Pause, 
+  Shield 
 } from "lucide-react";
 import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from "@/lib/audioMap";
 import Link from "next/link";
@@ -33,10 +30,52 @@ import {
 } from "@/lib/devocionario";
 import { 
   CATECHISM_PRAYERS, 
-  getCatechismPrayerData, 
-  CatechismPrayer 
+  getCatechismPrayerData 
 } from "@/lib/catechismPrayers";
 import { formatSaintTitle } from "@/lib/saints";
+
+interface SequenceItem {
+  type: 'catechism' | 'builtin';
+  id: string;
+}
+
+// Orden canónico de lectura para la mañana
+const MORNING_SEQUENCE: readonly SequenceItem[] = [
+  { type: 'catechism', id: 'signum_crucis' },
+  { type: 'builtin', id: 'morning_offering' },
+  { type: 'catechism', id: 'pater_noster' },
+  { type: 'catechism', id: 'ave_maria' },
+  { type: 'catechism', id: 'gloria_patri' },
+  { type: 'catechism', id: 'credo' },
+  { type: 'catechism', id: 'guardian_angel' },
+  { type: 'catechism', id: 'act_of_contrition' },
+  { type: 'catechism', id: 'angelus' },
+  { type: 'catechism', id: 'anima_christi' },
+  { type: 'catechism', id: 'veni_sancte_spiritus' },
+  { type: 'catechism', id: 'sub_tuum_praesidium' },
+  { type: 'catechism', id: 'salve_regina' },
+  { type: 'builtin', id: 'patron_saint' },
+];
+
+// Orden canónico de lectura para la noche
+const NIGHT_SEQUENCE: readonly SequenceItem[] = [
+  { type: 'catechism', id: 'signum_crucis' },
+  { type: 'catechism', id: 'act_of_contrition' },
+  { type: 'builtin', id: 'examination_conscience' },
+  { type: 'catechism', id: 'pater_noster' },
+  { type: 'catechism', id: 'ave_maria' },
+  { type: 'catechism', id: 'gloria_patri' },
+  { type: 'catechism', id: 'credo' },
+  { type: 'catechism', id: 'guardian_angel' },
+  { type: 'builtin', id: 'night_rest' },
+  { type: 'builtin', id: 'psalm_91' },
+  { type: 'catechism', id: 'angelus' },
+  { type: 'catechism', id: 'anima_christi' },
+  { type: 'catechism', id: 'veni_sancte_spiritus' },
+  { type: 'catechism', id: 'sub_tuum_praesidium' },
+  { type: 'catechism', id: 'salve_regina' },
+  { type: 'builtin', id: 'marian_devotion' },
+];
 
 interface DevocionarioModalProps {
   isOpen: boolean;
@@ -183,49 +222,69 @@ export default function DevocionarioModal({
 
   const isMorning = activeRoutine === 'morning';
 
-  // Orden canónico de lectura para la mañana
-  const morningSequence = [
-    { type: 'catechism', id: 'signum_crucis' },
-    { type: 'builtin', id: 'morning_offering' },
-    { type: 'catechism', id: 'pater_noster' },
-    { type: 'catechism', id: 'ave_maria' },
-    { type: 'catechism', id: 'gloria_patri' },
-    { type: 'catechism', id: 'credo' },
-    { type: 'catechism', id: 'guardian_angel' },
-    { type: 'catechism', id: 'act_of_contrition' },
-    { type: 'catechism', id: 'angelus' },
-    { type: 'catechism', id: 'anima_christi' },
-    { type: 'catechism', id: 'veni_sancte_spiritus' },
-    { type: 'catechism', id: 'sub_tuum_praesidium' },
-    { type: 'catechism', id: 'salve_regina' },
-    { type: 'builtin', id: 'patron_saint' },
-  ];
+  // Filtrar las oraciones activas con memoización estable
+  const activePrayers = useMemo(() => {
+    const sequence = isMorning ? MORNING_SEQUENCE : NIGHT_SEQUENCE;
+    const currentConfig = isMorning ? config.morning : config.night;
+    return sequence.filter(item => Boolean(currentConfig[item.id]));
+  }, [isMorning, config]);
 
-  // Orden canónico de lectura para la noche
-  const nightSequence = [
-    { type: 'catechism', id: 'signum_crucis' },
-    { type: 'catechism', id: 'act_of_contrition' },
-    { type: 'builtin', id: 'examination_conscience' },
-    { type: 'catechism', id: 'pater_noster' },
-    { type: 'catechism', id: 'ave_maria' },
-    { type: 'catechism', id: 'gloria_patri' },
-    { type: 'catechism', id: 'credo' },
-    { type: 'catechism', id: 'guardian_angel' },
-    { type: 'builtin', id: 'night_rest' },
-    { type: 'builtin', id: 'psalm_91' },
-    { type: 'catechism', id: 'angelus' },
-    { type: 'catechism', id: 'anima_christi' },
-    { type: 'catechism', id: 'veni_sancte_spiritus' },
-    { type: 'catechism', id: 'sub_tuum_praesidium' },
-    { type: 'catechism', id: 'salve_regina' },
-    { type: 'builtin', id: 'marian_devotion' },
-  ];
+  const handleClose = useCallback(() => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.removeAttribute('src');
+    }
+    if (singleAudioRef.current) {
+      singleAudioRef.current.pause();
+      singleAudioRef.current.removeAttribute('src');
+    }
+    setIsPlayingAudio(false);
+    setActiveSingleAudioId(null);
+    onClose();
+  }, [onClose]);
 
-  const currentSequence = isMorning ? morningSequence : nightSequence;
-  const currentConfig = isMorning ? config.morning : config.night;
-
-  // Filtrar las oraciones activas
-  const activePrayers = currentSequence.filter(item => Boolean(currentConfig[item.id]));
+  const getBuiltinPrayerData = (id: string) => {
+    switch (id) {
+      case 'morning_offering':
+        return {
+          title: texts.morningPrayers.morning_offering.title,
+          content: texts.morningPrayers.morning_offering.content,
+          colorClass: 'text-[#D4AF37]'
+        };
+      case 'patron_saint':
+        return {
+          title: texts.morningPrayers.patron_saint.titleTemplate.replace("{name}", formattedPatronTitle),
+          content: patronPrayer || texts.morningPrayers.patron_saint.defaultContent,
+          colorClass: 'text-[#D4AF37]'
+        };
+      case 'examination_conscience':
+        return {
+          title: texts.nightPrayers.examination_conscience.title,
+          content: texts.nightPrayers.examination_conscience.content,
+          colorClass: 'text-indigo-300'
+        };
+      case 'night_rest':
+        return {
+          title: texts.nightPrayers.night_rest.title,
+          content: texts.nightPrayers.night_rest.content,
+          colorClass: 'text-indigo-300'
+        };
+      case 'psalm_91':
+        return {
+          title: texts.nightPrayers.psalm_91.title,
+          content: texts.nightPrayers.psalm_91.content,
+          colorClass: 'text-indigo-300'
+        };
+      case 'marian_devotion':
+        return {
+          title: texts.nightPrayers.marian_devotion.titleTemplate.replace("{name}", formattedMarianTitle),
+          content: marianPrayer || texts.nightPrayers.marian_devotion.defaultContent,
+          colorClass: 'text-indigo-300'
+        };
+      default:
+        return null;
+    }
+  };
 
   // Reproducción coral en segundo plano con Media Session API
   useEffect(() => {
@@ -503,13 +562,7 @@ export default function DevocionarioModal({
 
             <button
               type="button"
-              onClick={() => {
-                if (audioRef.current) {
-                  audioRef.current.pause();
-                }
-                setIsPlayingAudio(false);
-                onClose();
-              }}
+              onClick={handleClose}
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
               aria-label={texts.closeBtn}
             >
@@ -666,102 +719,18 @@ export default function DevocionarioModal({
                   }
 
                   // Oraciones auxiliares incorporadas (Ofrecimiento, Santo Patrono, Examen, Descanso, Salmo 91, Advocación Mariana)
-                  if (item.id === 'morning_offering') {
+                  const builtin = getBuiltinPrayerData(item.id);
+                  if (builtin) {
                     return (
                       <article key={item.id} className="border-b border-white/5 pb-7 last:border-b-0">
-                        <div className="flex items-center gap-2 text-[#D4AF37] text-sm sm:text-base font-serif font-bold uppercase tracking-wider mb-2.5">
+                        <div className={`flex items-center gap-2 ${builtin.colorClass} text-sm sm:text-base font-serif font-bold uppercase tracking-wider mb-2.5`}>
                           <span>☩</span>
-                          <h3>{texts.morningPrayers.morning_offering.title}</h3>
+                          <h3>{builtin.title}</h3>
                         </div>
                         <p className="text-base sm:text-xl font-serif leading-relaxed text-[#F3EFE6] select-text whitespace-pre-line">
-                          {texts.morningPrayers.morning_offering.content}
+                          {builtin.content}
                         </p>
-                        <span className="block mt-2 text-xs font-serif text-[#D4AF37] font-semibold">
-                          {texts.amen}
-                        </span>
-                      </article>
-                    );
-                  }
-
-                  if (item.id === 'patron_saint') {
-                    return (
-                      <article key={item.id} className="border-b border-white/5 pb-7 last:border-b-0">
-                        <div className="flex items-center gap-2 text-[#D4AF37] text-sm sm:text-base font-serif font-bold uppercase tracking-wider mb-2.5">
-                          <span>☩</span>
-                          <h3>{texts.morningPrayers.patron_saint.titleTemplate.replace("{name}", formattedPatronTitle)}</h3>
-                        </div>
-                        <p className="text-base sm:text-xl font-serif leading-relaxed text-[#F3EFE6] select-text whitespace-pre-line">
-                          {patronPrayer || texts.morningPrayers.patron_saint.defaultContent}
-                        </p>
-                        <span className="block mt-2 text-xs font-serif text-[#D4AF37] font-semibold">
-                          {texts.amen}
-                        </span>
-                      </article>
-                    );
-                  }
-
-                  if (item.id === 'examination_conscience') {
-                    return (
-                      <article key={item.id} className="border-b border-white/5 pb-7 last:border-b-0">
-                        <div className="flex items-center gap-2 text-indigo-300 text-sm sm:text-base font-serif font-bold uppercase tracking-wider mb-2.5">
-                          <span>☩</span>
-                          <h3>{texts.nightPrayers.examination_conscience.title}</h3>
-                        </div>
-                        <p className="text-base sm:text-xl font-serif leading-relaxed text-[#F3EFE6] select-text whitespace-pre-line">
-                          {texts.nightPrayers.examination_conscience.content}
-                        </p>
-                        <span className="block mt-2 text-xs font-serif text-indigo-300 font-semibold">
-                          {texts.amen}
-                        </span>
-                      </article>
-                    );
-                  }
-
-                  if (item.id === 'night_rest') {
-                    return (
-                      <article key={item.id} className="border-b border-white/5 pb-7 last:border-b-0">
-                        <div className="flex items-center gap-2 text-indigo-300 text-sm sm:text-base font-serif font-bold uppercase tracking-wider mb-2.5">
-                          <span>☩</span>
-                          <h3>{texts.nightPrayers.night_rest.title}</h3>
-                        </div>
-                        <p className="text-base sm:text-xl font-serif leading-relaxed text-[#F3EFE6] select-text whitespace-pre-line">
-                          {texts.nightPrayers.night_rest.content}
-                        </p>
-                        <span className="block mt-2 text-xs font-serif text-indigo-300 font-semibold">
-                          {texts.amen}
-                        </span>
-                      </article>
-                    );
-                  }
-
-                  if (item.id === 'psalm_91') {
-                    return (
-                      <article key={item.id} className="border-b border-white/5 pb-7 last:border-b-0">
-                        <div className="flex items-center gap-2 text-indigo-300 text-sm sm:text-base font-serif font-bold uppercase tracking-wider mb-2.5">
-                          <span>☩</span>
-                          <h3>{texts.nightPrayers.psalm_91.title}</h3>
-                        </div>
-                        <p className="text-base sm:text-xl font-serif leading-relaxed text-[#F3EFE6] select-text whitespace-pre-line">
-                          {texts.nightPrayers.psalm_91.content}
-                        </p>
-                        <span className="block mt-2 text-xs font-serif text-indigo-300 font-semibold">
-                          {texts.amen}
-                        </span>
-                      </article>
-                    );
-                  }
-
-                  if (item.id === 'marian_devotion') {
-                    return (
-                      <article key={item.id} className="border-b border-white/5 pb-7 last:border-b-0">
-                        <div className="flex items-center gap-2 text-indigo-300 text-sm sm:text-base font-serif font-bold uppercase tracking-wider mb-2.5">
-                          <span>☩</span>
-                          <h3>{texts.nightPrayers.marian_devotion.titleTemplate.replace("{name}", formattedMarianTitle)}</h3>
-                        </div>
-                        <p className="text-base sm:text-xl font-serif leading-relaxed text-[#F3EFE6] select-text whitespace-pre-line">
-                          {marianPrayer || texts.nightPrayers.marian_devotion.defaultContent}
-                        </p>
-                        <span className="block mt-2 text-xs font-serif text-indigo-300 font-semibold">
+                        <span className={`block mt-2 text-xs font-serif ${builtin.colorClass} font-semibold`}>
                           {texts.amen}
                         </span>
                       </article>
@@ -1101,10 +1070,10 @@ export default function DevocionarioModal({
                 if (match) {
                   markReminderDayCompleted(match.id);
                 }
-              } catch (e) {
-                console.warn(e);
+              } catch {
+                // Recordatorio no disponible o permiso omitido
               }
-              onClose();
+              handleClose();
             }}
             className="py-2 px-4 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 text-xs font-serif text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5"
           >

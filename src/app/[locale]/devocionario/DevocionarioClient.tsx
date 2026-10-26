@@ -1,24 +1,20 @@
 "use client";
 
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { 
-  ChevronLeft, 
-  Sun, 
-  Moon, 
-  Settings2, 
-  Check, 
-  BookOpen, 
-  Headphones, 
-  Pause, 
-  Volume2, 
-  VolumeX, 
-  Sparkles, 
-  Shield, 
+import {
+  ChevronLeft,
+  Sun,
+  Moon,
+  Settings2,
+  Check,
+  BookOpen,
+  Headphones,
+  Pause,
+  Sparkles,
   X,
   ArrowRight,
-  RotateCcw
 } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { 

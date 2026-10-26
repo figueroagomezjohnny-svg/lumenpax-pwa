@@ -1,5 +1,3 @@
-import { CATECHISM_PRAYERS, getCatechismPrayerData, CatechismPrayer } from './catechismPrayers';
-
 export interface DevocionarioRoutineConfig {
   signum_crucis?: boolean;
   morning_offering?: boolean;
@@ -91,8 +89,8 @@ export function saveDevocionarioConfig(config: DevocionarioConfig): void {
   if (typeof window === "undefined") return;
   try {
     localStorage.setItem(DEVOCIONARIO_STORAGE_KEY, JSON.stringify(config));
-  } catch (e) {
-    console.error("Error saving devocionario config", e);
+  } catch {
+    // Silencioso ante cuotas de almacenamiento o bloqueos en navegación privada
   }
 }
 

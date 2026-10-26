@@ -1,33 +1,29 @@
-"use client"
-import { useEffect } from 'react'
+"use client";
+
+import { useEffect } from "react";
+import { getClientUserToken } from "@/lib/altarSync";
 
 export default function AppState() {
   useEffect(() => {
-    // Generate unique user_token the first time the app is opened
+    // Inicializar token de usuario canónico y contador de sesiones
     try {
-      if (typeof window !== 'undefined' && !localStorage.getItem('user_token')) {
-        const token = crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).substring(2, 15);
-        localStorage.setItem('user_token', token);
-      }
+      getClientUserToken();
 
-      // Contador de sesiones de usuario en localStorage (lumenpax_sessions)
-      if (typeof window !== 'undefined') {
-        const sessionCounted = sessionStorage.getItem('lumenpax_session_counted');
-        if (!sessionCounted) {
-          sessionStorage.setItem('lumenpax_session_counted', 'true');
-          const currentSessions = parseInt(localStorage.getItem('lumenpax_sessions') || '0', 10);
-          localStorage.setItem('lumenpax_sessions', String(currentSessions + 1));
-        }
+      const sessionCounted = sessionStorage.getItem("lumenpax_session_counted");
+      if (!sessionCounted) {
+        sessionStorage.setItem("lumenpax_session_counted", "true");
+        const currentSessions = parseInt(localStorage.getItem("lumenpax_sessions") || "0", 10);
+        localStorage.setItem("lumenpax_sessions", String(currentSessions + 1));
       }
     } catch {
-      // Navegación en modo incógnito estricto
+      // Navegación en modo incógnito estricto o almacenamiento bloqueado
     }
 
     // Registrar Service Worker para soporte offline
-    if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
         navigator.serviceWorker
-          .register('/sw.js')
+          .register("/sw.js")
           .catch(() => {});
       });
     }
@@ -36,14 +32,15 @@ export default function AppState() {
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       window.__lumenpax_deferred_prompt = e as BeforeInstallPromptEvent;
-      window.dispatchEvent(new CustomEvent('lumenpax_beforeinstallprompt_ready'));
+      window.dispatchEvent(new CustomEvent("lumenpax_beforeinstallprompt_ready"));
     };
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
 
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
     };
-  }, [])
-  return null
+  }, []);
+
+  return null;
 }

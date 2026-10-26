@@ -37,28 +37,20 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
 
   useEffect(() => {
     try {
-      // Check local storage for active novena
+      // Hidratar novena activa desde localStorage
       const saved = localStorage.getItem('active_novena');
       if (saved) {
-        try {
-          const data = JSON.parse(saved);
-          queueMicrotask(() => {
-            if (data.saint) setSelectedSaint(data.saint);
-            if (data.mode) setNovenaMode(data.mode);
-          });
-        } catch {
-          // ignore json parse errors
-        }
+        const data = JSON.parse(saved);
+        if (data.saint) setSelectedSaint(data.saint);
+        if (data.mode) setNovenaMode(data.mode);
       }
 
       const novenaIntention = localStorage.getItem('lumenpax_active_novena_intention');
       if (novenaIntention) {
-        queueMicrotask(() => {
-          setActiveIntention(novenaIntention);
-        });
+        setActiveIntention(novenaIntention);
       }
     } catch {
-      // Navegación privada
+      // Ignorar fallos de acceso en navegación privada
     }
   }, []);
 
@@ -69,22 +61,20 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   const handleStart = () => {
     try {
       localStorage.setItem('active_novena', JSON.stringify({ saint: selectedSaint, mode: novenaMode, day: 1 }));
-    } catch {}
+    } catch {
+      // Almacenamiento no disponible
+    }
     
     // Petición silenciosa al Server Action para métricas cookieless
     trackNovenaStart(novenaMode).catch(() => {});
 
-    if (novenaMode === 'rosario') {
-      setFlowState('rosario');
-    } else {
-      setFlowState('prayer');
-    }
+    setFlowState(novenaMode === 'rosario' ? 'rosario' : 'prayer');
   };
 
   // ---------------------------------------------
   // LÓGICA DEL ROSARIO (Si eligió Rosario + Novena)
   // ---------------------------------------------
-  const texts = PRAYERS[displayLocale] && Object.keys(PRAYERS[displayLocale]).length > 0 ? PRAYERS[displayLocale] : PRAYERS.es;
+  const texts = PRAYERS[displayLocale] || PRAYERS.es;
 
   const rosarySequence = React.useMemo(() => {
     if (!texts || !texts.mysteries) return [];

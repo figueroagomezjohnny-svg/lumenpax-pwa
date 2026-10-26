@@ -154,6 +154,12 @@ export default function AltarClient({
   const [saintSearchQuery, setSaintSearchQuery] = useState("");
   const [isSaintSearchPending, startSaintSearchTransition] = useTransition();
 
+  const handleCloseSaintPicker = useCallback(() => {
+    setSaintPickerType(null);
+    setCustomSaintText("");
+    setSaintSearchQuery("");
+  }, []);
+
   const t = (k: UiKey) => ui(locale, k);
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -516,9 +522,7 @@ export default function AltarClient({
       localStorage.setItem('marian_devotion', JSON.stringify({ id: chosenId, title: chosenTitle, image_url: chosenImg }));
       triggerSilentPreferencesBackup();
     }
-    setSaintPickerType(null);
-    setCustomSaintText("");
-    setSaintSearchQuery("");
+    handleCloseSaintPicker();
   };
 
   const openIntentions = (action: string) => {
@@ -1120,10 +1124,10 @@ export default function AltarClient({
       {/* MODAL 2: SELECTOR VISUAL DE SANTOS Y ADVOCACIONES */}
       {saintPickerType && (
         <div className="fixed inset-0 z-[130] flex flex-col justify-end sm:justify-center sm:items-center pointer-events-auto">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => { setSaintPickerType(null); setCustomSaintText(""); setSaintSearchQuery(""); }}></div>
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={handleCloseSaintPicker}></div>
           
           <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white rounded-t-3xl sm:rounded-3xl p-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pb-6 w-full max-w-md border-t sm:border border-[#D4AF37]/30 shadow-2xl animate-in slide-in-from-bottom-full duration-200 max-h-[85vh] flex flex-col">
-            <button onClick={() => { setSaintPickerType(null); setCustomSaintText(""); setSaintSearchQuery(""); }} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
+            <button onClick={handleCloseSaintPicker} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
               <X size={22} />
             </button>
             
@@ -1175,7 +1179,6 @@ export default function AltarClient({
             
             <div className="overflow-y-auto flex-1 pr-1 flex flex-col gap-2 mb-2">
               <div 
-                key={saintSearchQuery}
                 className={`grid grid-cols-1 sm:grid-cols-2 gap-2 animate-in fade-in duration-300 transition-opacity ${
                   isSaintSearchPending ? 'opacity-50' : 'opacity-100'
                 }`}
@@ -1203,26 +1206,31 @@ export default function AltarClient({
                       );
                     }
 
-                    return filteredDb.map((saint) => (
-                      <button
-                        key={saint.id}
-                        onClick={() => selectSaint(saint)}
-                        className="p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center gap-2.5 cursor-pointer py-3 h-auto min-h-[48px]"
-                      >
-                        {saint.image_url ? (
-                          <img src={saint.image_url} alt={formatSaintTitle(saint.saints_translations?.[0]?.title || saint.title, locale)} className="w-6 h-6 rounded-full object-cover shrink-0" />
-                        ) : (
-                          <div className="w-6 h-6 rounded-full bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
-                            {saintPickerType === 'patron' ? (
-                              <User size={13} className="text-[#A1A1AA]" />
-                            ) : (
-                              <Crown size={13} className="text-[#A1A1AA]" />
-                            )}
-                          </div>
-                        )}
-                        <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">{formatSaintTitle(saint.saints_translations?.[0]?.title || saint.title, locale)}</span>
-                      </button>
-                    ));
+                    return filteredDb.map((saint) => {
+                      const trans = saint.saints_translations?.[0];
+                      const title = formatSaintTitle(trans?.title || saint.title, locale);
+
+                      return (
+                        <button
+                          key={saint.id}
+                          onClick={() => selectSaint(saint)}
+                          className="p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center gap-2.5 cursor-pointer py-3 h-auto min-h-[48px]"
+                        >
+                          {saint.image_url ? (
+                            <img src={saint.image_url} alt={title} className="w-6 h-6 rounded-full object-cover shrink-0" />
+                          ) : (
+                            <div className="w-6 h-6 rounded-full bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+                              {saintPickerType === 'patron' ? (
+                                <User size={13} className="text-[#A1A1AA]" />
+                              ) : (
+                                <Crown size={13} className="text-[#A1A1AA]" />
+                              )}
+                            </div>
+                          )}
+                          <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">{title}</span>
+                        </button>
+                      );
+                    });
                   }
 
                   const filteredPopular = query
@@ -1238,15 +1246,19 @@ export default function AltarClient({
                     );
                   }
 
-                  return filteredPopular.map((item) => (
-                    <button
-                      key={item}
-                      onClick={() => selectSaint(item)}
-                      className="p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center justify-between cursor-pointer py-3 h-auto min-h-[48px]"
-                    >
-                      <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">{formatSaintTitle(item, locale)}</span>
-                    </button>
-                  ));
+                  return filteredPopular.map((item) => {
+                    const title = formatSaintTitle(item, locale);
+
+                    return (
+                      <button
+                        key={item}
+                        onClick={() => selectSaint(item)}
+                        className="p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center justify-between cursor-pointer py-3 h-auto min-h-[48px]"
+                      >
+                        <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">{title}</span>
+                      </button>
+                    );
+                  });
                 })()}
               </div>
             </div>

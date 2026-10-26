@@ -1,3 +1,4 @@
+import { NextResponse } from 'next/server';
 import {
   supabaseAdmin,
   findCustodianByTokenOrKey,
@@ -32,10 +33,10 @@ export async function POST(request: Request) {
 
     const { isValid, sanitized: preferences, error: prefError } = validateAndSanitizePreferences(body.preferences);
     if (!isValid) {
-      return Response.json({ ok: false, error: prefError || 'Preferencias inválidas.' }, { status: 400 });
+      return NextResponse.json({ ok: false, error: prefError || 'Preferencias inválidas.' }, { status: 400 });
     }
 
-    let custodian = await findCustodianByTokenOrKey(userToken, key);
+    const custodian = await findCustodianByTokenOrKey(userToken, key);
 
     if (custodian) {
       // Actualizar registro existente preservando y combinando preferencias
@@ -55,7 +56,7 @@ export async function POST(request: Request) {
 
       if (updErr) throw new Error(updErr.message);
 
-      return Response.json({
+      return NextResponse.json({
         ok: true,
         restoration_key: custodian.restoration_key,
         role: custodian.role,
@@ -89,7 +90,7 @@ export async function POST(request: Request) {
         .single();
 
       if (!insErr && created) {
-        return Response.json({
+        return NextResponse.json({
           ok: true,
           created: true,
           restoration_key: generatedKey,
@@ -108,9 +109,9 @@ export async function POST(request: Request) {
       if (insErr) throw new Error(insErr.message);
     }
 
-    return Response.json({ ok: false, error: 'No se pudo crear el respaldo anónimo.' }, { status: 500 });
+    return NextResponse.json({ ok: false, error: 'No se pudo crear el respaldo anónimo.' }, { status: 500 });
   } catch (err) {
     console.error('[keys/backup]', err);
-    return Response.json({ ok: false, error: 'Error del servidor al respaldar preferencias.' }, { status: 500 });
+    return NextResponse.json({ ok: false, error: 'Error del servidor al respaldar preferencias.' }, { status: 500 });
   }
 }

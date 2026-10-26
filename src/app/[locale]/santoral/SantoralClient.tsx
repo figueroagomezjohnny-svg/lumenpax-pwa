@@ -1,8 +1,21 @@
 "use client"
 import React, { useState, useEffect, useRef, useMemo, useTransition } from 'react'
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { Search, Filter, ChevronLeft, Sparkles, Shield, BookmarkCheck, Info, BookOpen, Plus, Check, X, Headphones, Pause, Volume2, Loader2 } from 'lucide-react'
+import { 
+  Search, 
+  Filter, 
+  ChevronLeft, 
+  Sparkles, 
+  Info, 
+  BookOpen, 
+  Plus, 
+  Check, 
+  X, 
+  Headphones, 
+  Pause, 
+  Volume2, 
+  Loader2 
+} from 'lucide-react'
 import type { DailyLiturgy } from '@/lib/liturgy'
 import LiturgyModal from '@/components/LiturgyModal'
 import ThemeToggle from '@/components/ThemeToggle'
@@ -13,36 +26,14 @@ import {
   getTodayMMDD, 
   formatFeastDate,
   formatSaintTitle,
-  formatSaintPatronage,
-  formatSaintBiography,
-  formatSaintPrayer,
   sortSaintsChronologically,
   applyPinnedSaintsOrder,
-  searchSaintsByName
+  searchSaintsByName,
+  countryDevotionMap
 } from '@/lib/saints'
 import { CATECHISM_PRAYERS, getCatechismPrayerData, type CatechismPrayer } from '@/lib/catechismPrayers'
 import { getDevocionarioConfig, saveDevocionarioConfig, type DevocionarioConfig } from '@/lib/devocionario'
 import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from '@/lib/audioMap'
-
-// Devociones patronales regionales según país (alineadas con el catálogo de Supabase)
-const countryDevotionMap = (c: string) => {
-  switch (c) {
-    case 'MX': return { s: 'San Felipe de Jesús', m: 'Nuestra Señora de Guadalupe' };
-    case 'AR': return { s: 'San Martín de Tours', m: 'Virgen de Luján' };
-    case 'CO': return { s: 'San Pedro Claver', m: 'Virgen de Chiquinquirá' };
-    case 'ES': return { s: 'Santiago Apóstol', m: 'Virgen del Pilar' };
-    case 'BR': return { s: 'San Antonio de Padua', m: 'Nuestra Señora de Aparecida' };
-    case 'PE': return { s: 'San Martín de Porres', m: 'Santa Rosa de Lima' };
-    case 'CL': return { s: 'San Alberto Hurtado', m: 'Virgen del Carmen' };
-    case 'VE': return { s: 'San José Gregorio Hernández', m: 'Nuestra Señora de Coromoto' };
-    case 'CU': return { s: 'San Juan Bosco', m: 'Virgen de la Caridad del Cobre' };
-    case 'US': return { s: 'St. Patrick', m: 'Immaculate Conception' };
-    case 'PL': return { s: 'San Juan Pablo II', m: 'Nuestra Señora de Czestochowa' };
-    case 'IT': return { s: 'San Francisco de Asís', m: 'San Pío de Pietrelcina' };
-    case 'FR': return { s: 'Santa Teresa de Lisieux', m: 'Nuestra Señora de Lourdes' };
-    default: return { s: 'San Pío de Pietrelcina', m: 'Nuestra Señora del Socorro' };
-  }
-}
 
 // Categorías del Catálogo Oficial de Santos
 const CATEGORY_KEYS = [
@@ -69,7 +60,7 @@ export default function SantoralClient({
   initialSaints = [],
   locale = 'es',
   todayMMDD,
-  dict
+  dict = {}
 }: { 
   country: string,
   liturgy?: DailyLiturgy,
@@ -80,16 +71,15 @@ export default function SantoralClient({
   dict?: Record<string, Record<string, string>>;
 }) {
   const sDict = dict?.Saints || {};
-  const [activeTab, setActiveTab] = useState<'santoral' | 'catecismo'>('santoral')
-  const [searchInput, setSearchInput] = useState("")
-  const [search, setSearch] = useState("")
-  const [isPending, startTransition] = useTransition()
-  const [category, setCategory] = useState("Todos")
-  const [visibleCount, setVisibleCount] = useState(10)
-  const [selectedSaint, setSelectedSaint] = useState<SaintRecord | null>(null)
-  const [selectedCatechismPrayer, setSelectedCatechismPrayer] = useState<CatechismPrayer | null>(null)
-  const [liturgyModalOpen, setLiturgyModalOpen] = useState(false)
-  const [devConfig, setDevConfig] = useState<DevocionarioConfig | null>(null)
+  const [activeTab, setActiveTab] = useState<'santoral' | 'catecismo'>('santoral');
+  const [searchInput, setSearchInput] = useState("");
+  const [search, setSearch] = useState("");
+  const [isPending, startTransition] = useTransition();
+  const [category, setCategory] = useState("Todos");
+  const [visibleCount, setVisibleCount] = useState(10);
+  const [selectedCatechismPrayer, setSelectedCatechismPrayer] = useState<CatechismPrayer | null>(null);
+  const [liturgyModalOpen, setLiturgyModalOpen] = useState(false);
+  const [devConfig, setDevConfig] = useState<DevocionarioConfig | null>(null);
 
   // Sincronizar configuración del devocionario personal
   useEffect(() => {
@@ -117,6 +107,11 @@ export default function SantoralClient({
     }
   }, []);
 
+  // Reset del cursor de paginación al cambiar búsqueda o categoría
+  useEffect(() => {
+    setVisibleCount(10);
+  }, [search, category]);
+
   const toggleDevocionarioRoutine = (prayerId: string, routine: 'morning' | 'night', e?: React.MouseEvent) => {
     if (e) {
       e.stopPropagation();
@@ -135,7 +130,7 @@ export default function SantoralClient({
     setDevConfig(updated);
   };
   
-  // Devociones del país del usuario
+  // Devociones del país del usuario (importadas directamente desde el módulo central)
   const localDevotions = useMemo(() => countryDevotionMap(country), [country]);
 
   // Lista unificada: datos de Supabase + respaldo, garantizando orden cronológico desde hoy
@@ -187,14 +182,7 @@ export default function SantoralClient({
     if (loaderRef.current) observer.observe(loaderRef.current);
     
     return () => observer.disconnect();
-  }, [filteredSaints.length, visibleCount]);
-
-  // Reset del cursor de paginación al cambiar filtros
-  const [prevFilter, setPrevFilter] = useState({ search, category });
-  if (prevFilter.search !== search || prevFilter.category !== category) {
-    setPrevFilter({ search, category });
-    setVisibleCount(10);
-  }
+  }, [filteredSaints.length]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
@@ -211,11 +199,7 @@ export default function SantoralClient({
     });
   };
 
-  // Early returns para vistas de detalle
-  if (selectedSaint) {
-    return <SaintDetail saint={selectedSaint} onBack={() => setSelectedSaint(null)} locale={locale} dict={dict} />;
-  }
-
+  // Early return para vista de detalle de oraciones del catecismo
   if (selectedCatechismPrayer) {
     return (
       <CatechismPrayerDetail
@@ -276,7 +260,7 @@ export default function SantoralClient({
       {/* FLUJO 1: SANTORAL CON BÚSQUEDA EXCLUSIVA POR NOMBRE */}
       {activeTab === 'santoral' && (
         <div className="flex flex-col gap-4 animate-in fade-in duration-300">
-          {/* Barra de búsqueda exclusiva para nombres de santos */}
+          {/* Barra de búsqueda exclusiva para nombres de santos y advocaciones */}
           <div className="flex flex-col gap-3">
             <div className="relative">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
@@ -396,92 +380,106 @@ export default function SantoralClient({
           )}
 
           {/* Festividad de Hoy con Sincronización Litúrgica */}
-          {!search && category === "Todos" && todaySaint && (
-            <div className="px-1">
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-bold flex items-center gap-2">
-                  <span 
-                    className="w-2.5 h-2.5 rounded-full animate-pulse shadow-sm"
-                    style={{ backgroundColor: liturgy?.hex || '#1D5A3A' }}
-                  />
-                  {isExactToday ? (sDict.today_feast || 'Festividad del Día') : (sDict.upcoming_feast || 'Próxima Festividad')}
-                </h2>
-                {liturgy && (
-                  <button 
-                    type="button"
-                    onClick={() => setLiturgyModalOpen(true)}
-                    className="text-[11px] px-2.5 py-0.5 rounded-full font-serif font-medium border transition-colors truncate max-w-[200px] hover:border-[#D4AF37] cursor-pointer"
-                    style={{
-                      borderColor: `${liturgy.hex}40`,
-                      backgroundColor: `${liturgy.hex}15`,
-                      color: liturgy.color === 'white' ? '#78540B' : liturgy.hex
-                    }}
-                    title={liturgy.celebrationTitle}
-                  >
-                    {liturgy.celebrationTitle || liturgy.seasonName}
-                  </button>
-                )}
-              </div>
+          {!search && category === "Todos" && todaySaint && (() => {
+            const todayTrans = todaySaint.saints_translations?.[0];
+            const todayTitle = formatSaintTitle(todayTrans?.title || todaySaint.title, locale);
+            const todayPatronage = todayTrans?.patronage || todaySaint.patronage;
+            const todayBiography = todayTrans?.biography || todaySaint.biography;
+            const todayPrayer = todayTrans?.prayer || todaySaint.prayer;
+            const todayFeastDate = todaySaint.formattedDate || formatFeastDate(todaySaint.feast_date, locale);
 
-              <Link 
-                href={`/${locale}/santoral/${todaySaint.id}`}
-                className="group relative p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border block"
-                style={{
-                  borderColor: `${liturgy?.hex || '#D4AF37'}40`,
-                  boxShadow: `0 0 25px ${liturgy?.haloRgba || 'rgba(212,175,55,0.1)'}, 0 4px 15px rgba(0,0,0,0.03)`
-                }}
-              >
-                <div 
-                  className="absolute top-0 left-0 w-full h-[2px] opacity-90 transition-all"
-                  style={{
-                    background: `linear-gradient(90deg, transparent, ${liturgy?.hex || '#D4AF37'}, transparent)`
-                  }}
-                />
-
-                <div className="flex justify-between items-center mb-1">
-                  <h3 className="font-serif text-lg text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold">
-                    {formatSaintTitle(todaySaint.saints_translations?.[0]?.title || todaySaint.title, locale)}
-                  </h3>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
-                    {todaySaint.formattedDate || formatFeastDate(todaySaint.feast_date, locale)}
-                  </span>
+            return (
+              <div className="px-1">
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-bold flex items-center gap-2">
+                    <span 
+                      className="w-2.5 h-2.5 rounded-full animate-pulse shadow-sm"
+                      style={{ backgroundColor: liturgy?.hex || '#1D5A3A' }}
+                    />
+                    {isExactToday ? (sDict.today_feast || 'Festividad del Día') : (sDict.upcoming_feast || 'Próxima Festividad')}
+                  </h2>
+                  {liturgy && (
+                    <button 
+                      type="button"
+                      onClick={() => setLiturgyModalOpen(true)}
+                      className="text-[11px] px-2.5 py-0.5 rounded-full font-serif font-medium border transition-colors truncate max-w-[200px] hover:border-[#D4AF37] cursor-pointer"
+                      style={{
+                        borderColor: `${liturgy.hex}40`,
+                        backgroundColor: `${liturgy.hex}15`,
+                        color: liturgy.color === 'white' ? '#78540B' : liturgy.hex
+                      }}
+                      title={liturgy.celebrationTitle}
+                    >
+                      {liturgy.celebrationTitle || liturgy.seasonName}
+                    </button>
+                  )}
                 </div>
 
-                {(todaySaint.saints_translations?.[0]?.patronage || todaySaint.patronage) && (
-                  <p className="text-xs text-[#78540B] dark:text-[#D4AF37]/90 font-medium mb-1.5 flex items-center gap-1.5">
-                    <Sparkles size={12} />
-                    <span>{todaySaint.saints_translations?.[0]?.patronage || todaySaint.patronage}</span>
-                  </p>
-                )}
+                <Link 
+                  href={`/${locale}/santoral/${todaySaint.id}`}
+                  className="group relative p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border block"
+                  style={{
+                    borderColor: `${liturgy?.hex || '#D4AF37'}40`,
+                    boxShadow: `0 0 25px ${liturgy?.haloRgba || 'rgba(212,175,55,0.1)'}, 0 4px 15px rgba(0,0,0,0.03)`
+                  }}
+                >
+                  <div 
+                    className="absolute top-0 left-0 w-full h-[2px] opacity-90 transition-all"
+                    style={{
+                      background: `linear-gradient(90deg, transparent, ${liturgy?.hex || '#D4AF37'}, transparent)`
+                    }}
+                  />
 
-                {(todaySaint.saints_translations?.[0]?.biography || todaySaint.biography) && (
-                  <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed italic">
-                    &quot;{todaySaint.saints_translations?.[0]?.biography || todaySaint.biography}&quot;
-                  </p>
-                )}
-
-                {(todaySaint.saints_translations?.[0]?.prayer || todaySaint.prayer) && (
-                  <div className="mt-3 pt-2.5 border-t border-[#D4AF37]/30">
-                    <div className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] mb-1.5">
-                      <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión Completa"}</span>
-                    </div>
-                    <div className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/60 dark:bg-[#121214]/60 p-3 rounded-xl border border-[#D4AF37]/25">
-                      {todaySaint.saints_translations?.[0]?.prayer || todaySaint.prayer}
-                    </div>
+                  <div className="flex justify-between items-center mb-1">
+                    <h3 className="font-serif text-lg text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold">
+                      {todayTitle}
+                    </h3>
+                    <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+                      {todayFeastDate}
+                    </span>
                   </div>
-                )}
-              </Link>
-            </div>
-          )}
+
+                  {todayPatronage && (
+                    <p className="text-xs text-[#78540B] dark:text-[#D4AF37]/90 font-medium mb-1.5 flex items-center gap-1.5">
+                      <Sparkles size={12} />
+                      <span>{todayPatronage}</span>
+                    </p>
+                  )}
+
+                  {todayBiography && (
+                    <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed italic">
+                      &quot;{todayBiography}&quot;
+                    </p>
+                  )}
+
+                  {todayPrayer && (
+                    <div className="mt-3 pt-2.5 border-t border-[#D4AF37]/30">
+                      <div className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] mb-1.5">
+                        <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión Completa"}</span>
+                      </div>
+                      <div className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/60 dark:bg-[#121214]/60 p-3 rounded-xl border border-[#D4AF37]/25">
+                        {todayPrayer}
+                      </div>
+                    </div>
+                  )}
+                </Link>
+              </div>
+            );
+          })()}
 
           {/* Lista de Resultados de Santos */}
           <div 
-            key={`${search}_${category}`}
             className={`flex flex-col gap-2.5 animate-in fade-in duration-300 transition-opacity ${
               isPending ? 'opacity-50' : 'opacity-100'
             }`}
           >
             {filteredSaints.slice(0, visibleCount).map((s) => {
+              const trans = s.saints_translations?.[0];
+              const title = formatSaintTitle(trans?.title || s.title, locale);
+              const patronage = trans?.patronage || s.patronage;
+              const biography = trans?.biography || s.biography;
+              const prayer = trans?.prayer || s.prayer;
+              const feastDate = s.formattedDate || formatFeastDate(s.feast_date, locale);
               const isLocal = s.canonical_name === localDevotions.s || s.canonical_name === localDevotions.m;
               const catLabel = CATEGORY_LABELS[s.category]?.[locale] || s.category;
               
@@ -498,20 +496,20 @@ export default function SantoralClient({
                   <div className="flex flex-col gap-1.5 flex-1 min-w-0 pr-2">
                     <div className="flex items-start justify-between gap-2">
                       <h3 className={`font-serif text-base transition-colors line-clamp-2 leading-snug ${isLocal ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37]'}`}>
-                        {formatSaintTitle(s.saints_translations?.[0]?.title || s.title, locale)}
+                        {title}
                       </h3>
                       <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] shrink-0 bg-[#D4AF37]/10 px-2 py-0.5 rounded-full border border-[#D4AF37]/20 mt-0.5">
-                        {s.formattedDate || formatFeastDate(s.feast_date, locale)}
+                        {feastDate}
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400 tracking-wide flex-wrap">
                       <span className="capitalize">{catLabel}</span>
-                      {(s.saints_translations?.[0]?.patronage || s.patronage) && (
+                      {patronage && (
                         <>
                           <span className="w-1 h-1 rounded-full bg-zinc-400"></span>
                           <span className="truncate italic text-zinc-700 dark:text-zinc-300 max-w-[220px]">
-                            {s.saints_translations?.[0]?.patronage || s.patronage}
+                            {patronage}
                           </span>
                         </>
                       )}
@@ -525,19 +523,19 @@ export default function SantoralClient({
                       )}
                     </div>
 
-                    {(s.saints_translations?.[0]?.biography || s.biography) && (
+                    {biography && (
                       <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed italic mt-0.5">
-                        &quot;{s.saints_translations?.[0]?.biography || s.biography}&quot;
+                        &quot;{biography}&quot;
                       </p>
                     )}
 
-                    {(s.saints_translations?.[0]?.prayer || s.prayer) && (
+                    {prayer && (
                       <div className="mt-2.5 pt-2 border-t border-[#D4AF37]/25">
                         <div className="flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] mb-1">
                           <span>✦ {sDict.intercession_prayer || "Oración de Intercesión"}</span>
                         </div>
                         <div className="text-xs text-zinc-800 dark:text-zinc-200 font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/50 dark:bg-[#121214]/50 p-2.5 rounded-lg border border-[#D4AF37]/20">
-                          {s.saints_translations?.[0]?.prayer || s.prayer}
+                          {prayer}
                         </div>
                       </div>
                     )}
@@ -730,135 +728,6 @@ export default function SantoralClient({
   );
 }
 
-function SaintDetail({ saint, onBack, locale = 'es', dict }: { saint: SaintRecord, onBack: () => void, locale?: string, dict?: Record<string, Record<string, string>> }) {
-  const router = useRouter();
-  const [assigned, setAssigned] = useState(false);
-  const sDict = dict?.Saints || {};
-
-  useEffect(() => {
-    document.body.style.overflow = 'hidden'
-    return () => { document.body.style.overflow = 'auto' }
-  }, [])
-
-  const activeTitle = formatSaintTitle(saint.saints_translations?.[0]?.title || saint.title, locale);
-  const activePrayer = formatSaintPrayer(saint.id, activeTitle, saint.saints_translations?.[0]?.prayer || saint.prayer, locale);
-  const activePatronage = formatSaintPatronage(saint.id, activeTitle, saint.saints_translations?.[0]?.patronage || saint.patronage, locale);
-  const activeBiography = formatSaintBiography(saint.id, activeTitle, saint.saints_translations?.[0]?.biography || saint.biography, locale);
-
-  const handlePlaceOnAltar = () => {
-    if (saint.category === 'mariana') {
-      localStorage.setItem('marian_devotion', activeTitle);
-    } else {
-      localStorage.setItem('patron_saint', activeTitle);
-    }
-    setAssigned(true);
-  };
-
-  const catLabel = CATEGORY_LABELS[saint.category]?.[locale] || saint.category;
-
-  return (
-    <div className="fixed inset-0 z-[100] bg-background text-text-main flex flex-col overflow-hidden animate-in slide-in-from-right-8 duration-300">
-      <header className="flex items-center justify-between p-4 border-b border-[#E5DFD3] dark:border-white/5 bg-background/95 dark:bg-[#121214] z-10">
-        <button onClick={onBack} className="px-3 py-2 -ml-1 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors flex items-center gap-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 min-h-[44px] active:scale-95 cursor-pointer">
-          <ChevronLeft size={20} className="text-[#D4AF37]" />
-          <span className="text-xs font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
-        </button>
-        <div className="text-center">
-          <span className="text-xs uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] font-semibold bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/25">
-            {catLabel}
-          </span>
-        </div>
-        <div className="flex items-center justify-end">
-          <ThemeToggle />
-        </div>
-      </header>
-      
-      <main className="flex-1 overflow-y-auto p-6 pb-28 scrollbar-hide">
-        <div className="max-w-xl mx-auto flex flex-col items-center text-center">
-          <div className="w-20 h-20 rounded-full bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1e] to-surface dark:to-[#0a0a0a] border border-[#D4AF37]/30 flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(212,175,55,0.15)] relative">
-            <div className="absolute inset-2 rounded-full border border-dashed border-zinc-400 dark:border-zinc-700/50"></div>
-            <span className="font-serif text-2xl text-[#78540B] dark:text-[#D4AF37] font-bold">
-              {activeTitle.charAt(0)}
-            </span>
-          </div>
-          
-          <h1 className="text-2xl sm:text-3xl font-serif mb-2 text-zinc-900 dark:text-zinc-100 font-bold">
-            {activeTitle}
-          </h1>
-          <p className="text-xs sm:text-sm text-[#78540B] dark:text-[#D4AF37] mb-4 tracking-wider uppercase font-semibold">
-            {saint.formattedDate || formatFeastDate(saint.feast_date, locale)}
-          </p>
-
-          {/* Acción directa: Colocar en el Altar personal */}
-          <div className="mb-6 flex justify-center gap-2">
-            {assigned ? (
-              <div className="flex items-center gap-2">
-                <span className="bg-[#D4AF37]/20 border border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm">
-                  <Shield size={14} /> {sDict.placed_on_altar || "Colocado en tu Altar"}
-                </span>
-                <button 
-                  onClick={() => router.push(`/${locale}`)}
-                  className="bg-[#D4AF37] hover:bg-[#ebd074] text-black text-xs font-bold px-4 py-2.5 rounded-xl transition-all cursor-pointer shadow-sm"
-                >
-                  {sDict.go_to_altar || "Ir al Altar"}
-                </button>
-              </div>
-            ) : (
-              <button 
-                onClick={handlePlaceOnAltar}
-                className="bg-[#EAE4D7] dark:bg-[#1a1a1d] hover:bg-[#D4AF37]/20 border border-black/10 dark:border-white/10 hover:border-[#D4AF37] text-[#1C1917] dark:text-zinc-200 text-xs font-semibold px-4 py-2.5 rounded-xl flex items-center gap-2 transition-all active:scale-95 shadow-sm cursor-pointer"
-              >
-                <Sparkles size={14} className="text-[#D4AF37]" />
-                <span>{saint.category === 'mariana' ? (sDict.place_marian || 'Colocar como Advocación Mariana en mi Altar') : (sDict.place_patron || 'Colocar como Santo Patrono en mi Altar')}</span>
-              </button>
-            )}
-          </div>
-          
-          <div className="w-full text-left space-y-6">
-            {/* Patronazgo e Intercesión */}
-            {activePatronage && (
-              <section className="bg-[#EAE4D7] dark:bg-[#1a1a1d] rounded-2xl p-5 border border-black/5 dark:border-white/5">
-                <h2 className="text-xs uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-2 font-bold flex items-center gap-2">
-                  <BookmarkCheck size={16} className="text-[#D4AF37]" />
-                  {sDict.patronage_header || "Patronato e Intercesión"}
-                </h2>
-                <p className="text-zinc-800 dark:text-zinc-200 text-sm font-serif leading-relaxed">
-                  {activePatronage}
-                </p>
-              </section>
-            )}
-
-            {/* Hagiografía */}
-            {activeBiography && (
-              <section>
-                <h2 className="text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 mb-3 font-bold flex items-center gap-2">
-                  <span className="w-3 h-[1px] bg-zinc-400 dark:bg-zinc-600"></span> {sDict.hagiography_header || "Hagiografía y Vida"}
-                </h2>
-                <p className="text-zinc-800 dark:text-zinc-200 text-base sm:text-lg leading-relaxed font-serif">
-                  {activeBiography}
-                </p>
-              </section>
-            )}
-            
-            {/* Oración Oficial */}
-            {activePrayer && (
-              <section className="bg-[#F3EFE6] dark:bg-[#171719] rounded-2xl p-6 border-2 border-[#D4AF37]/50 relative overflow-hidden shadow-md">
-                <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#D4AF37] via-[#D4AF37]/60 to-transparent"></div>
-                <h2 className="text-xs uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] mb-3 font-bold flex items-center gap-2">
-                  <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión ✦"}</span>
-                </h2>
-                <div className="text-zinc-900 dark:text-[#F4F4F5] text-base sm:text-lg leading-relaxed font-serif italic whitespace-pre-line">
-                  {activePrayer}
-                </div>
-              </section>
-            )}
-          </div>
-        </div>
-      </main>
-    </div>
-  )
-}
-
 function CatechismPrayerDetail({
   prayer,
   onClose,
@@ -897,6 +766,7 @@ function CatechismPrayerDetail({
   const activeTitle = trans?.title || (useLatin ? prayer.latin_name : prayer.canonical_name);
   const activeContent = trans?.content || '';
   const momentBadge = MOMENT_BADGES[locale]?.[prayer.suggestedMoment] || prayer.suggestedMoment;
+  const albumTitle = sDict.catechism_prayers_title || 'Oraciones del Catecismo';
 
   const inMorning = Boolean(devConfig?.morning?.[prayer.id]);
   const inNight = Boolean(devConfig?.night?.[prayer.id]);
@@ -963,7 +833,7 @@ function CatechismPrayerDetail({
         navigator.mediaSession.metadata = new MediaMetadata({
           title: activeTitle,
           artist: 'LumenPax',
-          album: sDict.catechism_prayers_title || 'Oraciones del Catecismo',
+          album: albumTitle,
           artwork: [
             { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
             { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }
@@ -978,7 +848,7 @@ function CatechismPrayerDetail({
     return () => {
       cancelled = true;
     };
-  }, [isPlayingAudio, useLatin, locale, prayer.id, activeTitle, sDict]);
+  }, [isPlayingAudio, useLatin, locale, prayer.id, activeTitle, albumTitle]);
 
   // Limpieza total del elemento de audio al desmontar o cerrar
   useEffect(() => {

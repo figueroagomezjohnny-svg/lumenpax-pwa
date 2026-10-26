@@ -1,4 +1,4 @@
-import React from 'react';
+import type { SVGProps } from 'react';
 
 export default function RosaryIcon({
   size = 20,
@@ -9,7 +9,7 @@ export default function RosaryIcon({
   size?: number;
   className?: string;
   strokeWidth?: number;
-} & React.SVGProps<SVGSVGElement>) {
+} & SVGProps<SVGSVGElement>) {
   return (
     <svg
       width={size}

@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { Bell, Check, Clock, X, Smartphone, Sparkles, ShieldCheck } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Bell, Check, Clock, X, Smartphone, ShieldCheck } from 'lucide-react';
 import {
   type ReminderType,
   addOrUpdateReminder,
@@ -25,6 +25,12 @@ interface ReminderConsentModalProps {
   onSuccess?: (time: string) => void;
 }
 
+const PRESET_TIMES: Record<'morning' | 'noon' | 'evening', string> = {
+  morning: '07:30',
+  noon: '12:00',
+  evening: '20:30'
+};
+
 export default function ReminderConsentModal({
   isOpen,
   onClose,
@@ -42,13 +48,18 @@ export default function ReminderConsentModal({
   const [customTime, setCustomTime] = useState<string>(defaultTime || '20:30');
   const [isActivating, setIsActivating] = useState(false);
   const [showSuccessToast, setShowSuccessToast] = useState(false);
+  const closeTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Determinar la hora efectiva según preset
-  const effectiveTime = 
-    selectedPreset === 'morning' ? '07:30' :
-    selectedPreset === 'noon' ? '12:00' :
-    selectedPreset === 'evening' ? '20:30' :
-    customTime;
+  const effectiveTime = selectedPreset === 'custom' ? customTime : PRESET_TIMES[selectedPreset];
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) {
+        clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (isOpen) {
@@ -103,7 +114,8 @@ export default function ReminderConsentModal({
       onSuccess(effectiveTime);
     }
 
-    setTimeout(() => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
       setShowSuccessToast(false);
       onClose();
     }, 1400);

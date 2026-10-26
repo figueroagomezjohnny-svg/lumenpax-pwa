@@ -1,7 +1,9 @@
-"use client"
-import React, { useState } from 'react'
-import { useRouter } from 'next/navigation'
-import { Shield, Sparkles } from 'lucide-react'
+"use client";
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Shield, Sparkles } from 'lucide-react';
+import { triggerSilentPreferencesBackup } from '@/lib/altarSync';
 
 export default function DevotionAltarAction({
   title,
@@ -9,27 +11,32 @@ export default function DevotionAltarAction({
   locale,
   dict
 }: {
-  title: string
-  category: string
-  locale: string
+  title: string;
+  category: string;
+  locale: string;
   dict?: {
-    placed_on_altar?: string
-    go_to_altar?: string
-    place_marian?: string
-    place_patron?: string
-  }
+    placed_on_altar?: string;
+    go_to_altar?: string;
+    place_marian?: string;
+    place_patron?: string;
+  };
 }) {
-  const router = useRouter()
-  const [assigned, setAssigned] = useState(false)
+  const router = useRouter();
+  const [assigned, setAssigned] = useState(false);
 
   const handlePlaceOnAltar = () => {
-    if (category === 'mariana') {
-      localStorage.setItem('marian_devotion', title)
-    } else {
-      localStorage.setItem('patron_saint', title)
+    try {
+      if (category === 'mariana') {
+        localStorage.setItem('marian_devotion', title);
+      } else {
+        localStorage.setItem('patron_saint', title);
+      }
+      triggerSilentPreferencesBackup(500);
+    } catch {
+      // Navegación en modo incógnito estricto o almacenamiento bloqueado
     }
-    setAssigned(true)
-  }
+    setAssigned(true);
+  };
 
   return (
     <div className="flex justify-center items-center gap-2 mt-4">

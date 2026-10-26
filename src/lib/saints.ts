@@ -763,21 +763,33 @@ export function applyPinnedSaintsOrder(saints: SaintRecord[], category?: string)
   return list
 }
 
+interface SaintsSearchOptions {
+  nameOnly?: boolean;
+}
+
 /**
- * Búsqueda difusa tolerante a errores tipográficos y sin tildes con Fuse.js para SaintRecord[].
- * Tolera errores como "pio", "pietresina", "gregrorio", "socoro", etc.
+ * Motor unificado de búsqueda difusa y exacta para el catálogo de santos.
+ * Prioriza coincidencias exactas por subcadena y tokenización, complementado con Fuse.js.
  */
-export function fuzzySearchSaints(saints: SaintRecord[], query: string, locale: string = 'es'): SaintRecord[] {
+function executeSaintsSearch(
+  saints: SaintRecord[],
+  query: string,
+  locale: string = 'es',
+  options: SaintsSearchOptions = {}
+): SaintRecord[] {
   const rawQ = (query || '').trim()
   if (!rawQ) return saints
 
   const q = normalizeSearchText(rawQ)
   if (!q) return saints
 
+  const { nameOnly = false } = options
+
   const enriched = saints.map((s) => {
     const trTitle = formatSaintTitle(s.saints_translations?.[0]?.title || s.title || s.canonical_name, locale)
-    const trPatronage = s.saints_translations?.[0]?.patronage || s.patronage || ''
-    const trBio = s.saints_translations?.[0]?.biography || s.biography || ''
+    const trPatronage = !nameOnly ? (s.saints_translations?.[0]?.patronage || s.patronage || '') : ''
+    const trBio = !nameOnly ? (s.saints_translations?.[0]?.biography || s.biography || '') : ''
+
     return {
       record: s,
       title: trTitle,
@@ -786,23 +798,22 @@ export function fuzzySearchSaints(saints: SaintRecord[], query: string, locale: 
       biography: trBio,
       normTitle: normalizeSearchText(trTitle),
       normCanonical: normalizeSearchText(s.canonical_name),
-      normPatronage: normalizeSearchText(trPatronage),
-      normBio: normalizeSearchText(trBio),
+      normPatronage: !nameOnly ? normalizeSearchText(trPatronage) : '',
+      normBio: !nameOnly ? normalizeSearchText(trBio) : '',
     }
   })
 
-  // 1. Coincidencias exactas / prefijo / token completo (máxima prioridad)
+  // 1. Coincidencias exactas / subcadena / tokens completos (máxima prioridad)
   const exactMatches: SaintRecord[] = []
   const seenIds = new Set<string>()
   const queryTokens = q.split(/\s+/).filter(Boolean)
 
   enriched.forEach((item) => {
-    const matchesAllTokens = queryTokens.length > 0 && queryTokens.every(tok =>
-      item.normTitle.includes(tok) ||
-      item.normCanonical.includes(tok) ||
-      item.normPatronage.includes(tok) ||
-      item.normBio.includes(tok)
-    )
+    const matchesAllTokens = queryTokens.length > 0 && queryTokens.every((tok) => {
+      if (item.normTitle.includes(tok) || item.normCanonical.includes(tok)) return true
+      if (!nameOnly && (item.normPatronage.includes(tok) || item.normBio.includes(tok))) return true
+      return false
+    })
 
     if (
       item.normTitle.includes(q) ||
@@ -814,17 +825,26 @@ export function fuzzySearchSaints(saints: SaintRecord[], query: string, locale: 
     }
   })
 
-  // 2. Búsqueda difusa (Fuzzy Search) tolerante a aproximaciones y faltas tipográficas
+  // 2. Búsqueda difusa (Fuzzy Search) tolerante a errores tipográficos con Fuse.js
+  const fuseKeys = nameOnly
+    ? [
+        { name: 'normTitle', weight: 0.7 },
+        { name: 'title', weight: 0.6 },
+        { name: 'normCanonical', weight: 0.5 },
+        { name: 'canonical_name', weight: 0.4 },
+      ]
+    : [
+        { name: 'normTitle', weight: 0.7 },
+        { name: 'title', weight: 0.6 },
+        { name: 'normCanonical', weight: 0.5 },
+        { name: 'canonical_name', weight: 0.4 },
+        { name: 'normPatronage', weight: 0.25 },
+        { name: 'normBio', weight: 0.1 },
+      ]
+
   const fuse = new Fuse(enriched, {
-    keys: [
-      { name: 'normTitle', weight: 0.7 },
-      { name: 'title', weight: 0.6 },
-      { name: 'normCanonical', weight: 0.5 },
-      { name: 'canonical_name', weight: 0.4 },
-      { name: 'normPatronage', weight: 0.25 },
-      { name: 'normBio', weight: 0.1 },
-    ],
-    threshold: 0.45,
+    keys: fuseKeys,
+    threshold: nameOnly ? 0.4 : 0.45,
     ignoreLocation: true,
     minMatchCharLength: 2,
   })
@@ -843,71 +863,19 @@ export function fuzzySearchSaints(saints: SaintRecord[], query: string, locale: 
 }
 
 /**
+ * Búsqueda difusa tolerante a errores tipográficos y sin tildes con Fuse.js para SaintRecord[].
+ * Busca en nombre, patronazgo y biografía.
+ */
+export function fuzzySearchSaints(saints: SaintRecord[], query: string, locale: string = 'es'): SaintRecord[] {
+  return executeSaintsSearch(saints, query, locale, { nameOnly: false })
+}
+
+/**
  * Búsqueda difusa limitada estrictamente al nombre de los santos (title, canonical_name).
  * Excluye patronazgo, biografía u oraciones para cumplir con la regla de búsqueda exclusiva por nombre.
  */
 export function searchSaintsByName(saints: SaintRecord[], query: string, locale: string = 'es'): SaintRecord[] {
-  const rawQ = (query || '').trim()
-  if (!rawQ) return saints
-
-  const q = normalizeSearchText(rawQ)
-  if (!q) return saints
-
-  const enriched = saints.map((s) => {
-    const trTitle = formatSaintTitle(s.saints_translations?.[0]?.title || s.title || s.canonical_name, locale)
-    return {
-      record: s,
-      title: trTitle,
-      canonical_name: s.canonical_name,
-      normTitle: normalizeSearchText(trTitle),
-      normCanonical: normalizeSearchText(s.canonical_name),
-    }
-  })
-
-  // 1. Coincidencias exactas por subcadena o tokens en el nombre
-  const exactMatches: SaintRecord[] = []
-  const seenIds = new Set<string>()
-  const queryTokens = q.split(/\s+/).filter(Boolean)
-
-  enriched.forEach((item) => {
-    const matchesAllTokens = queryTokens.length > 0 && queryTokens.every(tok =>
-      item.normTitle.includes(tok) || item.normCanonical.includes(tok)
-    )
-
-    if (
-      item.normTitle.includes(q) ||
-      item.normCanonical.includes(q) ||
-      matchesAllTokens
-    ) {
-      exactMatches.push(item.record)
-      seenIds.add(item.record.id)
-    }
-  })
-
-  // 2. Búsqueda difusa tolerante a errores tipográficos exclusivamente sobre los nombres
-  const fuse = new Fuse(enriched, {
-    keys: [
-      { name: 'normTitle', weight: 0.7 },
-      { name: 'title', weight: 0.6 },
-      { name: 'normCanonical', weight: 0.5 },
-      { name: 'canonical_name', weight: 0.4 },
-    ],
-    threshold: 0.4,
-    ignoreLocation: true,
-    minMatchCharLength: 2,
-  })
-
-  const fuzzyResults = fuse.search(q)
-  const results: SaintRecord[] = [...exactMatches]
-
-  fuzzyResults.forEach((res) => {
-    if (!seenIds.has(res.item.record.id)) {
-      seenIds.add(res.item.record.id)
-      results.push(res.item.record)
-    }
-  })
-
-  return results
+  return executeSaintsSearch(saints, query, locale, { nameOnly: true })
 }
 
 /**
@@ -1030,8 +998,8 @@ const KNOWN_PATRONAGES: Record<string, Record<string, string>> = {
 }
 
 export function formatSaintPatronage(
-  idOrName: string,
-  formattedTitle: string,
+  _idOrName: string = '',
+  _formattedTitle: string = '',
   patronage?: string | null,
   locale: string = 'es'
 ): string {
