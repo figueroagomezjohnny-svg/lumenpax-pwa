@@ -16,6 +16,18 @@ export interface AltarPreferencesPayload {
 }
 
 export const ALTAR_RESTORED_EVENT = 'lumenpax_altar_restored';
+export const ALTAR_DEVOTIONS_CHANGED_EVENT = 'lumenpax_altar_devotions_changed';
+
+export interface ActiveAltarDevotions {
+  patronId: string | null;
+  patronTitle: string;
+  patronImageUrl: string | null;
+  patronPrayer: string | null;
+  marianId: string | null;
+  marianTitle: string;
+  marianImageUrl: string | null;
+  marianPrayer: string | null;
+}
 
 let syncTimeout: NodeJS.Timeout | null = null;
 
@@ -72,6 +84,92 @@ interface SaintStorageItem {
   id?: string;
   title?: string;
   image_url?: string;
+  prayer?: string | null;
+}
+
+/**
+ * Consulta de forma reactiva el Santo Patrono y la Advocación Mariana
+ * configurados por el usuario en su Altar, cruzándolos con el catálogo cargado.
+ */
+export function getActiveAltarDevotions(catalog?: any[], locale: string = 'es'): ActiveAltarDevotions {
+  if (typeof window === 'undefined') {
+    return {
+      patronId: null,
+      patronTitle: 'Santo Patrono',
+      patronImageUrl: null,
+      patronPrayer: null,
+      marianId: null,
+      marianTitle: 'Nuestra Señora del Socorro',
+      marianImageUrl: null,
+      marianPrayer: null,
+    };
+  }
+
+  const patronItem = safeParseJson<SaintStorageItem>(localStorage.getItem('patron_saint'));
+  const marianItem = safeParseJson<SaintStorageItem>(localStorage.getItem('marian_devotion'));
+
+  const findInCatalog = (item: SaintStorageItem | null, fallbackTitle: string) => {
+    if (!item) return { id: null, title: fallbackTitle, imageUrl: null, prayer: null };
+    const cleanId = (item.id || '').trim();
+    const cleanTitle = (item.title || '').trim().toLowerCase();
+
+    if (Array.isArray(catalog) && catalog.length > 0) {
+      const match = catalog.find((s: any) => {
+        if (cleanId && s.id === cleanId) return true;
+        const sTitle = (s.title || '').toLowerCase();
+        const sCanon = (s.canonical_name || '').toLowerCase();
+        return cleanTitle && (sTitle === cleanTitle || sCanon === cleanTitle || sTitle.includes(cleanTitle) || cleanTitle.includes(sTitle));
+      });
+      if (match) {
+        const trans = match.saints_translations?.[0];
+        return {
+          id: match.id || cleanId || null,
+          title: trans?.title || match.title || item.title || fallbackTitle,
+          imageUrl: match.image_url || item.image_url || null,
+          prayer: trans?.prayer || match.prayer || item.prayer || null,
+        };
+      }
+    }
+
+    return {
+      id: item.id || null,
+      title: item.title || fallbackTitle,
+      imageUrl: item.image_url || null,
+      prayer: item.prayer || null,
+    };
+  };
+
+  const p = findInCatalog(patronItem, 'Santo Patrono');
+  const m = findInCatalog(marianItem, 'Nuestra Señora del Socorro');
+
+  return {
+    patronId: p.id,
+    patronTitle: p.title,
+    patronImageUrl: p.imageUrl,
+    patronPrayer: p.prayer,
+    marianId: m.id,
+    marianTitle: m.title,
+    marianImageUrl: m.imageUrl,
+    marianPrayer: m.prayer,
+  };
+}
+
+/**
+ * Guarda una devoción en localStorage y notifica a los componentes activos
+ */
+export function saveActiveAltarDevotions(
+  type: 'patron' | 'marian',
+  devotion: { id?: string | null; title: string; image_url?: string | null; prayer?: string | null }
+): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const key = type === 'patron' ? 'patron_saint' : 'marian_devotion';
+    localStorage.setItem(key, JSON.stringify(devotion));
+    window.dispatchEvent(new CustomEvent(ALTAR_DEVOTIONS_CHANGED_EVENT, { detail: { type, devotion } }));
+    window.dispatchEvent(new Event('storage'));
+  } catch {
+    // Storage unavailable
+  }
 }
 
 /**

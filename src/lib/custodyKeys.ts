@@ -1,7 +1,7 @@
 // Uso exclusivo en servidor (route handlers de /api/keys). Nunca importar desde componentes cliente.
 import { supabaseAdmin } from '@/lib/supabase/server';
 
-export type CustodyKind = 'custodio' | 'pastoral' | 'invitacion' | 'free';
+export type CustodyKind = 'custodio' | 'parish' | 'pastoral' | 'invitacion' | 'free';
 
 export interface CustodianRow {
   id: string;
@@ -29,10 +29,11 @@ export interface SharedKeyRow {
 
 // En LumenPax existen ÚNICAMENTE 3 asignaciones canónicas de cupo (max_keys):
 // 1. Custodio Titular ($10 USD / mes): role = 'custodian', max_keys = 15
-// 2. Ministerio Pastoral / Sacerdote: role = 'pastoral', max_keys = 50
+// 2. Ministerio Sacerdotal / Parroquia: role = 'parish', max_keys = 50
 // 3. Beneficiario Invitado / Fondo Misionero: role = 'custodian', max_keys = 0
 export const CUSTODIO_MAX_KEYS = 15;
-export const PASTORAL_MAX_KEYS = 50;
+export const PARISH_MAX_KEYS = 50;
+export const PASTORAL_MAX_KEYS = 50; // Alias para retrocompatibilidad
 export const BENEFICIARY_MAX_KEYS = 0;
 
 export { supabaseAdmin };
@@ -57,8 +58,12 @@ export function generateLumenKey(): string {
   return generatePrefixedKey('LUMEN');
 }
 
+export function generateParishKey(): string {
+  return generatePrefixedKey('PARROQ');
+}
+
 export function generatePastorKey(): string {
-  return generatePrefixedKey('PASTOR');
+  return generateParishKey();
 }
 
 /** Busca un custodio por su restoration_key */

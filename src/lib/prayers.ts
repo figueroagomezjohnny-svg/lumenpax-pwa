@@ -10,3 +10,22 @@ export {
   type PrayerTexts,
   type Mystery,
 } from '@/app/[locale]/rezo/prayers';
+
+export {
+  CATECHISM_PRAYERS,
+  getCatechismPrayers,
+  getCatechismPrayer,
+  getCatechismPrayerData,
+  type CatechismPrayer,
+  type CatechismPrayerTranslation,
+  type PrayerMoment
+} from './catechismPrayers';
+
+export {
+  getConfessionGuide,
+  type ConfessionGuideData,
+  type ExaminationPoint,
+  type CommandmentExam,
+  type ConfessionStep
+} from './confession';
+

@@ -9,7 +9,9 @@ import {
 import {
   generateLumenKey,
   generatePastorKey,
+  generateParishKey,
   CUSTODIO_MAX_KEYS,
+  PARISH_MAX_KEYS,
   PASTORAL_MAX_KEYS,
 } from '@/lib/custodyKeys';
 import { sanitizeText } from '@/lib/security';
@@ -267,14 +269,14 @@ export async function incrementIntentionPrayersAction(id: string, amount: number
 
 export interface GeneratedKeyResult {
   key: string;
-  role: 'pastoral' | 'custodian';
+  role: 'parish' | 'pastoral' | 'custodian';
   max_keys: number;
   emailTemplate: string;
 }
 
 /**
- * Server Action para emitir una Llave Pastoral (Sacerdotes - 50 llaves).
- * Formato: PASTOR-XXXX-XXXX, role: 'pastoral', max_keys: 50.
+ * Server Action para emitir una Llave Parroquial (Sacerdotes - 50 llaves).
+ * Formato: PARROQ-XXXX-XXXX, role: 'parish', max_keys: 50.
  */
 export async function generatePastoralKeyAction() {
   const isAuthorized = await verifyAdminSession();
@@ -283,31 +285,31 @@ export async function generatePastoralKeyAction() {
   }
 
   try {
-    const key = generatePastorKey();
+    const key = generateParishKey();
 
     const { error } = await supabaseAdmin
       .from('custodians')
       .insert({
         restoration_key: key,
-        role: 'pastoral',
-        max_keys: PASTORAL_MAX_KEYS,
+        role: 'parish',
+        max_keys: PARISH_MAX_KEYS,
         redeemed_keys: 0,
         is_active: true,
       });
 
     if (error) {
-      console.error('[Admin] Error insertando llave pastoral:', error);
-      return { success: false, error: 'Error al registrar la llave pastoral en la base de datos' };
+      console.error('[Admin] Error insertando llave parroquial:', error);
+      return { success: false, error: 'Error al registrar la llave parroquial en la base de datos' };
     }
 
     const emailTemplate = `Estimado Padre / Hermano en Cristo:
 
-Con alegría y gratitud por su ministerio sacerdotal y pastoral, le hacemos entrega de su Llave de Acceso Pastoral para LumenPax:
+Con alegría y gratitud por su ministerio sacerdotal y parroquial, le hacemos entrega de su Llave de Acceso Parroquial para LumenPax:
 
-LLAVE PASTORAL: ${key}
-Privilegio: Ministerio Pastoral (50 Llaves de Acompañamiento)
+LLAVE PARROQUIAL: ${key}
+Privilegio: Ministerio Sacerdotal & Parroquias (50 Llaves de Acompañamiento)
 
-Instrucciones para activar su Altar Pastoral:
+Instrucciones para activar su Altar Parroquial:
 1. Ingrese desde su dispositivo a: https://lumenpax.com/es/ajustes
 2. En la sección «Restaurar mi Altar», introduzca su llave: ${key}
 3. Su Altar quedará respaldado anónimamente y dispondrá de 50 llaves de acompañamiento para bendecir a feligreses y enfermos de su comunidad.
@@ -319,15 +321,17 @@ buzon@lumenpax.com`;
     return {
       success: true,
       key,
-      role: 'pastoral' as const,
-      max_keys: PASTORAL_MAX_KEYS,
+      role: 'parish' as const,
+      max_keys: PARISH_MAX_KEYS,
       emailTemplate,
     };
   } catch (err: unknown) {
     console.error('[Admin] Excepción en generatePastoralKeyAction:', err);
-    return { success: false, error: 'Error inesperado al emitir la llave pastoral' };
+    return { success: false, error: 'Error inesperado al emitir la llave parroquial' };
   }
 }
+
+export const generateParishKeyAction = generatePastoralKeyAction;
 
 /**
  * Server Action para emitir una Llave de Custodio Titular (Plan Único: 15 llaves de acompañamiento).
@@ -435,7 +439,7 @@ export async function getAdminTelemetryAction(): Promise<{
       0
     );
 
-    // 3. Custodios activos y pastorales
+    // 3. Custodios activos y parroquiales
     const { data: custodiansData } = await supabaseAdmin
       .from('custodians')
       .select('role, is_active')
@@ -443,7 +447,7 @@ export async function getAdminTelemetryAction(): Promise<{
 
     const activeCustodians = custodiansData?.length || 0;
     const pastoralCustodians =
-      custodiansData?.filter((c) => c.role === 'pastoral').length || 0;
+      custodiansData?.filter((c) => c.role === 'parish' || c.role === 'pastoral').length || 0;
 
     // 4. Métricas diarias (últimas 30)
     const { data: dailyMetricsData } = await supabaseAdmin

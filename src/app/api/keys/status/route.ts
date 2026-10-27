@@ -37,7 +37,7 @@ export async function POST(request: Request) {
           return NextResponse.json({
             ok: true,
             key: custodianByToken.restoration_key,
-            role: custodianByToken.role === 'pastoral' ? 'pastoral' : 'custodio',
+            role: (custodianByToken.role === 'parish' || custodianByToken.role === 'pastoral') ? 'parish' : 'custodio',
             max_keys: custodianByToken.max_keys,
             redeemed_keys: custodianByToken.redeemed_keys,
           });
@@ -50,20 +50,20 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: 'Formato de llave inválido.' }, { status: 400 });
     }
 
-    if (key.startsWith('PASTOR-')) {
-      const pastor = await findCustodianByKey(key);
-      if (!pastor || pastor.role !== 'pastoral') {
+    if (key.startsWith('PARROQ-') || key.startsWith('PASTOR-')) {
+      const parish = await findCustodianByKey(key);
+      if (!parish || (parish.role !== 'parish' && parish.role !== 'pastoral')) {
         return NextResponse.json(
-          { ok: false, error: 'Esta llave pastoral no ha sido emitida por los custodios de LumenPax.' },
+          { ok: false, error: 'Esta llave parroquial no ha sido emitida por los custodios de LumenPax.' },
           { status: 404 }
         );
       }
       return NextResponse.json({
         ok: true,
-        key: pastor.restoration_key,
-        role: 'pastoral',
-        max_keys: pastor.max_keys,
-        redeemed_keys: pastor.redeemed_keys,
+        key: parish.restoration_key,
+        role: 'parish',
+        max_keys: parish.max_keys,
+        redeemed_keys: parish.redeemed_keys,
       });
     }
 
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
       return NextResponse.json({
         ok: true,
         key: custodio.restoration_key,
-        role: custodio.role === 'pastoral' ? 'pastoral' : 'custodio',
+        role: (custodio.role === 'parish' || custodio.role === 'pastoral') ? 'parish' : 'custodio',
         max_keys: custodio.max_keys,
         redeemed_keys: custodio.redeemed_keys,
       });

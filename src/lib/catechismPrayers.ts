@@ -543,6 +543,168 @@ export const CATECHISM_PRAYERS: CatechismPrayer[] = [
         content: "Pod Twoją obronę uciekamy się, Święta Boża Rodzicielko; naszymi prośbami racz nie gardzić w potrzebach naszych, ale od wszelakich złych przygód racz nas zawsze wybawiać, Panno chwalebna i błogosławiona. Amen."
       }
     }
+  },
+  {
+    id: "oratio_ante_studium",
+    canonical_name: "Oración antes del Estudio o Trabajo",
+    latin_name: "Oratio ante Studium (Creator Ineffabilis)",
+    suggestedMoment: "anytime",
+    order: 13,
+    translations: {
+      la: {
+        title: "Oratio ante Studium",
+        subtitle: "Sanctus Thomas Aquinas",
+        content: "Creator ineffabilis, qui de thesauris sapientiae tuae tres Angelorum hierarchias designasti et eas super caelum empyreum miro ordine collocasti, atque universi partes elegantissime distribuisti: Tu, inquam, qui verus fons luminis et sapientiae diceris ac supereminens principium, infundere digneris super intellectus mei tenebras tuae radium claritatis, duplices, in quibus natus sum, a me removens tenebras, peccatum scilicet et ignorantiam.\n\nTu, qui linguas infantium facis disertas, linguam meam erudias atque in labiis meis gratiam tuae benedictionis infundas. Da mihi intelligendi acumen, retinendi capacitatem, addiscendi modum et facultatem, interpretandi subtilitatem, loquendi copiosam gratiam. Ingressum instruas, progressum dirigas, egressum compleas. Per Christum Dominum nostrum. Amen."
+      },
+      es: {
+        title: "Oración antes del Estudio o Trabajo",
+        subtitle: "Santo Tomás de Aquino · Para Estudiantes y Jóvenes",
+        content: "Creador inefable, que de los tesoros de tu sabiduría dispusiste las jerarquías de los ángeles en admirable orden y distribuiste las partes del universo: Tú, que eres la verdadera fuente de luz y principio de sabiduría, dígnate infundir sobre las tinieblas de mi entendimiento un rayo de tu claridad, apartando de mí la doble oscuridad en que nací: el pecado y la ignorancia.\n\nTú, que haces elocuente la lengua de los niños, instruye mi lengua e infunde en mis labios la gracia de tu bendición. Dame agudeza para entender, capacidad para retener, método y facilidad para aprender, sutileza para interpretar y gracia abundante para hablar. Alumbra el comienzo, dirige el progreso y corona el fin. Por Cristo nuestro Señor. Amén."
+      },
+      en: {
+        title: "Prayer Before Study or Work",
+        subtitle: "Saint Thomas Aquinas · For Students and Workers",
+        content: "Ineffable Creator, Who out of the treasures of Thy wisdom hast appointed celestial hierarchies and distributed the parts of the universe: Thou, Who art the true Fountain of Light and Wisdom, vouchsafe to shed upon the darkness of my intellect a ray of Thy brightness, removing from me the twofold darkness in which I was born: sin and ignorance.\n\nThou, Who makest eloquent the tongues of infants, instruct my tongue and pour upon my lips the grace of Thy blessing. Grant me keenness of understanding, capacity of memory, facility of learning, subtlety in interpreting, and copious grace in speaking. Guide the beginning, direct the progress, and complete the finish. Through Christ our Lord. Amen."
+      },
+      pt: {
+        title: "Oração antes do Estudo ou Trabalho",
+        subtitle: "São Tomás de Aquino · Para Estudantes",
+        content: "Criador inefável, que dos tesouros de vossa sabedoria ordenastes os anjos e distribuístes com perfeição o universo: Vós, que sois a verdadeira fonte de luz e sabedoria, derramai sobre as trevas da minha inteligência um raio de vossa claridade, afastando de mim o pecado e a ignorância.\n\nInstruí a minha língua e derramai nos meus lábios a graça da vossa bênção. Dai-me agudeza para entender, capacidade para reter, facilidade para aprender e graça para falar. Iluminai o início, dirigi o progresso e coroai o fim. Por Cristo nosso Senhor. Amém."
+      },
+      it: {
+        title: "Preghiera prima dello Studio o del Lavoro",
+        subtitle: "San Tommaso d'Aquino",
+        content: "Creatore ineffabile, che dai tesori della tua sapienza hai disposto mirabilmente le gerarchie degli angeli: Tu che sei la vera fonte della luce e della sapienza, degnati di infondere sulle tenebre della mia mente un raggio della tua chiarezza, allontanando da me il peccato e l'ignoranza.\n\nIstruisci la mia lingua e riversa sulle mie labbra la grazia della tua benedizione. Dammi acutezza nell'intendere, capacità nel ritenere, facilità nell'apprendere e fecondità nel parlare. Orienta l'inizio, dirigi lo svolgimento e porta a compimento la fine. Per Cristo nostro Signore. Amen."
+      },
+      fr: {
+        title: "Prière avant l'Étude ou le Travail",
+        subtitle: "Saint Thomas d'Aquin",
+        content: "Créateur ineffable, qui des trésors de ta sagesse as établi l'ordre admirable de l'univers : Toi qui es la vraie source de lumière et de sagesse, daigne répandre sur les ténèbres de mon esprit un rayon de ta clarté, ôtant de moi le péché et l'ignorance.\n\nDonne-moi la pénétration pour comprendre, la mémoire pour retenir, la facilité pour apprendre et la grâce pour m'exprimer. Inspire le commencement, guide le progrès et couronne la fin. Par le Christ notre Seigneur. Amen."
+      },
+      pl: {
+        title: "Modlitwa przed Nauką lub Pracą",
+        subtitle: "Święty Tomasz z Akwinu",
+        content: "Niewysłowiony Stwórco, który z darów swej mądrości tak wspaniale urządziłeś wszechświat: Ty, który jesteś prawdziwym źródłem światła i mądrości, racz rozproszyć mroki mego rozumu promieniami swej jasności, oddalając ode mnie grzech i niewiedzę.\n\nDaj mi pojętność w rozumieniu, zdolność zapamiętywania, łatwość w uczeniu się i obfitą łaskę wymowy. Pobłogosław początek, kieruj postępem i uwieńcz koniec. Przez Chrystusa Pana naszego. Amen."
+      },
+      de: {
+        title: "Gebet vor dem Studium oder der Arbeit",
+        subtitle: "Heiliger Thomas von Aquin",
+        content: "Unaussprechlicher Schöpfer, Quelle des Lichts und der Weisheit: Sende in die Finsternis meines Geistes einen Strahl Deiner Klarheit. Schenke mir Schärfe des Verstandes, Treue des Gedächtnisses, Leichtigkeit des Lernens und Fülle des Ausdrucks. Führe den Anfang, leite den Fortgang und vollende das Ende. Durch Christus, unseren Herrn. Amen."
+      },
+      tl: {
+        title: "Panalangin Bago Mag-aral o Magtrabaho",
+        subtitle: "Santo Tomas de Aquino",
+        content: "O Maylikha na di-masayod ang karunungan, Ikaw ang tunay na Bukal ng Liwanag at Karunungan: Itaboy Mo sa aking isipan ang dilim ng kasalanan at kamangmangan. Bigyan Mo ako ng talas ng pag-unawa, tibay ng alaala, dali sa pagkatuto, at biyaya sa pagsasalita. Gabayan Mo ang simula, patnubayan ang pagsulong, at dalhin sa kaganapan ang wakas. Sa pamamagitan ni Kristong aming Panginoon. Amen."
+      }
+    }
+  },
+  {
+    id: "nada_te_turbe",
+    canonical_name: "Nada te Turbe",
+    latin_name: "Nihil te Perturbet",
+    suggestedMoment: "anytime",
+    order: 14,
+    translations: {
+      la: {
+        title: "Nihil te Perturbet",
+        subtitle: "Sancta Teresia Abulensis · In Anxietate",
+        content: "Nihil te conturbet,\nnihil te perterreat:\nomnia transeunt,\nDeus non mutatur.\n\nPatientia omnia assequitur;\nqui Deum habet,\nnihil illi deest:\nsolus Deus sufficit.\n\nAmen."
+      },
+      es: {
+        title: "Nada te Turbe",
+        subtitle: "Santa Teresa de Jesús · Para Momentos de Ansiedad o Tribulación",
+        content: "Nada te turbe,\nnada te espante,\ntodo se pasa,\nDios no se muda.\n\nLa paciencia todo lo alcanza;\nquien a Dios tiene,\nnada le falta:\nSólo Dios basta.\n\nAmén."
+      },
+      en: {
+        title: "Let Nothing Disturb Thee (Nada te turbe)",
+        subtitle: "Saint Teresa of Ávila · In Times of Anxiety",
+        content: "Let nothing disturb thee,\nlet nothing frighten thee,\nall things are passing,\nGod never changeth.\n\nPatience obtains all things;\nwhoever hath God\nlacketh nothing:\nGod alone sufficeth.\n\nAmen."
+      },
+      pt: {
+        title: "Nada te Turbe",
+        subtitle: "Santa Teresa de Ávila · Em Momentos de Inquietação",
+        content: "Nada te perturbe,\nnada te espante,\ntudo passa,\nDeus não muda.\n\nA paciência tudo alcança;\nquem a Deus tem,\nnada lhe falta:\nSó Deus basta.\n\nAmém."
+      },
+      it: {
+        title: "Nulla ti Turbi",
+        subtitle: "Santa Teresa d'Avila · Nei Momenti di Ansia",
+        content: "Nulla ti turbi,\nnulla ti spaventi:\ntutto passa,\nDio non cambia.\n\nLa pazienza ottiene tutto;\nchi ha Dio\nnon manca di nulla:\nSolo Dio basta.\n\nAmen."
+      },
+      fr: {
+        title: "Que Rien ne te Trouble",
+        subtitle: "Sainte Thérèse d'Avila · Dans l'Épreuve",
+        content: "Que rien ne te trouble,\nque rien ne t'effraie,\ntout passe,\nDieu ne change pas.\n\nLa patience obtient tout ;\ncelui qui possède Dieu\nne manque de rien :\nDieu seul suffit.\n\nAmen."
+      },
+      pl: {
+        title: "Niech Nic Cię Nie Smuta",
+        subtitle: "Święta Teresa z Ávila · W Chwilach Niepokoju",
+        content: "Niech nic cię nie smuci,\nniech nic cię nie przeraża,\nwszystko przemija,\nBóg się nie zmienia.\n\nCierpliwość osiąga wszystko;\ntemu, kto ma Boga,\nniczego nie brakuje:\nsam Bóg wystarcza.\n\nAmen."
+      },
+      de: {
+        title: "Nichts soll dich verstören",
+        subtitle: "Heilige Teresa von Ávila · In Angst und Not",
+        content: "Nichts soll dich verstören,\nnichts soll dich erschrecken,\nalles vergeht,\nGott bleibt derselbe.\n\nGeduld erreicht alles;\nwer Gott hat,\ndem fehlt nichts:\nGott allein genügt.\n\nAmen."
+      },
+      tl: {
+        title: "Huwag Mabagabag (Nada te turbe)",
+        subtitle: "Santa Teresa ng Ávila",
+        content: "Huwag kang mabagabag,\nhuwag kang matakot,\nang lahat ay lumilipas,\nang Diyos ay hindi nagbabago.\n\nSa pagtitiyaga nakakamit ang lahat;\nang may Diyos sa puso\nay walang pagkukulang:\nDiyos lamang ang sapat.\n\nAmen."
+      }
+    }
+  },
+  {
+    id: "oratio_puritatis_acutis",
+    canonical_name: "Oración de Pureza y Fidelidad",
+    latin_name: "Oratio de Puritate (Beatus Carolus Acutis)",
+    suggestedMoment: "anytime",
+    order: 15,
+    translations: {
+      la: {
+        title: "Oratio de Puritate et Fidelitate",
+        subtitle: "Traditio Ecclesiae · Beatus Carolus Acutis",
+        content: "Domine Iesu Christe, concede mihi cor purum, liberum et fidele. Sicut beatus Carolus nos docuit, fiat Sanctissima Eucharistia via mea directa ad Caelum.\n\nCustodi oculos meos, mentem meam et corpus meum tamquam templum Spiritus Sancti. Da mihi gratiam ut non sim imitator vanitatum mundi, sed exemplar authenticum tuae caritatis. Maria, Mater purissima, protege me semper. Amen."
+      },
+      es: {
+        title: "Oración de Pureza y Fidelidad",
+        subtitle: "Juventud Católica · Inspirada en el Beato Carlo Acutis",
+        content: "Señor Jesús, concédeme un corazón puro, libre y fiel. Como nos enseñó el beato Carlo Acutis, que la Santa Eucaristía sea siempre mi autopista hacia el Cielo.\n\nGuarda mis ojos, mis pensamientos y mi cuerpo como templo vivo del Espíritu Santo. Líbrame de las ilusiones vacías del mundo y de ser una fotocopia; hazme el original que soñaste con amor desde la eternidad. Santa María, Madre de la Pureza, y San Carlo Acutis, rueguen por mí. Amén."
+      },
+      en: {
+        title: "Prayer for Purity and Faithfulness",
+        subtitle: "Catholic Youth · Inspired by Blessed Carlo Acutis",
+        content: "Lord Jesus, grant me a pure, courageous, and faithful heart. As Blessed Carlo Acutis taught us, may the Holy Eucharist always be my highway to Heaven.\n\nGuard my eyes, my thoughts, and my body as a living temple of the Holy Spirit. Deliver me from the empty illusions of this world and from living as a mere photocopy; make me the authentic original you lovingly dreamed from all eternity. Holy Mary, Mother of Purity, and Blessed Carlo Acutis, pray for me. Amen."
+      },
+      pt: {
+        title: "Oração de Pureza e Fidelidade",
+        subtitle: "Juventude Católica · Beato Carlo Acutis",
+        content: "Senhor Jesus, concedei-me um coração puro, livre e fiel. Como nos ensinou o beato Carlo Acutis, que a Eucaristia seja a minha autoestrada para o Céu.\n\nGuardai meus olhos, pensamentos e corpo como templo do Espírito Santo. Livrai-me de ser uma fotocópia e fazei-me o original que sonhastes para a vossa glória. Virgem Maria e Beato Carlo Acutis, rogai por nós. Amém."
+      },
+      it: {
+        title: "Preghiera per la Purezza e Fedeltà",
+        subtitle: "Gioventù Cattolica · Beato Carlo Acutis",
+        content: "Signore Gesù, donami un cuore puro, limpido e fedele. Come ci ha insegnato il beato Carlo Acutis, che la Santa Eucaristia sia sempre la mia autostrada per il Cielo.\n\nCustodisci i miei occhi, i miei pensieri e il mio corpo come tempio dello Spirito Santo. Liberami dall'essere una fotocopia e rendimi l'originale che hai sognato dall'eternità. Beato Carlo Acutis, prega per me. Amen."
+      },
+      fr: {
+        title: "Prière pour la Pureté et la Fidélité",
+        subtitle: "Jeunesse Chrétienne · Bienheureux Carlo Acutis",
+        content: "Seigneur Jésus, donne-moi un cœur pur, libre et fidèle. Comme nous l'a enseigné le bienheureux Carlo Acutis, que la Sainte Eucharistie soit mon autoroute pour le Ciel.\n\nGarde mes yeux, mes pensées et mon corps comme sanctuaire de l'Esprit Saint. Fais que je ne sois pas une photocopie, mais l'original que Tu as voulu. Bienheureux Carlo Acutis, prie pour nous. Amen."
+      },
+      pl: {
+        title: "Modlitwa o Czystość i Wierność",
+        subtitle: "Młodzież Katolicka · Błogosławiony Carlo Acutis",
+        content: "Panie Jezu, daj mi serce czyste, mężne i wierne. Jak uczył nas błogosławiony Carlo Acutis, niech Eucharystia będzie moją autostradą do Nieba.\n\nStrzeż moich oczu, myśli i ciała jako świątyni Ducha Świętego. Spraw, bym nie stał się kserokopią, lecz autentycznym oryginałem, jakim mnie stworzyłeś. Błogosławiony Carlo Acutis, módl się za mną. Amen."
+      },
+      de: {
+        title: "Gebet um Reinheit und Treue",
+        subtitle: "Katholische Jugend · Seliger Carlo Acutis",
+        content: "Herr Jesus Christus, schenke mir ein reines, freies und treues Herz. Wie uns der selige Carlo Acutis lehrte, sei die Heilige Eucharistie meine Autobahn in den Himmel.\n\nBewahre meine Augen, Gedanken und meinen Leib als Tempel des Heiligen Geistes. Lass mich keine Fotokopie sein, sondern das Original, das Du liebst. Seliger Carlo Acutis, bitte für mich. Amen."
+      },
+      tl: {
+        title: "Panalangin para sa Kalinisan ng Puso at Katapatan",
+        subtitle: "Kabataang Katoliko · Beato Carlo Acutis",
+        content: "Panginoong Hesus, pagkalooban Mo ako ng dalisay, malaya, at tapat na puso. Tulad ng itinuro ng Pinagpalang Carlo Acutis, nawa'y ang Banal na Eukaristiya ang maging daan ko patungo sa Langit.\n\nIngatan Mo ang aking paningin, pag-iisip, at katawan bilang templo ng Espiritu Santo. Tulungan Mo akong huwag maging huwad na kopya, kundi ang orihinal na nilikha Mo para sa Iyong kaluwalhatian. Beato Carlo Acutis, ipanalangin mo ako. Amen."
+      }
+    }
   }
 ];
 

@@ -32,7 +32,6 @@ import {
   DialogDescription
 } from "@/components/ui/dialog";
 import LiturgicalQrCode from "@/components/LiturgicalQrCode";
-import ThemeToggle from "@/components/ThemeToggle";
 import { getCustodyTexts, type CustodyTexts } from "@/lib/custody-i18n";
 import { saveSanctuaryOffline, checkSanctuaryOffline } from "@/lib/offlineCache";
 import { saveKeyToDeviceKeychain, applyRestoredPreferences, getClientUserToken } from "@/lib/altarSync";
@@ -41,9 +40,11 @@ import { checkAdminSessionAction, logoutAdminAction } from "../admin/actions";
 interface AjustesClientProps {
   locale: string;
   dict?: Record<string, Record<string, string>>;
+  country?: string;
+  isCrisisCountry?: boolean;
 }
 
-type CustodyRole = "custodio" | "pastoral" | "invitado";
+type CustodyRole = "custodio" | "parish" | "pastoral" | "invitado";
 
 interface KeyStatusResponse {
   ok: boolean;
@@ -287,7 +288,76 @@ function VariantASection({
   );
 }
 
-export default function AjustesClient({ locale, dict }: AjustesClientProps) {
+function VariantBSection({
+  t,
+  onComprometer,
+  isCheckingOut = false,
+  checkoutError = null,
+}: {
+  t: CustodyTexts;
+  onComprometer: () => void;
+  isCheckingOut?: boolean;
+  checkoutError?: string | null;
+}) {
+  return (
+    <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
+      <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
+
+      <div className="flex items-center justify-between flex-wrap gap-2">
+        <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
+          <HeartHandshake size={12} className="text-[#D4AF37]" />
+          {t.variantB.badge}
+        </span>
+        <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
+          {t.variantB.freeAccess}
+        </span>
+      </div>
+
+      <div>
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2 flex items-center gap-2.5">
+          <span>{t.variantB.title}</span>
+        </h2>
+        <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+          {t.variantB.description}
+        </p>
+      </div>
+
+      {/* Sección explicativa para asumir Custodia y compartir con la familia */}
+      <div className="rounded-xl bg-white/80 dark:bg-[#202024]/70 border border-[#D4AF37]/40 p-5 sm:p-6 space-y-4">
+        <div className="flex items-center gap-2">
+          <Sparkles size={16} className="text-[#D4AF37]" />
+          <h3 className="font-serif text-base font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+            {t.variantB.upgradeQuestion}
+          </h3>
+        </div>
+
+        <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+          {t.variantB.optionalCustody}
+        </p>
+
+        <div className="pt-2">
+          <button
+            type="button"
+            disabled={isCheckingOut}
+            onClick={() => onComprometer()}
+            className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-60"
+          >
+            {isCheckingOut ? <RefreshCw size={15} className="animate-spin" /> : <Flame size={15} />}
+            <span>{isCheckingOut ? t.connecting : t.variantB.btnUpgrade}</span>
+          </button>
+        </div>
+
+        {checkoutError && (
+          <p className="text-xs text-red-600 dark:text-red-400 mt-2 font-medium">
+            {checkoutError}
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export default function AjustesClient({ locale, dict, country, isCrisisCountry = false }: AjustesClientProps) {
   const t = getCustodyTexts(locale);
   const cDict = dict?.Custody || {};
 
@@ -400,7 +470,23 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
       if (savedAnon) setUserRestorationKey(savedAnon);
 
       const savedKey = localStorage.getItem("lumenpax_custodio_key");
-      if (!savedKey) return;
+      if (!savedKey) {
+        if (isCrisisCountry && country) {
+          fetch("/api/custodians/claim-missionary", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ country, user_token: effectiveUserToken }),
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              if (data.ok && data.granted && data.key) {
+                applyKeyData({ ok: true, key: data.key, role: "custodio", max_keys: 0 });
+              }
+            })
+            .catch(() => {});
+        }
+        return;
+      }
       const savedRole = localStorage.getItem("lumenpax_custody_role") as CustodyRole | null;
       const savedMax = Number(localStorage.getItem("lumenpax_max_keys") || "0");
       setActiveCustodioKey(savedKey);
@@ -433,7 +519,7 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
     setTimeout(() => setKeychainSavedToast(false), 3000);
   };
 
-  // Validación / restauración de llave (LUMEN-, PASTOR-, LP- o Llave Maestra de Equipo)
+  // Validación / restauración de llave (LUMEN-, PARROQ-, LP- o Llave Maestra de Equipo)
   const handleValidateKey = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const rawKey = keyInput.trim();
@@ -446,7 +532,7 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
 
     if (rawKey.length < 5) {
       setKeyValidationStatus("error");
-      setStatusMessage("La llave ingresada debe contener al menos 5 caracteres (ej. LUMEN-7742, PASTOR-SANPEDRO o LP-XXXX).");
+      setStatusMessage("La llave ingresada debe contener al menos 5 caracteres (ej. LUMEN-7742, PARROQ-SANPEDRO o LP-XXXX).");
       return;
     }
 
@@ -495,8 +581,8 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
       setStatusMessage(
         data.restored_as_titular
           ? (cDict.restore_success_titular || "✓ Altar y privilegios del titular restaurados con éxito a través del vínculo familiar.")
-          : data.role === "pastoral"
-          ? "✓ Llave Pastoral validada. Tu ministerio dispone de 50 llaves parroquiales para acompañar a tu comunidad."
+          : (data.role === "parish" || data.role === "pastoral")
+          ? "✓ Llave Parroquial validada. Tu ministerio sacerdotal dispone de 50 llaves parroquiales para acompañar a tu comunidad."
           : data.role === "invitado"
           ? "✓ Llave de Acompañamiento restaurada con éxito. Los privilegios de custodia están activos en este altar."
           : "✓ Llave de Custodio validada con éxito. Los privilegios anónimos y tus oraciones han sido restaurados."
@@ -663,7 +749,7 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
     <main className="min-h-screen bg-background text-text-main pb-28 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main">
       {/* Barra Superior Litúrgica Adaptativa */}
       <nav className="sticky top-0 z-30 bg-background/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-4 py-3 transition-colors">
-        <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
           <Link
             href={`/${locale}`}
             className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1 px-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 active:scale-95"
@@ -676,15 +762,14 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
             <span className="text-[10px] uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
               {cDict.title || "Custodia & Sostenimiento"}
             </span>
-            <ThemeToggle />
           </div>
         </div>
       </nav>
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 sm:pt-10 flex flex-col gap-8 sm:gap-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 flex flex-col gap-8 sm:gap-10">
         {/* TARJETA FANTASMA — CENTRO DE MANDO EQUIPO LUMENPAX */}
         {isTeamDevice && (
-          <div className="bg-[#18181B] border-2 border-[#D4AF37] rounded-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden transition-all animate-in fade-in slide-in-from-top-4">
+          <div className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37] rounded-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden transition-all animate-in fade-in slide-in-from-top-4">
             <div className="absolute top-0 right-0 w-44 h-44 bg-[#D4AF37]/10 rounded-full blur-2xl pointer-events-none" />
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
               <div className="flex items-center gap-3.5">
@@ -692,13 +777,13 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                   🛡️
                 </div>
                 <div>
-                  <h2 className="text-base sm:text-lg font-bold text-[#F4F4F5] flex items-center gap-2">
+                  <h2 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
                     <span>🛡️ Centro de Mando — Equipo LumenPax</span>
                     <span className="text-[10px] font-sans font-bold bg-[#D4AF37] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
                       Equipo
                     </span>
                   </h2>
-                  <p className="text-xs text-zinc-400 mt-0.5">
+                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] mt-0.5">
                     Acceso búnker verificado: Difusión en 6 idiomas, moderación y telemetría litúrgica.
                   </p>
                 </div>
@@ -714,7 +799,7 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                 <button
                   type="button"
                   onClick={handleLogoutTeam}
-                  className="bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium px-3.5 py-2.5 rounded-xl text-xs transition-colors cursor-pointer active:scale-95"
+                  className="bg-[#EAE4D7] dark:bg-zinc-800 hover:bg-[#DDD6C8] dark:hover:bg-zinc-700 text-[#1C1917] dark:text-zinc-300 font-medium px-3.5 py-2.5 rounded-xl text-xs transition-colors cursor-pointer active:scale-95"
                 >
                   [ Cerrar sesión de equipo ]
                 </button>
@@ -773,8 +858,8 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
                   <Flame size={12} className="text-[#D4AF37]" />
-                  {custodyRole === "pastoral"
-                    ? (cDict.pastoral_parish_ministry || "Ministerio Pastoral Parroquial")
+                  {custodyRole === "parish" || custodyRole === "pastoral"
+                    ? (cDict.pastoral_parish_ministry || "Ministerio Sacerdotal Parroquial")
                     : maxKeys === 0
                     ? (cDict.sustained_altar_fund || "Altar Sostenido · Fondo Fraterno")
                     : (cDict.silent_custody_active || "Custodia Silenciosa Activa")}
@@ -790,8 +875,8 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                   <span>{cDict.active_altar_title || "Tu Altar está en Comunión Sagrada"}</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                  {custodyRole === "pastoral"
-                    ? (cDict.pastoral_altar_desc || "Este altar ejerce ministerio pastoral parroquial y puede compartir llaves solemnes con sus fieles.")
+                  {custodyRole === "parish" || custodyRole === "pastoral"
+                    ? (cDict.pastoral_altar_desc || "Este altar ejerce ministerio sacerdotal y parroquial y puede compartir llaves solemnes con sus fieles.")
                     : maxKeys === 0
                     ? (cDict.altar_sustained_desc || "Gozas de la comunión fraterna sostenida por un custodio. Todos los beneficios litúrgicos están encendidos en tu altar.")
                     : (cDict.custody_desc || "Gracias a tu fidelidad, este santuario permanece encendido y tus oraciones se custodian de forma perpetua.")}
@@ -950,8 +1035,8 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
               <OfflineSanctuaryRow t={t} locale={locale} />
             </section>
 
-            {/* VARIANTE C: Sacerdote / Ministerio Pastoral (role === 'pastoral') */}
-            {custodyRole === "pastoral" && (
+            {/* VARIANTE C: Sacerdote / Ministerio Sacerdotal & Parroquias (role === 'parish') */}
+            {(custodyRole === "parish" || custodyRole === "pastoral") && (
               <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2.5">
@@ -1044,69 +1129,17 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
             )}
 
             {/* VARIANTE B: Usuario en País con Opciones Libres (Fondo Fraterno) o Invitado por Llave (max_keys === 0) */}
-            {custodyRole !== "pastoral" && maxKeys === 0 && (
-              <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
-                <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
-
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
-                    <HeartHandshake size={12} className="text-[#D4AF37]" />
-                    {t.variantB.badge}
-                  </span>
-                  <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
-                    {t.variantB.freeAccess}
-                  </span>
-                </div>
-
-                <div>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2 flex items-center gap-2.5">
-                    <span>{t.variantB.title}</span>
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                    {t.variantB.description}
-                  </p>
-                </div>
-
-                {/* Sección explicativa para asumir Custodia y compartir con la familia */}
-                <div className="rounded-xl bg-white/80 dark:bg-[#202024]/70 border border-[#D4AF37]/40 p-5 sm:p-6 space-y-4">
-                  <div className="flex items-center gap-2">
-                    <Sparkles size={16} className="text-[#D4AF37]" />
-                    <h3 className="font-serif text-base font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-                      {t.variantB.upgradeQuestion}
-                    </h3>
-                  </div>
-
-                  {/* Lista de beneficios si se hace Custodio (2 items específicos con check dorado) */}
-                  <div className="rounded-xl bg-white/70 dark:bg-[#18181B]/70 border border-[#D4AF37]/30 p-4 space-y-2.5">
-                    <ul className="space-y-2.5 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
-                      <li className="flex items-start gap-2.5">
-                        <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-                        <span className="leading-relaxed font-medium">{t.variantB.benefitFamily}</span>
-                      </li>
-                      <li className="flex items-start gap-2.5">
-                        <Check size={14} className="text-[#D4AF37] shrink-0 mt-0.5" strokeWidth={3} />
-                        <span className="leading-relaxed font-medium">{t.variantB.benefitMissionary}</span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      disabled={isCheckingOut}
-                      onClick={() => handleComprometermeCustodio(15)}
-                      className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-60"
-                    >
-                      {isCheckingOut ? <RefreshCw size={15} className="animate-spin" /> : <Flame size={15} />}
-                      <span>{isCheckingOut ? t.connecting : t.variantB.btnUpgrade}</span>
-                    </button>
-                  </div>
-                </div>
-              </section>
+            {custodyRole !== "parish" && custodyRole !== "pastoral" && maxKeys === 0 && (
+              <VariantBSection
+                t={t}
+                onComprometer={() => handleComprometermeCustodio(15)}
+                isCheckingOut={isCheckingOut}
+                checkoutError={checkoutError}
+              />
             )}
 
             {/* PANEL DE CUSTODIO DONANTE ACTIVO (role === 'custodio' y max_keys > 0) */}
-            {custodyRole !== "pastoral" && maxKeys > 0 && (
+            {custodyRole !== "parish" && custodyRole !== "pastoral" && maxKeys > 0 && (
               <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
                 <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
 
@@ -1285,12 +1318,21 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                 </div>
               </div>
             )}
-            <VariantASection
-              t={t}
-              onComprometer={handleComprometermeCustodio}
-              isCheckingOut={isCheckingOut}
-              checkoutError={checkoutError}
-            />
+            {isCrisisCountry || (isCustodioActive && maxKeys === 0) ? (
+              <VariantBSection
+                t={t}
+                onComprometer={() => handleComprometermeCustodio(15)}
+                isCheckingOut={isCheckingOut}
+                checkoutError={checkoutError}
+              />
+            ) : (
+              <VariantASection
+                t={t}
+                onComprometer={handleComprometermeCustodio}
+                isCheckingOut={isCheckingOut}
+                checkoutError={checkoutError}
+              />
+            )}
           </section>
         )}
 
@@ -1336,7 +1378,7 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
                     setKeyInput(e.target.value);
                     if (keyValidationStatus !== "idle") setKeyValidationStatus("idle");
                   }}
-                  placeholder="LUMEN-XXXX, PASTOR-XXXX o LP-XXXX"
+                  placeholder="LUMEN-XXXX, PARROQ-XXXX o LP-XXXX"
                   aria-label="Llave de recuperación de custodio"
                   className="flex-1 bg-white/80 dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-4 py-3 text-sm font-mono uppercase tracking-wider text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none transition-colors"
                 />
@@ -1397,7 +1439,7 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
               className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors underline underline-offset-4 cursor-pointer inline-flex items-center gap-1.5"
             >
               <KeyRound size={13} />
-              <span>{cDict.restore_alt_prompt || "¿Deseas restaurar otra llave o ingresar una Llave Pastoral?"}</span>
+              <span>{cDict.restore_alt_prompt || "¿Deseas restaurar otra llave o ingresar una Llave Parroquial?"}</span>
             </button>
           </div>
         )}
@@ -1424,25 +1466,25 @@ export default function AjustesClient({ locale, dict }: AjustesClientProps) {
           </a>
         </section>
 
-        {/* 6. MINISTERIO PASTORAL & SACERDOTES */}
+        {/* 6. MINISTERIO SACERDOTAL & PARROQUIAS */}
         <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm transition-colors">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] flex items-center justify-center shrink-0">
               <Church size={16} className="text-[#D4AF37]" />
             </div>
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-              {cDict.pastoral_ministry || "Ministerio Pastoral & Parroquias"}
+              {cDict.pastoral_ministry || "Ministerio Sacerdotal & Parroquias"}
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-            {cDict.pastoral_desc || "Si eres sacerdote o párroco y deseas acompañar a tu comunidad parroquial con LumenPax, solicita tus 50 llaves gratuitas escribiendo a buzon@lumenpax.com."}
+            {cDict.pastoral_desc || "Si eres sacerdote o párroco, solicita sin costo 50 Llaves Parroquiales para acompañar a tu comunidad. Estas llaves otorgan a los fieles el acceso 100% libre a todos los beneficios del santuario (Audio Coral, Lámpara Continua y Arte Sacro). Las llaves son de uso personal directo (quienes las reciben no pueden generar nuevas llaves)."}
           </p>
           <a
-            href="mailto:buzon@lumenpax.com?subject=Solicitud%20de%20Llave%20Pastoral%20%E2%80%94%20LumenPax&body=Paz%20y%20bien.%20Soy%20el%20Padre%20[Nombre],%20sacerdote%20en%20la%20Parroquia%20[Nombre%20del%20templo]%20en%20[Ciudad,%20Pa%C3%ADs].%20Solicito%20la%20activaci%C3%B3n%20de%20llaves%20pastorales%20para%20acompa%C3%B1ar%20a%20mi%20comunidad."
+            href="mailto:buzon@lumenpax.com?subject=Solicitud%20de%20Llave%20Parroquial%20%E2%80%94%20LumenPax&body=Paz%20y%20bien.%20Soy%20el%20Padre%20[Nombre],%20sacerdote%20en%20la%20Parroquia%20[Nombre%20del%20templo]%20en%20[Ciudad,%20Pa%C3%ADs].%20Solicito%20la%20activaci%C3%B3n%20de%20llaves%20parroquiales%20para%20acompa%C3%B1ar%20a%20mi%20comunidad."
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 hover:bg-black/5 dark:hover:bg-[#27272A]/50 px-4 py-2.5 rounded-xl transition-all"
           >
             <Mail size={14} />
-            <span>{cDict.pastoral_btn || "Solicitar Llaves Pastorales"}</span>
+            <span>{cDict.pastoral_btn || "Solicitar Llaves Parroquiales"}</span>
           </a>
         </section>
 

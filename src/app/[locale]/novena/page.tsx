@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { PRAYERS, getMysteryOfTheDay } from '../rezo/prayers';
 import { CheckCircle2, ChevronLeft, ArrowLeft, ArrowRight, Sparkles, Bell } from 'lucide-react';
 import { trackNovenaStart } from '@/app/actions';
-import ThemeToggle from '@/components/ThemeToggle';
 import ReminderConsentModal from '@/components/ReminderConsentModal';
 import { getReminders, markReminderDayCompleted } from '@/lib/PrayerReminders';
 
@@ -189,7 +188,6 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
               <p className="text-[#57534E] dark:text-zinc-400 text-xs">9 días continuos de intercesión</p>
             </div>
           </div>
-          <ThemeToggle />
         </div>
 
         {activeIntention && (
@@ -286,7 +284,6 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
             <span className="bg-black/5 dark:bg-[#1a1a1c]/90 backdrop-blur-md px-3.5 py-1.5 rounded-xl border border-black/10 dark:border-white/10 text-xs uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] font-bold">
               Paso 1: Rosario
             </span>
-            <ThemeToggle />
           </div>
         </header>
 
@@ -383,7 +380,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
 
   if (flowState === 'prayer') {
     return (
-      <main className="min-h-[100dvh] flex flex-col font-sans bg-background text-text-main p-6 pb-[calc(7rem+env(safe-area-inset-bottom))] relative max-w-xl mx-auto w-full transition-colors duration-300">
+      <main className="min-h-[100dvh] flex flex-col font-sans bg-background text-text-main p-6 sm:p-8 lg:p-12 pb-[calc(7rem+env(safe-area-inset-bottom))] relative max-w-4xl mx-auto w-full transition-colors duration-300">
         <header className="mb-8 pt-2 flex justify-between items-center border-b border-black/10 dark:border-white/5 pb-4">
           <div className="flex items-center gap-3">
             <Link 
@@ -420,7 +417,6 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
                 A+
               </button>
             </div>
-            <ThemeToggle />
           </div>
         </header>
 

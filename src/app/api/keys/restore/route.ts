@@ -69,25 +69,25 @@ export async function POST(request: Request) {
       );
     }
 
-    // 1. LLAVE PASTORAL (PASTOR-)
-    if (key.startsWith('PASTOR-')) {
-      const pastor = await findCustodianByKey(key);
-      if (!pastor || pastor.role !== 'pastoral') {
+    // 1. LLAVE PARROQUIAL (PARROQ- / retrocompatible PASTOR-)
+    if (key.startsWith('PARROQ-') || key.startsWith('PASTOR-')) {
+      const parish = await findCustodianByKey(key);
+      if (!parish || (parish.role !== 'parish' && parish.role !== 'pastoral')) {
         return NextResponse.json(
-          { ok: false, error: 'Esta llave pastoral no ha sido emitida por los custodios de LumenPax.' },
+          { ok: false, error: 'Esta llave parroquial no ha sido emitida por los custodios de LumenPax.' },
           { status: 404 }
         );
       }
       return NextResponse.json({
         ok: true,
         type: 'master',
-        key: pastor.restoration_key,
-        role: 'pastoral',
-        is_active: pastor.is_active,
-        max_keys: pastor.max_keys,
-        redeemed_keys: pastor.redeemed_keys,
-        user_token: pastor.user_token,
-        preferences: pastor.preferences_json || {},
+        key: parish.restoration_key,
+        role: 'parish',
+        is_active: parish.is_active,
+        max_keys: parish.max_keys,
+        redeemed_keys: parish.redeemed_keys,
+        user_token: parish.user_token,
+        preferences: parish.preferences_json || {},
       });
     }
 
@@ -105,7 +105,7 @@ export async function POST(request: Request) {
         ok: true,
         type: 'master',
         key: custodio.restoration_key,
-        role: custodio.role === 'pastoral' ? 'pastoral' : 'custodio',
+        role: (custodio.role === 'parish' || custodio.role === 'pastoral') ? 'parish' : 'custodio',
         is_active: custodio.is_active,
         max_keys: custodio.max_keys,
         redeemed_keys: custodio.redeemed_keys,

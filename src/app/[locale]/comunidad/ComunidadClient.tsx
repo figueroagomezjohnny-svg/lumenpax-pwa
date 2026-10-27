@@ -9,7 +9,6 @@ import RosaryIcon from '@/components/RosaryIcon'
 import { validateIntention } from '@/lib/moderation'
 import { createIntentionAction, deleteIntentionAction } from './actions'
 import { declareGraceGrantedAction } from '../intercesion/actions'
-import ThemeToggle from '@/components/ThemeToggle'
 import ShareButton from '@/components/ShareButton'
 import ReminderConsentModal from '@/components/ReminderConsentModal'
 import { getClientUserToken } from '@/lib/altarSync'
@@ -124,7 +123,7 @@ export default function ComunidadClient({
     { id: 'work_needs', label: dict?.Categories?.work_needs || 'Trabajo y Necesidades' },
     { id: 'departed', label: dict?.Categories?.departed || 'Eterno Descanso' },
     { id: 'special', label: dict?.Categories?.special || 'Intención Especial' },
-    { id: 'church_mission', label: dict?.Categories?.church_mission || 'Por la Iglesia y el Papa' },
+    { id: 'church_mission', label: dict?.Categories?.church_mission || 'Por la Iglesia, los sacerdotes y obispos' },
     { id: 'world_peace_wisdom', label: dict?.Categories?.world_peace_wisdom || 'Paz Mundial y Sabiduría' }
   ];
 
@@ -437,12 +436,10 @@ export default function ComunidadClient({
     <main className="min-h-[100dvh] flex flex-col font-sans bg-background text-text-main p-4 pb-28 transition-colors duration-300">
       {/* Header */}
       <header className="mb-6 flex flex-col gap-2 relative">
-        <div className="flex items-center justify-between">
-          <div className="w-9" />
+        <div className="flex items-center justify-center">
           <h1 className="text-2xl font-serif text-[#1C1917] dark:text-[#D4AF37] tracking-wider text-center font-bold">
             {dict.Nav?.community || "Comunidad"}
           </h1>
-          <ThemeToggle />
         </div>
         <p className="text-sm text-zinc-600 dark:text-zinc-400 text-center font-serif">
           Unidos en la fe y la comunión de los santos

@@ -5,6 +5,7 @@ import {
   Search, 
   Filter, 
   ChevronLeft, 
+  ChevronRight,
   Sparkles, 
   Info, 
   BookOpen, 
@@ -18,7 +19,6 @@ import {
 } from 'lucide-react'
 import type { DailyLiturgy } from '@/lib/liturgy'
 import LiturgyModal from '@/components/LiturgyModal'
-import ThemeToggle from '@/components/ThemeToggle'
 import { 
   type SaintRecord, 
   CATEGORY_LABELS, 
@@ -29,11 +29,14 @@ import {
   sortSaintsChronologically,
   applyPinnedSaintsOrder,
   searchSaintsByName,
-  countryDevotionMap
+  countryDevotionMap,
+  selectFeastOfDaySaint
 } from '@/lib/saints'
+import { schedulePatronFeastReminders } from '@/lib/PrayerReminders'
 import { CATECHISM_PRAYERS, getCatechismPrayerData, type CatechismPrayer } from '@/lib/catechismPrayers'
 import { getDevocionarioConfig, saveDevocionarioConfig, type DevocionarioConfig } from '@/lib/devocionario'
 import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from '@/lib/audioMap'
+import { getActiveAltarDevotions, ALTAR_DEVOTIONS_CHANGED_EVENT, ALTAR_RESTORED_EVENT } from '@/lib/altarSync'
 
 // Categorías del Catálogo Oficial de Santos
 const CATEGORY_KEYS = [
@@ -58,6 +61,8 @@ export default function SantoralClient({
   country,
   liturgy,
   initialSaints = [],
+  initialTodaySaint,
+  isInitialExternal = false,
   locale = 'es',
   todayMMDD,
   dict = {}
@@ -65,6 +70,8 @@ export default function SantoralClient({
   country: string,
   liturgy?: DailyLiturgy,
   initialSaints?: SaintRecord[],
+  initialTodaySaint?: SaintRecord,
+  isInitialExternal?: boolean,
   locale?: string,
   todayMMDD?: string,
   userTimezone?: string,
@@ -80,6 +87,46 @@ export default function SantoralClient({
   const [selectedCatechismPrayer, setSelectedCatechismPrayer] = useState<CatechismPrayer | null>(null);
   const [liturgyModalOpen, setLiturgyModalOpen] = useState(false);
   const [devConfig, setDevConfig] = useState<DevocionarioConfig | null>(null);
+  const [deviceTodayMMDD, setDeviceTodayMMDD] = useState<string>(todayMMDD || getTodayMMDD());
+  const [userPatron, setUserPatron] = useState<{ id?: string; title?: string } | null>(null);
+
+  // Sincronizar fecha exacta del dispositivo del usuario y santo patrono del Altar
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    // Obtener fecha actual exacta del dispositivo (ej. '10-26')
+    const now = new Date();
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const dd = String(now.getDate()).padStart(2, '0');
+    setDeviceTodayMMDD(`${mm}-${dd}`);
+
+    // Leer el Santo Patrono o la Advocación Mariana seleccionada en el Altar de forma reactiva
+    const readPatron = () => {
+      const devotions = getActiveAltarDevotions(initialSaints, locale);
+      if (devotions.patronId || devotions.patronTitle) {
+        setUserPatron({ id: devotions.patronId || undefined, title: devotions.patronTitle });
+        return;
+      }
+      if (devotions.marianId || devotions.marianTitle) {
+        setUserPatron({ id: devotions.marianId || undefined, title: devotions.marianTitle });
+        return;
+      }
+      setUserPatron(null);
+    };
+    readPatron();
+
+    // Programar automáticamente los recordatorios push para los patronos del usuario
+    schedulePatronFeastReminders(initialSaints, locale);
+
+    window.addEventListener(ALTAR_DEVOTIONS_CHANGED_EVENT, readPatron);
+    window.addEventListener(ALTAR_RESTORED_EVENT, readPatron);
+    window.addEventListener('storage', readPatron);
+    return () => {
+      window.removeEventListener(ALTAR_DEVOTIONS_CHANGED_EVENT, readPatron);
+      window.removeEventListener(ALTAR_RESTORED_EVENT, readPatron);
+      window.removeEventListener('storage', readPatron);
+    };
+  }, [initialSaints, locale]);
 
   // Sincronizar configuración del devocionario personal
   useEffect(() => {
@@ -157,17 +204,66 @@ export default function SantoralClient({
     return searchSaintsByName(categorySaints, q, locale);
   }, [allSaints, search, category, locale]);
 
-  // Festividad de Hoy o más próxima sincronizada con la zona horaria del usuario ('MM-DD')
-  const { todaySaint, isExactToday } = useMemo(() => {
-    const targetMMDD = (todayMMDD || getTodayMMDD()).trim();
-    const exactMatch = allSaints.find(s => s.feast_date === targetMMDD);
-    if (exactMatch) return { todaySaint: exactMatch, isExactToday: true };
+  // Festividad de Hoy con Motor Litúrgico Híbrido (365 días):
+  // PASO A: Búsqueda Local en allSaints por deviceTodayMMDD (prioriza 'mariana' o azar)
+  // PASO B: Salvavidas API Externa si no hay santo local para deviceTodayMMDD
+  const { todaySaint, isExactToday, isPatronFallback, isExternal } = useMemo(() => {
+    // 1. Buscar en catálogo local por la fecha del dispositivo
+    const localMatches = allSaints.filter(s => s.feast_date === deviceTodayMMDD);
+    if (localMatches.length > 0) {
+      const marian = localMatches.find(s => s.category === 'mariana');
+      const picked = marian || localMatches[Math.floor(Math.random() * localMatches.length)] || localMatches[0];
+      return { todaySaint: picked, isExactToday: true, isPatronFallback: false, isExternal: false };
+    }
 
-    const upcoming = allSaints[0];
-    if (upcoming) return { todaySaint: upcoming, isExactToday: false };
+    // 2. Si la fecha coincide con la del servidor y vino el santo híbrido (API externa)
+    if (initialTodaySaint && (deviceTodayMMDD === todayMMDD || isInitialExternal)) {
+      return {
+        todaySaint: initialTodaySaint,
+        isExactToday: true,
+        isPatronFallback: false,
+        isExternal: Boolean(isInitialExternal || initialTodaySaint.category === 'liturgia')
+      };
+    }
 
-    return { todaySaint: BASE_SAINTS_FALLBACK[0], isExactToday: false };
-  }, [allSaints, todayMMDD]);
+    // 3. Si la liturgia del día tiene celebración oficial
+    if (liturgy?.celebrationTitle) {
+      const extRecord: SaintRecord = {
+        id: `liturgy-${deviceTodayMMDD}`,
+        canonical_name: liturgy.celebrationTitle,
+        feast_date: deviceTodayMMDD,
+        category: 'liturgia',
+        image_url: null,
+        saints_translations: [],
+        title: liturgy.celebrationTitle,
+        biography: '',
+        patronage: liturgy.celebrationRank || liturgy.seasonName || 'Calendario Litúrgico Oficial',
+        prayer: '',
+        language_code: locale,
+        formattedDate: formatFeastDate(deviceTodayMMDD, locale)
+      };
+      return {
+        todaySaint: extRecord,
+        isExactToday: true,
+        isPatronFallback: false,
+        isExternal: true
+      };
+    }
+
+    // 4. Fallback al patrono del altar o resguardo
+    const fallbackRes = selectFeastOfDaySaint(allSaints, deviceTodayMMDD, {
+      userPatronId: userPatron?.id,
+      userPatronTitle: userPatron?.title,
+      externalCelebrationTitle: liturgy?.celebrationTitle,
+      celebrationRank: liturgy?.celebrationRank
+    });
+    return {
+      todaySaint: fallbackRes.todaySaint,
+      isExactToday: fallbackRes.isExactToday,
+      isPatronFallback: fallbackRes.isPatronFallback,
+      isExternal: fallbackRes.isExternal
+    };
+  }, [allSaints, deviceTodayMMDD, todayMMDD, initialTodaySaint, isInitialExternal, liturgy, locale, userPatron]);
 
   const loaderRef = useRef<HTMLDivElement>(null);
   
@@ -214,14 +310,13 @@ export default function SantoralClient({
   }
 
   return (
-    <main className="flex-1 flex flex-col font-sans bg-background text-text-main p-4 max-w-lg mx-auto w-full transition-colors duration-300 pb-28">
+    <main className="flex-1 flex flex-col font-sans bg-background text-text-main p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full transition-colors duration-300 pb-28">
       {/* Header */}
       <header className="mb-4">
         <div className="flex items-center justify-between gap-2 mb-1">
           <h1 className="font-serif text-[#1C1917] dark:text-[#D4AF37] text-2xl font-bold">
             {sDict.title || "Santoral"}
           </h1>
-          <ThemeToggle />
         </div>
         <p className="text-xs text-[#57534E] dark:text-zinc-400 font-serif">
           {sDict.subtitle || "Intercesores, doctores y modelos de santidad de la Iglesia Universal."}
@@ -396,7 +491,11 @@ export default function SantoralClient({
                       className="w-2.5 h-2.5 rounded-full animate-pulse shadow-sm"
                       style={{ backgroundColor: liturgy?.hex || '#1D5A3A' }}
                     />
-                    {isExactToday ? (sDict.today_feast || 'Festividad del Día') : (sDict.upcoming_feast || 'Próxima Festividad')}
+                    {isExactToday 
+                      ? (sDict.today_feast || 'Festividad del Día') 
+                      : (isPatronFallback 
+                          ? (sDict.patron_altar || 'Patrono de tu Altar · Oración del Día') 
+                          : (sDict.today_feast || 'Festividad del Día'))}
                   </h2>
                   {liturgy && (
                     <button 
@@ -415,61 +514,108 @@ export default function SantoralClient({
                   )}
                 </div>
 
-                <Link 
-                  href={`/${locale}/santoral/${todaySaint.id}`}
-                  className="group relative p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border block"
-                  style={{
-                    borderColor: `${liturgy?.hex || '#D4AF37'}40`,
-                    boxShadow: `0 0 25px ${liturgy?.haloRgba || 'rgba(212,175,55,0.1)'}, 0 4px 15px rgba(0,0,0,0.03)`
-                  }}
-                >
+                {isExternal ? (
                   <div 
-                    className="absolute top-0 left-0 w-full h-[2px] opacity-90 transition-all"
+                    onClick={() => setLiturgyModalOpen(true)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setLiturgyModalOpen(true); }}
+                    className="group relative p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border block text-left"
                     style={{
-                      background: `linear-gradient(90deg, transparent, ${liturgy?.hex || '#D4AF37'}, transparent)`
+                      borderColor: `${liturgy?.hex || '#D4AF37'}40`,
+                      boxShadow: `0 0 25px ${liturgy?.haloRgba || 'rgba(212,175,55,0.1)'}, 0 4px 15px rgba(0,0,0,0.03)`
                     }}
-                  />
+                  >
+                    <div 
+                      className="absolute top-0 left-0 w-full h-[2px] opacity-90 transition-all"
+                      style={{
+                        background: `linear-gradient(90deg, transparent, ${liturgy?.hex || '#D4AF37'}, transparent)`
+                      }}
+                    />
 
-                  <div className="flex justify-between items-center mb-1">
-                    <h3 className="font-serif text-lg text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold">
-                      {todayTitle}
-                    </h3>
-                    <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
-                      {todayFeastDate}
-                    </span>
-                  </div>
-
-                  {todayPatronage && (
-                    <p className="text-xs text-[#78540B] dark:text-[#D4AF37]/90 font-medium mb-1.5 flex items-center gap-1.5">
-                      <Sparkles size={12} />
-                      <span>{todayPatronage}</span>
-                    </p>
-                  )}
-
-                  {todayBiography && (
-                    <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed italic">
-                      &quot;{todayBiography}&quot;
-                    </p>
-                  )}
-
-                  {todayPrayer && (
-                    <div className="mt-3 pt-2.5 border-t border-[#D4AF37]/30">
-                      <div className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] mb-1.5">
-                        <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión Completa"}</span>
+                    <div className="flex justify-between items-start gap-3 mb-2">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-1.5 mb-1 text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
+                          <Sparkles size={11} className="text-[#D4AF37]" />
+                          <span>{sDict.liturgical_celebration || 'Celebración Litúrgica Universal'}</span>
+                        </div>
+                        <h3 className="font-serif text-lg sm:text-xl text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold leading-tight">
+                          {todayTitle}
+                        </h3>
                       </div>
-                      <div className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/60 dark:bg-[#121214]/60 p-3 rounded-xl border border-[#D4AF37]/25">
-                        {todayPrayer}
-                      </div>
+                      <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 whitespace-nowrap shrink-0">
+                        {todayFeastDate}
+                      </span>
                     </div>
-                  )}
-                </Link>
+
+                    <div className="flex items-center justify-between pt-3 mt-3 border-t border-[#D4AF37]/20 text-xs">
+                      <span className="text-zinc-600 dark:text-zinc-400 font-serif italic flex items-center gap-1.5">
+                        <BookOpen size={13} className="text-[#D4AF37]" />
+                        <span>{todayPatronage || liturgy?.seasonName || 'Tiempo Litúrgico'}</span>
+                      </span>
+                      <span className="text-[11px] font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                        <span>{sDict.view_liturgy_readings || 'Ver Liturgia y Lecturas'}</span>
+                        <ChevronRight size={13} />
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <Link 
+                    href={`/${locale}/santoral/${todaySaint.id}`}
+                    className="group relative p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border block"
+                    style={{
+                      borderColor: `${liturgy?.hex || '#D4AF37'}40`,
+                      boxShadow: `0 0 25px ${liturgy?.haloRgba || 'rgba(212,175,55,0.1)'}, 0 4px 15px rgba(0,0,0,0.03)`
+                    }}
+                  >
+                    <div 
+                      className="absolute top-0 left-0 w-full h-[2px] opacity-90 transition-all"
+                      style={{
+                        background: `linear-gradient(90deg, transparent, ${liturgy?.hex || '#D4AF37'}, transparent)`
+                      }}
+                    />
+
+                    <div className="flex justify-between items-center mb-1">
+                      <h3 className="font-serif text-lg text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold">
+                        {todayTitle}
+                      </h3>
+                      <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+                        {todayFeastDate}
+                      </span>
+                    </div>
+
+                    {todayPatronage && (
+                      <p className="text-xs text-[#78540B] dark:text-[#D4AF37]/90 font-medium mb-1.5 flex items-center gap-1.5">
+                        <Sparkles size={12} />
+                        <span>{todayPatronage}</span>
+                      </p>
+                    )}
+
+                    {todayBiography && (
+                      <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed italic">
+                        &quot;{todayBiography}&quot;
+                      </p>
+                    )}
+
+                    {todayPrayer && (
+                      <div className="mt-3 pt-2.5 border-t border-[#D4AF37]/30">
+                        <div className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] mb-1.5">
+                          <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión Completa"}</span>
+                        </div>
+                        <div className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/60 dark:bg-[#121214]/60 p-3 rounded-xl border border-[#D4AF37]/25">
+                          {todayPrayer}
+                        </div>
+                      </div>
+                    )}
+                  </Link>
+                )}
               </div>
             );
           })()}
 
           {/* Lista de Resultados de Santos */}
           <div 
-            className={`flex flex-col gap-2.5 animate-in fade-in duration-300 transition-opacity ${
+            className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6 animate-in fade-in duration-300 transition-opacity ${
               isPending ? 'opacity-50' : 'opacity-100'
             }`}
           >
@@ -629,7 +775,7 @@ export default function SantoralClient({
           </div>
 
           {/* Lista de las 12 Oraciones Fundamentales */}
-          <div className="flex flex-col gap-2.5 mt-1">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6 mt-1">
             {CATECHISM_PRAYERS.map((prayer) => {
               const trans = getCatechismPrayerData(prayer.id, locale);
               const title = trans?.title || prayer.canonical_name;
@@ -906,14 +1052,6 @@ function CatechismPrayerDetail({
             title="Ver en Latín"
           >
             LAT {useLatin ? '✓' : ''}
-          </button>
-
-          <ThemeToggle />
-          <button
-            onClick={onClose}
-            className="p-2 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
-          >
-            <X size={20} />
           </button>
         </div>
       </header>

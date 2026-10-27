@@ -56,7 +56,7 @@ export async function lightCandleAction({
     const isCustodio = Boolean(
       custodian &&
       custodian.is_active &&
-      (custodian.role === 'custodio' || custodian.role === 'custodian' || custodian.role === 'pastoral')
+      (custodian.role === 'custodio' || custodian.role === 'custodian' || custodian.role === 'parish' || custodian.role === 'pastoral')
     );
 
     const candleDurationMs = isCustodio

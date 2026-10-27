@@ -4,7 +4,16 @@
  * con consentimiento explícito del usuario y persistencia local reactiva.
  */
 
-export type ReminderType = 'novena' | 'candle' | 'rosary' | 'devotional_morning' | 'devotional_evening';
+import { supabase } from '@/lib/supabase/client';
+
+export type ReminderType = 
+  | 'novena' 
+  | 'candle' 
+  | 'rosary' 
+  | 'devotional_morning' 
+  | 'devotional_evening'
+  | 'patron_feast_prior'
+  | 'patron_feast_day';
 
 export interface PrayerReminder {
   id: string;
@@ -73,6 +82,16 @@ export function calculateReminderProgress(reminder: PrayerReminder, todayStr?: s
       totalDays: 1,
       isCompletedToday,
       isExpired
+    };
+  }
+
+  if (reminder.type === 'patron_feast_prior' || reminder.type === 'patron_feast_day') {
+    const isCompleted = reminder.completedDays.includes(today) || !reminder.enabled;
+    return {
+      currentDay: 1,
+      totalDays: 1,
+      isCompletedToday: isCompleted,
+      isExpired: isCompleted
     };
   }
 
@@ -187,14 +206,18 @@ export function markReminderDayCompleted(id: string, dateStr?: string): void {
   saveReminders(updated);
 }
 
-// Mensajes solemnes y litúrgicos en los 6 idiomas oficiales
-export const REMINDER_MESSAGES: Record<string, {
+export interface ReminderMessageTemplates {
   novena: (day: number, total: number, title: string) => { title: string; body: string };
   candle: (day: number, total: number, title: string) => { title: string; body: string };
   rosary: (title: string) => { title: string; body: string };
   devotional_morning: () => { title: string; body: string };
   devotional_evening: () => { title: string; body: string };
-}> = {
+  patron_feast_prior: (name: string) => { title: string; body: string };
+  patron_feast_day: (name: string) => { title: string; body: string };
+}
+
+// Mensajes solemnes y litúrgicos en los 8 idiomas oficiales
+export const REMINDER_MESSAGES: Record<string, ReminderMessageTemplates> = {
   es: {
     novena: (day, total, title) => ({
       title: 'LumenPax — Novena',
@@ -215,6 +238,14 @@ export const REMINDER_MESSAGES: Record<string, {
     devotional_evening: () => ({
       title: 'LumenPax — Devocionario',
       body: '🌙 Antes de descansar, entrega tu día en paz con tu Oración de la Noche.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Festividad Patronal',
+      body: `🕊️ Faltan 3 días para la festividad de ${name}. Prepara tu corazón en oración.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — ¡Gran Festividad!',
+      body: `🎉 ¡Hoy celebramos a ${name}! Únete en oración en tu altar.`
     })
   },
   en: {
@@ -237,6 +268,14 @@ export const REMINDER_MESSAGES: Record<string, {
     devotional_evening: () => ({
       title: 'LumenPax — Devotional',
       body: '🌙 Before resting, surrender your day in peace with your Night Prayer.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Patron Feast',
+      body: `🕊️ 3 days until the feast of ${name}. Prepare your heart in prayer.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Feast Day!',
+      body: `🎉 Today we celebrate ${name}! Join in prayer at your altar.`
     })
   },
   pt: {
@@ -259,6 +298,14 @@ export const REMINDER_MESSAGES: Record<string, {
     devotional_evening: () => ({
       title: 'LumenPax — Devocionário',
       body: '🌙 Antes de descansar, entregue o seu dia em paz com sua Oração da Noite.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Festa do Padroeiro',
+      body: `🕊️ Faltam 3 dias para a festa de ${name}. Prepare o seu coração em oração.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Dia de Festa!',
+      body: `🎉 Hoje celebramos ${name}! Una-se em oração no seu altar.`
     })
   },
   it: {
@@ -281,6 +328,14 @@ export const REMINDER_MESSAGES: Record<string, {
     devotional_evening: () => ({
       title: 'LumenPax — Devozionale',
       body: '🌙 Prima di riposare, affida la tua giornata in pace con la tua Preghiera della Sera.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Festa Patronale',
+      body: `🕊️ Mancano 3 giorni alla festa di ${name}. Prepara il tuo cuore nella preghiera.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Giorno di Festa!',
+      body: `🎉 Oggi celebriamo ${name}! Unisciti in preghiera al tuo altare.`
     })
   },
   fr: {
@@ -303,6 +358,14 @@ export const REMINDER_MESSAGES: Record<string, {
     devotional_evening: () => ({
       title: 'LumenPax — Dévotionnaire',
       body: '🌙 Avant de vous reposer, confiez votre journée en paix avec votre Prière du Soir.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Fête Patronale',
+      body: `🕊️ Plus que 3 jours avant la fête de ${name}. Préparez votre cœur dans la prière.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Jour de Fête !',
+      body: `🎉 Aujourd'hui nous fêtons ${name} ! Unissez-vous dans la prière à votre autel.`
     })
   },
   pl: {
@@ -325,6 +388,74 @@ export const REMINDER_MESSAGES: Record<string, {
     devotional_evening: () => ({
       title: 'LumenPax — Modlitewnik',
       body: '🌙 Przed snem oddaj swój dzień w pokoju podczas Modlitwy Wieczornej.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Święto Patrona',
+      body: `🕊️ Za 3 dni przypada święto: ${name}. Przygotuj swoje serce na modlitwie.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Dzień Święta!',
+      body: `🎉 Dziś wspominamy ${name}! Połącz się w modlitwie przy swoim ołtarzu.`
+    })
+  },
+  de: {
+    novena: (day, total, title) => ({
+      title: 'LumenPax — Novene',
+      body: `🕯️ Tag ${day} von ${total}: Zeit des Friedens für dein Gebet für „${title}“.`
+    }),
+    candle: (day, total, title) => ({
+      title: 'LumenPax — Gebetskerze',
+      body: `🕯️ Tag ${day} von ${total}: Deine Kerze brennt noch immer. Ein Moment des Gebets für „${title}“.`
+    }),
+    rosary: (title) => ({
+      title: 'LumenPax — Heiliger Rosenkranz',
+      body: `📿 Es ist Zeit für das Gebet des Heiligen Rosenkranzes (${title}).`
+    }),
+    devotional_morning: () => ({
+      title: 'LumenPax — Andachtsbuch',
+      body: '☀️ Guten Morgen im Herrn. Dein Morgengebet erwartet dich am Altar.'
+    }),
+    devotional_evening: () => ({
+      title: 'LumenPax — Andachtsbuch',
+      body: '🌙 Bevor du ruhst, übergib deinen Tag im Frieden mit deinem Abendgebet.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Patronatsfest',
+      body: `🕊️ In 3 Tagen feiern wir ${name}. Bereite dein Herz im Gebet vor.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Festtag!',
+      body: `🎉 Heute feiern wir das Fest von ${name}! Schließe dich im Gebet an deinem Altar an.`
+    })
+  },
+  tl: {
+    novena: (day, total, title) => ({
+      title: 'LumenPax — Nobena',
+      body: `🕯️ Araw ${day} ng ${total}: Sandali ng kapayapaan upang manalangin para sa "${title}".`
+    }),
+    candle: (day, total, title) => ({
+      title: 'LumenPax — Kandila ng Panalangin',
+      body: `🕯️ Araw ${day} ng ${total}: Patuloy na may sindi ang iyong kandila. Sandali ng panalangin para sa "${title}".`
+    }),
+    rosary: (title) => ({
+      title: 'LumenPax — Banal na Rosaryo',
+      body: `📿 Oras na ng pagninilay upang magdasal ng Banal na Rosaryo (${title}).`
+    }),
+    devotional_morning: () => ({
+      title: 'LumenPax — Aklat ng Panalangin',
+      body: '☀️ Magandang umaga sa Panginoon. Naghihintay ang iyong Panalangin sa Umaga sa Dambana.'
+    }),
+    devotional_evening: () => ({
+      title: 'LumenPax — Aklat ng Panalangin',
+      body: '🌙 Bago magpahinga, ialay ang iyong araw sa kapayapaan sa Panalangin sa Gabi.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Nalalapit na Kapistahan',
+      body: `🕊️ May 3 araw na lamang bago ang kapistahan ni ${name}. Ihanda ang iyong puso sa panalangin.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Araw ng Kapistahan!',
+      body: `🎉 Ngayon ay ipinagdiriwang natin si ${name}! Makiisa sa panalangin sa iyong dambana.`
     })
   }
 };
@@ -445,14 +576,26 @@ export async function checkAndTriggerDueReminders(locale: string = 'es'): Promis
           notifPayload = msgs.devotional_evening();
           targetUrl = `/${locale}`;
           break;
+        case 'patron_feast_prior':
+          if (r.startDate && today !== r.startDate) return r;
+          notifPayload = msgs.patron_feast_prior(r.title);
+          targetUrl = `/${locale}`;
+          break;
+        case 'patron_feast_day':
+          if (r.startDate && today !== r.startDate) return r;
+          notifPayload = msgs.patron_feast_day(r.title);
+          targetUrl = `/${locale}`;
+          break;
       }
 
       if (notifPayload) {
         triggerNotification(notifPayload.title, notifPayload.body, targetUrl);
         triggeredCount++;
         hasUpdates = true;
+        const isOneShot = r.type === 'patron_feast_prior' || r.type === 'patron_feast_day';
         return {
           ...r,
+          enabled: isOneShot ? false : r.enabled,
           lastNotifiedDate: today
         };
       }
@@ -474,6 +617,11 @@ let tickerSubscribers = 0;
 export function startPrayerRemindersTicker(locale: string = 'es'): () => void {
   if (typeof window === 'undefined') return () => {};
 
+  // Programar o actualizar recordatorios de festividades patronales de forma silenciosa
+  try {
+    schedulePatronFeastReminders(undefined, locale);
+  } catch {}
+
   // Ejecutar verificación inmediata al cargar
   checkAndTriggerDueReminders(locale);
 
@@ -493,4 +641,232 @@ export function startPrayerRemindersTicker(locale: string = 'es'): () => void {
       tickerInterval = null;
     }
   };
+}
+
+/**
+ * Lee del localStorage el Santo Patrono y la Advocación Mariana seleccionados para el Altar.
+ * Cruza los nombres con el catálogo de santos (o el mapeo litúrgico universal) para obtener sus feast_date ('MM-DD').
+ * Agenda automáticamente dos recordatorios (Web Notifications / Service Worker):
+ *   1. Aviso Previo: 3 días antes de la festividad litúrgica (09:00 AM)
+ *   2. Aviso del Día: El mismo día de la festividad (08:00 AM)
+ */
+export function schedulePatronFeastReminders(
+  catalog?: any[],
+  locale: string = 'es'
+): { scheduled: number; patronsFound: string[] } {
+  if (typeof window === 'undefined') {
+    return { scheduled: 0, patronsFound: [] };
+  }
+
+  try {
+    const parseStorageItem = (key: string): { id?: string; title?: string } | null => {
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      try {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed === 'object' && parsed !== null) {
+          return { id: parsed.id, title: parsed.title || parsed.canonical_name };
+        }
+        if (typeof parsed === 'string') return { title: parsed };
+      } catch {
+        return { title: raw };
+      }
+      return null;
+    };
+
+    const patron = parseStorageItem('patron_saint');
+    const marian = parseStorageItem('marian_devotion');
+
+    const devotionsToSchedule: Array<{ id?: string; title: string; kind: 'patron' | 'marian' }> = [];
+    if (patron?.title || patron?.id) {
+      devotionsToSchedule.push({ id: patron.id, title: patron.title || '', kind: 'patron' });
+    }
+    if (marian?.title || marian?.id) {
+      devotionsToSchedule.push({ id: marian.id, title: marian.title || '', kind: 'marian' });
+    }
+
+    if (devotionsToSchedule.length === 0) {
+      return { scheduled: 0, patronsFound: [] };
+    }
+
+    const activeCatalog = Array.isArray(catalog) && catalog.length > 0 
+      ? catalog 
+      : (typeof window !== 'undefined' && (window as any).__LUMENPAX_SAINTS_CATALOG) || [];
+
+    const findFeastDate = (item: { id?: string; title: string }): { saintId: string; title: string; feastDate: string } | null => {
+      const cleanTitle = (item.title || '').trim().toLowerCase();
+      const cleanId = (item.id || '').trim();
+
+      // Búsqueda en catálogo provisto
+      if (activeCatalog.length > 0) {
+        const match = activeCatalog.find((s: any) => {
+          if (cleanId && s.id === cleanId) return true;
+          const sTitle = (s.title || '').toLowerCase();
+          const sCanon = (s.canonical_name || '').toLowerCase();
+          if (cleanTitle) {
+            return sTitle === cleanTitle || sCanon === cleanTitle || sTitle.includes(cleanTitle) || cleanTitle.includes(sTitle);
+          }
+          return false;
+        });
+        if (match?.feast_date) {
+          return {
+            saintId: match.id || cleanId || 'patron',
+            title: match.title || item.title,
+            feastDate: match.feast_date
+          };
+        }
+      }
+
+      // Mapeo litúrgico universal de fechas fijas para devociones comunes
+      const CANONICAL_FEASTS: Record<string, string> = {
+        'guadalupe': '12-12',
+        'carmen': '07-16',
+        'lourdes': '02-11',
+        'fatima': '05-13',
+        'aparecida': '10-12',
+        'pilar': '10-12',
+        'chiquinquira': '07-09',
+        'coromoto': '09-11',
+        'altagracia': '01-21',
+        'lujan': '05-08',
+        'copacabana': '08-05',
+        'san benito': '07-11',
+        'san jose': '03-19',
+        'san judas tadeo': '10-28',
+        'san pio': '09-23',
+        'padre pio': '09-23',
+        'san francisco': '10-04',
+        'san antonio': '06-13',
+        'san juan pablo ii': '10-22',
+        'san charbel': '07-24',
+        'santa teresa': '10-01',
+        'santa rosa de lima': '08-23',
+        'san martin de porres': '11-03',
+        'san miguel': '09-29',
+        'sagrado corazon': '06-19',
+        'inmaculada': '12-08',
+        'medalla milagrosa': '11-27',
+        'desatanudos': '09-28',
+        'divina misericordia': '04-19'
+      };
+
+      for (const [key, fDate] of Object.entries(CANONICAL_FEASTS)) {
+        if (cleanTitle.includes(key)) {
+          return {
+            saintId: cleanId || `devotion_${key.replace(/\s+/g, '_')}`,
+            title: item.title,
+            feastDate: fDate
+          };
+        }
+      }
+
+      return null;
+    };
+
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    let scheduledCount = 0;
+    const patronsFound: string[] = [];
+
+    const scheduleDevotionPair = (feastInfo: { saintId: string; title: string; feastDate: string }): boolean => {
+      const [mmStr, ddStr] = feastInfo.feastDate.split('-');
+      const mm = parseInt(mmStr, 10);
+      const dd = parseInt(ddStr, 10);
+      if (isNaN(mm) || isNaN(dd)) return false;
+
+      // Calcular festividad en este año o próximo si ya pasó
+      let feastDateObj = new Date(currentYear, mm - 1, dd, 8, 0, 0, 0);
+      if (now.getTime() - feastDateObj.getTime() > 24 * 60 * 60 * 1000) {
+        feastDateObj = new Date(currentYear + 1, mm - 1, dd, 8, 0, 0, 0);
+      }
+
+      const targetYear = feastDateObj.getFullYear();
+      const feastDateStr = `${targetYear}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+
+      // Aviso previo: 3 días antes de la festividad (09:00 AM)
+      const priorDateObj = new Date(feastDateObj.getTime() - 3 * 24 * 60 * 60 * 1000);
+      const priorDateStr = `${priorDateObj.getFullYear()}-${String(priorDateObj.getMonth() + 1).padStart(2, '0')}-${String(priorDateObj.getDate()).padStart(2, '0')}`;
+
+      const safeKey = (feastInfo.saintId || feastInfo.title).replace(/[^a-zA-Z0-9_-]/g, '_');
+
+      // 1. Aviso Previo: 3 días antes
+      addOrUpdateReminder({
+        id: `patron_prior_${safeKey}`,
+        type: 'patron_feast_prior',
+        title: feastInfo.title,
+        time: '09:00',
+        startDate: priorDateStr,
+        totalDays: 1,
+        completedDays: [],
+        enabled: true,
+        referenceId: feastInfo.saintId
+      });
+
+      // 2. Aviso del Día: El mismo día de la festividad
+      addOrUpdateReminder({
+        id: `patron_day_${safeKey}`,
+        type: 'patron_feast_day',
+        title: feastInfo.title,
+        time: '08:00',
+        startDate: feastDateStr,
+        totalDays: 1,
+        completedDays: [],
+        enabled: true,
+        referenceId: feastInfo.saintId
+      });
+
+      return true;
+    };
+
+    // 1. Agendar devociones encontradas localmente en memoria o mapa canónico
+    devotionsToSchedule.forEach(dev => {
+      const feastInfo = findFeastDate(dev);
+      if (feastInfo) {
+        patronsFound.push(feastInfo.title);
+        if (scheduleDevotionPair(feastInfo)) {
+          scheduledCount += 2;
+        }
+      }
+    });
+
+    // 2. Cruzar con la tabla saints_catalog de Supabase para devociones no resueltas
+    if (typeof window !== 'undefined' && supabase) {
+      const unresolved = devotionsToSchedule.filter(dev => !findFeastDate(dev));
+      if (unresolved.length > 0) {
+        (async () => {
+          try {
+            const { data: dbSaints } = await supabase
+              .from('saints_catalog')
+              .select('id, canonical_name, feast_date');
+
+            if (dbSaints && dbSaints.length > 0) {
+              unresolved.forEach(dev => {
+                const cleanTitle = (dev.title || '').trim().toLowerCase();
+                const cleanId = (dev.id || '').trim();
+                const match = dbSaints.find((s: any) => {
+                  if (cleanId && s.id === cleanId) return true;
+                  const sCanon = (s.canonical_name || '').toLowerCase();
+                  return sCanon === cleanTitle || sCanon.includes(cleanTitle) || cleanTitle.includes(sCanon);
+                });
+                if (match?.feast_date) {
+                  scheduleDevotionPair({
+                    saintId: match.id || cleanId || 'patron',
+                    title: dev.title,
+                    feastDate: match.feast_date
+                  });
+                }
+              });
+            }
+          } catch (err: unknown) {
+            console.warn('[PrayerReminders] Error consultando saints_catalog en Supabase:', err);
+          }
+        })();
+      }
+    }
+
+    return { scheduled: scheduledCount, patronsFound };
+  } catch (err) {
+    console.warn('[PrayerReminders] Error agendando recordatorios de patrono:', err);
+    return { scheduled: 0, patronsFound: [] };
+  }
 }

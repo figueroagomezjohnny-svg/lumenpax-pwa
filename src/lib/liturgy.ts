@@ -425,7 +425,7 @@ function getLiturgicalCycle(date: Date, locale: string = 'es'): string {
   return `Ciclo ${cycleLetter} • Año ${isEven ? 'II (Par)' : 'I (Impar)'}`;
 }
 
-function translateRank(rawRank: string | undefined, locale: string): string {
+export function translateRank(rawRank: string | undefined, locale: string): string {
   if (!rawRank) return '';
   const key = rawRank.toLowerCase().replace(/\s+/g, '_');
   let mappedKey = key;
@@ -967,7 +967,7 @@ const SAINTS_NAMES_ES: [RegExp, string][] = [
   [/\bTitus\b/gi, 'Tito']
 ];
 
-function translateCelebrationTitle(title: string, locale: string = 'es'): string {
+export function translateCelebrationTitle(title: string, locale: string = 'es'): string {
   if (!title) return '';
   if (locale === 'en') return title;
 
@@ -992,6 +992,8 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
     if (locale === 'it') return `${day} della ${n}ª settimana del Tempo Ordinario`;
     if (locale === 'fr') return `${day} de la ${n}e semaine du Temps Ordinaire`;
     if (locale === 'pl') return `${day} ${n}. tygodnia Zwykłego`;
+    if (locale === 'de') return `${day} der ${n}. Woche im Jahreskreis`;
+    if (locale === 'tl') return `${day} ng ika-${n} linggo sa Karaniwang Panahon`;
     return `${day} de la ${n}ª semana del Tiempo Ordinario`;
   }
 
@@ -1006,6 +1008,8 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
     if (locale === 'it') return `${day} della ${n}ª settimana di Avvento`;
     if (locale === 'fr') return `${day} de la ${n}e semaine de l'Avent`;
     if (locale === 'pl') return `${day} ${n}. tygodnia Adwentu`;
+    if (locale === 'de') return `${day} der ${n}. Adventswoche`;
+    if (locale === 'tl') return `${day} ng ika-${n} linggo ng Adbiyento`;
     return `${day} de la ${n}ª semana de Adviento`;
   }
 
@@ -1020,6 +1024,8 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
     if (locale === 'it') return `${day} della ${n}ª settimana di Quaresima`;
     if (locale === 'fr') return `${day} de la ${n}e semaine de Carême`;
     if (locale === 'pl') return `${day} ${n}. tygodnia Wielkiego Postu`;
+    if (locale === 'de') return `${day} der ${n}. Fastenwoche`;
+    if (locale === 'tl') return `${day} ng ika-${n} linggo ng Kuwaresma`;
     return `${day} de la ${n}ª semana de Cuaresma`;
   }
 
@@ -1034,6 +1040,8 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
     if (locale === 'it') return `${day} della ${n}ª semana di Pasqua`;
     if (locale === 'fr') return `${day} de la ${n}e semaine de Pâques`;
     if (locale === 'pl') return `${day} ${n}. tygodnia Wielkanocnego`;
+    if (locale === 'de') return `${day} der ${n}. Osterwoche`;
+    if (locale === 'tl') return `${day} ng ika-${n} linggo ng Pasko ng Muling Pagkabuhay`;
     return `${day} de la ${n}ª semana de Pascua`;
   }
 
@@ -1046,6 +1054,8 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
     if (locale === 'it') return `${n}ª Domenica del Tempo Ordinario`;
     if (locale === 'fr') return `${n}e Dimanche du Temps Ordinaire`;
     if (locale === 'pl') return `${n}. Niedziela Zwykła`;
+    if (locale === 'de') return `${n}. Sonntag im Jahreskreis`;
+    if (locale === 'tl') return `Ika-${n} Linggo sa Karaniwang Panahon`;
     return `${n}º Domingo del Tiempo Ordinario`;
   }
 
@@ -1057,6 +1067,8 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
     if (locale === 'it') return `${n}ª Domenica di Avvento`;
     if (locale === 'fr') return `${n}e Dimanche de l'Avent`;
     if (locale === 'pl') return `${n}. Niedziela Adwentu`;
+    if (locale === 'de') return `${n}. Adventssonntag`;
+    if (locale === 'tl') return `Ika-${n} Linggo ng Adbiyento`;
     return `${n}º Domingo de Adviento`;
   }
 
@@ -1068,6 +1080,8 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
     if (locale === 'it') return `${n}ª Domenica di Quaresima`;
     if (locale === 'fr') return `${n}e Dimanche de Carême`;
     if (locale === 'pl') return `${n}. Niedziela Wielkiego Postu`;
+    if (locale === 'de') return `${n}. Fastensonntag`;
+    if (locale === 'tl') return `Ika-${n} Linggo ng Kuwaresma`;
     return `${n}º Domingo de Cuaresma`;
   }
 
@@ -1079,6 +1093,8 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
     if (locale === 'it') return `${n}ª Domenica di Pasqua`;
     if (locale === 'fr') return `${n}e Dimanche de Pâques`;
     if (locale === 'pl') return `${n}. Niedziela Wielkanocna`;
+    if (locale === 'de') return `${n}. Sonntag der Osterzeit`;
+    if (locale === 'tl') return `Ika-${n} Linggo ng Pasko ng Muling Pagkabuhay`;
     return `${n}º Domingo de Pascua`;
   }
 
@@ -1092,6 +1108,8 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
     if (locale === 'it') return `${day} dopo le Ceneri`;
     if (locale === 'fr') return `${day} après les Cendres`;
     if (locale === 'pl') return `${day} po Popielcu`;
+    if (locale === 'de') return `${day} nach Aschermittwoch`;
+    if (locale === 'tl') return `${day} pagkatapos ng Miyerkules ng Abo`;
     return `${day} después de Ceniza`;
   }
 
@@ -1105,19 +1123,21 @@ function translateCelebrationTitle(title: string, locale: string = 'es'): string
     if (locale === 'it') return `${day} nell'Ottava di Pasqua`;
     if (locale === 'fr') return `${day} dans l'Octave de Pâques`;
     if (locale === 'pl') return `${day} w Oktawie Wielkanocnej`;
+    if (locale === 'de') return `${day} in der Osteroktav`;
+    if (locale === 'tl') return `${day} sa Walong-Araw ng Pasko ng Pagkabuhay`;
     return `${day} de la Octava de Pascua`;
   }
 
   // 9. Prefixes like "Memorial of", "Feast of", "Solemnity of"
   let prefix = '';
   if (/^Memorial of /i.test(clean)) {
-    prefix = locale === 'pt' ? 'Memória de ' : locale === 'it' ? 'Memoria di ' : locale === 'fr' ? 'Mémoire de ' : locale === 'pl' ? 'Wspomnienie ' : 'Memoria de ';
+    prefix = locale === 'pt' ? 'Memória de ' : locale === 'it' ? 'Memoria di ' : locale === 'fr' ? 'Mémoire de ' : locale === 'pl' ? 'Wspomnienie ' : locale === 'de' ? 'Gedenktag ' : locale === 'tl' ? 'Paggunita sa ' : 'Memoria de ';
     clean = clean.replace(/^Memorial of /i, '');
   } else if (/^Feast of /i.test(clean)) {
-    prefix = locale === 'pt' ? 'Festa de ' : locale === 'it' ? 'Festa di ' : locale === 'fr' ? 'Fête de ' : locale === 'pl' ? 'Święto ' : 'Fiesta de ';
+    prefix = locale === 'pt' ? 'Festa de ' : locale === 'it' ? 'Festa di ' : locale === 'fr' ? 'Fête de ' : locale === 'pl' ? 'Święto ' : locale === 'de' ? 'Fest ' : locale === 'tl' ? 'Pista ng ' : 'Fiesta de ';
     clean = clean.replace(/^Feast of /i, '');
   } else if (/^Solemnity of /i.test(clean)) {
-    prefix = locale === 'pt' ? 'Solenidade de ' : locale === 'it' ? 'Solennità di ' : locale === 'fr' ? 'Solennité de ' : locale === 'pl' ? 'Uroczystość ' : 'Solemnidad de ';
+    prefix = locale === 'pt' ? 'Solenidade de ' : locale === 'it' ? 'Solennità di ' : locale === 'fr' ? 'Solennité de ' : locale === 'pl' ? 'Uroczystość ' : locale === 'de' ? 'Hochfest ' : locale === 'tl' ? 'Dakilang Kapistahan ng ' : 'Solemnidad de ';
     clean = clean.replace(/^Solemnity of /i, '');
   }
 
@@ -1351,3 +1371,213 @@ export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date):
 
   return getCachedDailyLiturgy(locale, dateIso, year, month, day);
 }
+
+/**
+ * Helper puro que calcula la estación litúrgica según el Calendario Romano General
+ * para proyectar el halo ambiental sutil detrás del Crucifijo
+ * (Morado en Adviento/Cuaresma, Dorado #D4AF37 en Navidad/Pascua, Verde esmeralda profundo en Tiempo Ordinario).
+ */
+export function getLiturgicalSeasonColor(targetDate: Date = new Date()): {
+  season: 'advent' | 'lent' | 'christmas' | 'easter' | 'ordinary';
+  color: LiturgicalColor;
+  hex: string;
+  name: Record<string, string>;
+  seasonName: Record<string, string>;
+} {
+  const date = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
+  const year = date.getFullYear();
+
+  // Algoritmo Meeus/Jones/Butcher para Domingo de Pascua Gregoriano
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const easterMonth = Math.floor((h + l - 7 * m + 114) / 31) - 1; // 0-indexed (2=Marzo, 3=Abril)
+  const easterDay = ((h + l - 7 * m + 114) % 31) + 1;
+  const easterSunday = new Date(year, easterMonth, easterDay);
+
+  // Cuaresma: Miércoles de Ceniza (46 días antes) hasta Sábado Santo
+  const ashWednesday = new Date(easterSunday);
+  ashWednesday.setDate(easterSunday.getDate() - 46);
+  const holySaturday = new Date(easterSunday);
+  holySaturday.setDate(easterSunday.getDate() - 1);
+
+  // Pascua: Domingo de Resurrección hasta Domingo de Pentecostés (49 días después)
+  const pentecost = new Date(easterSunday);
+  pentecost.setDate(easterSunday.getDate() + 49);
+
+  // Adviento: 4 domingos antes de Navidad (Nov/Dic)
+  const christmas = new Date(year, 11, 25);
+  const christmasDayOfWeek = christmas.getDay();
+  const fourthSundayAdvent = new Date(year, 11, 25 - (christmasDayOfWeek === 0 ? 7 : christmasDayOfWeek));
+  const firstSundayAdvent = new Date(fourthSundayAdvent);
+  firstSundayAdvent.setDate(fourthSundayAdvent.getDate() - 21);
+  const christmasEve = new Date(year, 11, 24);
+
+  // Fin del ciclo navideño (Bautismo del Señor, aprox 13 de enero)
+  const baptismOfTheLord = new Date(year, 0, 13);
+
+  const currentMs = date.getTime();
+
+  // 1. Cuaresma (Lent) - Morado
+  if (currentMs >= ashWednesday.getTime() && currentMs <= holySaturday.getTime()) {
+    return {
+      season: 'lent',
+      color: 'purple',
+      hex: '#7E22CE',
+      name: {
+        es: 'Morado (Cuaresma)',
+        en: 'Purple (Lent)',
+        pt: 'Roxo (Quaresma)',
+        it: 'Viola (Quaresima)',
+        fr: 'Violet (Carême)',
+        pl: 'Fioletowy (Wielki Post)',
+        de: 'Violett (Fastenzeit)',
+        tl: 'Lila (Kwaresma)',
+        la: 'Violaceus (Quadragesima)'
+      },
+      seasonName: {
+        es: 'Cuaresma',
+        en: 'Lent',
+        pt: 'Quaresma',
+        it: 'Quaresima',
+        fr: 'Carême',
+        pl: 'Wielki Post',
+        de: 'Fastenzeit',
+        tl: 'Kwaresma',
+        la: 'Quadragesima'
+      }
+    };
+  }
+
+  // 2. Pascua (Easter) - Dorado #D4AF37
+  if (currentMs >= easterSunday.getTime() && currentMs <= pentecost.getTime()) {
+    return {
+      season: 'easter',
+      color: 'white',
+      hex: '#D4AF37',
+      name: {
+        es: 'Dorado (Tiempo Pascual)',
+        en: 'Gold (Easter Season)',
+        pt: 'Dourado (Tempo Pascal)',
+        it: 'Oro (Tempo Pasquale)',
+        fr: 'Or (Temps Pascal)',
+        pl: 'Złoty (Okres Wielkanocny)',
+        de: 'Gold (Osterzeit)',
+        tl: 'Ginto (Panahon ng Pasko ng Muling Pagkabuhay)',
+        la: 'Aureus (Tempus Paschale)'
+      },
+      seasonName: {
+        es: 'Tiempo Pascual',
+        en: 'Easter Season',
+        pt: 'Tempo Pascal',
+        it: 'Tempo Pasquale',
+        fr: 'Temps Pascal',
+        pl: 'Okres Wielkanocny',
+        de: 'Osterzeit',
+        tl: 'Panahon ng Pasko ng Pagkabuhay',
+        la: 'Tempus Paschale'
+      }
+    };
+  }
+
+  // 3. Adviento (Advent) - Morado
+  if (currentMs >= firstSundayAdvent.getTime() && currentMs <= christmasEve.getTime()) {
+    return {
+      season: 'advent',
+      color: 'purple',
+      hex: '#7E22CE',
+      name: {
+        es: 'Morado (Adviento)',
+        en: 'Purple (Advent)',
+        pt: 'Roxo (Advento)',
+        it: 'Viola (Avvento)',
+        fr: 'Violet (Avent)',
+        pl: 'Fioletowy (Adwent)',
+        de: 'Violett (Advent)',
+        tl: 'Lila (Adbiyento)',
+        la: 'Violaceus (Adventus)'
+      },
+      seasonName: {
+        es: 'Adviento',
+        en: 'Advent',
+        pt: 'Advento',
+        it: 'Avvento',
+        fr: 'Avent',
+        pl: 'Adwent',
+        de: 'Advent',
+        tl: 'Adbiyento',
+        la: 'Adventus'
+      }
+    };
+  }
+
+  // 4. Navidad (Christmas) - Dorado #D4AF37
+  if (currentMs >= christmas.getTime() || currentMs <= baptismOfTheLord.getTime()) {
+    return {
+      season: 'christmas',
+      color: 'white',
+      hex: '#D4AF37',
+      name: {
+        es: 'Dorado (Navidad)',
+        en: 'Gold (Christmas)',
+        pt: 'Dourado (Natal)',
+        it: 'Oro (Natale)',
+        fr: 'Or (Noël)',
+        pl: 'Złoty (Boże Narodzenie)',
+        de: 'Gold (Weihnachten)',
+        tl: 'Ginto (Pasko)',
+        la: 'Aureus (Nativitas Domini)'
+      },
+      seasonName: {
+        es: 'Navidad',
+        en: 'Christmas',
+        pt: 'Natal',
+        it: 'Natale',
+        fr: 'Noël',
+        pl: 'Boże Narodzenie',
+        de: 'Weihnachten',
+        tl: 'Pasko',
+        la: 'Nativitas'
+      }
+    };
+  }
+
+  // 5. Tiempo Ordinario (Ordinary Time) - Verde esmeralda profundo
+  return {
+    season: 'ordinary',
+    color: 'green',
+    hex: '#1D5A3A',
+    name: {
+      es: 'Verde (Tiempo Ordinario)',
+      en: 'Green (Ordinary Time)',
+      pt: 'Verde (Tempo Comum)',
+      it: 'Verde (Tempo Ordinario)',
+      fr: 'Vert (Temps Ordinaire)',
+      pl: 'Zielony (Okres Zwykły)',
+      de: 'Grün (Jahreskreis)',
+      tl: 'Luntian (Karaniwang Panahon)',
+      la: 'Viridis (Tempus per Annum)'
+    },
+    seasonName: {
+      es: 'Tiempo Ordinario',
+      en: 'Ordinary Time',
+      pt: 'Tempo Comum',
+      it: 'Tempo Ordinario',
+      fr: 'Temps Ordinaire',
+      pl: 'Okres Zwykły',
+      de: 'Jahreskreis',
+      tl: 'Karaniwang Panahon',
+      la: 'Tempus per Annum'
+    }
+  };
+}
+

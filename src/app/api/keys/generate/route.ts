@@ -32,11 +32,15 @@ export async function POST(request: Request) {
     }
 
     const owner = await findCustodianByKey(ownerKey);
-    if (
-      !owner ||
-      !owner.is_active ||
-      (owner.role !== 'custodio' && owner.role !== 'custodian' && owner.role !== 'pastoral')
-    ) {
+    const isAuthorizedRole =
+      owner &&
+      owner.is_active &&
+      (owner.role === 'custodio' ||
+        owner.role === 'custodian' ||
+        owner.role === 'parish' ||
+        owner.role === 'pastoral');
+
+    if (!isAuthorizedRole) {
       return NextResponse.json(
         { ok: false, error: 'Las llaves de acompañamiento son un beneficio exclusivo para custodios activos.' },
         { status: 403 }

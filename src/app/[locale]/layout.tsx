@@ -53,6 +53,8 @@ export const viewport: Viewport = {
   userScalable: false,
 };
 
+import { getDailyLiturgy } from "@/lib/liturgy";
+
 export default async function RootLayout({
   children,
   params,
@@ -61,7 +63,10 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const dict = await getDictionary(locale);
+  const [dict, liturgy] = await Promise.all([
+    getDictionary(locale),
+    getDailyLiturgy(locale).catch(() => null),
+  ]);
 
   return (
     <html
@@ -70,16 +75,17 @@ export default async function RootLayout({
       className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
       <head />
-      <body className="min-h-full flex flex-col font-sans bg-background text-text-main transition-colors duration-300 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+      <body className="min-h-full flex flex-col font-sans bg-background text-text-main transition-colors duration-300 pt-[env(safe-area-inset-top)]">
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
-          enableSystem
+          enableSystem={true}
           disableTransitionOnChange={false}
         >
           <AppState />
-          {children}
-          <BottomNav locale={locale} dict={dict.Nav || dict.nav} />
+          <BottomNav locale={locale} dict={dict.Nav || dict.nav} liturgy={liturgy}>
+            {children}
+          </BottomNav>
         </ThemeProvider>
       </body>
     </html>

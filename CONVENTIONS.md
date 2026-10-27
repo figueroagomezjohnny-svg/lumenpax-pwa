@@ -48,9 +48,9 @@ Decisión unánime: Se descartan de forma estricta los estilos de anticuario, mo
 - **Cero Citas Bíblicas Persuasivas**: Prohibido utilizar pasajes bíblicos con fines de persuasión económica en las secciones de sostenimiento.
 - **Plan Único de Custodio ($10 USD / mes = 15 Llaves)**: Queda prohibida cualquier mención a planes de $5 USD, "Nivel 1", "Nivel 2", 5 o 10 llaves. En LumenPax existen únicamente 3 asignaciones canónicas de cupo (`max_keys`):
   1. *Custodio Titular ($10 USD / mes)*: `role = 'custodian'`, `max_keys = 15` (única configuración de custodio donante).
-  2. *Ministerio Pastoral / Sacerdote*: `role = 'pastoral'`, `max_keys = 50`.
+  2. *Ministerio Sacerdotal / Parroquia*: `role = 'parish'`, `max_keys = 50`.
   3. *Beneficiario Invitado o Fondo Misionero*: `role = 'custodian'`, `max_keys = 0` (acceso pleno a beneficios sin generar sub-llaves).
-- **Activación 100% Automatizada por Pago**: Los custodios regulares NO se aprueban por correo manual. Se activan de forma instantánea y automatizada mediante Webhook Server-to-Server criptográfico (`/api/webhooks/payments`) al confirmarse el pago por la pasarela financiera. La emisión manual en Admin queda reservada exclusivamente para Cortesía Pastoral / Mecenazgo Especial.
+- **Activación 100% Automatizada por Pago**: Los custodios regulares NO se aprueban por correo manual. Se activan de forma instantánea y automatizada mediante Webhook Server-to-Server criptográfico (`/api/webhooks/payments`) al confirmarse el pago por la pasarela financiera. La emisión manual en Admin queda reservada exclusivamente para Cortesía Sacerdotal / Parroquial / Mecenazgo Especial.
 - **Beneficios de Custodia**: Mecenazgo Misionero & Fondo Fraterno, 15 Llaves de Acompañamiento Familiar, Creación de Círculos Cerrados de Oración, Devocionario Personal (Alba y Ocaso), Lámpara Votiva Continua, Acompañamiento Coral en Segundo Plano, hasta 3 intenciones simultáneas en el altar y acervo litúrgico descargable.
 
 ## 5. Módulo de Intercesión (`/[locale]/intercesion`)

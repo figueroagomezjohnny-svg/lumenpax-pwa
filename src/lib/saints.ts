@@ -1,6 +1,7 @@
 import { supabase } from './supabase'
 import { unstable_cache } from 'next/cache'
 import Fuse from 'fuse.js'
+import { translateCelebrationTitle, translateRank, getDailyLiturgy } from './liturgy'
 
 export type SaintCategory = 'mariana' | 'apostol' | 'martir' | 'doctor' | 'contemporaneo'
 
@@ -1739,6 +1740,321 @@ export async function getChronologicalSaintsCatalog(locale: string = 'es', today
   const catalog = await getSaintsCatalog(locale)
   return sortSaintsChronologically(catalog, todayMMDD)
 }
+
+/**
+ * Consulta en la tabla saints_catalog de Supabase los santos cuya feast_date coincide con targetMMDD ('MM-DD').
+ * Si hay múltiples coincidencias, prioriza la categoría mariana ('mariana') o selecciona uno al azar.
+ */
+export async function getFeastOfDayFromDb(
+  dateMMDD: string,
+  locale: string = 'es'
+): Promise<{ saint: SaintRecord | null; count: number }> {
+  try {
+    const cleanMMDD = (dateMMDD || getTodayMMDD()).trim();
+    const { data, error } = await supabase
+      .from('saints_catalog')
+      .select(`
+        id,
+        canonical_name,
+        feast_date,
+        category,
+        image_url,
+        saints_translations (
+          language_code,
+          title,
+          biography,
+          patronage,
+          prayer
+        )
+      `)
+      .eq('feast_date', cleanMMDD);
+
+    if (error || !data || data.length === 0) {
+      return { saint: null, count: 0 };
+    }
+
+    const rows = data as unknown as RawCatalogRow[];
+    // Priorizar categoría mariana ('mariana') si existen múltiples festividades el mismo día
+    const marian = rows.find(r => r.category === 'mariana');
+    const selected = marian || rows[Math.floor(Math.random() * rows.length)];
+
+    const translation = resolveSaintTranslation(selected.saints_translations, locale);
+    const formattedTitle = formatSaintTitle(translation?.title || selected.canonical_name, locale);
+    const prayer = formatSaintPrayer(selected.id, formattedTitle, translation?.prayer, locale);
+    const biography = formatSaintBiography(selected.id, formattedTitle, translation?.biography, locale);
+    const patronage = formatSaintPatronage(selected.id, formattedTitle, translation?.patronage, locale);
+
+    const record: SaintRecord = {
+      id: selected.id,
+      canonical_name: selected.canonical_name,
+      feast_date: selected.feast_date,
+      category: selected.category,
+      image_url: selected.image_url,
+      saints_translations: (selected.saints_translations as unknown as SaintTranslationRecord[]) || [],
+      title: formattedTitle,
+      biography,
+      patronage,
+      prayer,
+      language_code: translation?.language_code || locale,
+      formattedDate: formatFeastDate(selected.feast_date, locale),
+    };
+
+    return { saint: record, count: rows.length };
+  } catch (err) {
+    console.warn('[LumenPax] Error consultando festividad del día en BD:', err);
+    return { saint: null, count: 0 };
+  }
+}
+
+/**
+ * Selecciona el santo destacado para la Festividad del Día de forma sincrónica / reactiva:
+ * 1. Busca en allSaints los que coinciden con targetMMDD ('MM-DD').
+ * 2. Si hay múltiples, prioriza categoría 'mariana'; si no, elige uno al azar de los candidatos.
+ * 3. Si no hay coincidencia (edge case sin santo para hoy):
+ *    - Primero busca el Santo Patrono / Devoción Mariana del Altar del usuario.
+ *    - Si no existe, recurre por defecto a la Virgen de Guadalupe.
+ *    - Si todo falla, toma el primer santo del catálogo base.
+ */
+export interface HybridFeastResult {
+  saint: SaintRecord;
+  isExternal: boolean;
+  source: 'database' | 'external_calapi' | 'liturgy_engine';
+  celebrationRank?: string;
+  seasonName?: string;
+}
+
+/**
+ * MOTOR LITÚRGICO HÍBRIDO (365 DÍAS DE COBERTURA GARANTIZADA):
+ * PASO A (Búsqueda Local):
+ *   Busca primero en la tabla saints_catalog de Supabase (o en rawSaints) un santo
+ *   cuya feast_date coincida con la fecha actual ('MM-DD').
+ *   Si encuentra coincidencias, prioriza category === 'mariana' o muestra uno al azar.
+ * PASO B (Salvavidas API Externa):
+ *   Si la búsqueda local NO devuelve resultados para hoy (día vacío en la base de datos),
+ *   hace un fetch rápido a una API litúrgica pública como Calapi (probando http://calapi.inmaculee.org/api/v0/day/YYYY-MM-DD
+ *   con fallback a http://calapi.inadiutorium.cz y a la liturgia del día).
+ *   Extrae el nombre de la celebración principal de la API y lo formatea de forma digna.
+ *   (Nota: Para los datos de la API externa, no habrá biografía ni oración propia, solo la mención solemne de la festividad).
+ */
+export async function getHybridFeastOfDay(
+  locale: string = 'es',
+  targetDate?: Date,
+  rawSaints?: SaintRecord[]
+): Promise<HybridFeastResult> {
+  const dateObj = targetDate || new Date();
+  const year = dateObj.getFullYear();
+  const monthStr = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const dayStr = String(dateObj.getDate()).padStart(2, '0');
+  const mmdd = `${monthStr}-${dayStr}`;
+  const dateIso = `${year}-${monthStr}-${dayStr}`;
+
+  // -------------------------------------------------------------
+  // PASO A: Búsqueda Local en saints_catalog / rawSaints
+  // -------------------------------------------------------------
+  let localMatches: SaintRecord[] = [];
+  if (Array.isArray(rawSaints) && rawSaints.length > 0) {
+    localMatches = rawSaints.filter(s => s.feast_date === mmdd);
+  }
+
+  if (localMatches.length === 0) {
+    try {
+      const dbRes = await getFeastOfDayFromDb(mmdd, locale);
+      if (dbRes.saint) {
+        return {
+          saint: dbRes.saint,
+          isExternal: false,
+          source: 'database'
+        };
+      }
+    } catch (err) {
+      console.warn('[saints/hybrid] Error consultando Supabase:', err);
+    }
+  } else {
+    const marian = localMatches.find(s => s.category === 'mariana');
+    const picked = marian || localMatches[Math.floor(Math.random() * localMatches.length)];
+    return {
+      saint: picked,
+      isExternal: false,
+      source: 'database'
+    };
+  }
+
+  // -------------------------------------------------------------
+  // PASO B: Salvavidas API Externa (Calapi & Liturgia Oficial)
+  // -------------------------------------------------------------
+  try {
+    let externalTitle = '';
+    let celebrationRank = '';
+    let seasonName = '';
+
+    // Intento 1: Calapi inmaculee (con timeout rápido de 1.5s)
+    try {
+      const controller1 = new AbortController();
+      const tId1 = setTimeout(() => controller1.abort(), 1500);
+      const resInmaculee = await fetch(`http://calapi.inmaculee.org/api/v0/day/${dateIso}`, {
+        signal: controller1.signal,
+        next: { revalidate: 86400 }
+      });
+      clearTimeout(tId1);
+      if (resInmaculee.ok) {
+        const json1 = await resInmaculee.json();
+        const celeb = json1.celebrations?.[0];
+        if (celeb?.title) {
+          externalTitle = translateCelebrationTitle(celeb.title, locale);
+          celebrationRank = translateRank(celeb.rank, locale);
+          seasonName = json1.season || '';
+        }
+      }
+    } catch {}
+
+    // Intento 2: Calapi inadiutorium (con timeout de 2.5s)
+    if (!externalTitle) {
+      try {
+        const controller2 = new AbortController();
+        const tId2 = setTimeout(() => controller2.abort(), 2500);
+        const resInadiutorium = await fetch(
+          `http://calapi.inadiutorium.cz/api/v0/en/calendars/default/${year}/${parseInt(monthStr, 10)}/${parseInt(dayStr, 10)}`,
+          {
+            signal: controller2.signal,
+            next: { revalidate: 86400 }
+          }
+        );
+        clearTimeout(tId2);
+        if (resInadiutorium.ok) {
+          const json2 = await resInadiutorium.json();
+          const celeb = json2.celebrations?.[0];
+          if (celeb?.title) {
+            externalTitle = translateCelebrationTitle(celeb.title, locale);
+            celebrationRank = translateRank(celeb.rank, locale);
+            seasonName = json2.season || '';
+          }
+        }
+      } catch {}
+    }
+
+    // Intento 3: Liturgia diaria oficial ya traducida (Garantía de disponibilidad)
+    if (!externalTitle) {
+      const dailyLiturgy = await getDailyLiturgy(locale, dateObj);
+      externalTitle = dailyLiturgy.celebrationTitle;
+      celebrationRank = dailyLiturgy.celebrationRank || '';
+      seasonName = dailyLiturgy.seasonName;
+    }
+
+    const formattedDate = formatFeastDate(mmdd, locale);
+
+    const externalRecord: SaintRecord = {
+      id: `calapi-${dateIso}`,
+      canonical_name: externalTitle,
+      feast_date: mmdd,
+      category: 'liturgia',
+      image_url: null,
+      saints_translations: [],
+      title: externalTitle,
+      biography: '', // Sin biografía propia (API externa)
+      patronage: celebrationRank || seasonName || 'Calendario Litúrgico Oficial',
+      prayer: '',    // Sin oración propia (API externa)
+      language_code: locale,
+      formattedDate
+    };
+
+    return {
+      saint: externalRecord,
+      isExternal: true,
+      source: 'external_calapi',
+      celebrationRank,
+      seasonName
+    };
+  } catch (err) {
+    console.error('[saints/hybrid] Excepción en salvavidas litúrgico:', err);
+    const fallback = rawSaints?.[0] || BASE_SAINTS_FALLBACK[0];
+    return {
+      saint: fallback,
+      isExternal: false,
+      source: 'database'
+    };
+  }
+}
+
+/**
+ * Selecciona el santo destacado para la Festividad del Día de forma sincrónica / reactiva:
+ * 1. Busca en allSaints los que coinciden con targetMMDD ('MM-DD').
+ * 2. Si hay múltiples, prioriza categoría 'mariana'; si no, elige uno al azar de los candidatos.
+ * 3. Si no hay coincidencia local:
+ *    - Si se provee externalCelebrationTitle (de la API Calapi), genera la celebración externa digna.
+ *    - Si no, busca el Santo Patrono del Altar o la Virgen de Guadalupe.
+ */
+export function selectFeastOfDaySaint(
+  allSaints: SaintRecord[],
+  targetMMDD: string,
+  options?: {
+    userPatronId?: string | null;
+    userPatronTitle?: string | null;
+    externalCelebrationTitle?: string | null;
+    celebrationRank?: string | null;
+  }
+): { todaySaint: SaintRecord; isExactToday: boolean; isPatronFallback: boolean; isExternal: boolean } {
+  const cleanMMDD = (targetMMDD || getTodayMMDD()).trim();
+  const candidates = allSaints.filter(s => s.feast_date === cleanMMDD);
+
+  // 1. Coincidencia en la base de datos local
+  if (candidates.length > 0) {
+    const marian = candidates.find(s => s.category === 'mariana');
+    const picked = marian || candidates[Math.floor(Math.random() * candidates.length)] || candidates[0];
+    return { todaySaint: picked, isExactToday: true, isPatronFallback: false, isExternal: false };
+  }
+
+  // 2. Celebración litúrgica externa obtenida de Calapi
+  if (options?.externalCelebrationTitle) {
+    const extRecord: SaintRecord = {
+      id: `calapi-${cleanMMDD}`,
+      canonical_name: options.externalCelebrationTitle,
+      feast_date: cleanMMDD,
+      category: 'liturgia',
+      image_url: null,
+      saints_translations: [],
+      title: options.externalCelebrationTitle,
+      biography: '',
+      patronage: options.celebrationRank || 'Calendario Litúrgico Oficial',
+      prayer: '',
+      language_code: 'es',
+    };
+    return { todaySaint: extRecord, isExactToday: true, isPatronFallback: false, isExternal: true };
+  }
+
+  // 3. Fallback al patrono del altar
+  if (options?.userPatronId || options?.userPatronTitle) {
+    const patronId = options.userPatronId?.trim();
+    const patronTitle = options.userPatronTitle?.trim().toLowerCase();
+
+    const patronMatch = allSaints.find(s => {
+      if (patronId && s.id === patronId) return true;
+      if (patronTitle) {
+        const sTitle = s.title.toLowerCase();
+        const sCanon = s.canonical_name.toLowerCase();
+        return sTitle === patronTitle || sCanon === patronTitle || sTitle.includes(patronTitle) || patronTitle.includes(sTitle);
+      }
+      return false;
+    });
+
+    if (patronMatch) {
+      return { todaySaint: patronMatch, isExactToday: false, isPatronFallback: true, isExternal: false };
+    }
+  }
+
+  // 4. Fallback a Virgen de Guadalupe
+  const guadalupe = allSaints.find(s => 
+    s.id === 's-guadalupe' || 
+    s.canonical_name.toLowerCase().includes('guadalupe') || 
+    s.title.toLowerCase().includes('guadalupe')
+  );
+  if (guadalupe) {
+    return { todaySaint: guadalupe, isExactToday: false, isPatronFallback: false, isExternal: false };
+  }
+
+  // 5. Fallback de resguardo
+  return { todaySaint: allSaints[0] || BASE_SAINTS_FALLBACK[0], isExactToday: false, isPatronFallback: false, isExternal: false };
+}
+
 
 function getLocalizedFallback(locale: string): SaintRecord[] {
   return BASE_SAINTS_FALLBACK.map(s => {

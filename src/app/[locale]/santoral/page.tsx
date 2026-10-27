@@ -1,10 +1,18 @@
 import { headers } from 'next/headers';
 import SantoralClient from './SantoralClient';
 import { getDailyLiturgy } from '@/lib/liturgy';
-import { getSaintsCatalog, resolveTimezone, getUserLocalDate, sortSaintsChronologically, applyPinnedSaintsOrder } from '@/lib/saints';
+import { 
+  getSaintsCatalog, 
+  resolveTimezone, 
+  getUserLocalDate, 
+  sortSaintsChronologically, 
+  applyPinnedSaintsOrder,
+  getHybridFeastOfDay
+} from '@/lib/saints';
 import { getDictionary } from '../dictionaries';
 
-export const revalidate = 86400;
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function SantoralPage({ params }: { params?: Promise<{ locale: string }> }) {
   const { locale } = params ? await params : { locale: 'es' };
@@ -25,6 +33,9 @@ export default async function SantoralPage({ params }: { params?: Promise<{ loca
   // Obtener liturgia con la fecha exacta en la zona horaria del usuario
   const liturgy = await getDailyLiturgy(locale, localDateInfo.dateObj);
 
+  // Motor Litúrgico Híbrido (365 días): PASO A (Búsqueda Local) -> PASO B (Salvavidas API Externa Calapi)
+  const hybridFeast = await getHybridFeastOfDay(locale, localDateInfo.dateObj, rawSaints);
+
   // 2. Ordenamiento cronológico dinámico en el servidor:
   // Festividades del día de "hoy" y días inmediatamente posteriores (orden ascendente),
   // enviando al fondo de la lista las fechas de los meses que ya transcurrieron en el año en curso.
@@ -39,6 +50,8 @@ export default async function SantoralPage({ params }: { params?: Promise<{ loca
       country={country} 
       liturgy={liturgy} 
       initialSaints={initialSaints} 
+      initialTodaySaint={hybridFeast.saint}
+      isInitialExternal={hybridFeast.isExternal}
       locale={locale} 
       todayMMDD={localDateInfo.mmdd}
       userTimezone={userTimezone}

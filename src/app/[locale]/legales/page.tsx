@@ -16,7 +16,6 @@ import {
   Sparkles,
   Info
 } from 'lucide-react';
-import ThemeToggle from '@/components/ThemeToggle';
 import { getDictionary } from '../dictionaries';
 
 export const revalidate = 86400;
@@ -84,10 +83,9 @@ export default async function LegalesPage({
           </Link>
 
           <div className="flex items-center gap-2">
-            <span className="hidden sm:inline text-[11px] font-mono text-[#57534E] dark:text-[#A1A1AA] border border-[#E5DFD3] dark:border-[#27272A] px-2.5 py-1 rounded-full">
+            <span className="text-[11px] font-mono text-[#57534E] dark:text-[#A1A1AA] border border-[#E5DFD3] dark:border-[#27272A] px-2.5 py-1 rounded-full">
               {lDict.last_updated || "Revisión: Octubre 2026"}
             </span>
-            <ThemeToggle />
           </div>
         </div>
 

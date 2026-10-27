@@ -1250,12 +1250,12 @@ export default function BunkerAdminPage() {
                 </p>
               </div>
 
-              {/* Función Principal de Emisión Manual: Llave Pastoral */}
+              {/* Función Principal de Emisión Manual: Llave Parroquial */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
                   <h3 className="text-xs font-bold text-[#F4F4F5] uppercase tracking-wider">
-                    Función Principal — Ministerio Pastoral (Validación Humana vía buzon@lumenpax.com)
+                    Función Principal — Ministerio Sacerdotal (Validación Humana vía buzon@lumenpax.com)
                   </h3>
                 </div>
 
@@ -1273,10 +1273,10 @@ export default function BunkerAdminPage() {
                       </span>
                     </div>
                     <div className="font-serif font-bold text-lg text-[#F4F4F5] group-hover:text-[#D4AF37] transition-colors">
-                      + Generar Llave Pastoral (Sacerdote — 50 llaves)
+                      + Generar Llave Parroquial (Sacerdote — 50 llaves)
                     </div>
                     <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
-                      Emite una llave oficial `PASTOR-XXXX-XXXX` para párrocos, vicarios o directores espirituales. Concede 50 llaves de acompañamiento para feligreses y enfermos de su comunidad.
+                      Emite una llave oficial `PARROQ-XXXX-XXXX` para párrocos, vicarios o sacerdotes. Concede 50 llaves de acompañamiento para feligreses y enfermos de su comunidad.
                     </p>
                   </button>
                 </div>
@@ -1435,7 +1435,7 @@ export default function BunkerAdminPage() {
                     <div className="text-2xl font-serif font-bold text-[#F4F4F5]">
                       {telemetry?.pastoralCustodians.toLocaleString() || '0'}
                     </div>
-                    <div className="text-xs text-zinc-400 mt-0.5">Parroquias / Pastorales</div>
+                    <div className="text-xs text-zinc-400 mt-0.5">Parroquias / Sacerdotes</div>
                   </div>
                 </div>
 
@@ -1461,6 +1461,21 @@ export default function BunkerAdminPage() {
             {/* Sub-pestaña B: Curaduría del Santoral */}
             {subTabStation4 === 'santoral' && (
               <div className="space-y-6">
+                {/* Aviso Permanente: Política de Curaduría de Arte Sacro (Cero IA) */}
+                <div className="p-4 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/40 shadow-md flex items-start gap-3.5 text-left">
+                  <div className="w-8 h-8 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+                    <Shield size={16} className="text-[#D4AF37]" />
+                  </div>
+                  <div>
+                    <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-[#D4AF37]">
+                      Política de Curaduría de Arte Sacro
+                    </h4>
+                    <p className="text-xs text-zinc-300 font-sans mt-1 leading-relaxed">
+                      Política de Curaduría: Subir exclusivamente retratos oficiales de canonización de la Santa Sede, iconos bizantinos históricos o grabados de dominio público de museos (Durero, Doré, Rijksmuseum). Prohibido el uso de ilustraciones sintéticas generadas por IA.
+                    </p>
+                  </div>
+                </div>
+
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="relative flex-1 max-w-md">
                     <Search size={15} className="absolute left-3.5 top-3 text-zinc-500" />
@@ -1773,6 +1788,9 @@ export default function BunkerAdminPage() {
                   placeholder="https://..."
                   className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                 />
+                <p className="text-[10px] text-zinc-400 mt-1 italic leading-tight">
+                  Política de Curaduría: Subir exclusivamente retratos oficiales de canonización de la Santa Sede, iconos bizantinos históricos o grabados de dominio público de museos (Durero, Doré, Rijksmuseum). Prohibido el uso de ilustraciones sintéticas generadas por IA.
+                </p>
               </div>
             </div>
 

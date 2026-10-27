@@ -23,34 +23,40 @@ export interface DevocionarioRoutineConfig {
 export interface DevocionarioConfig {
   morning: DevocionarioRoutineConfig;
   night: DevocionarioRoutineConfig;
+  youth?: DevocionarioRoutineConfig;
 }
 
 export const DEFAULT_DEVOCIONARIO_CONFIG: DevocionarioConfig = {
   morning: {
     signum_crucis: true,
+    patron_saint: true,
+    marian_devotion: true,
     morning_offering: true,
     pater_noster: true,
     ave_maria: true,
     gloria_patri: true,
     guardian_angel: true,
     sub_tuum_praesidium: true,
-    patron_saint: true,
     credo: false,
     salve_regina: false,
     act_of_contrition: false,
     angelus: false,
     anima_christi: false,
     veni_sancte_spiritus: false,
+    oratio_ante_studium: false,
+    nada_te_turbe: false,
+    oratio_puritatis_acutis: false,
   },
   night: {
     signum_crucis: true,
+    patron_saint: true,
+    marian_devotion: true,
     act_of_contrition: true,
     pater_noster: true,
     ave_maria: true,
     gloria_patri: true,
     guardian_angel: true,
     salve_regina: true,
-    marian_devotion: true,
     examination_conscience: false,
     night_rest: false,
     psalm_91: false,
@@ -59,6 +65,16 @@ export const DEFAULT_DEVOCIONARIO_CONFIG: DevocionarioConfig = {
     anima_christi: false,
     veni_sancte_spiritus: false,
     sub_tuum_praesidium: false,
+    oratio_ante_studium: false,
+    nada_te_turbe: false,
+    oratio_puritatis_acutis: false,
+  },
+  youth: {
+    signum_crucis: true,
+    oratio_ante_studium: true,
+    nada_te_turbe: true,
+    oratio_puritatis_acutis: true,
+    gloria_patri: true,
   },
 };
 
@@ -122,6 +138,10 @@ export interface DevocionarioLocaleTexts {
   removeNightBtn: string;
   inMorningBadge: string;
   inNightBadge: string;
+  altarDevotionsTitle: string;
+  altarDevotionsSubtitle: string;
+  patronDevotionLabel: string;
+  marianDevotionLabel: string;
   morningPrayers: {
     morning_offering: { title: string; content: string };
     guardian_angel: { title: string; content: string };
@@ -164,6 +184,10 @@ export const DEVOCIONARIO_TEXTS: Record<string, DevocionarioLocaleTexts> = {
     removeNightBtn: "✓ En Noche",
     inMorningBadge: "En Mañana",
     inNightBadge: "En Noche",
+    altarDevotionsTitle: "Mis Devociones del Altar",
+    altarDevotionsSubtitle: "Tus dos devociones consagradas en el Tríptico personal de tu Altar.",
+    patronDevotionLabel: "Santo Patrono",
+    marianDevotionLabel: "Advocación Mariana",
     morningPrayers: {
       morning_offering: {
         title: "Ofrecimiento del Día",
@@ -225,6 +249,10 @@ export const DEVOCIONARIO_TEXTS: Record<string, DevocionarioLocaleTexts> = {
     removeNightBtn: "✓ In Night",
     inMorningBadge: "In Morning",
     inNightBadge: "In Night",
+    altarDevotionsTitle: "My Altar Devotions",
+    altarDevotionsSubtitle: "Your two consecrated devotions from your personal Altar Triptych.",
+    patronDevotionLabel: "Patron Saint",
+    marianDevotionLabel: "Marian Devotion",
     morningPrayers: {
       morning_offering: {
         title: "Morning Offering",
@@ -286,6 +314,10 @@ export const DEVOCIONARIO_TEXTS: Record<string, DevocionarioLocaleTexts> = {
     removeNightBtn: "✓ Na Noite",
     inMorningBadge: "Na Manhã",
     inNightBadge: "Na Noite",
+    altarDevotionsTitle: "Minhas Devoções do Altar",
+    altarDevotionsSubtitle: "Suas duas devoções consagradas no Tríptico pessoal do seu Altar.",
+    patronDevotionLabel: "Santo Padroeiro",
+    marianDevotionLabel: "Devoção Mariana",
     morningPrayers: {
       morning_offering: {
         title: "Oferecimento do Dia",
@@ -347,6 +379,10 @@ export const DEVOCIONARIO_TEXTS: Record<string, DevocionarioLocaleTexts> = {
     removeNightBtn: "✓ Alla Notte",
     inMorningBadge: "Al Mattino",
     inNightBadge: "Alla Notte",
+    altarDevotionsTitle: "Le Mie Devozioni dell'Altare",
+    altarDevotionsSubtitle: "Le tue due devozioni consacrate nel Trittico personale del tuo Altare.",
+    patronDevotionLabel: "Santo Patrono",
+    marianDevotionLabel: "Devozione Mariana",
     morningPrayers: {
       morning_offering: {
         title: "Offerta del Giorno",
@@ -408,6 +444,10 @@ export const DEVOCIONARIO_TEXTS: Record<string, DevocionarioLocaleTexts> = {
     removeNightBtn: "✓ Au Soir",
     inMorningBadge: "Au Matin",
     inNightBadge: "Au Soir",
+    altarDevotionsTitle: "Mes Dévotions de l'Autel",
+    altarDevotionsSubtitle: "Vos deux dévotions consacrées dans le Triptyque personnel de votre Autel.",
+    patronDevotionLabel: "Saint Patron",
+    marianDevotionLabel: "Dévotion Mariale",
     morningPrayers: {
       morning_offering: {
         title: "Offrande du Jour",
@@ -469,6 +509,10 @@ export const DEVOCIONARIO_TEXTS: Record<string, DevocionarioLocaleTexts> = {
     removeNightBtn: "✓ W Wieczorze",
     inMorningBadge: "W Poranku",
     inNightBadge: "W Wieczorze",
+    altarDevotionsTitle: "Moje Nabożeństwa Ołtarza",
+    altarDevotionsSubtitle: "Twoje dwa nabożeństwa konsekrowane w osobistym Tryptyku Ołtarza.",
+    patronDevotionLabel: "Święty Patron",
+    marianDevotionLabel: "Nabożeństwo Maryjne",
     morningPrayers: {
       morning_offering: {
         title: "Ofiarowanie Dnia",
@@ -499,6 +543,136 @@ export const DEVOCIONARIO_TEXTS: Record<string, DevocionarioLocaleTexts> = {
       marian_devotion: {
         titleTemplate: "Modlitwa do {name}",
         defaultContent: "Pod Twoją obronę uciekamy się, Święta Boża Rodzicielko, naszymi prośbami racz nie gardzić w potrzebach naszych, ale od wszelakich złych przygód racz nas zawsze wybawiać, Panno chwalebna i błogosławiona. Módl się za nami, abyśmy się stali godnymi obietnic Chrystusowych."
+      }
+    }
+  },
+  de: {
+    morningTitle: "Morgengebet",
+    morningSubtitle: "Beim Aufwachen",
+    nightTitle: "Abendgebet",
+    nightSubtitle: "Vor dem Schlafen",
+    configureBtn: "Konfigurieren",
+    manageTitle: "Andachtsbuch verwalten",
+    catechismTitle: "Gebete des Katechismus",
+    catechismSubtitle: "Die 12 traditionellen Gebete der katholischen Kirche",
+    morningRoutine: "Morgenroutine",
+    nightRoutine: "Abendroutine",
+    saveBtn: "Änderungen speichern",
+    savedToast: "Andachtsbuch erfolgreich aktualisiert",
+    closeBtn: "Schließen",
+    goToSaintsBtn: "Gebete im Heiligenkalender ansehen",
+    patronFallbackTitle: "Schutzpatron",
+    marianFallbackTitle: "Selige Jungfrau Maria",
+    amen: "Amen.",
+    latinSwitch: "Latein",
+    tabReader: "Leser",
+    tabCatechism: "Katechismus",
+    tabConfigure: "Konfigurieren",
+    addMorningBtn: "+ Morgen",
+    removeMorningBtn: "✓ Am Morgen",
+    addNightBtn: "+ Abend",
+    removeNightBtn: "✓ Am Abend",
+    inMorningBadge: "Am Morgen",
+    inNightBadge: "Am Abend",
+    altarDevotionsTitle: "Meine Altar-Andachten",
+    altarDevotionsSubtitle: "Deine zwei geweihten Andachten aus dem persönlichen Triptychon deines Altars.",
+    patronDevotionLabel: "Schutzpatron",
+    marianDevotionLabel: "Marianische Andacht",
+    morningPrayers: {
+      morning_offering: {
+        title: "Tagesaufopferung",
+        content: "Mein Herr und mein Gott, in der Stille dieses neuen Tages bitte ich Dich um Frieden, Weisheit und Kraft. Ich opfere Dir alle meine Gebete, Werke, Freuden und Leiden dieses Tages auf, in Vereinigung mit dem heiligen Opfer Christi in der heiligen Messe. Schenke mir, den Tag in Deiner heiligen Gegenwart zu leben."
+      },
+      guardian_angel: {
+        title: "Schutzengelgebet",
+        content: "Heiliger Schutzengel mein, lass mich dir empfohlen sein. In allen Nöten steh mir bei, und leite mich zu Gott getreu. Bewahre mich vor aller Sünde und führe meine Schritte auf dem Weg des Herrn."
+      },
+      patron_saint: {
+        titleTemplate: "Gebet zu {name}",
+        defaultContent: "Glorreicher Fürsprecher, der du vor dem Angesicht Gottes im Himmel stehst: Ich empfehle deiner Obhut meine Berufung, mein Heim und meine Arbeit an diesem Tag. Erflehe mir die Gnade treuer Gottesliebe und stehe mir bei in jeder Not."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Kurze Gewissenserforschung",
+        content: "Herr Jesus Christus, Licht der Welt, am Abend trete ich vor Dein Angesicht. Ich danke Dir für das Leben und jede Gnade des heutigen Tages. Demütig bitte ich um Verzeihung für alle Verfehlungen gegen die Liebe, Geduld und Treue. Erneuere mein Herz in Deinem Frieden."
+      },
+      night_rest: {
+        title: "Nachtruhe-Gebet",
+        content: "In Deine Hände, Herr, befehle ich meinen Geist; Du hast uns erlöst, Herr, Du treuer Gott. Behüte uns, Herr, wenn wir wachen, und bewahre uns, wenn wir schlafen, damit wir wachen mit Christus und ruhen in Seinem Frieden. Gewähre uns eine ruhige Nacht und ein seliges Ende."
+      },
+      psalm_91: {
+        title: "Psalm 91 — Schutz des Höchsten",
+        content: "Wer im Schutz des Höchsten wohnt und ruht im Schatten des Allmächtigen, der sagt zum Herrn: «Meine Zuflucht und meine Burg, mein Gott, auf den ich vertraue». Er beschirmt dich mit seinen Flügeln, unter seinen Schwingen findest du Zuflucht: Seine Treue ist Schutz und Schild. Du fürchtest dich nicht vor dem Schrecken der Nacht noch vor dem Pfeil, der am Tage fliegt."
+      },
+      marian_devotion: {
+        titleTemplate: "Gebet zu {name}",
+        defaultContent: "Unter deinen Schutz und Schirm fliehen wir, o heilige Gottesmutter; verschmähe nicht unser Gebet in unseren Nöten, sondern erlöse uns jederzeit von allen Gefahren, o du glorreiche und gebenedeite Jungfrau. Bitte für uns, auf dass wir würdig werden der Verheißungen Christi."
+      }
+    }
+  },
+  tl: {
+    morningTitle: "Panalangin sa Umaga",
+    morningSubtitle: "Sa paggising",
+    nightTitle: "Panalangin sa Gabi",
+    nightSubtitle: "Bago matulog",
+    configureBtn: "Isaayos",
+    manageTitle: "Pamahalaan ang Debosyonaryo",
+    catechismTitle: "Mga Panalangin ng Katekismo",
+    catechismSubtitle: "Ang 12 tradisyunal na panalangin ng Simbahang Katolika",
+    morningRoutine: "Gawi sa Umaga",
+    nightRoutine: "Gawi sa Gabi",
+    saveBtn: "I-save ang mga Pagbabago",
+    savedToast: "Matagumpay na na-update ang debosyonaryo",
+    closeBtn: "Isara",
+    goToSaintsBtn: "Tingnan ang mga panalangin sa Talaan ng mga Santo",
+    patronFallbackTitle: "Santong Patron",
+    marianFallbackTitle: "Mahal na Birheng Maria",
+    amen: "Amen.",
+    latinSwitch: "Latin",
+    tabReader: "Mambabasa",
+    tabCatechism: "Katekismo",
+    tabConfigure: "Isaayos",
+    addMorningBtn: "+ Umaga",
+    removeMorningBtn: "✓ Sa Umaga",
+    addNightBtn: "+ Gabi",
+    removeNightBtn: "✓ Sa Gabi",
+    inMorningBadge: "Sa Umaga",
+    inNightBadge: "Sa Gabi",
+    altarDevotionsTitle: "Aking mga Debosyon sa Dambana",
+    altarDevotionsSubtitle: "Ang iyong dalawang banal na debosyon mula sa Triptiko ng iyong Dambana.",
+    patronDevotionLabel: "Santong Patron",
+    marianDevotionLabel: "Marianong Debosyon",
+    morningPrayers: {
+      morning_offering: {
+        title: "Pag-aalay sa Umaga",
+        content: "Panginoon ko at Diyos ko, sa katahimikan nitong bagong araw, lumalapit ako upang humingi ng kapayapaan, karunungan, at lakas. Iniaalay ko sa Iyo ang aking mga pag-iisip, salita, gawain, kagalakan, at paghihirap sa araw na ito, kaisa ng Banal na Sakripisyo ni Kristo sa Misa. Ipagkaloob mong mabuhay ako sa Iyong banal na presensya."
+      },
+      guardian_angel: {
+        title: "Anghel na Tagatanod",
+        content: "Anghel ng Diyos, tagatanod kong mahal, dahil sa pag-ibig ng Diyos ay ipinagkatiwala ako sa iyo: sa araw na ito ay lagi kang sumiping sa akin, upang magliwanag at magbantay, mamahala at gumabay. Iligtas mo ako sa kasalanan at gabayan sa landas ng Panginoon."
+      },
+      patron_saint: {
+        titleTemplate: "Panalangin kay {name}",
+        defaultContent: "Maluwalhating tagapamagitan ko, na nakatayo sa banal na presensya ng Diyos: ipinagkakatiwala ko sa iyong pangangalaga ang aking bokasyon, pamilya, at gawain sa araw na ito. Ipagtamo mo ako ng biyayang tularan ang iyong pananampalataya at kababaang-loob, at saklolohan sa bawat pagsubok."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Maikling Pagsusuri ng Budhi",
+        content: "Panginoong Hesus, Ilaw ng sanlibutan, sa paglubog ng araw ay inilalagay ko ang aking sarili sa Iyong banal na harapan. Nagpapasalamat ako sa buhay at sa lahat ng biyayang natanggap ko ngayong araw. Mapagkumbaba akong humihingi ng tawad sa lahat ng aking pagkukulang sa pag-ibig at pasensya. Linisin Mo ang aking puso."
+      },
+      night_rest: {
+        title: "Panalangin sa Pagpapahinga",
+        content: "Sa Iyong mga kamay, Panginoon, inihahabilin ko ang aking espiritu; tinubos Mo kami, Panginoon, tapat na Diyos. Ingatan Mo kami sa aming paggising at bantayan sa aming pagtulog, upang kami ay magbantay kasama ni Kristo at magpahinga sa Kanyang kapayapaan. pagkalooban Mo kami ng mapayapang gabi."
+      },
+      psalm_91: {
+        title: "Salmo 91 — Kanlungan ng Kataas-taasan",
+        content: "Siyang nananahan sa kanlungan ng Kataas-taasan ay mananatili sa ilalim ng lilim ng Makapangyarihan sa lahat. Sasabihin ko sa Panginoon, «Aking kanlungan at aking muog, aking Diyos, na aking pinagkakatiwalaan». Kanyang tatakpan ka ng Kanyang mga pakpak, at sa ilalim ng Kanyang mga bagwis ikaw ay masisilungan. Hindi ka matatakot sa sindak sa gabi o sa palasong lumilipad sa araw."
+      },
+      marian_devotion: {
+        titleTemplate: "Panalangin kay {name}",
+        defaultContent: "Sa iyong pagkupkop kami ay lumalapit, Banal na Ina ng Diyos; huwag mong tanggihan ang aming mga kahilingan sa aming mga pangangailangan, bagkus ay iligtas mo kami sa lahat ng panganib, O maluwalhati at pinagpalang Birhen. Ipanalangin mo kami, upang kami ay maging dapat sa mga pangako ni Kristo."
       }
     }
   }

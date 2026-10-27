@@ -1,6 +1,8 @@
+import { headers } from 'next/headers';
 import type { Metadata } from 'next';
 import AjustesClient from './AjustesClient';
 import { getDictionary } from '../dictionaries';
+import { CRISIS_COUNTRIES } from '@/lib/geo-missionary';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -51,6 +53,11 @@ export default async function AjustesPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const dict = await getDictionary(locale);
-  return <AjustesClient locale={locale} dict={dict} />;
+  const [dict, headersList] = await Promise.all([
+    getDictionary(locale),
+    headers(),
+  ]);
+  const country = headersList.get('x-vercel-ip-country') || headersList.get('cf-ipcountry') || 'ES';
+  const isCrisisCountry = (CRISIS_COUNTRIES as readonly string[]).includes(country.toUpperCase());
+  return <AjustesClient locale={locale} dict={dict} country={country} isCrisisCountry={isCrisisCountry} />;
 }

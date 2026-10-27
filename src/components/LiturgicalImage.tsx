@@ -7,8 +7,9 @@ export interface LiturgicalImageProps {
 
 /**
  * Componente LiturgicalImage:
- * Muestra retratos devocionales oficiales a todo color (colores originales de estampita/cuadro),
- * con enfoque superior para el rostro y degradado oscuro inferior para legibilidad.
+ * Muestra retratos devocionales y litúrgicos oficiales a TODO COLOR (colores reales e intactos de la obra sacra),
+ * garantizando la política de CERO filtros destructivos (sin grayscale, sin contrast-125 ni saturaciones sintéticas).
+ * Conserva únicamente un viñeteado inferior suave para garantizar la legibilidad del texto tipográfico.
  */
 export default function LiturgicalImage({
   src,
@@ -16,16 +17,22 @@ export default function LiturgicalImage({
   className = '',
   containerClassName = ''
 }: LiturgicalImageProps) {
+  // Blindaje visual: elimina preventivamente cualquier clase de filtro destructivo
+  const pureColorClassName = className
+    .replace(/\bgrayscale(-[0-9]+)?\b/g, '')
+    .replace(/\bcontrast-[0-9]+\b/g, '')
+    .trim();
+
   return (
     <div className={`relative w-full h-full overflow-hidden ${containerClassName}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt={alt}
-        className={`object-cover object-top w-full h-full transition-transform duration-700 ${className}`}
+        className={`object-cover object-top w-full h-full transition-transform duration-700 ${pureColorClassName}`}
         loading="lazy"
       />
-      {/* Degradado oscuro inferior para legibilidad del texto */}
+      {/* Viñeteado inferior suave para garantizar la legibilidad del texto */}
       <div 
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#121214] via-transparent to-transparent"

@@ -1,0 +1,253 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { X, Shield, BookOpen, Check, Heart, CheckSquare, Square, ChevronRight } from "lucide-react";
+import { getConfessionGuide, type ConfessionGuideData } from "@/lib/confession";
+
+interface ConfessionModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  locale: string;
+}
+
+export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionModalProps) {
+  const guide = getConfessionGuide(locale);
+  const [activeTab, setActiveTab] = useState<"examination" | "steps" | "contrition">("examination");
+  const [checkedPoints, setCheckedPoints] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    if (isOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  const togglePoint = (key: string) => {
+    setCheckedPoints((prev) => ({
+      ...prev,
+      [key]: !prev[key],
+    }));
+  };
+
+  const clearChecked = () => {
+    setCheckedPoints({});
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-[160] flex flex-col justify-end md:justify-center md:items-center pointer-events-auto animate-in fade-in duration-200"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
+
+      <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#1C1917] dark:text-[#F4F4F5] border-t md:border border-[#D4AF37]/35 rounded-t-3xl md:rounded-2xl w-full max-w-2xl md:mx-auto shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-0 md:zoom-in-95 duration-200">
+        {/* Cabecera Litúrgica */}
+        <div className="p-5 sm:p-6 border-b border-[#E5DFD3] dark:border-[#27272A] relative bg-[#F3EFE6]/60 dark:bg-[#202024]/60">
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white p-2 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer transition-colors"
+            aria-label="Cerrar preparación para la confesión"
+          >
+            <X size={20} />
+          </button>
+
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 flex items-center gap-1">
+              <span>🕊️</span>
+              <span>Sacramento del Perdón</span>
+            </span>
+          </div>
+
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5] leading-tight">
+            {guide.title}
+          </h2>
+          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] font-serif italic mt-0.5 max-w-xl">
+            {guide.subtitle}
+          </p>
+
+          {/* Navegación interna tipo píldora */}
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#EAE4D7] dark:bg-[#121214] border border-black/5 dark:border-white/5 mt-4">
+            <button
+              type="button"
+              onClick={() => setActiveTab("examination")}
+              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate ${
+                activeTab === "examination"
+                  ? "bg-white dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] shadow-sm"
+                  : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+              }`}
+            >
+              10 Mandamientos
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("steps")}
+              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate ${
+                activeTab === "steps"
+                  ? "bg-white dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] shadow-sm"
+                  : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+              }`}
+            >
+              Los 5 Pasos
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("contrition")}
+              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate ${
+                activeTab === "contrition"
+                  ? "bg-white dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] shadow-sm"
+                  : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+              }`}
+            >
+              Acto de Contrición
+            </button>
+          </div>
+        </div>
+
+        {/* Contenido con scroll fluido */}
+        <div className="p-5 sm:p-6 overflow-y-auto space-y-6 pb-20 md:pb-6">
+          {/* TAB 1: EXAMEN SEGÚN LOS 10 MANDAMIENTOS */}
+          {activeTab === "examination" && (
+            <div className="space-y-4 animate-in fade-in duration-200">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[#57534E] dark:text-zinc-400 font-serif italic">
+                  Toca cada falta identificada para recordarla ante el confesor:
+                </span>
+                {Object.values(checkedPoints).some(Boolean) && (
+                  <button
+                    type="button"
+                    onClick={clearChecked}
+                    className="text-[11px] text-[#78540B] dark:text-[#D4AF37] hover:underline cursor-pointer font-bold"
+                  >
+                    Limpiar selección
+                  </button>
+                )}
+              </div>
+
+              <div className="space-y-3">
+                {guide.commandments.map((item) => (
+                  <div
+                    key={item.number}
+                    className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#202024] border border-[#E5DFD3] dark:border-white/5 space-y-2"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                        {item.number}
+                      </span>
+                      <h4 className="font-serif font-bold text-sm sm:text-base text-zinc-900 dark:text-[#F4F4F5]">
+                        {item.commandment}
+                      </h4>
+                    </div>
+
+                    <ul className="space-y-1.5 pl-7">
+                      {item.points.map((point, pIdx) => {
+                        const key = `${item.number}-${pIdx}`;
+                        const isChecked = Boolean(checkedPoints[key]);
+                        return (
+                          <li
+                            key={pIdx}
+                            onClick={() => togglePoint(key)}
+                            className={`text-xs sm:text-sm font-serif cursor-pointer select-none transition-colors flex items-start gap-2 p-1.5 rounded-lg ${
+                              isChecked
+                                ? "bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] font-medium"
+                                : "text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white"
+                            }`}
+                          >
+                            <span className="mt-0.5 shrink-0 text-[#D4AF37]">
+                              {isChecked ? <CheckSquare size={14} /> : <Square size={14} className="opacity-50" />}
+                            </span>
+                            <span>{point}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              {/* Botón hacia el Acto de Contrición */}
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("contrition")}
+                  className="w-full py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                >
+                  <span>Rezar el Acto de Contrición</span>
+                  <ChevronRight size={15} />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 2: LOS 5 PASOS PARA UNA BUENA CONFESIÓN */}
+          {activeTab === "steps" && (
+            <div className="space-y-4 animate-in fade-in duration-200">
+              <div className="space-y-3">
+                {guide.steps.map((s) => (
+                  <div
+                    key={s.number}
+                    className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#202024] border border-[#E5DFD3] dark:border-white/5 flex items-start gap-3.5"
+                  >
+                    <div className="w-8 h-8 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] font-mono text-sm font-bold flex items-center justify-center shrink-0">
+                      {s.number}
+                    </div>
+                    <div className="space-y-1">
+                      <h4 className="font-serif font-bold text-sm sm:text-base text-zinc-900 dark:text-[#F4F4F5]">
+                        {s.title}
+                      </h4>
+                      <p className="text-xs sm:text-sm text-[#57534E] dark:text-zinc-300 font-serif leading-relaxed">
+                        {s.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* TAB 3: ACTO DE CONTRICIÓN */}
+          {activeTab === "contrition" && (
+            <div className="space-y-5 animate-in fade-in duration-200">
+              <div className="p-5 sm:p-7 rounded-2xl bg-[#F3EFE6] dark:bg-[#202024] border-2 border-[#D4AF37]/40 shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-2 h-full bg-[#D4AF37]" />
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#78540B] dark:text-[#D4AF37] mb-3 flex items-center gap-2">
+                  <span>✦</span>
+                  <span>{guide.actOfContritionTitle}</span>
+                </h3>
+                <p className="font-serif italic text-sm sm:text-base text-zinc-900 dark:text-[#F4F4F5] leading-relaxed whitespace-pre-line">
+                  «{guide.actOfContrition}»
+                </p>
+              </div>
+
+              {/* Mensaje pastoral de aliento */}
+              <div className="p-4 rounded-xl bg-black/5 dark:bg-[#121214] border border-black/5 dark:border-white/5 flex items-start gap-2.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-serif">
+                <Heart size={16} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                <p>{guide.absolutionNote}</p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Pie con botón de cierre */}
+        <div className="p-4 border-t border-[#E5DFD3] dark:border-[#27272A] bg-[#F3EFE6]/80 dark:bg-[#202024]/80 flex justify-end">
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-zinc-800 dark:text-zinc-200 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+          >
+            {guide.closeBtn}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

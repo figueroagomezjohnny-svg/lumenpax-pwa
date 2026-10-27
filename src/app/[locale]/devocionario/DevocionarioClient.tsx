@@ -17,7 +17,6 @@ import {
   ArrowRight,
   Shield,
 } from "lucide-react";
-import ThemeToggle from "@/components/ThemeToggle";
 import { 
   DevocionarioConfig, 
   getDevocionarioConfig, 
@@ -35,8 +34,101 @@ import { markReminderDayCompleted } from "@/lib/PrayerReminders";
 import { formatSaintTitle } from "@/lib/saints";
 import { REFUGE_PSALMS, type RefugePsalm } from "@/lib/prayers";
 import { ui } from "@/lib/ui";
+import ConfessionModal from "@/components/ConfessionModal";
+import { 
+  getActiveAltarDevotions, 
+  ALTAR_DEVOTIONS_CHANGED_EVENT, 
+  ALTAR_RESTORED_EVENT, 
+  type ActiveAltarDevotions 
+} from "@/lib/altarSync";
 
-export type DevocionarioRoutine = "morning" | "night" | "psalms";
+export type DevocionarioRoutine = "morning" | "night" | "youth" | "psalms";
+
+const CONFESSION_BANNER_LABELS: Record<string, { title: string; subtitle: string; open: string }> = {
+  es: {
+    title: "Preparación para la Confesión",
+    subtitle: "Examen de Conciencia Breve según los 10 Mandamientos y el Catecismo",
+    open: "Comenzar →"
+  },
+  en: {
+    title: "Preparation for Confession",
+    subtitle: "Brief Examination of Conscience according to the 10 Commandments",
+    open: "Begin →"
+  },
+  pt: {
+    title: "Preparação para a Confissão",
+    subtitle: "Exame de Consciência Breve segundo os 10 Mandamentos e o Catecismo",
+    open: "Iniciar →"
+  },
+  it: {
+    title: "Preparazione alla Confessione",
+    subtitle: "Breve Esame di Coscienza secondo i 10 Comandamenti e il Catechismo",
+    open: "Inizia →"
+  },
+  fr: {
+    title: "Préparation à la Confession",
+    subtitle: "Examen de Conscience Bref selon les 10 Commandements et le Catéchisme",
+    open: "Commencer →"
+  },
+  pl: {
+    title: "Przygotowanie do Spowiedzi",
+    subtitle: "Krótki Rachunek Sumienia według 10 Przykazań i Katechizmu",
+    open: "Rozpocznij →"
+  },
+  de: {
+    title: "Beichtvorbereitung",
+    subtitle: "Kurze Gewissenserforschung nach den 10 Geboten und dem Katechismus",
+    open: "Beginnen →"
+  },
+  tl: {
+    title: "Paghahanda para sa Kumpisal",
+    subtitle: "Maikling Pagsusuri ng Budhi ayon sa 10 Utos ng Diyos at Katesismo",
+    open: "Simulan →"
+  }
+};
+
+const YOUTH_ROUTINE_LABELS: Record<string, { tab: string; title: string; subtitle: string }> = {
+  es: {
+    tab: "Jóvenes y Trabajo",
+    title: "Oraciones para Jóvenes y Estudiantes",
+    subtitle: "Sabiduría para el estudio, pureza de corazón y paz interior"
+  },
+  en: {
+    tab: "Youth & Students",
+    title: "Prayers for Youth & Students",
+    subtitle: "Wisdom for study and work, purity of heart, and inner peace"
+  },
+  pt: {
+    tab: "Jovens e Estudos",
+    title: "Orações para Jovens e Estudantes",
+    subtitle: "Sabedoria para os estudos, pureza de coração e paz interior"
+  },
+  it: {
+    tab: "Giovani e Studio",
+    title: "Preghiere per Giovani e Studenti",
+    subtitle: "Sapienza nello studio, purezza di cuore e pace interiore"
+  },
+  fr: {
+    tab: "Jeunes et Études",
+    title: "Prières pour Jeunes et Étudiants",
+    subtitle: "Sagesse pour l'étude et le travail, pureté du cœur et paix"
+  },
+  pl: {
+    tab: "Młodzież i Nauka",
+    title: "Modlitwy dla Młodzieży i Studentów",
+    subtitle: "Mądrość w nauce i pracy, czystość serca i pokój wewnętrzny"
+  },
+  de: {
+    tab: "Jugend & Studium",
+    title: "Gebete für Jugend und Studenten",
+    subtitle: "Weisheit für Studium und Arbeit, Reinheit des Herzens und innerer Friede"
+  },
+  tl: {
+    tab: "Kabataan at Pag-aaral",
+    title: "Panalangin para sa Kabataan at Estudyante",
+    subtitle: "Karunungan sa pag-aaral at trabaho, kadalisayan ng puso, at kapayapaan"
+  }
+};
 
 interface DevocionarioClientProps {
   locale: string;
@@ -56,6 +148,8 @@ export default function DevocionarioClient({
   const [activeRoutine, setActiveRoutine] = useState<DevocionarioRoutine>(
     turnoQuery === "salmos" || turnoQuery === "psalms" || (!turnoQuery && initialMode === "psalms")
       ? "psalms"
+      : turnoQuery === "jovenes" || turnoQuery === "youth" || (!turnoQuery && initialMode === "youth")
+      ? "youth"
       : turnoQuery === "noche" || turnoQuery === "night" || (!turnoQuery && initialMode === "night")
       ? "night"
       : "morning"
@@ -68,25 +162,31 @@ export default function DevocionarioClient({
   const [isCompleted, setIsCompleted] = useState(false);
   const [showConfigModal, setShowConfigModal] = useState(false);
   const [showAccompaniedModal, setShowAccompaniedModal] = useState(false);
+  const [showConfessionModal, setShowConfessionModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Menú desplegable superior de controles (A-/A+, LAT, Configurar)
+  const [showControlsDropdown, setShowControlsDropdown] = useState(false);
+  const optionsDropdownRef = useRef<HTMLDivElement | null>(null);
 
   // Audio choral acompañado
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [currentAudioIndex, setCurrentAudioIndex] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  // Devociones de usuario
-  const [patronTitle, setPatronTitle] = useState("Santo Patrono");
-  const [patronPrayer, setPatronPrayer] = useState<string | null>(null);
-  const [marianTitle, setMarianTitle] = useState("Santísima Virgen María");
-  const [marianPrayer, setMarianPrayer] = useState<string | null>(null);
+  // Sincronización reactiva del Santo Patrono y Advocación Mariana del Altar
+  const [altarDevotions, setAltarDevotions] = useState<ActiveAltarDevotions>(() =>
+    getActiveAltarDevotions(undefined, locale)
+  );
 
   const texts = DEVOCIONARIO_TEXTS[locale] || DEVOCIONARIO_TEXTS.es;
   const isMorning = activeRoutine === "morning";
 
-  // Cargar configuración de localStorage
+  // Cargar configuración de localStorage y escuchar cambios en el Altar
   useEffect(() => {
     setConfig(getDevocionarioConfig());
+    setAltarDevotions(getActiveAltarDevotions(undefined, locale));
+
     try {
       const savedFont = localStorage.getItem("lumenpax_prayer_font_size");
       if (savedFont !== null) {
@@ -95,29 +195,44 @@ export default function DevocionarioClient({
           setFontSizeLevel(parsed);
         }
       }
-
-      const rawP = localStorage.getItem("patron_saint");
-      if (rawP) {
-        const p = JSON.parse(rawP);
-        if (p.title) setPatronTitle(p.title);
-        if (p.prayer) setPatronPrayer(p.prayer);
-      }
-
-      const rawM = localStorage.getItem("marian_devotion");
-      if (rawM) {
-        const m = JSON.parse(rawM);
-        if (m.title) setMarianTitle(m.title);
-        if (m.prayer) setMarianPrayer(m.prayer);
-      }
     } catch {
       // Ignorar fallos de modo incógnito
     }
-  }, []);
+
+    const handleUpdate = () => {
+      setAltarDevotions(getActiveAltarDevotions(undefined, locale));
+      setConfig(getDevocionarioConfig());
+    };
+
+    window.addEventListener(ALTAR_DEVOTIONS_CHANGED_EVENT, handleUpdate);
+    window.addEventListener(ALTAR_RESTORED_EVENT, handleUpdate);
+    window.addEventListener("storage", handleUpdate);
+
+    return () => {
+      window.removeEventListener(ALTAR_DEVOTIONS_CHANGED_EVENT, handleUpdate);
+      window.removeEventListener(ALTAR_RESTORED_EVENT, handleUpdate);
+      window.removeEventListener("storage", handleUpdate);
+    };
+  }, [locale]);
+
+  // Cierre del dropdown de opciones al hacer clic afuera
+  useEffect(() => {
+    if (!showControlsDropdown) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (optionsDropdownRef.current && !optionsDropdownRef.current.contains(e.target as Node)) {
+        setShowControlsDropdown(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [showControlsDropdown]);
 
   // Actualizar modo si cambia el query param externamente
   useEffect(() => {
     if (turnoQuery === "salmos" || turnoQuery === "psalms") {
       setActiveRoutine("psalms");
+    } else if (turnoQuery === "jovenes" || turnoQuery === "youth") {
+      setActiveRoutine("youth");
     } else if (turnoQuery === "noche" || turnoQuery === "night") {
       setActiveRoutine("night");
     } else if (turnoQuery === "manana" || turnoQuery === "morning") {
@@ -131,7 +246,7 @@ export default function DevocionarioClient({
     setCurrentAudioIndex(0);
     setIsPlayingAudio(false);
     setIsCompleted(false);
-    const paramVal = newRoutine === "morning" ? "manana" : newRoutine === "night" ? "noche" : "salmos";
+    const paramVal = newRoutine === "morning" ? "manana" : newRoutine === "night" ? "noche" : newRoutine === "youth" ? "jovenes" : "salmos";
     if (typeof window !== "undefined") {
       const newUrl = `/${locale}/devocionario?turno=${paramVal}`;
       window.history.replaceState({ ...window.history.state, as: newUrl, url: newUrl }, "", newUrl);
@@ -179,6 +294,16 @@ export default function DevocionarioClient({
       }));
     }
 
+    if (activeRoutine === "youth") {
+      return [
+        { id: "signum_crucis", type: "catechism" as const, audioKey: "signum_crucis" as PrayerAudioKey },
+        { id: "oratio_ante_studium", type: "catechism" as const },
+        { id: "nada_te_turbe", type: "catechism" as const },
+        { id: "oratio_puritatis_acutis", type: "catechism" as const },
+        { id: "gloria_patri", type: "catechism" as const, audioKey: "gloria_patri" as PrayerAudioKey },
+      ];
+    }
+
     const routine = config[activeRoutine] || DEFAULT_DEVOCIONARIO_CONFIG[activeRoutine];
     const list: Array<{ id: string; type: "catechism" | "builtin" | "psalm"; audioKey?: PrayerAudioKey; psalm?: RefugePsalm }> = [];
 
@@ -212,22 +337,25 @@ export default function DevocionarioClient({
       { id: "credo", audioKey: "credo" },
       { id: "angelus", audioKey: "angelus" },
       { id: "anima_christi", audioKey: "anima_christi" },
-      { id: "veni_sancte_spiritus", audioKey: "veni_sancte_spiritus" }
+      { id: "veni_sancte_spiritus", audioKey: "veni_sancte_spiritus" },
+      { id: "oratio_ante_studium" },
+      { id: "nada_te_turbe" },
+      { id: "oratio_puritatis_acutis" }
     ];
+
+    // 4. Mis Devociones del Altar (marcadas por defecto para ambas rutinas salvo !== false)
+    if (routine.patron_saint !== false) {
+      list.push({ id: "patron_saint", type: "builtin" });
+    }
+    if (routine.marian_devotion !== false) {
+      list.push({ id: "marian_devotion", type: "builtin" });
+    }
 
     coreIds.forEach(({ id, audioKey }) => {
       if (routine[id]) {
         list.push({ id, type: "catechism", audioKey });
       }
     });
-
-    // 4. Intercesores
-    if (routine.patron_saint) {
-      list.push({ id: "patron_saint", type: "builtin" });
-    }
-    if (routine.marian_devotion) {
-      list.push({ id: "marian_devotion", type: "builtin" });
-    }
 
     // 5. Oraciones de cierre nocturno
     if (!isMorning) {
@@ -382,14 +510,18 @@ export default function DevocionarioClient({
     setTimeout(() => setToastMessage(null), 4000);
   };
 
-  // Guardar configuración modificada
+  // Guardar configuración modificada (respetando valores por defecto para patron_saint y marian_devotion)
   const togglePrayerInConfig = (prayerId: string) => {
-    if (activeRoutine === "psalms") return;
+    if (activeRoutine === "psalms" || activeRoutine === "youth") return;
     const routineKey: "morning" | "night" = activeRoutine;
     const current = config[routineKey] || {};
+    const isCurrentlyActive = (prayerId === 'patron_saint' || prayerId === 'marian_devotion')
+      ? current[prayerId] !== false
+      : Boolean(current[prayerId]);
+
     const updatedRoutine = {
       ...current,
-      [prayerId]: !current[prayerId]
+      [prayerId]: !isCurrentlyActive
     };
     const newConfig: DevocionarioConfig = {
       ...config,
@@ -399,113 +531,162 @@ export default function DevocionarioClient({
     setConfig(newConfig);
   };
 
-  const formattedPatronTitle = formatSaintTitle(patronTitle, locale);
-  const formattedMarianTitle = formatSaintTitle(marianTitle, locale);
+  const activePatronTitle = formatSaintTitle(altarDevotions.patronTitle || texts.patronFallbackTitle, locale);
+  const activePatronPrayer = altarDevotions.patronPrayer;
+  const activeMarianTitle = formatSaintTitle(altarDevotions.marianTitle || texts.marianFallbackTitle, locale);
+  const activeMarianPrayer = altarDevotions.marianPrayer;
 
   return (
     <main className="min-h-[100dvh] supports-[-webkit-touch-callout:none]:min-h-[-webkit-fill-available] flex flex-col w-full bg-[#FDFBF7] dark:bg-[#121214] text-text-main font-sans transition-colors duration-300 pb-36 [-webkit-overflow-scrolling:touch]">
       <audio ref={audioRef} preload="none" className="hidden" />
 
       {/* ══════════════════════════════════════════════════════════════════
-          1. HEADER PRINCIPAL DEL DEVOCIONARIO
+          1. HEADER DESCONGESTIONADO (Regla de Oro: solo Volver/Altar, Conteo y Dropdown)
          ══════════════════════════════════════════════════════════════════ */}
-      <header className="sticky top-0 z-40 bg-[#FDFBF7]/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-black/10 dark:border-white/10 px-4 py-3">
-        <div className="max-w-xl mx-auto flex items-center justify-between gap-3">
-          {/* Botón Volver al Altar */}
+      <header className="sticky top-0 z-30 bg-[#FDFBF7]/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-black/5 dark:border-white/5 px-4 py-2.5 transition-colors">
+        <div className="max-w-3xl lg:max-w-4xl mx-auto flex items-center justify-between gap-2">
+          {/* Izquierda: Únicamente botón limpio de regreso */}
           <Link
             href={`/${locale}`}
-            className="flex items-center gap-1.5 text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] hover:opacity-80 transition-opacity px-2.5 py-1.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30"
+            className="flex items-center gap-1.5 text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] hover:opacity-80 transition-opacity px-2.5 py-1.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 shrink-0"
           >
             <ChevronLeft size={16} />
             <span>Altar</span>
           </Link>
 
-          {/* Título Central */}
-          <div className="text-center min-w-0 flex-1">
-            <h1 className="font-serif text-base font-bold text-zinc-900 dark:text-zinc-100 truncate">
-              {activeRoutine === "psalms" ? ui(locale, 'refuge_psalms') : isMorning ? texts.morningTitle : texts.nightTitle}
-            </h1>
-            <span className="text-[10px] font-sans tracking-wide text-zinc-500 dark:text-zinc-400 block truncate">
-              {activeRoutine === "psalms"
-                ? (locale === 'la' ? "Psalmi ad tutelam et fiduciam in Deo" : "5 Salmos de Consuelo, Amparo y Protección")
-                : isMorning ? texts.morningSubtitle : texts.nightSubtitle}
-            </span>
+          {/* Centro: Indicador numérico mínimo */}
+          <div className="flex items-center justify-center">
+            {activePrayers.length > 0 && (
+              <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25">
+                {currentAudioIndex + 1} / {activePrayers.length}
+              </span>
+            )}
           </div>
 
-          {/* Herramientas Rápidas (A-/A+, Latín, Audio, Ajustes) */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            {/* Control Tamaño de Fuente */}
-            <div className="flex items-center bg-black/5 dark:bg-white/5 rounded-lg p-0.5 border border-black/10 dark:border-white/10 text-xs font-serif">
-              <button
-                type="button"
-                onClick={() => handleFontSizeChange(-1)}
-                disabled={fontSizeLevel === 0}
-                className="px-1.5 py-0.5 disabled:opacity-30 hover:text-[#D4AF37] cursor-pointer"
-                title="Reducir tamaño de letra"
-              >
-                A-
-              </button>
-              <button
-                type="button"
-                onClick={() => handleFontSizeChange(1)}
-                disabled={fontSizeLevel === 3}
-                className="px-1.5 py-0.5 disabled:opacity-30 hover:text-[#D4AF37] cursor-pointer font-bold"
-                title="Aumentar tamaño de letra"
-              >
-                A+
-              </button>
-            </div>
-
-            {/* Alternador Global de Latín */}
-            <button
-              type="button"
-              onClick={() => setGlobalLatin(!globalLatin)}
-              className={`px-2 py-1 rounded-lg text-[10px] font-mono tracking-wider transition-colors cursor-pointer border ${
-                globalLatin
-                  ? "bg-[#D4AF37] text-zinc-950 font-bold border-[#D4AF37]"
-                  : "bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-black/10 dark:border-white/10 hover:text-[#D4AF37]"
-              }`}
-              title="Alternar latín canónico global"
-            >
-              LAT
-            </button>
-
-            {/* Botón Modo Acompañado Choral */}
+          {/* Derecha: Máximo 2 elementos: [ 🎧 Audio ] y [ ⚙️ Opciones ] */}
+          <div className="flex items-center gap-1.5 shrink-0 relative" ref={optionsDropdownRef}>
+            {/* 1. Botón Modo Acompañado Choral */}
             <button
               type="button"
               onClick={handleToggleAccompanied}
-              className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
+              className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
                 isPlayingAudio
-                  ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37] animate-pulse"
+                  ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37] animate-pulse shadow-sm"
                   : "bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-black/10 dark:border-white/10 hover:text-[#D4AF37]"
               }`}
               title={isPlayingAudio ? "Pausar audio coral" : "Rezar en modo coral acompañado"}
+              aria-label={isPlayingAudio ? "Pausar audio coral" : "Rezar en modo coral acompañado"}
             >
               {isPlayingAudio ? <Pause size={14} /> : <Headphones size={14} />}
             </button>
 
-            {/* Configurar Rutina (Oculto en Salmos) */}
-            {activeRoutine !== "psalms" && (
-              <button
-                type="button"
-                onClick={() => setShowConfigModal(true)}
-                className="p-1.5 rounded-lg bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border border-black/10 dark:border-white/10 hover:text-[#D4AF37] transition-colors cursor-pointer"
-                title="Personalizar oraciones de la rutina"
-              >
-                <Settings2 size={14} />
-              </button>
-            )}
+            {/* 2. Botón desplegable [ ⚙️ Opciones ] */}
+            <button
+              type="button"
+              onClick={() => setShowControlsDropdown(prev => !prev)}
+              className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
+                showControlsDropdown
+                  ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37]"
+                  : "bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-black/10 dark:border-white/10 hover:text-[#D4AF37]"
+              }`}
+              title="Ajustes de lectura y oraciones"
+              aria-label="Ajustes de lectura y oraciones"
+              aria-expanded={showControlsDropdown}
+            >
+              <Settings2 size={14} />
+            </button>
 
-            <ThemeToggle />
+            {/* Dropdown flotante */}
+            {showControlsDropdown && (
+              <div className="absolute right-0 top-full mt-2 w-56 bg-[#FAF8F5] dark:bg-[#18181B] border border-[#D4AF37]/40 rounded-2xl p-3 shadow-2xl z-50 space-y-3 animate-in fade-in zoom-in-95">
+                {/* Tamaño de fuente */}
+                <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10 text-xs font-serif">
+                  <span className="text-zinc-700 dark:text-zinc-300">Tamaño de letra:</span>
+                  <div className="flex items-center gap-1 bg-black/5 dark:bg-black/40 rounded-lg p-0.5 border border-black/10 dark:border-white/10">
+                    <button
+                      type="button"
+                      onClick={() => handleFontSizeChange(-1)}
+                      disabled={fontSizeLevel === 0}
+                      className="px-2 py-0.5 rounded text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 cursor-pointer"
+                      title="Reducir letra"
+                    >
+                      A-
+                    </button>
+                    <span className="w-[1px] h-3 bg-black/10 dark:bg-white/10" />
+                    <button
+                      type="button"
+                      onClick={() => handleFontSizeChange(1)}
+                      disabled={fontSizeLevel === 3}
+                      className="px-2 py-0.5 rounded text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 cursor-pointer"
+                      title="Aumentar letra"
+                    >
+                      A+
+                    </button>
+                  </div>
+                </div>
+
+                {/* Alternador de Latín */}
+                <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10 text-xs font-serif">
+                  <span className="text-zinc-700 dark:text-zinc-300">Idioma Oraciones:</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setGlobalLatin(!globalLatin);
+                      setLatinOverrides({});
+                    }}
+                    className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold tracking-wider transition-all cursor-pointer border ${
+                      globalLatin
+                        ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37]"
+                        : "bg-black/5 dark:bg-black/40 border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white"
+                    }`}
+                  >
+                    {globalLatin ? "LATÍN" : locale.toUpperCase()}
+                  </button>
+                </div>
+
+                {/* Configurar oraciones de la rutina (si no es salmos) */}
+                {activeRoutine !== "psalms" && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowConfigModal(true);
+                      setShowControlsDropdown(false);
+                    }}
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs font-serif font-bold transition-all cursor-pointer"
+                  >
+                    <span>{texts.configureBtn}</span>
+                    <Settings2 size={13} />
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </header>
 
+      {/* Título amplio de la rutina en el cuerpo (sin truncate) */}
+      <div className="max-w-3xl lg:max-w-4xl mx-auto w-full px-4 pt-4 pb-1">
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight leading-tight">
+          {activeRoutine === "psalms"
+            ? ui(locale, 'refuge_psalms')
+            : activeRoutine === "youth"
+            ? (YOUTH_ROUTINE_LABELS[locale]?.title || YOUTH_ROUTINE_LABELS.es.title)
+            : isMorning ? texts.morningTitle : texts.nightTitle}
+        </h1>
+        <p className="text-xs sm:text-sm font-serif text-zinc-600 dark:text-zinc-400 mt-1">
+          {activeRoutine === "psalms"
+            ? (locale === 'la' ? "Psalmi ad tutelam et fiduciam in Deo" : "5 Salmos de Consuelo, Amparo y Protección")
+            : activeRoutine === "youth"
+            ? (YOUTH_ROUTINE_LABELS[locale]?.subtitle || YOUTH_ROUTINE_LABELS.es.subtitle)
+            : isMorning ? texts.morningSubtitle : texts.nightSubtitle}
+        </p>
+      </div>
+
       {/* ══════════════════════════════════════════════════════════════════
-          2. SELECTOR DE TURNO (TRÍPTICO MAÑANA / NOCHE / SALMOS)
+          2. SELECTOR DE TURNO (MAÑANA / NOCHE / JÓVENES / SALMOS)
          ══════════════════════════════════════════════════════════════════ */}
-      <div className="max-w-xl mx-auto w-full px-4 pt-4">
-        <div className="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-[#EAE4D7]/70 dark:bg-[#1c1c1f] border border-black/5 dark:border-white/5 shadow-inner">
+      <div className="max-w-3xl lg:max-w-4xl mx-auto w-full px-4 pt-4">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl bg-[#EAE4D7]/70 dark:bg-[#1c1c1f] border border-black/5 dark:border-white/5 shadow-inner">
           <button
             type="button"
             onClick={() => switchRoutine("morning")}
@@ -534,6 +715,19 @@ export default function DevocionarioClient({
 
           <button
             type="button"
+            onClick={() => switchRoutine("youth")}
+            className={`py-2 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+              activeRoutine === "youth"
+                ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm"
+                : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+            }`}
+          >
+            <BookOpen size={14} className={activeRoutine === "youth" ? "text-[#D4AF37] fill-[#D4AF37]/20 shrink-0" : "shrink-0"} />
+            <span className="truncate">{YOUTH_ROUTINE_LABELS[locale]?.tab || YOUTH_ROUTINE_LABELS.es.tab}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => switchRoutine("psalms")}
             className={`py-2 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
               activeRoutine === "psalms"
@@ -547,9 +741,33 @@ export default function DevocionarioClient({
         </div>
       </div>
 
+      {/* Banner Sacramental: Preparación para la Confesión */}
+      <div className="max-w-3xl lg:max-w-4xl mx-auto w-full px-4 pt-3">
+        <button
+          type="button"
+          onClick={() => setShowConfessionModal(true)}
+          className="w-full p-3 rounded-2xl bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#D4AF37] transition-all flex items-center justify-between gap-3 shadow-xs cursor-pointer active:scale-98"
+        >
+          <div className="flex items-center gap-2.5 text-left">
+            <span className="text-xl shrink-0">🕊️</span>
+            <div>
+              <h4 className="font-serif font-bold text-xs sm:text-sm text-[#78540B] dark:text-[#D4AF37]">
+                {CONFESSION_BANNER_LABELS[locale]?.title || CONFESSION_BANNER_LABELS.es.title}
+              </h4>
+              <p className="text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 font-sans mt-0.5">
+                {CONFESSION_BANNER_LABELS[locale]?.subtitle || CONFESSION_BANNER_LABELS.es.subtitle}
+              </p>
+            </div>
+          </div>
+          <span className="text-[11px] sm:text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] shrink-0 border border-[#D4AF37]/40 px-3 py-1 rounded-full bg-[#D4AF37]/15">
+            {CONFESSION_BANNER_LABELS[locale]?.open || CONFESSION_BANNER_LABELS.es.open}
+          </span>
+        </button>
+      </div>
+
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="max-w-xl mx-auto w-full px-4 pt-3">
+        <div className="max-w-3xl lg:max-w-4xl mx-auto w-full px-4 pt-3">
           <div className="p-3 rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] text-xs font-serif text-center flex items-center justify-center gap-2 animate-in fade-in">
             <Sparkles size={14} />
             <span>{toastMessage}</span>
@@ -560,7 +778,7 @@ export default function DevocionarioClient({
       {/* ══════════════════════════════════════════════════════════════════
           3. CUERPO DE LECTURA INMERSIVA DE ORACIONES
          ══════════════════════════════════════════════════════════════════ */}
-      <section className="max-w-xl mx-auto w-full px-4 pt-4 space-y-6">
+      <section className="max-w-3xl lg:max-w-4xl mx-auto w-full px-4 pt-4 space-y-6">
         {activePrayers.map((item, idx) => {
           if (item.type === "catechism") {
             const latinActive = isPrayerInLatin(item.id);
@@ -762,10 +980,10 @@ export default function DevocionarioClient({
               >
                 <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-sm sm:text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
                   <span>☩</span>
-                  <h2>{texts.morningPrayers.patron_saint.titleTemplate.replace("{name}", formattedPatronTitle)}</h2>
+                  <h2>{texts.morningPrayers.patron_saint.titleTemplate.replace("{name}", activePatronTitle)}</h2>
                 </div>
                 <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text whitespace-pre-line ${fontClasses}`}>
-                  {patronPrayer || texts.morningPrayers.patron_saint.defaultContent}
+                  {activePatronPrayer || texts.morningPrayers.patron_saint.defaultContent}
                 </p>
                 <span className="block text-xs font-serif text-[#78540B] dark:text-[#D4AF37] font-bold">
                   {texts.amen}
@@ -782,10 +1000,10 @@ export default function DevocionarioClient({
               >
                 <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-sm sm:text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
                   <span>☩</span>
-                  <h2>{texts.nightPrayers.marian_devotion.titleTemplate.replace("{name}", formattedMarianTitle)}</h2>
+                  <h2>{texts.nightPrayers.marian_devotion.titleTemplate.replace("{name}", activeMarianTitle)}</h2>
                 </div>
                 <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text whitespace-pre-line ${fontClasses}`}>
-                  {marianPrayer || texts.nightPrayers.marian_devotion.defaultContent}
+                  {activeMarianPrayer || texts.nightPrayers.marian_devotion.defaultContent}
                 </p>
                 <span className="block text-xs font-serif text-[#78540B] dark:text-[#D4AF37] font-bold">
                   {texts.amen}
@@ -915,42 +1133,128 @@ export default function DevocionarioClient({
               {isMorning ? "la mañana" : "la noche"}:
             </p>
 
-            <div className="flex-1 overflow-y-auto space-y-2 pr-1">
-              {CATECHISM_PRAYERS.map((p) => {
-                const data = getCatechismPrayerData(p.id, locale);
-                const routineKey: "morning" | "night" = activeRoutine === "night" ? "night" : "morning";
-                const isSelected = Boolean(config[routineKey]?.[p.id]);
+            <div className="flex-1 overflow-y-auto space-y-4 pr-1">
+              {/* Sección Destacada: Mis Devociones del Altar */}
+              <div className="bg-[#FAF8F5] dark:bg-[#27272A] border border-[#D4AF37]/40 rounded-2xl p-3.5 space-y-2.5 shadow-sm">
+                <div className="flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] uppercase tracking-wide">
+                  <span>✦</span>
+                  <span>{texts.altarDevotionsTitle}</span>
+                </div>
+                <p className="text-[11px] font-serif text-zinc-600 dark:text-zinc-400 leading-snug">
+                  {texts.altarDevotionsSubtitle}
+                </p>
 
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => togglePrayerInConfig(p.id)}
-                    className={`w-full text-left p-3 rounded-xl border flex items-center justify-between gap-2 transition-all cursor-pointer ${
-                      isSelected
-                        ? "bg-[#D4AF37]/10 border-[#D4AF37]/50 text-zinc-900 dark:text-zinc-100"
-                        : "bg-transparent border-black/10 dark:border-white/10 text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
-                    }`}
-                  >
-                    <div className="min-w-0">
-                      <div className="font-serif font-bold text-sm line-clamp-2 leading-snug">
-                        {data?.title || p.canonical_name}
-                      </div>
-                      <div className="text-[10px] font-mono opacity-70 truncate">
-                        {p.latin_name}
-                      </div>
-                    </div>
+                <div className="space-y-1.5 pt-1">
+                  {/* Santo Patrono */}
+                  {(() => {
+                    const routineKey: "morning" | "night" = activeRoutine === "night" ? "night" : "morning";
+                    const isSelected = config[routineKey]?.patron_saint !== false;
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => togglePrayerInConfig('patron_saint')}
+                        className={`w-full text-left p-2.5 rounded-xl border flex items-center justify-between gap-2 transition-all cursor-pointer ${
+                          isSelected
+                            ? "bg-[#D4AF37]/15 border-[#D4AF37]/50 text-zinc-900 dark:text-zinc-100"
+                            : "bg-transparent border-black/10 dark:border-white/10 text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="text-[10px] font-mono uppercase text-[#78540B] dark:text-[#D4AF37] font-semibold">
+                            {texts.patronDevotionLabel}
+                          </div>
+                          <div className="font-serif font-bold text-sm line-clamp-2 leading-snug">
+                            {texts.morningPrayers.patron_saint.titleTemplate.replace("{name}", activePatronTitle)}
+                          </div>
+                        </div>
+                        <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
+                          isSelected
+                            ? "bg-[#D4AF37] border-[#D4AF37] text-zinc-950"
+                            : "border-black/20 dark:border-white/20"
+                        }`}>
+                          {isSelected && <Check size={12} />}
+                        </div>
+                      </button>
+                    );
+                  })()}
 
-                    <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
-                      isSelected
-                        ? "bg-[#D4AF37] border-[#D4AF37] text-zinc-950"
-                        : "border-black/20 dark:border-white/20"
-                    }`}>
-                      {isSelected && <Check size={12} />}
-                    </div>
-                  </button>
-                );
-              })}
+                  {/* Advocación Mariana */}
+                  {(() => {
+                    const routineKey: "morning" | "night" = activeRoutine === "night" ? "night" : "morning";
+                    const isSelected = config[routineKey]?.marian_devotion !== false;
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => togglePrayerInConfig('marian_devotion')}
+                        className={`w-full text-left p-2.5 rounded-xl border flex items-center justify-between gap-2 transition-all cursor-pointer ${
+                          isSelected
+                            ? "bg-[#D4AF37]/15 border-[#D4AF37]/50 text-zinc-900 dark:text-zinc-100"
+                            : "bg-transparent border-black/10 dark:border-white/10 text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="text-[10px] font-mono uppercase text-[#78540B] dark:text-[#D4AF37] font-semibold">
+                            {texts.marianDevotionLabel}
+                          </div>
+                          <div className="font-serif font-bold text-sm line-clamp-2 leading-snug">
+                            {texts.nightPrayers.marian_devotion.titleTemplate.replace("{name}", activeMarianTitle)}
+                          </div>
+                        </div>
+                        <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
+                          isSelected
+                            ? "bg-[#D4AF37] border-[#D4AF37] text-zinc-950"
+                            : "border-black/20 dark:border-white/20"
+                        }`}>
+                          {isSelected && <Check size={12} />}
+                        </div>
+                      </button>
+                    );
+                  })()}
+                </div>
+              </div>
+
+              {/* Oraciones del Catecismo */}
+              <div className="space-y-1.5 pt-1">
+                <span className="text-[11px] font-serif uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold block px-1">
+                  {texts.catechismTitle}
+                </span>
+
+                {CATECHISM_PRAYERS.map((p) => {
+                  const data = getCatechismPrayerData(p.id, locale);
+                  const routineKey: "morning" | "night" = activeRoutine === "night" ? "night" : "morning";
+                  const isSelected = Boolean(config[routineKey]?.[p.id]);
+
+                  return (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => togglePrayerInConfig(p.id)}
+                      className={`w-full text-left p-3 rounded-xl border flex items-center justify-between gap-2 transition-all cursor-pointer ${
+                        isSelected
+                          ? "bg-[#D4AF37]/10 border-[#D4AF37]/50 text-zinc-900 dark:text-zinc-100"
+                          : "bg-transparent border-black/10 dark:border-white/10 text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="font-serif font-bold text-sm line-clamp-2 leading-snug">
+                          {data?.title || p.canonical_name}
+                        </div>
+                        <div className="text-[10px] font-mono opacity-70 truncate">
+                          {p.latin_name}
+                        </div>
+                      </div>
+
+                      <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
+                        isSelected
+                          ? "bg-[#D4AF37] border-[#D4AF37] text-zinc-950"
+                          : "border-black/20 dark:border-white/20"
+                      }`}>
+                        {isSelected && <Check size={12} />}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="pt-4 border-t border-black/10 dark:border-white/10 flex justify-end">
@@ -1003,6 +1307,13 @@ export default function DevocionarioClient({
           </div>
         </div>
       )}
+
+      {/* Preparación para la Confesión Modal */}
+      <ConfessionModal
+        isOpen={showConfessionModal}
+        onClose={() => setShowConfessionModal(false)}
+        locale={locale}
+      />
     </main>
   );
 }
