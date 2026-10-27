@@ -11,6 +11,7 @@ import { useRosaryAudio } from '@/hooks/useRosaryAudio';
 import { getRosaryGuide, getMysteryMeditation, GUIDE_BUTTON_LABELS } from '@/lib/rosaryGuide';
 
 import { isSupportedLocale, type SupportedLocale } from '@/i18n';
+import { downloadPrayerCalendarIcs, CALENDAR_REMINDER_LABELS } from '@/lib/calendarReminder';
 
 export type PrayerMode = 'rosary' | 'chaplet';
 
@@ -133,6 +134,17 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [showOptionsDropdown]);
+
+  // Detección de parámetro de modo directo (e.g. ?m=coronilla desde el aviso de la Hora de la Misericordia)
+  useEffect(() => {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const modeParam = urlParams.get('m');
+      if (modeParam === 'coronilla' || modeParam === 'chaplet') {
+        setPrayerMode('chaplet');
+      }
+    } catch {}
+  }, []);
 
   // Auto-dismiss del toast de recogimiento tras 8 segundos
   useEffect(() => {
@@ -601,6 +613,20 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   >
                     <RotateCcw size={14} className="text-[#D4AF37]" />
                     <span>{t('restart')}</span>
+                  </button>
+
+                  <div className="h-px bg-black/5 dark:bg-white/5 my-0.5" />
+
+                  {/* Recordatorio en calendario (.ics) */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowOptionsDropdown(false);
+                      downloadPrayerCalendarIcs(params.locale);
+                    }}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-serif text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
+                  >
+                    <span className="truncate">{CALENDAR_REMINDER_LABELS[params.locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
                   </button>
                 </div>
               )}
@@ -1072,6 +1098,14 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 className="w-full bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#DFD8C9] dark:hover:bg-[#323236] text-zinc-800 dark:text-zinc-300 font-semibold py-3 px-6 rounded-2xl text-xs uppercase tracking-wider border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
               >
                 {t('prayer_again')}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => downloadPrayerCalendarIcs(params.locale)}
+                className="w-full py-2.5 px-4 rounded-2xl text-xs font-serif text-zinc-600 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+              >
+                {CALENDAR_REMINDER_LABELS[params.locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}
               </button>
             </div>
           </div>

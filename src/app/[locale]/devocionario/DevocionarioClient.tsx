@@ -35,6 +35,7 @@ import { formatSaintTitle } from "@/lib/saints";
 import { REFUGE_PSALMS, type RefugePsalm } from "@/lib/prayers";
 import { ui } from "@/lib/ui";
 import ConfessionModal from "@/components/ConfessionModal";
+import { downloadPrayerCalendarIcs, CALENDAR_REMINDER_LABELS } from "@/lib/calendarReminder";
 import { 
   getActiveAltarDevotions, 
   ALTAR_DEVOTIONS_CHANGED_EVENT, 
@@ -658,6 +659,18 @@ export default function DevocionarioClient({
                     <Settings2 size={13} />
                   </button>
                 )}
+
+                {/* Recordatorio en calendario .ics */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowControlsDropdown(false);
+                    downloadPrayerCalendarIcs(locale);
+                  }}
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] text-xs font-serif transition-all cursor-pointer"
+                >
+                  <span className="truncate">{CALENDAR_REMINDER_LABELS[locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
+                </button>
               </div>
             )}
           </div>
@@ -1092,7 +1105,7 @@ export default function DevocionarioClient({
           )}
 
           {/* Enlace al Santoral y Oraciones */}
-          <div className="text-center pt-2">
+          <div className="text-center pt-2 flex flex-col items-center gap-2">
             <Link
               href={`/${locale}/santoral`}
               className="inline-flex items-center gap-1.5 text-xs font-serif text-zinc-500 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors"
@@ -1100,6 +1113,14 @@ export default function DevocionarioClient({
               <BookOpen size={14} />
               <span>Explorar más oraciones en el Santoral →</span>
             </Link>
+
+            <button
+              type="button"
+              onClick={() => downloadPrayerCalendarIcs(locale)}
+              className="inline-flex items-center gap-1.5 text-xs font-serif text-zinc-500 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1.5 px-3 rounded-xl border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40 bg-black/5 dark:bg-white/5 cursor-pointer active:scale-95"
+            >
+              <span>{CALENDAR_REMINDER_LABELS[locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
+            </button>
           </div>
         </div>
       </section>

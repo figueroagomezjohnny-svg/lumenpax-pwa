@@ -48,7 +48,7 @@ export async function generateMetadata({
   }
 }
 
-export const revalidate = 86400;
+export const revalidate = 3600;
 
 const CHURCH_QUERIES: Record<string, string> = {
   it: 'chiesa cattolica',

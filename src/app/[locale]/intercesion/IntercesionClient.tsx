@@ -16,8 +16,10 @@ import {
   CalendarClock,
   X,
   ChevronRight,
+  QrCode,
 } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
+import LiturgicalQrModal from '@/components/LiturgicalQrModal';
 import {
   GlobalCauseItem,
   ClosedCircleItem,
@@ -147,6 +149,16 @@ export default function IntercesionClient({
   const [featuredViralIntention, setFeaturedViralIntention] = useState<GlobalCauseItem | ClosedCircleItem | null>(null);
   const [viralNoticeDismissed, setViralNoticeDismissed] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+  const [qrModalData, setQrModalData] = useState<{
+    isOpen: boolean;
+    title: string;
+    subtitle?: string;
+    url: string;
+  }>({
+    isOpen: false,
+    title: '',
+    url: '',
+  });
 
   // Nombres de categorías localizadas
   const categoryLabels: Record<string, string> = useMemo(() => {
@@ -742,10 +754,29 @@ export default function IntercesionClient({
                     <button
                       type="button"
                       onClick={() => handleShareById(cause.id, cause.title)}
-                      className="bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5] font-semibold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                      className="bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5] font-semibold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <Share2 size={14} className="text-[#D4AF37]" />
                       <span>[ 📤 Compartir ]</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+                        const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(cause.id)}`;
+                        setQrModalData({
+                          isOpen: true,
+                          title: cause.title,
+                          subtitle: "Cadena de Oración Global",
+                          url: shareUrl,
+                        });
+                      }}
+                      title="Código QR"
+                      className="bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-1 cursor-pointer shrink-0"
+                    >
+                      <QrCode size={14} className="text-[#D4AF37]" />
+                      <span className="hidden sm:inline">QR</span>
                     </button>
                   </div>
                 </div>
@@ -1015,6 +1046,25 @@ export default function IntercesionClient({
                         >
                           {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37]" />}
                           <span>{isGrace ? '[ 🕊️ Compartir Testimonio ]' : '[ 📤 Invitar al Círculo ]'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+                            const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(circle.id)}${isGrace ? '&grace=1' : ''}`;
+                            setQrModalData({
+                              isOpen: true,
+                              title: circle.title,
+                              subtitle: isGrace ? "Testimonio de Gracia Recibida" : "Círculo Cerrado de Oración",
+                              url: shareUrl,
+                            });
+                          }}
+                          title="Código QR"
+                          className="py-2.5 px-3 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs font-bold uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-1 cursor-pointer shrink-0"
+                        >
+                          <QrCode size={14} className="text-[#D4AF37]" />
+                          <span className="hidden sm:inline">QR</span>
                         </button>
                       </div>
                     </div>
@@ -1405,6 +1455,14 @@ export default function IntercesionClient({
           </div>
         </div>
       )}
+      {/* MODAL LITÚRGICO DE CÓDIGO QR PARA GRUPOS Y PARROQUIAS */}
+      <LiturgicalQrModal
+        isOpen={qrModalData.isOpen}
+        onClose={() => setQrModalData((prev) => ({ ...prev, isOpen: false }))}
+        title={qrModalData.title}
+        subtitle={qrModalData.subtitle}
+        url={qrModalData.url}
+      />
     </main>
   );
 }

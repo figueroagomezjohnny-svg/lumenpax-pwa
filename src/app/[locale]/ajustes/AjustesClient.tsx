@@ -21,7 +21,8 @@ import {
   HeartHandshake,
   Globe2,
   ExternalLink,
-  Download
+  Download,
+  HelpCircle
 } from "lucide-react";
 import ShareButton from "@/components/ShareButton";
 import {
@@ -32,6 +33,8 @@ import {
   DialogDescription
 } from "@/components/ui/dialog";
 import LiturgicalQrCode from "@/components/LiturgicalQrCode";
+import SanctuaryGuideModal from "@/components/SanctuaryGuideModal";
+import LiturgicalQrModal from "@/components/LiturgicalQrModal";
 import { getCustodyTexts, type CustodyTexts } from "@/lib/custody-i18n";
 import { saveSanctuaryOffline, checkSanctuaryOffline } from "@/lib/offlineCache";
 import { saveKeyToDeviceKeychain, applyRestoredPreferences, getClientUserToken } from "@/lib/altarSync";
@@ -44,6 +47,52 @@ interface AjustesClientProps {
   isCrisisCountry?: boolean;
 }
 
+const HOW_IT_WORKS_LABELS: Record<string, string> = {
+  es: "Cómo funciona LumenPax",
+  en: "How LumenPax works",
+  pt: "Como funciona o LumenPax",
+  it: "Come funziona LumenPax",
+  fr: "Comment fonctionne LumenPax",
+  pl: "Jak działa LumenPax",
+  de: "Wie LumenPax funktioniert",
+  tl: "Paano gumagana ang LumenPax",
+};
+
+const RENEWAL_ALERT_LABELS: Record<string, { message: string; button: string }> = {
+  es: {
+    message: "🕯️ El ciclo mensual de tu Custodia está próximo a renovarse. Renueva tu compromiso para mantener encendidas tus 15 llaves familiares y tu lámpara continua.",
+    button: "Renovar Custodia",
+  },
+  en: {
+    message: "🕯️ Your monthly Custody cycle is approaching renewal. Renew your commitment to keep your 15 family keys and perpetual lamp burning.",
+    button: "Renew Custody",
+  },
+  pt: {
+    message: "🕯️ O ciclo mensal da sua Custódia está próximo da renovação. Renove seu compromisso para manter acesas suas 15 chaves familiares e sua lâmpada contínua.",
+    button: "Renovar Custódia",
+  },
+  it: {
+    message: "🕯️ Il ciclo mensile della tua Custodia è prossimo al rinnovo. Rinnova il tuo impegno per mantenere accese le tue 15 chiavi familiari e la lampada continua.",
+    button: "Rinnova Custodia",
+  },
+  fr: {
+    message: "🕯️ Le cycle mensuel de votre Garde est proche du renouvellement. Renouvelez votre engagement pour garder allumées vos 15 clés familiales et votre lampe perpétuelle.",
+    button: "Renouveler la Garde",
+  },
+  pl: {
+    message: "🕯️ Miesięczny cykl Twojej Opieki zbliża się do odnowienia. Odnów swoje zobowiązanie, aby zachować zapalone 15 kluczy rodzinnych i wieczną lampkę.",
+    button: "Odnów Opiekę",
+  },
+  de: {
+    message: "🕯️ Der monatliche Zyklus deiner Kustodie steht kurz vor der Erneuerung. Erneuere dein Gelübde, um deine 15 Familienschlüssel und die ewige Lampe brennend zu halten.",
+    button: "Kustodie erneuern",
+  },
+  tl: {
+    message: "🕯️ Ang buwanang ikot ng iyong Pag-iingat ay malapit nang mag-renew. I-renew ang iyong pangako upang mapanatiling nakasindi ang iyong 15 susi ng pamilya at ang iyong patuloy na ilawan.",
+    button: "I-renew ang Pag-iingat",
+  },
+};
+
 type CustodyRole = "custodio" | "parish" | "pastoral" | "invitado";
 
 interface KeyStatusResponse {
@@ -52,6 +101,10 @@ interface KeyStatusResponse {
   role: CustodyRole;
   max_keys: number;
   redeemed_keys?: number;
+  valid_until?: string | null;
+  is_renewal_window?: boolean;
+  is_grace_period?: boolean;
+  hours_until_expiration?: number | null;
 }
 
 // Tarjeta de Beneficios Pastorales Destacados de la Custodia de Fraternidad
@@ -401,16 +454,40 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
+  // Estados para ventana de renovación de custodio (72 horas antes + 3 días de gracia)
+  const [validUntil, setValidUntil] = useState<string | null>(null);
+  const [isRenewalWindow, setIsRenewalWindow] = useState(false);
+  const [isGracePeriod, setIsGracePeriod] = useState(false);
+
+  // Modal Guía del Santuario y Modal Litúrgico QR
+  const [sanctuaryGuideOpen, setSanctuaryGuideOpen] = useState(false);
+  const [qrModalData, setQrModalData] = useState<{
+    isOpen: boolean;
+    title: string;
+    subtitle?: string;
+    url: string;
+  }>({
+    isOpen: false,
+    title: "",
+    url: "",
+  });
+
   const applyKeyData = (data: KeyStatusResponse) => {
     setActiveCustodioKey(data.key);
     setCustodyRole(data.role);
     setMaxKeys(data.max_keys);
     setRedeemedKeys(data.redeemed_keys ?? 0);
+    if (data.valid_until !== undefined) setValidUntil(data.valid_until);
+    if (data.is_renewal_window !== undefined) setIsRenewalWindow(Boolean(data.is_renewal_window));
+    if (data.is_grace_period !== undefined) setIsGracePeriod(Boolean(data.is_grace_period));
     try {
       localStorage.setItem("lumenpax_custodio_key", data.key);
       localStorage.setItem("lumenpax_is_custodio", "true");
       localStorage.setItem("lumenpax_custody_role", data.role);
       localStorage.setItem("lumenpax_max_keys", String(data.max_keys));
+      if (data.valid_until) {
+        localStorage.setItem("lumenpax_valid_until", data.valid_until);
+      }
     } catch {}
   };
 
@@ -489,6 +566,18 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
       }
       const savedRole = localStorage.getItem("lumenpax_custody_role") as CustodyRole | null;
       const savedMax = Number(localStorage.getItem("lumenpax_max_keys") || "0");
+      const savedValidUntil = localStorage.getItem("lumenpax_valid_until");
+      if (savedValidUntil) {
+        setValidUntil(savedValidUntil);
+        const expTime = new Date(savedValidUntil).getTime();
+        const now = Date.now();
+        const diffMs = expTime - now;
+        const diffHours = diffMs / (1000 * 60 * 60);
+        if (diffHours <= 72 && diffHours >= -72) {
+          setIsRenewalWindow(true);
+          if (diffHours < 0) setIsGracePeriod(true);
+        }
+      }
       setActiveCustodioKey(savedKey);
       if (savedRole) setCustodyRole(savedRole);
       setMaxKeys(savedMax);
@@ -759,6 +848,15 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           </Link>
 
           <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setSanctuaryGuideOpen(true)}
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] px-2.5 py-1 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 transition-colors cursor-pointer active:scale-95"
+              title={HOW_IT_WORKS_LABELS[locale] || HOW_IT_WORKS_LABELS.es}
+            >
+              <HelpCircle size={15} className="text-[#D4AF37]" />
+              <span className="hidden sm:inline">{HOW_IT_WORKS_LABELS[locale] || HOW_IT_WORKS_LABELS.es}</span>
+            </button>
             <span className="text-[10px] uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
               {cDict.title || "Custodia & Sostenimiento"}
             </span>
@@ -851,6 +949,35 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
         {/* 2. ESTADO DE CUSTODIO VS COMPROMISO INICIAL */}
         {isCustodioActive ? (
           <div className="space-y-8">
+            {/* Aviso Fraterno de Renovación Próxima para Custodios (72h antes o dentro de 3 días de gracia) */}
+            {maxKeys === 15 && isRenewalWindow && (
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#D4AF37]/15 border-2 border-[#D4AF37] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md animate-in fade-in">
+                <div className="flex items-start gap-3.5">
+                  <span className="text-2xl shrink-0 mt-0.5">🕯️</span>
+                  <div className="space-y-1">
+                    <p className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] leading-relaxed">
+                      {RENEWAL_ALERT_LABELS[locale]?.message || RENEWAL_ALERT_LABELS.es.message}
+                    </p>
+                    {validUntil && (
+                      <p className="text-[11px] text-[#57534E] dark:text-[#A1A1AA] font-mono">
+                        {isGracePeriod ? "Período de gracia activo · " : "Vence: "}
+                        {new Date(validUntil).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleComprometermeCustodio(15)}
+                  disabled={isCheckingOut}
+                  className="w-full sm:w-auto shrink-0 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-1.5 shadow-md"
+                >
+                  {isCheckingOut ? <RefreshCw size={14} className="animate-spin" /> : <Flame size={14} />}
+                  <span>{RENEWAL_ALERT_LABELS[locale]?.button || RENEWAL_ALERT_LABELS.es.button}</span>
+                </button>
+              </div>
+            )}
+
             {/* Tarjeta de Llave Activa Vinculada y Privilegios Litúrgicos */}
             <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
               <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
@@ -1077,22 +1204,43 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     />
                   </div>
 
-                  <ShareButton
-                    title={t.shareTitle}
-                    text={t.shareMessage}
-                    url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
-                    onShareStart={handlePrepareShareKey}
-                    fallbackMessage={t.shareFallbackCopied}
-                    disabled={isSharing || availableKeys <= 0}
-                    className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
-                  >
-                    {isSharing ? <RefreshCw size={16} className="animate-spin" /> : <Share2 size={16} />}
-                    <span>
-                      {availableKeys > 0
-                        ? t.variantC.btnShareAvailable
-                        : t.variantC.btnShareEmpty}
-                    </span>
-                  </ShareButton>
+                  <div className="flex items-stretch gap-2">
+                    <ShareButton
+                      title={t.shareTitle}
+                      text={t.shareMessage}
+                      url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
+                      onShareStart={handlePrepareShareKey}
+                      fallbackMessage={t.shareFallbackCopied}
+                      disabled={isSharing || availableKeys <= 0}
+                      className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+                    >
+                      {isSharing ? <RefreshCw size={16} className="animate-spin" /> : <Share2 size={16} />}
+                      <span>
+                        {availableKeys > 0
+                          ? t.variantC.btnShareAvailable
+                          : t.variantC.btnShareEmpty}
+                      </span>
+                    </ShareButton>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
+                        const inviteUrl = `${origin}/${locale}/invitacion?key=${activeCustodioKey || ""}`;
+                        setQrModalData({
+                          isOpen: true,
+                          title: "Llave Pastoral Parroquial",
+                          subtitle: "Escanea para recibir una llave de sostenimiento comunitario de LumenPax",
+                          url: inviteUrl,
+                        });
+                      }}
+                      disabled={availableKeys <= 0}
+                      title="Código QR"
+                      className="px-3.5 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                    >
+                      <QrCode size={18} className="text-[#D4AF37]" />
+                      <span className="hidden sm:inline">QR</span>
+                    </button>
+                  </div>
 
                   {shareFeedback && (
                     <div
@@ -1182,22 +1330,43 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     {t.donorPanel.directUseReminder}
                   </p>
 
-                  <ShareButton
-                    title={t.shareTitle}
-                    text={t.shareMessage}
-                    url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
-                    onShareStart={handlePrepareShareKey}
-                    fallbackMessage={t.shareFallbackCopied}
-                    disabled={isSharing || availableKeys <= 0}
-                    className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
-                  >
-                    {isSharing ? <RefreshCw size={16} className="animate-spin" /> : <Share2 size={16} />}
-                    <span>
-                      {availableKeys > 0
-                        ? t.donorPanel.btnShare
-                        : t.donorPanel.btnShareEmpty}
-                    </span>
-                  </ShareButton>
+                  <div className="flex items-stretch gap-2">
+                    <ShareButton
+                      title={t.shareTitle}
+                      text={t.shareMessage}
+                      url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
+                      onShareStart={handlePrepareShareKey}
+                      fallbackMessage={t.shareFallbackCopied}
+                      disabled={isSharing || availableKeys <= 0}
+                      className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+                    >
+                      {isSharing ? <RefreshCw size={16} className="animate-spin" /> : <Share2 size={16} />}
+                      <span>
+                        {availableKeys > 0
+                          ? t.donorPanel.btnShare
+                          : t.donorPanel.btnShareEmpty}
+                      </span>
+                    </ShareButton>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
+                        const inviteUrl = `${origin}/${locale}/invitacion?key=${activeCustodioKey || ""}`;
+                        setQrModalData({
+                          isOpen: true,
+                          title: "Llave de Custodia Familiar",
+                          subtitle: "Escanea para recibir una llave de sostenimiento de LumenPax",
+                          url: inviteUrl,
+                        });
+                      }}
+                      disabled={availableKeys <= 0}
+                      title="Código QR"
+                      className="px-3.5 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                    >
+                      <QrCode size={18} className="text-[#D4AF37]" />
+                      <span className="hidden sm:inline">QR</span>
+                    </button>
+                  </div>
 
                   {shareFeedback && (
                     <div
@@ -1598,6 +1767,22 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* MODAL / GUÍA DEL SANTUARIO Y BENEFICIOS */}
+      <SanctuaryGuideModal
+        isOpen={sanctuaryGuideOpen}
+        onClose={() => setSanctuaryGuideOpen(false)}
+        locale={locale}
+      />
+
+      {/* MODAL LITÚRGICO DE CÓDIGO QR PARA PARROQUIAS Y GRUPOS */}
+      <LiturgicalQrModal
+        isOpen={qrModalData.isOpen}
+        onClose={() => setQrModalData((prev) => ({ ...prev, isOpen: false }))}
+        title={qrModalData.title}
+        subtitle={qrModalData.subtitle}
+        url={qrModalData.url}
+      />
     </main>
   );
 }

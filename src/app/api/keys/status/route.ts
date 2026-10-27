@@ -28,18 +28,42 @@ export async function POST(request: Request) {
     const key = normalizeKey(body.key);
     const userToken = typeof body.user_token === 'string' ? body.user_token.trim() : '';
 
+function computeRenewalStatus(custodian: { valid_until?: string | null; max_keys?: number }) {
+  if (!custodian.valid_until || custodian.max_keys !== 15) {
+    return { is_renewal_window: false, is_grace_period: false, hours_until_expiration: null };
+  }
+  const validUntil = new Date(custodian.valid_until).getTime();
+  const now = Date.now();
+  const diffHours = (validUntil - now) / (1000 * 60 * 60);
+
+  // A menos de 72 horas de expirar (0 a 72h) o dentro de los 3 días posteriores de gracia (-72h a 0h)
+  const is_renewal_window = diffHours <= 72 && diffHours >= -72;
+  const is_grace_period = diffHours < 0 && diffHours >= -72;
+
+  return {
+    is_renewal_window,
+    is_grace_period,
+    hours_until_expiration: Math.round(diffHours),
+  };
+}
+
     // Si no se proporcionó llave pero se envía el user_token del dispositivo
     if (!key) {
       if (userToken && isValidUserToken(userToken)) {
         const custodianByToken = await findCustodianByTokenOrKey(userToken);
 
         if (custodianByToken && custodianByToken.is_active) {
+          const renewal = computeRenewalStatus(custodianByToken);
           return NextResponse.json({
             ok: true,
             key: custodianByToken.restoration_key,
             role: (custodianByToken.role === 'parish' || custodianByToken.role === 'pastoral') ? 'parish' : 'custodio',
             max_keys: custodianByToken.max_keys,
             redeemed_keys: custodianByToken.redeemed_keys,
+            valid_until: custodianByToken.valid_until,
+            is_renewal_window: renewal.is_renewal_window,
+            is_grace_period: renewal.is_grace_period,
+            hours_until_expiration: renewal.hours_until_expiration,
           });
         }
         return NextResponse.json(
@@ -86,12 +110,17 @@ export async function POST(request: Request) {
         if (error) throw new Error(error.message);
         custodio = data as CustodianRow;
       }
+      const renewal = computeRenewalStatus(custodio);
       return NextResponse.json({
         ok: true,
         key: custodio.restoration_key,
         role: (custodio.role === 'parish' || custodio.role === 'pastoral') ? 'parish' : 'custodio',
         max_keys: custodio.max_keys,
         redeemed_keys: custodio.redeemed_keys,
+        valid_until: custodio.valid_until,
+        is_renewal_window: renewal.is_renewal_window,
+        is_grace_period: renewal.is_grace_period,
+        hours_until_expiration: renewal.hours_until_expiration,
       });
     }
 

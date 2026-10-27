@@ -4,11 +4,12 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Crown, Info, User, Search, Pencil, MapPin, Calendar, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, Sparkles } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Crown, Info, User, Search, Pencil, MapPin, Calendar, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, Sparkles, HelpCircle } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import { getLiturgicalSeasonColor, type DailyLiturgy } from '@/lib/liturgy';
 import ConfessionModal from '@/components/ConfessionModal';
+import SanctuaryGuideModal from '@/components/SanctuaryGuideModal';
 import { countryDevotionMap, type SaintRecord, formatSaintTitle, applyPinnedSaintsOrder, fuzzySearchSaints, fuzzySearchStrings } from '@/lib/saints';
 import { trackCandleLit, lightCandleAction } from '@/app/actions';
 import { supabase } from '@/lib/supabase/client';
@@ -56,6 +57,60 @@ const CONFESSION_BTN_LABELS: Record<string, string> = {
   pl: "Przygotowanie do Spowiedzi (Rachunek Sumienia)",
   de: "Beichtvorbereitung (Gewissenserforschung)",
   tl: "Paghahanda para sa Kumpisal (Pagsusuri ng Budhi)",
+};
+
+const SANCTUARY_GUIDE_MENU_LABELS: Record<string, string> = {
+  es: "Guía del Santuario",
+  en: "Sanctuary Guide",
+  pt: "Guia do Santuário",
+  it: "Guida del Santuario",
+  fr: "Guide du Sanctuaire",
+  pl: "Przewodnik po Sanktuarium",
+  de: "Heiligtum-Leitfaden",
+  tl: "Gabay sa Santuwaryo",
+};
+
+const SACRED_HOUR_LABELS: Record<string, { angelus: string; mercy: string; mercyAction: string }> = {
+  es: {
+    angelus: "🔔 Hora del Ángelus — Pausa un instante para saludar a Nuestra Señora",
+    mercy: "🕊️ 3:00 PM: Hora de la Divina Misericordia — Únete en oración",
+    mercyAction: "Rezar Coronilla",
+  },
+  en: {
+    angelus: "🔔 Angelus Hour — Pause for a moment to greet Our Lady",
+    mercy: "🕊️ 3:00 PM: Divine Mercy Hour — Join in prayer",
+    mercyAction: "Pray Chaplet",
+  },
+  pt: {
+    angelus: "🔔 Hora do Ângelus — Pause um instante para saudar Nossa Senhora",
+    mercy: "🕊️ 15h00: Hora da Divina Misericórdia — Una-se em oração",
+    mercyAction: "Rezar Terço",
+  },
+  it: {
+    angelus: "🔔 Ora dell'Angelus — Fermati un istante per salutare la Madonna",
+    mercy: "🕊️ Ore 15:00: Ora della Divina Misericordia — Unisciti in preghiera",
+    mercyAction: "Recita Coroncina",
+  },
+  fr: {
+    angelus: "🔔 Heure de l'Angélus — Marquez une pause pour saluer Notre-Dame",
+    mercy: "🕊️ 15h00 : Heure de la Divine Miséricorde — Unissez-vous en prière",
+    mercyAction: "Prier le Chapelet",
+  },
+  pl: {
+    angelus: "🔔 Godzina Anioł Pański — Zatrzymaj się na chwilę, by pozdrowić Matkę Bożą",
+    mercy: "🕊️ 15:00: Godzina Miłosierdzia Bożego — Dołącz do modlitwy",
+    mercyAction: "Odmów Koronkę",
+  },
+  de: {
+    angelus: "🔔 Angelus-Stunde — Innehalten, um die Muttergottes zu grüßen",
+    mercy: "🕊️ 15:00 Uhr: Stunde der Barmherzigkeit — Schließen Sie sich im Gebet an",
+    mercyAction: "Barmherzigkeitsrosenkranz",
+  },
+  tl: {
+    angelus: "🔔 Oras ng Angelus — Huminto sandali upang batiin ang Mahal na Birhen",
+    mercy: "🕊️ 3:00 PM: Oras ng Banal na Awa — Sumama sa panalangin",
+    mercyAction: "Magdasal ng Koronilya",
+  },
 };
 
 const POPULAR_PATRONS = [
@@ -281,6 +336,41 @@ export default function AltarClient({
   // Estados de Recordatorios y Notificaciones de Oración
   const [remindersModalOpen, setRemindersModalOpen] = useState(false);
   const [settingsMenuOpen, setSettingsMenuOpen] = useState(false);
+  const [sanctuaryGuideOpen, setSanctuaryGuideOpen] = useState(false);
+  const [sacredHour, setSacredHour] = useState<'angelus' | 'mercy' | null>(null);
+  const [sacredHourDismissed, setSacredHourDismissed] = useState<string | null>(null);
+
+  useEffect(() => {
+    const checkTime = () => {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+
+      // 12:00-12:15 o 18:00-18:15 (Ángelus)
+      if ((h === 12 || h === 18) && m <= 15) {
+        const key = `angelus-${h}-${now.toDateString()}`;
+        if (sacredHourDismissed !== key) {
+          setSacredHour('angelus');
+          return;
+        }
+      }
+
+      // 15:00-15:15 (Divina Misericordia)
+      if (h === 15 && m <= 15) {
+        const key = `mercy-${now.toDateString()}`;
+        if (sacredHourDismissed !== key) {
+          setSacredHour('mercy');
+          return;
+        }
+      }
+
+      setSacredHour(null);
+    };
+
+    checkTime();
+    const interval = setInterval(checkTime, 30000);
+    return () => clearInterval(interval);
+  }, [sacredHourDismissed]);
   const [reminderConsentTarget, setReminderConsentTarget] = useState<{
     isOpen: boolean;
     type: 'novena' | 'candle' | 'rosary';
@@ -967,7 +1057,27 @@ export default function AltarClient({
                   )}
                 </button>
 
-                {/* 3. Selector de Idioma (ES) */}
+                {/* 3. Guía del Santuario y Beneficios */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSettingsMenuOpen(false);
+                    setSanctuaryGuideOpen(true);
+                  }}
+                  className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left"
+                >
+                  <div className="flex items-center gap-2">
+                    <HelpCircle size={16} className="text-[#78540B] dark:text-[#D4AF37]" />
+                    <span className="font-medium">
+                      {SANCTUARY_GUIDE_MENU_LABELS[locale] || SANCTUARY_GUIDE_MENU_LABELS.es}
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-[#78540B] dark:text-[#D4AF37] font-serif font-bold">
+                    ❓
+                  </span>
+                </button>
+
+                {/* 4. Selector de Idioma (ES) */}
                 <div className="flex items-center justify-between gap-3 px-1 pt-1 border-t border-[#E5DFD3] dark:border-white/5">
                   <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
                     {dict.Settings?.language || "Idioma"}
@@ -992,6 +1102,49 @@ export default function AltarClient({
               Tríptico Sacro + 3 Botones Principales de Oración
              ══════════════════════════════════════════════════════════════════ */}
           <div className="w-full lg:col-span-7 flex flex-col items-center gap-5 sm:gap-6">
+            {/* Cápsula sutil de la Hora del Ángelus (12:00/18:00) o Divina Misericordia (15:00) */}
+            {sacredHour && (
+              <div className="relative z-20 w-full max-w-sm sm:max-w-md lg:max-w-lg mx-auto px-1 shrink-0 animate-in fade-in slide-in-from-top-2 duration-300">
+                <div className="flex items-center justify-between gap-2.5 p-3 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/40 shadow-xs text-xs text-[#78540B] dark:text-[#D4AF37]">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-base shrink-0">
+                      {sacredHour === 'angelus' ? '🔔' : '🕊️'}
+                    </span>
+                    <span className="font-serif font-semibold text-xs leading-snug">
+                      {sacredHour === 'angelus'
+                        ? (SACRED_HOUR_LABELS[locale]?.angelus || SACRED_HOUR_LABELS.es.angelus)
+                        : (SACRED_HOUR_LABELS[locale]?.mercy || SACRED_HOUR_LABELS.es.mercy)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {sacredHour === 'mercy' && (
+                      <Link
+                        href={`/${locale}/rezo?m=coronilla`}
+                        className="px-2.5 py-1 rounded-full bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-[10px] uppercase tracking-wider transition-all"
+                      >
+                        {SACRED_HOUR_LABELS[locale]?.mercyAction || SACRED_HOUR_LABELS.es.mercyAction}
+                      </Link>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const now = new Date();
+                        const h = now.getHours();
+                        const key = sacredHour === 'angelus' ? `angelus-${h}-${now.toDateString()}` : `mercy-${now.toDateString()}`;
+                        setSacredHourDismissed(key);
+                        setSacredHour(null);
+                      }}
+                      className="p-1 rounded-lg text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 transition-colors"
+                      aria-label="Cerrar aviso"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Estandarte / Cinta del Calendario Litúrgico Oficial */}
             {liturgy && (
               <div className="relative z-20 w-full max-w-sm sm:max-w-md lg:max-w-lg mx-auto px-1 shrink-0">
@@ -1221,7 +1374,7 @@ export default function AltarClient({
                   onPointerLeave={cancelCandleHold}
                   onPointerCancel={cancelCandleHold}
                   onContextMenu={(e) => e.preventDefault()}
-                  className={`w-full py-3.5 px-4 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 min-h-[52px] sm:min-h-[56px] shadow-sm select-none touch-none relative overflow-hidden ${
+                  className={`w-full py-3.5 px-4 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 min-h-[52px] sm:min-h-[56px] shadow-sm select-none touch-none [-webkit-touch-callout:none] relative overflow-hidden ${
                     isCandleLit
                       ? "bg-[#D4AF37]/20 border-2 border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:bg-[#D4AF37]/30"
                       : "bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 shadow-[0_4px_18px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_24px_rgba(212,175,55,0.45)]"
@@ -2290,6 +2443,13 @@ export default function AltarClient({
       <ConfessionModal
         isOpen={confessionModalOpen}
         onClose={() => setConfessionModalOpen(false)}
+        locale={locale}
+      />
+
+      {/* MODAL FORMATIVO: GUÍA DEL SANTUARIO Y BENEFICIOS */}
+      <SanctuaryGuideModal
+        isOpen={sanctuaryGuideOpen}
+        onClose={() => setSanctuaryGuideOpen(false)}
         locale={locale}
       />
     </div>
