@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase/server';
-import { findCustodianByTokenOrKey } from '@/lib/custodyKeys';
+import { findCustodianByTokenOrKey, reclaimStaleKeysForOwner } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
 import { isValidKeyFormat, isValidUserToken } from '@/lib/security';
 
@@ -40,7 +40,7 @@ export async function POST(request: Request) {
     }
 
     // 1. Buscar custodio donante por user_token o por restoration_key
-    const donor = await findCustodianByTokenOrKey(userToken, ownerKey);
+    let donor = await findCustodianByTokenOrKey(userToken, ownerKey);
 
     if (!donor || !donor.is_active || (donor.role !== 'custodian' && donor.role !== 'custodio')) {
       return NextResponse.json(
@@ -48,6 +48,9 @@ export async function POST(request: Request) {
         { status: 403 }
       );
     }
+
+    // Restituir llaves caducadas antes de evaluar cupo disponible
+    donor = await reclaimStaleKeysForOwner(donor);
 
     // 2. Validar que redeemed_keys + keys_count <= max_keys
     const available = donor.max_keys - donor.redeemed_keys;
@@ -72,6 +75,8 @@ export async function POST(request: Request) {
         role_granted: 'missionary',
         is_redeemed: false,
         is_missionary_pool: true,
+        key_pool: 'provisional_45d',
+        is_expired_or_reclaimed: false,
       };
     });
 

@@ -106,7 +106,8 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
     window.addEventListener("lumenpax_beforeinstallprompt_ready", onPromptReady);
 
     // Solo mostrar si se cumplen estrictamente las 3 condiciones
-    if (!isStandalone && sessions >= 3 && !dismissed) {
+    // En iOS el aviso lo gestiona AppleExperienceBanner (evita duplicidad)
+    if (!isStandalone && !isIosDevice && sessions >= 3 && !dismissed) {
       const timer = setTimeout(() => {
         setIsVisible(true);
       }, 1500);

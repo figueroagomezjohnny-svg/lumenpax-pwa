@@ -1,4 +1,6 @@
 "use client"
+import { triggerTactileFeedback } from '@/lib/haptics';
+import { markPrayedToday, relightBoundCandle, clearCandleBond } from '@/lib/candleRitual';
 
 import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
@@ -154,7 +156,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
 
   const nextBead = () => {
     if (beadIndex < rosarySequence.length - 1) {
-      if (typeof window !== 'undefined' && window.navigator && window.navigator.vibrate) window.navigator.vibrate(15);
+      triggerTactileFeedback(15);
       setBeadIndex(b => b + 1);
     }
   };
@@ -460,6 +462,13 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
                 const list = getReminders();
                 const novenas = list.filter(r => r.type === 'novena' && r.enabled);
                 novenas.forEach(r => markReminderDayCompleted(r.id));
+                // El rezo del día alimenta el Cirio: registra la fecha y reaviva la llama (o la libera al concluir la novena)
+                markPrayedToday();
+                if (currentDay >= 9) {
+                  clearCandleBond();
+                } else {
+                  relightBoundCandle();
+                }
               } catch (e) {
                 console.warn(e);
               }

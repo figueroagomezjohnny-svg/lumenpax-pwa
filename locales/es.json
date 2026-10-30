@@ -9,7 +9,19 @@
     "find_church_btn": "[ Localizar Iglesia Católica más cercana ]",
     "unnamed_altar": "Altar de",
     "name_placeholder": "¿Cómo deseas ser llamado aquí?",
-    "discover_tools": "Conocer las Herramientas"
+    "discover_tools": "Conocer las Herramientas",
+    "daily_status_btn": "[ 📱 Estado del Día (9:16) ]",
+    "create_status_btn": "[ 🎨 Crear Estado Litúrgico y Descargar Fondos ]",
+    "daily_status_title": "Estado del Día (9:16)",
+    "daily_status_subtitle": "Historias y Estados para WhatsApp, Instagram y Redes Sociales",
+    "daily_status_mode_gospel": "Palabra y Pausa",
+    "daily_status_mode_candle": "Mi Cirio en Oración",
+    "daily_status_download": "Descargar para Estado (9:16)",
+    "daily_status_share": "Compartir en Redes",
+    "daily_status_copied": "¡Imagen descargada y lista para compartir!",
+    "daily_status_mode_community": "Cadena de Oración",
+    "daily_status_cta_line1": "🕯️ ENCIENDE TU CIRIO O REZA EL ROSARIO EN AUDIO",
+    "daily_status_cta_line2": "Gratis, sin cuentas y sin anuncios en:"
   },
   "Nav": {
     "altar": "Altar",

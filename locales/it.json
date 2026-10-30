@@ -9,7 +9,19 @@
     "find_church_btn": "[ Localizza la Chiesa Cattolica più vicina ]",
     "unnamed_altar": "Altare di",
     "name_placeholder": "Come desideri essere chiamato qui?",
-    "discover_tools": "Scopri gli Strumenti"
+    "discover_tools": "Scopri gli Strumenti",
+    "daily_status_btn": "[ 📱 Stato del Giorno (9:16) ]",
+    "create_status_btn": "[ 🎨 Crea Stato Liturgico e Scarica Sfondi ]",
+    "daily_status_title": "Stato del Giorno (9:16)",
+    "daily_status_subtitle": "Storie e Stati per WhatsApp, Instagram e Social Media",
+    "daily_status_mode_gospel": "Parola e Pausa",
+    "daily_status_mode_candle": "Il Mio Cero in Preghiera",
+    "daily_status_download": "Scarica per Stato (9:16)",
+    "daily_status_share": "Condividi sui Social",
+    "daily_status_copied": "Immagine scaricata e pronta da condividere!",
+    "daily_status_mode_community": "Catena di Preghiera",
+    "daily_status_cta_line1": "🕯️ ACCENDI IL TUO CERO O RECITA IL ROSARIO IN AUDIO",
+    "daily_status_cta_line2": "Gratis, senza account e senza pubblicità su:"
   },
   "Nav": {
     "altar": "Altare",

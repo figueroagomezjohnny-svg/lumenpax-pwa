@@ -1276,7 +1276,7 @@ export default function BunkerAdminPage() {
                       + Generar Llave Parroquial (Sacerdote — 50 llaves)
                     </div>
                     <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
-                      Emite una llave oficial `PARROQ-XXXX-XXXX` para párrocos, vicarios o sacerdotes. Concede 50 llaves de acompañamiento para feligreses y enfermos de su comunidad.
+                      Emite una llave oficial `PARROQ-XXXX-XXXX` para párrocos, vicarios o sacerdotes. Concede 50 llaves de acompañamiento para feligreses y enfermos de su comunidad con reciclaje automático por inactividad tras 21 días.
                     </p>
                   </button>
                 </div>
@@ -1313,7 +1313,7 @@ export default function BunkerAdminPage() {
                       + Emitir Llave de Custodio Titular (Cortesía Especial)
                     </div>
                     <p className="text-xs text-zinc-400 mt-1">
-                      Uso excepcional para bienhechores de cortesía manual o donaciones directas. Emite `LUMEN-XXXX-XXXX` con 15 llaves (Plan Único).
+                      Uso excepcional para bienhechores de cortesía manual o donaciones directas. Emite `LUMEN-XXXX-XXXX` con 15 llaves (Plan Único: 5 familiares fijas + 10 rotativas de 45 días).
                     </p>
                   </button>
                 </div>

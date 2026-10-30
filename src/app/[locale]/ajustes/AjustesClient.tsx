@@ -35,6 +35,7 @@ import {
 import LiturgicalQrCode from "@/components/LiturgicalQrCode";
 import SanctuaryGuideModal from "@/components/SanctuaryGuideModal";
 import LiturgicalQrModal from "@/components/LiturgicalQrModal";
+import DailyStatusModal from "@/components/DailyStatusModal";
 import { getCustodyTexts, type CustodyTexts } from "@/lib/custody-i18n";
 import { saveSanctuaryOffline, checkSanctuaryOffline } from "@/lib/offlineCache";
 import { saveKeyToDeviceKeychain, applyRestoredPreferences, getClientUserToken } from "@/lib/altarSync";
@@ -105,10 +106,15 @@ interface KeyStatusResponse {
   is_renewal_window?: boolean;
   is_grace_period?: boolean;
   hours_until_expiration?: number | null;
+  reclaimed_keys_notice?: number;
+  pool_usage?: {
+    family_fixed: number;
+    provisional_45d: number;
+  };
 }
 
 // Tarjeta de Beneficios Pastorales Destacados de la Custodia de Fraternidad
-function CustodyBenefitsCard({ t }: { t: CustodyTexts }) {
+function CustodyBenefitsCard({ t, onOpenStatusModal }: { t: CustodyTexts; onOpenStatusModal?: () => void }) {
   const p = t.variantA.pastoralBenefits || t.pastoralBenefits;
   return (
     <div className="rounded-xl bg-white/75 dark:bg-[#202024]/75 border border-[#D4AF37]/35 p-5 mb-6 space-y-4 shadow-xs">
@@ -175,6 +181,20 @@ function CustodyBenefitsCard({ t }: { t: CustodyTexts }) {
           <span>{t.variantA.intentions}</span>
         </div>
       </div>
+
+      {onOpenStatusModal && (
+        <div className="pt-2">
+          <button
+            type="button"
+            onClick={onOpenStatusModal}
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-serif text-xs font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs"
+            title="Crear estados verticales 9:16 para WhatsApp y descargar fondos litúrgicos (Beneficio abierto por Edición Fundacional)"
+          >
+            <Sparkles size={14} className="text-[#D4AF37]" />
+            <span>[ 🎨 Crear Estado Litúrgico y Descargar Fondos ]</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -269,11 +289,13 @@ function OfflineSanctuaryRow({ t, locale }: { t: CustodyTexts; locale: string })
 // Componente VARIANTE A (Edición Fundacional de Acceso Libre hasta Diciembre)
 function VariantASection({
   t,
+  onOpenStatusModal,
 }: {
   t: CustodyTexts;
   onComprometer?: () => void;
   isCheckingOut?: boolean;
   checkoutError?: string | null;
+  onOpenStatusModal?: () => void;
 }) {
   return (
     <div className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full shadow-lg relative overflow-hidden transition-colors">
@@ -296,7 +318,7 @@ function VariantASection({
         </p>
 
         {/* Lista completa de los beneficios activos gratuitamente hasta diciembre */}
-        <CustodyBenefitsCard t={t} />
+        <CustodyBenefitsCard t={t} onOpenStatusModal={onOpenStatusModal} />
 
         {/* Aviso sereno en lugar de pasarela de pago individual */}
         <div className="p-5 sm:p-6 rounded-2xl border-2 border-[#D4AF37] bg-[#EAE4D7] dark:bg-[#202024] flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative shadow-md">
@@ -386,6 +408,11 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   const [custodyRole, setCustodyRole] = useState<CustodyRole | null>(null);
   const [maxKeys, setMaxKeys] = useState(0);
   const [redeemedKeys, setRedeemedKeys] = useState(0);
+  const [reclaimedKeysNotice, setReclaimedKeysNotice] = useState<number>(0);
+  const [poolUsage, setPoolUsage] = useState<{ family_fixed: number; provisional_45d: number }>({
+    family_fixed: 0,
+    provisional_45d: 0,
+  });
   const [isValidating, setIsValidating] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -414,6 +441,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
   // Modal Guía del Santuario y Modal Litúrgico QR
   const [sanctuaryGuideOpen, setSanctuaryGuideOpen] = useState(false);
+  const [statusModalOpen, setStatusModalOpen] = useState(false);
   const [qrModalData, setQrModalData] = useState<{
     isOpen: boolean;
     title: string;
@@ -430,6 +458,8 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
     setCustodyRole(data.role);
     setMaxKeys(data.max_keys);
     setRedeemedKeys(data.redeemed_keys ?? 0);
+    if (typeof data.reclaimed_keys_notice === "number") setReclaimedKeysNotice(data.reclaimed_keys_notice);
+    if (data.pool_usage) setPoolUsage(data.pool_usage);
     if (data.valid_until !== undefined) setValidUntil(data.valid_until);
     if (data.is_renewal_window !== undefined) setIsRenewalWindow(Boolean(data.is_renewal_window));
     if (data.is_grace_period !== undefined) setIsGracePeriod(Boolean(data.is_grace_period));
@@ -697,7 +727,9 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   };
 
   // Compartir una llave de acompañamiento (invitación LP-) exclusiva para custodios
-  const handlePrepareShareKey = async (): Promise<{ title: string; text: string; url: string } | null> => {
+  const handlePrepareShareKey = async (
+    pool?: "family_fixed" | "provisional_45d"
+  ): Promise<{ title: string; text: string; url: string } | null> => {
     if (!activeCustodioKey) return null;
     setIsSharing(true);
     setShareFeedback(null);
@@ -705,15 +737,16 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
       const res = await fetch("/api/keys/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ owner_key: activeCustodioKey }),
+        body: JSON.stringify({ owner_key: activeCustodioKey, pool }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo generar la llave.");
 
       const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
       const url = `${origin}/${locale}/invitacion?key=${data.key}`;
+      const poolSuffix = pool === "family_fixed" ? " (Familiar)" : pool === "provisional_45d" ? " (45 Días)" : "";
       const text = "Te comparto una llave de custodia para acompañar este altar en oración:";
-      const title = "LumenPax · Llave de Custodia";
+      const title = `LumenPax · Llave de Custodia${poolSuffix}`;
 
       // Actualizar cupos en pantalla
       fetchKeyStatus(activeCustodioKey).then(applyKeyData).catch(() => {});
@@ -789,6 +822,8 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   // Determinar si el usuario actual es un Custodio activo (o Pastor / Invitado)
   const isCustodioActive = Boolean(activeCustodioKey);
   const availableKeys = Math.max(0, maxKeys - redeemedKeys);
+  const fixedAvailable = Math.max(0, 5 - (poolUsage.family_fixed || 0));
+  const provisionalAvailable = Math.max(0, 10 - (poolUsage.provisional_45d || 0));
 
   return (
     <main className="min-h-screen bg-background text-text-main pb-28 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main">
@@ -1112,6 +1147,18 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     <span className="font-medium text-[#78540B] dark:text-[#D4AF37]">{t.offlineSanctuary.benefit}</span>
                   </li>
                 </ul>
+
+                <div className="pt-2 border-t border-black/5 dark:border-white/5">
+                  <button
+                    type="button"
+                    onClick={() => setStatusModalOpen(true)}
+                    className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-serif text-xs font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs"
+                    title="Crear estados verticales 9:16 para WhatsApp y descargar fondos litúrgicos"
+                  >
+                    <Sparkles size={14} className="text-[#D4AF37]" />
+                    <span>[ 🎨 Crear Estado Litúrgico y Descargar Fondos ]</span>
+                  </button>
+                </div>
               </div>
 
               {/* Interruptor "Santuario sin Conexión (Offline)" para Custodios y Llaves */}
@@ -1141,6 +1188,15 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   </span>
                 </div>
 
+                {reclaimedKeysNotice > 0 && (
+                  <div className="p-4 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/50 text-[#78540B] dark:text-[#EAE4D7] text-xs leading-relaxed space-y-1">
+                    <div className="font-bold flex items-center gap-1.5 text-[#1C1917] dark:text-[#F4F4F5]">
+                      <Sparkles size={14} className="text-[#D4AF37]" />
+                      <span>{t.variantC.pastoralRecycleNotice(reclaimedKeysNotice)}</span>
+                    </div>
+                  </div>
+                )}
+
                 <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3.5">
                   <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
                     {t.variantC.panelClarification}
@@ -1165,7 +1221,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       title={t.shareTitle}
                       text={t.shareMessage}
                       url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
-                      onShareStart={handlePrepareShareKey}
+                      onShareStart={() => handlePrepareShareKey()}
                       fallbackMessage={t.shareFallbackCopied}
                       disabled={isSharing || availableKeys <= 0}
                       className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
@@ -1209,6 +1265,14 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       {shareFeedback.text}
                     </div>
                   )}
+                </div>
+
+                {/* Nota de reciclaje pastoral fraterno por inactividad */}
+                <div className="rounded-xl bg-[#EAE4D7]/50 dark:bg-[#202024]/70 border border-[#D4AF37]/30 p-4 space-y-2">
+                  <div className="flex items-start gap-2.5 text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                    <RefreshCw size={14} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                    <span>{t.variantC.pastoralInactivityNote}</span>
+                  </div>
                 </div>
 
                 {/* Nota sobria sobre llaves familiares personales */}
@@ -1285,57 +1349,136 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
                     {t.donorPanel.directUseReminder}
                   </p>
+                </div>
 
-                  <div className="flex items-stretch gap-2">
-                    <ShareButton
-                      title={t.shareTitle}
-                      text={t.shareMessage}
-                      url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
-                      onShareStart={handlePrepareShareKey}
-                      fallbackMessage={t.shareFallbackCopied}
-                      disabled={isSharing || availableKeys <= 0}
-                      className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
-                    >
-                      {isSharing ? <RefreshCw size={16} className="animate-spin" /> : <Share2 size={16} />}
-                      <span>
-                        {availableKeys > 0
-                          ? t.donorPanel.btnShare
-                          : t.donorPanel.btnShareEmpty}
-                      </span>
-                    </ShareButton>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
-                        const inviteUrl = `${origin}/${locale}/invitacion?key=${activeCustodioKey || ""}`;
-                        setQrModalData({
-                          isOpen: true,
-                          title: "Llave de Custodia Familiar",
-                          subtitle: "Escanea para recibir una llave de sostenimiento de LumenPax",
-                          url: inviteUrl,
-                        });
-                      }}
-                      disabled={availableKeys <= 0}
-                      title="Código QR"
-                      className="px-3.5 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
-                    >
-                      <QrCode size={18} className="text-[#D4AF37]" />
-                      <span className="hidden sm:inline">QR</span>
-                    </button>
+                {/* Sub-tarjetas de los dos grupos: 5 Fijas Familiares y 10 Rotativas de 45 Días */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* Sub-tarjeta 1: 5 Llaves Familiares Fijas */}
+                  <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3.5 flex flex-col justify-between">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+                          <Users size={14} className="text-[#D4AF37]" />
+                          <span>{t.donorPanel.familyFixedTitle}</span>
+                        </span>
+                        <span className="text-[11px] font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
+                          {fixedAvailable} / 5
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                        {t.donorPanel.familyFixedDesc}
+                      </p>
+                      <div className="h-1.5 w-full rounded-full bg-[#E5DFD3] dark:bg-[#121214] overflow-hidden">
+                        <div
+                          className="h-full bg-[#D4AF37] transition-all duration-500 rounded-full"
+                          style={{ width: `${(fixedAvailable / 5) * 100}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex items-stretch gap-2 pt-2">
+                      <ShareButton
+                        title={t.shareTitle}
+                        text={t.shareMessage}
+                        url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
+                        onShareStart={() => handlePrepareShareKey("family_fixed")}
+                        fallbackMessage={t.shareFallbackCopied}
+                        disabled={isSharing || fixedAvailable <= 0}
+                        className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+                      >
+                        {isSharing ? <RefreshCw size={14} className="animate-spin" /> : <Share2 size={14} />}
+                        <span className="truncate">{t.donorPanel.familyFixedShare}</span>
+                      </ShareButton>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
+                          const inviteUrl = `${origin}/${locale}/invitacion?key=${activeCustodioKey || ""}`;
+                          setQrModalData({
+                            isOpen: true,
+                            title: t.donorPanel.familyFixedTitle,
+                            subtitle: "Llave de sostenimiento familiar fijo para el hogar",
+                            url: inviteUrl,
+                          });
+                        }}
+                        disabled={fixedAvailable <= 0}
+                        title="Código QR"
+                        className="px-3 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 shrink-0 cursor-pointer"
+                      >
+                        <QrCode size={16} className="text-[#D4AF37]" />
+                      </button>
+                    </div>
                   </div>
 
-                  {shareFeedback && (
-                    <div
-                      className={`p-3.5 rounded-xl text-xs leading-relaxed ${
-                        shareFeedback.type === "success"
-                          ? "bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37]"
-                          : "bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300"
-                      }`}
-                    >
-                      {shareFeedback.text}
+                  {/* Sub-tarjeta 2: 10 Llaves de Acompañamiento 45 Días */}
+                  <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3.5 flex flex-col justify-between">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+                          <HeartHandshake size={14} className="text-[#D4AF37]" />
+                          <span>{t.donorPanel.provisionalTitle}</span>
+                        </span>
+                        <span className="text-[11px] font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
+                          {provisionalAvailable} / 10
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                        {t.donorPanel.provisionalDesc}
+                      </p>
+                      <div className="h-1.5 w-full rounded-full bg-[#E5DFD3] dark:bg-[#121214] overflow-hidden">
+                        <div
+                          className="h-full bg-[#D4AF37] transition-all duration-500 rounded-full"
+                          style={{ width: `${(provisionalAvailable / 10) * 100}%` }}
+                        />
+                      </div>
                     </div>
-                  )}
+
+                    <div className="flex items-stretch gap-2 pt-2">
+                      <ShareButton
+                        title={t.shareTitle}
+                        text={t.shareMessage}
+                        url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
+                        onShareStart={() => handlePrepareShareKey("provisional_45d")}
+                        fallbackMessage={t.shareFallbackCopied}
+                        disabled={isSharing || provisionalAvailable <= 0}
+                        className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+                      >
+                        {isSharing ? <RefreshCw size={14} className="animate-spin" /> : <Share2 size={14} />}
+                        <span className="truncate">{t.donorPanel.provisionalShare}</span>
+                      </ShareButton>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
+                          const inviteUrl = `${origin}/${locale}/invitacion?key=${activeCustodioKey || ""}`;
+                          setQrModalData({
+                            isOpen: true,
+                            title: t.donorPanel.provisionalTitle,
+                            subtitle: "Llave de acompañamiento fraternal por 45 días",
+                            url: inviteUrl,
+                          });
+                        }}
+                        disabled={provisionalAvailable <= 0}
+                        title="Código QR"
+                        className="px-3 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 shrink-0 cursor-pointer"
+                      >
+                        <QrCode size={16} className="text-[#D4AF37]" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
+
+                {shareFeedback && (
+                  <div
+                    className={`p-3.5 rounded-xl text-xs leading-relaxed ${
+                      shareFeedback.type === "success"
+                        ? "bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37]"
+                        : "bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300"
+                    }`}
+                  >
+                    {shareFeedback.text}
+                  </div>
+                )}
 
                 {/* Sub-sección Mecenazgo Misionero & Fondo Fraterno */}
                 <div className="rounded-xl bg-[#EAE4D7]/60 dark:bg-[#202024] border border-[#D4AF37]/40 p-5 sm:p-6 space-y-4">
@@ -1456,6 +1599,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 onComprometer={handleComprometermeCustodio}
                 isCheckingOut={isCheckingOut}
                 checkoutError={checkoutError}
+                onOpenStatusModal={() => setStatusModalOpen(true)}
               />
             )}
           </section>
@@ -1751,6 +1895,14 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
         title={qrModalData.title}
         subtitle={qrModalData.subtitle}
         url={qrModalData.url}
+      />
+
+      {/* MODAL DE ESTADO LITÚRGICO E HISTORIAS 9:16 (BENEFICIO DE CUSTODIOS) */}
+      <DailyStatusModal
+        isOpen={statusModalOpen}
+        onClose={() => setStatusModalOpen(false)}
+        locale={locale}
+        dict={dict}
       />
     </main>
   );

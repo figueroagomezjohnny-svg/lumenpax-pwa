@@ -4,13 +4,19 @@ import {
   findCustodianByKey,
   normalizeKey,
   generateInvitationKey,
+  reclaimStaleKeysForOwner,
+  getPoolUsage,
+  getPoolCapacity,
+  isParishRole,
+  type KeyPool,
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
 import { isValidKeyFormat } from '@/lib/security';
 
 /**
- * POST /api/keys/generate  { owner_key }
- * Genera (o reutiliza una pendiente no canjeada) una llave de acompañamiento LP- para un custodio o sacerdote activo.
+ * POST /api/keys/generate  { owner_key, pool? }
+ * Genera (o reutiliza una pendiente no canjeada) una llave de acompañamiento LP-
+ * para un custodio (5 fijas familiares o 10 rotativas de 45 días) o sacerdote activo.
  * Protegido con Rate Limiting: Máximo 10 peticiones por minuto por IP.
  */
 export async function POST(request: Request) {
@@ -23,6 +29,7 @@ export async function POST(request: Request) {
 
     const body = await request.json().catch(() => ({}));
     const ownerKey = normalizeKey(body.owner_key);
+    const requestedPool = body.pool as KeyPool | undefined;
 
     if (!ownerKey || !isValidKeyFormat(ownerKey)) {
       return NextResponse.json(
@@ -31,21 +38,24 @@ export async function POST(request: Request) {
       );
     }
 
-    const owner = await findCustodianByKey(ownerKey);
+    const rawOwner = await findCustodianByKey(ownerKey);
     const isAuthorizedRole =
-      owner &&
-      owner.is_active &&
-      (owner.role === 'custodio' ||
-        owner.role === 'custodian' ||
-        owner.role === 'parish' ||
-        owner.role === 'pastoral');
+      rawOwner &&
+      rawOwner.is_active &&
+      (rawOwner.role === 'custodio' ||
+        rawOwner.role === 'custodian' ||
+        rawOwner.role === 'parish' ||
+        rawOwner.role === 'pastoral');
 
-    if (!isAuthorizedRole) {
+    if (!isAuthorizedRole || !rawOwner) {
       return NextResponse.json(
         { ok: false, error: 'Las llaves de acompañamiento son un beneficio exclusivo para custodios activos.' },
         { status: 403 }
       );
     }
+
+    // Restituir llaves caducadas (45 días) o inactivas (21 días pastoral) antes de evaluar cupo
+    const owner = await reclaimStaleKeysForOwner(rawOwner);
 
     const available = owner.max_keys - owner.redeemed_keys;
     if (available <= 0) {
@@ -55,18 +65,53 @@ export async function POST(request: Request) {
       );
     }
 
-    // Reutilizar una invitación aún no canjeada para no dispersar cupos
-    const { data: pending, error: pendingError } = await supabaseAdmin
+    // Determinar la bolsa adecuada (family_fixed o provisional_45d para custodios, pastoral para párrocos)
+    let targetPool: KeyPool = 'family_fixed';
+    if (isParishRole(owner.role)) {
+      targetPool = 'pastoral';
+    } else {
+      const usage = await getPoolUsage(owner);
+      const capFamily = getPoolCapacity(owner, 'family_fixed');
+      const capProv = getPoolCapacity(owner, 'provisional_45d');
+
+      if (requestedPool === 'family_fixed' && usage.family_fixed < capFamily) {
+        targetPool = 'family_fixed';
+      } else if (requestedPool === 'provisional_45d' && usage.provisional_45d < capProv) {
+        targetPool = 'provisional_45d';
+      } else if (usage.family_fixed < capFamily) {
+        targetPool = 'family_fixed';
+      } else if (usage.provisional_45d < capProv) {
+        targetPool = 'provisional_45d';
+      } else {
+        return NextResponse.json(
+          { ok: false, error: 'No quedan cupos disponibles en las bolsas de llaves.', available: 0 },
+          { status: 409 }
+        );
+      }
+    }
+
+    // Reutilizar una invitación aún no canjeada de la misma bolsa para no dispersar cupos
+    let pendingQuery = supabaseAdmin
       .from('shared_custodian_keys')
-      .select('key_code')
+      .select('key_code, key_pool')
       .eq('creator_token', owner.restoration_key)
       .eq('is_redeemed', false)
-      .limit(1)
-      .maybeSingle();
-    if (pendingError) throw new Error(pendingError.message);
+      .eq('is_expired_or_reclaimed', false);
+
+    if (!isParishRole(owner.role)) {
+      pendingQuery = pendingQuery.eq('key_pool', targetPool);
+    }
+
+    const { data: pending } = await pendingQuery.limit(1).maybeSingle();
 
     if (pending?.key_code) {
-      return NextResponse.json({ ok: true, key: pending.key_code, reused: true, available });
+      return NextResponse.json({
+        ok: true,
+        key: pending.key_code,
+        reused: true,
+        available,
+        pool: pending.key_pool || targetPool,
+      });
     }
 
     // Crear una nueva llave única LP-
@@ -79,9 +124,18 @@ export async function POST(request: Request) {
           creator_token: owner.restoration_key,
           role_granted: 'custodian',
           is_redeemed: false,
+          key_pool: targetPool,
+          is_expired_or_reclaimed: false,
         });
+
       if (!error) {
-        return NextResponse.json({ ok: true, key, reused: false, available });
+        return NextResponse.json({
+          ok: true,
+          key,
+          reused: false,
+          available,
+          pool: targetPool,
+        });
       }
       if (error.code !== '23505') throw new Error(error.message);
     }

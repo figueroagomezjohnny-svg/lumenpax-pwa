@@ -154,7 +154,7 @@ export default function BottomNav({ locale, dict, liturgy, children }: AdaptiveN
       {/* ══════════════════════════════════════════════════════════════════
           3. BARRA INFERIOR MÓVIL (< 768px, CON SAFE-AREA-INSET-BOTTOM)
          ══════════════════════════════════════════════════════════════════ */}
-      <nav className="fixed bottom-0 w-full pb-[env(safe-area-inset-bottom)] z-50 md:hidden bg-[#F3EFE6]/95 dark:bg-[#18181B]/95 backdrop-blur-md border-t border-[#E5DFD3] dark:border-[#27272A] shadow-[0_-5px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-5px_20px_rgba(0,0,0,0.5)] transition-colors duration-300">
+      <nav className="fixed bottom-0 w-full pb-[max(0.75rem,env(safe-area-inset-bottom))] z-50 md:hidden bg-[#F3EFE6]/95 dark:bg-[#18181B]/95 backdrop-blur-md border-t border-[#E5DFD3] dark:border-[#27272A] shadow-[0_-5px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-5px_20px_rgba(0,0,0,0.5)] transition-colors duration-300">
         <div className="grid grid-cols-4 items-center py-2 px-2 max-w-lg mx-auto w-full">
           {navItems.map((item) => {
             const active = item.isActive;

@@ -9,7 +9,19 @@
     "find_church_btn": "[ Trouver l'Église Catholique la plus proche ]",
     "unnamed_altar": "Autel de",
     "name_placeholder": "Comment souhaitez-vous être appelé ici ?",
-    "discover_tools": "Découvrir les Outils"
+    "discover_tools": "Découvrir les Outils",
+    "daily_status_btn": "[ 📱 Statut du Jour (9:16) ]",
+    "create_status_btn": "[ 🎨 Créer un Statut Liturgique et Télécharger des Fonds ]",
+    "daily_status_title": "Statut du Jour (9:16)",
+    "daily_status_subtitle": "Stories et Statuts pour WhatsApp, Instagram et Réseaux Sociaux",
+    "daily_status_mode_gospel": "Parole et Pause",
+    "daily_status_mode_candle": "Mon Cierge en Prière",
+    "daily_status_download": "Télécharger pour Statut (9:16)",
+    "daily_status_share": "Partager sur les Réseaux",
+    "daily_status_copied": "Image téléchargée et prête à être partagée !",
+    "daily_status_mode_community": "Chaîne de Prière",
+    "daily_status_cta_line1": "🕯️ ALLUMEZ VOTRE CIERGE OU PRIEZ LE CHAPELET AUDIO",
+    "daily_status_cta_line2": "Gratuit, sans inscription et sans publicité sur :"
   },
   "Nav": {
     "altar": "Autel",

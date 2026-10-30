@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
-import { supabaseAdmin, generateLumenKey, CUSTODIO_MAX_KEYS } from '@/lib/custodyKeys';
+import { supabaseAdmin, generateLumenKey, CUSTODIO_MAX_KEYS, releaseKeysForConvertedBeneficiary } from '@/lib/custodyKeys';
 import { isValidUserToken } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
@@ -292,6 +292,9 @@ export async function POST(request: Request) {
         return new Response('Database error during custodian creation', { status: 500 });
       }
     }
+
+    // Si el usuario tenía una llave pastoral o fraterna prestada, se restituye a su titular
+    void releaseKeysForConvertedBeneficiary(userToken);
 
     // 5. REGISTRAR EVENTO ANÓNIMO EN MÉTRICAS
     try {

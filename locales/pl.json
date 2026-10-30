@@ -9,7 +9,19 @@
     "find_church_btn": "[ Zlokalizuj najbliższy Kościół Katolicki ]",
     "unnamed_altar": "Ołtarz",
     "name_placeholder": "Jak chcesz, aby Cię tu nazywano?",
-    "discover_tools": "Poznaj Narzędzia"
+    "discover_tools": "Poznaj Narzędzia",
+    "daily_status_btn": "[ 📱 Status Dnia (9:16) ]",
+    "create_status_btn": "[ 🎨 Stwórz Status Liturgiczny i Pobierz Tapety ]",
+    "daily_status_title": "Status Dnia (9:16)",
+    "daily_status_subtitle": "Relacje i Statusy na WhatsApp, Instagram i Media Społecznościowe",
+    "daily_status_mode_gospel": "Słowo i Chwila Ciszy",
+    "daily_status_mode_candle": "Moja Świeca w Modlitwie",
+    "daily_status_download": "Pobierz na Status (9:16)",
+    "daily_status_share": "Udostępnij w Sieci",
+    "daily_status_copied": "Obraz pobrany i gotowy do udostępnienia!",
+    "daily_status_mode_community": "Łańcuch Modlitwy",
+    "daily_status_cta_line1": "🕯️ ZAPAL ŚWIECĘ LUB ODMÓW RÓŻANIEC W AUDIO",
+    "daily_status_cta_line2": "Za darmo, bez rejestracji i bez reklam na:"
   },
   "Nav": {
     "altar": "Ołtarz",

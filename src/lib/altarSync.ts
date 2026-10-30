@@ -3,6 +3,8 @@
  * Sincronización silenciosa en segundo plano, respaldo anónimo y restauración sin datos personales.
  */
 
+import { safeGetItem } from '@/lib/safeStorage';
+
 export interface AltarPreferencesPayload {
   patronSaintId?: string | null;
   patronTitle?: string | null;
@@ -115,8 +117,8 @@ export function getActiveAltarDevotions(catalog?: CatalogAltarEntry[], locale: s
     };
   }
 
-  const patronItem = safeParseJson<SaintStorageItem>(localStorage.getItem('patron_saint'));
-  const marianItem = safeParseJson<SaintStorageItem>(localStorage.getItem('marian_devotion'));
+  const patronItem = safeParseJson<SaintStorageItem>(safeGetItem('patron_saint'));
+  const marianItem = safeParseJson<SaintStorageItem>(safeGetItem('marian_devotion'));
 
   const findInCatalog = (item: SaintStorageItem | null, fallbackTitle: string) => {
     if (!item) return { id: null, title: fallbackTitle, imageUrl: null, prayer: null };
@@ -188,10 +190,10 @@ export function saveActiveAltarDevotions(
 export function collectLocalPreferences(): AltarPreferencesPayload {
   if (typeof window === 'undefined') return {};
 
-  const patron = safeParseJson<SaintStorageItem>(localStorage.getItem('patron_saint'));
-  const marian = safeParseJson<SaintStorageItem>(localStorage.getItem('marian_devotion'));
+  const patron = safeParseJson<SaintStorageItem>(safeGetItem('patron_saint'));
+  const marian = safeParseJson<SaintStorageItem>(safeGetItem('marian_devotion'));
   const devocionarioConfig = safeParseJson<Record<string, Record<string, boolean>>>(
-    localStorage.getItem('lumenpax_devocionario_config')
+    safeGetItem('lumenpax_devocionario_config')
   );
 
   return {

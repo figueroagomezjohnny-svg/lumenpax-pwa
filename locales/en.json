@@ -9,7 +9,19 @@
     "find_church_btn": "[ Locate Nearest Catholic Church ]",
     "unnamed_altar": "Altar of",
     "name_placeholder": "How do you wish to be called here?",
-    "discover_tools": "Discover the Tools"
+    "discover_tools": "Discover the Tools",
+    "daily_status_btn": "[ 📱 Daily Status (9:16) ]",
+    "create_status_btn": "[ 🎨 Create Liturgical Status & Download Wallpapers ]",
+    "daily_status_title": "Daily Status (9:16)",
+    "daily_status_subtitle": "Stories and Statuses for WhatsApp, Instagram & Social Media",
+    "daily_status_mode_gospel": "Word & Pause",
+    "daily_status_mode_candle": "My Candle in Prayer",
+    "daily_status_download": "Download for Status (9:16)",
+    "daily_status_share": "Share to Social Media",
+    "daily_status_copied": "Image downloaded and ready to share!",
+    "daily_status_mode_community": "Prayer Chain",
+    "daily_status_cta_line1": "🕯️ LIGHT YOUR CANDLE OR PRAY THE AUDIO ROSARY",
+    "daily_status_cta_line2": "Free, no accounts, and no ads at:"
   },
   "Nav": {
     "altar": "Altar",

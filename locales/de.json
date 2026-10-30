@@ -9,7 +9,19 @@
     "find_church_btn": "[ Nächste katholische Kirche finden ]",
     "unnamed_altar": "Altar von",
     "name_placeholder": "Wie möchtest du hier genannt werden?",
-    "discover_tools": "Werkzeuge entdecken"
+    "discover_tools": "Werkzeuge entdecken",
+    "daily_status_btn": "[ 📱 Status des Tages (9:16) ]",
+    "create_status_btn": "[ 🎨 Liturgischen Status erstellen & Hintergründe herunterladen ]",
+    "daily_status_title": "Status des Tages (9:16)",
+    "daily_status_subtitle": "Storys und Status für WhatsApp, Instagram & Soziale Medien",
+    "daily_status_mode_gospel": "Wort & Besinnung",
+    "daily_status_mode_candle": "Meine Gebetskerze",
+    "daily_status_download": "Für Status herunterladen (9:16)",
+    "daily_status_share": "In sozialen Medien teilen",
+    "daily_status_copied": "Bild heruntergeladen und bereit zum Teilen!",
+    "daily_status_mode_community": "Gebetskette",
+    "daily_status_cta_line1": "🕯️ ENTFINDE DEINE KERZE ODER BETE DEN ROSENKRANZ",
+    "daily_status_cta_line2": "Kostenlos, ohne Registrierung und ohne Werbung auf:"
   },
   "Nav": {
     "altar": "Altar",

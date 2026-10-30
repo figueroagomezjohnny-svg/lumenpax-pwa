@@ -9,7 +9,19 @@
     "find_church_btn": "[ Hanapin ang Pinakamalapit na Simbahang Katoliko ]",
     "unnamed_altar": "Dambana ni",
     "name_placeholder": "Paano mo nais tawagin dito?",
-    "discover_tools": "Tuklasin ang mga Kagamitan"
+    "discover_tools": "Tuklasin ang mga Kagamitan",
+    "daily_status_btn": "[ 📱 Katayuan ng Araw (9:16) ]",
+    "create_status_btn": "[ 🎨 Lumikha ng Katayuan sa Liturhiya at Mag-download ng Mga Wallpaper ]",
+    "daily_status_title": "Katayuan ng Araw (9:16)",
+    "daily_status_subtitle": "Mga Kwento at Katayuan para sa WhatsApp, Instagram at Social Media",
+    "daily_status_mode_gospel": "Salita at Sandali",
+    "daily_status_mode_candle": "Aking Kandila sa Panalangin",
+    "daily_status_download": "I-download para sa Status (9:16)",
+    "daily_status_share": "Ibahagi sa Social Media",
+    "daily_status_copied": "Na-download na ang larawan at handa nang ibahagi!",
+    "daily_status_mode_community": "Kadena ng Panalangin",
+    "daily_status_cta_line1": "🕯️ MAGSINDI NG KANDILA O MAGDASAL NG ROSARYO SA AUDIO",
+    "daily_status_cta_line2": "Libre, walang accounts at walang mga ad sa:"
   },
   "Nav": {
     "altar": "Dambana",

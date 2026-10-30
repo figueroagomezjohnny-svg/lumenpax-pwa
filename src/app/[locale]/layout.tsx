@@ -3,6 +3,7 @@ import { Inter, Cormorant_Garamond } from "next/font/google";
 import "../globals.css";
 import BottomNav from "@/components/BottomNav";
 import AppState from "@/components/AppState";
+import AppleExperienceBanner from "@/components/AppleExperienceBanner";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { getDictionary } from "./dictionaries";
 
@@ -83,6 +84,7 @@ export default async function RootLayout({
           disableTransitionOnChange={false}
         >
           <AppState />
+          <AppleExperienceBanner locale={locale} />
           <BottomNav locale={locale} dict={dict.Nav || dict.nav} liturgy={liturgy}>
             {children}
           </BottomNav>

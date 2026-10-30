@@ -1,4 +1,8 @@
 "use client"
+import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
+import { triggerTactileFeedback } from '@/lib/haptics';
+import { LONG_PRESS_DURATION, bindCandleToIntention, getEmberState, isNovenaBoundIntention } from '@/lib/candleRitual';
+import { getCandleRitualTexts } from '@/lib/candleRitualTexts';
 import React, { useState, useEffect, useCallback, useTransition, useRef } from 'react';
 import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
@@ -19,6 +23,7 @@ import { getCustodyTexts } from '@/lib/custody-i18n';
 import Onboarding from '@/components/Onboarding';
 import DelayedInstallToast from '@/components/DelayedInstallToast';
 import ToolsGuideModal from '@/components/ToolsGuideModal';
+import DailyStatusModal from '@/components/DailyStatusModal';
 import ReminderConsentModal from '@/components/ReminderConsentModal';
 import RemindersManagerModal from '@/components/RemindersManagerModal';
 import { 
@@ -35,17 +40,6 @@ import {
   ALTAR_RESTORED_EVENT,
   saveActiveAltarDevotions 
 } from '@/lib/altarSync';
-
-const CANDLE_HOLD_MESSAGES: Record<string, string> = {
-  es: "Mantén presionado 2 segundos para encender tu cirio en silencio",
-  en: "Hold for 2 seconds to light your candle in silence",
-  pt: "Segure por 2 segundos para acender sua vela em silêncio",
-  it: "Tieni premuto 2 secondi per accendere la tua candela in silenzio",
-  fr: "Maintenez appuyé 2 secondes pour allumer votre cierge en silence",
-  pl: "Przytrzymaj 2 sekundy, aby zapalić świecę w ciszy",
-  de: "2 Sekunden gedrückt halten, um die Kerze in Stille zu entzünden",
-  tl: "Pindutin nang 2 segundo upang sindihan ang iyong kandila sa katahimikan",
-};
 
 const CONFESSION_BTN_LABELS: Record<string, string> = {
   es: "Preparación para la Confesión (Examen de Conciencia)",
@@ -301,12 +295,34 @@ export default function AltarClient({
   const [personalIntentions, setPersonalIntentions] = useState<PersonalIntention[]>([]);
   const [showMissionaryNotice, setShowMissionaryNotice] = useState(false);
 
-  // Ritual táctil de encendido del cirio (1.8s) y confesión
+  // Ritual táctil de encendido del cirio (3.5s) y confesión
   const [candleHoldProgress, setCandleHoldProgress] = useState(0);
   const [isHoldingCandle, setIsHoldingCandle] = useState(false);
   const [confessionModalOpen, setConfessionModalOpen] = useState(false);
   const holdStartRef = useRef<number>(0);
   const holdAnimRef = useRef<number | null>(null);
+  // Intención vinculada al Cirio (paso 1 del ritual) y estado de Brasa latente (Novena sin rezo hoy)
+  const [candleLinked, setCandleLinked] = useState<{ id: string; text: string; category: string } | null>(null);
+  const [candleEmber, setCandleEmber] = useState<{ day: number; saint: string } | null>(null);
+  const rt = getCandleRitualTexts(locale);
+
+  // Brasa latente: se recalcula al abrir, al volver a la app y al cambiar el día
+  useEffect(() => {
+    const refresh = () => setCandleEmber(getEmberState());
+    const initialId = setTimeout(refresh, 0);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', refresh);
+    const interval = setInterval(refresh, 60000);
+    return () => {
+      clearTimeout(initialId);
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', refresh);
+    };
+  }, []);
 
   const seasonColor = React.useMemo(() => getLiturgicalSeasonColor(new Date()), []);
 
@@ -325,6 +341,7 @@ export default function AltarClient({
   const [embedAccordionOpen, setEmbedAccordionOpen] = useState(false);
   const [embedCopied, setEmbedCopied] = useState(false);
   const [liturgyModalOpen, setLiturgyModalOpen] = useState(false);
+  const [dailyStatusModalOpen, setDailyStatusModalOpen] = useState(false);
   const [toolsGuideModalOpen, setToolsGuideModalOpen] = useState(false);
   const [calendarConfirmation, setCalendarConfirmation] = useState<{
     isOpen: boolean;
@@ -559,7 +576,7 @@ export default function AltarClient({
       });
 
     // 1. Santo Patrono (desde Supabase o estado local)
-    const savedPatronRaw = localStorage.getItem('patron_saint');
+    const savedPatronRaw = safeGetItem('patron_saint');
     let targetPatronName = defaultPatronName;
     let savedPatronImg: string | null = null;
     let savedPatronId: string | null = null;
@@ -584,7 +601,7 @@ export default function AltarClient({
     const foundPatron = matchSaint(targetPatronName, savedPatronId);
 
     // 2. Advocación Mariana (desde Supabase o estado local)
-    const savedMarianRaw = localStorage.getItem('marian_devotion');
+    const savedMarianRaw = safeGetItem('marian_devotion');
     let targetMarianName = defaultMarianName;
     let savedMarianImg: string | null = null;
     let savedMarianId: string | null = null;
@@ -608,7 +625,7 @@ export default function AltarClient({
 
     const foundMarian = matchSaint(targetMarianName, savedMarianId);
 
-    const savedIntentions = localStorage.getItem('personal_intentions');
+    const savedIntentions = safeGetItem('personal_intentions');
 
     queueMicrotask(() => {
       if (foundPatron) {
@@ -711,8 +728,8 @@ export default function AltarClient({
   const handleSaveName = (e: React.FormEvent) => {
     e.preventDefault();
     if (nameInput.trim()) {
-      localStorage.setItem('user_name', nameInput.trim());
-      localStorage.setItem('lumenpax_user_name', nameInput.trim());
+      safeSetItem('user_name', nameInput.trim());
+      safeSetItem('lumenpax_user_name', nameInput.trim());
       setUserName(nameInput.trim());
     }
     setIsEditingName(false);
@@ -811,6 +828,15 @@ export default function AltarClient({
        return;
      }
 
+     // Paso 1 del ritual: el Cirio solo vincula la intención; se enciende con la pulsación de 3.5 s
+     if (pendingAction === 'cirio') {
+       setCandleLinked({ id: Date.now().toString(), text, category: newCat });
+       setIntentionsSheetOpen(false);
+       setNewText("");
+       setSaveError(null);
+       return;
+     }
+
      setIsSaving(true);
      setSaveError(null);
      try {
@@ -821,18 +847,13 @@ export default function AltarClient({
         } catch {
           saved = []; // almacenamiento corrupto: se reinicia sin romper el altar
         }
-        const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || localStorage.getItem('lumenpax_is_custodio') === 'true');
-        const candleDurationMs = isCustodio
-          ? 9 * 24 * 60 * 60 * 1000 // 9 días seguidos para custodios / edición fundacional
-          : 24 * 60 * 60 * 1000;    // 24 horas para usuarios en general
-
         const newIntention: PersonalIntention = {
           id: Date.now().toString(),
           type: pendingAction,
           category: newCat,
           text,
           date: new Date().toISOString(),
-          expiresAt: pendingAction === 'cirio' ? new Date(Date.now() + candleDurationMs).toISOString() : null
+          expiresAt: null
         };
         
         const updatedIntentions = [...saved, newIntention];
@@ -840,23 +861,7 @@ export default function AltarClient({
         localStorage.setItem('lumenpax_personal_intentions', JSON.stringify(updatedIntentions));
         setPersonalIntentions(updatedIntentions);
         
-        if (pendingAction === 'cirio') {
-            setIsCandleLit(true);
-            let token = typeof window !== 'undefined' ? localStorage.getItem('lumenpax_user_token') : null;
-            if (!token) {
-              token = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-                ? crypto.randomUUID()
-                : 'lumenpax_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
-              localStorage.setItem('lumenpax_user_token', token);
-            }
-            lightCandleAction({ user_token: token, customCountry: country })
-              .then((res) => {
-                if (res.success) {
-                  setActiveCandlesCount(prev => prev + 1);
-                }
-              })
-              .catch(() => {});
-        } else if (pendingAction === 'rosario') {
+        if (pendingAction === 'rosario') {
             localStorage.setItem('lumenpax_active_rosary_intention', text);
         } else if (pendingAction === 'novena') {
             localStorage.setItem('lumenpax_active_novena_intention', text);
@@ -872,14 +877,7 @@ export default function AltarClient({
      setIntentionsSheetOpen(false);
      setNewText("");
      
-     if (pendingAction === 'cirio') {
-       setCalendarConfirmation({
-         isOpen: true,
-         type: 'cirio',
-         title: dict?.Calendar?.candle_event_title || "LumenPax — Cirio de Oración (9 Días)",
-         description: text,
-       });
-     } else if (pendingAction === 'novena') {
+      if (pendingAction === 'novena') {
        setCalendarConfirmation({
          isOpen: true,
          type: 'novena',
@@ -894,33 +892,20 @@ export default function AltarClient({
   }
 
   const handleDirectCandleLight = useCallback(() => {
-    if (typeof window !== 'undefined' && 'vibrate' in navigator) {
-      try {
-        navigator.vibrate([30, 80, 50]);
-      } catch {}
-    }
+    // Sin intención vinculada no se enciende el Cirio
+    if (!candleLinked) return;
+    triggerTactileFeedback(60);
     setIsCandleLit(true);
 
-    const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || localStorage.getItem('lumenpax_is_custodio') === 'true');
+    const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || safeGetItem('lumenpax_is_custodio') === 'true');
     const candleDurationMs = isCustodio ? 9 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
     const expiresAt = new Date(Date.now() + candleDurationMs).toISOString();
 
-    const silentTexts: Record<string, string> = {
-      es: "Ofrenda de oración en silencio y reverencia",
-      en: "Offering of prayer in silence and reverence",
-      pt: "Oferta de oração em silêncio e reverência",
-      it: "Offerta di preghiera in silenzio e riverenza",
-      fr: "Offrande de prière en silence et révérence",
-      pl: "Ofiara modlitwy w ciszy i skupieniu",
-      de: "Gebetsopfer in Stille und Ehrfurcht",
-      tl: "Alay ng panalangin sa katahimikan at pagpipitagan",
-    };
-
     const newIntention: PersonalIntention = {
-      id: Date.now().toString(),
+      id: candleLinked.id,
       type: 'cirio',
-      category: 'silence',
-      text: silentTexts[locale] || silentTexts.es,
+      category: candleLinked.category,
+      text: candleLinked.text,
       date: new Date().toISOString(),
       expiresAt
     };
@@ -939,12 +924,12 @@ export default function AltarClient({
       setPersonalIntentions(updatedIntentions);
     } catch {}
 
-    let token = typeof window !== 'undefined' ? localStorage.getItem('lumenpax_user_token') : null;
+    let token = typeof window !== 'undefined' ? safeGetItem('lumenpax_user_token') : null;
     if (!token) {
       token = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
         ? crypto.randomUUID()
         : 'lumenpax_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
-      localStorage.setItem('lumenpax_user_token', token);
+      safeSetItem('lumenpax_user_token', token);
     }
 
     lightCandleAction({ user_token: token, customCountry: country })
@@ -954,15 +939,25 @@ export default function AltarClient({
         }
       })
       .catch(() => {});
-  }, [locale, country]);
+
+    bindCandleToIntention(candleLinked.text);
+    setCandleEmber(null);
+    setCalendarConfirmation({
+      isOpen: true,
+      type: 'cirio',
+      title: dict?.Calendar?.candle_event_title || "LumenPax — Cirio de Oración (9 Días)",
+      description: candleLinked.text,
+    });
+    setCandleLinked(null);
+  }, [country, candleLinked, dict]);
 
   const startCandleHold = useCallback(() => {
-    if (isCandleLit) return;
+    if (isCandleLit || candleEmber || !candleLinked) return;
     setIsHoldingCandle(true);
     holdStartRef.current = Date.now();
     setCandleHoldProgress(0);
 
-    const duration = 1800;
+    const duration = LONG_PRESS_DURATION;
 
     const step = () => {
       const elapsed = Date.now() - holdStartRef.current;
@@ -979,7 +974,7 @@ export default function AltarClient({
     };
 
     holdAnimRef.current = requestAnimationFrame(step);
-  }, [isCandleLit, handleDirectCandleLight]);
+  }, [isCandleLit, candleEmber, candleLinked, handleDirectCandleLight]);
 
   const cancelCandleHold = useCallback(() => {
     if (!isHoldingCandle) return;
@@ -987,20 +982,17 @@ export default function AltarClient({
       cancelAnimationFrame(holdAnimRef.current);
       holdAnimRef.current = null;
     }
-    const elapsed = Date.now() - holdStartRef.current;
     setIsHoldingCandle(false);
     setCandleHoldProgress(0);
-
-    if (elapsed < 250 && !isCandleLit) {
-      openIntentions('cirio');
-    }
-  }, [isHoldingCandle, isCandleLit]);
+  }, [isHoldingCandle]);
 
   useEffect(() => {
     return () => {
       if (holdAnimRef.current) cancelAnimationFrame(holdAnimRef.current);
     };
   }, []);
+
+  const candleLitVisual = isCandleLit && !candleEmber;
 
   return (
     <div className="min-h-[100dvh] supports-[-webkit-touch-callout:none]:min-h-[-webkit-fill-available] flex flex-col w-full overflow-hidden font-sans bg-background text-text-main relative transition-colors duration-300">
@@ -1396,9 +1388,16 @@ export default function AltarClient({
                 </div>
                 
                 {/* Cirio Virtual con resplandor adaptativo */}
-                <div className="flex flex-col items-center relative z-10 mt-1">
+                <div 
+                  onClick={() => {
+                    if (!candleLitVisual) openIntentions('cirio');
+                  }}
+                  role={!candleLitVisual ? "button" : undefined}
+                  tabIndex={!candleLitVisual ? 0 : undefined}
+                  className={`flex flex-col items-center relative z-10 mt-1 select-none touch-none [-webkit-touch-callout:none] ${!candleLitVisual ? "cursor-pointer active:scale-95 transition-transform" : ""}`}
+                >
                   {/* Resplandor cálido gradual durante la pulsación de reverencia */}
-                  {candleHoldProgress > 0 && !isCandleLit && (
+                  {candleHoldProgress > 0 && !candleLitVisual && (
                     <div 
                       aria-hidden="true"
                       className="absolute -top-3 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full pointer-events-none transition-all duration-75"
@@ -1410,14 +1409,19 @@ export default function AltarClient({
                     />
                   )}
 
-                  {isCandleLit && (
+                  {candleLitVisual && (
                     <div className="relative w-6 h-8 sm:w-8 sm:h-12 mb-1 flex items-center justify-center">
                       <div className="absolute inset-0 bg-[#D4AF37] rounded-full blur-md opacity-60 dark:opacity-40 animate-pulse shadow-[0_0_20px_rgba(212,175,55,0.7)] dark:shadow-[0_0_25px_rgba(212,175,55,0.4)]"></div>
                       <div className="absolute bottom-0 left-1/2 w-3.5 h-7 sm:w-4 sm:h-8.5 bg-gradient-to-t from-amber-600 via-yellow-500 to-yellow-100 rounded-[50%_50%_20%_20%] origin-bottom animate-flicker shadow-[0_0_12px_rgba(245,158,11,0.85)]"></div>
                       <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.45)_0%,rgba(212,175,55,0)_70%)] pointer-events-none"></div>
                     </div>
                   )}
-                  {!isCandleLit && <div className="h-7 sm:h-10"></div>}
+                  {candleEmber && (
+                    <div aria-hidden="true" className="relative w-6 h-7 sm:h-10 mb-1 flex items-end justify-center">
+                      <div className="w-2 h-2 rounded-full bg-orange-600 blur-[1px] animate-pulse shadow-[0_0_10px_rgba(234,88,12,0.8)]"></div>
+                    </div>
+                  )}
+                  {!candleLitVisual && !candleEmber && <div className="h-7 sm:h-10"></div>}
                   
                   <div className="w-8 sm:w-10 h-14 sm:h-20 bg-gradient-to-b from-[#FFFDF9] to-[#E5DFD3] dark:from-[#fdfbf7] dark:to-[#e3e1db] rounded-t-sm shadow-[0_4px_16px_rgba(212,175,55,0.25)] dark:shadow-[0_0_12px_rgba(212,175,55,0.15)] relative flex flex-col items-center justify-center border border-[#D8D0C0] dark:border-[#c8c6c0]">
                      <span className="text-[#8c1c13] font-serif text-[9px] sm:text-[10px] leading-none mb-0.5 font-bold">Α</span>
@@ -1481,12 +1485,25 @@ export default function AltarClient({
 
             {/* Bloque de Acciones Principales del Altar */}
             <div className="flex flex-col gap-3 w-full max-w-xs sm:max-w-sm lg:max-w-md z-10 mt-1 sm:mt-2">
-              {/* Botón 1: Cirio Pascual / Lámpara Votiva con Ritual Táctil de Reverencia (1.8s) */}
+              {/* Botón 1: Cirio Pascual / Lámpara Votiva con Ritual Táctil de Reverencia (3.5s) */}
               <div className="flex flex-col gap-1 w-full">
+                {candleEmber && (
+                  <div role="status" className="w-full rounded-2xl bg-[#18181B] border-2 border-orange-500/60 p-4 flex flex-col gap-3 text-center shadow-md">
+                    <p className="font-serif text-lg font-bold leading-snug text-[#F4F4F5]">{rt.emberTitle}</p>
+                    <button
+                      type="button"
+                      onClick={() => router.push(`/${locale}/novena`)}
+                      className="w-full py-3.5 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold text-base leading-snug cursor-pointer active:scale-95 transition-transform min-h-[52px]"
+                    >
+                      {rt.emberButton(candleEmber.day)}
+                    </button>
+                  </div>
+                )}
+                {!candleEmber && (
                 <button 
                   type="button"
                   onClick={() => {
-                    if (isCandleLit) openIntentions('cirio');
+                    if (candleLitVisual || !candleLinked) openIntentions('cirio');
                   }}
                   onPointerDown={startCandleHold}
                   onPointerUp={cancelCandleHold}
@@ -1494,11 +1511,11 @@ export default function AltarClient({
                   onPointerCancel={cancelCandleHold}
                   onContextMenu={(e) => e.preventDefault()}
                   className={`w-full py-3.5 px-4 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 min-h-[52px] sm:min-h-[56px] shadow-sm select-none touch-none [-webkit-touch-callout:none] relative overflow-hidden ${
-                    isCandleLit
+                    candleLitVisual
                       ? "bg-[#D4AF37]/20 border-2 border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:bg-[#D4AF37]/30"
                       : "bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 shadow-[0_4px_18px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_24px_rgba(212,175,55,0.45)]"
                   }`}
-                  aria-label={dict.Altar?.light_candle || "Encender Cirio"}
+                  aria-label={dict.Altar?.light_candle || rt.light}
                 >
                   {/* Anillo de progreso en bronce #D4AF37 para interacción de reverencia */}
                   <div className="relative flex items-center justify-center shrink-0">
@@ -1512,7 +1529,7 @@ export default function AltarClient({
                         strokeWidth="2.5"
                         className="text-black/15 dark:text-black/20"
                       />
-                      {candleHoldProgress > 0 && !isCandleLit && (
+                      {candleHoldProgress > 0 && !candleLitVisual && (
                         <circle
                           cx="18"
                           cy="18"
@@ -1529,30 +1546,52 @@ export default function AltarClient({
                     </svg>
                     <Flame 
                       size={18} 
-                      className={`absolute ${isCandleLit ? "text-amber-500 fill-amber-500 animate-pulse" : "text-zinc-950 fill-zinc-950/20"}`}
+                      className={`absolute ${candleLitVisual ? "text-amber-500 fill-amber-500 animate-pulse" : "text-zinc-950 fill-zinc-950/20"}`}
                     />
                   </div>
 
                   <span className="truncate">
-                    {isCandleLit 
-                      ? "Cirio Encendido • Ofrenda Activa" 
+                    {candleLitVisual 
+                      ? rt.lit 
                       : isHoldingCandle
-                      ? `Encendiendo... ${Math.round(candleHoldProgress * 100)}%`
-                      : (dict.Altar?.light_candle || "Encender Cirio")}
+                      ? `${rt.holding} ${Math.round(candleHoldProgress * 100)}%`
+                      : (dict.Altar?.light_candle || rt.light)}
                   </span>
                 </button>
+                )}
 
-                {/* Mensaje sereno de reverencia en los 8 idiomas */}
-                {!isCandleLit && (
-                  <p className="text-[11px] font-serif text-[#78540B]/85 dark:text-[#D4AF37]/85 text-center select-none tracking-wide">
-                    {isHoldingCandle 
-                      ? "Mantén presionado para encender en silencio..."
-                      : (CANDLE_HOLD_MESSAGES[locale] || CANDLE_HOLD_MESSAGES.es)}
-                  </p>
+                {/* Mensajes del ritual: elegir intención → mantener presionado 3.5 s */}
+                {!candleLitVisual && !candleEmber && (
+                  <div className="flex flex-col items-center gap-1.5 text-center px-1 select-none [-webkit-touch-callout:none]">
+                    {candleLinked ? (
+                      <>
+                        <p className="text-base font-serif leading-relaxed text-[#78540B] dark:text-[#D4AF37]">
+                          {rt.linked(candleLinked.text)}
+                        </p>
+                        {isNovenaBoundIntention(candleLinked.text) && (
+                          <p className="text-base font-serif leading-relaxed text-zinc-800 dark:text-[#D4D4D8]">
+                            {rt.novenaNotice}
+                          </p>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => openIntentions('cirio')}
+                          className="inline-flex items-center gap-1.5 text-base font-semibold text-[#78540B] dark:text-[#D4AF37] underline underline-offset-2 cursor-pointer active:scale-95 transition-transform"
+                        >
+                          <Pencil size={14} />
+                          <span>{t('sheet_title')}</span>
+                        </button>
+                      </>
+                    ) : (
+                      <p className="text-base font-serif leading-relaxed text-[#78540B] dark:text-[#D4AF37]">
+                        {rt.chooseHint}
+                      </p>
+                    )}
+                  </div>
                 )}
               </div>
-              
-              {/* Botón 2: Santo Rosario - Casado con el motor de intercesión */}
+
+{/* Botón 2: Santo Rosario - Casado con el motor de intercesión */}
               <button 
                 onClick={() => openIntentions('rosario')} 
                 className="w-full py-3.5 px-4 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 bg-white/80 dark:bg-[#1a1a1e] border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] text-zinc-900 dark:text-zinc-100 hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 dark:hover:bg-[#D4AF37]/15 shadow-sm hover:shadow-[0_4px_16px_rgba(212,175,55,0.18)] min-h-[52px] sm:min-h-[56px]"
@@ -1703,7 +1742,7 @@ export default function AltarClient({
 
               {/* CITA LITÚRGICA / MEDITACIÓN ESPIRITUAL DEL DÍA */}
               {liturgy && (
-                <div className="p-3.5 sm:p-4 rounded-xl bg-black/5 dark:bg-[#18181B] border border-[#D4AF37]/25 flex flex-col gap-2">
+                <div className="p-3.5 sm:p-4 rounded-xl bg-black/5 dark:bg-[#18181B] border border-[#D4AF37]/25 flex flex-col gap-2.5">
                   <span className="text-[10px] uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
                     <Sparkles size={12} className="text-[#D4AF37]" />
                     <span>Meditación Litúrgica del Día</span>
@@ -1714,6 +1753,15 @@ export default function AltarClient({
                   <span className="text-[10px] text-zinc-500 font-sans text-right">
                     — {liturgy.seasonName} • {liturgy.colorName?.[locale] || liturgy.colorName?.es}
                   </span>
+
+                  <button
+                    type="button"
+                    onClick={() => setDailyStatusModalOpen(true)}
+                    className="mt-1 w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-serif text-xs font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs"
+                    title="Crear y descargar imagen vertical 9:16 (1080x2400) para Estados de WhatsApp e Historias de Redes Sociales"
+                  >
+                    <span>{dict.Altar?.daily_status_btn || "[ 📱 Estado del Día (9:16) ]"}</span>
+                  </button>
                 </div>
               )}
 
@@ -1942,7 +1990,9 @@ export default function AltarClient({
                     : (t('start_novena') || "Iniciar Novena")}
                 </span>
               </span>
-              <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-2xl font-bold">{t('sheet_title')}</h3>
+              <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-2xl font-bold">
+                {pendingAction === 'cirio' ? rt.question : t('sheet_title')}
+              </h3>
             </div>
             <p className="text-zinc-600 dark:text-zinc-400 text-xs mb-3 flex items-center gap-1.5">
               <Shield size={14} className="text-[#78540B] dark:text-[#D4AF37]" />
@@ -2328,7 +2378,7 @@ export default function AltarClient({
                    if(intent.type === 'rosario') { icon = <RosaryIcon size={18} className="text-[#D4AF37]"/>; typeLabel = "Rosario"; }
                    if(intent.type === 'novena') { icon = <CalendarClock size={18} className="text-[#D4AF37]"/>; typeLabel = "Novena"; }
 
-                   const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || localStorage.getItem('lumenpax_is_custodio') === 'true');
+                   const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || safeGetItem('lumenpax_is_custodio') === 'true');
                    const isExpired = intent.type === 'cirio' && !isCustodio && Boolean(intent.expiresAt && new Date(intent.expiresAt) <= new Date());
 
                    return (
@@ -2479,7 +2529,7 @@ export default function AltarClient({
 
             <button
               onClick={() => {
-                localStorage.setItem('lumenpax_missionary_modal_shown', 'true');
+                safeSetItem('lumenpax_missionary_modal_shown', 'true');
                 setShowMissionaryNotice(false);
                 setIsCandleLit(true);
               }}
@@ -2500,6 +2550,19 @@ export default function AltarClient({
           locale={locale}
         />
       )}
+
+      {/* Modal de Estados Litúrgicos e Historias 9:16 */}
+      <DailyStatusModal
+        isOpen={dailyStatusModalOpen}
+        onClose={() => setDailyStatusModalOpen(false)}
+        locale={locale}
+        liturgy={liveLiturgy || liturgy}
+        candle={{
+          isLit: candleLitVisual,
+          intention: candleLinked?.text || "",
+        }}
+        dict={dict}
+      />
 
       {/* FLUJO DE ONBOARDING Y BIENVENIDA SOLEMNE (Solo la primera vez) */}
       {showOnboarding && (

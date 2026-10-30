@@ -23,6 +23,7 @@ import { useRosaryAudio } from '@/hooks/useRosaryAudio';
 import { getRosaryGuide, getMysteryMeditation } from '@/lib/rosaryGuide';
 import { markReminderDayCompleted } from '@/lib/PrayerReminders';
 import { isSupportedLocale, type SupportedLocale } from '@/i18n';
+import { triggerTactileFeedback } from '@/lib/haptics';
 import { downloadPrayerCalendarIcs, CALENDAR_REMINDER_LABELS } from '@/lib/calendarReminder';
 
 export type PrayerMode = 'rosary' | 'chaplet';
@@ -433,9 +434,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const nextBead = () => {
     setSavedProgressBanner(null);
     if (beadIndex < activeSequence.length - 1) {
-      if (typeof window !== 'undefined' && window.navigator && window.navigator.vibrate) {
-        window.navigator.vibrate(18);
-      }
+      triggerTactileFeedback(25);
       setBeadIndex(b => b + 1);
     } else {
       setIsCompleted(true);
@@ -444,9 +443,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
   const prevBead = () => {
     if (beadIndex > 0) {
-      if (typeof window !== 'undefined' && window.navigator && window.navigator.vibrate) {
-        window.navigator.vibrate(10);
-      }
+      triggerTactileFeedback(10);
       setBeadIndex(b => b - 1);
     }
   };
@@ -790,9 +787,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                       key={node.id}
                       className="cursor-pointer transition-all duration-300"
                       onClick={() => {
-                        if (typeof window !== 'undefined' && window.navigator?.vibrate) {
-                          window.navigator.vibrate(12);
-                        }
+                        triggerTactileFeedback(15);
                         setBeadIndex(node.states[0]);
                       }}
                     >
@@ -863,7 +858,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     <button
                       type="button"
                       onClick={nextBead}
-                      className="px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer shadow-[0_0_12px_rgba(212,175,55,0.4)]"
+                      className="active:scale-95 transition-transform px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer shadow-[0_0_12px_rgba(212,175,55,0.4)]"
                     >
                       <span>Siguiente ({activeBeadInDecade}/10)</span>
                       <ArrowRight size={16} />
@@ -940,7 +935,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 <button
                   type="button"
                   onClick={nextBead}
-                  className="px-6 py-3 rounded-2xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(212,175,55,0.4)]"
+                  className="active:scale-95 transition-transform px-6 py-3 rounded-2xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(212,175,55,0.4)]"
                 >
                   <span>Siguiente Cuenta ({activeBeadInDecade}/10)</span>
                   <ArrowRight size={17} />
@@ -1081,9 +1076,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     key={pearlNum}
                     type="button"
                     onClick={() => {
-                      if (typeof window !== 'undefined' && window.navigator?.vibrate) {
-                        window.navigator.vibrate(15);
-                      }
+                      triggerTactileFeedback(15);
                       setBeadIndex(Math.min(activeSequence.length - 1, targetBeadIdx));
                     }}
                     className={`relative z-10 rounded-full transition-all duration-300 flex items-center justify-center font-mono text-[10px] font-bold cursor-pointer ${
@@ -1140,7 +1133,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 <button
                   type="button"
                   onClick={nextBead}
-                  className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-3.5 rounded-2xl font-serif font-bold uppercase tracking-wider text-sm sm:text-base active:scale-98 transition-all shadow-[0_0_16px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2 min-h-[50px] cursor-pointer"
+                  className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-3.5 rounded-2xl font-serif font-bold uppercase tracking-wider text-sm sm:text-base active:scale-95 transition-all shadow-[0_0_16px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2 min-h-[50px] cursor-pointer"
                 >
                   <span>Siguiente Cuenta ({activeBeadInDecade}/10)</span>
                   <ArrowRight size={18} strokeWidth={2.5} />
@@ -1149,7 +1142,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 <button
                   type="button"
                   onClick={() => setIsCompleted(true)}
-                  className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-3.5 rounded-2xl font-serif font-bold uppercase tracking-wider text-sm sm:text-base active:scale-98 transition-all shadow-[0_0_16px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2 min-h-[50px] cursor-pointer"
+                  className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-3.5 rounded-2xl font-serif font-bold uppercase tracking-wider text-sm sm:text-base active:scale-95 transition-all shadow-[0_0_16px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2 min-h-[50px] cursor-pointer"
                 >
                   <span>{prayerMode === 'chaplet' ? t('finish_chaplet') : t('finish_rosary')}</span>
                   <CheckCircle2 size={18} />

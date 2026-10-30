@@ -1,5 +1,6 @@
 "use client";
 
+import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -195,12 +196,12 @@ export default function IntercesionClient({
       const foundationalOpen = new Date().getFullYear() <= 2026;
       const custodioActive =
         foundationalOpen ||
-        localStorage.getItem('lumenpax_is_custodio') === 'true' ||
-        Boolean(localStorage.getItem('lumenpax_custodio_key'));
+        safeGetItem('lumenpax_is_custodio') === 'true' ||
+        Boolean(safeGetItem('lumenpax_custodio_key'));
       setIsCustodio(custodioActive);
 
       // Nombre local
-      const storedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name') || '';
+      const storedName = safeGetItem('lumenpax_user_name') || safeGetItem('user_name') || '';
       setLocalUserName(storedName);
 
       // Cargar intenciones personales desde localStorage
@@ -258,7 +259,7 @@ export default function IntercesionClient({
             if (!res.is_global_cause) {
               if (!circleIds.includes(viralId)) {
                 const updated = [viralId, ...circleIds].slice(0, 50);
-                localStorage.setItem('lumenpax_joined_circles', JSON.stringify(updated));
+                safeSetItem('lumenpax_joined_circles', JSON.stringify(updated));
                 setJoinedCircleIds(updated);
               }
             }

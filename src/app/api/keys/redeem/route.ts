@@ -56,19 +56,42 @@ export async function POST(request: Request) {
       );
     }
 
+    const nowIso = new Date().toISOString();
+    const expiresAtIso = invite.key_pool === 'provisional_45d'
+      ? new Date(Date.now() + 45 * 24 * 60 * 60 * 1000).toISOString()
+      : null;
+
     // Marcar como canjeada
-    const { data: updated, error: updError } = await supabaseAdmin
+    let { data: updated, error: updError } = await supabaseAdmin
       .from('shared_custodian_keys')
       .update({
         is_redeemed: true,
         redeemed_by_token: userToken,
-        redeemed_at: new Date().toISOString(),
+        redeemed_at: nowIso,
+        last_active_at: nowIso,
+        expires_at: expiresAtIso,
+        is_expired_or_reclaimed: false,
       })
       .eq('key_code', key)
       .eq('is_redeemed', false)
       .select('key_code');
 
-    if (updError) throw new Error(updError.message);
+    if (updError) {
+      // Fallback si las nuevas columnas no estuvieran migradas
+      const fallback = await supabaseAdmin
+        .from('shared_custodian_keys')
+        .update({
+          is_redeemed: true,
+          redeemed_by_token: userToken,
+          redeemed_at: nowIso,
+        })
+        .eq('key_code', key)
+        .eq('is_redeemed', false)
+        .select('key_code');
+      if (fallback.error) throw new Error(fallback.error.message);
+      updated = fallback.data;
+    }
+
     if (!updated || updated.length === 0) {
       return NextResponse.json({ ok: false, error: 'Esta llave ya fue aceptada.' }, { status: 409 });
     }
@@ -81,7 +104,14 @@ export async function POST(request: Request) {
 
     if (parentError) throw new Error(parentError.message);
 
-    return NextResponse.json({ ok: true, key, role: 'invitado', max_keys: 0 });
+    return NextResponse.json({
+      ok: true,
+      key,
+      role: 'invitado',
+      max_keys: 0,
+      pool: invite.key_pool || 'family_fixed',
+      expires_at: expiresAtIso,
+    });
   } catch (err) {
     console.error('[keys/redeem]', err);
     return NextResponse.json({ ok: false, error: 'Error del servidor al aceptar la llave.' }, { status: 500 });

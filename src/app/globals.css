@@ -98,3 +98,48 @@ main,
 .overflow-x-auto {
   -webkit-overflow-scrolling: touch;
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   BLINDAJE iOS SAFARI (iPhone / iPad)
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Elimina el recuadro gris nativo al tocar botones, enlaces y controles */
+a,
+button,
+[role="button"],
+[role="tab"],
+summary,
+label,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Evita el rebote elástico que revela bordes blancos en los extremos del scroll */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+/* Evita el auto-zoom de iOS Safari al enfocar campos de texto (mínimo 16px) */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea,
+  :is(input, select, textarea).text-xs,
+  :is(input, select, textarea).text-sm,
+  :is(input, select, textarea)[class*="text-[1"] {
+    font-size: 16px;
+  }
+  :is(input, select, textarea).text-lg { font-size: 18px; }
+  :is(input, select, textarea).text-xl { font-size: 20px; }
+}
+
+/* Hojas inferiores (bottom sheets / modales): respetan la barra horizontal de inicio del iPhone */
+@media (max-width: 639px) {
+  .fixed.inset-0[class*="items-end"],
+  .fixed.inset-0[class*="justify-end"] {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+}

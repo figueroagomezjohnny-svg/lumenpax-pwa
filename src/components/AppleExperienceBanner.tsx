@@ -1,0 +1,315 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import { X, Share, SquarePlus, ChevronDown, ChevronUp, Compass, Link2, Check } from "lucide-react";
+import { isIOSDevice } from "@/lib/haptics";
+
+interface AppleExperienceBannerProps {
+  locale?: string;
+}
+
+interface BannerCopy {
+  inapp: string;
+  title: string;
+  tabPhone: string;
+  tabMac: string;
+  step1: string;
+  step2: string;
+  macText: string;
+  macBtn: string;
+  copied: string;
+  close: string;
+  shareTitle: string;
+}
+
+const COPY: Record<string, BannerCopy> = {
+  es: {
+    inapp: "Para activar el audio con pantalla bloqueada y guardar tu Altar en tu iPhone, toca el icono de Safari [🧭] abajo a la derecha.",
+    title: "Lleva tu Altar contigo",
+    tabPhone: "📲 En tu iPhone",
+    tabMac: "💻 MacBook e iPad",
+    step1: "Toca Compartir",
+    step2: "Elige «Añadir a pantalla de inicio»",
+    macText: "¿Usas MacBook o iPad? Abre LumenPax en tu computadora para vivir la experiencia del Santuario Panorámico de Escritorio.",
+    macBtn: "🔗 Copiar o enviarme el enlace para mi Mac",
+    copied: "Enlace copiado",
+    close: "Cerrar aviso",
+    shareTitle: "LumenPax · Altar Litúrgico",
+  },
+  en: {
+    inapp: "To enable lock-screen audio and save your Altar on your iPhone, tap the Safari icon [🧭] at the bottom right.",
+    title: "Take your Altar with you",
+    tabPhone: "📲 On your iPhone",
+    tabMac: "💻 MacBook & iPad",
+    step1: "Tap Share",
+    step2: "Choose “Add to Home Screen”",
+    macText: "Using a MacBook or iPad? Open LumenPax on your computer to enjoy the Panoramic Desktop Sanctuary experience.",
+    macBtn: "🔗 Copy or send me the link for my Mac",
+    copied: "Link copied",
+    close: "Dismiss notice",
+    shareTitle: "LumenPax · Liturgical Altar",
+  },
+  pt: {
+    inapp: "Para ativar o áudio com a tela bloqueada e salvar seu Altar no iPhone, toque no ícone do Safari [🧭] no canto inferior direito.",
+    title: "Leve seu Altar com você",
+    tabPhone: "📲 No seu iPhone",
+    tabMac: "💻 MacBook e iPad",
+    step1: "Toque em Compartilhar",
+    step2: "Escolha «Adicionar à Tela de Início»",
+    macText: "Usa MacBook ou iPad? Abra o LumenPax no computador para viver a experiência do Santuário Panorâmico de Desktop.",
+    macBtn: "🔗 Copiar ou enviar o link para o meu Mac",
+    copied: "Link copiado",
+    close: "Fechar aviso",
+    shareTitle: "LumenPax · Altar Litúrgico",
+  },
+  it: {
+    inapp: "Per attivare l'audio a schermo bloccato e salvare il tuo Altare sull'iPhone, tocca l'icona di Safari [🧭] in basso a destra.",
+    title: "Porta con te il tuo Altare",
+    tabPhone: "📲 Sul tuo iPhone",
+    tabMac: "💻 MacBook e iPad",
+    step1: "Tocca Condividi",
+    step2: "Scegli «Aggiungi a schermata Home»",
+    macText: "Usi un MacBook o un iPad? Apri LumenPax sul computer per vivere l'esperienza del Santuario Panoramico Desktop.",
+    macBtn: "🔗 Copia o inviami il link per il mio Mac",
+    copied: "Link copiato",
+    close: "Chiudi avviso",
+    shareTitle: "LumenPax · Altare Liturgico",
+  },
+  fr: {
+    inapp: "Pour activer l'audio écran verrouillé et garder votre Autel sur votre iPhone, touchez l'icône Safari [🧭] en bas à droite.",
+    title: "Emportez votre Autel",
+    tabPhone: "📲 Sur votre iPhone",
+    tabMac: "💻 MacBook et iPad",
+    step1: "Touchez Partager",
+    step2: "Choisissez « Sur l'écran d'accueil »",
+    macText: "Vous utilisez un MacBook ou un iPad ? Ouvrez LumenPax sur votre ordinateur pour vivre l'expérience du Sanctuaire Panoramique de bureau.",
+    macBtn: "🔗 Copier ou m'envoyer le lien pour mon Mac",
+    copied: "Lien copié",
+    close: "Fermer l'avis",
+    shareTitle: "LumenPax · Autel Liturgique",
+  },
+  pl: {
+    inapp: "Aby włączyć dźwięk przy zablokowanym ekranie i zapisać Ołtarz na iPhonie, dotknij ikony Safari [🧭] w prawym dolnym rogu.",
+    title: "Zabierz swój Ołtarz ze sobą",
+    tabPhone: "📲 Na iPhonie",
+    tabMac: "💻 MacBook i iPad",
+    step1: "Dotknij Udostępnij",
+    step2: "Wybierz „Do ekranu początkowego”",
+    macText: "Używasz MacBooka lub iPada? Otwórz LumenPax na komputerze, aby poznać Panoramiczne Sanktuarium w wersji na komputer.",
+    macBtn: "🔗 Skopiuj lub wyślij mi link na mojego Maca",
+    copied: "Skopiowano link",
+    close: "Zamknij komunikat",
+    shareTitle: "LumenPax · Ołtarz Liturgiczny",
+  },
+  de: {
+    inapp: "Um Audio bei gesperrtem Bildschirm zu aktivieren und deinen Altar auf dem iPhone zu speichern, tippe unten rechts auf das Safari-Symbol [🧭].",
+    title: "Nimm deinen Altar mit",
+    tabPhone: "📲 Auf deinem iPhone",
+    tabMac: "💻 MacBook & iPad",
+    step1: "Tippe auf Teilen",
+    step2: "Wähle „Zum Home-Bildschirm“",
+    macText: "Nutzt du ein MacBook oder iPad? Öffne LumenPax am Computer und erlebe das Panorama-Heiligtum für den Desktop.",
+    macBtn: "🔗 Link für meinen Mac kopieren oder senden",
+    copied: "Link kopiert",
+    close: "Hinweis schließen",
+    shareTitle: "LumenPax · Liturgischer Altar",
+  },
+  tl: {
+    inapp: "Para ma-activate ang audio kahit naka-lock ang screen at mai-save ang iyong Altar sa iPhone, pindutin ang Safari icon [🧭] sa kanang ibaba.",
+    title: "Dalhin ang iyong Altar",
+    tabPhone: "📲 Sa iyong iPhone",
+    tabMac: "💻 MacBook at iPad",
+    step1: "Pindutin ang Share",
+    step2: "Piliin ang «Add to Home Screen»",
+    macText: "Gumagamit ng MacBook o iPad? Buksan ang LumenPax sa computer para maranasan ang Panoramic Desktop Sanctuary.",
+    macBtn: "🔗 Kopyahin o ipadala ang link para sa aking Mac",
+    copied: "Nakopya ang link",
+    close: "Isara ang paalala",
+    shareTitle: "LumenPax · Liturgical Altar",
+  },
+};
+
+const DISMISS_KEY = "lumenpax_apple_banner_dismissed";
+
+type BannerKind = "none" | "inapp" | "safari";
+
+function detectBannerKind(): BannerKind {
+  if (typeof window === "undefined" || !isIOSDevice()) return "none";
+
+  let standalone = false;
+  try {
+    standalone =
+      window.navigator.standalone === true ||
+      window.matchMedia("(display-mode: standalone)").matches;
+  } catch {}
+  if (standalone) return "none";
+
+  const ua = window.navigator.userAgent || "";
+  const isInApp = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Messenger|Line\/|MicroMessenger|Snapchat|TikTok/i.test(ua);
+  if (isInApp) return "inapp";
+
+  // Safari normal (excluye Chrome/Firefox/Edge iOS, que no permiten instalar con Compartir de la misma forma)
+  const isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+  return isSafari ? "safari" : "none";
+}
+
+export default function AppleExperienceBanner({ locale = "es" }: AppleExperienceBannerProps) {
+  const pathname = usePathname();
+  const [kind, setKind] = useState<BannerKind>("none");
+  const [expanded, setExpanded] = useState(true);
+  const [tab, setTab] = useState<"phone" | "mac">("phone");
+  const [copied, setCopied] = useState(false);
+
+  const t = COPY[locale] || COPY.es;
+
+  useEffect(() => {
+    const id = setTimeout(() => {
+      let dismissed = false;
+      try {
+        dismissed = localStorage.getItem(DISMISS_KEY) === "true";
+      } catch {
+        // Modo Incógnito de Safari: se muestra sin persistencia
+      }
+      setKind(dismissed ? "none" : detectBannerKind());
+    }, 1200);
+    return () => clearTimeout(id);
+  }, []);
+
+  const handleDismiss = () => {
+    try {
+      localStorage.setItem(DISMISS_KEY, "true");
+    } catch {
+      // Storage bloqueado
+    }
+    setKind("none");
+  };
+
+  const handleShareLink = async () => {
+    const url = typeof window !== "undefined" ? window.location.origin + `/${locale}` : "";
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share({ title: t.shareTitle, url });
+        return;
+      }
+    } catch (err) {
+      if ((err as DOMException)?.name === "AbortError") return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Portapapeles no disponible
+    }
+  };
+
+  // Pantallas de inmersión: sin avisos
+  if (kind === "none" || pathname.includes("/rezo") || pathname.includes("/embed") || pathname.includes("/admin")) {
+    return null;
+  }
+
+  if (kind === "inapp") {
+    return (
+      <div
+        role="region"
+        aria-label={t.title}
+        className="fixed top-0 inset-x-0 z-[70] bg-[#F3EFE6] dark:bg-[#18181B] border-b border-[#D4AF37]/50 text-[#18181B] dark:text-[#F4F4F5] pt-[env(safe-area-inset-top)] shadow-md"
+      >
+        <div className="max-w-3xl mx-auto flex items-start gap-3 px-4 py-2.5">
+          <Compass size={20} className="text-[#D4AF37] shrink-0 mt-0.5" />
+          <p className="flex-1 text-base leading-snug font-sans">{t.inapp}</p>
+          <button
+            type="button"
+            onClick={handleDismiss}
+            aria-label={t.close}
+            className="p-1.5 rounded-lg active:scale-95 transition-transform text-[#27272A] dark:text-[#D4D4D8]"
+          >
+            <X size={18} />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      role="region"
+      aria-label={t.title}
+      className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-lg z-40 animate-in fade-in slide-in-from-bottom-3 duration-300"
+    >
+      <div className="bg-[#F3EFE6]/98 dark:bg-[#18181B]/98 backdrop-blur-md border border-[#D4AF37]/40 shadow-[0_8px_32px_rgba(0,0,0,0.35)] rounded-2xl text-[#18181B] dark:text-[#F4F4F5]">
+        <div className="flex items-center gap-2 px-4 py-3">
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            aria-expanded={expanded}
+            className="flex-1 flex items-center justify-between gap-2 text-left font-serif font-bold text-lg active:scale-95 transition-transform"
+          >
+            <span>{t.title}</span>
+            {expanded ? <ChevronDown size={18} className="text-[#D4AF37]" /> : <ChevronUp size={18} className="text-[#D4AF37]" />}
+          </button>
+          <button
+            type="button"
+            onClick={handleDismiss}
+            aria-label={t.close}
+            className="p-1.5 rounded-lg active:scale-95 transition-transform text-[#27272A] dark:text-[#D4D4D8]"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        {expanded && (
+          <div className="px-4 pb-4 space-y-3">
+            <div role="tablist" className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-black/5 dark:bg-[#121214]">
+              {(["phone", "mac"] as const).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === k}
+                  onClick={() => setTab(k)}
+                  className={`py-2 rounded-lg text-base font-semibold active:scale-95 transition-transform ${
+                    tab === k ? "bg-[#D4AF37] text-[#121214]" : "text-[#27272A] dark:text-[#D4D4D8]"
+                  }`}
+                >
+                  {k === "phone" ? t.tabPhone : t.tabMac}
+                </button>
+              ))}
+            </div>
+
+            {tab === "phone" ? (
+              <ol className="space-y-2 text-base">
+                <li className="flex items-center gap-3">
+                  <span className="w-9 h-9 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/50 flex items-center justify-center shrink-0">
+                    <Share size={18} className="text-[#78540B] dark:text-[#D4AF37]" />
+                  </span>
+                  <span>1. {t.step1} [↑]</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span className="w-9 h-9 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/50 flex items-center justify-center shrink-0">
+                    <SquarePlus size={18} className="text-[#78540B] dark:text-[#D4AF37]" />
+                  </span>
+                  <span>2. {t.step2} [+]</span>
+                </li>
+              </ol>
+            ) : (
+              <div className="space-y-3">
+                <p className="text-base leading-relaxed">{t.macText}</p>
+                <button
+                  type="button"
+                  onClick={handleShareLink}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#D4AF37] text-[#121214] font-bold text-base active:scale-95 transition-transform"
+                >
+                  {copied ? <Check size={18} /> : <Link2 size={18} />}
+                  <span>{copied ? t.copied : t.macBtn}</span>
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
