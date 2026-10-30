@@ -1807,7 +1807,7 @@ export default function AltarClient({
                     Devocionario & Vida Sacramental
                   </h3>
                 </div>
-                <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/25">
+                <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/25 inline-flex items-center justify-center text-center whitespace-nowrap leading-none shrink-0 shadow-2xs">
                   Oración Diaria
                 </span>
               </div>
@@ -1817,18 +1817,20 @@ export default function AltarClient({
                 {/* Izquierda: Oración de la Mañana */}
                 <Link
                   href={`/${locale}/devocionario?turno=manana`}
-                  className={`p-3 rounded-xl sm:rounded-2xl transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[58px] sm:min-h-[64px] shadow-sm ${
+                  className={`py-3 px-2 rounded-xl sm:rounded-2xl transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[82px] shadow-sm ${
                     isMorningHour
                       ? "border-2 border-[#D4AF37] bg-[#D4AF37]/15 dark:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#F3EFE6] shadow-[0_0_16px_rgba(212,175,55,0.25)] hover:bg-[#D4AF37]/25"
                       : "border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/60 bg-white/70 dark:bg-[#1a1a1e] text-zinc-800 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37]"
                   }`}
                   title={dict.Devocionario?.morning_title || "Oración de la Mañana"}
                 >
-                  <div className="flex items-center gap-1.5 font-bold font-serif text-xs sm:text-sm leading-tight">
-                    <Sun size={16} className={isMorningHour ? "text-amber-500 fill-amber-500/20" : "text-[#78540B] dark:text-[#D4AF37]"} />
-                    <span>{dict.Devocionario?.morning_title || "Oración de la Mañana"}</span>
+                  <div className="w-7 h-7 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs">
+                    <Sun size={15} className={isMorningHour ? "text-amber-500 fill-amber-500/20" : "text-[#78540B] dark:text-[#D4AF37]"} />
                   </div>
-                  <span className="text-[10px] sm:text-[11px] font-sans opacity-80 mt-0.5">
+                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1">
+                    {dict.Devocionario?.morning_title || "Oración de la Mañana"}
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] font-sans opacity-80 mt-1 text-center">
                     {dict.Devocionario?.morning_subtitle || "Al despertar"}
                   </span>
                 </Link>
@@ -1836,18 +1838,20 @@ export default function AltarClient({
                 {/* Derecha: Oración de la Noche */}
                 <Link
                   href={`/${locale}/devocionario?turno=noche`}
-                  className={`p-3 rounded-xl sm:rounded-2xl transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[58px] sm:min-h-[64px] shadow-sm ${
+                  className={`py-3 px-2 rounded-xl sm:rounded-2xl transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[82px] shadow-sm ${
                     !isMorningHour
                       ? "border-2 border-[#D4AF37] bg-indigo-950/40 dark:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#F3EFE6] shadow-[0_0_16px_rgba(212,175,55,0.25)] hover:bg-[#D4AF37]/25"
                       : "border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/60 bg-white/70 dark:bg-[#1a1a1e] text-zinc-800 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37]"
                   }`}
                   title={dict.Devocionario?.night_title || "Oración de la Noche"}
                 >
-                  <div className="flex items-center gap-1.5 font-bold font-serif text-xs sm:text-sm leading-tight">
-                    <Moon size={16} className={!isMorningHour ? "text-indigo-400 fill-indigo-400/20" : "text-[#78540B] dark:text-[#D4AF37]"} />
-                    <span>{dict.Devocionario?.night_title || "Oración de la Noche"}</span>
+                  <div className="w-7 h-7 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs">
+                    <Moon size={15} className={!isMorningHour ? "text-indigo-400 fill-indigo-400/20" : "text-[#78540B] dark:text-[#D4AF37]"} />
                   </div>
-                  <span className="text-[10px] sm:text-[11px] font-sans opacity-80 mt-0.5">
+                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1">
+                    {dict.Devocionario?.night_title || "Oración de la Noche"}
+                  </span>
+                  <span className="text-[10px] sm:text-[11px] font-sans opacity-80 mt-1 text-center">
                     {dict.Devocionario?.night_subtitle || "Antes de dormir"}
                   </span>
                 </Link>

@@ -691,7 +691,7 @@ export default function SanctuaryGuideModal({
                   <span>✨</span>
                   <span>{content.block2.title}</span>
                 </h3>
-                <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+                <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-none">
                   {content.block2.tag}
                 </span>
               </div>
@@ -725,7 +725,7 @@ export default function SanctuaryGuideModal({
                   <Shield size={16} className="text-[#D4AF37]" />
                   <span>{content.block3.title}</span>
                 </h3>
-                <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+                <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-none">
                   {content.block3.tag}
                 </span>
               </div>

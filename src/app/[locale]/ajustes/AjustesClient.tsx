@@ -848,8 +848,8 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               <HelpCircle size={15} className="text-[#D4AF37]" />
               <span className="hidden sm:inline">{HOW_IT_WORKS_LABELS[locale] || HOW_IT_WORKS_LABELS.es}</span>
             </button>
-            <span className="text-[10px] uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
-              {cDict.title || "Custodia & Sostenimiento"}
+            <span className="text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1.5 rounded-full border border-[#D4AF37]/30 inline-flex flex-col items-center justify-center text-center leading-tight shrink-0 shadow-2xs">
+              <span>{cDict.title || "Custodia & Sostenimiento"}</span>
             </span>
           </div>
         </div>

@@ -876,10 +876,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           >
             <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
+                <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
                   {MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es}
                 </span>
-                <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-black/5 dark:bg-[#27272A] px-3 py-1 rounded-full border border-[#D4AF37]/30">
+                <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-black/5 dark:bg-[#27272A] px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
                   Misterio {activeDecadeIndex + 1}/5 · Cuenta {activeBeadInDecade}/10
                 </span>
               </div>
