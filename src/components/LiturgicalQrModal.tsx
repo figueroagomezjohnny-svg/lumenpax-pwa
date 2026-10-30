@@ -114,11 +114,11 @@ export default function LiturgicalQrModal({
         </div>
 
         {/* Título y Subtítulo */}
-        <div className="space-y-1">
-          <h3 className="font-serif font-bold text-lg text-white">
+        <div className="space-y-1.5">
+          <h3 className="font-serif font-bold text-lg sm:text-xl text-white">
             {title}
           </h3>
-          <p className="text-xs text-zinc-400 font-sans leading-relaxed">
+          <p className="text-sm text-[#A1A1AA] dark:text-[#A1A1AA] font-sans leading-relaxed mb-4">
             {subtitle}
           </p>
         </div>
