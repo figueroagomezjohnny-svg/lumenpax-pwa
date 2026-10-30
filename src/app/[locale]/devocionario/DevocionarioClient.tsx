@@ -553,7 +553,7 @@ export default function DevocionarioClient({
           {/* Centro: Indicador numérico mínimo */}
           <div className="flex items-center justify-center">
             {activePrayers.length > 0 && (
-              <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25">
+              <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25 inline-flex items-center justify-center text-center leading-none">
                 {currentAudioIndex + 1} / {activePrayers.length}
               </span>
             )}
@@ -767,7 +767,7 @@ export default function DevocionarioClient({
               </p>
             </div>
           </div>
-          <span className="text-[11px] sm:text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] shrink-0 border border-[#D4AF37]/40 px-3 py-1 rounded-full bg-[#D4AF37]/15">
+          <span className="text-[11px] sm:text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] shrink-0 border border-[#D4AF37]/40 px-3 py-1 rounded-full bg-[#D4AF37]/15 inline-flex items-center justify-center text-center leading-none">
             {CONFESSION_BANNER_LABELS[locale]?.open || CONFESSION_BANNER_LABELS.es.open}
           </span>
         </button>

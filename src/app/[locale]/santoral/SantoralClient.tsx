@@ -1273,7 +1273,7 @@ function CatechismPrayerDetail({
             </span>
           </div>
 
-          <span className="text-[11px] uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/25 mb-2">
+          <span className="text-[11px] uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/25 mb-2 inline-flex items-center justify-center text-center leading-none">
             {momentBadge}
           </span>
 
@@ -1319,7 +1319,7 @@ function CatechismPrayerDetail({
             <button
               type="button"
               onClick={toggleAudio}
-              className={`px-4 py-2 rounded-full border text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer shadow-sm active:scale-98 ${
+              className={`px-4 py-2 rounded-full border text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-98 ${
                 isPlayingAudio
                   ? 'bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-[0_0_16px_rgba(212,175,55,0.4)]'
                   : 'bg-[#EAE4D7] dark:bg-[#1c1c1f] border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/60'

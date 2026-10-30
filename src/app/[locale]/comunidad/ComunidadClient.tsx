@@ -1039,13 +1039,13 @@ function IntentionCard({
         )}
       </div>
       
-      <div className="flex items-center justify-between mt-auto pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40">
+      <div className="flex items-center justify-between gap-2 mt-auto pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40">
         <button 
           onClick={onPray}
-          className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all group/btn min-h-[44px] py-2 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all group/btn min-h-[44px] py-2 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 cursor-pointer"
         >
-          <Heart size={18} className="transition-transform group-hover/btn:scale-110 text-[#D4AF37]" />
-          {joinPrayerText} ({prayers})
+          <Heart size={18} className="transition-transform group-hover/btn:scale-110 text-[#D4AF37] shrink-0" />
+          <span>{joinPrayerText} ({prayers})</span>
         </button>
         
         <ShareButton
@@ -1053,12 +1053,12 @@ function IntentionCard({
           text={shareMessage}
           url={shareUrl}
           fallbackMessage={fallbackMessage}
-          className="flex items-center gap-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] border border-black/10 dark:border-zinc-700/60 hover:border-[#D4AF37]/50 px-3 py-1.5 rounded-xl transition-all duration-200 font-medium min-h-[40px] hover:bg-[#D4AF37]/10 active:scale-95 cursor-pointer"
+          className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] border border-black/10 dark:border-zinc-700/60 hover:border-[#D4AF37]/50 px-3 py-1.5 rounded-xl transition-all duration-200 font-medium min-h-[40px] hover:bg-[#D4AF37]/10 active:scale-95 cursor-pointer"
         >
           {isGrace ? (
             <span className="text-base mr-1">🕊️</span>
           ) : (
-            <Share2 size={15} className="text-zinc-400 dark:text-zinc-400 group-hover:text-[#D4AF37] transition-colors" />
+            <Share2 size={15} className="text-zinc-400 dark:text-zinc-400 group-hover:text-[#D4AF37] transition-colors shrink-0" />
           )}
           <span className="tracking-wide">{shareCauseText || "[ Compartir Causa ]"}</span>
         </ShareButton>

@@ -62,7 +62,7 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
           </button>
 
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 flex items-center gap-1">
+            <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center gap-1 text-center leading-none">
               <span>🕊️</span>
               <span>Sacramento del Perdón</span>
             </span>
@@ -71,7 +71,7 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5] leading-tight">
             {guide.title}
           </h2>
-          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] font-serif italic mt-0.5 max-w-xl">
+          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#D4D4D8] font-serif italic mt-0.5 max-w-xl">
             {guide.subtitle}
           </p>
 
@@ -80,10 +80,10 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
             <button
               type="button"
               onClick={() => setActiveTab("examination")}
-              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate ${
+              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate inline-flex items-center justify-center text-center ${
                 activeTab === "examination"
                   ? "bg-white dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] shadow-sm"
-                  : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                  : "text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white"
               }`}
             >
               10 Mandamientos
@@ -91,10 +91,10 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
             <button
               type="button"
               onClick={() => setActiveTab("steps")}
-              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate ${
+              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate inline-flex items-center justify-center text-center ${
                 activeTab === "steps"
                   ? "bg-white dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] shadow-sm"
-                  : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                  : "text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white"
               }`}
             >
               Los 5 Pasos
@@ -102,10 +102,10 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
             <button
               type="button"
               onClick={() => setActiveTab("contrition")}
-              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate ${
+              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate inline-flex items-center justify-center text-center ${
                 activeTab === "contrition"
                   ? "bg-white dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] shadow-sm"
-                  : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                  : "text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white"
               }`}
             >
               Acto de Contrición

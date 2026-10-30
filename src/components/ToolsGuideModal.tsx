@@ -342,7 +342,7 @@ export default function ToolsGuideModal({
         {/* Cabecera */}
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10 bg-[#1f1f23]">
           <div className="min-w-0 pr-2">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 inline-block mb-1">
+            <span className="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-none mb-1">
               {t.badge}
             </span>
             <h2 id="tools-guide-title" className="text-base sm:text-lg font-serif font-bold text-[#F4F4F5] leading-tight">

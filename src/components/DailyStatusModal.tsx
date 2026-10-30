@@ -673,7 +673,7 @@ export default function DailyStatusModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-[#A1A1AA] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Cerrar modal"
           >
             <X size={18} />
@@ -690,7 +690,7 @@ export default function DailyStatusModal({
               className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 mode === "cirio"
                   ? "bg-[#D4AF37] text-[#121214] font-bold shadow-sm"
-                  : "text-[#A1A1AA] hover:text-[#F4F4F5] hover:bg-white/5"
+                  : "text-zinc-300 hover:text-[#F4F4F5] hover:bg-white/5"
               }`}
             >
               <Flame size={14} className={mode === "cirio" ? "text-[#121214]" : "text-[#D4AF37]"} />
@@ -704,7 +704,7 @@ export default function DailyStatusModal({
               className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 mode === "evangelio"
                   ? "bg-[#D4AF37] text-[#121214] font-bold shadow-sm"
-                  : "text-[#A1A1AA] hover:text-[#F4F4F5] hover:bg-white/5"
+                  : "text-zinc-300 hover:text-[#F4F4F5] hover:bg-white/5"
               }`}
             >
               <Church size={14} className={mode === "evangelio" ? "text-[#121214]" : "text-[#D4AF37]"} />
@@ -718,7 +718,7 @@ export default function DailyStatusModal({
               className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                 mode === "comunidad"
                   ? "bg-[#D4AF37] text-[#121214] font-bold shadow-sm"
-                  : "text-[#A1A1AA] hover:text-[#F4F4F5] hover:bg-white/5"
+                  : "text-zinc-300 hover:text-[#F4F4F5] hover:bg-white/5"
               }`}
             >
               <Users size={14} className={mode === "comunidad" ? "text-[#121214]" : "text-[#D4AF37]"} />

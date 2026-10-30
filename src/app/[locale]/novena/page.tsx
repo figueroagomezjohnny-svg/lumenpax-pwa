@@ -352,7 +352,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
             <span className="text-xs sm:text-sm uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] font-bold text-left truncate flex-1">
               {currentPrayer.name}
             </span>
-            <span className="text-[11px] text-zinc-600 dark:text-zinc-400 bg-black/5 dark:bg-black/40 px-2.5 py-0.5 rounded-full font-mono shrink-0 ml-2 border border-black/10 dark:border-white/5">
+            <span className="text-[11px] text-zinc-600 dark:text-zinc-400 bg-black/5 dark:bg-black/40 px-2.5 py-0.5 rounded-full font-mono shrink-0 ml-2 border border-black/10 dark:border-white/5 inline-flex items-center justify-center text-center leading-none">
               {beadIndex + 1} / {rosarySequence.length}
             </span>
           </div>
@@ -367,7 +367,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
             {beadIndex > 0 && (
               <button 
                 onClick={prevBead} 
-                className="bg-black/5 dark:bg-[#27272a] hover:bg-black/10 dark:hover:bg-[#323236] border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 px-5 py-3.5 rounded-full font-bold uppercase tracking-wider text-xs active:scale-95 transition-all flex items-center gap-1.5 min-h-[48px] cursor-pointer"
+                className="bg-black/5 dark:bg-[#27272a] hover:bg-black/10 dark:hover:bg-[#323236] border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 px-5 py-3.5 rounded-full font-bold uppercase tracking-wider text-xs active:scale-95 transition-all flex items-center justify-center gap-1.5 min-h-[48px] cursor-pointer"
               >
                 <ArrowLeft size={16} />
                 <span className="hidden sm:inline">Anterior</span>
@@ -474,7 +474,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
               }
               setFlowState('completed');
             }}
-            className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm active:scale-95 transition-all shadow-[0_0_25px_rgba(212,175,55,0.35)] flex items-center gap-2 min-h-[52px] cursor-pointer"
+            className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm active:scale-95 transition-all shadow-[0_0_25px_rgba(212,175,55,0.35)] flex items-center justify-center gap-2 min-h-[52px] cursor-pointer"
           >
             <CheckCircle2 size={18} />
             Marcar Día {currentDay} Completado

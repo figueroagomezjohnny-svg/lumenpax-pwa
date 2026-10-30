@@ -128,7 +128,7 @@ export default function RemindersManagerModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#D4AF37] text-black font-bold text-xs uppercase tracking-wider transition-transform active:scale-95 cursor-pointer"
+            className="px-5 py-2 rounded-xl bg-[#D4AF37] text-black font-bold text-xs uppercase tracking-wider transition-transform active:scale-95 cursor-pointer inline-flex items-center justify-center text-center"
           >
             {dict?.Saints?.back || "Listo"}
           </button>

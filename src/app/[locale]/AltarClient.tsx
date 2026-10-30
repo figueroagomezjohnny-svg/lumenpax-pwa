@@ -1297,7 +1297,7 @@ export default function AltarClient({
                     {sacredHour === 'mercy' && (
                       <Link
                         href={`/${locale}/rezo?m=coronilla`}
-                        className="px-2.5 py-1 rounded-full bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-[10px] uppercase tracking-wider transition-all"
+                        className="px-3 py-1 rounded-full bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-[10px] uppercase tracking-wider transition-all inline-flex items-center justify-center text-center whitespace-nowrap leading-none shadow-2xs"
                       >
                         {SACRED_HOUR_LABELS[locale]?.mercyAction || SACRED_HOUR_LABELS.es.mercyAction}
                       </Link>
@@ -1424,7 +1424,7 @@ export default function AltarClient({
                     <span className="hidden sm:inline font-serif text-[11px] opacity-90">
                       {liveLiturgy.colorName[locale] || liveLiturgy.colorName.es}
                     </span>
-                    <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 group-hover:border-[#D4AF37]/50 flex items-center gap-1 font-sans">
+                    <span className="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 group-hover:border-[#D4AF37]/50 inline-flex items-center justify-center gap-1 font-sans leading-none">
                       <span>Conocer</span>
                       <Info size={11} />
                     </span>
