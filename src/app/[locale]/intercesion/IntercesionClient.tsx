@@ -18,6 +18,8 @@ import {
   X,
   ChevronRight,
   QrCode,
+  Flag,
+  Sparkles,
 } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import LiturgicalQrModal from '@/components/LiturgicalQrModal';
@@ -73,14 +75,14 @@ export const GRACE_ANSWERED_BADGE: Record<string, string> = {
 };
 
 export const GRACE_BTN_TEXT: Record<string, { declare: string; declared: string }> = {
-  es: { declare: '[ ✨ Declarar Gracia Concedida / Dar Gracias ]', declared: '✓ Gracia Declarada' },
-  en: { declare: '[ ✨ Declare Grace Granted / Give Thanks ]', declared: '✓ Grace Declared' },
-  pt: { declare: '[ ✨ Declarar Graça Concedida / Dar Graças ]', declared: '✓ Graça Declarada' },
-  it: { declare: '[ ✨ Dichiarare Grazia Concessa / Rendere Grazie ]', declared: '✓ Grazia Dichiarata' },
-  fr: { declare: '[ ✨ Déclarer Grâce Accordée / Rendre Grâce ]', declared: '✓ Grâce Déclarée' },
-  pl: { declare: '[ ✨ Ogłoś Otrzymaną Łaskę / Dziękczynienie ]', declared: '✓ Łaska Ogłoszona' },
-  de: { declare: '[ ✨ Erhörte Gnade bezeugen / Dank sagen ]', declared: '✓ Gnade bezeugt' },
-  tl: { declare: '[ ✨ Ipahayag ang Biyayang Ipinagkaloob / Magpasalamat ]', declared: '✓ Biyaya ay Naipahayag' },
+  es: { declare: 'Testimoniar Gracia', declared: '✓ Gracia Concedida' },
+  en: { declare: 'Testify Grace', declared: '✓ Grace Granted' },
+  pt: { declare: 'Testemunhar Graça', declared: '✓ Graça Concedida' },
+  it: { declare: 'Testimoniare Grazia', declared: '✓ Grazia Concessa' },
+  fr: { declare: 'Témoigner d’une Grâce', declared: '✓ Grâce Accordée' },
+  pl: { declare: 'Świadectwo Łaski', declared: '✓ Łaska Otrzymana' },
+  de: { declare: 'Gnade bezeugen', declared: '✓ Gnade empfangen' },
+  tl: { declare: 'Magpatotoo sa Biyaya', declared: '✓ Ipinagkaloob' },
 };
 
 const CANONICAL_CATEGORIES = [
@@ -686,7 +688,7 @@ export default function IntercesionClient({
             className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 shadow-md flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
           >
             <Flame size={16} />
-            <span>[ 🙏 Unirme en Oración ]</span>
+            <span>Unirme en Oración</span>
           </button>
         </section>
       )}
@@ -759,10 +761,11 @@ export default function IntercesionClient({
                           <button
                             type="button"
                             onClick={() => handleReportPublicIntention(cause.id)}
-                            className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
+                            className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1"
                             title="Reportar petición a los administradores"
                           >
-                            [ ⚑ Reportar ]
+                            <Flag size={11} className="shrink-0" />
+                            <span>Reportar</span>
                           </button>
                         </div>
                       </div>
@@ -792,7 +795,7 @@ export default function IntercesionClient({
                         className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <Flame size={15} className="shrink-0 text-[#121214]" />
-                        <span>[ 🙏 Me uno en oración ]</span>
+                        <span>Me uno en oración</span>
                       </button>
 
                       <div className="grid grid-cols-2 gap-2">
@@ -904,44 +907,46 @@ export default function IntercesionClient({
                         </p>
                       </div>
 
-                      <div className="mt-auto pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40 flex items-center justify-between gap-2.5 flex-wrap">
-                        <div className="flex items-center gap-2 flex-wrap">
+                      <div className="mt-auto pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40 space-y-2">
+                        <div className="grid grid-cols-2 gap-2">
                           {/* Botón discreto con borde dorado para declarar gracia */}
                           <button
                             type="button"
                             onClick={() => handleToggleGracePersonal(intent.id)}
-                            className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                            className={`py-2 px-2.5 rounded-xl border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 leading-tight truncate ${
                               isGrace
                                 ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37]'
                                 : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
                             }`}
+                            title={isGrace ? 'Gracia concedida' : 'Testimoniar gracia concedida'}
                           >
-                            <span>
+                            <Sparkles size={13} className="shrink-0 text-[#D4AF37]" />
+                            <span className="truncate">
                               {isGrace
                                 ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
                                 : (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declare}
                             </span>
                           </button>
 
-                          <span className="text-[10px] text-[#57534E] dark:text-zinc-400 hidden sm:inline-flex items-center gap-1">
-                            <Lock size={11} className="text-[#D4AF37]" />
-                            <span>Texto resguardado</span>
-                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleSharePersonalViral(intent)}
+                            className={`py-2 px-2.5 rounded-xl border text-xs font-semibold inline-flex items-center justify-center text-center gap-1.5 transition-colors cursor-pointer leading-tight truncate ${
+                              isGrace
+                                ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] border-[#D4AF37] font-bold shadow-sm'
+                                : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
+                            }`}
+                            title={isGrace ? 'Compartir testimonio de oración escuchada' : 'Invitar a orar conmigo'}
+                          >
+                            {isGrace ? <span className="shrink-0">🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
+                            <span className="truncate">{isGrace ? 'Testimonio' : 'Invitar a orar'}</span>
+                          </button>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => handleSharePersonalViral(intent)}
-                          className={`border text-xs font-semibold py-1.5 px-3 rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer self-end sm:self-auto ${
-                            isGrace
-                              ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] border-[#D4AF37] font-bold shadow-sm'
-                              : 'bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
-                          }`}
-                          title={isGrace ? 'Compartir testimonio de oración escuchada' : 'Invita a orar conmigo'}
-                        >
-                          {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37]" />}
-                          <span>{isGrace ? '[ 🕊️ Compartir Testimonio ]' : '[ 📤 Invitar a orar conmigo ]'}</span>
-                        </button>
+                        <div className="flex items-center justify-center gap-1.5 text-[10px] text-[#57534E] dark:text-zinc-500 pt-0.5">
+                          <Lock size={11} className="text-[#D4AF37] shrink-0" />
+                          <span>Texto resguardado en tu dispositivo</span>
+                        </div>
                       </div>
                     </div>
                   );
@@ -1040,10 +1045,11 @@ export default function IntercesionClient({
                             <button
                               type="button"
                               onClick={() => handleReportPublicIntention(circle.id)}
-                              className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
+                              className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1"
                               title="Reportar petición a los administradores"
                             >
-                              [ ⚑ Reportar ]
+                              <Flag size={11} className="shrink-0" />
+                              <span>Reportar</span>
                             </button>
                           </div>
                         </div>
@@ -1064,12 +1070,13 @@ export default function IntercesionClient({
                           <button
                             type="button"
                             onClick={() => handleDeclareGraceCircle(circle.id)}
-                            className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                            className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 leading-tight ${
                               isGrace
                                 ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37]'
                                 : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
                             }`}
                           >
+                            <Sparkles size={12} className="shrink-0 text-[#D4AF37]" />
                             <span>
                               {isGrace
                                 ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
@@ -1095,7 +1102,7 @@ export default function IntercesionClient({
                           className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                         >
                           <Flame size={15} className="shrink-0 text-[#121214]" />
-                          <span>[ 🙏 Unirme al Círculo ]</span>
+                          <span>Unirme al Círculo</span>
                         </button>
 
                         <div className="grid grid-cols-2 gap-2">

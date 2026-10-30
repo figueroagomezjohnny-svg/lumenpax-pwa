@@ -303,7 +303,7 @@ function VariantASection({
 
       <div>
         <div className="flex items-center justify-between mb-4">
-          <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35">
+          <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 inline-flex items-center justify-center text-center leading-none">
             Edición Fundacional de Acceso Libre
           </span>
           <Sparkles size={18} className="text-[#D4AF37]" />
@@ -868,7 +868,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
                     <span>🛡️ Centro de Mando — Equipo LumenPax</span>
-                    <span className="text-[10px] font-sans font-bold bg-[#D4AF37] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+                    <span className="text-[10px] font-sans font-bold bg-[#D4AF37] text-black px-2 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center justify-center text-center leading-none">
                       Equipo
                     </span>
                   </h2>

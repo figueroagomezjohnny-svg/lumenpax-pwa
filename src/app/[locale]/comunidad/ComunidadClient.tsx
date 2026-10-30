@@ -1033,7 +1033,7 @@ function IntentionCard({
                   : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
               }`}
             >
-              <span>{isGrace ? '✓ Gracia Declarada' : '[ ✨ Declarar Gracia Concedida / Dar Gracias ]'}</span>
+              <span>{isGrace ? '✓ Gracia Declarada' : 'Testimoniar Gracia'}</span>
             </button>
           </div>
         )}
