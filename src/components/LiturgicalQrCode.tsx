@@ -82,7 +82,7 @@ export default function LiturgicalQrCode({
       </div>
 
       <div className="text-center space-y-1">
-        <p className="text-[11px] text-zinc-600 dark:text-[#A1A1AA] font-sans flex items-center justify-center gap-1.5">
+        <p className="text-[11px] text-zinc-700 dark:text-zinc-300 font-sans flex items-center justify-center gap-1.5 font-medium">
           <QrIcon size={13} className="text-[#78540B] dark:text-[#D4AF37]" />
           <span>{label}</span>
         </p>

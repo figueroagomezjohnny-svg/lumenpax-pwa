@@ -744,7 +744,7 @@ export default function IntercesionClient({
                 return (
                   <div
                     key={cause.id}
-                    className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 rounded-2xl p-5 sm:p-6 transition-all relative shadow-sm flex flex-col justify-between h-full"
+                    className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 rounded-2xl p-5 sm:p-6 transition-all relative shadow-sm flex flex-col justify-between h-full overflow-hidden"
                   >
                     <div>
                       <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
@@ -777,7 +777,7 @@ export default function IntercesionClient({
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40">
+                    <div className="mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40 space-y-2">
                       <button
                         type="button"
                         onClick={() => {
@@ -789,41 +789,42 @@ export default function IntercesionClient({
                           });
                           setCommitmentSheetOpen(true);
                         }}
-                        className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer min-h-[42px]"
+                        className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                       >
-                        <Flame size={15} className="shrink-0" />
-                        <span className="truncate">[ 🙏 Me uno en oración ]</span>
+                        <Flame size={15} className="shrink-0 text-[#121214]" />
+                        <span>[ 🙏 Me uno en oración ]</span>
                       </button>
 
-                      <button
-                        type="button"
-                        onClick={() => handleShareById(cause.id, cause.title)}
-                        className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5] font-semibold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 min-h-[42px]"
-                        title="Compartir petición"
-                      >
-                        <Share2 size={14} className="text-[#D4AF37] shrink-0" />
-                        <span className="hidden sm:inline">[ 📤 Compartir ]</span>
-                        <span className="sm:hidden">Compartir</span>
-                      </button>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleShareById(cause.id, cause.title)}
+                          className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5] font-semibold py-2 px-2.5 rounded-xl text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer truncate"
+                          title="Compartir petición"
+                        >
+                          <Share2 size={13} className="text-[#D4AF37] shrink-0" />
+                          <span className="truncate">Compartir</span>
+                        </button>
 
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
-                          const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(cause.id)}`;
-                          setQrModalData({
-                            isOpen: true,
-                            title: cause.title,
-                            subtitle: "Cadena de Oración Global",
-                            url: shareUrl,
-                          });
-                        }}
-                        title="Código QR"
-                        className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1 cursor-pointer shrink-0 min-h-[42px]"
-                      >
-                        <QrCode size={14} className="text-[#D4AF37] shrink-0" />
-                        <span className="hidden sm:inline">QR</span>
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+                            const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(cause.id)}`;
+                            setQrModalData({
+                              isOpen: true,
+                              title: cause.title,
+                              subtitle: "Cadena de Oración Global",
+                              url: shareUrl,
+                            });
+                          }}
+                          title="Código QR"
+                          className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] font-bold py-2 px-2.5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer truncate"
+                        >
+                          <QrCode size={13} className="text-[#D4AF37] shrink-0" />
+                          <span className="truncate">Código QR</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
               );
@@ -873,7 +874,7 @@ export default function IntercesionClient({
                   return (
                     <div
                       key={intent.id}
-                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-xl p-4 transition-all duration-300 flex flex-col justify-between h-full ${
+                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-xl p-4 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden ${
                         isGrace
                           ? 'border border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.14)] ring-1 ring-[#D4AF37]/30'
                           : 'border border-[#E5DFD3] dark:border-[#27272A]'
@@ -1009,7 +1010,7 @@ export default function IntercesionClient({
                   return (
                     <div
                       key={circle.id}
-                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 relative shadow-md transition-all duration-300 flex flex-col justify-between h-full ${
+                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 relative shadow-md transition-all duration-300 flex flex-col justify-between h-full overflow-hidden ${
                         isGrace
                           ? 'border border-[#D4AF37] shadow-[0_0_25px_rgba(212,175,55,0.20)] ring-1 ring-[#D4AF37]/35'
                           : 'border-2 border-[#D4AF37]/40'
@@ -1078,7 +1079,7 @@ export default function IntercesionClient({
                         </div>
                       </div>
 
-                      <div className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40">
+                      <div className="mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40 space-y-2">
                         <button
                           type="button"
                           onClick={() => {
@@ -1091,44 +1092,45 @@ export default function IntercesionClient({
                             });
                             setCommitmentSheetOpen(true);
                           }}
-                          className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer min-h-[42px]"
+                          className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                         >
-                          <Flame size={14} className="shrink-0" />
-                          <span className="truncate">[ 🙏 Unirme al Círculo ]</span>
+                          <Flame size={15} className="shrink-0 text-[#121214]" />
+                          <span>[ 🙏 Unirme al Círculo ]</span>
                         </button>
 
-                        <button
-                          type="button"
-                          onClick={() => handleShareById(circle.id, circle.title, isGrace)}
-                          className={`py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer font-semibold shrink-0 min-h-[42px] ${
-                            isGrace
-                              ? 'bg-[#D4AF37]/20 border border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/30'
-                              : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
-                          }`}
-                        >
-                          {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
-                          <span className="hidden sm:inline">{isGrace ? '[ 🕊️ Compartir Testimonio ]' : '[ 📤 Invitar al Círculo ]'}</span>
-                          <span className="sm:hidden">{isGrace ? 'Testimonio' : 'Invitar'}</span>
-                        </button>
+                        <div className="grid grid-cols-2 gap-2">
+                          <button
+                            type="button"
+                            onClick={() => handleShareById(circle.id, circle.title, isGrace)}
+                            className={`py-2 px-2.5 rounded-xl text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer font-semibold truncate ${
+                              isGrace
+                                ? 'bg-[#D4AF37]/20 border border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/30'
+                                : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
+                            }`}
+                          >
+                            {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
+                            <span className="truncate">{isGrace ? 'Testimonio' : 'Invitar'}</span>
+                          </button>
 
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
-                            const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(circle.id)}${isGrace ? '&grace=1' : ''}`;
-                            setQrModalData({
-                              isOpen: true,
-                              title: circle.title,
-                              subtitle: isGrace ? "Testimonio de Gracia Recibida" : "Círculo Cerrado de Oración",
-                              url: shareUrl,
-                            });
-                          }}
-                          title="Código QR"
-                          className="py-2.5 px-3 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs font-bold uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1 cursor-pointer shrink-0 min-h-[42px]"
-                        >
-                          <QrCode size={14} className="text-[#D4AF37] shrink-0" />
-                          <span className="hidden sm:inline">QR</span>
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+                              const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(circle.id)}${isGrace ? '&grace=1' : ''}`;
+                              setQrModalData({
+                                isOpen: true,
+                                title: circle.title,
+                                subtitle: isGrace ? "Testimonio de Gracia Recibida" : "Círculo Cerrado de Oración",
+                                url: shareUrl,
+                              });
+                            }}
+                            title="Código QR"
+                            className="py-2 px-2.5 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs font-bold uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer truncate"
+                          >
+                            <QrCode size={13} className="text-[#D4AF37] shrink-0" />
+                            <span className="truncate">Código QR</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   );

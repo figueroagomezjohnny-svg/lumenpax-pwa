@@ -106,7 +106,7 @@ export default function LiturgicalQrModal({
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-5 right-5 p-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="absolute top-5 right-5 p-1.5 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Cerrar modal"
           >
             <X size={18} />
@@ -114,11 +114,11 @@ export default function LiturgicalQrModal({
         </div>
 
         {/* Título y Subtítulo */}
-        <div className="space-y-1.5">
-          <h3 className="font-serif font-bold text-lg sm:text-xl text-white">
+        <div className="space-y-2 mb-3 text-center">
+          <h3 className="font-serif font-bold text-xl sm:text-2xl text-[#F4F4F5] tracking-tight">
             {title}
           </h3>
-          <p className="text-sm text-[#A1A1AA] dark:text-[#A1A1AA] font-sans leading-relaxed mb-4">
+          <p className="text-sm sm:text-base text-zinc-200 dark:text-zinc-200 font-sans leading-relaxed max-w-sm mx-auto">
             {subtitle}
           </p>
         </div>
