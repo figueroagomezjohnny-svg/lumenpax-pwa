@@ -944,7 +944,7 @@ function IntentionCard({
   return (
     <div 
       id={id ? `intention-card-${id}` : undefined}
-      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 flex flex-col gap-2.5 relative overflow-hidden group shadow-sm transition-all duration-500 ${
+      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 flex flex-col justify-between h-full relative overflow-hidden group shadow-sm transition-all duration-500 ${
         isGrace
           ? 'border border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.18)] ring-1 ring-[#D4AF37]/35'
           : isHighlighted
@@ -952,90 +952,94 @@ function IntentionCard({
           : 'border border-black/10 dark:border-white/10'
       }`}
     >
-      {/* Etiqueta superior de Gracia Concedida */}
-      {isGrace && (
-        <div className="inline-flex items-center gap-1.5 text-sm font-serif font-bold text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full mb-1 w-fit animate-in fade-in">
-          <span>🕊️ Acción de Gracias — Oración Escuchada</span>
-        </div>
-      )}
-
-      <div className="flex items-center justify-between gap-2">
-        {author && (
-          <div className="text-base font-semibold tracking-wide text-[#27272A] dark:text-[#D4D4D8]">
-            {author}
+      <div>
+        {/* Etiqueta superior de Gracia Concedida */}
+        {isGrace && (
+          <div className="inline-flex items-center gap-1.5 text-sm font-serif font-bold text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full mb-2 w-fit animate-in fade-in">
+            <span>🕊️ Acción de Gracias — Oración Escuchada</span>
           </div>
         )}
-        <div className="flex items-center gap-2 ml-auto">
-          {cat && (
-            <span className="text-sm text-[#78540B] dark:text-[#D4AF37] tracking-wider uppercase font-semibold bg-[#D4AF37]/15 px-2.5 py-1 rounded-md border border-[#D4AF37]/30">
-              {cat.label}
-            </span>
+
+        <div className="flex items-center justify-between gap-2 mb-2">
+          {author && (
+            <div className="text-base font-semibold tracking-wide text-[#27272A] dark:text-[#D4D4D8]">
+              {author}
+            </div>
           )}
-          {onReport && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onReport();
-              }}
-              className="px-2 py-1 rounded-lg text-sm font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
-              title="Reportar petición a los administradores"
-            >
-              [ ⚑ Reportar ]
-            </button>
-          )}
-          {onDelete && (
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onDelete();
-              }}
-              disabled={isDeleting}
-              className="p-1.5 rounded-lg text-[#27272A] dark:text-[#D4D4D8] hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
-              title="Retirar mi petición del muro"
-            >
-              {isDeleting ? (
-                <Loader2 size={15} className="animate-spin text-red-400" />
-              ) : (
-                <Trash2 size={15} />
-              )}
-            </button>
-          )}
+          <div className="flex items-center gap-2 ml-auto">
+            {cat && (
+              <span className="text-sm text-[#78540B] dark:text-[#D4AF37] tracking-wider uppercase font-semibold bg-[#D4AF37]/15 px-2.5 py-1 rounded-md border border-[#D4AF37]/30">
+                {cat.label}
+              </span>
+            )}
+            {onReport && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onReport();
+                }}
+                className="px-2 py-1 rounded-lg text-sm font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
+                title="Reportar petición a los administradores"
+              >
+                [ ⚑ Reportar ]
+              </button>
+            )}
+            {onDelete && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onDelete();
+                }}
+                disabled={isDeleting}
+                className="p-1.5 rounded-lg text-[#27272A] dark:text-[#D4D4D8] hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                title="Retirar mi petición del muro"
+              >
+                {isDeleting ? (
+                  <Loader2 size={15} className="animate-spin text-red-400" />
+                ) : (
+                  <Trash2 size={15} />
+                )}
+              </button>
+            )}
+          </div>
         </div>
+
+        <div className="flex-1 flex-grow mb-3">
+          {title && title !== text && (
+            <h4 className="text-lg font-semibold text-[#18181B] dark:text-[#F4F4F5] mt-1 mb-1">
+              {title}
+            </h4>
+          )}
+          
+          <p className="text-lg leading-relaxed italic text-[#18181B] dark:text-[#F4F4F5] font-serif">
+            &quot;{text}&quot;
+          </p>
+        </div>
+
+        {/* Botón discreto para Declarar Gracia Concedida en peticiones del usuario */}
+        {canDeclareGrace && onDeclareGrace && (
+          <div className="pt-1 mb-2">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onDeclareGrace();
+              }}
+              className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                isGrace
+                  ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37]'
+                  : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
+              }`}
+            >
+              <span>{isGrace ? '✓ Gracia Declarada' : '[ ✨ Declarar Gracia Concedida / Dar Gracias ]'}</span>
+            </button>
+          </div>
+        )}
       </div>
-
-      {title && title !== text && (
-        <h4 className="text-lg font-semibold text-[#18181B] dark:text-[#F4F4F5] mt-1">
-          {title}
-        </h4>
-      )}
       
-      <p className="text-lg leading-relaxed italic text-[#18181B] dark:text-[#F4F4F5] font-serif">
-        &quot;{text}&quot;
-      </p>
-
-      {/* Botón discreto para Declarar Gracia Concedida en peticiones del usuario */}
-      {canDeclareGrace && onDeclareGrace && (
-        <div className="pt-1">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onDeclareGrace();
-            }}
-            className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
-              isGrace
-                ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37]'
-                : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
-            }`}
-          >
-            <span>{isGrace ? '✓ Gracia Declarada' : '[ ✨ Declarar Gracia Concedida / Dar Gracias ]'}</span>
-          </button>
-        </div>
-      )}
-      
-      <div className="flex items-center justify-between mt-3 pt-3 border-t border-black/5 dark:border-white/5">
+      <div className="flex items-center justify-between mt-auto pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40">
         <button 
           onClick={onPray}
           className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all group/btn min-h-[44px] py-2 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 cursor-pointer"

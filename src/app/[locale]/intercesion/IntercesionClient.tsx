@@ -703,7 +703,7 @@ export default function IntercesionClient({
           }`}
         >
           <Globe size={16} />
-          <span>{dict?.Community?.holy_father_intentions || 'Intenciones del Santo Padre'}</span>
+          <span>{dict?.Community?.holy_father_intentions || 'Llamados del Santo Padre & la Santa Sede'}</span>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EAE4D7] dark:bg-[#27272A] text-[#1C1917] dark:text-zinc-300">
             {globalCauses.length}
           </span>
@@ -726,13 +726,13 @@ export default function IntercesionClient({
         </button>
       </div>
 
-      {/* CONTENIDO PESTAÑA 1: INTENCIONES DEL SANTO PADRE */}
+      {/* CONTENIDO PESTAÑA 1: LLAMADOS DEL SANTO PADRE & LA SANTA SEDE */}
       {activeTab === 'global' && (
         <div className="space-y-4">
           <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-xl p-4 flex items-center gap-3 text-base text-[#27272A] dark:text-[#D4D4D8]">
             <Shield size={18} className="text-[#D4AF37] shrink-0" />
             <span>
-              {dict?.Community?.holy_father_desc || 'Únete a las intenciones mensuales y llamados urgentes del Papa León XIV. Las oraciones de los fieles arden en comunión con el Sucesor de Pedro.'}
+              {dict?.Community?.holy_father_desc || 'Únete en oración a cada llamado urgente, alocución y causa oficial emitida por el Santo Padre y la Santa Sede a través de sus medios y canales oficiales. La comunión de los fieles arde ante el Altar junto al Sucesor de Pedro.'}
             </span>
           </div>
 
@@ -744,84 +744,88 @@ export default function IntercesionClient({
                 return (
                   <div
                     key={cause.id}
-                    className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 rounded-2xl p-5 sm:p-6 transition-all space-y-4 relative shadow-sm"
+                    className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 rounded-2xl p-5 sm:p-6 transition-all relative shadow-sm flex flex-col justify-between h-full"
                   >
-                    <div className="flex items-center justify-between flex-wrap gap-2">
-                      <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/10 px-2.5 py-1 rounded-md border border-[#D4AF37]/20">
-                        {catLabel}
-                      </span>
-                      <div className="flex items-center gap-2 ml-auto">
-                        <span className="text-sm font-mono text-[#27272A] dark:text-[#D4D4D8] flex items-center gap-1.5">
-                          <Users size={14} className="text-[#D4AF37]" />
-                          <strong>{cause.prayers_count.toLocaleString()}</strong> fieles unidos
+                    <div>
+                      <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
+                        <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/10 px-2.5 py-1 rounded-md border border-[#D4AF37]/20">
+                          {catLabel}
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => handleReportPublicIntention(cause.id)}
-                          className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
-                          title="Reportar petición a los administradores"
-                        >
-                          [ ⚑ Reportar ]
-                        </button>
+                        <div className="flex items-center gap-2 ml-auto">
+                          <span className="text-sm font-mono text-[#27272A] dark:text-[#D4D4D8] flex items-center gap-1.5">
+                            <Users size={14} className="text-[#D4AF37]" />
+                            <strong>{cause.prayers_count.toLocaleString()}</strong> fieles unidos
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => handleReportPublicIntention(cause.id)}
+                            className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
+                            title="Reportar petición a los administradores"
+                          >
+                            [ ⚑ Reportar ]
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="flex-1 flex-grow mb-4">
+                        <h3 className="font-serif text-xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2 leading-snug">
+                          {cause.title}
+                        </h3>
+                        <p className="text-base sm:text-lg text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
+                          {cause.description}
+                        </p>
                       </div>
                     </div>
 
-                    <div>
-                      <h3 className="font-serif text-xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2 leading-snug">
-                        {cause.title}
-                      </h3>
-                      <p className="text-lg text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
-                        {cause.description}
-                      </p>
+                    <div className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedTarget({
+                            id: cause.id,
+                            title: cause.title,
+                            category: cause.category_key,
+                            description: cause.description,
+                          });
+                          setCommitmentSheetOpen(true);
+                        }}
+                        className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer min-h-[42px]"
+                      >
+                        <Flame size={15} className="shrink-0" />
+                        <span className="truncate">[ 🙏 Me uno en oración ]</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleShareById(cause.id, cause.title)}
+                        className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5] font-semibold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer shrink-0 min-h-[42px]"
+                        title="Compartir petición"
+                      >
+                        <Share2 size={14} className="text-[#D4AF37] shrink-0" />
+                        <span className="hidden sm:inline">[ 📤 Compartir ]</span>
+                        <span className="sm:hidden">Compartir</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+                          const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(cause.id)}`;
+                          setQrModalData({
+                            isOpen: true,
+                            title: cause.title,
+                            subtitle: "Cadena de Oración Global",
+                            url: shareUrl,
+                          });
+                        }}
+                        title="Código QR"
+                        className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1 cursor-pointer shrink-0 min-h-[42px]"
+                      >
+                        <QrCode size={14} className="text-[#D4AF37] shrink-0" />
+                        <span className="hidden sm:inline">QR</span>
+                      </button>
                     </div>
-
-                  <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedTarget({
-                          id: cause.id,
-                          title: cause.title,
-                          category: cause.category_key,
-                          description: cause.description,
-                        });
-                        setCommitmentSheetOpen(true);
-                      }}
-                      className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      <Flame size={15} />
-                      <span>[ 🙏 Me uno en oración ]</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleShareById(cause.id, cause.title)}
-                      className="bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5] font-semibold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <Share2 size={14} className="text-[#D4AF37]" />
-                      <span>[ 📤 Compartir ]</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
-                        const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(cause.id)}`;
-                        setQrModalData({
-                          isOpen: true,
-                          title: cause.title,
-                          subtitle: "Cadena de Oración Global",
-                          url: shareUrl,
-                        });
-                      }}
-                      title="Código QR"
-                      className="bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-1 cursor-pointer shrink-0"
-                    >
-                      <QrCode size={14} className="text-[#D4AF37]" />
-                      <span className="hidden sm:inline">QR</span>
-                    </button>
                   </div>
-                </div>
               );
             })}
           </div>
@@ -869,39 +873,43 @@ export default function IntercesionClient({
                   return (
                     <div
                       key={intent.id}
-                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-xl p-4 space-y-3 transition-all duration-300 ${
+                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-xl p-4 transition-all duration-300 flex flex-col justify-between h-full ${
                         isGrace
                           ? 'border border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.14)] ring-1 ring-[#D4AF37]/30'
                           : 'border border-[#E5DFD3] dark:border-[#27272A]'
                       }`}
                     >
-                      {/* Etiqueta superior de Gracia Concedida */}
-                      {isGrace && (
-                        <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full animate-in fade-in">
-                          <span>{GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
-                        </div>
-                      )}
+                      <div>
+                        {/* Etiqueta superior de Gracia Concedida */}
+                        {isGrace && (
+                          <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full animate-in fade-in mb-2">
+                            <span>{GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
+                          </div>
+                        )}
 
-                      <div className="flex items-center justify-between">
-                        <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/10 px-2 py-0.5 rounded">
-                          {catLabel}
-                        </span>
-                        <span className="text-[11px] text-[#57534E] dark:text-zinc-500">
-                          {new Date(intent.date).toLocaleDateString()}
-                        </span>
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/10 px-2 py-0.5 rounded">
+                            {catLabel}
+                          </span>
+                          <span className="text-[11px] text-[#57534E] dark:text-zinc-500">
+                            {new Date(intent.date).toLocaleDateString()}
+                          </span>
+                        </div>
                       </div>
 
-                      <p className="text-sm italic font-serif text-[#1C1917] dark:text-[#F4F4F5] leading-relaxed">
-                        &quot;{intent.text}&quot;
-                      </p>
+                      <div className="flex-1 flex-grow my-3">
+                        <p className="text-sm italic font-serif text-[#1C1917] dark:text-[#F4F4F5] leading-relaxed">
+                          &quot;{intent.text}&quot;
+                        </p>
+                      </div>
 
-                      <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <div className="mt-auto pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40 flex items-center justify-between gap-2.5 flex-wrap">
                         <div className="flex items-center gap-2 flex-wrap">
                           {/* Botón discreto con borde dorado para declarar gracia */}
                           <button
                             type="button"
                             onClick={() => handleToggleGracePersonal(intent.id)}
-                            className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
+                            className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                               isGrace
                                 ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37]'
                                 : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
@@ -914,16 +922,16 @@ export default function IntercesionClient({
                             </span>
                           </button>
 
-                          <span className="text-[10px] text-[#57534E] dark:text-zinc-400 hidden sm:flex items-center gap-1">
+                          <span className="text-[10px] text-[#57534E] dark:text-zinc-400 hidden sm:inline-flex items-center gap-1">
                             <Lock size={11} className="text-[#D4AF37]" />
-                            <span>Texto resguardado en tu dispositivo</span>
+                            <span>Texto resguardado</span>
                           </span>
                         </div>
 
                         <button
                           type="button"
                           onClick={() => handleSharePersonalViral(intent)}
-                          className={`border text-xs font-semibold py-1.5 px-3 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer self-end sm:self-auto ${
+                          className={`border text-xs font-semibold py-1.5 px-3 rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer self-end sm:self-auto ${
                             isGrace
                               ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] border-[#D4AF37] font-bold shadow-sm'
                               : 'bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
@@ -1001,72 +1009,76 @@ export default function IntercesionClient({
                   return (
                     <div
                       key={circle.id}
-                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 space-y-3 relative shadow-md transition-all duration-300 ${
+                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 relative shadow-md transition-all duration-300 flex flex-col justify-between h-full ${
                         isGrace
                           ? 'border border-[#D4AF37] shadow-[0_0_25px_rgba(212,175,55,0.20)] ring-1 ring-[#D4AF37]/35'
                           : 'border-2 border-[#D4AF37]/40'
                       }`}
                     >
-                      {/* Etiqueta superior de Gracia Concedida */}
-                      {isGrace && (
-                        <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full animate-in fade-in">
-                          <span>{GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
-                        </div>
-                      )}
+                      <div>
+                        {/* Etiqueta superior de Gracia Concedida */}
+                        {isGrace && (
+                          <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full animate-in fade-in mb-2">
+                            <span>{GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
+                          </div>
+                        )}
 
-                      <div className="flex items-center justify-between flex-wrap gap-2">
-                        <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded border border-[#D4AF37]/30">
-                          {catLabel} · Círculo Cerrado
-                        </span>
-                        <div className="flex items-center gap-3 text-xs font-mono ml-auto">
-                          <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
-                            <Flame size={13} className="text-[#D4AF37]" />
-                            <strong>{circle.candles_count}</strong> cirios
+                        <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
+                          <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded border border-[#D4AF37]/30">
+                            {catLabel} · Círculo Cerrado
                           </span>
-                          <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
-                            <Users size={13} className="text-[#D4AF37]" />
-                            <strong>{circle.prayers_count}</strong> unidos
-                          </span>
+                          <div className="flex items-center gap-3 text-xs font-mono ml-auto">
+                            <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
+                              <Flame size={13} className="text-[#D4AF37]" />
+                              <strong>{circle.candles_count}</strong> cirios
+                            </span>
+                            <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
+                              <Users size={13} className="text-[#D4AF37]" />
+                              <strong>{circle.prayers_count}</strong> unidos
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleReportPublicIntention(circle.id)}
+                              className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
+                              title="Reportar petición a los administradores"
+                            >
+                              [ ⚑ Reportar ]
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="flex-1 flex-grow mb-3">
+                          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-1">
+                            {circle.title}
+                          </h3>
+                          {circle.description && (
+                            <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                              {circle.description}
+                            </p>
+                          )}
+                        </div>
+
+                        {/* Botón discreto para Declarar Gracia Concedida */}
+                        <div className="pt-1 mb-2">
                           <button
                             type="button"
-                            onClick={() => handleReportPublicIntention(circle.id)}
-                            className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
-                            title="Reportar petición a los administradores"
+                            onClick={() => handleDeclareGraceCircle(circle.id)}
+                            className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                              isGrace
+                                ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37]'
+                                : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
+                            }`}
                           >
-                            [ ⚑ Reportar ]
+                            <span>
+                              {isGrace
+                                ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
+                                : (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declare}
+                            </span>
                           </button>
                         </div>
                       </div>
 
-                      <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-                        {circle.title}
-                      </h3>
-                      {circle.description && (
-                        <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                          {circle.description}
-                        </p>
-                      )}
-
-                      {/* Botón discreto para Declarar Gracia Concedida */}
-                      <div className="pt-1">
-                        <button
-                          type="button"
-                          onClick={() => handleDeclareGraceCircle(circle.id)}
-                          className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
-                            isGrace
-                              ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37]'
-                              : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
-                          }`}
-                        >
-                          <span>
-                            {isGrace
-                              ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
-                              : (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declare}
-                          </span>
-                        </button>
-                      </div>
-
-                      <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-2">
+                      <div className="flex items-center justify-between gap-2 mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40">
                         <button
                           type="button"
                           onClick={() => {
@@ -1079,23 +1091,24 @@ export default function IntercesionClient({
                             });
                             setCommitmentSheetOpen(true);
                           }}
-                          className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer min-h-[42px]"
                         >
-                          <Flame size={14} />
-                          <span>[ 🙏 Unirme al Círculo ]</span>
+                          <Flame size={14} className="shrink-0" />
+                          <span className="truncate">[ 🙏 Unirme al Círculo ]</span>
                         </button>
 
                         <button
                           type="button"
                           onClick={() => handleShareById(circle.id, circle.title, isGrace)}
-                          className={`py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer font-semibold ${
+                          className={`py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer font-semibold shrink-0 min-h-[42px] ${
                             isGrace
                               ? 'bg-[#D4AF37]/20 border border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/30'
-                              : 'bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
+                              : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
                           }`}
                         >
-                          {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37]" />}
-                          <span>{isGrace ? '[ 🕊️ Compartir Testimonio ]' : '[ 📤 Invitar al Círculo ]'}</span>
+                          {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
+                          <span className="hidden sm:inline">{isGrace ? '[ 🕊️ Compartir Testimonio ]' : '[ 📤 Invitar al Círculo ]'}</span>
+                          <span className="sm:hidden">{isGrace ? 'Testimonio' : 'Invitar'}</span>
                         </button>
 
                         <button
@@ -1111,9 +1124,9 @@ export default function IntercesionClient({
                             });
                           }}
                           title="Código QR"
-                          className="py-2.5 px-3 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs font-bold uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-1 cursor-pointer shrink-0"
+                          className="py-2.5 px-3 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs font-bold uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1 cursor-pointer shrink-0 min-h-[42px]"
                         >
-                          <QrCode size={14} className="text-[#D4AF37]" />
+                          <QrCode size={14} className="text-[#D4AF37] shrink-0" />
                           <span className="hidden sm:inline">QR</span>
                         </button>
                       </div>

@@ -8,36 +8,36 @@ export const revalidate = 0;
 
 const INTERCESSION_METADATA: Record<string, { base: string; desc: string }> = {
   es: {
-    base: 'Intercesión Litúrgica & Intenciones del Santo Padre | LumenPax',
-    desc: 'Únete en comunión con el Papa León XIV y la Iglesia Católica ante el altar de oración.',
+    base: 'Intercesión Litúrgica & Llamados de la Santa Sede | LumenPax',
+    desc: 'Únete en oración a los llamados del Santo Padre y la Santa Sede ante el altar de oración.',
   },
   en: {
-    base: "Liturgical Intercession & Holy Father's Intentions | LumenPax",
-    desc: 'Join in communion with Pope Leo XIV and the Catholic Church at the altar of prayer.',
+    base: "Liturgical Intercession & Appeals of the Holy See | LumenPax",
+    desc: 'Join in prayer with the appeals of the Holy Father and the Holy See at the altar of prayer.',
   },
   pt: {
-    base: 'Intercessão Litúrgica & Intenções do Santo Padre | LumenPax',
-    desc: 'Una-se em comunhão com o Papa Leão XIV e a Igreja Católica diante do altar de oração.',
+    base: 'Intercessão Litúrgica & Apelos da Santa Sé | LumenPax',
+    desc: 'Una-se em oração aos apelos do Santo Padre e da Santa Sé diante do altar de oração.',
   },
   it: {
-    base: 'Intercessione Liturgica & Intenzioni del Santo Padre | LumenPax',
-    desc: "Unisciti in comunione con Papa Leone XIV e la Chiesa Cattolica davanti all'altare di preghiera.",
+    base: 'Intercessione Liturgica & Appelli della Santa Sede | LumenPax',
+    desc: "Unisciti in preghiera agli appelli del Santo Padre e della Santa Sede davanti all'altare di preghiera.",
   },
   fr: {
-    base: "Intercession Liturgique & Intentions du Saint-Père | LumenPax",
-    desc: "Unissez-vous en communion avec le Pape Léon XIV et l'Église Catholique devant l'autel de prière.",
+    base: "Intercession Liturgique & Appels du Saint-Siège | LumenPax",
+    desc: "Unissez-vous dans la prière aux appels du Saint-Père et du Saint-Siège devant l'autel de prière.",
   },
   pl: {
-    base: 'Wstawiennictwo Liturgiczne & Intencje Ojca Świętego | LumenPax',
-    desc: 'Zjednocz się w komunii z Papieżem Leonem XIV i Kościołem Katolickim przed ołtarzem modlitwy.',
+    base: 'Wstawiennictwo Liturgiczne & Apele Stolicy Apostolskiej | LumenPax',
+    desc: 'Zjednocz się w modlitwie z apelami Ojca Świętego i Stolicy Apostolskiej przed ołtarzem modlitwy.',
   },
   de: {
-    base: 'Liturgische Fürbitte & Anliegen des Heiligen Vaters | LumenPax',
-    desc: 'Schließe dich in Gemeinschaft mit Papst Leo XIV. und der Katholischen Kirche vor dem Gebetsaltar an.',
+    base: 'Liturgische Fürbitte & Aufrufe des Heiligen Stuhls | LumenPax',
+    desc: 'Schließe dich im Gebet den Aufrufen des Heiligen Vaters und des Heiligen Stuhls vor dem Gebetsaltar an.',
   },
   tl: {
-    base: 'Liturhikal na Pamamagitan at mga Intensiyon ng Santo Papa | LumenPax',
-    desc: 'Makiisa sa pakikipagkaisa kay Papa Leon XIV at sa Simbahang Katolika sa harap ng dambana ng panalangin.',
+    base: 'Liturhikal na Pamamagitan at mga Panawagan ng Banal na Luklukan | LumenPax',
+    desc: 'Makiisa sa panalangin sa mga panawagan ng Santo Papa at ng Banal na Luklukan sa harap ng dambana ng panalangin.',
   },
 };
 
