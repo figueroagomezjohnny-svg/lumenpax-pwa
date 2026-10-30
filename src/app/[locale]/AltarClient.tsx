@@ -8,7 +8,7 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, User, Search, Pencil, MapPin, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, Sparkles, HelpCircle } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, User, Search, Pencil, MapPin, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, Sparkles, HelpCircle, Maximize, Minimize } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import { getLiturgicalSeasonColor, type DailyLiturgy } from '@/lib/liturgy';
@@ -356,6 +356,47 @@ export default function AltarClient({
   const [sacredHour, setSacredHour] = useState<'angelus' | 'mercy' | null>(null);
   const [sacredHourDismissed, setSacredHourDismissed] = useState<string | null>(null);
 
+  // Estados de Pantalla Completa / Modo Retiro
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [supportsFullscreen, setSupportsFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      const hasFullscreen = Boolean(
+        document.fullscreenEnabled ||
+        (document as any).webkitFullscreenEnabled
+      );
+      setSupportsFullscreen(hasFullscreen);
+
+      const handleFullscreenChange = () => {
+        setIsFullscreen(Boolean(document.fullscreenElement || (document as any).webkitFullscreenElement));
+      };
+      document.addEventListener('fullscreenchange', handleFullscreenChange);
+      document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+      return () => {
+        document.removeEventListener('fullscreenchange', handleFullscreenChange);
+        document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+      };
+    }
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (typeof document === 'undefined') return;
+    if (!document.fullscreenElement && !(document as any).webkitFullscreenElement) {
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if ((document.documentElement as any).webkitRequestFullscreen) {
+        (document.documentElement as any).webkitRequestFullscreen();
+      }
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      } else if ((document as any).webkitExitFullscreen) {
+        (document as any).webkitExitFullscreen();
+      }
+    }
+  };
+
   useEffect(() => {
     const checkTime = () => {
       const now = new Date();
@@ -542,6 +583,55 @@ export default function AltarClient({
   }, []);
 
   useEffect(() => {
+    // Sincronización instantánea mediante escaneo QR desde desktop a móvil
+    if (typeof window !== 'undefined') {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const qName = urlParams.get('altarName');
+        const qPatron = urlParams.get('patron');
+        const qMarian = urlParams.get('marian');
+        const qKey = urlParams.get('key');
+        let shouldCleanUrl = false;
+
+        if (qName && qName.trim()) {
+          localStorage.setItem('lumenpax_user_name', qName.trim());
+          shouldCleanUrl = true;
+        }
+        if (qPatron && qPatron.trim()) {
+          const match = matchSaint(qPatron.trim(), qPatron.trim());
+          if (match) {
+            localStorage.setItem('patron_saint', JSON.stringify({
+              id: match.id,
+              title: match.title,
+              image_url: match.image_url || null,
+            }));
+            shouldCleanUrl = true;
+          }
+        }
+        if (qMarian && qMarian.trim()) {
+          const match = matchSaint(qMarian.trim(), qMarian.trim());
+          if (match) {
+            localStorage.setItem('marian_devotion', JSON.stringify({
+              id: match.id,
+              title: match.title,
+              image_url: match.image_url || null,
+            }));
+            shouldCleanUrl = true;
+          }
+        }
+        if (qKey && qKey.trim()) {
+          localStorage.setItem('lumenpax_custodio_key', qKey.trim());
+          localStorage.setItem('lumenpax_is_custodio', 'true');
+          shouldCleanUrl = true;
+        }
+
+        if (shouldCleanUrl) {
+          triggerSilentPreferencesBackup();
+          window.history.replaceState({}, '', window.location.pathname);
+        }
+      } catch {}
+    }
+
     try {
       const onboardingDone = localStorage.getItem('lumenpax_onboarding_completed') === 'true';
       if (!onboardingDone) {
@@ -1057,9 +1147,6 @@ export default function AltarClient({
             aria-expanded={settingsMenuOpen}
           >
             <Settings size={18} className={settingsMenuOpen ? "text-[#D4AF37] rotate-45 transition-transform duration-200" : "transition-transform duration-200"} />
-            {activeReminders.some(r => r.enabled && !calculateReminderProgress(r).isCompletedToday) && (
-              <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#D4AF37] shadow-[0_0_6px_#D4AF37] animate-pulse" />
-            )}
           </button>
 
           {settingsMenuOpen && (
@@ -1140,7 +1227,33 @@ export default function AltarClient({
                   </span>
                 </button>
 
-                {/* 4. Selector de Idioma (ES) */}
+                {/* 4. Modo Retiro / Pantalla Completa (Navegador móvil o escritorio) */}
+                {supportsFullscreen && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      toggleFullscreen();
+                      setSettingsMenuOpen(false);
+                    }}
+                    className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left"
+                  >
+                    <div className="flex items-center gap-2">
+                      {isFullscreen ? (
+                        <Minimize size={16} className="text-[#D4AF37]" />
+                      ) : (
+                        <Maximize size={16} className="text-[#D4AF37]" />
+                      )}
+                      <span className="font-medium">
+                        {isFullscreen
+                          ? (dict.Settings?.exit_fullscreen || "Salir de Pantalla Completa")
+                          : (dict.Settings?.fullscreen || "Modo Retiro (Pantalla Completa)")}
+                      </span>
+                    </div>
+                    <span className="text-[10px] text-zinc-400 font-mono">⛶</span>
+                  </button>
+                )}
+
+                {/* 5. Selector de Idioma (ES) */}
                 <div className="flex items-center justify-between gap-3 px-1 pt-1 border-t border-[#E5DFD3] dark:border-white/5">
                   <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
                     {dict.Settings?.language || "Idioma"}

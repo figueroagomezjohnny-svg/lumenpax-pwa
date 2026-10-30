@@ -85,7 +85,7 @@ export default async function RootLayout({
         >
           <AppState />
           <AppleExperienceBanner locale={locale} />
-          <BottomNav locale={locale} dict={dict.Nav || dict.nav} liturgy={liturgy}>
+          <BottomNav locale={locale} dict={dict.Nav || dict.nav} settingsDict={dict.Settings} liturgy={liturgy}>
             {children}
           </BottomNav>
         </ThemeProvider>

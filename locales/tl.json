@@ -299,5 +299,16 @@
     "stewardship_p3_desc": "Dahil ang LumenPax ay isang malayang proyektong panteknolohiya, ang mga ambag ng Tagapangalaga ay hindi itinuturing na tax-deductible na donasyon, maliban kung hayagang itinakda sa mga partikular na hurisdiksyon.",
     "stewardship_p4_title": "Pangkalahatang Libreng Paggamit:",
     "stewardship_p4_desc": "Ang paggamit sa Dambana, sa buong Banal na Rosaryo na may koro, sa Talaan ng mga Santo, sa mga panalangin ng katekismo, at sa mga kahilingan ng pamayanan ay 100% libre at walang anumang balakid sa salapi para sa lahat ng mananampalataya sa buong daigdig."
+  },
+  "Settings": {
+    "theme": "Liwanag at Dilim",
+    "language": "Wika",
+    "fullscreen": "Mode ng Pag-urong (Fullscreen)",
+    "exit_fullscreen": "Lumabas sa Fullscreen",
+    "browser_sanctuary_title": "Santuwaryo sa Browser",
+    "sync_phone_btn": "Ilipat sa aking Telepono",
+    "sync_modal_title": "Dalhin ang aking Altar sa aking Telepono",
+    "sync_modal_subtitle": "I-scan ang code na ito gamit ang camera ng iyong telepono upang ilipat ang iyong Altar nang hindi gumagawa ng account.",
+    "sync_modal_badge": "LumenPax • Walang-Account na Pag-sync"
   }
 }

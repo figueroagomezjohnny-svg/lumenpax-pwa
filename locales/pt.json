@@ -296,5 +296,16 @@
     "stewardship_p3_desc": "Sendo o LumenPax uma iniciativa técnica independente e autogestionada, as contribuições dos Custódios não constituem doações legalmente dedutíveis de impostos sob regimes de assistência social ou entidades filantrópicas oficiais, salvo disposição explícita em jurisdições específicas.",
     "stewardship_p4_title": "Acesso Universal Gratuito:",
     "stewardship_p4_desc": "O acesso ao Altar, ao Santo Rosário completo com áudio coral, ao Santoral dinâmico, às orações do catecismo e às causas comunitárias é e sempre será 100% gratuito e sem barreiras financeiras para qualquer fiel em todo o mundo."
+  },
+  "Settings": {
+    "theme": "Luz & Sombra",
+    "language": "Idioma",
+    "fullscreen": "Modo Retiro (Tela Cheia)",
+    "exit_fullscreen": "Sair da Tela Cheia",
+    "browser_sanctuary_title": "Santuário no Navegador",
+    "sync_phone_btn": "Levar para meu Celular",
+    "sync_modal_title": "Levar meu Altar para o Celular",
+    "sync_modal_subtitle": "Escaneie este código com a câmera do seu celular para transferir seu Altar instantaneamente sem criar contas.",
+    "sync_modal_badge": "LumenPax • Sincronização Sem Contas"
   }
 }

@@ -296,5 +296,16 @@
     "stewardship_p3_desc": "LumenPax étant une œuvre technique indépendante et autogérée, les contributions des Custodes ne constituent pas des dons légalement déductibles des impôts au titre du mécénat ou des œuvres de bienfaisance agréées, sauf disposition expresse dans certaines juridictions.",
     "stewardship_p4_title": "Accès Universel et Gratuit :",
     "stewardship_p4_desc": "L'accès à l'Autel, au Saint Rosaire complet en audio choral, au Sanctoral dynamique, aux prières du catéchisme et aux causes communautaires est et demeurera toujours 100% gratuit et sans obstacle financier pour tout fidèle à travers le monde."
+  },
+  "Settings": {
+    "theme": "Lumière & Ombre",
+    "language": "Langue",
+    "fullscreen": "Mode Retraite (Plein Écran)",
+    "exit_fullscreen": "Quitter le Plein Écran",
+    "browser_sanctuary_title": "Sanctuaire sur Navigateur",
+    "sync_phone_btn": "Transférer sur mon Mobile",
+    "sync_modal_title": "Transférer mon Autel sur mon Téléphone",
+    "sync_modal_subtitle": "Scannez ce code avec l'appareil photo de votre mobile pour transférer votre Autel instantanément sans compte ni mot de passe.",
+    "sync_modal_badge": "LumenPax • Synchronisation Sans Compte"
   }
 }

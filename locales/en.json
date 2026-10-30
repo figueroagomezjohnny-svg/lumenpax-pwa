@@ -299,5 +299,16 @@
     "stewardship_p3_desc": "As LumenPax is an independent, self-managed technical apostolate, Custodian contributions do not qualify as legally tax-deductible charitable donations under non-profit tax laws, unless explicitly established in specific jurisdictions.",
     "stewardship_p4_title": "Universal Free Access:",
     "stewardship_p4_desc": "Access to the Altar, the complete Holy Rosary with choral audio, the dynamic Saints Catalog, catechism prayers, and community intercession causes is and will always remain 100% free and without economic barriers for every soul across the world."
+  },
+  "Settings": {
+    "theme": "Light & Shadow",
+    "language": "Language",
+    "fullscreen": "Retreat Mode (Fullscreen)",
+    "exit_fullscreen": "Exit Fullscreen",
+    "browser_sanctuary_title": "Browser Sanctuary",
+    "sync_phone_btn": "Transfer to Mobile",
+    "sync_modal_title": "Take My Altar to My Phone",
+    "sync_modal_subtitle": "Scan this code with your phone camera to transfer your Altar instantly without accounts or passwords.",
+    "sync_modal_badge": "LumenPax • Account-Free Sync"
   }
 }

@@ -296,5 +296,16 @@
     "stewardship_p3_desc": "Jako niezależne i samofinansujące się przedsięwzięcie technologiczne, wpłaty Kustoszów nie stanowią darowizn podlegających odliczeniu od podatku w rozumieniu przepisów o pożytku publicznym, chyba że przepisy danej jurysdykcji stanowią inaczej.",
     "stewardship_p4_title": "Powszechny i Bezpłatny Dostęp:",
     "stewardship_p4_desc": "Dostęp do Ołtarza, pełnego Różańca Świętego z chorałem, dynamicznego Kalendarza Świętych, modlitw katechizmowych i intencji wspólnotowych jest i zawsze pozostanie w 100% bezpłatny i wolny od barier ekonomicznych dla każdego wiernego na świecie."
+  },
+  "Settings": {
+    "theme": "Światło i Cień",
+    "language": "Język",
+    "fullscreen": "Tryb Rekolekcji (Pełny Ekran)",
+    "exit_fullscreen": "Opuść Pełny Ekran",
+    "browser_sanctuary_title": "Sanktuarium w Przeglądarce",
+    "sync_phone_btn": "Przenieś na Telefon",
+    "sync_modal_title": "Przenieś Mój Ołtarz na Telefon",
+    "sync_modal_subtitle": "Zeskanuj ten kod aparatem w telefonie, aby natychmiast przenieść swój Ołtarz bez zakładania konta.",
+    "sync_modal_badge": "LumenPax • Bezpieczna Synchronizacja"
   }
 }

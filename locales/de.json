@@ -299,5 +299,16 @@
     "stewardship_p3_desc": "Da LumenPax ein unabhängiges technisches Apostolat ist, gelten die Beiträge der Hüter nicht als steuerlich absetzbare Spenden im Sinne gemeinnütziger Körperschaften, sofern in bestimmten Rechtsordnungen nicht ausdrücklich anderes geregelt ist.",
     "stewardship_p4_title": "Universeller freier Zugang:",
     "stewardship_p4_desc": "Der Zugang zum Altar, zum vollständigen Heiligen Rosenkranz mit Chorbegleitung, zum dynamischen Heiligenkalender, zu den Katechismusgebeten und zu den Gemeinschaftsanliegen ist und bleibt für jeden Gläubigen weltweit zu 100% kostenlos und ohne wirtschaftliche Schranken."
+  },
+  "Settings": {
+    "theme": "Licht & Schatten",
+    "language": "Sprache",
+    "fullscreen": "Klausurmodus (Vollbild)",
+    "exit_fullscreen": "Vollbild beenden",
+    "browser_sanctuary_title": "Browser-Heiligtum",
+    "sync_phone_btn": "Auf mein Handy übertragen",
+    "sync_modal_title": "Meinen Altar aufs Handy mitnehmen",
+    "sync_modal_subtitle": "Scanne diesen Code mit deiner Handykamera, um deinen Altar sofort ohne Registrierung zu übertragen.",
+    "sync_modal_badge": "LumenPax • Konto-freie Synchronisierung"
   }
 }
