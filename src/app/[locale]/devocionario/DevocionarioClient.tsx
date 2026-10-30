@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import {
   ChevronLeft,
   Sun,
@@ -26,8 +26,7 @@ import {
 } from "@/lib/devocionario";
 import { 
   CATECHISM_PRAYERS, 
-  getCatechismPrayerData, 
-  CatechismPrayer 
+  getCatechismPrayerData
 } from "@/lib/catechismPrayers";
 import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from "@/lib/audioMap";
 import { markReminderDayCompleted } from "@/lib/PrayerReminders";
@@ -90,44 +89,44 @@ const CONFESSION_BANNER_LABELS: Record<string, { title: string; subtitle: string
 
 const YOUTH_ROUTINE_LABELS: Record<string, { tab: string; title: string; subtitle: string }> = {
   es: {
-    tab: "Jóvenes y Trabajo",
-    title: "Oraciones para Jóvenes y Estudiantes",
-    subtitle: "Sabiduría para el estudio, pureza de corazón y paz interior"
+    tab: "Jóvenes y Colegios",
+    title: "Jóvenes y Vida Estudiantil (Pastoral Educativa)",
+    subtitle: "Sabiduría antes de estudiar o rendir exámenes, paz en la ansiedad, vocación, pureza y Guía Breve de Preparación para la Confesión"
   },
   en: {
-    tab: "Youth & Students",
-    title: "Prayers for Youth & Students",
-    subtitle: "Wisdom for study and work, purity of heart, and inner peace"
+    tab: "Youth & Schools",
+    title: "Youth & Student Life (Educational Pastoral)",
+    subtitle: "Wisdom for study and exams, peace in anxiety, vocation, purity, and Brief Guide for Confession"
   },
   pt: {
-    tab: "Jovens e Estudos",
-    title: "Orações para Jovens e Estudantes",
-    subtitle: "Sabedoria para os estudos, pureza de coração e paz interior"
+    tab: "Jovens e Colégios",
+    title: "Jovens e Vida Estudantil (Pastoral Educativa)",
+    subtitle: "Sabedoria para os estudos, paz na ansiedade, vocação, pureza e Guia Breve para a Confissão"
   },
   it: {
-    tab: "Giovani e Studio",
-    title: "Preghiere per Giovani e Studenti",
-    subtitle: "Sapienza nello studio, purezza di cuore e pace interiore"
+    tab: "Giovani e Scuole",
+    title: "Giovani e Vita Studentesca (Pastorale Educativa)",
+    subtitle: "Sapienza nello studio, pace nell'ansia, vocazione, purezza e Guida Breve alla Confessione"
   },
   fr: {
-    tab: "Jeunes et Études",
-    title: "Prières pour Jeunes et Étudiants",
-    subtitle: "Sagesse pour l'étude et le travail, pureté du cœur et paix"
+    tab: "Jeunes et Écoles",
+    title: "Jeunes et Vie Étudiante (Pastorale Éducative)",
+    subtitle: "Sagesse pour l'étude, paix dans l'anxiété, vocation, pureté et Guide Bref de Confession"
   },
   pl: {
-    tab: "Młodzież i Nauka",
-    title: "Modlitwy dla Młodzieży i Studentów",
-    subtitle: "Mądrość w nauce i pracy, czystość serca i pokój wewnętrzny"
+    tab: "Młodzież i Szkoły",
+    title: "Młodzież i Życie Studenckie (Duszpasterstwo Edukacyjne)",
+    subtitle: "Mądrość w nauce, pokój w niepokoju, powołanie, czystość i Krótki Przewodnik do Spowiedzi"
   },
   de: {
-    tab: "Jugend & Studium",
-    title: "Gebete für Jugend und Studenten",
-    subtitle: "Weisheit für Studium und Arbeit, Reinheit des Herzens und innerer Friede"
+    tab: "Jugend & Schulen",
+    title: "Jugend und Studentenleben (Bildungspastoral)",
+    subtitle: "Weisheit für Studium und Prüfungen, innerer Friede, Berufung, Reinheit und Beichtvorbereitung"
   },
   tl: {
-    tab: "Kabataan at Pag-aaral",
-    title: "Panalangin para sa Kabataan at Estudyante",
-    subtitle: "Karunungan sa pag-aaral at trabaho, kadalisayan ng puso, at kapayapaan"
+    tab: "Kabataan at Paaralan",
+    title: "Kabataan at Buhay-Estudyante (Pastoral sa Edukasyon)",
+    subtitle: "Karunungan sa pag-aaral, kapayapaan, bokasyon, kalinisan ng puso, at Gabay sa Kumpisal"
   }
 };
 
@@ -140,9 +139,9 @@ interface DevocionarioClientProps {
 export default function DevocionarioClient({
   locale = "es",
   initialMode = "morning",
-  dict
+  dict: _dict
 }: DevocionarioClientProps) {
-  const router = useRouter();
+  void _dict;
   const searchParams = useSearchParams();
   const turnoQuery = searchParams.get("turno");
 
@@ -185,20 +184,22 @@ export default function DevocionarioClient({
 
   // Cargar configuración de localStorage y escuchar cambios en el Altar
   useEffect(() => {
-    setConfig(getDevocionarioConfig());
-    setAltarDevotions(getActiveAltarDevotions(undefined, locale));
+    queueMicrotask(() => {
+      setConfig(getDevocionarioConfig());
+      setAltarDevotions(getActiveAltarDevotions(undefined, locale));
 
-    try {
-      const savedFont = localStorage.getItem("lumenpax_prayer_font_size");
-      if (savedFont !== null) {
-        const parsed = parseInt(savedFont, 10);
-        if (!isNaN(parsed) && parsed >= 0 && parsed <= 3) {
-          setFontSizeLevel(parsed);
+      try {
+        const savedFont = localStorage.getItem("lumenpax_prayer_font_size");
+        if (savedFont !== null) {
+          const parsed = parseInt(savedFont, 10);
+          if (!isNaN(parsed) && parsed >= 0 && parsed <= 3) {
+            setFontSizeLevel(parsed);
+          }
         }
+      } catch {
+        // Ignorar fallos de modo incógnito
       }
-    } catch {
-      // Ignorar fallos de modo incógnito
-    }
+    });
 
     const handleUpdate = () => {
       setAltarDevotions(getActiveAltarDevotions(undefined, locale));
@@ -230,15 +231,17 @@ export default function DevocionarioClient({
 
   // Actualizar modo si cambia el query param externamente
   useEffect(() => {
-    if (turnoQuery === "salmos" || turnoQuery === "psalms") {
-      setActiveRoutine("psalms");
-    } else if (turnoQuery === "jovenes" || turnoQuery === "youth") {
-      setActiveRoutine("youth");
-    } else if (turnoQuery === "noche" || turnoQuery === "night") {
-      setActiveRoutine("night");
-    } else if (turnoQuery === "manana" || turnoQuery === "morning") {
-      setActiveRoutine("morning");
-    }
+    queueMicrotask(() => {
+      if (turnoQuery === "salmos" || turnoQuery === "psalms") {
+        setActiveRoutine("psalms");
+      } else if (turnoQuery === "jovenes" || turnoQuery === "youth") {
+        setActiveRoutine("youth");
+      } else if (turnoQuery === "noche" || turnoQuery === "night") {
+        setActiveRoutine("night");
+      } else if (turnoQuery === "manana" || turnoQuery === "morning") {
+        setActiveRoutine("morning");
+      }
+    });
   }, [turnoQuery]);
 
   // Cambiar rutina y sincronizar URL
@@ -271,10 +274,13 @@ export default function DevocionarioClient({
     "text-2xl leading-relaxed"
   ][fontSizeLevel];
 
-  const isPrayerInLatin = (id: string) => {
-    if (typeof latinOverrides[id] === "boolean") return latinOverrides[id];
-    return globalLatin;
-  };
+  const isPrayerInLatin = useCallback(
+    (id: string) => {
+      if (typeof latinOverrides[id] === "boolean") return latinOverrides[id];
+      return globalLatin;
+    },
+    [latinOverrides, globalLatin]
+  );
 
   const togglePrayerLatin = (id: string) => {
     setLatinOverrides((prev) => ({
@@ -301,6 +307,7 @@ export default function DevocionarioClient({
         { id: "oratio_ante_studium", type: "catechism" as const },
         { id: "nada_te_turbe", type: "catechism" as const },
         { id: "oratio_puritatis_acutis", type: "catechism" as const },
+        { id: "guia_confesion_juvenil", type: "catechism" as const },
         { id: "gloria_patri", type: "catechism" as const, audioKey: "gloria_patri" as PrayerAudioKey },
       ];
     }
@@ -384,11 +391,13 @@ export default function DevocionarioClient({
 
     const currentItem = activePrayers[currentAudioIndex];
     if (!currentItem || !currentItem.audioKey) {
-      if (currentAudioIndex < activePrayers.length - 1) {
-        setCurrentAudioIndex((prev) => prev + 1);
-      } else {
-        setIsPlayingAudio(false);
-      }
+      queueMicrotask(() => {
+        if (currentAudioIndex < activePrayers.length - 1) {
+          setCurrentAudioIndex((prev) => prev + 1);
+        } else {
+          setIsPlayingAudio(false);
+        }
+      });
       return;
     }
 
@@ -469,23 +478,9 @@ export default function DevocionarioClient({
     return () => {
       cancelled = true;
     };
-  }, [isPlayingAudio, currentAudioIndex, activePrayers, locale, globalLatin, latinOverrides, isMorning, texts, activeRoutine]);
+  }, [isPlayingAudio, currentAudioIndex, activePrayers, locale, globalLatin, latinOverrides, isMorning, texts, activeRoutine, isPrayerInLatin]);
 
   const handleToggleAccompanied = () => {
-    let isCustodio = false;
-    if (typeof window !== "undefined") {
-      try {
-        isCustodio =
-          localStorage.getItem("lumenpax_is_custodio") === "true" ||
-          Boolean(localStorage.getItem("lumenpax_custodio_key"));
-      } catch {
-        isCustodio = false;
-      }
-    }
-    if (!isCustodio && !isPlayingAudio) {
-      setShowAccompaniedModal(true);
-      return;
-    }
     setIsPlayingAudio((prev) => !prev);
   };
 

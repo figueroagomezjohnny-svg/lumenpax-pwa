@@ -28,11 +28,12 @@ import {
   createClosedCircleAction,
   joinPrayerCommitAction,
   declareGraceGrantedAction,
+  reportIntentionAction,
 } from './actions';
 
 export interface IntercesionClientProps {
   locale: string;
-  dict: Record<string, any>;
+  dict: Record<string, Record<string, string>>;
   initialGlobalCauses: GlobalCauseItem[];
   viralCat?: string;
   viralId?: string;
@@ -107,6 +108,7 @@ export default function IntercesionClient({
 
   // Causas Globales
   const [globalCauses, setGlobalCauses] = useState<GlobalCauseItem[]>(initialGlobalCauses);
+  const [reportsMap, setReportsMap] = useState<Record<string, number>>({});
 
   // Intenciones personales leídas 100% desde localStorage
   const [personalIntentions, setPersonalIntentions] = useState<LocalPersonalIntention[]>([]);
@@ -114,11 +116,10 @@ export default function IntercesionClient({
   // Círculos cerrados a los que pertenece el usuario (UUIDs en localStorage)
   const [joinedCircleIds, setJoinedCircleIds] = useState<string[]>([]);
   const [joinedCircles, setJoinedCircles] = useState<ClosedCircleItem[]>([]);
-  const [isLoadingCircles, setIsLoadingCircles] = useState(false);
   const [grantedCircleIds, setGrantedCircleIds] = useState<string[]>([]);
 
-  // Estatus de Custodio
-  const [isCustodio, setIsCustodio] = useState(false);
+  // Estatus de Custodio (Abierto gratuitamente en la Edición Fundacional hasta diciembre)
+  const [isCustodio, setIsCustodio] = useState(true);
   const [localUserName, setLocalUserName] = useState<string>('');
 
   // Estados de modales
@@ -146,7 +147,6 @@ export default function IntercesionClient({
 
   // Recepción de enlaces virales
   const [featuredViralCategory, setFeaturedViralCategory] = useState<string | null>(null);
-  const [featuredViralIntention, setFeaturedViralIntention] = useState<GlobalCauseItem | ClosedCircleItem | null>(null);
   const [viralNoticeDismissed, setViralNoticeDismissed] = useState(false);
   const [shareFeedback, setShareFeedback] = useState<string | null>(null);
   const [qrModalData, setQrModalData] = useState<{
@@ -182,7 +182,7 @@ export default function IntercesionClient({
     if (!raw) return null;
     const clean = raw.toLowerCase().trim();
     if (clean === 'family_peace' || clean === 'peace_family') return 'family_peace';
-    if (CANONICAL_CATEGORIES.includes(clean as any)) return clean;
+    if ((CANONICAL_CATEGORIES as readonly string[]).includes(clean)) return clean;
     return null;
   }, []);
 
@@ -190,111 +190,112 @@ export default function IntercesionClient({
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    // Verificar si es Custodio
-    const custodioActive =
-      localStorage.getItem('lumenpax_is_custodio') === 'true' ||
-      Boolean(localStorage.getItem('lumenpax_custodio_key'));
-    setIsCustodio(custodioActive);
+    queueMicrotask(() => {
+      // Verificar si es Custodio o Edición Fundacional abierta hasta diciembre
+      const foundationalOpen = new Date().getFullYear() <= 2026;
+      const custodioActive =
+        foundationalOpen ||
+        localStorage.getItem('lumenpax_is_custodio') === 'true' ||
+        Boolean(localStorage.getItem('lumenpax_custodio_key'));
+      setIsCustodio(custodioActive);
 
-    // Nombre local
-    const storedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name') || '';
-    setLocalUserName(storedName);
+      // Nombre local
+      const storedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name') || '';
+      setLocalUserName(storedName);
 
-    // Cargar intenciones personales desde localStorage
-    let personalList: LocalPersonalIntention[] = [];
-    try {
-      const rawA = localStorage.getItem('lumenpax_personal_intentions');
-      const rawB = localStorage.getItem('personal_intentions');
-      const parsed = rawA ? JSON.parse(rawA) : rawB ? JSON.parse(rawB) : [];
-      if (Array.isArray(parsed)) {
-        personalList = parsed.map((item: any) => ({
-          id: String(item.id || Date.now()),
-          category: item.category || 'health',
-          text: item.text || item.title || '',
-          date: item.date || new Date().toISOString(),
-          type: item.type || 'cirio',
-          expiresAt: item.expiresAt || null,
-          is_granted: Boolean(item.is_granted || item.isGranted),
-        }));
-      }
-    } catch {
-      personalList = [];
-    }
-    setPersonalIntentions(personalList);
-
-    // Cargar intenciones con gracia concedida persistidas
-    try {
-      const rawGranted = localStorage.getItem('lumenpax_granted_intentions');
-      if (rawGranted) {
-        const parsedG = JSON.parse(rawGranted);
-        if (Array.isArray(parsedG)) setGrantedCircleIds(parsedG);
-      }
-    } catch {}
-
-    // Cargar IDs de círculos cerrados
-    let circleIds: string[] = [];
-    try {
-      const rawCircles = localStorage.getItem('lumenpax_joined_circles');
-      if (rawCircles) {
-        const parsed = JSON.parse(rawCircles);
-        if (Array.isArray(parsed)) circleIds = parsed;
-      }
-    } catch {
-      circleIds = [];
-    }
-    setJoinedCircleIds(circleIds);
-
-    // Si viene viralId en la URL, agregarlo automáticamente a lumenpax_joined_circles
-    if (viralId) {
-      getIntentionByIdAction(viralId, locale).then((res) => {
-        if (res) {
-          setFeaturedViralIntention(res);
-          if (!res.is_global_cause) {
-            // Guardar círculo en localStorage para seguimiento posterior
-            if (!circleIds.includes(viralId)) {
-              const updated = [viralId, ...circleIds].slice(0, 50);
-              localStorage.setItem('lumenpax_joined_circles', JSON.stringify(updated));
-              setJoinedCircleIds(updated);
-            }
-          }
-          // Abrir Bottom Sheet de compromiso automáticamente para responder a la invitación
-          setSelectedTarget({
-            id: res.id,
-            title: res.title,
-            category: res.category_key,
-            description: res.description,
-            isCircle: !res.is_global_cause,
-          });
-          setCommitmentSheetOpen(true);
+      // Cargar intenciones personales desde localStorage
+      let personalList: LocalPersonalIntention[] = [];
+      try {
+        const rawA = localStorage.getItem('lumenpax_personal_intentions');
+        const rawB = localStorage.getItem('personal_intentions');
+        const parsed = rawA ? JSON.parse(rawA) : rawB ? JSON.parse(rawB) : [];
+        if (Array.isArray(parsed)) {
+          personalList = parsed.map((item: Record<string, unknown>) => ({
+            id: String(item.id || Date.now()),
+            category: typeof item.category === 'string' ? item.category : 'health',
+            text: typeof item.text === 'string' ? item.text : typeof item.title === 'string' ? item.title : '',
+            date: typeof item.date === 'string' ? item.date : new Date().toISOString(),
+            type: (item.type as 'cirio' | 'rosario' | 'novena') || 'cirio',
+            expiresAt: typeof item.expiresAt === 'string' ? item.expiresAt : null,
+            is_granted: Boolean(item.is_granted || item.isGranted),
+          }));
         }
-      });
-    }
-
-    // Si viene viralCat (?cat=...)
-    if (viralCat) {
-      const resolved = resolveCategoryKey(viralCat);
-      if (resolved) {
-        setFeaturedViralCategory(resolved);
+      } catch {
+        personalList = [];
       }
-    }
+      setPersonalIntentions(personalList);
+
+      // Cargar intenciones con gracia concedida persistidas
+      try {
+        const rawGranted = localStorage.getItem('lumenpax_granted_intentions');
+        if (rawGranted) {
+          const parsedG = JSON.parse(rawGranted);
+          if (Array.isArray(parsedG)) setGrantedCircleIds(parsedG);
+        }
+        const rawReports = localStorage.getItem('lumenpax_intention_reports');
+        if (rawReports) {
+          setReportsMap(JSON.parse(rawReports));
+        }
+      } catch {}
+
+      // Cargar IDs de círculos cerrados
+      let circleIds: string[] = [];
+      try {
+        const rawCircles = localStorage.getItem('lumenpax_joined_circles');
+        if (rawCircles) {
+          const parsed = JSON.parse(rawCircles);
+          if (Array.isArray(parsed)) circleIds = parsed;
+        }
+      } catch {
+        circleIds = [];
+      }
+      setJoinedCircleIds(circleIds);
+
+      // Si viene viralId en la URL, agregarlo automáticamente a lumenpax_joined_circles
+      if (viralId) {
+        getIntentionByIdAction(viralId, locale).then((res) => {
+          if (res) {
+            if (!res.is_global_cause) {
+              if (!circleIds.includes(viralId)) {
+                const updated = [viralId, ...circleIds].slice(0, 50);
+                localStorage.setItem('lumenpax_joined_circles', JSON.stringify(updated));
+                setJoinedCircleIds(updated);
+              }
+            }
+            setSelectedTarget({
+              id: res.id,
+              title: res.title,
+              category: res.category_key,
+              description: res.description,
+              isCircle: !res.is_global_cause,
+            });
+            setCommitmentSheetOpen(true);
+          }
+        });
+      }
+
+      // Si viene viralCat (?cat=...)
+      if (viralCat) {
+        const resolved = resolveCategoryKey(viralCat);
+        if (resolved) {
+          setFeaturedViralCategory(resolved);
+        }
+      }
+    });
   }, [locale, viralCat, viralId, resolveCategoryKey]);
 
   // Cargar datos en vivo de los Círculos Cerrados
   useEffect(() => {
     if (joinedCircleIds.length === 0) {
-      setJoinedCircles([]);
+      queueMicrotask(() => setJoinedCircles([]));
       return;
     }
-    setIsLoadingCircles(true);
     getJoinedCirclesAction(joinedCircleIds)
       .then((data) => {
         setJoinedCircles(data);
       })
       .catch((err) => {
         console.error('Error cargando círculos:', err);
-      })
-      .finally(() => {
-        setIsLoadingCircles(false);
       });
   }, [joinedCircleIds]);
 
@@ -331,6 +332,34 @@ export default function IntercesionClient({
       await declareGraceGrantedAction(circleId, localUserName);
     } catch (e) {
       console.error('[Intercesión] Error al declarar gracia en círculo:', e);
+    }
+  };
+
+  // Reportar petición comunitaria discreta ([ ⚑ Reportar ])
+  const handleReportPublicIntention = async (id: string) => {
+    const currentCount = reportsMap[id] || 0;
+    const nextCount = currentCount + 1;
+
+    setReportsMap((prev) => {
+      const updated = { ...prev, [id]: nextCount };
+      try {
+        localStorage.setItem('lumenpax_intention_reports', JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+
+    setShareFeedback('Gracias por cuidar la paz del santuario. Los administradores revisarán esta petición');
+    setTimeout(() => setShareFeedback(null), 4000);
+
+    try {
+      const res = await reportIntentionAction(id);
+      if (res.reportsCount >= 3 || nextCount >= 3) {
+        setGlobalCauses((prev) => prev.filter((c) => c.id !== id));
+      }
+    } catch {
+      if (nextCount >= 3) {
+        setGlobalCauses((prev) => prev.filter((c) => c.id !== id));
+      }
     }
   };
 
@@ -505,8 +534,8 @@ export default function IntercesionClient({
 
       // Compartir de inmediato el enlace del círculo
       handleShareById(newId, title);
-    } catch (err: any) {
-      setCircleError(err?.message || 'Error inesperado.');
+    } catch (err: unknown) {
+      setCircleError(err instanceof Error ? err.message : 'Error inesperado.');
     } finally {
       setCircleSaving(false);
     }
@@ -699,39 +728,51 @@ export default function IntercesionClient({
       {/* CONTENIDO PESTAÑA 1: INTENCIONES DEL SANTO PADRE */}
       {activeTab === 'global' && (
         <div className="space-y-4">
-          <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-xl p-3.5 flex items-center gap-3 text-xs text-[#57534E] dark:text-[#A1A1AA]">
-            <Shield size={16} className="text-[#D4AF37] shrink-0" />
+          <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-xl p-4 flex items-center gap-3 text-base text-[#27272A] dark:text-[#D4D4D8]">
+            <Shield size={18} className="text-[#D4AF37] shrink-0" />
             <span>
               {dict?.Community?.holy_father_desc || 'Únete a las intenciones mensuales y llamados urgentes del Papa León XIV. Las oraciones de los fieles arden en comunión con el Sucesor de Pedro.'}
             </span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6">
-            {globalCauses.map((cause) => {
-              const catLabel = categoryLabels[cause.category_key] || categoryLabels.church_mission;
-              return (
-                <div
-                  key={cause.id}
-                  className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 rounded-2xl p-5 sm:p-6 transition-all space-y-4 relative shadow-sm"
-                >
-                  <div className="flex items-center justify-between flex-wrap gap-2">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/10 px-2.5 py-1 rounded-md border border-[#D4AF37]/20">
-                      {catLabel}
-                    </span>
-                    <span className="text-xs font-mono text-[#57534E] dark:text-[#A1A1AA] flex items-center gap-1.5">
-                      <Users size={13} className="text-[#D4AF37]" />
-                      <strong>{cause.prayers_count.toLocaleString()}</strong> fieles unidos
-                    </span>
-                  </div>
+            {globalCauses
+              .filter((cause) => Math.max(cause.reports_count || 0, reportsMap[cause.id] || 0) < 3)
+              .map((cause) => {
+                const catLabel = categoryLabels[cause.category_key] || categoryLabels.church_mission;
+                return (
+                  <div
+                    key={cause.id}
+                    className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 rounded-2xl p-5 sm:p-6 transition-all space-y-4 relative shadow-sm"
+                  >
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/10 px-2.5 py-1 rounded-md border border-[#D4AF37]/20">
+                        {catLabel}
+                      </span>
+                      <div className="flex items-center gap-2 ml-auto">
+                        <span className="text-sm font-mono text-[#27272A] dark:text-[#D4D4D8] flex items-center gap-1.5">
+                          <Users size={14} className="text-[#D4AF37]" />
+                          <strong>{cause.prayers_count.toLocaleString()}</strong> fieles unidos
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleReportPublicIntention(cause.id)}
+                          className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
+                          title="Reportar petición a los administradores"
+                        >
+                          [ ⚑ Reportar ]
+                        </button>
+                      </div>
+                    </div>
 
-                  <div>
-                    <h3 className="font-serif text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2 leading-snug">
-                      {cause.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                      {cause.description}
-                    </p>
-                  </div>
+                    <div>
+                      <h3 className="font-serif text-xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2 leading-snug">
+                        {cause.title}
+                      </h3>
+                      <p className="text-lg text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
+                        {cause.description}
+                      </p>
+                    </div>
 
                   <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-2.5">
                     <button
@@ -976,15 +1017,23 @@ export default function IntercesionClient({
                         <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded border border-[#D4AF37]/30">
                           {catLabel} · Círculo Cerrado
                         </span>
-                        <div className="flex items-center gap-3 text-xs font-mono">
-                          <span className="flex items-center gap-1 text-[#1C1917] dark:text-zinc-300">
+                        <div className="flex items-center gap-3 text-xs font-mono ml-auto">
+                          <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
                             <Flame size={13} className="text-[#D4AF37]" />
                             <strong>{circle.candles_count}</strong> cirios
                           </span>
-                          <span className="flex items-center gap-1 text-[#1C1917] dark:text-zinc-300">
+                          <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
                             <Users size={13} className="text-[#D4AF37]" />
                             <strong>{circle.prayers_count}</strong> unidos
                           </span>
+                          <button
+                            type="button"
+                            onClick={() => handleReportPublicIntention(circle.id)}
+                            className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
+                            title="Reportar petición a los administradores"
+                          >
+                            [ ⚑ Reportar ]
+                          </button>
                         </div>
                       </div>
 
@@ -1324,17 +1373,18 @@ export default function IntercesionClient({
                 </p>
 
                 <div className="pt-2 flex flex-col gap-2.5">
-                  <Link
-                    href={`/${locale}/ajustes`}
+                  <button
+                    type="button"
+                    onClick={() => setNewModalStep('circle_form')}
                     className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider text-center transition-all active:scale-98 shadow-md flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Flame size={15} />
-                    <span>[ Comprometerme como Custodio ($10/mes — 15 llaves) ]</span>
-                  </Link>
+                    <span>[ Abrir Círculo Cerrado (Acceso Libre hasta Diciembre) ]</span>
+                  </button>
 
                   <Link
                     href={`/${locale}/ajustes?action=restore`}
-                    className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-zinc-300 hover:text-black dark:hover:text-white font-medium py-3 px-4 rounded-xl text-xs uppercase tracking-wider text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-white/10 text-[#18181B] dark:text-[#D4D4D8] hover:text-black dark:hover:text-white font-medium py-3 px-4 rounded-xl text-xs uppercase tracking-wider text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <KeyRound size={15} className="text-[#D4AF37]" />
                     <span>[ Ingresar Llave de Acompañamiento ]</span>

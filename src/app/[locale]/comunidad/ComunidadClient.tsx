@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { Share2, Heart, Plus, X, Flame, CalendarClock, Loader2, Trash2, ShieldAlert, Bell } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import RosaryIcon from '@/components/RosaryIcon'
 import { validateIntention } from '@/lib/moderation'
-import { createIntentionAction, deleteIntentionAction } from './actions'
+import { createIntentionAction, deleteIntentionAction, reportIntentionAction } from './actions'
 import { declareGraceGrantedAction } from '../intercesion/actions'
 import ShareButton from '@/components/ShareButton'
 import ReminderConsentModal from '@/components/ReminderConsentModal'
@@ -25,6 +25,8 @@ interface Intention {
   candles_count?: number;
   created_at?: string;
   is_granted?: boolean;
+  reports_count?: number;
+  translations_json?: Record<string, unknown> | null;
 }
 
 function getShareMessage(locale: string, userName: string | null, intentionTitle: string, isGrace?: boolean): string {
@@ -89,6 +91,7 @@ export default function ComunidadClient({
   
   const [intentions, setIntentions] = useState<Intention[]>([])
   const [grantedIds, setGrantedIds] = useState<string[]>([])
+  const [reportsMap, setReportsMap] = useState<Record<string, number>>({})
   const [isLoading, setIsLoading] = useState(true)
   const [deletingId, setDeletingId] = useState<string | null>(null)
   
@@ -159,7 +162,8 @@ export default function ComunidadClient({
       setIsLoading(true);
       const { data, error } = await supabase
         .from('intentions')
-        .select('id, user_token, category_key, title, description, author, prayers_count, candles_count, created_at')
+        .select('id, user_token, category_key, title, description, author, prayers_count, candles_count, created_at, translations_json')
+        .eq('is_public', true)
         .order('prayers_count', { ascending: false })
         .limit(30);
 
@@ -176,30 +180,39 @@ export default function ComunidadClient({
     }
   };
 
+  const openIntentionModal = useCallback((item: Intention) => {
+    setActiveIntention(item);
+    setSelectedCommitmentType(null);
+  }, []);
+
   useEffect(() => {
-    try {
-      const savedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
-      if (savedName) {
-        setUserName(savedName);
-      }
-      const rawGranted = localStorage.getItem('lumenpax_granted_intentions');
-      if (rawGranted) {
-        setGrantedIds(JSON.parse(rawGranted));
-      }
-    } catch {}
-    
-    const token = getClientUserToken();
-    setUserToken(token);
+    queueMicrotask(() => {
+      try {
+        const savedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
+        if (savedName) {
+          setUserName(savedName);
+        }
+        const rawGranted = localStorage.getItem('lumenpax_granted_intentions');
+        if (rawGranted) {
+          setGrantedIds(JSON.parse(rawGranted));
+        }
+        const rawReports = localStorage.getItem('lumenpax_intention_reports');
+        if (rawReports) {
+          setReportsMap(JSON.parse(rawReports));
+        }
+      } catch {}
 
-    // Si viene un id en la URL del navegador que no fue capturado por initialIntentionId
-    if (typeof window !== 'undefined') {
-      const urlId = new URLSearchParams(window.location.search).get('id');
-      if (urlId && !highlightedId) {
-        setHighlightedId(urlId);
-      }
-    }
+      const token = getClientUserToken();
+      setUserToken(token);
 
-    fetchIntentions();
+      if (typeof window !== 'undefined') {
+        const urlId = new URLSearchParams(window.location.search).get('id');
+        if (urlId) {
+          setHighlightedId(prev => prev || urlId);
+        }
+      }
+      fetchIntentions();
+    });
   }, []);
 
   // Enlace universal con parámetro de intercesión (?id=[intention_id])
@@ -211,7 +224,7 @@ export default function ComunidadClient({
 
     const found = intentions.find(i => i.id === highlightedId);
     if (found) {
-      openIntentionModal(found);
+      queueMicrotask(() => openIntentionModal(found));
       timer1 = setTimeout(() => {
         const el = document.getElementById(`intention-card-${found.id}`);
         if (el) {
@@ -248,7 +261,7 @@ export default function ComunidadClient({
       if (timer1) clearTimeout(timer1);
       if (timer2) clearTimeout(timer2);
     };
-  }, [highlightedId, intentions, isLoading]);
+  }, [highlightedId, intentions, isLoading, openIntentionModal]);
 
   const saveName = (e: React.FormEvent) => {
     e.preventDefault();
@@ -259,74 +272,6 @@ export default function ComunidadClient({
         localStorage.setItem('user_name', clean);
       } catch {}
       setIsEditingName(false);
-    }
-  };
-
-  // Función helper para compartir causas (Web Share API con fallback a portapapeles)
-  const shareIntention = async (intention: Intention) => {
-    const titleToShare = intention.title || intention.description || 'Intención de oración';
-    const effectiveUserName = (typeof window !== 'undefined'
-      ? (localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name') || userName)
-      : userName)?.trim();
-
-    const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    const shareUrl = `${origin}/${locale}/comunidad?id=${intention.id}`;
-    const shareTitle = dict.Community?.share_title || 'LumenPax — Cadena de Oración';
-
-    let shareMessage = '';
-    if (effectiveUserName) {
-      const template = dict.Community?.share_message_with_name ||
-        '${userName} te invita a unirte en cadena de oración en LumenPax: "${title}". Acompáñanos a encender un cirio o rezar por esta causa aquí:';
-      shareMessage = template
-        .replace('${userName}', effectiveUserName)
-        .replace('{userName}', effectiveUserName)
-        .replace('${title}', titleToShare)
-        .replace('{title}', titleToShare)
-        .replace('${intention.title}', titleToShare);
-    } else {
-      const template = dict.Community?.share_message_without_name ||
-        'Te invito a unirte en cadena de oración en LumenPax por esta intención: "${title}". Acompáñanos aquí:';
-      shareMessage = template
-        .replace('${title}', titleToShare)
-        .replace('{title}', titleToShare)
-        .replace('${intention.title}', titleToShare);
-    }
-
-    // 1. Intento nativo con navigator.share
-    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({
-          title: shareTitle,
-          text: shareMessage,
-          url: shareUrl,
-        });
-        return;
-      } catch (err: unknown) {
-        if ((err as Error)?.name === 'AbortError') {
-          return; // Usuario canceló diálogo nativo
-        }
-      }
-    }
-
-    // 2. FALLBACK: Copia al portapapeles + Toast litúrgico
-    try {
-      const fullTextToCopy = `${shareMessage} ${shareUrl}`;
-      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(fullTextToCopy);
-      } else {
-        const textArea = document.createElement('textarea');
-        textArea.value = fullTextToCopy;
-        textArea.style.position = 'fixed';
-        textArea.style.opacity = '0';
-        document.body.appendChild(textArea);
-        textArea.select();
-        document.execCommand('copy');
-        document.body.removeChild(textArea);
-      }
-      setToastMessage(dict.Community?.share_clipboard_copied || 'Enlace de la causa copiado al portapapeles para compartir.');
-    } catch (clipErr) {
-      console.error('Error al copiar al portapapeles:', clipErr);
-      setToastMessage(dict.Community?.share_clipboard_copied || 'Enlace de la causa copiado al portapapeles para compartir.');
     }
   };
 
@@ -350,11 +295,6 @@ export default function ComunidadClient({
       router.push(`/${locale}/novena`);
     }
   }
-
-  const openIntentionModal = async (item: Intention) => {
-    setActiveIntention(item);
-    setSelectedCommitmentType(null);
-  };
 
   const handleSubmitIntention = async () => {
     if (!newText.trim()) return;
@@ -428,7 +368,45 @@ export default function ComunidadClient({
     }
   };
 
-  const communityList = intentions;
+  const getEffectiveReportsCount = (item: Intention): number => {
+    const dbCount =
+      typeof item.reports_count === 'number'
+        ? item.reports_count
+        : item.translations_json && typeof item.translations_json.reports_count === 'number'
+        ? (item.translations_json.reports_count as number)
+        : 0;
+    const localCount = reportsMap[item.id] || 0;
+    return Math.max(dbCount, localCount);
+  };
+
+  const handleReportIntention = async (id: string) => {
+    const currentItem = intentions.find((i) => i.id === id);
+    const currentCount = currentItem ? getEffectiveReportsCount(currentItem) : (reportsMap[id] || 0);
+    const nextCount = currentCount + 1;
+
+    setReportsMap((prev) => {
+      const updated = { ...prev, [id]: nextCount };
+      try {
+        localStorage.setItem('lumenpax_intention_reports', JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+
+    setToastMessage("Gracias por cuidar la paz del santuario. Los administradores revisarán esta petición");
+
+    try {
+      const res = await reportIntentionAction({ id });
+      if (res.reportsCount >= 3 || nextCount >= 3) {
+        setIntentions((prev) => prev.filter((i) => i.id !== id));
+      }
+    } catch {
+      if (nextCount >= 3) {
+        setIntentions((prev) => prev.filter((i) => i.id !== id));
+      }
+    }
+  };
+
+  const communityList = intentions.filter((item) => getEffectiveReportsCount(item) < 3);
   const sortedCommunityList = [...communityList].sort((a, b) => (b.prayers_count || 0) - (a.prayers_count || 0));
   const myIntentionsList = intentions.filter(item => item.user_token && item.user_token === userToken);
 
@@ -594,6 +572,7 @@ export default function ComunidadClient({
                   fallbackMessage={dict.Community?.share_clipboard_copied || 'Enlace copiado al portapapeles para compartir.'}
                   onPray={() => openIntentionModal(item)}
                   onDelete={item.user_token && item.user_token === userToken ? () => handleDeleteIntention(item.id) : undefined}
+                  onReport={!isMyIntention ? () => handleReportIntention(item.id) : undefined}
                   isDeleting={deletingId === item.id}
                   isHighlighted={highlightedId === item.id}
                   isGrace={isGrace}
@@ -921,7 +900,7 @@ function IntentionCard({
   categories,
   prayers, 
   joinPrayerText,
-  shareText,
+  shareText: _shareText,
   shareCauseText,
   shareUrl,
   shareTitle,
@@ -929,6 +908,7 @@ function IntentionCard({
   fallbackMessage,
   onPray,
   onDelete,
+  onReport,
   isDeleting,
   isHighlighted,
   isGrace,
@@ -951,6 +931,7 @@ function IntentionCard({
   fallbackMessage?: string,
   onPray: () => void,
   onDelete?: () => void,
+  onReport?: () => void,
   isDeleting?: boolean,
   isHighlighted?: boolean,
   isGrace?: boolean,
@@ -958,36 +939,50 @@ function IntentionCard({
   onDeclareGrace?: () => void,
 }) {
   const cat = categories.find(c => c.id === categoryKey);
+  void _shareText;
 
   return (
     <div 
       id={id ? `intention-card-${id}` : undefined}
-      className={`bg-[#F3EFE6] dark:bg-[#1a1a1c] rounded-2xl p-5 flex flex-col gap-2 relative overflow-hidden group shadow-sm transition-all duration-500 ${
+      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 flex flex-col gap-2.5 relative overflow-hidden group shadow-sm transition-all duration-500 ${
         isGrace
           ? 'border border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.18)] ring-1 ring-[#D4AF37]/35'
           : isHighlighted
           ? 'border-2 border-[#D4AF37]/60 shadow-[0_0_25px_rgba(212,175,55,0.22)] ring-1 ring-[#D4AF37]/40 scale-[1.01]'
-          : 'border border-black/10 dark:border-white/5'
+          : 'border border-black/10 dark:border-white/10'
       }`}
     >
       {/* Etiqueta superior de Gracia Concedida */}
       {isGrace && (
-        <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full mb-1 w-fit animate-in fade-in">
+        <div className="inline-flex items-center gap-1.5 text-sm font-serif font-bold text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full mb-1 w-fit animate-in fade-in">
           <span>🕊️ Acción de Gracias — Oración Escuchada</span>
         </div>
       )}
 
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         {author && (
-          <div className="text-xs font-semibold tracking-wide text-zinc-600 dark:text-zinc-400">
+          <div className="text-base font-semibold tracking-wide text-[#27272A] dark:text-[#D4D4D8]">
             {author}
           </div>
         )}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 ml-auto">
           {cat && (
-            <span className="text-xs text-[#78540B] dark:text-[#D4AF37] tracking-wider uppercase font-semibold bg-[#D4AF37]/15 px-2.5 py-1 rounded-md border border-[#D4AF37]/30">
+            <span className="text-sm text-[#78540B] dark:text-[#D4AF37] tracking-wider uppercase font-semibold bg-[#D4AF37]/15 px-2.5 py-1 rounded-md border border-[#D4AF37]/30">
               {cat.label}
             </span>
+          )}
+          {onReport && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onReport();
+              }}
+              className="px-2 py-1 rounded-lg text-sm font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
+              title="Reportar petición a los administradores"
+            >
+              [ ⚑ Reportar ]
+            </button>
           )}
           {onDelete && (
             <button
@@ -997,7 +992,7 @@ function IntentionCard({
                 onDelete();
               }}
               disabled={isDeleting}
-              className="p-1.5 rounded-lg text-zinc-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-[#27272A] dark:text-[#D4D4D8] hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
               title="Retirar mi petición del muro"
             >
               {isDeleting ? (
@@ -1011,12 +1006,12 @@ function IntentionCard({
       </div>
 
       {title && title !== text && (
-        <h4 className="text-base font-semibold text-zinc-900 dark:text-zinc-100 mt-1">
+        <h4 className="text-lg font-semibold text-[#18181B] dark:text-[#F4F4F5] mt-1">
           {title}
         </h4>
       )}
       
-      <p className="text-sm sm:text-base leading-relaxed italic text-zinc-800 dark:text-zinc-300">
+      <p className="text-lg leading-relaxed italic text-[#18181B] dark:text-[#F4F4F5] font-serif">
         &quot;{text}&quot;
       </p>
 

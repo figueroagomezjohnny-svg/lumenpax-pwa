@@ -409,7 +409,8 @@ export default function Onboarding({
         window.matchMedia("(display-mode: standalone)").matches ||
         window.navigator.standalone === true ||
         document.referrer.includes("android-app://");
-      setIsStandalone(standalone);
+      const id = setTimeout(() => setIsStandalone(standalone), 0);
+      return () => clearTimeout(id);
     }
   }, []);
 
@@ -417,8 +418,11 @@ export default function Onboarding({
   useEffect(() => {
     const devotion = countryDevotionMap(country);
     if (devotion) {
-      setPatron(devotion.s);
-      setMarian(devotion.m);
+      const id = setTimeout(() => {
+        setPatron(devotion.s);
+        setMarian(devotion.m);
+      }, 0);
+      return () => clearTimeout(id);
     }
   }, [country]);
 
@@ -457,6 +461,7 @@ export default function Onboarding({
         localStorage.setItem("patron_saint", JSON.stringify(patronData));
         localStorage.setItem("marian_devotion", JSON.stringify(marianData));
         localStorage.setItem("lumenpax_onboarding_completed", "true");
+        localStorage.setItem("lastFreeAccessNoticeTimestamp", String(Date.now()));
         schedulePatronFeastReminders(initialSaints, locale);
       } catch {}
       triggerSilentPreferencesBackup(500);
@@ -550,9 +555,46 @@ export default function Onboarding({
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm font-serif leading-relaxed text-zinc-300 text-center bg-white/5 border border-white/10 p-4 rounded-2xl shadow-inner">
+            <p className="text-base font-serif leading-relaxed text-[#D4D4D8] text-center bg-white/5 border border-white/10 p-4 rounded-2xl shadow-inner">
               &quot;{texts.privacy_notice}&quot;
             </p>
+
+            {/* Aviso Fraterno de Lanzamiento: Edición Fundacional de Acceso Libre */}
+            <div className="p-4 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/40 text-left space-y-1.5">
+              <div className="flex items-center gap-2 text-[#D4AF37] font-serif font-bold text-base">
+                <Sparkles size={16} className="shrink-0" />
+                <span>
+                  {locale === 'en'
+                    ? 'Foundational Open Access Edition'
+                    : locale === 'pt'
+                    ? 'Edição Fundacional de Acesso Livre'
+                    : locale === 'it'
+                    ? 'Edizione Fondazionale ad Accesso Libero'
+                    : locale === 'fr'
+                    ? 'Édition Fondatrice en Accès Libre'
+                    : locale === 'pl'
+                    ? 'Edycja Założycielska z Wolnym Dostępem'
+                    : locale === 'de'
+                    ? 'Gründungsausgabe mit Freiem Zugang'
+                    : locale === 'tl'
+                    ? 'Edisyong Pundasyonal na may Malayang Access'
+                    : 'Edición Fundacional de Acceso Libre'}
+                </span>
+              </div>
+              <p className="text-base text-[#F4F4F5] font-serif leading-relaxed">
+                {locale === 'en'
+                  ? 'To accompany your prayer life in this time of grace, all contemplative tools of LumenPax (background Choral Audio, Perpetual Candle, and Sacred Downloads) are completely open and free for you until December 31. Starting in January, you may choose to sustain this work as a Custodian.'
+                  : locale === 'pt'
+                  ? 'Para acompanhar sua vida de oração neste tempo de graça, todas as ferramentas contemplativas do LumenPax (Áudio Coral em segundo plano, Círio Perpétuo e Downloads Sacros) estão completamente abertas e gratuitas para você até 31 de dezembro. A partir de janeiro, você poderá optar por sustentar esta obra como Custódio.'
+                  : locale === 'it'
+                  ? 'Per accompagnare la tua vita di preghiera in questo tempo di grazia, tutti gli strumenti contemplativi di LumenPax (Audio Corale in sottofondo, Cero Perpetuo e Download Sacri) sono completamente aperti e gratuiti per te fino al 31 dicembre. A partire da gennaio, potrai scegliere di sostenere quest’opera come Custode.'
+                  : locale === 'fr'
+                  ? 'Pour accompagner votre vie de prière en ce temps de grâce, tous les outils contemplatifs de LumenPax (Audio Choral en arrière-plan, Cierge Perpétuel et Téléchargements Sacrés) vous sont entièrement ouverts et gratuits jusqu’au 31 décembre. À partir de janvier, vous pourrez choisir de soutenir cette œuvre en tant que Gardien.'
+                  : locale === 'pl'
+                  ? 'Aby towarzyszyć Twojemu życiu modlitewnemu w tym czasie łaski, wszystkie narzędzia kontemplacyjne LumenPax (Chóralne Audio w tle, Wieczna Świeca i Święte Materiały do pobrania) są dla Ciebie całkowicie otwarte i bezpłatne do 31 grudnia. Od stycznia będziesz mógł wesprzeć to dzieło jako Kustosz.'
+                  : 'Para acompañar tu vida de oración en este tiempo de gracia, todas las herramientas contemplativas de LumenPax (Audio Coral en segundo plano, Cirio Perpetuo y Descargables Sacros) están completamente abiertas y gratuitas para ti hasta el 31 de diciembre. A partir de enero, podrás optar por sostener esta obra como Custodio.'}
+              </p>
+            </div>
 
             <div className="flex flex-col gap-2 mt-2">
               <label htmlFor="onboarding-user-name" className="text-xs uppercase tracking-wider font-bold text-[#D4AF37] font-serif">

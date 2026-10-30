@@ -959,7 +959,9 @@ export async function GET(request: Request) {
     const fmt = FORMAT_CONFIGS[rawFormat] || FORMAT_CONFIGS.wallpaper;
 
     // 1. Control de acceso: Verificar nivel exclusivo de Custodios y Portadores de Llaves
-    const isCustodianParam = searchParams.get('isCustodian') === 'true';
+    // (Abierto gratuitamente durante la Edición Fundacional hasta el 31 de diciembre)
+    const foundationalOpen = new Date().getFullYear() <= 2026;
+    const isCustodianParam = searchParams.get('isCustodian') === 'true' || foundationalOpen;
     const tokenParam = searchParams.get('token') || searchParams.get('user_token');
     const keyParam = searchParams.get('key') || searchParams.get('custodio_key');
 

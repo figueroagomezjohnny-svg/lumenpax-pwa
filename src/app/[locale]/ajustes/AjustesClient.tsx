@@ -266,76 +266,54 @@ function OfflineSanctuaryRow({ t, locale }: { t: CustodyTexts; locale: string })
   );
 }
 
-// Componente VARIANTE A (Usuario sin llave activa en países regulares)
+// Componente VARIANTE A (Edición Fundacional de Acceso Libre hasta Diciembre)
 function VariantASection({
   t,
-  onComprometer,
-  isCheckingOut = false,
-  checkoutError = null,
 }: {
   t: CustodyTexts;
-  onComprometer: () => void;
+  onComprometer?: () => void;
   isCheckingOut?: boolean;
   checkoutError?: string | null;
 }) {
   return (
-    <div className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full shadow-lg relative overflow-hidden transition-colors">
+    <div className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between h-full shadow-lg relative overflow-hidden transition-colors">
       <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-80" />
 
       <div>
         <div className="flex items-center justify-between mb-4">
-          <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35">
-            {t.variantA.badge}
+          <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35">
+            Edición Fundacional de Acceso Libre
           </span>
           <Sparkles size={18} className="text-[#D4AF37]" />
         </div>
 
-        <h3 className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2 flex items-center gap-2">
-          <span>{t.variantA.title}</span>
+        <h3 className="font-serif text-2xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2 flex items-center gap-2">
+          <span>Edición Fundacional de Acceso Libre</span>
         </h3>
 
-        <p className="text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mb-6 font-sans">
-          {t.variantA.description}
+        <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed mb-6 font-serif">
+          Para acompañar tu vida de oración en este tiempo de gracia, todas las herramientas contemplativas de LumenPax (Audio Coral en segundo plano, Cirio Perpetuo y Descargables Sacros) están completamente abiertas y gratuitas para ti hasta el 31 de diciembre. A partir de enero, podrás optar por sostener esta obra como Custodio.
         </p>
 
-        {/* Lista completa de los beneficios pastorales destacados */}
+        {/* Lista completa de los beneficios activos gratuitamente hasta diciembre */}
         <CustodyBenefitsCard t={t} />
 
-        {/* Plan Único de Custodia: Custodio de Fraternidad — $10 USD / mes */}
-        <div className="p-5 sm:p-6 rounded-2xl border-2 border-[#D4AF37] bg-[#EAE4D7] dark:bg-[#202024] flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative shadow-md">
-          <span className="absolute -top-2.5 right-4 text-[9px] uppercase font-bold tracking-widest text-zinc-950 bg-[#D4AF37] px-2.5 py-0.5 rounded-full shadow-sm">
-            {t.variantA.planBadge}
-          </span>
-          <div className="space-y-1.5 max-w-md">
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="font-serif font-bold text-lg sm:text-xl text-zinc-900 dark:text-zinc-100">
-                {t.variantA.planTitle}
-              </span>
+        {/* Aviso sereno en lugar de pasarela de pago individual */}
+        <div className="p-5 sm:p-6 rounded-2xl border-2 border-[#D4AF37] bg-[#EAE4D7] dark:bg-[#202024] flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative shadow-md">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-lg">
+              <CheckCircle2 size={18} className="text-[#D4AF37] shrink-0" />
+              <span>Beneficios de Custodio activos gratuitamente por apertura hasta diciembre</span>
             </div>
-            <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-              {t.variantA.planDesc}
+            <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
+              Las pasarelas de aporte individual permanecerán ocultas durante esta etapa fundacional. Tu santuario goza hoy de todos los privilegios contemplativos sin costo alguno.
             </p>
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] pt-1">
-              <KeyRound size={15} />
-              <span>{t.variantA.planKeys}</span>
-            </div>
           </div>
-          <button
-            type="button"
-            disabled={isCheckingOut}
-            onClick={() => onComprometer()}
-            className="sm:shrink-0 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 px-5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-60"
-          >
-            {isCheckingOut ? <RefreshCw size={16} className="animate-spin" /> : <Flame size={16} />}
-            <span>{isCheckingOut ? t.connecting : t.variantA.btnCommit}</span>
-          </button>
+          <span className="shrink-0 inline-flex items-center gap-1.5 bg-[#D4AF37] text-[#121214] font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider shadow-sm">
+            <Check size={15} strokeWidth={3} />
+            <span>Activo hasta Dic 31</span>
+          </span>
         </div>
-
-        {checkoutError && (
-          <p className="text-xs text-red-600 dark:text-red-400 mt-2 font-medium">
-            {checkoutError}
-          </p>
-        )}
       </div>
     </div>
   );
@@ -343,12 +321,9 @@ function VariantASection({
 
 function VariantBSection({
   t,
-  onComprometer,
-  isCheckingOut = false,
-  checkoutError = null,
 }: {
   t: CustodyTexts;
-  onComprometer: () => void;
+  onComprometer?: () => void;
   isCheckingOut?: boolean;
   checkoutError?: string | null;
 }) {
@@ -357,54 +332,32 @@ function VariantBSection({
       <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
 
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
-          <HeartHandshake size={12} className="text-[#D4AF37]" />
+        <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
+          <HeartHandshake size={14} className="text-[#D4AF37]" />
           {t.variantB.badge}
         </span>
-        <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
-          {t.variantB.freeAccess}
+        <span className="text-sm text-[#27272A] dark:text-[#D4D4D8] font-serif italic">
+          Edición Fundacional de Acceso Libre
         </span>
       </div>
 
       <div>
-        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2 flex items-center gap-2.5">
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2 flex items-center gap-2.5">
           <span>{t.variantB.title}</span>
         </h2>
-        <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+        <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
           {t.variantB.description}
         </p>
       </div>
 
-      {/* Sección explicativa para asumir Custodia y compartir con la familia */}
-      <div className="rounded-xl bg-white/80 dark:bg-[#202024]/70 border border-[#D4AF37]/40 p-5 sm:p-6 space-y-4">
-        <div className="flex items-center gap-2">
+      <div className="rounded-xl bg-white/80 dark:bg-[#202024]/70 border border-[#D4AF37]/40 p-5 sm:p-6 space-y-2">
+        <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-base">
           <Sparkles size={16} className="text-[#D4AF37]" />
-          <h3 className="font-serif text-base font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-            {t.variantB.upgradeQuestion}
-          </h3>
+          <span>Santuario Abierto hasta el 31 de Diciembre</span>
         </div>
-
-        <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-          {t.variantB.optionalCustody}
+        <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
+          Todas las herramientas contemplativas (Audio Coral en segundo plano, Cirio Perpetuo y Descargables Sacros) están completamente abiertas y gratuitas.
         </p>
-
-        <div className="pt-2">
-          <button
-            type="button"
-            disabled={isCheckingOut}
-            onClick={() => onComprometer()}
-            className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-60"
-          >
-            {isCheckingOut ? <RefreshCw size={15} className="animate-spin" /> : <Flame size={15} />}
-            <span>{isCheckingOut ? t.connecting : t.variantB.btnUpgrade}</span>
-          </button>
-        </div>
-
-        {checkoutError && (
-          <p className="text-xs text-red-600 dark:text-red-400 mt-2 font-medium">
-            {checkoutError}
-          </p>
-        )}
       </div>
     </section>
   );
@@ -504,89 +457,92 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
   // Leer llave de custodia activa al montar sin bloquear render inicial
   useEffect(() => {
-    try {
-      // 1. Verificación de dispositivo del equipo de LumenPax
-      const isTeam = localStorage.getItem("lumenpax_team_device") === "true";
-      if (isTeam) {
-        setIsTeamDevice(true);
-      } else {
-        checkAdminSessionAction().then((res) => {
-          if (res.is_team_device) {
-            setIsTeamDevice(true);
-            try { localStorage.setItem("lumenpax_team_device", "true"); } catch {}
-          }
-        }).catch(() => {});
-      }
-
-      // 2. Sincronización automática de pago confirmado (Webhook -> Frontend)
-      const urlParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
-      const isPaymentSuccess = urlParams?.get("payment") === "success";
-      const tokenInQuery = urlParams?.get("token");
-      const effectiveUserToken = tokenInQuery || getClientUserToken();
-
-      if (isPaymentSuccess) {
-        // Consultar estado por user_token de forma automática (resuelve la llave activada por el Webhook)
-        fetch("/api/keys/status", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ user_token: effectiveUserToken }),
-        })
-          .then((res) => res.json())
-          .then((data) => {
-            if (data.ok && data.key) {
-              applyKeyData(data);
-              setDialogType("custodio");
-              setDialogOpen(true);
-              setStatusMessage("✓ Pago confirmado. Tu compromiso de Custodio con 15 llaves ha sido activado automáticamente.");
+    const id = setTimeout(() => {
+      try {
+        // 1. Verificación de dispositivo del equipo de LumenPax
+        const isTeam = localStorage.getItem("lumenpax_team_device") === "true";
+        if (isTeam) {
+          setIsTeamDevice(true);
+        } else {
+          checkAdminSessionAction().then((res) => {
+            if (res.is_team_device) {
+              setIsTeamDevice(true);
+              try { localStorage.setItem("lumenpax_team_device", "true"); } catch {}
             }
-          })
-          .catch(() => {});
-      }
+          }).catch(() => {});
+        }
 
-      const savedAnon = localStorage.getItem("lumenpax_restoration_key");
-      if (savedAnon) setUserRestorationKey(savedAnon);
+        // 2. Sincronización automática de pago confirmado (Webhook -> Frontend)
+        const urlParams = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+        const isPaymentSuccess = urlParams?.get("payment") === "success";
+        const tokenInQuery = urlParams?.get("token");
+        const effectiveUserToken = tokenInQuery || getClientUserToken();
 
-      const savedKey = localStorage.getItem("lumenpax_custodio_key");
-      if (!savedKey) {
-        if (isCrisisCountry && country) {
-          fetch("/api/custodians/claim-missionary", {
+        if (isPaymentSuccess) {
+          // Consultar estado por user_token de forma automática (resuelve la llave activada por el Webhook)
+          fetch("/api/keys/status", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ country, user_token: effectiveUserToken }),
+            body: JSON.stringify({ user_token: effectiveUserToken }),
           })
             .then((res) => res.json())
             .then((data) => {
-              if (data.ok && data.granted && data.key) {
-                applyKeyData({ ok: true, key: data.key, role: "custodio", max_keys: 0 });
+              if (data.ok && data.key) {
+                applyKeyData(data);
+                setDialogType("custodio");
+                setDialogOpen(true);
+                setStatusMessage("✓ Pago confirmado. Tu compromiso de Custodio con 15 llaves ha sido activado automáticamente.");
               }
             })
             .catch(() => {});
         }
-        return;
-      }
-      const savedRole = localStorage.getItem("lumenpax_custody_role") as CustodyRole | null;
-      const savedMax = Number(localStorage.getItem("lumenpax_max_keys") || "0");
-      const savedValidUntil = localStorage.getItem("lumenpax_valid_until");
-      if (savedValidUntil) {
-        setValidUntil(savedValidUntil);
-        const expTime = new Date(savedValidUntil).getTime();
-        const now = Date.now();
-        const diffMs = expTime - now;
-        const diffHours = diffMs / (1000 * 60 * 60);
-        if (diffHours <= 72 && diffHours >= -72) {
-          setIsRenewalWindow(true);
-          if (diffHours < 0) setIsGracePeriod(true);
+
+        const savedAnon = localStorage.getItem("lumenpax_restoration_key");
+        if (savedAnon) setUserRestorationKey(savedAnon);
+
+        const savedKey = localStorage.getItem("lumenpax_custodio_key");
+        if (!savedKey) {
+          if (isCrisisCountry && country) {
+            fetch("/api/custodians/claim-missionary", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ country, user_token: effectiveUserToken }),
+            })
+              .then((res) => res.json())
+              .then((data) => {
+                if (data.ok && data.granted && data.key) {
+                  applyKeyData({ ok: true, key: data.key, role: "custodio", max_keys: 0 });
+                }
+              })
+              .catch(() => {});
+          }
+          return;
         }
+        const savedRole = localStorage.getItem("lumenpax_custody_role") as CustodyRole | null;
+        const savedMax = Number(localStorage.getItem("lumenpax_max_keys") || "0");
+        const savedValidUntil = localStorage.getItem("lumenpax_valid_until");
+        if (savedValidUntil) {
+          setValidUntil(savedValidUntil);
+          const expTime = new Date(savedValidUntil).getTime();
+          const now = Date.now();
+          const diffMs = expTime - now;
+          const diffHours = diffMs / (1000 * 60 * 60);
+          if (diffHours <= 72 && diffHours >= -72) {
+            setIsRenewalWindow(true);
+            if (diffHours < 0) setIsGracePeriod(true);
+          }
+        }
+        setActiveCustodioKey(savedKey);
+        if (savedRole) setCustodyRole(savedRole);
+        setMaxKeys(savedMax);
+        // Sincronizar cupos reales con el servidor (silencioso si falla)
+        fetchKeyStatus(savedKey).then(applyKeyData).catch(() => {});
+      } catch (e) {
+        console.error(e);
       }
-      setActiveCustodioKey(savedKey);
-      if (savedRole) setCustodyRole(savedRole);
-      setMaxKeys(savedMax);
-      // Sincronizar cupos reales con el servidor (silencioso si falla)
-      fetchKeyStatus(savedKey).then(applyKeyData).catch(() => {});
-    } catch (e) {
-      console.error(e);
-    }
-  }, []);
+    }, 0);
+    return () => clearTimeout(id);
+  }, [country, isCrisisCountry]);
 
   const handleLogoutTeam = async () => {
     try {
@@ -706,7 +662,8 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   };
 
   // Iniciar flujo de compromiso de custodio automatizado vía pasarela de pago ($10 USD = 15 llaves)
-  const handleComprometermeCustodio = async (_keysCount: number = 15) => {
+  const handleComprometermeCustodio = async (keysCount: number = 15) => {
+    void keysCount;
     setIsCheckingOut(true);
     setCheckoutError(null);
     try {
@@ -832,7 +789,6 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   // Determinar si el usuario actual es un Custodio activo (o Pastor / Invitado)
   const isCustodioActive = Boolean(activeCustodioKey);
   const availableKeys = Math.max(0, maxKeys - redeemedKeys);
-  const isGuestRole = isCustodioActive && (custodyRole === "invitado" || maxKeys === 0);
 
   return (
     <main className="min-h-screen bg-background text-text-main pb-28 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main">
@@ -1613,49 +1569,62 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           </div>
         )}
 
-        {/* 5. ALIANZAS INSTITUCIONALES */}
-        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm transition-colors">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] flex items-center justify-center shrink-0">
-              <Handshake size={16} className="text-[#D4AF37]" />
+        {/* 5. TARJETAS ESTRATÉGICAS DESTACADAS: MINISTERIO PASTORAL Y ALIANZAS INSTITUCIONALES */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* a) Ministerio Pastoral (Sacerdotes y Diáconos) */}
+          <section className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-4 shadow-lg relative overflow-hidden transition-colors">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
+                  <Church size={20} className="text-[#D4AF37]" />
+                </div>
+                <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
+                  50 Llaves Pastorales Gratuitas
+                </span>
+              </div>
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
+                Ministerio Pastoral (Sacerdotes y Diáconos)
+              </h2>
+              <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
+                Trato preferencial con solicitud directa de 50 Llaves Pastorales gratuitas para sus parroquias, grupos de oración y enfermos, otorgando acceso completo y perpetuo a todas las herramientas del santuario.
+              </p>
             </div>
-            <h3 className="font-serif text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-              {cDict.alliances_title || "Alianzas Institucionales"}
-            </h3>
-          </div>
-          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-            {cDict.alliances_desc || "Si representas a una diócesis, universidad, colegio u obra católica, establece un convenio de mecenazgo con LumenPax. Dota a tus estudiantes, docentes o comunidades con lotes masivos de Llaves Fraternas para acompañar su vida de oración, impulsando unidos una misma misión evangelizadora."}
-          </p>
-          <a
-            href="mailto:buzon@lumenpax.com?subject=Propuesta%20de%20Alianza%20Institucional%20-%20LumenPax"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 hover:bg-black/5 dark:hover:bg-[#27272A]/50 px-4 py-2.5 rounded-xl transition-all"
-          >
-            <Mail size={14} />
-            <span>{cDict.alliances_btn || cDict.write_to_email || "[ Proponer Alianza Institucional ]"}</span>
-          </a>
-        </section>
+            <a
+              href="mailto:buzon@lumenpax.com?subject=Solicitud%20de%2050%20Llaves%20Pastorales%20%E2%80%94%20LumenPax&body=Paz%20y%20bien.%20Soy%20el%20Padre/Di%C3%A1cono%20[Nombre],%20en%20la%20Parroquia%20[Nombre%20del%20templo]%20en%20[Ciudad,%20Pa%C3%ADs].%20Solicito%20las%2050%20Llaves%20Pastorales%20gratuitas%20para%20acompa%C3%B1ar%20a%20mi%20parroquia%20y%20enfermos."
+              className="inline-flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-wider bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-5 py-3.5 rounded-xl transition-all shadow-md active:scale-95"
+            >
+              <Mail size={16} />
+              <span>Solicitar 50 Llaves Pastorales</span>
+            </a>
+          </section>
 
-        {/* 6. MINISTERIO SACERDOTAL & PARROQUIAS */}
-        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm transition-colors">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] flex items-center justify-center shrink-0">
-              <Church size={16} className="text-[#D4AF37]" />
+          {/* b) Alianzas Institucionales (Colegios, Universidades y Diócesis) */}
+          <section className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-4 shadow-lg relative overflow-hidden transition-colors">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
+                  <Handshake size={20} className="text-[#D4AF37]" />
+                </div>
+                <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
+                  Pastoral Educativa & Diocesana
+                </span>
+              </div>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
+                Alianzas Institucionales (Colegios, Universidades y Diócesis)
+              </h3>
+              <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
+                Canal directo de convenio eclesial y educativo para apadrinar el programa de Custodios y dotar de herramientas espirituales (incluyendo el nuevo módulo de Pastoral Juvenil y Estudiantil) a toda su comunidad estudiantil.
+              </p>
             </div>
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-              {cDict.pastoral_ministry || "Ministerio Sacerdotal & Parroquias"}
-            </h2>
-          </div>
-          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-            {cDict.pastoral_desc || "Si eres sacerdote o párroco, solicita sin costo 50 Llaves Parroquiales para acompañar a tu comunidad. Estas llaves otorgan a los fieles el acceso 100% libre a todos los beneficios del santuario (Audio Coral, Lámpara Continua y Arte Sacro). Las llaves son de uso personal directo (quienes las reciben no pueden generar nuevas llaves)."}
-          </p>
-          <a
-            href="mailto:buzon@lumenpax.com?subject=Solicitud%20de%20Llave%20Parroquial%20%E2%80%94%20LumenPax&body=Paz%20y%20bien.%20Soy%20el%20Padre%20[Nombre],%20sacerdote%20en%20la%20Parroquia%20[Nombre%20del%20templo]%20en%20[Ciudad,%20Pa%C3%ADs].%20Solicito%20la%20activaci%C3%B3n%20de%20llaves%20parroquiales%20para%20acompa%C3%B1ar%20a%20mi%20comunidad."
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 hover:bg-black/5 dark:hover:bg-[#27272A]/50 px-4 py-2.5 rounded-xl transition-all"
-          >
-            <Mail size={14} />
-            <span>{cDict.pastoral_btn || "Solicitar Llaves Parroquiales"}</span>
-          </a>
-        </section>
+            <a
+              href="mailto:buzon@lumenpax.com?subject=Convenio%20de%20Alianza%20Institucional%20-%20LumenPax&body=Paz%20y%20bien.%20Represento%20a%20[Colegio%20/%20Universidad%20/%20Di%C3%B3cesis]%20en%20[Ciudad,%20Pa%C3%ADs]%20y%20deseamos%20establecer%20una%20Alianza%20Institucional%20con%20LumenPax."
+              className="inline-flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-wider bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-5 py-3.5 rounded-xl transition-all shadow-md active:scale-95"
+            >
+              <Mail size={16} />
+              <span>Establecer Convenio Institucional</span>
+            </a>
+          </section>
+        </div>
 
         {/* 7. TÉRMINOS LEGALES Y CONDICIONES (DISCLAIMER AL PIE) */}
         <footer className="pt-6 border-t border-[#E5DFD3] dark:border-[#27272A] text-center space-y-2">

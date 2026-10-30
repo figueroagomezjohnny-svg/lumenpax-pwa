@@ -5,7 +5,7 @@ import { join } from 'node:path';
 
 export const dynamic = 'force-dynamic';
 
-import { SUPPORTED_LOCALES, type SupportedLocale } from '@/i18n';
+import { SUPPORTED_LOCALES } from '@/i18n';
 
 const FONT_DIR = join(process.cwd(), 'assets', 'fonts');
 const fontsPromise = Promise.all([

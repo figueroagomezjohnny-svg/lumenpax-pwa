@@ -189,7 +189,7 @@ export default function BunkerAdminPage() {
 
   // Santoral Sub-state
   const [saints, setSaints] = useState<SaintAdminItem[]>([]);
-  const [saintsLoading, setSaintsLoading] = useState(false);
+  const [, setSaintsLoading] = useState(false);
   const [saintsSearch, setSaintsSearch] = useState('');
   const [inputUrls, setInputUrls] = useState<Record<string, string>>({});
   const [savingStatus, setSavingStatus] = useState<Record<string, 'idle' | 'saving' | 'saved' | 'error'>>({});
@@ -1877,7 +1877,7 @@ export default function BunkerAdminPage() {
 
           <form onSubmit={handleSaveTranslation} className="space-y-4 pt-2">
             <div className="flex gap-1 bg-[#121214] p-1.5 rounded-xl border border-zinc-800">
-              {SUPPORTED_LOCALES.map(({ code, label, flag }) => (
+              {SUPPORTED_LOCALES.map(({ code, flag }) => (
                 <button
                   key={code}
                   type="button"

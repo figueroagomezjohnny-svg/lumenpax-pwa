@@ -87,11 +87,21 @@ interface SaintStorageItem {
   prayer?: string | null;
 }
 
+interface CatalogAltarEntry {
+  id?: string;
+  title?: string;
+  canonical_name?: string;
+  image_url?: string | null;
+  prayer?: string | null;
+  saints_translations?: Array<{ title?: string; prayer?: string | null }>;
+}
+
 /**
  * Consulta de forma reactiva el Santo Patrono y la Advocación Mariana
  * configurados por el usuario en su Altar, cruzándolos con el catálogo cargado.
  */
-export function getActiveAltarDevotions(catalog?: any[], locale: string = 'es'): ActiveAltarDevotions {
+export function getActiveAltarDevotions(catalog?: CatalogAltarEntry[], locale: string = 'es'): ActiveAltarDevotions {
+  void locale;
   if (typeof window === 'undefined') {
     return {
       patronId: null,
@@ -114,7 +124,7 @@ export function getActiveAltarDevotions(catalog?: any[], locale: string = 'es'):
     const cleanTitle = (item.title || '').trim().toLowerCase();
 
     if (Array.isArray(catalog) && catalog.length > 0) {
-      const match = catalog.find((s: any) => {
+      const match = catalog.find((s) => {
         if (cleanId && s.id === cleanId) return true;
         const sTitle = (s.title || '').toLowerCase();
         const sCanon = (s.canonical_name || '').toLowerCase();

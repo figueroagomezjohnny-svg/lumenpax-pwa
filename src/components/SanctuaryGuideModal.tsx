@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Sparkles, Shield, Heart, Flame, Smartphone, Headphones, BookOpen, Crown, Check, ExternalLink } from "lucide-react";
+import { X, Shield, Crown, Check } from "lucide-react";
 
 interface SanctuaryGuideModalProps {
   isOpen: boolean;

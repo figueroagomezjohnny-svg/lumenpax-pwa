@@ -76,13 +76,18 @@ export async function POST(request: Request) {
     });
 
     // Intentamos insertar con is_missionary_pool
-    let { error: insertError } = await supabaseAdmin
+    const { error: insertError } = await supabaseAdmin
       .from('shared_custodian_keys')
       .insert(newRecords);
 
     if (insertError) {
       // Fallback sin is_missionary_pool si la columna aún no existe
-      const fallbackRecords = newRecords.map(({ is_missionary_pool, ...rest }) => rest);
+      const fallbackRecords = newRecords.map((record) => ({
+        creator_token: record.creator_token,
+        key_code: record.key_code,
+        role_granted: record.role_granted,
+        is_redeemed: record.is_redeemed,
+      }));
       const { error: fbErr } = await supabaseAdmin
         .from('shared_custodian_keys')
         .insert(fallbackRecords);

@@ -5,15 +5,13 @@ import type { Metadata } from 'next'
 import { 
   ChevronLeft, 
   BookOpen, 
-  Smartphone, 
-  Sparkles, 
-  MapPin, 
   Calendar 
 } from 'lucide-react'
 import { getSaintById, CATEGORY_LABELS, formatSaintTitle } from '@/lib/saints'
 import DevotionAltarAction from './DevotionAltarAction'
 import SantoralResourcesSection from './SantoralResourcesSection'
 import LiturgicalImage from '@/components/LiturgicalImage'
+import NearbyChurchButton from '@/components/NearbyChurchButton'
 import { getDictionary } from '../../dictionaries'
 
 export async function generateMetadata({
@@ -50,24 +48,6 @@ export async function generateMetadata({
 
 export const revalidate = 3600;
 
-const CHURCH_QUERIES: Record<string, string> = {
-  it: 'chiesa cattolica',
-  en: 'catholic church',
-  pt: 'igreja catolica',
-  fr: 'eglise catholique',
-  pl: 'kosciol katolicki',
-  es: 'iglesia catolica'
-}
-
-const NEAR_ME_MAP: Record<string, string> = {
-  it: 'vicino a me',
-  en: 'near me',
-  pt: 'perto de mim',
-  fr: 'pres de moi',
-  pl: 'blisko mnie',
-  es: 'cerca de mi'
-}
-
 export default async function SaintDevotionPage({
   params
 }: {
@@ -93,10 +73,6 @@ export default async function SaintDevotionPage({
   const saintPatronage = activeTranslation.patronage
 
   const catLabel = CATEGORY_LABELS[saint.category]?.[locale] || saint.category
-  const churchQuery = CHURCH_QUERIES[locale] || 'catholic church'
-  const nearMe = NEAR_ME_MAP[locale] || 'near me'
-  const mapsSearchQuery = encodeURIComponent(`${churchQuery} ${saintTitle} ${nearMe}`)
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${mapsSearchQuery}`
 
   return (
     <main className="min-h-[100dvh] flex flex-col font-sans bg-background text-text-main pb-32 transition-colors duration-300">
@@ -222,17 +198,9 @@ export default async function SaintDevotionPage({
           </div>
         </div>
 
-        {/* 5. BOTÓN DE NAVEGACIÓN A TEMPLOS */}
+        {/* 5. BOTÓN DE NAVEGACIÓN A TEMPLOS CON GEOLOCALIZACIÓN REAL ACTIVA */}
         <footer className="pt-2 pb-4 flex justify-center">
-          <a
-            href={mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold tracking-wide text-zinc-600 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-3 px-4 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-center active:scale-98"
-          >
-            <MapPin size={16} className="text-[#D4AF37]" />
-            <span>{sDict.find_churches || "Buscar templos dedicados a este santo cerca de ti"}</span>
-          </a>
+          <NearbyChurchButton label={sDict.find_churches || "[ 📍 Buscar Iglesia Católica Cercana ]"} />
         </footer>
       </article>
     </main>

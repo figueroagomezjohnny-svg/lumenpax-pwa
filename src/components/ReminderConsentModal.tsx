@@ -39,7 +39,6 @@ export default function ReminderConsentModal({
   defaultTime,
   totalDays = 9,
   intention,
-  locale = 'es',
   dict,
   onSuccess
 }: ReminderConsentModalProps) {
@@ -65,11 +64,17 @@ export default function ReminderConsentModal({
     if (isOpen) {
       document.body.style.overflow = 'hidden';
       // Ajustar preset inicial según tipo
-      if (type === 'devotional_morning') {
-        setSelectedPreset('morning');
-      } else if (type === 'devotional_evening' || type === 'novena' || type === 'candle') {
-        setSelectedPreset('evening');
-      }
+      const id = setTimeout(() => {
+        if (type === 'devotional_morning') {
+          setSelectedPreset('morning');
+        } else if (type === 'devotional_evening' || type === 'novena' || type === 'candle') {
+          setSelectedPreset('evening');
+        }
+      }, 0);
+      return () => {
+        clearTimeout(id);
+        document.body.style.overflow = 'auto';
+      };
     } else {
       document.body.style.overflow = 'auto';
     }

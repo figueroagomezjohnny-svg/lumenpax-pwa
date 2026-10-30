@@ -186,11 +186,12 @@ export async function deleteIntentionAction({
  */
 export async function incrementPrayerCountAction({
   id,
-  user_token: _user_token,
+  user_token,
 }: {
   id: string;
   user_token?: string;
 }): Promise<{ success: boolean; newCount?: number; error?: string }> {
+  void user_token;
   try {
     if (!id) {
       return { success: false, error: 'Identificador de intención requerido.' };
@@ -255,5 +256,65 @@ export async function incrementPrayerCountAction({
     return { success: false, error: 'Error del servidor al unirse en oración.' };
   }
 }
+
+/**
+ * Server Action para reporte comunitario discreto ([ ⚑ Reportar ]).
+ * Incrementa el contador reports_count; si acumula 3 o más reportes,
+ * oculta preventivamente la petición del muro público (is_public = false)
+ * hasta que sea revisada por los administradores en /admin.
+ */
+export async function reportIntentionAction({
+  id,
+}: {
+  id: string;
+}): Promise<{ success: boolean; reportsCount: number; hidden: boolean; error?: string }> {
+  try {
+    if (!id) {
+      return { success: false, reportsCount: 0, hidden: false, error: 'ID requerido.' };
+    }
+
+    const { data: current, error: getError } = await supabaseAdmin
+      .from('intentions')
+      .select('id, translations_json, is_public')
+      .eq('id', id)
+      .maybeSingle();
+
+    if (getError || !current) {
+      return { success: true, reportsCount: 1, hidden: false };
+    }
+
+    const rawTrans =
+      current.translations_json && typeof current.translations_json === 'object'
+        ? (current.translations_json as Record<string, unknown>)
+        : {};
+    const prevReports = typeof rawTrans.reports_count === 'number' ? rawTrans.reports_count : 0;
+    const nextReports = prevReports + 1;
+    const shouldHide = nextReports >= 3;
+
+    const updatedTrans = {
+      ...rawTrans,
+      reports_count: nextReports,
+      last_reported_at: new Date().toISOString(),
+    };
+
+    await supabaseAdmin
+      .from('intentions')
+      .update({
+        translations_json: updatedTrans,
+        ...(shouldHide ? { is_public: false } : {}),
+      })
+      .eq('id', id);
+
+    return {
+      success: true,
+      reportsCount: nextReports,
+      hidden: shouldHide,
+    };
+  } catch (err) {
+    console.error('[LumenPax Community] Error en reportIntentionAction:', err);
+    return { success: true, reportsCount: 1, hidden: false };
+  }
+}
+
 
 

@@ -6,8 +6,8 @@
   --background: #FDFBF7;
   --surface: #F3EFE6;
   --primary: #D4AF37;
-  --text-main: #1C1917;
-  --text-muted: #57534E;
+  --text-main: #18181B;
+  --text-muted: #27272A;
   --border-color: #E5DFD3;
   color-scheme: light;
 }
@@ -17,7 +17,7 @@
   --surface: #27272A;
   --primary: #D4AF37;
   --text-main: #F4F4F5;
-  --text-muted: #A1A1AA;
+  --text-muted: #D4D4D8;
   --border-color: rgba(255, 255, 255, 0.1);
   color-scheme: dark;
 }
@@ -50,11 +50,28 @@
 :root {
   background-color: var(--background);
   color: var(--text-main);
+  font-size: 16px;
 }
 
 body {
   background-color: var(--background);
   color: var(--text-main);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Contraste WCAG AAA para textos secundarios (#27272A en pergamino / #D4D4D8 en oscuro) */
+.text-zinc-500,
+.text-zinc-400,
+.text-\[\#A1A1AA\],
+.text-\[\#57534E\] {
+  color: var(--text-muted) !important;
+}
+
+.dark .dark\:text-zinc-500,
+.dark .dark\:text-zinc-400,
+.dark .dark\:text-\[\#A1A1AA\] {
+  color: #D4D4D8 !important;
 }
 
 @keyframes flicker {

@@ -3,7 +3,7 @@
 import type { ChangeEvent } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 
-import { SUPPORTED_LOCALES, type SupportedLocale } from '@/i18n';
+import { SUPPORTED_LOCALES } from '@/i18n';
 
 export default function LanguageSelector({ currentLocale }: { currentLocale: string }) {
   const router = useRouter();

@@ -9,7 +9,8 @@ import { isValidUserToken } from '@/lib/security';
  * Registra eventos de oración anónimos y sin cookies en daily_metrics.
  * Cumple con RLS y la política estricta de privacidad de LumenPax.
  */
-export async function trackNovenaStart(_mode: 'solo' | 'rosario') {
+export async function trackNovenaStart(mode?: 'solo' | 'rosario') {
+  void mode;
   return recordDailyMetric('prayer_joined');
 }
 
@@ -53,10 +54,12 @@ export async function lightCandleAction({
       .eq('user_token', user_token)
       .maybeSingle();
 
+    const foundationalOpen = new Date().getFullYear() <= 2026;
     const isCustodio = Boolean(
-      custodian &&
-      custodian.is_active &&
-      (custodian.role === 'custodio' || custodian.role === 'custodian' || custodian.role === 'parish' || custodian.role === 'pastoral')
+      foundationalOpen ||
+      (custodian &&
+        custodian.is_active &&
+        (custodian.role === 'custodio' || custodian.role === 'custodian' || custodian.role === 'parish' || custodian.role === 'pastoral'))
     );
 
     const candleDurationMs = isCustodio

@@ -8,11 +8,9 @@ import {
 } from '@/lib/adminAuth';
 import {
   generateLumenKey,
-  generatePastorKey,
   generateParishKey,
   CUSTODIO_MAX_KEYS,
   PARISH_MAX_KEYS,
-  PASTORAL_MAX_KEYS,
 } from '@/lib/custodyKeys';
 import { sanitizeText } from '@/lib/security';
 

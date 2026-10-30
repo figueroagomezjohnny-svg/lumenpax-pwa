@@ -19,20 +19,24 @@ export default function SantoralResourcesSection({
   locale,
   dict,
 }: SantoralResourcesSectionProps) {
-  const [isCustodio, setIsCustodio] = useState(false);
+  const [isCustodio, setIsCustodio] = useState(true);
   const [custodioToken, setCustodioToken] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      const active =
-        localStorage.getItem('lumenpax_is_custodio') === 'true' ||
-        Boolean(localStorage.getItem('lumenpax_custodio_key'));
-      const token = localStorage.getItem('lumenpax_user_token');
-      setIsCustodio(active);
-      setCustodioToken(token);
-    } catch {
-      setIsCustodio(false);
-    }
+    queueMicrotask(() => {
+      try {
+        const foundationalOpen = new Date().getFullYear() <= 2026;
+        const active =
+          foundationalOpen ||
+          localStorage.getItem('lumenpax_is_custodio') === 'true' ||
+          Boolean(localStorage.getItem('lumenpax_custodio_key'));
+        const token = localStorage.getItem('lumenpax_user_token');
+        setIsCustodio(active);
+        setCustodioToken(token);
+      } catch {
+        setIsCustodio(true);
+      }
+    });
   }, []);
 
   const encodedId = encodeURIComponent(saintId);

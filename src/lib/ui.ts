@@ -1,6 +1,5 @@
-import { SUPPORTED_LOCALES, isSupportedLocale, type SupportedLocale } from '@/i18n';
+import { isSupportedLocale, type SupportedLocale } from '@/i18n';
 
-type Lang = SupportedLocale;
 type Entry = Partial<Record<SupportedLocale, string>> & Record<'es' | 'en', string>;
 
 const S = {

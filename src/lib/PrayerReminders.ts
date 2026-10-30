@@ -650,10 +650,18 @@ export function startPrayerRemindersTicker(locale: string = 'es'): () => void {
  *   1. Aviso Previo: 3 días antes de la festividad litúrgica (09:00 AM)
  *   2. Aviso del Día: El mismo día de la festividad (08:00 AM)
  */
+interface CatalogSaintEntry {
+  id?: string;
+  title?: string;
+  canonical_name?: string;
+  feast_date?: string | null;
+}
+
 export function schedulePatronFeastReminders(
-  catalog?: any[],
+  catalog?: CatalogSaintEntry[],
   locale: string = 'es'
 ): { scheduled: number; patronsFound: string[] } {
+  void locale;
   if (typeof window === 'undefined') {
     return { scheduled: 0, patronsFound: [] };
   }
@@ -689,9 +697,10 @@ export function schedulePatronFeastReminders(
       return { scheduled: 0, patronsFound: [] };
     }
 
-    const activeCatalog = Array.isArray(catalog) && catalog.length > 0 
+    const winWithCatalog = window as Window & { __LUMENPAX_SAINTS_CATALOG?: CatalogSaintEntry[] };
+    const activeCatalog: CatalogSaintEntry[] = Array.isArray(catalog) && catalog.length > 0 
       ? catalog 
-      : (typeof window !== 'undefined' && (window as any).__LUMENPAX_SAINTS_CATALOG) || [];
+      : winWithCatalog.__LUMENPAX_SAINTS_CATALOG || [];
 
     const findFeastDate = (item: { id?: string; title: string }): { saintId: string; title: string; feastDate: string } | null => {
       const cleanTitle = (item.title || '').trim().toLowerCase();
@@ -699,7 +708,7 @@ export function schedulePatronFeastReminders(
 
       // Búsqueda en catálogo provisto
       if (activeCatalog.length > 0) {
-        const match = activeCatalog.find((s: any) => {
+        const match = activeCatalog.find((s) => {
           if (cleanId && s.id === cleanId) return true;
           const sTitle = (s.title || '').toLowerCase();
           const sCanon = (s.canonical_name || '').toLowerCase();
@@ -843,7 +852,7 @@ export function schedulePatronFeastReminders(
               unresolved.forEach(dev => {
                 const cleanTitle = (dev.title || '').trim().toLowerCase();
                 const cleanId = (dev.id || '').trim();
-                const match = dbSaints.find((s: any) => {
+                const match = dbSaints.find((s: { id?: string; canonical_name?: string; feast_date?: string | null }) => {
                   if (cleanId && s.id === cleanId) return true;
                   const sCanon = (s.canonical_name || '').toLowerCase();
                   return sCanon === cleanTitle || sCanon.includes(cleanTitle) || cleanTitle.includes(sCanon);

@@ -33,7 +33,8 @@ import {
   selectFeastOfDaySaint
 } from '@/lib/saints'
 import { schedulePatronFeastReminders } from '@/lib/PrayerReminders'
-import { CATECHISM_PRAYERS, getCatechismPrayerData, type CatechismPrayer } from '@/lib/catechismPrayers'
+import { CATECHISM_PRAYERS, YOUTH_PASTORAL_PRAYERS, getCatechismPrayerData, type CatechismPrayer } from '@/lib/catechismPrayers'
+import { REFUGE_PSALMS, type RefugePsalm } from '@/lib/prayers'
 import { getDevocionarioConfig, saveDevocionarioConfig, type DevocionarioConfig } from '@/lib/devocionario'
 import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from '@/lib/audioMap'
 import { getActiveAltarDevotions, ALTAR_DEVOTIONS_CHANGED_EVENT, ALTAR_RESTORED_EVENT } from '@/lib/altarSync'
@@ -85,20 +86,37 @@ export default function SantoralClient({
   const [category, setCategory] = useState("Todos");
   const [visibleCount, setVisibleCount] = useState(10);
   const [selectedCatechismPrayer, setSelectedCatechismPrayer] = useState<CatechismPrayer | null>(null);
+  const [selectedPsalm, setSelectedPsalm] = useState<RefugePsalm | null>(null);
+  const [psalmInLatin, setPsalmInLatin] = useState(false);
   const [liturgyModalOpen, setLiturgyModalOpen] = useState(false);
   const [devConfig, setDevConfig] = useState<DevocionarioConfig | null>(null);
   const [deviceTodayMMDD, setDeviceTodayMMDD] = useState<string>(todayMMDD || getTodayMMDD());
+  const [liveLiturgy, setLiveLiturgy] = useState<DailyLiturgy | undefined>(liturgy);
   const [userPatron, setUserPatron] = useState<{ id?: string; title?: string } | null>(null);
 
-  // Sincronizar fecha exacta del dispositivo del usuario y santo patrono del Altar
+  // Sincronizar fecha exacta del dispositivo del usuario, API litúrgica en vivo y santo patrono del Altar
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    // Obtener fecha actual exacta del dispositivo (ej. '10-26')
+    // Obtener fecha actual exacta del dispositivo (ej. '10-26') en zona horaria local real
     const now = new Date();
+    const y = now.getFullYear();
     const mm = String(now.getMonth() + 1).padStart(2, '0');
     const dd = String(now.getDate()).padStart(2, '0');
-    setDeviceTodayMMDD(`${mm}-${dd}`);
+    const localMmdd = `${mm}-${dd}`;
+    const localIso = `${y}-${mm}-${dd}`;
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    queueMicrotask(() => setDeviceTodayMMDD(localMmdd));
+
+    // Conectar en vivo con la API del Calendario Litúrgico Católico (Calapi) + fallback local
+    fetch(`/api/liturgy?locale=${encodeURIComponent(locale)}&date=${localIso}&tz=${encodeURIComponent(tz)}`)
+      .then(res => (res.ok ? res.json() : null))
+      .then((data: DailyLiturgy | null) => {
+        if (data) {
+          setLiveLiturgy(data);
+        }
+      })
+      .catch(() => {});
 
     // Leer el Santo Patrono o la Advocación Mariana seleccionada en el Altar de forma reactiva
     const readPatron = () => {
@@ -113,7 +131,7 @@ export default function SantoralClient({
       }
       setUserPatron(null);
     };
-    readPatron();
+    queueMicrotask(readPatron);
 
     // Programar automáticamente los recordatorios push para los patronos del usuario
     schedulePatronFeastReminders(initialSaints, locale);
@@ -130,7 +148,7 @@ export default function SantoralClient({
 
   // Sincronizar configuración del devocionario personal
   useEffect(() => {
-    setDevConfig(getDevocionarioConfig());
+    queueMicrotask(() => setDevConfig(getDevocionarioConfig()));
     const handleStorage = () => {
       setDevConfig(getDevocionarioConfig());
     };
@@ -143,20 +161,22 @@ export default function SantoralClient({
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const qParam = params.get('q');
-    if (qParam) {
-      setSearchInput(qParam);
-      setSearch(qParam);
-      setActiveTab('santoral');
-    }
     const tabParam = params.get('tab');
-    if (tabParam === 'catecismo') {
-      setActiveTab('catecismo');
-    }
+    queueMicrotask(() => {
+      if (qParam) {
+        setSearchInput(qParam);
+        setSearch(qParam);
+        setActiveTab('santoral');
+      }
+      if (tabParam === 'catecismo') {
+        setActiveTab('catecismo');
+      }
+    });
   }, []);
 
   // Reset del cursor de paginación al cambiar búsqueda o categoría
   useEffect(() => {
-    setVisibleCount(10);
+    queueMicrotask(() => setVisibleCount(10));
   }, [search, category]);
 
   const toggleDevocionarioRoutine = (prayerId: string, routine: 'morning' | 'night', e?: React.MouseEvent) => {
@@ -212,7 +232,7 @@ export default function SantoralClient({
     const localMatches = allSaints.filter(s => s.feast_date === deviceTodayMMDD);
     if (localMatches.length > 0) {
       const marian = localMatches.find(s => s.category === 'mariana');
-      const picked = marian || localMatches[Math.floor(Math.random() * localMatches.length)] || localMatches[0];
+      const picked = marian || localMatches[0];
       return { todaySaint: picked, isExactToday: true, isPatronFallback: false, isExternal: false };
     }
 
@@ -227,17 +247,18 @@ export default function SantoralClient({
     }
 
     // 3. Si la liturgia del día tiene celebración oficial
-    if (liturgy?.celebrationTitle) {
+    const currentLit = liveLiturgy || liturgy;
+    if (currentLit?.celebrationTitle) {
       const extRecord: SaintRecord = {
         id: `liturgy-${deviceTodayMMDD}`,
-        canonical_name: liturgy.celebrationTitle,
+        canonical_name: currentLit.celebrationTitle,
         feast_date: deviceTodayMMDD,
         category: 'liturgia',
         image_url: null,
         saints_translations: [],
-        title: liturgy.celebrationTitle,
+        title: currentLit.celebrationTitle,
         biography: '',
-        patronage: liturgy.celebrationRank || liturgy.seasonName || 'Calendario Litúrgico Oficial',
+        patronage: currentLit.celebrationRank || currentLit.seasonName || 'Calendario Litúrgico de la Iglesia Católica',
         prayer: '',
         language_code: locale,
         formattedDate: formatFeastDate(deviceTodayMMDD, locale)
@@ -254,8 +275,8 @@ export default function SantoralClient({
     const fallbackRes = selectFeastOfDaySaint(allSaints, deviceTodayMMDD, {
       userPatronId: userPatron?.id,
       userPatronTitle: userPatron?.title,
-      externalCelebrationTitle: liturgy?.celebrationTitle,
-      celebrationRank: liturgy?.celebrationRank
+      externalCelebrationTitle: currentLit?.celebrationTitle,
+      celebrationRank: currentLit?.celebrationRank
     });
     return {
       todaySaint: fallbackRes.todaySaint,
@@ -263,7 +284,7 @@ export default function SantoralClient({
       isPatronFallback: fallbackRes.isPatronFallback,
       isExternal: fallbackRes.isExternal
     };
-  }, [allSaints, deviceTodayMMDD, todayMMDD, initialTodaySaint, isInitialExternal, liturgy, locale, userPatron]);
+  }, [allSaints, deviceTodayMMDD, todayMMDD, initialTodaySaint, isInitialExternal, liveLiturgy, liturgy, locale, userPatron]);
 
   const loaderRef = useRef<HTMLDivElement>(null);
   
@@ -318,8 +339,8 @@ export default function SantoralClient({
             {sDict.title || "Santoral"}
           </h1>
         </div>
-        <p className="text-xs text-[#57534E] dark:text-zinc-400 font-serif">
-          {sDict.subtitle || "Intercesores, doctores y modelos de santidad de la Iglesia Universal."}
+        <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif">
+          {sDict.subtitle || "Intercesores, doctores y modelos de santidad de la Iglesia Católica."}
         </p>
       </header>
 
@@ -328,10 +349,10 @@ export default function SantoralClient({
         <button
           type="button"
           onClick={() => setActiveTab('santoral')}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+          className={`py-2.5 px-3 rounded-xl text-base font-serif font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeTab === 'santoral'
               ? 'bg-background dark:bg-[#27272a] text-[#78540B] dark:text-[#D4AF37] shadow-sm'
-              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+              : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
           }`}
         >
           <span>☩</span>
@@ -341,14 +362,14 @@ export default function SantoralClient({
         <button
           type="button"
           onClick={() => setActiveTab('catecismo')}
-          className={`py-2.5 px-3 rounded-xl text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+          className={`py-2.5 px-3 rounded-xl text-base font-serif font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeTab === 'catecismo'
               ? 'bg-background dark:bg-[#27272a] text-[#78540B] dark:text-[#D4AF37] shadow-sm'
-              : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+              : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
           }`}
         >
           <span>✝</span>
-          <span>Oraciones del catecismo</span>
+          <span>Oraciones y Salmos</span>
         </button>
       </nav>
 
@@ -358,13 +379,13 @@ export default function SantoralClient({
           {/* Barra de búsqueda exclusiva para nombres de santos y advocaciones */}
           <div className="flex flex-col gap-3">
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" size={18} />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#27272A] dark:text-[#D4D4D8] pointer-events-none" size={18} />
               <input 
                 type="text" 
                 placeholder={sDict.search_by_name || sDict.search_placeholder || "Buscar santo, santa o advocación..."}
                 value={searchInput}
                 onChange={handleSearchChange}
-                className="w-full bg-[#EAE4D7] dark:bg-[#27272A] text-text-main text-sm border border-black/10 dark:border-transparent rounded-2xl pl-11 pr-11 py-3 outline-none placeholder:text-zinc-500 focus:border-[#D4AF37]/50 transition-colors"
+                className="w-full bg-[#EAE4D7] dark:bg-[#27272A] text-text-main text-base border border-black/10 dark:border-transparent rounded-2xl pl-11 pr-11 py-3 outline-none placeholder:text-[#27272A]/70 dark:placeholder:text-[#D4D4D8]/70 focus:border-[#D4AF37]/50 transition-colors"
               />
               {isPending ? (
                 <Loader2 size={18} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#D4AF37] animate-spin pointer-events-none" />
@@ -372,7 +393,7 @@ export default function SantoralClient({
                 <button
                   type="button"
                   onClick={handleClearSearch}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 cursor-pointer transition-colors"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5] p-1 cursor-pointer transition-colors"
                   title="Limpiar búsqueda"
                 >
                   <X size={16} />
@@ -382,7 +403,7 @@ export default function SantoralClient({
 
             {/* Categorías Oficiales de Santos */}
             <div className="flex items-center overflow-x-auto whitespace-nowrap gap-2 pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-              <Filter size={14} className="text-zinc-500 flex-shrink-0 ml-1 mr-1" />
+              <Filter size={14} className="text-[#27272A] dark:text-[#D4D4D8] flex-shrink-0 ml-1 mr-1" />
               {CATEGORY_KEYS.map(cat => {
                 const label = cat === 'Todos' ? (sDict.all_categories || 'Todos') : (CATEGORY_LABELS[cat]?.[locale] || cat);
                 return (
@@ -392,7 +413,7 @@ export default function SantoralClient({
                     className={`flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold tracking-wide uppercase transition-colors min-h-[38px] cursor-pointer ${
                       category === cat 
                         ? 'bg-[#EAE4D7] dark:bg-[#1c1c1e] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm' 
-                        : 'bg-transparent text-zinc-600 dark:text-zinc-400 border border-black/10 dark:border-zinc-800 hover:text-black dark:hover:text-zinc-200'
+                        : 'bg-transparent text-[#27272A] dark:text-[#D4D4D8] border border-black/10 dark:border-zinc-800 hover:text-black dark:hover:text-zinc-200'
                     }`}
                   >
                     {label}
@@ -402,212 +423,202 @@ export default function SantoralClient({
             </div>
           </div>
 
-          {/* Estandarte Principal del Calendario Litúrgico Oficial */}
-          {liturgy && !search && (
-            <div className="px-1">
-              <button
-                type="button"
-                onClick={() => setLiturgyModalOpen(true)}
-                className="w-full text-left p-3.5 sm:p-4 rounded-2xl border transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-sm hover:shadow-md group relative overflow-hidden"
-                style={{
-                  backgroundColor: `${liturgy.hex}14`,
-                  borderColor: `${liturgy.hex}40`,
-                  boxShadow: `0 4px 18px ${liturgy.hex}15`
-                }}
-                title="Toca para ver el Calendario Litúrgico oficial de hoy"
-              >
-                <div 
-                  className="absolute -right-6 -bottom-6 w-24 h-24 rounded-full blur-xl pointer-events-none opacity-40 transition-opacity"
-                  style={{ backgroundColor: liturgy.hex }}
-                />
-
-                <div className="flex items-center justify-between gap-2 mb-2 relative z-10">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span 
-                      className="w-2.5 h-2.5 rounded-full shrink-0 shadow-[0_0_8px_currentColor] animate-pulse" 
-                      style={{ backgroundColor: liturgy.hex, color: liturgy.hex }} 
-                    />
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 font-serif">
-                      {sDict.official_calendar || "Calendario Litúrgico Oficial"}
-                    </span>
-                    <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium hidden sm:inline">
-                      • {liturgy.formattedDate}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <span 
-                      className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border"
-                      style={{
-                        backgroundColor: `${liturgy.hex}22`,
-                        borderColor: `${liturgy.hex}50`,
-                        color: liturgy.color === 'white' ? '#78540B' : liturgy.hex
-                      }}
-                    >
-                      {liturgy.seasonName}
-                    </span>
-                    {liturgy.celebrationRank && (
-                      <span className="text-[10px] font-serif italic text-zinc-500 dark:text-zinc-400 hidden sm:inline">
-                        • {liturgy.celebrationRank}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-3 relative z-10">
-                  <div className="min-w-0">
-                    <h3 className="text-sm sm:text-base font-serif font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors line-clamp-2 leading-snug">
-                      {liturgy.celebrationTitle}
-                    </h3>
-                    <p className="text-xs text-zinc-600 dark:text-zinc-400 mt-0.5 flex items-center gap-1.5">
-                      <span className="font-serif">{liturgy.colorName[locale || 'es'] || liturgy.colorName.es}</span>
-                      {liturgy.cycle && <span className="text-[11px] opacity-75">({liturgy.cycle})</span>}
-                    </p>
-                  </div>
-
-                  <div className="shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] border border-black/5 dark:border-white/10 group-hover:border-[#D4AF37]/40 transition-colors">
-                    <span>{sDict.view_season || "Ver tiempo"}</span>
-                    <Info size={13} />
-                  </div>
-                </div>
-              </button>
-            </div>
-          )}
-
-          {/* Festividad de Hoy con Sincronización Litúrgica */}
-          {!search && category === "Todos" && todaySaint && (() => {
-            const todayTrans = todaySaint.saints_translations?.[0];
-            const todayTitle = formatSaintTitle(todayTrans?.title || todaySaint.title, locale);
-            const todayPatronage = todayTrans?.patronage || todaySaint.patronage;
-            const todayBiography = todayTrans?.biography || todaySaint.biography;
-            const todayPrayer = todayTrans?.prayer || todaySaint.prayer;
-            const todayFeastDate = todaySaint.formattedDate || formatFeastDate(todaySaint.feast_date, locale);
+          {/* Tarjeta Principal "Hoy en la Iglesia Católica": Conexión en vivo API Calapi + saints_catalog */}
+          {!search && (() => {
+            const activeLit = liveLiturgy || liturgy;
+            const todayTrans = todaySaint?.saints_translations?.[0];
+            const todayTitle = todaySaint ? formatSaintTitle(todayTrans?.title || todaySaint.title, locale) : (activeLit?.celebrationTitle || '');
+            const todayPatronage = todayTrans?.patronage || todaySaint?.patronage;
+            const todayBiography = todayTrans?.biography || todaySaint?.biography;
+            const todayPrayer = todayTrans?.prayer || todaySaint?.prayer;
+            const todayFeastDate = todaySaint?.formattedDate || (todaySaint ? formatFeastDate(todaySaint.feast_date, locale) : activeLit?.formattedDate);
 
             return (
-              <div className="px-1">
-                <div className="flex items-center justify-between mb-3">
-                  <h2 className="text-xs uppercase tracking-wider text-zinc-600 dark:text-zinc-400 font-bold flex items-center gap-2">
-                    <span 
-                      className="w-2.5 h-2.5 rounded-full animate-pulse shadow-sm"
-                      style={{ backgroundColor: liturgy?.hex || '#1D5A3A' }}
-                    />
-                    {isExactToday 
-                      ? (sDict.today_feast || 'Festividad del Día') 
-                      : (isPatronFallback 
-                          ? (sDict.patron_altar || 'Patrono de tu Altar · Oración del Día') 
-                          : (sDict.today_feast || 'Festividad del Día'))}
-                  </h2>
-                  {liturgy && (
-                    <button 
-                      type="button"
-                      onClick={() => setLiturgyModalOpen(true)}
-                      className="text-[11px] px-2.5 py-0.5 rounded-full font-serif font-medium border transition-colors truncate max-w-[200px] hover:border-[#D4AF37] cursor-pointer"
-                      style={{
-                        borderColor: `${liturgy.hex}40`,
-                        backgroundColor: `${liturgy.hex}15`,
-                        color: liturgy.color === 'white' ? '#78540B' : liturgy.hex
-                      }}
-                      title={liturgy.celebrationTitle}
-                    >
-                      {liturgy.celebrationTitle || liturgy.seasonName}
-                    </button>
-                  )}
-                </div>
-
-                {isExternal ? (
-                  <div 
+              <div className="px-1 space-y-3">
+                {activeLit && (
+                  <button
+                    type="button"
                     onClick={() => setLiturgyModalOpen(true)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setLiturgyModalOpen(true); }}
-                    className="group relative p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border block text-left"
+                    className="w-full text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-sm hover:shadow-md group relative overflow-hidden"
                     style={{
-                      borderColor: `${liturgy?.hex || '#D4AF37'}40`,
-                      boxShadow: `0 0 25px ${liturgy?.haloRgba || 'rgba(212,175,55,0.1)'}, 0 4px 15px rgba(0,0,0,0.03)`
+                      backgroundColor: `${activeLit.hex}14`,
+                      borderColor: `${activeLit.hex}40`,
+                      boxShadow: `0 4px 18px ${activeLit.hex}15`
                     }}
+                    title="Toca para ver el Calendario Litúrgico oficial de hoy en la Iglesia Católica"
                   >
                     <div 
-                      className="absolute top-0 left-0 w-full h-[2px] opacity-90 transition-all"
-                      style={{
-                        background: `linear-gradient(90deg, transparent, ${liturgy?.hex || '#D4AF37'}, transparent)`
-                      }}
+                      className="absolute -right-6 -bottom-6 w-24 h-24 rounded-full blur-xl pointer-events-none opacity-40 transition-opacity"
+                      style={{ backgroundColor: activeLit.hex }}
                     />
 
-                    <div className="flex justify-between items-start gap-3 mb-2">
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-1.5 mb-1 text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
-                          <Sparkles size={11} className="text-[#D4AF37]" />
-                          <span>{sDict.liturgical_celebration || 'Celebración Litúrgica Universal'}</span>
-                        </div>
-                        <h3 className="font-serif text-lg sm:text-xl text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold leading-tight">
-                          {todayTitle}
+                    <div className="flex items-center justify-between gap-2 mb-2 relative z-10 flex-wrap">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span 
+                          className="w-2.5 h-2.5 rounded-full shrink-0 shadow-[0_0_8px_currentColor] animate-pulse" 
+                          style={{ backgroundColor: activeLit.hex, color: activeLit.hex }} 
+                        />
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#18181B] dark:text-[#F4F4F5] font-serif">
+                          Hoy en la Iglesia Católica
+                        </span>
+                        <span className="text-xs text-[#27272A] dark:text-[#D4D4D8] font-medium hidden sm:inline">
+                          • {activeLit.formattedDate}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span 
+                          className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border"
+                          style={{
+                            backgroundColor: `${activeLit.hex}22`,
+                            borderColor: `${activeLit.hex}50`,
+                            color: activeLit.color === 'white' ? '#78540B' : activeLit.hex
+                          }}
+                        >
+                          {activeLit.seasonName}
+                        </span>
+                        {activeLit.celebrationRank && (
+                          <span className="text-xs font-serif italic text-[#27272A] dark:text-[#D4D4D8] hidden sm:inline">
+                            • {activeLit.celebrationRank}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 relative z-10">
+                      <div className="min-w-0">
+                        <h3 className="text-base sm:text-lg font-serif font-bold text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors line-clamp-2 leading-snug">
+                          {activeLit.celebrationTitle}
+                          {todaySaint && !isExternal && !activeLit.celebrationTitle.toLowerCase().includes(todayTitle.toLowerCase())
+                            ? ` · ${todayTitle}`
+                            : ''}
                         </h3>
+                        <p className="text-sm text-[#27272A] dark:text-[#D4D4D8] mt-1 flex items-center gap-1.5">
+                          <span className="font-serif">Color litúrgico: {activeLit.colorName[locale || 'es'] || activeLit.colorName.es}</span>
+                          {activeLit.cycle && <span className="text-xs opacity-80">({activeLit.cycle})</span>}
+                        </p>
                       </div>
-                      <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 whitespace-nowrap shrink-0">
-                        {todayFeastDate}
-                      </span>
+
+                      <div className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] border border-black/5 dark:border-white/10 group-hover:border-[#D4AF37]/40 transition-colors">
+                        <span>{sDict.view_season || "Ver tiempo"}</span>
+                        <Info size={14} />
+                      </div>
+                    </div>
+                  </button>
+                )}
+
+                {category === "Todos" && todaySaint && (
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <h2 className="text-xs uppercase tracking-wider text-[#27272A] dark:text-[#D4D4D8] font-bold flex items-center gap-2">
+                        <span 
+                          className="w-2.5 h-2.5 rounded-full animate-pulse shadow-sm"
+                          style={{ backgroundColor: activeLit?.hex || '#1D5A3A' }}
+                        />
+                        {isExactToday 
+                          ? (sDict.today_feast || 'Santo o Festividad del Día en la Iglesia Católica') 
+                          : (isPatronFallback 
+                              ? (sDict.patron_altar || 'Patrono de tu Altar · Oración del Día') 
+                              : (sDict.today_feast || 'Festividad del Día'))}
+                      </h2>
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 mt-3 border-t border-[#D4AF37]/20 text-xs">
-                      <span className="text-zinc-600 dark:text-zinc-400 font-serif italic flex items-center gap-1.5">
-                        <BookOpen size={13} className="text-[#D4AF37]" />
-                        <span>{todayPatronage || liturgy?.seasonName || 'Tiempo Litúrgico'}</span>
-                      </span>
-                      <span className="text-[11px] font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                        <span>{sDict.view_liturgy_readings || 'Ver Liturgia y Lecturas'}</span>
-                        <ChevronRight size={13} />
-                      </span>
-                    </div>
+                    {isExternal ? (
+                      <div 
+                        onClick={() => setLiturgyModalOpen(true)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setLiturgyModalOpen(true); }}
+                        className="group relative p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border block text-left"
+                        style={{
+                          borderColor: `${activeLit?.hex || '#D4AF37'}40`,
+                          boxShadow: `0 0 25px ${activeLit?.haloRgba || 'rgba(212,175,55,0.1)'}, 0 4px 15px rgba(0,0,0,0.03)`
+                        }}
+                      >
+                        <div 
+                          className="absolute top-0 left-0 w-full h-[2px] opacity-90 transition-all"
+                          style={{
+                            background: `linear-gradient(90deg, transparent, ${activeLit?.hex || '#D4AF37'}, transparent)`
+                          }}
+                        />
+
+                        <div className="flex justify-between items-start gap-3 mb-2">
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1.5 mb-1 text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
+                              <Sparkles size={12} className="text-[#D4AF37]" />
+                              <span>{sDict.liturgical_celebration || 'Celebración Litúrgica de la Iglesia Católica'}</span>
+                            </div>
+                            <h3 className="font-serif text-lg sm:text-xl text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold leading-tight">
+                              {todayTitle}
+                            </h3>
+                          </div>
+                          <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 whitespace-nowrap shrink-0">
+                            {todayFeastDate}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between pt-3 mt-3 border-t border-[#D4AF37]/20 text-sm">
+                          <span className="text-[#27272A] dark:text-[#D4D4D8] font-serif italic flex items-center gap-1.5">
+                            <BookOpen size={14} className="text-[#D4AF37]" />
+                            <span>{todayPatronage || activeLit?.seasonName || 'Tiempo Litúrgico'}</span>
+                          </span>
+                          <span className="text-xs font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                            <span>{sDict.view_liturgy_readings || 'Ver Liturgia y Lecturas'}</span>
+                            <ChevronRight size={14} />
+                          </span>
+                        </div>
+                      </div>
+                    ) : (
+                      <Link 
+                        href={`/${locale}/santoral/${todaySaint.id}`}
+                        className="group relative p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border block"
+                        style={{
+                          borderColor: `${activeLit?.hex || '#D4AF37'}40`,
+                          boxShadow: `0 0 25px ${activeLit?.haloRgba || 'rgba(212,175,55,0.1)'}, 0 4px 15px rgba(0,0,0,0.03)`
+                        }}
+                      >
+                        <div 
+                          className="absolute top-0 left-0 w-full h-[2px] opacity-90 transition-all"
+                          style={{
+                            background: `linear-gradient(90deg, transparent, ${activeLit?.hex || '#D4AF37'}, transparent)`
+                          }}
+                        />
+
+                        <div className="flex justify-between items-center mb-1">
+                          <h3 className="font-serif text-lg sm:text-xl text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold">
+                            {todayTitle}
+                          </h3>
+                          <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+                            {todayFeastDate}
+                          </span>
+                        </div>
+
+                        {todayPatronage && (
+                          <p className="text-sm text-[#78540B] dark:text-[#D4AF37]/90 font-medium mb-1.5 flex items-center gap-1.5">
+                            <Sparkles size={13} />
+                            <span>{todayPatronage}</span>
+                          </p>
+                        )}
+
+                        {todayBiography && (
+                          <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed italic">
+                            &quot;{todayBiography}&quot;
+                          </p>
+                        )}
+
+                        {todayPrayer && (
+                          <div className="mt-3 pt-2.5 border-t border-[#D4AF37]/30">
+                            <div className="flex items-center gap-1.5 text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] mb-1.5">
+                              <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión Completa"}</span>
+                            </div>
+                            <div className="text-lg text-[#18181B] dark:text-[#F4F4F5] font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/60 dark:bg-[#121214]/60 p-3.5 rounded-xl border border-[#D4AF37]/25">
+                              {todayPrayer}
+                            </div>
+                          </div>
+                        )}
+                      </Link>
+                    )}
                   </div>
-                ) : (
-                  <Link 
-                    href={`/${locale}/santoral/${todaySaint.id}`}
-                    className="group relative p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border block"
-                    style={{
-                      borderColor: `${liturgy?.hex || '#D4AF37'}40`,
-                      boxShadow: `0 0 25px ${liturgy?.haloRgba || 'rgba(212,175,55,0.1)'}, 0 4px 15px rgba(0,0,0,0.03)`
-                    }}
-                  >
-                    <div 
-                      className="absolute top-0 left-0 w-full h-[2px] opacity-90 transition-all"
-                      style={{
-                        background: `linear-gradient(90deg, transparent, ${liturgy?.hex || '#D4AF37'}, transparent)`
-                      }}
-                    />
-
-                    <div className="flex justify-between items-center mb-1">
-                      <h3 className="font-serif text-lg text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold">
-                        {todayTitle}
-                      </h3>
-                      <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
-                        {todayFeastDate}
-                      </span>
-                    </div>
-
-                    {todayPatronage && (
-                      <p className="text-xs text-[#78540B] dark:text-[#D4AF37]/90 font-medium mb-1.5 flex items-center gap-1.5">
-                        <Sparkles size={12} />
-                        <span>{todayPatronage}</span>
-                      </p>
-                    )}
-
-                    {todayBiography && (
-                      <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed italic">
-                        &quot;{todayBiography}&quot;
-                      </p>
-                    )}
-
-                    {todayPrayer && (
-                      <div className="mt-3 pt-2.5 border-t border-[#D4AF37]/30">
-                        <div className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] mb-1.5">
-                          <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión Completa"}</span>
-                        </div>
-                        <div className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/60 dark:bg-[#121214]/60 p-3 rounded-xl border border-[#D4AF37]/25">
-                          {todayPrayer}
-                        </div>
-                      </div>
-                    )}
-                  </Link>
                 )}
               </div>
             );
@@ -753,120 +764,318 @@ export default function SantoralClient({
         </div>
       )}
 
-      {/* FLUJO 2: SECCIÓN INDEPENDIENTE: ORACIONES DEL CATECISMO */}
+      {/* FLUJO 2: ÁREA DE ORACIONES EN 3 MÓDULOS INDEPENDIENTES Y DIFERENCIADOS */}
       {activeTab === 'catecismo' && (
-        <section aria-labelledby="catecismo-heading" className="flex flex-col gap-3 animate-in fade-in duration-300">
-          {/* Contenedor de Encabezado Independiente */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D4AF37]/35 shadow-sm">
-            <div className="flex items-center justify-between gap-2 mb-1.5">
-              <div className="flex items-center gap-2">
-                <span className="text-[#D4AF37] font-serif text-xl font-bold">✝</span>
-                <h2 id="catecismo-heading" className="font-serif text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100">
-                  Oraciones del catecismo
-                </h2>
+        <div className="flex flex-col gap-8 animate-in fade-in duration-300">
+          {/* MÓDULO 1 — ORACIONES FUNDAMENTALES DEL CATECISMO */}
+          <section aria-labelledby="catecismo-heading" className="flex flex-col gap-3">
+            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D4AF37]/35 shadow-sm">
+              <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <span className="text-[#D4AF37] font-serif text-xl font-bold">✝</span>
+                  <h2 id="catecismo-heading" className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
+                    Módulo 1 — Oraciones Fundamentales del Catecismo
+                  </h2>
+                </div>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
+                  12 oraciones tradicionales
+                </span>
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
-                12 oraciones
-              </span>
+              <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif leading-relaxed">
+                {sDict.catechism_prayers_desc || "Las 12 oraciones tradicionales de la Iglesia Católica con texto íntegro, audio coral y conmutador Latín."}
+              </p>
             </div>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 font-serif leading-relaxed">
-              {sDict.catechism_prayers_desc || "Las 12 oraciones fundamentales de la Iglesia Católica para rezar individualmente o integrar a tu Devocionario de la Mañana y de la Noche."}
-            </p>
-          </div>
 
-          {/* Lista de las 12 Oraciones Fundamentales */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6 mt-1">
-            {CATECHISM_PRAYERS.map((prayer) => {
-              const trans = getCatechismPrayerData(prayer.id, locale);
-              const title = trans?.title || prayer.canonical_name;
-              const content = trans?.content || '';
-              const excerpt = content.replace(/\n+/g, ' ').slice(0, 130) + '...';
-              const momentBadge = MOMENT_BADGES[locale]?.[prayer.suggestedMoment] || prayer.suggestedMoment;
-              const inMorning = Boolean(devConfig?.morning?.[prayer.id]);
-              const inNight = Boolean(devConfig?.night?.[prayer.id]);
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6 mt-1">
+              {CATECHISM_PRAYERS.map((prayer) => {
+                const trans = getCatechismPrayerData(prayer.id, locale);
+                const title = trans?.title || prayer.canonical_name;
+                const content = trans?.content || '';
+                const excerpt = content.replace(/\n+/g, ' ').slice(0, 130) + '...';
+                const momentBadge = MOMENT_BADGES[locale]?.[prayer.suggestedMoment] || prayer.suggestedMoment;
+                const inMorning = Boolean(devConfig?.morning?.[prayer.id]);
+                const inNight = Boolean(devConfig?.night?.[prayer.id]);
 
-              return (
+                return (
+                  <div
+                    key={prayer.id}
+                    onClick={() => setSelectedCatechismPrayer(prayer)}
+                    className="group p-4 rounded-xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-black/5 dark:border-white/[0.04] hover:border-[#D4AF37]/40 dark:hover:border-[#D4AF37]/40 hover:bg-black/5 dark:hover:bg-[#1c1c1e] transition-all shadow-sm active:scale-[0.99] flex flex-col gap-2.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h3 className="font-serif text-base font-bold text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors line-clamp-2 leading-snug">
+                            {title}
+                          </h3>
+                          <span className="text-xs font-mono uppercase tracking-wider text-[#27272A] dark:text-[#D4D4D8] bg-black/5 dark:bg-white/5 px-2 py-0.5 rounded-full border border-black/5 dark:border-white/5">
+                            {prayer.latin_name}
+                          </span>
+                        </div>
+                        {trans?.subtitle && (
+                          <p className="text-xs text-[#78540B] dark:text-[#D4AF37] font-medium font-serif mt-0.5">
+                            {trans.subtitle}
+                          </p>
+                        )}
+                      </div>
+
+                      <span className="shrink-0 text-xs font-serif px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/20 font-medium">
+                        {momentBadge}
+                      </span>
+                    </div>
+
+                    <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif italic leading-relaxed line-clamp-2">
+                      &quot;{excerpt}&quot;
+                    </p>
+
+                    <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5 gap-2" onClick={(e) => e.stopPropagation()}>
+                      <span className="text-xs text-[#27272A] dark:text-[#D4D4D8] font-serif flex items-center gap-1">
+                        <BookOpen size={13} className="text-[#D4AF37]" />
+                        <span>{sDict.read_prayer || "Rezar oración"}</span>
+                      </span>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={(e) => toggleDevocionarioRoutine(prayer.id, 'morning', e)}
+                          className={`text-xs font-semibold px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 cursor-pointer ${
+                            inMorning
+                              ? 'bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] border-[#D4AF37]'
+                              : 'bg-black/5 dark:bg-white/5 text-[#27272A] dark:text-[#D4D4D8] border-transparent hover:border-[#D4AF37]/40'
+                          }`}
+                          title="Añadir a Oración de la Mañana"
+                        >
+                          {inMorning ? <Check size={11} className="text-[#D4AF37]" /> : <Plus size={11} />}
+                          <span>{inMorning ? (sDict.in_morning || '✓ En Mañana') : (sDict.add_to_morning || '+ Mañana')}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={(e) => toggleDevocionarioRoutine(prayer.id, 'night', e)}
+                          className={`text-xs font-semibold px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 cursor-pointer ${
+                            inNight
+                              ? 'bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] border-[#D4AF37]'
+                              : 'bg-black/5 dark:bg-white/5 text-[#27272A] dark:text-[#D4D4D8] border-transparent hover:border-[#D4AF37]/40'
+                          }`}
+                          title="Añadir a Oración de la Noche"
+                        >
+                          {inNight ? <Check size={11} className="text-[#D4AF37]" /> : <Plus size={11} />}
+                          <span>{inNight ? (sDict.in_night || '✓ En Noche') : (sDict.add_to_night || '+ Noche')}</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* MÓDULO 2 — JÓVENES Y VIDA ESTUDIANTIL (PASTORAL EDUCATIVA) */}
+          <section aria-labelledby="youth-pastoral-heading" className="flex flex-col gap-3">
+            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D4AF37]/45 shadow-sm">
+              <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <span className="text-[#D4AF37] font-serif text-xl font-bold">🎓</span>
+                  <h2 id="youth-pastoral-heading" className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
+                    Módulo 2 — Jóvenes y Vida Estudiantil (Pastoral Educativa)
+                  </h2>
+                </div>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
+                  Colegios y Universidades
+                </span>
+              </div>
+              <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif leading-relaxed">
+                Módulo exclusivo para alianzas con colegios y universidades: sabiduría antes de estudiar o rendir exámenes (Santo Tomás de Aquino), paz en la ansiedad (Santa Teresa de Jesús), vocación, pureza y amistad verdadera (San Carlo Acutis / San Juan Pablo II) y Guía Breve de Preparación para la Confesión (Examen de Conciencia Juvenil).
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:gap-6 mt-1">
+              {YOUTH_PASTORAL_PRAYERS.map((prayer) => {
+                const trans = getCatechismPrayerData(prayer.id, locale);
+                const title = trans?.title || prayer.canonical_name;
+                const content = trans?.content || '';
+                const excerpt = content.replace(/\n+/g, ' ').slice(0, 145) + '...';
+
+                return (
+                  <div
+                    key={prayer.id}
+                    onClick={() => setSelectedCatechismPrayer(prayer)}
+                    className="group p-4 sm:p-5 rounded-xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D4AF37]/25 hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col gap-2.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-serif text-base sm:text-lg font-bold text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors leading-snug">
+                          {title}
+                        </h3>
+                        {trans?.subtitle && (
+                          <p className="text-xs text-[#78540B] dark:text-[#D4AF37] font-semibold font-serif mt-0.5">
+                            {trans.subtitle}
+                          </p>
+                        )}
+                      </div>
+                      <span className="shrink-0 text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/30 font-semibold">
+                        Pastoral Juvenil
+                      </span>
+                    </div>
+
+                    <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif italic leading-relaxed line-clamp-2">
+                      &quot;{excerpt}&quot;
+                    </p>
+
+                    <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5">
+                      <span className="text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+                        <BookOpen size={14} className="text-[#D4AF37]" />
+                        <span>Abrir oración completa →</span>
+                      </span>
+                      <span className="text-xs font-mono text-[#27272A] dark:text-[#D4D4D8]">
+                        {prayer.latin_name}
+                      </span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* MÓDULO 3 — SALMOS DE REFUGIO Y FORTALEZA */}
+          <section aria-labelledby="refuge-psalms-heading" className="flex flex-col gap-3">
+            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D4AF37]/45 shadow-sm">
+              <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <span className="text-[#D4AF37] font-serif text-xl font-bold">🛡️</span>
+                  <h2 id="refuge-psalms-heading" className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
+                    Módulo 3 — Salmos de Refugio y Fortaleza
+                  </h2>
+                </div>
+                <span className="text-xs font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
+                  Salmos 23 · 91 · 51 · 121 · 130
+                </span>
+              </div>
+              <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif leading-relaxed">
+                Los 5 Salmos bíblicos de consuelo, amparo, misericordia y fortaleza espiritual en la Iglesia Católica, con antífona litúrgica y texto vernáculo/latín.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6 mt-1">
+              {(REFUGE_PSALMS[locale] || REFUGE_PSALMS.es).map((psalm) => (
                 <div
-                  key={prayer.id}
-                  onClick={() => setSelectedCatechismPrayer(prayer)}
-                  className="group p-4 rounded-xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-black/5 dark:border-white/[0.04] hover:border-[#D4AF37]/40 dark:hover:border-[#D4AF37]/40 hover:bg-black/5 dark:hover:bg-[#1c1c1e] transition-all shadow-sm active:scale-[0.99] flex flex-col gap-2.5"
+                  key={psalm.id}
+                  onClick={() => {
+                    setPsalmInLatin(false);
+                    setSelectedPsalm(psalm);
+                  }}
+                  className="group p-4 sm:p-5 rounded-xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D4AF37]/25 hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col gap-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-serif text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors line-clamp-2 leading-snug">
-                          {title}
-                        </h3>
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 bg-black/5 dark:bg-white/5 px-2 py-0.5 rounded-full border border-black/5 dark:border-white/5">
-                          {prayer.latin_name}
-                        </span>
-                      </div>
-                      {trans?.subtitle && (
-                        <p className="text-[11px] text-[#78540B] dark:text-[#D4AF37] font-medium font-serif mt-0.5">
-                          {trans.subtitle}
-                        </p>
-                      )}
+                      <h3 className="font-serif text-base sm:text-lg font-bold text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors leading-snug">
+                        {psalm.title}
+                      </h3>
+                      <p className="text-xs text-[#78540B] dark:text-[#D4AF37] font-serif italic mt-0.5">
+                        «{psalm.latinTitle}» · {psalm.subtitle}
+                      </p>
                     </div>
-
-                    <span className="shrink-0 text-[10px] font-serif px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/20 font-medium">
-                      {momentBadge}
-                    </span>
                   </div>
 
-                  <p className="text-xs text-zinc-600 dark:text-zinc-300 font-serif italic leading-relaxed line-clamp-2">
-                    &quot;{excerpt}&quot;
-                  </p>
+                  {psalm.antiphon && (
+                    <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif italic leading-relaxed line-clamp-2">
+                      &quot;{psalm.antiphon}&quot;
+                    </p>
+                  )}
 
-                  {/* Acciones de 1-toque para Devocionario */}
-                  <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5 gap-2" onClick={(e) => e.stopPropagation()}>
-                    <span className="text-[11px] text-zinc-500 font-serif flex items-center gap-1">
-                      <BookOpen size={13} className="text-[#D4AF37]" />
-                      <span>{sDict.read_prayer || "Rezar oración"}</span>
+                  <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5">
+                    <span className="text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+                      <BookOpen size={14} className="text-[#D4AF37]" />
+                      <span>Rezar Salmo íntegro →</span>
                     </span>
-
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={(e) => toggleDevocionarioRoutine(prayer.id, 'morning', e)}
-                        className={`text-[11px] font-semibold px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 cursor-pointer ${
-                          inMorning
-                            ? 'bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] border-[#D4AF37]'
-                            : 'bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-transparent hover:border-[#D4AF37]/40'
-                        }`}
-                        title="Añadir a Oración de la Mañana"
-                      >
-                        {inMorning ? <Check size={11} className="text-[#D4AF37]" /> : <Plus size={11} />}
-                        <span>{inMorning ? (sDict.in_morning || '✓ En Mañana') : (sDict.add_to_morning || '+ Mañana')}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={(e) => toggleDevocionarioRoutine(prayer.id, 'night', e)}
-                        className={`text-[11px] font-semibold px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 cursor-pointer ${
-                          inNight
-                            ? 'bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] border-[#D4AF37]'
-                            : 'bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-transparent hover:border-[#D4AF37]/40'
-                        }`}
-                        title="Añadir a Oración de la Noche"
-                      >
-                        {inNight ? <Check size={11} className="text-[#D4AF37]" /> : <Plus size={11} />}
-                        <span>{inNight ? (sDict.in_night || '✓ En Noche') : (sDict.add_to_night || '+ Noche')}</span>
-                      </button>
-                    </div>
+                    <span className="text-xs font-mono text-[#27272A] dark:text-[#D4D4D8]">
+                      {psalm.verses.length} versículos
+                    </span>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        </div>
       )}
 
+      {/* Modal de Lectura Íntegra de Salmo de Refugio */}
+      {selectedPsalm && (() => {
+        const activePsalmData = (psalmInLatin ? REFUGE_PSALMS.la : (REFUGE_PSALMS[locale] || REFUGE_PSALMS.es))?.find(p => p.id === selectedPsalm.id) || selectedPsalm;
+        return (
+          <div className="fixed inset-0 z-[100] bg-background text-text-main flex flex-col overflow-hidden animate-in slide-in-from-right-8 duration-300">
+            <header className="flex items-center justify-between p-4 border-b border-[#E5DFD3] dark:border-white/5 bg-background/95 dark:bg-[#121214] z-10">
+              <button
+                type="button"
+                onClick={() => setSelectedPsalm(null)}
+                className="px-3 py-2 -ml-1 text-[#18181B] dark:text-[#F4F4F5] transition-colors flex items-center gap-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 min-h-[44px] cursor-pointer"
+              >
+                <ChevronLeft size={20} className="text-[#D4AF37]" />
+                <span className="text-xs font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPsalmInLatin(prev => !prev)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all border cursor-pointer ${
+                  psalmInLatin
+                    ? 'bg-[#D4AF37] text-black border-[#D4AF37]'
+                    : 'bg-black/5 dark:bg-white/5 text-[#18181B] dark:text-[#F4F4F5] border-black/10 dark:border-white/10'
+                }`}
+              >
+                LAT {psalmInLatin ? '✓' : ''}
+              </button>
+            </header>
+
+            <main className="flex-1 overflow-y-auto p-6 pb-28">
+              <div className="max-w-2xl mx-auto space-y-5">
+                <div className="text-center space-y-1.5">
+                  <span className="text-xs uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-block">
+                    Salmos de Refugio y Fortaleza
+                  </span>
+                  <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#18181B] dark:text-[#F4F4F5]">
+                    {activePsalmData.title}
+                  </h1>
+                  <p className="text-base font-serif italic text-[#78540B] dark:text-[#D4AF37]">
+                    «{activePsalmData.latinTitle}» · {activePsalmData.subtitle}
+                  </p>
+                </div>
+
+                {activePsalmData.antiphon && (
+                  <div className="p-4 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/35">
+                    <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block mb-1">
+                      {psalmInLatin ? 'Antiphona' : 'Antífona Litúrgica'}
+                    </span>
+                    <p className="text-lg font-serif italic text-[#18181B] dark:text-[#F4F4F5] leading-relaxed">
+                      «{activePsalmData.antiphon}»
+                    </p>
+                  </div>
+                )}
+
+                <div className="bg-[#F3EFE6] dark:bg-[#17171a] rounded-2xl p-6 sm:p-8 border-2 border-[#D4AF37]/40 shadow-md space-y-4">
+                  {activePsalmData.verses.map((v) => (
+                    <div key={v.num} className="flex items-start gap-3">
+                      <span className="w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#D4AF37] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-1">
+                        {v.num}
+                      </span>
+                      <p className="text-lg sm:text-xl font-serif text-[#18181B] dark:text-[#F4F4F5] leading-relaxed">
+                        {v.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </main>
+          </div>
+        );
+      })()}
+
       {/* Modal del Calendario Litúrgico Oficial */}
-      {liturgy && (
+      {(liveLiturgy || liturgy) && (
         <LiturgyModal
           isOpen={liturgyModalOpen}
           onClose={() => setLiturgyModalOpen(false)}
-          liturgy={liturgy}
+          liturgy={(liveLiturgy || liturgy)!}
           locale={locale || 'es'}
         />
       )}

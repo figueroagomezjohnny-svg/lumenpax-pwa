@@ -543,13 +543,16 @@ export const CATECHISM_PRAYERS: CatechismPrayer[] = [
         content: "Pod Twoją obronę uciekamy się, Święta Boża Rodzicielko; naszymi prośbami racz nie gardzić w potrzebach naszych, ale od wszelakich złych przygód racz nas zawsze wybawiać, Panno chwalebna i błogosławiona. Amen."
       }
     }
-  },
+  }
+];
+
+export const YOUTH_PASTORAL_PRAYERS: CatechismPrayer[] = [
   {
     id: "oratio_ante_studium",
-    canonical_name: "Oración antes del Estudio o Trabajo",
+    canonical_name: "Oración antes de estudiar o rendir exámenes",
     latin_name: "Oratio ante Studium (Creator Ineffabilis)",
     suggestedMoment: "anytime",
-    order: 13,
+    order: 1,
     translations: {
       la: {
         title: "Oratio ante Studium",
@@ -557,42 +560,42 @@ export const CATECHISM_PRAYERS: CatechismPrayer[] = [
         content: "Creator ineffabilis, qui de thesauris sapientiae tuae tres Angelorum hierarchias designasti et eas super caelum empyreum miro ordine collocasti, atque universi partes elegantissime distribuisti: Tu, inquam, qui verus fons luminis et sapientiae diceris ac supereminens principium, infundere digneris super intellectus mei tenebras tuae radium claritatis, duplices, in quibus natus sum, a me removens tenebras, peccatum scilicet et ignorantiam.\n\nTu, qui linguas infantium facis disertas, linguam meam erudias atque in labiis meis gratiam tuae benedictionis infundas. Da mihi intelligendi acumen, retinendi capacitatem, addiscendi modum et facultatem, interpretandi subtilitatem, loquendi copiosam gratiam. Ingressum instruas, progressum dirigas, egressum compleas. Per Christum Dominum nostrum. Amen."
       },
       es: {
-        title: "Oración antes del Estudio o Trabajo",
-        subtitle: "Santo Tomás de Aquino · Para Estudiantes y Jóvenes",
-        content: "Creador inefable, que de los tesoros de tu sabiduría dispusiste las jerarquías de los ángeles en admirable orden y distribuiste las partes del universo: Tú, que eres la verdadera fuente de luz y principio de sabiduría, dígnate infundir sobre las tinieblas de mi entendimiento un rayo de tu claridad, apartando de mí la doble oscuridad en que nací: el pecado y la ignorancia.\n\nTú, que haces elocuente la lengua de los niños, instruye mi lengua e infunde en mis labios la gracia de tu bendición. Dame agudeza para entender, capacidad para retener, método y facilidad para aprender, sutileza para interpretar y gracia abundante para hablar. Alumbra el comienzo, dirige el progreso y corona el fin. Por Cristo nuestro Señor. Amén."
+        title: "Oración antes de estudiar o rendir exámenes",
+        subtitle: "Santo Tomás de Aquino · Sabiduría y Claridad Intelectual",
+        content: "Creador inefable, que de los tesoros de tu sabiduría dispusiste las jerarquías de los ángeles en admirable orden y distribuiste las partes del universo: Tú, que eres la verdadera fuente de luz y principio de sabiduría, dígnate infundir sobre las tineblas de mi entendimiento un rayo de tu claridad, apartando de mí la doble oscuridad en que nací: el pecado y la ignorancia.\n\nTú, que haces elocuente la lengua de los niños, instruye mi lengua e infunde en mis labios la gracia de tu bendición. Dame agudeza para entender, capacidad para retener, método y facilidad para aprender, sutileza para interpretar y gracia abundante para hablar. Alumbra el comienzo, dirige el progreso y corona el fin. Por Cristo nuestro Señor. Amén."
       },
       en: {
-        title: "Prayer Before Study or Work",
-        subtitle: "Saint Thomas Aquinas · For Students and Workers",
+        title: "Prayer Before Studying or Taking Exams",
+        subtitle: "Saint Thomas Aquinas · For Students and Youth",
         content: "Ineffable Creator, Who out of the treasures of Thy wisdom hast appointed celestial hierarchies and distributed the parts of the universe: Thou, Who art the true Fountain of Light and Wisdom, vouchsafe to shed upon the darkness of my intellect a ray of Thy brightness, removing from me the twofold darkness in which I was born: sin and ignorance.\n\nThou, Who makest eloquent the tongues of infants, instruct my tongue and pour upon my lips the grace of Thy blessing. Grant me keenness of understanding, capacity of memory, facility of learning, subtlety in interpreting, and copious grace in speaking. Guide the beginning, direct the progress, and complete the finish. Through Christ our Lord. Amen."
       },
       pt: {
-        title: "Oração antes do Estudo ou Trabalho",
+        title: "Oração antes de estudar ou prestar exames",
         subtitle: "São Tomás de Aquino · Para Estudantes",
         content: "Criador inefável, que dos tesouros de vossa sabedoria ordenastes os anjos e distribuístes com perfeição o universo: Vós, que sois a verdadeira fonte de luz e sabedoria, derramai sobre as trevas da minha inteligência um raio de vossa claridade, afastando de mim o pecado e a ignorância.\n\nInstruí a minha língua e derramai nos meus lábios a graça da vossa bênção. Dai-me agudeza para entender, capacidade para reter, facilidade para aprender e graça para falar. Iluminai o início, dirigi o progresso e coroai o fim. Por Cristo nosso Senhor. Amém."
       },
       it: {
-        title: "Preghiera prima dello Studio o del Lavoro",
+        title: "Preghiera prima dello Studio o degli Esami",
         subtitle: "San Tommaso d'Aquino",
         content: "Creatore ineffabile, che dai tesori della tua sapienza hai disposto mirabilmente le gerarchie degli angeli: Tu che sei la vera fonte della luce e della sapienza, degnati di infondere sulle tenebre della mia mente un raggio della tua chiarezza, allontanando da me il peccato e l'ignoranza.\n\nIstruisci la mia lingua e riversa sulle mie labbra la grazia della tua benedizione. Dammi acutezza nell'intendere, capacità nel ritenere, facilità nell'apprendere e fecondità nel parlare. Orienta l'inizio, dirigi lo svolgimento e porta a compimento la fine. Per Cristo nostro Signore. Amen."
       },
       fr: {
-        title: "Prière avant l'Étude ou le Travail",
+        title: "Prière avant l'Étude ou les Examens",
         subtitle: "Saint Thomas d'Aquin",
         content: "Créateur ineffable, qui des trésors de ta sagesse as établi l'ordre admirable de l'univers : Toi qui es la vraie source de lumière et de sagesse, daigne répandre sur les ténèbres de mon esprit un rayon de ta clarté, ôtant de moi le péché et l'ignorance.\n\nDonne-moi la pénétration pour comprendre, la mémoire pour retenir, la facilité pour apprendre et la grâce pour m'exprimer. Inspire le commencement, guide le progrès et couronne la fin. Par le Christ notre Seigneur. Amen."
       },
       pl: {
-        title: "Modlitwa przed Nauką lub Pracą",
+        title: "Modlitwa przed Nauką lub Egzaminami",
         subtitle: "Święty Tomasz z Akwinu",
         content: "Niewysłowiony Stwórco, który z darów swej mądrości tak wspaniale urządziłeś wszechświat: Ty, który jesteś prawdziwym źródłem światła i mądrości, racz rozproszyć mroki mego rozumu promieniami swej jasności, oddalając ode mnie grzech i niewiedzę.\n\nDaj mi pojętność w rozumieniu, zdolność zapamiętywania, łatwość w uczeniu się i obfitą łaskę wymowy. Pobłogosław początek, kieruj postępem i uwieńcz koniec. Przez Chrystusa Pana naszego. Amen."
       },
       de: {
-        title: "Gebet vor dem Studium oder der Arbeit",
+        title: "Gebet vor dem Studium oder Prüfungen",
         subtitle: "Heiliger Thomas von Aquin",
         content: "Unaussprechlicher Schöpfer, Quelle des Lichts und der Weisheit: Sende in die Finsternis meines Geistes einen Strahl Deiner Klarheit. Schenke mir Schärfe des Verstandes, Treue des Gedächtnisses, Leichtigkeit des Lernens und Fülle des Ausdrucks. Führe den Anfang, leite den Fortgang und vollende das Ende. Durch Christus, unseren Herrn. Amen."
       },
       tl: {
-        title: "Panalangin Bago Mag-aral o Magtrabaho",
+        title: "Panalangin Bago Mag-aral o Kumuha ng Pagsusulit",
         subtitle: "Santo Tomas de Aquino",
         content: "O Maylikha na di-masayod ang karunungan, Ikaw ang tunay na Bukal ng Liwanag at Karunungan: Itaboy Mo sa aking isipan ang dilim ng kasalanan at kamangmangan. Bigyan Mo ako ng talas ng pag-unawa, tibay ng alaala, dali sa pagkatuto, at biyaya sa pagsasalita. Gabayan Mo ang simula, patnubayan ang pagsulong, at dalhin sa kaganapan ang wakas. Sa pamamagitan ni Kristong aming Panginoon. Amen."
       }
@@ -600,10 +603,10 @@ export const CATECHISM_PRAYERS: CatechismPrayer[] = [
   },
   {
     id: "nada_te_turbe",
-    canonical_name: "Nada te Turbe",
-    latin_name: "Nihil te Perturbet",
+    canonical_name: "Oración para momentos de ansiedad e incertidumbre",
+    latin_name: "Nihil te Perturbet (Sancta Teresia)",
     suggestedMoment: "anytime",
-    order: 14,
+    order: 2,
     translations: {
       la: {
         title: "Nihil te Perturbet",
@@ -611,98 +614,122 @@ export const CATECHISM_PRAYERS: CatechismPrayer[] = [
         content: "Nihil te conturbet,\nnihil te perterreat:\nomnia transeunt,\nDeus non mutatur.\n\nPatientia omnia assequitur;\nqui Deum habet,\nnihil illi deest:\nsolus Deus sufficit.\n\nAmen."
       },
       es: {
-        title: "Nada te Turbe",
-        subtitle: "Santa Teresa de Jesús · Para Momentos de Ansiedad o Tribulación",
+        title: "Oración para momentos de ansiedad e incertidumbre (Nada te Turbe)",
+        subtitle: "Santa Teresa de Jesús · Paz Interior y Confianza",
         content: "Nada te turbe,\nnada te espante,\ntodo se pasa,\nDios no se muda.\n\nLa paciencia todo lo alcanza;\nquien a Dios tiene,\nnada le falta:\nSólo Dios basta.\n\nAmén."
       },
       en: {
-        title: "Let Nothing Disturb Thee (Nada te turbe)",
+        title: "Prayer for Moments of Anxiety and Uncertainty (Nada te turbe)",
         subtitle: "Saint Teresa of Ávila · In Times of Anxiety",
         content: "Let nothing disturb thee,\nlet nothing frighten thee,\nall things are passing,\nGod never changeth.\n\nPatience obtains all things;\nwhoever hath God\nlacketh nothing:\nGod alone sufficeth.\n\nAmen."
       },
       pt: {
-        title: "Nada te Turbe",
-        subtitle: "Santa Teresa de Ávila · Em Momentos de Inquietação",
+        title: "Oração para momentos de ansiedade e incerteza (Nada te Turbe)",
+        subtitle: "Santa Teresa de Jesús · Em Momentos de Inquietação",
         content: "Nada te perturbe,\nnada te espante,\ntudo passa,\nDeus não muda.\n\nA paciência tudo alcança;\nquem a Deus tem,\nnada lhe falta:\nSó Deus basta.\n\nAmém."
       },
       it: {
-        title: "Nulla ti Turbi",
+        title: "Preghiera per momenti di ansia e incertezza (Nulla ti Turbi)",
         subtitle: "Santa Teresa d'Avila · Nei Momenti di Ansia",
         content: "Nulla ti turbi,\nnulla ti spaventi:\ntutto passa,\nDio non cambia.\n\nLa pazienza ottiene tutto;\nchi ha Dio\nnon manca di nulla:\nSolo Dio basta.\n\nAmen."
       },
       fr: {
-        title: "Que Rien ne te Trouble",
+        title: "Prière pour les moments d'anxiété et d'incertitude",
         subtitle: "Sainte Thérèse d'Avila · Dans l'Épreuve",
         content: "Que rien ne te trouble,\nque rien ne t'effraie,\ntout passe,\nDieu ne change pas.\n\nLa patience obtient tout ;\ncelui qui possède Dieu\nne manque de rien :\nDieu seul suffit.\n\nAmen."
       },
       pl: {
-        title: "Niech Nic Cię Nie Smuta",
+        title: "Modlitwa w chwilach niepokoju i niepewności",
         subtitle: "Święta Teresa z Ávila · W Chwilach Niepokoju",
         content: "Niech nic cię nie smuci,\nniech nic cię nie przeraża,\nwszystko przemija,\nBóg się nie zmienia.\n\nCierpliwość osiąga wszystko;\ntemu, kto ma Boga,\nniczego nie brakuje:\nsam Bóg wystarcza.\n\nAmen."
       },
       de: {
-        title: "Nichts soll dich verstören",
+        title: "Gebet in Momenten der Angst und Ungewissheit",
         subtitle: "Heilige Teresa von Ávila · In Angst und Not",
         content: "Nichts soll dich verstören,\nnichts soll dich erschrecken,\nalles vergeht,\nGott bleibt derselbe.\n\nGeduld erreicht alles;\nwer Gott hat,\ndem fehlt nichts:\nGott allein genügt.\n\nAmen."
       },
       tl: {
-        title: "Huwag Mabagabag (Nada te turbe)",
-        subtitle: "Santa Teresa ng Ávila",
+        title: "Panalangin sa Panahon ng Pagkabalisa at Pag-aalinlangan",
+        subtitle: "Santa Teresa ng Hesus",
         content: "Huwag kang mabagabag,\nhuwag kang matakot,\nang lahat ay lumilipas,\nang Diyos ay hindi nagbabago.\n\nSa pagtitiyaga nakakamit ang lahat;\nang may Diyos sa puso\nay walang pagkukulang:\nDiyos lamang ang sapat.\n\nAmen."
       }
     }
   },
   {
     id: "oratio_puritatis_acutis",
-    canonical_name: "Oración de Pureza y Fidelidad",
-    latin_name: "Oratio de Puritate (Beatus Carolus Acutis)",
+    canonical_name: "Oración por la vocación, pureza y amistad verdadera",
+    latin_name: "Oratio pro Vocatione et Puritate (S. Carolus Acutis / S. Ioannes Paulus II)",
     suggestedMoment: "anytime",
-    order: 15,
+    order: 3,
     translations: {
       la: {
-        title: "Oratio de Puritate et Fidelitate",
-        subtitle: "Traditio Ecclesiae · Beatus Carolus Acutis",
-        content: "Domine Iesu Christe, concede mihi cor purum, liberum et fidele. Sicut beatus Carolus nos docuit, fiat Sanctissima Eucharistia via mea directa ad Caelum.\n\nCustodi oculos meos, mentem meam et corpus meum tamquam templum Spiritus Sancti. Da mihi gratiam ut non sim imitator vanitatum mundi, sed exemplar authenticum tuae caritatis. Maria, Mater purissima, protege me semper. Amen."
+        title: "Oratio pro Vocatione, Puritate et Vera Amicitia",
+        subtitle: "Sanctus Carolus Acutis · Sanctus Ioannes Paulus II",
+        content: "Domine Iesu Christe, concede mihi cor purum, liberum et fidele. Sicut Sanctus Carolus Acutis et Sanctus Ioannes Paulus II nos docuerunt, fiat Sanctissima Eucharistia via mea directa ad Caelum.\n\nCustodi oculos meos, mentem meam et corpus meum tamquam templum Spiritus Sancti. Da mihi gratiam cognoscendi vocationem meam et inveniendi amicitias veras in luce tua; ut non sim imitator vanitatum mundi, sed exemplar authenticum tuae caritatis. Maria, Mater purissima, protege me semper. Amen."
       },
       es: {
-        title: "Oración de Pureza y Fidelidad",
-        subtitle: "Juventud Católica · Inspirada en el Beato Carlo Acutis",
-        content: "Señor Jesús, concédeme un corazón puro, libre y fiel. Como nos enseñó el beato Carlo Acutis, que la Santa Eucaristía sea siempre mi autopista hacia el Cielo.\n\nGuarda mis ojos, mis pensamientos y mi cuerpo como templo vivo del Espíritu Santo. Líbrame de las ilusiones vacías del mundo y de ser una fotocopia; hazme el original que soñaste con amor desde la eternidad. Santa María, Madre de la Pureza, y San Carlo Acutis, rueguen por mí. Amén."
+        title: "Oración por la vocación, pureza y amistad verdadera",
+        subtitle: "San Carlo Acutis / San Juan Pablo II · Juventud Católica",
+        content: "Señor Jesús, concédeme un corazón puro, libre y valiente. Como nos enseñaron San Carlo Acutis y San Juan Pablo II («¡No tengan miedo de abrir de par en par las puertas a Cristo!»), que la Santa Eucaristía sea siempre mi autopista hacia el Cielo.\n\nIlumina mi camino para descubrir mi vocación, bendice mi vida con amistades verdaderas que me acerquen a Ti, y guarda mis ojos, mis pensamientos y mi cuerpo como templo vivo del Espíritu Santo. Líbrame de ser una fotocopia de las modas del mundo; hazme el original que soñaste con amor desde la eternidad. Santa María, San Juan Pablo II y San Carlo Acutis, rueguen por mí. Amén."
       },
       en: {
-        title: "Prayer for Purity and Faithfulness",
-        subtitle: "Catholic Youth · Inspired by Blessed Carlo Acutis",
-        content: "Lord Jesus, grant me a pure, courageous, and faithful heart. As Blessed Carlo Acutis taught us, may the Holy Eucharist always be my highway to Heaven.\n\nGuard my eyes, my thoughts, and my body as a living temple of the Holy Spirit. Deliver me from the empty illusions of this world and from living as a mere photocopy; make me the authentic original you lovingly dreamed from all eternity. Holy Mary, Mother of Purity, and Blessed Carlo Acutis, pray for me. Amen."
+        title: "Prayer for Vocation, Purity and True Friendship",
+        subtitle: "St. Carlo Acutis / St. John Paul II · Catholic Youth",
+        content: "Lord Jesus, grant me a pure, courageous, and faithful heart. As Saint Carlo Acutis and Saint John Paul II taught us ('Do not be afraid! Open wide the doors to Christ!'), may the Holy Eucharist always be my highway to Heaven.\n\nIlluminate my path to discern my vocation, bless my life with true friendships rooted in faith, and guard my eyes, thoughts, and body as a living temple of the Holy Spirit. Deliver me from living as a mere photocopy; make me the authentic original You lovingly dreamed from all eternity. Holy Mary, Saint John Paul II, and Saint Carlo Acutis, pray for me. Amen."
       },
       pt: {
-        title: "Oração de Pureza e Fidelidade",
-        subtitle: "Juventude Católica · Beato Carlo Acutis",
-        content: "Senhor Jesus, concedei-me um coração puro, livre e fiel. Como nos ensinou o beato Carlo Acutis, que a Eucaristia seja a minha autoestrada para o Céu.\n\nGuardai meus olhos, pensamentos e corpo como templo do Espírito Santo. Livrai-me de ser uma fotocópia e fazei-me o original que sonhastes para a vossa glória. Virgem Maria e Beato Carlo Acutis, rogai por nós. Amém."
+        title: "Oração pela vocação, pureza e amizade verdadeira",
+        subtitle: "São Carlo Acutis / São João Paulo II",
+        content: "Senhor Jesus, concedei-me um coração puro, livre e fiel. Como nos ensinaram São Carlo Acutis e São João Paulo II, que a Eucaristia seja a minha autoestrada para o Céu.\n\nIluminai minha vocação, abençoai-me com amizades verdadeiras e guardai meus olhos, pensamentos e corpo como templo do Espírito Santo. Livrai-me de ser uma fotocópia e fazei-me o original que sonhastes para a vossa glória. Amém."
       },
       it: {
-        title: "Preghiera per la Purezza e Fedeltà",
-        subtitle: "Gioventù Cattolica · Beato Carlo Acutis",
-        content: "Signore Gesù, donami un cuore puro, limpido e fedele. Come ci ha insegnato il beato Carlo Acutis, che la Santa Eucaristia sia sempre la mia autostrada per il Cielo.\n\nCustodisci i miei occhi, i miei pensieri e il mio corpo come tempio dello Spirito Santo. Liberami dall'essere una fotocopia e rendimi l'originale che hai sognato dall'eternità. Beato Carlo Acutis, prega per me. Amen."
+        title: "Preghiera per la vocazione, purezza e vera amicizia",
+        subtitle: "San Carlo Acutis / San Giovanni Paolo II",
+        content: "Signore Gesù, donami un cuore puro, limpido e fedele. Come ci hanno insegnato San Carlo Acutis e San Giovanni Paolo II, che la Santa Eucaristia sia sempre la mia autostrada per il Cielo.\n\nIllumina la mia vocazione, donami amicizie vere e custodisci i miei occhi, i miei pensieri e il mio corpo come tempio dello Spirito Santo. Liberami dall'essere una fotocopia e rendimi l'originale che hai sognato dall'eternità. Amen."
       },
       fr: {
-        title: "Prière pour la Pureté et la Fidélité",
-        subtitle: "Jeunesse Chrétienne · Bienheureux Carlo Acutis",
-        content: "Seigneur Jésus, donne-moi un cœur pur, libre et fidèle. Comme nous l'a enseigné le bienheureux Carlo Acutis, que la Sainte Eucharistie soit mon autoroute pour le Ciel.\n\nGarde mes yeux, mes pensées et mon corps comme sanctuaire de l'Esprit Saint. Fais que je ne sois pas une photocopie, mais l'original que Tu as voulu. Bienheureux Carlo Acutis, prie pour nous. Amen."
+        title: "Prière pour la vocation, la pureté et l'amitié véritable",
+        subtitle: "Saint Carlo Acutis / Saint Jean-Paul II",
+        content: "Seigneur Jésus, donne-moi un cœur pur, libre et fidèle. Comme nous l'ont enseigné Saint Carlo Acutis et Saint Jean-Paul II, que la Sainte Eucharistie soit mon autoroute pour le Ciel.\n\nÉclaire ma vocation, bénis-moi par des amitiés vraies et garde mes yeux, mes pensées et mon corps comme sanctuaire de l'Esprit Saint. Fais que je ne sois pas une photocopie, mais l'original que Tu as voulu. Amen."
       },
       pl: {
-        title: "Modlitwa o Czystość i Wierność",
-        subtitle: "Młodzież Katolicka · Błogosławiony Carlo Acutis",
-        content: "Panie Jezu, daj mi serce czyste, mężne i wierne. Jak uczył nas błogosławiony Carlo Acutis, niech Eucharystia będzie moją autostradą do Nieba.\n\nStrzeż moich oczu, myśli i ciała jako świątyni Ducha Świętego. Spraw, bym nie stał się kserokopią, lecz autentycznym oryginałem, jakim mnie stworzyłeś. Błogosławiony Carlo Acutis, módl się za mną. Amen."
+        title: "Modlitwa o powołanie, czystość i prawdziwą przyjaźń",
+        subtitle: "Św. Carlo Acutis / Św. Jan Paweł II",
+        content: "Panie Jezu, daj mi serce czyste, mężne i wierne. Jak uczyli nas św. Carlo Acutis i św. Jan Paweł II, niech Eucharystia będzie moją autostradą do Nieba.\n\nOświeć moje powołanie, obdarz prawdziwą przyjaźnią i strzeż moich oczu, myśli i ciała jako świątyni Ducha Świętego. Spraw, bym nie stał się kserokopią, lecz autentycznym oryginałem. Amen."
       },
       de: {
-        title: "Gebet um Reinheit und Treue",
-        subtitle: "Katholische Jugend · Seliger Carlo Acutis",
-        content: "Herr Jesus Christus, schenke mir ein reines, freies und treues Herz. Wie uns der selige Carlo Acutis lehrte, sei die Heilige Eucharistie meine Autobahn in den Himmel.\n\nBewahre meine Augen, Gedanken und meinen Leib als Tempel des Heiligen Geistes. Lass mich keine Fotokopie sein, sondern das Original, das Du liebst. Seliger Carlo Acutis, bitte für mich. Amen."
+        title: "Gebet um Berufung, Reinheit und wahre Freundschaft",
+        subtitle: "Hl. Carlo Acutis / Hl. Johannes Paul II.",
+        content: "Herr Jesus Christus, schenke mir ein reines, freies und treues Herz. Wie uns der heilige Carlo Acutis und der heilige Johannes Paul II. lehrten, sei die Heilige Eucharistie meine Autobahn in den Himmel.\n\nErleuchte meine Berufung, schenke mir wahre Freundschaften und bewahre mich als Tempel des Heiligen Geistes. Lass mich keine Fotokopie sein, sondern das Original, das Du liebst. Amen."
       },
       tl: {
-        title: "Panalangin para sa Kalinisan ng Puso at Katapatan",
-        subtitle: "Kabataang Katoliko · Beato Carlo Acutis",
-        content: "Panginoong Hesus, pagkalooban Mo ako ng dalisay, malaya, at tapat na puso. Tulad ng itinuro ng Pinagpalang Carlo Acutis, nawa'y ang Banal na Eukaristiya ang maging daan ko patungo sa Langit.\n\nIngatan Mo ang aking paningin, pag-iisip, at katawan bilang templo ng Espiritu Santo. Tulungan Mo akong huwag maging huwad na kopya, kundi ang orihinal na nilikha Mo para sa Iyong kaluwalhatian. Beato Carlo Acutis, ipanalangin mo ako. Amen."
+        title: "Panalangin para sa Bokasyon, Kalinisan ng Puso at Tunay na Pagkakaibigan",
+        subtitle: "San Carlo Acutis / San Juan Pablo II",
+        content: "Panginoong Hesus, pagkalooban Mo ako ng dalisay, malaya, at tapat na puso. Tulad ng itinuro nina San Carlo Acutis at San Juan Pablo II, nawa'y ang Banal na Eukaristiya ang maging daan ko patungo sa Langit.\n\nTanglawan Mo ang aking bokasyon, biyayaan ng tunay na pagkakaibigan, at tulungan Mo akong huwag maging huwad na kopya, kundi ang orihinal na nilikha Mo. Amen."
+      }
+    }
+  },
+  {
+    id: "guia_confesion_juvenil",
+    canonical_name: "Guía Breve de Preparación para la Confesión (Examen de Conciencia Juvenil)",
+    latin_name: "Examen Conscientiae Iuvenum",
+    suggestedMoment: "anytime",
+    order: 4,
+    translations: {
+      la: {
+        title: "Examen Conscientiae Iuvenum",
+        subtitle: "Praeparatio ad Sacramentum Poenitentiae",
+        content: "1. Coram Deo: Num orationem cotidianam et Sanctam Missam dominicam neglexi?\n2. Erga parentes et magistros: Num honorem, oboedientiam et gratitudinem eis praestiti?\n3. In studiis et officiis: Num cum honestate et diligentia laboravi, mendacium et fraudem fugiens?\n4. Erga proximum et amicos: Num veritatem, puritatem cordis et caritatem in verbis et in retibus socialibus servavi?\n\nActus Contritionis: Deus meus, ex toto corde paenitet me omnium meorum peccatorum, eaque detestor, quia peccando non solum poenas a Te iuste statutas proméritus sum, sed praesertim quia offendi Te, summum bonum, ac dignum qui super omnia diligaris. Ideo firmiter propono, adiuvante gratia Tua, de cetero me non peccaturum peccandique occasiones próximas fugiturum. Amen."
+      },
+      es: {
+        title: "Guía Breve de Preparación para la Confesión (Examen de Conciencia Juvenil)",
+        subtitle: "Pastoral Educativa · Los 5 Pasos para una Buena Confesión",
+        content: "PASOS PARA UNA BUENA CONFESIÓN:\n1. Examen de Conciencia · 2. Dolor de los pecados · 3. Propósito de enmienda · 4. Decir los pecados al sacerdote · 5. Cumplir la penitencia.\n\nEXAMEN DE CONCIENCIA JUVENIL:\n• Relación con Dios: ¿He dedicado tiempo diario a la oración? ¿He participado con devoción en la Santa Misa dominical? ¿He usado el nombre de Dios con respeto?\n• Familia y Estudio: ¿He honrado y escuchado a mis padres y profesores? ¿He sido honesto y responsable en mis estudios y exámenes sin recurrir al engaño?\n• Amistad y Prójimo: ¿He guardado respeto, lealtad y caridad en mis palabras y redes sociales, evitando críticas, envidias o burlas? ¿He perdonado de corazón?\n• Pureza e Integridad: ¿He cuidado la pureza de mi mirada, pensamientos y afectos como templo del Espíritu Santo?\n\nACTO DE CONTRICIÓN:\nSeñor mío, Jesucristo, Dios y Hombre verdadero, me pesa de todo corazón haber pecado, porque he merecido el infierno y he perdido el cielo, pero sobre todo porque te ofendí a Ti, que eres tan bueno y que tanto me amas. Propongo firmemente, con tu gracia, enmendarme y alejarme de las ocasiones de pecar, confesarme y cumplir la penitencia. Amén."
+      },
+      en: {
+        title: "Brief Guide to Preparation for Confession (Youth Examination of Conscience)",
+        subtitle: "Educational Pastoral · 5 Steps for a Good Confession",
+        content: "5 STEPS FOR A GOOD CONFESSION:\n1. Examination of Conscience · 2. Sorrow for sins · 3. Firm purpose of amendment · 4. Confessing sins to the priest · 5. Performing the penance.\n\nYOUTH EXAMINATION OF CONSCIENCE:\n• Relationship with God: Have I prayed daily and attended Sunday Mass devoutly?\n• Family & Studies: Have I respected my parents and teachers? Have I been honest and diligent in my studies and exams?\n• Friendship & Neighbor: Have I practiced charity, kindness, and truth in my words and on social media?\n• Purity & Integrity: Have I guarded my eyes, mind, and heart as a temple of the Holy Spirit?\n\nACT OF CONTRITION:\nO my God, I am heartily sorry for having offended Thee, and I detest all my sins because of Thy just punishments, but most of all because they offend Thee, my God, who art all good and deserving of all my love. I firmly resolve with the help of Thy grace to sin no more and to avoid the near occasion of sin. Amen."
       }
     }
   }
@@ -712,8 +739,12 @@ export function getCatechismPrayers(): CatechismPrayer[] {
   return CATECHISM_PRAYERS;
 }
 
+export function getYouthPastoralPrayers(): CatechismPrayer[] {
+  return YOUTH_PASTORAL_PRAYERS;
+}
+
 export function getCatechismPrayer(id: string): CatechismPrayer | undefined {
-  return CATECHISM_PRAYERS.find(p => p.id === id);
+  return CATECHISM_PRAYERS.find(p => p.id === id) || YOUTH_PASTORAL_PRAYERS.find(p => p.id === id);
 }
 
 export function getCatechismPrayerData(id: string, locale: string = 'es', useLatin: boolean = false): CatechismPrayerTranslation | undefined {

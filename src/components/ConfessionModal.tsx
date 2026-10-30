@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, Shield, BookOpen, Check, Heart, CheckSquare, Square, ChevronRight } from "lucide-react";
-import { getConfessionGuide, type ConfessionGuideData } from "@/lib/confession";
+import { X, Heart, CheckSquare, Square, ChevronRight } from "lucide-react";
+import { getConfessionGuide } from "@/lib/confession";
 
 interface ConfessionModalProps {
   isOpen: boolean;

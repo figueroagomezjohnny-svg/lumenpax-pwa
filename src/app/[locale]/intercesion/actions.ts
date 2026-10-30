@@ -22,6 +22,7 @@ export interface GlobalCauseItem {
   is_public: boolean;
   translations_json?: Record<string, { title: string; description: string }> | null;
   is_granted?: boolean;
+  reports_count?: number;
 }
 
 export interface ClosedCircleItem {
@@ -35,6 +36,7 @@ export interface ClosedCircleItem {
   is_public: boolean;
   is_global_cause: boolean;
   is_granted?: boolean;
+  reports_count?: number;
 }
 
 const FALLBACK_GLOBAL_CAUSES: Record<string, Array<{
@@ -231,31 +233,45 @@ export async function getGlobalCausesAction(locale: string = 'es'): Promise<Glob
       return fallbacks;
     }
 
-    return data.map((item) => {
-      let finalTitle = item.title;
-      let finalDesc = item.description;
+    return data
+      .filter((item) => {
+        const rep =
+          item.translations_json && typeof item.translations_json === 'object' && typeof (item.translations_json as Record<string, unknown>).reports_count === 'number'
+            ? ((item.translations_json as Record<string, unknown>).reports_count as number)
+            : 0;
+        return rep < 3;
+      })
+      .map((item) => {
+        let finalTitle = item.title;
+        let finalDesc = item.description;
+        let reportsCount = 0;
 
-      if (item.translations_json && typeof item.translations_json === 'object') {
-        const trans = item.translations_json[normLocale] || item.translations_json['es'];
-        if (trans && typeof trans === 'object') {
-          if (trans.title) finalTitle = trans.title;
-          if (trans.description) finalDesc = trans.description;
+        if (item.translations_json && typeof item.translations_json === 'object') {
+          const transObj = item.translations_json as Record<string, unknown>;
+          if (typeof transObj.reports_count === 'number') {
+            reportsCount = transObj.reports_count;
+          }
+          const trans = (transObj[normLocale] || transObj['es']) as { title?: string; description?: string } | undefined;
+          if (trans && typeof trans === 'object') {
+            if (trans.title) finalTitle = trans.title;
+            if (trans.description) finalDesc = trans.description;
+          }
         }
-      }
 
-      return {
-        id: item.id,
-        category_key: item.category_key,
-        title: finalTitle,
-        description: finalDesc,
-        prayers_count: item.prayers_count || 1,
-        candles_count: item.candles_count || 1,
-        created_at: item.created_at,
-        is_global_cause: true,
-        is_public: true,
-        translations_json: item.translations_json,
-      };
-    });
+        return {
+          id: item.id,
+          category_key: item.category_key,
+          title: finalTitle,
+          description: finalDesc,
+          prayers_count: item.prayers_count || 1,
+          candles_count: item.candles_count || 1,
+          created_at: item.created_at,
+          is_global_cause: true,
+          is_public: true,
+          translations_json: item.translations_json,
+          reports_count: reportsCount,
+        };
+      });
   } catch (err) {
     console.error('[Intercesión] Error al cargar Causas del Mundo:', err);
     return fallbacks;
@@ -282,7 +298,7 @@ export async function getJoinedCirclesAction(ids: string[]): Promise<ClosedCircl
     return data.map((item) => {
       const isGranted =
         item.category_key === 'thanksgiving' ||
-        Boolean(item.translations_json && typeof item.translations_json === 'object' && (item.translations_json as any).is_granted);
+        Boolean(item.translations_json && typeof item.translations_json === 'object' && (item.translations_json as Record<string, unknown>).is_granted);
 
       return {
         id: item.id,
@@ -352,7 +368,7 @@ export async function getIntentionByIdAction(
 
     const isGranted =
       data.category_key === 'thanksgiving' ||
-      Boolean(data.translations_json && typeof data.translations_json === 'object' && (data.translations_json as any).is_granted);
+      Boolean(data.translations_json && typeof data.translations_json === 'object' && (data.translations_json as Record<string, unknown>).is_granted);
 
     return {
       id: data.id,
@@ -541,6 +557,7 @@ export async function declareGraceGrantedAction(
   id: string,
   userToken?: string
 ): Promise<{ success: boolean; error?: string }> {
+  void userToken;
   if (!id || typeof id !== 'string') {
     return { success: false, error: 'ID de intención inválido.' };
   }
@@ -585,4 +602,65 @@ export async function declareGraceGrantedAction(
     return { success: false, error: 'Error inesperado al declarar gracia.' };
   }
 }
+
+/**
+ * Server Action para reporte comunitario discreto ([ ⚑ Reportar ]).
+ * Incrementa el contador reports_count; si acumula 3 reportes,
+ * se oculta preventivamente del muro público hasta ser revisada en /admin.
+ */
+export async function reportIntentionAction(
+  id: string
+): Promise<{ success: boolean; reportsCount: number; hidden: boolean }> {
+  if (!id || typeof id !== 'string') {
+    return { success: false, reportsCount: 0, hidden: false };
+  }
+
+  if (id.startsWith('global-cause-')) {
+    return { success: true, reportsCount: 1, hidden: false };
+  }
+
+  try {
+    const { data: current, error: getError } = await supabaseAdmin
+      .from('intentions')
+      .select('id, translations_json, is_public')
+      .eq('id', id)
+      .maybeSingle();
+
+    if (getError || !current) {
+      return { success: true, reportsCount: 1, hidden: false };
+    }
+
+    const rawTrans =
+      current.translations_json && typeof current.translations_json === 'object'
+        ? (current.translations_json as Record<string, unknown>)
+        : {};
+    const prevReports = typeof rawTrans.reports_count === 'number' ? rawTrans.reports_count : 0;
+    const nextReports = prevReports + 1;
+    const shouldHide = nextReports >= 3;
+
+    const updatedTrans = {
+      ...rawTrans,
+      reports_count: nextReports,
+      last_reported_at: new Date().toISOString(),
+    };
+
+    await supabaseAdmin
+      .from('intentions')
+      .update({
+        translations_json: updatedTrans,
+        ...(shouldHide ? { is_public: false } : {}),
+      })
+      .eq('id', id);
+
+    return {
+      success: true,
+      reportsCount: nextReports,
+      hidden: shouldHide,
+    };
+  } catch (err) {
+    console.error('[Intercesión] Error en reportIntentionAction:', err);
+    return { success: true, reportsCount: 1, hidden: false };
+  }
+}
+
 

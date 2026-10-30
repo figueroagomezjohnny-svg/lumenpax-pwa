@@ -4,21 +4,20 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Edit2, Shield, Crown, Info, User, Search, Pencil, MapPin, Calendar, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, Sparkles, HelpCircle } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, User, Search, Pencil, MapPin, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, Sparkles, HelpCircle } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import { getLiturgicalSeasonColor, type DailyLiturgy } from '@/lib/liturgy';
 import ConfessionModal from '@/components/ConfessionModal';
 import SanctuaryGuideModal from '@/components/SanctuaryGuideModal';
 import { countryDevotionMap, type SaintRecord, formatSaintTitle, applyPinnedSaintsOrder, fuzzySearchSaints, fuzzySearchStrings } from '@/lib/saints';
-import { trackCandleLit, lightCandleAction } from '@/app/actions';
+import { lightCandleAction } from '@/app/actions';
 import { supabase } from '@/lib/supabase/client';
 import LiturgyModal from '@/components/LiturgyModal';
 import LiturgicalImage from '@/components/LiturgicalImage';
 import { getCustodyTexts } from '@/lib/custody-i18n';
 import Onboarding from '@/components/Onboarding';
 import DelayedInstallToast from '@/components/DelayedInstallToast';
-import DevocionarioModal from '@/components/DevocionarioModal';
 import ToolsGuideModal from '@/components/ToolsGuideModal';
 import ReminderConsentModal from '@/components/ReminderConsentModal';
 import RemindersManagerModal from '@/components/RemindersManagerModal';
@@ -381,7 +380,7 @@ export default function AltarClient({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    setActiveReminders(getReminders());
+    queueMicrotask(() => setActiveReminders(getReminders()));
     const handleSync = () => setActiveReminders(getReminders());
     window.addEventListener(REMINDERS_CHANGED_EVENT, handleSync);
     const stopTicker = startPrayerRemindersTicker(locale);
@@ -393,8 +392,85 @@ export default function AltarClient({
 
   // Estado del Devocionario Personal (Mañana y Noche)
   const [isMorningHour, setIsMorningHour] = useState<boolean>(true);
-  const [devocionarioOpen, setDevocionarioOpen] = useState(false);
-  const [devocionarioMode, setDevocionarioMode] = useState<'morning' | 'night'>('morning');
+  const [showFreeAccessNotice, setShowFreeAccessNotice] = useState(false);
+  const [liveLiturgy, setLiveLiturgy] = useState<DailyLiturgy | undefined>(liturgy);
+
+  // Sincronización en vivo de fecha y liturgia con la zona horaria real del dispositivo
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    const localIso = `${y}-${m}-${d}`;
+    const localMmdd = `${m}-${d}`;
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+
+    fetch(`/api/liturgy?locale=${encodeURIComponent(locale)}&date=${localIso}&tz=${encodeURIComponent(tz)}`)
+      .then(res => (res.ok ? res.json() : null))
+      .then((data: DailyLiturgy | null) => {
+        if (data) {
+          const catalogMatch = initialSaints?.find(s => s.feast_date === localMmdd);
+          const isGenericWeekday =
+            !data.celebrationTitle ||
+            data.celebrationTitle === data.seasonName ||
+            data.celebrationTitle.toLowerCase().includes(data.seasonName.toLowerCase());
+          if (catalogMatch && isGenericWeekday) {
+            setLiveLiturgy({
+              ...data,
+              celebrationTitle: `${data.celebrationTitle} · ${formatSaintTitle(catalogMatch.title, locale)}`,
+              optionalCelebrationTitle: formatSaintTitle(catalogMatch.title, locale)
+            });
+          } else {
+            setLiveLiturgy(data);
+          }
+        }
+      })
+      .catch(() => {});
+  }, [locale, initialSaints]);
+
+  // Aviso semanal sereno de "Edición Fundacional de Acceso Libre" (máximo 1 vez cada 7 días)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+      const lastTsRaw = localStorage.getItem('lastFreeAccessNoticeTimestamp');
+      const now = Date.now();
+      if (!lastTsRaw || isNaN(Number(lastTsRaw)) || now - Number(lastTsRaw) >= SEVEN_DAYS_MS) {
+        queueMicrotask(() => setShowFreeAccessNotice(true));
+        localStorage.setItem('lastFreeAccessNoticeTimestamp', String(now));
+      }
+    } catch {}
+  }, []);
+
+  const handleDismissFreeAccessNotice = () => {
+    setShowFreeAccessNotice(false);
+    try {
+      localStorage.setItem('lastFreeAccessNoticeTimestamp', String(Date.now()));
+    } catch {}
+  };
+
+  // Geolocalización Real Activa para Iglesias Católicas Cercanas
+  const handleLocateNearbyChurch = useCallback(() => {
+    const fallbackUrl = 'https://www.google.com/maps/search/?api=1&query=Iglesia+Catolica';
+    if (typeof window === 'undefined' || !('geolocation' in navigator)) {
+      window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+        const exactUrl = `https://www.google.com/maps/search/Iglesia+Catolica/@${lat},${lng},15z`;
+        window.open(exactUrl, '_blank', 'noopener,noreferrer');
+      },
+      () => {
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      },
+      { enableHighAccuracy: true, timeout: 6000, maximumAge: 60000 }
+    );
+  }, []);
 
   useEffect(() => {
     const updateHour = () => {
@@ -405,11 +481,6 @@ export default function AltarClient({
     const interval = setInterval(updateHour, 60000);
     return () => clearInterval(interval);
   }, []);
-
-  const openDevocionario = (mode: 'morning' | 'night') => {
-    setDevocionarioMode(mode);
-    setDevocionarioOpen(true);
-  };
 
   const categories = [
     { id: 'health', label: dict?.Categories?.health || 'Salud y Sanación' },
@@ -457,7 +528,7 @@ export default function AltarClient({
     try {
       const onboardingDone = localStorage.getItem('lumenpax_onboarding_completed') === 'true';
       if (!onboardingDone) {
-        setShowOnboarding(true);
+        queueMicrotask(() => setShowOnboarding(true));
       }
 
       const storedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
@@ -567,12 +638,12 @@ export default function AltarClient({
           
           const candleIntention = parsed.find(item => item.type === 'cirio');
           if (candleIntention) {
-            const isCustodio = typeof window !== 'undefined' && localStorage.getItem('lumenpax_is_custodio') === 'true';
+            const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || localStorage.getItem('lumenpax_is_custodio') === 'true');
             if (candleIntention.expiresAt) {
               const expDate = new Date(candleIntention.expiresAt);
               setIsCandleLit(new Date() < expDate);
             } else if (candleIntention.date) {
-              // Retrocompatibilidad: 9 días para custodios, 24 horas para usuarios generales
+              // Retrocompatibilidad: 9 días para custodios / edición fundacional, 24 horas para usuarios generales
               const duration = isCustodio ? 9 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
               const expDate = new Date(new Date(candleIntention.date).getTime() + duration);
               setIsCandleLit(new Date() < expDate);
@@ -750,9 +821,9 @@ export default function AltarClient({
         } catch {
           saved = []; // almacenamiento corrupto: se reinicia sin romper el altar
         }
-        const isCustodio = typeof window !== 'undefined' && localStorage.getItem('lumenpax_is_custodio') === 'true';
+        const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || localStorage.getItem('lumenpax_is_custodio') === 'true');
         const candleDurationMs = isCustodio
-          ? 9 * 24 * 60 * 60 * 1000 // 9 días seguidos para custodios (durante las novenas)
+          ? 9 * 24 * 60 * 60 * 1000 // 9 días seguidos para custodios / edición fundacional
           : 24 * 60 * 60 * 1000;    // 24 horas para usuarios en general
 
         const newIntention: PersonalIntention = {
@@ -830,7 +901,7 @@ export default function AltarClient({
     }
     setIsCandleLit(true);
 
-    const isCustodio = typeof window !== 'undefined' && localStorage.getItem('lumenpax_is_custodio') === 'true';
+    const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || localStorage.getItem('lumenpax_is_custodio') === 'true');
     const candleDurationMs = isCustodio ? 9 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
     const expiresAt = new Date(Date.now() + candleDurationMs).toISOString();
 
@@ -885,7 +956,7 @@ export default function AltarClient({
       .catch(() => {});
   }, [locale, country]);
 
-  const startCandleHold = useCallback((e: React.PointerEvent) => {
+  const startCandleHold = useCallback(() => {
     if (isCandleLit) return;
     setIsHoldingCandle(true);
     holdStartRef.current = Date.now();
@@ -910,7 +981,7 @@ export default function AltarClient({
     holdAnimRef.current = requestAnimationFrame(step);
   }, [isCandleLit, handleDirectCandleLight]);
 
-  const cancelCandleHold = useCallback((e?: React.PointerEvent) => {
+  const cancelCandleHold = useCallback(() => {
     if (!isHoldingCandle) return;
     if (holdAnimRef.current) {
       cancelAnimationFrame(holdAnimRef.current);
@@ -1145,62 +1216,110 @@ export default function AltarClient({
               </div>
             )}
 
-            {/* Estandarte / Cinta del Calendario Litúrgico Oficial */}
-            {liturgy && (
+            {/* Aviso Semanal Sereno: Edición Fundacional de Acceso Libre (máx 1 vez cada 7 días) */}
+            {showFreeAccessNotice && (
+              <div className="relative z-20 w-full max-w-sm sm:max-w-md lg:max-w-lg mx-auto px-1 shrink-0 animate-in fade-in duration-300">
+                <div className="p-4 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D4AF37]/50 shadow-md relative space-y-1.5">
+                  <button
+                    type="button"
+                    onClick={handleDismissFreeAccessNotice}
+                    className="absolute top-3 right-3 p-1 rounded-lg text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5] transition-colors cursor-pointer"
+                    aria-label="Cerrar aviso"
+                  >
+                    <X size={16} />
+                  </button>
+                  <div className="flex items-center gap-2 pr-6 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-base">
+                    <Sparkles size={16} className="shrink-0 text-[#D4AF37]" />
+                    <span>
+                      {locale === 'en'
+                        ? 'Foundational Open Access Edition'
+                        : locale === 'pt'
+                        ? 'Edição Fundacional de Acesso Livre'
+                        : locale === 'it'
+                        ? 'Edizione Fondazionale ad Accesso Libero'
+                        : locale === 'fr'
+                        ? 'Édition Fondatrice en Accès Libre'
+                        : locale === 'pl'
+                        ? 'Edycja Założycielska z Wolnym Dostępem'
+                        : 'Edición Fundacional de Acceso Libre'}
+                    </span>
+                  </div>
+                  <p className="text-base text-[#18181B] dark:text-[#F4F4F5] font-serif leading-relaxed">
+                    {locale === 'en'
+                      ? 'To accompany your prayer life in this time of grace, all contemplative tools of LumenPax (background Choral Audio, Perpetual Candle, and Sacred Downloads) are completely open and free for you until December 31. Starting in January, you may choose to sustain this work as a Custodian.'
+                      : locale === 'pt'
+                      ? 'Para acompanhar sua vida de oração neste tempo de graça, todas as ferramentas contemplativas do LumenPax (Áudio Coral em segundo plano, Círio Perpétuo e Downloads Sacros) estão completamente abertas e gratuitas para você até 31 de dezembro. A partir de janeiro, você poderá optar por sustentar esta obra como Custódio.'
+                      : locale === 'it'
+                      ? 'Per accompagnare la tua vita di preghiera in questo tempo di grazia, tutti gli strumenti contemplativi di LumenPax (Audio Corale in sottofondo, Cero Perpetuo e Download Sacri) sono completamente aperti e gratuiti per te fino al 31 dicembre. A partire da gennaio, potrai scegliere di sostenere quest’opera come Custode.'
+                      : locale === 'fr'
+                      ? 'Pour accompagner votre vie de prière en ce temps de grâce, tous les outils contemplatifs de LumenPax (Audio Choral en arrière-plan, Cierge Perpétuel et Téléchargements Sacrés) vous sont entièrement ouverts et gratuits jusqu’au 31 décembre. À partir de janvier, vous pourrez choisir de soutenir cette œuvre en tant que Gardien.'
+                      : locale === 'pl'
+                      ? 'Aby towarzyszyć Twojemu życiu modlitewnemu w tym czasie łaski, wszystkie narzędzia kontemplacyjne LumenPax (Chóralne Audio w tle, Wieczna Świeca i Święte Materiały do pobrania) są dla Ciebie całkowicie otwarte i bezpłatne do 31 grudnia. Od stycznia będziesz mógł wesprzeć to dzieło jako Kustosz.'
+                      : 'Para acompañar tu vida de oración en este tiempo de gracia, todas las herramientas contemplativas de LumenPax (Audio Coral en segundo plano, Cirio Perpetuo y Descargables Sacros) están completamente abiertas y gratuitas para ti hasta el 31 de diciembre. A partir de enero, podrás optar por sostener esta obra como Custodio.'}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Estandarte / Cinta del Calendario Litúrgico Oficial ("Hoy en la Iglesia Católica") */}
+            {liveLiturgy && (
               <div className="relative z-20 w-full max-w-sm sm:max-w-md lg:max-w-lg mx-auto px-1 shrink-0">
                 <button
                   type="button"
                   onClick={() => setLiturgyModalOpen(true)}
                   className="w-full group flex items-center justify-between gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl border transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-sm hover:shadow-md"
                   style={{
-                    backgroundColor: `${liturgy.hex}14`,
-                    borderColor: `${liturgy.hex}45`,
-                    boxShadow: `0 2px 10px ${liturgy.hex}15`
+                    backgroundColor: `${liveLiturgy.hex}14`,
+                    borderColor: `${liveLiturgy.hex}45`,
+                    boxShadow: `0 2px 10px ${liveLiturgy.hex}15`
                   }}
-                  title="Toca para conocer el tiempo litúrgico y significado del color"
+                  title="Toca para conocer el tiempo litúrgico y significado del color en la Iglesia Católica"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     {/* Orbe litúrgico con anillo palpitante */}
                     <div className="relative flex items-center justify-center shrink-0 w-3.5 h-3.5">
                       <span 
                         className="absolute w-full h-full rounded-full animate-ping opacity-60"
-                        style={{ backgroundColor: liturgy.hex }}
+                        style={{ backgroundColor: liveLiturgy.hex }}
                       />
                       <span 
                         className="relative w-3 h-3 rounded-full shadow-[0_0_8px_currentColor]"
-                        style={{ backgroundColor: liturgy.hex, color: liturgy.hex }}
+                        style={{ backgroundColor: liveLiturgy.hex, color: liveLiturgy.hex }}
                       />
                     </div>
 
                     <div className="text-left min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#27272A] dark:text-[#D4D4D8] font-serif">
+                          Hoy en la Iglesia Católica:
+                        </span>
                         <span 
-                          className="text-[9px] sm:text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded border leading-none"
+                          className="text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded border leading-none"
                           style={{
-                            backgroundColor: `${liturgy.hex}25`,
-                            borderColor: `${liturgy.hex}60`,
-                            color: liturgy.color === 'white' ? '#78540B' : liturgy.hex
+                            backgroundColor: `${liveLiturgy.hex}25`,
+                            borderColor: `${liveLiturgy.hex}60`,
+                            color: liveLiturgy.color === 'white' ? '#78540B' : liveLiturgy.hex
                           }}
                         >
-                          {liturgy.seasonName}
+                          {liveLiturgy.seasonName}
                         </span>
-                        {liturgy.celebrationRank && (
-                          <span className="text-[10px] sm:text-[11px] text-zinc-600 dark:text-zinc-400 font-serif italic truncate">
-                            • {liturgy.celebrationRank}
+                        {liveLiturgy.celebrationRank && (
+                          <span className="text-[11px] text-[#27272A] dark:text-[#D4D4D8] font-serif italic truncate">
+                            • {liveLiturgy.celebrationRank}
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] sm:text-xs font-serif font-bold text-zinc-900 dark:text-zinc-100 truncate mt-0.5 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors">
-                        {liturgy.celebrationTitle}
+                      <p className="text-xs sm:text-sm font-serif font-bold text-[#18181B] dark:text-[#F4F4F5] truncate mt-0.5 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors">
+                        {liveLiturgy.celebrationTitle}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0 text-xs font-semibold text-zinc-700 dark:text-zinc-300 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors pl-1">
+                  <div className="flex items-center gap-1.5 shrink-0 text-xs font-semibold text-[#27272A] dark:text-[#D4D4D8] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors pl-1">
                     <span className="hidden sm:inline font-serif text-[11px] opacity-90">
-                      {liturgy.colorName[locale] || liturgy.colorName.es}
+                      {liveLiturgy.colorName[locale] || liveLiturgy.colorName.es}
                     </span>
-                    <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-zinc-700 dark:text-zinc-200 border border-black/10 dark:border-white/10 group-hover:border-[#D4AF37]/50 flex items-center gap-1 font-sans">
+                    <span className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 group-hover:border-[#D4AF37]/50 flex items-center gap-1 font-sans">
                       <span>Conocer</span>
                       <Info size={11} />
                     </span>
@@ -1630,15 +1749,14 @@ export default function AltarClient({
                   {dict.Altar?.sacramental_call_desc || "LumenPax acompaña tu oración cotidiana, pero la plenitud de la vida cristiana vive en la Santa Misa, la Sagrada Comunión y el Sacramento de la Reconciliación (Confesión)."}
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2 mt-2.5">
-                  <a 
-                    href="https://maps.google.com/search?q=iglesia+catolica+mas+cercana" 
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] hover:text-amber-700 dark:hover:text-[#F3EFE6] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 px-3.5 py-1.5 rounded-full transition-all active:scale-95 shadow-xs"
+                  <button
+                    type="button"
+                    onClick={handleLocateNearbyChurch}
+                    className="inline-flex items-center justify-center gap-1.5 text-base font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] hover:text-amber-700 dark:hover:text-[#F3EFE6] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 px-4 py-2 rounded-full transition-all active:scale-95 shadow-xs cursor-pointer"
                   >
-                    <MapPin size={13} className="text-[#78540B] dark:text-[#D4AF37] shrink-0" />
-                    <span>{dict.Altar?.find_church_btn || "[ Localizar Iglesia Católica más cercana ]"}</span>
-                  </a>
+                    <MapPin size={15} className="text-[#78540B] dark:text-[#D4AF37] shrink-0" />
+                    <span>{dict.Altar?.find_church_btn || "[ 📍 Buscar Iglesia Católica Cercana ]"}</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => setConfessionModalOpen(true)}
@@ -2210,7 +2328,7 @@ export default function AltarClient({
                    if(intent.type === 'rosario') { icon = <RosaryIcon size={18} className="text-[#D4AF37]"/>; typeLabel = "Rosario"; }
                    if(intent.type === 'novena') { icon = <CalendarClock size={18} className="text-[#D4AF37]"/>; typeLabel = "Novena"; }
 
-                   const isCustodio = typeof window !== 'undefined' && localStorage.getItem('lumenpax_is_custodio') === 'true';
+                   const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || localStorage.getItem('lumenpax_is_custodio') === 'true');
                    const isExpired = intent.type === 'cirio' && !isCustodio && Boolean(intent.expiresAt && new Date(intent.expiresAt) <= new Date());
 
                    return (
@@ -2395,19 +2513,6 @@ export default function AltarClient({
 
       {/* RECORDATORIO DE INSTALACIÓN PWA DIFERIDO Y NO INTRUSIVO (>= 3 sesiones) */}
       {!showOnboarding && <DelayedInstallToast locale={locale} />}
-
-      {/* LECTOR Y GESTOR DEL DEVOCIONARIO PERSONAL */}
-      <DevocionarioModal
-        isOpen={devocionarioOpen}
-        onClose={() => setDevocionarioOpen(false)}
-        initialMode={devocionarioMode}
-        locale={locale}
-        patronTitle={patronTitle}
-        patronPrayer={initialSaints?.find(s => s.title.toLowerCase() === patronTitle.toLowerCase() || s.canonical_name.toLowerCase() === patronTitle.toLowerCase())?.prayer || null}
-        marianTitle={marianTitle}
-        marianPrayer={initialSaints?.find(s => s.title.toLowerCase() === marianTitle.toLowerCase() || s.canonical_name.toLowerCase() === marianTitle.toLowerCase())?.prayer || null}
-        initialSaints={initialSaints}
-      />
 
       {/* MODAL DE CONSENTIMIENTO DE RECORDATORIOS */}
       {reminderConsentTarget && reminderConsentTarget.isOpen && (

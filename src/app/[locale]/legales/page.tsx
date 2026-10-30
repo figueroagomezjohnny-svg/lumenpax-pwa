@@ -265,11 +265,11 @@ export default async function LegalesPage({
                 <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
                   <ShieldAlert size={16} />
                   <h3 className="text-xs font-bold uppercase tracking-wider">
-                    {lDict.terms_p3_title || "Facultad de Moderación y Purga:"}
+                    Cuidado Comunitario de la Paz del Santuario:
                   </h3>
                 </div>
-                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                  {lDict.terms_p3_desc || "Para proteger el recogimiento de los fieles, el equipo de administración y los custodios pastorales se reservan el derecho irrestricto de moderar, ocultar o purgar de manera definitiva cualquier causa, intención o mensaje que desvirtúe el propósito espiritual del santuario, sin necesidad de notificación previa."}
+                <p className="text-xs text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
+                  Para resguardar el recogimiento de los fieles, cada tarjeta pública cuenta con un botón discreto de reporte comunitario ([ ⚑ Reportar ]). Si una petición acumula 3 reportes, se oculta preventivamente del muro público hasta ser revisada de forma exclusiva por el equipo de administración central.
                 </p>
               </div>
 

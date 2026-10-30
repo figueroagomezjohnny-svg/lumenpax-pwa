@@ -26,6 +26,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   // Setup config
   const [selectedSaint, setSelectedSaint] = useState(SAINTS[0]);
   const [novenaMode, setNovenaMode] = useState<'solo' | 'rosario'>('solo');
+  const [currentDay, setCurrentDay] = useState<number>(1);
   const [fontSizeLevel, setFontSizeLevel] = useState<number>(1);
   const [activeIntention, setActiveIntention] = useState<string | null>(null);
   const [showReminderModal, setShowReminderModal] = useState(false);
@@ -35,22 +36,27 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   const [mysteryType] = useState<'joyful'|'sorrowful'|'glorious'|'luminous'>(() => getMysteryOfTheDay(new Date()));
 
   useEffect(() => {
-    try {
-      // Hidratar novena activa desde localStorage
-      const saved = localStorage.getItem('active_novena');
-      if (saved) {
-        const data = JSON.parse(saved);
-        if (data.saint) setSelectedSaint(data.saint);
-        if (data.mode) setNovenaMode(data.mode);
-      }
+    queueMicrotask(() => {
+      try {
+        // Hidratar novena activa desde localStorage
+        const saved = localStorage.getItem('active_novena');
+        if (saved) {
+          const data = JSON.parse(saved);
+          if (data.saint) setSelectedSaint(data.saint);
+          if (data.mode) setNovenaMode(data.mode);
+          if (typeof data.day === 'number' && data.day >= 1 && data.day <= 9) {
+            setCurrentDay(data.day);
+          }
+        }
 
-      const novenaIntention = localStorage.getItem('lumenpax_active_novena_intention');
-      if (novenaIntention) {
-        setActiveIntention(novenaIntention);
+        const novenaIntention = localStorage.getItem('lumenpax_active_novena_intention');
+        if (novenaIntention) {
+          setActiveIntention(novenaIntention);
+        }
+      } catch {
+        // Ignorar fallos de acceso en navegación privada
       }
-    } catch {
-      // Ignorar fallos de acceso en navegación privada
-    }
+    });
   }, []);
 
   const changeFontSize = (delta: number) => {
@@ -59,7 +65,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
 
   const handleStart = () => {
     try {
-      localStorage.setItem('active_novena', JSON.stringify({ saint: selectedSaint, mode: novenaMode, day: 1 }));
+      localStorage.setItem('active_novena', JSON.stringify({ saint: selectedSaint, mode: novenaMode, day: currentDay }));
     } catch {
       // Almacenamiento no disponible
     }
@@ -260,9 +266,20 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
           onClick={handleStart}
           className="mt-4 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-4 rounded-2xl font-bold uppercase tracking-wider text-sm active:scale-95 transition-all shadow-[0_0_20px_rgba(212,175,55,0.25)] w-full flex justify-center items-center gap-2 min-h-[52px] cursor-pointer"
         >
-          Iniciar Día 1
+          Iniciar Día {currentDay} de 9
           <ArrowRight size={18} strokeWidth={2.5} />
         </button>
+
+        {showReminderModal && (
+          <ReminderConsentModal
+            isOpen={showReminderModal}
+            onClose={() => setShowReminderModal(false)}
+            type="novena"
+            title={`Novena: ${selectedSaint}`}
+            intention={activeIntention || undefined}
+            locale={displayLocale}
+          />
+        )}
       </main>
     );
   }
@@ -391,7 +408,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
               <span className="text-xs font-semibold">Altar</span>
             </Link>
             <div>
-              <span className="text-xs font-bold text-zinc-500 dark:text-zinc-400 tracking-wider uppercase block">Día 1 de 9</span>
+              <span className="text-xs font-bold text-[#27272A] dark:text-[#D4D4D8] tracking-wider uppercase block">Día {currentDay} de 9</span>
               <h2 className="text-xl font-serif text-[#78540B] dark:text-[#D4AF37] font-bold leading-tight">{selectedSaint}</h2>
             </div>
           </div>
@@ -438,6 +455,8 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
           <button 
             onClick={() => {
               try {
+                const nextDay = currentDay < 9 ? currentDay + 1 : 1;
+                localStorage.setItem('active_novena', JSON.stringify({ saint: selectedSaint, mode: novenaMode, day: nextDay }));
                 const list = getReminders();
                 const novenas = list.filter(r => r.type === 'novena' && r.enabled);
                 novenas.forEach(r => markReminderDayCompleted(r.id));
@@ -449,7 +468,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
             className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm active:scale-95 transition-all shadow-[0_0_25px_rgba(212,175,55,0.35)] flex items-center gap-2 min-h-[52px] cursor-pointer"
           >
             <CheckCircle2 size={18} />
-            Marcar Día 1 Completado
+            Marcar Día {currentDay} Completado
           </button>
         </div>
       </main>
@@ -464,9 +483,11 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
           <div className="w-20 h-20 bg-[#D4AF37]/15 rounded-full flex items-center justify-center mb-6 border border-[#D4AF37]/30">
             <CheckCircle2 size={38} className="text-[#D4AF37]" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-serif text-[#78540B] dark:text-[#D4AF37] mb-2 font-bold">¡Día 1 Completado!</h1>
-          <p className="text-zinc-700 dark:text-zinc-300 font-serif italic text-base sm:text-lg mb-8 leading-relaxed">
-            Que la paz de esta oración te acompañe en este día. Vuelve mañana para continuar con el Día 2.
+          <h1 className="text-2xl sm:text-3xl font-serif text-[#78540B] dark:text-[#D4AF37] mb-2 font-bold">¡Día {currentDay} Completado!</h1>
+          <p className="text-[#27272A] dark:text-[#D4D4D8] font-serif italic text-base sm:text-lg mb-8 leading-relaxed">
+            {currentDay < 9
+              ? `Que la paz de esta oración te acompañe en este día. Vuelve mañana para continuar con el Día ${currentDay + 1}.`
+              : '¡Has culminado los 9 días del Santo Novenario! Que el Señor escuche tu súplica.'}
           </p>
 
           <div className="flex flex-col gap-3 w-full">

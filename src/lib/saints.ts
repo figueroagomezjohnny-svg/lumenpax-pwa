@@ -1026,11 +1026,13 @@ const KNOWN_PATRONAGES: Record<string, Record<string, string>> = {
 }
 
 export function formatSaintPatronage(
-  _idOrName: string = '',
-  _formattedTitle: string = '',
+  idOrName: string = '',
+  formattedTitle: string = '',
   patronage?: string | null,
   locale: string = 'es'
 ): string {
+  void idOrName;
+  void formattedTitle;
   if (!patronage) return ''
   const trimmed = patronage.trim()
   if (locale === 'es') return trimmed
@@ -1614,7 +1616,7 @@ function resolveSaintTranslation(
  */
 async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRecord[]> {
   try {
-    let { data, error } = await supabase
+    const resInitial = await supabase
       .from('saints_catalog')
       .select(`
         id,
@@ -1632,6 +1634,9 @@ async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRec
       `)
       .eq('saints_translations.language_code', locale)
       .order('feast_date', { ascending: true })
+
+    let data = resInitial.data
+    const error = resInitial.error
 
     if ((error || !data || data.length === 0) && locale !== 'en') {
       const resEn = await supabase
@@ -2116,7 +2121,7 @@ async function fetchSaintByIdFromDb(id: string, locale: string = 'es'): Promise<
       query = query.ilike('canonical_name', `%${decodeURIComponent(id).replace(/-/g, ' ')}%`)
     }
 
-    let { data, error } = await query.maybeSingle()
+    let { data } = await query.maybeSingle()
 
     if (!data && locale !== 'en') {
       let fbEnQuery = supabase

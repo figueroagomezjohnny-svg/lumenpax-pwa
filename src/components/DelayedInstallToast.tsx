@@ -90,12 +90,12 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
     const isIosDevice =
       /iPad|iPhone|iPod/.test(ua) ||
       (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
-    setIsIOS(isIosDevice);
-
-    // Recuperar prompt diferido si existe
-    if (window.__lumenpax_deferred_prompt) {
-      setDeferredPrompt(window.__lumenpax_deferred_prompt);
-    }
+    setTimeout(() => {
+      setIsIOS(isIosDevice);
+      if (window.__lumenpax_deferred_prompt) {
+        setDeferredPrompt(window.__lumenpax_deferred_prompt);
+      }
+    }, 0);
 
     const onPromptReady = () => {
       if (window.__lumenpax_deferred_prompt) {

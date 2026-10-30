@@ -1293,27 +1293,10 @@ async function fetchDailyLiturgyFromSource(
       spiritualAdvice: colorData.spiritualAdvice
     };
   } catch {
-    // Fallback litúrgico robusto y seguro
-    const m = today.getMonth() + 1;
-    const d = today.getDate();
-    let fallbackColor: LiturgicalColor = 'green';
-    let fallbackSeason = 'ordinary';
-
-    if (m === 12) {
-      if (d >= 25) {
-        fallbackColor = 'white';
-        fallbackSeason = 'christmas';
-      } else {
-        fallbackColor = 'purple';
-        fallbackSeason = 'advent';
-      }
-    } else if (m === 1 && d <= 6) {
-      fallbackColor = 'white';
-      fallbackSeason = 'christmas';
-    } else if (m >= 2 && m <= 4) {
-      fallbackColor = 'purple';
-      fallbackSeason = 'lent';
-    }
+    // Fallback litúrgico robusto y seguro calculado con el Calendario Romano General (Meeus/Jones/Butcher)
+    const computedSeason = getLiturgicalSeasonColor(today);
+    const fallbackColor: LiturgicalColor = computedSeason.color;
+    const fallbackSeason = computedSeason.season;
 
     const colorData = LITURGICAL_COLORS[fallbackColor];
     const seasonName = SEASONS_MAP[fallbackSeason]?.[locale] || SEASONS_MAP[fallbackSeason]?.es || SEASONS_MAP.ordinary.es;
@@ -1321,7 +1304,7 @@ async function fetchDailyLiturgyFromSource(
     const celebrationRank = translateRank(isSunday ? 'sunday' : 'weekday', locale);
     const weekdayName = new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(today);
     const weekdayCapitalized = weekdayName.charAt(0).toUpperCase() + weekdayName.slice(1);
-    const celebrationTitle = isSunday ? seasonName : `${weekdayCapitalized} del ${seasonName}`;
+    const celebrationTitle = isSunday ? seasonName : `${weekdayCapitalized} de ${seasonName}`;
 
     return {
       date: dateIso,
@@ -1358,12 +1341,30 @@ const getCachedDailyLiturgy = unstable_cache(
 );
 
 /**
- * Obtiene la información litúrgica oficial del día desde Calapi.
- * Devuelve un objeto completamente serializable para componentes cliente.
- * Utiliza unstable_cache con revalidación de 24 horas para absorber picos de tráfico.
+ * Obtiene la información litúrgica oficial del día en la Iglesia Católica desde Calapi + fallback local.
+ * Extrae siempre: 1) Tiempo Litúrgico oficial, 2) Color litúrgico (green, purple, red, white, rose), 3) Festividad o Santo del día.
+ * Sincroniza con la fecha de la zona horaria local real del dispositivo del usuario.
  */
-export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date): Promise<DailyLiturgy> {
-  const today = targetDate || new Date();
+export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date, timeZone?: string): Promise<DailyLiturgy> {
+  let today = targetDate;
+  if (!today) {
+    const now = new Date();
+    const tz = timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Mexico_City';
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: tz,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).formatToParts(now);
+      const y = parseInt(parts.find(p => p.type === 'year')?.value || String(now.getFullYear()), 10);
+      const m = parseInt(parts.find(p => p.type === 'month')?.value || String(now.getMonth() + 1), 10);
+      const d = parseInt(parts.find(p => p.type === 'day')?.value || String(now.getDate()), 10);
+      today = new Date(y, m - 1, d, 12, 0, 0);
+    } catch {
+      today = now;
+    }
+  }
   const year = today.getFullYear();
   const month = String(today.getMonth() + 1).padStart(2, '0');
   const day = String(today.getDate()).padStart(2, '0');
