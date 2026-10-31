@@ -38,14 +38,14 @@ export default function LiturgyModal({
   const spiritualAdvice = liturgy.spiritualAdvice?.[locale] || liturgy.spiritualAdvice?.es;
 
   return (
-    <div 
+    <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md animate-fadeIn"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="liturgy-modal-title"
     >
-      <div 
+      <div
         className="relative w-full max-w-lg rounded-3xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#1C1917] dark:text-zinc-100 border border-[#E5DFD3] dark:border-zinc-800 shadow-2xl overflow-hidden transition-all duration-300 animate-scaleUp max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
         style={{
@@ -53,7 +53,7 @@ export default function LiturgyModal({
         }}
       >
         {/* Barra superior con color litúrgico oficial */}
-        <div 
+        <div
           className="h-2 w-full transition-colors"
           style={{ backgroundColor: liturgy.hex }}
         />
@@ -61,7 +61,7 @@ export default function LiturgyModal({
         {/* Header */}
         <div className="flex items-center justify-between p-5 pb-3 border-b border-[#E5DFD3]/70 dark:border-zinc-800/80">
           <div className="flex items-center gap-2.5">
-            <div 
+            <div
               className="w-8 h-8 rounded-xl flex items-center justify-center"
               style={{ backgroundColor: `${liturgy.hex}18`, color: liturgy.hex }}
             >
@@ -89,9 +89,9 @@ export default function LiturgyModal({
 
         {/* Contenido scrolleable */}
         <div className="p-5 sm:p-6 pb-24 overflow-y-auto space-y-4">
-          
+
           {/* Tarjeta de Celebración del Día */}
-          <div 
+          <div
             className="p-4 sm:p-5 rounded-2xl border relative overflow-hidden"
             style={{
               backgroundColor: `${liturgy.hex}10`,
@@ -99,14 +99,14 @@ export default function LiturgyModal({
             }}
           >
             {/* Halo de fondo */}
-            <div 
+            <div
               className="absolute -right-8 -bottom-8 w-32 h-32 rounded-full blur-2xl pointer-events-none opacity-40"
               style={{ backgroundColor: liturgy.hex }}
             />
 
             <div className="relative z-10">
               <div className="flex items-center gap-2 flex-wrap mb-2">
-                <span 
+                <span
                   className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border shadow-xs"
                   style={{
                     backgroundColor: `${liturgy.hex}25`,
@@ -157,11 +157,11 @@ export default function LiturgyModal({
           <div className="p-4 sm:p-5 rounded-2xl bg-[#F4EFE6]/60 dark:bg-zinc-900/60 border border-[#E5DFD3] dark:border-zinc-800/80">
             <div className="flex items-center gap-3 mb-3">
               <div className="relative flex items-center justify-center shrink-0 w-8 h-8">
-                <span 
+                <span
                   className="absolute w-full h-full rounded-full animate-ping opacity-30"
                   style={{ backgroundColor: liturgy.hex }}
                 />
-                <span 
+                <span
                   className="w-6 h-6 rounded-full shadow-[0_0_12px_currentColor] border-2 border-white/40"
                   style={{ backgroundColor: liturgy.hex, color: liturgy.hex }}
                 />

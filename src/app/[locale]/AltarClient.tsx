@@ -65,6 +65,9 @@ const SANCTUARY_GUIDE_MENU_LABELS: Record<string, string> = {
   tl: "Gabay sa Santuwaryo",
 };
 
+/** Imagen opcional de Cristo para el Altar Mayor (por defecto usa la Gran Cruz de Orfebrería Sacra) */
+const CUSTOM_CHRIST_IMAGE_URL: string | null = null;
+
 const SETTINGS_MODAL_TITLES: Record<string, string> = {
   es: "Ajustes del Altar",
   en: "Altar Settings",
@@ -1176,11 +1179,11 @@ export default function AltarClient({
                  <button
                    type="button"
                    onClick={() => { setNameInput(userName || ""); setIsEditingName(true); }}
-                   className="p-1.5 sm:p-2 rounded-lg text-zinc-400 hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+                   className="p-2 sm:p-2.5 rounded-xl text-zinc-400 hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0 min-h-[40px] sm:min-h-[44px] min-w-[40px] sm:min-w-[44px] inline-flex items-center justify-center active:scale-95"
                    title="Toca para cambiar nombre"
                    aria-label="Editar nombre del altar"
                  >
-                   <Pencil size={15} />
+                   <Pencil size={16} />
                  </button>
                </div>
              )}
@@ -1192,7 +1195,7 @@ export default function AltarClient({
           <button
             type="button"
             onClick={() => setSettingsMenuOpen((prev) => !prev)}
-            className="relative p-2 sm:p-2.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer active:scale-95"
+            className="relative p-2 sm:p-2.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer active:scale-95 min-h-[40px] sm:min-h-[44px] min-w-[40px] sm:min-w-[44px] inline-flex items-center justify-center"
             title={dict.Nav?.settings || "Ajustes y Preferencias"}
             aria-label={dict.Nav?.settings || "Ajustes"}
             aria-expanded={settingsMenuOpen}
@@ -1302,73 +1305,6 @@ export default function AltarClient({
               </div>
             )}
 
-            {/* Estandarte / Cinta del Calendario Litúrgico Oficial ("Hoy en la Iglesia Católica") */}
-            {liveLiturgy && (
-              <div className="relative z-20 w-full max-w-sm sm:max-w-md lg:max-w-lg mx-auto px-1 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setLiturgyModalOpen(true)}
-                  className="w-full group flex items-center justify-between gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl sm:rounded-2xl border transition-all duration-300 hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-sm hover:shadow-md"
-                  style={{
-                    backgroundColor: `${liveLiturgy.hex}14`,
-                    borderColor: `${liveLiturgy.hex}45`,
-                    boxShadow: `0 2px 10px ${liveLiturgy.hex}15`
-                  }}
-                  title="Toca para conocer el tiempo litúrgico y significado del color en la Iglesia Católica"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    {/* Orbe litúrgico con anillo palpitante */}
-                    <div className="relative flex items-center justify-center shrink-0 w-3.5 h-3.5">
-                      <span 
-                        className="absolute w-full h-full rounded-full animate-ping opacity-60"
-                        style={{ backgroundColor: liveLiturgy.hex }}
-                      />
-                      <span 
-                        className="relative w-3 h-3 rounded-full shadow-[0_0_8px_currentColor]"
-                        style={{ backgroundColor: liveLiturgy.hex, color: liveLiturgy.hex }}
-                      />
-                    </div>
-
-                    <div className="text-left min-w-0">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#27272A] dark:text-[#D4D4D8] font-serif">
-                          Hoy en la Iglesia Católica:
-                        </span>
-                        <span 
-                          className="text-xs sm:text-sm uppercase tracking-wider font-bold px-1.5 py-0.5 rounded border leading-none"
-                          style={{
-                            backgroundColor: `${liveLiturgy.hex}25`,
-                            borderColor: `${liveLiturgy.hex}60`,
-                            color: liveLiturgy.color === 'white' ? '#78540B' : liveLiturgy.hex
-                          }}
-                        >
-                          {liveLiturgy.seasonName}
-                        </span>
-                        {liveLiturgy.celebrationRank && (
-                          <span className="text-xs sm:text-sm text-[#27272A] dark:text-[#D4D4D8] font-serif italic truncate">
-                            • {liveLiturgy.celebrationRank}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-sm sm:text-base font-serif font-bold text-[#18181B] dark:text-[#F4F4F5] truncate mt-0.5 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors">
-                        {liveLiturgy.celebrationTitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 shrink-0 text-xs font-semibold text-[#27272A] dark:text-[#D4D4D8] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors pl-1">
-                    <span className="hidden sm:inline font-serif text-xs sm:text-sm opacity-90">
-                      {liveLiturgy.colorName[locale] || liveLiturgy.colorName.es}
-                    </span>
-                    <span className="text-xs sm:text-sm px-2.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 group-hover:border-[#D4AF37]/50 inline-flex items-center justify-center gap-1 font-sans leading-none">
-                      <span>Conocer</span>
-                      <Info size={11} />
-                    </span>
-                  </div>
-                </button>
-              </div>
-            )}
-
             {/* TRÍPTICO LAYOUT - Simétrico y Robusto */}
             <div className="relative z-10 grid grid-cols-3 items-end gap-3 w-full max-w-lg mx-auto py-2">
               {/* Lado Izquierdo: Santo Patrono */}
@@ -1419,47 +1355,116 @@ export default function AltarClient({
                     }}
                   />
 
-                  {/* Crucifijo con Corpus Christi y cartela INRI, sin aros circulares ni rayos de fondo */}
-                  <svg 
-                    width="72" 
-                    height="116" 
-                    viewBox="0 0 72 116" 
-                    fill="none" 
-                    xmlns="http://www.w3.org/2000/svg" 
-                    className="drop-shadow-[0_8px_20px_rgba(0,0,0,0.35)] dark:drop-shadow-[0_10px_24px_rgba(0,0,0,0.65)] sm:scale-110 lg:scale-125 origin-bottom"
-                    aria-label="Crucifijo de Nuestro Señor Jesucristo"
-                  >
-                    {/* Madero de la Cruz: Estípite vertical y Patíbulo horizontal en madera noble con arista en bronce bruñido */}
-                    <rect x="33.5" y="3" width="5" height="110" rx="1" fill="#2A2421" stroke="#D4AF37" strokeWidth="0.7" strokeOpacity="0.85" />
-                    <rect x="12" y="27" width="48" height="5" rx="1" fill="#2A2421" stroke="#D4AF37" strokeWidth="0.7" strokeOpacity="0.85" />
-                    
-                    {/* Cartela INRI (Titulus Crucis) en bronce litúrgico */}
-                    <rect x="31.5" y="7" width="9" height="5.5" rx="0.8" fill="#D4AF37" stroke="#78540B" strokeWidth="0.4" />
-                    <text x="36" y="11" textAnchor="middle" fontSize="3.2" fontFamily="serif" fontWeight="bold" fill="#1C1917" letterSpacing="0.4">INRI</text>
+                  {/* Gran Cruz Procesional y de Altar Mayor en Bronce Bruñido y Madera Noble */}
+                  {CUSTOM_CHRIST_IMAGE_URL ? (
+                    <img 
+                      src={CUSTOM_CHRIST_IMAGE_URL} 
+                      alt="Cristo de Altar" 
+                      className="h-48 sm:h-56 lg:h-64 w-auto object-contain drop-shadow-[0_10px_25px_rgba(212,175,55,0.35)] origin-bottom" 
+                    />
+                  ) : (
+                    <svg 
+                      viewBox="0 0 120 180" 
+                      fill="none" 
+                      xmlns="http://www.w3.org/2000/svg" 
+                      className="h-48 sm:h-56 lg:h-64 w-auto drop-shadow-[0_12px_28px_rgba(0,0,0,0.55)] dark:drop-shadow-[0_16px_36px_rgba(0,0,0,0.85)] origin-bottom select-none"
+                      aria-label="Gran Cruz Procesional y de Altar en Bronce Bruñido y Madera Noble"
+                    >
+                      <defs>
+                        <linearGradient id="cross-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stopColor="#FFF4D0" />
+                          <stop offset="30%" stopColor="#E5C158" />
+                          <stop offset="60%" stopColor="#D4AF37" />
+                          <stop offset="85%" stopColor="#8A6D1B" />
+                          <stop offset="100%" stopColor="#4A3809" />
+                        </linearGradient>
+                        <linearGradient id="cross-wood-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%" stopColor="#1E100A" />
+                          <stop offset="35%" stopColor="#361D13" />
+                          <stop offset="65%" stopColor="#2A160E" />
+                          <stop offset="100%" stopColor="#140905" />
+                        </linearGradient>
+                        <radialGradient id="cross-halo-grad" cx="50%" cy="40%" r="50%">
+                          <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.32" />
+                          <stop offset="45%" stopColor="#D4AF37" stopOpacity="0.12" />
+                          <stop offset="85%" stopColor="#D4AF37" stopOpacity="0.02" />
+                          <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
+                        </radialGradient>
+                        <linearGradient id="cross-rim-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                          <stop offset="0%" stopColor="#FFF9E6" />
+                          <stop offset="50%" stopColor="#D4AF37" />
+                          <stop offset="100%" stopColor="#6E530F" />
+                        </linearGradient>
+                      </defs>
 
-                    {/* Corpus Christi: Figura respetuosa en relieve de Nuestro Señor Jesucristo en bronce bruñido #D4AF37 */}
-                    {/* Cabeza reclinada */}
-                    <circle cx="36" cy="20.5" r="2.8" fill="#D4AF37" stroke="#9A7B1C" strokeWidth="0.3" />
-                    <path d="M36 17.8 C37.8 17.8, 38.6 19.5, 38.2 21.5" stroke="#9A7B1C" strokeWidth="0.4" strokeLinecap="round" fill="none" />
+                      {/* Resplandor radial cenital detrás del crucero */}
+                      <circle cx="60" cy="62" r="52" fill="url(#cross-halo-grad)" />
 
-                    {/* Brazos extendidos con dignidad anatómica hacia los extremos del patíbulo */}
-                    <path d="M35 24.5 C28 25, 20 27.5, 14.5 28.5 L 14.5 29.5 C20 28.5, 28 26, 35 25.5 Z" fill="#D4AF37" stroke="#9A7B1C" strokeWidth="0.3" />
-                    <path d="M37 24.5 C44 25, 52 27.5, 57.5 28.5 L 57.5 29.5 C52 28.5, 44 26, 37 25.5 Z" fill="#D4AF37" stroke="#9A7B1C" strokeWidth="0.3" />
+                      {/* Rayos de Gloria en los cuatro cuadrantes del crucero */}
+                      <g stroke="url(#cross-gold-grad)" strokeWidth="0.9" strokeLinecap="round" opacity="0.75">
+                        <line x1="53" y1="55" x2="38" y2="40" />
+                        <line x1="54" y1="51" x2="42" y2="33" />
+                        <line x1="50" y1="56" x2="32" y2="46" />
+                        <line x1="67" y1="55" x2="82" y2="40" />
+                        <line x1="66" y1="51" x2="78" y2="33" />
+                        <line x1="70" y1="56" x2="88" y2="46" />
+                        <line x1="53" y1="69" x2="38" y2="84" />
+                        <line x1="54" y1="73" x2="42" y2="91" />
+                        <line x1="50" y1="68" x2="32" y2="78" />
+                        <line x1="67" y1="69" x2="82" y2="84" />
+                        <line x1="66" y1="73" x2="78" y2="91" />
+                        <line x1="70" y1="68" x2="88" y2="78" />
+                      </g>
 
-                    {/* Torso sagrado en relieve áureo */}
-                    <path d="M34 25.5 C33.5 29, 33 34, 34 40 L 38 40 C39 34, 38.5 29, 38 25.5 Z" fill="#D4AF37" stroke="#9A7B1C" strokeWidth="0.3" />
+                      {/* Estructura de Madera Noble con Alma de Caoba */}
+                      <rect x="54" y="16" width="12" height="142" rx="1.5" fill="url(#cross-wood-grad)" stroke="url(#cross-gold-grad)" strokeWidth="1.2" />
+                      <rect x="20" y="56" width="80" height="12" rx="1.5" fill="url(#cross-wood-grad)" stroke="url(#cross-gold-grad)" strokeWidth="1.2" />
 
-                    {/* Paño de pureza (Perizonium) esculpido */}
-                    <path d="M33 40 C32.5 44, 33.5 48.5, 36 48.5 C38.5 48.5, 39.5 44, 39 40 Z" fill="#EAE4D7" stroke="#D4AF37" strokeWidth="0.5" />
-                    <path d="M34 42 Q 36 44 38 42" stroke="#9A7B1C" strokeWidth="0.4" fill="none" />
+                      {/* Filetes biselados interiores dorados */}
+                      <rect x="56" y="18" width="8" height="138" fill="none" stroke="url(#cross-rim-grad)" strokeWidth="0.5" opacity="0.8" />
+                      <rect x="22" y="58" width="76" height="8" fill="none" stroke="url(#cross-rim-grad)" strokeWidth="0.5" opacity="0.8" />
 
-                    {/* Piernas y pies cruzados con clavo en el supedáneo */}
-                    <path d="M34.5 48.5 L 34.5 57 L 35.5 66 L 36.5 66 L 37.5 57 L 37.5 48.5 Z" fill="#D4AF37" stroke="#9A7B1C" strokeWidth="0.3" />
-                    <circle cx="36" cy="66" r="0.8" fill="#1C1917" stroke="#D4AF37" strokeWidth="0.3" />
+                      {/* Remates Trebolados / Florones Clásicos de Orfebrería en los Extremos */}
+                      <path d="M52 16 C52 11, 56 8, 60 8 C64 8, 68 11, 68 16 Z" fill="url(#cross-gold-grad)" stroke="#4A3809" strokeWidth="0.5" />
+                      <circle cx="60" cy="7" r="2.5" fill="url(#cross-gold-grad)" stroke="#5C4609" strokeWidth="0.4" />
+                      <circle cx="53" cy="11" r="1.8" fill="url(#cross-gold-grad)" stroke="#5C4609" strokeWidth="0.4" />
+                      <circle cx="67" cy="11" r="1.8" fill="url(#cross-gold-grad)" stroke="#5C4609" strokeWidth="0.4" />
 
-                    {/* Supedáneo (apoyo de los pies) */}
-                    <rect x="33" y="69" width="6" height="2" rx="0.5" fill="#3D3734" stroke="#D4AF37" strokeWidth="0.4" />
-                  </svg>
+                      <path d="M20 54 C15 54, 12 58, 12 62 C12 66, 15 70, 20 70 Z" fill="url(#cross-gold-grad)" stroke="#4A3809" strokeWidth="0.5" />
+                      <circle cx="11" cy="62" r="2.5" fill="url(#cross-gold-grad)" stroke="#5C4609" strokeWidth="0.4" />
+                      <circle cx="15" cy="55" r="1.8" fill="url(#cross-gold-grad)" stroke="#5C4609" strokeWidth="0.4" />
+                      <circle cx="15" cy="69" r="1.8" fill="url(#cross-gold-grad)" stroke="#5C4609" strokeWidth="0.4" />
+
+                      <path d="M100 54 C105 54, 108 58, 108 62 C108 66, 105 70, 100 70 Z" fill="url(#cross-gold-grad)" stroke="#4A3809" strokeWidth="0.5" />
+                      <circle cx="109" cy="62" r="2.5" fill="url(#cross-gold-grad)" stroke="#5C4609" strokeWidth="0.4" />
+                      <circle cx="105" cy="55" r="1.8" fill="url(#cross-gold-grad)" stroke="#5C4609" strokeWidth="0.4" />
+                      <circle cx="105" cy="69" r="1.8" fill="url(#cross-gold-grad)" stroke="#5C4609" strokeWidth="0.4" />
+
+                      {/* Cartela Superior INRI (Titulus Crucis) Finamente Grabada */}
+                      <g transform="translate(50, 26)">
+                        <rect x="0" y="0" width="20" height="9" rx="1.2" fill="url(#cross-gold-grad)" stroke="#4A3809" strokeWidth="0.6" />
+                        <rect x="1" y="1" width="18" height="7" rx="0.8" fill="none" stroke="#FFF7D6" strokeWidth="0.4" opacity="0.6" />
+                        <text x="10" y="6.6" textAnchor="middle" fontSize="4.6" fontFamily="serif" fontWeight="bold" fill="#201505" letterSpacing="1">INRI</text>
+                      </g>
+
+                      {/* Medallón Central Cristocéntrico IHS en el Crucero */}
+                      <circle cx="60" cy="62" r="16.5" fill="url(#cross-gold-grad)" stroke="#4A3809" strokeWidth="0.7" />
+                      <circle cx="60" cy="62" r="14.8" fill="#1C1008" stroke="url(#cross-gold-grad)" strokeWidth="0.8" />
+                      <circle cx="60" cy="62" r="13.5" fill="url(#cross-gold-grad)" opacity="0.15" />
+                      
+                      {/* Monograma IHS grabado en relieve sacro */}
+                      <path d="M53.2 59.5 H54.8 M54 59.5 V65 M53.2 65 H54.8" stroke="url(#cross-gold-grad)" strokeWidth="1" strokeLinecap="round" />
+                      <path d="M57.5 59.5 V65 M62.5 59.5 V65 M57.5 62.2 H62.5" stroke="url(#cross-gold-grad)" strokeWidth="1" strokeLinecap="round" />
+                      <path d="M60 56 V62 M58.2 58.2 H61.8" stroke="url(#cross-gold-grad)" strokeWidth="0.9" strokeLinecap="round" />
+                      <path d="M66.8 60.2 C66.5 59.6, 65.5 59.4, 64.7 59.8 C63.8 60.3, 63.8 61.2, 64.6 61.8 C65.6 62.4, 65.6 63.4, 64.7 64 C63.8 64.5, 62.8 64.1, 62.5 63.5" stroke="url(#cross-gold-grad)" strokeWidth="0.95" strokeLinecap="round" fill="none" />
+                      <path d="M57.5 66.5 L59.5 70 M60 66.5 V70.5 M62.5 66.5 L60.5 70" stroke="url(#cross-gold-grad)" strokeWidth="0.75" strokeLinecap="round" />
+
+                      {/* Peana Moldurada de Altar en la Base */}
+                      <path d="M51 155 L47 164 H73 L69 155 Z" fill="url(#cross-gold-grad)" stroke="#4A3809" strokeWidth="0.7" />
+                      <rect x="44" y="164" width="32" height="4" rx="1" fill="url(#cross-wood-grad)" stroke="url(#cross-gold-grad)" strokeWidth="0.8" />
+                      <rect x="42" y="168" width="36" height="3" rx="0.8" fill="url(#cross-gold-grad)" stroke="#4A3809" strokeWidth="0.5" />
+                    </svg>
+                  )}
                 </div>
                 
                 {/* Cirio Pascual Reubicado: Margen amplio (mt-8 a mt-10) para que la llama nunca toque la Cruz */}
@@ -1791,39 +1796,78 @@ export default function AltarClient({
                 </Link>
               </div>
 
-              {/* VERSÍCULO DEL EVANGELIO DEL DÍA (LECCIONARIO OFICIAL) */}
-              <div className="p-3.5 sm:p-4 rounded-xl bg-black/5 dark:bg-[#18181B] border border-[#D4AF37]/25 flex flex-col gap-2.5">
-                <div className="flex items-center justify-between">
+              {/* VERSÍCULO DEL EVANGELIO DEL DÍA + INFORMACIÓN LITÚRGICA UNIFICADA */}
+              <div className="p-4 sm:p-5 rounded-2xl bg-black/5 dark:bg-[#18181B] border-2 border-[#D4AF37]/35 flex flex-col gap-3.5 shadow-sm">
+                {/* Cabecera Litúrgica Unificada: Tiempo Litúrgico Completo y Color Oficial */}
+                {liveLiturgy && (
+                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-black/10 dark:border-white/10 flex-wrap">
+                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                      {/* Orbe litúrgico con anillo palpitante */}
+                      <div className="relative flex items-center justify-center shrink-0 w-3.5 h-3.5">
+                        <span 
+                          className="absolute w-full h-full rounded-full animate-ping opacity-60"
+                          style={{ backgroundColor: liveLiturgy.hex }}
+                        />
+                        <span 
+                          className="relative w-3 h-3 rounded-full shadow-[0_0_8px_currentColor]"
+                          style={{ backgroundColor: liveLiturgy.hex, color: liveLiturgy.hex }}
+                        />
+                      </div>
+
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] font-serif leading-snug">
+                          {liveLiturgy.seasonName} {liveLiturgy.celebrationRank ? `• ${liveLiturgy.celebrationRank}` : ""}
+                        </span>
+                        <span className="text-xs sm:text-sm font-serif font-bold text-[#18181B] dark:text-[#F4F4F5] leading-snug">
+                          {liveLiturgy.celebrationTitle}
+                        </span>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setLiturgyModalOpen(true)}
+                      className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/40 text-xs font-serif font-bold inline-flex items-center gap-1.5 cursor-pointer transition-all shrink-0 active:scale-95 shadow-2xs"
+                      title="Conocer el significado del tiempo litúrgico y del color en la Iglesia Católica"
+                    >
+                      <span className="hidden sm:inline">{liveLiturgy.colorName[locale] || liveLiturgy.colorName.es} •</span>
+                      <span>Conocer</span>
+                      <Info size={13} />
+                    </button>
+                  </div>
+                )}
+
+                {/* Subcabecera del Evangelio con Cita */}
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
-                    <Sparkles size={13} className="text-[#D4AF37]" />
+                    <Sparkles size={14} className="text-[#D4AF37]" />
                     <span>{dict.Altar?.gospel_of_day || "Evangelio del Día"}</span>
                   </span>
                   <span className="text-xs sm:text-sm font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded border border-[#D4AF37]/30">
                     {dailyGospel.citation}
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm font-serif italic text-zinc-800 dark:text-[#F4F4F5] leading-relaxed">
+
+                {/* Versículo del Evangelio en Tipografía Serif Amplia e Itálica */}
+                <p className="font-serif italic text-base sm:text-lg lg:text-xl text-[#18181B] dark:text-[#F4F4F5] leading-relaxed">
                   &quot;{dailyGospel.verse}&quot;
                 </p>
-                <div className="flex items-center justify-between text-xs sm:text-sm text-zinc-500 font-sans pt-1 border-t border-black/5 dark:border-white/5">
+
+                {/* Pie con Libro y Botón Estado del Día */}
+                <div className="flex items-center justify-between gap-2 text-xs sm:text-sm text-zinc-500 font-sans pt-2 border-t border-black/5 dark:border-white/5 flex-wrap">
                   <span className="font-medium text-zinc-600 dark:text-zinc-400">
                     {dailyGospel.book} ({dailyGospel.citation})
                   </span>
-                  {liturgy && (
-                    <span>
-                      {liturgy.seasonName} • {liturgy.colorName?.[locale] || liturgy.colorName?.es}
-                    </span>
-                  )}
-                </div>
 
-                <button
-                  type="button"
-                  onClick={() => setDailyStatusModalOpen(true)}
-                  className="mt-1 w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-serif text-xs font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs"
-                  title="Crear y descargar imagen vertical 9:16 (1080x2400) para Estados de WhatsApp e Historias de Redes Sociales"
-                >
-                  <span>{dict.Altar?.daily_status_btn || "[ 📱 Estado del Día (9:16) ]"}</span>
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setDailyStatusModalOpen(true)}
+                    className="min-h-[40px] sm:min-h-[44px] flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-serif text-xs font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs"
+                    title="Crear y descargar imagen vertical 9:16 (1080x2400) para Estados de WhatsApp e Historias de Redes Sociales"
+                  >
+                    <span>{dict.Altar?.daily_status_btn || "📱 Estado del Día (9:16)"}</span>
+                  </button>
+                </div>
               </div>
 
               {/* Botón formativo discreto para conocer las herramientas */}
@@ -1831,11 +1875,11 @@ export default function AltarClient({
                 <button
                   type="button"
                   onClick={() => setToolsGuideModalOpen(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border border-[#D4AF37]/30 text-xs font-serif text-[#78540B] dark:text-[#D4AF37] transition-all active:scale-95 cursor-pointer shadow-xs"
+                  className="flex items-center gap-1.5 px-4 py-2 min-h-[40px] sm:min-h-[44px] rounded-full bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border border-[#D4AF37]/35 text-xs sm:text-sm font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] transition-all active:scale-95 cursor-pointer shadow-xs"
                   title="Conoce el sentido sagrado y litúrgico de las herramientas de LumenPax"
                 >
-                  <Info size={13} className="text-[#D4AF37]" />
-                  <span>[ ℹ️ {dict.Altar?.discover_tools || "Conocer las Herramientas"} ]</span>
+                  <Info size={14} className="text-[#D4AF37]" />
+                  <span>ⓘ {dict.Altar?.discover_tools || "Conocer las Herramientas"}</span>
                 </button>
               </div>
               

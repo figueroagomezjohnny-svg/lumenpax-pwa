@@ -858,14 +858,14 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href={`/${params.locale}`}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/5 dark:bg-[#27272A] hover:bg-black/10 dark:hover:bg-[#323236] border border-black/10 dark:border-white/10 text-[#18181B] dark:text-[#F4F4F5] transition-all shadow-xs active:scale-95 shrink-0"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-[#27272A] hover:bg-black/10 dark:hover:bg-[#323236] border border-black/10 dark:border-white/10 text-[#18181B] dark:text-[#F4F4F5] transition-all shadow-xs active:scale-95 shrink-0 min-h-[40px] sm:min-h-[44px]"
               title={t('back_to_altar')}
             >
               <ChevronLeft size={16} className="text-[#D4AF37]" />
               <span className="text-sm font-semibold">{t('altar_short')}</span>
             </Link>
 
-            <div className="inline-flex items-center p-0.5 rounded-xl bg-black/5 dark:bg-[#18181B] border border-black/10 dark:border-[#27272A]">
+            <div className="inline-flex items-center p-0.5 rounded-xl bg-black/5 dark:bg-[#18181B] border border-black/10 dark:border-[#27272A] min-h-[40px] sm:min-h-[44px]">
               <button
                 type="button"
                 onClick={() => {
@@ -873,7 +873,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   setBeadIndex(0);
                   setIsCompleted(false);
                 }}
-                className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer min-h-[36px] sm:min-h-[40px] flex items-center ${
                   prayerMode === 'rosary'
                     ? 'bg-[#27272A] text-[#D4AF37] font-bold shadow-xs'
                     : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
@@ -889,7 +889,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   setBeadIndex(0);
                   setIsCompleted(false);
                 }}
-                className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer min-h-[36px] sm:min-h-[40px] flex items-center ${
                   prayerMode === 'chaplet'
                     ? 'bg-[#27272A] text-[#D4AF37] font-bold shadow-xs'
                     : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
@@ -905,12 +905,12 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               <div
                 role="tablist"
                 aria-label="Tradición del Santo Rosario"
-                className="inline-flex items-center p-0.5 rounded-xl bg-black/5 dark:bg-[#18181B] border border-[#D4AF37]/35 shadow-xs"
+                className="inline-flex items-center p-0.5 rounded-xl bg-black/5 dark:bg-[#18181B] border border-[#D4AF37]/35 shadow-xs min-h-[40px] sm:min-h-[44px]"
               >
                 <button
                   type="button"
                   onClick={() => handleSelectTradition('hispano')}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer min-h-[36px] sm:min-h-[40px] flex items-center ${
                     rosaryTradition === 'hispano'
                       ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
                       : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
@@ -922,7 +922,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 <button
                   type="button"
                   onClick={() => handleSelectTradition('romano')}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer min-h-[36px] sm:min-h-[40px] flex items-center ${
                     rosaryTradition === 'romano'
                       ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
                       : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
@@ -941,14 +941,14 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             <div
               role="tablist"
               aria-label="Modo de visualización del Santo Rosario"
-              className="inline-flex items-center p-1 rounded-xl bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/35 shadow-inner"
+              className="inline-flex items-center p-1 rounded-xl bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/35 shadow-inner min-h-[40px] sm:min-h-[44px]"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={viewMode === 'traditional'}
                 onClick={() => setViewMode('traditional')}
-                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer min-h-[36px] sm:min-h-[38px] flex items-center ${
                   viewMode === 'traditional'
                     ? 'bg-[#D4AF37] text-[#121214] shadow-sm'
                     : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
@@ -961,7 +961,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 role="tab"
                 aria-selected={viewMode === 'guided'}
                 onClick={() => setViewMode('guided')}
-                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer min-h-[36px] sm:min-h-[38px] flex items-center ${
                   viewMode === 'guided'
                     ? 'bg-[#D4AF37] text-[#121214] shadow-sm'
                     : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
@@ -975,7 +975,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             <button
               type="button"
               onClick={() => setDisplayLocale(l => (l === 'la' ? params.locale : 'la'))}
-              className="px-3 py-1.5 rounded-xl bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/35 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-1 shadow-xs"
+              className="px-3.5 py-2 rounded-xl bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/35 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-1 shadow-xs min-h-[40px] sm:min-h-[44px]"
               title="Alternar Latín / Idioma actual"
             >
               <span className={displayLocale === 'la' ? 'text-[#78540B] dark:text-[#D4AF37]' : 'text-[#27272A] dark:text-[#D4D4D8]'}>
@@ -992,7 +992,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               <button
                 type="button"
                 onClick={() => setShowOptionsDropdown(prev => !prev)}
-                className="p-2 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] border border-black/10 dark:border-white/10 transition-all cursor-pointer"
+                className="p-2.5 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] border border-black/10 dark:border-white/10 transition-all cursor-pointer min-h-[40px] sm:min-h-[44px] min-w-[40px] sm:min-w-[44px] flex items-center justify-center"
                 aria-label="Opciones de lectura"
               >
                 <Settings2 size={16} />
@@ -1332,44 +1332,53 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               </svg>
 
               {/* Tarjeta sobria en el centro del arco/corona (visible en móvil/compacto sobre el centro de la corona) */}
-              <div className="md:hidden w-full -mt-4 bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 rounded-2xl p-4 shadow-2xl space-y-3 text-center">
-                <div className="flex items-center justify-between gap-2 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] uppercase tracking-wider">
-                  <span>{activeMystery ? activeMystery.title : headerTitle(prayerMode, modeLabels)}</span>
-                  {currentPrayer.beadInDecade ? (
-                    <span className="font-mono px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30">
-                      Cuenta {activeBeadInDecade}/10
-                    </span>
-                  ) : (
-                    <span className="font-serif px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-xs truncate max-w-[150px]">
-                      {currentPrayer.name.split('•')[0].trim()}
-                    </span>
-                  )}
+              <div className="md:hidden w-full -mt-4 bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 rounded-2xl p-4 shadow-2xl text-center h-[360px] sm:h-[390px] flex flex-col justify-between overflow-hidden">
+                {/* Zona Superior (Encabezado/Misterio): shrink-0 */}
+                <div className="shrink-0 space-y-1 pb-1">
+                  <div className="flex items-center justify-between gap-2 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] uppercase tracking-wider">
+                    <span className="truncate">{activeMystery ? activeMystery.title : headerTitle(prayerMode, modeLabels)}</span>
+                    {currentPrayer.beadInDecade ? (
+                      <span className="font-mono px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 shrink-0">
+                        Cuenta {activeBeadInDecade}/10
+                      </span>
+                    ) : (
+                      <span className="font-serif px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-xs truncate max-w-[150px] shrink-0">
+                        {currentPrayer.name.split('•')[0].trim()}
+                      </span>
+                    )}
+                  </div>
+                  <h2 className="font-serif text-base sm:text-lg font-bold text-[#18181B] dark:text-[#F4F4F5] line-clamp-1">
+                    {currentPrayer.name}
+                  </h2>
                 </div>
-                <h2 className="font-serif text-lg font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                  {currentPrayer.name}
-                </h2>
-                <p className={`${fontClasses} font-serif text-[#18181B] dark:text-[#F4F4F5] italic max-h-40 overflow-y-auto px-1 whitespace-pre-line`}>
-                  {currentPrayer.text}
-                </p>
-                <div className="flex items-center justify-between gap-2 pt-2">
+
+                {/* Zona Central (Texto de la Oración): flex-1 overflow-y-auto flex flex-col justify-center */}
+                <div className="flex-1 overflow-y-auto py-2 px-1 flex flex-col justify-center">
+                  <p className={`${fontClasses} font-serif text-[#18181B] dark:text-[#F4F4F5] italic whitespace-pre-line my-auto leading-relaxed`}>
+                    {currentPrayer.text}
+                  </p>
+                </div>
+
+                {/* Zona Inferior (Barra de Controles): shrink-0 pt-3 border-t */}
+                <div className="shrink-0 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={toggleAudio}
-                    className={`px-3.5 py-2.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 cursor-pointer ${
+                    className={`px-3 py-2.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 cursor-pointer min-h-[40px] ${
                       audioOn
                         ? 'bg-[#D4AF37] text-[#121214] border-[#D4AF37] shadow-[0_0_12px_#D4AF37]'
                         : 'bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] border-[#D4AF37]/35'
                     }`}
                   >
                     {audioOn ? <Pause size={15} /> : <Headphones size={15} />}
-                    <span>{audioOn ? 'Pausar Audio' : 'Audio Coral'}</span>
+                    <span>{audioOn ? 'Pausar' : 'Audio'}</span>
                   </button>
                   <div className="flex items-center gap-2">
                     {beadIndex > 0 && (
                       <button
                         type="button"
                         onClick={prevBead}
-                        className="p-2.5 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 cursor-pointer"
+                        className="p-2.5 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
                         aria-label={t('prev_bead')}
                       >
                         <ArrowLeft size={16} />
@@ -1378,7 +1387,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     <button
                       type="button"
                       onClick={nextBead}
-                      className="active:scale-95 transition-transform px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer shadow-[0_0_12px_rgba(212,175,55,0.4)]"
+                      className="active:scale-95 transition-transform px-4 sm:px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer shadow-[0_0_12px_rgba(212,175,55,0.4)] min-h-[40px]"
                     >
                       <span>{currentPrayer.beadInDecade ? `Siguiente (${activeBeadInDecade}/10)` : 'Siguiente'}</span>
                       <ArrowRight size={16} />
@@ -1392,9 +1401,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           {/* Tarjeta Sobria de Alto Contraste en Escritorio (Panel Derecho del Misal Abierto) */}
           <section
             aria-label="Tarjeta de Misterio y Oración Activa"
-            className="hidden md:flex md:col-span-6 lg:col-span-6 flex-col justify-between bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/45 rounded-3xl p-7 lg:p-8 shadow-2xl space-y-5"
+            className="hidden md:flex md:col-span-6 lg:col-span-6 flex-col justify-between bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/45 rounded-3xl p-7 lg:p-8 shadow-2xl h-[400px] lg:h-[440px] overflow-hidden"
           >
-            <div className="space-y-2 border-b border-black/10 dark:border-white/10 pb-4">
+            {/* Zona Superior: shrink-0 */}
+            <div className="shrink-0 space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
                   {MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es}
@@ -1407,32 +1417,33 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               </div>
 
               {activeMystery && (
-                <h2 className="font-serif text-xl lg:text-2xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
+                <h2 className="font-serif text-lg lg:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5] line-clamp-1">
                   {activeMystery.title}
                 </h2>
               )}
               {activeMystery?.fruit && (
-                <p className="text-base font-serif text-[#78540B] dark:text-[#D4AF37] font-semibold">
+                <p className="text-xs sm:text-sm font-serif text-[#78540B] dark:text-[#D4AF37] font-semibold line-clamp-1">
                   {ui(params.locale, 'mystery_fruit')}: {activeMystery.fruit}
                 </p>
               )}
             </div>
 
-            <div className="space-y-3 my-auto max-h-[42vh] overflow-y-auto pr-1">
-              <h3 className="font-serif text-lg font-bold text-[#78540B] dark:text-[#D4AF37] uppercase tracking-wide">
+            {/* Zona Central: flex-1 overflow-y-auto py-2 pr-1 flex flex-col justify-center */}
+            <div className="flex-1 overflow-y-auto py-3 pr-1 flex flex-col justify-center space-y-2">
+              <h3 className="font-serif text-base lg:text-lg font-bold text-[#78540B] dark:text-[#D4AF37] uppercase tracking-wide">
                 {currentPrayer.name}
               </h3>
-              <p className={`${fontClasses} font-serif text-[#18181B] dark:text-[#F4F4F5] italic whitespace-pre-line`}>
+              <p className={`${fontClasses} font-serif text-[#18181B] dark:text-[#F4F4F5] italic whitespace-pre-line leading-relaxed my-auto`}>
                 {currentPrayer.text}
               </p>
             </div>
 
-            {/* Reproductor de Audio Coral continuo + Controles táctiles */}
-            <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3 flex-wrap">
+            {/* Zona Inferior: shrink-0 pt-3 border-t */}
+            <div className="shrink-0 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3 flex-wrap">
               <button
                 type="button"
                 onClick={toggleAudio}
-                className={`px-4 py-3 rounded-2xl text-sm font-serif font-bold border flex items-center gap-2 transition-all cursor-pointer ${
+                className={`px-4 py-2.5 rounded-2xl text-sm font-serif font-bold border flex items-center gap-2 transition-all cursor-pointer min-h-[44px] ${
                   audioOn
                     ? 'bg-[#D4AF37] text-[#121214] border-[#D4AF37] shadow-[0_0_12px_#D4AF37]'
                     : 'bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] border-[#D4AF37]/40 hover:border-[#D4AF37]'
@@ -1447,7 +1458,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   <button
                     type="button"
                     onClick={prevBead}
-                    className="px-4 py-3 rounded-2xl bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 rounded-2xl bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer min-h-[44px]"
                   >
                     <ArrowLeft size={16} />
                     <span>{t('prev_bead')}</span>
@@ -1457,7 +1468,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 <button
                   type="button"
                   onClick={nextBead}
-                  className="active:scale-95 transition-transform px-6 py-3 rounded-2xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(212,175,55,0.4)]"
+                  className="active:scale-95 transition-transform px-6 py-2.5 rounded-2xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(212,175,55,0.4)] min-h-[44px]"
                 >
                   <span>{currentPrayer.beadInDecade ? `Siguiente Cuenta (${activeBeadInDecade}/10)` : 'Siguiente'}</span>
                   <ArrowRight size={17} />

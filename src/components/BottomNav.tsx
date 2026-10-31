@@ -2,10 +2,22 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Church, Users, BookOpen, Shield, Smartphone, QrCode } from 'lucide-react';
+import { Church, Users, BookOpen, Shield, Smartphone, QrCode, Maximize, Minimize } from 'lucide-react';
 import type { DailyLiturgy } from '@/lib/liturgy';
 import { isSupportedLocale, type SupportedLocale } from '@/i18n';
 import LiturgicalQrModal from '@/components/LiturgicalQrModal';
+
+const FULLSCREEN_LABELS: Record<string, { enter: string; exit: string }> = {
+  es: { enter: "Pantalla Completa", exit: "Salir de Pantalla Completa" },
+  en: { enter: "Fullscreen", exit: "Exit Fullscreen" },
+  pt: { enter: "Tela Cheia", exit: "Sair da Tela Cheia" },
+  it: { enter: "Schermo Intero", exit: "Esci da Schermo Intero" },
+  fr: { enter: "Plein Écran", exit: "Quitter le Plein Écran" },
+  pl: { enter: "Pełny Ekran", exit: "Opuść Pełny Ekran" },
+  de: { enter: "Vollbild", exit: "Vollbild Beenden" },
+  tl: { enter: "Buong Screen", exit: "Lumabas sa Buong Screen" },
+  la: { enter: "Totum Scrinium", exit: "Exire de Toto Scrinio" },
+};
 
 const INTERCESSION_FALLBACKS: Record<SupportedLocale, string> = {
   en: 'Intercession',
@@ -38,6 +50,24 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
   const pathname = usePathname();
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [syncUrl, setSyncUrl] = useState('');
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (typeof document === 'undefined') return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  };
 
   const handleOpenSyncModal = async () => {
     if (typeof window === 'undefined') return;
@@ -201,6 +231,30 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
           </div>
 
           <div className="flex flex-col gap-1.5 pt-0.5">
+            {/* Pantalla Completa (Exclusivo Escritorio) */}
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              className="w-full flex items-center justify-between px-2.5 py-2 min-h-[40px] rounded-lg bg-white/70 dark:bg-black/30 hover:bg-[#D4AF37]/15 border border-[#E5DFD3] dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left active:scale-98 shadow-2xs"
+              title={isFullscreen ? "Salir de Pantalla Completa" : "Pantalla Completa"}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                {isFullscreen ? (
+                  <Minimize size={14} className="text-[#D4AF37] shrink-0" />
+                ) : (
+                  <Maximize size={14} className="text-[#D4AF37] shrink-0" />
+                )}
+                <span className="truncate text-xs font-sans font-medium">
+                  {isFullscreen
+                    ? (FULLSCREEN_LABELS[locale]?.exit || FULLSCREEN_LABELS.es.exit)
+                    : (FULLSCREEN_LABELS[locale]?.enter || FULLSCREEN_LABELS.es.enter)}
+                </span>
+              </div>
+              <span className="text-[10px] font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-1.5 py-0.5 rounded">
+                ⛶
+              </span>
+            </button>
+
             {/* Sincronizar con Móvil (QR) */}
             <button
               type="button"
