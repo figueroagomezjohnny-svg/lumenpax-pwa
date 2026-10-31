@@ -14,6 +14,13 @@ export type PrayerTexts = {
   fatima: string;
   salveRegina: string;
   litanySummary: string;
+  purityHailMary1?: string;
+  purityHailMary2?: string;
+  purityHailMary3?: string;
+  purityPraise?: string;
+  popeIntentionsTitle?: string;
+  popeIntentionsDesc?: string;
+  closingPrayer?: string;
   mysteries: {
     joyful: Mystery[];
     sorrowful: Mystery[];
@@ -26,7 +33,7 @@ export const PRAYERS: Record<string, PrayerTexts> = {
   es: {
     title: "Santo Rosario",
     signOfCross: "Por la señal de la Santa Cruz, de nuestros enemigos, líbranos, Señor, Dios nuestro. En el nombre del Padre y del Hijo y del Espíritu Santo. Amén.",
-    actOfContrition: "Señor mío Jesucristo, Dios y Hombre verdadero, Creador, Padre y Redentor mío; por ser Vos quien sois, bondad infinita, y porque os amo sobre todas las cosas, me pesa de todo corazón de haberos ofendido...",
+    actOfContrition: "Señor mío Jesucristo, Dios y Hombre verdadero, Creador, Padre y Redentor mío; por ser Vos quien sois, bondad infinita, y porque os amo sobre todas las cosas, me pesa de todo corazón de haberos ofendido; también me pesa porque podéis castigarme con las penas del infierno. Ayudado de vuestra divina gracia, propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. Amén.",
     creed: "Creo en Dios, Padre Todopoderoso, Creador del cielo y de la tierra. Creo en Jesucristo, su único Hijo, nuestro Señor, que fue concebido por obra y gracia del Espíritu Santo, nació de Santa María Virgen, padeció bajo el poder de Poncio Pilato, fue crucificado, muerto y sepultado, descendió a los infiernos, al tercer día resucitó de entre los muertos, subió a los cielos y está sentado a la derecha de Dios, Padre todopoderoso. Desde allí ha de venir a juzgar a vivos y muertos. Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.",
     ourFather: "Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.",
     hailMary: "Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
@@ -34,6 +41,13 @@ export const PRAYERS: Record<string, PrayerTexts> = {
     fatima: "Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu misericordia.",
     salveRegina: "Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A Ti llamamos los desterrados hijos de Eva; a Ti suspiramos, gimiendo y llorando, en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce Virgen María!",
     litanySummary: "Señor, ten piedad. Cristo, ten piedad. Señor, ten piedad. Santa María, Madre de Dios, ruega por nosotros. Cordero de Dios, que quitas el pecado del mundo, perdónanos, Señor.",
+    purityHailMary1: "Dios te salve, María, Hija de Dios Padre, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+    purityHailMary2: "Dios te salve, María, Madre de Dios Hijo, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+    purityHailMary3: "Dios te salve, María, Esposa de Dios Espíritu Santo, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+    purityPraise: "Dios te salve, María, Templo, Trono y Sagrario de la Santísima Trinidad, Virgen concebida sin mancha de pecado original. Amén.",
+    popeIntentionsTitle: "Por las intenciones del Santo Padre y la Santa Sede",
+    popeIntentionsDesc: "Oramos un Padre Nuestro, un Ave María y un Gloria por las intenciones del Romano Pontífice y por las necesidades de la Iglesia, para alcanzar las santas indulgencias del Santo Rosario.",
+    closingPrayer: "Te rogamos nos concedas, Señor Dios nuestro, gozar de continua salud de alma y cuerpo, y por la gloriosa intercesión de la bienaventurada siempre Virgen María, vernos libres de las tristezas presentes y disfrutar de las alegrías eternas. Por Cristo nuestro Señor. Amén.",
     mysteries: {
       joyful: [
         { title: "La Anunciación", fruit: "Humildad" },
@@ -68,7 +82,7 @@ export const PRAYERS: Record<string, PrayerTexts> = {
   en: {
     title: "Holy Rosary",
     signOfCross: "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.",
-    actOfContrition: "O my God, I am heartily sorry for having offended Thee...",
+    actOfContrition: "O my God, I am heartily sorry for having offended Thee, and I detest all my sins because of Thy just punishments, but most of all because they offend Thee, my God, Who art all-good and deserving of all my love. I firmly resolve, with the help of Thy grace, to sin no more and to avoid the near occasions of sin. Amen.",
     creed: "I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead. I believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.",
     ourFather: "Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.",
     hailMary: "Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
@@ -76,6 +90,13 @@ export const PRAYERS: Record<string, PrayerTexts> = {
     fatima: "O my Jesus, forgive us our sins, save us from the fires of hell, lead all souls to Heaven, especially those who have most need of your mercy.",
     salveRegina: "Hail, Holy Queen, Mother of Mercy, our life, our sweetness and our hope. To thee do we cry, poor banished children of Eve: to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious Advocate, thine eyes of mercy toward us, and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary! Amen.",
     litanySummary: "Lord, have mercy on us. Christ, have mercy on us. Lord, have mercy on us. Holy Mary, Mother of God, pray for us.",
+    purityHailMary1: "Hail Mary, Daughter of God the Father, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+    purityHailMary2: "Hail Mary, Mother of God the Son, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+    purityHailMary3: "Hail Mary, Spouse of the Holy Spirit, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.",
+    purityPraise: "Hail Mary, Temple and Tabernacle of the Most Holy Trinity, Virgin conceived without original sin. Amen.",
+    popeIntentionsTitle: "For the Intentions of the Holy Father",
+    popeIntentionsDesc: "We pray an Our Father, Hail Mary, and Glory Be for the intentions of the Sovereign Pontiff and the needs of the Church, to gain the plenary indulgence.",
+    closingPrayer: "O God, whose only begotten Son, by His life, death, and resurrection, has purchased for us the rewards of eternal life, grant, we beseech Thee, that meditating upon these mysteries of the Most Holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen.",
     mysteries: {
       joyful: [
         { title: "The Annunciation", fruit: "Humility" },
@@ -110,7 +131,7 @@ export const PRAYERS: Record<string, PrayerTexts> = {
   la: {
     title: "Sanctum Rosarium",
     signOfCross: "In nomine Patris, et Filii, et Spiritus Sancti. Amen.",
-    actOfContrition: "Deus meus, ex toto corde paenitet me omnium meorum peccatorum...",
+    actOfContrition: "Deus meus, ex toto corde paenitet me omnium meorum peccatorum, eaque detestor, quia peccando, non solum poenas a te iuste statutas percurri, sed praesertim quia te offendi, summum bonum, ac dignum qui super omnia diligaris. Ideo firmiter propono, adiuvante gratia tua, de cetero me non peccaturum peccandique occasiones proximas fugiturum. Amen.",
     creed: "Credo in Deum Patrem omnipotentem, Creatorem caeli et terrae. Et in Iesum Christum, Filium eius unicum, Dominum nostrum, qui conceptus est de Spiritu Sancto, natus ex Maria Virgine, passus sub Pontio Pilato, crucifixus, mortuus, et sepultus, descendit ad inferos, tertia die resurrexit a mortuis, ascendit ad caelos, sedet ad dexteram Dei Patris omnipotentis, inde venturus est iudicare vivos et mortuos. Credo in Spiritum Sanctum, sanctam Ecclesiam catholicam, sanctorum communionem, remissionem peccatorum, carnis resurrectionem, vitam aeternam. Amen.",
     ourFather: "Pater noster, qui es in caelis, sanctificetur nomen tuum. Adveniat regnum tuum. Fiat voluntas tua, sicut in caelo et in terra. Panem nostrum quotidianum da nobis hodie, et dimitte nobis debita nostra sicut et nos dimittimus debitoribus nostris. Et ne nos inducas in tentationem, sed libera nos a malo. Amen.",
     hailMary: "Ave Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc, et in hora mortis nostrae. Amen.",
@@ -118,6 +139,13 @@ export const PRAYERS: Record<string, PrayerTexts> = {
     fatima: "Domine Iesu, dimitte nobis debita nostra, salva nos ab igne inferiori, perduc in caelum omnes animas, praesertim eas, quae misericordiae tuae maxime indigent.",
     salveRegina: "Salve, Regina, Mater misericordiae, vita, dulcedo, et spes nostra, salve. Ad te clamamus exsules filii Hevae, ad te suspiramus, gementes et flentes in hac lacrimarum valle. Eia, ergo, advocata nostra, illos tuos misericordes oculos ad nos converte; et Iesum, benedictum fructum ventris tui, nobis post hoc exsilium ostende. O clemens, O pia, O dulcis Virgo Maria.",
     litanySummary: "Kyrie, eleison. Christe, eleison. Kyrie, eleison. Sancta Maria, ora pro nobis.",
+    purityHailMary1: "Ave Maria, Filia Dei Patris, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc, et in hora mortis nostrae. Amen.",
+    purityHailMary2: "Ave Maria, Mater Dei Filii, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc, et in hora mortis nostrae. Amen.",
+    purityHailMary3: "Ave Maria, Sponsa Spiritus Sancti, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc, et in hora mortis nostrae. Amen.",
+    purityPraise: "Ave Maria, Templum et Sacrarium Sanctissimae Trinitatis, Virgo sine labe originali concepta. Amen.",
+    popeIntentionsTitle: "Pro intentionibus Summi Pontificis",
+    popeIntentionsDesc: "Pater noster, Ave Maria et Gloria pro intentionibus Summi Pontificis et pro necessitatibus Sanctae Matris Ecclesiae ad indulgentias lucrandas.",
+    closingPrayer: "Deus, cuius Unigenitus per vitam, mortem et resurrectionem suam nobis salutis aeternae praemia comparavit: concede, quaesumus; ut haec mysteria sacratissimo beatae Mariae Virginis Rosario recolentes, et imitemur quod continent, et quod promittunt assequamur. Per Christum Dominum nostrum. Amen.",
     mysteries: {
       joyful: [
         { title: "Annuntiatio", fruit: "Humilitas" },
@@ -152,7 +180,7 @@ export const PRAYERS: Record<string, PrayerTexts> = {
   pt: {
     title: "Santo Rosário",
     signOfCross: "Em nome do Pai, do Filho e do Espírito Santo. Amém.",
-    actOfContrition: "Senhor meu Jesus Cristo, Deus e homem verdadeiro...",
+    actOfContrition: "Senhor meu Jesus Cristo, Deus e homem verdadeiro, Criador e Redentor meu, por serdes Vós quem sois, sumamente bom e digno de ser amado sobre todas as coisas, e porque Vos amo e estimo, pesa-me, Senhor, de todo o meu coração, de Vos ter ofendido; pesa-me também de ter perdido o céu e merecido o inferno; e proponho firmemente, ajudado com os auxílios da Vossa divina graça, emendar-me e nunca mais Vos tornar a ofender. Espero alcançar o perdão de minhas culpas pela Vossa infinita misericórdia. Amém.",
     creed: "Creio em Deus Pai Todo-Poderoso, Criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor; que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado. Desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na Santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.",
     ourFather: "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.",
     hailMary: "Ave Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.",
@@ -160,6 +188,13 @@ export const PRAYERS: Record<string, PrayerTexts> = {
     fatima: "Ó meu Jesus, perdoai-nos e livrai-nos do fogo do inferno; levai as almas todas para o céu, e socorrei principalmente as que mais precisarem da vossa misericórdia.",
     salveRegina: "Salve Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eias, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria.",
     litanySummary: "Senhor, tende piedade de nós. Cristo, tende piedade de nós. Senhor, tende piedade de nós. Santa Maria, Mãe de Deus, rogai por nós.",
+    purityHailMary1: "Ave Maria, Filha de Deus Pai, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.",
+    purityHailMary2: "Ave Maria, Mãe de Deus Filho, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.",
+    purityHailMary3: "Ave Maria, Esposa de Deus Espírito Santo, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.",
+    purityPraise: "Ave Maria, Templo e Sacrário da Santíssima Trindade, Virgem concebida sem pecado original. Amém.",
+    popeIntentionsTitle: "Pelas Intenções do Santo Padre",
+    popeIntentionsDesc: "Rezamos um Pai Nosso, uma Ave Maria e um Glória pelas intenções do Sumo Pontífice e pelas necessidades da Santa Igreja, para alcançar as santas indulgências.",
+    closingPrayer: "Ó Deus, cujo Filho Unigênito, por sua vida, morte e ressurreição, nos alcançou os prêmios da vida eterna: concedei-nos, nós vo-lo pedimos, que meditando estes mistérios no sacratíssimo Rosário da bem-aventurada Virgem Maria, imitemos o que eles contêm e alcancemos o que prometem. Por Cristo, nosso Senhor. Amém.",
     mysteries: {
       joyful: [
         { title: "A Anunciação", fruit: "Humildade" },
@@ -194,7 +229,7 @@ export const PRAYERS: Record<string, PrayerTexts> = {
   it: {
     title: "Santo Rosario",
     signOfCross: "Nel nome del Padre, e del Figlio, e dello Spirito Santo. Amen.",
-    actOfContrition: "Mio Dio, mi pento e mi dolgo con tutto il cuore...",
+    actOfContrition: "Mio Dio, mi pento e mi dolgo con tutto il cuore dei miei peccati, perché peccando ho meritato i tuoi castighi, e molto più perché ho offeso te, infinitamente buono e degno di essere amato sopra ogni cosa. Propongo col tuo santo aiuto di non offenderti mai più e di fuggire le occasioni prossime di peccato. Signore, misericordia, perdonami. Amen.",
     creed: "Io credo in Dio, Padre onnipotente, creatore del cielo e della terra; e in Gesù Cristo, suo unico Figlio, nostro Signore, il quale fu concepito di Spirito Santo, nacque da Maria Vergine, patì sotto Ponzio Pilato, fu crocifisso, morì e fu sepolto; discese agli inferi; il terzo giorno risuscitò da morte; salì al cielo, siede alla destra di Dio Padre onnipotente; di là verrà a giudicare i vivi e i morti. Credo nello Spirito Santo, la santa Chiesa cattolica, la comunione dei santi, la remissione dei peccati, la risurrezione della carne, la vita eterna. Amen.",
     ourFather: "Padre nostro, che sei nei cieli, sia santificato il tuo nome, venga il tuo regno, sia fatta la tua volontà, come in cielo così in terra. Dacci oggi il nostro pane quotidiano, e rimetti a noi i nostri debiti come anche noi li rimettiamo ai nostri debitori, e non abbandonarci alla tentazione, ma liberaci dal male. Amen.",
     hailMary: "Ave, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.",
@@ -202,6 +237,13 @@ export const PRAYERS: Record<string, PrayerTexts> = {
     fatima: "Gesù mio, perdona le nostre colpe, preservaci dal fuoco dell'inferno, porta in cielo tutte le anime, specialmente le più bisognose della tua misericordia.",
     salveRegina: "Salve, Regina, Madre di misericordia, vita, dolcezza e speranza nostra, salve. A te sospiriamo, gementi e piangenti in questa valle di lacrime. Orsù dunque, avvocata nostra, rivolgi a noi gli occhi tuoi misericordiosi. E mostraci, dopo questo esilio, Gesù, il frutto benedetto del tuo seno. O clemente, o pia, o dolce Vergine Maria.",
     litanySummary: "Signore, pietà. Cristo, pietà. Signore, pietà. Santa Maria, prega per noi.",
+    purityHailMary1: "Ave Maria, Figlia di Dio Padre, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.",
+    purityHailMary2: "Ave Maria, Madre di Dio Figlio, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.",
+    purityHailMary3: "Ave Maria, Sposa dello Spirito Santo, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.",
+    purityPraise: "Ave Maria, Tempio e Tabernacolo della Santissima Trinità, Vergine concepita senza macchia di peccato originale. Amen.",
+    popeIntentionsTitle: "Per le intenzioni del Sommo Pontefice",
+    popeIntentionsDesc: "Preghiamo un Padre Nostro, un'Ave Maria e un Gloria per le intenzioni del Santo Padre e per i bisogni della Chiesa, per l'acquisto delle sante indulgenze.",
+    closingPrayer: "O Dio, il cui unico Figlio ci ha acquistato con la sua vita, morte e risurrezione i beni della salvezza eterna, concedi a noi che, meditando questi misteri del Santo Rosario della Beata Vergine Maria, imitiamo ciò che contengono e otteniamo ciò che promettono. Per Cristo nostro Signore. Amen.",
     mysteries: {
       joyful: [
         { title: "L'Annunciazione", fruit: "Umiltà" },
@@ -236,7 +278,7 @@ export const PRAYERS: Record<string, PrayerTexts> = {
   fr: {
     title: "Saint Rosaire",
     signOfCross: "Au nom du Père, et du Fils, et du Saint-Esprit. Amen.",
-    actOfContrition: "Mon Dieu, j'ai un très grand regret de vous avoir offensé...",
+    actOfContrition: "Mon Dieu, j'ai un très grand regret de vous avoir offensé, parce que vous êtes infiniment bon, infiniment aimable, et que le péché vous déplaît. Je prends la ferme résolution, avec le secours de votre sainte grâce, de ne plus vous offenser et de faire pénitence. Amen.",
     creed: "Je crois en Dieu, le Père tout-puissant, Créateur du ciel et de la terre. Et en Jésus-Christ, son Fils unique, notre Seigneur, qui a été conçu du Saint-Esprit, est né de la Vierge Marie, a souffert sous Ponce Pilate, a été crucifié, est mort et a été enseveli, est descendu aux enfers, le troisième jour est ressuscité des morts, est monté aux cieux, est assis à la droite de Dieu le Père tout-puissant, d'où il viendra juger les vivants et les morts. Je crois en l'Esprit Saint, à la sainte Église catholique, à la communion des saints, à la rémission des péchés, à la résurrection de la chair, à la vie éternelle. Amen.",
     ourFather: "Notre Père, qui es aux cieux, que ton nom soit sanctifié, que ton règne vienne, que ta volonté soit faite sur la terre comme au ciel. Donne-nous aujourd'hui notre pain de ce jour. Pardonne-nous nos offenses, comme nous pardonnons aussi à ceux qui nous ont offensés. Et ne nous laisse pas entrer en tentation, mais délivre-nous du Mal. Amen.",
     hailMary: "Je vous salue, Marie pleine de grâce; le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous pauvres pécheurs, maintenant et à l'heure de notre mort. Amen.",
@@ -244,6 +286,13 @@ export const PRAYERS: Record<string, PrayerTexts> = {
     fatima: "Ô mon Jésus, pardonnez-nous nos péchés, préservez-nous du feu de l'enfer, et conduisez au Ciel toutes les âmes, spécialement celles qui ont le plus besoin de votre miséricorde.",
     salveRegina: "Salut, ô Reine, Mère de miséricorde, notre vie, notre douceur, notre espérance, salut. Enfants d'Ève, exilés, nous crions vers vous. Vers vous nous soupirons, gémissant et pleurant dans cette vallée de larmes. Ô vous, notre avocate, tournez vers nous vos regards miséricordieux. Et après cet exil, montrez-nous Jésus, le fruit béni de vos entrailles. Ô clémente, ô miséricordieuse, ô douce Vierge Marie.",
     litanySummary: "Seigneur, prends pitié. Ô Christ, prends pitié. Seigneur, prends pitié. Sainte Marie, priez pour nous.",
+    purityHailMary1: "Je vous salue Marie, Fille de Dieu le Père, pleine de grâce, le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous pauvres pécheurs, maintenant et à l'heure de notre mort. Amen.",
+    purityHailMary2: "Je vous salue Marie, Mère de Dieu le Fils, pleine de grâce, le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous pauvres pécheurs, maintenant et à l'heure de notre mort. Amen.",
+    purityHailMary3: "Je vous salue Marie, Épouse du Saint-Esprit, pleine de grâce, le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous pauvres pécheurs, maintenant et à l'heure de notre mort. Amen.",
+    purityPraise: "Je vous salue Marie, Temple et Tabernacle de la Très Sainte Trinité, Vierge conçue sans le péché originel. Amen.",
+    popeIntentionsTitle: "Aux intentions du Souverain Pontife",
+    popeIntentionsDesc: "Prions un Notre Père, un Je vous salue Marie et un Gloire au Père pour les intentions du Saint-Père et les nécessités de l'Église, afin d'obtenir les saintes indulgences.",
+    closingPrayer: "Dieu, dont le Fils unique, par sa vie, sa mort et sa résurrection, nous a mérité les récompenses du salut éternel : fais-nous la grâce, nous t'en prions, qu'en méditant ces mystères dans le très saint Rosaire de la bienheureuse Vierge Marie, nous imitions ce qu'ils contiennent et obtenions ce qu'ils promettent. Par le Christ notre Seigneur. Amen.",
     mysteries: {
       joyful: [
         { title: "L'Annonciation", fruit: "L'humilité" },
@@ -278,7 +327,7 @@ export const PRAYERS: Record<string, PrayerTexts> = {
   pl: {
     title: "Różaniec Święty",
     signOfCross: "W imię Ojca i Syna, i Ducha Świętego. Amen.",
-    actOfContrition: "Ach żałuję za me złości, jedynie dla Twej miłości...",
+    actOfContrition: "Ach żałuję za me złości, jedynie dla Twej miłości, bądź miłościw mnie grzesznemu, do poprawy dążącemu. Panie Boże, żałuję z całego serca za wszystkie grzechy moje, którymi obraziłem Ciebie, Najwyższe Dobro i Najlepszego Ojca. Postanawiam przy pomocy łaski Twojej unikać wszelkich grzechów i okazji do nich. Amen.",
     creed: "Wierzę w Boga, Ojca Wszechmogącego, Stworzyciela nieba i ziemi. I w Jezusa Chrystusa, Syna Jego Jedynego, Pana naszego, który się począł z Ducha Świętego, narodził się z Maryi Panny, umęczon pod Ponckim Piłatem, ukrzyżowan, umarł i pogrzebion. Zstąpił do piekieł, trzeciego dnia zmartwychwstał; wstąpił na niebiosa, siedzi po prawicy Boga, Ojca Wszechmogącego, stamtąd przyjdzie sądzić żywych i umarłych. Wierzę w Ducha Świętego, święty Kościół powszechny, świętych obcowanie, grzechów odpuszczenie, ciała zmartwychwstanie, żywot wieczny. Amen.",
     ourFather: "Ojcze nasz, któryś jest w niebie, święć się imię Twoje; przyjdź królestwo Twoje; bądź wola Twoja, jako w niebie tak i na ziemi. Chleba naszego powszedniego daj nam dzisiaj; i odpuść nam nasze winy, jako i my odpuszczamy naszym winowajcom; i nie wódź nas na pokuszenie, ale nas zbaw ode złego. Amen.",
     hailMary: "Zdrowaś Maryjo, łaski pełna, Pan z Tobą. Błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego, Jezus. Święta Maryjo, Matko Boża, módl się za nami grzesznymi, teraz i w godzinę śmierci naszej. Amen.",
@@ -286,6 +335,13 @@ export const PRAYERS: Record<string, PrayerTexts> = {
     fatima: "O mój Jezu, przebacz nam nasze grzechy, zachowaj nas od ognia piekielnego, zaprowadź wszystkie dusze do nieba i dopomóż szczególnie tym, którzy najbardziej potrzebują Twojego miłosierdzia.",
     salveRegina: "Witaj, Królowo, Matko miłosierdzia, życie, słodyczy i nadziejo nasza, witaj! Do Ciebie wołamy wygnańcy, synowie Ewy; do Ciebie wzdychamy jęcząc i płacząc na tym łez padole. Przeto, Orędowniczko nasza, one miłosierne oczy Twoje na nas zwróć, a Jezusa, błogosławiony owoc żywota Twojego, po tym wygnaniu nam okaż. O łaskawa, o litościwa, o słodka Panno Maryjo!",
     litanySummary: "Panie, zmiłuj się nad nami. Chryste, zmiłuj się nad nami. Panie, zmiłuj się nad nami. Święta Maryjo, módl się za nami.",
+    purityHailMary1: "Zdrowaś Maryjo, Córko Boga Ojca, łaski pełna, Pan z Tobą. Błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego, Jezus. Święta Maryjo, Matko Boża, módl się za nami grzesznymi, teraz i w godzinę śmierci naszej. Amen.",
+    purityHailMary2: "Zdrowaś Maryjo, Matko Boga Syna, łaski pełna, Pan z Tobą. Błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego, Jezus. Święta Maryjo, Matko Boża, módl się za nami grzesznymi, teraz i w godzinę śmierci naszej. Amen.",
+    purityHailMary3: "Zdrowaś Maryjo, Oblubienico Ducha Świętego, łaski pełna, Pan z Tobą. Błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego, Jezus. Święta Maryjo, Matko Boża, módl się za nami grzesznymi, teraz i w godzinę śmierci naszej. Amen.",
+    purityPraise: "Zdrowaś Maryjo, Świątynio i Przybytku Trójcy Przenajświętszej, Panno bez zmazy pierworodnej poczęta. Amen.",
+    popeIntentionsTitle: "W intencjach Ojca Świętego",
+    popeIntentionsDesc: "Ojcze nasz, Zdrowaś Maryjo i Chwała Ojcu w intencjach Ojca Świętego i na potrzeby Kościoła Świętego, dla zyskania odpustów.",
+    closingPrayer: "Boże, którego Jednorodzony Syn przez swoje życie, śmierć i zmartwychwstanie wysłużył nam nagrodę wiecznego zbawienia, spraw, prosimy, abyśmy rozważając te tajemnice w świętym Różańcu Najświętszej Maryi Panny, naśladowali to, co zawierają, i osiągnęli to, co obiecują. Przez Chrystusa, Pana naszego. Amen.",
     mysteries: {
       joyful: [
         { title: "Zwiastowanie NMP", fruit: "Pokora" },
@@ -320,7 +376,7 @@ export const PRAYERS: Record<string, PrayerTexts> = {
   de: {
     title: "Heiliger Rosenkranz",
     signOfCross: "Im Namen des Vaters und des Sohnes und des Heiligen Geistes. Amen.",
-    actOfContrition: "Mein Herr und mein Gott, es reut mich von ganzem Herzen, dass ich dich beleidigt habe...",
+    actOfContrition: "Mein Herr und mein Gott, es reut mich von ganzem Herzen, dass ich dich beleidigt habe. Du bist das höchste Gut, und du verdienst meine ganze Liebe. Ich will mich bessern und die Gelegenheiten zur Sünde meiden. Herr, erbarme dich meiner, sei mir gnädig und vergib mir. Amen.",
     creed: "Ich glaube an Gott, den Vater, den Allmächtigen, den Schöpfer des Himmels und der Erde. Und an Jesus Christus, seinen eingeborenen Sohn, unsern Herrn, empfangen durch den Heiligen Geist, geboren von der Jungfrau Maria, gelitten unter Pontius Pilatus, gekreuzigt, gestorben und begraben, hinabgestiegen in das Reich des Todes, am dritten Tage auferstanden von den Toten, aufgefahren in den Himmel; er sitzt zur Rechten Gottes, des allmächtigen Vaters; von dort wird er kommen, zu richten die Lebenden und die Toten. Ich glaube an den Heiligen Geist, die heilige katholische Kirche, Gemeinschaft der Heiligen, Vergebung der Sünden, Auferstehung der Toten und das ewige Leben. Amen.",
     ourFather: "Vater unser im Himmel, geheiligt werde dein Name. Dein Reich komme. Dein Wille geschehe, wie im Himmel so auf Erden. Unser tägliches Brot gib uns heute. Und vergib uns unsere Schuld, wie auch wir vergeben unsern Schuldigern. Und führe uns nicht in Versuchung, sondern erlöse uns von dem Bösen. Amen.",
     hailMary: "Gegrüßet seist du, Maria, voll der Gnade, der Herr ist mit dir. Du bist gebenedeit unter den Frauen, und gebenedeit ist die Frucht deines Leibes, Jesus. Heilige Maria, Mutter Gottes, bitte für uns Sünder jetzt und in der Stunde unseres Todes. Amen.",
@@ -328,6 +384,13 @@ export const PRAYERS: Record<string, PrayerTexts> = {
     fatima: "O mein Jesus, verzeih uns unsere Sünden, bewahre uns vor dem Feuer der Hölle, führe alle Seelen in den Himmel, besonders jene, die deiner Barmherzigkeit am meisten bedürfen.",
     salveRegina: "Sei gegrüßt, o Königin, Mutter der Barmherzigkeit, unser Leben, unsre Wonne und unsre Hoffnung, sei gegrüßt! Zu dir rufen wir verbannte Kinder Evas; zu dir seufzen wir trauernd und weinend in diesem Tal der Tränen. Wohlan denn, unsre Fürsprecherin, wende deine barmherzigen Augen uns zu, und nach diesem Elend zeige uns Jesus, die gebenedeite Frucht deines Leibes. O gütige, o milde, o süße Jungfrau Maria!",
     litanySummary: "Herr, erbarme dich. Christus, erbarme dich. Herr, erbarme dich. Heilige Maria, bitte für uns. Lamm Gottes, das du hinwegnimmst die Sünde der Welt, verschone uns, o Herr.",
+    purityHailMary1: "Gegrüßet seist du, Maria, Tochter Gottes des Vaters, voll der Gnade, der Herr ist mit dir. Du bist gebenedeit unter den Frauen, und gebenedeit ist die Frucht deines Leibes, Jesus. Heilige Maria, Mutter Gottes, bitte für uns Sünder jetzt und in der Stunde unseres Todes. Amen.",
+    purityHailMary2: "Gegrüßet seist du, Maria, Mutter Gottes des Sohnes, voll der Gnade, der Herr ist mit dir. Du bist gebenedeit unter den Frauen, und gebenedeit ist die Frucht deines Leibes, Jesus. Heilige Maria, Mutter Gottes, bitte für uns Sünder jetzt und in der Stunde unseres Todes. Amen.",
+    purityHailMary3: "Gegrüßet seist du, Maria, Braut des Heiligen Geistes, voll der Gnade, der Herr ist mit dir. Du bist gebenedeit unter den Frauen, und gebenedeit ist die Frucht deines Leibes, Jesus. Heilige Maria, Mutter Gottes, bitte für uns Sünder jetzt und in der Stunde unseres Todes. Amen.",
+    purityPraise: "Gegrüßet seist du, Maria, Tempel und Wohnung der Heiligsten Dreifaltigkeit, Jungfrau ohne Erbsünde empfangen. Amen.",
+    popeIntentionsTitle: "In den Meinungen des Heiligen Vaters",
+    popeIntentionsDesc: "Wir beten ein Vaterunser, Ave Maria und Ehre sei dem Vater in den Meinungen des Heiligen Vaters und für die Anliegen der Kirche zur Gewinnung der Ablässe.",
+    closingPrayer: "O Gott, dessen eingeborener Sohn durch sein Leben, seinen Tod und seine Auferstehung uns die Belohnung des ewigen Heils erworben hat: Verleihe uns, wir bitten dich, dass wir, die wir diese Geheimnisse im heiligsten Rosenkranz der seligen Jungfrau Maria betrachten, nachahmen, was sie enthalten, und erlangen, was sie verheißen. Durch Christus, unseren Herrn. Amen.",
     mysteries: {
       joyful: [
         { title: "Die Verkündigung des Herrn", fruit: "Demut" },
@@ -362,7 +425,7 @@ export const PRAYERS: Record<string, PrayerTexts> = {
   tl: {
     title: "Santo Rosaryo",
     signOfCross: "Sa ngalan ng Ama, at ng Anak, at ng Espiritu Santo. Amen.",
-    actOfContrition: "Panginoon kong Hesukristo, Diyos at Taong totoo, Gumawa at Sumakop sa akin; pinagsisisihan kong masakit sa tanang loob ko ang dilang pagkakasala ko sa Iyo...",
+    actOfContrition: "Panginoon kong Hesukristo, Diyos at Taong totoo, Gumawa at Sumakop sa akin; pinagsisisihan kong masakit sa tanang loob ko ang dilang pagkakasala ko sa Iyo, dahil sa Ikaw ay Diyos na lubhang mabuti at dapat ibigin nang higit sa lahat. Nagtitika akong matibay na 'di na muling magkakasala sa Iyo, at iiwasan ko ang mga pagkakataong makapagdudulot ng pagkakasala. Patawarin Mo po ako sa tulong ng Iyong biyaya. Amen.",
     creed: "Sumasampalataya ako sa Diyos Amang makapangyarihan sa lahat, na may gawa ng langit at lupa. Sumasampalataya ako kay Hesukristo, iisang Anak ng Diyos, Panginoon nating lahat, nagkatawang-tao Siya lalang ng Espiritu Santo, ipinanganak ni Santa Mariang Birhen. Pinagpakasakit ni Poncio Pilato, ipinako sa krus, namatay, inilibing. Nanaog sa kinaroroonan ng mga yumao, nang may ikatlong araw nabuhay na mag-uli. Umakyat sa langit, naluluklok sa kanan ng Diyos Amang makapangyarihan sa lahat. Doon magmumulang paririto at huhukom sa nangabubuhay at nangamatay na tao. Sumasampalataya naman ako sa Diyos Espiritu Santo, sa banal na Simbahang Katolika, sa kasamahan ng mga banal, sa kapatawaran ng mga kasalanan, sa pagkabuhay na muli ng nangamatay na tao, at sa buhay na walang hanggan. Amen.",
     ourFather: "Ama namin, sumasalangit Ka, sambahin ang ngalan Mo; mapasaamin ang kaharian Mo; sundin ang loob Mo dito sa lupa para nang sa langit. Bigyan Mo kami ngayon ng aming kakanin sa araw-araw; at patawarin Mo kami sa aming mga sala, para nang pagpapatawad namin sa nagkakasala sa amin; at huwag Mo kaming ipahintulot sa tukso, at iadya Mo kami sa lahat ng masama. Amen.",
     hailMary: "Aba Ginoong Maria, napupuno ka ng grasya, ang Panginoong Diyos ay sumasaiyo. Bukod kang pinagpala sa babaeng lahat, at pinagpala naman ang iyong anak na si Hesus. Santa Maria, Ina ng Diyos, ipanalangin mo kaming makasalanan, ngayon at kung kami'y mamamatay. Amen.",
@@ -370,6 +433,13 @@ export const PRAYERS: Record<string, PrayerTexts> = {
     fatima: "O Hesus ko, patawarin Mo ang aming mga sala, iligtas Mo kami sa apoy ng impyerno, akayin Mo ang lahat ng kaluluwa sa langit, lalong-lalo na ang higit na nangangailangan ng Iyong awa.",
     salveRegina: "Aba Po Santa Mariang Reyna, Ina ng Awa, ikaw ang kabuhayan at katamisan; Aba pinananaligan ka namin. Ikaw nga ang tinatawag namin, pinapanaw na taong anak ni Eva. Ikaw rin ang pinagbubuntuhang-hininga namin ng aming pagtangis dito sa lupang bayang kahapis-hapis. Ay aba, pintakasi ka namin, ilingon mo sa amin ang mga mata mong maawain, at saka kung matapos yaring pagpanaw sa amin, ipakita mo sa amin ang iyong anak na si Hesus. Santa Maria, Ina ng Diyos, maawain, maalam at matamis na Birhen.",
     litanySummary: "Panginoon, maawa Ka sa amin. Kristo, maawa Ka sa amin. Panginoon, maawa Ka sa amin. Santa Maria, ipanalangin mo kami. Kordero ng Diyos na nag-aalis ng mga kasalanan ng sanlibutan, maawa Ka sa amin.",
+    purityHailMary1: "Aba Ginoong Maria, Anak ng Diyos Ama, napupuno ka ng grasya, ang Panginoong Diyos ay sumasaiyo. Bukod kang pinagpala sa babaeng lahat, at pinagpala naman ang iyong anak na si Hesus. Santa Maria, Ina ng Diyos, ipanalangin mo kaming makasalanan, ngayon at kung kami'y mamamatay. Amen.",
+    purityHailMary2: "Aba Ginoong Maria, Ina ng Diyos Anak, napupuno ka ng grasya, ang Panginoong Diyos ay sumasaiyo. Bukod kang pinagpala sa babaeng lahat, at pinagpala naman ang iyong anak na si Hesus. Santa Maria, Ina ng Diyos, ipanalangin mo kaming makasalanan, ngayon at kung kami'y mamamatay. Amen.",
+    purityHailMary3: "Aba Ginoong Maria, Esposa ng Diyos Espiritu Santo, napupuno ka ng grasya, ang Panginoong Diyos ay sumasaiyo. Bukod kang pinagpala sa babaeng lahat, at pinagpala naman ang iyong anak na si Hesus. Santa Maria, Ina ng Diyos, ipanalangin mo kaming makasalanan, ngayon at kung kami'y mamamatay. Amen.",
+    purityPraise: "Aba Ginoong Maria, Simbahan at Sisidlan ng Kabanal-banalang Santatlo, Birheng ipinaglihi nang walang salang mana. Amen.",
+    popeIntentionsTitle: "Para sa mga Intensiyon ng Santo Papa",
+    popeIntentionsDesc: "Nagdarasal tayo ng isang Ama Namin, Aba Ginoong Maria at Luwalhati para sa mga intensiyon ng Santo Papa at para sa mga pangangailangan ng Simbahan, upang makamit ang mga indulhensiya.",
+    closingPrayer: "O Diyos, na ang bugtong na Anak, sa pamamagitan ng Kanyang buhay, kamatayan, at muling pagkabuhay, ay nagkamit para sa amin ng gantimpala ng buhay na walang hanggan: ipagkaloob Mo po, isinasamo namin, na sa pagninilay ng mga misteryong ito sa kabanal-banalang Rosaryo ng Mahal na Birheng Maria, matularan namin ang kanilang nilalaman at makamtan ang kanilang ipinangako. Alang-alang kay Kristong aming Panginoon. Amen.",
     mysteries: {
       joyful: [
         { title: "Ang Pagbating Birhen", fruit: "Kababaang-loob" },

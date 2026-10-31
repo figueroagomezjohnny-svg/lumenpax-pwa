@@ -958,12 +958,16 @@ export default function AltarClient({
   };
 
   const executeAction = () => {
-     // Intercesión obligatoria: sin intención NO se enciende el cirio, ni se inicia oración/novena con intención
-     const text = newText.trim();
-     if (!text || isSaving) {
-       if (!text) setSaveError(t('sheet_required'));
-       return;
-     }
+    // Intercesión: para cirio y novena se requiere intención; para el Rosario se permite intención de cirio o general
+    let text = newText.trim();
+    if (!text && pendingAction === 'rosario') {
+      text = candleLinked?.text || (isCandleLit ? personalIntentions.find(i => i.type === 'cirio')?.text : '') || "Por las intenciones de la Santa Iglesia y la paz del mundo";
+    }
+
+    if (!text || isSaving) {
+      if (!text) setSaveError(t('sheet_required'));
+      return;
+    }
 
      // Paso 1 del ritual: el Cirio solo vincula la intención; se enciende con la pulsación de 3.5 s
      if (pendingAction === 'cirio') {
@@ -1132,7 +1136,7 @@ export default function AltarClient({
   const candleLitVisual = isCandleLit && !candleEmber;
 
   return (
-    <div className="min-h-[100dvh] supports-[-webkit-touch-callout:none]:min-h-[-webkit-fill-available] flex flex-col w-full overflow-hidden font-sans bg-background text-text-main relative transition-colors duration-300">
+    <div className="min-h-screen flex flex-col w-full font-sans bg-background text-text-main relative transition-colors duration-300">
       {/* Header / Barra Superior */}
       <header className={`flex justify-between items-center px-4 py-2.5 sm:py-3.5 border-b border-[#E5DFD3] dark:border-white/5 relative shrink-0 transition-colors duration-300 ${settingsMenuOpen ? 'z-50 bg-[#FAF7F0] dark:bg-[#121214]' : 'z-30 backdrop-blur-md bg-background/95 dark:bg-[#121214]/95'}`}>
         <div className="flex flex-col min-w-0 flex-1 mr-2 sm:mr-4">
@@ -1198,8 +1202,8 @@ export default function AltarClient({
         </div>
       </header>
 
-      {/* Contenido principal scrolleable con flujo natural y separación litúrgica */}
-      <main className="flex-1 min-h-[100dvh] supports-[-webkit-touch-callout:none]:min-h-[-webkit-fill-available] overflow-y-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col gap-6 pb-28 md:pb-12 items-center relative w-full scrollbar-none [-webkit-overflow-scrolling:touch]">
+      {/* Contenido principal con flujo natural y separación litúrgica */}
+      <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col gap-6 pb-28 md:pb-12 items-center relative">
         {/* Halo resplandeciente central del altar */}
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[500px] lg:w-[600px] h-[340px] sm:h-[500px] lg:h-[600px] bg-[#D4AF37]/15 dark:bg-[#D4AF37]/5 rounded-full blur-[80px] sm:blur-[120px] pointer-events-none transition-opacity duration-500"></div>
 
@@ -2057,6 +2061,30 @@ export default function AltarClient({
             </p>
 
             {/* Selector de Modo: Elegir Intención Existente o Nueva */}
+            {pendingAction === 'rosario' && (candleLinked?.text || (isCandleLit && personalIntentions.find(i => i.type === 'cirio')?.text)) && (
+              <div className="mb-3 p-2.5 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-xs flex flex-col gap-1">
+                <span className="font-serif font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+                  <Flame size={13} className="text-amber-500 fill-amber-500" />
+                  <span>Intención de tu Cirio encendido</span>
+                </span>
+                <p className="text-zinc-700 dark:text-zinc-200 italic truncate text-xs">
+                  &quot;{candleLinked?.text || personalIntentions.find(i => i.type === 'cirio')?.text}&quot;
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const cText = candleLinked?.text || personalIntentions.find(i => i.type === 'cirio')?.text || '';
+                    setNewText(cText);
+                    setNewCat('cirio');
+                    setAltarSheetTab('new');
+                  }}
+                  className="self-start text-[11px] font-bold text-[#78540B] dark:text-[#D4AF37] underline hover:opacity-80 cursor-pointer"
+                >
+                  Adoptar para este Rosario →
+                </button>
+              </div>
+            )}
+
             <div className="grid grid-cols-2 gap-2 bg-[#E5DFD3] dark:bg-black/40 p-1 rounded-xl mb-4 text-xs font-bold">
               <button
                 type="button"
@@ -2291,10 +2319,25 @@ export default function AltarClient({
                 </div>
               )}
 
-              {(saveError || (!newText.trim() && altarSheetTab === 'new')) && (
-                <p role="alert" className={`text-xs text-center mt-2 ${saveError ? 'text-red-500' : 'text-zinc-500 dark:text-zinc-400'}`}>
-                  {saveError || t('sheet_required')}
-                </p>
+              {pendingAction === 'rosario' ? (
+                <div className="pt-2.5 text-center border-t border-black/10 dark:border-white/10 mt-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIntentionsSheetOpen(false);
+                      router.push(`/${locale}/rezo`);
+                    }}
+                    className="text-xs text-[#78540B] dark:text-[#D4AF37] hover:underline font-serif font-semibold cursor-pointer inline-flex items-center gap-1"
+                  >
+                    <span>Rezar sin intención específica (por las intenciones de la Iglesia) →</span>
+                  </button>
+                </div>
+              ) : (
+                (saveError || (!newText.trim() && altarSheetTab === 'new')) && (
+                  <p role="alert" className={`text-xs text-center mt-2 ${saveError ? 'text-red-500' : 'text-zinc-500 dark:text-zinc-400'}`}>
+                    {saveError || t('sheet_required')}
+                  </p>
+                )
               )}
             </div>
           </div>

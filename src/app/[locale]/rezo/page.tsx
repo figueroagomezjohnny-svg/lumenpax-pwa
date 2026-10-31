@@ -29,12 +29,14 @@ import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 
 export type PrayerMode = 'rosary' | 'chaplet';
 export type RosaryViewMode = 'traditional' | 'guided';
+export type RosaryTradition = 'hispano' | 'romano';
 
 interface SavedRosaryProgress {
   mysteryIndex: number;
   beadIndex: number;
   mode: RosaryViewMode;
   prayerType: PrayerMode;
+  tradition?: RosaryTradition;
   timestamp: number;
 }
 
@@ -124,10 +126,29 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const [displayLocale, setDisplayLocale] = useState(params.locale);
   const [prayerMode, setPrayerMode] = useState<PrayerMode>('rosary');
   const [viewMode, setViewMode] = useState<RosaryViewMode>('guided');
+  const [rosaryTradition, setRosaryTradition] = useState<RosaryTradition>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem('lumenpax_rosary_tradition') as RosaryTradition | null;
+        if (saved === 'hispano' || saved === 'romano') return saved;
+      } catch {}
+    }
+    return params.locale === 'es' ? 'hispano' : 'romano';
+  });
   const [beadIndex, setBeadIndex] = useState(0);
+
+  const handleSelectTradition = (trad: RosaryTradition) => {
+    setRosaryTradition(trad);
+    setBeadIndex(0);
+    setIsCompleted(false);
+    try {
+      localStorage.setItem('lumenpax_rosary_tradition', trad);
+    } catch {}
+  };
   const [mysteryType] = useState<'joyful' | 'sorrowful' | 'glorious' | 'luminous'>(() => getMysteryOfTheDay(new Date()));
   const [fontSizeLevel, setFontSizeLevel] = useState<number>(1); // 0: 18px, 1: 20px, 2: 22px, 3: 24px
   const [activeIntention, setActiveIntention] = useState<string | null>(null);
+  const [novenaContext, setNovenaContext] = useState<{ day: number; saint: string } | null>(null);
   const [isCompleted, setIsCompleted] = useState<boolean>(false);
   const [showRecollectionToast, setShowRecollectionToast] = useState<boolean>(false);
   const [showOptionsDropdown, setShowOptionsDropdown] = useState<boolean>(false);
@@ -154,7 +175,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     };
   }, [showOptionsDropdown]);
 
-  // Detectar parámetro ?m=coronilla y leer progreso guardado en localStorage
+  // Detectar parámetros de URL (?m=coronilla, ?from=novena) y leer progreso guardado en localStorage
   useEffect(() => {
     queueMicrotask(() => {
       try {
@@ -162,6 +183,16 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
         const modeParam = urlParams.get('m');
         if (modeParam === 'coronilla' || modeParam === 'chaplet') {
           setPrayerMode('chaplet');
+        }
+
+        const fromParam = urlParams.get('from');
+        const dayParam = urlParams.get('day');
+        const saintParam = urlParams.get('saint');
+        if (fromParam === 'novena' && saintParam) {
+          setNovenaContext({
+            day: parseInt(dayParam || '1', 10),
+            saint: decodeURIComponent(saintParam),
+          });
         }
 
         const rawSaved = localStorage.getItem(ROSARY_PROGRESS_KEY);
@@ -175,7 +206,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     });
   }, []);
 
-  // Cargar preferencias de tamaño de fuente e intención activa
+  // Cargar preferencias de tamaño de fuente e intención activa en cascada unificada
   useEffect(() => {
     queueMicrotask(() => {
       try {
@@ -187,19 +218,63 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           }
         }
 
+        const urlParams = new URLSearchParams(window.location.search);
+        const isFromNovena = urlParams.get('from') === 'novena';
+        const saintParam = urlParams.get('saint');
+        const dayParam = urlParams.get('day');
+
+        // 1. Si viene de Novena, buscar intención de novena
+        if (isFromNovena) {
+          const novenaIntention = localStorage.getItem('lumenpax_active_novena_intention');
+          if (novenaIntention) {
+            setActiveIntention(novenaIntention);
+            return;
+          }
+          if (saintParam) {
+            setActiveIntention(`Novena a ${decodeURIComponent(saintParam)} · Día ${dayParam || '1'}`);
+            return;
+          }
+        }
+
+        // 2. Intención directa de Rosario
         const directIntention = localStorage.getItem('lumenpax_active_rosary_intention');
         if (directIntention) {
           setActiveIntention(directIntention);
-        } else {
-          const dedicated = localStorage.getItem('dedicated_intention');
-          if (dedicated) {
-            try {
-              const parsed = JSON.parse(dedicated);
-              if (parsed && parsed.text && (parsed.type === 'rosario' || !parsed.type)) {
-                setActiveIntention(parsed.text);
+          return;
+        }
+
+        // 3. Intención de Comunidad / Intercesión
+        const dedicated = localStorage.getItem('dedicated_intention');
+        if (dedicated) {
+          try {
+            const parsed = JSON.parse(dedicated);
+            if (parsed && parsed.text && (parsed.type === 'rosario' || !parsed.type)) {
+              setActiveIntention(parsed.text);
+              return;
+            }
+          } catch {}
+        }
+
+        // 4. Intención del Cirio activo en el Altar si existe
+        try {
+          const rawIntentions = localStorage.getItem('personal_intentions');
+          if (rawIntentions) {
+            const list = JSON.parse(rawIntentions);
+            if (Array.isArray(list)) {
+              const candle = list.find((i: { type?: string; text?: string }) => i.type === 'cirio' && i.text);
+              if (candle && candle.text) {
+                setActiveIntention(candle.text);
+                return;
               }
-            } catch {}
+            }
           }
+        } catch {}
+
+        // 5. Intención de novena guardada previa si existe
+        const storedNovenaIntention = localStorage.getItem('lumenpax_active_novena_intention');
+        if (storedNovenaIntention) {
+          setActiveIntention(storedNovenaIntention);
+          return;
         }
       } catch {}
     });
@@ -221,25 +296,214 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const activeLang = displayLocale === 'la' ? params.locale : displayLocale;
   const guideData = React.useMemo(() => getRosaryGuide(params.locale), [params.locale]);
 
-  // Cálculo del índice de Misterio activo (0 a 4)
+  // Secuencia canónica del Santo Rosario (Tradición Hispana / Popular vs Tradición Romana / Universal)
+  type RosaryItem = {
+    name: string;
+    text: string;
+    audioKey: PrayerAudioKey;
+    decadeIndex?: number;
+    beadInDecade?: number;
+  };
+
+  const rosarySequence = React.useMemo(() => {
+    if (!texts || !texts.mysteries) return [];
+    const seq: RosaryItem[] = [];
+    const L = params.locale;
+    const u = (k: UiKey) => ui(L, k);
+
+    if (rosaryTradition === 'romano') {
+      // ── TRADICIÓN ROMANA / UNIVERSAL ──
+      // 0: Señal de la Cruz
+      seq.push({ name: u('sign_of_cross'), text: texts.signOfCross, audioKey: 'signum_crucis' });
+      // 1: Acto de Contrición
+      seq.push({ name: u('act_of_contrition'), text: texts.actOfContrition, audioKey: 'act_of_contrition' });
+      // 2: Credo de los Apóstoles
+      seq.push({ name: u('creed'), text: texts.creed, audioKey: 'credo' });
+      // 3: Padre Nuestro inicial
+      seq.push({ name: `${u('our_father')} (${u('initial')})`, text: texts.ourFather, audioKey: 'pater_noster' });
+      // 4, 5, 6: 3 Avemarías iniciales (Fe, Esperanza, Caridad)
+      seq.push({ name: `${u('hail_mary')} (1/3 · ${u('faith')})`, text: texts.hailMary, audioKey: 'ave_maria' });
+      seq.push({ name: `${u('hail_mary')} (2/3 · ${u('hope')})`, text: texts.hailMary, audioKey: 'ave_maria' });
+      seq.push({ name: `${u('hail_mary')} (3/3 · ${u('charity')})`, text: texts.hailMary, audioKey: 'ave_maria' });
+      // 7: Gloria al Padre inicial
+      seq.push({ name: u('glory_be'), text: texts.gloryBe, audioKey: 'gloria' });
+    } else {
+      // ── TRADICIÓN HISPANA / POPULAR ──
+      // 0: Señal de la Cruz
+      seq.push({ name: u('sign_of_cross'), text: texts.signOfCross, audioKey: 'signum_crucis' });
+      // 1: Acto de Contrición
+      seq.push({ name: u('act_of_contrition'), text: texts.actOfContrition, audioKey: 'act_of_contrition' });
+    }
+
+    // 5 Misterios del Santo Rosario (Comunes a ambas tradiciones)
+    const mysteries = texts.mysteries[mysteryType];
+    for (let i = 0; i < 5; i++) {
+      const mystery = mysteries[i];
+      const num = i + 1;
+      // Anuncio del Misterio
+      seq.push({
+        name: `${u('mystery')} ${num}: ${mystery.title}`,
+        text: `${mystery.title}\n\n${u('mystery_fruit')}: ${mystery.fruit}`,
+        audioKey: mysteryAudioKey(mysteryType, num),
+        decadeIndex: i,
+        beadInDecade: 1,
+      });
+      // Padre Nuestro de la decena
+      seq.push({
+        name: `${u('our_father')} (${u('mystery')} ${num})`,
+        text: texts.ourFather,
+        audioKey: 'pater_noster',
+        decadeIndex: i,
+        beadInDecade: 1,
+      });
+      // 10 Avemarías de la decena
+      for (let a = 1; a <= 10; a++) {
+        seq.push({
+          name: `${u('mystery')} ${num} • ${u('hail_mary')} (${a}/10)`,
+          text: texts.hailMary,
+          audioKey: 'ave_maria',
+          decadeIndex: i,
+          beadInDecade: a,
+        });
+      }
+      // Gloria al Padre de la decena
+      seq.push({
+        name: `${u('glory_be')} (${u('mystery')} ${num})`,
+        text: texts.gloryBe,
+        audioKey: 'gloria',
+        decadeIndex: i,
+        beadInDecade: 10,
+      });
+      // Jaculatoria de Fátima
+      seq.push({
+        name: `${u('fatima')} (${u('mystery')} ${num})`,
+        text: texts.fatima,
+        audioKey: 'fatima_jaculatory',
+        decadeIndex: i,
+        beadInDecade: 10,
+      });
+    }
+
+    if (rosaryTradition === 'hispano') {
+      // 3 Avemarías de la Pureza y Dignidad Mariana (Tradición Hispana al finalizar las 5 decenas)
+      seq.push({
+        name: `${u('hail_mary')} (1/3 · ${u('purity_1')})`,
+        text: texts.purityHailMary1 || texts.hailMary,
+        audioKey: 'ave_maria',
+        decadeIndex: 4,
+      });
+      seq.push({
+        name: `${u('hail_mary')} (2/3 · ${u('purity_2')})`,
+        text: texts.purityHailMary2 || texts.hailMary,
+        audioKey: 'ave_maria',
+        decadeIndex: 4,
+      });
+      seq.push({
+        name: `${u('hail_mary')} (3/3 · ${u('purity_3')})`,
+        text: texts.purityHailMary3 || texts.hailMary,
+        audioKey: 'ave_maria',
+        decadeIndex: 4,
+      });
+      if (texts.purityPraise) {
+        seq.push({
+          name: u('purity_praise_title'),
+          text: texts.purityPraise,
+          audioKey: 'salve_regina',
+          decadeIndex: 4,
+        });
+      }
+    }
+
+    // Salve Regina y Letanías Lauretanas
+    seq.push({ name: u('salve'), text: texts.salveRegina, audioKey: 'salve_regina', decadeIndex: 4 });
+    seq.push({ name: u('litany'), text: texts.litanySummary, audioKey: 'litany', decadeIndex: 4 });
+
+    // Preces por el Romano Pontífice e Indulgencia Plenaria
+    const popeDesc = texts.popeIntentionsDesc ? `${texts.popeIntentionsDesc}\n\n` : '';
+    seq.push({
+      name: `${u('pope_intentions_title')} · ${u('our_father')}`,
+      text: `${popeDesc}${texts.ourFather}`,
+      audioKey: 'pater_noster',
+      decadeIndex: 4,
+    });
+    seq.push({
+      name: `${u('pope_intentions_title')} · ${u('hail_mary')}`,
+      text: texts.hailMary,
+      audioKey: 'ave_maria',
+      decadeIndex: 4,
+    });
+    seq.push({
+      name: `${u('pope_intentions_title')} · ${u('glory_be')}`,
+      text: texts.gloryBe,
+      audioKey: 'gloria',
+      decadeIndex: 4,
+    });
+
+    // Oración Conclusiva Litúrgica (Oremus)
+    if (texts.closingPrayer) {
+      seq.push({
+        name: u('closing_prayer_title'),
+        text: texts.closingPrayer,
+        audioKey: 'salve_regina',
+        decadeIndex: 4,
+      });
+    }
+
+    return seq;
+  }, [texts, mysteryType, params.locale, rosaryTradition]);
+
+  // Secuencia de la Coronilla de la Divina Misericordia
+  const divineMercySequence = React.useMemo(() => {
+    const dm = DIVINE_MERCY_PRAYERS[displayLocale] || DIVINE_MERCY_PRAYERS.es;
+    const seq: RosaryItem[] = [];
+    const L = params.locale;
+    const u = (k: UiKey) => ui(L, k);
+
+    seq.push({ name: u('sign_of_cross'), text: dm.signOfCross, audioKey: 'signum_crucis' });
+    seq.push({ name: 'Oración Inicial (Santa Faustina)', text: `${dm.openingPrayer}\n\n${dm.bloodAndWater} (3x)`, audioKey: 'misericordia_opening' });
+    seq.push({ name: `${u('our_father')} (${u('initial')})`, text: dm.ourFather, audioKey: 'pater_noster' });
+    seq.push({ name: `${u('hail_mary')} (${u('faith')})`, text: dm.hailMary, audioKey: 'ave_maria' });
+    seq.push({ name: `${u('creed')} (${u('hope')})`, text: dm.creed, audioKey: 'credo' });
+    seq.push({ name: 'Oh Sangre y Agua (Jaculatoria)', text: dm.bloodAndWater, audioKey: 'misericordia_blood_water' });
+    seq.push({ name: 'Ofrecimiento a la Divina Misericordia', text: dm.eternalFather, audioKey: 'chaplet_eternal_father' });
+
+    for (let i = 0; i < 5; i++) {
+      const decadeName = dm.decades[i] || `Decena ${i + 1}`;
+      const num = i + 1;
+      seq.push({ name: decadeName, text: `${decadeName}\n\n"${dm.jesusITrustInYou}"`, audioKey: 'chaplet_eternal_father', decadeIndex: i, beadInDecade: 1 });
+      seq.push({ name: `Cuenta Grande (Decena ${num}) · Padre Eterno`, text: dm.eternalFather, audioKey: 'chaplet_eternal_father', decadeIndex: i, beadInDecade: 1 });
+      for (let a = 1; a <= 10; a++) {
+        seq.push({ name: `Decena ${num} • Dolorosa Pasión (${a}/10)`, text: dm.sorrowfulPassion, audioKey: 'chaplet_sorrowful_passion', decadeIndex: i, beadInDecade: a });
+      }
+      seq.push({ name: `Decena ${num} • ${u('glory_be')}`, text: texts.gloryBe, audioKey: 'gloria', decadeIndex: i, beadInDecade: 10 });
+      seq.push({ name: `Decena ${num} • ${dm.jesusITrustInYou}`, text: `${dm.bloodAndWater}\n\n${dm.jesusITrustInYou}`, audioKey: 'misericordia_blood_water', decadeIndex: i, beadInDecade: 10 });
+    }
+
+    seq.push({ name: 'Santo Dios (Trisagio · 3 veces)', text: `${dm.holyGod}\n${dm.holyGod}\n${dm.holyGod}`, audioKey: 'chaplet_holy_god', decadeIndex: 4 });
+    seq.push({ name: 'Oración Conclusiva e Invocación', text: `${dm.closingPrayer}\n\n${dm.jesusITrustInYou} (3x)`, audioKey: 'misericordia_conclusion', decadeIndex: 4 });
+
+    return seq;
+  }, [displayLocale, params.locale, texts.gloryBe]);
+
+  const activeSequence = prayerMode === 'chaplet' ? divineMercySequence : rosarySequence;
+
+  // Cálculo dinámico del índice de Misterio activo (0 a 4) según la cuenta real
   const activeDecadeIndex = React.useMemo(() => {
-    if (beadIndex < 7) return 0;
-    if (beadIndex > 76) return 4;
-    return Math.min(4, Math.max(0, Math.floor((beadIndex - 7) / 14)));
-  }, [beadIndex]);
+    const item = activeSequence[beadIndex];
+    if (item && typeof item.decadeIndex === 'number') {
+      return item.decadeIndex;
+    }
+    return 0;
+  }, [activeSequence, beadIndex]);
 
   // Cuenta dentro de la decena (1 a 10)
   const activeBeadInDecade = React.useMemo(() => {
-    if (beadIndex < 7) {
-      // En las cuentas introductorias mostramos progreso 1 a 10 relativo o 1
-      return Math.min(10, Math.max(1, beadIndex + 1));
+    const item = activeSequence[beadIndex];
+    if (item && typeof item.beadInDecade === 'number') {
+      return item.beadInDecade;
     }
-    if (beadIndex > 76) return 10;
-    const offsetInDecade = (beadIndex - 7) % 14;
-    if (offsetInDecade < 2) return 1;
-    if (offsetInDecade >= 2 && offsetInDecade <= 11) return offsetInDecade - 1; // 1..10
-    return 10;
-  }, [beadIndex]);
+    return 1;
+  }, [activeSequence, beadIndex]);
 
   const activeMystery = React.useMemo(() => {
     if (!texts?.mysteries?.[mysteryType]) return null;
@@ -265,17 +529,21 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           beadIndex,
           mode: viewMode,
           prayerType: prayerMode,
+          tradition: rosaryTradition,
           timestamp: Date.now(),
         };
         localStorage.setItem(ROSARY_PROGRESS_KEY, JSON.stringify(payload));
       }
     } catch {}
-  }, [beadIndex, activeDecadeIndex, viewMode, prayerMode, isCompleted]);
+  }, [beadIndex, activeDecadeIndex, viewMode, prayerMode, rosaryTradition, isCompleted]);
 
   const handleResumeProgress = () => {
     if (!savedProgressBanner) return;
     setPrayerMode(savedProgressBanner.prayerType || 'rosary');
     setViewMode(savedProgressBanner.mode || 'guided');
+    if (savedProgressBanner.tradition) {
+      setRosaryTradition(savedProgressBanner.tradition);
+    }
     setBeadIndex(savedProgressBanner.beadIndex);
     setSavedProgressBanner(null);
   };
@@ -289,120 +557,189 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     } catch {}
   };
 
-  // Secuencia completa del Santo Rosario (incluyendo Credo de los Apóstoles íntegro)
-  const rosarySequence = React.useMemo(() => {
-    if (!texts || !texts.mysteries) return [];
-    const seq: { name: string; text: string; audioKey: PrayerAudioKey }[] = [];
-    const L = params.locale;
-    const u = (k: UiKey) => ui(L, k);
-    seq.push({ name: u('sign_of_cross'), text: texts.signOfCross, audioKey: 'signum_crucis' });
-    seq.push({ name: u('creed'), text: texts.creed, audioKey: 'credo' });
-    seq.push({ name: `${u('our_father')} (${u('initial')})`, text: texts.ourFather, audioKey: 'pater_noster' });
-    seq.push({ name: `${u('hail_mary')} (1/3 · ${u('faith')})`, text: texts.hailMary, audioKey: 'ave_maria' });
-    seq.push({ name: `${u('hail_mary')} (2/3 · ${u('hope')})`, text: texts.hailMary, audioKey: 'ave_maria' });
-    seq.push({ name: `${u('hail_mary')} (3/3 · ${u('charity')})`, text: texts.hailMary, audioKey: 'ave_maria' });
-    seq.push({ name: u('glory_be'), text: texts.gloryBe, audioKey: 'gloria' });
-
-    const mysteries = texts.mysteries[mysteryType];
-    for (let i = 0; i < 5; i++) {
-      const mystery = mysteries[i];
-      const num = i + 1;
-      seq.push({
-        name: `${u('mystery')} ${num}: ${mystery.title}`,
-        text: `${mystery.title}\n\n${u('mystery_fruit')}: ${mystery.fruit}`,
-        audioKey: mysteryAudioKey(mysteryType, num),
-      });
-      seq.push({ name: `${u('our_father')} (${u('mystery')} ${num})`, text: texts.ourFather, audioKey: 'pater_noster' });
-      for (let a = 1; a <= 10; a++) {
-        seq.push({ name: `${u('mystery')} ${num} • ${u('hail_mary')} (${a}/10)`, text: texts.hailMary, audioKey: 'ave_maria' });
-      }
-      seq.push({ name: `${u('glory_be')} (${u('mystery')} ${num})`, text: texts.gloryBe, audioKey: 'gloria' });
-      seq.push({ name: `${u('fatima')} (${u('mystery')} ${num})`, text: texts.fatima, audioKey: 'fatima_jaculatory' });
-    }
-    seq.push({ name: u('salve'), text: texts.salveRegina, audioKey: 'salve_regina' });
-    seq.push({ name: u('litany'), text: texts.litanySummary, audioKey: 'litany' });
-
-    return seq;
-  }, [texts, mysteryType, params.locale]);
-
-  // Secuencia de la Coronilla de la Divina Misericordia
-  const divineMercySequence = React.useMemo(() => {
-    const dm = DIVINE_MERCY_PRAYERS[displayLocale] || DIVINE_MERCY_PRAYERS.es;
-    const seq: { name: string; text: string; audioKey: PrayerAudioKey }[] = [];
-    const L = params.locale;
-    const u = (k: UiKey) => ui(L, k);
-
-    seq.push({ name: u('sign_of_cross'), text: dm.signOfCross, audioKey: 'signum_crucis' });
-    seq.push({ name: 'Oración Inicial (Santa Faustina)', text: `${dm.openingPrayer}\n\n${dm.bloodAndWater} (3x)`, audioKey: 'misericordia_opening' });
-    seq.push({ name: `${u('our_father')} (${u('initial')})`, text: dm.ourFather, audioKey: 'pater_noster' });
-    seq.push({ name: `${u('hail_mary')} (${u('faith')})`, text: dm.hailMary, audioKey: 'ave_maria' });
-    seq.push({ name: `${u('creed')} (${u('hope')})`, text: dm.creed, audioKey: 'credo' });
-    seq.push({ name: 'Oh Sangre y Agua (Jaculatoria)', text: dm.bloodAndWater, audioKey: 'misericordia_blood_water' });
-    seq.push({ name: 'Ofrecimiento a la Divina Misericordia', text: dm.eternalFather, audioKey: 'chaplet_eternal_father' });
-
-    for (let i = 0; i < 5; i++) {
-      const decadeName = dm.decades[i] || `Decena ${i + 1}`;
-      const num = i + 1;
-      seq.push({ name: decadeName, text: `${decadeName}\n\n"${dm.jesusITrustInYou}"`, audioKey: 'chaplet_eternal_father' });
-      seq.push({ name: `Cuenta Grande (Decena ${num}) · Padre Eterno`, text: dm.eternalFather, audioKey: 'chaplet_eternal_father' });
-      for (let a = 1; a <= 10; a++) {
-        seq.push({ name: `Decena ${num} • Dolorosa Pasión (${a}/10)`, text: dm.sorrowfulPassion, audioKey: 'chaplet_sorrowful_passion' });
-      }
-      seq.push({ name: `Decena ${num} • ${u('glory_be')}`, text: texts.gloryBe, audioKey: 'gloria' });
-      seq.push({ name: `Decena ${num} • ${dm.jesusITrustInYou}`, text: `${dm.bloodAndWater}\n\n${dm.jesusITrustInYou}`, audioKey: 'misericordia_blood_water' });
-    }
-
-    seq.push({ name: 'Santo Dios (Trisagio · 3 veces)', text: `${dm.holyGod}\n${dm.holyGod}\n${dm.holyGod}`, audioKey: 'chaplet_holy_god' });
-    seq.push({ name: 'Oración Conclusiva e Invocación', text: `${dm.closingPrayer}\n\n${dm.jesusITrustInYou} (3x)`, audioKey: 'misericordia_conclusion' });
-
-    return seq;
-  }, [displayLocale, params.locale, texts.gloryBe]);
-
-  const activeSequence = prayerMode === 'chaplet' ? divineMercySequence : rosarySequence;
-
-  // Corona completa de 59 cuentas esféricas tridimensionales + Medalla de la Virgen + Crucifijo principal
+  // Corona completa de 59 cuentas esféricas tridimensionales + Enlaces de transición + Medalla + Crucifijo
   const visualNodes = React.useMemo(() => {
-    const nodes: { id: number; type: 'cross' | 'medal' | 'large' | 'small'; states: number[]; cx: number; cy: number; r: number }[] = [];
+    const nodes: {
+      id: number;
+      type: 'cross' | 'medal' | 'large' | 'small' | 'link';
+      states: number[];
+      cx: number;
+      cy: number;
+      r: number;
+    }[] = [];
     let id = 0;
-    const pushN = (type: 'cross' | 'medal' | 'large' | 'small', states: number[], cx: number, cy: number, r: number) =>
-      nodes.push({ id: id++, type, states, cx, cy, r });
+    const pushN = (
+      type: 'cross' | 'medal' | 'large' | 'small' | 'link',
+      states: number[],
+      cx: number,
+      cy: number,
+      r: number
+    ) => nodes.push({ id: id++, type, states, cx, cy, r });
 
-    // Colgante inicial (5 cuentas esféricas + Crucifijo + Medalla)
-    pushN('cross', [0, 1], 160, 495, 0);
-    pushN('large', [2], 160, 430, 7);
-    pushN('small', [3], 160, 404, 4.8);
-    pushN('small', [4], 160, 384, 4.8);
-    pushN('small', [5], 160, 364, 4.8);
-    pushN('large', [6], 160, 336, 7);
-    pushN('medal', [7, 8], 160, 286, 0);
+    if (prayerMode === 'chaplet') {
+      pushN('cross', [0], 160, 495, 0);
+      pushN('large', [1, 2], 160, 430, 7);
+      pushN('small', [3], 160, 404, 4.8);
+      pushN('small', [4], 160, 384, 4.8);
+      pushN('small', [5], 160, 364, 4.8);
+      pushN('large', [6], 160, 336, 7);
+      pushN('medal', [7, 8], 160, 286, 0);
 
-    // Arco de 54 cuentas esféricas (5 decenas de 10 Ave Marías + 4 cuentas mayores del Padre Nuestro)
-    const startAngle = (102 * Math.PI) / 180;
-    const endAngle = (438 * Math.PI) / 180;
-    const step = (endAngle - startAngle) / 53;
-    let loopIndex = 0;
-
-    for (let i = 0; i < 5; i++) {
-      const base = 7 + i * 14;
-      for (let a = 0; a < 10; a++) {
-        const angle = startAngle + loopIndex * step;
-        pushN('small', [base + 2 + a], 160 + 122 * Math.cos(angle), 148 + 122 * Math.sin(angle), 4.8);
-        loopIndex++;
-      }
-      if (i < 4) {
-        const nextBase = base + 14;
-        const angle = startAngle + loopIndex * step;
-        pushN('large', [base + 12, base + 13, nextBase, nextBase + 1], 160 + 122 * Math.cos(angle), 148 + 122 * Math.sin(angle), 7.2);
-        loopIndex++;
-      } else {
-        const medalNode = nodes.find(n => n.type === 'medal');
-        if (medalNode) {
-          medalNode.states.push(base + 12, base + 13, 77, 78);
+      const startAngle = (102 * Math.PI) / 180;
+      const endAngle = (438 * Math.PI) / 180;
+      const step = (endAngle - startAngle) / 53;
+      let loopIndex = 0;
+      for (let i = 0; i < 5; i++) {
+        const base = 7 + i * 14;
+        for (let a = 0; a < 10; a++) {
+          const angle = startAngle + loopIndex * step;
+          pushN('small', [base + 2 + a], 160 + 122 * Math.cos(angle), 148 + 122 * Math.sin(angle), 4.8);
+          loopIndex++;
+        }
+        if (i < 4) {
+          const nextBase = base + 14;
+          const angle = startAngle + loopIndex * step;
+          pushN('large', [base + 12, base + 13, nextBase, nextBase + 1], 160 + 122 * Math.cos(angle), 148 + 122 * Math.sin(angle), 7.2);
+          loopIndex++;
+        } else {
+          const medalNode = nodes.find(n => n.type === 'medal');
+          if (medalNode) medalNode.states.push(base + 12, base + 13, 77, 78);
         }
       }
+      return nodes;
     }
-    return nodes;
-  }, []);
+
+    if (rosaryTradition === 'hispano') {
+      // ── MODO HISPANO / TRADICIONAL ──
+      // 0: Señal de la Cruz, 1: Acto de Contrición -> cross
+      pushN('cross', [0, 1], 160, 495, 0);
+      const pendantLarge1 = { id: id++, type: 'large' as const, states: [] as number[], cx: 160, cy: 430, r: 7 };
+      const pendantSmall1 = { id: id++, type: 'small' as const, states: [] as number[], cx: 160, cy: 404, r: 4.8 };
+      const pendantSmall2 = { id: id++, type: 'small' as const, states: [] as number[], cx: 160, cy: 384, r: 4.8 };
+      const pendantSmall3 = { id: id++, type: 'small' as const, states: [] as number[], cx: 160, cy: 364, r: 4.8 };
+      const pendantLarge2 = { id: id++, type: 'large' as const, states: [] as number[], cx: 160, cy: 336, r: 7 };
+      const medalNode = { id: id++, type: 'medal' as const, states: [2, 3], cx: 160, cy: 286, r: 0 }; // 2: Anuncio Misterio 1, 3: Padre Nuestro Misterio 1
+
+      nodes.push(pendantLarge1, pendantSmall1, pendantSmall2, pendantSmall3, pendantLarge2, medalNode);
+
+      const startAngle = (102 * Math.PI) / 180;
+      const endAngle = (438 * Math.PI) / 180;
+      const totalPoints = 64;
+      const step = (endAngle - startAngle) / (totalPoints - 1);
+      let loopIndex = 0;
+
+      for (let i = 0; i < 5; i++) {
+        const base = 2 + i * 14;
+        for (let a = 0; a < 10; a++) {
+          const angle = startAngle + loopIndex * step;
+          pushN('small', [base + 2 + a], 160 + 122 * Math.cos(angle), 148 + 122 * Math.sin(angle), 4.8);
+          loopIndex++;
+        }
+        // Conector Gloria (base + 12)
+        const angleG = startAngle + loopIndex * step;
+        pushN('link', [base + 12], 160 + 122 * Math.cos(angleG), 148 + 122 * Math.sin(angleG), 2.8);
+        loopIndex++;
+
+        // Conector Fátima (base + 13)
+        const angleF = startAngle + loopIndex * step;
+        pushN('link', [base + 13], 160 + 122 * Math.cos(angleF), 148 + 122 * Math.sin(angleF), 2.8);
+        loopIndex++;
+
+        if (i < 4) {
+          const nextBase = base + 14;
+          const angleLarge = startAngle + loopIndex * step;
+          // Cuenta Grande Separadora: Anuncio Misterio (nextBase) + Padre Nuestro (nextBase + 1)
+          pushN('large', [nextBase, nextBase + 1], 160 + 122 * Math.cos(angleLarge), 148 + 122 * Math.sin(angleLarge), 7.2);
+          loopIndex++;
+        }
+      }
+
+      // Cierre Devocional Hispano:
+      // Paso 72: Avemaría 1/3 Pureza (Hija de Dios Padre) -> pendantSmall1
+      // Paso 73: Avemaría 2/3 Pureza (Madre de Dios Hijo) -> pendantSmall2
+      // Paso 74: Avemaría 3/3 Pureza (Esposa Espíritu Santo) -> pendantSmall3
+      // Paso 75: Elogio Trinidad -> pendantLarge1
+      // Paso 76: Salve Regina -> medalNode
+      // Paso 77: Letanías -> medalNode
+      // Paso 78: Padre Nuestro por el Papa -> pendantLarge2
+      // Paso 79: Ave María por el Papa -> pendantSmall2
+      // Paso 80: Gloria por el Papa -> pendantLarge1
+      // Paso 81: Oración Conclusiva (Oremus) -> cross
+      pendantSmall1.states.push(72);
+      pendantSmall2.states.push(73, 79);
+      pendantSmall3.states.push(74);
+      pendantLarge1.states.push(75, 80);
+      medalNode.states.push(76, 77);
+      pendantLarge2.states.push(78);
+      const crossNode = nodes.find(n => n.type === 'cross');
+      if (crossNode) crossNode.states.push(81);
+
+      return nodes;
+    } else {
+      // ── MODO ROMANO / UNIVERSAL ──
+      // 0: Cruz, 1: Contrición, 2: Credo
+      pushN('cross', [0, 1, 2], 160, 495, 0);
+      // 3: Padre Nuestro inicial -> pendantLarge1
+      const pendantLarge1 = { id: id++, type: 'large' as const, states: [3], cx: 160, cy: 430, r: 7 };
+      // 4, 5, 6: 3 Avemarías iniciales (Fe, Esperanza, Caridad)
+      const pendantSmall1 = { id: id++, type: 'small' as const, states: [4], cx: 160, cy: 404, r: 4.8 };
+      const pendantSmall2 = { id: id++, type: 'small' as const, states: [5], cx: 160, cy: 384, r: 4.8 };
+      const pendantSmall3 = { id: id++, type: 'small' as const, states: [6], cx: 160, cy: 364, r: 4.8 };
+      // 7: Gloria Be inicial -> pendantLarge2
+      const pendantLarge2 = { id: id++, type: 'large' as const, states: [7], cx: 160, cy: 336, r: 7 };
+      // 8, 9: Medalla (8: Anuncio Misterio 1, 9: Padre Nuestro Misterio 1)
+      const medalNode = { id: id++, type: 'medal' as const, states: [8, 9], cx: 160, cy: 286, r: 0 };
+
+      nodes.push(pendantLarge1, pendantSmall1, pendantSmall2, pendantSmall3, pendantLarge2, medalNode);
+
+      const startAngle = (102 * Math.PI) / 180;
+      const endAngle = (438 * Math.PI) / 180;
+      const totalPoints = 64;
+      const step = (endAngle - startAngle) / (totalPoints - 1);
+      let loopIndex = 0;
+
+      for (let i = 0; i < 5; i++) {
+        const base = 8 + i * 14;
+        for (let a = 0; a < 10; a++) {
+          const angle = startAngle + loopIndex * step;
+          pushN('small', [base + 2 + a], 160 + 122 * Math.cos(angle), 148 + 122 * Math.sin(angle), 4.8);
+          loopIndex++;
+        }
+        // Conector Gloria (base + 12)
+        const angleG = startAngle + loopIndex * step;
+        pushN('link', [base + 12], 160 + 122 * Math.cos(angleG), 148 + 122 * Math.sin(angleG), 2.8);
+        loopIndex++;
+
+        // Conector Fátima (base + 13)
+        const angleF = startAngle + loopIndex * step;
+        pushN('link', [base + 13], 160 + 122 * Math.cos(angleF), 148 + 122 * Math.sin(angleF), 2.8);
+        loopIndex++;
+
+        if (i < 4) {
+          const nextBase = base + 14;
+          const angleLarge = startAngle + loopIndex * step;
+          pushN('large', [nextBase, nextBase + 1], 160 + 122 * Math.cos(angleLarge), 148 + 122 * Math.sin(angleLarge), 7.2);
+          loopIndex++;
+        }
+      }
+
+      // Cierre Romano:
+      // Paso 78: Salve Regina -> medalNode
+      // Paso 79: Letanías -> medalNode
+      // Paso 80: Padre Nuestro por el Papa -> pendantLarge2
+      // Paso 81: Ave María por el Papa -> pendantSmall2
+      // Paso 82: Gloria por el Papa -> pendantLarge1
+      // Paso 83: Oración Conclusiva (Oremus) -> cross
+      medalNode.states.push(78, 79);
+      pendantLarge2.states.push(80);
+      pendantSmall2.states.push(81);
+      pendantLarge1.states.push(82);
+      const crossNode = nodes.find(n => n.type === 'cross');
+      if (crossNode) crossNode.states.push(83);
+
+      return nodes;
+    }
+  }, [prayerMode, rosaryTradition]);
 
   const pendantPath = 'M 160 286 L 160 495';
   const loopNodes = visualNodes.slice(7);
@@ -481,13 +818,12 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const savedBeadCount10 = React.useMemo(() => {
     if (!savedProgressBanner) return 1;
     const b = savedProgressBanner.beadIndex;
-    if (b < 7) return Math.min(10, Math.max(1, b + 1));
-    if (b > 76) return 10;
-    const offset = (b - 7) % 14;
-    if (offset < 2) return 1;
-    if (offset >= 2 && offset <= 11) return offset - 1;
-    return 10;
-  }, [savedProgressBanner]);
+    const item = activeSequence[b];
+    if (item && typeof item.beadInDecade === 'number') {
+      return item.beadInDecade;
+    }
+    return 1;
+  }, [savedProgressBanner, activeSequence]);
 
   return (
     <main className="fixed inset-0 z-[60] flex flex-col font-sans bg-background text-text-main overflow-hidden transition-colors duration-300">
@@ -529,7 +865,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               <span className="text-sm font-semibold">{t('altar_short')}</span>
             </Link>
 
-            <div className="hidden sm:inline-flex items-center p-0.5 rounded-xl bg-black/5 dark:bg-[#18181B] border border-black/10 dark:border-[#27272A]">
+            <div className="inline-flex items-center p-0.5 rounded-xl bg-black/5 dark:bg-[#18181B] border border-black/10 dark:border-[#27272A]">
               <button
                 type="button"
                 onClick={() => {
@@ -537,13 +873,14 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   setBeadIndex(0);
                   setIsCompleted(false);
                 }}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   prayerMode === 'rosary'
                     ? 'bg-[#27272A] text-[#D4AF37] font-bold shadow-xs'
                     : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
                 }`}
               >
-                {modeLabels.rosary}
+                <span className="sm:hidden">{activeLocale === 'es' ? 'Rosario' : modeLabels.rosary}</span>
+                <span className="hidden sm:inline">{modeLabels.rosary}</span>
               </button>
               <button
                 type="button"
@@ -552,15 +889,50 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   setBeadIndex(0);
                   setIsCompleted(false);
                 }}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   prayerMode === 'chaplet'
                     ? 'bg-[#27272A] text-[#D4AF37] font-bold shadow-xs'
                     : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
                 }`}
               >
-                {modeLabels.chaplet}
+                <span className="sm:hidden">{activeLocale === 'es' ? 'Misericordia' : modeLabels.chaplet}</span>
+                <span className="hidden sm:inline">{modeLabels.chaplet}</span>
               </button>
             </div>
+
+            {/* Selector de Tradición para el Rosario (Hispano / Popular vs Romano / Universal) */}
+            {prayerMode === 'rosary' && (
+              <div
+                role="tablist"
+                aria-label="Tradición del Santo Rosario"
+                className="inline-flex items-center p-0.5 rounded-xl bg-black/5 dark:bg-[#18181B] border border-[#D4AF37]/35 shadow-xs"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleSelectTradition('hispano')}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer ${
+                    rosaryTradition === 'hispano'
+                      ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
+                      : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                  }`}
+                  title="Tradición Hispana / Popular: Acto de Contrición al inicio, 5 decenas y 3 Avemarías de la Pureza antes de la Salve"
+                >
+                  Hispano
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSelectTradition('romano')}
+                  className={`px-2.5 py-1 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer ${
+                    rosaryTradition === 'romano'
+                      ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
+                      : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                  }`}
+                  title="Tradición Romana / Universal: Acto de Contrición, Credo y 3 Avemarías iniciales (Fe, Esperanza, Caridad)"
+                >
+                  Romano
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Derecha / Centro: Conmutador [ Rosario Tradicional | Rosario Guiado ] junto a [ LAT / IDIOMA ] */}
@@ -651,6 +1023,89 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     </div>
                   </div>
 
+                  <div className="flex flex-col gap-1.5 px-2 py-1 text-xs border-t border-black/10 dark:border-white/10 pt-2">
+                    <span className="text-[#78540B] dark:text-[#D4AF37] font-serif font-bold uppercase tracking-wider">
+                      Tipo de Oración
+                    </span>
+                    <div className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-black/5 dark:bg-[#27272A] border border-black/10 dark:border-white/10">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPrayerMode('rosary');
+                          setBeadIndex(0);
+                          setIsCompleted(false);
+                          setShowOptionsDropdown(false);
+                        }}
+                        className={`px-2 py-1.5 rounded-md font-serif text-xs font-bold transition-all cursor-pointer ${
+                          prayerMode === 'rosary'
+                            ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
+                            : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                        }`}
+                      >
+                        {modeLabels.rosary}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPrayerMode('chaplet');
+                          setBeadIndex(0);
+                          setIsCompleted(false);
+                          setShowOptionsDropdown(false);
+                        }}
+                        className={`px-2 py-1.5 rounded-md font-serif text-xs font-bold transition-all cursor-pointer ${
+                          prayerMode === 'chaplet'
+                            ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
+                            : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                        }`}
+                      >
+                        {modeLabels.chaplet}
+                      </button>
+                    </div>
+                  </div>
+
+                  {prayerMode === 'rosary' && (
+                    <div className="flex flex-col gap-1.5 px-2 py-1 text-xs border-y border-black/10 dark:border-white/10 my-0.5 py-2">
+                      <span className="text-[#78540B] dark:text-[#D4AF37] font-serif font-bold uppercase tracking-wider">
+                        Modalidad del Rosario
+                      </span>
+                      <div className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-black/5 dark:bg-[#27272A] border border-black/10 dark:border-white/10">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleSelectTradition('hispano');
+                            setShowOptionsDropdown(false);
+                          }}
+                          className={`px-2 py-1.5 rounded-md font-serif text-xs font-bold transition-all cursor-pointer ${
+                            rosaryTradition === 'hispano'
+                              ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
+                              : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                          }`}
+                        >
+                          Hispano
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleSelectTradition('romano');
+                            setShowOptionsDropdown(false);
+                          }}
+                          className={`px-2 py-1.5 rounded-md font-serif text-xs font-bold transition-all cursor-pointer ${
+                            rosaryTradition === 'romano'
+                              ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
+                              : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                          }`}
+                        >
+                          Romano
+                        </button>
+                      </div>
+                      <span className="text-[11px] text-[#27272A]/70 dark:text-[#D4D4D8]/70 italic leading-snug">
+                        {rosaryTradition === 'hispano'
+                          ? 'Contrición al inicio · 3 Avemarías de la Pureza al final'
+                          : 'Credo y 3 Avemarías iniciales (Fe, Esperanza, Caridad)'}
+                      </span>
+                    </div>
+                  )}
+
                   <button
                     type="button"
                     onClick={() => {
@@ -703,6 +1158,20 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   Reiniciar
                 </button>
               </div>
+            </div>
+          </div>
+        )}
+        {/* BANNER DE NOVENA ACTIVA EN REZO */}
+        {novenaContext && (
+          <div className="w-full bg-[#D4AF37]/15 dark:bg-[#D4AF37]/10 border-t border-[#D4AF37]/40 px-4 py-2">
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37]">
+                <Sparkles size={15} className="text-[#D4AF37] shrink-0" />
+                <span>Novena a {novenaContext.saint} · Día {novenaContext.day} de 9</span>
+              </div>
+              <span className="text-[11px] font-mono text-[#27272A]/80 dark:text-[#D4D4D8]/80">
+                Al concluir el rosario continuarás con la oración del día
+              </span>
             </div>
           </div>
         )}
@@ -763,7 +1232,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         key={node.id}
                         transform={`translate(${node.cx - 35}, ${node.cy - 50})`}
                         className="cursor-pointer transition-transform duration-300"
-                        onClick={() => setBeadIndex(node.states[0])}
+                        onClick={() => {
+                          triggerTactileFeedback(15);
+                          if (node.states.length > 0) setBeadIndex(node.states[0]);
+                        }}
                       >
                         <CrucifixG active={isActive} isPast={isPrayed} />
                       </g>
@@ -776,9 +1248,46 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         key={node.id}
                         transform={`translate(${node.cx - 30}, ${node.cy - 35})`}
                         className="cursor-pointer transition-transform duration-300"
-                        onClick={() => setBeadIndex(node.states[0])}
+                        onClick={() => {
+                          triggerTactileFeedback(15);
+                          if (node.states.length > 0) setBeadIndex(node.states[0]);
+                        }}
                       >
                         <MedalG active={isActive} isPast={isPrayed} />
+                      </g>
+                    );
+                  }
+
+                  if (node.type === 'link') {
+                    return (
+                      <g
+                        key={node.id}
+                        className="cursor-pointer transition-all duration-300"
+                        onClick={() => {
+                          triggerTactileFeedback(15);
+                          if (node.states.length > 0) setBeadIndex(node.states[0]);
+                        }}
+                      >
+                        {isActive && (
+                          <circle
+                            cx={node.cx}
+                            cy={node.cy}
+                            r={6.5}
+                            fill="none"
+                            stroke="#D4AF37"
+                            strokeWidth={1.5}
+                            filter="url(#gold-glow)"
+                          />
+                        )}
+                        <circle
+                          cx={node.cx}
+                          cy={node.cy}
+                          r={isActive ? 4.2 : 2.6}
+                          fill={isActive || isPrayed ? '#D4AF37' : '#71717A'}
+                          stroke="#D4AF37"
+                          strokeWidth={isActive ? 1.2 : 0.6}
+                          filter={isActive || isPrayed ? 'url(#gold-glow)' : undefined}
+                        />
                       </g>
                     );
                   }
@@ -826,9 +1335,15 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               <div className="md:hidden w-full -mt-4 bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 rounded-2xl p-4 shadow-2xl space-y-3 text-center">
                 <div className="flex items-center justify-between gap-2 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] uppercase tracking-wider">
                   <span>{activeMystery ? activeMystery.title : headerTitle(prayerMode, modeLabels)}</span>
-                  <span className="font-mono px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30">
-                    Cuenta {activeBeadInDecade}/10
-                  </span>
+                  {currentPrayer.beadInDecade ? (
+                    <span className="font-mono px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30">
+                      Cuenta {activeBeadInDecade}/10
+                    </span>
+                  ) : (
+                    <span className="font-serif px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-xs truncate max-w-[150px]">
+                      {currentPrayer.name.split('•')[0].trim()}
+                    </span>
+                  )}
                 </div>
                 <h2 className="font-serif text-lg font-bold text-[#18181B] dark:text-[#F4F4F5]">
                   {currentPrayer.name}
@@ -865,7 +1380,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                       onClick={nextBead}
                       className="active:scale-95 transition-transform px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer shadow-[0_0_12px_rgba(212,175,55,0.4)]"
                     >
-                      <span>Siguiente ({activeBeadInDecade}/10)</span>
+                      <span>{currentPrayer.beadInDecade ? `Siguiente (${activeBeadInDecade}/10)` : 'Siguiente'}</span>
                       <ArrowRight size={16} />
                     </button>
                   </div>
@@ -885,7 +1400,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   {MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es}
                 </span>
                 <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-black/5 dark:bg-[#27272A] px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
-                  Misterio {activeDecadeIndex + 1}/5 · Cuenta {activeBeadInDecade}/10
+                  {currentPrayer.beadInDecade
+                    ? `Misterio ${activeDecadeIndex + 1}/5 · Cuenta ${activeBeadInDecade}/10`
+                    : currentPrayer.name.split('•')[0].trim()}
                 </span>
               </div>
 
@@ -942,7 +1459,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   onClick={nextBead}
                   className="active:scale-95 transition-transform px-6 py-3 rounded-2xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(212,175,55,0.4)]"
                 >
-                  <span>Siguiente Cuenta ({activeBeadInDecade}/10)</span>
+                  <span>{currentPrayer.beadInDecade ? `Siguiente Cuenta (${activeBeadInDecade}/10)` : 'Siguiente'}</span>
                   <ArrowRight size={17} />
                 </button>
               </div>
@@ -986,7 +1503,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   <button
                     key={mIdx}
                     type="button"
-                    onClick={() => setBeadIndex(7 + mIdx * 14)}
+                    onClick={() => {
+                      const targetIdx = activeSequence.findIndex(s => s.decadeIndex === mIdx);
+                      if (targetIdx !== -1) setBeadIndex(targetIdx);
+                    }}
                     className="group flex flex-col gap-1 text-left cursor-pointer"
                     title={`Ir al Misterio ${mIdx + 1}`}
                   >
@@ -1074,7 +1594,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 const pearlNum = idx + 1;
                 const isPrayed = pearlNum < activeBeadInDecade;
                 const isCurrent = pearlNum === activeBeadInDecade;
-                const targetBeadIdx = 7 + activeDecadeIndex * 14 + 1 + pearlNum;
+                const targetIdx = activeSequence.findIndex(s => s.decadeIndex === activeDecadeIndex && s.beadInDecade === pearlNum);
 
                 return (
                   <button
@@ -1082,7 +1602,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     type="button"
                     onClick={() => {
                       triggerTactileFeedback(15);
-                      setBeadIndex(Math.min(activeSequence.length - 1, targetBeadIdx));
+                      if (targetIdx !== -1) setBeadIndex(targetIdx);
                     }}
                     className={`relative z-10 rounded-full transition-all duration-300 flex items-center justify-center font-mono text-xs sm:text-sm font-bold cursor-pointer ${
                       isCurrent
@@ -1140,7 +1660,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   onClick={nextBead}
                   className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-3.5 rounded-2xl font-serif font-bold uppercase tracking-wider text-sm sm:text-base active:scale-95 transition-all shadow-[0_0_16px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2 min-h-[50px] cursor-pointer"
                 >
-                  <span>Siguiente Cuenta ({activeBeadInDecade}/10)</span>
+                  <span>{currentPrayer.beadInDecade ? `Siguiente Cuenta (${activeBeadInDecade}/10)` : 'Siguiente'}</span>
                   <ArrowRight size={18} strokeWidth={2.5} />
                 </button>
               ) : (
@@ -1188,13 +1708,23 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             )}
 
             <div className="flex flex-col gap-3 w-full">
-              <Link
-                href={`/${params.locale}`}
-                className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
-              >
-                <ChevronLeft size={18} />
-                {t('back_to_altar')}
-              </Link>
+              {novenaContext ? (
+                <Link
+                  href={`/${params.locale}/novena?step=prayer`}
+                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
+                >
+                  <span>Continuar a Oración de la Novena (Día {novenaContext.day})</span>
+                  <ArrowRight size={18} />
+                </Link>
+              ) : (
+                <Link
+                  href={`/${params.locale}`}
+                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
+                >
+                  <ChevronLeft size={18} />
+                  {t('back_to_altar')}
+                </Link>
+              )}
 
               <button
                 onClick={reset}
