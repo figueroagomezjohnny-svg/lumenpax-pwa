@@ -11,7 +11,6 @@ import { getSaintById, CATEGORY_LABELS, formatSaintTitle } from '@/lib/saints'
 import DevotionAltarAction from './DevotionAltarAction'
 import SantoralResourcesSection from './SantoralResourcesSection'
 import LiturgicalImage from '@/components/LiturgicalImage'
-import NearbyChurchButton from '@/components/NearbyChurchButton'
 import { getDictionary } from '../../dictionaries'
 
 export async function generateMetadata({
@@ -87,7 +86,7 @@ export default async function SaintDevotionPage({
             <span>{sDict.back_to_saints || "Volver al Santoral"}</span>
           </Link>
 
-          <span className="text-[11px] uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
+          <span className="text-[11px] uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3.5 py-1 rounded-full border border-[#D4AF37]/30 flex items-center justify-center text-center leading-snug shrink-0">
             {catLabel}
           </span>
         </div>
@@ -134,30 +133,11 @@ export default async function SaintDevotionPage({
           <div className="md:col-span-5 flex flex-col gap-6">
             {/* 2. CONTENEDOR DE IMAGEN CON FILTRO LITÚRGICO */}
             <div className="relative w-full max-w-sm sm:max-w-md aspect-[4/5] mx-auto rounded-3xl overflow-hidden border border-[#D4AF37]/30 shadow-2xl bg-[#27272A] group">
-              {saint.image_url ? (
-                <LiturgicalImage 
-                  src={saint.image_url} 
-                  alt={saintTitle}
-                  containerClassName="rounded-3xl"
-                />
-              ) : (
-                /* Placeholder solemne si la URL está vacía */
-                <div className="w-full h-full flex flex-col items-center justify-center p-6 relative overflow-hidden bg-gradient-to-b from-[#27272A] to-[#18181B]">
-                  {/* Aureola mística central */}
-                  <div className="absolute w-48 h-48 rounded-full bg-[#D4AF37]/20 blur-3xl pointer-events-none" />
-                  
-                  <div className="w-24 h-24 rounded-full bg-[#1f1f23] border border-[#D4AF37]/40 flex items-center justify-center mb-4 shadow-[0_0_30px_rgba(212,175,55,0.2)] relative z-10">
-                    <BookOpen size={40} className="text-[#D4AF37]" strokeWidth={1.5} />
-                  </div>
-                  
-                  <span className="font-serif text-lg text-zinc-100 font-bold relative z-10">
-                    {saintTitle}
-                  </span>
-                  <span className="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold mt-1 relative z-10">
-                    {catLabel}
-                  </span>
-                </div>
-              )}
+              <LiturgicalImage 
+                src={saint.image_url || (saint.category === 'mariana' ? '/images/marian_default.jpg' : '/images/saint_default.jpg')} 
+                alt={saintTitle}
+                containerClassName="rounded-3xl"
+              />
             </div>
 
             {/* 4. BOTONES DE RECURSOS EDITORIALES LITÚRGICOS (2 NIVELES) */}
@@ -197,11 +177,6 @@ export default async function SaintDevotionPage({
             )}
           </div>
         </div>
-
-        {/* 5. BOTÓN DE NAVEGACIÓN A TEMPLOS CON GEOLOCALIZACIÓN REAL ACTIVA */}
-        <footer className="pt-2 pb-4 flex justify-center">
-          <NearbyChurchButton label={sDict.find_churches || "[ 📍 Buscar Iglesia Católica Cercana ]"} />
-        </footer>
       </article>
     </main>
   )

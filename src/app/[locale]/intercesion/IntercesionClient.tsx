@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import LiturgicalQrModal from '@/components/LiturgicalQrModal';
+import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 import { getClientUserToken } from '@/lib/altarSync';
 import {
   GlobalCauseItem,
@@ -86,6 +87,265 @@ export const GRACE_BTN_TEXT: Record<string, { declare: string; declared: string 
   tl: { declare: 'Magpatotoo sa Biyaya', declared: '✓ Ipinagkaloob' },
 };
 
+const INTERCESSION_FALLBACKS: Record<string, Record<string, string>> = {
+  es: {
+    page_title: "Intercesión",
+    page_subtitle: "Unidos en la súplica ante el Altar. Participa en las causas universales de la Iglesia o acompaña las intenciones fraternas de tu círculo.",
+    new_intention_btn: "+ Nueva Intención",
+    tab_holy_father: "Llamados del Santo Padre & la Santa Sede",
+    tab_my_intentions_and_circles: "Mis Intenciones & Círculos",
+    faithful_united: "fieles unidos",
+    report_btn: "Reportar",
+    report_title: "Reportar intención",
+    join_prayer_btn: "Me uno en oración",
+    share_btn: "Compartir",
+    qr_btn: "Código QR",
+    closed_circles: "Círculos Cerrados de Oración",
+    invite_to_pray_btn: "Invitar a orar",
+    testimony_btn: "Testimonio",
+    declare_grace_btn: "Testimoniar gracia concedida",
+    grace_granted_badge: "✓ Gracia Concedida",
+    cirios: "cirios",
+    united: "unidos",
+    join_circle_btn: "Unirme al Círculo",
+    holy_father_desc: "Únete en oración a cada llamado urgente, alocución y causa oficial emitida por el Santo Padre y la Santa Sede a través de sus medios y canales oficiales. La comunión de los fieles arde ante el Altar junto al Sucesor de Pedro.",
+    intentions_in_altar: "Intenciones en mi Altar",
+    intentions_in_altar_desc: "Privadas. Custodiadas únicamente en este dispositivo.",
+    no_personal_intentions: "Aún no tienes intenciones personales registradas.",
+    add_personal_intention: "+ Añadir Intención Personal",
+    text_protected_device: "Texto custodiado en tu dispositivo",
+    open_circle_btn: "+ Abrir Círculo",
+    no_circles: "Actualmente no perteneces a ningún Círculo Cerrado.",
+    create_first_circle: "+ Crear mi primer Círculo Cerrado",
+    invite_fraternal_title: "Invitación Fraterna de Oración",
+    candle_lit_for: "Cirio Encendido por"
+  },
+  en: {
+    page_title: "Intercession",
+    page_subtitle: "United in supplication before the Altar. Participate in the universal causes of the Church or accompany the fraternal intentions of your circle.",
+    new_intention_btn: "+ New Intention",
+    tab_holy_father: "Appeals of the Holy Father & Holy See",
+    tab_my_intentions_and_circles: "My Intentions & Circles",
+    faithful_united: "faithful united",
+    report_btn: "Report",
+    report_title: "Report intention",
+    join_prayer_btn: "Join in prayer",
+    share_btn: "Share",
+    qr_btn: "QR Code",
+    closed_circles: "Closed Prayer Circles",
+    invite_to_pray_btn: "Invite to pray",
+    testimony_btn: "Testimony",
+    declare_grace_btn: "Testify granted grace",
+    grace_granted_badge: "✓ Grace Granted",
+    cirios: "candles",
+    united: "united",
+    join_circle_btn: "Join Circle",
+    holy_father_desc: "Join in prayer with every urgent appeal, address and official cause issued by the Holy Father and the Holy See. The communion of the faithful burns before the Altar alongside the Successor of Peter.",
+    intentions_in_altar: "Intentions on my Altar",
+    intentions_in_altar_desc: "Private. Kept solely on this device.",
+    no_personal_intentions: "You have no personal intentions registered yet.",
+    add_personal_intention: "+ Add Personal Intention",
+    text_protected_device: "Text kept on your device",
+    open_circle_btn: "+ Open Circle",
+    no_circles: "You do not currently belong to any Closed Circle.",
+    create_first_circle: "+ Create my first Closed Circle",
+    invite_fraternal_title: "Fraternal Prayer Invitation",
+    candle_lit_for: "Candle Lit for"
+  },
+  it: {
+    page_title: "Intercessione",
+    page_subtitle: "Uniti nella supplica davanti all'Altare. Partecipa alle cause universali della Chiesa o accompagna le intenzioni fraterne del tuo cerchio.",
+    new_intention_btn: "+ Nuova Intenzione",
+    tab_holy_father: "Appelli del Santo Padre & della Santa Sede",
+    tab_my_intentions_and_circles: "Le Mie Intenzioni & Cerchi",
+    faithful_united: "fedeli uniti",
+    report_btn: "Segnala",
+    report_title: "Segnala intenzione",
+    join_prayer_btn: "Mi unisco in preghiera",
+    share_btn: "Condividi",
+    qr_btn: "Codice QR",
+    closed_circles: "Cerchi Chiusi di Preghiera",
+    invite_to_pray_btn: "Invita a pregare",
+    testimony_btn: "Testimonianza",
+    declare_grace_btn: "Testimonia grazia concessa",
+    grace_granted_badge: "✓ Grazia Concessa",
+    cirios: "ceri",
+    united: "uniti",
+    join_circle_btn: "Unisciti al Cerchio",
+    holy_father_desc: "Unisciti in preghiera a ogni appello urgente, discorso e causa ufficiale diffusa dal Santo Padre e dalla Santa Sede. La comunione dei fedeli arde davanti all'Altare con il Successore di Pietro.",
+    intentions_in_altar: "Intenzioni sul mio Altare",
+    intentions_in_altar_desc: "Private. Custodite unicamente su questo dispositivo.",
+    no_personal_intentions: "Non hai ancora intenzioni personali registrate.",
+    add_personal_intention: "+ Aggiungi Intenzione Personale",
+    text_protected_device: "Testo custodito sul tuo dispositivo",
+    open_circle_btn: "+ Apri Cerchio",
+    no_circles: "Attualmente non appartieni a nessun Cerchio Chiuso.",
+    create_first_circle: "+ Crea il mio primo Cerchio Chiuso",
+    invite_fraternal_title: "Invito Fraterno di Preghiera",
+    candle_lit_for: "Cero Acceso per"
+  },
+  pt: {
+    page_title: "Intercessão",
+    page_subtitle: "Unidos na súplica diante do Altar. Participe das causas universais da Igreja ou acompanhe as intenções fraternas do seu círculo.",
+    new_intention_btn: "+ Nova Intenção",
+    tab_holy_father: "Apelos do Santo Padre & da Santa Sé",
+    tab_my_intentions_and_circles: "Minhas Intenções & Círculos",
+    faithful_united: "fiéis unidos",
+    report_btn: "Denunciar",
+    report_title: "Denunciar intenção",
+    join_prayer_btn: "Uno-me em oração",
+    share_btn: "Compartilhar",
+    qr_btn: "Código QR",
+    closed_circles: "Círculos Fechados de Oração",
+    invite_to_pray_btn: "Convidar para orar",
+    testimony_btn: "Testemunho",
+    declare_grace_btn: "Testemunhar graça concedida",
+    grace_granted_badge: "✓ Graça Concedida",
+    cirios: "velas",
+    united: "unidos",
+    join_circle_btn: "Entrar no Círculo",
+    holy_father_desc: "Una-se em oração a cada apelo urgente, alocução e causa oficial emitida pelo Santo Padre e pela Santa Sé. A comunhão dos fiéis arde diante do Altar junto ao Sucessor de Pedro.",
+    intentions_in_altar: "Intenções no meu Altar",
+    intentions_in_altar_desc: "Privadas. Guardadas unicamente neste dispositivo.",
+    no_personal_intentions: "Você ainda não possui intenções pessoais registradas.",
+    add_personal_intention: "+ Adicionar Intenção Pessoal",
+    text_protected_device: "Texto guardado no seu dispositivo",
+    open_circle_btn: "+ Abrir Círculo",
+    no_circles: "Atualmente você não pertence a nenhum Círculo Fechado.",
+    create_first_circle: "+ Criar meu primeiro Círculo Fechado",
+    invite_fraternal_title: "Convite Fraterno de Oração",
+    candle_lit_for: "Vela Acesa por"
+  },
+  fr: {
+    page_title: "Intercession",
+    page_subtitle: "Unis dans la supplication devant l'Autel. Participez aux causes universelles de l'Église ou accompagnez les intentions fraternelles de votre cercle.",
+    new_intention_btn: "+ Nouvelle Intention",
+    tab_holy_father: "Appels du Saint-Père & du Saint-Siège",
+    tab_my_intentions_and_circles: "Mes Intentions & Cercles",
+    faithful_united: "fidèles unis",
+    report_btn: "Signaler",
+    report_title: "Signaler l'intention",
+    join_prayer_btn: "Je m'unis en prière",
+    share_btn: "Partager",
+    qr_btn: "Code QR",
+    closed_circles: "Cercles Fermés de Prière",
+    invite_to_pray_btn: "Inviter à prier",
+    testimony_btn: "Témoignage",
+    declare_grace_btn: "Témoigner d'une grâce accordée",
+    grace_granted_badge: "✓ Grâce Accordée",
+    cirios: "cierges",
+    united: "unis",
+    join_circle_btn: "Rejoindre le Cercle",
+    holy_father_desc: "Unissez-vous dans la prière à chaque appel urgent, discours et cause officielle émis par le Saint-Père et le Saint-Siège. La communion des fidèles brûle devant l'Autel aux côtés du Successeur de Pierre.",
+    intentions_in_altar: "Intentions sur mon Autel",
+    intentions_in_altar_desc: "Privées. Conservées uniquement sur cet appareil.",
+    no_personal_intentions: "Vous n'avez pas encore d'intentions personnelles enregistrées.",
+    add_personal_intention: "+ Ajouter une Intention Personnelle",
+    text_protected_device: "Texte conservé sur votre appareil",
+    open_circle_btn: "+ Ouvrir un Cercle",
+    no_circles: "Vous n'appartenez actuellement à aucun Cercle Fermé.",
+    create_first_circle: "+ Créer mon premier Cercle Fermé",
+    invite_fraternal_title: "Invitation Fraternelle à la Prière",
+    candle_lit_for: "Cierge Allumé pour"
+  },
+  pl: {
+    page_title: "Wstawiennictwo",
+    page_subtitle: "Zjednoczeni w błaganiu przed Ołtarzem. Weź udział w powszechnych sprawach Kościoła lub towarzysz braterskim intencjom swojego kręgu.",
+    new_intention_btn: "+ Nowa Intencja",
+    tab_holy_father: "Apele Ojca Świętego & Stolicy Apostolskiej",
+    tab_my_intentions_and_circles: "Moje Intencje & Kręgi",
+    faithful_united: "wiernych zjednoczonych",
+    report_btn: "Zgłoś",
+    report_title: "Zgłoś intencję",
+    join_prayer_btn: "Łączę się w modlitwie",
+    share_btn: "Udostępnij",
+    qr_btn: "Kod QR",
+    closed_circles: "Zamknięte Kręgi Modlitewne",
+    invite_to_pray_btn: "Zaproś do modlitwy",
+    testimony_btn: "Świadectwo",
+    declare_grace_btn: "Świadectwo otrzymanej łaski",
+    grace_granted_badge: "✓ Łaska Otrzymana",
+    cirios: "świec",
+    united: "zjednoczonych",
+    join_circle_btn: "Dołącz do Kręgu",
+    holy_father_desc: "Zjednocz się w modlitwie z każdym pilnym apelem, orędziem i oficjalną intencją ogłaszaną przez Ojca Świętego i Stolicę Apostolską. Komunia wiernych płonie przed Ołtarzem wraz z Następcą Piotra.",
+    intentions_in_altar: "Intencje na moim Ołtarzu",
+    intentions_in_altar_desc: "Prywatne. Przechowywane wyłącznie na tym urządzeniu.",
+    no_personal_intentions: "Nie masz jeszcze zarejestrowanych osobistych intencji.",
+    add_personal_intention: "+ Dodaj Osobistą Intencję",
+    text_protected_device: "Tekst strzeżony na Twoim urządzeniu",
+    open_circle_btn: "+ Otwórz Krąg",
+    no_circles: "Obecnie nie należysz do żadnego Zamkniętego Kręgu.",
+    create_first_circle: "+ Stwórz mój pierwszy Zamknięty Krąg",
+    invite_fraternal_title: "Braterskie Zaproszenie do Modlitwy",
+    candle_lit_for: "Świeca Zapalona za"
+  },
+  de: {
+    page_title: "Fürbitte",
+    page_subtitle: "Vereint im Gebet vor dem Altar. Beteilige dich an den weltweiten Anliegen der Kirche oder begleite die geschwisterlichen Anliegen deines Kreises.",
+    new_intention_btn: "+ Neues Anliegen",
+    tab_holy_father: "Aufrufe des Heiligen Vaters & Heiligen Stuhls",
+    tab_my_intentions_and_circles: "Meine Anliegen & Kreise",
+    faithful_united: "Gläubige vereint",
+    report_btn: "Melden",
+    report_title: "Anliegen melden",
+    join_prayer_btn: "Ich schließe mich im Gebet an",
+    share_btn: "Teilen",
+    qr_btn: "QR-Code",
+    closed_circles: "Geschlossene Gebetskreise",
+    invite_to_pray_btn: "Zum Gebet einladen",
+    testimony_btn: "Zeugnis",
+    declare_grace_btn: "Erhaltene Gnade bezeugen",
+    grace_granted_badge: "✓ Gnade empfangen",
+    cirios: "Kerzen",
+    united: "vereint",
+    join_circle_btn: "Dem Kreis beitreten",
+    holy_father_desc: "Schließe dich im Gebet jedem dringenden Aufruf, jeder Ansprache und jedem offiziellen Anliegen des Heiligen Vaters und des Heiligen Stuhls an. Die Gemeinschaft der Gläubigen brennt vor dem Altar an der Seite des Nachfolgers Petri.",
+    intentions_in_altar: "Anliegen auf meinem Altar",
+    intentions_in_altar_desc: "Privat. Ausschließlich auf diesem Gerät verwahrt.",
+    no_personal_intentions: "Du hast noch keine persönlichen Anliegen eingetragen.",
+    add_personal_intention: "+ Persönliches Anliegen hinzufügen",
+    text_protected_device: "Text auf deinem Gerät verwahrt",
+    open_circle_btn: "+ Kreis eröffnen",
+    no_circles: "Du gehörst derzeit keinem geschlossenen Kreis an.",
+    create_first_circle: "+ Meinen ersten geschlossenen Kreis gründen",
+    invite_fraternal_title: "Brüderliche Gebetseinladung",
+    candle_lit_for: "Kerze entzündet für"
+  },
+  tl: {
+    page_title: "Pamamagitan",
+    page_subtitle: "Nagkakaisa sa pagsusumamo sa harap ng Dambana. Makibahagi sa mga pangkalahatang adhikaing pansimbahan o samahan ang mga panalangin ng iyong pangkat.",
+    new_intention_btn: "+ Bagong Kahilingan",
+    tab_holy_father: "Mga Panawagan ng Santo Papa & Banal na Luklukan",
+    tab_my_intentions_and_circles: "Aking mga Kahilingan & Pangkat",
+    faithful_united: "mananampalatayang nagkakaisa",
+    report_btn: "I-ulat",
+    report_title: "I-ulat ang kahilingan",
+    join_prayer_btn: "Kaisa sa panalangin",
+    share_btn: "Ibahagi",
+    qr_btn: "QR Code",
+    closed_circles: "Lihim na Pangkat Panalangin",
+    invite_to_pray_btn: "Mag-imbita sa panalangin",
+    testimony_btn: "Patotoo",
+    declare_grace_btn: "Magpatotoo sa biyayang ipinagkaloob",
+    grace_granted_badge: "✓ Biyayang Ipinagkaloob",
+    cirios: "kandila",
+    united: "nagkakaisa",
+    join_circle_btn: "Sumali sa Pangkat",
+    holy_father_desc: "Makiisa sa panalangin sa bawat agarang panawagan, talumpati, at opisyal na adhikain ng Santo Papa at ng Banal na Luklukan. Ang pakikipagkaisa ng mga mananampalataya ay nagniningas sa harap ng Dambana kasama ang Kahalili ni Pedro.",
+    intentions_in_altar: "Mga Kahilingan sa aking Dambana",
+    intentions_in_altar_desc: "Pribado. Iningatan lamang sa aparatong ito.",
+    no_personal_intentions: "Wala ka pang naitalang pansariling kahilingan.",
+    add_personal_intention: "+ Magdagdag ng Pansariling Kahilingan",
+    text_protected_device: "Tekstong iniingatan sa iyong aparato",
+    open_circle_btn: "+ Magbukas ng Pangkat",
+    no_circles: "Kasalukuyan kang hindi kabilang sa anumang Lihim na Pangkat.",
+    create_first_circle: "+ Lumikha ng aking unang Lihim na Pangkat",
+    invite_fraternal_title: "Kapatirang Paanyaya sa Panalangin",
+    candle_lit_for: "Kandilang Nakasindi para sa"
+  }
+};
+
 const CANONICAL_CATEGORIES = [
   'health',
   'family_peace',
@@ -106,6 +366,9 @@ export default function IntercesionClient({
   viralId,
 }: IntercesionClientProps) {
   const router = useRouter();
+  const commDict = dict?.Community || {};
+  const locFallback = INTERCESSION_FALLBACKS[locale] || INTERCESSION_FALLBACKS.es;
+  const t = useCallback((key: string, dictVal?: string) => dictVal || locFallback[key] || '', [locFallback]);
 
   // Tab activo: 'global' (Causas del Mundo) o 'personal' (Mis Intenciones & Círculos)
   const [activeTab, setActiveTab] = useState<'global' | 'personal'>('global');
@@ -163,6 +426,10 @@ export default function IntercesionClient({
     title: '',
     url: '',
   });
+
+  // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back en Intercesión)
+  useModalBackNavigation(newModalOpen, () => setNewModalOpen(false), 'intercesion-new-modal');
+  useModalBackNavigation(qrModalData.isOpen, () => setQrModalData((prev) => ({ ...prev, isOpen: false })), 'intercesion-qr-modal');
 
   // Nombres de categorías localizadas
   const categoryLabels: Record<string, string> = useMemo(() => {
@@ -633,13 +900,13 @@ export default function IntercesionClient({
         <div>
           <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center gap-1.5 mb-2">
             <Users size={12} className="text-[#D4AF37]" />
-            <span>{dict?.Nav?.intercession || 'Intercesión Litúrgica'}</span>
+            <span>{t('page_title', commDict.page_title)}</span>
           </span>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1917] dark:text-[#F4F4F5]">
-            Comunión de Oración
+            {t('page_title', commDict.page_title)}
           </h1>
           <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] mt-1 max-w-xl leading-relaxed">
-            Unidos en la súplica ante el Altar. Participa en las causas universales de la Iglesia o acompaña las intenciones fraternas de tu círculo.
+            {t('page_subtitle', commDict.page_subtitle)}
           </p>
         </div>
 
@@ -653,7 +920,7 @@ export default function IntercesionClient({
           className="self-start sm:self-auto bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 shadow-md flex items-center gap-2 cursor-pointer shrink-0"
         >
           <Plus size={16} strokeWidth={3} />
-          <span>Nueva Intención</span>
+          <span>{t('new_intention_btn', commDict.new_intention_btn)}</span>
         </button>
       </header>
 
@@ -670,11 +937,11 @@ export default function IntercesionClient({
           <div className="flex items-center gap-2 mb-2">
             <Flame size={18} className="text-[#D4AF37]" />
             <span className="text-[11px] uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37]">
-              Invitación Fraterna de Oración
+              {commDict.invite_fraternal_title}
             </span>
           </div>
           <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2">
-            Cirio Encendido por {categoryLabels[featuredViralCategory] || categoryLabels.health}
+            {commDict.candle_lit_for} {categoryLabels[featuredViralCategory] || categoryLabels.health}
           </h2>
           <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mb-4">
             Un hermano en la fe ha encendido un cirio en LumenPax por una intención de{' '}
@@ -687,14 +954,14 @@ export default function IntercesionClient({
                 id: `viral-cat-${featuredViralCategory}`,
                 title: categoryLabels[featuredViralCategory] || 'Intención Fraterna',
                 category: featuredViralCategory,
-                description: 'Intención compartida por un hermano en la fe',
+                description: commDict.invite_fraternal_title,
               });
               setCommitmentSheetOpen(true);
             }}
             className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 shadow-md flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
           >
             <Flame size={16} />
-            <span>Unirme en Oración</span>
+            <span>{commDict.join_in_prayer_btn}</span>
           </button>
         </section>
       )}
@@ -710,7 +977,7 @@ export default function IntercesionClient({
             }`}
         >
           <Globe size={16} />
-          <span>{dict?.Community?.holy_father_intentions || 'Llamados del Santo Padre & la Santa Sede'}</span>
+          <span>{t('tab_holy_father', commDict.tab_holy_father || commDict.holy_father_intentions)}</span>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EAE4D7] dark:bg-[#27272A] text-[#1C1917] dark:text-zinc-300">
             {globalCauses.length}
           </span>
@@ -725,7 +992,7 @@ export default function IntercesionClient({
             }`}
         >
           <Heart size={16} />
-          <span>Mis Intenciones & Círculos</span>
+          <span>{t('tab_my_intentions_and_circles', commDict.tab_my_intentions_and_circles)}</span>
           <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#EAE4D7] dark:bg-[#27272A] text-[#1C1917] dark:text-zinc-300">
             {personalIntentions.length + joinedCircles.length}
           </span>
@@ -738,7 +1005,7 @@ export default function IntercesionClient({
           <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-xl p-4 flex items-center gap-3 text-base text-[#27272A] dark:text-[#D4D4D8]">
             <Shield size={18} className="text-[#D4AF37] shrink-0" />
             <span>
-              {dict?.Community?.holy_father_desc || 'Únete en oración a cada llamado urgente, alocución y causa oficial emitida por el Santo Padre y la Santa Sede a través de sus medios y canales oficiales. La comunión de los fieles arde ante el Altar junto al Sucesor de Pedro.'}
+              {t('holy_father_desc', dict?.Community?.holy_father_desc)}
             </span>
           </div>
 
@@ -760,16 +1027,16 @@ export default function IntercesionClient({
                         <div className="flex items-center gap-2 ml-auto">
                           <span className="text-sm font-mono text-[#27272A] dark:text-[#D4D4D8] flex items-center gap-1.5">
                             <Users size={14} className="text-[#D4AF37]" />
-                            <strong>{cause.prayers_count.toLocaleString()}</strong> fieles unidos
+                            <strong>{cause.prayers_count.toLocaleString()}</strong> {t('faithful_united', commDict.faithful_united)}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleReportPublicIntention(cause.id)}
                             className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1"
-                            title="Reportar petición a los administradores"
+                            title={t('report_title', commDict.report_title)}
                           >
                             <Flag size={11} className="shrink-0" />
-                            <span>Reportar</span>
+                            <span>{t('report_btn', commDict.report_btn)}</span>
                           </button>
                         </div>
                       </div>
@@ -799,7 +1066,7 @@ export default function IntercesionClient({
                         className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <Flame size={15} className="shrink-0 text-[#121214]" />
-                        <span>Me uno en oración</span>
+                        <span>{t('join_prayer_btn', commDict.join_prayer_btn || commDict.join_prayer)}</span>
                       </button>
 
                       <div className="grid grid-cols-2 gap-2">
@@ -807,10 +1074,10 @@ export default function IntercesionClient({
                           type="button"
                           onClick={() => handleShareById(cause.id, cause.title)}
                           className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5] font-semibold py-2 px-2.5 rounded-xl text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer truncate"
-                          title="Compartir petición"
+                          title={t('share_btn', commDict.share_btn || commDict.share)}
                         >
                           <Share2 size={13} className="text-[#D4AF37] shrink-0" />
-                          <span className="truncate">Compartir</span>
+                          <span className="truncate">{t('share_btn', commDict.share_btn || commDict.share)}</span>
                         </button>
 
                         <button
@@ -821,15 +1088,15 @@ export default function IntercesionClient({
                             setQrModalData({
                               isOpen: true,
                               title: cause.title,
-                              subtitle: "Cadena de Oración Global",
+                              subtitle: t('tab_holy_father', commDict.tab_holy_father),
                               url: shareUrl,
                             });
                           }}
-                          title="Código QR"
+                          title={t('qr_btn', commDict.qr_btn)}
                           className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] font-bold py-2 px-2.5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer truncate"
                         >
                           <QrCode size={13} className="text-[#D4AF37] shrink-0" />
-                          <span className="truncate">Código QR</span>
+                          <span className="truncate">{t('qr_btn', commDict.qr_btn)}</span>
                         </button>
                       </div>
                     </div>
@@ -849,17 +1116,17 @@ export default function IntercesionClient({
               <div>
                 <h2 className="font-serif text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
                   <Flame size={18} className="text-[#D4AF37]" />
-                  <span>Intenciones en mi Altar</span>
+                  <span>{commDict.intentions_in_altar}</span>
                 </h2>
                 <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">
-                  Privadas. Guardadas únicamente en este dispositivo.
+                  {commDict.intentions_in_altar_desc}
                 </p>
               </div>
             </div>
 
             {personalIntentions.length === 0 ? (
               <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 text-center space-y-2">
-                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">No tienes intenciones personales registradas aún.</p>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">{commDict.no_personal_intentions}</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -869,7 +1136,7 @@ export default function IntercesionClient({
                   className="text-xs text-[#78540B] dark:text-[#D4AF37] font-bold uppercase tracking-wider hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Plus size={14} />
-                  <span>+ Agregar Intención Personal</span>
+                  <span>{commDict.add_personal_intention}</span>
                 </button>
               </div>
             ) : (
@@ -890,7 +1157,7 @@ export default function IntercesionClient({
                         {/* Etiqueta superior de Gracia Concedida */}
                         {isGrace && (
                           <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full animate-in fade-in mb-2">
-                            <span>{GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
+                            <span>{commDict.grace_granted_badge || GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
                           </div>
                         )}
 
@@ -920,13 +1187,13 @@ export default function IntercesionClient({
                                 ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37]'
                                 : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
                               }`}
-                            title={isGrace ? 'Gracia concedida' : 'Testimoniar gracia concedida'}
+                            title={isGrace ? (commDict.grace_granted_badge || 'Gracia concedida') : (commDict.declare_grace_btn || 'Testimoniar gracia concedida')}
                           >
                             <Sparkles size={13} className="shrink-0 text-[#D4AF37]" />
                             <span className="truncate">
                               {isGrace
                                 ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
-                                : (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declare}
+                                : (commDict.declare_grace_btn || (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declare)}
                             </span>
                           </button>
 
@@ -937,16 +1204,16 @@ export default function IntercesionClient({
                                 ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] border-[#D4AF37] font-bold shadow-sm'
                                 : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
                               }`}
-                            title={isGrace ? 'Compartir testimonio de oración escuchada' : 'Invitar a orar conmigo'}
+                            title={isGrace ? (commDict.testimony_btn || 'Testimonio') : (commDict.invite_to_pray_btn || 'Invitar a orar')}
                           >
                             {isGrace ? <span className="shrink-0">🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
-                            <span className="truncate">{isGrace ? 'Testimonio' : 'Invitar a orar'}</span>
+                            <span className="truncate">{isGrace ? (commDict.testimony_btn || 'Testimonio') : (commDict.invite_to_pray_btn || 'Invitar a orar')}</span>
                           </button>
                         </div>
 
                         <div className="flex items-center justify-center gap-1.5 text-[10px] text-[#57534E] dark:text-zinc-500 pt-0.5">
                           <Lock size={11} className="text-[#D4AF37] shrink-0" />
-                          <span>Texto resguardado en tu dispositivo</span>
+                          <span>{commDict.text_protected_device}</span>
                         </div>
                       </div>
                     </div>
@@ -962,10 +1229,10 @@ export default function IntercesionClient({
               <div>
                 <h2 className="font-serif text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
                   <Shield size={18} className="text-[#D4AF37]" />
-                  <span>Círculos Cerrados de Oración</span>
+                  <span>{commDict.closed_circles}</span>
                 </h2>
                 <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">
-                  Comunión privada para familias, parroquias y grupos con contador grupal en vivo.
+                  {commDict.closed_circles_desc}
                 </p>
               </div>
 
@@ -979,7 +1246,7 @@ export default function IntercesionClient({
                   className="bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider py-1.5 px-3 rounded-lg flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus size={14} />
-                  <span>+ Abrir Círculo</span>
+                  <span>{commDict.open_circle_btn}</span>
                 </button>
               )}
             </div>
@@ -987,7 +1254,7 @@ export default function IntercesionClient({
             {joinedCircles.length === 0 ? (
               <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 text-center space-y-3">
                 <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">
-                  No perteneces a ningún Círculo Cerrado actualmente.
+                  {commDict.no_circles}
                 </p>
                 {isCustodio ? (
                   <button
@@ -999,11 +1266,11 @@ export default function IntercesionClient({
                     className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2 px-4 rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer inline-flex items-center gap-1.5"
                   >
                     <Plus size={14} strokeWidth={3} />
-                    <span>Crear mi Primer Círculo Cerrado</span>
+                    <span>{commDict.create_first_circle}</span>
                   </button>
                 ) : (
                   <p className="text-[11px] text-[#57534E] dark:text-[#A1A1AA] max-w-md mx-auto">
-                    Los Círculos Cerrados se crean a través del compromiso de Custodio o al unirte a través de un enlace de WhatsApp compartido por un familiar o sacerdote.
+                    {commDict.closed_circles_desc}
                   </p>
                 )}
               </div>
@@ -1025,31 +1292,31 @@ export default function IntercesionClient({
                         {/* Etiqueta superior de Gracia Concedida */}
                         {isGrace && (
                           <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full animate-in fade-in mb-2">
-                            <span>{GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
+                            <span>{commDict.grace_granted_badge || GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
                           </div>
                         )}
 
                         <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
                           <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded border border-[#D4AF37]/30">
-                            {catLabel} · Círculo Cerrado
+                            {catLabel} · {t('closed_circles', commDict.closed_circles)}
                           </span>
                           <div className="flex items-center gap-3 text-xs font-mono ml-auto">
                             <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
                               <Flame size={13} className="text-[#D4AF37]" />
-                              <strong>{circle.candles_count}</strong> cirios
+                              <strong>{circle.candles_count}</strong> {t('cirios', dict?.Altar?.cirio)}
                             </span>
                             <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
                               <Users size={13} className="text-[#D4AF37]" />
-                              <strong>{circle.prayers_count}</strong> unidos
+                              <strong>{circle.prayers_count}</strong> {t('united', commDict.faithful_united)}
                             </span>
                             <button
                               type="button"
                               onClick={() => handleReportPublicIntention(circle.id)}
                               className="px-2 py-1 rounded-lg text-xs font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1"
-                              title="Reportar petición a los administradores"
+                              title={t('report_title', commDict.report_title)}
                             >
                               <Flag size={11} className="shrink-0" />
-                              <span>Reportar</span>
+                              <span>{t('report_btn', commDict.report_btn)}</span>
                             </button>
                           </div>
                         </div>
@@ -1079,7 +1346,7 @@ export default function IntercesionClient({
                             <span>
                               {isGrace
                                 ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
-                                : (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declare}
+                                : (commDict.declare_grace_btn || (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declare)}
                             </span>
                           </button>
                         </div>
@@ -1101,7 +1368,7 @@ export default function IntercesionClient({
                           className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                         >
                           <Flame size={15} className="shrink-0 text-[#121214]" />
-                          <span>Unirme al Círculo</span>
+                          <span>{t('join_circle_btn', commDict.join_prayer_btn)}</span>
                         </button>
 
                         <div className="grid grid-cols-2 gap-2">
@@ -1114,7 +1381,7 @@ export default function IntercesionClient({
                               }`}
                           >
                             {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
-                            <span className="truncate">{isGrace ? 'Testimonio' : 'Invitar'}</span>
+                            <span className="truncate">{isGrace ? t('testimony_btn', commDict.testimony_btn) : t('invite_to_pray_btn', commDict.invite_to_pray_btn)}</span>
                           </button>
 
                           <button
@@ -1125,15 +1392,15 @@ export default function IntercesionClient({
                               setQrModalData({
                                 isOpen: true,
                                 title: circle.title,
-                                subtitle: isGrace ? "Testimonio de Gracia Recibida" : "Círculo Cerrado de Oración",
+                                subtitle: isGrace ? t('testimony_btn', commDict.testimony_btn) : t('closed_circles', commDict.closed_circles),
                                 url: shareUrl,
                               });
                             }}
-                            title="Código QR"
+                            title={t('qr_btn', commDict.qr_btn)}
                             className="py-2 px-2.5 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs font-bold uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer truncate"
                           >
                             <QrCode size={13} className="text-[#D4AF37] shrink-0" />
-                            <span className="truncate">Código QR</span>
+                            <span className="truncate">{t('qr_btn', commDict.qr_btn)}</span>
                           </button>
                         </div>
                       </div>

@@ -8,13 +8,14 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, User, Search, Pencil, MapPin, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, Sparkles, HelpCircle, Maximize, Minimize } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, User, Search, Pencil, MapPin, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, Sparkles, HelpCircle } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import { getLiturgicalSeasonColor, type DailyLiturgy } from '@/lib/liturgy';
 import { getDailyGospel } from '@/lib/dailyGospels';
 import ConfessionModal from '@/components/ConfessionModal';
 import SanctuaryGuideModal from '@/components/SanctuaryGuideModal';
+import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 import { countryDevotionMap, type SaintRecord, formatSaintTitle, applyPinnedSaintsOrder, fuzzySearchSaints, fuzzySearchStrings } from '@/lib/saints';
 import { lightCandleAction } from '@/app/actions';
 import { supabase } from '@/lib/supabase/client';
@@ -62,6 +63,39 @@ const SANCTUARY_GUIDE_MENU_LABELS: Record<string, string> = {
   pl: "Przewodnik po Sanktuarium",
   de: "Heiligtum-Leitfaden",
   tl: "Gabay sa Santuwaryo",
+};
+
+const SETTINGS_MODAL_TITLES: Record<string, string> = {
+  es: "Ajustes del Altar",
+  en: "Altar Settings",
+  pt: "Ajustes do Altar",
+  it: "Impostazioni dell'Altare",
+  fr: "Paramètres de l'Autel",
+  pl: "Ustawienia Ołtarza",
+  de: "Altar-Einstellungen",
+  tl: "Mga Setting ng Altar",
+};
+
+const DEVOTIONAL_PANEL_TITLES: Record<string, string> = {
+  es: "Devocionario & Vida Sacramental",
+  en: "Devotional & Sacramental Life",
+  pt: "Devocionário & Vida Sacramental",
+  it: "Devozionario & Vita Sacramentale",
+  fr: "Dévotionnaire & Vie Sacramentelle",
+  pl: "Modlitewnik & Życie Sakramentalne",
+  de: "Andachtsbuch & Sakramentales Leben",
+  tl: "Aklat-Debosyon at Buhay Sakramental",
+};
+
+const DAILY_PRAYER_BADGE_LABELS: Record<string, string> = {
+  es: "Oración Diaria",
+  en: "Daily Prayer",
+  pt: "Oração Diária",
+  it: "Preghiera Quotidiana",
+  fr: "Prière Quotidienne",
+  pl: "Codzienna Modlitwa",
+  de: "Tägliches Gebet",
+  tl: "Pang-araw-araw na Panalangin",
 };
 
 const SACRED_HOUR_LABELS: Record<string, { angelus: string; mercy: string; mercyAction: string }> = {
@@ -357,46 +391,16 @@ export default function AltarClient({
   const [sacredHour, setSacredHour] = useState<'angelus' | 'mercy' | null>(null);
   const [sacredHourDismissed, setSacredHourDismissed] = useState<string | null>(null);
 
-  // Estados de Pantalla Completa / Modo Retiro
-  const [isFullscreen, setIsFullscreen] = useState(false);
-  const [supportsFullscreen, setSupportsFullscreen] = useState(false);
-
-  useEffect(() => {
-    if (typeof document !== 'undefined') {
-      const hasFullscreen = Boolean(
-        document.fullscreenEnabled ||
-        (document as any).webkitFullscreenEnabled
-      );
-      setSupportsFullscreen(hasFullscreen);
-
-      const handleFullscreenChange = () => {
-        setIsFullscreen(Boolean(document.fullscreenElement || (document as any).webkitFullscreenElement));
-      };
-      document.addEventListener('fullscreenchange', handleFullscreenChange);
-      document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
-      return () => {
-        document.removeEventListener('fullscreenchange', handleFullscreenChange);
-        document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
-      };
-    }
-  }, []);
-
-  const toggleFullscreen = () => {
-    if (typeof document === 'undefined') return;
-    if (!document.fullscreenElement && !(document as any).webkitFullscreenElement) {
-      if (document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else if ((document.documentElement as any).webkitRequestFullscreen) {
-        (document.documentElement as any).webkitRequestFullscreen();
-      }
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      } else if ((document as any).webkitExitFullscreen) {
-        (document as any).webkitExitFullscreen();
-      }
-    }
-  };
+  // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back en Modales del Altar)
+  useModalBackNavigation(personalIntentionsSheetOpen, () => setPersonalIntentionsSheetOpen(false), 'altar-personal-intentions');
+  useModalBackNavigation(Boolean(saintPickerType), () => setSaintPickerType(null), 'altar-saint-picker');
+  useModalBackNavigation(settingsMenuOpen, () => setSettingsMenuOpen(false), 'altar-settings-menu');
+  useModalBackNavigation(remindersModalOpen, () => setRemindersModalOpen(false), 'altar-reminders');
+  useModalBackNavigation(sanctuaryGuideOpen, () => setSanctuaryGuideOpen(false), 'altar-sanctuary-guide');
+  useModalBackNavigation(dailyStatusModalOpen, () => setDailyStatusModalOpen(false), 'altar-daily-status');
+  useModalBackNavigation(liturgyModalOpen, () => setLiturgyModalOpen(false), 'altar-liturgy');
+  useModalBackNavigation(toolsGuideModalOpen, () => setToolsGuideModalOpen(false), 'altar-tools-guide');
+  useModalBackNavigation(confessionModalOpen, () => setConfessionModalOpen(false), 'altar-confession');
 
   useEffect(() => {
     const checkTime = () => {
@@ -1130,7 +1134,7 @@ export default function AltarClient({
   return (
     <div className="min-h-[100dvh] supports-[-webkit-touch-callout:none]:min-h-[-webkit-fill-available] flex flex-col w-full overflow-hidden font-sans bg-background text-text-main relative transition-colors duration-300">
       {/* Header / Barra Superior */}
-      <header className={`flex justify-between items-center px-4 py-2.5 sm:py-3.5 border-b border-[#E5DFD3] dark:border-white/5 relative backdrop-blur-md bg-background/95 dark:bg-[#121214]/95 shrink-0 transition-colors duration-300 ${settingsMenuOpen ? 'z-50' : 'z-30'}`}>
+      <header className={`flex justify-between items-center px-4 py-2.5 sm:py-3.5 border-b border-[#E5DFD3] dark:border-white/5 relative shrink-0 transition-colors duration-300 ${settingsMenuOpen ? 'z-50 bg-[#FAF7F0] dark:bg-[#121214]' : 'z-30 backdrop-blur-md bg-background/95 dark:bg-[#121214]/95'}`}>
         <div className="flex flex-col min-w-0 flex-1 mr-2 sm:mr-4">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
              {isEditingName ? (
@@ -1179,7 +1183,7 @@ export default function AltarClient({
           </div>
         </div>
 
-        {/* Agrupación a la extrema derecha: Icono de Engranaje (⚙️ Ajustes) con Menú Desplegable */}
+        {/* Agrupación a la extrema derecha: Icono de Engranaje (⚙️ Ajustes) */}
         <div className="relative shrink-0">
           <button
             type="button"
@@ -1191,123 +1195,6 @@ export default function AltarClient({
           >
             <Settings size={18} className={settingsMenuOpen ? "text-[#D4AF37] rotate-45 transition-transform duration-200" : "transition-transform duration-200"} />
           </button>
-
-          {settingsMenuOpen && (
-            <>
-              {/* Backdrop para cerrar al hacer clic afuera con fondo oscuro para separar del altar */}
-              <div
-                className="fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px]"
-                onClick={() => setSettingsMenuOpen(false)}
-                aria-hidden="true"
-              />
-
-              {/* Menú desplegable con superficie 100% sólida opaca, alto contraste y elevación */}
-              <div 
-                className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-[#FAF7F0] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 shadow-[0_20px_50px_rgba(0,0,0,0.9)] p-3.5 z-50 flex flex-col gap-3 text-left isolate"
-              >
-                {/* Encabezado del menú */}
-                <div className="flex items-center justify-between pb-2 border-b border-[#E5DFD3] dark:border-white/10">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
-                    {dict.Settings?.modal_title || "Ajustes del Altar"}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setSettingsMenuOpen(false)}
-                    className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-0.5 rounded-lg cursor-pointer"
-                    aria-label="Cerrar menú"
-                  >
-                    <X size={14} />
-                  </button>
-                </div>
-
-                {/* 1. Selector de Tema (Luna / Sol) */}
-                <div className="flex items-center justify-between gap-3 px-1">
-                  <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                    {dict.Settings?.theme || "Luz & Sombra"}
-                  </span>
-                  <ThemeToggle />
-                </div>
-
-                {/* 2. Notificaciones / Recordatorios de Oración */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSettingsMenuOpen(false);
-                    setRemindersModalOpen(true);
-                  }}
-                  className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <Bell size={16} className={activeReminders.some(r => r.enabled) ? "text-[#78540B] dark:text-[#D4AF37]" : "text-zinc-500"} />
-                    <span className="font-medium">
-                      {dict?.Reminders?.reminders_panel_title || "Recordatorios"}
-                    </span>
-                  </div>
-                  {activeReminders.some(r => r.enabled && !calculateReminderProgress(r).isCompletedToday) ? (
-                    <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
-                  ) : (
-                    <span className="text-[10px] text-zinc-400">
-                      {activeReminders.filter(r => r.enabled).length > 0 ? `${activeReminders.filter(r => r.enabled).length} act.` : "Configurar"}
-                    </span>
-                  )}
-                </button>
-
-                {/* 3. Guía del Santuario y Beneficios */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSettingsMenuOpen(false);
-                    setSanctuaryGuideOpen(true);
-                  }}
-                  className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    <HelpCircle size={16} className="text-[#78540B] dark:text-[#D4AF37]" />
-                    <span className="font-medium">
-                      {SANCTUARY_GUIDE_MENU_LABELS[locale] || SANCTUARY_GUIDE_MENU_LABELS.es}
-                    </span>
-                  </div>
-                  <span className="text-[10px] text-[#78540B] dark:text-[#D4AF37] font-serif font-bold">
-                    ❓
-                  </span>
-                </button>
-
-                {/* 4. Modo Retiro / Pantalla Completa (Navegador móvil o escritorio) */}
-                {supportsFullscreen && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      toggleFullscreen();
-                      setSettingsMenuOpen(false);
-                    }}
-                    className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left"
-                  >
-                    <div className="flex items-center gap-2">
-                      {isFullscreen ? (
-                        <Minimize size={16} className="text-[#D4AF37]" />
-                      ) : (
-                        <Maximize size={16} className="text-[#D4AF37]" />
-                      )}
-                      <span className="font-medium">
-                        {isFullscreen
-                          ? (dict.Settings?.exit_fullscreen || "Salir de Pantalla Completa")
-                          : (dict.Settings?.fullscreen || "Modo Retiro (Pantalla Completa)")}
-                      </span>
-                    </div>
-                    <span className="text-[10px] text-zinc-400 font-mono">⛶</span>
-                  </button>
-                )}
-
-                {/* 5. Selector de Idioma (ES) */}
-                <div className="flex items-center justify-between gap-3 px-1 pt-1 border-t border-[#E5DFD3] dark:border-white/5">
-                  <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
-                    {dict.Settings?.language || "Idioma"}
-                  </span>
-                  <LanguageSelector currentLocale={locale} />
-                </div>
-              </div>
-            </>
-          )}
         </div>
       </header>
 
@@ -1490,17 +1377,11 @@ export default function AltarClient({
                   tabIndex={0}
                   title={`Toca para cambiar Santo Patrono (${formatSaintTitle(patronTitle, locale)})`}
                 >
-                  {patronImageUrl ? (
-                    <LiturgicalImage 
-                      src={patronImageUrl} 
-                      alt={formatSaintTitle(patronTitle, locale)} 
-                      containerClassName="rounded-t-full"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-[#27272A] rounded-t-full flex items-center justify-center">
-                      <User size={28} className="text-[#A1A1AA] group-hover:scale-110 transition-transform" />
-                    </div>
-                  )}
+                  <LiturgicalImage 
+                    src={patronImageUrl || '/images/saint_default.jpg'} 
+                    alt={formatSaintTitle(patronTitle, locale)} 
+                    containerClassName="rounded-t-full"
+                  />
                   {/* Micro-icono minimalista en dorado #D4AF37 */}
                   <div 
                     className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-black/70 border border-[#D4AF37]/60 text-[#D4AF37] flex items-center justify-center shadow-md backdrop-blur-xs pointer-events-none group-hover:scale-110 transition-transform"
@@ -1633,17 +1514,11 @@ export default function AltarClient({
                   tabIndex={0}
                   title={`Toca para cambiar Advocación Mariana (${formatSaintTitle(marianTitle, locale)})`}
                 >
-                  {marianImageUrl ? (
-                    <LiturgicalImage 
-                      src={marianImageUrl} 
-                      alt={formatSaintTitle(marianTitle, locale)} 
-                      containerClassName="rounded-t-full"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-[#27272A] rounded-t-full flex items-center justify-center">
-                      <Crown size={28} className="text-[#A1A1AA] group-hover:scale-110 transition-transform" />
-                    </div>
-                  )}
+                  <LiturgicalImage 
+                    src={marianImageUrl || '/images/marian_default.jpg'} 
+                    alt={formatSaintTitle(marianTitle, locale)} 
+                    containerClassName="rounded-t-full"
+                  />
                   {/* Micro-icono minimalista en dorado #D4AF37 */}
                   <div 
                     className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-black/70 border border-[#D4AF37]/60 text-[#D4AF37] flex items-center justify-center shadow-md backdrop-blur-xs pointer-events-none group-hover:scale-110 transition-transform"
@@ -1865,11 +1740,11 @@ export default function AltarClient({
                 <div className="flex items-center gap-2 min-w-0 flex-1">
                   <BookOpen size={16} className="text-[#D4AF37] shrink-0" />
                   <h3 className="font-serif font-bold text-sm sm:text-base text-zinc-900 dark:text-[#F4F4F5] truncate min-w-0">
-                    Devocionario & Vida Sacramental
+                    {DEVOTIONAL_PANEL_TITLES[locale] || DEVOTIONAL_PANEL_TITLES.es}
                   </h3>
                 </div>
-                <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/25 inline-flex items-center justify-center text-center whitespace-nowrap leading-none shrink-0 shadow-2xs">
-                  Oración Diaria
+                <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 sm:px-3 py-1 rounded-full border border-[#D4AF37]/25 inline-flex items-center justify-center text-center whitespace-nowrap leading-none shrink-0 shadow-2xs">
+                  {DAILY_PRAYER_BADGE_LABELS[locale] || DAILY_PRAYER_BADGE_LABELS.es}
                 </span>
               </div>
 
@@ -1878,16 +1753,16 @@ export default function AltarClient({
                 {/* Izquierda: Oración de la Mañana */}
                 <Link
                   href={`/${locale}/devocionario?turno=manana`}
-                  className="py-3 px-2 rounded-xl sm:rounded-2xl transition-all duration-200 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[82px] shadow-xs bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] text-zinc-700 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:border-[#D4AF37]/40"
+                  className="py-3 px-2 rounded-xl sm:rounded-2xl transition-all duration-200 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[82px] shadow-xs bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] text-zinc-700 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:border-[#D4AF37]/40 w-full"
                   title={dict.Devocionario?.morning_title || "Oración de la Mañana"}
                 >
-                  <div className="w-7 h-7 rounded-full bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs">
+                  <div className="w-7 h-7 rounded-full bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs mx-auto">
                     <Sun size={15} className="text-[#78540B] dark:text-[#D4AF37]" />
                   </div>
-                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1 text-zinc-900 dark:text-[#F4F4F5]">
+                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1 text-zinc-900 dark:text-[#F4F4F5] w-full block">
                     {dict.Devocionario?.morning_title || "Oración de la Mañana"}
                   </span>
-                  <span className="text-[10px] sm:text-[11px] font-sans opacity-70 mt-1 text-center text-zinc-600 dark:text-[#A1A1AA]">
+                  <span className="text-[10px] sm:text-[11px] font-sans opacity-70 mt-1 text-center text-zinc-600 dark:text-[#A1A1AA] w-full block">
                     {dict.Devocionario?.morning_subtitle || "Al despertar"}
                   </span>
                 </Link>
@@ -1895,16 +1770,16 @@ export default function AltarClient({
                 {/* Derecha: Oración de la Noche */}
                 <Link
                   href={`/${locale}/devocionario?turno=noche`}
-                  className="py-3 px-2 rounded-xl sm:rounded-2xl transition-all duration-200 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[82px] shadow-xs bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] text-zinc-700 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:border-[#D4AF37]/40"
+                  className="py-3 px-2 rounded-xl sm:rounded-2xl transition-all duration-200 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[82px] shadow-xs bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] text-zinc-700 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:border-[#D4AF37]/40 w-full"
                   title={dict.Devocionario?.night_title || "Oración de la Noche"}
                 >
-                  <div className="w-7 h-7 rounded-full bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs">
+                  <div className="w-7 h-7 rounded-full bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs mx-auto">
                     <Moon size={15} className="text-[#78540B] dark:text-[#D4AF37]" />
                   </div>
-                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1 text-zinc-900 dark:text-[#F4F4F5]">
+                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1 text-zinc-900 dark:text-[#F4F4F5] w-full block">
                     {dict.Devocionario?.night_title || "Oración de la Noche"}
                   </span>
-                  <span className="text-[10px] sm:text-[11px] font-sans opacity-70 mt-1 text-center text-zinc-600 dark:text-[#A1A1AA]">
+                  <span className="text-[10px] sm:text-[11px] font-sans opacity-70 mt-1 text-center text-zinc-600 dark:text-[#A1A1AA] w-full block">
                     {dict.Devocionario?.night_subtitle || "Antes de dormir"}
                   </span>
                 </Link>
@@ -2800,6 +2675,104 @@ export default function AltarClient({
         onClose={() => setSanctuaryGuideOpen(false)}
         locale={locale}
       />
+
+      {/* MENÚ DE AJUSTES Y PREFERENCIAS DEL ALTAR (SUPERFICIE 100% SÓLIDA Y OPACA) */}
+      {settingsMenuOpen && (
+        <div className="fixed inset-0 z-[120] pointer-events-auto">
+          {/* Backdrop para cerrar al hacer clic afuera con oscurecimiento completo de la pantalla */}
+          <div
+            className="fixed inset-0 bg-black/60 dark:bg-black/75 transition-opacity duration-200"
+            onClick={() => setSettingsMenuOpen(false)}
+            aria-hidden="true"
+          />
+
+          {/* Menú flotante alineado debajo del icono de Ajustes con fondo 100% sólido y opaco */}
+          <div className="fixed top-14 right-3 sm:right-6 z-[130]">
+            <div 
+              role="dialog"
+              aria-modal="true"
+              aria-label={SETTINGS_MODAL_TITLES[locale] || "Ajustes del Altar"}
+              className="w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-[#FAF7F0] dark:bg-[#18181B] border-2 border-[#D4AF37] shadow-[0_25px_60px_rgba(0,0,0,0.95)] p-3.5 flex flex-col gap-3 text-left animate-in fade-in zoom-in-95 duration-150"
+              style={{ backgroundColor: 'var(--color-surface-menu, #18181B)' }}
+            >
+              {/* Encabezado del menú */}
+              <div className="flex items-center justify-between pb-2 border-b border-[#E5DFD3] dark:border-white/10">
+                <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
+                  {SETTINGS_MODAL_TITLES[locale] || dict.Settings?.modal_title || "Ajustes del Altar"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSettingsMenuOpen(false)}
+                  className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-0.5 rounded-lg cursor-pointer"
+                  aria-label="Cerrar menú"
+                >
+                  <X size={14} />
+                </button>
+              </div>
+
+              {/* 1. Selector de Tema (Luna / Sol) */}
+              <div className="flex items-center justify-between gap-3 px-1">
+                <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  {dict.Settings?.theme || "Luz & Sombra"}
+                </span>
+                <ThemeToggle />
+              </div>
+
+              {/* 2. Notificaciones / Recordatorios de Oración */}
+              <button
+                type="button"
+                onClick={() => {
+                  setSettingsMenuOpen(false);
+                  setRemindersModalOpen(true);
+                }}
+                className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left"
+              >
+                <div className="flex items-center gap-2">
+                  <Bell size={16} className={activeReminders.some(r => r.enabled) ? "text-[#78540B] dark:text-[#D4AF37]" : "text-zinc-500"} />
+                  <span className="font-medium">
+                    {dict?.Reminders?.reminders_panel_title || "Recordatorios"}
+                  </span>
+                </div>
+                {activeReminders.some(r => r.enabled && !calculateReminderProgress(r).isCompletedToday) ? (
+                  <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+                ) : (
+                  <span className="text-[10px] text-zinc-400">
+                    {activeReminders.filter(r => r.enabled).length > 0 ? `${activeReminders.filter(r => r.enabled).length} act.` : "Configurar"}
+                  </span>
+                )}
+              </button>
+
+              {/* 3. Guía del Santuario y Beneficios */}
+              <button
+                type="button"
+                onClick={() => {
+                  setSettingsMenuOpen(false);
+                  setSanctuaryGuideOpen(true);
+                }}
+                className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left"
+              >
+                <div className="flex items-center gap-2">
+                  <HelpCircle size={16} className="text-[#78540B] dark:text-[#D4AF37]" />
+                  <span className="font-medium">
+                    {SANCTUARY_GUIDE_MENU_LABELS[locale] || SANCTUARY_GUIDE_MENU_LABELS.es}
+                  </span>
+                </div>
+                <span className="text-[10px] text-[#78540B] dark:text-[#D4AF37] font-serif font-bold">
+                  ❓
+                </span>
+              </button>
+
+              {/* 4. Selector de Idioma */}
+              <div className="flex items-center justify-between gap-3 px-1 pt-1 border-t border-[#E5DFD3] dark:border-white/10">
+                <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+                  {dict.Settings?.language || "Idioma"}
+                </span>
+                <LanguageSelector currentLocale={locale} />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

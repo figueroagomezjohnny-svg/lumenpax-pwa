@@ -25,6 +25,7 @@ import { markReminderDayCompleted } from '@/lib/PrayerReminders';
 import { isSupportedLocale, type SupportedLocale } from '@/i18n';
 import { triggerTactileFeedback } from '@/lib/haptics';
 import { downloadPrayerCalendarIcs, CALENDAR_REMINDER_LABELS } from '@/lib/calendarReminder';
+import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 
 export type PrayerMode = 'rosary' | 'chaplet';
 export type RosaryViewMode = 'traditional' | 'guided';
@@ -132,6 +133,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const [showOptionsDropdown, setShowOptionsDropdown] = useState<boolean>(false);
   const [showGuideModal, setShowGuideModal] = useState<boolean>(false);
   const [savedProgressBanner, setSavedProgressBanner] = useState<SavedRosaryProgress | null>(null);
+
+  // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back)
+  useModalBackNavigation(showGuideModal, () => setShowGuideModal(false), 'rezo-guide');
+  useModalBackNavigation(isCompleted, () => setIsCompleted(false), 'rezo-completed');
   const optionsDropdownRef = useRef<HTMLDivElement | null>(null);
 
   // Cerrar dropdown al hacer clic fuera

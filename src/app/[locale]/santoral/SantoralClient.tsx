@@ -30,14 +30,21 @@ import {
   applyPinnedSaintsOrder,
   searchSaintsByName,
   countryDevotionMap,
-  selectFeastOfDaySaint
+  selectFeastOfDaySaint,
+  getLocalizedFallback,
+  formatSaintBiography,
+  formatSaintPatronage,
+  formatSaintPrayer
 } from '@/lib/saints'
+import { ROMAN_MARTYROLOGY_366 } from '@/lib/romanMartyrology365'
 import { schedulePatronFeastReminders } from '@/lib/PrayerReminders'
 import { CATECHISM_PRAYERS, YOUTH_PASTORAL_PRAYERS, getCatechismPrayerData, type CatechismPrayer } from '@/lib/catechismPrayers'
 import { REFUGE_PSALMS, type RefugePsalm } from '@/lib/prayers'
 import { getDevocionarioConfig, saveDevocionarioConfig, type DevocionarioConfig } from '@/lib/devocionario'
 import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from '@/lib/audioMap'
 import { getActiveAltarDevotions, ALTAR_DEVOTIONS_CHANGED_EVENT, ALTAR_RESTORED_EVENT } from '@/lib/altarSync'
+import { useModalBackNavigation } from '@/hooks/useModalBackNavigation'
+import { useLiturgicalAudioPlayer } from '@/hooks/useLiturgicalAudioPlayer'
 
 // Categorías del Catálogo Oficial de Santos
 const CATEGORY_KEYS = [
@@ -56,6 +63,60 @@ const MOMENT_BADGES: Record<string, { morning: string; evening: string; anytime:
   it: { morning: '☀️ Mattina', evening: '🌙 Sera', anytime: '☩ Tradizionale' },
   fr: { morning: '☀️ Matin', evening: '🌙 Soir', anytime: '☩ Traditionnelle' },
   pl: { morning: '☀️ Rano', evening: '🌙 Wieczór', anytime: '☩ Tradycyjna' }
+};
+
+const MODULE_TITLES: Record<string, { mod1: string; mod2: string; mod3: string }> = {
+  es: {
+    mod1: "Oraciones del Catecismo",
+    mod2: "Pastoral Juvenil y Vida Estudiantil",
+    mod3: "Salmos de Refugio y Fortaleza",
+  },
+  en: {
+    mod1: "Catechism Prayers",
+    mod2: "Youth & Student Ministry",
+    mod3: "Psalms of Refuge & Strength",
+  },
+  pt: {
+    mod1: "Orações do Catecismo",
+    mod2: "Pastoral Juvenil e Vida Estudantil",
+    mod3: "Salmos de Refúgio e Fortaleza",
+  },
+  it: {
+    mod1: "Preghiere del Catechismo",
+    mod2: "Pastorale Giovanile e Vita Studentesca",
+    mod3: "Salmi di Rifugio e Fortezza",
+  },
+  fr: {
+    mod1: "Prières du Catéchisme",
+    mod2: "Pastorale des Jeunes et Vie Étudiante",
+    mod3: "Psaumes de Refuge et de Force",
+  },
+  pl: {
+    mod1: "Modlitwy Katechizmowe",
+    mod2: "Duszpasterstwo Młodzieży i Życie Studenckie",
+    mod3: "Psalmy Schronienia i Mocy",
+  },
+  de: {
+    mod1: "Gebete des Katechismus",
+    mod2: "Jugendpastoral & Studentenleben",
+    mod3: "Psalmen der Zuflucht & Stärke",
+  },
+  tl: {
+    mod1: "Mga Panalangin ng Katesismo",
+    mod2: "Pastoral ng Kabataan at Buhay Estudyante",
+    mod3: "Mga Salmo ng Kanlungan at Lakas",
+  },
+};
+
+const YOUTH_PASTORAL_DESCRIPTIONS: Record<string, string> = {
+  es: "Abierto para todos los jóvenes, estudiantes y familias. Un espacio de oración para los desafíos diarios (exámenes, ansiedad, vocación y confesión), ideal también para acompañar la pastoral de colegios, universidades y grupos juveniles.",
+  en: "Open to all youth, students, and families. A prayer space for daily challenges (exams, anxiety, vocation, and confession), also ideal for supporting the campus ministry of Catholic schools, universities, and youth groups.",
+  pt: "Aberto para todos os jovens, estudantes e famílias. Um espaço de oração para os desafios diários (exames, ansiedade, vocação e confissão), ideal também para acompanhar a pastoral de colégios, universidades e grupos de jovens.",
+  it: "Aperto a tutti i giovani, studenti e famiglie. Uno spazio di preghiera per le sfide quotidiane (esami, ansia, vocazione e confessione), ideale anche per accompagnare la pastorale di scuole, università e gruppi giovanili.",
+  fr: "Ouvert à tous les jeunes, étudiants et familles. Un espace de prière pour les défis quotidiens (examens, anxiété, vocation et confession), idéal aussi pour accompagner la pastorale des collèges, universités et groupes de jeunes.",
+  pl: "Otwarte dla wszystkich młodych, studentów i rodzin. Przestrzeń modlitwy w codziennych wyzwaniach (egzaminy, lęki, powołanie i spowiedź), idealna także do wspierania duszpasterstwa szkół, uniwersytetów i grup młodzieżowych.",
+  de: "Offen für alle Jugendlichen, Studierenden und Familien. Ein Gebetsraum für alltägliche Herausforderungen (Prüfungen, Ängste, Berufung und Beichte), ideal auch zur Begleitung der Schulseelsorge, Universitäten und Jugendgruppen.",
+  tl: "Bukas para sa lahat ng kabataan, mag-aaral, at mga pamilya. Isang puwang ng panalangin para sa pang-araw-araw na hamon (pagsusulit, pagkabalisa, bokasyon at kumpisal), angkop din upang suportahan ang pastoral ng mga paaralan, unibersidad at grupong pangkabataan.",
 };
 
 export default function SantoralClient({ 
@@ -84,7 +145,7 @@ export default function SantoralClient({
   const [search, setSearch] = useState("");
   const [isPending, startTransition] = useTransition();
   const [category, setCategory] = useState("Todos");
-  const [visibleCount, setVisibleCount] = useState(10);
+  const [visibleCount, setVisibleCount] = useState(24);
   const [selectedCatechismPrayer, setSelectedCatechismPrayer] = useState<CatechismPrayer | null>(null);
   const [selectedPsalm, setSelectedPsalm] = useState<RefugePsalm | null>(null);
   const [psalmInLatin, setPsalmInLatin] = useState(false);
@@ -176,7 +237,7 @@ export default function SantoralClient({
 
   // Reset del cursor de paginación al cambiar búsqueda o categoría
   useEffect(() => {
-    queueMicrotask(() => setVisibleCount(10));
+    queueMicrotask(() => setVisibleCount(24));
   }, [search, category]);
 
   const toggleDevocionarioRoutine = (prayerId: string, routine: 'morning' | 'night', e?: React.MouseEvent) => {
@@ -200,11 +261,47 @@ export default function SantoralClient({
   // Devociones del país del usuario (importadas directamente desde el módulo central)
   const localDevotions = useMemo(() => countryDevotionMap(country), [country]);
 
-  // Lista unificada: datos de Supabase + respaldo, garantizando orden cronológico desde hoy
+  // Lista unificada: datos de Supabase + respaldo, garantizando orden cronológico y cobertura de 366 fechas desde hoy
   const allSaints = useMemo(() => {
-    const list = (initialSaints && initialSaints.length > 0) ? initialSaints : BASE_SAINTS_FALLBACK;
-    return sortSaintsChronologically(list, todayMMDD || getTodayMMDD());
-  }, [initialSaints, todayMMDD]);
+    const baseList = (initialSaints && initialSaints.length > 0) ? initialSaints : getLocalizedFallback(locale);
+    // Blindaje de 366 fechas: Garantizar que ninguna fecha del año falte (ej. 11-01 Todos los Santos, 11-02 Fieles Difuntos)
+    const existingDates = new Set(baseList.map(s => s.feast_date));
+    const merged = [...baseList];
+
+    for (const entry of ROMAN_MARTYROLOGY_366) {
+      if (!existingDates.has(entry.feast_date)) {
+        const title = entry.titles[locale] || entry.titles['en'] || entry.titles['es'] || entry.canonical_name;
+        const formattedTitle = formatSaintTitle(title, locale);
+        const prayer = formatSaintPrayer(entry.id, formattedTitle, null, locale);
+        const biography = formatSaintBiography(entry.id, formattedTitle, null, locale);
+        const patronage = formatSaintPatronage(entry.id, formattedTitle, null, locale);
+
+        merged.push({
+          id: entry.id,
+          canonical_name: entry.canonical_name,
+          feast_date: entry.feast_date,
+          category: entry.category,
+          image_url: null,
+          saints_translations: [{
+            language_code: locale,
+            title: formattedTitle,
+            biography,
+            patronage,
+            prayer
+          }],
+          title: formattedTitle,
+          biography,
+          patronage,
+          prayer,
+          language_code: locale,
+          formattedDate: formatFeastDate(entry.feast_date, locale)
+        });
+        existingDates.add(entry.feast_date);
+      }
+    }
+
+    return sortSaintsChronologically(merged, todayMMDD || getTodayMMDD());
+  }, [initialSaints, locale, todayMMDD]);
 
   // Filtrado de Santos: LIMITADO EXCLUSIVAMENTE AL NOMBRE DEL SANTO.
   // Excluye completamente oraciones del catecismo, biografías y patronazgos.
@@ -292,7 +389,7 @@ export default function SantoralClient({
     const observer = new IntersectionObserver((entries) => {
       const target = entries[0];
       if (target.isIntersecting) {
-        setVisibleCount(prev => Math.min(prev + 10, filteredSaints.length));
+        setVisibleCount(prev => Math.min(prev + 24, filteredSaints.length));
       }
     }, { threshold: 0.1, rootMargin: "100px" });
     
@@ -774,11 +871,11 @@ export default function SantoralClient({
                 <div className="flex items-center gap-2">
                   <span className="text-[#D4AF37] font-serif text-xl font-bold">✝</span>
                   <h2 id="catecismo-heading" className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                    Módulo 1 — Oraciones Fundamentales del Catecismo
+                    {`Módulo 1 — ${MODULE_TITLES[locale]?.mod1 || MODULE_TITLES.es.mod1}`}
                   </h2>
                 </div>
                 <span className="text-xs font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
-                  12 oraciones tradicionales
+                  {MODULE_TITLES[locale]?.mod1 || MODULE_TITLES.es.mod1}
                 </span>
               </div>
               <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif leading-relaxed">
@@ -877,15 +974,15 @@ export default function SantoralClient({
                 <div className="flex items-center gap-2">
                   <span className="text-[#D4AF37] font-serif text-xl font-bold">🎓</span>
                   <h2 id="youth-pastoral-heading" className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                    Módulo 2 — Jóvenes y Vida Estudiantil (Pastoral Educativa)
+                    {`Módulo 2 — ${MODULE_TITLES[locale]?.mod2 || MODULE_TITLES.es.mod2}`}
                   </h2>
                 </div>
                 <span className="text-xs font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
-                  Colegios y Universidades
+                  {MODULE_TITLES[locale]?.mod2 || MODULE_TITLES.es.mod2}
                 </span>
               </div>
               <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif leading-relaxed">
-                Módulo exclusivo para alianzas con colegios y universidades: sabiduría antes de estudiar o rendir exámenes (Santo Tomás de Aquino), paz en la ansiedad (Santa Teresa de Jesús), vocación, pureza y amistad verdadera (San Carlo Acutis / San Juan Pablo II) y Guía Breve de Preparación para la Confesión (Examen de Conciencia Juvenil).
+                {YOUTH_PASTORAL_DESCRIPTIONS[locale] || YOUTH_PASTORAL_DESCRIPTIONS.es}
               </p>
             </div>
 
@@ -914,7 +1011,7 @@ export default function SantoralClient({
                         )}
                       </div>
                       <span className="shrink-0 text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/30 font-semibold">
-                        Pastoral Juvenil
+                        {MODULE_TITLES[locale]?.mod2 || MODULE_TITLES.es.mod2}
                       </span>
                     </div>
 
@@ -944,11 +1041,11 @@ export default function SantoralClient({
                 <div className="flex items-center gap-2">
                   <span className="text-[#D4AF37] font-serif text-xl font-bold">🛡️</span>
                   <h2 id="refuge-psalms-heading" className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                    Módulo 3 — Salmos de Refugio y Fortaleza
+                    {`Módulo 3 — ${MODULE_TITLES[locale]?.mod3 || MODULE_TITLES.es.mod3}`}
                   </h2>
                 </div>
                 <span className="text-xs font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
-                  Salmos 23 · 91 · 51 · 121 · 130
+                  {MODULE_TITLES[locale]?.mod3 || MODULE_TITLES.es.mod3}
                 </span>
               </div>
               <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif leading-relaxed">
@@ -960,10 +1057,7 @@ export default function SantoralClient({
               {(REFUGE_PSALMS[locale] || REFUGE_PSALMS.es).map((psalm) => (
                 <div
                   key={psalm.id}
-                  onClick={() => {
-                    setPsalmInLatin(false);
-                    setSelectedPsalm(psalm);
-                  }}
+                  onClick={() => setSelectedPsalm(psalm)}
                   className="group p-4 sm:p-5 rounded-xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D4AF37]/25 hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col gap-2.5"
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -999,76 +1093,15 @@ export default function SantoralClient({
         </div>
       )}
 
-      {/* Modal de Lectura Íntegra de Salmo de Refugio */}
-      {selectedPsalm && (() => {
-        const activePsalmData = (psalmInLatin ? REFUGE_PSALMS.la : (REFUGE_PSALMS[locale] || REFUGE_PSALMS.es))?.find(p => p.id === selectedPsalm.id) || selectedPsalm;
-        return (
-          <div className="fixed inset-0 z-[100] bg-background text-text-main flex flex-col overflow-hidden animate-in slide-in-from-right-8 duration-300">
-            <header className="flex items-center justify-between p-4 border-b border-[#E5DFD3] dark:border-white/5 bg-background/95 dark:bg-[#121214] z-10">
-              <button
-                type="button"
-                onClick={() => setSelectedPsalm(null)}
-                className="px-3 py-2 -ml-1 text-[#18181B] dark:text-[#F4F4F5] transition-colors flex items-center gap-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 min-h-[44px] cursor-pointer"
-              >
-                <ChevronLeft size={20} className="text-[#D4AF37]" />
-                <span className="text-xs font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setPsalmInLatin(prev => !prev)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all border cursor-pointer ${
-                  psalmInLatin
-                    ? 'bg-[#D4AF37] text-black border-[#D4AF37]'
-                    : 'bg-black/5 dark:bg-white/5 text-[#18181B] dark:text-[#F4F4F5] border-black/10 dark:border-white/10'
-                }`}
-              >
-                LAT {psalmInLatin ? '✓' : ''}
-              </button>
-            </header>
-
-            <main className="flex-1 overflow-y-auto p-6 pb-28">
-              <div className="max-w-2xl mx-auto space-y-5">
-                <div className="text-center space-y-1.5">
-                  <span className="text-xs uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-block">
-                    Salmos de Refugio y Fortaleza
-                  </span>
-                  <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                    {activePsalmData.title}
-                  </h1>
-                  <p className="text-base font-serif italic text-[#78540B] dark:text-[#D4AF37]">
-                    «{activePsalmData.latinTitle}» · {activePsalmData.subtitle}
-                  </p>
-                </div>
-
-                {activePsalmData.antiphon && (
-                  <div className="p-4 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/35">
-                    <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block mb-1">
-                      {psalmInLatin ? 'Antiphona' : 'Antífona Litúrgica'}
-                    </span>
-                    <p className="text-lg font-serif italic text-[#18181B] dark:text-[#F4F4F5] leading-relaxed">
-                      «{activePsalmData.antiphon}»
-                    </p>
-                  </div>
-                )}
-
-                <div className="bg-[#F3EFE6] dark:bg-[#17171a] rounded-2xl p-6 sm:p-8 border-2 border-[#D4AF37]/40 shadow-md space-y-4">
-                  {activePsalmData.verses.map((v) => (
-                    <div key={v.num} className="flex items-start gap-3">
-                      <span className="w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#D4AF37] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-1">
-                        {v.num}
-                      </span>
-                      <p className="text-lg sm:text-xl font-serif text-[#18181B] dark:text-[#F4F4F5] leading-relaxed">
-                        {v.text}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </main>
-          </div>
-        );
-      })()}
+      {/* Modal de Lectura Íntegra de Salmo de Refugio con Blindaje de Historial y Audio */}
+      {selectedPsalm && (
+        <PsalmDetailModal
+          psalm={selectedPsalm}
+          onClose={() => setSelectedPsalm(null)}
+          locale={locale}
+          dict={dict}
+        />
+      )}
 
       {/* Modal del Calendario Litúrgico Oficial */}
       {(liveLiturgy || liturgy) && (
@@ -1080,6 +1113,161 @@ export default function SantoralClient({
         />
       )}
     </main>
+  );
+}
+
+function PsalmDetailModal({
+  psalm,
+  onClose,
+  locale = 'es',
+  dict
+}: {
+  psalm: RefugePsalm;
+  onClose: () => void;
+  locale?: string;
+  dict?: Record<string, Record<string, string>>;
+}) {
+  const [psalmInLatin, setPsalmInLatin] = useState(false);
+  const sDict = dict?.Saints || {};
+  const devDict = dict?.Devocionario || {};
+  const { handleClose } = useModalBackNavigation(true, onClose, `psalm-${psalm.id}`);
+
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = 'auto';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [handleClose]);
+
+  const activePsalmData = (psalmInLatin ? REFUGE_PSALMS.la : (REFUGE_PSALMS[locale] || REFUGE_PSALMS.es))?.find(p => p.id === psalm.id) || psalm;
+  const moduleTitle = MODULE_TITLES[locale]?.mod3 || MODULE_TITLES.es.mod3;
+
+  const psalmText = `${activePsalmData.antiphon ? activePsalmData.antiphon + '. ' : ''}${activePsalmData.verses.map(v => v.text).join(' ')}`;
+
+  const { isPlaying: isPlayingAudio, toggleAudio } = useLiturgicalAudioPlayer({
+    id: activePsalmData.id,
+    title: activePsalmData.title,
+    album: moduleTitle,
+    textToSpeak: psalmText,
+    locale,
+    useLatin: psalmInLatin
+  });
+
+  return (
+    <div className="fixed inset-0 z-[100] bg-background text-text-main flex flex-col overflow-hidden animate-in slide-in-from-right-8 duration-300">
+      <header className="flex items-center justify-between p-4 border-b border-[#E5DFD3] dark:border-white/5 bg-background/95 dark:bg-[#121214] z-10">
+        <div className="flex items-center gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={handleClose}
+            className="px-3 py-2 -ml-1 text-[#18181B] dark:text-[#F4F4F5] transition-colors flex items-center gap-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 min-h-[44px] cursor-pointer active:scale-95"
+          >
+            <ChevronLeft size={20} className="text-[#D4AF37]" />
+            <span className="text-xs font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
+          </button>
+          <span className="text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] truncate max-w-[150px] sm:max-w-xs hidden xs:inline">
+            {moduleTitle}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          {/* Botón de Audio Litúrgico */}
+          <button
+            type="button"
+            onClick={toggleAudio}
+            className={`px-3 py-1.5 rounded-xl text-xs font-semibold tracking-wider transition-all border cursor-pointer flex items-center gap-1.5 ${
+              isPlayingAudio
+                ? 'bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.35)] animate-pulse'
+                : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50'
+            }`}
+            title={isPlayingAudio ? "Pausar audio litúrgico" : "Reproducir audio litúrgico"}
+            aria-label={isPlayingAudio ? "Pausar audio litúrgico" : "Reproducir audio litúrgico"}
+          >
+            {isPlayingAudio ? <Pause size={14} /> : <Headphones size={14} />}
+            <span className="hidden sm:inline">{isPlayingAudio ? "Pausar" : "Audio"}</span>
+          </button>
+
+          {/* Conmutador Latín */}
+          <button
+            type="button"
+            onClick={() => setPsalmInLatin(prev => !prev)}
+            className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all border cursor-pointer ${
+              psalmInLatin
+                ? 'bg-[#D4AF37] text-black border-[#D4AF37]'
+                : 'bg-black/5 dark:bg-white/5 text-[#18181B] dark:text-[#F4F4F5] border-black/10 dark:border-white/10'
+            }`}
+            title="Ver en Latín"
+          >
+            LAT {psalmInLatin ? '✓' : ''}
+          </button>
+        </div>
+      </header>
+
+      <main className="flex-1 overflow-y-auto p-6 pb-28">
+        <div className="max-w-2xl mx-auto space-y-5">
+          <div className="text-center space-y-1.5">
+            <span className="text-xs uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-block">
+              {moduleTitle}
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#18181B] dark:text-[#F4F4F5]">
+              {activePsalmData.title}
+            </h1>
+            <p className="text-base font-serif italic text-[#78540B] dark:text-[#D4AF37]">
+              «{activePsalmData.latinTitle}» · {activePsalmData.subtitle}
+            </p>
+          </div>
+
+          {activePsalmData.antiphon && (
+            <div className="p-4 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/35">
+              <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block mb-1">
+                {psalmInLatin ? 'Antiphona' : 'Antífona Litúrgica'}
+              </span>
+              <p className="text-lg font-serif italic text-[#18181B] dark:text-[#F4F4F5] leading-relaxed">
+                «{activePsalmData.antiphon}»
+              </p>
+            </div>
+          )}
+
+          {/* Botón destacado de Audio */}
+          <div className="flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={toggleAudio}
+              className={`px-4 py-2 rounded-full border text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-98 ${
+                isPlayingAudio
+                  ? 'bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-[0_0_16px_rgba(212,175,55,0.4)]'
+                  : 'bg-[#EAE4D7] dark:bg-[#1c1c1f] border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/60'
+              }`}
+            >
+              {isPlayingAudio ? <Pause size={14} /> : <Volume2 size={14} className="text-[#D4AF37]" />}
+              <span>
+                {isPlayingAudio 
+                  ? "Pausar Salmo en Audio" 
+                  : (devDict.liturgical_audio_available || "Audio litúrgico disponible")}
+              </span>
+            </button>
+          </div>
+
+          <div className="bg-[#F3EFE6] dark:bg-[#17171a] rounded-2xl p-6 sm:p-8 border-2 border-[#D4AF37]/40 shadow-md space-y-4">
+            {activePsalmData.verses.map((v) => (
+              <div key={v.num} className="flex items-start gap-3">
+                <span className="w-6 h-6 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#D4AF37] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-1">
+                  {v.num}
+                </span>
+                <p className="text-lg sm:text-xl font-serif text-[#18181B] dark:text-[#F4F4F5] leading-relaxed">
+                  {v.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+    </div>
   );
 }
 
@@ -1099,29 +1287,31 @@ function CatechismPrayerDetail({
   onToggleRoutine: (id: string, routine: 'morning' | 'night') => void;
 }) {
   const [useLatin, setUseLatin] = useState(false);
-  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
   const sDict = dict?.Saints || {};
   const devDict = dict?.Devocionario || {};
+
+  const { handleClose } = useModalBackNavigation(true, onClose, `prayer-${prayer.id}`);
 
   useEffect(() => {
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') handleClose();
     };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = 'auto';
       window.removeEventListener('keydown', onKey);
     };
-  }, [onClose]);
+  }, [handleClose]);
 
   const trans = getCatechismPrayerData(prayer.id, locale, useLatin);
   const activeTitle = trans?.title || (useLatin ? prayer.latin_name : prayer.canonical_name);
   const activeContent = trans?.content || '';
-  const momentBadge = MOMENT_BADGES[locale]?.[prayer.suggestedMoment] || prayer.suggestedMoment;
-  const albumTitle = sDict.catechism_prayers_title || 'Oraciones del Catecismo';
+
+  const isYouth = YOUTH_PASTORAL_PRAYERS.some(p => p.id === prayer.id);
+  const moduleTitle = isYouth
+    ? (MODULE_TITLES[locale]?.mod2 || MODULE_TITLES.es.mod2)
+    : (MODULE_TITLES[locale]?.mod1 || MODULE_TITLES.es.mod1);
 
   const inMorning = Boolean(devConfig?.morning?.[prayer.id]);
   const inNight = Boolean(devConfig?.night?.[prayer.id]);
@@ -1131,112 +1321,36 @@ function CatechismPrayerDetail({
   const btnInMorning = sDict.in_morning || '✓ En Mañana';
   const btnInNight = sDict.in_night || '✓ En Noche';
 
-  // Audio Litúrgico con Media Session API y caché offline
-  useEffect(() => {
-    let audio = audioRef.current;
-    if (!audio) {
-      audio = new Audio();
-      audioRef.current = audio;
-    }
-
-    if (!isPlayingAudio) {
-      audio.pause();
-      if ('mediaSession' in navigator) {
-        navigator.mediaSession.playbackState = 'paused';
-      }
-      return;
-    }
-
-    let cancelled = false;
-    const audioLocale = useLatin ? 'la' : locale;
-    const audioKey = prayer.id as PrayerAudioKey;
-
-    const giveUp = () => {
-      if (cancelled) return;
-      setIsPlayingAudio(false);
-    };
-
-    const attempt = () => {
-      if (cancelled || !audio) return;
-      const src = nextAvailableAudio(audioLocale, audioKey);
-      if (!src) return giveUp();
-
-      audio.onerror = () => {
-        markAudioMissing(src);
-        attempt();
-      };
-
-      audio.onended = () => {
-        setIsPlayingAudio(false);
-      };
-
-      audio.src = src;
-      audio.play().then(() => {
-        if ('mediaSession' in navigator) {
-          navigator.mediaSession.playbackState = 'playing';
-        }
-      }).catch(() => {
-        giveUp();
-      });
-    };
-
-    attempt();
-
-    // Metadatos Media Session API para pantalla de bloqueo
-    if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
-      try {
-        navigator.mediaSession.metadata = new MediaMetadata({
-          title: activeTitle,
-          artist: 'LumenPax',
-          album: albumTitle,
-          artwork: [
-            { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-            { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' }
-          ]
-        });
-
-        navigator.mediaSession.setActionHandler('play', () => setIsPlayingAudio(true));
-        navigator.mediaSession.setActionHandler('pause', () => setIsPlayingAudio(false));
-      } catch {}
-    }
-
-    return () => {
-      cancelled = true;
-    };
-  }, [isPlayingAudio, useLatin, locale, prayer.id, activeTitle, albumTitle]);
-
-  // Limpieza total del elemento de audio al desmontar o cerrar
-  useEffect(() => {
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.removeAttribute('src');
-        audioRef.current = null;
-      }
-      if ('mediaSession' in navigator) {
-        navigator.mediaSession.playbackState = 'none';
-      }
-    };
-  }, []);
-
-  const toggleAudio = () => {
-    setIsPlayingAudio(prev => !prev);
-  };
+  const { isPlaying: isPlayingAudio, toggleAudio } = useLiturgicalAudioPlayer({
+    id: prayer.id,
+    title: activeTitle,
+    album: moduleTitle,
+    textToSpeak: activeContent,
+    locale,
+    useLatin
+  });
 
   return (
     <div className="fixed inset-0 z-[100] bg-background text-text-main flex flex-col overflow-hidden animate-in slide-in-from-right-8 duration-300">
       <header className="flex items-center justify-between p-4 border-b border-[#E5DFD3] dark:border-white/5 bg-background/95 dark:bg-[#121214] z-10">
-        <button
-          onClick={onClose}
-          className="px-3 py-2 -ml-1 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors flex items-center gap-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 min-h-[44px] active:scale-95 cursor-pointer"
-        >
-          <ChevronLeft size={20} className="text-[#D4AF37]" />
-          <span className="text-xs font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
-        </button>
+        <div className="flex items-center gap-2 min-w-0">
+          <button
+            type="button"
+            onClick={handleClose}
+            className="px-3 py-2 -ml-1 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors flex items-center gap-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 min-h-[44px] active:scale-95 cursor-pointer"
+          >
+            <ChevronLeft size={20} className="text-[#D4AF37]" />
+            <span className="text-xs font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
+          </button>
+          <span className="text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] truncate max-w-[150px] sm:max-w-xs hidden xs:inline">
+            {moduleTitle}
+          </span>
+        </div>
 
         <div className="flex items-center gap-2">
           {/* Botón de Audio Litúrgico */}
           <button
+            type="button"
             onClick={toggleAudio}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold tracking-wider transition-all border cursor-pointer flex items-center gap-1.5 ${
               isPlayingAudio
@@ -1252,6 +1366,7 @@ function CatechismPrayerDetail({
 
           {/* Conmutador Latín */}
           <button
+            type="button"
             onClick={() => setUseLatin(prev => !prev)}
             className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all border cursor-pointer ${
               useLatin
@@ -1274,7 +1389,7 @@ function CatechismPrayerDetail({
           </div>
 
           <span className="text-[11px] uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/25 mb-2 inline-flex items-center justify-center text-center leading-none">
-            {momentBadge}
+            {moduleTitle}
           </span>
 
           <h1 className="text-2xl sm:text-3xl font-serif font-bold text-zinc-900 dark:text-zinc-100 mb-1">
@@ -1340,7 +1455,7 @@ function CatechismPrayerDetail({
             
             <div className="flex items-center justify-between mb-4 border-b border-[#D4AF37]/20 pb-2">
               <span className="text-[11px] uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold">
-                {useLatin ? 'Textus Canonicus' : (sDict.catechism_prayers_title || "Catecismo de la Iglesia Católica")}
+                {useLatin ? 'Textus Canonicus' : moduleTitle}
               </span>
               <span className="text-[10px] text-zinc-500 font-mono">
                 {useLatin ? 'Latina' : locale.toUpperCase()}

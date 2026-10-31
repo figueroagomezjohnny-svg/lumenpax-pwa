@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Church, Users, BookOpen, Shield, Maximize, Minimize, Smartphone, QrCode } from 'lucide-react';
+import { Church, Users, BookOpen, Shield, Smartphone, QrCode } from 'lucide-react';
 import type { DailyLiturgy } from '@/lib/liturgy';
 import { isSupportedLocale, type SupportedLocale } from '@/i18n';
 import LiturgicalQrModal from '@/components/LiturgicalQrModal';
@@ -36,68 +36,8 @@ export interface AdaptiveNavProps {
 
 export default function BottomNav({ locale, dict, settingsDict, liturgy, children }: AdaptiveNavProps) {
   const pathname = usePathname();
-  const [isFullscreen, setIsFullscreen] = useState(false);
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [syncUrl, setSyncUrl] = useState('');
-
-  // Detección y listener de Pantalla Completa + atajo de teclado 'F'
-  useEffect(() => {
-    if (typeof document === 'undefined') return;
-
-    const handleFullscreenChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement || (document as any).webkitFullscreenElement));
-    };
-
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (
-        (e.key === 'f' || e.key === 'F') &&
-        !['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName) &&
-        !(e.target as HTMLElement)?.isContentEditable
-      ) {
-        if (!document.fullscreenElement && !(document as any).webkitFullscreenElement) {
-          if (document.documentElement.requestFullscreen) {
-            document.documentElement.requestFullscreen().catch(() => {});
-          } else if ((document.documentElement as any).webkitRequestFullscreen) {
-            (document.documentElement as any).webkitRequestFullscreen();
-          }
-        } else {
-          if (document.exitFullscreen) {
-            document.exitFullscreen().catch(() => {});
-          } else if ((document as any).webkitExitFullscreen) {
-            (document as any).webkitExitFullscreen();
-          }
-        }
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, []);
-
-  const toggleFullscreen = () => {
-    if (typeof document === 'undefined') return;
-    if (!document.fullscreenElement && !(document as any).webkitFullscreenElement) {
-      if (document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(() => {});
-      } else if ((document.documentElement as any).webkitRequestFullscreen) {
-        (document.documentElement as any).webkitRequestFullscreen();
-      }
-    } else {
-      if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
-      } else if ((document as any).webkitExitFullscreen) {
-        (document as any).webkitExitFullscreen();
-      }
-    }
-  };
 
   const handleOpenSyncModal = async () => {
     if (typeof window === 'undefined') return;
@@ -227,6 +167,7 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
                 <Link
                   key={item.href}
                   href={item.href}
+                  replace={!isAltar && item.href !== `/${locale}`}
                   className={`flex items-center gap-3.5 px-3.5 py-3 rounded-xl transition-all text-xs lg:text-sm font-medium ${
                     active
                       ? 'bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] font-bold border border-[#D4AF37]/35 shadow-xs'
@@ -260,31 +201,7 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
           </div>
 
           <div className="flex flex-col gap-1.5 pt-0.5">
-            {/* Botón 1: Modo Retiro (Pantalla Completa) */}
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-white/70 dark:bg-black/30 hover:bg-[#D4AF37]/15 border border-[#E5DFD3] dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left active:scale-98 shadow-2xs"
-              title="Alternar pantalla completa para orar sin distracciones (Atajo: tecla F)"
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                {isFullscreen ? (
-                  <Minimize size={14} className="text-[#D4AF37] shrink-0" />
-                ) : (
-                  <Maximize size={14} className="text-[#D4AF37] shrink-0" />
-                )}
-                <span className="truncate text-[11px] font-sans font-medium">
-                  {isFullscreen
-                    ? (settingsDict?.exit_fullscreen || "Salir de Retiro")
-                    : (settingsDict?.fullscreen || "Modo Retiro")}
-                </span>
-              </div>
-              <span className="text-[9px] font-mono text-zinc-600 dark:text-zinc-400 font-semibold px-1 py-0.5 rounded bg-black/5 dark:bg-white/5">
-                F
-              </span>
-            </button>
-
-            {/* Botón 2: Sincronizar con Móvil (QR) */}
+            {/* Sincronizar con Móvil (QR) */}
             <button
               type="button"
               onClick={handleOpenSyncModal}
@@ -331,6 +248,7 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
               <Link
                 key={item.href}
                 href={item.href}
+                replace={!isAltar && item.href !== `/${locale}`}
                 className={getMobileNavItemClassName(active)}
               >
                 <item.icon

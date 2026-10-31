@@ -35,6 +35,7 @@ import { REFUGE_PSALMS, type RefugePsalm } from "@/lib/prayers";
 import { ui } from "@/lib/ui";
 import ConfessionModal from "@/components/ConfessionModal";
 import { downloadPrayerCalendarIcs, CALENDAR_REMINDER_LABELS } from "@/lib/calendarReminder";
+import { useModalBackNavigation } from "@/hooks/useModalBackNavigation";
 import { 
   getActiveAltarDevotions, 
   ALTAR_DEVOTIONS_CHANGED_EVENT, 
@@ -164,6 +165,11 @@ export default function DevocionarioClient({
   const [showAccompaniedModal, setShowAccompaniedModal] = useState(false);
   const [showConfessionModal, setShowConfessionModal] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back cierra modales)
+  useModalBackNavigation(showConfigModal, () => setShowConfigModal(false), 'devocionario-config');
+  useModalBackNavigation(showAccompaniedModal, () => setShowAccompaniedModal(false), 'devocionario-accompanied');
+  useModalBackNavigation(showConfessionModal, () => setShowConfessionModal(false), 'devocionario-confession');
 
   // Menú desplegable superior de controles (A-/A+, LAT, Configurar)
   const [showControlsDropdown, setShowControlsDropdown] = useState(false);

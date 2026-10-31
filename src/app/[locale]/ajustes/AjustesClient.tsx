@@ -828,15 +828,15 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   return (
     <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-background text-text-main pb-28 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main">
       {/* Barra Superior Litúrgica Adaptativa */}
-      <nav className="sticky top-0 z-30 bg-background/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-3 sm:px-4 py-2.5 sm:py-3 transition-colors">
-        <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+      <nav className="sticky top-0 z-30 bg-background/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-3 sm:px-4 py-2.5 sm:py-3 transition-colors w-full max-w-full overflow-hidden">
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3 w-full">
           <Link
             href={`/${locale}`}
             className="flex items-center gap-1 sm:gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1 px-2 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 active:scale-95 shrink-0"
           >
             <ChevronLeft size={18} className="text-[#D4AF37] shrink-0" />
-            <span className="hidden xs:inline">{cDict.back_to_altar || "Volver al Altar"}</span>
-            <span className="xs:hidden">Altar</span>
+            <span className="hidden md:inline">{cDict.back_to_altar || "Volver al Altar"}</span>
+            <span className="md:hidden font-serif">Altar</span>
           </Link>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -849,9 +849,8 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               <HelpCircle size={15} className="text-[#D4AF37]" />
               <span className="hidden sm:inline">{HOW_IT_WORKS_LABELS[locale] || HOW_IT_WORKS_LABELS.es}</span>
             </button>
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-wider md:tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-none shadow-2xs shrink-0 whitespace-nowrap">
-              <span className="hidden md:inline">{cDict.title || "Custodia & Sostenimiento"}</span>
-              <span className="md:hidden">Custodia</span>
+            <span className="hidden md:inline-flex text-[9px] sm:text-[10px] uppercase tracking-wider md:tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#D4AF37]/30 items-center justify-center text-center leading-none shadow-2xs shrink-0 whitespace-nowrap">
+              <span>{cDict.title || "Custodia & Sostenimiento"}</span>
             </span>
           </div>
         </div>

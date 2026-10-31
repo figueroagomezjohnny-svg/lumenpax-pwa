@@ -2,6 +2,7 @@ import { supabase } from './supabase'
 import { unstable_cache } from 'next/cache'
 import Fuse from 'fuse.js'
 import { translateCelebrationTitle, translateRank, getDailyLiturgy } from './liturgy'
+import { ROMAN_MARTYROLOGY_366, getMartyrologyEntryByDate } from './romanMartyrology365'
 
 export type SaintCategory = 'mariana' | 'apostol' | 'martir' | 'doctor' | 'contemporaneo'
 
@@ -1031,9 +1032,20 @@ export function formatSaintPatronage(
   patronage?: string | null,
   locale: string = 'es'
 ): string {
-  void idOrName;
-  void formattedTitle;
-  if (!patronage) return ''
+  if (!patronage || !patronage.trim()) {
+    const isMarian = /virgen|maria|madonna|our lady|notre-dame|nossa senhora|matka/i.test(`${idOrName} ${formattedTitle}`);
+    const defaultPatronages: Record<string, string> = {
+      es: isMarian ? 'Patrona y amparo maternal de todos los fieles cristianos.' : 'Intercesor ante Dios por las familias y las necesidades de la Iglesia.',
+      en: isMarian ? 'Patroness and maternal protection of all Christian faithful.' : 'Intercessor before God for families and the needs of the Church.',
+      pt: isMarian ? 'Padroeira e amparo maternal de todos os fiéis cristãos.' : 'Intercessor diante de Deus pelas famílias e necessidades da Igreja.',
+      it: isMarian ? 'Patrona e rifugio materno di tutti i fedeli cristiani.' : 'Intercessore presso Dio per le famiglie e le necessità della Chiesa.',
+      fr: isMarian ? 'Patronne et refuge maternel de tous les fidèles chrétiens.' : 'Intercesseur auprès de Dieu pour les familles et les besoins de l’Église.',
+      pl: isMarian ? 'Patronka i macierzyńska opieka wszystkich wiernych chrześcijan.' : 'Orędownik przed Bogiem za rodziny i potrzeby Kościoła.',
+      de: isMarian ? 'Patronin und mütterlicher Schutz aller christlichen Gläubigen.' : 'Fürsprecher vor Gott für die Familien und die Nöte der Kirche.',
+      tl: isMarian ? 'Patrona at inang kanlungan ng lahat ng tapat na Kristiyano.' : 'Tagapamagitan sa harap ng Diyos para sa mga pamilya at pangangailangan ng Simbahan.',
+    };
+    return defaultPatronages[locale] || defaultPatronages.es;
+  }
   const trimmed = patronage.trim()
   if (locale === 'es') return trimmed
 
@@ -1162,7 +1174,21 @@ Strzeż naszych rodzin w chrześcijańskim pokoju i zgodzie,
 chroń boski dar życia od poczęcia,
 pocieszaj chorych, strapionych i potrzebujących,
 i przygarnij nas pod błogosławiony płaszcz Twej macierzyńskiej opieki.
-Święta Mario z Guadalupe, Królowo Meksyku i Cesarzowo Ameryk, módl się za nami. Amen.`
+Święta Mario z Guadalupe, Królowo Meksyku i Cesarzowo Ameryk, módl się za nami. Amen.`,
+    de: `Allerheiligste Jungfrau von Guadalupe, Mutter des wahren Gottes, durch den man lebt.
+Als deine Kinder werfen wir uns voll Andacht vor deinem heiligen Bilde nieder.
+Bewahre unsere Familien im christlichen Frieden und in Eintracht,
+schütze das göttliche Geschenk des Lebens von der Empfängnis an,
+tröste die Kranken, die Betrübten und die Bedürftigsten,
+und birg uns stets unter dem gesegneten Mantel deines mütterlichen Schutzes.
+Heilige Maria von Guadalupe, Königin von Mexiko und Kaiserin von Amerika, bitte für uns. Amen.`,
+    tl: `Kabanal-banalang Birhen ng Guadalupe, Ina ng tunay na Diyos na pinagmumulan ng buhay.
+Bilang iyong mga anak, buong debosyon kaming lumuluhod sa harap ng iyong sagradong imahen.
+Ingatan mo ang aming mga pamilya sa kapayapaan at pagkakaisa,
+ipagtanggol ang banal na handog ng buhay mula sa paglilihi,
+aliwin ang mga may-sakit, mga nahihirapan at higit na nangangailangan,
+at kupkupin kami lagi sa ilalim ng mapagpalang balabal ng iyong inang pagkalinga.
+Santa Maria ng Guadalupe, Reyna ng Mehiko at Emperatris ng Amerika, ipanalangin mo kami. Amen.`
   },
   's-jp2': {
     es: `¡Oh San Juan Pablo II, vicario de Cristo y pastor incansable de la Iglesia!
@@ -1200,7 +1226,19 @@ Z okna niebios ześlij swe błogosławieństwo na nasze rodziny, nasze narody i 
 Ty, który odważnie wołałeś: "Nie lękajcie się, otwórzcie na oścież drzwi Chrystusowi!",
 wlej w nasze serca męstwo głoszenia Ewangelii bez wahania.
 Wstawiaj się u Maryi, której oddałeś się całkowicie przez "Totus Tuus",
-abyśmy wzrastali w wierze, nadziei i braterskiej miłości. Amen.`
+abyśmy wzrastali w wierze, nadziei i braterskiej miłości. Amen.`,
+    de: `O heiliger Johannes Paul II., Stellvertreter Christi und unermüdlicher Hirte der Kirche!
+Gieße vom Fenster des Himmels deinen Segen über unsere Familien, unsere Völker und die Jugend der Welt aus.
+Du hast mutig gerufen: "Habt keine Angst! Öffnet die Tore für Christus!",
+schenke unseren Herzen den Mut, das Evangelium ohne Zögern zu verkünden.
+Bitte bei der Jungfrau Maria, der du dich ganz mit deinem "Totus Tuus" geweiht hast,
+dass wir im Glauben, in der Hoffnung und in der brüderlichen Liebe wachsen. Amen.`,
+    tl: `O San Juan Pablo II, bikaryo ni Kristo at walang-pagod na pastol ng Simbahan!
+Mula sa bintana ng langit, igawad mo ang iyong pagpapala sa aming mga pamilya, mga bansa, at kabataan ng mundo.
+Ikaw na buong tapang na nagpahayag: "Huwag matakot, buksan nang maluwang ang mga pinto kay Kristo!",
+ikintal sa aming mga puso ang sigasig na ipahayag ang Mabuting Balita nang walang pag-aalinlangan.
+Mamagitan ka sa Mahal na Birheng Maria, kung kanino mo inialay ang iyong sarili sa "Totus Tuus",
+upang kami ay lumago sa pananampalataya, pag-asa, at pag-ibig sa kapwa. Amen.`
   },
   's-francisco': {
     es: `Señor, haz de mí un instrumento de tu paz:
@@ -1289,7 +1327,37 @@ nie tyle szukał zrozumienia, co rozumiał;
 nie tyle szukał miłości, co kochał.
 Albowiem dając, otrzymujemy;
 przebaczając, zyskujemy przebaczenie;
-a umierając, rodzimy się do życia wiecznego. Amen.`
+a umierając, rodzimy się do życia wiecznego. Amen.`,
+    de: `Herr, mache mich zu einem Werkzeug deines Friedens:
+Dass ich Liebe übe, wo man sich hasst;
+dass ich verzeihe, wo man sich beleidigt;
+dass ich verbinde, wo Streit ist;
+dass ich die Wahrheit sage, wo der Irrtum herrscht;
+dass ich den Glauben bringe, wo Zweifel droht;
+dass ich die Hoffnung wecke, wo Verzweiflung quält;
+dass ich ein Licht anzünde, wo Finsternis regiert;
+dass ich Freude bringe, wo der Kummer wohnt.
+Ach Herr, lass mich trachten:
+Nicht, dass ich getröstet werde, sondern dass ich tröste;
+nicht, dass ich verstanden werde, sondern dass ich verstehe;
+nicht, dass ich geliebt werde, sondern dass ich liebe.
+Denn wer da hingibt, der empfängt;
+wer sich selbst vergisst, der findet;
+wer verzeiht, dem wird verziehen;
+und wer stirbt, der erwacht zum ewigen Leben. Amen.`,
+    tl: `Panginoon, gawin mo akong kasangkapan ng iyong kapayapaan:
+kung saan may poot, maghasik ako ng pag-ibig;
+kung saan may kapinsalaan, pagpapatawad;
+kung saan may alinlangan, pananampalataya;
+kung saan may kawalan ng pag-asa, pag-asa;
+kung saan may kadiliman, liwanag;
+kung saan may kalungkutan, kagalakan.
+O Banal na Guro, ipagkaloob mong huwag kong hangarin ang maaliw kundi ang umaliw,
+ang maunawaan kundi ang umunawa,
+ang mahalin kundi ang magmahal.
+Sapagkat sa pagbibigay tayo ay tumatanggap,
+sa pagpapatawad tayo ay pinapatawad,
+at sa pagkamatay tayo ay muling isinisilang sa buhay na walang hanggan. Amen.`
   },
   's-teresita': {
     es: `Santa Teresita del Niño Jesús y de la Santa Faz,
@@ -1333,7 +1401,21 @@ Ty, która obiecałaś spędzić swe niebo czyniąc dobro na ziemi
 i zsyłając deszcz róż na dusze:
 uproś mi u Pana łaskę miłowania z prostotą, oddaniem i ufnością małego dziecka.
 Prowadź mnie swą małą drogą codziennej świętości,
-aby całe moje życie stało się miłą ofiarą miłosiernej miłości Jezusa. Amen.`
+aby całe moje życie stało się miłą ofiarą miłosiernej miłości Jezusa. Amen.`,
+    de: `Heilige Therese vom Kinde Jesus und vom Heiligen Antlitz,
+Kirchenlehrerin und Patronin der Missionen:
+Du hast versprochen, deinen Himmel damit zu verbringen, Gutes auf Erden zu tun
+und einen Rosenregen auf die Seelen herabregnen zu lassen.
+Erwirke mir vom Herrn die Gnade, mit der Schlichtheit, Hingabe und dem Vertrauen eines kleinen Kindes zu lieben.
+Führe mich auf deinem kleinen Weg der täglichen Heiligkeit,
+damit mein ganzes Leben ein wohlgefälliges Opfer für die barmherzige Liebe Jesu sei. Amen.`,
+    tl: `Santa Teresita ng Batang Hesus at ng Banal na Mukha,
+Doktora ng Simbahan at patrona ng mga misyon:
+Ikaw na nangakong gugulin ang iyong langit sa paggawa ng mabuti sa lupa
+at pagpapaulan ng mga rosas sa mga kaluluwa,
+ipagkamit mo ako sa Panginoon ng biyayang umibig nang may kapayakan, pagtitiwala at pasubali ng isang munting bata.
+Akayin mo ako sa iyong munting landas ng pang-araw-araw na kabanalan
+upang ang aking buong buhay ay maging kalugod-lugod na alay sa maawaing pag-ibig ni Hesus. Amen.`
   },
   'coromoto': {
     es: `Bella Señora María, Virgen Madre del Redentor y Patrona de Venezuela:
@@ -1371,9 +1453,105 @@ z synowską miłością poświęcamy się Twojej macierzyńskiej opiece.
 Odnów w naszych sercach żywą wiarę, którą zasiałaś u wodza Coromoto,
 oddal od naszych ziem wszelką niezgodę i nienawiść,
 i daj nam żyć w braterskiej zgodzie, sprawiedliwości i pokoju Jezusa Chrystusa.
-Matko Boża z Coromoto, odnów wiarę w naszej ojczyźnie i na całym świecie. Amen.`
+Matko Boża z Coromoto, odnów wiarę w naszej ojczyźnie i na całym świecie. Amen.`,
+    de: `Schöne Herrin Maria, Jungfrau und Mutter des Erlösers und Schutzpatronin von Venezuela:
+Mit kindlicher Liebe weihen wir uns deinem mütterlichen Schutz.
+Erneuere in unseren Herzen den lebendigen Glauben, den du im Häuptling Coromoto gepflanzt hast,
+wende von unseren Ländern alle Zwietracht und allen Hass ab,
+und gib uns, in brüderlicher Eintracht, Gerechtigkeit und im Frieden Jesu Christi zu leben.
+Unsere Liebe Frau von Coromoto, erneuere den Glauben in unserer Heimat und auf der ganzen Welt. Amen.`,
+    tl: `Magandang Ginang Maria, Birheng Ina ng Manunubos at Patrona ng Venezuela:
+nang may anak na pagmamahal iniaalay namin ang aming sarili sa iyong inang pagkalinga.
+Panariwain mo sa aming mga puso ang buhay na pananampalatayang itinanim mo kay pinunong Coromoto,
+ilayo mo sa aming lupain ang anumang hidwaan at poot,
+at ipagkaloob mong mamuhay kami sa kapatiran, katarungan at kapayapaan ni Hesukristo.
+Mahal na Birhen ng Coromoto, panariwain mo ang pananampalataya sa aming bayan at sa buong daigdig. Amen.`
+  },
+  's-padrepio': {
+    es: `San Pío de Pietrelcina, sacerdote de Cristo adornado con los estigmas de la Pasión:
+tú que pasaste la vida en el confesonario guiando a las almas y enseñaste el secreto de: "Ora, ten fe y no te preocupes".
+Enséñanos a buscar a Dios en la oración silenciosa y en el sacramento de la reconciliación,
+socorre nuestras angustias corporales y espirituales, y acompáñanos siempre como padre y custodio.
+Por Jesucristo Nuestro Señor. Amén.`,
+    en: `Saint Pio of Pietrelcina, priest of Christ bearing the stigmata of the Passion:
+you spent your life in the confessional guiding souls and taught the sacred counsel: "Pray, hope, and don't worry."
+Teach us to seek God in silent prayer and in the sacrament of reconciliation,
+relieve our spiritual and bodily anxieties, and accompany us always as father and guardian.
+Through Jesus Christ our Lord. Amen.`,
+    it: `San Pio da Pietrelcina, sacerdote di Cristo insignito delle stimmate della Passione:
+tu che hai speso la vita nel confessionale guidando le anime e ci hai donato il segreto: "Prega, spera e non preoccuparti".
+Insegnaci a cercare Dio nella preghiera silenziosa e nel sacramento della riconciliazione,
+soccorri le nostre angustie spirituali e corporali, e accompagnaci sempre come padre e custode.
+Per Cristo nostro Signore. Amen.`,
+    pt: `São Pio de Pietrelcina, sacerdote de Cristo agraciado com os estigmas da Paixão:
+vós que passastes a vida no confessionário guiando as almas e nos ensinastes o segredo: "Reza, tem fé e não te preocupes".
+Ensinai-nos a buscar a Deus na oração silenciosa e no sacramento da reconciliação,
+socorrei nossas angústias corporais e espirituais, e acompanhai-nos sempre como pai e custódio.
+Por Cristo nosso Senhor. Amém.`,
+    fr: `Saint Pio de Pietrelcina, prêtre du Christ orné des stigmates de la Passion :
+toi qui as passé ta vie au confessionnal à guider les âmes et nous as transmis ce secret : "Prie, espère et ne t'inquiète pas".
+Apprends-nous à chercher Dieu dans la prière silencieuse et dans le sacrement du pardon,
+secours nos angoisses corporelles et spirituelles, et accompagne-nous toujours comme père et gardien.
+Par le Christ notre Seigneur. Amen.`,
+    pl: `Święty Ojcze Pio z Pietrelciny, kapłanie Chrystusa naznaczony stygmatami Męki Pańskiej:
+ty spędziłeś życie w konfesjonale, prowadząc dusze i ucząc nas tajemnicy: "Módl się, miej wiarę i nie martw się".
+Naucz nas szukać Boga w cichej modlitwie i sakramencie pojednania,
+wspomóż nas w udrękach ciała i ducha i towarzysz nam zawsze jako ojciec i opiekun.
+Przez Chrystusa, Pana naszego. Amen.`,
+    de: `Heiliger Pater Pio von Pietrelcina, Priester Christi, gezeichnet mit den Wundmalen der Passion:
+Du hast dein Leben im Beichtstuhl verbracht, Seelen geführt und uns den Rat gegeben: "Bete, hoffe und sorge dich nicht."
+Lehre uns, Gott im stillen Gebet und im Sakrament der Versöhnung zu suchen,
+stehe uns in leiblicher und seelischer Not bei und begleite uns stets als Vater und Hüter.
+Durch Christus, unsern Herrn. Amen.`,
+    tl: `San Padre Pio ng Pietrelcina, pari ni Kristo na nagtataglay ng mga sugat ng Pasyon:
+inilaan mo ang iyong buhay sa kumpisalan upang akayin ang mga kaluluwa at itinuro mo: "Manalangin, magtiwala, at huwag mag-alala."
+Turuan mo kaming hanapin ang Diyos sa tahimik na panalangin at sa sakramento ng kumpisal,
+saklolohan ang aming mga hapis sa katawan at espiritu, at samahan kami lagi bilang ama at tagapangalaga.
+Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`
+  },
+  's-jose': {
+    es: `San José, custodio fiel de la Sagrada Familia y Patrono de la Iglesia Católica:
+a ti encomendamos nuestros hogares, nuestro trabajo y nuestro descanso.
+Tú que escuchaste en silencio la voz de Dios y protegiste con tierno amor a Jesús y a María,
+alcánzanos un corazón justo, trabajador y sereno, y asiste a nuestras familias en toda necesidad.
+Por Jesucristo Nuestro Señor. Amén.`,
+    en: `Saint Joseph, faithful guardian of the Holy Family and Patron of the Universal Church:
+to you we commend our homes, our labor, and our rest.
+You who listened in silence to the voice of God and protected Jesus and Mary with tender love,
+obtain for us a righteous, diligent, and peaceful heart, and assist our families in every need.
+Through Jesus Christ our Lord. Amen.`,
+    it: `San Giuseppe, fedele custode della Santa Famiglia e Patrono della Chiesa Cattolica:
+a te affidiamo le nostre case, il nostro lavoro e il nostro riposo.
+Tu che hai ascoltato in silenzio la voce di Dio e hai protetto con tenero amore Gesù e Maria,
+ottienici un cuore giusto, operoso e sereno, e assisti le nostre famiglie in ogni necessità.
+Per Cristo nostro Signore. Amen.`,
+    pt: `São José, fiel guardião da Sagrada Família e Padroeiro da Igreja Católica:
+a vós encomendamos nossos lares, nosso trabalho e nosso descanso.
+Vós que escutastes em silêncio a voz de Deus e protegestes com terno amor a Jesus e Maria,
+alcançai-nos um coração justo, trabalhador e sereno, e socorrei nossas famílias em toda necessidade.
+Por Cristo nosso Senhor. Amém.`,
+    fr: `Saint Joseph, fidèle gardien de la Sainte Famille et Patron de l'Église catholique :
+à toi nous confions nos foyers, notre travail et notre repos.
+Toi qui as écouté en silence la voix de Dieu et as protégé Jésus et Marie avec un tendre amour,
+obtiens-nous un cœur juste, travailleur et paisible, et assiste nos familles dans tous leurs besoins.
+Par le Christ notre Seigneur. Amen.`,
+    pl: `Święty Józefie, wierny stróżu Świętej Rodziny i Patronie Kościoła katolickiego:
+tobie zawierzamy nasze domy, naszą pracę i nasz spoczynek.
+Ty, który w ciszy słuchałeś głosu Boga i z czułą miłością chroniłeś Jezusa i Maryję,
+uproś nam serce prawe, pracowite i spokojne oraz wspieraj nasze rodziny w każdej potrzebie.
+Przez Chrystusa, Pana naszego. Amen.`,
+    de: `Heiliger Josef, treuer Hüter der Heiligen Familie und Schutzpatron der katholischen Kirche:
+Dir empfehlen wir unsere Familien, unsere Arbeit und unsere Ruhe an.
+Du hast in der Stille auf die Stimme Gottes gehört und Jesus und Maria mit zärtlicher Liebe behütet.
+Erwirke uns ein gerechtes, fleißiges und gelassenes Herz und stehe unseren Familien in jeder Not bei.
+Durch Christus, unsern Herrn. Amen.`,
+    tl: `San Jose, tapat na tagapangalaga ng Banal na Mag-anak at Patron ng Simbahang Katolika:
+sa iyo ipinagkakatiwala namin ang aming mga tahanan, hanapbuhay, at kapahingahan.
+Ikaw na tahimik na nakinig sa tinig ng Diyos at buong pagmamahal na nag-ingat kay Hesus at Maria,
+ipagkamit mo kami ng pusong matuwid, masipag, at panatag, at tulungan ang aming mga pamilya sa bawat pangangailangan.
+Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`
   }
-}
+};
 
 export function formatSaintPrayer(
   idOrName: string,
@@ -1381,42 +1559,71 @@ export function formatSaintPrayer(
   prayer?: string | null,
   locale: string = 'es'
 ): string {
-  if (locale === 'es') return prayer || ''
+  const lower = idOrName.toLowerCase();
 
+  // 1. Verificación en KNOWN_PRAYERS
   if (KNOWN_PRAYERS[idOrName]?.[locale]) {
-    return KNOWN_PRAYERS[idOrName][locale]
+    return KNOWN_PRAYERS[idOrName][locale];
   }
-
-  const lower = idOrName.toLowerCase()
   if (lower.includes('guadalupe') && KNOWN_PRAYERS['s-guadalupe']?.[locale]) {
-    return KNOWN_PRAYERS['s-guadalupe'][locale]
+    return KNOWN_PRAYERS['s-guadalupe'][locale];
   }
-  if ((lower.includes('juan pablo') || lower.includes('john paul')) && KNOWN_PRAYERS['s-jp2']?.[locale]) {
-    return KNOWN_PRAYERS['s-jp2'][locale]
+  if ((lower.includes('juan pablo') || lower.includes('john paul') || lower.includes('jp2')) && KNOWN_PRAYERS['s-jp2']?.[locale]) {
+    return KNOWN_PRAYERS['s-jp2'][locale];
   }
   if ((lower.includes('francisco') || lower.includes('francis')) && KNOWN_PRAYERS['s-francisco']?.[locale]) {
-    return KNOWN_PRAYERS['s-francisco'][locale]
+    return KNOWN_PRAYERS['s-francisco'][locale];
   }
   if ((lower.includes('teresita') || lower.includes('teresa de lisieux')) && KNOWN_PRAYERS['s-teresita']?.[locale]) {
-    return KNOWN_PRAYERS['s-teresita'][locale]
+    return KNOWN_PRAYERS['s-teresita'][locale];
   }
   if (lower.includes('coromoto') && KNOWN_PRAYERS['coromoto']?.[locale]) {
-    return KNOWN_PRAYERS['coromoto'][locale]
+    return KNOWN_PRAYERS['coromoto'][locale];
+  }
+  if ((lower.includes('padre pio') || lower.includes('pietrelcina')) && KNOWN_PRAYERS['s-padrepio']?.[locale]) {
+    return KNOWN_PRAYERS['s-padrepio'][locale];
+  }
+  if ((lower.includes('jose') || lower.includes('joseph') || lower.includes('giuseppe')) && KNOWN_PRAYERS['s-jose']?.[locale]) {
+    return KNOWN_PRAYERS['s-jose'][locale];
   }
 
-  if (prayer && !/\b(ruega por nosotros|Dios te salve|Virgen Santísima|Señor Dios|Señor Jesús|intercede por nosotros|glorioso|bienaventurado|alcánzanos|Amén)\b/i.test(prayer)) {
-    return prayer
+  // Si se provee una oración nativa válida y el idioma coincide con la fuente
+  if (locale === 'es' && prayer && prayer.trim().length > 25) {
+    return prayer.trim();
+  }
+  if (locale !== 'es' && prayer && prayer.trim().length > 25 && !/\b(ruega por nosotros|Dios te salve|Virgen Santísima|Señor Dios|Señor Jesús|intercede por nosotros|glorioso|bienaventurado|alcánzanos|Amén)\b/i.test(prayer)) {
+    return prayer.trim();
   }
 
-  const prayerTemplates: Record<string, string> = {
-    it: `O glorioso ${formattedTitle}, intercedi per noi presso il trono dell'Altissimo. Proteggi le nostre famiglie, donaci fortezza nella fede, speranza nelle prove e ardente carità verso i fratelli. Per Cristo nostro Signore. Amen.`,
-    en: `O glorious ${formattedTitle}, intercede for us before the throne of the Almighty. Protect our families, grant us strength in faith, hope in trials, and fervent charity towards all. Through Christ our Lord. Amen.`,
-    pt: `Ó glorioso ${formattedTitle}, intercedei por nós junto ao trono do Altíssimo. Protegei nossas famílias, dai-nos fortaleza na fé, esperança nas provações e ardente caridade para com todos. Por Cristo nosso Senhor. Amém.`,
-    fr: `Ô glorieux ${formattedTitle}, intercède pour nous devant le trône du Très-Haut. Protège nos familles, donne-nous la force dans la foi, l'espérance dans les épreuves et une ardente charité envers tous. Par le Christ notre Seigneur. Amen.`,
-    pl: `O chwalebny ${formattedTitle}, wstawiaj się za nami przed tronem Najwyższego. Strzeż naszych rodzin, obdarz nas siłą w wierze, nadzieją w doświadczeniach i żarliwą miłością do bliźnich. Przez Chrystusa, Pana naszego. Amen.`
+  // 2. Detección Canónica: ¿Es Advocación Mariana o Santo / Mártir / Doctor?
+  const isMarian = /virgen|mar[ií]a|madonna|our lady|notre-dame|nossa senhora|matka|carmen|fatima|lourdes|socorro|coromoto|guadalupe|pilar|chiquinquira|aparecida/i.test(`${idOrName} ${formattedTitle}`);
+
+  if (isMarian) {
+    const marianPrayers: Record<string, string> = {
+      es: `Santísima Virgen María, Madre de Dios y Madre nuestra, venerada bajo la advocación de ${formattedTitle}: a tu maternal intercesión confiamos nuestras vidas, familias e intenciones. Ruega por nosotros ante tu divino Hijo Jesucristo, cúbrenos con tu manto de gracia y guíanos siempre por el camino del Evangelio y de la paz. Por el mismo Jesucristo Nuestro Señor. Amén.`,
+      en: `Most Holy Virgin Mary, Mother of God and our Mother, venerated under the title of ${formattedTitle}: to your maternal intercession we entrust our lives, families, and intentions. Pray for us before your divine Son Jesus Christ, cover us with your mantle of grace, and lead us always along the path of the Gospel and peace. Through the same Jesus Christ our Lord. Amen.`,
+      pt: `Santíssima Virgem Maria, Mãe de Deus e nossa Mãe, venerada sob o título de ${formattedTitle}: à vossa maternal intercessão confiamos nossas vidas, famílias e intenções. Rogai por nós diante do vosso divino Filho Jesus Cristo, cobri-nos com o vosso manto de graça e guiai-nos sempre pelo caminho do Evangelho e da paz. Por Jesus Cristo, nosso Senhor. Amém.`,
+      it: `Santissima Vergine Maria, Madre di Dio e Madre nostra, venerata sotto il titolo di ${formattedTitle}: alla tua materna intercessione affidiamo le nostre vite, le famiglie e le nostre intenzioni. Prega per noi presso il tuo divin Figlio Gesù Cristo, avvolgici con il tuo manto di grazia e guidaci sempre sulla via del Vangelo e della pace. Per Cristo nostro Signore. Amen.`,
+      fr: `Très Sainte Vierge Marie, Mère de Dieu et notre Mère, vénérée sous le vocable de ${formattedTitle} : à votre maternelle intercession nous confions nos vies, nos familles et nos intentions. Priez pour nous auprès de votre divin Fils Jésus-Christ, couvrez-nous de votre manteau de grâce et guidez-nous toujours sur le chemin de l'Évangile et de la paix. Par Jésus-Christ notre Seigneur. Amen.`,
+      pl: `Najświętsza Maryjo Panno, Matko Boża i Matko nasza, czczona pod wezwaniem ${formattedTitle}: Twojemu macierzyńskiemu wstawiennictwu zawierzamy nasze życie, rodziny i intencje. Módl się za nami przed Twoim Boskim Synem Jezusem Chrystusem, okryj nas płaszczem swej łaski i prowadź zawsze drogą Ewangelii i pokoju. Przez Chrystusa, Pana naszego. Amen.`,
+      de: `Heiligste Jungfrau Maria, Mutter Gottes und unsere Mutter, verehrt unter dem Titel ${formattedTitle}: deiner mütterlichen Fürsprache vertrauen wir unser Leben, unsere Familien und unsere Anliegen an. Bitte für uns bei deinem göttlichen Sohn Jesus Christus, beschütze uns mit deinem Gnadenmantel und leite uns stets auf dem Weg des Evangeliums und des Friedens. Durch Christus, unsern Herrn. Amen.`,
+      tl: `Kabanal-banalang Birheng Maria, Ina ng Diyos at aming Ina, pinararangalan sa taguring ${formattedTitle}: sa iyong mapagkalingang pamamagitan ipinagkakatiwala namin ang aming buhay, mga pamilya, at mga panalangin. Ipanalangin mo kami sa iyong banal na Anak na si Hesukristo, balutin kami ng iyong mapagpalang balabal, at akayin kami lagi sa landas ng Ebanghelyo at kapayapaan. Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`
+    };
+    return marianPrayers[locale] || marianPrayers.es;
   }
 
-  return prayerTemplates[locale] || prayer || ''
+  const saintPrayers: Record<string, string> = {
+    es: `Glorioso intercesor ${formattedTitle}, que entregaste tu vida al servicio de Dios y del prójimo con inquebrantable fe: eleva nuestras súplicas ante el trono del Altísimo. Alcánzanos fortaleza en las tribulaciones, perseverancia en la caridad y la gracia de seguir fielmente a Cristo en nuestro caminar diario. Por Jesucristo Nuestro Señor. Amén.`,
+    en: `O glorious intercessor ${formattedTitle}, who dedicated your life to the service of God and neighbor with steadfast faith: lift our supplications before the throne of the Most High. Obtain for us strength in tribulations, perseverance in charity, and the grace to faithfully follow Christ in our daily walk. Through Christ our Lord. Amen.`,
+    pt: `Ó glorioso intercessor ${formattedTitle}, que dedicastes a vossa vida ao serviço de Deus e do próximo com inabalável fé: elevai nossas súplicas diante do trono do Altíssimo. Alcançai-nos fortaleza nas tribulações, perseverança na caridade e a graça de seguir fielmente a Cristo em nosso caminho diário. Por Cristo nosso Senhor. Amém.`,
+    it: `O glorioso intercessore ${formattedTitle}, che hai dedicato la tua vita al servizio di Dio e del prossimo con fede incrollabile: innalza le nostre suppliche davanti al trono dell'Altissimo. Ottienici fortezza nelle tribolazioni, perseveranza nella carità e la grazia di seguire fedelmente Cristo nel nostro cammino quotidiano. Per Cristo nostro Signore. Amen.`,
+    fr: `Ô glorieux intercesseur ${formattedTitle}, qui as consacré ta vie au service de Dieu et du prochain avec une foi inébranlable : élève nos supplications devant le trône du Très-Haut. Obtiens-nous la force dans les tribulations, la persévérance dans la charité et la grâce de suivre fidèlement le Christ sur notre chemin quotidien. Par le Christ notre Seigneur. Amen.`,
+    pl: `O chwalebny orędowniku ${formattedTitle}, który z niezłomną wiarą poświęciłeś swe życie służbie Bogu i bliźnim: wznieś nasze prośby przed tron Najwyższego. Uproś nam męstwo w utrapieniach, wytrwałość w miłości i łaskę wiernego naśladowania Chrystusa w codziennym życiu. Przez Chrystusa, Pana naszego. Amen.`,
+    de: `O ruhmreicher Fürsprecher ${formattedTitle}, der du dein Leben mit unerschütterlichem Glauben in den Dienst Gottes und des Nächsten gestellt hast: erhebe unser Flehen vor den Thron des Allerhöchsten. Erwirke uns Kraft in Prüfungen, Ausdauer in der Nächstenliebe und die Gnade, Christus auf unserem täglichen Weg treu nachzufolgen. Durch Christus, unsern Herrn. Amen.`,
+    tl: `O maluwalhating tagapamagitan ${formattedTitle}, na buong-buhay na naglingkod sa Diyos at sa kapwa nang may matatag na pananampalataya: itaas mo ang aming mga samo sa trono ng Kataas-taasang Diyos. Ipagkaloob mo sa amin ang lakas sa mga pagsubok, pagtitiyaga sa pag-ibig, at biyayang tapat na sumunod kay Kristo araw-araw. Sa pamamagitan ni Kristong aming Panginoon. Amen.`
+  };
+
+  return saintPrayers[locale] || saintPrayers.es;
 }
 
 export function formatSaintBiography(
@@ -1425,69 +1632,144 @@ export function formatSaintBiography(
   biography?: string | null,
   locale: string = 'es'
 ): string {
-  if (locale === 'es') return biography || ''
-  const lower = idOrName.toLowerCase()
+  const lower = idOrName.toLowerCase();
 
+  // 1. Biografías específicas de los grandes patronos
   if (lower.includes('guadalupe')) {
     const bios: Record<string, string> = {
+      es: 'Emperatriz de América y Reina de México. Se apareció a San Juan Diego en el cerro del Tepeyac en 1531, dejando milagrosamente su bendita imagen estampada en su tilma.',
       en: 'Empress of the Americas. She appeared to St. Juan Diego on Tepeyac Hill in 1531, miraculously leaving her image imprinted on his tilma.',
       it: 'Imperatrice delle Americhe. Apparve a San Juan Diego sulla collina del Tepeyac nel 1531, lasciando la sua immagine miracolosamente impressa sulla tilma.',
       pt: 'Imperatriz das Américas. Apareceu a São Juan Diego na colina do Tepeyac em 1531, deixando sua imagem milagrosamente estampada em sua tilma.',
       fr: 'Impératrice des Amériques. Elle est apparue à saint Juan Diego sur la colline de Tepeyac en 1531, laissant son image miraculeusement imprimée sur sa tilma.',
-      pl: 'Cesarzowa Ameryk. Ukazała się świętemu Janowi Diego na wzgórzu Tepeyac w 1531 roku, pozostawiając swój cudowny wizerunek na tilmie.'
-    }
-    if (bios[locale]) return bios[locale]
+      pl: 'Cesarzowa Ameryk. Ukazała się świętemu Janowi Diego na wzgórzu Tepeyac w 1531 roku, pozostawiając swój cudowny wizerunek na tilmie.',
+      de: 'Kaiserin von Amerika. Sie erschien dem heiligen Juan Diego 1531 auf dem Hügel Tepeyac und hinterließ ihr Gnadenbild auf seiner Tilma.',
+      tl: 'Emperatris ng Amerika. Nagpakita siya kay San Juan Diego sa burol ng Tepeyac noong 1531, mahimalang iniwan ang kanyang imahen sa kanyang tilma.'
+    };
+    if (bios[locale]) return bios[locale];
   }
 
   if (lower.includes('juan pablo') || lower.includes('jp2') || lower.includes('john paul')) {
     const bios: Record<string, string> = {
+      es: 'El Papa peregrino. Condujo la Iglesia Católica durante 26 años con su lema Totus Tuus, llevando el mensaje de la Divina Misericordia y la esperanza a todos los rincones del mundo.',
       en: 'The Pilgrim Pope. He led the Catholic Church for 26 years, carrying the message of Divine Mercy and hope to all corners of the world.',
       it: 'Il Papa pellegrino. Ha guidato la Chiesa Cattolica per 26 anni, portando il messaggio della Divina Misericordia e della speranza in ogni angolo della terra.',
       pt: 'O Papa peregrino. Conduziu a Igreja Católica durante 26 anos, levando a mensagem da Divina Misericórdia e a esperança a todos os cantos do mundo.',
       fr: 'Le Pape pèlerin. Il a guidé l\'Église catholique pendant 26 ans, portant le message de la Miséricorde divine et de l\'espérance aux quatre coins du monde.',
-      pl: 'Papież pielgrzym. Prowadził Kościół katolicki przez 26 lat, niosąc orędzie Bożego Miłosierdzia i nadzieję do wszystkich zakątków świata.'
-    }
-    if (bios[locale]) return bios[locale]
+      pl: 'Papież pielgrzym. Prowadził Kościół katolicki przez 26 lat, niosąc orędzie Bożego Miłosierdzia i nadzieję do wszystkich zakątków świata.',
+      de: 'Der Pilgerpapst. Er leitete die katholische Kirche 26 Jahre lang und trug die Botschaft der Barmherzigkeit und Hoffnung in alle Welt.',
+      tl: 'Ang Peregrinong Papa. Pinamunuan niya ang Simbahang Katolika sa loob ng 26 taon, hatid ang mensahe ng Banal na Awa at pag-asa sa buong daigdig.'
+    };
+    if (bios[locale]) return bios[locale];
   }
 
   if (lower.includes('francisco') || lower.includes('francis')) {
     const bios: Record<string, string> = {
+      es: 'El Pobrecillo de Asís. Abrazó la pobreza evangélica radical, fundó la orden franciscana y promovió la paz, el desarme de los corazones y el amor a toda la creación.',
       en: 'The Poverello of Assisi. He embraced evangelical poverty, founded the Franciscan order, and promoted peace and care for creation.',
       it: 'Il Poverello d\'Assisi. Rinunciò alle ricchezze per abbracciare la povertà evangelica, fondando l\'ordine francescano e promuovendo la pace e la custodia del creato.',
       pt: 'O Pobrezinho de Assis. Renunciou às suas riquezas para abraçar a pobreza evangélica, fundando a ordem franciscana e promovendo a paz e o cuidado da criação.',
       fr: 'Le Poverello d\'Assise. Il renonça à ses richesses pour embrasser la pauvreté évangélique, fondant l\'ordre franciscain et promouvant la paix et le soin de la création.',
-      pl: 'Biedaczyna z Asyżu. Zrzekł się bogactwa, by przyjąć ubóstwo ewangeliczne, zakładając zakon franciszkanów oraz krzewiąc pokój i troskę o stworzenie.'
-    }
-    if (bios[locale]) return bios[locale]
+      pl: 'Biedaczyna z Asyżu. Zrzekł się bogactwa, by przyjąć ubóstwo ewangeliczne, zakładając zakon franciszkanów oraz krzewiąc pokój i troskę o stworzenie.',
+      de: 'Der Poverello von Assisi. Er wählte die evangelische Armut, gründete den Franziskanerorden und stiftete Frieden und Ehrfurcht vor der Schöpfung.',
+      tl: 'Ang Maralita ng Asisi. Niyakap niya ang kahirapan ng Ebanghelyo, itinatag ang orden ng mga Pransiskano, at itinaguyod ang kapayapaan at pangangalaga sa nilikha.'
+    };
+    if (bios[locale]) return bios[locale];
   }
 
   if (lower.includes('teresita') || lower.includes('teresa de lisieux')) {
     const bios: Record<string, string> = {
+      es: 'Doctora de la Iglesia. Su "caminito" espiritual enseña a vivir la santidad en las cosas pequeñas con un amor inmenso y una confianza filial absoluta en Dios.',
       en: 'Doctor of the Church. Her spiritual "Little Way" teaches doing small things with great love and absolute trust in God.',
       it: 'Dottore della Chiesa. La sua "piccola via" spirituale insegna a fare piccole cose con immenso amore e assoluta fiducia in Dio.',
       pt: 'Doutora da Igreja. O seu "pequeno caminho" espiritual ensina a fazer as pequenas coisas com grande amor e absoluta confiança em Deus.',
       fr: 'Docteur de l\'Église. Sa "petite voie" spirituelle consiste à accomplir de petites choses avec un grand amour et une confiance absolue en Dieu.',
-      pl: 'Doktor Kościoła. Jej duchowa "mała droga" uczy czynienia małych rzeczy z wielką miłością i bezgranicznym zaufaniem Bogu.'
-    }
-    if (bios[locale]) return bios[locale]
+      pl: 'Doktor Kościoła. Jej duchowa "mała droga" uczy czynienia małych rzeczy z wielką miłością i bezgranicznym zaufaniem Bogu.',
+      de: 'Kirchenlehrerin. Ihr "kleiner Weg" lehrt, alltägliche Dinge mit großer Liebe und kindlichem Vertrauen auf Gott zu tun.',
+      tl: 'Doktora ng Simbahan. Ang kanyang "munting landas" ay nagtuturo na gawin ang maliliit na bagay nang may dakilang pag-ibig at buong tiwala sa Diyos.'
+    };
+    if (bios[locale]) return bios[locale];
   }
 
   if (lower.includes('coromoto')) {
     const bios: Record<string, string> = {
+      es: 'Patrona de Venezuela. En 1652 la Madre de Dios se apareció al cacique Coromoto y a su familia, invitándolos con amor maternal al bautismo y a la fe cristiana.',
       en: 'Patroness of Venezuela. In 1652, the Mother of God appeared to the indigenous chief Coromoto and his family, inviting them to receive baptism and embrace the Christian faith.',
       it: 'Patrona del Venezuela. Nel 1652 la Madre di Dio apparve al capo indigeno Coromoto e alla sua famiglia, invitandoli a ricevere il battesimo e ad abbracciare la fede cristiana.',
       pt: 'Padroeira da Venezuela. Em 1652, a Mãe de Deus apareceu ao cacique indígena Coromoto e sua família, convidando-os a receber o batismo e abraçar a fé cristã.',
       fr: 'Patronne du Venezuela. En 1652, la Mère de Dieu est apparue au chef indigène Coromoto et à sa famille, les invitant à recevoir le baptême et à embrasser la foi chrétienne.',
-      pl: 'Patronka Wenezueli. W 1652 roku Matka Boża ukazała się wodzowi Coromoto i jego rodzinie, wzywając ich do przyjęcia chrztu świętego i wiary chrześcijańskiej.'
-    }
-    if (bios[locale]) return bios[locale]
+      pl: 'Patronka Wenezueli. W 1652 roku Matka Boża ukazała się wodzowi Coromoto i jego rodzinie, wzywając ich do przyjęcia chrztu świętego i wiary chrześcijańskiej.',
+      de: 'Schutzpatronin von Venezuela. 1652 erschien die Muttergottes dem Häuptling Coromoto und seiner Familie und lud sie zur Taufe und zum christlichen Glauben ein.',
+      tl: 'Patrona ng Venezuela. Noong 1652, nagpakita ang Ina ng Diyos kay pinunong Coromoto at kanyang pamilya upang anyayahan sila sa binyag at pananampalatayang Kristiyano.'
+    };
+    if (bios[locale]) return bios[locale];
   }
 
-  if (biography && !/\b(apareció|nació|murió|doctora de la iglesia|fundó|papa|orden|se celebra)\b/i.test(biography)) {
-    return biography
+  if (lower.includes('padre pio') || lower.includes('pietrelcina')) {
+    const bios: Record<string, string> = {
+      es: 'Capuchino estigmatizado. Vivió entregado a la oración, la penitencia y la celebración eucarística, fundando la Casa Alivio del Sufrimiento y guiando a miles de fieles.',
+      en: 'Stigmatized Capuchin friar. Dedicated his life to prayer, penance, and the Holy Mass, founding the Home for the Relief of Suffering and guiding countless souls.',
+      it: 'Frate cappuccino stigmatizzato. Ha vissuto dedito alla preghiera, alla penitenza e alla celebrazione eucaristica, fondando la Casa Sollievo della Sofferenza.',
+      pt: 'Frade capuchinho estigmatizado. Dedicou sua vida à oração, penitência e celebração da Eucaristia, fundando a Casa Alívio do Sofrimento e guiando multidões de almas.',
+      fr: 'Frère capucin stigmatisé. Il consacra sa vie à la prière, à la pénitence et à l\'Eucharistie, fondant la Maison de Soulagement de la Souffrance.',
+      pl: 'Stygmatyzowany kapucyn. Poświęcił życie modlitwie, pokucie i Eucharystii, zakładając Dom Ulgi w Cierpieniu i prowadząc tysiące dusz do Boga.',
+      de: 'Stigmatisierter Kapuzinermönch. Er widmete sein Leben dem Gebet, der Buße und der heiligen Messe und gründete das Haus zur Linderung der Leiden.',
+      tl: 'Kaputsing prayle na nagtamo ng mga sugat ni Kristo. Inilaan ang buhay sa panalangin, penitensya, at Banal na Misa, nagtatag ng Bahay Kaluwagan sa Paghihirap.'
+    };
+    if (bios[locale]) return bios[locale];
   }
 
-  return biography || ''
+  if (lower.includes('jose') || lower.includes('joseph') || lower.includes('giuseppe')) {
+    const bios: Record<string, string> = {
+      es: 'Esposo de la Virgen María y padre adoptivo de Jesús. Varón justo y custodio solícito del Verbo encarnado, proclamado Patrono Universal de la Iglesia Católica.',
+      en: 'Spouse of the Blessed Virgin Mary and foster father of Jesus. A just man and faithful guardian of the Incarnate Word, proclaimed Universal Patron of the Catholic Church.',
+      it: 'Sposo della Vergine Maria e padre putativo di Gesù. Uomo giusto e custode premuroso del Verbo incarnato, proclamato Patrono Universale della Chiesa Cattolica.',
+      pt: 'Esposo da Virgem Maria e pai adotivo de Jesus. Homem justo e custódio zeloso do Verbo encarnado, proclamado Padroeiro Universal da Igreja Católica.',
+      fr: 'Époux de la Vierge Marie et père nourricier de Jésus. Homme juste et gardien zélé du Verbe incarné, proclamé Patron Universel de l\'Église catholique.',
+      pl: 'Oblubieniec Najświętszej Maryi Panny i przybrany ojciec Jezusa. Mąż sprawiedliwy i wierny opiekun Wcielonego Słowa, ogłoszony Patronem Kościoła katolickiego.',
+      de: 'Bräutigam der Jungfrau Maria und Nährvater Jesu. Gerechter Mann und treuer Hüter des Fleisch gewordenen Wortes, Schutzpatron der katholischen Kirche.',
+      tl: 'Kabiyak ng Birheng Maria at amang kumupkop kay Hesus. Isang lalaking matuwid at tapat na tagapangalaga ng Salitang nagkatawang-tao, Patron ng Simbahang Katolika.'
+    };
+    if (bios[locale]) return bios[locale];
+  }
+
+  // 2. Si se suministra biografía en la base de datos y el idioma coincide
+  if (locale === 'es' && biography && biography.trim().length > 20) {
+    return biography.trim();
+  }
+  if (locale !== 'es' && biography && biography.trim().length > 20 && !/\b(apareció|nació|murió|doctora de la iglesia|fundó|papa|orden|se celebra)\b/i.test(biography)) {
+    return biography.trim();
+  }
+
+  // 3. Fallbacks canónicos universales en los 8 idiomas (garantiza cero fichas vacías)
+  const isMarian = /virgen|mar[ií]a|madonna|our lady|notre-dame|nossa senhora|matka|carmen|fatima|lourdes|socorro|coromoto|guadalupe|pilar|chiquinquira|aparecida/i.test(`${idOrName} ${formattedTitle}`);
+
+  if (isMarian) {
+    const marianBios: Record<string, string> = {
+      es: 'Madre de Dios y Madre de la Iglesia. Venerada universalmente por el pueblo cristiano como auxilio, consuelo y mediadora de todas las gracias en su peregrinar hacia el Reino de los Cielos.',
+      en: 'Mother of God and Mother of the Church. Venerated throughout the Christian world as our help, comfort, and mediatrix of all graces on our pilgrimage toward the Kingdom of Heaven.',
+      pt: 'Mãe de Deus e Mãe da Igreja. Venerada universalmente pelo povo cristão como auxílio, consolação e medianeira de todas as graças na sua peregrinação ao Reino dos Céus.',
+      it: 'Madre di Dio e Madre della Chiesa. Venerata universalmente dal popolo cristiano come aiuto, consolazione e mediatrice di tutte le grazie nel suo pellegrinaggio verso il Regno dei Cieli.',
+      fr: 'Mère de Dieu et Mère de l\'Église. Vénérée universellement par le peuple chrétien comme secours, consolation et médiatrice de toutes les grâces dans son pèlerinage vers le Royaume des Cieux.',
+      pl: 'Matka Boża i Matka Kościoła. Czczona w całym chrześcijańskim świecie jako wspomożenie, pocieszenie i pośredniczka wszelkich łask w drodze do Królestwa Niebieskiego.',
+      de: 'Mutter Gottes und Mutter der Kirche. Weltweit von den Gläubigen verehrt als Hilfe, Trost und Mittlerin aller Gnaden auf der irdischen Pilgerschaft zum Himmelreich.',
+      tl: 'Ina ng Diyos at Ina ng Simbahan. Pinararangalan ng buong sambayanang Kristiyano bilang saklolo, kaaliwan, at tagapamagitan ng lahat ng biyaya sa paglalakbay patungo sa Kaharian ng Langit.'
+    };
+    return marianBios[locale] || marianBios.es;
+  }
+
+  const saintBios: Record<string, string> = {
+    es: 'Testigo fiel del Evangelio y modelo de santidad en la Iglesia Católica. Su testimonio de fe, humildad y caridad viva permanece como antorcha luminosa para todos los creyentes.',
+    en: 'Faithful witness of the Gospel and model of holiness in the Catholic Church. Their testament of steadfast faith, humility, and vibrant charity shines as a light for all believers.',
+    pt: 'Testemunha fiel do Evangelho e modelo de santidade na Igreja Católica. Seu testemunho de fé inabalável, humildade e viva caridade brilha como lâmpada para todos os fiéis.',
+    it: 'Fedele testimone del Vangelo e modello di santità nella Chiesa Cattolica. La sua testimonianza di fede salda, umiltà e viva carità splende come luce per tutti i credenti.',
+    fr: 'Fidèle témoin de l\'Évangile et modèle de sainteté dans l\'Église catholique. Son témoignage de foi inébranlable, d\'humilité et de vivante charité brille comme un phare pour tous les croyants.',
+    pl: 'Wierny świadek Ewangelii i wzór świętości w Kościele katolickim. Świadectwo niezłomnej wiary, pokory i żywej miłości jaśnieje jako światłość dla wszystkich wiernych.',
+    de: 'Treuer Zeuge des Evangeliums und Vorbild der Heiligkeit in der katholischen Kirche. Sein Zeugnis unerschütterlichen Glaubens, Demut und lebendiger Nächstenliebe leuchtet für alle Gläubigen.',
+    tl: 'Tapat na saksi ng Mabuting Balita at huwaran ng kabanalan sa Simbahang Katolika. Ang kanyang patotoo ng matatag na pananampalataya, kababaang-loob, at maalab na pag-ibig ay nagsisilbing ilaw para sa lahat ng mananampalataya.'
+  };
+
+  return saintBios[locale] || saintBios.es;
 }
 
 export function getTodayMMDD(date: Date = new Date()): string {
@@ -1722,6 +2004,42 @@ async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRec
       }
     })
 
+    // Enriquecimiento perpetuo: Si alguna de las 366 fechas del Martirologio no está en Supabase, se incorpora
+    const existingDates = new Set(records.map(r => r.feast_date))
+    for (const entry of ROMAN_MARTYROLOGY_366) {
+      if (!existingDates.has(entry.feast_date)) {
+        const title = entry.titles[locale] || entry.titles['en'] || entry.titles['es'] || entry.canonical_name
+        const formattedTitle = formatSaintTitle(title, locale)
+        const prayer = formatSaintPrayer(entry.id, formattedTitle, null, locale)
+        const biography = formatSaintBiography(entry.id, formattedTitle, null, locale)
+        const patronage = formatSaintPatronage(entry.id, formattedTitle, null, locale)
+
+        const translationRecord: SaintTranslationRecord = {
+          language_code: locale,
+          title: formattedTitle,
+          biography,
+          patronage,
+          prayer
+        }
+
+        records.push({
+          id: entry.id,
+          canonical_name: entry.canonical_name,
+          feast_date: entry.feast_date,
+          category: entry.category,
+          image_url: null,
+          saints_translations: [translationRecord],
+          title: formattedTitle,
+          biography,
+          patronage,
+          prayer,
+          language_code: locale,
+          formattedDate: formatFeastDate(entry.feast_date, locale)
+        })
+        existingDates.add(entry.feast_date)
+      }
+    }
+
     return records
   } catch (err) {
     console.warn('[LumenPax] Error cargando santos desde Supabase, usando catálogo base:', err)
@@ -1729,13 +2047,18 @@ async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRec
   }
 }
 
-export const getSaintsCatalog = unstable_cache(
-  async (locale: string = 'es'): Promise<SaintRecord[]> => {
-    return fetchSaintsCatalogFromDb(locale)
-  },
-  ['saints_catalog_cache'],
-  { revalidate: 86400, tags: ['saints', 'saints_catalog'] }
-)
+export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintRecord[]> {
+  try {
+    const cachedFn = unstable_cache(
+      async () => fetchSaintsCatalogFromDb(locale),
+      ['saints_catalog_perpetual_v3', locale],
+      { revalidate: 3600, tags: ['saints', `saints_${locale}`] }
+    )
+    return await cachedFn()
+  } catch {
+    return getLocalizedFallback(locale)
+  }
+}
 
 /**
  * Retorna el catálogo del santoral obtenido de Supabase y ordenado dinámicamente
@@ -1775,6 +2098,37 @@ export async function getFeastOfDayFromDb(
       .eq('feast_date', cleanMMDD);
 
     if (error || !data || data.length === 0) {
+      // Cobertura Perpetua: Si la BD no contiene festividad para hoy, resuelve desde el Martirologio Romano (366 días)
+      const martEntry = getMartyrologyEntryByDate(cleanMMDD);
+      if (martEntry) {
+        const title = martEntry.titles[locale] || martEntry.titles['en'] || martEntry.titles['es'] || martEntry.canonical_name;
+        const formattedTitle = formatSaintTitle(title, locale);
+        const prayer = formatSaintPrayer(martEntry.id, formattedTitle, null, locale);
+        const biography = formatSaintBiography(martEntry.id, formattedTitle, null, locale);
+        const patronage = formatSaintPatronage(martEntry.id, formattedTitle, null, locale);
+
+        const record: SaintRecord = {
+          id: martEntry.id,
+          canonical_name: martEntry.canonical_name,
+          feast_date: martEntry.feast_date,
+          category: martEntry.category,
+          image_url: null,
+          saints_translations: [{
+            language_code: locale,
+            title: formattedTitle,
+            biography,
+            patronage,
+            prayer
+          }],
+          title: formattedTitle,
+          biography,
+          patronage,
+          prayer,
+          language_code: locale,
+          formattedDate: formatFeastDate(martEntry.feast_date, locale),
+        };
+        return { saint: record, count: 1 };
+      }
       return { saint: null, count: 0 };
     }
 
@@ -1807,6 +2161,34 @@ export async function getFeastOfDayFromDb(
     return { saint: record, count: rows.length };
   } catch (err) {
     console.warn('[LumenPax] Error consultando festividad del día en BD:', err);
+    const martEntry = getMartyrologyEntryByDate((dateMMDD || getTodayMMDD()).trim());
+    if (martEntry) {
+      const title = martEntry.titles[locale] || martEntry.titles['en'] || martEntry.titles['es'] || martEntry.canonical_name;
+      const formattedTitle = formatSaintTitle(title, locale);
+      return {
+        saint: {
+          id: martEntry.id,
+          canonical_name: martEntry.canonical_name,
+          feast_date: martEntry.feast_date,
+          category: martEntry.category,
+          image_url: null,
+          saints_translations: [{
+            language_code: locale,
+            title: formattedTitle,
+            biography: formatSaintBiography(martEntry.id, formattedTitle, null, locale),
+            patronage: formatSaintPatronage(martEntry.id, formattedTitle, null, locale),
+            prayer: formatSaintPrayer(martEntry.id, formattedTitle, null, locale),
+          }],
+          title: formattedTitle,
+          biography: formatSaintBiography(martEntry.id, formattedTitle, null, locale),
+          patronage: formatSaintPatronage(martEntry.id, formattedTitle, null, locale),
+          prayer: formatSaintPrayer(martEntry.id, formattedTitle, null, locale),
+          language_code: locale,
+          formattedDate: formatFeastDate(martEntry.feast_date, locale),
+        },
+        count: 1
+      };
+    }
     return { saint: null, count: 0 };
   }
 }
@@ -1996,6 +2378,7 @@ export function selectFeastOfDaySaint(
     userPatronTitle?: string | null;
     externalCelebrationTitle?: string | null;
     celebrationRank?: string | null;
+    locale?: string;
   }
 ): { todaySaint: SaintRecord; isExactToday: boolean; isPatronFallback: boolean; isExternal: boolean } {
   const cleanMMDD = (targetMMDD || getTodayMMDD()).trim();
@@ -2006,6 +2389,35 @@ export function selectFeastOfDaySaint(
     const marian = candidates.find(s => s.category === 'mariana');
     const picked = marian || candidates[Math.floor(Math.random() * candidates.length)] || candidates[0];
     return { todaySaint: picked, isExactToday: true, isPatronFallback: false, isExternal: false };
+  }
+
+  // 1b. Cobertura Perpetua: Martirologio Romano (366 días canónicos)
+  const martEntry = getMartyrologyEntryByDate(cleanMMDD);
+  if (martEntry) {
+    const activeLocale = options?.locale || 'es';
+    const title = martEntry.titles[activeLocale] || martEntry.titles['en'] || martEntry.titles['es'] || martEntry.canonical_name;
+    const formattedTitle = formatSaintTitle(title, activeLocale);
+    const martRecord: SaintRecord = {
+      id: martEntry.id,
+      canonical_name: martEntry.canonical_name,
+      feast_date: martEntry.feast_date,
+      category: martEntry.category,
+      image_url: null,
+      saints_translations: [{
+        language_code: activeLocale,
+        title: formattedTitle,
+        biography: formatSaintBiography(martEntry.id, formattedTitle, null, activeLocale),
+        patronage: formatSaintPatronage(martEntry.id, formattedTitle, null, activeLocale),
+        prayer: formatSaintPrayer(martEntry.id, formattedTitle, null, activeLocale),
+      }],
+      title: formattedTitle,
+      biography: formatSaintBiography(martEntry.id, formattedTitle, null, activeLocale),
+      patronage: formatSaintPatronage(martEntry.id, formattedTitle, null, activeLocale),
+      prayer: formatSaintPrayer(martEntry.id, formattedTitle, null, activeLocale),
+      language_code: activeLocale,
+      formattedDate: formatFeastDate(martEntry.feast_date, activeLocale),
+    };
+    return { todaySaint: martRecord, isExactToday: true, isPatronFallback: false, isExternal: false };
   }
 
   // 2. Celebración litúrgica externa obtenida de Calapi
@@ -2061,8 +2473,8 @@ export function selectFeastOfDaySaint(
 }
 
 
-function getLocalizedFallback(locale: string): SaintRecord[] {
-  return BASE_SAINTS_FALLBACK.map(s => {
+export function getLocalizedFallback(locale: string): SaintRecord[] {
+  const base = BASE_SAINTS_FALLBACK.map(s => {
     const title = formatSaintTitle(s.title, locale)
     const biography = formatSaintBiography(s.id, title, s.biography, locale)
     const patronage = formatSaintPatronage(s.id, title, s.patronage, locale)
@@ -2087,6 +2499,41 @@ function getLocalizedFallback(locale: string): SaintRecord[] {
       formattedDate: formatFeastDate(s.feast_date, locale)
     }
   })
+
+  const existingDates = new Set(base.map(r => r.feast_date))
+  for (const entry of ROMAN_MARTYROLOGY_366) {
+    if (!existingDates.has(entry.feast_date)) {
+      const title = entry.titles[locale] || entry.titles['en'] || entry.titles['es'] || entry.canonical_name
+      const formattedTitle = formatSaintTitle(title, locale)
+      const prayer = formatSaintPrayer(entry.id, formattedTitle, null, locale)
+      const biography = formatSaintBiography(entry.id, formattedTitle, null, locale)
+      const patronage = formatSaintPatronage(entry.id, formattedTitle, null, locale)
+
+      base.push({
+        id: entry.id,
+        canonical_name: entry.canonical_name,
+        feast_date: entry.feast_date,
+        category: entry.category,
+        image_url: null,
+        saints_translations: [{
+          language_code: locale,
+          title: formattedTitle,
+          biography,
+          patronage,
+          prayer
+        }],
+        title: formattedTitle,
+        biography,
+        patronage,
+        prayer,
+        language_code: locale,
+        formattedDate: formatFeastDate(entry.feast_date, locale)
+      })
+      existingDates.add(entry.feast_date)
+    }
+  }
+
+  return base
 }
 
 /**
@@ -2172,6 +2619,44 @@ async function fetchSaintByIdFromDb(id: string, locale: string = 'es'): Promise<
     }
 
     if (!data) {
+      const cleanId = id.trim();
+      const dateFromId = cleanId.startsWith('martyrology-')
+        ? cleanId.replace('martyrology-', '')
+        : (cleanId.length === 5 && cleanId.includes('-') ? cleanId : null);
+      const martEntry = (dateFromId ? getMartyrologyEntryByDate(dateFromId) : null) ||
+        ROMAN_MARTYROLOGY_366.find(m => m.id === cleanId || m.canonical_name.toLowerCase().includes(decodeURIComponent(cleanId).toLowerCase()));
+
+      if (martEntry) {
+        const title = martEntry.titles[locale] || martEntry.titles['en'] || martEntry.titles['es'] || martEntry.canonical_name;
+        const formattedTitle = formatSaintTitle(title, locale);
+        const prayer = formatSaintPrayer(martEntry.id, formattedTitle, null, locale);
+        const biography = formatSaintBiography(martEntry.id, formattedTitle, null, locale);
+        const patronage = formatSaintPatronage(martEntry.id, formattedTitle, null, locale);
+
+        const translationRecord: SaintTranslationRecord = {
+          language_code: locale,
+          title: formattedTitle,
+          biography,
+          patronage,
+          prayer
+        };
+
+        return {
+          id: martEntry.id,
+          canonical_name: martEntry.canonical_name,
+          feast_date: martEntry.feast_date,
+          category: martEntry.category,
+          image_url: null,
+          saints_translations: [translationRecord],
+          title: formattedTitle,
+          biography,
+          patronage,
+          prayer,
+          language_code: locale,
+          formattedDate: formatFeastDate(martEntry.feast_date, locale),
+        };
+      }
+
       const fallbackList = getLocalizedFallback(locale)
       return fallbackList.find(s => s.id === id || s.canonical_name.toLowerCase().includes(id.toLowerCase())) || null
     }
