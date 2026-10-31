@@ -996,7 +996,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    <span className={`text-[11px] font-mono ${isCurrentMystery ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-[#27272A] dark:text-[#D4D4D8]'}`}>
+                    <span className={`text-xs sm:text-sm font-mono ${isCurrentMystery ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-[#27272A] dark:text-[#D4D4D8]'}`}>
                       Misterio {mIdx + 1}
                     </span>
                   </button>
@@ -1013,7 +1013,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 {/* Grabado Sacro / Medallón Contemplativo del Misterio */}
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#D4AF37]/25 via-[#27272A] to-[#121214] border-2 border-[#D4AF37]/60 flex flex-col items-center justify-center shrink-0 shadow-[0_0_20px_rgba(212,175,55,0.25)] text-[#D4AF37]">
                   <RosaryIcon size={28} />
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest mt-0.5">
+                  <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest mt-0.5">
                     M · {activeDecadeIndex + 1}
                   </span>
                 </div>
@@ -1084,7 +1084,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                       triggerTactileFeedback(15);
                       setBeadIndex(Math.min(activeSequence.length - 1, targetBeadIdx));
                     }}
-                    className={`relative z-10 rounded-full transition-all duration-300 flex items-center justify-center font-mono text-[10px] font-bold cursor-pointer ${
+                    className={`relative z-10 rounded-full transition-all duration-300 flex items-center justify-center font-mono text-xs sm:text-sm font-bold cursor-pointer ${
                       isCurrent
                         ? 'w-8 h-8 sm:w-9 sm:h-9 text-[#121214] scale-110 shadow-[0_0_12px_#D4AF37] border-2 border-white'
                         : isPrayed

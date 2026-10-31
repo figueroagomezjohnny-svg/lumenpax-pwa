@@ -507,7 +507,7 @@ export default function SantoralClient({
                   <button 
                     key={cat}
                     onClick={() => setCategory(cat)}
-                    className={`flex-shrink-0 px-4 py-2 rounded-full text-xs font-semibold tracking-wide uppercase transition-colors min-h-[38px] cursor-pointer ${
+                    className={`flex-shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide uppercase transition-colors min-h-[38px] cursor-pointer ${
                       category === cat 
                         ? 'bg-[#EAE4D7] dark:bg-[#1c1c1e] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm' 
                         : 'bg-transparent text-[#27272A] dark:text-[#D4D4D8] border border-black/10 dark:border-zinc-800 hover:text-black dark:hover:text-zinc-200'
@@ -555,17 +555,17 @@ export default function SantoralClient({
                           className="w-2.5 h-2.5 rounded-full shrink-0 shadow-[0_0_8px_currentColor] animate-pulse" 
                           style={{ backgroundColor: activeLit.hex, color: activeLit.hex }} 
                         />
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#18181B] dark:text-[#F4F4F5] font-serif">
+                        <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#18181B] dark:text-[#F4F4F5] font-serif">
                           Hoy en la Iglesia Católica
                         </span>
-                        <span className="text-xs text-[#27272A] dark:text-[#D4D4D8] font-medium hidden sm:inline">
+                        <span className="text-xs sm:text-sm text-[#27272A] dark:text-[#D4D4D8] font-medium hidden sm:inline">
                           • {activeLit.formattedDate}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-1.5 shrink-0">
                         <span 
-                          className="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border"
+                          className="text-xs sm:text-sm font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md border"
                           style={{
                             backgroundColor: `${activeLit.hex}22`,
                             borderColor: `${activeLit.hex}50`,
@@ -575,7 +575,7 @@ export default function SantoralClient({
                           {activeLit.seasonName}
                         </span>
                         {activeLit.celebrationRank && (
-                          <span className="text-xs font-serif italic text-[#27272A] dark:text-[#D4D4D8] hidden sm:inline">
+                          <span className="text-xs sm:text-sm font-serif italic text-[#27272A] dark:text-[#D4D4D8] hidden sm:inline">
                             • {activeLit.celebrationRank}
                           </span>
                         )}
@@ -590,13 +590,13 @@ export default function SantoralClient({
                             ? ` · ${todayTitle}`
                             : ''}
                         </h3>
-                        <p className="text-sm text-[#27272A] dark:text-[#D4D4D8] mt-1 flex items-center gap-1.5">
+                        <p className="text-sm sm:text-base text-[#27272A] dark:text-[#D4D4D8] mt-1 flex items-center gap-1.5">
                           <span className="font-serif">Color litúrgico: {activeLit.colorName[locale || 'es'] || activeLit.colorName.es}</span>
-                          {activeLit.cycle && <span className="text-xs opacity-80">({activeLit.cycle})</span>}
+                          {activeLit.cycle && <span className="text-xs sm:text-sm opacity-80">({activeLit.cycle})</span>}
                         </p>
                       </div>
 
-                      <div className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] border border-black/5 dark:border-white/10 group-hover:border-[#D4AF37]/40 transition-colors">
+                      <div className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs sm:text-sm font-semibold text-[#78540B] dark:text-[#D4AF37] border border-black/5 dark:border-white/10 group-hover:border-[#D4AF37]/40 transition-colors">
                         <span>{sDict.view_season || "Ver tiempo"}</span>
                         <Info size={14} />
                       </div>
@@ -607,7 +607,7 @@ export default function SantoralClient({
                 {category === "Todos" && todaySaint && (
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <h2 className="text-xs uppercase tracking-wider text-[#27272A] dark:text-[#D4D4D8] font-bold flex items-center gap-2">
+                      <h2 className="text-xs sm:text-sm uppercase tracking-wider text-[#27272A] dark:text-[#D4D4D8] font-bold flex items-center gap-2">
                         <span 
                           className="w-2.5 h-2.5 rounded-full animate-pulse shadow-sm"
                           style={{ backgroundColor: activeLit?.hex || '#1D5A3A' }}
@@ -641,7 +641,7 @@ export default function SantoralClient({
 
                         <div className="flex justify-between items-start gap-3 mb-2">
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-1.5 mb-1 text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
+                            <div className="flex items-center gap-1.5 mb-1 text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
                               <Sparkles size={12} className="text-[#D4AF37]" />
                               <span>{sDict.liturgical_celebration || 'Celebración Litúrgica de la Iglesia Católica'}</span>
                             </div>
@@ -649,7 +649,7 @@ export default function SantoralClient({
                               {todayTitle}
                             </h3>
                           </div>
-                          <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 whitespace-nowrap shrink-0">
+                          <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 whitespace-nowrap shrink-0">
                             {todayFeastDate}
                           </span>
                         </div>
@@ -659,7 +659,7 @@ export default function SantoralClient({
                             <BookOpen size={14} className="text-[#D4AF37]" />
                             <span>{todayPatronage || activeLit?.seasonName || 'Tiempo Litúrgico'}</span>
                           </span>
-                          <span className="text-xs font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                          <span className="text-xs sm:text-sm font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                             <span>{sDict.view_liturgy_readings || 'Ver Liturgia y Lecturas'}</span>
                             <ChevronRight size={14} />
                           </span>
@@ -685,27 +685,27 @@ export default function SantoralClient({
                           <h3 className="font-serif text-lg sm:text-xl text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold">
                             {todayTitle}
                           </h3>
-                          <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+                          <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
                             {todayFeastDate}
                           </span>
                         </div>
 
                         {todayPatronage && (
-                          <p className="text-sm text-[#78540B] dark:text-[#D4AF37]/90 font-medium mb-1.5 flex items-center gap-1.5">
+                          <p className="text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37]/90 font-medium mb-1.5 flex items-center gap-1.5">
                             <Sparkles size={13} />
                             <span>{todayPatronage}</span>
                           </p>
                         )}
 
                         {todayBiography && (
-                          <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed italic">
+                          <p className="text-base sm:text-lg text-[#27272A] dark:text-[#D4D4D8] leading-relaxed italic">
                             &quot;{todayBiography}&quot;
                           </p>
                         )}
 
                         {todayPrayer && (
                           <div className="mt-3 pt-2.5 border-t border-[#D4AF37]/30">
-                            <div className="flex items-center gap-1.5 text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] mb-1.5">
+                            <div className="flex items-center gap-1.5 text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] mb-1.5">
                               <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión Completa"}</span>
                             </div>
                             <div className="text-lg text-[#18181B] dark:text-[#F4F4F5] font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/60 dark:bg-[#121214]/60 p-3.5 rounded-xl border border-[#D4AF37]/25">
@@ -752,12 +752,12 @@ export default function SantoralClient({
                       <h3 className={`font-serif text-base transition-colors line-clamp-2 leading-snug ${isLocal ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37]'}`}>
                         {title}
                       </h3>
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] shrink-0 bg-[#D4AF37]/10 px-2.5 py-1 rounded-full border border-[#D4AF37]/20 mt-0.5 inline-flex items-center justify-center text-center leading-none">
+                      <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] shrink-0 bg-[#D4AF37]/10 px-2.5 py-1 rounded-full border border-[#D4AF37]/20 mt-0.5 inline-flex items-center justify-center text-center leading-none">
                         {feastDate}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400 tracking-wide flex-wrap">
+                    <div className="flex items-center gap-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 tracking-wide flex-wrap">
                       <span className="capitalize">{catLabel}</span>
                       {patronage && (
                         <>
@@ -778,17 +778,17 @@ export default function SantoralClient({
                     </div>
 
                     {biography && (
-                      <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed italic mt-0.5">
+                      <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-relaxed italic mt-0.5">
                         &quot;{biography}&quot;
                       </p>
                     )}
 
                     {prayer && (
                       <div className="mt-2.5 pt-2 border-t border-[#D4AF37]/25">
-                        <div className="flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] mb-1">
+                        <div className="flex items-center gap-1 text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] mb-1">
                           <span>✦ {sDict.intercession_prayer || "Oración de Intercesión"}</span>
                         </div>
-                        <div className="text-xs text-zinc-800 dark:text-zinc-200 font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/50 dark:bg-[#121214]/50 p-2.5 rounded-lg border border-[#D4AF37]/20">
+                        <div className="text-base sm:text-lg text-zinc-800 dark:text-zinc-200 font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/50 dark:bg-[#121214]/50 p-2.5 rounded-lg border border-[#D4AF37]/20">
                           {prayer}
                         </div>
                       </div>
@@ -821,7 +821,7 @@ export default function SantoralClient({
                   <button
                     type="button"
                     onClick={handleClearSearch}
-                    className="mt-4 px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
+                    className="mt-4 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
                   >
                     {sDict.clear_search || "Limpiar búsqueda"}
                   </button>
@@ -845,15 +845,15 @@ export default function SantoralClient({
                   ✝
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-serif text-sm font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors">
+                  <h3 className="font-serif text-base font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors">
                     Oraciones del catecismo
                   </h3>
-                  <p className="text-[11px] text-zinc-600 dark:text-zinc-400 font-serif line-clamp-1">
+                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-serif line-clamp-1">
                     Rezar las 12 oraciones tradicionales de la Iglesia Católica
                   </p>
                 </div>
               </div>
-              <span className="text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] shrink-0">
+              <span className="text-sm sm:text-base font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] shrink-0">
                 Ver oraciones →
               </span>
             </button>
@@ -874,7 +874,7 @@ export default function SantoralClient({
                     {`Módulo 1 — ${MODULE_TITLES[locale]?.mod1 || MODULE_TITLES.es.mod1}`}
                   </h2>
                 </div>
-                <span className="text-xs font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
+                <span className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
                   {MODULE_TITLES[locale]?.mod1 || MODULE_TITLES.es.mod1}
                 </span>
               </div>
@@ -905,18 +905,18 @@ export default function SantoralClient({
                           <h3 className="font-serif text-base font-bold text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors line-clamp-2 leading-snug">
                             {title}
                           </h3>
-                          <span className="text-xs font-mono uppercase tracking-wider text-[#27272A] dark:text-[#D4D4D8] bg-black/5 dark:bg-white/5 px-2 py-0.5 rounded-full border border-black/5 dark:border-white/5">
+                          <span className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#27272A] dark:text-[#D4D4D8] bg-black/5 dark:bg-white/5 px-2 py-0.5 rounded-full border border-black/5 dark:border-white/5">
                             {prayer.latin_name}
                           </span>
                         </div>
                         {trans?.subtitle && (
-                          <p className="text-xs text-[#78540B] dark:text-[#D4AF37] font-medium font-serif mt-0.5">
+                          <p className="text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37] font-medium font-serif mt-0.5">
                             {trans.subtitle}
                           </p>
                         )}
                       </div>
 
-                      <span className="shrink-0 text-xs font-serif px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/20 font-medium">
+                      <span className="shrink-0 text-xs sm:text-sm font-serif px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/20 font-medium">
                         {momentBadge}
                       </span>
                     </div>
@@ -926,7 +926,7 @@ export default function SantoralClient({
                     </p>
 
                     <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5 gap-2" onClick={(e) => e.stopPropagation()}>
-                      <span className="text-xs text-[#27272A] dark:text-[#D4D4D8] font-serif flex items-center gap-1">
+                      <span className="text-sm sm:text-base text-[#27272A] dark:text-[#D4D4D8] font-serif flex items-center gap-1">
                         <BookOpen size={13} className="text-[#D4AF37]" />
                         <span>{sDict.read_prayer || "Rezar oración"}</span>
                       </span>
@@ -935,7 +935,7 @@ export default function SantoralClient({
                         <button
                           type="button"
                           onClick={(e) => toggleDevocionarioRoutine(prayer.id, 'morning', e)}
-                          className={`text-xs font-semibold px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 cursor-pointer ${
+                          className={`text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 cursor-pointer ${
                             inMorning
                               ? 'bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] border-[#D4AF37]'
                               : 'bg-black/5 dark:bg-white/5 text-[#27272A] dark:text-[#D4D4D8] border-transparent hover:border-[#D4AF37]/40'
@@ -949,7 +949,7 @@ export default function SantoralClient({
                         <button
                           type="button"
                           onClick={(e) => toggleDevocionarioRoutine(prayer.id, 'night', e)}
-                          className={`text-xs font-semibold px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 cursor-pointer ${
+                          className={`text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 cursor-pointer ${
                             inNight
                               ? 'bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] border-[#D4AF37]'
                               : 'bg-black/5 dark:bg-white/5 text-[#27272A] dark:text-[#D4D4D8] border-transparent hover:border-[#D4AF37]/40'
@@ -977,7 +977,7 @@ export default function SantoralClient({
                     {`Módulo 2 — ${MODULE_TITLES[locale]?.mod2 || MODULE_TITLES.es.mod2}`}
                   </h2>
                 </div>
-                <span className="text-xs font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
+                <span className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
                   {MODULE_TITLES[locale]?.mod2 || MODULE_TITLES.es.mod2}
                 </span>
               </div>
@@ -1005,12 +1005,12 @@ export default function SantoralClient({
                           {title}
                         </h3>
                         {trans?.subtitle && (
-                          <p className="text-xs text-[#78540B] dark:text-[#D4AF37] font-semibold font-serif mt-0.5">
+                          <p className="text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37] font-semibold font-serif mt-0.5">
                             {trans.subtitle}
                           </p>
                         )}
                       </div>
-                      <span className="shrink-0 text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/30 font-semibold">
+                      <span className="shrink-0 text-xs sm:text-sm font-mono px-2.5 py-0.5 rounded-full bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/30 font-semibold">
                         {MODULE_TITLES[locale]?.mod2 || MODULE_TITLES.es.mod2}
                       </span>
                     </div>
@@ -1020,11 +1020,11 @@ export default function SantoralClient({
                     </p>
 
                     <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5">
-                      <span className="text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+                      <span className="text-sm sm:text-base font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
                         <BookOpen size={14} className="text-[#D4AF37]" />
                         <span>Abrir oración completa →</span>
                       </span>
-                      <span className="text-xs font-mono text-[#27272A] dark:text-[#D4D4D8]">
+                      <span className="text-xs sm:text-sm font-mono text-[#27272A] dark:text-[#D4D4D8]">
                         {prayer.latin_name}
                       </span>
                     </div>
@@ -1044,7 +1044,7 @@ export default function SantoralClient({
                     {`Módulo 3 — ${MODULE_TITLES[locale]?.mod3 || MODULE_TITLES.es.mod3}`}
                   </h2>
                 </div>
-                <span className="text-xs font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
+                <span className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
                   {MODULE_TITLES[locale]?.mod3 || MODULE_TITLES.es.mod3}
                 </span>
               </div>
@@ -1065,7 +1065,7 @@ export default function SantoralClient({
                       <h3 className="font-serif text-base sm:text-lg font-bold text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors leading-snug">
                         {psalm.title}
                       </h3>
-                      <p className="text-xs text-[#78540B] dark:text-[#D4AF37] font-serif italic mt-0.5">
+                      <p className="text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37] font-serif italic mt-0.5">
                         «{psalm.latinTitle}» · {psalm.subtitle}
                       </p>
                     </div>
@@ -1078,11 +1078,11 @@ export default function SantoralClient({
                   )}
 
                   <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5">
-                    <span className="text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+                    <span className="text-sm sm:text-base font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
                       <BookOpen size={14} className="text-[#D4AF37]" />
                       <span>Rezar Salmo íntegro →</span>
                     </span>
-                    <span className="text-xs font-mono text-[#27272A] dark:text-[#D4D4D8]">
+                    <span className="text-xs sm:text-sm font-mono text-[#27272A] dark:text-[#D4D4D8]">
                       {psalm.verses.length} versículos
                     </span>
                   </div>
@@ -1168,9 +1168,9 @@ function PsalmDetailModal({
             className="px-3 py-2 -ml-1 text-[#18181B] dark:text-[#F4F4F5] transition-colors flex items-center gap-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 min-h-[44px] cursor-pointer active:scale-95"
           >
             <ChevronLeft size={20} className="text-[#D4AF37]" />
-            <span className="text-xs font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
+            <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
           </button>
-          <span className="text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] truncate max-w-[150px] sm:max-w-xs hidden xs:inline">
+          <span className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] truncate max-w-[150px] sm:max-w-xs hidden xs:inline">
             {moduleTitle}
           </span>
         </div>
@@ -1180,7 +1180,7 @@ function PsalmDetailModal({
           <button
             type="button"
             onClick={toggleAudio}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold tracking-wider transition-all border cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold tracking-wider transition-all border cursor-pointer flex items-center gap-1.5 ${
               isPlayingAudio
                 ? 'bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.35)] animate-pulse'
                 : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50'
@@ -1196,7 +1196,7 @@ function PsalmDetailModal({
           <button
             type="button"
             onClick={() => setPsalmInLatin(prev => !prev)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all border cursor-pointer ${
+            className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-bold tracking-wider transition-all border cursor-pointer ${
               psalmInLatin
                 ? 'bg-[#D4AF37] text-black border-[#D4AF37]'
                 : 'bg-black/5 dark:bg-white/5 text-[#18181B] dark:text-[#F4F4F5] border-black/10 dark:border-white/10'
@@ -1211,7 +1211,7 @@ function PsalmDetailModal({
       <main className="flex-1 overflow-y-auto p-6 pb-28">
         <div className="max-w-2xl mx-auto space-y-5">
           <div className="text-center space-y-1.5">
-            <span className="text-xs uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-block">
+            <span className="text-xs sm:text-sm uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-block">
               {moduleTitle}
             </span>
             <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#18181B] dark:text-[#F4F4F5]">
@@ -1224,7 +1224,7 @@ function PsalmDetailModal({
 
           {activePsalmData.antiphon && (
             <div className="p-4 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/35">
-              <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block mb-1">
+              <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block mb-1">
                 {psalmInLatin ? 'Antiphona' : 'Antífona Litúrgica'}
               </span>
               <p className="text-lg font-serif italic text-[#18181B] dark:text-[#F4F4F5] leading-relaxed">
@@ -1238,7 +1238,7 @@ function PsalmDetailModal({
             <button
               type="button"
               onClick={toggleAudio}
-              className={`px-4 py-2 rounded-full border text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-98 ${
+              className={`px-4 py-2 rounded-full border text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-98 ${
                 isPlayingAudio
                   ? 'bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-[0_0_16px_rgba(212,175,55,0.4)]'
                   : 'bg-[#EAE4D7] dark:bg-[#1c1c1f] border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/60'
@@ -1340,9 +1340,9 @@ function CatechismPrayerDetail({
             className="px-3 py-2 -ml-1 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-colors flex items-center gap-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 min-h-[44px] active:scale-95 cursor-pointer"
           >
             <ChevronLeft size={20} className="text-[#D4AF37]" />
-            <span className="text-xs font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
+            <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
           </button>
-          <span className="text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] truncate max-w-[150px] sm:max-w-xs hidden xs:inline">
+          <span className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] truncate max-w-[150px] sm:max-w-xs hidden xs:inline">
             {moduleTitle}
           </span>
         </div>
@@ -1352,7 +1352,7 @@ function CatechismPrayerDetail({
           <button
             type="button"
             onClick={toggleAudio}
-            className={`px-3 py-1.5 rounded-xl text-xs font-semibold tracking-wider transition-all border cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold tracking-wider transition-all border cursor-pointer flex items-center gap-1.5 ${
               isPlayingAudio
                 ? 'bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.35)] animate-pulse'
                 : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50'
@@ -1368,7 +1368,7 @@ function CatechismPrayerDetail({
           <button
             type="button"
             onClick={() => setUseLatin(prev => !prev)}
-            className={`px-3 py-1.5 rounded-xl text-xs font-mono font-bold tracking-wider transition-all border cursor-pointer ${
+            className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-bold tracking-wider transition-all border cursor-pointer ${
               useLatin
                 ? 'bg-[#D4AF37] text-black border-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.35)]'
                 : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50'
@@ -1388,7 +1388,7 @@ function CatechismPrayerDetail({
             </span>
           </div>
 
-          <span className="text-[11px] uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/25 mb-2 inline-flex items-center justify-center text-center leading-none">
+          <span className="text-xs sm:text-sm uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/25 mb-2 inline-flex items-center justify-center text-center leading-none">
             {moduleTitle}
           </span>
 
@@ -1405,7 +1405,7 @@ function CatechismPrayerDetail({
             <button
               type="button"
               onClick={() => onToggleRoutine(prayer.id, 'morning')}
-              className={`flex-1 py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`flex-1 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 inMorning
                   ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] shadow-sm'
                   : 'bg-[#EAE4D7] dark:bg-[#1c1c1f] border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/50'
@@ -1418,7 +1418,7 @@ function CatechismPrayerDetail({
             <button
               type="button"
               onClick={() => onToggleRoutine(prayer.id, 'night')}
-              className={`flex-1 py-2.5 px-3 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`flex-1 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
                 inNight
                   ? 'bg-[#D4AF37]/20 border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] shadow-sm'
                   : 'bg-[#EAE4D7] dark:bg-[#1c1c1f] border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/50'
@@ -1434,7 +1434,7 @@ function CatechismPrayerDetail({
             <button
               type="button"
               onClick={toggleAudio}
-              className={`px-4 py-2 rounded-full border text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-98 ${
+              className={`px-4 py-2 rounded-full border text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-sm active:scale-98 ${
                 isPlayingAudio
                   ? 'bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-[0_0_16px_rgba(212,175,55,0.4)]'
                   : 'bg-[#EAE4D7] dark:bg-[#1c1c1f] border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/60'
@@ -1454,10 +1454,10 @@ function CatechismPrayerDetail({
             <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#D4AF37] via-[#D4AF37]/60 to-transparent"></div>
             
             <div className="flex items-center justify-between mb-4 border-b border-[#D4AF37]/20 pb-2">
-              <span className="text-[11px] uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold">
+              <span className="text-xs sm:text-sm uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold">
                 {useLatin ? 'Textus Canonicus' : moduleTitle}
               </span>
-              <span className="text-[10px] text-zinc-500 font-mono">
+              <span className="text-xs sm:text-sm text-zinc-500 font-mono">
                 {useLatin ? 'Latina' : locale.toUpperCase()}
               </span>
             </div>

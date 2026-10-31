@@ -1229,7 +1229,7 @@ export default function AltarClient({
                     {sacredHour === 'mercy' && (
                       <Link
                         href={`/${locale}/rezo?m=coronilla`}
-                        className="px-3 py-1 rounded-full bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-[10px] uppercase tracking-wider transition-all inline-flex items-center justify-center text-center whitespace-nowrap leading-none shadow-2xs"
+                        className="px-3 py-1.5 rounded-full bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-xs sm:text-sm uppercase tracking-wider transition-all inline-flex items-center justify-center text-center whitespace-nowrap leading-none shadow-2xs"
                       >
                         {SACRED_HOUR_LABELS[locale]?.mercyAction || SACRED_HOUR_LABELS.es.mercyAction}
                       </Link>
@@ -1327,11 +1327,11 @@ export default function AltarClient({
 
                     <div className="text-left min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#27272A] dark:text-[#D4D4D8] font-serif">
+                        <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#27272A] dark:text-[#D4D4D8] font-serif">
                           Hoy en la Iglesia Católica:
                         </span>
                         <span 
-                          className="text-[10px] uppercase tracking-wider font-bold px-1.5 py-0.5 rounded border leading-none"
+                          className="text-xs sm:text-sm uppercase tracking-wider font-bold px-1.5 py-0.5 rounded border leading-none"
                           style={{
                             backgroundColor: `${liveLiturgy.hex}25`,
                             borderColor: `${liveLiturgy.hex}60`,
@@ -1341,22 +1341,22 @@ export default function AltarClient({
                           {liveLiturgy.seasonName}
                         </span>
                         {liveLiturgy.celebrationRank && (
-                          <span className="text-[11px] text-[#27272A] dark:text-[#D4D4D8] font-serif italic truncate">
+                          <span className="text-xs sm:text-sm text-[#27272A] dark:text-[#D4D4D8] font-serif italic truncate">
                             • {liveLiturgy.celebrationRank}
                           </span>
                         )}
                       </div>
-                      <p className="text-xs sm:text-sm font-serif font-bold text-[#18181B] dark:text-[#F4F4F5] truncate mt-0.5 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors">
+                      <p className="text-sm sm:text-base font-serif font-bold text-[#18181B] dark:text-[#F4F4F5] truncate mt-0.5 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors">
                         {liveLiturgy.celebrationTitle}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0 text-xs font-semibold text-[#27272A] dark:text-[#D4D4D8] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors pl-1">
-                    <span className="hidden sm:inline font-serif text-[11px] opacity-90">
+                    <span className="hidden sm:inline font-serif text-xs sm:text-sm opacity-90">
                       {liveLiturgy.colorName[locale] || liveLiturgy.colorName.es}
                     </span>
-                    <span className="text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 group-hover:border-[#D4AF37]/50 inline-flex items-center justify-center gap-1 font-sans leading-none">
+                    <span className="text-xs sm:text-sm px-2.5 py-0.5 rounded-full bg-black/5 dark:bg-white/10 text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 group-hover:border-[#D4AF37]/50 inline-flex items-center justify-center gap-1 font-sans leading-none">
                       <span>Conocer</span>
                       <Info size={11} />
                     </span>
@@ -1395,7 +1395,7 @@ export default function AltarClient({
                 <button
                   type="button"
                   onClick={() => handleGoToFicha('patron')}
-                  className="text-center leading-snug line-clamp-2 max-w-[115px] sm:max-w-[140px] lg:max-w-[160px] w-full text-xs lg:text-sm font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+                  className="text-center leading-snug line-clamp-2 max-w-[125px] sm:max-w-[150px] lg:max-w-[170px] w-full text-sm sm:text-base font-serif font-medium tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
                   title={`Ver ficha devocional de ${formatSaintTitle(patronTitle, locale)}`}
                 >
                   {formatSaintTitle(patronTitle, locale)}
@@ -1494,12 +1494,12 @@ export default function AltarClient({
                   {!candleLitVisual && !candleEmber && <div className="h-7 sm:h-10"></div>}
                   
                   <div className="w-8 sm:w-10 h-14 sm:h-20 bg-gradient-to-b from-[#FFFDF9] to-[#E5DFD3] dark:from-[#fdfbf7] dark:to-[#e3e1db] rounded-t-sm shadow-[0_4px_16px_rgba(212,175,55,0.25)] dark:shadow-[0_0_12px_rgba(212,175,55,0.15)] relative flex flex-col items-center justify-center border border-[#D8D0C0] dark:border-[#c8c6c0]">
-                     <span className="text-[#8c1c13] font-serif text-[9px] sm:text-[10px] leading-none mb-0.5 font-bold">Α</span>
+                     <span className="text-[#8c1c13] font-serif text-xs sm:text-sm leading-none mb-0.5 font-bold">Α</span>
                      <svg width="12" height="16" viewBox="0 0 22 34" fill="none" className="text-[#8c1c13] my-0.5 sm:w-[14px] sm:h-[20px]">
                        <rect x="10" y="0" width="2" height="34" fill="currentColor" />
                        <rect x="2" y="10" width="18" height="2" fill="currentColor" />
                      </svg>
-                     <span className="text-[#8c1c13] font-serif text-[9px] sm:text-[10px] leading-none mt-0.5 font-bold">Ω</span>
+                     <span className="text-[#8c1c13] font-serif text-xs sm:text-sm leading-none mt-0.5 font-bold">Ω</span>
                   </div>
                 </div>
               </div>
@@ -1532,7 +1532,7 @@ export default function AltarClient({
                 <button
                   type="button"
                   onClick={() => handleGoToFicha('marian')}
-                  className="text-center leading-snug line-clamp-2 max-w-[115px] sm:max-w-[140px] lg:max-w-[160px] w-full text-xs lg:text-sm font-serif tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+                  className="text-center leading-snug line-clamp-2 max-w-[125px] sm:max-w-[150px] lg:max-w-[170px] w-full text-sm sm:text-base font-serif font-medium tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
                   title={`Ver ficha devocional de ${formatSaintTitle(marianTitle, locale)}`}
                 >
                   {formatSaintTitle(marianTitle, locale)}
@@ -1624,7 +1624,7 @@ export default function AltarClient({
                       {rt.linked(candleLinked.text)}
                     </p>
                     {isNovenaBoundIntention(candleLinked.text) && (
-                      <p className="text-[11px] font-serif leading-relaxed text-zinc-800 dark:text-[#D4D4D8]">
+                      <p className="text-xs sm:text-sm font-serif leading-relaxed text-zinc-800 dark:text-[#D4D4D8]">
                         {rt.novenaNotice}
                       </p>
                     )}
@@ -1686,7 +1686,7 @@ export default function AltarClient({
                             <>{r.title}</>
                           )}
                         </p>
-                        <span className="text-[11px] text-[#D4AF37] font-serif block truncate mt-0.5">
+                        <span className="text-xs sm:text-sm text-[#D4AF37] font-serif block truncate mt-0.5">
                           {progress.isCompletedToday
                             ? (dict?.Reminders?.day_completed ? dict.Reminders.day_completed.replace('{day}', String(progress.currentDay)) : `✓ Día ${progress.currentDay} completado en paz`)
                             : (dict?.Reminders?.pending_commitment || "Compromiso de oración pendiente para hoy")}
@@ -1743,7 +1743,7 @@ export default function AltarClient({
                     {DEVOTIONAL_PANEL_TITLES[locale] || DEVOTIONAL_PANEL_TITLES.es}
                   </h3>
                 </div>
-                <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 sm:px-3 py-1 rounded-full border border-[#D4AF37]/25 inline-flex items-center justify-center text-center whitespace-nowrap leading-none shrink-0 shadow-2xs">
+                <span className="text-xs sm:text-sm uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 sm:px-3 py-1 rounded-full border border-[#D4AF37]/25 inline-flex items-center justify-center text-center whitespace-nowrap leading-none shrink-0 shadow-2xs">
                   {DAILY_PRAYER_BADGE_LABELS[locale] || DAILY_PRAYER_BADGE_LABELS.es}
                 </span>
               </div>
@@ -1759,10 +1759,10 @@ export default function AltarClient({
                   <div className="w-7 h-7 rounded-full bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs mx-auto">
                     <Sun size={15} className="text-[#78540B] dark:text-[#D4AF37]" />
                   </div>
-                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1 text-zinc-900 dark:text-[#F4F4F5] w-full block">
+                  <span className="font-bold font-serif text-sm sm:text-base leading-tight text-center px-1 text-zinc-900 dark:text-[#F4F4F5] w-full block">
                     {dict.Devocionario?.morning_title || "Oración de la Mañana"}
                   </span>
-                  <span className="text-[10px] sm:text-[11px] font-sans opacity-70 mt-1 text-center text-zinc-600 dark:text-[#A1A1AA] w-full block">
+                  <span className="text-xs sm:text-sm font-sans opacity-70 mt-1 text-center text-zinc-600 dark:text-[#A1A1AA] w-full block">
                     {dict.Devocionario?.morning_subtitle || "Al despertar"}
                   </span>
                 </Link>
@@ -1776,10 +1776,10 @@ export default function AltarClient({
                   <div className="w-7 h-7 rounded-full bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs mx-auto">
                     <Moon size={15} className="text-[#78540B] dark:text-[#D4AF37]" />
                   </div>
-                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1 text-zinc-900 dark:text-[#F4F4F5] w-full block">
+                  <span className="font-bold font-serif text-sm sm:text-base leading-tight text-center px-1 text-zinc-900 dark:text-[#F4F4F5] w-full block">
                     {dict.Devocionario?.night_title || "Oración de la Noche"}
                   </span>
-                  <span className="text-[10px] sm:text-[11px] font-sans opacity-70 mt-1 text-center text-zinc-600 dark:text-[#A1A1AA] w-full block">
+                  <span className="text-xs sm:text-sm font-sans opacity-70 mt-1 text-center text-zinc-600 dark:text-[#A1A1AA] w-full block">
                     {dict.Devocionario?.night_subtitle || "Antes de dormir"}
                   </span>
                 </Link>
@@ -1788,18 +1788,18 @@ export default function AltarClient({
               {/* VERSÍCULO DEL EVANGELIO DEL DÍA (LECCIONARIO OFICIAL) */}
               <div className="p-3.5 sm:p-4 rounded-xl bg-black/5 dark:bg-[#18181B] border border-[#D4AF37]/25 flex flex-col gap-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
-                    <Sparkles size={12} className="text-[#D4AF37]" />
+                  <span className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+                    <Sparkles size={13} className="text-[#D4AF37]" />
                     <span>{dict.Altar?.gospel_of_day || "Evangelio del Día"}</span>
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded border border-[#D4AF37]/30">
+                  <span className="text-xs sm:text-sm font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded border border-[#D4AF37]/30">
                     {dailyGospel.citation}
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm font-serif italic text-zinc-800 dark:text-[#F4F4F5] leading-relaxed">
                   &quot;{dailyGospel.verse}&quot;
                 </p>
-                <div className="flex items-center justify-between text-[10px] text-zinc-500 font-sans pt-1 border-t border-black/5 dark:border-white/5">
+                <div className="flex items-center justify-between text-xs sm:text-sm text-zinc-500 font-sans pt-1 border-t border-black/5 dark:border-white/5">
                   <span className="font-medium text-zinc-600 dark:text-zinc-400">
                     {dailyGospel.book} ({dailyGospel.citation})
                   </span>
@@ -1845,25 +1845,25 @@ export default function AltarClient({
 
               {/* Invitación Sacramental Solemne */}
               <div className="w-full text-center p-3 sm:p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[#D4AF37]/25 shadow-xs">
-                <h4 className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] leading-tight">
+                <h4 className="text-base sm:text-lg font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] leading-snug">
                   {dict.Altar?.sacramental_call_title || "La gracia sacramental te espera en el templo físico."}
                 </h4>
-                <p className="text-[11px] sm:text-xs font-serif text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mt-1.5 max-w-xs mx-auto">
+                <p className="text-sm sm:text-base font-serif text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mt-1.5 max-w-sm mx-auto">
                   {dict.Altar?.sacramental_call_desc || "LumenPax acompaña tu oración cotidiana, pero la plenitud de la vida cristiana vive en la Santa Misa, la Sagrada Comunión y el Sacramento de la Reconciliación (Confesión)."}
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-2 mt-2.5">
                   <button
                     type="button"
                     onClick={handleLocateNearbyChurch}
-                    className="inline-flex items-center justify-center gap-1.5 text-base font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] hover:text-amber-700 dark:hover:text-[#F3EFE6] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 px-4 py-2 rounded-full transition-all active:scale-95 shadow-xs cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 text-sm sm:text-base font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] hover:text-amber-700 dark:hover:text-[#F3EFE6] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 px-4 py-2 rounded-full transition-all active:scale-95 shadow-xs cursor-pointer"
                   >
-                    <MapPin size={15} className="text-[#78540B] dark:text-[#D4AF37] shrink-0" />
+                    <MapPin size={16} className="text-[#78540B] dark:text-[#D4AF37] shrink-0" />
                     <span>{dict.Altar?.find_church_btn || "[ 📍 Buscar Iglesia Católica Cercana ]"}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfessionModalOpen(true)}
-                    className="inline-flex items-center justify-center gap-1.5 text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] hover:text-amber-700 dark:hover:text-[#F3EFE6] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 px-3.5 py-1.5 rounded-full transition-all active:scale-95 shadow-xs cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 text-sm sm:text-base font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] hover:text-amber-700 dark:hover:text-[#F3EFE6] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 px-4 py-2 rounded-full transition-all active:scale-95 shadow-xs cursor-pointer"
                     title="Examen de Conciencia Breve estructurado según los 10 Mandamientos y el Catecismo"
                   >
                     <span>🕊️</span>
@@ -2033,7 +2033,7 @@ export default function AltarClient({
             </button>
             
             <div className="flex flex-col gap-0.5 mb-1">
-              <span className="text-[11px] uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+              <span className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
                 {pendingAction === 'cirio' && <Flame size={14} className="text-amber-500 fill-amber-500" />}
                 {pendingAction === 'rosario' && <RosaryIcon size={14} className="text-[#D4AF37]" />}
                 {pendingAction === 'novena' && <CalendarClock size={14} className="text-[#D4AF37]" />}
@@ -2084,7 +2084,7 @@ export default function AltarClient({
               {altarSheetTab === 'existing' ? (
                 <div className="space-y-3">
                   {/* Pestañas de grupo */}
-                  <div className="flex border-b border-black/10 dark:border-white/10 text-[11px] font-bold">
+                  <div className="flex border-b border-black/10 dark:border-white/10 text-xs sm:text-sm font-bold">
                     <button
                       type="button"
                       onClick={() => setAltarGroupTab('global')}
@@ -2144,10 +2144,10 @@ export default function AltarClient({
                                 : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40'
                             }`}
                           >
-                            <span className="text-[10px] uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
+                            <span className="text-xs sm:text-sm uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
                               {categories.find(c => c.id === cause.cat)?.label || 'Causa Universal'}
                             </span>
-                            <span className="text-xs font-serif font-bold text-zinc-900 dark:text-zinc-100 line-clamp-2">
+                            <span className="text-sm sm:text-base font-serif font-bold text-zinc-900 dark:text-zinc-100 line-clamp-2">
                               {cause.title}
                             </span>
                           </button>
@@ -2181,10 +2181,10 @@ export default function AltarClient({
                                   : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40'
                               }`}
                             >
-                              <span className="text-[10px] uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
+                              <span className="text-xs sm:text-sm uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
                                 {categories.find(c => c.id === item.category)?.label || 'Personal'}
                               </span>
-                              <span className="text-xs font-serif italic text-zinc-900 dark:text-zinc-100 line-clamp-2">
+                              <span className="text-sm sm:text-base font-serif italic text-zinc-900 dark:text-zinc-100 line-clamp-2">
                                 &quot;{item.text}&quot;
                               </span>
                             </button>
@@ -2222,10 +2222,10 @@ export default function AltarClient({
                                   : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40'
                               }`}
                             >
-                              <span className="text-[10px] uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
+                              <span className="text-xs sm:text-sm uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
                                 Círculo Cerrado
                               </span>
-                              <span className="text-xs font-serif font-bold text-zinc-900 dark:text-zinc-100 line-clamp-2">
+                              <span className="text-sm sm:text-base font-serif font-bold text-zinc-900 dark:text-zinc-100 line-clamp-2">
                                 {circle.title}
                               </span>
                             </button>
@@ -2339,7 +2339,7 @@ export default function AltarClient({
                     ? (dict?.Altar?.candle_lit_title || "Cirio Encendido en tu Altar")
                     : (dict?.Altar?.novena_started_title || "Novenario Encomendado")}
                 </h3>
-                <span className="text-[11px] text-zinc-600 dark:text-zinc-400 font-medium">
+                <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-medium">
                   {calendarConfirmation.type === 'cirio'
                     ? "Tu ofrenda arde ante el Señor y los santos"
                     : "9 días de oración constante"}
@@ -2349,7 +2349,7 @@ export default function AltarClient({
 
             {calendarConfirmation.description && (
               <div className="bg-[#EAE4D7] dark:bg-black/40 border border-black/5 dark:border-white/5 rounded-2xl p-4 my-4">
-                <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block mb-1">
+                <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block mb-1">
                   Intención Encomendada:
                 </span>
                 <p className="text-xs sm:text-sm italic text-zinc-800 dark:text-zinc-200 font-serif leading-relaxed">
@@ -2523,12 +2523,12 @@ export default function AltarClient({
 
                   {embedAccordionOpen && (
                     <div className="mt-2 p-3 rounded-2xl bg-black/5 dark:bg-black/40 border border-[#D4AF37]/30 space-y-2.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                      <p className="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
+                      <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
                         {embedLabels.desc}
                       </p>
 
                       <div className="relative">
-                        <pre className="p-2.5 rounded-xl bg-[#121214] border border-[#27272A] text-[10px] font-mono text-[#D4AF37] overflow-x-auto whitespace-pre-wrap break-all select-all leading-tight">
+                        <pre className="p-2.5 rounded-xl bg-[#121214] border border-[#27272A] text-xs font-mono text-[#D4AF37] overflow-x-auto whitespace-pre-wrap break-all select-all leading-tight">
                           {`<iframe src="https://lumenpax.com/${locale}/embed/altar" width="320" height="180" frameborder="0" style="border:none;border-radius:16px;overflow:hidden;" title="LumenPax — Altar Litúrgico"></iframe>`}
                         </pre>
                       </div>
@@ -2570,7 +2570,7 @@ export default function AltarClient({
               <Flame size={32} className="text-[#D4AF37] animate-pulse" />
             </div>
 
-            <span className="block text-[10px] uppercase font-bold tracking-[0.25em] text-[#D4AF37] mb-2">
+            <span className="block text-xs sm:text-sm uppercase font-bold tracking-[0.25em] text-[#D4AF37] mb-2">
               {custodyTexts.altarModal.badge}
             </span>
 
@@ -2678,41 +2678,44 @@ export default function AltarClient({
 
       {/* MENÚ DE AJUSTES Y PREFERENCIAS DEL ALTAR (SUPERFICIE 100% SÓLIDA Y OPACA) */}
       {settingsMenuOpen && (
-        <div className="fixed inset-0 z-[120] pointer-events-auto">
+        <div className="fixed inset-0 z-[140] pointer-events-auto">
           {/* Backdrop para cerrar al hacer clic afuera con oscurecimiento completo de la pantalla */}
           <div
-            className="fixed inset-0 bg-black/60 dark:bg-black/75 transition-opacity duration-200"
+            className="fixed inset-0 bg-black/75 dark:bg-black/85 backdrop-blur-xs transition-opacity duration-200 z-[140]"
             onClick={() => setSettingsMenuOpen(false)}
             aria-hidden="true"
           />
 
-          {/* Menú flotante alineado debajo del icono de Ajustes con fondo 100% sólido y opaco */}
-          <div className="fixed top-14 right-3 sm:right-6 z-[130]">
+          {/* Menú flotante alineado debajo del icono de Ajustes con superficie 100% sólida y opaca (sin traslucidez) */}
+          <div className="fixed top-16 right-3 sm:right-6 z-[150]">
             <div 
               role="dialog"
               aria-modal="true"
               aria-label={SETTINGS_MODAL_TITLES[locale] || "Ajustes del Altar"}
-              className="w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-[#FAF7F0] dark:bg-[#18181B] border-2 border-[#D4AF37] shadow-[0_25px_60px_rgba(0,0,0,0.95)] p-3.5 flex flex-col gap-3 text-left animate-in fade-in zoom-in-95 duration-150"
-              style={{ backgroundColor: 'var(--color-surface-menu, #18181B)' }}
+              className="w-76 max-w-[calc(100vw-1.5rem)] rounded-2xl surface-menu-opaque bg-[#FAF7F0] dark:bg-[#18181B] border-2 border-[#D4AF37] shadow-[0_25px_60px_rgba(0,0,0,0.95)] p-4 flex flex-col gap-3.5 text-left animate-in fade-in zoom-in-95 duration-150 isolate"
+              style={{
+                backgroundColor: 'var(--color-surface-menu, #18181B)',
+                opacity: 1,
+              }}
             >
               {/* Encabezado del menú */}
               <div className="flex items-center justify-between pb-2 border-b border-[#E5DFD3] dark:border-white/10">
-                <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
+                <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
                   {SETTINGS_MODAL_TITLES[locale] || dict.Settings?.modal_title || "Ajustes del Altar"}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSettingsMenuOpen(false)}
-                  className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-0.5 rounded-lg cursor-pointer"
+                  className="text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200 p-1.5 rounded-lg cursor-pointer hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                   aria-label="Cerrar menú"
                 >
-                  <X size={14} />
+                  <X size={16} />
                 </button>
               </div>
 
               {/* 1. Selector de Tema (Luna / Sol) */}
-              <div className="flex items-center justify-between gap-3 px-1">
-                <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              <div className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">
+                <span className="text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200">
                   {dict.Settings?.theme || "Luz & Sombra"}
                 </span>
                 <ThemeToggle />
@@ -2725,18 +2728,18 @@ export default function AltarClient({
                   setSettingsMenuOpen(false);
                   setRemindersModalOpen(true);
                 }}
-                className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left"
+                className="flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left active:scale-98"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <Bell size={16} className={activeReminders.some(r => r.enabled) ? "text-[#78540B] dark:text-[#D4AF37]" : "text-zinc-500"} />
                   <span className="font-medium">
-                    {dict?.Reminders?.reminders_panel_title || "Recordatorios"}
+                    {dict?.Reminders?.reminders_panel_title || "Recordatorios de Oración"}
                   </span>
                 </div>
                 {activeReminders.some(r => r.enabled && !calculateReminderProgress(r).isCompletedToday) ? (
-                  <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] animate-pulse" />
                 ) : (
-                  <span className="text-[10px] text-zinc-400">
+                  <span className="text-xs text-zinc-400 font-medium">
                     {activeReminders.filter(r => r.enabled).length > 0 ? `${activeReminders.filter(r => r.enabled).length} act.` : "Configurar"}
                   </span>
                 )}
@@ -2749,22 +2752,22 @@ export default function AltarClient({
                   setSettingsMenuOpen(false);
                   setSanctuaryGuideOpen(true);
                 }}
-                className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 text-xs text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left"
+                className="flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/5 dark:border-white/5 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left active:scale-98"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                   <HelpCircle size={16} className="text-[#78540B] dark:text-[#D4AF37]" />
                   <span className="font-medium">
                     {SANCTUARY_GUIDE_MENU_LABELS[locale] || SANCTUARY_GUIDE_MENU_LABELS.es}
                   </span>
                 </div>
-                <span className="text-[10px] text-[#78540B] dark:text-[#D4AF37] font-serif font-bold">
+                <span className="text-xs text-[#78540B] dark:text-[#D4AF37] font-serif font-bold">
                   ❓
                 </span>
               </button>
 
               {/* 4. Selector de Idioma */}
-              <div className="flex items-center justify-between gap-3 px-1 pt-1 border-t border-[#E5DFD3] dark:border-white/10">
-                <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300">
+              <div className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">
+                <span className="text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-200">
                   {dict.Settings?.language || "Idioma"}
                 </span>
                 <LanguageSelector currentLocale={locale} />

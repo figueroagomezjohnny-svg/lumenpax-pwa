@@ -153,7 +153,7 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
               <span className="font-serif font-bold text-xl tracking-wider text-zinc-900 dark:text-[#F4F4F5] leading-none truncate">
                 LumenPax
               </span>
-              <span className="text-[10px] uppercase tracking-widest font-sans font-bold text-[#78540B] dark:text-[#D4AF37] mt-1.5 leading-none truncate">
+              <span className="text-xs uppercase tracking-widest font-sans font-bold text-[#78540B] dark:text-[#D4AF37] mt-1.5 leading-none truncate">
                 Altar Litúrgico
               </span>
             </div>
@@ -192,10 +192,10 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
         {/* Al pie de la barra lateral izquierda: Módulo Santuario en Navegador (Modo Retiro & Sincronización Móvil) */}
         <div className="p-3 m-3 rounded-xl bg-[#F3EFE6]/70 dark:bg-[#27272A]/60 border border-[#D4AF37]/30 flex flex-col gap-2 shadow-xs transition-colors">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+            <span className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
               <span>{settingsDict?.browser_sanctuary_title || dict?.browser_sanctuary_title || "Santuario en Navegador"}</span>
             </span>
-            <span className="text-[9px] font-mono text-zinc-600 dark:text-zinc-400 font-semibold bg-black/5 dark:bg-white/5 px-1.5 py-0.5 rounded border border-black/5 dark:border-white/5">
+            <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400 font-semibold bg-black/5 dark:bg-white/5 px-1.5 py-0.5 rounded border border-black/5 dark:border-white/5">
               Web
             </span>
           </div>
@@ -210,7 +210,7 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
             >
               <div className="flex items-center gap-2 min-w-0">
                 <Smartphone size={14} className="text-[#D4AF37] shrink-0" />
-                <span className="truncate text-[11px] font-sans font-medium">
+                <span className="truncate text-xs font-sans font-medium">
                   {settingsDict?.sync_phone_btn || dict?.sync_phone_btn || "Llevar a mi Móvil"}
                 </span>
               </div>
@@ -256,7 +256,7 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
                   strokeWidth={active ? 2.5 : 2}
                   className={active ? 'text-[#78540B] dark:text-[#D4AF37]' : ''}
                 />
-                <span className="text-[11px] font-semibold tracking-wide text-center truncate max-w-full w-full block px-0.5">
+                <span className="text-xs font-medium tracking-wide text-center truncate max-w-full w-full block px-0.5">
                   {item.label}
                 </span>
               </Link>

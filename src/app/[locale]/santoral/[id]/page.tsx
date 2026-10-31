@@ -80,13 +80,13 @@ export default async function SaintDevotionPage({
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <Link
             href={`/${locale}/santoral`}
-            className="flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1.5 px-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95"
+            className="flex items-center gap-1 text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1.5 px-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95"
           >
             <ChevronLeft size={18} className="text-[#D4AF37]" />
             <span>{sDict.back_to_saints || "Volver al Santoral"}</span>
           </Link>
 
-          <span className="text-[11px] uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3.5 py-1 rounded-full border border-[#D4AF37]/30 flex items-center justify-center text-center leading-snug shrink-0">
+          <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3.5 py-1 rounded-full border border-[#D4AF37]/30 flex items-center justify-center text-center leading-snug shrink-0">
             {catLabel}
           </span>
         </div>
@@ -96,7 +96,7 @@ export default async function SaintDevotionPage({
         {/* 1. ENCABEZADO */}
         <header className="flex flex-col items-center text-center">
           {/* Festividad */}
-          <div className="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-semibold mb-2 bg-[#D4AF37]/10 px-3.5 py-1 rounded-full border border-[#D4AF37]/25">
+          <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-semibold mb-2 bg-[#D4AF37]/10 px-3.5 py-1 rounded-full border border-[#D4AF37]/25">
             <Calendar size={13} />
             <span>{saint.formattedDate}</span>
           </div>
@@ -108,7 +108,7 @@ export default async function SaintDevotionPage({
 
           {/* Patronazgo traducido */}
           {saintPatronage && (
-            <p className="text-sm sm:text-base font-serif italic text-[#57534E] dark:text-[#A1A1AA] max-w-md leading-relaxed">
+            <p className="text-base sm:text-lg font-serif italic text-[#57534E] dark:text-[#A1A1AA] max-w-md leading-relaxed">
               {saintPatronage}
             </p>
           )}
@@ -153,7 +153,7 @@ export default async function SaintDevotionPage({
             {/* Bloque de texto para la Hagiografía / Biografía */}
             {saintBiography && (
               <section className="bg-[#F3EFE6] dark:bg-[#18181B] p-5 sm:p-7 rounded-2xl border border-black/5 dark:border-white/5 shadow-sm">
-                <h2 className="text-xs uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold mb-3 flex items-center gap-2">
+                <h2 className="text-xs sm:text-sm uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold mb-3 flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37]" />
                   <span>{sDict.hagiography_header || "Hagiografía y Vida"}</span>
                 </h2>
@@ -167,7 +167,7 @@ export default async function SaintDevotionPage({
             {saintPrayer && (
               <section className="p-6 sm:p-8 rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 shadow-xl relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#D4AF37] via-[#D4AF37]/60 to-transparent" />
-                <h2 className="text-xs uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold mb-3 text-center flex items-center justify-center gap-2">
+                <h2 className="text-xs sm:text-sm uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold mb-3 text-center flex items-center justify-center gap-2">
                   <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión ✦"}</span>
                 </h2>
                 <div className="font-serif text-center italic text-zinc-900 dark:text-[#F4F4F5] text-base sm:text-lg leading-relaxed whitespace-pre-line max-w-lg mx-auto">

@@ -826,31 +826,31 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   const provisionalAvailable = Math.max(0, 10 - (poolUsage.provisional_45d || 0));
 
   return (
-    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-background text-text-main pb-28 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main">
+    <main className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-background text-text-main pb-28 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main overscroll-x-none">
       {/* Barra Superior Litúrgica Adaptativa */}
-      <nav className="sticky top-0 z-30 bg-background/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-3 sm:px-4 py-2.5 sm:py-3 transition-colors w-full max-w-full overflow-hidden">
-        <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3 w-full">
+      <nav className="sticky top-0 z-30 bg-background/95 dark:bg-[#121214]/95 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-3 sm:px-4 py-2 sm:py-2.5 transition-colors w-full max-w-full overflow-hidden">
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3 w-full min-w-0">
           <Link
             href={`/${locale}`}
             className="flex items-center gap-1 sm:gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1 px-2 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 active:scale-95 shrink-0"
           >
             <ChevronLeft size={18} className="text-[#D4AF37] shrink-0" />
-            <span className="hidden md:inline">{cDict.back_to_altar || "Volver al Altar"}</span>
-            <span className="md:hidden font-serif">Altar</span>
+            <span className="hidden sm:inline">{cDict.back_to_altar || "Volver al Altar"}</span>
+            <span className="sm:hidden font-serif">Altar</span>
           </Link>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 min-w-0">
             <button
               type="button"
               onClick={() => setSanctuaryGuideOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] px-2 sm:px-2.5 py-1 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 transition-colors cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] px-2 sm:px-2.5 py-1 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 transition-colors cursor-pointer active:scale-95 shrink-0"
               title={HOW_IT_WORKS_LABELS[locale] || HOW_IT_WORKS_LABELS.es}
             >
-              <HelpCircle size={15} className="text-[#D4AF37]" />
+              <HelpCircle size={15} className="text-[#D4AF37] shrink-0" />
               <span className="hidden sm:inline">{HOW_IT_WORKS_LABELS[locale] || HOW_IT_WORKS_LABELS.es}</span>
             </button>
-            <span className="hidden md:inline-flex text-[9px] sm:text-[10px] uppercase tracking-wider md:tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#D4AF37]/30 items-center justify-center text-center leading-none shadow-2xs shrink-0 whitespace-nowrap">
-              <span>{cDict.title || "Custodia & Sostenimiento"}</span>
+            <span className="hidden md:inline-flex text-[9px] sm:text-[10px] uppercase tracking-wider md:tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#D4AF37]/30 items-center justify-center text-center leading-none shadow-2xs shrink-0 max-w-[200px] truncate">
+              <span className="truncate">{cDict.title || "Custodia & Sostenimiento"}</span>
             </span>
           </div>
         </div>

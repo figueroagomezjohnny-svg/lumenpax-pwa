@@ -451,7 +451,7 @@ export default function ComunidadClient({
         >
           <div className="bg-surface dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 rounded-full px-4 py-2 flex items-center gap-2.5 cursor-pointer transition-all shadow-sm">
             <span className="text-xs text-zinc-600 dark:text-zinc-400">Identificado como: <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">{userName || "Invitado"}</strong></span>
-            <span className="text-[11px] text-[#78540B] dark:text-[#D4AF37] uppercase font-bold tracking-wider underline">Editar</span>
+            <span className="text-xs sm:text-sm text-[#78540B] dark:text-[#D4AF37] uppercase font-bold tracking-wider underline">Editar</span>
           </div>
         </div>
       )}
@@ -682,10 +682,10 @@ export default function ComunidadClient({
                   className="w-4 h-4 rounded text-[#D4AF37] focus:ring-[#D4AF37] accent-[#D4AF37]"
                 />
                 <div className="flex flex-col">
-                  <span className="text-xs font-semibold text-zinc-800 dark:text-zinc-200">
+                  <span className="text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200">
                     Proponer para Novenario Comunitario
                   </span>
-                  <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                  <span className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
                     9 días de intercesión conjunta con los fieles
                   </span>
                 </div>
@@ -734,7 +734,7 @@ export default function ComunidadClient({
                 &quot;{activeIntention.description || activeIntention.title}&quot;
               </p>
               {activeIntention.author && (
-                <span className="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mt-2">
+                <span className="block text-xs sm:text-sm font-semibold text-zinc-500 dark:text-zinc-400 mt-2">
                   — {activeIntention.author}
                 </span>
               )}
@@ -752,7 +752,7 @@ export default function ComunidadClient({
                         ? (dict.Altar?.light_candle || "Oración de Altar (Cirio)") 
                         : (dict.Community?.start_novena || "Compromiso de Novenario")}
                     </h4>
-                    <span className="text-[11px] text-zinc-600 dark:text-zinc-400">
+                    <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
                       9 días de oración constante e intercesión litúrgica
                     </span>
                   </div>
@@ -810,7 +810,7 @@ export default function ComunidadClient({
                   </div>
                   <div className="text-left">
                     <div className="font-bold">{dict.Altar?.light_candle || "Encender Cirio"}</div>
-                    <div className="text-[11px] opacity-80 font-normal">Ofrece la llama de la fe en tu altar</div>
+                    <div className="text-xs sm:text-sm opacity-80 font-normal">Ofrece la llama de la fe en tu altar</div>
                   </div>
                 </button>
 
@@ -823,7 +823,7 @@ export default function ComunidadClient({
                   </div>
                   <div className="text-left">
                     <div className="font-bold text-[#78540B] dark:text-[#D4AF37]">{dict.Altar?.pray_rosary || "Santo Rosario"}</div>
-                    <div className="text-[11px] text-zinc-600 dark:text-zinc-400 font-normal">Dedica esta oración a esta intención</div>
+                    <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal">Dedica esta oración a esta intención</div>
                   </div>
                 </button>
 
@@ -836,7 +836,7 @@ export default function ComunidadClient({
                   </div>
                   <div className="text-left">
                     <div className="font-bold text-[#78540B] dark:text-[#D4AF37]">{dict.Community?.start_novena || "Iniciar Novenario"}</div>
-                    <div className="text-[11px] text-zinc-600 dark:text-zinc-400 font-normal">9 días de oración constante</div>
+                    <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal">9 días de oración constante</div>
                   </div>
                 </button>
 
