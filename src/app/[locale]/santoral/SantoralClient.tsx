@@ -1174,7 +1174,7 @@ function PsalmDetailModal({
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
   }, [handleClose]);
@@ -1334,7 +1334,7 @@ function CatechismPrayerDetail({
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
   }, [handleClose]);

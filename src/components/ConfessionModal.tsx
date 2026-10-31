@@ -25,7 +25,7 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
     }
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "unset";
+      document.body.style.overflow = "";
     };
   }, [isOpen, onClose]);
 
