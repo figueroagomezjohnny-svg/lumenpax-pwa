@@ -767,7 +767,14 @@ export default function BunkerAdminPage() {
     : '';
 
   const filteredModerationIntentions = intentions.filter((i) => {
-    if (moderationCatFilter !== 'all' && i.category_key !== moderationCatFilter) return false;
+    if (moderationCatFilter === 'flagged') {
+      const isFlagged =
+        (i.translations_json as any)?.moderation_status === 'flagged' ||
+        (typeof (i.translations_json as any)?.reports_count === 'number' && (i.translations_json as any).reports_count >= 3);
+      if (!isFlagged) return false;
+    } else if (moderationCatFilter !== 'all' && i.category_key !== moderationCatFilter) {
+      return false;
+    }
     if (moderationSearch.trim()) {
       const q = moderationSearch.toLowerCase();
       const matchTitle = (i.title || '').toLowerCase().includes(q);
@@ -1125,6 +1132,7 @@ export default function BunkerAdminPage() {
                   className="bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#D4AF37]"
                 >
                   <option value="all">Todas las categorías</option>
+                  <option value="flagged">⚠️ En Revisión Humana (Reportadas)</option>
                   {Object.entries(CATEGORY_LABELS).map(([k, label]) => (
                     <option key={k} value={k}>
                       {label}
@@ -1166,6 +1174,11 @@ export default function BunkerAdminPage() {
                       }`}>
                         {item.is_public ? 'Pública' : 'Oculta'}
                       </span>
+                      {((item.translations_json as any)?.moderation_status === 'flagged' || Number((item.translations_json as any)?.reports_count) >= 3) && (
+                        <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full flex items-center gap-1">
+                          <span>⚠️ Revisión Humana ({Number((item.translations_json as any)?.reports_count) || 3} rep.)</span>
+                        </span>
+                      )}
                       <span className="text-xs text-zinc-500">
                         {new Date(item.created_at).toLocaleDateString()}
                       </span>

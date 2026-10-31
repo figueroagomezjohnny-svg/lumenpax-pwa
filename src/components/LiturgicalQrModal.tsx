@@ -113,12 +113,12 @@ export default function LiturgicalQrModal({
           </button>
         </div>
 
-        {/* Título y Subtítulo */}
+        {/* Título y Subtítulo con Contraste Litúrgico Óptimo */}
         <div className="space-y-2 mb-3 text-center">
           <h3 className="font-serif font-bold text-xl sm:text-2xl text-[#F4F4F5] tracking-tight">
             {title}
           </h3>
-          <p className="text-sm sm:text-base text-zinc-200 dark:text-zinc-200 font-sans leading-relaxed max-w-sm mx-auto">
+          <p className="text-sm sm:text-base text-zinc-100 dark:text-zinc-100 font-sans font-normal leading-relaxed max-w-sm mx-auto !opacity-100">
             {subtitle}
           </p>
         </div>

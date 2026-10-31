@@ -686,3 +686,45 @@ export async function upsertSaintTranslationAction(input: UpsertSaintTranslation
     return { success: false, error: 'Error inesperado al guardar la traducción' };
   }
 }
+
+/**
+ * Acciones para Gestión de Códigos QR Institucionales / Parroquiales por Lote
+ * Revocabilidad Pastoral: Al revocar o rotar, los feligreses previos conservan su acceso.
+ */
+export async function getParishBatchesAction() {
+  const isAuthorized = await verifyAdminSession();
+  if (!isAuthorized) {
+    return { success: false, error: 'No autorizado', data: [] };
+  }
+  const { listAllParishBatches } = await import('@/lib/parishBatches');
+  const batches = await listAllParishBatches();
+  return { success: true, data: batches };
+}
+
+export async function createParishBatchAction(input: {
+  batch_code: string;
+  parish_name: string;
+  creator_key?: string;
+}) {
+  const isAuthorized = await verifyAdminSession();
+  if (!isAuthorized) {
+    return { success: false, error: 'No autorizado' };
+  }
+  const { registerParishBatch } = await import('@/lib/parishBatches');
+  const created = await registerParishBatch(input);
+  return { success: true, batch: created };
+}
+
+export async function revokeOrRotateParishBatchAction(
+  batchCode: string,
+  newCode?: string
+) {
+  const isAuthorized = await verifyAdminSession();
+  if (!isAuthorized) {
+    return { success: false, error: 'No autorizado' };
+  }
+  const { revokeOrRotateParishBatch } = await import('@/lib/parishBatches');
+  const result = await revokeOrRotateParishBatch(batchCode, newCode);
+  return { success: result.ok, newBatchCode: result.newBatchCode };
+}
+

@@ -826,30 +826,32 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   const provisionalAvailable = Math.max(0, 10 - (poolUsage.provisional_45d || 0));
 
   return (
-    <main className="min-h-screen bg-background text-text-main pb-28 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main">
+    <main className="min-h-screen w-full max-w-full overflow-x-hidden bg-background text-text-main pb-28 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main">
       {/* Barra Superior Litúrgica Adaptativa */}
-      <nav className="sticky top-0 z-30 bg-background/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-4 py-3 transition-colors">
-        <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <nav className="sticky top-0 z-30 bg-background/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-3 sm:px-4 py-2.5 sm:py-3 transition-colors">
+        <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
           <Link
             href={`/${locale}`}
-            className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1 px-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 active:scale-95"
+            className="flex items-center gap-1 sm:gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1 px-2 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 active:scale-95 shrink-0"
           >
-            <ChevronLeft size={18} className="text-[#D4AF37]" />
-            <span>{cDict.back_to_altar || "Volver al Altar"}</span>
+            <ChevronLeft size={18} className="text-[#D4AF37] shrink-0" />
+            <span className="hidden xs:inline">{cDict.back_to_altar || "Volver al Altar"}</span>
+            <span className="xs:hidden">Altar</span>
           </Link>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setSanctuaryGuideOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] px-2.5 py-1 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 transition-colors cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] px-2 sm:px-2.5 py-1 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 transition-colors cursor-pointer active:scale-95"
               title={HOW_IT_WORKS_LABELS[locale] || HOW_IT_WORKS_LABELS.es}
             >
               <HelpCircle size={15} className="text-[#D4AF37]" />
               <span className="hidden sm:inline">{HOW_IT_WORKS_LABELS[locale] || HOW_IT_WORKS_LABELS.es}</span>
             </button>
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-wider sm:tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1.5 rounded-full border border-[#D4AF37]/30 inline-flex flex-col items-center justify-center text-center leading-tight shrink-0 shadow-2xs">
-              <span>{cDict.title || "Custodia & Sostenimiento"}</span>
+            <span className="text-[9px] sm:text-[10px] uppercase tracking-wider md:tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-none shadow-2xs shrink-0 whitespace-nowrap">
+              <span className="hidden md:inline">{cDict.title || "Custodia & Sostenimiento"}</span>
+              <span className="md:hidden">Custodia</span>
             </span>
           </div>
         </div>
@@ -890,7 +892,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   onClick={handleLogoutTeam}
                   className="bg-[#EAE4D7] dark:bg-zinc-800 hover:bg-[#DDD6C8] dark:hover:bg-zinc-700 text-[#1C1917] dark:text-zinc-300 font-medium px-3.5 py-2.5 rounded-xl text-xs transition-colors cursor-pointer active:scale-95"
                 >
-                  [ Cerrar sesión de equipo ]
+                  Cerrar sesión de equipo
                 </button>
               </div>
             </div>

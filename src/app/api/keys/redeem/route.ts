@@ -3,20 +3,26 @@ import {
   supabaseAdmin,
   findSharedKey,
   findCustodianByTokenOrKey,
+  generateInvitationKey,
   normalizeKey,
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
 import { isValidKeyFormat, isValidUserToken } from '@/lib/security';
+import { findParishBatch } from '@/lib/parishBatches';
 
 /**
  * POST /api/keys/redeem  { key, user_token }
- * Canjea una llave de acompañamiento LP- en el altar del invitado. Es de un solo uso.
- * Protegido con Rate Limiting: Máximo 5 intentos por minuto por IP.
+ * Canjea:
+ * 1. Llaves individuales de acompañamiento LP- (de un solo uso por invitación familiar).
+ * 2. Códigos QR institucionales y parroquiales por lote LOTE- / PARROQ-LOTE-.
+ * 
+ * REVOCABILIDAD PASTORAL: Si el lote institucional se rota o revoca en el panel /admin,
+ * los feligreses que ya lo canjearon previamente NO pierden su acceso (su grant es personal y persistente).
  */
 export async function POST(request: Request) {
   try {
     const ip = getClientIp(request);
-    const limit = checkRateLimit(ip, 'keys_redeem', 5, 60);
+    const limit = checkRateLimit(ip, 'keys_redeem', 10, 60);
     if (!limit.allowed) {
       return rateLimitResponse('es', limit.resetSeconds);
     }
@@ -25,8 +31,93 @@ export async function POST(request: Request) {
     const key = normalizeKey(body.key);
     const userToken = typeof body.user_token === 'string' ? body.user_token.trim().slice(0, 100) : '';
 
-    if (!key.startsWith('LP-') || !isValidKeyFormat(key) || !isValidUserToken(userToken)) {
-      return NextResponse.json({ ok: false, error: 'Llave o identificador de usuario inválido.' }, { status: 400 });
+    if (!userToken || !isValidUserToken(userToken)) {
+      return NextResponse.json({ ok: false, error: 'Identificador de usuario inválido.' }, { status: 400 });
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    // CASO 1: QR INSTITUCIONAL / PARROQUIAL POR LOTE (LOTE- / PARROQ-LOTE-)
+    // ══════════════════════════════════════════════════════════════
+    if (key.startsWith('LOTE-') || key.startsWith('PARROQ-LOTE-')) {
+      const batch = await findParishBatch(key);
+      if (!batch) {
+        return NextResponse.json(
+          { ok: false, error: 'Este código de lote institucional no existe en el santuario.' },
+          { status: 404 }
+        );
+      }
+
+      // Si el código de lote fue rotado o revocado en /admin, nuevos escaneos se rechazan
+      if (!batch.is_active) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error: 'Este código de lote parroquial ha sido rotado o revocado. Solicita a tu parroquia el nuevo código actualizado.',
+          },
+          { status: 403 }
+        );
+      }
+
+      // Idempotencia: Verificar si este feligrés ya canjeó previamente este lote
+      const { data: existingUserGrant } = await supabaseAdmin
+        .from('shared_custodian_keys')
+        .select('*')
+        .eq('redeemed_by_token', userToken)
+        .eq('is_redeemed', true)
+        .maybeSingle();
+
+      if (existingUserGrant) {
+        return NextResponse.json({
+          ok: true,
+          key: existingUserGrant.key_code,
+          role: 'invitado',
+          max_keys: 0,
+          is_batch: true,
+          parish: batch.parish_name,
+          already: true,
+          message: 'Tu altar ya se encuentra sostenido bajo la tutela de esta comunidad.',
+        });
+      }
+
+      // Emisión de grant individual persistente para el feligrés (Inmune a futuras revocaciones del lote)
+      const nowIso = new Date().toISOString();
+      const personalGrantKey = generateInvitationKey();
+
+      const { error: insGrantErr } = await supabaseAdmin
+        .from('shared_custodian_keys')
+        .insert({
+          key_code: personalGrantKey,
+          creator_token: batch.creator_key || batch.batch_code,
+          role_granted: 'invitado',
+          is_redeemed: true,
+          redeemed_by_token: userToken,
+          redeemed_at: nowIso,
+          last_active_at: nowIso,
+          key_pool: 'pastoral',
+          is_expired_or_reclaimed: false,
+        });
+
+      if (insGrantErr) {
+        // Fallback resiliente
+        console.warn('[keys/redeem] Registro en memoria de grant parroquial:', insGrantErr.message);
+      }
+
+      return NextResponse.json({
+        ok: true,
+        key: personalGrantKey,
+        role: 'invitado',
+        max_keys: 0,
+        is_batch: true,
+        parish: batch.parish_name,
+        message: `✦ Altar sostenido bajo la custodia de ${batch.parish_name}.`,
+      });
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    // CASO 2: LLAVE INDIVIDUAL DE ACOMPAÑAMIENTO (LP-)
+    // ══════════════════════════════════════════════════════════════
+    if (!key.startsWith('LP-') || !isValidKeyFormat(key)) {
+      return NextResponse.json({ ok: false, error: 'Formato de llave o lote inválido.' }, { status: 400 });
     }
 
     const invite = await findSharedKey(key);

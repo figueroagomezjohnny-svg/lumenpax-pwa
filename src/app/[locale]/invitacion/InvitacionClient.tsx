@@ -17,7 +17,11 @@ export default function InvitacionClient({
   const [isRedeeming, setIsRedeeming] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const isValidFormat = invitationKey.startsWith("LP-") && invitationKey.length >= 8;
+  const isValidFormat =
+    (invitationKey.startsWith("LP-") ||
+      invitationKey.startsWith("LOTE-") ||
+      invitationKey.startsWith("PARROQ-LOTE-")) &&
+    invitationKey.length >= 6;
 
   const handleAccept = async () => {
     setIsRedeeming(true);

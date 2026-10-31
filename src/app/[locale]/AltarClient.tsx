@@ -591,7 +591,36 @@ export default function AltarClient({
         const qPatron = urlParams.get('patron');
         const qMarian = urlParams.get('marian');
         const qKey = urlParams.get('key');
+        const qMagic = urlParams.get('magic');
         let shouldCleanUrl = false;
+
+        // CANJE DE ENLACE EFÍMERO (MAGIC LINK - 15 MIN / UN SOLO USO)
+        if (qMagic && qMagic.trim()) {
+          shouldCleanUrl = true;
+          fetch('/api/keys/restore', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ temp_code: qMagic.trim() }),
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              if (data.ok && data.key) {
+                localStorage.setItem('lumenpax_restoration_key', data.key);
+                if (data.user_token) localStorage.setItem('lumenpax_user_token', data.user_token);
+                if (data.role && data.role !== 'free') {
+                  localStorage.setItem('lumenpax_custodio_key', data.key);
+                  localStorage.setItem('lumenpax_is_custodio', 'true');
+                  localStorage.setItem('lumenpax_custody_role', data.role);
+                }
+                if (data.altar_name) {
+                  localStorage.setItem('lumenpax_user_name', data.altar_name);
+                  setUserName(data.altar_name);
+                }
+                window.dispatchEvent(new CustomEvent(ALTAR_RESTORED_EVENT, { detail: data }));
+              }
+            })
+            .catch((err) => console.error('[MagicLink] Error canjeando código efímero:', err));
+        }
 
         if (qName && qName.trim()) {
           localStorage.setItem('lumenpax_user_name', qName.trim());
@@ -1087,7 +1116,7 @@ export default function AltarClient({
   return (
     <div className="min-h-[100dvh] supports-[-webkit-touch-callout:none]:min-h-[-webkit-fill-available] flex flex-col w-full overflow-hidden font-sans bg-background text-text-main relative transition-colors duration-300">
       {/* Header / Barra Superior */}
-      <header className="flex justify-between items-center px-4 py-2.5 sm:py-3.5 border-b border-[#E5DFD3] dark:border-white/5 relative z-20 backdrop-blur-md bg-background/90 dark:bg-[#121214]/90 shrink-0 transition-colors duration-300">
+      <header className={`flex justify-between items-center px-4 py-2.5 sm:py-3.5 border-b border-[#E5DFD3] dark:border-white/5 relative backdrop-blur-md bg-background/95 dark:bg-[#121214]/95 shrink-0 transition-colors duration-300 ${settingsMenuOpen ? 'z-50' : 'z-30'}`}>
         <div className="flex flex-col min-w-0 flex-1 mr-2 sm:mr-4">
           <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
              {isEditingName ? (
@@ -1151,24 +1180,27 @@ export default function AltarClient({
 
           {settingsMenuOpen && (
             <>
-              {/* Backdrop para cerrar al hacer clic afuera */}
+              {/* Backdrop para cerrar al hacer clic afuera con sutil atenuación para separar del altar */}
               <div
-                className="fixed inset-0 z-40"
+                className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px]"
                 onClick={() => setSettingsMenuOpen(false)}
                 aria-hidden="true"
               />
 
-              {/* Menú desplegable */}
-              <div className="absolute right-0 top-full mt-2 w-64 rounded-2xl bg-[#FDFBF7] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-white/10 shadow-2xl p-3 z-50 flex flex-col gap-3 animate-in fade-in zoom-in-95 duration-150 text-left">
+              {/* Menú desplegable con superficie 100% sólida opaca, alto contraste y elevación */}
+              <div 
+                className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-[#FDFBF7] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 shadow-[0_16px_50px_rgba(0,0,0,0.8)] p-3.5 z-[100] flex flex-col gap-3 text-left !opacity-100"
+                style={{ backgroundColor: 'var(--color-surface-menu, #18181B)' }}
+              >
                 {/* Encabezado del menú */}
-                <div className="flex items-center justify-between pb-2 border-b border-[#E5DFD3] dark:border-white/5">
+                <div className="flex items-center justify-between pb-2 border-b border-[#E5DFD3] dark:border-white/10">
                   <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
-                    {dict.Nav?.settings || "Ajustes del Altar"}
+                    {dict.Settings?.modal_title || "Ajustes del Altar"}
                   </span>
                   <button
                     type="button"
                     onClick={() => setSettingsMenuOpen(false)}
-                    className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-0.5 rounded-lg"
+                    className="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-0.5 rounded-lg cursor-pointer"
                     aria-label="Cerrar menú"
                   >
                     <X size={14} />
@@ -1476,38 +1508,69 @@ export default function AltarClient({
                 </button>
               </div>
 
-              {/* Centro: Crucifijo y Cirio Pascual con espacio vertical autónomo */}
+              {/* Centro: Crucifijo Purificado (Línea Sacra Contemporánea) y Cirio Pascual con Espaciado Cenital */}
               <div className="flex flex-col items-center justify-end h-full">
-                <div className="relative flex justify-center w-full z-20 mb-2">
-                  {/* Resplandor litúrgico dinámico detrás del Crucifijo central según el calendario romano general */}
+                <div className="relative flex justify-center w-full z-20">
+                  {/* Haz de luz cenital vertical estilo Tadao Ando (arquitectónico, puro, centrado en el eje sagrado) */}
                   <div 
                     aria-hidden="true"
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-52 h-52 sm:w-68 sm:h-68 rounded-full blur-2xl sm:blur-3xl pointer-events-none transition-all duration-1000 -z-10 opacity-15"
+                    className="absolute -top-6 left-1/2 -translate-x-1/2 w-10 sm:w-12 h-44 sm:h-52 pointer-events-none -z-10 blur-md opacity-70 dark:opacity-50"
                     style={{
-                      background: `radial-gradient(circle, ${seasonColor.hex} 0%, ${seasonColor.hex}99 45%, transparent 70%)`,
+                      background: `linear-gradient(180deg, rgba(212,175,55,0.30) 0%, rgba(212,175,55,0.14) 45%, rgba(212,175,55,0.02) 85%, transparent 100%)`,
                     }}
-                    title={`Halo Litúrgico: ${seasonColor.name[locale] || seasonColor.name.es}`}
                   />
 
-                  <svg width="70" height="110" viewBox="0 0 70 110" fill="none" xmlns="http://www.w3.org/2000/svg" className="drop-shadow-[0_6px_16px_rgba(0,0,0,0.3)] dark:drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)] sm:scale-110 lg:scale-125 origin-bottom">
-                    <rect x="33" y="0" width="4" height="110" rx="1" fill="#3D3734" stroke="#2B2522" strokeWidth="0.5" />
-                    <rect x="15" y="25" width="40" height="4" rx="1" fill="#3D3734" stroke="#2B2522" strokeWidth="0.5" />
-                    <circle cx="35" cy="27" r="14" stroke="#D4AF37" strokeWidth="0.5" strokeOpacity="0.4" />
-                    <circle cx="35" cy="19" r="2.5" fill="#D4AF37" fillOpacity="0.9" />
-                    <path d="M35 24 C 25 24, 18 26, 18 26 L 18 27 C 22 26, 30 25, 35 25 C 40 25, 48 26, 52 27 L 52 26 C 52 26, 45 24, 35 24 Z" fill="#D4AF37" fillOpacity="0.9" />
-                    <path d="M34 24 H 36 L 35.5 45 H 34.5 Z" fill="#D4AF37" fillOpacity="0.9" />
-                    <path d="M34.5 45 H 35.5 L 35 60 H 35 Z" stroke="#D4AF37" strokeWidth="1" strokeOpacity="0.9" strokeLinecap="round" />
+                  {/* Crucifijo con Corpus Christi y cartela INRI, sin aros circulares ni rayos de fondo */}
+                  <svg 
+                    width="72" 
+                    height="116" 
+                    viewBox="0 0 72 116" 
+                    fill="none" 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    className="drop-shadow-[0_8px_20px_rgba(0,0,0,0.35)] dark:drop-shadow-[0_10px_24px_rgba(0,0,0,0.65)] sm:scale-110 lg:scale-125 origin-bottom"
+                    aria-label="Crucifijo de Nuestro Señor Jesucristo"
+                  >
+                    {/* Madero de la Cruz: Estípite vertical y Patíbulo horizontal en madera noble con arista en bronce bruñido */}
+                    <rect x="33.5" y="3" width="5" height="110" rx="1" fill="#2A2421" stroke="#D4AF37" strokeWidth="0.7" strokeOpacity="0.85" />
+                    <rect x="12" y="27" width="48" height="5" rx="1" fill="#2A2421" stroke="#D4AF37" strokeWidth="0.7" strokeOpacity="0.85" />
+                    
+                    {/* Cartela INRI (Titulus Crucis) en bronce litúrgico */}
+                    <rect x="31.5" y="7" width="9" height="5.5" rx="0.8" fill="#D4AF37" stroke="#78540B" strokeWidth="0.4" />
+                    <text x="36" y="11" textAnchor="middle" fontSize="3.2" fontFamily="serif" fontWeight="bold" fill="#1C1917" letterSpacing="0.4">INRI</text>
+
+                    {/* Corpus Christi: Figura respetuosa en relieve de Nuestro Señor Jesucristo en bronce bruñido #D4AF37 */}
+                    {/* Cabeza reclinada */}
+                    <circle cx="36" cy="20.5" r="2.8" fill="#D4AF37" stroke="#9A7B1C" strokeWidth="0.3" />
+                    <path d="M36 17.8 C37.8 17.8, 38.6 19.5, 38.2 21.5" stroke="#9A7B1C" strokeWidth="0.4" strokeLinecap="round" fill="none" />
+
+                    {/* Brazos extendidos con dignidad anatómica hacia los extremos del patíbulo */}
+                    <path d="M35 24.5 C28 25, 20 27.5, 14.5 28.5 L 14.5 29.5 C20 28.5, 28 26, 35 25.5 Z" fill="#D4AF37" stroke="#9A7B1C" strokeWidth="0.3" />
+                    <path d="M37 24.5 C44 25, 52 27.5, 57.5 28.5 L 57.5 29.5 C52 28.5, 44 26, 37 25.5 Z" fill="#D4AF37" stroke="#9A7B1C" strokeWidth="0.3" />
+
+                    {/* Torso sagrado en relieve áureo */}
+                    <path d="M34 25.5 C33.5 29, 33 34, 34 40 L 38 40 C39 34, 38.5 29, 38 25.5 Z" fill="#D4AF37" stroke="#9A7B1C" strokeWidth="0.3" />
+
+                    {/* Paño de pureza (Perizonium) esculpido */}
+                    <path d="M33 40 C32.5 44, 33.5 48.5, 36 48.5 C38.5 48.5, 39.5 44, 39 40 Z" fill="#EAE4D7" stroke="#D4AF37" strokeWidth="0.5" />
+                    <path d="M34 42 Q 36 44 38 42" stroke="#9A7B1C" strokeWidth="0.4" fill="none" />
+
+                    {/* Piernas y pies cruzados con clavo en el supedáneo */}
+                    <path d="M34.5 48.5 L 34.5 57 L 35.5 66 L 36.5 66 L 37.5 57 L 37.5 48.5 Z" fill="#D4AF37" stroke="#9A7B1C" strokeWidth="0.3" />
+                    <circle cx="36" cy="66" r="0.8" fill="#1C1917" stroke="#D4AF37" strokeWidth="0.3" />
+
+                    {/* Supedáneo (apoyo de los pies) */}
+                    <rect x="33" y="69" width="6" height="2" rx="0.5" fill="#3D3734" stroke="#D4AF37" strokeWidth="0.4" />
                   </svg>
                 </div>
                 
-                {/* Cirio Virtual con resplandor adaptativo */}
+                {/* Cirio Pascual Reubicado: Margen amplio (mt-8 a mt-10) para que la llama nunca toque la Cruz */}
                 <div 
                   onClick={() => {
                     if (!candleLitVisual) openIntentions('cirio');
                   }}
                   role={!candleLitVisual ? "button" : undefined}
                   tabIndex={!candleLitVisual ? 0 : undefined}
-                  className={`flex flex-col items-center relative z-10 mt-1 select-none touch-none [-webkit-touch-callout:none] ${!candleLitVisual ? "cursor-pointer active:scale-95 transition-transform" : ""}`}
+                  className={`flex flex-col items-center relative z-10 mt-8 sm:mt-10 select-none touch-none [-webkit-touch-callout:none] ${!candleLitVisual ? "cursor-pointer active:scale-95 transition-transform" : ""}`}
                 >
                   {/* Resplandor cálido gradual durante la pulsación de reverencia */}
                   {candleHoldProgress > 0 && !candleLitVisual && (
@@ -1544,13 +1607,6 @@ export default function AltarClient({
                      </svg>
                      <span className="text-[#8c1c13] font-serif text-[9px] sm:text-[10px] leading-none mt-0.5 font-bold">Ω</span>
                   </div>
-
-                  {activeCandlesCount > 0 && (
-                    <div className="flex items-center gap-1 mt-1.5 px-2 py-0.5 rounded-full bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#D4AF37]/25 text-[10px] sm:text-[11px] font-serif font-medium text-[#78540B] dark:text-[#D4AF37]/90 tracking-wide text-center">
-                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse shrink-0" />
-                      <span>{activeCandlesCount} {t('active_vigils')}</span>
-                    </div>
-                  )}
                 </div>
               </div>
 
@@ -1597,7 +1653,7 @@ export default function AltarClient({
             </div>
 
             {/* Bloque de Acciones Principales del Altar */}
-            <div className="flex flex-col gap-3 w-full max-w-xs sm:max-w-sm lg:max-w-md z-10 mt-1 sm:mt-2">
+            <div className="flex flex-col gap-3 w-full max-w-xs sm:max-w-sm lg:max-w-md z-10 mt-3 sm:mt-4">
               {/* Botón 1: Cirio Pascual / Lámpara Votiva con Ritual Táctil de Reverencia (3.5s) */}
               <div className="flex flex-col gap-1 w-full">
                 {candleEmber && (
@@ -1673,38 +1729,30 @@ export default function AltarClient({
                 </button>
                 )}
 
-                {/* Mensajes del ritual: elegir intención → mantener presionado 3.5 s */}
-                {!candleLitVisual && !candleEmber && (
-                  <div className="flex flex-col items-center gap-1.5 text-center px-1 select-none [-webkit-touch-callout:none]">
-                    {candleLinked ? (
-                      <>
-                        <p className="text-base font-serif leading-relaxed text-[#78540B] dark:text-[#D4AF37]">
-                          {rt.linked(candleLinked.text)}
-                        </p>
-                        {isNovenaBoundIntention(candleLinked.text) && (
-                          <p className="text-base font-serif leading-relaxed text-zinc-800 dark:text-[#D4D4D8]">
-                            {rt.novenaNotice}
-                          </p>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => openIntentions('cirio')}
-                          className="inline-flex items-center gap-1.5 text-base font-semibold text-[#78540B] dark:text-[#D4AF37] underline underline-offset-2 cursor-pointer active:scale-95 transition-transform"
-                        >
-                          <Pencil size={14} />
-                          <span>{t('sheet_title')}</span>
-                        </button>
-                      </>
-                    ) : (
-                      <p className="text-base font-serif leading-relaxed text-[#78540B] dark:text-[#D4AF37]">
-                        {rt.chooseHint}
+                {/* Indicador de intención activa vinculada al Cirio (solo si ya fue seleccionada) */}
+                {candleLinked && !candleLitVisual && !candleEmber && (
+                  <div className="flex flex-col items-center gap-1.5 text-center px-1 select-none [-webkit-touch-callout:none] mt-1">
+                    <p className="text-xs sm:text-sm font-serif leading-relaxed text-[#78540B] dark:text-[#D4AF37]">
+                      {rt.linked(candleLinked.text)}
+                    </p>
+                    {isNovenaBoundIntention(candleLinked.text) && (
+                      <p className="text-[11px] font-serif leading-relaxed text-zinc-800 dark:text-[#D4D4D8]">
+                        {rt.novenaNotice}
                       </p>
                     )}
+                    <button
+                      type="button"
+                      onClick={() => openIntentions('cirio')}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] underline underline-offset-2 cursor-pointer active:scale-95 transition-transform"
+                    >
+                      <Pencil size={12} />
+                      <span>{t('sheet_title')}</span>
+                    </button>
                   </div>
                 )}
               </div>
 
-{/* Botón 2: Santo Rosario - Casado con el motor de intercesión */}
+              {/* Botón 2: Santo Rosario - Casado con el motor de intercesión */}
               <button 
                 onClick={() => openIntentions('rosario')} 
                 className="w-full py-3.5 px-4 rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 bg-white/80 dark:bg-[#1a1a1e] border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] text-zinc-900 dark:text-zinc-100 hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 dark:hover:bg-[#D4AF37]/15 shadow-sm hover:shadow-[0_4px_16px_rgba(212,175,55,0.18)] min-h-[52px] sm:min-h-[56px]"
@@ -1800,10 +1848,10 @@ export default function AltarClient({
           <div className="w-full max-w-sm sm:max-w-md lg:max-w-none lg:col-span-5 flex flex-col gap-4 z-10">
             <div className="bg-[#F3EFE6]/60 dark:bg-[#27272A]/50 border border-[#D4AF37]/20 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 backdrop-blur-xs">
               {/* Encabezado Solemne del Panel */}
-              <div className="flex items-center justify-between border-b border-[#E5DFD3] dark:border-[#27272A] pb-3">
-                <div className="flex items-center gap-2">
-                  <BookOpen size={16} className="text-[#D4AF37]" />
-                  <h3 className="font-serif font-bold text-sm sm:text-base text-zinc-900 dark:text-[#F4F4F5]">
+              <div className="flex items-center justify-between border-b border-[#E5DFD3] dark:border-[#27272A] pb-3 gap-2">
+                <div className="flex items-center gap-2 min-w-0 flex-1">
+                  <BookOpen size={16} className="text-[#D4AF37] shrink-0" />
+                  <h3 className="font-serif font-bold text-sm sm:text-base text-zinc-900 dark:text-[#F4F4F5] truncate min-w-0">
                     Devocionario & Vida Sacramental
                   </h3>
                 </div>

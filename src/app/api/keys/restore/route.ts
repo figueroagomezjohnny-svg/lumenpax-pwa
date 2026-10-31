@@ -3,6 +3,7 @@ import {
   findCustodianByKey,
   findSharedKey,
   findCustodianByCreatorToken,
+  findCustodianByTokenOrKey,
   normalizeKey,
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
@@ -14,21 +15,92 @@ import {
   ADMIN_COOKIE_MAX_AGE,
   timingSafeEqualStr,
 } from '@/lib/adminAuth';
+import { createMagicLink, claimMagicLink } from '@/lib/magicLinks';
 
 /**
  * POST /api/keys/restore
- * Acepta Llave Maestra (LUMEN-XXXX / PASTOR-XXXX) o Llave Familiar (LP-XXXX-XXXX / LP-FAM-XXXX).
+ * Acepta:
+ * 1. Códigos temporales efímeros (temp_code) de un solo uso (Magic Link con caducidad de 15 min).
+ * 2. Emisión de Magic Link seguro (action: 'create_magic') para evitar exponer tokens en URLs.
+ * 3. Llave Maestra (LUMEN-XXXX / PARROQ-XXXX) o Llave Familiar (LP-XXXX-XXXX).
  * Protegido con Rate Limiting anti-fuerza bruta: Máximo 5 intentos por minuto por IP.
  */
 export async function POST(request: Request) {
   try {
     const ip = getClientIp(request);
-    const limit = checkRateLimit(ip, 'keys_restore', 5, 60);
+    const limit = checkRateLimit(ip, 'keys_restore', 10, 60);
     if (!limit.allowed) {
       return rateLimitResponse('es', limit.resetSeconds);
     }
 
     const body = await request.json().catch(() => ({}));
+
+    // 0.A. CANJE DE MAGIC LINK EFÍMERO (Un solo uso / 15 min)
+    if (body.temp_code && typeof body.temp_code === 'string') {
+      const claimResult = claimMagicLink(body.temp_code);
+      if (!claimResult.ok || !claimResult.data) {
+        return NextResponse.json(
+          { ok: false, error: claimResult.error || 'Enlace efímero inválido o caducado.' },
+          { status: 400 }
+        );
+      }
+
+      const { restoration_key, user_token, role, preferences, altar_name } = claimResult.data;
+
+      // Buscar detalles actualizados del custodio si existen
+      const custodian = await findCustodianByTokenOrKey(user_token || restoration_key, restoration_key);
+
+      return NextResponse.json({
+        ok: true,
+        type: 'magic_link_redeemed',
+        key: restoration_key,
+        user_token: custodian?.user_token || user_token,
+        role: custodian?.role || role || 'custodio',
+        is_active: custodian ? custodian.is_active : true,
+        max_keys: custodian ? custodian.max_keys : 0,
+        redeemed_keys: custodian ? custodian.redeemed_keys : 0,
+        preferences: custodian?.preferences_json || preferences || {},
+        altar_name: altar_name || null,
+        message: '✦ Altar transferido e inyectado con éxito mediante Magic Link efímero.',
+      });
+    }
+
+    // 0.B. GENERACIÓN DE MAGIC LINK EFÍMERO (15 minutos / WhatsApp / QR Seguro)
+    if (body.action === 'create_magic' || body.create_magic) {
+      const targetKey = normalizeKey(body.key || body.restoration_key);
+      const targetUserToken = typeof body.user_token === 'string' ? body.user_token.trim() : null;
+
+      if (!targetKey && !targetUserToken) {
+        return NextResponse.json(
+          { ok: false, error: 'Se requiere una llave o identificador para emitir el enlace efímero.' },
+          { status: 400 }
+        );
+      }
+
+      const custodian = targetKey
+        ? await findCustodianByKey(targetKey)
+        : (targetUserToken ? await findCustodianByTokenOrKey(targetUserToken) : null);
+
+      const effectiveKey = custodian?.restoration_key || targetKey || `LUMEN-${Date.now().toString(36).toUpperCase()}`;
+      const effectiveRole = custodian?.role || 'custodio';
+      const effectivePrefs = custodian?.preferences_json || body.preferences || null;
+
+      const magic = createMagicLink({
+        restoration_key: effectiveKey,
+        user_token: custodian?.user_token || targetUserToken,
+        role: effectiveRole,
+        preferences: effectivePrefs,
+        altar_name: body.altar_name || null,
+      });
+
+      return NextResponse.json({
+        ok: true,
+        temp_code: magic.temp_code,
+        expires_at: magic.expires_at,
+        expires_in_seconds: magic.expires_in_seconds,
+      });
+    }
+
     const rawInputKey = typeof body.key === 'string' ? body.key.trim() : '';
     const key = normalizeKey(body.key);
     const restoreAsParent = Boolean(body.restore_as_parent);

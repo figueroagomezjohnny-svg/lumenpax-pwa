@@ -99,12 +99,16 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
     }
   };
 
-  const handleOpenSyncModal = () => {
+  const handleOpenSyncModal = async () => {
     if (typeof window === 'undefined') return;
     const origin = window.location.origin;
     const url = new URL(`/${locale}`, origin);
+
+    let name = '';
+    let key = '';
+    let userToken = '';
     try {
-      const name = localStorage.getItem('lumenpax_user_name');
+      name = localStorage.getItem('lumenpax_user_name') || '';
       if (name) url.searchParams.set('altarName', name);
 
       const patronRaw = localStorage.getItem('lumenpax_patron_devotion') || localStorage.getItem('patron_saint');
@@ -129,9 +133,31 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
         }
       }
 
-      const key = localStorage.getItem('lumenpax_custodio_key') || localStorage.getItem('lumenpax_restoration_key');
-      if (key) url.searchParams.set('key', key);
+      key = localStorage.getItem('lumenpax_custodio_key') || localStorage.getItem('lumenpax_restoration_key') || '';
+      userToken = localStorage.getItem('lumenpax_user_token') || '';
     } catch {}
+
+    // BLINDAJE DEFENSIVO: Emisión de Magic Link Efímero (15 min) en lugar de token crudo en URL
+    if (key || userToken) {
+      try {
+        const res = await fetch('/api/keys/restore', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'create_magic',
+            key,
+            user_token: userToken,
+            altar_name: name,
+          }),
+        });
+        const magicData = await res.json();
+        if (magicData.ok && magicData.temp_code) {
+          url.searchParams.set('magic', magicData.temp_code);
+        }
+      } catch (err) {
+        console.error('[BottomNav] Error creando Magic Link efímero:', err);
+      }
+    }
 
     setSyncUrl(url.toString());
     setSyncModalOpen(true);

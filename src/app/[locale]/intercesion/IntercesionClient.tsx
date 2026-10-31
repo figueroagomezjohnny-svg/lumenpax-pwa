@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import LiturgicalQrModal from '@/components/LiturgicalQrModal';
+import { getClientUserToken } from '@/lib/altarSync';
 import {
   GlobalCauseItem,
   ClosedCircleItem,
@@ -239,7 +240,7 @@ export default function IntercesionClient({
         if (rawReports) {
           setReportsMap(JSON.parse(rawReports));
         }
-      } catch {}
+      } catch { }
 
       // Cargar IDs de círculos cerrados
       let circleIds: string[] = [];
@@ -314,7 +315,7 @@ export default function IntercesionClient({
     try {
       localStorage.setItem('lumenpax_personal_intentions', JSON.stringify(updated));
       localStorage.setItem('personal_intentions', JSON.stringify(updated));
-    } catch {}
+    } catch { }
   };
 
   // Declarar Gracia Concedida en Círculo Cerrado (Supabase y localStorage)
@@ -323,7 +324,7 @@ export default function IntercesionClient({
       const next = prev.includes(circleId) ? prev : [...prev, circleId];
       try {
         localStorage.setItem('lumenpax_granted_intentions', JSON.stringify(next));
-      } catch {}
+      } catch { }
       return next;
     });
 
@@ -347,7 +348,7 @@ export default function IntercesionClient({
       const updated = { ...prev, [id]: nextCount };
       try {
         localStorage.setItem('lumenpax_intention_reports', JSON.stringify(updated));
-      } catch {}
+      } catch { }
       return updated;
     });
 
@@ -355,7 +356,12 @@ export default function IntercesionClient({
     setTimeout(() => setShareFeedback(null), 4000);
 
     try {
-      const res = await reportIntentionAction(id);
+      const userToken = getClientUserToken();
+      const res = await reportIntentionAction(id, userToken);
+      if (res?.rateLimited) {
+        setShareFeedback(res.error || 'Has alcanzado el límite de 2 reportes comunitarios por día.');
+        return;
+      }
       if (res.reportsCount >= 3 || nextCount >= 3) {
         setGlobalCauses((prev) => prev.filter((c) => c.id !== id));
       }
@@ -565,10 +571,10 @@ export default function IntercesionClient({
       prev.map(c =>
         c.id === selectedTarget.id
           ? {
-              ...c,
-              prayers_count: c.prayers_count + 1,
-              candles_count: type === 'cirio' ? c.candles_count + 1 : c.candles_count,
-            }
+            ...c,
+            prayers_count: c.prayers_count + 1,
+            candles_count: type === 'cirio' ? c.candles_count + 1 : c.candles_count,
+          }
           : c
       )
     );
@@ -577,10 +583,10 @@ export default function IntercesionClient({
       prev.map(c =>
         c.id === selectedTarget.id
           ? {
-              ...c,
-              prayers_count: c.prayers_count + 1,
-              candles_count: type === 'cirio' ? c.candles_count + 1 : c.candles_count,
-            }
+            ...c,
+            prayers_count: c.prayers_count + 1,
+            candles_count: type === 'cirio' ? c.candles_count + 1 : c.candles_count,
+          }
           : c
       )
     );
@@ -698,11 +704,10 @@ export default function IntercesionClient({
         <button
           type="button"
           onClick={() => setActiveTab('global')}
-          className={`flex-1 pb-3 text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 border-b-2 transition-all cursor-pointer ${
-            activeTab === 'global'
+          className={`flex-1 pb-3 text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 border-b-2 transition-all cursor-pointer ${activeTab === 'global'
               ? 'border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37]'
               : 'border-transparent text-[#57534E] dark:text-[#A1A1AA] hover:text-[#1C1917] dark:hover:text-[#F4F4F5]'
-          }`}
+            }`}
         >
           <Globe size={16} />
           <span>{dict?.Community?.holy_father_intentions || 'Llamados del Santo Padre & la Santa Sede'}</span>
@@ -714,11 +719,10 @@ export default function IntercesionClient({
         <button
           type="button"
           onClick={() => setActiveTab('personal')}
-          className={`flex-1 pb-3 text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 border-b-2 transition-all cursor-pointer ${
-            activeTab === 'personal'
+          className={`flex-1 pb-3 text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 border-b-2 transition-all cursor-pointer ${activeTab === 'personal'
               ? 'border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37]'
               : 'border-transparent text-[#57534E] dark:text-[#A1A1AA] hover:text-[#1C1917] dark:hover:text-[#F4F4F5]'
-          }`}
+            }`}
         >
           <Heart size={16} />
           <span>Mis Intenciones & Círculos</span>
@@ -830,8 +834,8 @@ export default function IntercesionClient({
                       </div>
                     </div>
                   </div>
-              );
-            })}
+                );
+              })}
           </div>
         </div>
       )}
@@ -877,11 +881,10 @@ export default function IntercesionClient({
                   return (
                     <div
                       key={intent.id}
-                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-xl p-4 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden ${
-                        isGrace
+                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-xl p-4 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden ${isGrace
                           ? 'border border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.14)] ring-1 ring-[#D4AF37]/30'
                           : 'border border-[#E5DFD3] dark:border-[#27272A]'
-                      }`}
+                        }`}
                     >
                       <div>
                         {/* Etiqueta superior de Gracia Concedida */}
@@ -913,11 +916,10 @@ export default function IntercesionClient({
                           <button
                             type="button"
                             onClick={() => handleToggleGracePersonal(intent.id)}
-                            className={`py-2 px-2.5 rounded-xl border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 leading-tight truncate ${
-                              isGrace
+                            className={`py-2 px-2.5 rounded-xl border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 leading-tight truncate ${isGrace
                                 ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37]'
                                 : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
-                            }`}
+                              }`}
                             title={isGrace ? 'Gracia concedida' : 'Testimoniar gracia concedida'}
                           >
                             <Sparkles size={13} className="shrink-0 text-[#D4AF37]" />
@@ -931,11 +933,10 @@ export default function IntercesionClient({
                           <button
                             type="button"
                             onClick={() => handleSharePersonalViral(intent)}
-                            className={`py-2 px-2.5 rounded-xl border text-xs font-semibold inline-flex items-center justify-center text-center gap-1.5 transition-colors cursor-pointer leading-tight truncate ${
-                              isGrace
+                            className={`py-2 px-2.5 rounded-xl border text-xs font-semibold inline-flex items-center justify-center text-center gap-1.5 transition-colors cursor-pointer leading-tight truncate ${isGrace
                                 ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] border-[#D4AF37] font-bold shadow-sm'
                                 : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
-                            }`}
+                              }`}
                             title={isGrace ? 'Compartir testimonio de oración escuchada' : 'Invitar a orar conmigo'}
                           >
                             {isGrace ? <span className="shrink-0">🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
@@ -1015,11 +1016,10 @@ export default function IntercesionClient({
                   return (
                     <div
                       key={circle.id}
-                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 relative shadow-md transition-all duration-300 flex flex-col justify-between h-full overflow-hidden ${
-                        isGrace
+                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 relative shadow-md transition-all duration-300 flex flex-col justify-between h-full overflow-hidden ${isGrace
                           ? 'border border-[#D4AF37] shadow-[0_0_25px_rgba(212,175,55,0.20)] ring-1 ring-[#D4AF37]/35'
                           : 'border-2 border-[#D4AF37]/40'
-                      }`}
+                        }`}
                     >
                       <div>
                         {/* Etiqueta superior de Gracia Concedida */}
@@ -1070,11 +1070,10 @@ export default function IntercesionClient({
                           <button
                             type="button"
                             onClick={() => handleDeclareGraceCircle(circle.id)}
-                            className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 leading-tight ${
-                              isGrace
+                            className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 leading-tight ${isGrace
                                 ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37]'
                                 : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
-                            }`}
+                              }`}
                           >
                             <Sparkles size={12} className="shrink-0 text-[#D4AF37]" />
                             <span>
@@ -1109,11 +1108,10 @@ export default function IntercesionClient({
                           <button
                             type="button"
                             onClick={() => handleShareById(circle.id, circle.title, isGrace)}
-                            className={`py-2 px-2.5 rounded-xl text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer font-semibold truncate ${
-                              isGrace
+                            className={`py-2 px-2.5 rounded-xl text-xs uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer font-semibold truncate ${isGrace
                                 ? 'bg-[#D4AF37]/20 border border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/30'
                                 : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
-                            }`}
+                              }`}
                           >
                             {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
                             <span className="truncate">{isGrace ? 'Testimonio' : 'Invitar'}</span>

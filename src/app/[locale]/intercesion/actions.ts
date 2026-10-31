@@ -605,14 +605,17 @@ export async function declareGraceGrantedAction(
 
 /**
  * Server Action para reporte comunitario discreto ([ ⚑ Reportar ]).
- * Incrementa el contador reports_count; si acumula 3 reportes,
- * se oculta preventivamente del muro público hasta ser revisada en /admin.
+ * - Rate limit estricto: máximo 2 reportes por día (86400s) por usuario/dispositivo.
+ * - Si acumula 3 reportes, NO se borra de la base de datos:
+ *   se oculta preventivamente (is_public: false, moderation_status: 'flagged')
+ *   y pasa a la cola de "Revisión Humana" en /admin.
  */
 export async function reportIntentionAction(
-  id: string
-): Promise<{ success: boolean; reportsCount: number; hidden: boolean }> {
+  id: string,
+  userToken?: string
+): Promise<{ success: boolean; reportsCount: number; hidden: boolean; rateLimited?: boolean; error?: string }> {
   if (!id || typeof id !== 'string') {
-    return { success: false, reportsCount: 0, hidden: false };
+    return { success: false, reportsCount: 0, hidden: false, error: 'ID de intención inválido' };
   }
 
   if (id.startsWith('global-cause-')) {
@@ -620,6 +623,22 @@ export async function reportIntentionAction(
   }
 
   try {
+    // 1. Escudo Anti-Brigading: Rate limit de 2 reportes por día por dispositivo
+    const headerList = await headers();
+    const clientIp = getClientIp(headerList);
+    const identifier = userToken && userToken.trim() ? `${userToken.trim()}:${clientIp}` : clientIp;
+    const rateCheck = checkRateLimit(identifier, 'intention_report', 2, 86400);
+
+    if (!rateCheck.allowed) {
+      return {
+        success: false,
+        reportsCount: 0,
+        hidden: false,
+        rateLimited: true,
+        error: 'Has alcanzado el límite de 2 reportes comunitarios por día.',
+      };
+    }
+
     const { data: current, error: getError } = await supabaseAdmin
       .from('intentions')
       .select('id, translations_json, is_public')
@@ -642,6 +661,12 @@ export async function reportIntentionAction(
       ...rawTrans,
       reports_count: nextReports,
       last_reported_at: new Date().toISOString(),
+      ...(shouldHide
+        ? {
+            moderation_status: 'flagged',
+            flagged_at: new Date().toISOString(),
+          }
+        : {}),
     };
 
     await supabaseAdmin
@@ -656,6 +681,7 @@ export async function reportIntentionAction(
       success: true,
       reportsCount: nextReports,
       hidden: shouldHide,
+      rateLimited: false,
     };
   } catch (err) {
     console.error('[Intercesión] Error en reportIntentionAction:', err);

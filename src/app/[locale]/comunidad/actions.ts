@@ -265,12 +265,30 @@ export async function incrementPrayerCountAction({
  */
 export async function reportIntentionAction({
   id,
+  user_token,
 }: {
   id: string;
-}): Promise<{ success: boolean; reportsCount: number; hidden: boolean; error?: string }> {
+  user_token?: string;
+}): Promise<{ success: boolean; reportsCount: number; hidden: boolean; rateLimited?: boolean; error?: string }> {
   try {
     if (!id) {
       return { success: false, reportsCount: 0, hidden: false, error: 'ID requerido.' };
+    }
+
+    // 1. Escudo Anti-Brigading: Rate limit de 2 reportes por día
+    const headerList = await headers();
+    const clientIp = getClientIp(headerList);
+    const identifier = user_token && user_token.trim() ? `${user_token.trim()}:${clientIp}` : clientIp;
+    const rateCheck = checkRateLimit(identifier, 'intention_report', 2, 86400);
+
+    if (!rateCheck.allowed) {
+      return {
+        success: false,
+        reportsCount: 0,
+        hidden: false,
+        rateLimited: true,
+        error: 'Has alcanzado el límite de 2 reportes comunitarios por día.',
+      };
     }
 
     const { data: current, error: getError } = await supabaseAdmin
@@ -295,6 +313,12 @@ export async function reportIntentionAction({
       ...rawTrans,
       reports_count: nextReports,
       last_reported_at: new Date().toISOString(),
+      ...(shouldHide
+        ? {
+            moderation_status: 'flagged',
+            flagged_at: new Date().toISOString(),
+          }
+        : {}),
     };
 
     await supabaseAdmin
@@ -309,6 +333,7 @@ export async function reportIntentionAction({
       success: true,
       reportsCount: nextReports,
       hidden: shouldHide,
+      rateLimited: false,
     };
   } catch (err) {
     console.error('[LumenPax Community] Error en reportIntentionAction:', err);

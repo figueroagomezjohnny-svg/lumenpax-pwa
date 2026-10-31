@@ -83,8 +83,8 @@ export default async function LegalesPage({
           </Link>
 
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-mono text-[#57534E] dark:text-[#A1A1AA] border border-[#E5DFD3] dark:border-[#27272A] px-2.5 py-1 rounded-full">
-              {lDict.last_updated || "Revisión: Octubre 2026"}
+            <span className="text-[11px] font-mono text-[#57534E] dark:text-[#A1A1AA] border border-[#E5DFD3] dark:border-[#27272A] px-2.5 py-1 rounded-full font-semibold">
+              {lDict.last_updated || "Versión 1.0 — Octubre 2026"}
             </span>
           </div>
         </div>
@@ -188,11 +188,11 @@ export default async function LegalesPage({
                 <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
                   <HardDrive size={16} />
                   <h3 className="text-xs font-bold uppercase tracking-wider">
-                    {lDict.privacy_p3_title || "Almacenamiento en tu Dispositivo (localStorage):"}
+                    {lDict.privacy_p3_title || "Almacenamiento Local y Datos en Servidor:"}
                   </h3>
                 </div>
                 <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                  {lDict.privacy_p3_desc || "El nombre con el que te identificas ante el altar, tus intenciones personales de oración, tus novenas activas y la configuración de tu devocionario residen única y exclusivamente en la memoria local de tu dispositivo. Jamás se transmiten a nuestros servidores salvo que decidas explícitamente compartirlas en una causa comunitaria pública."}
+                  {lDict.privacy_p3_desc || "Las intenciones no compartidas residen exclusivamente en el almacenamiento local del dispositivo. Las publicadas en el Muro Comunitario se transmiten al servidor para su moderación y se almacenan asociadas a un token anónimo."}
                 </p>
               </div>
 
@@ -277,11 +277,23 @@ export default async function LegalesPage({
                 <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
                   <Clock size={16} />
                   <h3 className="text-xs font-bold uppercase tracking-wider">
-                    {lDict.terms_p4_title || "Disponibilidad del Servicio:"}
+                    {lDict.terms_p4_title || "Disponibilidad del Servicio (Tal cual / As-is):"}
                   </h3>
                 </div>
                 <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                  {lDict.terms_p4_desc || "LumenPax se ofrece con esmero y vocación de servicio continuo. No obstante, por labores de mantenimiento técnico o contingencias de red ajenas al santuario, el servicio puede experimentar interrupciones temporales sin generar responsabilidades contractuales."}
+                  {lDict.terms_p4_desc || "Servicio ofrecido \"tal cual\" (as-is), sin garantías de disponibilidad ininterrumpida. LumenPax no asume responsabilidades contractuales por interrupciones técnicas o contingencias ajenas."}
+                </p>
+              </div>
+
+              <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2 sm:col-span-2">
+                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
+                  <Sparkles size={16} />
+                  <h3 className="text-xs font-bold uppercase tracking-wider">
+                    {lDict.terms_p5_title || "Propiedad Intelectual y Arte Sacro:"}
+                  </h3>
+                </div>
+                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  {lDict.terms_p5_desc || "El arte sacro, el código fuente y las pistas sonoras de audio coral son propiedad del proyecto o se emplean bajo licencias canónicas y culturales de uso respetuoso."}
                 </p>
               </div>
             </div>
@@ -318,11 +330,11 @@ export default async function LegalesPage({
                 <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
                   <Church size={16} />
                   <h3 className="text-xs font-bold uppercase tracking-wider">
-                    {lDict.stewardship_p1_title || "Iniciativa Independiente:"}
+                    {lDict.stewardship_p1_title || "Naturaleza Canónica e Independiente:"}
                   </h3>
                 </div>
                 <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                  {lDict.stewardship_p1_desc || "LumenPax es una obra digital devocional promovida por fieles laicos católicos e ingenieros cristianos. No constituye una entidad jurídica oficial de la Santa Sede, ni órgano de representación episcopal o diocesana, actuando en filial comunión con el Magisterio de la Iglesia Católica."}
+                  {lDict.stewardship_p1_desc || "Iniciativa privada de fieles laicos, sin vínculo orgánico con la Santa Sede o diócesis particulares."}
                 </p>
               </div>
 
@@ -330,11 +342,11 @@ export default async function LegalesPage({
                 <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37]">
                   <CreditCard size={16} />
                   <h3 className="text-xs font-bold uppercase tracking-wider">
-                    {lDict.stewardship_p2_title || "Carácter del Compromiso de Custodia ($10 USD / mes):"}
+                    {lDict.stewardship_p2_title || "Naturaleza de los Aportes de Custodia ($10 USD):"}
                   </h3>
                 </div>
                 <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                  {lDict.stewardship_p2_desc || "Los aportes mensuales de los Custodios Titulares no constituyen compras de servicios comerciales ni pagos por la gracia sacramental (la cual es siempre gratuita e infinita en Cristo). Su naturaleza es la de una ofrenda voluntaria de sostenimiento destinada íntegramente a cubrir costos de servidores cloud de alta disponibilidad, seguridad criptográfica, ancho de banda de audio coral y desarrollo continuo."}
+                  {lDict.stewardship_p2_desc || "Los aportes de los Custodios de $10 USD son ofrendas para infraestructura y no son donaciones caritativas deducibles (501c3). Pagos en criptomonedas son irreversibles."}
                 </p>
               </div>
 
