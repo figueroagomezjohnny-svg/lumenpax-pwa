@@ -12,6 +12,7 @@ import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, Us
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import { getLiturgicalSeasonColor, type DailyLiturgy } from '@/lib/liturgy';
+import { getDailyGospel } from '@/lib/dailyGospels';
 import ConfessionModal from '@/components/ConfessionModal';
 import SanctuaryGuideModal from '@/components/SanctuaryGuideModal';
 import { countryDevotionMap, type SaintRecord, formatSaintTitle, applyPinnedSaintsOrder, fuzzySearchSaints, fuzzySearchStrings } from '@/lib/saints';
@@ -540,6 +541,8 @@ export default function AltarClient({
     return () => clearInterval(interval);
   }, []);
 
+  const dailyGospel = getDailyGospel(liturgy?.date || new Date(), locale);
+
   const categories = [
     { id: 'health', label: dict?.Categories?.health || 'Salud y Sanación' },
     { id: 'thanksgiving', label: dict?.Categories?.thanksgiving || 'Acción de Gracias' },
@@ -673,6 +676,17 @@ export default function AltarClient({
           setUserName(storedName);
           setNameInput(storedName);
         });
+      }
+
+      // Ping silencioso en cada apertura del Altar para registrar actividad pastoral y reciclaje fraterno
+      const activeKey = localStorage.getItem('lumenpax_custodio_key') || localStorage.getItem('lumenpax_restoration_key');
+      const userToken = localStorage.getItem('lumenpax_user_token');
+      if (activeKey || userToken) {
+        fetch('/api/keys/status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ key: activeKey, user_token: userToken }),
+        }).catch(() => {});
       }
     } catch {
       // Ignorar fallos de acceso a localStorage en modo incógnito
@@ -1180,17 +1194,16 @@ export default function AltarClient({
 
           {settingsMenuOpen && (
             <>
-              {/* Backdrop para cerrar al hacer clic afuera con sutil atenuación para separar del altar */}
+              {/* Backdrop para cerrar al hacer clic afuera con fondo oscuro para separar del altar */}
               <div
-                className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px]"
+                className="fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px]"
                 onClick={() => setSettingsMenuOpen(false)}
                 aria-hidden="true"
               />
 
               {/* Menú desplegable con superficie 100% sólida opaca, alto contraste y elevación */}
               <div 
-                className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-[#FDFBF7] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 shadow-[0_16px_50px_rgba(0,0,0,0.8)] p-3.5 z-[100] flex flex-col gap-3 text-left !opacity-100"
-                style={{ backgroundColor: 'var(--color-surface-menu, #18181B)' }}
+                className="absolute right-0 top-full mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl bg-[#FAF7F0] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 shadow-[0_20px_50px_rgba(0,0,0,0.9)] p-3.5 z-50 flex flex-col gap-3 text-left isolate"
               >
                 {/* Encabezado del menú */}
                 <div className="flex items-center justify-between pb-2 border-b border-[#E5DFD3] dark:border-white/10">
@@ -1860,25 +1873,21 @@ export default function AltarClient({
                 </span>
               </div>
 
-              {/* DÍPTICO DEL DEVOCIONARIO EN EL ALTAR (Mañana y Noche) */}
+              {/* DÍPTICO DEL DEVOCIONARIO EN EL ALTAR (Mañana y Noche) — DISEÑO SOBRIO Y SIMÉTRICO */}
               <div className="grid grid-cols-2 gap-3 w-full">
                 {/* Izquierda: Oración de la Mañana */}
                 <Link
                   href={`/${locale}/devocionario?turno=manana`}
-                  className={`py-3 px-2 rounded-xl sm:rounded-2xl transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[82px] shadow-sm ${
-                    isMorningHour
-                      ? "border-2 border-[#D4AF37] bg-[#D4AF37]/15 dark:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#F3EFE6] shadow-[0_0_16px_rgba(212,175,55,0.25)] hover:bg-[#D4AF37]/25"
-                      : "border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/60 bg-white/70 dark:bg-[#1a1a1e] text-zinc-800 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37]"
-                  }`}
+                  className="py-3 px-2 rounded-xl sm:rounded-2xl transition-all duration-200 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[82px] shadow-xs bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] text-zinc-700 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:border-[#D4AF37]/40"
                   title={dict.Devocionario?.morning_title || "Oración de la Mañana"}
                 >
-                  <div className="w-7 h-7 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs">
-                    <Sun size={15} className={isMorningHour ? "text-amber-500 fill-amber-500/20" : "text-[#78540B] dark:text-[#D4AF37]"} />
+                  <div className="w-7 h-7 rounded-full bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs">
+                    <Sun size={15} className="text-[#78540B] dark:text-[#D4AF37]" />
                   </div>
-                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1">
+                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1 text-zinc-900 dark:text-[#F4F4F5]">
                     {dict.Devocionario?.morning_title || "Oración de la Mañana"}
                   </span>
-                  <span className="text-[10px] sm:text-[11px] font-sans opacity-80 mt-1 text-center">
+                  <span className="text-[10px] sm:text-[11px] font-sans opacity-70 mt-1 text-center text-zinc-600 dark:text-[#A1A1AA]">
                     {dict.Devocionario?.morning_subtitle || "Al despertar"}
                   </span>
                 </Link>
@@ -1886,49 +1895,55 @@ export default function AltarClient({
                 {/* Derecha: Oración de la Noche */}
                 <Link
                   href={`/${locale}/devocionario?turno=noche`}
-                  className={`py-3 px-2 rounded-xl sm:rounded-2xl transition-all duration-300 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[82px] shadow-sm ${
-                    !isMorningHour
-                      ? "border-2 border-[#D4AF37] bg-indigo-950/40 dark:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#F3EFE6] shadow-[0_0_16px_rgba(212,175,55,0.25)] hover:bg-[#D4AF37]/25"
-                      : "border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/60 bg-white/70 dark:bg-[#1a1a1e] text-zinc-800 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37]"
-                  }`}
+                  className="py-3 px-2 rounded-xl sm:rounded-2xl transition-all duration-200 flex flex-col items-center justify-center text-center cursor-pointer active:scale-95 min-h-[82px] shadow-xs bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] text-zinc-700 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:border-[#D4AF37]/40"
                   title={dict.Devocionario?.night_title || "Oración de la Noche"}
                 >
-                  <div className="w-7 h-7 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs">
-                    <Moon size={15} className={!isMorningHour ? "text-indigo-400 fill-indigo-400/20" : "text-[#78540B] dark:text-[#D4AF37]"} />
+                  <div className="w-7 h-7 rounded-full bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center mb-1.5 shrink-0 shadow-xs">
+                    <Moon size={15} className="text-[#78540B] dark:text-[#D4AF37]" />
                   </div>
-                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1">
+                  <span className="font-bold font-serif text-xs sm:text-sm leading-tight text-center px-1 text-zinc-900 dark:text-[#F4F4F5]">
                     {dict.Devocionario?.night_title || "Oración de la Noche"}
                   </span>
-                  <span className="text-[10px] sm:text-[11px] font-sans opacity-80 mt-1 text-center">
+                  <span className="text-[10px] sm:text-[11px] font-sans opacity-70 mt-1 text-center text-zinc-600 dark:text-[#A1A1AA]">
                     {dict.Devocionario?.night_subtitle || "Antes de dormir"}
                   </span>
                 </Link>
               </div>
 
-              {/* CITA LITÚRGICA / MEDITACIÓN ESPIRITUAL DEL DÍA */}
-              {liturgy && (
-                <div className="p-3.5 sm:p-4 rounded-xl bg-black/5 dark:bg-[#18181B] border border-[#D4AF37]/25 flex flex-col gap-2.5">
+              {/* VERSÍCULO DEL EVANGELIO DEL DÍA (LECCIONARIO OFICIAL) */}
+              <div className="p-3.5 sm:p-4 rounded-xl bg-black/5 dark:bg-[#18181B] border border-[#D4AF37]/25 flex flex-col gap-2.5">
+                <div className="flex items-center justify-between">
                   <span className="text-[10px] uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
                     <Sparkles size={12} className="text-[#D4AF37]" />
-                    <span>Meditación Litúrgica del Día</span>
+                    <span>{dict.Altar?.gospel_of_day || "Evangelio del Día"}</span>
                   </span>
-                  <p className="text-xs sm:text-sm font-serif italic text-zinc-800 dark:text-zinc-200 leading-relaxed">
-                    &quot;{liturgy.spiritualAdvice?.[locale] || liturgy.theologicalMeaning?.[locale] || liturgy.celebrationTitle}&quot;
-                  </p>
-                  <span className="text-[10px] text-zinc-500 font-sans text-right">
-                    — {liturgy.seasonName} • {liturgy.colorName?.[locale] || liturgy.colorName?.es}
+                  <span className="text-[10px] font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded border border-[#D4AF37]/30">
+                    {dailyGospel.citation}
                   </span>
-
-                  <button
-                    type="button"
-                    onClick={() => setDailyStatusModalOpen(true)}
-                    className="mt-1 w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-serif text-xs font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs"
-                    title="Crear y descargar imagen vertical 9:16 (1080x2400) para Estados de WhatsApp e Historias de Redes Sociales"
-                  >
-                    <span>{dict.Altar?.daily_status_btn || "[ 📱 Estado del Día (9:16) ]"}</span>
-                  </button>
                 </div>
-              )}
+                <p className="text-xs sm:text-sm font-serif italic text-zinc-800 dark:text-[#F4F4F5] leading-relaxed">
+                  &quot;{dailyGospel.verse}&quot;
+                </p>
+                <div className="flex items-center justify-between text-[10px] text-zinc-500 font-sans pt-1 border-t border-black/5 dark:border-white/5">
+                  <span className="font-medium text-zinc-600 dark:text-zinc-400">
+                    {dailyGospel.book} ({dailyGospel.citation})
+                  </span>
+                  {liturgy && (
+                    <span>
+                      {liturgy.seasonName} • {liturgy.colorName?.[locale] || liturgy.colorName?.es}
+                    </span>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setDailyStatusModalOpen(true)}
+                  className="mt-1 w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-serif text-xs font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs"
+                  title="Crear y descargar imagen vertical 9:16 (1080x2400) para Estados de WhatsApp e Historias de Redes Sociales"
+                >
+                  <span>{dict.Altar?.daily_status_btn || "[ 📱 Estado del Día (9:16) ]"}</span>
+                </button>
+              </div>
 
               {/* Botón formativo discreto para conocer las herramientas */}
               <div className="flex justify-center w-full my-0.5">
@@ -2503,7 +2518,7 @@ export default function AltarClient({
               >
                 {calendarConfirmation.type === 'cirio' 
                   ? (dict?.Altar?.continue_in_altar || "Continuar en mi Altar") 
-                  : (dict?.Altar?.go_to_novena || "Comenzar el Rezo del Novenario")}
+                  : (dict?.Altar?.go_to_novena || "Comenzar la Oración de la Novena")}
               </button>
             </div>
           </div>

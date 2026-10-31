@@ -219,7 +219,7 @@ export async function toggleIntentionPublicAction(id: string, is_public: boolean
 }
 
 /**
- * Server Action para sumar vigilias/oraciones a una intención comunitaria.
+ * Server Action para sumar oraciones a una intención comunitaria.
  */
 export async function incrementIntentionPrayersAction(id: string, amount: number) {
   const isAuthorized = await verifyAdminSession();
@@ -250,14 +250,14 @@ export async function incrementIntentionPrayersAction(id: string, amount: number
       .eq('id', id);
 
     if (updateErr) {
-      console.error('[LumenPax Admin] Error incrementando vigilia:', updateErr);
-      return { success: false, error: 'No se pudo sumar a la vigilia' };
+      console.error('[LumenPax Admin] Error incrementando oración:', updateErr);
+      return { success: false, error: 'No se pudo sumar a la oración' };
     }
 
     return { success: true, newPrayers: currentPrayers + amount };
   } catch (err: unknown) {
     console.error('[LumenPax Admin] Excepción incrementIntentionPrayersAction:', err);
-    return { success: false, error: 'Error interno al sumar a la vigilia' };
+    return { success: false, error: 'Error interno al sumar a la oración' };
   }
 }
 

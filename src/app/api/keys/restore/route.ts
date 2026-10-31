@@ -141,8 +141,8 @@ export async function POST(request: Request) {
       );
     }
 
-    // 1. LLAVE PARROQUIAL (PARROQ- / retrocompatible PASTOR-)
-    if (key.startsWith('PARROQ-') || key.startsWith('PASTOR-')) {
+    // 1. LLAVE PARROQUIAL (PARROQ-)
+    if (key.startsWith('PARROQ-')) {
       const parish = await findCustodianByKey(key);
       if (!parish || (parish.role !== 'parish' && parish.role !== 'pastoral')) {
         return NextResponse.json(

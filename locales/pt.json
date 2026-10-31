@@ -107,7 +107,10 @@
     "prefix_our_lady": "Nossa Senhora",
     "prefix_virgin": "Virgem",
     "prefix_blessed_m": "Beato",
-    "prefix_blessed_f": "Beata"
+    "prefix_blessed_f": "Beata",
+    "search_by_name": "Buscar santo, santa ou invocação...",
+    "saint_not_found": "Santo, santa ou invocação não encontrada",
+    "empty_state_desc": "Ainda não temos este santo, santa ou invocação mariana em nossa lista, mas continuamos trabalhando para incluir mais. Por favor, verifique se o nome está correto ou tente outro critério de busca."
   },
   "Custody": {
     "title": "Custódia & Sustento",
@@ -295,7 +298,9 @@
     "stewardship_p3_title": "Tratamento Fiscal e Isenção:",
     "stewardship_p3_desc": "Sendo o LumenPax uma iniciativa técnica independente e autogestionada, as contribuições dos Custódios não constituem doações legalmente dedutíveis de impostos sob regimes de assistência social ou entidades filantrópicas oficiais, salvo disposição explícita em jurisdições específicas.",
     "stewardship_p4_title": "Acesso Universal Gratuito:",
-    "stewardship_p4_desc": "O acesso ao Altar, ao Santo Rosário completo com áudio coral, ao Santoral dinâmico, às orações do catecismo e às causas comunitárias é e sempre será 100% gratuito e sem barreiras financeiras para qualquer fiel em todo o mundo."
+    "stewardship_p4_desc": "O acesso ao Altar, ao Santo Rosário completo com áudio coral, ao Santoral dinâmico, às orações do catecismo e às causas comunitárias é e sempre será 100% gratuito e sem barreiras financeiras para qualquer fiel em todo o mundo.",
+    "terms_p5_title": "Propriedade Intelectual e Arte Sacra:",
+    "terms_p5_desc": "A arte sacra, o código-fonte e as faixas de áudio coral são propriedade do projeto ou utilizados sob licenças canônicas e de domínio público com o devido respeito à sua dignidade."
   },
   "Settings": {
     "theme": "Luz & Sombra",

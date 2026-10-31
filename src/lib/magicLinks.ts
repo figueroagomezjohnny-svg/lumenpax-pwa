@@ -1,6 +1,6 @@
 /**
  * LumenPax · Sistema de Enlaces Efímeros y Magic Links
- * Protección Zero-Knowledge: Evita la exposición de llaves crudas (LUMEN- / PASTOR-) en URLs de WhatsApp y códigos QR.
+ * Protección Zero-Knowledge: Evita la exposición de llaves crudas (LUMEN- / PARROQ-) en URLs de WhatsApp y códigos QR.
  * Códigos temporales con caducidad estricta de 15 minutos e invalidación atómica de un solo uso.
  */
 

@@ -107,7 +107,10 @@
     "prefix_our_lady": "Matka Boża",
     "prefix_virgin": "Dziewica",
     "prefix_blessed_m": "Błogosławiony",
-    "prefix_blessed_f": "Błogosławiona"
+    "prefix_blessed_f": "Błogosławiona",
+    "search_by_name": "Szukaj świętego, świętej lub wezwania...",
+    "saint_not_found": "Nie znaleziono świętego, świętej ani wezwania",
+    "empty_state_desc": "Nie mamy jeszcze tego świętego, świętej ani wezwania maryjnego na naszej liście, ale stale pracujemy nad dodawaniem kolejnych. Sprawdź poprawność pisowni lub spróbuj innego kryterium wyszukiwania."
   },
   "Custody": {
     "title": "Kustodia & Wsparcie",
@@ -295,7 +298,9 @@
     "stewardship_p3_title": "Kwestie Podatkowe i Zastrzeżenia:",
     "stewardship_p3_desc": "Jako niezależne i samofinansujące się przedsięwzięcie technologiczne, wpłaty Kustoszów nie stanowią darowizn podlegających odliczeniu od podatku w rozumieniu przepisów o pożytku publicznym, chyba że przepisy danej jurysdykcji stanowią inaczej.",
     "stewardship_p4_title": "Powszechny i Bezpłatny Dostęp:",
-    "stewardship_p4_desc": "Dostęp do Ołtarza, pełnego Różańca Świętego z chorałem, dynamicznego Kalendarza Świętych, modlitw katechizmowych i intencji wspólnotowych jest i zawsze pozostanie w 100% bezpłatny i wolny od barier ekonomicznych dla każdego wiernego na świecie."
+    "stewardship_p4_desc": "Dostęp do Ołtarza, pełnego Różańca Świętego z chorałem, dynamicznego Kalendarza Świętych, modlitw katechizmowych i intencji wspólnotowych jest i zawsze pozostanie w 100% bezpłatny i wolny od barier ekonomicznych dla każdego wiernego na świecie.",
+    "terms_p5_title": "Własność Intelektualna i Sztuka Sakralna:",
+    "terms_p5_desc": "Sztuka sakralna, kod źródłowy oraz nagrania chorałowe stanowią własność projektu lub są wykorzystywane na licencjach kanonicznych i w domenie publicznej z należnym szacunkiem dla ich godności."
   },
   "Settings": {
     "theme": "Światło i Cień",

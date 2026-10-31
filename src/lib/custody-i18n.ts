@@ -208,7 +208,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       missionaryTitle: 'Mecenazgo Misionero & Fondo Fraterno',
       missionarySubtitle: 'Comunión con Iglesias Sufrientes',
       missionaryDesc: 'Ofrenda parte de tus cupos de llaves al Fondo Fraterno para sostener el altar de hermanos en países en guerra activa y crisis humanitaria (Palestina, Ucrania, Sudán, Cuba, Líbano, R. D. del Congo, Siria, Nicaragua, Sudán del Sur, Haití, Mozambique y Venezuela).',
-      missionaryReflection: 'Cada llave que ofrendas al Fondo Fraterno enciende silenciosamente la oración guiada y la vigilia para un hermano que hoy sufre bajo el rigor de la prueba.',
+      missionaryReflection: 'Cada llave que ofrendas al Fondo Fraterno enciende silenciosamente la oración guiada y el Cirio para un hermano que hoy sufre bajo el rigor de la prueba.',
       donateLabel: 'Cantidad de llaves a ofrendar:',
       availableOf: (available) => `de ${available} llave(s) disponibles`,
       btnDonate: 'Ofrendar al Fondo Fraterno',

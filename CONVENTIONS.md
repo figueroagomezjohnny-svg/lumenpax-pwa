@@ -3,7 +3,8 @@
 ## 1. Stack y Enrutamiento
 - Framework: Next.js (App Router) + Tailwind CSS + shadcn/ui.
 - Internacionalización (i18n): Paridad absoluta. Todo el frontend vive bajo el ruteo `src/app/[locale]/...`.
-- Idiomas de Interfaz Soportados: `es`, `en`, `pt`, `it`, `fr`, `pl`. Fallback automático a `en`.
+- Idiomas de Interfaz Soportados (8 en paridad absoluta): `SUPPORTED_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'de', 'tl'] as const`. Fallback automático a `en`.
+- Navegación Principal (`BottomNav` / `SideNav`): Altar (`/`), Intercesión (`/intercesion`), Santoral (`/santoral`) y Custodios (`/ajustes`).
 - Idioma Litúrgico: El Latín (`la`) solo se usa como "toggle" en textos de oraciones (Rosario/Novenas), nunca en botones de interfaz.
 
 ## 2. Sistema de Diseño Litúrgico: Línea Sacra Contemporánea
@@ -46,12 +47,15 @@ Decisión unánime: Se descartan de forma estricta los estilos de anticuario, mo
 ## 4. Custodia y Sostenimiento Fraterno
 - **Cero Lenguaje Comercial**: Prohibido usar términos como "planes", "comprar", "checkout", "precios" u "ofertas". Se habla de ofrenda voluntaria, sostenimiento y compromiso fraterno.
 - **Cero Citas Bíblicas Persuasivas**: Prohibido utilizar pasajes bíblicos con fines de persuasión económica en las secciones de sostenimiento.
-- **Plan Único de Custodio ($10 USD / mes = 15 Llaves)**: Queda prohibida cualquier mención a planes de $5 USD, "Nivel 1", "Nivel 2", 5 o 10 llaves. En LumenPax existen únicamente 3 asignaciones canónicas de cupo (`max_keys`):
-  1. *Custodio Titular ($10 USD / mes)*: `role = 'custodian'`, `max_keys = 15` (única configuración de custodio donante).
-  2. *Ministerio Sacerdotal / Parroquia*: `role = 'parish'`, `max_keys = 50`.
-  3. *Beneficiario Invitado o Fondo Misionero*: `role = 'custodian'`, `max_keys = 0` (acceso pleno a beneficios sin generar sub-llaves).
-- **Activación 100% Automatizada por Pago**: Los custodios regulares NO se aprueban por correo manual. Se activan de forma instantánea y automatizada mediante Webhook Server-to-Server criptográfico (`/api/webhooks/payments`) al confirmarse el pago por la pasarela financiera. La emisión manual en Admin queda reservada exclusivamente para Cortesía Sacerdotal / Parroquial / Mecenazgo Especial.
-- **Beneficios de Custodia**: Mecenazgo Misionero & Fondo Fraterno, 15 Llaves de Acompañamiento Familiar, Creación de Círculos Cerrados de Oración, Devocionario Personal (Alba y Ocaso), Lámpara Votiva Continua, Acompañamiento Coral en Segundo Plano, hasta 3 intenciones simultáneas en el altar y acervo litúrgico descargable.
+- **Pausa de Pagos Individuales (Edición Fundacional hasta el 31 de Diciembre)**: Todas las experiencias de Custodio están activas en Acceso Libre. Botones individuales de cobro ocultos en la interfaz. Foco absoluto en Alianzas Institucionales (`alianzas@lumenpax.com`) y Ministerio Sacerdotal.
+- **Plan Único de Custodio ($10 USD / mes = 15 Llaves de Uso Directo)**:
+  1. *Custodio Titular ($10 USD / mes)*: `role = 'custodio'`, `max_keys = 15` dividido en:
+     - **5 Llaves Familiares Fijas (`family_fixed`)**: Para el núcleo familiar directo, permanentes mientras dure la custodia.
+     - **10 Llaves Misioneras Rotativas (`provisional_45d` — Ciclo de 45 Días)**: Al cabo de 45 días, la llave se restituye automáticamente al cupo del custodio sin bloquear al beneficiario (pasa a nivel libre).
+  2. *Ministerio Sacerdotal / Parroquia (`PARROQ-XXXX`, `role = 'parish'`, 50 Llaves Parroquiales Gratuitas)*: Con reciclaje pastoral fraterno a los 21 días de inactividad (`NOW() - last_active_at > 21 days`), regresando al cupo del párroco sin desproteger al fiel.
+  3. *Beneficiario Invitado o Fondo Misionero*: `role = 'custodio'`, `max_keys = 0` (acceso pleno a beneficios sin generar sub-llaves).
+- **Activación 100% Automatizada por Pago**: Los custodios regulares se activan mediante Webhook Server-to-Server criptográfico (`/api/webhooks/payments`) al confirmarse el pago por la pasarela financiera. La emisión manual en Admin queda reservada exclusivamente para Cortesía Sacerdotal / Parroquial / Mecenazgo Especial.
+- **Beneficios de Custodia**: Mecenazgo Misionero & Fondo Fraterno, 15 Llaves (5 fijas + 10 rotativas), Creación de Círculos Cerrados de Oración, Devocionario Personal (Alba y Ocaso), Lámpara Votiva Continua, Acompañamiento Coral en Segundo Plano, hasta 3 intenciones simultáneas en el altar y acervo litúrgico descargable.
 
 ## 5. Módulo de Intercesión (`/[locale]/intercesion`)
 - **URL Canónica**: `/[locale]/intercesion` (antigua ruta `/comunidad` redirige de forma limpia preservando parámetros de consulta).

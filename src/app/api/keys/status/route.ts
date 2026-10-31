@@ -137,7 +137,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: 'Formato de llave inválido.' }, { status: 400 });
     }
 
-    if (key.startsWith('PARROQ-') || key.startsWith('PASTOR-')) {
+    if (key.startsWith('PARROQ-')) {
       let parish = await findCustodianByKey(key);
       if (!parish || (parish.role !== 'parish' && parish.role !== 'pastoral')) {
         return NextResponse.json(

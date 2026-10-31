@@ -416,7 +416,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
             onClick={onNavigate}
             className="px-3.5 py-1.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] text-xs font-serif font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xs"
           >
-            <span>Ir al rezo del día</span>
+            <span>Ir a la oración del día</span>
             <ArrowRight size={14} />
           </Link>
         </div>

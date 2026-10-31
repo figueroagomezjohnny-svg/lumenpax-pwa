@@ -145,7 +145,7 @@ export default function BunkerAdminPage() {
   // Notificaciones Toast
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  // ESTACIÓN 1: DIFUSIÓN & CAUSAS EN 6 IDIOMAS
+  // ESTACIÓN 1: DIFUSIÓN & CAUSAS EN 8 IDIOMAS
   const [intentions, setIntentions] = useState<IntentionItemAdmin[]>([]);
   const [selectedCause, setSelectedCause] = useState<IntentionItemAdmin | null>(null);
   const [diffLocale, setDiffLocale] = useState<SupportedLocaleCode>('es');
@@ -367,30 +367,30 @@ export default function BunkerAdminPage() {
         return `Nagsisindi tayo ng kandila sa pagbabantay para sa ${title}. Para sa sinong kapatid o miyembro ng pamilya tayo nananalangin ngayon? Isulat ang kanilang pangalan sa ibaba upang makasama sa ating pananalangin ng komunidad.`;
       case 'es':
       default:
-        return `Encendemos un cirio en vigilia por ${title}. ¿Por qué hermano o familiar pedimos hoy? Escribe su nombre abajo para sumarlo a nuestra oración comunitaria.`;
+        return `Encendemos un cirio en oración por ${title}. ¿Por qué hermano o familiar pedimos hoy? Escribe su nombre abajo para sumarlo a nuestra oración comunitaria.`;
     }
   };
 
   const getPost2Text = (causeId: string, lang: SupportedLocaleCode): string => {
-    const url = `https://lumenpax.com/${lang}/comunidad/${causeId}`;
+    const url = `https://lumenpax.com/${lang}/intercesion?id=${causeId}`;
     switch (lang) {
       case 'en':
-        return `Join the vigil and light your candle at the Community Altar: ${url}`;
+        return `Join in prayer and light your candle at the Community Altar: ${url}`;
       case 'pt':
-        return `Junte-se à vigília e acenda sua vela no Altar Comunitário: ${url}`;
+        return `Junte-se em oração e acenda sua vela no Altar Comunitário: ${url}`;
       case 'it':
-        return `Unisciti alla veglia e accendi il tuo cero all'Altare Comunitario: ${url}`;
+        return `Unisciti in preghiera e accendi il tuo cero all'Altare Comunitario: ${url}`;
       case 'fr':
-        return `Rejoignez la veillée et allumez votre cierge sur l'Autel Communautaire : ${url}`;
+        return `Rejoignez la prière et allumez votre cierge sur l'Autel Communautaire : ${url}`;
       case 'pl':
-        return `Dołącz do czuwania i zapal swoją świecę na Ołtarzu Wspólnotowym: ${url}`;
+        return `Dołącz do modlitwy i zapal swoją świecę na Ołtarzu Wspólnotowym: ${url}`;
       case 'de':
-        return `Schließen Sie sich der Gebetswache an und zünden Sie Ihre Kerze am Gemeinschaftsaltar an: ${url}`;
+        return `Schließen Sie sich dem Gebet an und zünden Sie Ihre Kerze am Gemeinschaftsaltar an: ${url}`;
       case 'tl':
-        return `Sumali sa pagbabantay at sindihan ang iyong kandila sa Altar ng Komunidad: ${url}`;
+        return `Makiisa sa panalangin at sindihan ang iyong kandila sa Altar ng Komunidad: ${url}`;
       case 'es':
       default:
-        return `Únete a la vigilia y enciende tu cirio en el Altar Comunitario: ${url}`;
+        return `Únete en oración y enciende tu cirio en el Altar Comunitario: ${url}`;
     }
   };
 
@@ -403,7 +403,7 @@ export default function BunkerAdminPage() {
     setSavingCause(true);
     const res = await upsertGlobalCauseAction({
       title: newCauseTitle.trim(),
-      description: newCauseDesc.trim() || 'Vigilia oficial de oración comunitaria en LumenPax.',
+      description: newCauseDesc.trim() || 'Cirio oficial de oración comunitaria en LumenPax.',
       category_key: newCauseCat,
       translations_json: newCauseTranslations,
     });
@@ -461,9 +461,9 @@ export default function BunkerAdminPage() {
       if (selectedCause?.id === id) {
         setSelectedCause((prev) => (prev ? { ...prev, prayers_count: res.newPrayers } : null));
       }
-      setToast({ type: 'success', message: '⭐ +10 oraciones sumadas a la vigilia.' });
+      setToast({ type: 'success', message: '⭐ +10 oraciones sumadas a la intención comunitaria.' });
     } else {
-      setToast({ type: 'error', message: res.error || 'Error al sumar a la vigilia.' });
+      setToast({ type: 'error', message: res.error || 'Error al sumar a la intención comunitaria.' });
     }
   };
 
@@ -860,7 +860,7 @@ export default function BunkerAdminPage() {
             }`}
           >
             <Share2 size={16} />
-            <span>1. Difusión & Causas (6 Idiomas)</span>
+            <span>1. Difusión & Causas (8 Idiomas)</span>
           </button>
 
           <button
@@ -904,7 +904,7 @@ export default function BunkerAdminPage() {
         </nav>
 
         {/* ================================================================= */}
-        {/* ESTACIÓN 1: DIFUSIÓN & CAUSAS EN 6 IDIOMAS                        */}
+        {/* ESTACIÓN 1: DIFUSIÓN & CAUSAS EN 8 IDIOMAS                        */}
         {/* ================================================================= */}
         {activeTab === 'difusion' && (
           <section className="space-y-6">
@@ -930,7 +930,7 @@ export default function BunkerAdminPage() {
                   ))}
                 </select>
                 <p className="text-[11px] text-zinc-400 mt-1.5 font-serif">
-                  Aquí se cargarán exclusivamente las peticiones oficiales de la Red Mundial de Oración del Papa y sus llamados de urgencia (ej. Ángelus, X/Twitter).
+                  Aquí se cargarán exclusivamente las peticiones oficiales de la Red Mundial de Oración del Papa León XIV y sus llamados de urgencia (ej. Ángelus, X/Twitter).
                 </p>
               </div>
 
@@ -1020,7 +1020,7 @@ export default function BunkerAdminPage() {
                   </div>
                 </div>
 
-                {/* Panel Derecho: Estrategia de Difusión en los 6 Idiomas */}
+                {/* Panel Derecho: Estrategia de Difusión en los 8 Idiomas */}
                 <div className="lg:col-span-6 bg-[#18181B] border border-zinc-800 rounded-2xl p-6 space-y-5">
                   <div className="flex items-center justify-between">
                     <h2 className="text-sm font-bold text-[#F4F4F5] uppercase tracking-wider flex items-center gap-2">
@@ -1029,8 +1029,8 @@ export default function BunkerAdminPage() {
                     </h2>
                   </div>
 
-                  {/* Conmutador de las 6 Banderas */}
-                  <div className="grid grid-cols-6 gap-1 bg-[#121214] p-1.5 rounded-xl border border-zinc-800">
+                  {/* Conmutador de las 8 Banderas */}
+                  <div className="grid grid-cols-4 sm:grid-cols-8 gap-1 bg-[#121214] p-1.5 rounded-xl border border-zinc-800">
                     {SUPPORTED_LOCALES.map(({ code, label, flag }) => (
                       <button
                         key={code}
@@ -1057,11 +1057,11 @@ export default function BunkerAdminPage() {
                     <div className="text-sm font-serif text-[#F4F4F5]">«{activeTitle}»</div>
                   </div>
 
-                  {/* POST 1: Texto de Vigilia sin enlace (Optimizado para X) */}
+                  {/* POST 1: Texto de Oración sin enlace (Optimizado para X) */}
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
                       <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
-                        <span>Post 1 — Vigilia & Pregunta de Comunión</span>
+                        <span>Post 1 — Oración & Pregunta de Comunión</span>
                         <span className="text-[10px] text-zinc-500 font-normal">(Cero links / Anti-penalización)</span>
                       </label>
                       <button
@@ -1217,10 +1217,10 @@ export default function BunkerAdminPage() {
                       type="button"
                       onClick={() => handleIncrementPrayers(item.id)}
                       className="px-3 py-2 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37]/30 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
-                      title="Sumar 10 oraciones a la vigilia"
+                      title="Sumar 10 oraciones al Cirio comunitario"
                     >
                       <Star size={13} />
-                      <span>+10 Vigilia</span>
+                      <span>+10 Oración</span>
                     </button>
 
                     <button
@@ -1522,7 +1522,7 @@ export default function BunkerAdminPage() {
                       className="bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
                     >
                       <Plus size={14} />
-                      <span>+ Nueva Devoción (6 Idiomas)</span>
+                      <span>+ Nueva Devoción (8 Idiomas)</span>
                     </button>
                   </div>
                 </div>
@@ -1589,7 +1589,7 @@ export default function BunkerAdminPage() {
                             className="w-full py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
                           >
                             <Languages size={13} className="text-[#D4AF37]" />
-                            <span>Gestionar Traducciones (6 Idiomas)</span>
+                            <span>Gestionar Traducciones (8 Idiomas)</span>
                           </button>
                         </div>
                       </div>
@@ -1609,10 +1609,10 @@ export default function BunkerAdminPage() {
           <DialogHeader>
             <DialogTitle className="font-serif text-xl font-bold flex items-center gap-2">
               <Globe size={18} className="text-[#D4AF37]" />
-              <span>Registrar Intención del Santo Padre (6 Idiomas)</span>
+              <span>Registrar Intención del Santo Padre (8 Idiomas)</span>
             </DialogTitle>
             <DialogDescription className="text-xs text-zinc-400">
-              Registra una petición oficial de la Red Mundial de Oración del Papa o un llamado de urgencia pontificio (ej. Ángelus, X/Twitter), visible en todo el santuario y lista para difusión en 6 idiomas.
+              Registra una petición oficial de la Red Mundial de Oración del Papa León XIV o un llamado de urgencia pontificio (ej. Ángelus, X/Twitter), visible en todo el santuario y lista para difusión en 8 idiomas.
             </DialogDescription>
           </DialogHeader>
 

@@ -48,14 +48,14 @@ const GRACE_FOOTER_TEXTS: Record<string, string> = {
 };
 
 const FOOTER_TEXTS: Record<string, string> = {
-  es: '🕯️ Vigilia Activa en LumenPax • Únete en oración',
-  en: '🕯️ Active Vigil on LumenPax • Join in prayer',
-  pt: '🕯️ Vigília Ativa no LumenPax • Junte-se em oração',
-  it: '🕯️ Veglia Attiva su LumenPax • Unisciti in preghiera',
-  fr: '🕯️ Veillée Active sur LumenPax • Rejoignez la prière',
-  pl: '🕯️ Czuwanie Aktywne w LumenPax • Dołącz do modlitwy',
-  de: '🕯️ Aktive Gebetswache auf LumenPax • Schließe dich im Gebet an',
-  tl: '🕯️ Aktibong Panalangin sa LumenPax • Makiisa sa pananalangin',
+  es: '🕯️ Cirio de Oración Activo en LumenPax • Únete en oración',
+  en: '🕯️ Prayer Candle Burning on LumenPax • Join in prayer',
+  pt: '🕯️ Círio de Oração Ativo no LumenPax • Junte-se em oração',
+  it: '🕯️ Candela di Preghiera Accesa su LumenPax • Unisciti in preghiera',
+  fr: '🕯️ Cierge de Prière Allumé sur LumenPax • Rejoignez la prière',
+  pl: '🕯️ Świeca Modlitewna Płonie w LumenPax • Dołącz do modlitwy',
+  de: '🕯️ Gebetskerze brennt auf LumenPax • Schließe dich im Gebet an',
+  tl: '🕯️ Kandila ng Panalangin sa LumenPax • Makiisa sa pananalangin',
 };
 
 const SUBTITLE_TEXTS: Record<string, string> = {
@@ -166,12 +166,12 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
 };
 
 const PRAYERS_LABEL: Record<string, string> = {
-  es: 'fieles unidos en vigilia',
-  en: 'faithful joined in vigil',
-  pt: 'fiéis unidos em vigília',
-  it: 'fedeli uniti in veglia',
-  fr: 'fidèles unis en veillée',
-  pl: 'wiernych zjednoczonych na czuwaniu',
+  es: 'fieles unidos en oración',
+  en: 'faithful united in prayer',
+  pt: 'fiéis unidos em oração',
+  it: 'fedeli uniti in preghiera',
+  fr: 'fidèles unis dans la prière',
+  pl: 'wiernych zjednoczonych na modlitwie',
   de: 'Gläubige im Gebet vereint',
   tl: 'mga mananampalatayang nagkakaisa sa panalangin',
 };
@@ -547,7 +547,7 @@ export async function GET(request: Request) {
           : undefined,
         headers: isDownload
           ? {
-              'Content-Disposition': `attachment; filename="vigilia-${categoryParam}-${locale}.png"`,
+              'Content-Disposition': `attachment; filename="oracion-${categoryParam}-${locale}.png"`,
               'Cache-Control': 'public, max-age=86400, s-maxage=86400',
             }
           : {

@@ -1491,10 +1491,10 @@ export default function IntercesionClient({
                   </div>
                   <div>
                     <span className="text-xs font-bold text-[#1C1917] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] block">
-                      Rezar Santo Rosario
+                      Orar Santo Rosario
                     </span>
                     <span className="text-[11px] text-[#57534E] dark:text-[#A1A1AA]">
-                      Acompañar con el rezo de los misterios
+                      Acompañar con la oración de los misterios
                     </span>
                   </div>
                 </div>

@@ -959,15 +959,10 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     )}
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => handleComprometermeCustodio(15)}
-                  disabled={isCheckingOut}
-                  className="w-full sm:w-auto shrink-0 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 cursor-pointer flex items-center justify-center gap-1.5 shadow-md"
-                >
-                  {isCheckingOut ? <RefreshCw size={14} className="animate-spin" /> : <Flame size={14} />}
-                  <span>{RENEWAL_ALERT_LABELS[locale]?.button || RENEWAL_ALERT_LABELS.es.button}</span>
-                </button>
+                <div className="w-full sm:w-auto shrink-0 bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] font-bold py-2 px-3.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-xs">
+                  <Sparkles size={14} className="text-[#D4AF37]" />
+                  <span>Cobertura Activa · Lanzamiento</span>
+                </div>
               </div>
             )}
 
@@ -1284,15 +1279,10 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   </p>
 
                   <div className="pt-1">
-                    <button
-                      type="button"
-                      disabled={isCheckingOut}
-                      onClick={() => handleComprometermeCustodio(15)}
-                      className="bg-transparent hover:bg-[#D4AF37]/15 border border-[#D4AF37]/50 text-[#78540B] dark:text-[#D4AF37] font-bold py-3 px-5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer flex items-center justify-center gap-2 disabled:opacity-60 shadow-xs"
-                    >
-                      {isCheckingOut ? <RefreshCw size={14} className="animate-spin" /> : <Sparkles size={14} />}
-                      <span>{isCheckingOut ? t.connecting : t.variantC.btnUpgrade}</span>
-                    </button>
+                    <div className="inline-flex items-center gap-2 py-2 px-3.5 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#D4AF37] text-xs font-semibold">
+                      <Sparkles size={13} className="text-[#D4AF37]" />
+                      <span>Acceso Libre Activo hasta el 31 de Diciembre</span>
+                    </div>
                   </div>
                 </div>
               </section>
@@ -1717,7 +1707,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
         {/* 5. TARJETAS ESTRATÉGICAS DESTACADAS: MINISTERIO PASTORAL Y ALIANZAS INSTITUCIONALES */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* a) Ministerio Pastoral (Sacerdotes y Diáconos) */}
+          {/* a) Ministerio Sacerdotal (Sacerdotes y Párrocos) */}
           <section className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-4 shadow-lg relative overflow-hidden transition-colors">
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
@@ -1725,26 +1715,26 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   <Church size={20} className="text-[#D4AF37]" />
                 </div>
                 <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
-                  50 Llaves Pastorales Gratuitas
+                  50 Llaves Parroquiales Gratuitas
                 </span>
               </div>
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                Ministerio Pastoral (Sacerdotes y Diáconos)
+                Ministerio Sacerdotal (Sacerdotes y Párrocos)
               </h2>
               <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
-                Trato preferencial con solicitud directa de 50 Llaves Pastorales gratuitas para sus parroquias, grupos de oración y enfermos, otorgando acceso completo y perpetuo a todas las herramientas del santuario.
+                Trato preferencial con solicitud directa de 50 Llaves Parroquiales gratuitas para sus parroquias, grupos de oración y enfermos, otorgando acceso completo y perpetuo a todas las herramientas del santuario. Incluye reciclaje pastoral fraterno tras 21 días de inactividad para reasignar llaves libres a otros feligreses.
               </p>
             </div>
             <a
-              href="mailto:buzon@lumenpax.com?subject=Solicitud%20de%2050%20Llaves%20Pastorales%20%E2%80%94%20LumenPax&body=Paz%20y%20bien.%20Soy%20el%20Padre/Di%C3%A1cono%20[Nombre],%20en%20la%20Parroquia%20[Nombre%20del%20templo]%20en%20[Ciudad,%20Pa%C3%ADs].%20Solicito%20las%2050%20Llaves%20Pastorales%20gratuitas%20para%20acompa%C3%B1ar%20a%20mi%20parroquia%20y%20enfermos."
+              href="mailto:buzon@lumenpax.com?subject=Solicitud%20de%2050%20Llaves%20Parroquiales%20%E2%80%94%20LumenPax&body=Paz%20y%20bien.%20Soy%20el%20Padre%20[Nombre],%20en%20la%20Parroquia%20[Nombre%20del%20templo]%20en%20[Ciudad,%20Pa%C3%ADs].%20Solicito%20las%2050%20Llaves%20Parroquiales%20gratuitas%20para%20acompa%C3%B1ar%20a%20mi%20parroquia%20y%20enfermos."
               className="inline-flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-wider bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-5 py-3.5 rounded-xl transition-all shadow-md active:scale-95"
             >
               <Mail size={16} />
-              <span>Solicitar 50 Llaves Pastorales</span>
+              <span>Solicitar 50 Llaves Parroquiales</span>
             </a>
           </section>
 
-          {/* b) Alianzas Institucionales (Colegios, Universidades y Diócesis) */}
+          {/* b) Alianzas & Mecenazgo Institucional (Colegios, Universidades, Diócesis y Fundaciones) */}
           <section className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37] rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-4 shadow-lg relative overflow-hidden transition-colors">
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
@@ -1752,22 +1742,22 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   <Handshake size={20} className="text-[#D4AF37]" />
                 </div>
                 <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
-                  Pastoral Educativa & Diocesana
+                  Mecenazgo & Convenios Eclesiales
                 </span>
               </div>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                Alianzas Institucionales (Colegios, Universidades y Diócesis)
+                Alianzas & Mecenazgo Institucional (Colegios, Universidades y Diócesis)
               </h3>
               <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
-                Canal directo de convenio eclesial y educativo para apadrinar el programa de Custodios y dotar de herramientas espirituales (incluyendo el nuevo módulo de Pastoral Juvenil y Estudiantil) a toda su comunidad estudiantil.
+                Canal directo de convenio eclesial, educativo y fundacional para dotar de infraestructura espiritual, lotes masivos de llaves y herramientas litúrgicas a colegios, universidades, diócesis y fundaciones apostólicas.
               </p>
             </div>
             <a
-              href="mailto:buzon@lumenpax.com?subject=Convenio%20de%20Alianza%20Institucional%20-%20LumenPax&body=Paz%20y%20bien.%20Represento%20a%20[Colegio%20/%20Universidad%20/%20Di%C3%B3cesis]%20en%20[Ciudad,%20Pa%C3%ADs]%20y%20deseamos%20establecer%20una%20Alianza%20Institucional%20con%20LumenPax."
+              href="mailto:alianzas@lumenpax.com?subject=Propuesta%20de%20Alianza%20Institucional%20-%20LumenPax&body=Paz%20y%20bien.%20Represento%20a%20[Colegio%20/%20Universidad%20/%20Di%C3%B3cesis%20/%20Fundaci%C3%B3n]%20en%20[Ciudad,%20Pa%C3%ADs]%20y%20deseamos%20establecer%20una%20Alianza%20Institucional%20con%20LumenPax."
               className="inline-flex items-center justify-center gap-2 text-sm font-bold uppercase tracking-wider bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-5 py-3.5 rounded-xl transition-all shadow-md active:scale-95"
             >
               <Mail size={16} />
-              <span>Establecer Convenio Institucional</span>
+              <span>Proponer Alianza Institucional</span>
             </a>
           </section>
         </div>

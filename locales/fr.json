@@ -107,7 +107,10 @@
     "prefix_our_lady": "Notre-Dame",
     "prefix_virgin": "Vierge",
     "prefix_blessed_m": "Bienheureux",
-    "prefix_blessed_f": "Bienheureuse"
+    "prefix_blessed_f": "Bienheureuse",
+    "search_by_name": "Rechercher un saint, une sainte ou une dévotion...",
+    "saint_not_found": "Saint, sainte ou dévotion non trouvée",
+    "empty_state_desc": "Nous n'avons pas encore ce saint, cette sainte ou cette dévotion mariale dans notre liste, mais nous continuons à travailler pour en ajouter d'autres. Veuillez vérifier l'orthographe du nom ou essayer un autre terme de recherche."
   },
   "Custody": {
     "title": "Custodie & Soutien",
@@ -295,7 +298,9 @@
     "stewardship_p3_title": "Régime Fiscal et Décharge :",
     "stewardship_p3_desc": "LumenPax étant une œuvre technique indépendante et autogérée, les contributions des Custodes ne constituent pas des dons légalement déductibles des impôts au titre du mécénat ou des œuvres de bienfaisance agréées, sauf disposition expresse dans certaines juridictions.",
     "stewardship_p4_title": "Accès Universel et Gratuit :",
-    "stewardship_p4_desc": "L'accès à l'Autel, au Saint Rosaire complet en audio choral, au Sanctoral dynamique, aux prières du catéchisme et aux causes communautaires est et demeurera toujours 100% gratuit et sans obstacle financier pour tout fidèle à travers le monde."
+    "stewardship_p4_desc": "L'accès à l'Autel, au Saint Rosaire complet en audio choral, au Sanctoral dynamique, aux prières du catéchisme et aux causes communautaires est et demeurera toujours 100% gratuit et sans obstacle financier pour tout fidèle à travers le monde.",
+    "terms_p5_title": "Propriété Intellectuelle et Art Sacré :",
+    "terms_p5_desc": "L'art sacré, le code source et les pistes audio chorales sont la propriété du projet ou utilisés sous licences canoniques et du domaine public dans le respect dû à leur dignité."
   },
   "Settings": {
     "theme": "Lumière & Ombre",

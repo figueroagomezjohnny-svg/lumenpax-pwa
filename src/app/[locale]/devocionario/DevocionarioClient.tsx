@@ -1303,7 +1303,7 @@ export default function DevocionarioClient({
               Modo Acompañado Coral
             </h3>
             <p className="text-xs text-zinc-400 font-serif leading-relaxed">
-              El rezo coral en latín y lenguas vernáculas acompaña tu oración diaria como en un monasterio. Esta función está reservada para los Custodios de LumenPax.
+              La oración coral en latín y lenguas vernáculas acompaña tu oración diaria como en un monasterio. Esta función está reservada para los Custodios de LumenPax.
             </p>
             <div className="flex flex-col gap-2 pt-2">
               <Link
