@@ -87,6 +87,17 @@ export const GRACE_BTN_TEXT: Record<string, { declare: string; declared: string 
   tl: { declare: 'Magpatotoo sa Biyaya', declared: '✓ Ipinagkaloob' },
 };
 
+const BROTHER_IN_FAITH: Record<string, string> = {
+  es: 'Un hermano en la fe',
+  en: 'A brother in faith',
+  pt: 'Um irmão na fé',
+  it: 'Un fratello nella fede',
+  fr: 'Un frère dans la foi',
+  pl: 'Brat w wierze',
+  de: 'Ein Glaubensbruder',
+  tl: 'Isang kapatid sa pananampalataya'
+};
+
 const INTERCESSION_FALLBACKS: Record<string, Record<string, string>> = {
   es: {
     page_title: "Intercesión",
@@ -346,6 +357,481 @@ const INTERCESSION_FALLBACKS: Record<string, Record<string, string>> = {
   }
 };
 
+const CATEGORY_LABELS_FALLBACK: Record<string, Record<string, string>> = {
+  es: {
+    health: 'Salud y Sanación',
+    family_peace: 'Familia y Reconciliación',
+    work_needs: 'Trabajo y Necesidades',
+    departed: 'Eterno Descanso',
+    thanksgiving: 'Acción de Gracias',
+    vocations: 'Vocaciones y Vida Consagrada',
+    church_mission: 'Por la Iglesia, los sacerdotes y obispos',
+    world_peace_wisdom: 'Paz Mundial y Sabiduría',
+    special: 'Intención Especial',
+  },
+  en: {
+    health: 'Health & Healing',
+    family_peace: 'Family & Reconciliation',
+    work_needs: 'Work & Needs',
+    departed: 'Eternal Rest',
+    thanksgiving: 'Thanksgiving',
+    vocations: 'Vocations & Consecrated Life',
+    church_mission: 'For the Church, Priests & Bishops',
+    world_peace_wisdom: 'World Peace & Wisdom',
+    special: 'Special Intention',
+  },
+  pt: {
+    health: 'Saúde e Cura',
+    family_peace: 'Família e Reconciliação',
+    work_needs: 'Trabalho e Necessidades',
+    departed: 'Descanso Eterno',
+    thanksgiving: 'Ação de Graças',
+    vocations: 'Vocações e Vida Consagrada',
+    church_mission: 'Pela Igreja, Sacerdotes e Bispos',
+    world_peace_wisdom: 'Paz Mundial e Sabedoria',
+    special: 'Intenção Especial',
+  },
+  it: {
+    health: 'Salute e Guarigione',
+    family_peace: 'Famiglia e Riconciliazione',
+    work_needs: 'Lavoro e Necessità',
+    departed: 'Eterno Riposo',
+    thanksgiving: 'Ringraziamento',
+    vocations: 'Vocazioni e Vita Consacrata',
+    church_mission: 'Per la Chiesa, Sacerdoti e Vescovi',
+    world_peace_wisdom: 'Pace Mondiale e Sapienza',
+    special: 'Intenzione Speciale',
+  },
+  fr: {
+    health: 'Santé et Guérison',
+    family_peace: 'Famille et Réconciliation',
+    work_needs: 'Travail et Nécessités',
+    departed: 'Repos Éternel',
+    thanksgiving: 'Action de Grâce',
+    vocations: 'Vocations et Vie Consacrée',
+    church_mission: 'Pour l’Église, les Prêtres et les Évêques',
+    world_peace_wisdom: 'Paix dans le Monde et Sagesse',
+    special: 'Intention Particulière',
+  },
+  pl: {
+    health: 'Zdrowie i Uzdrowienie',
+    family_peace: 'Rodzina i Pojednanie',
+    work_needs: 'Praca i Potrzeby',
+    departed: 'Wieczny Odpoczynek',
+    thanksgiving: 'Dziękczynienie',
+    vocations: 'Powołania i Życie Konsekrowane',
+    church_mission: 'Za Kościół, Kapłanów i Biskupów',
+    world_peace_wisdom: 'Pokój na Świecie i Mądrość',
+    special: 'Intencja Specjalna',
+  },
+  de: {
+    health: 'Gesundheit & Heilung',
+    family_peace: 'Familie & Versöhnung',
+    work_needs: 'Arbeit & Nöte',
+    departed: 'Ewige Ruhe',
+    thanksgiving: 'Danksagung',
+    vocations: 'Berufungen & Geistliches Leben',
+    church_mission: 'Für die Kirche, Priester und Bischöfe',
+    world_peace_wisdom: 'Weltfrieden & Weisheit',
+    special: 'Besonderes Anliegen',
+  },
+  tl: {
+    health: 'Kalusugan at Pagpapagaling',
+    family_peace: 'Pamilya at Pagkakasundo',
+    work_needs: 'Trabaho at Pangangailangan',
+    departed: 'Kapayapaang Walang Hanggan',
+    thanksgiving: 'Pasasalamat',
+    vocations: 'Bokasyon at Buhay Konsagrado',
+    church_mission: 'Para sa Simbahan, mga Pari at Obispo',
+    world_peace_wisdom: 'Kapayapaan sa Daigdig at Karunungan',
+    special: 'Natatanging Kahilingan',
+  },
+};
+
+const INTERCESSION_UI_STRINGS: Record<string, Record<string, string>> = {
+  es: {
+    fraternal_intention: "Intención Fraterna",
+    prayer_intention: "Intención de Oración",
+    choose_badge: "Nueva Petición ante el Altar",
+    choose_type_title: "Elige el Tipo de Intención",
+    choose_type_desc: "Puedes resguardar tu intención en tu altar personal o abrir un círculo cerrado con contador grupal.",
+    personal_opt_title: "Intención Personal (En mi Altar)",
+    personal_opt_badge: "Gratuito",
+    personal_opt_desc: "Se guarda exclusivamente en tu dispositivo. Puedes invitar a rezar por su categoría sin revelar tu texto.",
+    circle_opt_title: "Círculo Cerrado de Oración",
+    circle_opt_badge: "Custodios",
+    circle_opt_desc: "Genera un enlace privado con contador grupal en vivo para compartir con tu familia o grupo por WhatsApp.",
+    back_btn: "← Volver",
+    personal_form_title: "Intención Personal en mi Altar",
+    personal_form_subtitle: "Guardada únicamente en tu dispositivo con privacidad absoluta.",
+    category_label: "Categoría Litúrgica",
+    reason_label: "Motivo o Petición",
+    personal_placeholder: "Escribe brevemente por quién o qué ofreces esta oración...",
+    save_to_altar_btn: "Guardar en mi Altar",
+    circle_form_title: "Nuevo Círculo Cerrado",
+    circle_form_desc: "Se creará un enlace privado de oración grupal con contador en vivo.",
+    circle_title_label: "Título del Círculo (Ej. Por la salud de la abuela Carmen)",
+    circle_title_placeholder: "Título breve y claro",
+    circle_desc_label: "Mensaje de Acompañamiento (Opcional)",
+    circle_desc_placeholder: "Palabras de consuelo o motivo de súplica para los participantes...",
+    circle_opening: "Abriendo Círculo...",
+    circle_create_btn: "Crear y Compartir Círculo",
+    communion_custody: "Comunión & Custodia",
+    custodians_notice_p1: "La apertura de Círculos Cerrados con seguimiento en vivo para familiares y comunidades es un fruto reservado a los Custodios de LumenPax. Este cuidado resguarda la reverencia de la oración, evita la saturación técnica y sostiene gratuitamente el altar de comunidades en zonas bajo conflicto armado y emergencia humanitaria.",
+    open_circle_free_btn: "[ Abrir Círculo Cerrado (Acceso Libre) ]",
+    enter_key_btn: "[ Ingresar Llave de Acompañamiento ]",
+    continue_personal_btn: "Continuar con una Intención Personal en mi dispositivo",
+    commitment_title: "¿De qué forma deseas ofrecer tu oración por esta intención ante el Señor?",
+    commit_candle_title: "Encender Cirio en mi Altar",
+    commit_candle_desc: "Lámpara votiva encendida en tu dispositivo",
+    commit_rosary_title: "Orar Santo Rosario",
+    commit_rosary_desc: "Acompañar con la oración de los misterios",
+    commit_novena_title: "Iniciar Novenario (9 Días)",
+    commit_novena_desc: "Compromiso de oración constante de 9 días",
+  },
+  en: {
+    fraternal_intention: "Fraternal Intention",
+    prayer_intention: "Prayer Intention",
+    choose_badge: "New Petition before the Altar",
+    choose_type_title: "Choose the Type of Intention",
+    choose_type_desc: "You can keep your intention on your personal altar or open a closed circle with a group counter.",
+    personal_opt_title: "Personal Intention (On my Altar)",
+    personal_opt_badge: "Free",
+    personal_opt_desc: "Stored exclusively on your device. You can invite others to pray for its category without revealing your text.",
+    circle_opt_title: "Closed Prayer Circle",
+    circle_opt_badge: "Custodians",
+    circle_opt_desc: "Generates a private link with a live group counter to share with your family or group on WhatsApp.",
+    back_btn: "← Back",
+    personal_form_title: "Personal Intention on my Altar",
+    personal_form_subtitle: "Saved solely on your device with absolute privacy.",
+    category_label: "Liturgical Category",
+    reason_label: "Reason or Petition",
+    personal_placeholder: "Write briefly for whom or what you offer this prayer...",
+    save_to_altar_btn: "Save to my Altar",
+    circle_form_title: "New Closed Circle",
+    circle_form_desc: "A private group prayer link with a live counter will be created.",
+    circle_title_label: "Circle Title (e.g. For Grandma Carmen's health)",
+    circle_title_placeholder: "Short and clear title",
+    circle_desc_label: "Accompanying Message (Optional)",
+    circle_desc_placeholder: "Words of comfort or purpose of supplication for participants...",
+    circle_opening: "Opening Circle...",
+    circle_create_btn: "Create and Share Circle",
+    communion_custody: "Communion & Custody",
+    custodians_notice_p1: "Opening Closed Circles with live tracking for families and communities is reserved for LumenPax Custodians. This care preserves the reverence of prayer and supports altars in crisis areas.",
+    open_circle_free_btn: "[ Open Closed Circle (Free Access) ]",
+    enter_key_btn: "[ Enter Custodian Key ]",
+    continue_personal_btn: "Continue with a Personal Intention on my device",
+    commitment_title: "In what way do you wish to offer your prayer for this intention before the Lord?",
+    commit_candle_title: "Light a Candle on my Altar",
+    commit_candle_desc: "Votive candle burning on your device",
+    commit_rosary_title: "Pray Holy Rosary",
+    commit_rosary_desc: "Accompany with the prayer of the mysteries",
+    commit_novena_title: "Start Novena (9 Days)",
+    commit_novena_desc: "9-day commitment of steadfast prayer",
+  },
+  pt: {
+    fraternal_intention: "Intenção Fraterna",
+    prayer_intention: "Intenção de Oração",
+    choose_badge: "Nova Petição diante do Altar",
+    choose_type_title: "Escolha o Tipo de Intenção",
+    choose_type_desc: "Você pode guardar sua intenção em seu altar pessoal ou abrir um círculo fechado com contador de grupo.",
+    personal_opt_title: "Intenção Pessoal (No meu Altar)",
+    personal_opt_badge: "Gratuito",
+    personal_opt_desc: "Salvo exclusivamente no seu dispositivo. Você pode convidar outros para rezar pela categoria sem revelar seu texto.",
+    circle_opt_title: "Círculo Fechado de Oração",
+    circle_opt_badge: "Custódios",
+    circle_opt_desc: "Gera um link privado com contador de grupo ao vivo para compartilhar com sua família ou grupo pelo WhatsApp.",
+    back_btn: "← Voltar",
+    personal_form_title: "Intenção Pessoal no meu Altar",
+    personal_form_subtitle: "Salva unicamente no seu dispositivo com privacidade absoluta.",
+    category_label: "Categoria Litúrgica",
+    reason_label: "Motivo ou Petição",
+    personal_placeholder: "Escreva brevemente por quem ou pelo que você oferece esta oração...",
+    save_to_altar_btn: "Salvar no meu Altar",
+    circle_form_title: "Novo Círculo Fechado",
+    circle_form_desc: "Será criado um link privado de oração em grupo com contador ao vivo.",
+    circle_title_label: "Título do Círculo (Ex.: Pela saúde da vovó Carmen)",
+    circle_title_placeholder: "Título breve e claro",
+    circle_desc_label: "Mensagem de Acompanhamento (Opcional)",
+    circle_desc_placeholder: "Palavras de consolo ou motivo de súplica para os participantes...",
+    circle_opening: "Abrindo Círculo...",
+    circle_create_btn: "Criar e Compartilhar Círculo",
+    communion_custody: "Comunhão & Custódia",
+    custodians_notice_p1: "A criação de Círculos Fechados é reservada aos Custódios de LumenPax para preservar a reverência da oração e sustentar comunidades em emergência.",
+    open_circle_free_btn: "[ Abrir Círculo Fechado (Acesso Livre) ]",
+    enter_key_btn: "[ Inserir Chave de Custódio ]",
+    continue_personal_btn: "Continuar com uma Intenção Pessoal no meu dispositivo",
+    commitment_title: "De que forma deseja oferecer sua oração por esta intenção diante do Senhor?",
+    commit_candle_title: "Acender Vela no meu Altar",
+    commit_candle_desc: "Lâmpada votiva acesa no seu dispositivo",
+    commit_rosary_title: "Rezar Santo Rosário",
+    commit_rosary_desc: "Acompanhar com a oração dos mistérios",
+    commit_novena_title: "Iniciar Novena (9 Dias)",
+    commit_novena_desc: "Compromisso de oração constante de 9 dias",
+  },
+  it: {
+    fraternal_intention: "Intenzione Fraterna",
+    prayer_intention: "Intenzione di Preghiera",
+    choose_badge: "Nuova Petizione davanti all'Altare",
+    choose_type_title: "Scegli il Tipo di Intenzione",
+    choose_type_desc: "Puoi custodire la tua intenzione sul tuo altare personale o aprire un cerchio chiuso con contatore di gruppo.",
+    personal_opt_title: "Intenzione Personale (Sul mio Altare)",
+    personal_opt_badge: "Gratuito",
+    personal_opt_desc: "Salvata esclusivamente sul tuo dispositivo. Puoi invitare a pregare per la categoria senza rivelare il tuo testo.",
+    circle_opt_title: "Cerchio Chiuso di Preghiera",
+    circle_opt_badge: "Custodi",
+    circle_opt_desc: "Genera un link privato con contatore di gruppo in tempo reale da condividere con la famiglia o il gruppo via WhatsApp.",
+    back_btn: "← Indietro",
+    personal_form_title: "Intenzione Personale sul mio Altare",
+    personal_form_subtitle: "Salvata unicamente sul tuo dispositivo con riservatezza assoluta.",
+    category_label: "Categoria Liturgica",
+    reason_label: "Motivo o Richiesta",
+    personal_placeholder: "Scrivi brevemente per chi o per cosa offri questa preghiera...",
+    save_to_altar_btn: "Salva sul mio Altare",
+    circle_form_title: "Nuovo Cerchio Chiuso",
+    circle_form_desc: "Verrà creato un link privato di preghiera di gruppo con contatore in tempo reale.",
+    circle_title_label: "Titolo del Cerchio (Es. Per la salute della nonna Carmen)",
+    circle_title_placeholder: "Titolo breve e chiaro",
+    circle_desc_label: "Messaggio di Accompagnamento (Opzionale)",
+    circle_desc_placeholder: "Parole di conforto o motivo di supplica per i partecipanti...",
+    circle_opening: "Apertura Cerchio...",
+    circle_create_btn: "Crea e Condividi Cerchio",
+    communion_custody: "Comunione & Custodia",
+    custodians_notice_p1: "La creazione di Cerchi Chiusi è riservata ai Custodi di LumenPax per custodire la preghiera e sostenere comunità in zone di emergenza.",
+    open_circle_free_btn: "[ Apri Cerchio Chiuso (Accesso Libero) ]",
+    enter_key_btn: "[ Inserisci Chiave di Custode ]",
+    continue_personal_btn: "Continua con un'Intenzione Personale sul mio dispositivo",
+    commitment_title: "In che modo desideri offrire la tua preghiera per questa intenzione davanti al Signore?",
+    commit_candle_title: "Accendi Cero sul mio Altare",
+    commit_candle_desc: "Lampada votiva accesa sul tuo dispositivo",
+    commit_rosary_title: "Recita il Santo Rosario",
+    commit_rosary_desc: "Accompagnare con la preghiera dei misteri",
+    commit_novena_title: "Inizia Novena (9 Giorni)",
+    commit_novena_desc: "Impegno di preghiera costante per 9 giorni",
+  },
+  fr: {
+    fraternal_intention: "Intention Fraternelle",
+    prayer_intention: "Intention de Prière",
+    choose_badge: "Nouvelle Demande devant l'Autel",
+    choose_type_title: "Choisissez le Type de Demande",
+    choose_type_desc: "Vous pouvez garder votre demande sur votre autel personnel ou ouvrir un cercle fermé avec compteur de groupe.",
+    personal_opt_title: "Intention Personnelle (Sur mon Autel)",
+    personal_opt_badge: "Gratuit",
+    personal_opt_desc: "Enregistrée exclusivement sur votre appareil. Vous pouvez inviter à prier pour sa catégorie sans révéler votre texte.",
+    circle_opt_title: "Cercle Fermé de Prière",
+    circle_opt_badge: "Gardiens",
+    circle_opt_desc: "Génère un lien privé avec compteur de groupe en direct à partager avec votre famille ou groupe sur WhatsApp.",
+    back_btn: "← Retour",
+    personal_form_title: "Intention Personnelle sur mon Autel",
+    personal_form_subtitle: "Enregistrée uniquement sur votre appareil avec une confidentialité absolue.",
+    category_label: "Catégorie Liturgique",
+    reason_label: "Motif ou Demande",
+    personal_placeholder: "Écrivez brièvement pour qui ou pour quoi vous offrez cette prière...",
+    save_to_altar_btn: "Enregistrer sur mon Autel",
+    circle_form_title: "Nouveau Cercle Fermé",
+    circle_form_desc: "Un lien privé de prière de groupe avec compteur en direct sera créé.",
+    circle_title_label: "Titre du Cercle (Ex. Pour la santé de grand-mère Carmen)",
+    circle_title_placeholder: "Titre bref et clair",
+    circle_desc_label: "Message d'Accompagnement (Facultatif)",
+    circle_desc_placeholder: "Mots de réconfort ou motif de supplication pour les participants...",
+    circle_opening: "Ouverture du Cercle...",
+    circle_create_btn: "Créer et Partager le Cercle",
+    communion_custody: "Communion & Garde",
+    custodians_notice_p1: "L'ouverture de Cercles Fermés est réservée aux Gardiens de LumenPax pour protéger la prière et soutenir les communautés éprouvées.",
+    open_circle_free_btn: "[ Ouvrir un Cercle Fermé (Accès Libre) ]",
+    enter_key_btn: "[ Entrer la Clé de Gardien ]",
+    continue_personal_btn: "Continuer avec une Intention Personnelle sur mon appareil",
+    commitment_title: "De quelle manière souhaitez-vous offrir votre prière pour cette intention devant le Seigneur ?",
+    commit_candle_title: "Allumer un Cierge sur mon Autel",
+    commit_candle_desc: "Lampe votive allumée sur votre appareil",
+    commit_rosary_title: "Prier le Saint Rosaire",
+    commit_rosary_desc: "Accompagner par la prière des mystères",
+    commit_novena_title: "Commencer une Neuvaine (9 Jours)",
+    commit_novena_desc: "Engagement de prière constante de 9 jours",
+  },
+  pl: {
+    fraternal_intention: "Intencja Braterska",
+    prayer_intention: "Intencja Modlitewna",
+    choose_badge: "Nowa Prośba przed Ołtarzem",
+    choose_type_title: "Wybierz Rodzaj Intencji",
+    choose_type_desc: "Możesz zachować swoją intencję na swoim osobistym ołtarzu lub otworzyć zamknięty krąg z licznikiem grupowym.",
+    personal_opt_title: "Intencja Osobista (Na moim Ołtarzu)",
+    personal_opt_badge: "Bezpłatne",
+    personal_opt_desc: "Zapisana wyłącznie na Twoim urządzeniu. Możesz zaprosić do modlitwy w jej kategorii bez ujawniania tekstu.",
+    circle_opt_title: "Zamknięty Krąg Modlitwy",
+    circle_opt_badge: "Kustosze",
+    circle_opt_desc: "Generuje prywatny link z licznikiem grupowym na żywo do udostępnienia rodzinie lub grupie przez WhatsApp.",
+    back_btn: "← Wstecz",
+    personal_form_title: "Intencja Osobista na moim Ołtarzu",
+    personal_form_subtitle: "Zapisana wyłącznie na Twoim urządzeniu z całkowitą prywatnością.",
+    category_label: "Kategoria Liturgiczna",
+    reason_label: "Powód lub Prośba",
+    personal_placeholder: "Napisz krótko, za kogo lub w jakiej intencji ofiarujesz tę modlitwę...",
+    save_to_altar_btn: "Zapisz na moim Ołtarzu",
+    circle_form_title: "Nowy Zamknięty Krąg",
+    circle_form_desc: "Zostanie utworzony prywatny link do modlitwy grupowej z licznikiem na żywo.",
+    circle_title_label: "Tytuł Kręgu (np. Za zdrowie babci Marii)",
+    circle_title_placeholder: "Krótki i jasny tytuł",
+    circle_desc_label: "Wiadomość Towarzysząca (Opcjonalnie)",
+    circle_desc_placeholder: "Słowa pocieszenia lub intencja modlitewna dla uczestników...",
+    circle_opening: "Otwieranie Kręgu...",
+    circle_create_btn: "Utwórz i Udostępnij Krąg",
+    communion_custody: "Komunia & Kustodia",
+    custodians_notice_p1: "Tworzenie Zamkniętych Kręgów jest owocem zarezerwowanym dla Kustoszy LumenPax, wspierających modlitwę i ołtarze w strefach kryzysowych.",
+    open_circle_free_btn: "[ Otwórz Zamknięty Krąg (Wolny Dostęp) ]",
+    enter_key_btn: "[ Wprowadź Klucz Kustosza ]",
+    continue_personal_btn: "Kontynuuj z Intencją Osobistą na moim urządzeniu",
+    commitment_title: "W jaki sposób pragniesz ofiarować swoją modlitwę w tej intencji przed Panem?",
+    commit_candle_title: "Zapalić Świecę na moim Ołtarzu",
+    commit_candle_desc: "Świeca wotywna płonąca na Twoim urządzeniu",
+    commit_rosary_title: "Odmów Różaniec Święty",
+    commit_rosary_desc: "Towarzyszyć modlitwą tajemnic",
+    commit_novena_title: "Rozpocznij Nowennę (9 Dni)",
+    commit_novena_desc: "9-dniowe zobowiązanie do wytrwałej modlitwy",
+  },
+  de: {
+    fraternal_intention: "Brüderliches Anliegen",
+    prayer_intention: "Gebetsanliegen",
+    choose_badge: "Neue Bitte vor dem Altar",
+    choose_type_title: "Wähle die Art des Anliegens",
+    choose_type_desc: "Du kannst dein Anliegen auf deinem persönlichen Altar bewahren oder einen geschlossenen Kreis mit Gruppenzähler öffnen.",
+    personal_opt_title: "Persönliches Anliegen (Auf meinem Altar)",
+    personal_opt_badge: "Kostenlos",
+    personal_opt_desc: "Wird ausschließlich auf deinem Gerät gespeichert. Du kannst zum Gebet für die Kategorie einladen, ohne deinen Text preiszugeben.",
+    circle_opt_title: "Geschlossener Gebetskreis",
+    circle_opt_badge: "Kustoden",
+    circle_opt_desc: "Erstellt einen privaten Link mit Live-Gruppenzähler zum Teilen mit deiner Familie oder Gruppe über WhatsApp.",
+    back_btn: "← Zurück",
+    personal_form_title: "Persönliches Anliegen auf meinem Altar",
+    personal_form_subtitle: "Ausschließlich auf deinem Gerät mit absoluter Privatsphäre gespeichert.",
+    category_label: "Liturgische Kategorie",
+    reason_label: "Anliegen oder Bitte",
+    personal_placeholder: "Schreibe kurz, für wen oder was du dieses Gebet darbringst...",
+    save_to_altar_btn: "Auf meinem Altar speichern",
+    circle_form_title: "Neuer geschlossener Kreis",
+    circle_form_desc: "Ein privater Gruppen-Gebetslink mit Live-Zähler wird erstellt.",
+    circle_title_label: "Titel des Kreises (z. B. Für die Gesundheit von Oma Maria)",
+    circle_title_placeholder: "Kurzer und klarer Titel",
+    circle_desc_label: "Begleitende Nachricht (Optional)",
+    circle_desc_placeholder: "Worte des Trostes oder Grund des Gebets für die Teilnehmer...",
+    circle_opening: "Kreis wird geöffnet...",
+    circle_create_btn: "Kreis erstellen und teilen",
+    communion_custody: "Gemeinschaft & Kustodie",
+    custodians_notice_p1: "Geschlossene Kreise sind den Kustoden von LumenPax vorbehalten, um die Ehrfurcht des Gebets zu wahren und Gemeinschaften in Not zu tragen.",
+    open_circle_free_btn: "[ Geschlossenen Kreis öffnen (Freier Zugang) ]",
+    enter_key_btn: "[ Kustodenschlüssel eingeben ]",
+    continue_personal_btn: "Mit persönlichem Anliegen auf meinem Gerät fortfahren",
+    commitment_title: "Auf welche Weise möchtest du dein Gebet für dieses Anliegen vor dem Herrn darbringen?",
+    commit_candle_title: "Kerze auf meinem Altar entzünden",
+    commit_candle_desc: "Opferkerze auf deinem Gerät entzündet",
+    commit_rosary_title: "Heiligen Rosenkranz beten",
+    commit_rosary_desc: "Mit dem Gebet der Geheimnisse begleiten",
+    commit_novena_title: "Novene beginnen (9 Tage)",
+    commit_novena_desc: "9 Tage verbindliches Gebet",
+  },
+  tl: {
+    fraternal_intention: "Kapatirang Kahilingan",
+    prayer_intention: "Kahilingan sa Panalangin",
+    choose_badge: "Bagong Kahilingan sa harap ng Dambana",
+    choose_type_title: "Piliin ang Uri ng Intensiyon",
+    choose_type_desc: "Maaari mong itabi ang iyong intensiyon sa iyong sariling dambana o magbukas ng saradong pangkat na may panggrupong bilang.",
+    personal_opt_title: "Personal na Intensiyon (Sa aking Dambana)",
+    personal_opt_badge: "Libre",
+    personal_opt_desc: "Nakatabi lamang sa iyong aparato. Maaari kang mag-imbita na manalangin para sa kategorya nito nang hindi ibinubunyag ang iyong teksto.",
+    circle_opt_title: "Saradong Pangkat ng Panalangin",
+    circle_opt_badge: "Mga Katiwala",
+    circle_opt_desc: "Bumubuo ng pribadong link na may live na panggrupong bilang upang ibahagi sa iyong pamilya o grupo sa pamamagitan ng WhatsApp.",
+    back_btn: "← Bumalik",
+    personal_form_title: "Personal na Intensiyon sa aking Dambana",
+    personal_form_subtitle: "Nakatago lamang sa iyong aparato nang may ganap na privacy.",
+    category_label: "Liturhikal na Kategorya",
+    reason_label: "Dahilan o Kahilingan",
+    personal_placeholder: "Sumulat nang maikli para kanino o ano ang iniaalay mong panalangin...",
+    save_to_altar_btn: "Itabi sa aking Dambana",
+    circle_form_title: "Bagong Saradong Pangkat",
+    circle_form_desc: "Bumubuo ng pribadong link ng panggrupong panalangin na may live counter.",
+    circle_title_label: "Pamagat ng Pangkat (Hal. Para sa kalusugan ni Lola Maria)",
+    circle_title_placeholder: "Maikli at malinaw na pamagat",
+    circle_desc_label: "Mensahe ng Pagsama (Opsyonal)",
+    circle_desc_placeholder: "Mga salita ng kaaliwan o layunin ng pagsusumamo para sa mga kalahok...",
+    circle_opening: "Binubuksan ang Pangkat...",
+    circle_create_btn: "Gumawa at Ibahagi ang Pangkat",
+    communion_custody: "Pakikipagkaisa at Pangangalaga",
+    custodians_notice_p1: "Ang pagbubukas ng Saradong Pangkat ay nakalaan para sa mga Katiwala ng LumenPax upang mapanatili ang kabanalan ng panalangin at suportahan ang mga dambana sa mga lugar ng krisis.",
+    open_circle_free_btn: "[ Magbukas ng Saradong Pangkat (Libre) ]",
+    enter_key_btn: "[ Ipasok ang Susi ng Katiwala ]",
+    continue_personal_btn: "Magpatuloy sa isang Personal na Intensiyon sa aking aparato",
+    commitment_title: "Sa anong paraan mo nais ialay ang iyong panalangin para sa intensiyong ito sa harap ng Panginoon?",
+    commit_candle_title: "Magsindi ng Kandila sa aking Dambana",
+    commit_candle_desc: "Kandilang pansindi na may sindi sa iyong aparato",
+    commit_rosary_title: "Magdasal ng Banal na Rosaryo",
+    commit_rosary_desc: "Samahan sa panalangin ng mga misteryo",
+    commit_novena_title: "Simulan ang Nobena (9 na Araw)",
+    commit_novena_desc: "9 na araw na pangako ng patuloy na panalangin",
+  },
+};
+
+function getViralBannerDescription(locale: string, catName: string) {
+  switch (locale) {
+    case 'en':
+      return (
+        <>
+          A brother in faith has lit a candle on LumenPax for an intention of{' '}
+          <strong className="text-[#1C1917] dark:text-[#F4F4F5] font-semibold">{catName}</strong> and invites you to join in prayer before the altar.
+        </>
+      );
+    case 'pt':
+      return (
+        <>
+          Um irmão na fé acendeu uma vela no LumenPax por uma intenção de{' '}
+          <strong className="text-[#1C1917] dark:text-[#F4F4F5] font-semibold">{catName}</strong> e convida você a se unir em oração diante do altar.
+        </>
+      );
+    case 'it':
+      return (
+        <>
+          Un fratello nella fede ha acceso un cero su LumenPax per un&apos;intenzione di{' '}
+          <strong className="text-[#1C1917] dark:text-[#F4F4F5] font-semibold">{catName}</strong> e ti invita a unirti in preghiera davanti all&apos;altare.
+        </>
+      );
+    case 'fr':
+      return (
+        <>
+          Un frère dans la foi a allumé un cierge sur LumenPax pour une intention de{' '}
+          <strong className="text-[#1C1917] dark:text-[#F4F4F5] font-semibold">{catName}</strong> et vous invite à vous unir dans la prière devant l&apos;autel.
+        </>
+      );
+    case 'pl':
+      return (
+        <>
+          Brat w wierze zapalił świecę na LumenPax w intencji:{' '}
+          <strong className="text-[#1C1917] dark:text-[#F4F4F5] font-semibold">{catName}</strong> i zaprasza Cię do zjednoczenia się w modlitwie przed ołtarzem.
+        </>
+      );
+    case 'de':
+      return (
+        <>
+          Ein Glaubensbruder hat auf LumenPax eine Kerze für das Anliegen «
+          <strong className="text-[#1C1917] dark:text-[#F4F4F5] font-semibold">{catName}</strong>» entzündet und lädt dich ein, dich im Gebet vor dem Altar anzuschließen.
+        </>
+      );
+    case 'tl':
+      return (
+        <>
+          Isang kapatid sa pananampalataya ang nagsindi ng kandila sa LumenPax para sa intensiyong{' '}
+          <strong className="text-[#1C1917] dark:text-[#F4F4F5] font-semibold">{catName}</strong> at inaanyayahan kang makiisa sa panalangin sa harap ng dambana.
+        </>
+      );
+    default:
+      return (
+        <>
+          Un hermano en la fe ha encendido un cirio en LumenPax por una intención de{' '}
+          <strong className="text-[#1C1917] dark:text-[#F4F4F5] font-semibold">{catName}</strong> y te invita a unirte en oración ante el altar.
+        </>
+      );
+  }
+}
+
 const CANONICAL_CATEGORIES = [
   'health',
   'family_peace',
@@ -369,6 +855,7 @@ export default function IntercesionClient({
   const commDict = dict?.Community || {};
   const locFallback = INTERCESSION_FALLBACKS[locale] || INTERCESSION_FALLBACKS.es;
   const t = useCallback((key: string, dictVal?: string) => dictVal || locFallback[key] || '', [locFallback]);
+  const ui = INTERCESSION_UI_STRINGS[locale] || INTERCESSION_UI_STRINGS.es;
 
   // Tab activo: 'global' (Causas del Mundo) o 'personal' (Mis Intenciones & Círculos)
   const [activeTab, setActiveTab] = useState<'global' | 'personal'>('global');
@@ -431,20 +918,21 @@ export default function IntercesionClient({
   useModalBackNavigation(newModalOpen, () => setNewModalOpen(false), 'intercesion-new-modal');
   useModalBackNavigation(qrModalData.isOpen, () => setQrModalData((prev) => ({ ...prev, isOpen: false })), 'intercesion-qr-modal');
 
-  // Nombres de categorías localizadas
+  // Nombres de categorías localizadas con fallback estricto en los 8 idiomas
   const categoryLabels: Record<string, string> = useMemo(() => {
     const c = dict?.Categories || {};
+    const fb = CATEGORY_LABELS_FALLBACK[locale] || CATEGORY_LABELS_FALLBACK.es;
     return {
-      health: c.health || 'Salud y Sanación',
-      family_peace: c.peace_family || c.family_peace || 'Familia y Reconciliación',
-      peace_family: c.peace_family || c.family_peace || 'Familia y Reconciliación',
-      work_needs: c.work_needs || 'Trabajo y Necesidades',
-      departed: c.departed || 'Eterno Descanso',
-      thanksgiving: c.thanksgiving || 'Acción de Gracias',
-      vocations: c.vocations || (locale === 'es' ? 'Vocaciones y Vida Consagrada' : 'Vocations'),
-      church_mission: c.church_mission || 'Por la Iglesia, los sacerdotes y obispos',
-      world_peace_wisdom: c.world_peace_wisdom || 'Paz Mundial y Sabiduría',
-      special: c.special || 'Intención Especial',
+      health: c.health || fb.health,
+      family_peace: c.peace_family || c.family_peace || fb.family_peace,
+      peace_family: c.peace_family || c.family_peace || fb.family_peace,
+      work_needs: c.work_needs || fb.work_needs,
+      departed: c.departed || fb.departed,
+      thanksgiving: c.thanksgiving || fb.thanksgiving,
+      vocations: c.vocations || fb.vocations,
+      church_mission: c.church_mission || fb.church_mission,
+      world_peace_wisdom: c.world_peace_wisdom || fb.world_peace_wisdom,
+      special: c.special || fb.special,
     };
   }, [dict, locale]);
 
@@ -646,7 +1134,7 @@ export default function IntercesionClient({
     const catName = categoryLabels[cleanCat] || categoryLabels.health;
     const isGrace = Boolean(intention.is_granted);
     const shareUrl = `${origin}/${locale}/intercesion?cat=${encodeURIComponent(cleanCat)}${isGrace ? '&grace=1' : ''}`;
-    const displayName = localUserName.trim() || (locale === 'es' ? 'Un hermano en la fe' : 'A brother in faith');
+    const displayName = localUserName.trim() || (BROTHER_IN_FAITH[locale] || BROTHER_IN_FAITH.es);
 
     let shareText = '';
     if (isGrace) {
@@ -944,15 +1432,14 @@ export default function IntercesionClient({
             {commDict.candle_lit_for} {categoryLabels[featuredViralCategory] || categoryLabels.health}
           </h2>
           <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mb-4">
-            Un hermano en la fe ha encendido un cirio en LumenPax por una intención de{' '}
-            <strong className="text-[#1C1917] dark:text-[#F4F4F5] font-semibold">{categoryLabels[featuredViralCategory] || categoryLabels.health}</strong> y te invita a unirte en oración ante el altar.
+            {getViralBannerDescription(locale, categoryLabels[featuredViralCategory] || categoryLabels.health)}
           </p>
           <button
             type="button"
             onClick={() => {
               setSelectedTarget({
                 id: `viral-cat-${featuredViralCategory}`,
-                title: categoryLabels[featuredViralCategory] || 'Intención Fraterna',
+                title: categoryLabels[featuredViralCategory] || (INTERCESSION_UI_STRINGS[locale]?.fraternal_intention || 'Intención Fraterna'),
                 category: featuredViralCategory,
                 description: commDict.invite_fraternal_title,
               });
@@ -1430,13 +1917,13 @@ export default function IntercesionClient({
               <div className="space-y-4">
                 <div className="space-y-1">
                   <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
-                    Nueva Petición ante el Altar
+                    {ui.choose_badge}
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-                    Elige el Tipo de Intención
+                    {ui.choose_type_title}
                   </h3>
                   <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                    Puedes resguardar tu intención en tu altar personal o abrir un círculo cerrado con contador grupal.
+                    {ui.choose_type_desc}
                   </p>
                 </div>
 
@@ -1450,14 +1937,14 @@ export default function IntercesionClient({
                     <div className="flex items-center justify-between">
                       <span className="font-serif font-bold text-base text-[#1C1917] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] flex items-center gap-2">
                         <Flame size={16} className="text-[#D4AF37]" />
-                        <span>Intención Personal (En mi Altar)</span>
+                        <span>{ui.personal_opt_title}</span>
                       </span>
                       <span className="text-xs sm:text-sm uppercase font-bold bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] px-2 py-0.5 rounded">
-                        Gratuito
+                        {ui.personal_opt_badge}
                       </span>
                     </div>
                     <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                      Se guarda exclusivamente en tu dispositivo. Puedes invitar a rezar por su categoría sin revelar tu texto.
+                      {ui.personal_opt_desc}
                     </p>
                   </button>
 
@@ -1476,14 +1963,14 @@ export default function IntercesionClient({
                     <div className="flex items-center justify-between">
                       <span className="font-serif font-bold text-base text-[#1C1917] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] flex items-center gap-2">
                         <Shield size={16} className="text-[#D4AF37]" />
-                        <span>Círculo Cerrado de Oración</span>
+                        <span>{ui.circle_opt_title}</span>
                       </span>
                       <span className="text-xs sm:text-sm uppercase font-bold bg-[#D4AF37] text-zinc-950 px-2 py-0.5 rounded font-mono">
-                        Custodios
+                        {ui.circle_opt_badge}
                       </span>
                     </div>
                     <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                      Genera un enlace privado con contador grupal en vivo para compartir con tu familia o grupo por WhatsApp.
+                      {ui.circle_opt_desc}
                     </p>
                   </button>
                 </div>
@@ -1499,20 +1986,20 @@ export default function IntercesionClient({
                     onClick={() => setNewModalStep('choose')}
                     className="text-xs text-[#78540B] dark:text-[#D4AF37] hover:underline mb-1 inline-flex items-center gap-1 cursor-pointer"
                   >
-                    ← Volver
+                    {ui.back_btn}
                   </button>
                   <h3 className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-                    Intención Personal en mi Altar
+                    {ui.personal_form_title}
                   </h3>
                   <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">
-                    Guardada únicamente en tu dispositivo con privacidad absoluta.
+                    {ui.personal_form_subtitle}
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   <div>
                     <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
-                      Categoría Litúrgica
+                      {ui.category_label}
                     </label>
                     <select
                       value={personalCat}
@@ -1529,13 +2016,13 @@ export default function IntercesionClient({
 
                   <div>
                     <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
-                      Motivo o Petición
+                      {ui.reason_label}
                     </label>
                     <textarea
                       value={personalText}
                       onChange={(e) => setPersonalText(e.target.value)}
                       rows={3}
-                      placeholder="Escribe brevemente por quién o qué ofreces esta oración..."
+                      placeholder={ui.personal_placeholder}
                       maxLength={180}
                       className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl p-3 text-sm text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-[#57534E]/60 dark:placeholder:text-zinc-600 outline-none resize-none leading-relaxed"
                     />
@@ -1548,7 +2035,7 @@ export default function IntercesionClient({
                     className="w-full bg-[#D4AF37] hover:bg-[#ebd074] disabled:opacity-40 text-[#121214] font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-md flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Flame size={16} />
-                    <span>Guardar en mi Altar</span>
+                    <span>{ui.save_to_altar_btn}</span>
                   </button>
                 </div>
               </div>
@@ -1563,14 +2050,14 @@ export default function IntercesionClient({
                     onClick={() => setNewModalStep('choose')}
                     className="text-xs text-[#78540B] dark:text-[#D4AF37] hover:underline mb-1 inline-flex items-center gap-1 cursor-pointer"
                   >
-                    ← Volver
+                    {ui.back_btn}
                   </button>
                   <h3 className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
                     <Shield size={20} className="text-[#D4AF37]" />
-                    <span>Nuevo Círculo Cerrado</span>
+                    <span>{ui.circle_form_title}</span>
                   </h3>
                   <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">
-                    Se creará un enlace privado de oración grupal con contador en vivo.
+                    {ui.circle_form_desc}
                   </p>
                 </div>
 
@@ -1583,7 +2070,7 @@ export default function IntercesionClient({
                 <div className="space-y-3">
                   <div>
                     <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
-                      Categoría
+                      {ui.category_label}
                     </label>
                     <select
                       value={circleCat}
@@ -1600,27 +2087,27 @@ export default function IntercesionClient({
 
                   <div>
                     <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
-                      Título del Círculo (Ej. Por la salud de la abuela Carmen)
+                      {ui.circle_title_label}
                     </label>
                     <input
                       type="text"
                       value={circleTitle}
                       onChange={(e) => setCircleTitle(e.target.value)}
                       maxLength={100}
-                      placeholder="Título breve y claro"
+                      placeholder={ui.circle_title_placeholder}
                       className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-[#57534E]/60 dark:placeholder:text-zinc-600 outline-none"
                     />
                   </div>
 
                   <div>
                     <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
-                      Mensaje de Acompañamiento (Opcional)
+                      {ui.circle_desc_label}
                     </label>
                     <textarea
                       value={circleDesc}
                       onChange={(e) => setCircleDesc(e.target.value)}
                       rows={3}
-                      placeholder="Palabras de consuelo o motivo de súplica para los participantes..."
+                      placeholder={ui.circle_desc_placeholder}
                       maxLength={280}
                       className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl p-3 text-sm text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-[#57534E]/60 dark:placeholder:text-zinc-600 outline-none resize-none leading-relaxed"
                     />
@@ -1633,7 +2120,7 @@ export default function IntercesionClient({
                     className="w-full bg-[#D4AF37] hover:bg-[#ebd074] disabled:opacity-40 text-[#121214] font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-md flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Shield size={16} />
-                    <span>{circleSaving ? 'Abriendo Círculo...' : 'Crear y Compartir Círculo'}</span>
+                    <span>{circleSaving ? ui.circle_opening : ui.circle_create_btn}</span>
                   </button>
                 </div>
               </div>
@@ -1648,16 +2135,16 @@ export default function IntercesionClient({
                   </div>
                   <div>
                     <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
-                      Comunión & Custodia
+                      {ui.communion_custody}
                     </span>
                     <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
-                      Círculos Cerrados de Oración
+                      {ui.circle_opt_title}
                     </h3>
                   </div>
                 </div>
 
                 <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                  La apertura de Círculos Cerrados con seguimiento en vivo para familiares y comunidades es un fruto reservado a los <strong className="text-[#1C1917] dark:text-[#F4F4F5] font-semibold">Custodios de LumenPax</strong>. Este cuidado resguarda la reverencia de la oración, evita la saturación técnica y sostiene gratuitamente el altar de comunidades en zonas bajo conflicto armado y emergencia humanitaria.
+                  {ui.custodians_notice_p1}
                 </p>
 
                 <div className="pt-2 flex flex-col gap-2.5">
@@ -1667,7 +2154,7 @@ export default function IntercesionClient({
                     className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider text-center transition-all active:scale-98 shadow-md flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Flame size={15} />
-                    <span>[ Abrir Círculo Cerrado (Acceso Libre hasta Diciembre) ]</span>
+                    <span>{ui.open_circle_free_btn}</span>
                   </button>
 
                   <Link
@@ -1675,7 +2162,7 @@ export default function IntercesionClient({
                     className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-white/10 text-[#18181B] dark:text-[#D4D4D8] hover:text-black dark:hover:text-white font-medium py-3 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <KeyRound size={15} className="text-[#D4AF37]" />
-                    <span>[ Ingresar Llave de Acompañamiento ]</span>
+                    <span>{ui.enter_key_btn}</span>
                   </Link>
 
                   <button
@@ -1683,7 +2170,7 @@ export default function IntercesionClient({
                     onClick={() => setNewModalStep('personal_form')}
                     className="text-xs sm:text-sm text-[#57534E] dark:text-zinc-400 hover:text-[#1C1917] dark:hover:text-zinc-200 underline pt-1 text-center cursor-pointer"
                   >
-                    Continuar con una Intención Personal en mi dispositivo
+                    {ui.continue_personal_btn}
                   </button>
                 </div>
               </div>
@@ -1707,7 +2194,7 @@ export default function IntercesionClient({
             <div className="space-y-1.5">
               <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
                 <Flame size={13} className="text-[#D4AF37]" />
-                <span>{categoryLabels[selectedTarget.category] || 'Intención de Oración'}</span>
+                <span>{categoryLabels[selectedTarget.category] || ui.prayer_intention}</span>
               </span>
               <h3 className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5] leading-snug">
                 {selectedTarget.title}
@@ -1720,7 +2207,7 @@ export default function IntercesionClient({
             </div>
 
             <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA]">
-              ¿De qué forma deseas ofrecer tu oración por esta intención ante el Señor?
+              {ui.commitment_title}
             </p>
 
             <div className="grid grid-cols-1 gap-2.5 pt-1">
@@ -1736,10 +2223,10 @@ export default function IntercesionClient({
                   </div>
                   <div>
                     <span className="text-sm sm:text-base font-bold text-[#1C1917] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] block">
-                      Encender Cirio en mi Altar
+                      {ui.commit_candle_title}
                     </span>
                     <span className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA]">
-                      Lámpara votiva encendida en tu dispositivo
+                      {ui.commit_candle_desc}
                     </span>
                   </div>
                 </div>
@@ -1758,10 +2245,10 @@ export default function IntercesionClient({
                   </div>
                   <div>
                     <span className="text-sm sm:text-base font-bold text-[#1C1917] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] block">
-                      Orar Santo Rosario
+                      {ui.commit_rosary_title}
                     </span>
                     <span className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA]">
-                      Acompañar con la oración de los misterios
+                      {ui.commit_rosary_desc}
                     </span>
                   </div>
                 </div>
@@ -1780,10 +2267,10 @@ export default function IntercesionClient({
                   </div>
                   <div>
                     <span className="text-sm sm:text-base font-bold text-[#1C1917] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] block">
-                      Iniciar Novenario (9 Días)
+                      {ui.commit_novena_title}
                     </span>
                     <span className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA]">
-                      Compromiso de oración constante de 9 días
+                      {ui.commit_novena_desc}
                     </span>
                   </div>
                 </div>

@@ -123,13 +123,13 @@ function CustodyBenefitsCard({ t, onOpenStatusModal }: { t: CustodyTexts; onOpen
           <CheckCircle2 size={15} className="text-[#D4AF37]" />
           <span>{t.variantA.benefitsHeader}</span>
         </h4>
-        <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+        <span className="text-xs uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
           15 Llaves · $10 USD / mes
         </span>
       </div>
 
       {/* Los 4 Beneficios Pastorales Principales */}
-      <ul className="space-y-3 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
+      <ul className="space-y-3 text-xs sm:text-sm text-[#1C1917] dark:text-[#F4F4F5]">
         <li className="flex items-start gap-2.5">
           <div className="w-5 h-5 rounded-full bg-[#D4AF37]/20 flex items-center justify-center shrink-0 mt-0.5 border border-[#D4AF37]/40">
             <Check size={12} className="text-[#78540B] dark:text-[#D4AF37]" strokeWidth={3} />
@@ -163,7 +163,7 @@ function CustodyBenefitsCard({ t, onOpenStatusModal }: { t: CustodyTexts; onOpen
       </ul>
 
       {/* Privilegios devocionales complementarios */}
-      <div className="pt-3 border-t border-black/5 dark:border-white/5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#57534E] dark:text-[#A1A1AA]">
+      <div className="pt-3 border-t border-black/5 dark:border-white/5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA]">
         <div className="flex items-center gap-1.5">
           <Sparkles size={12} className="text-[#D4AF37] shrink-0" />
           <span>{t.variantA.audio}</span>
@@ -237,13 +237,13 @@ function OfflineSanctuaryRow({ t, locale }: { t: CustodyTexts; locale: string })
               {t.offlineSanctuary.title}
             </span>
             {isReady && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-800 dark:text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-sans animate-in fade-in">
+              <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-sans animate-in fade-in">
                 <Check size={11} strokeWidth={3} />
                 <span>{t.offlineSanctuary.savedBadge}</span>
               </span>
             )}
           </div>
-          <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans">
+          <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans">
             {t.offlineSanctuary.desc}
           </p>
         </div>
@@ -849,7 +849,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               <HelpCircle size={15} className="text-[#D4AF37] shrink-0" />
               <span className="hidden sm:inline">{HOW_IT_WORKS_LABELS[locale] || HOW_IT_WORKS_LABELS.es}</span>
             </button>
-            <span className="hidden md:inline-flex text-[9px] sm:text-[10px] uppercase tracking-wider md:tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#D4AF37]/30 items-center justify-center text-center leading-none shadow-2xs shrink-0 max-w-[200px] truncate">
+            <span className="hidden md:inline-flex text-xs sm:text-sm uppercase tracking-wider md:tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#D4AF37]/30 items-center justify-center text-center leading-none shadow-2xs shrink-0 max-w-[200px] truncate">
               <span className="truncate">{cDict.title || "Custodia & Sostenimiento"}</span>
             </span>
           </div>
@@ -869,7 +869,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 <div>
                   <h2 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
                     <span>🛡️ Centro de Mando — Equipo LumenPax</span>
-                    <span className="text-[10px] font-sans font-bold bg-[#D4AF37] text-black px-2 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center justify-center text-center leading-none">
+                    <span className="text-xs font-sans font-bold bg-[#D4AF37] text-black px-2 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center justify-center text-center leading-none">
                       Equipo
                     </span>
                   </h2>
@@ -951,7 +951,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       {RENEWAL_ALERT_LABELS[locale]?.message || RENEWAL_ALERT_LABELS.es.message}
                     </p>
                     {validUntil && (
-                      <p className="text-[11px] text-[#57534E] dark:text-[#A1A1AA] font-mono">
+                      <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] font-mono">
                         {isGracePeriod ? "Período de gracia activo · " : "Vence: "}
                         {new Date(validUntil).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
                       </p>
@@ -970,7 +970,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
 
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
+                <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
                   <Flame size={12} className="text-[#D4AF37]" />
                   {custodyRole === "parish" || custodyRole === "pastoral"
                     ? (cDict.pastoral_parish_ministry || "Ministerio Sacerdotal Parroquial")
@@ -1001,7 +1001,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               <form id="lumenpax-keychain-form" onSubmit={handleSaveKeychain} className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#27272A]/70 border border-[#D4AF37]/40 flex flex-col gap-3">
                 <div className="flex items-center justify-between flex-wrap gap-3">
                   <div className="space-y-1">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
+                    <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
                       ✦ {cDict.linked_custodian_key || "Llave de Custodio Vinculada"}
                     </span>
                     <div className="flex items-center gap-2">
@@ -1083,7 +1083,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     <span className="font-bold text-[#78540B] dark:text-[#D4AF37] block">
                       {cDict.family_link_code_label || "Código de vínculo familiar:"} <span className="font-mono text-sm">{activeCustodioKey}</span>
                     </span>
-                    <span className="text-[11px] text-zinc-600 dark:text-zinc-400 block leading-relaxed">
+                    <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 block leading-relaxed">
                       ({cDict.family_link_code_desc || "Útil si tu familiar custodio necesita recuperar su altar en un teléfono nuevo"})
                     </span>
                   </div>
@@ -1173,7 +1173,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
                         {t.variantC.panelTitle(availableKeys, maxKeys)}
                       </h2>
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                      <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
                         {t.variantC.badge}
                       </span>
                     </div>
@@ -1311,7 +1311,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
                         {t.donorPanel.availableHeader(availableKeys, maxKeys)}
                       </h2>
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                      <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
                         {t.donorPanel.badge}
                       </span>
                     </div>
@@ -1352,7 +1352,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                           <Users size={14} className="text-[#D4AF37]" />
                           <span>{t.donorPanel.familyFixedTitle}</span>
                         </span>
-                        <span className="text-[11px] font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
+                        <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
                           {fixedAvailable} / 5
                         </span>
                       </div>
@@ -1409,7 +1409,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                           <HeartHandshake size={14} className="text-[#D4AF37]" />
                           <span>{t.donorPanel.provisionalTitle}</span>
                         </span>
-                        <span className="text-[11px] font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
+                        <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
                           {provisionalAvailable} / 10
                         </span>
                       </div>
@@ -1481,7 +1481,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       <h3 className="font-serif text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5]">
                         {t.donorPanel.missionaryTitle}
                       </h3>
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                      <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
                         {t.donorPanel.missionarySubtitle}
                       </span>
                     </div>
@@ -1550,7 +1550,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
             {userRestorationKey && !isCustodioActive && (
               <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-[#1f1f23] border border-[#D4AF37]/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
                 <div className="space-y-1">
-                  <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
+                  <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
                     ✦ {cDict.anonymous_backup_key_label || "Llave de Respaldo Anónimo del Altar"}
                   </span>
                   <span className="font-mono text-base font-bold text-zinc-900 dark:text-zinc-100">
@@ -1819,7 +1819,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
                 <div className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D4AF37]/40 flex items-center justify-between gap-3">
                   <div className="space-y-0.5">
-                    <span className="text-[10px] uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                    <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
                       {cDict.dialog_anonymous_key_label || "Tu Llave Anónima"}
                     </span>
                     <span className="font-mono text-base font-bold text-[#1C1917] dark:text-[#F4F4F5] block">
@@ -1842,12 +1842,12 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   label={cDict.dialog_qr_label || "Escanea para respaldar o transferir tu llave"}
                 />
 
-                <div className="p-3.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-xs text-zinc-800 dark:text-zinc-200 space-y-1.5">
+                <div className="p-3.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 space-y-1.5">
                   <p className="font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
                     <CheckCircle2 size={14} />
                     <span>{cDict.dialog_privileges_active || "Privilegios Silenciosos activados en este altar:"}</span>
                   </p>
-                  <ul className="text-[11px] text-[#57534E] dark:text-[#A1A1AA] list-disc list-inside space-y-0.5 pl-1">
+                  <ul className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] list-disc list-inside space-y-0.5 pl-1">
                     <li>{cDict.privilege_candle || "Cirio encendido continuo sin caducidad de 7 días"}</li>
                     <li>{cDict.privilege_intentions || "Hasta 3 intenciones activas en oración simultánea"}</li>
                     <li>{cDict.benefit_family_keys || "15 Llaves de acompañamiento para familiares"}</li>

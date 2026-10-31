@@ -41,6 +41,57 @@ const INTERCESSION_METADATA: Record<string, { base: string; desc: string }> = {
   },
 };
 
+const OG_META_LABELS: Record<string, { thanksTitle: string; thanksDesc: string; chainTitle: string; generalIntention: string }> = {
+  es: {
+    thanksTitle: '🕊️ Acción de Gracias',
+    thanksDesc: 'Damos gracias a Dios por los frutos de esta oración en LumenPax. Únete a nuestra alabanza comunitaria.',
+    chainTitle: 'Cadena de Oración',
+    generalIntention: 'Intención en Oración · LumenPax',
+  },
+  en: {
+    thanksTitle: '🕊️ Thanksgiving',
+    thanksDesc: 'We thank God for the fruits of this prayer on LumenPax. Join our community praise.',
+    chainTitle: 'Prayer Chain',
+    generalIntention: 'Prayer Intention · LumenPax',
+  },
+  pt: {
+    thanksTitle: '🕊️ Ação de Graças',
+    thanksDesc: 'Damos graças a Deus pelos frutos desta oração no LumenPax. Junte-se ao nosso louvor comunitário.',
+    chainTitle: 'Corrente de Oração',
+    generalIntention: 'Intenção em Oração · LumenPax',
+  },
+  it: {
+    thanksTitle: '🕊️ Ringraziamento',
+    thanksDesc: 'Rendiamo grazie a Dio per i frutti di questa preghiera su LumenPax. Unisciti alla nostra lode comunitaria.',
+    chainTitle: 'Catena di Preghiera',
+    generalIntention: 'Intenzione in Preghiera · LumenPax',
+  },
+  fr: {
+    thanksTitle: '🕊️ Action de Grâce',
+    thanksDesc: 'Nous rendons grâce à Dieu pour les fruits de cette prière sur LumenPax. Rejoignez notre louange communautaire.',
+    chainTitle: 'Chaîne de Prière',
+    generalIntention: 'Intention de Prière · LumenPax',
+  },
+  pl: {
+    thanksTitle: '🕊️ Dziękczynienie',
+    thanksDesc: 'Dziękujemy Bogu za owoce tej modlitwy w LumenPax. Dołącz do naszej wspólnej modlitwy.',
+    chainTitle: 'Łańcuch Modlitwy',
+    generalIntention: 'Intencja Modlitewna · LumenPax',
+  },
+  de: {
+    thanksTitle: '🕊️ Danksagung',
+    thanksDesc: 'Wir danken Gott für die Früchte dieses Gebets auf LumenPax. Schließe dich unserem Lobpreis an.',
+    chainTitle: 'Gebetskette',
+    generalIntention: 'Gebetsanliegen · LumenPax',
+  },
+  tl: {
+    thanksTitle: '🕊️ Pasasalamat',
+    thanksDesc: 'Nagpapasalamat tayo sa Diyos para sa mga bunga ng panalanging ito sa LumenPax. Makiisa sa aming pagpupuri.',
+    chainTitle: 'Kadena ng Panalangin',
+    generalIntention: 'Kahilingan sa Panalangin · LumenPax',
+  },
+};
+
 export async function generateMetadata({
   params,
   searchParams,
@@ -60,15 +111,17 @@ export async function generateMetadata({
   let ogCategory = categoryKey || 'world_peace_wisdom';
   let prayersCount = 0;
 
+  const ogLabels = OG_META_LABELS[locale] || OG_META_LABELS.es;
+
   if (intentionId) {
     try {
       const intention = await getIntentionByIdAction(intentionId, locale);
       if (intention) {
         if (isGrace || intention.is_granted || intention.category_key === 'thanksgiving') {
-          pageTitle = `🕊️ Acción de Gracias: «${intention.title}» | LumenPax`;
-          pageDesc = `Damos gracias a Dios por los frutos de esta oración en LumenPax. Únete a nuestra alabanza comunitaria.`;
+          pageTitle = `${ogLabels.thanksTitle}: «${intention.title}» | LumenPax`;
+          pageDesc = ogLabels.thanksDesc;
         } else {
-          pageTitle = `${intention.title} · Cadena de Oración | LumenPax`;
+          pageTitle = `${intention.title} · ${ogLabels.chainTitle} | LumenPax`;
           pageDesc = intention.description || pageDesc;
         }
         ogCategory = intention.category_key || 'thanksgiving';
@@ -79,10 +132,10 @@ export async function generateMetadata({
     }
   } else if (categoryKey) {
     if (isGrace) {
-      pageTitle = `🕊️ Acción de Gracias — Oración Escuchada · LumenPax`;
-      pageDesc = `Damos gracias a Dios por los frutos de la oración en LumenPax. Únete a nuestra alabanza.`;
+      pageTitle = `${ogLabels.thanksTitle} · LumenPax`;
+      pageDesc = ogLabels.thanksDesc;
     } else {
-      pageTitle = `Intención en Oración · LumenPax`;
+      pageTitle = ogLabels.generalIntention;
     }
   }
 

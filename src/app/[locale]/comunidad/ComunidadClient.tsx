@@ -74,6 +74,50 @@ function getShareMessage(locale: string, userName: string | null, intentionTitle
   }
 }
 
+const REPORT_TEXT: Record<string, string> = {
+  es: '[ ⚑ Reportar ]',
+  en: '[ ⚑ Report ]',
+  pt: '[ ⚑ Denunciar ]',
+  it: '[ ⚑ Segnala ]',
+  fr: '[ ⚑ Signaler ]',
+  pl: '[ ⚑ Zgłoś ]',
+  de: '[ ⚑ Melden ]',
+  tl: '[ ⚑ I-ulat ]'
+};
+
+const REPORT_TITLE: Record<string, string> = {
+  es: 'Reportar petición a los administradores',
+  en: 'Report petition to moderators',
+  pt: 'Denunciar pedido aos moderadores',
+  it: 'Segnala richiesta agli amministratori',
+  fr: 'Signaler la demande aux modérateurs',
+  pl: 'Zgłoś prośbę administratorom',
+  de: 'Anliegen den Administratoren melden',
+  tl: 'I-ulat ang kahilingan sa mga tagapangasiwa'
+};
+
+const DELETE_TITLE: Record<string, string> = {
+  es: 'Retirar mi petición del muro',
+  en: 'Remove my petition from the wall',
+  pt: 'Remover meu pedido do mural',
+  it: 'Rimuovi la mia richiesta dalla bacheca',
+  fr: 'Retirer ma demande du mur',
+  pl: 'Usuń moją prośbę z tablicy',
+  de: 'Mein Anliegen von der Gebetswand entfernen',
+  tl: 'Alisin ang aking kahilingan sa dingding'
+};
+
+const GRACE_BADGE_TEXT: Record<string, string> = {
+  es: '🕊️ Acción de Gracias — Oración Escuchada',
+  en: '🕊️ Thanksgiving — Answered Prayer',
+  pt: '🕊️ Ação de Graças — Oração Atendida',
+  it: '🕊️ Ringraziamento — Preghiera Ascoltata',
+  fr: '🕊️ Action de Grâce — Prière Exaucée',
+  pl: '🕊️ Dziękczynienie — Wysłuchana Modlitwa',
+  de: '🕊️ Danksagung — Erhörtes Gebet',
+  tl: '🕊️ Pasasalamat — Dininig na Panalangin'
+};
+
 export default function ComunidadClient({ 
   dict, 
   locale,
@@ -519,6 +563,7 @@ export default function ComunidadClient({
                   onDelete={() => handleDeleteIntention(item.id)}
                   isDeleting={deletingId === item.id}
                   isHighlighted={highlightedId === item.id}
+                  locale={locale}
                 />
               );
             })
@@ -578,6 +623,7 @@ export default function ComunidadClient({
                   isGrace={isGrace}
                   canDeclareGrace={isMyIntention}
                   onDeclareGrace={() => handleDeclareGrace(item.id)}
+                  locale={locale}
                 />
               );
             })
@@ -914,6 +960,7 @@ function IntentionCard({
   isGrace,
   canDeclareGrace,
   onDeclareGrace,
+  locale = 'es',
 }: { 
   id?: string,
   author?: string, 
@@ -937,6 +984,7 @@ function IntentionCard({
   isGrace?: boolean,
   canDeclareGrace?: boolean,
   onDeclareGrace?: () => void,
+  locale?: string,
 }) {
   const cat = categories.find(c => c.id === categoryKey);
   void _shareText;
@@ -956,7 +1004,7 @@ function IntentionCard({
         {/* Etiqueta superior de Gracia Concedida */}
         {isGrace && (
           <div className="inline-flex items-center gap-1.5 text-sm font-serif font-bold text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full mb-2 w-fit animate-in fade-in">
-            <span>🕊️ Acción de Gracias — Oración Escuchada</span>
+            <span>{GRACE_BADGE_TEXT[locale] || GRACE_BADGE_TEXT.es}</span>
           </div>
         )}
 
@@ -980,9 +1028,9 @@ function IntentionCard({
                   onReport();
                 }}
                 className="px-2 py-1 rounded-lg text-sm font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0"
-                title="Reportar petición a los administradores"
+                title={REPORT_TITLE[locale] || REPORT_TITLE.es}
               >
-                [ ⚑ Reportar ]
+                {REPORT_TEXT[locale] || REPORT_TEXT.es}
               </button>
             )}
             {onDelete && (
@@ -994,7 +1042,7 @@ function IntentionCard({
                 }}
                 disabled={isDeleting}
                 className="p-1.5 rounded-lg text-[#27272A] dark:text-[#D4D4D8] hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
-                title="Retirar mi petición del muro"
+                title={DELETE_TITLE[locale] || DELETE_TITLE.es}
               >
                 {isDeleting ? (
                   <Loader2 size={15} className="animate-spin text-red-400" />

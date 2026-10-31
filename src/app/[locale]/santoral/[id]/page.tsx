@@ -86,7 +86,7 @@ export default async function SaintDevotionPage({
             <span>{sDict.back_to_saints || "Volver al Santoral"}</span>
           </Link>
 
-          <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3.5 py-1 rounded-full border border-[#D4AF37]/30 flex items-center justify-center text-center leading-snug shrink-0">
+          <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3.5 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-snug shrink-0">
             {catLabel}
           </span>
         </div>

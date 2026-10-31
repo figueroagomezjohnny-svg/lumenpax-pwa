@@ -62,7 +62,31 @@ const MOMENT_BADGES: Record<string, { morning: string; evening: string; anytime:
   pt: { morning: '☀️ Manhã', evening: '🌙 Noite', anytime: '☩ Tradicional' },
   it: { morning: '☀️ Mattina', evening: '🌙 Sera', anytime: '☩ Tradizionale' },
   fr: { morning: '☀️ Matin', evening: '🌙 Soir', anytime: '☩ Traditionnelle' },
-  pl: { morning: '☀️ Rano', evening: '🌙 Wieczór', anytime: '☩ Tradycyjna' }
+  pl: { morning: '☀️ Rano', evening: '🌙 Wieczór', anytime: '☩ Tradycyjna' },
+  de: { morning: '☀️ Morgen', evening: '🌙 Abend', anytime: '☩ Traditionell' },
+  tl: { morning: '☀️ Umaga', evening: '🌙 Gabi', anytime: '☩ Tradisyonal' }
+};
+
+const SAINTS_TAB_LABELS: Record<string, string> = {
+  es: 'Santoral',
+  en: 'Saints',
+  pt: 'Santoral',
+  it: 'Santorale',
+  fr: 'Saints',
+  pl: 'Święci',
+  de: 'Heilige',
+  tl: 'Mga Banal'
+};
+
+const PRAYERS_TAB_LABELS: Record<string, string> = {
+  es: 'Oraciones y Salmos',
+  en: 'Prayers & Psalms',
+  pt: 'Orações e Salmos',
+  it: 'Preghiere e Salmi',
+  fr: 'Prières et Psaumes',
+  pl: 'Modlitwy i Psalmy',
+  de: 'Gebete & Psalmen',
+  tl: 'Panalangin at Salmo'
 };
 
 const MODULE_TITLES: Record<string, { mod1: string; mod2: string; mod3: string }> = {
@@ -141,6 +165,11 @@ export default function SantoralClient({
 }) {
   const sDict = dict?.Saints || {};
   const [activeTab, setActiveTab] = useState<'santoral' | 'catecismo'>('santoral');
+  const { handleClose: handleCloseCatecismoTab } = useModalBackNavigation(
+    activeTab === 'catecismo',
+    () => setActiveTab('santoral'),
+    'santoral-tab-catecismo'
+  );
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [isPending, startTransition] = useTransition();
@@ -441,11 +470,17 @@ export default function SantoralClient({
         </p>
       </header>
 
-      {/* Pestañas de Navegación Independiente */}
+      {/* Pestañas de Navegación Independiente con Blindaje de Historial PWA */}
       <nav aria-label="Secciones de devoción" className="grid grid-cols-2 p-1 bg-[#EAE4D7] dark:bg-[#1c1c1f] rounded-2xl mb-4 border border-black/5 dark:border-white/5">
         <button
           type="button"
-          onClick={() => setActiveTab('santoral')}
+          onClick={() => {
+            if (activeTab === 'catecismo') {
+              handleCloseCatecismoTab();
+            } else {
+              setActiveTab('santoral');
+            }
+          }}
           className={`py-2.5 px-3 rounded-xl text-base font-serif font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
             activeTab === 'santoral'
               ? 'bg-background dark:bg-[#27272a] text-[#78540B] dark:text-[#D4AF37] shadow-sm'
@@ -453,7 +488,7 @@ export default function SantoralClient({
           }`}
         >
           <span>☩</span>
-          <span>Santoral</span>
+          <span>{sDict.saints_tab || SAINTS_TAB_LABELS[locale] || SAINTS_TAB_LABELS.es}</span>
         </button>
 
         <button
@@ -466,7 +501,7 @@ export default function SantoralClient({
           }`}
         >
           <span>✝</span>
-          <span>Oraciones y Salmos</span>
+          <span>{sDict.prayers_and_psalms || PRAYERS_TAB_LABELS[locale] || PRAYERS_TAB_LABELS.es}</span>
         </button>
       </nav>
 

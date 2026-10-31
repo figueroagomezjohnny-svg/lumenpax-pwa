@@ -655,6 +655,146 @@ antes bien, líbranos de todo peligro del alma y del cuerpo.
 Madre del Socorro, extiende tus manos protectoras sobre nosotros hoy y en la hora de nuestra muerte. Amén.`
       }
     ]
+  },
+  {
+    id: 'martyrology-11-01',
+    canonical_name: 'Sollemnitas Omnium Sanctorum',
+    feast_date: '11-01',
+    category: 'contemporaneo',
+    image_url: '/images/saint_default.jpg',
+    title: 'Solemnidad de Todos los Santos',
+    biography: 'Fiesta solemne instituida por la Iglesia para honrar a todos los bienaventurados que ya contemplan a Dios cara a cara en el Cielo, canonizados o no.',
+    patronage: 'Intercesores de la Iglesia triunfante ante el Trono del Altísimo.',
+    prayer: 'Dios todopoderoso y eterno, que nos concedes celebrar en una sola fiesta los méritos de todos tus santos, concédenos, por esta multitud de intercesores, la abundancia deseada de tu gracia y misericordia. Por Jesucristo nuestro Señor. Amén.',
+    language_code: 'es',
+    saints_translations: [
+      {
+        language_code: 'es',
+        title: 'Solemnidad de Todos los Santos',
+        biography: 'Fiesta solemne instituida por la Iglesia para honrar a todos los bienaventurados que ya contemplan a Dios cara a cara en el Cielo, canonizados o no.',
+        patronage: 'Intercesores de la Iglesia triunfante ante el Trono del Altísimo.',
+        prayer: 'Dios todopoderoso y eterno, que nos concedes celebrar en una sola fiesta los méritos de todos tus santos, concédenos, por esta multitud de intercesores, la abundancia deseada de tu gracia y misericordia. Por Jesucristo nuestro Señor. Amén.'
+      },
+      {
+        language_code: 'en',
+        title: 'Solemnity of All Saints',
+        biography: 'Solemn celebration honoring all the saints in heaven, canonized or uncanonized, who behold the face of God.',
+        patronage: 'Intercessors of the triumphant Church before the Throne of the Almighty.',
+        prayer: 'Almighty ever-living God, by whose gift we venerate in one celebration the merits of all the Saints, bestow on us, we pray, through the prayers of so many intercessors, an abundance of your grace. Through our Lord Jesus Christ. Amen.'
+      },
+      {
+        language_code: 'pt',
+        title: 'Solenidade de Todos os Santos',
+        biography: 'Festa solene instituída pela Igreja para honrar todos os santos conhecidos e desconhecidos no Céu.',
+        patronage: 'Intercessores da Igreja triunfante diante de Deus.',
+        prayer: 'Deus eterno e todo-poderoso, que nos dais celebrar numa única solenidade os méritos de todos os vossos Santos, concedei-nos, por intercessão de tão numerosos patronos, a desejada plenitude da vossa misericórdia. Por nosso Senhor Jesus Cristo. Amém.'
+      },
+      {
+        language_code: 'it',
+        title: 'Solennità di Tutti i Santi',
+        biography: 'Solennità che celebra la gloria e l’onore di tutti i santi in cielo, canonizzati e non.',
+        patronage: 'Intercessori della Chiesa trionfante dinanzi a Dio.',
+        prayer: 'Dio onnipotente ed eterno, che ci doni di celebrare in un’unica festa i meriti di tutti i Santi, concedici, per le preghiere di così tanti intercessori, la desiderata pienezza della tua misericordia. Per Cristo nostro Signore. Amen.'
+      },
+      {
+        language_code: 'fr',
+        title: 'Solennité de Tous les Saints',
+        biography: 'Fête solennelle qui honore tous les saints, connus et inconnus, qui contemplent Dieu dans sa gloire.',
+        patronage: 'Intercesseurs de l’Église triomphante devant Dieu.',
+        prayer: 'Dieu éternel et tout-puissant, tu nous donnes de célébrer dans une même fête les mérites de tous les saints ; accorde-nous, par tant d’intercesseurs, la plénitude de ta miséricorde. Par Jésus Christ, notre Seigneur. Amen.'
+      },
+      {
+        language_code: 'pl',
+        title: 'Uroczystość Wszystkich Świętych',
+        biography: 'Uroczystość ku czci wszystkich chrześcijan, którzy osiągnęli stan zbawienia i przebywają w niebie.',
+        patronage: 'Orędownicy Kościoła triumfującego przed tronem Boga.',
+        prayer: 'Wszechmogący, wieczny Boże, Ty pozwalasz nam w jednej uroczystości czcić zasługi Wszystkich Świętych, prosimy Cię, abyś nam przez wstawiennictwo tak wielu orędowników hojnie udzielił upragnionego zmiłowania. Przez Chrystusa, Pana naszego. Amen.'
+      },
+      {
+        language_code: 'de',
+        title: 'Hochfest Allerheiligen',
+        biography: 'Fest aller Heiligen, Märtyrer und Vollendeten, die Gott von Angesicht zu Angesicht schauen.',
+        patronage: 'Fürsprecher der triumphierenden Kirche vor Gottes Thron.',
+        prayer: 'Allmächtiger, ewiger Gott, du schenkst uns die Freude, am heutigen Fest die Verdienste aller deiner Heiligen zu feiern. Schenke uns auf die Fürsprache dieser großen Schar deine reiche Gnade. Durch Jesus Christus, unsern Herrn. Amen.'
+      },
+      {
+        language_code: 'tl',
+        title: 'Dakilang Kapistahan ng Lahat ng mga Banal',
+        biography: 'Dakilang kapistahan bilang pagpaparangal sa lahat ng mga banal sa langit, kilala man o hindi.',
+        patronage: 'Mga tagapamagitan sa harap ng Panginoon.',
+        prayer: 'Makapangyarihang Diyos, pinagkakaloob Mo sa amin ang pagdiriwang ng mga merito ng Lahat ng mga Banal; pagkalooban Mo kami sa pamamagitan ng kanilang panalangin ng Iyong masaganang awa. Sa pamamagitan ni Kristong aming Panginoon. Amen.'
+      }
+    ]
+  },
+  {
+    id: 'martyrology-11-02',
+    canonical_name: 'Commemoratio Omnium Fidelium Defunctorum',
+    feast_date: '11-02',
+    category: 'contemporaneo',
+    image_url: '/images/saint_default.jpg',
+    title: 'Conmemoración de Todos los Fieles Difuntos',
+    biography: 'Jornada solemne en que la Iglesia ora y ofrece el Santo Sacrificio de la Misa por las benditas almas del Purgatorio para que alcancen la visión beatífica.',
+    patronage: 'Sufragio y plegaria universal por todas las almas de los difuntos.',
+    prayer: 'Dales, Señor, el descanso eterno, y brille para ellos la luz perpetua. Que las almas de todos los fieles difuntos, por la misericordia de Dios, descansen en paz. Amén.',
+    language_code: 'es',
+    saints_translations: [
+      {
+        language_code: 'es',
+        title: 'Conmemoración de Todos los Fieles Difuntos',
+        biography: 'Jornada solemne en que la Iglesia ora y ofrece el Santo Sacrificio de la Misa por las benditas almas del Purgatorio.',
+        patronage: 'Sufragio y plegaria universal por todas las almas de los difuntos.',
+        prayer: 'Dales, Señor, el descanso eterno, y brille para ellos la luz perpetua. Que las almas de todos los fieles difuntos, por la misericordia de Dios, descansen en paz. Amén.'
+      },
+      {
+        language_code: 'en',
+        title: 'The Commemoration of All the Faithful Departed (All Souls)',
+        biography: 'Solemn day of prayer and holy masses offered for the souls in purgatory so they may enter the eternal joy of heaven.',
+        patronage: 'Universal intercession and suffrage for all departed souls.',
+        prayer: 'Eternal rest grant unto them, O Lord, and let perpetual light shine upon them. May the souls of all the faithful departed, through the mercy of God, rest in peace. Amen.'
+      },
+      {
+        language_code: 'pt',
+        title: 'Comemoração de Todos os Fiéis Defuntos',
+        biography: 'Dia de oração e sufrágio universal de toda a Igreja pelas almas do Purgatório.',
+        patronage: 'Sufrágio pelas almas de todos os fiéis falecidos.',
+        prayer: 'Dai-lhes, Senhor, o repouso eterno, e brilhe para eles a vossa luz perpétua. Descansem em paz. Amém.'
+      },
+      {
+        language_code: 'it',
+        title: 'Commemorazione di Tutti i Fedeli Defunti',
+        biography: 'Giorno solenne in cui la Chiesa universale prega per le anime del Purgatorio.',
+        patronage: 'Suffragio universale per tutti i defunti.',
+        prayer: 'L’eterno riposo dona loro, o Signore, e splenda ad essi la luce perpetua. Riposino in pace. Amen.'
+      },
+      {
+        language_code: 'fr',
+        title: 'Commémoration de Tous les Fidèles Défunts',
+        biography: 'Journée consacrée à la prière et aux messes pour toutes les âmes du Purgatoire.',
+        patronage: 'Prière universelle pour le repos de tous les défunts.',
+        prayer: 'Donne-leur, Seigneur, le repos éternel, et que brille sur eux la lumière sans déclin. Qu’ils reposent en paix. Amen.'
+      },
+      {
+        language_code: 'pl',
+        title: 'Wspomnienie Wszystkich Wiernych Zmarłych (Dzień Zaduszny)',
+        biography: 'Dzień modlitwy całego Kościoła za dusze czyśćcowe oczekujące zbawienia.',
+        patronage: 'Modlitwa wstawiennicza za wszystkich wiernych zmarłych.',
+        prayer: 'Wieczny odpoczynek racz im dać, Panie, a światłość wiekuista niechaj im świeci. Niech odpoczywają w pokoju wiecznym. Amen.'
+      },
+      {
+        language_code: 'de',
+        title: 'Allerseelen',
+        biography: 'Gedenktag aller verstorbenen Gläubigen mit Fürbitten und Messopfern für die Seelen im Fegefeuer.',
+        patronage: 'Fürbitte für alle verstorbenen Gläubigen.',
+        prayer: 'Herr, gib ihnen die ewige Ruhe, und das ewige Licht leuchte ihnen. Lass sie ruhen in Frieden. Amen.'
+      },
+      {
+        language_code: 'tl',
+        title: 'Paggunita sa Lahat ng mga Pumanaw na Kristiyano',
+        biography: 'Araw ng panalangin ng buong Simbahan para sa mga kaluluwa sa purgatoryo.',
+        patronage: 'Panalangin para sa lahat ng mga yumao.',
+        prayer: 'Kapayapaang walang hanggan ang igawad Mo sa kanila, Panginoon, at magningning sa kanila ang liwanag na walang katapusan. Mamahinga nawa sila sa kapayapaan. Amen.'
+      }
+    ]
   }
 ]
 
@@ -2051,10 +2191,43 @@ export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintReco
   try {
     const cachedFn = unstable_cache(
       async () => fetchSaintsCatalogFromDb(locale),
-      ['saints_catalog_perpetual_v3', locale],
+      ['saints_catalog_perpetual_v4', locale],
       { revalidate: 3600, tags: ['saints', `saints_${locale}`] }
     )
-    return await cachedFn()
+    const records = await cachedFn()
+    const existingDates = new Set(records.map(r => r.feast_date))
+    for (const entry of ROMAN_MARTYROLOGY_366) {
+      if (!existingDates.has(entry.feast_date)) {
+        const title = entry.titles[locale] || entry.titles['en'] || entry.titles['es'] || entry.canonical_name
+        const formattedTitle = formatSaintTitle(title, locale)
+        const prayer = formatSaintPrayer(entry.id, formattedTitle, null, locale)
+        const biography = formatSaintBiography(entry.id, formattedTitle, null, locale)
+        const patronage = formatSaintPatronage(entry.id, formattedTitle, null, locale)
+
+        records.push({
+          id: entry.id,
+          canonical_name: entry.canonical_name,
+          feast_date: entry.feast_date,
+          category: entry.category,
+          image_url: null,
+          saints_translations: [{
+            language_code: locale,
+            title: formattedTitle,
+            biography,
+            patronage,
+            prayer
+          }],
+          title: formattedTitle,
+          biography,
+          patronage,
+          prayer,
+          language_code: locale,
+          formattedDate: formatFeastDate(entry.feast_date, locale)
+        })
+        existingDates.add(entry.feast_date)
+      }
+    }
+    return records
   } catch {
     return getLocalizedFallback(locale)
   }

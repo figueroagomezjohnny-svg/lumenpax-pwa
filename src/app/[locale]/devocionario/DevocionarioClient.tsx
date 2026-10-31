@@ -636,7 +636,7 @@ export default function DevocionarioClient({
                       setGlobalLatin(!globalLatin);
                       setLatinOverrides({});
                     }}
-                    className={`px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold tracking-wider transition-all cursor-pointer border ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold tracking-wider transition-all cursor-pointer border ${
                       globalLatin
                         ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37]"
                         : "bg-black/5 dark:bg-black/40 border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white"
@@ -768,12 +768,12 @@ export default function DevocionarioClient({
               <h4 className="font-serif font-bold text-xs sm:text-sm text-[#78540B] dark:text-[#D4AF37]">
                 {CONFESSION_BANNER_LABELS[locale]?.title || CONFESSION_BANNER_LABELS.es.title}
               </h4>
-              <p className="text-[10px] sm:text-xs text-zinc-600 dark:text-zinc-400 font-sans mt-0.5">
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-sans mt-0.5">
                 {CONFESSION_BANNER_LABELS[locale]?.subtitle || CONFESSION_BANNER_LABELS.es.subtitle}
               </p>
             </div>
           </div>
-          <span className="text-[11px] sm:text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] shrink-0 border border-[#D4AF37]/40 px-3 py-1 rounded-full bg-[#D4AF37]/15 inline-flex items-center justify-center text-center leading-none">
+          <span className="text-xs sm:text-sm font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] shrink-0 border border-[#D4AF37]/40 px-3 py-1 rounded-full bg-[#D4AF37]/15 inline-flex items-center justify-center text-center leading-none">
             {CONFESSION_BANNER_LABELS[locale]?.open || CONFESSION_BANNER_LABELS.es.open}
           </span>
         </button>
@@ -830,7 +830,7 @@ export default function DevocionarioClient({
                     <button
                       type="button"
                       onClick={() => togglePrayerLatin(item.id)}
-                      className={`px-2 py-0.5 rounded-md text-[10px] font-mono tracking-wider transition-colors cursor-pointer border ${
+                      className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold tracking-wider transition-colors cursor-pointer border ${
                         latinActive
                           ? "bg-[#D4AF37] text-zinc-950 font-bold border-[#D4AF37]"
                           : "bg-black/5 dark:bg-white/5 text-zinc-500 hover:text-black dark:hover:text-white border-black/10 dark:border-white/10"
@@ -891,7 +891,7 @@ export default function DevocionarioClient({
                     <button
                       type="button"
                       onClick={() => togglePrayerLatin(item.id)}
-                      className={`px-2 py-0.5 rounded-md text-[10px] font-mono tracking-wider transition-colors cursor-pointer border ${
+                      className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold tracking-wider transition-colors cursor-pointer border ${
                         latinActive
                           ? "bg-[#D4AF37] text-zinc-950 font-bold border-[#D4AF37]"
                           : "bg-black/5 dark:bg-white/5 text-zinc-500 hover:text-black dark:hover:text-white border-black/10 dark:border-white/10"
@@ -916,7 +916,7 @@ export default function DevocionarioClient({
 
                 {psalmData.antiphon && (
                   <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/25 rounded-xl p-3 text-left">
-                    <span className="text-[10px] uppercase font-bold text-[#78540B] dark:text-[#D4AF37] tracking-wider block mb-0.5">
+                    <span className="text-xs sm:text-sm uppercase font-bold text-[#78540B] dark:text-[#D4AF37] tracking-wider block mb-0.5">
                       {latinActive ? "Antiphona" : "Antífona Litúrgica"}
                     </span>
                     <p className="text-xs sm:text-sm font-serif italic text-zinc-800 dark:text-zinc-200">
@@ -928,7 +928,7 @@ export default function DevocionarioClient({
                 <div className="space-y-3 pt-1">
                   {psalmData.verses.map((verse) => (
                     <div key={verse.num} className="flex items-start gap-2.5">
-                      <span className="w-5 h-5 rounded-full bg-black/5 dark:bg-[#27272A] border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] font-mono text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full bg-black/5 dark:bg-[#27272A] border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                         {verse.num}
                       </span>
                       <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text leading-relaxed ${fontClasses}`}>
@@ -1162,7 +1162,7 @@ export default function DevocionarioClient({
                   <span>✦</span>
                   <span>{texts.altarDevotionsTitle}</span>
                 </div>
-                <p className="text-[11px] font-serif text-zinc-600 dark:text-zinc-400 leading-snug">
+                <p className="text-xs sm:text-sm font-serif text-zinc-600 dark:text-zinc-400 leading-snug">
                   {texts.altarDevotionsSubtitle}
                 </p>
 
@@ -1182,10 +1182,10 @@ export default function DevocionarioClient({
                         }`}
                       >
                         <div className="min-w-0">
-                          <div className="text-[10px] font-mono uppercase text-[#78540B] dark:text-[#D4AF37] font-semibold">
+                          <div className="text-xs sm:text-sm font-mono uppercase text-[#78540B] dark:text-[#D4AF37] font-semibold">
                             {texts.patronDevotionLabel}
                           </div>
-                          <div className="font-serif font-bold text-sm line-clamp-2 leading-snug">
+                          <div className="font-serif font-bold text-sm sm:text-base line-clamp-2 leading-snug">
                             {texts.morningPrayers.patron_saint.titleTemplate.replace("{name}", activePatronTitle)}
                           </div>
                         </div>
@@ -1215,10 +1215,10 @@ export default function DevocionarioClient({
                         }`}
                       >
                         <div className="min-w-0">
-                          <div className="text-[10px] font-mono uppercase text-[#78540B] dark:text-[#D4AF37] font-semibold">
+                          <div className="text-xs sm:text-sm font-mono uppercase text-[#78540B] dark:text-[#D4AF37] font-semibold">
                             {texts.marianDevotionLabel}
                           </div>
-                          <div className="font-serif font-bold text-sm line-clamp-2 leading-snug">
+                          <div className="font-serif font-bold text-sm sm:text-base line-clamp-2 leading-snug">
                             {texts.nightPrayers.marian_devotion.titleTemplate.replace("{name}", activeMarianTitle)}
                           </div>
                         </div>
@@ -1237,7 +1237,7 @@ export default function DevocionarioClient({
 
               {/* Oraciones del Catecismo */}
               <div className="space-y-1.5 pt-1">
-                <span className="text-[11px] font-serif uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold block px-1">
+                <span className="text-xs sm:text-sm font-serif uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold block px-1">
                   {texts.catechismTitle}
                 </span>
 
@@ -1258,10 +1258,10 @@ export default function DevocionarioClient({
                       }`}
                     >
                       <div className="min-w-0">
-                        <div className="font-serif font-bold text-sm line-clamp-2 leading-snug">
+                        <div className="font-serif font-bold text-sm sm:text-base line-clamp-2 leading-snug">
                           {data?.title || p.canonical_name}
                         </div>
-                        <div className="text-[10px] font-mono opacity-70 truncate">
+                        <div className="text-xs font-mono opacity-70 truncate">
                           {p.latin_name}
                         </div>
                       </div>

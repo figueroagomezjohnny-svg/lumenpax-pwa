@@ -1365,13 +1365,13 @@ export default function AltarClient({
               </div>
             )}
 
-            {/* TRÍPTICO LAYOUT - Proporciones amplias y solemnes */}
-            <div className="relative z-10 grid grid-cols-3 gap-2.5 sm:gap-4 lg:gap-6 w-full max-w-sm sm:max-w-md lg:max-w-lg items-end mx-auto py-2">
+            {/* TRÍPTICO LAYOUT - Simétrico y Robusto */}
+            <div className="relative z-10 grid grid-cols-3 items-end gap-3 w-full max-w-lg mx-auto py-2">
               {/* Lado Izquierdo: Santo Patrono */}
               <div className="flex flex-col items-center justify-end h-full">
                 {/* Hornacina / Arco interactivo con micro-icono dorado */}
                 <div 
-                  className="w-16 sm:w-20 lg:w-24 h-28 sm:h-36 lg:h-44 bg-[#27272A] border border-[#D4AF37]/30 rounded-t-full flex items-center justify-center hover:border-[#D4AF37] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all shadow-xl relative overflow-hidden cursor-pointer active:scale-95 transition-transform group"
+                  className="w-[120px] sm:w-[140px] h-[160px] sm:h-[190px] max-w-full bg-[#27272A] border border-[#D4AF37]/30 rounded-t-full flex items-center justify-center hover:border-[#D4AF37] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all shadow-xl relative overflow-hidden cursor-pointer active:scale-95 transition-transform group"
                   onClick={() => setSaintPickerType('patron')}
                   role="button"
                   tabIndex={0}
@@ -1380,7 +1380,8 @@ export default function AltarClient({
                   <LiturgicalImage 
                     src={patronImageUrl || '/images/saint_default.jpg'} 
                     alt={formatSaintTitle(patronTitle, locale)} 
-                    containerClassName="rounded-t-full"
+                    className="object-cover w-full h-full"
+                    containerClassName="rounded-t-full w-full h-full"
                   />
                   {/* Micro-icono minimalista en dorado #D4AF37 */}
                   <div 
@@ -1395,7 +1396,7 @@ export default function AltarClient({
                 <button
                   type="button"
                   onClick={() => handleGoToFicha('patron')}
-                  className="text-center leading-snug line-clamp-2 max-w-[125px] sm:max-w-[150px] lg:max-w-[170px] w-full text-sm sm:text-base font-serif font-medium tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+                  className="text-center text-xs sm:text-sm font-serif tracking-wide text-zinc-800 dark:text-zinc-300 line-clamp-2 h-10 flex items-center justify-center mt-2 w-full max-w-[120px] sm:max-w-[140px] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer leading-snug"
                   title={`Ver ficha devocional de ${formatSaintTitle(patronTitle, locale)}`}
                 >
                   {formatSaintTitle(patronTitle, locale)}
@@ -1508,7 +1509,7 @@ export default function AltarClient({
               <div className="flex flex-col items-center justify-end h-full">
                 {/* Hornacina / Arco interactivo con micro-icono dorado */}
                 <div 
-                  className="w-16 sm:w-20 lg:w-24 h-28 sm:h-36 lg:h-44 bg-[#27272A] border border-[#D4AF37]/30 rounded-t-full flex items-center justify-center hover:border-[#D4AF37] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all shadow-xl relative overflow-hidden cursor-pointer active:scale-95 transition-transform group"
+                  className="w-[120px] sm:w-[140px] h-[160px] sm:h-[190px] max-w-full bg-[#27272A] border border-[#D4AF37]/30 rounded-t-full flex items-center justify-center hover:border-[#D4AF37] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all shadow-xl relative overflow-hidden cursor-pointer active:scale-95 transition-transform group"
                   onClick={() => setSaintPickerType('marian')}
                   role="button"
                   tabIndex={0}
@@ -1517,7 +1518,8 @@ export default function AltarClient({
                   <LiturgicalImage 
                     src={marianImageUrl || '/images/marian_default.jpg'} 
                     alt={formatSaintTitle(marianTitle, locale)} 
-                    containerClassName="rounded-t-full"
+                    className="object-cover w-full h-full"
+                    containerClassName="rounded-t-full w-full h-full"
                   />
                   {/* Micro-icono minimalista en dorado #D4AF37 */}
                   <div 
@@ -1532,7 +1534,7 @@ export default function AltarClient({
                 <button
                   type="button"
                   onClick={() => handleGoToFicha('marian')}
-                  className="text-center leading-snug line-clamp-2 max-w-[125px] sm:max-w-[150px] lg:max-w-[170px] w-full text-sm sm:text-base font-serif font-medium tracking-wide text-zinc-800 dark:text-zinc-300 mt-2 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer"
+                  className="text-center text-xs sm:text-sm font-serif tracking-wide text-zinc-800 dark:text-zinc-300 line-clamp-2 h-10 flex items-center justify-center mt-2 w-full max-w-[120px] sm:max-w-[140px] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors cursor-pointer leading-snug"
                   title={`Ver ficha devocional de ${formatSaintTitle(marianTitle, locale)}`}
                 >
                   {formatSaintTitle(marianTitle, locale)}
