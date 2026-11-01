@@ -19,7 +19,6 @@ import {
   ChevronRight,
   QrCode,
   Flag,
-  Sparkles,
 } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import LiturgicalQrModal from '@/components/LiturgicalQrModal';
@@ -1676,7 +1675,7 @@ export default function IntercesionClient({
                               }`}
                             title={isGrace ? (commDict.grace_granted_badge || 'Gracia concedida') : (commDict.declare_grace_btn || 'Testimoniar gracia concedida')}
                           >
-                            <Sparkles size={13} className="shrink-0 text-[#D4AF37]" />
+                            <Flame size={13} className="shrink-0 text-[#78540B] dark:text-[#D4AF37]" />
                             <span className="truncate">
                               {isGrace
                                 ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
@@ -1829,7 +1828,7 @@ export default function IntercesionClient({
                                 : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
                               }`}
                           >
-                            <Sparkles size={12} className="shrink-0 text-[#D4AF37]" />
+                            <Flame size={12} className="shrink-0 text-[#78540B] dark:text-[#D4AF37]" />
                             <span>
                               {isGrace
                                 ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared

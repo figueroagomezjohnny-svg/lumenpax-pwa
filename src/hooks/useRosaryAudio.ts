@@ -28,7 +28,7 @@ export interface UseRosaryAudioReturn {
 /**
  * Hook para la reproducción coral del Santo Rosario con Media Session API.
  * Patrón de "Instancia Única Persistente": un solo HTMLAudioElement vive durante toda
- * la sesión (crítico en iOS Safari con pantalla bloqueada); al cambiar de cuenta solo
+ * la sesión (estabilidad en iOS Safari); al cambiar de cuenta solo
  * se actualiza `audio.src` y se llama a `.play()` sobre el mismo elemento.
  */
 export function useRosaryAudio({

@@ -12,7 +12,7 @@ import {
   BookOpen,
   Headphones,
   Pause,
-  Sparkles,
+  Flame,
   X,
   ArrowRight,
   Shield,
@@ -30,6 +30,7 @@ import {
 } from "@/lib/catechismPrayers";
 import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from "@/lib/audioMap";
 import { markReminderDayCompleted } from "@/lib/PrayerReminders";
+import { useWakeLock } from "@/hooks/useWakeLock";
 import { formatSaintTitle } from "@/lib/saints";
 import { REFUGE_PSALMS, type RefugePsalm } from "@/lib/prayers";
 import { ui } from "@/lib/ui";
@@ -179,6 +180,9 @@ export default function DevocionarioClient({
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
   const [currentAudioIndex, setCurrentAudioIndex] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Soporte oficial de primer plano con Screen Wake Lock API (v1.0)
+  useWakeLock(isPlayingAudio);
 
   // Sincronización reactiva del Santo Patrono y Advocación Mariana del Altar
   const [altarDevotions, setAltarDevotions] = useState<ActiveAltarDevotions>(() =>
@@ -506,8 +510,8 @@ export default function DevocionarioClient({
     markReminderDayCompleted(reminderId);
     setToastMessage(
       activeRoutine === "psalms"
-        ? "✦ Salmos de Refugio completados. Bajo el amparo del Altísimo estás seguro. ✦"
-        : "✦ Oración consagrada en el Altar. La paz del Señor quede contigo. ✦"
+        ? "Salmos de Refugio completados. Bajo el amparo del Altísimo estás seguro."
+        : "Oración consagrada en el Altar. La paz del Señor quede contigo."
     );
     setTimeout(() => setToastMessage(null), 4000);
   };
@@ -783,7 +787,7 @@ export default function DevocionarioClient({
       {toastMessage && (
         <div className="max-w-3xl lg:max-w-4xl mx-auto w-full px-4 pt-3">
           <div className="p-3 rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] text-xs font-serif text-center flex items-center justify-center gap-2 animate-in fade-in">
-            <Sparkles size={14} />
+            <Flame size={14} />
             <span>{toastMessage}</span>
           </div>
         </div>
@@ -1159,7 +1163,7 @@ export default function DevocionarioClient({
               {/* Sección Destacada: Mis Devociones del Altar */}
               <div className="bg-[#FAF8F5] dark:bg-[#27272A] border border-[#D4AF37]/40 rounded-2xl p-3.5 space-y-2.5 shadow-sm">
                 <div className="flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] uppercase tracking-wide">
-                  <span>✦</span>
+                  <span>•</span>
                   <span>{texts.altarDevotionsTitle}</span>
                 </div>
                 <p className="text-xs sm:text-sm font-serif text-zinc-600 dark:text-zinc-400 leading-snug">

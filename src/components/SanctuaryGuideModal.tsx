@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Shield, Crown, Check } from "lucide-react";
+import { X, Shield, Crown, Check, Flame } from "lucide-react";
 
 interface SanctuaryGuideModalProps {
   isOpen: boolean;
@@ -95,7 +95,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
       title: "Custodios ($10/mes), Llaves y Países en Crisis",
       tag: "Sostenimiento Fraterno & Comunión Familiar",
       features: [
-        "Audio Coral continuo en segundo plano (Rosario, Catecismo y Salmos)",
+        "Audio Coral continuo con pantalla activa (Rosario, Catecismo y Salmos)",
         "Lámpara Votiva continua en el Altar",
         "Devocionario del Alba y Ocaso (rutinas litúrgicas de Mañana y Noche)",
         "Círculos Cerrados de Oración compartidos para intenciones familiares",
@@ -160,7 +160,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
       title: "Custodians ($10/mo), Received Keys & Crisis Nations",
       tag: "Fraternal Stewardship & Family Communion",
       features: [
-        "Continuous background Choral Audio (Rosary, Catechism, and Psalms)",
+        "Continuous active-screen Choral Audio (Rosary, Catechism, and Psalms)",
         "Perpetual Votive Lamp on the Altar",
         "Morning & Evening Devotional prayer routines",
         "Private Closed Prayer Circles shared with family",
@@ -225,7 +225,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
       title: "Custódios ($10/mês), Chaves e Países em Crise",
       tag: "Sustento Fraterno e Comunhão Familiar",
       features: [
-        "Áudio Coral contínuo em segundo plano (Rosário, Catecismo e Salmos)",
+        "Áudio Coral contínuo com tela ativa (Rosário, Catecismo e Salmos)",
         "Lâmpada Votiva contínua no Altar",
         "Devocionário da Manhã e Noite",
         "Círculos Fechados de Oração para partilhar com a família",
@@ -550,7 +550,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
       title: "Mga Custodio ($10/buwan), mga Susi at Bansang may Krisis",
       tag: "Kapatirang Pagtulong at Pananalangin ng Pamilya",
       features: [
-        "Tuluy-tuloy na Choral Audio sa background (Rosaryo, Katekismo at Salmo)",
+        "Tuluy-tuloy na Choral Audio na may aktibong screen (Rosaryo, Katekismo at Salmo)",
         "Walang-humpay na Lamparang Votiva sa Altar",
         "Aklat-Debosyonal sa Umaga at Gabi",
         "Lihim na Lupon ng Panalangin para sa pamilya",
@@ -688,7 +688,7 @@ export default function SanctuaryGuideModal({
             <div className="space-y-4 animate-in fade-in duration-150">
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <h3 className="font-serif font-bold text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37] flex items-center gap-2">
-                  <span>✨</span>
+                  <Flame size={16} className="text-[#D4AF37] shrink-0" />
                   <span>{content.block2.title}</span>
                 </h3>
                 <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-none">

@@ -128,7 +128,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     altarModal: {
       badge: 'LumenPax · Comunión Fraterna',
       title: 'Tu Altar está Plenamente Sostenido por la Caridad Fraterna',
-      message: 'Por encontrarte en una zona bajo conflicto o emergencia humanitaria, dispones de acceso total e irrestricto a todas las herramientas de LumenPax: acompañamiento en audio coral del Santo Rosario (incluso con pantalla bloqueada), lámpara votiva continua y arte sacro. No requieres realizar aportes económicos, donaciones ni asumir compromisos de custodia para rezar con plenitud.',
+      message: 'Por encontrarte en una zona bajo conflicto o emergencia humanitaria, dispones de acceso total e irrestricto a todas las herramientas de LumenPax: acompañamiento en audio coral continuo con pantalla activa del Santo Rosario, lámpara votiva continua y arte sacro. No requieres realizar aportes económicos, donaciones ni asumir compromisos de custodia para rezar con plenitud.',
       btnAction: 'Entrar en Oración',
     },
     variantA: {
@@ -147,7 +147,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       devotional: 'Devocionario Personal (Alba y Ocaso): Modo de lectura inmersiva con letra grande y oraciones predilectas para la mañana y la noche.',
       closedCircles: 'Creación de Círculos Cerrados de Oración para compartir de forma privada.',
       candle: 'Lámpara Votiva perpetuamente encendida en el Altar y presencia destacada en la comunidad.',
-      audio: 'Acompañamiento coral asistido en segundo plano para el Santo Rosario.',
+      audio: 'Acompañamiento en Audio Coral continuo con pantalla activa para el Santo Rosario.',
       intentions: 'Hasta 3 intenciones simultáneas en oración permanente en tu altar.',
       media: 'Descarga diaria de Arte Sacro en alta definición (1080x2400 px) para estados de WhatsApp/Instagram y acceso al Taller Abierto Textil mensual.',
       planTitle: 'Custodio de Fraternidad — $10 USD / mes',
@@ -259,7 +259,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       devotional: 'Personal Devotional (Dawn & Dusk): Immersive reading mode with large font and cherished prayers for morning and night.',
       closedCircles: 'Creation of Closed Prayer Circles to share privately.',
       candle: 'Perpetual Votive Lamp lit on the Altar and featured presence in the community.',
-      audio: 'Assisted background choral accompaniment for the Holy Rosary.',
+      audio: 'Continuous Choral Audio accompaniment with active screen for the Holy Rosary.',
       intentions: 'Up to 3 simultaneous intentions in permanent prayer at your altar.',
       media: 'Daily high-definition Sacred Art download (1080x2400 px) for WhatsApp/Instagram stories and access to the monthly Open Textile Workshop.',
       planTitle: 'Custodio de Fraternidad — $10 USD / month',
@@ -352,7 +352,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     altarModal: {
       badge: 'LumenPax · Comunhão Fraterna',
       title: 'Seu Altar está Plenamente Sustentado pela Caridade Fraterna',
-      message: 'Por você estar em uma região em conflito ou emergência humanitária, você dispõe de acesso total e irrestrito a todas as ferramentas do LumenPax: acompanhamento em áudio coral do Santo Rosário (mesmo com a tela bloqueada), lâmpada votiva contínua e arte sacra. Você não precisa fazer contribuições financeiras, doações nem assumir compromissos de custódia para rezar plenamente.',
+      message: 'Por você estar em uma região em conflito ou emergência humanitária, você dispõe de acesso total e irrestrito a todas as ferramentas do LumenPax: acompanhamento em áudio coral contínuo com tela ativa do Santo Rosário, lâmpada votiva contínua e arte sacra. Você não precisa fazer contribuições financeiras, doações nem assumir compromissos de custódia para rezar plenamente.',
       btnAction: 'Entrar em Oração',
     },
     variantA: {
@@ -371,7 +371,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       devotional: 'Devocionário Pessoal (Alvorecer e Entardecer): Modo de leitura imersiva com letras grandes e orações prediletas para a manhã e a noite.',
       closedCircles: 'Criação de Círculos Fechados de Oração para compartilhar de forma privada.',
       candle: 'Lâmpada Votiva perpetuamente acesa no Altar e presença de destaque na comunidade.',
-      audio: 'Acompanhamento coral assistido em segundo plano para o Santo Rosário.',
+      audio: 'Acompanhamento em Áudio Coral contínuo com tela ativa para o Santo Rosário.',
       intentions: 'Até 3 intenções simultâneas em oração permanente no seu altar.',
       media: 'Download diário de Arte Sacra em alta definição (1080x2400 px) para status de WhatsApp/Instagram e acesso ao Workshop Têxtil Aberto mensal.',
       planTitle: 'Custódio de Fraternidade — $10 USD / mês',
@@ -464,7 +464,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     altarModal: {
       badge: 'LumenPax · Comunione Fraterna',
       title: 'Il tuo Altare è Pienamente Sostenuto dalla Carità Fraterna',
-      message: 'Trovandoti in una zona colpita da conflitto o emergenza umanitaria, hai accesso totale e illimitato a tutti gli strumenti di LumenPax: accompagnamento audio corale del Santo Rosario (anche a schermo bloccato), lampada votiva perpetua e arte sacra. Non è richiesto alcun contributo economico, donazione o impegno di custodia per pregare in pienezza.',
+      message: 'Trovandoti in una zona colpita da conflitto o emergenza umanitaria, hai accesso totale e illimitato a tutti gli strumenti di LumenPax: accompagnamento audio corale del Santo Rosario (a schermo attivo continuo), lampada votiva perpetua e arte sacra. Non è richiesto alcun contributo economico, donazione o impegno di custodia per pregare in pienezza.',
       btnAction: 'Entra in Preghiera',
     },
     variantA: {
@@ -483,7 +483,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       devotional: 'Devozionario Personale (Alba e Tramonto): Modalità di lettura immersiva a grandi caratteri e preghiere predilette per il mattino e la sera.',
       closedCircles: 'Creazione di Cerchi Chiusi di Preghiera da condividere privatamente.',
       candle: 'Lampada Votiva perpetuamente accesa sull\'Altare e presenza in rilievo nella comunità.',
-      audio: 'Accompagnamento corale assistito in sottofondo per il Santo Rosario.',
+      audio: 'Accompagnamento in Audio Corale continuo a schermo attivo per il Santo Rosario.',
       intentions: 'Fino a 3 intenzioni simultanee in preghiera permanente sul tuo altare.',
       media: 'Download quotidiano di Arte Sacra in alta definizione (1080x2400 px) per gli stati di WhatsApp/Instagram e accesso al Laboratorio Tessile Aperto mensile.',
       planTitle: 'Custodio de Fraternidad — $10 USD / mese',
@@ -576,7 +576,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     altarModal: {
       badge: 'LumenPax · Communion Fraternelle',
       title: 'Votre Autel est Pleinement Soutenu par la Charité Fraternelle',
-      message: 'Parce que vous vous trouvez dans une région en conflit ou en situation d\'urgence humanitaire, vous bénéficiez d\'un accès total et sans restriction à tous les outils de LumenPax : accompagnement en audio choral du Saint Rosaire (même écran verrouillé), lampe votive perpétuelle et art sacré. Aucun apport financier, don ou engagement de custodie n\'est requis pour prier en plénitude.',
+      message: 'Parce que vous vous trouvez dans une région en conflit ou en situation d\'urgence humanitaire, vous bénéficiez d\'un accès total et sans restriction à tous les outils de LumenPax : accompagnement en audio choral du Saint Rosaire (avec écran actif continu), lampe votive perpétuelle et art sacré. Aucun apport financier, don ou engagement de custodie n\'est requis pour prier en plénitude.',
       btnAction: 'Entrer en Prière',
     },
     variantA: {
@@ -595,7 +595,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       devotional: 'Dévotionnaire Personnel (Aube et Crépuscule) : Mode de lecture immersive en grands caractères avec prières choisies pour le matin et le soir.',
       closedCircles: 'Création de Cercles Fermés de Prière à partager en toute intimité.',
       candle: 'Lampe Votive perpétuellement allumée sur l\'Autel et présence remarquée dans la communauté.',
-      audio: 'Accompagnement choral assisté en arrière-plan pour le Saint Rosaire.',
+      audio: 'Accompagnement en Audio Choral continu avec écran actif pour le Saint Rosaire.',
       intentions: 'Jusqu\'à 3 intentions simultanées en prière permanente sur votre autel.',
       media: 'Téléchargement quotidien d\'Art Sacré en haute définition (1080x2400 px) pour statuts WhatsApp/Instagram et accès à l\'Atelier Textile Ouvert mensuel.',
       planTitle: 'Custodio de Fraternidad — 10 $ USD / mois',
@@ -688,7 +688,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     altarModal: {
       badge: 'LumenPax · Wspólnota Braterska',
       title: 'Twój Ołtarz jest w Pełni Podtrzymywany przez Braterską Miłość',
-      message: 'Ponieważ znajdujesz się w rejonie objętym konfliktem zbrojnym lub kryzysem humanitarnym, masz pełny i nieograniczony dostęp do wszystkich narzędzi LumenPax: chóralnego towarzyszenia audio w Świętym Różańcu (nawet przy zablokowanym ekranie), wiecznej lampki wotywnej i sztuki sakralnej. Nie wymaga się od Ciebie żadnych wpłat, darowizn ani podejmowania zobowiązań kustosza, by modlić się w pełni.',
+      message: 'Ponieważ znajdujesz się w rejonie objętym konfliktem zbrojnym lub kryzysem humanitarnym, masz pełny i nieograniczony dostęp do wszystkich narzędzi LumenPax: chóralnego towarzyszenia audio w Świętym Różańcu (przy aktywnym ekranie), wiecznej lampki wotywnej i sztuki sakralnej. Nie wymaga się od Ciebie żadnych wpłat, darowizn ani podejmowania zobowiązań kustosza, by modlić się w pełni.',
       btnAction: 'Wejdź w Modlitwę',
     },
     variantA: {
@@ -707,7 +707,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       devotional: 'Osobisty Modlitewnik (Świt i Zmierzch): Tryb immersyjnego czytania dużą czcionką z ulubionymi modlitwami na rano i wieczór.',
       closedCircles: 'Tworzenie Zamkniętych Kręgów Modlitewnych do prywatnego dzielenia się.',
       candle: 'Wieczna Lampka Wotywna płonąca na Ołtarzu i wyróżniona obecność we wspólnocie.',
-      audio: 'Chóralne towarzyszenie w tle w Świętym Różańcu.',
+      audio: 'Ciągłe chóralne towarzyszenie audio przy aktywnym ekranie w Świętym Różańcu.',
       intentions: 'Do 3 jednoczesnych intencji w stałej modlitwie na twoim ołtarzu.',
       media: 'Codzienne pobieranie Sztuki Sakralnej w wysokiej rozdzielczości (1080x2400 px) na statusy WhatsApp/Instagram oraz dostęp do comiesięcznych Otwartych Warsztatów Tekstylnych.',
       planTitle: 'Custodio de Fraternidad — 10 USD / mies.',
@@ -800,7 +800,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
     altarModal: {
       badge: 'LumenPax · Brüderliche Gemeinschaft',
       title: 'Dein Altar wird vollumfänglich von der brüderlichen Nächstenliebe getragen',
-      message: 'Da du dich in einem Gebiet unter Konflikt oder humanitärer Notlage befindest, hast du uneingeschränkten Vollzugriff auf alle Werkzeuge von LumenPax: Chorbegleitung des Heiligen Rosenkranzes (auch bei gesperrtem Bildschirm), ewige Opferkerze und Sakralkunst. Du musst keine finanziellen Beiträge leisten, um in voller Andacht zu beten.',
+      message: 'Da du dich in einem Gebiet unter Konflikt oder humanitärer Notlage befindest, hast du uneingeschränkten Vollzugriff auf alle Werkzeuge von LumenPax: Chorbegleitung des Heiligen Rosenkranzes (bei aktivem Bildschirm), ewige Opferkerze und Sakralkunst. Du musst keine finanziellen Beiträge leisten, um in voller Andacht zu beten.',
       btnAction: 'Ins Gebet eintreten',
     },
     variantA: {
@@ -819,7 +819,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       devotional: 'Persönliches Andachtsbuch (Morgen- und Abendlob): Vertiefter Lesemodus mit großer Schrift und ausgewählten Gebeten für Tag und Nacht.',
       closedCircles: 'Erstellung geschlossener Gebetskreise zum privaten Teilen.',
       candle: 'Ewig brennende Opferkerze am Altar und hervorgehobene Gegenwart in der Gemeinschaft.',
-      audio: 'Begleitendes Chor-Audio im Hintergrund für den Heiligen Rosenkranz.',
+      audio: 'Kontinuierliche Chorbegleitung bei aktivem Bildschirm für den Heiligen Rosenkranz.',
       intentions: 'Bis zu 3 gleichzeitige Anliegen im dauerhaften Gebet an deinem Altar.',
       media: 'Täglicher Download von Sakralkunst in hoher Auflösung (1080x2400 px) für WhatsApp/Instagram-Statusmeldungen und monatlicher Zugang zur Offenen Textilwerkstatt.',
       planTitle: 'Hüterschaft der Brüderlichkeit — $10 USD / Monat',
@@ -931,7 +931,7 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       devotional: 'Pansariling Aklat ng Panalangin (Bukang-liwayway at Takipsilim): Maaliwalas na pagbasa na may malalaking titik at mga piling panalangin sa umaga at gabi.',
       closedCircles: 'Paggawa ng mga Pribadong Lupon ng Panalangin para sa lihim na pagbabahagi.',
       candle: 'Patuloy na Kandilang Votiva na laging may sindi sa Dambana at natatanging presensya sa pamayanan.',
-      audio: 'Kasaliw na koro sa background para sa Banal na Rosaryo.',
+      audio: 'Tuloy-tuloy na kasaliw na koro na may aktibong screen para sa Banal na Rosaryo.',
       intentions: 'Hanggang 3 sabay-sabay na intensiyon sa palagiang panalangin sa iyong dambana.',
       media: 'Pang-araw-araw na pag-download ng Sagradong Sining sa mataas na resolusyon (1080x2400 px) para sa status ng WhatsApp/Instagram at paglahok sa buwanang Bukas na Pagawaan ng Tela.',
       planTitle: 'Tagapangalaga ng Kapatiran — $10 USD / buwan',

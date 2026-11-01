@@ -8,7 +8,7 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, User, Search, Pencil, MapPin, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, Sparkles, HelpCircle } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, User, Search, Pencil, MapPin, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, HelpCircle } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import { getLiturgicalSeasonColor, type DailyLiturgy } from '@/lib/liturgy';
@@ -1273,7 +1273,7 @@ export default function AltarClient({
                     <X size={16} />
                   </button>
                   <div className="flex items-center gap-2 pr-6 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-base">
-                    <Sparkles size={16} className="shrink-0 text-[#D4AF37]" />
+                    <Flame size={16} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
                     <span>
                       {locale === 'en'
                         ? 'Foundational Open Access Edition'
@@ -1290,16 +1290,16 @@ export default function AltarClient({
                   </div>
                   <p className="text-base text-[#18181B] dark:text-[#F4F4F5] font-serif leading-relaxed">
                     {locale === 'en'
-                      ? 'To accompany your prayer life in this time of grace, all contemplative tools of LumenPax (background Choral Audio, Perpetual Candle, and Sacred Downloads) are completely open and free for you until December 31. Starting in January, you may choose to sustain this work as a Custodian.'
+                      ? 'To accompany your prayer life in this time of grace, all contemplative tools of LumenPax (continuous active-screen Choral Audio, Perpetual Candle, and Sacred Downloads) are completely open and free for you until December 31. Starting in January, you may choose to sustain this work as a Custodian.'
                       : locale === 'pt'
-                      ? 'Para acompanhar sua vida de oração neste tempo de graça, todas as ferramentas contemplativas do LumenPax (Áudio Coral em segundo plano, Círio Perpétuo e Downloads Sacros) estão completamente abertas e gratuitas para você até 31 de dezembro. A partir de janeiro, você poderá optar por sustentar esta obra como Custódio.'
+                      ? 'Para acompanhar sua vida de oração neste tempo de graça, todas as ferramentas contemplativas do LumenPax (Áudio Coral contínuo com tela ativa, Círio Perpétuo e Downloads Sacros) estão completamente abertas e gratuitas para você até 31 de dezembro. A partir de janeiro, você poderá optar por sustentar esta obra como Custódio.'
                       : locale === 'it'
-                      ? 'Per accompagnare la tua vita di preghiera in questo tempo di grazia, tutti gli strumenti contemplativi di LumenPax (Audio Corale in sottofondo, Cero Perpetuo e Download Sacri) sono completamente aperti e gratuiti per te fino al 31 dicembre. A partire da gennaio, potrai scegliere di sostenere quest’opera come Custode.'
+                      ? 'Per accompagnare la tua vita di preghiera in questo tempo di grazia, tutti gli strumenti contemplativi di LumenPax (Audio Corale continuo a schermo attivo, Cero Perpetuo e Download Sacri) sono completamente aperti e gratuiti per te fino al 31 dicembre. A partire da gennaio, potrai scegliere di sostenere quest’opera come Custode.'
                       : locale === 'fr'
-                      ? 'Pour accompagner votre vie de prière en ce temps de grâce, tous les outils contemplatifs de LumenPax (Audio Choral en arrière-plan, Cierge Perpétuel et Téléchargements Sacrés) vous sont entièrement ouverts et gratuits jusqu’au 31 décembre. À partir de janvier, vous pourrez choisir de soutenir cette œuvre en tant que Gardien.'
+                      ? 'Pour accompagner votre vie de prière en ce temps de grâce, tous les outils contemplatifs de LumenPax (Audio Choral continu avec écran actif, Cierge Perpétuel et Téléchargements Sacrés) vous sont entièrement ouverts et gratuits jusqu’au 31 décembre. À partir de janvier, vous pourrez choisir de soutenir cette œuvre en tant que Gardien.'
                       : locale === 'pl'
-                      ? 'Aby towarzyszyć Twojemu życiu modlitewnemu w tym czasie łaski, wszystkie narzędzia kontemplacyjne LumenPax (Chóralne Audio w tle, Wieczna Świeca i Święte Materiały do pobrania) są dla Ciebie całkowicie otwarte i bezpłatne do 31 grudnia. Od stycznia będziesz mógł wesprzeć to dzieło jako Kustosz.'
-                      : 'Para acompañar tu vida de oración en este tiempo de gracia, todas las herramientas contemplativas de LumenPax (Audio Coral en segundo plano, Cirio Perpetuo y Descargables Sacros) están completamente abiertas y gratuitas para ti hasta el 31 de diciembre. A partir de enero, podrás optar por sostener esta obra como Custodio.'}
+                      ? 'Aby towarzyszyć Twojemu życiu modlitewnemu w tym czasie łaski, wszystkie narzędzia kontemplacyjne LumenPax (ciągłe Chóralne Audio przy aktywnym ekranie, Wieczna Świeca i Święte Materiały do pobrania) są dla Ciebie całkowicie otwarte i bezpłatne do 31 grudnia. Od stycznia będziesz mógł wesprzeć to dzieło jako Kustosz.'
+                      : 'Para acompañar tu vida de oración en este tiempo de gracia, todas las herramientas contemplativas de LumenPax (Audio Coral continuo con pantalla activa, Cirio Perpetuo y Descargables Sacros) están completamente abiertas y gratuitas para ti hasta el 31 de diciembre. A partir de enero, podrás optar por sostener esta obra como Custodio.'}
                   </p>
                 </div>
               </div>
@@ -1737,8 +1737,8 @@ export default function AltarClient({
               <div className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D6CFC2] dark:border-[#3F3F46] flex flex-col gap-3.5 shadow-sm">
                 {/* Cabecera Litúrgica Unificada: Tiempo Litúrgico Completo y Color Oficial */}
                 {liveLiturgy && (
-                  <div className="flex items-center justify-between gap-2 pb-3 border-b border-black/10 dark:border-white/10 flex-wrap">
-                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <div className="w-full overflow-hidden flex flex-col gap-2.5 pb-3 border-b border-black/10 dark:border-white/10">
+                    <div className="flex items-center gap-2.5 min-w-0 w-full">
                       {/* Orbe litúrgico con anillo palpitante */}
                       <div className="relative flex items-center justify-center shrink-0 w-3.5 h-3.5">
                         <span 
@@ -1764,11 +1764,11 @@ export default function AltarClient({
                     <button
                       type="button"
                       onClick={() => setLiturgyModalOpen(true)}
-                      className="min-h-[40px] px-3.5 py-1.5 rounded-xl bg-[#78530D]/12 hover:bg-[#78530D]/20 text-[#78530D] dark:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37]/25 dark:text-[#E5C158] border border-[#78530D]/40 dark:border-[#D4AF37]/40 text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-all shrink-0 active:scale-95 shadow-2xs"
+                      className="w-full max-w-full flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-xl text-left whitespace-normal leading-snug text-sm font-semibold bg-[#78530D]/10 text-[#78530D] border border-[#78530D]/30 dark:bg-[#D4AF37]/15 dark:text-[#E5C158] dark:border-[#D4AF37]/35 cursor-pointer transition-all active:scale-98 shadow-2xs"
                       title="Conocer el significado del tiempo litúrgico y del color en la Iglesia Católica"
                     >
-                      <span className="hidden sm:inline">{liveLiturgy.colorName[locale] || liveLiturgy.colorName.es} •</span>
-                      <span>Conocer ⓘ</span>
+                      <span className="leading-snug">{liveLiturgy.colorName[locale] || liveLiturgy.colorName.es}</span>
+                      <span className="shrink-0 font-bold underline underline-offset-2">Conocer ⓘ</span>
                     </button>
                   </div>
                 )}
@@ -1776,7 +1776,7 @@ export default function AltarClient({
                 {/* Subcabecera del Evangelio con Cita */}
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm sm:text-[15px] uppercase tracking-wider font-semibold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
-                    <Sparkles size={15} className="text-[#78530D] dark:text-[#E5C158]" />
+                    <BookOpen className="w-4 h-4 text-[#78530D] dark:text-[#E5C158] shrink-0" />
                     <span>{dict.Altar?.gospel_of_day || "Evangelio del Día"}</span>
                   </span>
                   <span className="text-sm font-mono font-semibold text-[#78530D] dark:text-[#E5C158] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-2.5 py-0.5 rounded border border-[#78530D]/30 dark:border-[#D4AF37]/30">
@@ -2521,7 +2521,7 @@ export default function AltarClient({
               onClick={() => setMissionOpen(false)}
               className="block w-full text-center border border-[#D4AF37]/50 hover:bg-[#D4AF37]/15 text-[#D4AF37] font-semibold py-3 px-4 rounded-2xl text-xs uppercase tracking-wider mb-3 transition-colors cursor-pointer"
             >
-              ✦ Sostener el Santuario Digital
+              • Sostener el Santuario Digital
             </Link>
 
             {/* Acordeón para Parroquias y Sitios Web: Integra el Altar del Día */}

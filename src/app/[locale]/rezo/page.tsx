@@ -9,7 +9,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  Sparkles,
+  Flame,
   Headphones,
   Pause,
   BellOff,
@@ -20,6 +20,7 @@ import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import { mysteryAudioKey, type PrayerAudioKey } from '@/lib/audioMap';
 import { useRosaryAudio } from '@/hooks/useRosaryAudio';
+import { useWakeLock } from '@/hooks/useWakeLock';
 import { getRosaryGuide, getMysteryMeditation } from '@/lib/rosaryGuide';
 import { markReminderDayCompleted } from '@/lib/PrayerReminders';
 import { isSupportedLocale, type SupportedLocale } from '@/i18n';
@@ -97,14 +98,14 @@ const MYSTERY_NAMES: Record<string, Record<string, string>> = {
 };
 
 const RECOLLECTION_ALERT: Record<SupportedLocale, string> = {
-  es: "Sugerencia: Silencia las notificaciones de tu teléfono (Modo No Molestar) para evitar interrupciones durante tu oración.",
-  en: "Tip: Silence notifications on your phone (Do Not Disturb mode) to prevent interruptions during your prayer.",
-  pt: "Sugestão: Silencie as notificações do seu celular (Modo Não Perturbe) para evitar interrupções durante sua oração.",
-  it: "Suggerimento: Silenzia le notifiche del tuo telefono (Modalità Non Disturbare) per evitare interruzioni durante la tua preghiera.",
-  fr: "Suggestion : Coupez les notifications de votre téléphone (Mode Ne pas déranger) pour éviter toute interruption pendant votre prière.",
-  pl: "Wskazówka: Wycisz powiadomienia w telefonie (Tryb Nie Przeszkadzać), aby uniknąć przerw podczas modlitwy.",
-  de: "Tipp: Bitte schalte Benachrichtigungen stumm (Nicht-Stören-Modus), um Ablenkungen während des Gebets zu vermeiden.",
-  tl: "Mungkahi: I-mute ang mga abiso ng iyong telepono (Huwag Gambalain) upang maiwasan ang mga abala sa iyong panalangin.",
+  es: "Consejo: Activa el modo 'No Molestar' de tu dispositivo para que las notificaciones no interrumpan tu momento de oración.",
+  en: "Tip: Turn on 'Do Not Disturb' mode on your device so notifications do not interrupt your prayer time.",
+  pt: "Conselho: Ative o modo 'Não Perturbe' do seu dispositivo para que as notificações não interrompam seu momento de oração.",
+  it: "Consiglio: Attiva la modalità 'Non Disturbare' del tuo dispositivo affinché le notifiche non interrompano la tua preghiera.",
+  fr: "Conseil : Activez le mode « Ne pas déranger » sur votre appareil afin que les notifications n'interrompent pas votre prière.",
+  pl: "Wskazówka: Włącz tryb „Nie przeszkadzać” w urządzeniu, aby powiadomienia nie przerywały modlitwy.",
+  de: "Tipp: Aktivieren Sie den 'Nicht stören'-Modus auf Ihrem Gerät, damit Benachrichtigungen Ihr Gebet nicht unterbrechen.",
+  tl: "Payo: I-on ang 'Do Not Disturb' mode sa iyong device upang hindi maabala ang iyong panalangin ng mga abiso.",
 };
 
 const BG_ACCOMPANIMENT_LABELS: Record<SupportedLocale, string> = {
@@ -747,7 +748,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
   const currentPrayer = activeSequence[beadIndex] || { name: '', text: '', audioKey: '' as PrayerAudioKey };
 
-  // Reproductor de Audio Coral continuo con Media Session API para pantalla bloqueada
+  // Reproductor de Audio Coral continuo asistido con Screen Wake Lock API
   const activeAudioKey = currentPrayer.audioKey;
   const activePrayerName = currentPrayer.name;
   const activeAlbumTitle =
@@ -772,6 +773,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       setIsCompleted(true);
     },
   });
+
+  // Soporte oficial de primer plano con Screen Wake Lock API (v1.0)
+  useWakeLock(audioOn);
 
   const nextBead = () => {
     setSavedProgressBanner(null);
@@ -848,6 +852,19 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           >
             <X size={16} />
           </button>
+        </aside>
+      )}
+
+      {/* Indicador transparente de Wake Lock cuando el audio está activo */}
+      {audioOn && (
+        <aside
+          role="status"
+          aria-live="polite"
+          className="fixed top-16 sm:top-20 left-1/2 -translate-x-1/2 z-[140] w-[92%] max-w-lg bg-[#18181B]/95 text-[#E4E4E7] border border-[#D4AF37]/50 rounded-2xl p-3 shadow-2xl backdrop-blur-md flex items-center justify-center text-center animate-in fade-in slide-in-from-top-2 duration-300 pointer-events-none"
+        >
+          <p className="text-xs sm:text-sm font-sans font-medium leading-snug">
+            {ui(activeLocale, 'rosary_lockscreen_caption')}
+          </p>
         </aside>
       )}
 
@@ -1166,7 +1183,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           <div className="w-full bg-[#D4AF37]/15 dark:bg-[#D4AF37]/10 border-t border-[#D4AF37]/40 px-4 py-2">
             <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-2 text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37]">
-                <Sparkles size={15} className="text-[#D4AF37] shrink-0" />
+                <Flame size={15} className="text-[#D4AF37] shrink-0" />
                 <span>Novena a {novenaContext.saint} · Día {novenaContext.day} de 9</span>
               </div>
               <span className="text-[11px] font-mono text-[#27272A]/80 dark:text-[#D4D4D8]/80">
@@ -1570,7 +1587,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             {/* Intención dedicada si existe */}
             {activeIntention && (
               <div className="bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#D4AF37] px-4 py-2 rounded-xl text-sm font-serif flex items-center gap-2">
-                <Sparkles size={15} className="shrink-0 text-[#D4AF37]" />
+                <Flame size={15} className="shrink-0 text-[#D4AF37]" />
                 <span className="truncate">
                   {t('offered_for')} <strong>{activeIntention}</strong>
                 </span>

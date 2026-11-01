@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from 'react';
-import { X, Calendar, Sparkles, Heart, Church } from 'lucide-react';
+import { X, Calendar, Flame, Heart, Church } from 'lucide-react';
 import type { DailyLiturgy } from '@/lib/liturgy';
 
 interface LiturgyModalProps {
@@ -193,7 +193,7 @@ export default function LiturgyModal({
           {spiritualAdvice && (
             <div className="p-4 sm:p-5 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/5 border border-[#D4AF37]/30">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] mb-1.5">
-                <Sparkles size={14} />
+                <Flame size={14} />
                 <span>Vivir la Liturgia en LumenPax</span>
               </div>
               <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 leading-relaxed italic font-serif">

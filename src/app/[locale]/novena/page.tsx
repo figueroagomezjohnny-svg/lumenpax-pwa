@@ -6,7 +6,7 @@ import { markPrayedToday, relightBoundCandle, clearCandleBond } from '@/lib/cand
 import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CheckCircle2, ChevronLeft, ArrowRight, Sparkles, Bell } from 'lucide-react';
+import { CheckCircle2, ChevronLeft, ArrowRight, Flame, Bell } from 'lucide-react';
 import { trackNovenaStart } from '@/app/actions';
 import ReminderConsentModal from '@/components/ReminderConsentModal';
 import { getReminders, markReminderDayCompleted } from '@/lib/PrayerReminders';
@@ -125,7 +125,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
 
         {activeIntention && (
           <div className="mb-6 bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] px-4 py-2.5 rounded-2xl text-xs font-medium flex items-center gap-2 shadow-sm">
-            <Sparkles size={16} className="shrink-0 text-[#D4AF37]" />
+            <Flame size={16} className="shrink-0 text-[#D4AF37]" />
             <span className="truncate">Ofrecido por: <strong>{activeIntention}</strong></span>
           </div>
         )}
@@ -255,7 +255,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
 
         {activeIntention && (
           <div className="mb-5 bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] px-4 py-2.5 rounded-2xl text-xs font-medium flex items-center gap-2 shadow-sm">
-            <Sparkles size={16} className="shrink-0 text-[#D4AF37]" />
+            <Flame size={16} className="shrink-0 text-[#D4AF37]" />
             <span className="truncate">Intención de la Novena: <strong>{activeIntention}</strong></span>
           </div>
         )}

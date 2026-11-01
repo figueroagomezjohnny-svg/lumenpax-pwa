@@ -25,7 +25,7 @@ interface BannerCopy {
 
 const COPY: Record<string, BannerCopy> = {
   es: {
-    inapp: "Para activar el audio con pantalla bloqueada y guardar tu Altar en tu iPhone, toca el icono de Safari [🧭] abajo a la derecha.",
+    inapp: "Para vivir la experiencia completa y guardar tu Altar en tu iPhone, toca el icono de Safari [🧭] abajo a la derecha.",
     title: "Lleva tu Altar contigo",
     tabPhone: "📲 En tu iPhone",
     tabMac: "💻 MacBook e iPad",
@@ -38,7 +38,7 @@ const COPY: Record<string, BannerCopy> = {
     shareTitle: "LumenPax · Altar Litúrgico",
   },
   en: {
-    inapp: "To enable lock-screen audio and save your Altar on your iPhone, tap the Safari icon [🧭] at the bottom right.",
+    inapp: "To enjoy the full experience and save your Altar on your iPhone, tap the Safari icon [🧭] at the bottom right.",
     title: "Take your Altar with you",
     tabPhone: "📲 On your iPhone",
     tabMac: "💻 MacBook & iPad",
@@ -51,7 +51,7 @@ const COPY: Record<string, BannerCopy> = {
     shareTitle: "LumenPax · Liturgical Altar",
   },
   pt: {
-    inapp: "Para ativar o áudio com a tela bloqueada e salvar seu Altar no iPhone, toque no ícone do Safari [🧭] no canto inferior direito.",
+    inapp: "Para viver a experiência completa e salvar seu Altar no iPhone, toque no ícone do Safari [🧭] no canto inferior direito.",
     title: "Leve seu Altar com você",
     tabPhone: "📲 No seu iPhone",
     tabMac: "💻 MacBook e iPad",
@@ -64,7 +64,7 @@ const COPY: Record<string, BannerCopy> = {
     shareTitle: "LumenPax · Altar Litúrgico",
   },
   it: {
-    inapp: "Per attivare l'audio a schermo bloccato e salvare il tuo Altare sull'iPhone, tocca l'icona di Safari [🧭] in basso a destra.",
+    inapp: "Per vivere l'esperienza completa e salvare il tuo Altare sull'iPhone, tocca l'icona di Safari [🧭] in basso a destra.",
     title: "Porta con te il tuo Altare",
     tabPhone: "📲 Sul tuo iPhone",
     tabMac: "💻 MacBook e iPad",
@@ -77,7 +77,7 @@ const COPY: Record<string, BannerCopy> = {
     shareTitle: "LumenPax · Altare Liturgico",
   },
   fr: {
-    inapp: "Pour activer l'audio écran verrouillé et garder votre Autel sur votre iPhone, touchez l'icône Safari [🧭] en bas à droite.",
+    inapp: "Pour vivre l'expérience complète et garder votre Autel sur votre iPhone, touchez l'icône Safari [🧭] en bas à droite.",
     title: "Emportez votre Autel",
     tabPhone: "📲 Sur votre iPhone",
     tabMac: "💻 MacBook et iPad",
@@ -90,7 +90,7 @@ const COPY: Record<string, BannerCopy> = {
     shareTitle: "LumenPax · Autel Liturgique",
   },
   pl: {
-    inapp: "Aby włączyć dźwięk przy zablokowanym ekranie i zapisać Ołtarz na iPhonie, dotknij ikony Safari [🧭] w prawym dolnym rogu.",
+    inapp: "Aby korzystać w pełni i zapisać Ołtarz na iPhonie, dotknij ikony Safari [🧭] w prawym dolnym rogu.",
     title: "Zabierz swój Ołtarz ze sobą",
     tabPhone: "📲 Na iPhonie",
     tabMac: "💻 MacBook i iPad",
@@ -103,7 +103,7 @@ const COPY: Record<string, BannerCopy> = {
     shareTitle: "LumenPax · Ołtarz Liturgiczny",
   },
   de: {
-    inapp: "Um Audio bei gesperrtem Bildschirm zu aktivieren und deinen Altar auf dem iPhone zu speichern, tippe unten rechts auf das Safari-Symbol [🧭].",
+    inapp: "Um das volle Erlebnis zu genießen und deinen Altar auf dem iPhone zu speichern, tippe unten rechts auf das Safari-Symbol [🧭].",
     title: "Nimm deinen Altar mit",
     tabPhone: "📲 Auf deinem iPhone",
     tabMac: "💻 MacBook & iPad",
@@ -116,7 +116,7 @@ const COPY: Record<string, BannerCopy> = {
     shareTitle: "LumenPax · Liturgischer Altar",
   },
   tl: {
-    inapp: "Para ma-activate ang audio kahit naka-lock ang screen at mai-save ang iyong Altar sa iPhone, pindutin ang Safari icon [🧭] sa kanang ibaba.",
+    inapp: "Para sa buong karanasan at mai-save ang iyong Altar sa iPhone, pindutin ang Safari icon [🧭] sa kanang ibaba.",
     title: "Dalhin ang iyong Altar",
     tabPhone: "📲 Sa iyong iPhone",
     tabMac: "💻 MacBook at iPad",

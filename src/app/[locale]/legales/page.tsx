@@ -1,19 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { 
-  ChevronLeft, 
-  ShieldCheck, 
-  Scale, 
-  HeartHandshake, 
-  Lock, 
-  EyeOff, 
-  HardDrive, 
+import {
+  ChevronLeft,
+  ShieldCheck,
+  Scale,
+  HeartHandshake,
+  Lock,
+  EyeOff,
+  HardDrive,
   CreditCard,
   Church,
   Users,
   ShieldAlert,
   Clock,
-  Sparkles,
   Info
 } from 'lucide-react';
 import { getDictionary } from '../dictionaries';
@@ -118,7 +117,7 @@ export default async function LegalesPage({
       {/* 2. ENCABEZADO MONOLÍTICO TIPO CANTERÍA */}
       <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 pt-8 pb-6 text-center space-y-3">
         <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 px-4 py-1.5 rounded-full border border-[#D4AF37]/30">
-          <Sparkles size={14} />
+          <ShieldCheck size={14} />
           <span>LumenPax — Transparencia Litúrgica</span>
         </div>
 
@@ -287,7 +286,7 @@ export default async function LegalesPage({
 
               <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2 sm:col-span-2">
                 <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158]">
-                  <Sparkles size={18} />
+                  <Church size={18} />
                   <h3 className="text-sm sm:text-[15px] font-bold tracking-wide">
                     {lDict.terms_p5_title || "Propiedad Intelectual y Arte Sacro:"}
                   </h3>
@@ -364,7 +363,7 @@ export default async function LegalesPage({
 
               <div className="p-4 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#27272A] space-y-2">
                 <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158]">
-                  <Sparkles size={18} />
+                  <HeartHandshake size={18} />
                   <h3 className="text-sm sm:text-[15px] font-bold tracking-wide">
                     {lDict.stewardship_p4_title || "Acceso Universal Gratuito:"}
                   </h3>

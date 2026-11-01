@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import QRCode from "qrcode";
-import { X, QrCode as QrIcon, Check, Copy, Printer, Download, Sparkles } from "lucide-react";
+import { X, QrCode as QrIcon, Check, Copy, Printer, Download } from "lucide-react";
 
 interface LiturgicalQrModalProps {
   isOpen: boolean;
@@ -99,7 +99,7 @@ export default function LiturgicalQrModal({
         {/* Cabecera */}
         <div className="flex items-center justify-between pb-3 border-b border-[#D4AF37]/20">
           <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 flex items-center gap-1.5 mx-auto">
-            <Sparkles size={11} />
+            <QrIcon size={11} />
             <span>{badge}</span>
           </span>
 

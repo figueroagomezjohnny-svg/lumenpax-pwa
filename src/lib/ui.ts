@@ -38,20 +38,24 @@ const S = {
     pl: 'Wstrzymaj Audio Chóralne'
   },
   rosary_lockscreen_caption: {
-    es: 'Acompañamiento continuo activo: puedes bloquear tu teléfono o guardar la pantalla en el bolsillo; la oración y el paso de las cuentas continuarán sin interrupción.',
-    en: 'Continuous accompaniment active: you can lock your phone or keep it in your pocket; prayer and the movement of beads will continue uninterrupted.',
-    pt: 'Acompanhamento contínuo ativo: você pode bloquear o celular ou colocá-lo no bolso; a oração e o avanço das contas continuarão sem interrupção.',
-    it: 'Accompagnamento continuo attivo: puoi bloccare il telefono o tenerlo in tasca; la preghiera e lo scorrimento dei grani continueranno senza interruzione.',
-    fr: 'Accompagnement continu actif : vous pouvez verrouiller votre téléphone ou le garder en poche ; la prière et la progression des grains se poursuivront sans interruption.',
-    pl: 'Ciągłe towarzyszenie aktywne: możesz zablokować telefon lub schować go do kieszeni; modlitwa i przesuwanie paciorków będą kontynuowane bez przerw.'
+    es: '🔆 Pantalla activa durante tu oración (Wake Lock). La reproducción con pantalla bloqueada llegará en una versión futura.',
+    en: '🔆 Screen active during your prayer (Wake Lock). Locked screen playback will arrive in a future version.',
+    pt: '🔆 Tela ativa durante sua oração (Wake Lock). A reprodução com a tela bloqueada chegará em uma versão futura.',
+    it: '🔆 Schermo attivo durante la preghiera (Wake Lock). La riproduzione a schermo bloccato arriverà in una versione futura.',
+    fr: '🔆 Écran actif pendant votre prière (Wake Lock). La lecture avec écran verrouillé arrivera dans une version future.',
+    pl: '🔆 Ekran aktywny podczas modlitwy (Wake Lock). Odtwarzanie przy zablokowanym ekranie pojawi się w przyszłej wersji.',
+    de: '🔆 Bildschirm aktiv während des Gebets (Wake Lock). Die Wiedergabe bei gesperrtem Bildschirm folgt in einer zukünftigen Version.',
+    tl: '🔆 Aktibo ang screen habang nagdarasal (Wake Lock). Darating ang pagpapatugtog na naka-lock ang screen sa susunod na bersyon.'
   },
   rosary_recollection_tip: {
-    es: 'Consejo para tu oración: Te sugerimos silenciar las notificaciones o activar el modo "No Molestar" de tu teléfono mientras realizas el Santo Rosario, para resguardar tu recogimiento.',
-    en: 'Tip for your prayer: We suggest muting notifications or turning on "Do Not Disturb" on your phone while praying the Holy Rosary, to protect your inner recollection.',
-    pt: 'Conselho para sua oração: Sugerimos silenciar as notificações ou ativar o modo "Não Perturbe" do seu celular enquanto reza o Santo Rosário, para preservar seu recolhimento.',
-    it: 'Consiglio per la tua preghiera: Ti suggeriamo di silenziare le notifiche o attivare la modalità "Non Disturbare" del tuo telefono durante il Santo Rosario, per custodire il tuo raccoglimento.',
-    fr: 'Conseil pour votre prière : Nous vous suggérons de couper les notifications ou d\'activer le mode « Ne pas déranger » sur votre téléphone pendant le Saint Rosaire, pour préserver votre recueillement.',
-    pl: 'Wskazówka do modlitwy: Sugerujemy wyciszenie powiadomień lub włączenie trybu „Nie przeszkadzać” w telefonie na czas modlitwy Różańcowej, aby chronić skupienie.'
+    es: "Consejo: Activa el modo 'No Molestar' de tu dispositivo para que las notificaciones no interrumpan tu momento de oración.",
+    en: "Tip: Turn on 'Do Not Disturb' mode on your device so notifications do not interrupt your prayer time.",
+    pt: "Conselho: Ative o modo 'Não Perturbe' do seu dispositivo para que as notificações não interrompam seu momento de oração.",
+    it: "Consiglio: Attiva la modalità 'Non Disturbare' del tuo dispositivo affinché le notifiche non interrompano la tua preghiera.",
+    fr: "Conseil : Activez le mode « Ne pas déranger » sur votre appareil afin que les notifications n'interrompent pas votre prière.",
+    pl: "Wskazówka: Włącz tryb „Nie przeszkadzać” w urządzeniu, aby powiadomienia nie przerywały modlitwy.",
+    de: "Tipp: Aktivieren Sie den 'Nicht stören'-Modus auf Ihrem Gerät, damit Benachrichtigungen Ihr Gebet nicht unterbrechen.",
+    tl: "Payo: I-on ang 'Do Not Disturb' mode sa iyong device upang hindi maabala ang iyong panalangin ng mga abiso."
   },
   lang_toggle: { es: 'Alternar entre latín e idioma actual', en: 'Switch between Latin and current language', pt: 'Alternar entre latim e idioma atual', it: 'Passa tra latino e lingua attuale', fr: 'Basculer entre latin et langue actuelle', pl: 'Przełącz między łaciną a bieżącym językiem' },
   font_smaller: { es: 'Reducir tamaño de letra', en: 'Smaller text', pt: 'Reduzir tamanho da letra', it: 'Riduci testo', fr: 'Réduire le texte', pl: 'Zmniejsz tekst' },

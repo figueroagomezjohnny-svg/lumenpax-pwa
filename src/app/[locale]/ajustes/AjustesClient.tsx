@@ -9,7 +9,6 @@ import {
   Check,
   KeyRound,
   Flame,
-  Sparkles,
   Mail,
   Copy,
   CheckCircle2,
@@ -165,19 +164,19 @@ function CustodyBenefitsCard({ t, onOpenStatusModal }: { t: CustodyTexts; onOpen
       {/* Privilegios devocionales complementarios */}
       <div className="pt-3 border-t border-black/5 dark:border-white/5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA]">
         <div className="flex items-center gap-1.5">
-          <Sparkles size={12} className="text-[#D4AF37] shrink-0" />
+          <Shield size={12} className="text-[#D4AF37] shrink-0" />
           <span>{t.variantA.audio}</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <Sparkles size={12} className="text-[#D4AF37] shrink-0" />
+          <Shield size={12} className="text-[#D4AF37] shrink-0" />
           <span>{t.variantA.devotional}</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <Sparkles size={12} className="text-[#D4AF37] shrink-0" />
+          <Shield size={12} className="text-[#D4AF37] shrink-0" />
           <span>{t.variantA.closedCircles}</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <Sparkles size={12} className="text-[#D4AF37] shrink-0" />
+          <Shield size={12} className="text-[#D4AF37] shrink-0" />
           <span>{t.variantA.intentions}</span>
         </div>
       </div>
@@ -190,7 +189,7 @@ function CustodyBenefitsCard({ t, onOpenStatusModal }: { t: CustodyTexts; onOpen
             className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-serif text-xs font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs"
             title="Crear estados verticales 9:16 para WhatsApp y descargar fondos litúrgicos (Beneficio abierto por Edición Fundacional)"
           >
-            <Sparkles size={14} className="text-[#D4AF37]" />
+            <Download size={14} className="text-[#D4AF37]" />
             <span>[ 🎨 Crear Estado Litúrgico y Descargar Fondos ]</span>
           </button>
         </div>
@@ -306,7 +305,7 @@ function VariantASection({
           <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 inline-flex items-center justify-center text-center leading-none">
             Edición Fundacional de Acceso Libre
           </span>
-          <Sparkles size={18} className="text-[#D4AF37]" />
+          <Flame size={18} className="text-[#D4AF37]" />
         </div>
 
         <h3 className="font-serif text-2xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2 flex items-center gap-2">
@@ -314,7 +313,7 @@ function VariantASection({
         </h3>
 
         <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed mb-6 font-serif">
-          Para acompañar tu vida de oración en este tiempo de gracia, todas las herramientas contemplativas de LumenPax (Audio Coral en segundo plano, Cirio Perpetuo y Descargables Sacros) están completamente abiertas y gratuitas para ti hasta el 31 de diciembre. A partir de enero, podrás optar por sostener esta obra como Custodio.
+          Para acompañar tu vida de oración en este tiempo de gracia, todas las herramientas contemplativas de LumenPax (Audio Coral continuo con pantalla activa, Cirio Perpetuo y Descargables Sacros) están completamente abiertas y gratuitas para ti hasta el 31 de diciembre. A partir de enero, podrás optar por sostener esta obra como Custodio.
         </p>
 
         {/* Lista completa de los beneficios activos gratuitamente hasta diciembre */}
@@ -374,11 +373,11 @@ function VariantBSection({
 
       <div className="rounded-xl bg-white/80 dark:bg-[#202024]/70 border border-[#D4AF37]/40 p-5 sm:p-6 space-y-2">
         <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-base">
-          <Sparkles size={16} className="text-[#D4AF37]" />
+          <Flame size={16} className="text-[#D4AF37]" />
           <span>Santuario Abierto hasta el 31 de Diciembre</span>
         </div>
         <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
-          Todas las herramientas contemplativas (Audio Coral en segundo plano, Cirio Perpetuo y Descargables Sacros) están completamente abiertas y gratuitas.
+          Todas las herramientas contemplativas (Audio Coral continuo con pantalla activa, Cirio Perpetuo y Descargables Sacros) están completamente abiertas y gratuitas.
         </p>
       </div>
     </section>
@@ -926,7 +925,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
           <div className="pt-4 border-t border-[#D6CFC2] dark:border-[#3F3F46] flex flex-col gap-3">
             <span className="text-[15px] font-medium text-[#78530D] dark:text-[#E5C158] font-serif italic">
-              {cDict.custody_fraternity || "✦ Custodia y fraternidad comunitaria"}
+              {cDict.custody_fraternity || "• Custodia y fraternidad comunitaria"}
             </span>
             <a
               href="mailto:buzon@lumenpax.com"
@@ -959,7 +958,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   </div>
                 </div>
                 <div className="w-full sm:w-auto shrink-0 bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] font-bold py-2 px-3.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-xs">
-                  <Sparkles size={14} className="text-[#D4AF37]" />
+                  <Shield size={14} className="text-[#D4AF37]" />
                   <span>Cobertura Activa · Lanzamiento</span>
                 </div>
               </div>
@@ -1002,7 +1001,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 <div className="flex items-center justify-between flex-wrap gap-3">
                   <div className="space-y-1">
                     <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
-                      ✦ {cDict.linked_custodian_key || "Llave de Custodio Vinculada"}
+                      • {cDict.linked_custodian_key || "Llave de Custodio Vinculada"}
                     </span>
                     <div className="flex items-center gap-2">
                       <input
@@ -1151,7 +1150,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-serif text-xs font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs"
                     title="Crear estados verticales 9:16 para WhatsApp y descargar fondos litúrgicos"
                   >
-                    <Sparkles size={14} className="text-[#D4AF37]" />
+                    <Download size={14} className="text-[#D4AF37]" />
                     <span>[ 🎨 Crear Estado Litúrgico y Descargar Fondos ]</span>
                   </button>
                 </div>
@@ -1187,7 +1186,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 {reclaimedKeysNotice > 0 && (
                   <div className="p-4 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/50 text-[#78540B] dark:text-[#EAE4D7] text-xs leading-relaxed space-y-1">
                     <div className="font-bold flex items-center gap-1.5 text-[#1C1917] dark:text-[#F4F4F5]">
-                      <Sparkles size={14} className="text-[#D4AF37]" />
+                      <Church size={14} className="text-[#D4AF37]" />
                       <span>{t.variantC.pastoralRecycleNotice(reclaimedKeysNotice)}</span>
                     </div>
                   </div>
@@ -1279,7 +1278,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
                   <div className="pt-1">
                     <div className="inline-flex items-center gap-2 py-2 px-3.5 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#D4AF37] text-xs font-semibold">
-                      <Sparkles size={13} className="text-[#D4AF37]" />
+                      <Flame size={13} className="text-[#D4AF37]" />
                       <span>Acceso Libre Activo hasta el 31 de Diciembre</span>
                     </div>
                   </div>
@@ -1494,7 +1493,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   <div className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#18181B]/80 border border-[#E5DFD3] dark:border-[#27272A] space-y-3.5">
                     {/* Explicación en el selector numérico de donación de llaves */}
                     <div className="flex items-start gap-2.5 text-xs text-[#57534E] dark:text-[#EAE4D7] leading-relaxed font-serif italic bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 p-3 rounded-lg border border-[#D4AF37]/30">
-                      <Sparkles size={15} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                      <HeartHandshake size={15} className="text-[#D4AF37] shrink-0 mt-0.5" />
                       <span>{t.donorPanel.missionaryReflection}</span>
                     </div>
 
@@ -1551,7 +1550,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-[#1f1f23] border border-[#D4AF37]/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
                 <div className="space-y-1">
                   <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
-                    ✦ {cDict.anonymous_backup_key_label || "Llave de Respaldo Anónimo del Altar"}
+                    • {cDict.anonymous_backup_key_label || "Llave de Respaldo Anónimo del Altar"}
                   </span>
                   <span className="font-mono text-base font-bold text-zinc-900 dark:text-zinc-100">
                     {userRestorationKey}

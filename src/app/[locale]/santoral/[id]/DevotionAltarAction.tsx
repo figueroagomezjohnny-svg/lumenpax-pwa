@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Shield, Sparkles } from 'lucide-react';
+import { Shield } from 'lucide-react';
 import { triggerSilentPreferencesBackup } from '@/lib/altarSync';
 
 export default function DevotionAltarAction({
@@ -57,7 +57,7 @@ export default function DevotionAltarAction({
           onClick={handlePlaceOnAltar}
           className="bg-surface dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 hover:border-[#D4AF37] text-[#1C1917] dark:text-zinc-200 text-xs font-semibold px-4 py-2.5 rounded-xl inline-flex items-center justify-center text-center gap-2 transition-all active:scale-95 shadow-sm cursor-pointer leading-snug max-w-full"
         >
-          <Sparkles size={14} className="text-[#D4AF37] shrink-0" />
+          <Shield size={14} className="text-[#D4AF37] shrink-0" />
           <span className="text-center">
             {category === 'mariana' 
               ? (dict?.place_marian || 'Colocar como Advocación Mariana en mi Altar') 

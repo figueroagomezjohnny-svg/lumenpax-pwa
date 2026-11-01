@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { X, Heart, CheckSquare, Square, ChevronRight } from "lucide-react";
+import { X, Heart, ChevronRight, Flame } from "lucide-react";
 import { getConfessionGuide } from "@/lib/confession";
 
 interface ConfessionModalProps {
@@ -114,62 +114,68 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
         </div>
 
         {/* Contenido con scroll fluido */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-6 pb-20 md:pb-6">
+        <div className="flex-1 overflow-y-auto px-5 sm:px-6 mt-3 pt-4 pb-20 md:pb-6 space-y-4">
           {/* TAB 1: EXAMEN SEGÚN LOS 10 MANDAMIENTOS */}
           {activeTab === "examination" && (
             <div className="space-y-4 animate-in fade-in duration-200">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-[#57534E] dark:text-zinc-400 font-serif italic">
+                <span className="text-[#57534E] dark:text-[#A1A1AA] font-serif italic text-sm">
                   Toca cada falta identificada para recordarla ante el confesor:
                 </span>
                 {Object.values(checkedPoints).some(Boolean) && (
                   <button
                     type="button"
                     onClick={clearChecked}
-                    className="text-[11px] text-[#78540B] dark:text-[#D4AF37] hover:underline cursor-pointer font-bold"
+                    className="text-xs text-[#78540B] dark:text-[#D4AF37] hover:underline cursor-pointer font-bold"
                   >
                     Limpiar selección
                   </button>
                 )}
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {guide.commandments.map((item) => (
                   <div
                     key={item.number}
-                    className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#202024] border border-[#E5DFD3] dark:border-white/5 space-y-2"
+                    className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#202024] border border-[#E5DFD3] dark:border-white/5 space-y-3"
                   >
-                    <div className="flex items-center gap-2">
-                      <span className="w-5 h-5 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-6 h-6 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] font-mono text-xs font-bold flex items-center justify-center shrink-0">
                         {item.number}
                       </span>
-                      <h4 className="font-serif font-bold text-sm sm:text-base text-zinc-900 dark:text-[#F4F4F5]">
+                      <h4 className="font-serif font-bold text-base sm:text-lg text-[#111113] dark:text-[#F4F4F5]">
                         {item.commandment}
                       </h4>
                     </div>
 
-                    <ul className="space-y-1.5 pl-7">
+                    <div className="space-y-1 pl-2 sm:pl-3">
                       {item.points.map((point, pIdx) => {
                         const key = `${item.number}-${pIdx}`;
                         const isChecked = Boolean(checkedPoints[key]);
                         return (
-                          <li
+                          <label
                             key={pIdx}
-                            onClick={() => togglePoint(key)}
-                            className={`text-xs sm:text-sm font-serif cursor-pointer select-none transition-colors flex items-start gap-2 p-1.5 rounded-lg ${
-                              isChecked
-                                ? "bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] font-medium"
-                                : "text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white"
-                            }`}
+                            className="flex items-start gap-3.5 py-2 cursor-pointer select-none rounded-xl px-2 hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                           >
-                            <span className="mt-0.5 shrink-0 text-[#D4AF37]">
-                              {isChecked ? <CheckSquare size={14} /> : <Square size={14} className="opacity-50" />}
+                            <input
+                              type="checkbox"
+                              checked={isChecked}
+                              onChange={() => togglePoint(key)}
+                              className="w-5 h-5 shrink-0 mt-1 accent-[#78530D] dark:accent-[#D4AF37] rounded cursor-pointer"
+                            />
+                            <span
+                              className={`font-sans text-base sm:text-[17px] font-medium leading-relaxed ${
+                                isChecked
+                                  ? "text-[#78530D] dark:text-[#E5C158] line-through opacity-80"
+                                  : "text-[#111113] dark:text-[#F4F4F5]"
+                              }`}
+                            >
+                              {point}
                             </span>
-                            <span>{point}</span>
-                          </li>
+                          </label>
                         );
                       })}
-                    </ul>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -179,10 +185,10 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
                 <button
                   type="button"
                   onClick={() => setActiveTab("contrition")}
-                  className="w-full py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <span>Rezar el Acto de Contrición</span>
-                  <ChevronRight size={15} />
+                  <ChevronRight size={16} />
                 </button>
               </div>
             </div>
@@ -195,16 +201,16 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
                 {guide.steps.map((s) => (
                   <div
                     key={s.number}
-                    className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#202024] border border-[#E5DFD3] dark:border-white/5 flex items-start gap-3.5"
+                    className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#202024] border border-[#E5DFD3] dark:border-white/5 flex items-start gap-3.5"
                   >
                     <div className="w-8 h-8 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] font-mono text-sm font-bold flex items-center justify-center shrink-0">
                       {s.number}
                     </div>
                     <div className="space-y-1">
-                      <h4 className="font-serif font-bold text-sm sm:text-base text-zinc-900 dark:text-[#F4F4F5]">
+                      <h4 className="font-serif font-bold text-base sm:text-lg text-[#111113] dark:text-[#F4F4F5]">
                         {s.title}
                       </h4>
-                      <p className="text-xs sm:text-sm text-[#57534E] dark:text-zinc-300 font-serif leading-relaxed">
+                      <p className="text-sm sm:text-base text-[#27272A] dark:text-[#E4E4E7] font-serif leading-relaxed">
                         {s.desc}
                       </p>
                     </div>
@@ -220,16 +226,16 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
               <div className="p-5 sm:p-7 rounded-2xl bg-[#F3EFE6] dark:bg-[#202024] border-2 border-[#D4AF37]/40 shadow-sm relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-2 h-full bg-[#D4AF37]" />
                 <h3 className="font-serif text-lg sm:text-xl font-bold text-[#78540B] dark:text-[#D4AF37] mb-3 flex items-center gap-2">
-                  <span>✦</span>
+                  <Flame size={18} className="text-[#D4AF37] shrink-0" />
                   <span>{guide.actOfContritionTitle}</span>
                 </h3>
-                <p className="font-serif italic text-sm sm:text-base text-zinc-900 dark:text-[#F4F4F5] leading-relaxed whitespace-pre-line">
+                <p className="font-serif italic text-lg leading-relaxed text-[#111113] dark:text-[#F4F4F5] whitespace-pre-line">
                   «{guide.actOfContrition}»
                 </p>
               </div>
 
               {/* Mensaje pastoral de aliento */}
-              <div className="p-4 rounded-xl bg-black/5 dark:bg-[#121214] border border-black/5 dark:border-white/5 flex items-start gap-2.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-serif">
+              <div className="p-4 rounded-xl bg-black/5 dark:bg-[#121214] border border-black/5 dark:border-white/5 flex items-start gap-2.5 text-xs sm:text-sm text-[#27272A] dark:text-[#E4E4E7] leading-relaxed font-serif">
                 <Heart size={16} className="text-[#D4AF37] shrink-0 mt-0.5" />
                 <p>{guide.absolutionNote}</p>
               </div>

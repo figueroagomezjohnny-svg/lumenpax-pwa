@@ -118,7 +118,7 @@ export default async function EmbedAltarPage({
         {/* 1. Cabecera del Widget: Sello Sacro y Subtítulo */}
         <div className="flex items-center justify-between pt-0.5">
           <div className="flex items-center gap-1.5">
-            <span className="text-[#D4AF37] text-xs">✦</span>
+            <span className="text-[#D4AF37] text-xs leading-none">•</span>
             <span className="text-[10px] uppercase font-bold tracking-[0.2em] text-[#D4AF37]">
               LUMENPAX
             </span>

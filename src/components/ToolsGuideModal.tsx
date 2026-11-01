@@ -8,8 +8,7 @@ import {
   Users, 
   Shield, 
   BookOpen, 
-  Sparkles,
-  Check,
+  Check, 
   Volume2
 } from "lucide-react";
 import RosaryIcon from "@/components/RosaryIcon";
@@ -147,7 +146,7 @@ const GUIDE_TEXTS: Record<string, {
       {
         category: "Devoção Canônica",
         title: "O Santo Rosário Meditado",
-        description: "Mistérios canônicos com anel visual estático, contas douradas, resposta tátil, áudio coral em segundo plano e alternador litúrgico em latim."
+        description: "Mistérios canônicos com anel visual estático, contas douradas, resposta tátil, áudio coral contínuo com tela ativa e alternador litúrgico em latim."
       },
       {
         category: "Tempo de Graça",
@@ -366,7 +365,7 @@ export default function ToolsGuideModal({
         {/* Lista de Herramientas */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
           {t.tools.map((item, idx) => {
-            const IconComponent = ICONS[idx] || Sparkles;
+            const IconComponent = ICONS[idx] || BookOpen;
             return (
               <div 
                 key={idx}

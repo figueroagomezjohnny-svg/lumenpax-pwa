@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Smartphone, Sparkles, Watch, Shield, Crown } from 'lucide-react';
+import { Smartphone, Watch, Shield, Crown } from 'lucide-react';
 
 interface SantoralResourcesSectionProps {
   saintId: string;
@@ -61,7 +61,7 @@ export default function SantoralResourcesSection({
             download
             className="border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] bg-transparent hover:bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] rounded-2xl py-3.5 px-4 font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2.5 active:scale-98 shadow-sm cursor-pointer group text-center"
           >
-            <Sparkles size={16} className="text-[#D4AF37] group-hover:scale-110 transition-transform" />
+            <Crown size={16} className="text-[#D4AF37] group-hover:scale-110 transition-transform" />
             <div className="flex flex-col items-center">
               <span>{dict?.download_stamp || "[ ↓ Estampa Devocional ]"}</span>
               <span className="text-[10px] opacity-75 font-mono normal-case">2:3 • 1200×1800px</span>

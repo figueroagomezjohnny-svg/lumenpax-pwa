@@ -7,49 +7,49 @@
 export const CALENDAR_REMINDER_LABELS: Record<string, { btn: string; toast: string; title: string; desc: string }> = {
   es: {
     btn: "📅 Añadir recordatorio diario a mi calendario",
-    toast: "✦ Archivo .ics descargado. Ábrelo para agregarlo a tu calendario nativo. ✦",
+    toast: "Archivo .ics descargado. Ábrelo para agregarlo a tu calendario nativo.",
     title: "LumenPax — Momento de Oración Diaria",
     desc: "Pausa sagrada de silencio, oración y recogimiento en tu Altar Personal Católico (https://lumenpax.com)."
   },
   en: {
     btn: "📅 Add daily reminder to my calendar",
-    toast: "✦ .ics file downloaded. Open it to add to your calendar. ✦",
+    toast: ".ics file downloaded. Open it to add to your calendar.",
     title: "LumenPax — Daily Prayer Moment",
     desc: "Sacred pause of silence, prayer, and contemplation at your Personal Catholic Altar (https://lumenpax.com)."
   },
   pt: {
     btn: "📅 Adicionar lembrete diário ao meu calendário",
-    toast: "✦ Arquivo .ics descarregado. Abra-o para adicionar ao seu calendário. ✦",
+    toast: "Arquivo .ics descarregado. Abra-o para adicionar ao seu calendário.",
     title: "LumenPax — Momento de Oração Diária",
     desc: "Pausa sagrada de silêncio e recolhimento no seu Altar Católico Pessoal (https://lumenpax.com)."
   },
   it: {
     btn: "📅 Aggiungi promemoria giornaliero al calendario",
-    toast: "✦ File .ics scaricato. Aprilo per aggiungerlo al tuo calendario. ✦",
+    toast: "File .ics scaricato. Aprilo per aggiungerlo al tuo calendario.",
     title: "LumenPax — Momento di Preghiera Quotidiana",
     desc: "Pausa sacra di silenzio e preghiera nel tuo Altare Cattolico Personale (https://lumenpax.com)."
   },
   fr: {
     btn: "📅 Ajouter un rappel quotidien à mon calendrier",
-    toast: "✦ Fichier .ics téléchargé. Ouvrez-le pour l'ajouter à votre calendrier. ✦",
+    toast: "Fichier .ics téléchargé. Ouvrez-le pour l'ajouter à votre calendrier.",
     title: "LumenPax — Moment de Prière Quotidienne",
     desc: "Pause sacrée de silence et de prière sur votre Autel Catholique Personnel (https://lumenpax.com)."
   },
   pl: {
     btn: "📅 Dodaj codzienne przypomnienie do kalendarza",
-    toast: "✦ Plik .ics pobrany. Otwórz go, aby dodać do kalendarza. ✦",
+    toast: "Plik .ics pobrany. Otwórz go, aby dodać do kalendarza.",
     title: "LumenPax — Codzienna Chwila Modlitwy",
     desc: "Święta chwila ciszy i modlitwy przy Twoim Osobistym Ołtarzu Katolickim (https://lumenpax.com)."
   },
   de: {
     btn: "📅 Tägliche Erinnerung zum Kalender hinzufügen",
-    toast: "✦ .ics-Datei heruntergeladen. Öffnen Sie sie, um sie zum Kalender hinzuzufügen. ✦",
+    toast: ".ics-Datei heruntergeladen. Öffnen Sie sie, um sie zum Kalender hinzuzufügen.",
     title: "LumenPax — Tägliche Gebetszeit",
     desc: "Heilige Pause der Stille und des Gebets an Ihrem persönlichen katholischen Altar (https://lumenpax.com)."
   },
   tl: {
     btn: "📅 Idagdag ang araw-araw na paalala sa kalendaryo",
-    toast: "✦ Na-download ang .ics file. Buksan ito upang idagdag sa kalendaryo. ✦",
+    toast: "Na-download ang .ics file. Buksan ito upang idagdag sa kalendaryo.",
     title: "LumenPax — Araw-araw na Sandali ng Panalangin",
     desc: "Banal na katahimikan at pananalangin sa iyong Personal na Katolikong Altar (https://lumenpax.com)."
   }

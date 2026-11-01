@@ -67,9 +67,14 @@ Decisión unánime: Se descartan de forma estricta los estilos de anticuario, mo
   2. *Ministerio Sacerdotal / Parroquia (`PARROQ-XXXX`, `role = 'parish'`, 50 Llaves Parroquiales Gratuitas)*: Con reciclaje pastoral fraterno a los 21 días de inactividad (`NOW() - last_active_at > 21 days`), regresando al cupo del párroco sin desproteger al fiel.
   3. *Beneficiario Invitado o Fondo Misionero*: `role = 'custodio'`, `max_keys = 0` (acceso pleno a beneficios sin generar sub-llaves).
 - **Activación 100% Automatizada por Pago**: Los custodios regulares se activan mediante Webhook Server-to-Server criptográfico (`/api/webhooks/payments`) al confirmarse el pago por la pasarela financiera. La emisión manual en Admin queda reservada exclusivamente para Cortesía Sacerdotal / Parroquial / Mecenazgo Especial.
-- **Beneficios de Custodia**: Mecenazgo Misionero & Fondo Fraterno, 15 Llaves (5 fijas + 10 rotativas), Creación de Círculos Cerrados de Oración, Devocionario Personal (Alba y Ocaso), Lámpara Votiva Continua, Acompañamiento Coral en Segundo Plano, hasta 3 intenciones simultáneas en el altar y acervo litúrgico descargable.
+- **Beneficios de Custodia**: Mecenazgo Misionero & Fondo Fraterno, 15 Llaves (5 fijas + 10 rotativas), Creación de Círculos Cerrados de Oración, Devocionario Personal (Alba y Ocaso), Lámpara Votiva Continua, Acompañamiento Coral Continuo con Pantalla Activa, hasta 3 intenciones simultáneas en el altar y acervo litúrgico descargable.
 
-## 5. Módulo de Intercesión (`/[locale]/intercesion`)
+## 5. Política de Audio y Roadmap (Aparcado - Condicionado a Solución sin Identidad)
+- **Decisión Arquitectónica Oficial**: Se aparca la reproducción con pantalla bloqueada. Solo se reabrirá si iOS/Safari habilita audio en segundo plano estable para PWA sin sesión o mediante vía nativa sin login ni pagos internos.
+- **Estándar v1.0 en Producción**: Se utiliza exclusivamente reproducción en primer plano asistida por **Screen Wake Lock API** + sugerencia de Modo No Molestar + comunicación transparente y honesta.
+- **Mantenimiento Técnico**: Cero bucles de audio silencioso o hacks frágiles de fondo. El bloqueo de pantalla (`wakeLock`) se activa cuando el audio suena, se re-adquiere en `visibilitychange` (`visible`) y se libera limpiamente al pausar, terminar o desmontar.
+
+## 6. Módulo de Intercesión (`/[locale]/intercesion`)
 - **URL Canónica**: `/[locale]/intercesion` (antigua ruta `/comunidad` redirige de forma limpia preservando parámetros de consulta).
 - **Pestaña 1 ("Intenciones del Santo Padre")**: Creadas y moderadas por LumenPax (`is_global_cause = true`, `is_public = true`) para la Red Mundial de Oración del Papa y llamados de urgencia pontificios, ordenadas por volumen de fieles. Los usuarios no pueden publicar directamente en esta pestaña.
 - **Pestaña 2 ("Mis Intenciones & Círculos")**:

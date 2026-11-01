@@ -168,7 +168,7 @@ export default async function SaintDevotionPage({
               <section className="p-6 sm:p-8 rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#78530D]/40 dark:border-[#D4AF37]/50 shadow-xl relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#78530D] dark:from-[#D4AF37] to-transparent" />
                 <h2 className="text-sm uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-bold mb-3 text-center flex items-center justify-center gap-2">
-                  <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión ✦"}</span>
+                  <span>{sDict.full_intercession_prayer || "Oración de Intercesión"}</span>
                 </h2>
                 <div className="font-serif text-center italic text-[#111113] dark:text-[#F4F4F5] text-lg sm:text-xl leading-relaxed whitespace-pre-line max-w-lg mx-auto">
                   {saintPrayer}
