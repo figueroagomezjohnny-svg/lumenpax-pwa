@@ -1332,45 +1332,45 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               </svg>
 
               {/* Tarjeta sobria en el centro del arco/corona (visible en móvil/compacto sobre el centro de la corona) */}
-              <div className="md:hidden w-full -mt-4 bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 rounded-2xl p-4 shadow-2xl text-center h-[360px] sm:h-[390px] flex flex-col justify-between overflow-hidden">
+              <div className="md:hidden w-full -mt-4 bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 rounded-2xl p-4 shadow-2xl text-center h-[360px] sm:h-[400px] flex flex-col justify-between overflow-hidden">
                 {/* Zona Superior (Encabezado/Misterio): shrink-0 */}
                 <div className="shrink-0 space-y-1 pb-1">
-                  <div className="flex items-center justify-between gap-2 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] uppercase tracking-wider">
+                  <div className="flex items-center justify-between gap-2 text-xs font-serif font-bold text-[#78530D] dark:text-[#E5C158] uppercase tracking-wider">
                     <span className="truncate">{activeMystery ? activeMystery.title : headerTitle(prayerMode, modeLabels)}</span>
                     {currentPrayer.beadInDecade ? (
-                      <span className="font-mono px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 shrink-0">
+                      <span className="font-mono px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 shrink-0 text-[#78530D] dark:text-[#E5C158]">
                         Cuenta {activeBeadInDecade}/10
                       </span>
                     ) : (
-                      <span className="font-serif px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-xs truncate max-w-[150px] shrink-0">
+                      <span className="font-serif px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-xs truncate max-w-[150px] shrink-0 text-[#78530D] dark:text-[#E5C158]">
                         {currentPrayer.name.split('•')[0].trim()}
                       </span>
                     )}
                   </div>
-                  <h2 className="font-serif text-base sm:text-lg font-bold text-[#18181B] dark:text-[#F4F4F5] line-clamp-1">
+                  <h2 className="font-serif text-base sm:text-lg font-bold text-[#111113] dark:text-[#F4F4F5] line-clamp-1">
                     {currentPrayer.name}
                   </h2>
                 </div>
 
-                {/* Zona Central (Texto de la Oración): flex-1 overflow-y-auto flex flex-col justify-center */}
-                <div className="flex-1 overflow-y-auto py-2 px-1 flex flex-col justify-center">
-                  <p className={`${fontClasses} font-serif text-[#18181B] dark:text-[#F4F4F5] italic whitespace-pre-line my-auto leading-relaxed`}>
+                {/* Zona Central (Texto de la Oración): flex-1 overflow-y-auto py-3 px-1 flex flex-col justify-center */}
+                <div className="flex-1 overflow-y-auto py-3 px-1 flex flex-col justify-center">
+                  <p className="text-lg sm:text-xl leading-relaxed text-[#111113] dark:text-[#F4F4F5] font-serif italic whitespace-pre-line my-auto">
                     {currentPrayer.text}
                   </p>
                 </div>
 
-                {/* Zona Inferior (Barra de Controles): shrink-0 pt-3 border-t */}
-                <div className="shrink-0 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
+                {/* Zona Inferior (Barra de Controles): shrink-0 pt-3 border-t border-[#B8B0A0]/40 dark:border-[#3F3F46] */}
+                <div className="shrink-0 pt-3 border-t border-[#B8B0A0]/40 dark:border-[#3F3F46] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={toggleAudio}
-                    className={`px-3 py-2.5 rounded-xl text-xs font-bold border flex items-center gap-1.5 cursor-pointer min-h-[40px] ${
+                    className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border flex items-center gap-1.5 cursor-pointer min-h-[42px] ${
                       audioOn
-                        ? 'bg-[#D4AF37] text-[#121214] border-[#D4AF37] shadow-[0_0_12px_#D4AF37]'
-                        : 'bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] border-[#D4AF37]/35'
+                        ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-[#121214] border-[#78530D] dark:border-[#D4AF37] shadow-sm'
+                        : 'bg-black/5 dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border-[#B8B0A0] dark:border-[#3F3F46]'
                     }`}
                   >
-                    {audioOn ? <Pause size={15} /> : <Headphones size={15} />}
+                    {audioOn ? <Pause size={16} /> : <Headphones size={16} />}
                     <span>{audioOn ? 'Pausar' : 'Audio'}</span>
                   </button>
                   <div className="flex items-center gap-2">
@@ -1378,7 +1378,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                       <button
                         type="button"
                         onClick={prevBead}
-                        className="p-2.5 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
+                        className="p-2.5 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border border-[#B8B0A0] dark:border-[#3F3F46] cursor-pointer min-h-[42px] min-w-[42px] flex items-center justify-center"
                         aria-label={t('prev_bead')}
                       >
                         <ArrowLeft size={16} />
@@ -1387,7 +1387,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     <button
                       type="button"
                       onClick={nextBead}
-                      className="active:scale-95 transition-transform px-4 sm:px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer shadow-[0_0_12px_rgba(212,175,55,0.4)] min-h-[40px]"
+                      className="active:scale-95 transition-transform px-4 sm:px-5 py-2.5 rounded-xl bg-[#78530D] hover:bg-[#8D620E] text-white dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer shadow-md min-h-[42px]"
                     >
                       <span>{currentPrayer.beadInDecade ? `Siguiente (${activeBeadInDecade}/10)` : 'Siguiente'}</span>
                       <ArrowRight size={16} />
@@ -1404,12 +1404,12 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             className="hidden md:flex md:col-span-6 lg:col-span-6 flex-col justify-between bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/45 rounded-3xl p-7 lg:p-8 shadow-2xl h-[400px] lg:h-[440px] overflow-hidden"
           >
             {/* Zona Superior: shrink-0 */}
-            <div className="shrink-0 space-y-2 border-b border-black/10 dark:border-white/10 pb-3">
+            <div className="shrink-0 space-y-2 border-b border-[#B8B0A0]/40 dark:border-[#3F3F46] pb-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-serif font-bold uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
+                <span className="text-xs sm:text-sm font-serif font-bold uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
                   {MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es}
                 </span>
-                <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-black/5 dark:bg-[#27272A] px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
+                <span className="text-xs sm:text-sm font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-black/5 dark:bg-[#27272A] px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
                   {currentPrayer.beadInDecade
                     ? `Misterio ${activeDecadeIndex + 1}/5 · Cuenta ${activeBeadInDecade}/10`
                     : currentPrayer.name.split('•')[0].trim()}
@@ -1417,36 +1417,36 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               </div>
 
               {activeMystery && (
-                <h2 className="font-serif text-lg lg:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5] line-clamp-1">
+                <h2 className="font-serif text-lg lg:text-xl font-bold text-[#111113] dark:text-[#F4F4F5] line-clamp-1">
                   {activeMystery.title}
                 </h2>
               )}
               {activeMystery?.fruit && (
-                <p className="text-xs sm:text-sm font-serif text-[#78540B] dark:text-[#D4AF37] font-semibold line-clamp-1">
+                <p className="text-xs sm:text-sm font-serif text-[#78530D] dark:text-[#E5C158] font-semibold line-clamp-1">
                   {ui(params.locale, 'mystery_fruit')}: {activeMystery.fruit}
                 </p>
               )}
             </div>
 
-            {/* Zona Central: flex-1 overflow-y-auto py-2 pr-1 flex flex-col justify-center */}
+            {/* Zona Central: flex-1 overflow-y-auto py-3 pr-1 flex flex-col justify-center space-y-2 */}
             <div className="flex-1 overflow-y-auto py-3 pr-1 flex flex-col justify-center space-y-2">
-              <h3 className="font-serif text-base lg:text-lg font-bold text-[#78540B] dark:text-[#D4AF37] uppercase tracking-wide">
+              <h3 className="font-serif text-base lg:text-lg font-bold text-[#78530D] dark:text-[#E5C158] uppercase tracking-wide">
                 {currentPrayer.name}
               </h3>
-              <p className={`${fontClasses} font-serif text-[#18181B] dark:text-[#F4F4F5] italic whitespace-pre-line leading-relaxed my-auto`}>
+              <p className="text-lg sm:text-xl leading-relaxed text-[#111113] dark:text-[#F4F4F5] font-serif italic whitespace-pre-line leading-relaxed my-auto">
                 {currentPrayer.text}
               </p>
             </div>
 
-            {/* Zona Inferior: shrink-0 pt-3 border-t */}
-            <div className="shrink-0 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3 flex-wrap">
+            {/* Zona Inferior: shrink-0 pt-3 border-t border-[#B8B0A0]/40 dark:border-[#3F3F46] */}
+            <div className="shrink-0 pt-3 border-t border-[#B8B0A0]/40 dark:border-[#3F3F46] flex items-center justify-between gap-3 flex-wrap">
               <button
                 type="button"
                 onClick={toggleAudio}
                 className={`px-4 py-2.5 rounded-2xl text-sm font-serif font-bold border flex items-center gap-2 transition-all cursor-pointer min-h-[44px] ${
                   audioOn
-                    ? 'bg-[#D4AF37] text-[#121214] border-[#D4AF37] shadow-[0_0_12px_#D4AF37]'
-                    : 'bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] border-[#D4AF37]/40 hover:border-[#D4AF37]'
+                    ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-[#121214] border-[#78530D] dark:border-[#D4AF37] shadow-sm'
+                    : 'bg-black/5 dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border-[#B8B0A0] dark:border-[#3F3F46] hover:border-[#78530D] dark:hover:border-[#E5C158]'
                 }`}
               >
                 {audioOn ? <Pause size={16} /> : <Headphones size={16} />}
@@ -1458,7 +1458,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   <button
                     type="button"
                     onClick={prevBead}
-                    className="px-4 py-2.5 rounded-2xl bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer min-h-[44px]"
+                    className="px-4 py-2.5 rounded-2xl bg-black/5 dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border border-[#B8B0A0] dark:border-[#3F3F46] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer min-h-[44px]"
                   >
                     <ArrowLeft size={16} />
                     <span>{t('prev_bead')}</span>
@@ -1468,7 +1468,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 <button
                   type="button"
                   onClick={nextBead}
-                  className="active:scale-95 transition-transform px-6 py-2.5 rounded-2xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(212,175,55,0.4)] min-h-[44px]"
+                  className="active:scale-95 transition-transform px-6 py-2.5 rounded-2xl bg-[#78530D] hover:bg-[#8D620E] text-white dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] font-serif font-bold text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-md min-h-[44px]"
                 >
                   <span>{currentPrayer.beadInDecade ? `Siguiente Cuenta (${activeBeadInDecade}/10)` : 'Siguiente'}</span>
                   <ArrowRight size={17} />
@@ -1826,17 +1826,21 @@ function headerTitle(mode: PrayerMode, labels: { rosary: string; chaplet: string
 }
 
 function CrucifixG({ active, isPast }: { active: boolean; isPast: boolean }) {
-  const color = active ? '#D4AF37' : isPast ? '#D4AF37' : '#F4F4F5';
-  const crossColor = active ? '#2c2c2e' : '#27272A';
+  const crossColor = active ? '#1E1E22' : isPast ? '#1E1E22' : '#27272A';
   const strokeColor = active ? '#D4AF37' : isPast ? '#D4AF37' : '#71717A';
+  const slitColor = active ? '#D4AF37' : isPast ? '#D4AF37' : '#A1A1AA';
   return (
     <>
-      <rect x="33" y="0" width="4" height="100" rx="1" fill={crossColor} stroke={strokeColor} strokeWidth="1.2" />
-      <rect x="15" y="24" width="40" height="4" rx="1" fill={crossColor} stroke={strokeColor} strokeWidth="1.2" />
-      {active && <circle cx="35" cy="26" r="18" fill="none" stroke="#D4AF37" strokeWidth="1.6" strokeOpacity="0.85" filter="url(#gold-glow)" />}
-      <circle cx="35" cy="18" r="2.5" fill={color} fillOpacity="0.95" />
-      <path d="M35 23 C 25 23, 18 25, 18 25 L 18 26 C 22 25, 30 24, 35 24 C 40 24, 48 25, 52 26 L 52 25 C 52 25, 45 23, 35 23 Z" fill={color} fillOpacity="0.95" />
-      <path d="M34 23 H 36 L 35.5 44 H 34.5 Z" fill={color} fillOpacity="0.95" />
+      {/* Madero vertical recto (Tadao Ando) */}
+      <rect x="32" y="0" width="6" height="100" rx="1.5" fill={crossColor} stroke={strokeColor} strokeWidth="1.2" />
+      {/* Madero horizontal recto */}
+      <rect x="12" y="22" width="46" height="6" rx="1.5" fill={crossColor} stroke={strokeColor} strokeWidth="1.2" />
+      {/* Hendidura de luz de Cristo */}
+      <line x1="35" y1="4" x2="35" y2="96" stroke={slitColor} strokeWidth="1.2" strokeLinecap="round" />
+      <line x1="16" y1="25" x2="54" y2="25" stroke={slitColor} strokeWidth="1.2" strokeLinecap="round" />
+      {active && (
+        <circle cx="35" cy="25" r="16" fill="none" stroke="#D4AF37" strokeWidth="1.8" strokeOpacity="0.85" filter="url(#gold-glow)" />
+      )}
     </>
   );
 }

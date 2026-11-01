@@ -222,10 +222,10 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
         {/* Al pie de la barra lateral izquierda: Módulo Santuario en Navegador (Modo Retiro & Sincronización Móvil) */}
         <div className="p-3 m-3 rounded-xl bg-[#F3EFE6]/70 dark:bg-[#27272A]/60 border border-[#D4AF37]/30 flex flex-col gap-2 shadow-xs transition-colors">
           <div className="flex items-center justify-between">
-            <span className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
+            <span className="text-xs uppercase tracking-widest font-bold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
               <span>{settingsDict?.browser_sanctuary_title || dict?.browser_sanctuary_title || "Santuario en Navegador"}</span>
             </span>
-            <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400 font-semibold bg-black/5 dark:bg-white/5 px-1.5 py-0.5 rounded border border-black/5 dark:border-white/5">
+            <span className="text-xs font-mono text-[#3F3F46] dark:text-[#E4E4E7] font-semibold bg-black/5 dark:bg-white/5 px-1.5 py-0.5 rounded border border-black/5 dark:border-white/5">
               Web
             </span>
           </div>
@@ -235,22 +235,22 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
             <button
               type="button"
               onClick={toggleFullscreen}
-              className="w-full flex items-center justify-between px-2.5 py-2 min-h-[40px] rounded-lg bg-white/70 dark:bg-black/30 hover:bg-[#D4AF37]/15 border border-[#E5DFD3] dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left active:scale-98 shadow-2xs"
+              className="w-full hidden lg:flex items-center justify-between px-2.5 py-2 min-h-[40px] rounded-lg bg-white/70 dark:bg-black/30 hover:bg-[#D4AF37]/15 border border-[#E5DFD3] dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-all cursor-pointer text-left active:scale-98 shadow-2xs"
               title={isFullscreen ? "Salir de Pantalla Completa" : "Pantalla Completa"}
             >
               <div className="flex items-center gap-2 min-w-0">
                 {isFullscreen ? (
-                  <Minimize size={14} className="text-[#D4AF37] shrink-0" />
+                  <Minimize size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
                 ) : (
-                  <Maximize size={14} className="text-[#D4AF37] shrink-0" />
+                  <Maximize size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
                 )}
-                <span className="truncate text-xs font-sans font-medium">
+                <span className="truncate text-xs font-sans font-semibold">
                   {isFullscreen
                     ? (FULLSCREEN_LABELS[locale]?.exit || FULLSCREEN_LABELS.es.exit)
                     : (FULLSCREEN_LABELS[locale]?.enter || FULLSCREEN_LABELS.es.enter)}
                 </span>
               </div>
-              <span className="text-[10px] font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-1.5 py-0.5 rounded">
+              <span className="text-xs font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2 py-0.5 rounded">
                 ⛶
               </span>
             </button>
@@ -259,16 +259,16 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
             <button
               type="button"
               onClick={handleOpenSyncModal}
-              className="w-full flex items-center justify-between px-2.5 py-2 rounded-lg bg-white/70 dark:bg-black/30 hover:bg-[#D4AF37]/15 border border-[#E5DFD3] dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-medium text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer text-left active:scale-98 shadow-2xs"
+              className="w-full flex items-center justify-between px-2.5 py-2 min-h-[40px] rounded-lg bg-white/70 dark:bg-black/30 hover:bg-[#D4AF37]/15 border border-[#E5DFD3] dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-all cursor-pointer text-left active:scale-98 shadow-2xs"
               title="Escanea un código QR desde tu teléfono para transferir tu Altar sin registrarte"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <Smartphone size={14} className="text-[#D4AF37] shrink-0" />
-                <span className="truncate text-xs font-sans font-medium">
+                <Smartphone size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
+                <span className="truncate text-xs font-sans font-semibold">
                   {settingsDict?.sync_phone_btn || dict?.sync_phone_btn || "Llevar a mi Móvil"}
                 </span>
               </div>
-              <QrCode size={13} className="text-[#78540B] dark:text-[#D4AF37] shrink-0" />
+              <QrCode size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
             </button>
           </div>
         </div>

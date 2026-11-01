@@ -826,7 +826,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   const provisionalAvailable = Math.max(0, 10 - (poolUsage.provisional_45d || 0));
 
   return (
-    <main className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-background text-text-main pb-28 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main overscroll-x-none">
+    <main className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-background text-text-main pb-32 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main overscroll-x-none">
       {/* Barra Superior Litúrgica Adaptativa */}
       <nav className="sticky top-0 z-30 bg-background/95 dark:bg-[#121214]/95 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-3 sm:px-4 py-2 sm:py-2.5 transition-colors w-full max-w-full overflow-hidden">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3 w-full min-w-0">
@@ -900,39 +900,39 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
         {/* Encabezado General */}
         <header className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D4AF37]/40 mb-2 shadow-inner">
-            <Shield size={22} className="text-[#D4AF37]" />
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#78530D]/30 dark:border-[#D4AF37]/40 mb-2 shadow-inner">
+            <Shield size={22} className="text-[#78530D] dark:text-[#E5C158]" />
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1917] dark:text-[#F4F4F5]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#111113] dark:text-[#F4F4F5]">
             {cDict.sanctuary_stewardship || "Santuario & Sostenimiento"}
           </h1>
-          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] font-serif italic max-w-md mx-auto">
+          <p className="text-base sm:text-lg leading-relaxed text-[#27272A] dark:text-[#E4E4E7] font-serif italic max-w-lg mx-auto">
             {cDict.sanctuary_subtitle || "Preservando un espacio sagrado de comunión y oración sin publicidad ni algoritmos."}
           </p>
         </header>
 
         {/* 1. SECCIÓN DE MISIÓN Y PRIVACIDAD (TRANSPARENCIA) */}
-        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden transition-colors">
+        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#3F3F46] rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden transition-colors">
           <div className="flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#78530D] dark:bg-[#D4AF37]" />
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
               {cDict.mission_title || "La Misión de LumenPax"}
             </h2>
           </div>
 
-          <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans mb-6">
+          <p className="text-base text-[#111113] dark:text-[#F4F4F5] leading-relaxed font-sans mb-6">
             {cDict.mission_desc || "Este altar digital nace para unir en oración a los católicos del mundo. Es un espacio libre de publicidad, algoritmos y recolección de datos personales. El anonimato de tus intenciones está protegido por diseño."}
           </p>
 
-          <div className="pt-4 border-t border-[#E5DFD3] dark:border-[#27272A] flex items-center justify-between flex-wrap gap-3">
-            <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
+          <div className="pt-4 border-t border-[#D6CFC2] dark:border-[#3F3F46] flex flex-col gap-3">
+            <span className="text-[15px] font-medium text-[#78530D] dark:text-[#E5C158] font-serif italic">
               {cDict.custody_fraternity || "✦ Custodia y fraternidad comunitaria"}
             </span>
             <a
               href="mailto:buzon@lumenpax.com"
-              className="text-xs text-[#57534E] dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] underline underline-offset-4 transition-colors inline-flex items-center gap-1.5 font-medium"
+              className="text-[15px] font-medium text-[#78530D] dark:text-[#E5C158] hover:underline underline-offset-4 transition-colors inline-flex items-center gap-1.5"
             >
-              <Mail size={13} className="text-[#D4AF37]" />
+              <Mail size={15} className="text-[#78530D] dark:text-[#E5C158]" />
               <span>{cDict.custodian_suggestions || "Sugerencias a los custodios"}</span>
             </a>
           </div>
@@ -1762,29 +1762,29 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
         </div>
 
         {/* 7. TÉRMINOS LEGALES Y CONDICIONES (DISCLAIMER AL PIE) */}
-        <footer className="pt-6 border-t border-[#E5DFD3] dark:border-[#27272A] text-center space-y-2">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed font-sans max-w-xl mx-auto">
+        <footer className="pt-6 border-t border-[#D6CFC2] dark:border-[#3F3F46] text-center space-y-2">
+          <p className="text-sm text-[#27272A] dark:text-[#E4E4E7] leading-relaxed font-sans max-w-xl mx-auto">
             {cDict.legal_disclaimer || "LumenPax es una plataforma devocional independiente. El compromiso de custodia es un acompañamiento voluntario que sostiene la infraestructura de este santuario digital."}
           </p>
-          <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] font-sans max-w-xl mx-auto leading-relaxed">
+          <p className="text-sm text-[#27272A] dark:text-[#E4E4E7] font-sans max-w-xl mx-auto leading-relaxed">
             <span>{cDict.legal_notice_prefix || "Al utilizar LumenPax o asumir un compromiso de Custodia, aceptas nuestros"}{" "}</span>
             <Link
               href={`/${locale}/legales#terminos`}
-              className="text-[#1C1917] dark:text-[#F4F4F5] hover:text-[#78540B] dark:hover:text-[#D4AF37] underline underline-offset-4 transition-colors font-medium"
+              className="text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors font-semibold"
             >
               [ {cDict.legal_terms_link || "Términos de Servicio"} ]
             </Link>{" "}
             <span>{cDict.legal_and || "y"}{" "}</span>
             <Link
               href={`/${locale}/legales#privacidad`}
-              className="text-[#1C1917] dark:text-[#F4F4F5] hover:text-[#78540B] dark:hover:text-[#D4AF37] underline underline-offset-4 transition-colors font-medium"
+              className="text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors font-semibold"
             >
               [ {cDict.legal_privacy_link || "Políticas de Privacidad"} ]
             </Link>{" "}
             <span className="opacity-60">•</span>{" "}
             <Link
               href={`/${locale}/legales#sostenimiento`}
-              className="text-[#1C1917] dark:text-[#F4F4F5] hover:text-[#78540B] dark:hover:text-[#D4AF37] underline underline-offset-4 transition-colors font-medium"
+              className="text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors font-semibold"
             >
               [ {cDict.legal_stewardship_link || "Aviso Legal & Sostenimiento"} ]
             </Link>

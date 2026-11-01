@@ -635,10 +635,10 @@ export default function ComunidadClient({
 
       {/* Modal / Bottom Sheet para Crear Nueva Petición */}
       {isCreating && (
-        <div className="fixed inset-0 z-[110] flex flex-col justify-end sm:justify-center sm:items-center pointer-events-auto">
-          <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => { setIsCreating(false); setModerationAlert(null); }} />
-          <div className="relative bg-[#F3EFE6] dark:bg-[#18181B] text-[#1C1917] dark:text-white rounded-t-3xl sm:rounded-3xl p-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pb-6 w-full max-w-md border-t sm:border border-[#D4AF37]/30 shadow-[0_-20px_50px_rgba(0,0,0,0.5)] animate-in slide-in-from-bottom-full duration-300 max-h-[90vh] overflow-y-auto">
-            <button onClick={() => { setIsCreating(false); setModerationAlert(null); }} className="absolute top-6 right-6 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-2 cursor-pointer">
+        <div className="fixed inset-0 z-[110] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
+          <div className="absolute inset-0" onClick={() => { setIsCreating(false); setModerationAlert(null); }} />
+          <div className="relative bg-[#F3EFE6] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 sm:p-7 w-full max-w-md border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col overflow-y-auto z-10">
+            <button onClick={() => { setIsCreating(false); setModerationAlert(null); }} className="absolute top-6 right-6 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-2 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer">
               <X size={20} />
             </button>
             
@@ -761,10 +761,10 @@ export default function ComunidadClient({
 
       {/* Modal para Acompañar Intención (Unirse en Oración) */}
       {activeIntention && (
-        <div className="fixed inset-0 z-[120] flex flex-col justify-end sm:justify-center sm:items-center pointer-events-auto">
-          <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={() => setActiveIntention(null)} />
-          <div className="relative bg-[#F3EFE6] dark:bg-[#18181B] text-[#1C1917] dark:text-white rounded-t-3xl sm:rounded-3xl p-6 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pb-6 w-full max-w-md border-t sm:border border-[#D4AF37]/30 shadow-[0_-20px_50px_rgba(0,0,0,0.5)] animate-in slide-in-from-bottom-full duration-300 max-h-[92vh] overflow-y-auto">
-            <button onClick={() => setActiveIntention(null)} className="absolute top-6 right-6 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-2 cursor-pointer">
+        <div className="fixed inset-0 z-[120] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
+          <div className="absolute inset-0" onClick={() => setActiveIntention(null)} />
+          <div className="relative bg-[#F3EFE6] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 sm:p-7 w-full max-w-md border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col overflow-y-auto z-10">
+            <button onClick={() => setActiveIntention(null)} className="absolute top-6 right-6 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-2 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer">
               <X size={20} />
             </button>
             

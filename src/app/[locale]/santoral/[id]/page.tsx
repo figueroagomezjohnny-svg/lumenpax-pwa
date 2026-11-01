@@ -80,13 +80,13 @@ export default async function SaintDevotionPage({
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <Link
             href={`/${locale}/santoral`}
-            className="flex items-center gap-1 text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1.5 px-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95"
+            className="flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors py-1.5 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 min-h-[42px]"
           >
-            <ChevronLeft size={18} className="text-[#D4AF37]" />
+            <ChevronLeft size={18} className="text-[#78530D] dark:text-[#E5C158]" />
             <span>{sDict.back_to_saints || "Volver al Santoral"}</span>
           </Link>
 
-          <span className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3.5 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-snug shrink-0">
+          <span className="text-sm uppercase tracking-widest font-semibold text-[#78530D] dark:text-[#E5C158] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-4 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-snug shrink-0 min-h-[36px]">
             {catLabel}
           </span>
         </div>
@@ -96,19 +96,19 @@ export default async function SaintDevotionPage({
         {/* 1. ENCABEZADO */}
         <header className="flex flex-col items-center text-center">
           {/* Festividad */}
-          <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-semibold mb-2 bg-[#D4AF37]/10 px-3.5 py-1 rounded-full border border-[#D4AF37]/25">
-            <Calendar size={13} />
+          <div className="inline-flex items-center gap-1.5 text-sm uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-semibold mb-2 bg-[#78530D]/10 dark:bg-[#D4AF37]/10 px-4 py-1 rounded-full border border-[#78530D]/25 dark:border-[#D4AF37]/25">
+            <Calendar size={14} />
             <span>{saint.formattedDate}</span>
           </div>
 
           {/* Título en tipografía serif grande - siempre saint.saints_translations[0].title */}
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-2 leading-tight">
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111113] dark:text-[#F4F4F5] mb-2 leading-tight">
             {saintTitle}
           </h1>
 
           {/* Patronazgo traducido */}
           {saintPatronage && (
-            <p className="text-base sm:text-lg font-serif italic text-[#57534E] dark:text-[#A1A1AA] max-w-md leading-relaxed">
+            <p className="text-base sm:text-lg font-serif italic text-[#3F3F46] dark:text-[#E4E4E7] max-w-md leading-relaxed">
               {saintPatronage}
             </p>
           )}
@@ -132,7 +132,7 @@ export default async function SaintDevotionPage({
           {/* Columna Izquierda: Imagen y Estampas */}
           <div className="md:col-span-5 flex flex-col gap-6">
             {/* 2. CONTENEDOR DE IMAGEN CON FILTRO LITÚRGICO */}
-            <div className="relative w-full max-w-sm sm:max-w-md aspect-[4/5] mx-auto rounded-3xl overflow-hidden border border-[#D4AF37]/30 shadow-2xl bg-[#27272A] group">
+            <div className="relative w-full max-w-sm sm:max-w-md aspect-[4/5] mx-auto rounded-3xl overflow-hidden border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl bg-[#27272A] group">
               <LiturgicalImage 
                 src={saint.image_url || (saint.category === 'mariana' ? '/images/marian_default.jpg' : '/images/saint_default.jpg')} 
                 alt={saintTitle}
@@ -152,12 +152,12 @@ export default async function SaintDevotionPage({
           <div className="md:col-span-7 flex flex-col gap-6 mt-6 md:mt-0">
             {/* Bloque de texto para la Hagiografía / Biografía */}
             {saintBiography && (
-              <section className="bg-[#F3EFE6] dark:bg-[#18181B] p-5 sm:p-7 rounded-2xl border border-black/5 dark:border-white/5 shadow-sm">
-                <h2 className="text-xs sm:text-sm uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold mb-3 flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37]" />
+              <section className="bg-[#F3EFE6] dark:bg-[#18181B] p-5 sm:p-7 rounded-2xl border border-[#D6CFC2] dark:border-[#3F3F46] shadow-sm">
+                <h2 className="text-sm uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-bold mb-3 flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#78530D] dark:bg-[#D4AF37]" />
                   <span>{sDict.hagiography_header || "Hagiografía y Vida"}</span>
                 </h2>
-                <div className="text-zinc-800 dark:text-[#F4F4F5] text-base sm:text-lg leading-relaxed font-serif">
+                <div className="text-[#111113] dark:text-[#F4F4F5] text-base sm:text-lg leading-relaxed font-serif">
                   <p>{saintBiography}</p>
                 </div>
               </section>
@@ -165,12 +165,12 @@ export default async function SaintDevotionPage({
 
             {/* Contenedor para la Oración con borde litúrgico dorado */}
             {saintPrayer && (
-              <section className="p-6 sm:p-8 rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 shadow-xl relative overflow-hidden">
-                <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#D4AF37] via-[#D4AF37]/60 to-transparent" />
-                <h2 className="text-xs sm:text-sm uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-bold mb-3 text-center flex items-center justify-center gap-2">
+              <section className="p-6 sm:p-8 rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#78530D]/40 dark:border-[#D4AF37]/50 shadow-xl relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-[#78530D] dark:from-[#D4AF37] to-transparent" />
+                <h2 className="text-sm uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-bold mb-3 text-center flex items-center justify-center gap-2">
                   <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión ✦"}</span>
                 </h2>
-                <div className="font-serif text-center italic text-zinc-900 dark:text-[#F4F4F5] text-base sm:text-lg leading-relaxed whitespace-pre-line max-w-lg mx-auto">
+                <div className="font-serif text-center italic text-[#111113] dark:text-[#F4F4F5] text-lg sm:text-xl leading-relaxed whitespace-pre-line max-w-lg mx-auto">
                   {saintPrayer}
                 </div>
               </section>

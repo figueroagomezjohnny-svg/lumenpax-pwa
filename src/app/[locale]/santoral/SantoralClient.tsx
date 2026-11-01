@@ -535,17 +535,18 @@ export default function SantoralClient({
 
             {/* Categorías Oficiales de Santos */}
             <div className="flex items-center overflow-x-auto whitespace-nowrap gap-2 pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-              <Filter size={14} className="text-[#27272A] dark:text-[#D4D4D8] flex-shrink-0 ml-1 mr-1" />
+              <Filter size={16} className="text-[#3F3F46] dark:text-[#E4E4E7] flex-shrink-0 ml-1 mr-1" />
               {CATEGORY_KEYS.map(cat => {
                 const label = cat === 'Todos' ? (sDict.all_categories || 'Todos') : (CATEGORY_LABELS[cat]?.[locale] || cat);
+                const isActive = category === cat;
                 return (
                   <button 
                     key={cat}
                     onClick={() => setCategory(cat)}
-                    className={`flex-shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide uppercase transition-colors min-h-[38px] cursor-pointer ${
-                      category === cat 
-                        ? 'bg-[#EAE4D7] dark:bg-[#1c1c1e] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm' 
-                        : 'bg-transparent text-[#27272A] dark:text-[#D4D4D8] border border-black/10 dark:border-zinc-800 hover:text-black dark:hover:text-zinc-200'
+                    className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-semibold tracking-wide uppercase transition-colors min-h-[42px] cursor-pointer ${
+                      isActive 
+                        ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-[#121214] shadow-xs' 
+                        : 'bg-[#F3EFE6] text-[#111113] border border-[#B8B0A0] dark:bg-[#1E1E22] dark:text-[#F4F4F5] dark:border-zinc-700 hover:border-[#78530D] dark:hover:border-[#D4AF37]'
                     }`}
                   >
                     {label}
@@ -590,10 +591,10 @@ export default function SantoralClient({
                           className="w-2.5 h-2.5 rounded-full shrink-0 shadow-[0_0_8px_currentColor] animate-pulse" 
                           style={{ backgroundColor: activeLit.hex, color: activeLit.hex }} 
                         />
-                        <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#18181B] dark:text-[#F4F4F5] font-serif">
+                        <span className="text-sm font-bold uppercase tracking-wider text-[#111113] dark:text-[#F4F4F5] font-serif">
                           Hoy en la Iglesia Católica
                         </span>
-                        <span className="text-xs sm:text-sm text-[#27272A] dark:text-[#D4D4D8] font-medium hidden sm:inline">
+                        <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-medium hidden sm:inline">
                           • {activeLit.formattedDate}
                         </span>
                       </div>
@@ -604,36 +605,35 @@ export default function SantoralClient({
                           style={{
                             backgroundColor: `${activeLit.hex}22`,
                             borderColor: `${activeLit.hex}50`,
-                            color: activeLit.color === 'white' ? '#78540B' : activeLit.hex
+                            color: activeLit.color === 'white' ? '#78530D' : activeLit.hex
                           }}
                         >
                           {activeLit.seasonName}
                         </span>
                         {activeLit.celebrationRank && (
-                          <span className="text-xs sm:text-sm font-serif italic text-[#27272A] dark:text-[#D4D4D8] hidden sm:inline">
+                          <span className="text-sm font-serif italic text-[#3F3F46] dark:text-[#E4E4E7] hidden sm:inline">
                             • {activeLit.celebrationRank}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-3 relative z-10">
-                      <div className="min-w-0">
-                        <h3 className="text-base sm:text-lg font-serif font-bold text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors line-clamp-2 leading-snug">
-                          {activeLit.celebrationTitle}
-                          {todaySaint && !isExternal && !activeLit.celebrationTitle.toLowerCase().includes(todayTitle.toLowerCase())
-                            ? ` · ${todayTitle}`
-                            : ''}
-                        </h3>
-                        <p className="text-sm sm:text-base text-[#27272A] dark:text-[#D4D4D8] mt-1 flex items-center gap-1.5">
-                          <span className="font-serif">Color litúrgico: {activeLit.colorName[locale || 'es'] || activeLit.colorName.es}</span>
-                          {activeLit.cycle && <span className="text-xs sm:text-sm opacity-80">({activeLit.cycle})</span>}
-                        </p>
-                      </div>
-
-                      <div className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs sm:text-sm font-semibold text-[#78540B] dark:text-[#D4AF37] border border-black/5 dark:border-white/10 group-hover:border-[#D4AF37]/40 transition-colors">
-                        <span>{sDict.view_season || "Ver tiempo"}</span>
-                        <Info size={14} />
+                    <div className="flex flex-col gap-1 w-full relative z-10">
+                      <h3 className="w-full text-xl font-serif font-semibold leading-snug text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] transition-colors">
+                        {activeLit.celebrationTitle}
+                        {todaySaint && !isExternal && !activeLit.celebrationTitle.toLowerCase().includes(todayTitle.toLowerCase())
+                          ? ` · ${todayTitle}`
+                          : ''}
+                      </h3>
+                      <p className="w-full text-[15px] font-medium text-[#27272A] dark:text-[#E4E4E7] mt-2 flex items-center gap-2 flex-wrap">
+                        <span className="font-serif">Color litúrgico: {activeLit.colorName[locale || 'es'] || activeLit.colorName.es}</span>
+                        {activeLit.cycle && <span className="opacity-90">• Ciclo {activeLit.cycle}</span>}
+                      </p>
+                      <div className="pt-2">
+                        <div className="inline-flex items-center gap-1.5 mt-3 min-h-[40px] px-4 py-2 rounded-xl bg-black/5 dark:bg-white/10 text-sm font-semibold text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/30 dark:border-white/10 group-hover:border-[#78530D] dark:group-hover:border-[#D4AF37]/50 transition-colors">
+                          <span>{sDict.view_season || "Ver tiempo"}</span>
+                          <Info size={15} />
+                        </div>
                       </div>
                     </div>
                   </button>
@@ -676,36 +676,35 @@ export default function SantoralClient({
 
                         <div className="flex justify-between items-start gap-3 mb-2">
                           <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-1.5 mb-1 text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
-                              <Sparkles size={12} className="text-[#D4AF37]" />
+                            <div className="flex items-center gap-1.5 mb-1 text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158]">
+                              <Sparkles size={14} className="text-[#78530D] dark:text-[#E5C158]" />
                               <span>{sDict.liturgical_celebration || 'Celebración Litúrgica de la Iglesia Católica'}</span>
                             </div>
-                            <h3 className="font-serif text-lg sm:text-xl text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold leading-tight">
+                            <h3 className="font-serif text-xl sm:text-2xl text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] transition-colors font-semibold leading-snug">
                               {todayTitle}
                             </h3>
                           </div>
-                          <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 whitespace-nowrap shrink-0">
+                          <span className="shrink-0 text-sm font-bold text-[#78530D] dark:text-[#E5C158] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 whitespace-nowrap">
                             {todayFeastDate}
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between pt-3 mt-3 border-t border-[#D4AF37]/20 text-sm">
-                          <span className="text-[#27272A] dark:text-[#D4D4D8] font-serif italic flex items-center gap-1.5">
-                            <BookOpen size={14} className="text-[#D4AF37]" />
+                        <div className="flex items-center justify-between pt-3 mt-3 border-t border-[#78530D]/20 dark:border-[#D4AF37]/20 text-sm">
+                          <span className="text-[#27272A] dark:text-[#E4E4E7] font-serif italic flex items-center gap-1.5 text-base">
+                            <BookOpen size={15} className="text-[#78530D] dark:text-[#E5C158]" />
                             <span>{todayPatronage || activeLit?.seasonName || 'Tiempo Litúrgico'}</span>
                           </span>
-                          <span className="text-xs sm:text-sm font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                          <span className="text-sm font-semibold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                             <span>{sDict.view_liturgy_readings || 'Ver Liturgia y Lecturas'}</span>
-                            <ChevronRight size={14} />
+                            <ChevronRight size={15} />
                           </span>
                         </div>
                       </div>
                     ) : (
                       <Link 
                         href={`/${locale}/santoral/${todaySaint.id}`}
-                        className="group relative p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border block"
+                        className="group relative p-5 sm:p-6 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border border-[#D6CFC2] dark:border-[#3F3F46] block"
                         style={{
-                          borderColor: `${activeLit?.hex || '#D4AF37'}40`,
                           boxShadow: `0 0 25px ${activeLit?.haloRgba || 'rgba(212,175,55,0.1)'}, 0 4px 15px rgba(0,0,0,0.03)`
                         }}
                       >
@@ -716,34 +715,34 @@ export default function SantoralClient({
                           }}
                         />
 
-                        <div className="flex justify-between items-center mb-1">
-                          <h3 className="font-serif text-lg sm:text-xl text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors font-bold">
+                        <div className="flex justify-between items-start gap-3 mb-2">
+                          <h3 className="font-serif text-xl sm:text-2xl text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] transition-colors font-semibold leading-snug">
                             {todayTitle}
                           </h3>
-                          <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+                          <span className="shrink-0 text-sm font-bold text-[#78530D] dark:text-[#E5C158] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 whitespace-nowrap">
                             {todayFeastDate}
                           </span>
                         </div>
 
                         {todayPatronage && (
-                          <p className="text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37]/90 font-medium mb-1.5 flex items-center gap-1.5">
-                            <Sparkles size={13} />
+                          <p className="text-base text-[#78530D] dark:text-[#E5C158] font-medium mb-2 flex items-center gap-1.5">
+                            <Sparkles size={14} />
                             <span>{todayPatronage}</span>
                           </p>
                         )}
 
                         {todayBiography && (
-                          <p className="text-base sm:text-lg text-[#27272A] dark:text-[#D4D4D8] leading-relaxed italic">
+                          <p className="text-base leading-relaxed text-[#27272A] dark:text-[#E4E4E7] italic">
                             &quot;{todayBiography}&quot;
                           </p>
                         )}
 
                         {todayPrayer && (
-                          <div className="mt-3 pt-2.5 border-t border-[#D4AF37]/30">
-                            <div className="flex items-center gap-1.5 text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] mb-1.5">
+                          <div className="mt-3 pt-2.5 border-t border-[#78530D]/20 dark:border-[#D4AF37]/30">
+                            <div className="flex items-center gap-1.5 text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] mb-1.5">
                               <span>{sDict.full_intercession_prayer || "✦ Oración de Intercesión Completa"}</span>
                             </div>
-                            <div className="text-lg text-[#18181B] dark:text-[#F4F4F5] font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/60 dark:bg-[#121214]/60 p-3.5 rounded-xl border border-[#D4AF37]/25">
+                            <div className="text-lg text-[#111113] dark:text-[#F4F4F5] font-serif italic leading-relaxed whitespace-pre-line bg-[#EAE4D7]/60 dark:bg-[#121214]/60 p-3.5 rounded-xl border border-[#78530D]/20 dark:border-[#D4AF37]/25">
                               {todayPrayer}
                             </div>
                           </div>
@@ -901,20 +900,20 @@ export default function SantoralClient({
         <div className="flex flex-col gap-8 animate-in fade-in duration-300">
           {/* MÓDULO 1 — ORACIONES FUNDAMENTALES DEL CATECISMO */}
           <section aria-labelledby="catecismo-heading" className="flex flex-col gap-3">
-            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D4AF37]/35 shadow-sm">
+            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D6CFC2] dark:border-[#3F3F46] shadow-sm">
               <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#D4AF37] font-serif text-xl font-bold">✝</span>
-                  <h2 id="catecismo-heading" className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
+                  <span className="text-[#78530D] dark:text-[#E5C158] font-serif text-xl font-bold">✝</span>
+                  <h2 id="catecismo-heading" className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5]">
                     {`Módulo 1 — ${MODULE_TITLES[locale]?.mod1 || MODULE_TITLES.es.mod1}`}
                   </h2>
                 </div>
-                <span className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
+                <span className="text-sm font-semibold tracking-wider text-[#78530D] dark:text-[#E5C158] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 shrink-0">
                   {MODULE_TITLES[locale]?.mod1 || MODULE_TITLES.es.mod1}
                 </span>
               </div>
-              <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif leading-relaxed">
-                {sDict.catechism_prayers_desc || "Las 12 oraciones tradicionales de la Iglesia Católica con texto íntegro, audio coral y conmutador Latín."}
+              <p className="text-base font-medium text-[#27272A] dark:text-[#E4E4E7] font-serif leading-relaxed">
+                {sDict.catechism_prayers_desc || "Las 12 oraciones fundamentales de la Iglesia Católica con texto íntegro, audio coral y conmutador Latín."}
               </p>
             </div>
 
@@ -932,37 +931,42 @@ export default function SantoralClient({
                   <div
                     key={prayer.id}
                     onClick={() => setSelectedCatechismPrayer(prayer)}
-                    className="group p-4 rounded-xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-black/5 dark:border-white/[0.04] hover:border-[#D4AF37]/40 dark:hover:border-[#D4AF37]/40 hover:bg-black/5 dark:hover:bg-[#1c1c1e] transition-all shadow-sm active:scale-[0.99] flex flex-col gap-2.5"
+                    className="group p-5 rounded-2xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D6CFC2] dark:border-[#3F3F46] hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col justify-between gap-3 text-left"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="font-serif text-base font-bold text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors line-clamp-2 leading-snug">
-                            {title}
-                          </h3>
-                          <span className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#27272A] dark:text-[#D4D4D8] bg-black/5 dark:bg-white/5 px-2 py-0.5 rounded-full border border-black/5 dark:border-white/5">
-                            {prayer.latin_name}
-                          </span>
-                        </div>
-                        {trans?.subtitle && (
-                          <p className="text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37] font-medium font-serif mt-0.5">
-                            {trans.subtitle}
-                          </p>
-                        )}
-                      </div>
-
-                      <span className="shrink-0 text-xs sm:text-sm font-serif px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/20 font-medium">
+                    {/* Cabecera Vertical de Ancho Completo (Sin Aplastamiento) */}
+                    <div className="flex flex-col items-start gap-2 w-full">
+                      {/* Línea 1: Píldora de Categoría/Momento */}
+                      <span className="w-fit text-sm font-semibold px-3 py-1 rounded-full bg-[#78530D]/12 text-[#78530D] dark:bg-[#D4AF37]/15 dark:text-[#E5C158] border border-[#78530D]/20 dark:border-[#D4AF37]/30">
                         {momentBadge}
                       </span>
+
+                      {/* Línea 2: Título Completo de la Oración */}
+                      <h3 className="w-full text-xl font-serif font-semibold leading-snug text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] transition-colors">
+                        {title}
+                      </h3>
+
+                      {/* Línea 3: Insignia Latina e Invocación */}
+                      <div className="w-full flex items-center gap-2 flex-wrap">
+                        <span className="text-sm font-bold tracking-wider text-[#111113] dark:text-[#F4F4F5] bg-[#E2DAC6] dark:bg-[#27272A] px-2.5 py-1 rounded">
+                          {prayer.latin_name}
+                        </span>
+                        {trans?.subtitle && (
+                          <span className="text-[15px] font-medium text-[#3F3F46] dark:text-[#D4D4D8] font-serif">
+                            • {trans.subtitle}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
-                    <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif italic leading-relaxed line-clamp-2">
+                    {/* Línea 4: Extracto de la Oración */}
+                    <p className="w-full text-lg font-serif italic leading-relaxed text-[#111113] dark:text-[#F4F4F5] line-clamp-3">
                       &quot;{excerpt}&quot;
                     </p>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5 gap-2" onClick={(e) => e.stopPropagation()}>
-                      <span className="text-sm sm:text-base text-[#27272A] dark:text-[#D4D4D8] font-serif flex items-center gap-1">
-                        <BookOpen size={13} className="text-[#D4AF37]" />
+                    {/* Pie de Tarjeta */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-black/10 dark:border-white/10 w-full" onClick={(e) => e.stopPropagation()}>
+                      <span className="text-sm sm:text-base text-[#78530D] dark:text-[#E5C158] font-serif font-semibold flex items-center gap-1.5">
+                        <BookOpen size={15} className="text-[#78530D] dark:text-[#E5C158]" />
                         <span>{sDict.read_prayer || "Rezar oración"}</span>
                       </span>
 
@@ -970,28 +974,28 @@ export default function SantoralClient({
                         <button
                           type="button"
                           onClick={(e) => toggleDevocionarioRoutine(prayer.id, 'morning', e)}
-                          className={`text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 cursor-pointer ${
+                          className={`text-sm font-semibold px-3 py-1.5 rounded-xl border transition-all flex items-center gap-1 cursor-pointer min-h-[38px] ${
                             inMorning
-                              ? 'bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] border-[#D4AF37]'
-                              : 'bg-black/5 dark:bg-white/5 text-[#27272A] dark:text-[#D4D4D8] border-transparent hover:border-[#D4AF37]/40'
+                              ? 'bg-[#78530D] text-white border-[#78530D] dark:bg-[#D4AF37] dark:text-[#121214] dark:border-[#D4AF37]'
+                              : 'bg-white/80 dark:bg-[#27272A] text-[#78530D] border-[#78530D]/45 dark:text-[#E5C158] dark:border-[#D4AF37]/40 hover:bg-[#78530D]/10'
                           }`}
                           title="Añadir a Oración de la Mañana"
                         >
-                          {inMorning ? <Check size={11} className="text-[#D4AF37]" /> : <Plus size={11} />}
+                          {inMorning ? <Check size={13} /> : <Plus size={13} />}
                           <span>{inMorning ? (sDict.in_morning || '✓ En Mañana') : (sDict.add_to_morning || '+ Mañana')}</span>
                         </button>
 
                         <button
                           type="button"
                           onClick={(e) => toggleDevocionarioRoutine(prayer.id, 'night', e)}
-                          className={`text-xs sm:text-sm font-semibold px-2.5 py-1 rounded-lg border transition-all flex items-center gap-1 cursor-pointer ${
+                          className={`text-sm font-semibold px-3 py-1.5 rounded-xl border transition-all flex items-center gap-1 cursor-pointer min-h-[38px] ${
                             inNight
-                              ? 'bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] border-[#D4AF37]'
-                              : 'bg-black/5 dark:bg-white/5 text-[#27272A] dark:text-[#D4D4D8] border-transparent hover:border-[#D4AF37]/40'
+                              ? 'bg-[#78530D] text-white border-[#78530D] dark:bg-[#D4AF37] dark:text-[#121214] dark:border-[#D4AF37]'
+                              : 'bg-white/80 dark:bg-[#27272A] text-[#78530D] border-[#78530D]/45 dark:text-[#E5C158] dark:border-[#D4AF37]/40 hover:bg-[#78530D]/10'
                           }`}
                           title="Añadir a Oración de la Noche"
                         >
-                          {inNight ? <Check size={11} className="text-[#D4AF37]" /> : <Plus size={11} />}
+                          {inNight ? <Check size={13} /> : <Plus size={13} />}
                           <span>{inNight ? (sDict.in_night || '✓ En Noche') : (sDict.add_to_night || '+ Noche')}</span>
                         </button>
                       </div>
@@ -1004,19 +1008,19 @@ export default function SantoralClient({
 
           {/* MÓDULO 2 — JÓVENES Y VIDA ESTUDIANTIL (PASTORAL EDUCATIVA) */}
           <section aria-labelledby="youth-pastoral-heading" className="flex flex-col gap-3">
-            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D4AF37]/45 shadow-sm">
+            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D6CFC2] dark:border-[#3F3F46] shadow-sm">
               <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#D4AF37] font-serif text-xl font-bold">🎓</span>
-                  <h2 id="youth-pastoral-heading" className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
+                  <span className="text-[#78530D] dark:text-[#E5C158] font-serif text-xl font-bold">🎓</span>
+                  <h2 id="youth-pastoral-heading" className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5]">
                     {`Módulo 2 — ${MODULE_TITLES[locale]?.mod2 || MODULE_TITLES.es.mod2}`}
                   </h2>
                 </div>
-                <span className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
+                <span className="text-sm font-semibold tracking-wider text-[#78530D] dark:text-[#E5C158] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 shrink-0">
                   {MODULE_TITLES[locale]?.mod2 || MODULE_TITLES.es.mod2}
                 </span>
               </div>
-              <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif leading-relaxed">
+              <p className="text-base text-[#27272A] dark:text-[#E4E4E7] font-serif leading-relaxed">
                 {YOUTH_PASTORAL_DESCRIPTIONS[locale] || YOUTH_PASTORAL_DESCRIPTIONS.es}
               </p>
             </div>
@@ -1032,34 +1036,40 @@ export default function SantoralClient({
                   <div
                     key={prayer.id}
                     onClick={() => setSelectedCatechismPrayer(prayer)}
-                    className="group p-4 sm:p-5 rounded-xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D4AF37]/25 hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col gap-2.5"
+                    className="group p-5 rounded-2xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D6CFC2] dark:border-[#3F3F46] hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col justify-between gap-3 text-left"
                   >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0 flex-1">
-                        <h3 className="font-serif text-base sm:text-lg font-bold text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors leading-snug">
-                          {title}
-                        </h3>
-                        {trans?.subtitle && (
-                          <p className="text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37] font-semibold font-serif mt-0.5">
-                            {trans.subtitle}
-                          </p>
-                        )}
-                      </div>
-                      <span className="shrink-0 text-xs sm:text-sm font-mono px-2.5 py-0.5 rounded-full bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/30 font-semibold">
+                    {/* Cabecera Vertical de Ancho Completo (Sin Aplastamiento) */}
+                    <div className="flex flex-col items-start gap-2 w-full">
+                      {/* Línea 1: Píldora de Categoría */}
+                      <span className="w-fit text-sm font-semibold px-3 py-1 rounded-full bg-[#78530D]/12 text-[#78530D] dark:bg-[#D4AF37]/15 dark:text-[#E5C158] border border-[#78530D]/20 dark:border-[#D4AF37]/30">
                         {MODULE_TITLES[locale]?.mod2 || MODULE_TITLES.es.mod2}
                       </span>
+
+                      {/* Línea 2: Título Completo de la Oración */}
+                      <h3 className="w-full text-xl font-serif font-semibold leading-snug text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] transition-colors">
+                        {title}
+                      </h3>
+
+                      {/* Línea 3: Autor y Tema */}
+                      {trans?.subtitle && (
+                        <p className="w-full text-[15px] font-medium text-[#78530D] dark:text-[#E5C158] font-serif">
+                          {trans.subtitle}
+                        </p>
+                      )}
                     </div>
 
-                    <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif italic leading-relaxed line-clamp-2">
+                    {/* Línea 4: Extracto de la Oración */}
+                    <p className="w-full text-lg font-serif italic leading-relaxed text-[#111113] dark:text-[#F4F4F5] line-clamp-3">
                       &quot;{excerpt}&quot;
                     </p>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5">
-                      <span className="text-sm sm:text-base font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
-                        <BookOpen size={14} className="text-[#D4AF37]" />
+                    {/* Pie de Tarjeta */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-black/10 dark:border-white/10 w-full">
+                      <span className="text-sm sm:text-base font-serif font-semibold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
+                        <BookOpen size={15} className="text-[#78530D] dark:text-[#E5C158]" />
                         <span>Abrir oración completa →</span>
                       </span>
-                      <span className="text-xs sm:text-sm font-mono text-[#27272A] dark:text-[#D4D4D8]">
+                      <span className="text-sm font-bold tracking-wider text-[#111113] dark:text-[#F4F4F5] bg-[#E2DAC6] dark:bg-[#27272A] px-2.5 py-1 rounded">
                         {prayer.latin_name}
                       </span>
                     </div>
@@ -1071,19 +1081,19 @@ export default function SantoralClient({
 
           {/* MÓDULO 3 — SALMOS DE REFUGIO Y FORTALEZA */}
           <section aria-labelledby="refuge-psalms-heading" className="flex flex-col gap-3">
-            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D4AF37]/45 shadow-sm">
+            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D6CFC2] dark:border-[#3F3F46] shadow-sm">
               <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#D4AF37] font-serif text-xl font-bold">🛡️</span>
-                  <h2 id="refuge-psalms-heading" className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
+                  <span className="text-[#78530D] dark:text-[#E5C158] font-serif text-xl font-bold">🛡️</span>
+                  <h2 id="refuge-psalms-heading" className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5]">
                     {`Módulo 3 — ${MODULE_TITLES[locale]?.mod3 || MODULE_TITLES.es.mod3}`}
                   </h2>
                 </div>
-                <span className="text-xs sm:text-sm font-mono uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 font-bold shrink-0">
+                <span className="text-sm font-semibold tracking-wider text-[#78530D] dark:text-[#E5C158] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 shrink-0">
                   {MODULE_TITLES[locale]?.mod3 || MODULE_TITLES.es.mod3}
                 </span>
               </div>
-              <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif leading-relaxed">
+              <p className="text-base text-[#27272A] dark:text-[#E4E4E7] font-serif leading-relaxed">
                 Los 5 Salmos bíblicos de consuelo, amparo, misericordia y fortaleza espiritual en la Iglesia Católica, con antífona litúrgica y texto vernáculo/latín.
               </p>
             </div>
@@ -1093,31 +1103,40 @@ export default function SantoralClient({
                 <div
                   key={psalm.id}
                   onClick={() => setSelectedPsalm(psalm)}
-                  className="group p-4 sm:p-5 rounded-xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D4AF37]/25 hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col gap-2.5"
+                  className="group p-5 rounded-2xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D6CFC2] dark:border-[#3F3F46] hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col justify-between gap-3 text-left"
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0 flex-1">
-                      <h3 className="font-serif text-base sm:text-lg font-bold text-[#18181B] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] transition-colors leading-snug">
-                        {psalm.title}
-                      </h3>
-                      <p className="text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37] font-serif italic mt-0.5">
-                        «{psalm.latinTitle}» · {psalm.subtitle}
-                      </p>
-                    </div>
+                  {/* Cabecera Vertical de Ancho Completo */}
+                  <div className="flex flex-col items-start gap-2 w-full">
+                    {/* Línea 1: Píldora de Categoría */}
+                    <span className="w-fit text-sm font-semibold px-3 py-1 rounded-full bg-[#78530D]/12 text-[#78530D] dark:bg-[#D4AF37]/15 dark:text-[#E5C158] border border-[#78530D]/20 dark:border-[#D4AF37]/30">
+                      {MODULE_TITLES[locale]?.mod3 || MODULE_TITLES.es.mod3}
+                    </span>
+
+                    {/* Línea 2: Título Completo */}
+                    <h3 className="w-full text-xl font-serif font-semibold leading-snug text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] transition-colors">
+                      {psalm.title}
+                    </h3>
+
+                    {/* Línea 3: Título Latino y Subtítulo */}
+                    <p className="w-full text-[15px] font-medium text-[#78530D] dark:text-[#E5C158] font-serif italic">
+                      «{psalm.latinTitle}» · {psalm.subtitle}
+                    </p>
                   </div>
 
+                  {/* Línea 4: Antífona */}
                   {psalm.antiphon && (
-                    <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif italic leading-relaxed line-clamp-2">
+                    <p className="w-full text-lg font-serif italic leading-relaxed text-[#111113] dark:text-[#F4F4F5] line-clamp-3">
                       &quot;{psalm.antiphon}&quot;
                     </p>
                   )}
 
-                  <div className="flex items-center justify-between pt-2 border-t border-black/5 dark:border-white/5">
-                    <span className="text-sm sm:text-base font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
-                      <BookOpen size={14} className="text-[#D4AF37]" />
+                  {/* Pie de Tarjeta */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-black/10 dark:border-white/10 w-full">
+                    <span className="text-sm sm:text-base font-serif font-semibold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
+                      <BookOpen size={15} className="text-[#78530D] dark:text-[#E5C158]" />
                       <span>Rezar Salmo íntegro →</span>
                     </span>
-                    <span className="text-xs sm:text-sm font-mono text-[#27272A] dark:text-[#D4D4D8]">
+                    <span className="text-sm font-mono text-[#27272A] dark:text-[#D4D4D8]">
                       {psalm.verses.length} versículos
                     </span>
                   </div>
