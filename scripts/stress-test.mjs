@@ -85,7 +85,7 @@ async function main() {
   const moderationMod = await loadTsModule('src/lib/moderation.ts');
   const rateLimitMod = await loadTsModule('src/lib/rateLimit.ts');
 
-  const { normalizeAndCheck, validateIntention } = moderationMod;
+  const { normalizeAndCheck } = moderationMod;
   const { checkRateLimit, clearRateLimitStore, getRateLimitStoreSize } = rateLimitMod;
 
   // =========================================================================

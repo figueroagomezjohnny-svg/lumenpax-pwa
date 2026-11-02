@@ -1,6 +1,5 @@
 "use client";
 
-import { triggerTactileFeedback } from '@/lib/haptics';
 import { markPrayedToday, relightBoundCandle, clearCandleBond } from '@/lib/candleRitual';
 
 import React, { useState, useEffect, use } from 'react';

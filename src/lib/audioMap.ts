@@ -14,7 +14,7 @@
 
 export const AUDIO_BASE_PATH = '/audio/rosario';
 
-export const AUDIO_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'la'] as const;
+export const AUDIO_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'de', 'tl', 'la'] as const;
 export type AudioLocale = (typeof AUDIO_LOCALES)[number];
 
 /** Claves canónicas del Santo Rosario según scripts/rosary-texts.json */
@@ -162,12 +162,12 @@ export function audioUrl(locale: string, key: PrayerAudioKey): string {
 }
 
 /**
- * Candidatos en orden de preferencia: idioma seleccionado → latín eclesiástico.
+ * Candidatos en orden de preferencia: idioma seleccionado → latín eclesiástico → inglés.
  * (Duplicados eliminados.)
  */
 export function audioCandidates(locale: string, key: PrayerAudioKey): string[] {
-  const list = locale === 'la' ? ['la'] : [locale, 'la'];
-  return list.map((l) => audioUrl(l, key));
+  const list = locale === 'la' ? ['la', 'en'] : [locale, 'la', 'en'];
+  return Array.from(new Set(list)).map((l) => audioUrl(l, key));
 }
 
 // ── Registro de archivos inexistentes (en memoria) ─────────────────────────

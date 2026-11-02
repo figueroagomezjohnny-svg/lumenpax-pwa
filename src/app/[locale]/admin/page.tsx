@@ -767,10 +767,11 @@ export default function BunkerAdminPage() {
     : '';
 
   const filteredModerationIntentions = intentions.filter((i) => {
+    const trans = i.translations_json as Record<string, unknown> | null;
     if (moderationCatFilter === 'flagged') {
       const isFlagged =
-        (i.translations_json as any)?.moderation_status === 'flagged' ||
-        (typeof (i.translations_json as any)?.reports_count === 'number' && (i.translations_json as any).reports_count >= 3);
+        trans?.moderation_status === 'flagged' ||
+        (typeof trans?.reports_count === 'number' && Number(trans.reports_count) >= 3);
       if (!isFlagged) return false;
     } else if (moderationCatFilter !== 'all' && i.category_key !== moderationCatFilter) {
       return false;
@@ -1174,11 +1175,16 @@ export default function BunkerAdminPage() {
                       }`}>
                         {item.is_public ? 'Pública' : 'Oculta'}
                       </span>
-                      {((item.translations_json as any)?.moderation_status === 'flagged' || Number((item.translations_json as any)?.reports_count) >= 3) && (
-                        <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full flex items-center gap-1">
-                          <span>⚠️ Revisión Humana ({Number((item.translations_json as any)?.reports_count) || 3} rep.)</span>
-                        </span>
-                      )}
+                      {(() => {
+                        const tJson = item.translations_json as Record<string, unknown> | null;
+                        const isFlagged = tJson?.moderation_status === 'flagged' || Number(tJson?.reports_count) >= 3;
+                        if (!isFlagged) return null;
+                        return (
+                          <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full flex items-center gap-1">
+                            <span>⚠️ Revisión Humana ({Number(tJson?.reports_count) || 3} rep.)</span>
+                          </span>
+                        );
+                      })()}
                       <span className="text-xs text-zinc-500">
                         {new Date(item.created_at).toLocaleDateString()}
                       </span>

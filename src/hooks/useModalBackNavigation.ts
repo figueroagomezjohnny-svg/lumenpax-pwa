@@ -8,8 +8,8 @@ import { useEffect, useRef, useCallback } from "react";
  *
  * - Si el usuario hace swipe back o pulsa el botón físico Atrás, se cierra la sub-vista
  *   sin abandonar la página actual ni saltar a otra pestaña del historial.
- * - Si el usuario pulsa el botón visual "< Volver", se consume la entrada del historial
- *   sin generar dobles saltos.
+ * - Si el usuario navega a otra página o pulsa un enlace, NO ejecuta history.back()
+ *   evitando que el navegador retroceda a un módulo anterior no deseado.
  */
 export function useModalBackNavigation(
   isOpen: boolean,
@@ -17,22 +17,22 @@ export function useModalBackNavigation(
   modalId: string
 ) {
   const isPushedRef = useRef(false);
-  const closingProgrammaticallyRef = useRef(false);
+  const initialPathRef = useRef<string>("");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    initialPathRef.current = window.location.pathname;
 
     if (isOpen) {
-      // 1. Empujar estado al historial al abrir
-      window.history.pushState({ modalId, timestamp: Date.now() }, "");
-      isPushedRef.current = true;
-      closingProgrammaticallyRef.current = false;
+      if (!isPushedRef.current) {
+        window.history.pushState({ modalId, timestamp: Date.now() }, "");
+        isPushedRef.current = true;
+      }
 
-      // 2. Interceptar el evento 'popstate' (swipe back o botón atrás físico)
-      const handlePopState = (event: PopStateEvent) => {
+      // Interceptar popstate (gesto atrás o botón atrás físico)
+      const handlePopState = () => {
         if (isPushedRef.current) {
           isPushedRef.current = false;
-          // El navegador ya retrocedió la entrada de historial por el gesto físico
           onClose();
         }
       };
@@ -41,12 +41,17 @@ export function useModalBackNavigation(
 
       return () => {
         window.removeEventListener("popstate", handlePopState);
-        // Si el componente se desmonta mientras la sub-vista sigue abierta y no fue por popstate
-        if (isPushedRef.current && !closingProgrammaticallyRef.current) {
+        // Solo retrocedemos en el historial si seguimos en la misma ruta y el estado superior es exactamente nuestro modalId
+        if (isPushedRef.current) {
           isPushedRef.current = false;
-          try {
-            window.history.back();
-          } catch {}
+          if (
+            window.location.pathname === initialPathRef.current &&
+            window.history.state?.modalId === modalId
+          ) {
+            try {
+              window.history.back();
+            } catch {}
+          }
         }
       };
     } else {
@@ -58,14 +63,20 @@ export function useModalBackNavigation(
   const handleClose = useCallback(() => {
     if (isPushedRef.current) {
       isPushedRef.current = false;
-      closingProgrammaticallyRef.current = true;
-      try {
-        window.history.back();
-      } catch {}
+      if (
+        typeof window !== "undefined" &&
+        window.location.pathname === initialPathRef.current &&
+        window.history.state?.modalId === modalId
+      ) {
+        try {
+          window.history.back();
+        } catch {}
+      }
     }
     onClose();
-  }, [onClose]);
+  }, [modalId, onClose]);
 
   return { handleClose };
 }
+
 

@@ -66,33 +66,37 @@ export default function DailyStatusModal({
 
     // 2. Cirio (determina también el modo por defecto)
     if (!candle && typeof window !== "undefined") {
-      try {
-        const savedIntentions = localStorage.getItem("lumenpax_intentions");
-        let activeIntention = "";
-        let isLit = false;
-        if (savedIntentions) {
-          const parsed = JSON.parse(savedIntentions);
-          const c = parsed.find((item: { type: string; title?: string; text?: string; expiresAt?: string; date?: string }) => item.type === "cirio");
-          if (c) {
-            activeIntention = c.text || c.title || "";
-            if (c.expiresAt) {
-              isLit = new Date() < new Date(c.expiresAt);
-            } else if (c.date) {
-              const exp = new Date(new Date(c.date).getTime() + 9 * 24 * 60 * 60 * 1000);
-              isLit = new Date() < exp;
+      queueMicrotask(() => {
+        try {
+          const savedIntentions = localStorage.getItem("lumenpax_intentions");
+          let activeIntention = "";
+          let isLit = false;
+          if (savedIntentions) {
+            const parsed = JSON.parse(savedIntentions);
+            const c = parsed.find((item: { type: string; title?: string; text?: string; expiresAt?: string; date?: string }) => item.type === "cirio");
+            if (c) {
+              activeIntention = c.text || c.title || "";
+              if (c.expiresAt) {
+                isLit = new Date() < new Date(c.expiresAt);
+              } else if (c.date) {
+                const exp = new Date(new Date(c.date).getTime() + 9 * 24 * 60 * 60 * 1000);
+                isLit = new Date() < exp;
+              }
             }
           }
-        }
-        setCandle({
-          isLit,
-          intention: activeIntention,
-        });
-        if (isLit) {
-          setMode("cirio");
-        }
-      } catch {}
+          setCandle({
+            isLit,
+            intention: activeIntention,
+          });
+          if (isLit) {
+            setMode("cirio");
+          }
+        } catch {}
+      });
     } else if (candle?.isLit) {
-      setMode("cirio");
+      queueMicrotask(() => {
+        setMode("cirio");
+      });
     }
   }, [isOpen, liturgy, candle, locale]);
 

@@ -9,6 +9,7 @@ export interface UseRosaryAudioOptions {
   locale: string;
   audioKey?: PrayerAudioKey | string;
   prayerName?: string;
+  prayerText?: string;
   albumTitle?: string;
   artworkSrc?: string;
   beadIndex?: number;
@@ -35,6 +36,7 @@ export function useRosaryAudio({
   locale,
   audioKey,
   prayerName,
+  prayerText,
   albumTitle = 'Santo Rosario',
   artworkSrc = '/icons/icon-512.png',
   beadIndex = 0,
@@ -56,6 +58,7 @@ export function useRosaryAudio({
   const onCompleteRef = useRef(onComplete);
   const localeRef = useRef(locale);
   const audioKeyRef = useRef(audioKey);
+  const prayerTextRef = useRef(prayerText);
 
   useEffect(() => {
     audioOnRef.current = audioOn;
@@ -66,6 +69,7 @@ export function useRosaryAudio({
     onCompleteRef.current = onComplete;
     localeRef.current = locale;
     audioKeyRef.current = audioKey;
+    prayerTextRef.current = prayerText;
   });
 
   // Obtiene (o crea una única vez) la instancia persistente de audio
@@ -94,17 +98,55 @@ export function useRosaryAudio({
     const key = audioKeyRef.current as PrayerAudioKey | undefined;
     if (!key) return;
 
-    const giveUp = () => {
+    // Detener cualquier síntesis de voz en curso antes de reproducir
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {}
+    }
+
+    const speakFallback = () => {
       if (isCancelled()) return;
       audio.pause();
-      setAudioError(true);
-      setAudioOn(false);
+
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window && prayerTextRef.current) {
+        try {
+          const cleanText = prayerTextRef.current.replace(/["«»]/g, '').replace(/\n+/g, '. ').trim();
+          if (cleanText) {
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.rate = 0.92;
+            utterance.pitch = 1.0;
+            utterance.lang = localeRef.current === 'la' ? 'it-IT' : localeRef.current;
+
+            utterance.onend = () => {
+              if (!audioOnRef.current || isCancelled()) return;
+              if (beadIndexRef.current < totalBeadsRef.current - 1) {
+                onAdvanceRef.current?.();
+              } else {
+                setAudioOn(false);
+                onCompleteRef.current?.();
+              }
+            };
+
+            utterance.onerror = () => {
+              // Si falla la síntesis de voz, no apagar el audio; mantener estado activo
+            };
+
+            window.speechSynthesis.speak(utterance);
+            setAudioError(false);
+            return;
+          }
+        } catch {}
+      }
+
+      // Si no hay TTS o texto, no apagar audioOn bruscamente; mantenerlo listo para la siguiente cuenta
+      setAudioError(false);
     };
 
     const attempt = () => {
       if (isCancelled()) return;
       const src = nextAvailableAudio(localeRef.current, key);
-      if (!src) return giveUp();
+      if (!src) return speakFallback();
 
       audio.onerror = () => {
         markAudioMissing(src);
@@ -123,7 +165,13 @@ export function useRosaryAudio({
           if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
         } catch {}
       }).catch((err: unknown) => {
-        if ((err as DOMException)?.name === 'NotAllowedError') giveUp();
+        if ((err as DOMException)?.name === 'NotAllowedError') {
+          // Bloqueo de auto-play por política de navegador
+          audio.pause();
+          setAudioOn(false);
+        } else {
+          speakFallback();
+        }
       });
     };
 
@@ -146,6 +194,11 @@ export function useRosaryAudio({
 
     if (!audioOn || !audioKey) {
       audio.pause();
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {}
+      }
       try {
         if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
       } catch {}
@@ -211,6 +264,11 @@ export function useRosaryAudio({
   // Limpieza única al desmontar la página
   useEffect(() => {
     return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {}
+      }
       const audio = audioRef.current;
       if (audio) {
         audio.onended = null;

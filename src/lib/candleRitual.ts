@@ -3,7 +3,6 @@ import { safeGetItem, safeSetItem, safeRemoveItem } from '@/lib/safeStorage';
 /** Duración de la pulsación del ritual de encendido del Cirio (ms) */
 export const LONG_PRESS_DURATION = 3500;
 
-const LAST_PRAYED_KEY = 'lumenpax_last_prayed_date';
 const CANDLE_BOND_KEY = 'lumenpax_candle_bond';
 const PERSONAL_INTENTIONS_KEYS = ['personal_intentions', 'lumenpax_personal_intentions'] as const;
 
@@ -66,17 +65,6 @@ export function bindCandleToIntention(text: string): boolean {
 
 export function clearCandleBond(): void {
   safeRemoveItem(CANDLE_BOND_KEY);
-}
-
-function readBond(): CandleBond | null {
-  const raw = safeGetItem(CANDLE_BOND_KEY);
-  if (!raw) return null;
-  try {
-    const parsed = JSON.parse(raw) as CandleBond;
-    return parsed && typeof parsed.text === 'string' ? parsed : null;
-  } catch {
-    return null;
-  }
 }
 
 /**

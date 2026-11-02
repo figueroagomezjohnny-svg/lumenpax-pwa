@@ -396,6 +396,9 @@ export default function DevocionarioClient({
 
     if (!isPlayingAudio) {
       audio.pause();
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
       return;
     }
 
@@ -415,19 +418,70 @@ export default function DevocionarioClient({
     const audioLocale = isLatin ? "la" : locale;
     const audioKey = currentItem.audioKey;
 
-    const giveUp = () => {
+    const playTtsFallback = () => {
       if (cancelled) return;
-      if (currentAudioIndex < activePrayers.length - 1) {
-        setCurrentAudioIndex((prev) => prev + 1);
-      } else {
-        setIsPlayingAudio(false);
+      if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+        if (currentAudioIndex < activePrayers.length - 1) {
+          setCurrentAudioIndex((prev) => prev + 1);
+        } else {
+          setIsPlayingAudio(false);
+        }
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        let text = "";
+        if (currentItem.type === "catechism") {
+          const pData = getCatechismPrayerData(currentItem.id, locale, isLatin);
+          if (pData) text = pData.content;
+        } else if (currentItem.type === "psalm" && currentItem.psalm) {
+          const pData = (isLatin ? REFUGE_PSALMS.la : (REFUGE_PSALMS[locale] || REFUGE_PSALMS.es))?.find(p => p.id === currentItem.id) || currentItem.psalm;
+          text = pData?.verses?.map(v => v.text).join(". ") || "";
+        }
+        const clean = text.replace(/["«»]/g, "").replace(/\n+/g, ". ").trim();
+        if (!clean) {
+          if (currentAudioIndex < activePrayers.length - 1) {
+            setCurrentAudioIndex((prev) => prev + 1);
+          } else {
+            setIsPlayingAudio(false);
+          }
+          return;
+        }
+        const utterance = new SpeechSynthesisUtterance(clean);
+        utterance.rate = 0.92;
+        utterance.pitch = 1.0;
+        utterance.lang = audioLocale === "la" ? "it-IT" : audioLocale;
+        utterance.onend = () => {
+          if (cancelled) return;
+          if (currentAudioIndex < activePrayers.length - 1) {
+            setCurrentAudioIndex((prev) => prev + 1);
+          } else {
+            setIsPlayingAudio(false);
+          }
+        };
+        utterance.onerror = (e) => {
+          if ((e as SpeechSynthesisErrorEvent).error !== "canceled") {
+            if (currentAudioIndex < activePrayers.length - 1) {
+              setCurrentAudioIndex((prev) => prev + 1);
+            } else {
+              setIsPlayingAudio(false);
+            }
+          }
+        };
+        window.speechSynthesis.speak(utterance);
+      } catch {
+        if (currentAudioIndex < activePrayers.length - 1) {
+          setCurrentAudioIndex((prev) => prev + 1);
+        } else {
+          setIsPlayingAudio(false);
+        }
       }
     };
 
     const attempt = () => {
       if (cancelled || !audio) return;
       const src = nextAvailableAudio(audioLocale, audioKey);
-      if (!src) return giveUp();
+      if (!src) return playTtsFallback();
 
       audio.onerror = () => {
         markAudioMissing(src);
@@ -448,7 +502,7 @@ export default function DevocionarioClient({
           navigator.mediaSession.playbackState = "playing";
         }
       }).catch(() => {
-        giveUp();
+        playTtsFallback();
       });
     };
 
@@ -487,6 +541,11 @@ export default function DevocionarioClient({
 
     return () => {
       cancelled = true;
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {}
+      }
     };
   }, [isPlayingAudio, currentAudioIndex, activePrayers, locale, globalLatin, latinOverrides, isMorning, texts, activeRoutine, isPrayerInLatin]);
 

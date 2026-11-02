@@ -22,7 +22,6 @@ import LiturgyModal from '@/components/LiturgyModal'
 import {
   type SaintRecord,
   CATEGORY_LABELS,
-  BASE_SAINTS_FALLBACK,
   getTodayMMDD,
   formatFeastDate,
   formatSaintTitle,
@@ -41,7 +40,6 @@ import { schedulePatronFeastReminders } from '@/lib/PrayerReminders'
 import { CATECHISM_PRAYERS, YOUTH_PASTORAL_PRAYERS, getCatechismPrayerData, type CatechismPrayer } from '@/lib/catechismPrayers'
 import { REFUGE_PSALMS, type RefugePsalm } from '@/lib/prayers'
 import { getDevocionarioConfig, saveDevocionarioConfig, type DevocionarioConfig } from '@/lib/devocionario'
-import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from '@/lib/audioMap'
 import { getActiveAltarDevotions, ALTAR_DEVOTIONS_CHANGED_EVENT, ALTAR_RESTORED_EVENT } from '@/lib/altarSync'
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation'
 import { useLiturgicalAudioPlayer } from '@/hooks/useLiturgicalAudioPlayer'
@@ -177,7 +175,6 @@ export default function SantoralClient({
   const [visibleCount, setVisibleCount] = useState(24);
   const [selectedCatechismPrayer, setSelectedCatechismPrayer] = useState<CatechismPrayer | null>(null);
   const [selectedPsalm, setSelectedPsalm] = useState<RefugePsalm | null>(null);
-  const [psalmInLatin, setPsalmInLatin] = useState(false);
   const [liturgyModalOpen, setLiturgyModalOpen] = useState(false);
   const [devConfig, setDevConfig] = useState<DevocionarioConfig | null>(null);
   const [deviceTodayMMDD, setDeviceTodayMMDD] = useState<string>(todayMMDD || getTodayMMDD());

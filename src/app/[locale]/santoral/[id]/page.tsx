@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { 
   ChevronLeft, 
-  BookOpen, 
   Calendar 
 } from 'lucide-react'
 import { getSaintById, CATEGORY_LABELS, formatSaintTitle } from '@/lib/saints'

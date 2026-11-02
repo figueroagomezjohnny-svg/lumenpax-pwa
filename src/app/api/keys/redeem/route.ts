@@ -153,7 +153,7 @@ export async function POST(request: Request) {
       : null;
 
     // Marcar como canjeada
-    let { data: updated, error: updError } = await supabaseAdmin
+    const { data: initialUpdated, error: updError } = await supabaseAdmin
       .from('shared_custodian_keys')
       .update({
         is_redeemed: true,
@@ -166,6 +166,8 @@ export async function POST(request: Request) {
       .eq('key_code', key)
       .eq('is_redeemed', false)
       .select('key_code');
+
+    let updated = initialUpdated;
 
     if (updError) {
       // Fallback si las nuevas columnas no estuvieran migradas

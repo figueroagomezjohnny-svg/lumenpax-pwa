@@ -46,7 +46,7 @@ export interface AdaptiveNavProps {
   children?: React.ReactNode;
 }
 
-export default function BottomNav({ locale, dict, settingsDict, liturgy, children }: AdaptiveNavProps) {
+export default function BottomNav({ locale, dict, settingsDict, children }: AdaptiveNavProps) {
   const pathname = usePathname();
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [syncUrl, setSyncUrl] = useState('');
@@ -197,7 +197,6 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
                 <Link
                   key={item.href}
                   href={item.href}
-                  replace={!isAltar && item.href !== `/${locale}`}
                   className={`flex items-center gap-3.5 px-3.5 py-3 rounded-xl transition-all text-xs lg:text-sm font-medium ${
                     active
                       ? 'bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] font-bold border border-[#D4AF37]/35 shadow-xs'
@@ -302,7 +301,6 @@ export default function BottomNav({ locale, dict, settingsDict, liturgy, childre
               <Link
                 key={item.href}
                 href={item.href}
-                replace={!isAltar && item.href !== `/${locale}`}
                 className={getMobileNavItemClassName(active)}
               >
                 <item.icon

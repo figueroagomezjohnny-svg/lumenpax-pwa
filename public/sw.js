@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumenpax-offline-v2';
+const CACHE_NAME = 'lumenpax-offline-v3';
 
 const STATIC_PRECACHE = [
   '/offline.html',
@@ -13,7 +13,7 @@ const STATIC_PRECACHE = [
 
 // Rutas principales (se intentan cachear una a una; un fallo no aborta la instalación)
 const ROUTES = ['', '/rezo', '/santoral', '/comunidad', '/intercesion', '/devocionario', '/novena', '/ajustes'];
-const PRECACHE_LOCALES = ['es', 'en'];
+const PRECACHE_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'de', 'tl'];
 const ROUTE_PRECACHE = PRECACHE_LOCALES.flatMap((l) => ROUTES.map((r) => `/${l}${r}`));
 
 self.addEventListener('install', (event) => {

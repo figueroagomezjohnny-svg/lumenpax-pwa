@@ -760,6 +760,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     locale: displayLocale,
     audioKey: activeAudioKey,
     prayerName: activePrayerName,
+    prayerText: currentPrayer.text,
     albumTitle: activeAlbumTitle,
     beadIndex,
     totalBeads: activeSequence.length,
@@ -868,10 +869,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
         </aside>
       )}
 
-      {/* HEADER SUPERIOR CON SELECTOR DE VISTA [ Rosario Tradicional | Rosario Guiado ] JUNTO A [ LAT / IDIOMA ] */}
+      {/* HEADER SUPERIOR SERENO Y MONÁSTICO */}
       <header className="relative w-full flex flex-col z-40 bg-background/95 dark:bg-[#121214]/95 border-b border-black/10 dark:border-white/10 backdrop-blur-md shrink-0 transition-colors">
-        <div className="w-full max-w-7xl mx-auto flex flex-wrap items-center justify-between px-3 sm:px-6 py-2.5 gap-2">
-          {/* Izquierda: Retorno al Altar y selector Santo Rosario / Coronilla */}
+        <div className="w-full max-w-7xl mx-auto flex items-center justify-between px-3 sm:px-6 py-2 sm:py-2.5 gap-2">
+          {/* Izquierda: Retorno al Altar */}
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href={`/${params.locale}`}
@@ -881,118 +882,70 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               <ChevronLeft size={16} className="text-[#D4AF37]" />
               <span className="text-sm font-semibold">{t('altar_short')}</span>
             </Link>
-
-            <div className="inline-flex items-center p-0.5 rounded-xl bg-black/5 dark:bg-[#18181B] border border-black/10 dark:border-[#27272A] min-h-[40px] sm:min-h-[44px]">
-              <button
-                type="button"
-                onClick={() => {
-                  setPrayerMode('rosary');
-                  setBeadIndex(0);
-                  setIsCompleted(false);
-                }}
-                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer min-h-[36px] sm:min-h-[40px] flex items-center ${
-                  prayerMode === 'rosary'
-                    ? 'bg-[#27272A] text-[#D4AF37] font-bold shadow-xs'
-                    : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
-                }`}
-              >
-                <span className="sm:hidden">{activeLocale === 'es' ? 'Rosario' : modeLabels.rosary}</span>
-                <span className="hidden sm:inline">{modeLabels.rosary}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setPrayerMode('chaplet');
-                  setBeadIndex(0);
-                  setIsCompleted(false);
-                }}
-                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer min-h-[36px] sm:min-h-[40px] flex items-center ${
-                  prayerMode === 'chaplet'
-                    ? 'bg-[#27272A] text-[#D4AF37] font-bold shadow-xs'
-                    : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
-                }`}
-              >
-                <span className="sm:hidden">{activeLocale === 'es' ? 'Misericordia' : modeLabels.chaplet}</span>
-                <span className="hidden sm:inline">{modeLabels.chaplet}</span>
-              </button>
-            </div>
-
-            {/* Selector de Tradición para el Rosario (Hispano / Popular vs Romano / Universal) */}
-            {prayerMode === 'rosary' && (
-              <div
-                role="tablist"
-                aria-label="Tradición del Santo Rosario"
-                className="inline-flex items-center p-0.5 rounded-xl bg-black/5 dark:bg-[#18181B] border border-[#D4AF37]/35 shadow-xs min-h-[40px] sm:min-h-[44px]"
-              >
-                <button
-                  type="button"
-                  onClick={() => handleSelectTradition('hispano')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer min-h-[36px] sm:min-h-[40px] flex items-center ${
-                    rosaryTradition === 'hispano'
-                      ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                      : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
-                  }`}
-                  title="Tradición Hispana / Popular: Acto de Contrición al inicio, 5 decenas y 3 Avemarías de la Pureza antes de la Salve"
-                >
-                  Hispano
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSelectTradition('romano')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer min-h-[36px] sm:min-h-[40px] flex items-center ${
-                    rosaryTradition === 'romano'
-                      ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                      : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
-                  }`}
-                  title="Tradición Romana / Universal: Acto de Contrición, Credo y 3 Avemarías iniciales (Fe, Esperanza, Caridad)"
-                >
-                  Romano
-                </button>
-              </div>
-            )}
           </div>
 
-          {/* Derecha / Centro: Conmutador [ Rosario Tradicional | Rosario Guiado ] junto a [ LAT / IDIOMA ] */}
-          <div className="flex items-center gap-2 flex-wrap justify-end">
-            {/* Conmutador Superior de Vistas: [ Rosario Tradicional | Rosario Guiado ] */}
+          {/* Centro: Título Litúrgico y Misterio Activo */}
+          <div className="flex-1 min-w-0 text-center px-1">
+            <div className="flex items-center justify-center gap-1.5">
+              <h1 className="font-serif text-sm sm:text-base font-bold text-[#18181B] dark:text-[#F4F4F5] truncate">
+                {prayerMode === 'chaplet' ? modeLabels.chaplet : modeLabels.rosary}
+              </h1>
+              {prayerMode === 'rosary' && (
+                <span className="text-[10px] sm:text-xs font-serif uppercase tracking-widest px-1.5 py-0.5 rounded-md bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/30 shrink-0">
+                  {rosaryTradition === 'hispano' ? 'Hispano' : 'Romano'}
+                </span>
+              )}
+            </div>
+            <p className="text-[11px] sm:text-xs font-serif text-[#27272A]/80 dark:text-[#D4D4D8]/80 truncate">
+              {prayerMode === 'chaplet'
+                ? `Decena ${activeDecadeIndex + 1} de 5`
+                : (activeMystery ? `${activeMystery.title} · ${activeBeadInDecade}/10` : (MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es))}
+            </p>
+          </div>
+
+          {/* Derecha: Conmutador de Vista [ Cuentas | Guiado ], Idioma [ LAT / ES ] y Ajustes */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* Conmutador [ Cuentas | Guiado ] */}
             <div
               role="tablist"
-              aria-label="Modo de visualización del Santo Rosario"
-              className="inline-flex items-center p-1 rounded-xl bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/35 shadow-inner min-h-[40px] sm:min-h-[44px]"
+              aria-label="Modo de visualización"
+              className="inline-flex items-center p-0.5 rounded-xl bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/35 shadow-inner min-h-[38px] sm:min-h-[42px]"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={viewMode === 'traditional'}
                 onClick={() => setViewMode('traditional')}
-                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer min-h-[36px] sm:min-h-[38px] flex items-center ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer min-h-[34px] sm:min-h-[38px] flex items-center ${
                   viewMode === 'traditional'
-                    ? 'bg-[#D4AF37] text-[#121214] shadow-sm'
+                    ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
                     : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
                 }`}
+                title="Modo Rosario Tradicional (Corona 3D de 59 Cuentas)"
               >
-                Rosario Tradicional
+                Cuentas
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={viewMode === 'guided'}
                 onClick={() => setViewMode('guided')}
-                className={`px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer min-h-[36px] sm:min-h-[38px] flex items-center ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer min-h-[34px] sm:min-h-[38px] flex items-center ${
                   viewMode === 'guided'
-                    ? 'bg-[#D4AF37] text-[#121214] shadow-sm'
+                    ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
                     : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
                 }`}
+                title="Modo Rosario Guiado (Hilo de Luz y Meditaciones)"
               >
-                Rosario Guiado
+                Guiado
               </button>
             </div>
 
-            {/* Conmutador [ LAT / IDIOMA ] */}
+            {/* Conmutador [ LAT / ES ] */}
             <button
               type="button"
               onClick={() => setDisplayLocale(l => (l === 'la' ? params.locale : 'la'))}
-              className="px-3.5 py-2 rounded-xl bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/35 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-1 shadow-xs min-h-[40px] sm:min-h-[44px]"
+              className="px-2.5 sm:px-3 py-2 rounded-xl bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/35 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-0.5 shadow-xs min-h-[38px] sm:min-h-[42px]"
               title="Alternar Latín / Idioma actual"
             >
               <span className={displayLocale === 'la' ? 'text-[#78540B] dark:text-[#D4AF37]' : 'text-[#27272A] dark:text-[#D4D4D8]'}>
@@ -1004,20 +957,118 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               </span>
             </button>
 
-            {/* Menú de Opciones (A-/A+, Reiniciar, Calendario) */}
+            {/* Menú de Ajustes / Opciones */}
             <div className="relative" ref={optionsDropdownRef}>
               <button
                 type="button"
                 onClick={() => setShowOptionsDropdown(prev => !prev)}
-                className="p-2.5 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] border border-black/10 dark:border-white/10 transition-all cursor-pointer min-h-[40px] sm:min-h-[44px] min-w-[40px] sm:min-w-[44px] flex items-center justify-center"
-                aria-label="Opciones de lectura"
+                className="p-2 sm:p-2.5 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] border border-black/10 dark:border-white/10 transition-all cursor-pointer min-h-[38px] sm:min-h-[42px] min-w-[38px] sm:min-w-[42px] flex items-center justify-center"
+                aria-label="Ajustes de rezo"
+                title="Ajustes de rezo"
               >
                 <Settings2 size={16} />
               </button>
 
               {showOptionsDropdown && (
-                <div className="absolute right-0 top-full mt-2 w-60 rounded-2xl bg-[#FDFBF7] dark:bg-[#18181B] border border-[#D4AF37]/40 shadow-2xl p-3 z-50 flex flex-col gap-2.5 animate-in fade-in zoom-in-95 duration-150">
-                  <div className="flex items-center justify-between px-2 py-1 text-sm">
+                <div className="absolute right-0 top-full mt-2 w-64 rounded-2xl bg-[#FDFBF7] dark:bg-[#18181B] border border-[#D4AF37]/40 shadow-2xl p-3.5 z-50 flex flex-col gap-3 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="flex items-center justify-between px-1 text-sm border-b border-black/10 dark:border-white/10 pb-2">
+                    <span className="text-[#78540B] dark:text-[#D4AF37] font-serif font-bold">Ajustes de Oración</span>
+                    <button
+                      type="button"
+                      onClick={() => setShowOptionsDropdown(false)}
+                      className="p-1 text-[#27272A] dark:text-[#D4D4D8] hover:text-[#D4AF37]"
+                    >
+                      <X size={15} />
+                    </button>
+                  </div>
+
+                  {/* Selector Tipo de Oración */}
+                  <div className="flex flex-col gap-1.5 text-xs">
+                    <span className="text-[#78540B] dark:text-[#D4AF37] font-serif font-bold uppercase tracking-wider">
+                      Tipo de Rezo
+                    </span>
+                    <div className="grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-black/5 dark:bg-[#27272A] border border-black/10 dark:border-white/10">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPrayerMode('rosary');
+                          setBeadIndex(0);
+                          setIsCompleted(false);
+                          setShowOptionsDropdown(false);
+                        }}
+                        className={`px-2 py-1.5 rounded-lg font-serif text-xs font-bold transition-all cursor-pointer text-center ${
+                          prayerMode === 'rosary'
+                            ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
+                            : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                        }`}
+                      >
+                        {modeLabels.rosary}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPrayerMode('chaplet');
+                          setBeadIndex(0);
+                          setIsCompleted(false);
+                          setShowOptionsDropdown(false);
+                        }}
+                        className={`px-2 py-1.5 rounded-lg font-serif text-xs font-bold transition-all cursor-pointer text-center ${
+                          prayerMode === 'chaplet'
+                            ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
+                            : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                        }`}
+                      >
+                        {modeLabels.chaplet}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Selector Modalidad Tradición (si es Santo Rosario) */}
+                  {prayerMode === 'rosary' && (
+                    <div className="flex flex-col gap-1.5 text-xs border-t border-black/10 dark:border-white/10 pt-2.5">
+                      <span className="text-[#78540B] dark:text-[#D4AF37] font-serif font-bold uppercase tracking-wider">
+                        Tradición del Rosario
+                      </span>
+                      <div className="grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-black/5 dark:bg-[#27272A] border border-black/10 dark:border-white/10">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleSelectTradition('hispano');
+                            setShowOptionsDropdown(false);
+                          }}
+                          className={`px-2 py-1.5 rounded-lg font-serif text-xs font-bold transition-all cursor-pointer text-center ${
+                            rosaryTradition === 'hispano'
+                              ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
+                              : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                          }`}
+                        >
+                          Hispano
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleSelectTradition('romano');
+                            setShowOptionsDropdown(false);
+                          }}
+                          className={`px-2 py-1.5 rounded-lg font-serif text-xs font-bold transition-all cursor-pointer text-center ${
+                            rosaryTradition === 'romano'
+                              ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
+                              : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                          }`}
+                        >
+                          Romano
+                        </button>
+                      </div>
+                      <span className="text-[11px] text-[#27272A]/70 dark:text-[#D4D4D8]/70 italic leading-snug">
+                        {rosaryTradition === 'hispano'
+                          ? 'Acto de Contrición al inicio · 3 Avemarías de la Pureza al final'
+                          : 'Credo y 3 Avemarías iniciales (Fe, Esperanza, Caridad)'}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Tamaño de Fuente */}
+                  <div className="flex items-center justify-between text-xs border-t border-black/10 dark:border-white/10 pt-2.5">
                     <span className="text-[#27272A] dark:text-[#D4D4D8] font-medium">Tamaño de letra</span>
                     <div className="flex items-center bg-black/5 dark:bg-[#27272A] rounded-lg border border-black/10 dark:border-white/10 p-0.5">
                       <button
@@ -1040,111 +1091,43 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-1.5 px-2 py-1 text-xs border-t border-black/10 dark:border-white/10 pt-2">
-                    <span className="text-[#78540B] dark:text-[#D4AF37] font-serif font-bold uppercase tracking-wider">
-                      Tipo de Oración
-                    </span>
-                    <div className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-black/5 dark:bg-[#27272A] border border-black/10 dark:border-white/10">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPrayerMode('rosary');
-                          setBeadIndex(0);
-                          setIsCompleted(false);
-                          setShowOptionsDropdown(false);
-                        }}
-                        className={`px-2 py-1.5 rounded-md font-serif text-xs font-bold transition-all cursor-pointer ${
-                          prayerMode === 'rosary'
-                            ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                            : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
-                        }`}
-                      >
-                        {modeLabels.rosary}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPrayerMode('chaplet');
-                          setBeadIndex(0);
-                          setIsCompleted(false);
-                          setShowOptionsDropdown(false);
-                        }}
-                        className={`px-2 py-1.5 rounded-md font-serif text-xs font-bold transition-all cursor-pointer ${
-                          prayerMode === 'chaplet'
-                            ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                            : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
-                        }`}
-                      >
-                        {modeLabels.chaplet}
-                      </button>
-                    </div>
+                  {/* Acciones Adicionales */}
+                  <div className="flex flex-col gap-1 border-t border-black/10 dark:border-white/10 pt-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowOptionsDropdown(false);
+                        setShowGuideModal(true);
+                      }}
+                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-serif font-bold text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
+                    >
+                      <span className="w-4 h-4 rounded-full bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] inline-flex items-center justify-center text-[10px]">?</span>
+                      <span>Guía Pedagógica del Rosario</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowOptionsDropdown(false);
+                        downloadPrayerCalendarIcs(params.locale);
+                      }}
+                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-serif text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
+                    >
+                      <span className="truncate">{CALENDAR_REMINDER_LABELS[params.locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowOptionsDropdown(false);
+                        reset();
+                      }}
+                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
+                    >
+                      <RotateCcw size={14} className="text-[#D4AF37]" />
+                      <span>{t('restart')}</span>
+                    </button>
                   </div>
-
-                  {prayerMode === 'rosary' && (
-                    <div className="flex flex-col gap-1.5 px-2 py-1 text-xs border-y border-black/10 dark:border-white/10 my-0.5 py-2">
-                      <span className="text-[#78540B] dark:text-[#D4AF37] font-serif font-bold uppercase tracking-wider">
-                        Modalidad del Rosario
-                      </span>
-                      <div className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-black/5 dark:bg-[#27272A] border border-black/10 dark:border-white/10">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            handleSelectTradition('hispano');
-                            setShowOptionsDropdown(false);
-                          }}
-                          className={`px-2 py-1.5 rounded-md font-serif text-xs font-bold transition-all cursor-pointer ${
-                            rosaryTradition === 'hispano'
-                              ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                              : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
-                          }`}
-                        >
-                          Hispano
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            handleSelectTradition('romano');
-                            setShowOptionsDropdown(false);
-                          }}
-                          className={`px-2 py-1.5 rounded-md font-serif text-xs font-bold transition-all cursor-pointer ${
-                            rosaryTradition === 'romano'
-                              ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                              : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
-                          }`}
-                        >
-                          Romano
-                        </button>
-                      </div>
-                      <span className="text-[11px] text-[#27272A]/70 dark:text-[#D4D4D8]/70 italic leading-snug">
-                        {rosaryTradition === 'hispano'
-                          ? 'Contrición al inicio · 3 Avemarías de la Pureza al final'
-                          : 'Credo y 3 Avemarías iniciales (Fe, Esperanza, Caridad)'}
-                      </span>
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowOptionsDropdown(false);
-                      reset();
-                    }}
-                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-sm font-semibold text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
-                  >
-                    <RotateCcw size={15} className="text-[#D4AF37]" />
-                    <span>{t('restart')}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setShowOptionsDropdown(false);
-                      downloadPrayerCalendarIcs(params.locale);
-                    }}
-                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-sm font-serif text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
-                  >
-                    <span className="truncate">{CALENDAR_REMINDER_LABELS[params.locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
-                  </button>
                 </div>
               )}
             </div>
@@ -1367,6 +1350,14 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   <h2 className="font-serif text-base sm:text-lg font-bold text-[#111113] dark:text-[#F4F4F5] line-clamp-1">
                     {currentPrayer.name}
                   </h2>
+                  {activeIntention && (
+                    <div className="bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] px-2 py-0.5 rounded-lg text-xs font-serif flex items-center gap-1.5 shrink-0 justify-center">
+                      <Flame size={12} className="shrink-0 text-[#D4AF37]" />
+                      <span className="truncate max-w-[240px]">
+                        {t('offered_for')} <strong>{activeIntention}</strong>
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Zona Central (Texto de la Oración): flex-1 overflow-y-auto py-3 px-1 flex flex-col justify-center */}
@@ -1442,6 +1433,14 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 <p className="text-xs sm:text-sm font-serif text-[#78530D] dark:text-[#E5C158] font-semibold line-clamp-1">
                   {ui(params.locale, 'mystery_fruit')}: {activeMystery.fruit}
                 </p>
+              )}
+              {activeIntention && (
+                <div className="bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-serif flex items-center gap-2">
+                  <Flame size={14} className="shrink-0 text-[#D4AF37]" />
+                  <span className="truncate">
+                    {t('offered_for')} <strong>{activeIntention}</strong>
+                  </span>
+                </div>
               )}
             </div>
 

@@ -1,13 +1,9 @@
 import type { NextConfig } from "next";
 
-const securityHeaders = [
+const baseHeaders = [
   {
     key: "X-Content-Type-Options",
     value: "nosniff",
-  },
-  {
-    key: "X-Frame-Options",
-    value: "DENY",
   },
   {
     key: "Referrer-Policy",
@@ -27,8 +23,26 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/(.*)",
-        headers: securityHeaders,
+        source: "/:path*",
+        headers: baseHeaders,
+      },
+      {
+        source: "/:locale/embed/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors *",
+          },
+        ],
+      },
+      {
+        source: "/((?!.*embed).*)",
+        headers: [
+          {
+            key: "X-Frame-Options",
+            value: "DENY",
+          },
+        ],
       },
     ];
   },

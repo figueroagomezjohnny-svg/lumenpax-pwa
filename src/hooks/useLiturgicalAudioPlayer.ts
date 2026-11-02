@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import { AUDIO_FILES, type PrayerAudioKey } from "@/lib/audioMap";
 
 interface UseLiturgicalAudioOptions {
   id: string;
@@ -129,7 +130,7 @@ export function useLiturgicalAudioPlayer({
 
       utterance.onerror = (e) => {
         // En navegadores cuando se cancela manualmente da error 'canceled'
-        if ((e as any).error !== "canceled" && (e as any).error !== "interrupted") {
+        if ((e as SpeechSynthesisErrorEvent).error !== "canceled" && (e as SpeechSynthesisErrorEvent).error !== "interrupted") {
           console.warn("[LiturgicalAudio] TTS notice:", e);
         }
         setIsPlaying(false);
@@ -144,12 +145,18 @@ export function useLiturgicalAudioPlayer({
   }, [audioLocale, textToSpeak]);
 
   const startPlayback = useCallback(() => {
+    const filename = AUDIO_FILES[id as PrayerAudioKey];
+    if (!filename) {
+      // Si no hay archivo estático mapeado, reproducir de inmediato por síntesis de voz dentro del gesto del usuario
+      playSpeechSynthesis();
+      return;
+    }
+
     // Candidatos estáticos en disco
     const candidates = [
-      `/audio/oraciones/${audioLocale}/${id}.mp3`,
-      `/audio/oraciones/${audioLocale}/${id}.opus`,
-      `/audio/rosario/${audioLocale}/${id}.mp3`,
-      `/audio/rosario/${audioLocale}/${id}.opus`
+      `/audio/rosario/${audioLocale}/${filename}`,
+      `/audio/rosario/la/${filename}`,
+      `/audio/rosario/en/${filename}`
     ];
 
     let currentCandidateIndex = 0;

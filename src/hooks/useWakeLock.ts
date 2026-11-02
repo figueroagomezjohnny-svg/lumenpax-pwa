@@ -53,13 +53,19 @@ export function useWakeLock(enabled: boolean = false) {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
     if (enabled) {
-      void requestLock();
+      queueMicrotask(() => {
+        if (!cancelled) void requestLock();
+      });
     } else {
-      void releaseLock();
+      queueMicrotask(() => {
+        if (!cancelled) void releaseLock();
+      });
     }
 
     return () => {
+      cancelled = true;
       void releaseLock();
     };
   }, [enabled, requestLock, releaseLock]);
