@@ -1292,12 +1292,12 @@ export default function AltarClient({
             {/* SANTUARIO PRINCIPAL DEL ALTAR (Eje Monumental Tadao Ando & Rafael Moneo) */}
             <div className="relative z-10 w-full max-w-lg mx-auto flex flex-col items-center pt-2">
               {/* Cruz Monumental de Dos Tablas con Luz Cenital, Sombra Proyectada y Resplandor Áureo */}
-              <div className="relative flex justify-center items-center w-full z-10 -mb-10 sm:-mb-16 lg:-mb-24">
+              <div className="relative flex justify-center items-center w-full z-10 -mb-10 sm:-mb-12">
                 <svg 
                   viewBox="0 0 280 380" 
                   fill="none" 
                   xmlns="http://www.w3.org/2000/svg" 
-                  className="w-[195px] h-[265px] sm:w-[250px] sm:h-[340px] lg:w-[315px] lg:h-[428px] max-w-none select-none pointer-events-none origin-bottom"
+                  className="w-[195px] h-[265px] sm:w-[220px] sm:h-[298px] max-w-none select-none pointer-events-none origin-bottom"
                   aria-label="Cruz Monumental de dos tablas puras con luz cenital, sombra proyectada arquitectónica y hendidura de luz dorada viva inspirada en Tadao Ando y Rafael Moneo"
                 >
                   <defs>
