@@ -19,9 +19,12 @@ import {
   ChevronRight,
   QrCode,
   Flag,
+  Search,
 } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import LiturgicalQrModal from '@/components/LiturgicalQrModal';
+import SearchFeedbackBar from '@/components/SearchFeedbackBar';
+import SearchHighlight from '@/components/SearchHighlight';
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 import { useScrollLock } from '@/lib/scrollLock';
 import { getClientUserToken } from '@/lib/altarSync';
@@ -860,9 +863,35 @@ export default function IntercesionClient({
   // Tab activo: 'global' (Causas del Mundo) o 'personal' (Mis Intenciones & Círculos)
   const [activeTab, setActiveTab] = useState<'global' | 'personal'>('global');
 
-  // Causas Globales
+  // Causas Globales y Búsqueda
   const [globalCauses, setGlobalCauses] = useState<GlobalCauseItem[]>(initialGlobalCauses);
   const [reportsMap, setReportsMap] = useState<Record<string, number>>({});
+  const [intercessionSearch, setIntercessionSearch] = useState("");
+  const [intercessionCategory, setIntercessionCategory] = useState("all");
+
+  const filteredGlobalCauses = useMemo(() => {
+    let list = globalCauses.filter((cause) => Math.max(cause.reports_count || 0, reportsMap[cause.id] || 0) < 3);
+    if (intercessionCategory !== 'all') {
+      list = list.filter((cause) => cause.category_key === intercessionCategory);
+    }
+    const q = intercessionSearch.trim().toLowerCase();
+    if (q) {
+      list = list.filter((cause) => {
+        const title = (cause.title || '').toLowerCase();
+        const desc = (cause.description || '').toLowerCase();
+        return title.includes(q) || desc.includes(q);
+      });
+    }
+    return list;
+  }, [globalCauses, reportsMap, intercessionCategory, intercessionSearch]);
+
+  const availableCategories = useMemo(() => {
+    const cats = new Set<string>();
+    globalCauses.forEach((c) => {
+      if (c.category_key) cats.add(c.category_key);
+    });
+    return Array.from(cats);
+  }, [globalCauses]);
 
   // Intenciones personales leídas 100% desde localStorage
   const [personalIntentions, setPersonalIntentions] = useState<LocalPersonalIntention[]>([]);
@@ -1497,15 +1526,102 @@ export default function IntercesionClient({
             </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6">
-            {globalCauses
-              .filter((cause) => Math.max(cause.reports_count || 0, reportsMap[cause.id] || 0) < 3)
-              .map((cause) => {
+          {/* Barra de Búsqueda y Filtros de Causas Globales */}
+          <div className="flex flex-col gap-2.5">
+            <div className="relative">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500 pointer-events-none" size={16} />
+              <input
+                type="text"
+                value={intercessionSearch}
+                onChange={(e) => setIntercessionSearch(e.target.value)}
+                placeholder="Buscar causas de oración por título o intención..."
+                className="w-full bg-[#EAE4D7] dark:bg-[#1E1E22] text-text-main text-sm border border-black/10 dark:border-white/10 rounded-xl pl-10 pr-10 py-2.5 outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-500 font-sans"
+              />
+              {intercessionSearch && (
+                <button
+                  type="button"
+                  onClick={() => setIntercessionSearch('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 rounded-md transition-colors"
+                  aria-label="Limpiar búsqueda"
+                >
+                  <X size={15} />
+                </button>
+              )}
+            </div>
+
+            {/* Chips de categorías */}
+            {availableCategories.length > 0 && (
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+                <button
+                  type="button"
+                  onClick={() => setIntercessionCategory('all')}
+                  className={`px-3 py-1.5 rounded-full font-medium transition-all shrink-0 cursor-pointer ${
+                    intercessionCategory === 'all'
+                      ? 'bg-[#D4AF37] text-black font-semibold shadow-sm'
+                      : 'bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 hover:bg-black/10 dark:hover:bg-white/10'
+                  }`}
+                >
+                  Todas
+                </button>
+                {availableCategories.map((catKey) => {
+                  const label = categoryLabels[catKey] || catKey;
+                  const isSelected = intercessionCategory === catKey;
+                  return (
+                    <button
+                      key={catKey}
+                      type="button"
+                      onClick={() => setIntercessionCategory(catKey)}
+                      className={`px-3 py-1.5 rounded-full font-medium transition-all shrink-0 cursor-pointer ${
+                        isSelected
+                          ? 'bg-[#D4AF37] text-black font-semibold shadow-sm'
+                          : 'bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 hover:bg-black/10 dark:hover:bg-white/10'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <SearchFeedbackBar
+              totalResults={filteredGlobalCauses.length}
+              query={intercessionSearch}
+              category={intercessionCategory !== 'all' ? (categoryLabels[intercessionCategory] || intercessionCategory) : undefined}
+              onClear={() => {
+                setIntercessionSearch('');
+                setIntercessionCategory('all');
+              }}
+              labelSingular="causa"
+              labelPlural="causas"
+            />
+          </div>
+
+          {filteredGlobalCauses.length === 0 ? (
+            <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-white/5 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm search-result-item">
+              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37]">
+                <Search size={22} className="opacity-80" />
+              </div>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 font-serif">
+                No se encontraron causas para &ldquo;{intercessionSearch}&rdquo;.
+              </p>
+              <button
+                type="button"
+                onClick={() => { setIntercessionSearch(''); setIntercessionCategory('all'); }}
+                className="px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
+              >
+                Limpiar búsqueda
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6">
+              {filteredGlobalCauses.map((cause, index) => {
                 const catLabel = categoryLabels[cause.category_key] || categoryLabels.church_mission;
                 return (
                   <div
                     key={cause.id}
-                    className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 rounded-2xl p-5 sm:p-6 transition-all relative shadow-sm flex flex-col justify-between h-full overflow-hidden"
+                    style={{ animationDelay: `${Math.min(index * 25, 200)}ms` }}
+                    className="search-result-item bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 rounded-2xl p-5 sm:p-6 transition-all relative shadow-sm flex flex-col justify-between h-full overflow-hidden"
                   >
                     <div>
                       <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
@@ -1531,10 +1647,10 @@ export default function IntercesionClient({
 
                       <div className="flex-1 flex-grow mb-4">
                         <h3 className="font-serif text-xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2 leading-snug">
-                          {cause.title}
+                          <SearchHighlight text={cause.title} query={intercessionSearch} />
                         </h3>
                         <p className="text-base sm:text-lg text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
-                          {cause.description}
+                          <SearchHighlight text={cause.description} query={intercessionSearch} />
                         </p>
                       </div>
                     </div>
@@ -1591,7 +1707,8 @@ export default function IntercesionClient({
                   </div>
                 );
               })}
-          </div>
+            </div>
+          )}
         </div>
       )}
 

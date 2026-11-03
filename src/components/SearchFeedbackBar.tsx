@@ -1,0 +1,84 @@
+import React from 'react';
+import { Sparkles, X, Loader2 } from 'lucide-react';
+
+interface SearchFeedbackBarProps {
+  totalResults: number;
+  query?: string;
+  category?: string;
+  isPending?: boolean;
+  onClear?: () => void;
+  labelSingular?: string;
+  labelPlural?: string;
+  className?: string;
+}
+
+/**
+ * LumenPax · Barra de Estado y Retroalimentación Visual de Búsqueda
+ * Proporciona confirmación inmediata, conteo claro y flujo visual continuo.
+ */
+export function SearchFeedbackBar({
+  totalResults,
+  query,
+  category,
+  isPending = false,
+  onClear,
+  labelSingular = 'resultado',
+  labelPlural = 'resultados',
+  className = '',
+}: SearchFeedbackBarProps) {
+  const hasQuery = Boolean(query && query.trim().length > 0);
+  const hasCategory = Boolean(category && category !== 'Todos' && category !== 'todos' && category !== 'all');
+
+  if (!hasQuery && !hasCategory && !isPending) {
+    return null;
+  }
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className={`search-status-bar flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#FAF7F0] dark:bg-[#1A1A1D] border border-[#D4AF37]/30 text-xs sm:text-sm text-[#111113] dark:text-[#F4F4F5] shadow-xs transition-all ${className}`}
+    >
+      <div className="flex items-center gap-2 flex-wrap min-w-0">
+        <div className="flex items-center gap-1.5 font-serif font-bold text-[#78530D] dark:text-[#E5C158]">
+          {isPending ? (
+            <Loader2 size={13} className="animate-spin text-[#D4AF37] shrink-0" />
+          ) : (
+            <Sparkles size={13} className="text-[#D4AF37] shrink-0 animate-pulse" />
+          )}
+          <span>
+            {isPending
+              ? 'Buscando...'
+              : `${totalResults} ${totalResults === 1 ? labelSingular : labelPlural}`}
+          </span>
+        </div>
+
+        {hasQuery && (
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-sans font-medium bg-[#78530D]/10 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/20 dark:border-[#D4AF37]/30 truncate max-w-[180px]">
+            &ldquo;{query?.trim()}&rdquo;
+          </span>
+        )}
+
+        {hasCategory && (
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-sans font-medium bg-black/5 dark:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10">
+            {category}
+          </span>
+        )}
+      </div>
+
+      {onClear && (
+        <button
+          type="button"
+          onClick={onClear}
+          className="text-xs font-sans font-semibold text-[#78530D] dark:text-[#E5C158] hover:text-[#523808] dark:hover:text-[#F0D57A] underline cursor-pointer inline-flex items-center gap-1 shrink-0 px-1 py-0.5 transition-colors"
+          title="Limpiar búsqueda y filtros"
+        >
+          <span>Limpiar</span>
+          <X size={12} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+export default SearchFeedbackBar;

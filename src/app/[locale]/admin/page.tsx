@@ -23,6 +23,7 @@ import {
 import { supabase } from '@/lib/supabase';
 import { formatSaintTitle } from '@/lib/saints';
 import LiturgicalImage from '@/components/LiturgicalImage';
+import SearchHighlight from '@/components/SearchHighlight';
 import {
   Dialog,
   DialogContent,
@@ -32,6 +33,7 @@ import {
 } from '@/components/ui/dialog';
 import {
   Search,
+  X,
   Save,
   Check,
   RefreshCw,
@@ -1123,8 +1125,18 @@ export default function BunkerAdminPage() {
                     value={moderationSearch}
                     onChange={(e) => setModerationSearch(e.target.value)}
                     placeholder="Buscar por título, contenido o autor..."
-                    className="w-full bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl pl-9 pr-4 py-2 text-xs outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl pl-9 pr-8 py-2 text-xs outline-none focus:border-[#D4AF37]"
                   />
+                  {moderationSearch && (
+                    <button
+                      type="button"
+                      onClick={() => setModerationSearch('')}
+                      className="absolute right-2.5 top-2.5 text-zinc-500 hover:text-white p-0.5 cursor-pointer"
+                      title="Limpiar búsqueda"
+                    >
+                      <X size={13} />
+                    </button>
+                  )}
                 </div>
 
                 <select
@@ -1149,10 +1161,11 @@ export default function BunkerAdminPage() {
 
             {/* Listado de Intenciones */}
             <div className="space-y-3">
-              {filteredModerationIntentions.map((item) => (
+              {filteredModerationIntentions.map((item, index) => (
                 <div
                   key={item.id}
-                  className={`bg-[#18181B] border rounded-2xl p-5 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+                  style={{ animationDelay: `${Math.min(index * 20, 200)}ms` }}
+                  className={`search-result-item bg-[#18181B] border rounded-2xl p-5 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 ${
                     item.is_global_cause
                       ? 'border-[#D4AF37]/50 shadow-md shadow-[#D4AF37]/5'
                       : !item.is_public
@@ -1191,11 +1204,11 @@ export default function BunkerAdminPage() {
                     </div>
 
                     <h3 className="text-base font-serif font-bold text-[#F4F4F5] truncate">
-                      {item.title}
+                      <SearchHighlight text={item.title || ''} query={moderationSearch} />
                     </h3>
 
                     <p className="text-xs text-zinc-400 line-clamp-2">
-                      {item.description}
+                      <SearchHighlight text={item.description || ''} query={moderationSearch} />
                     </p>
 
                     <div className="flex items-center gap-4 text-xs text-zinc-500 pt-1">
@@ -1503,8 +1516,18 @@ export default function BunkerAdminPage() {
                       value={saintsSearch}
                       onChange={(e) => setSaintsSearch(e.target.value)}
                       placeholder="Buscar por nombre o festividad..."
-                      className="w-full bg-[#18181B] border border-zinc-700 text-[#F4F4F5] rounded-xl pl-9 pr-4 py-2 text-xs outline-none focus:border-[#D4AF37]"
+                      className="w-full bg-[#18181B] border border-zinc-700 text-[#F4F4F5] rounded-xl pl-9 pr-8 py-2 text-xs outline-none focus:border-[#D4AF37]"
                     />
+                    {saintsSearch && (
+                      <button
+                        type="button"
+                        onClick={() => setSaintsSearch('')}
+                        className="absolute right-2.5 top-2.5 text-zinc-500 hover:text-white p-0.5 cursor-pointer"
+                        title="Limpiar búsqueda"
+                      >
+                        <X size={13} />
+                      </button>
+                    )}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
@@ -1537,10 +1560,11 @@ export default function BunkerAdminPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {saints
                     .filter((s) => s.canonical_name.toLowerCase().includes(saintsSearch.toLowerCase()))
-                    .map((saint) => (
+                    .map((saint, index) => (
                       <div
                         key={saint.id}
-                        className="bg-[#18181B] border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between gap-4"
+                        style={{ animationDelay: `${Math.min(index * 20, 200)}ms` }}
+                        className="search-result-item bg-[#18181B] border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between gap-4"
                       >
                         <div className="flex items-start gap-3">
                           {/* Miniatura con arco de Altar rounded-t-full a escala 3:4 */}
@@ -1562,7 +1586,7 @@ export default function BunkerAdminPage() {
                               {saint.category} • {saint.feast_date}
                             </span>
                             <h4 className="text-sm font-serif font-bold text-[#F4F4F5] truncate mt-1">
-                              {saint.canonical_name}
+                              <SearchHighlight text={saint.canonical_name} query={saintsSearch} />
                             </h4>
                           </div>
                         </div>

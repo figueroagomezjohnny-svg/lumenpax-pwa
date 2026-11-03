@@ -22,6 +22,8 @@ import { supabase } from '@/lib/supabase/client';
 import { saveAltarCookie, type CachedAltar } from '@/lib/altarCookie';
 import LiturgyModal from '@/components/LiturgyModal';
 import LiturgicalImage from '@/components/LiturgicalImage';
+import SearchFeedbackBar from '@/components/SearchFeedbackBar';
+import SearchHighlight from '@/components/SearchHighlight';
 import { getCustodyTexts } from '@/lib/custody-i18n';
 import Onboarding from '@/components/Onboarding';
 import DelayedInstallToast from '@/components/DelayedInstallToast';
@@ -2093,9 +2095,21 @@ export default function AltarClient({
                   className="w-full bg-[#E5DFD3] dark:bg-black/50 border border-black/10 dark:border-white/10 rounded-xl pl-9 pr-9 py-2.5 text-sm text-zinc-900 dark:text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#D4AF37]"
                   autoFocus
                 />
-                {isSaintSearchPending && (
+                {isSaintSearchPending ? (
                   <Loader2 size={15} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#D4AF37] animate-spin pointer-events-none" />
-                )}
+                ) : customSaintText ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCustomSaintText('');
+                      startSaintSearchTransition(() => setSaintSearchQuery(''));
+                    }}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-black dark:hover:text-white p-1 cursor-pointer transition-colors"
+                    title="Limpiar búsqueda"
+                  >
+                    <X size={14} />
+                  </button>
+                ) : null}
               </div>
               <button
                 type="submit"
@@ -2108,7 +2122,7 @@ export default function AltarClient({
             
             <div className="overflow-y-auto flex-1 pr-1 flex flex-col gap-2 mb-2">
               <div 
-                className={`grid grid-cols-1 sm:grid-cols-2 gap-2 animate-in fade-in duration-300 transition-opacity ${
+                className={`grid grid-cols-1 sm:grid-cols-2 gap-2 transition-opacity ${
                   isSaintSearchPending ? 'opacity-50' : 'opacity-100'
                 }`}
               >
@@ -2126,40 +2140,71 @@ export default function AltarClient({
                       ? fuzzySearchSaints(dbList, query, locale)
                       : dbList;
 
-                    if (filteredDb.length === 0) {
-                      return (
-                        <div className="col-span-1 sm:col-span-2 text-center py-6 text-xs text-zinc-500 dark:text-zinc-400">
-                          <p className="mb-1 font-medium text-zinc-800 dark:text-zinc-200">No se encontraron resultados en el catálogo</p>
-                          <p>Pulsa &ldquo;Elegir&rdquo; para colocar &ldquo;{customSaintText}&rdquo; como devoción en tu altar.</p>
-                        </div>
-                      );
-                    }
+                    return (
+                      <>
+                        {query && (
+                          <div className="col-span-1 sm:col-span-2">
+                            <SearchFeedbackBar
+                              totalResults={filteredDb.length}
+                              query={query}
+                              isPending={isSaintSearchPending}
+                              onClear={() => {
+                                setCustomSaintText('');
+                                startSaintSearchTransition(() => setSaintSearchQuery(''));
+                              }}
+                              labelSingular="devoción encontrada"
+                              labelPlural="devociones encontradas"
+                            />
+                          </div>
+                        )}
+                        {filteredDb.length === 0 ? (
+                          <div className="col-span-1 sm:col-span-2 text-center py-6 px-3 text-xs text-zinc-500 dark:text-zinc-400 bg-black/5 dark:bg-white/5 rounded-2xl border border-dashed border-black/10 dark:border-white/10 search-result-item">
+                            <p className="mb-1 font-serif text-sm font-bold text-zinc-800 dark:text-zinc-200">
+                              No se encontraron resultados en el catálogo
+                            </p>
+                            <p className="mb-3">
+                              Pulsa &ldquo;Elegir&rdquo; para colocar &ldquo;{customSaintText}&rdquo; como devoción en tu altar.
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => selectSaint(customSaintText.trim())}
+                              className="bg-[#D4AF37] hover:bg-[#ebd074] text-black px-4 py-2 rounded-xl text-xs uppercase tracking-wider font-bold transition-all active:scale-95 cursor-pointer shadow-sm"
+                            >
+                              Elegir &ldquo;{customSaintText.trim()}&rdquo;
+                            </button>
+                          </div>
+                        ) : (
+                          filteredDb.map((saint, index) => {
+                            const trans = saint.saints_translations?.[0];
+                            const title = formatSaintTitle(trans?.title || saint.title, locale);
 
-                    return filteredDb.map((saint) => {
-                      const trans = saint.saints_translations?.[0];
-                      const title = formatSaintTitle(trans?.title || saint.title, locale);
-
-                      return (
-                        <button
-                          key={saint.id}
-                          onClick={() => selectSaint(saint)}
-                          className="p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center gap-2.5 cursor-pointer py-3 h-auto min-h-[48px]"
-                        >
-                          {saint.image_url ? (
-                            <img src={saint.image_url} alt={title} className="w-6 h-6 rounded-full object-cover shrink-0" />
-                          ) : (
-                            <div className="w-6 h-6 rounded-full bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
-                              {saintPickerType === 'patron' ? (
-                                <User size={13} className="text-[#A1A1AA]" />
-                              ) : (
-                                <Crown size={13} className="text-[#A1A1AA]" />
-                              )}
-                            </div>
-                          )}
-                          <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">{title}</span>
-                        </button>
-                      );
-                    });
+                            return (
+                              <button
+                                key={saint.id}
+                                onClick={() => selectSaint(saint)}
+                                style={{ animationDelay: `${Math.min(index * 20, 200)}ms` }}
+                                className="search-result-item p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center gap-2.5 cursor-pointer py-3 h-auto min-h-[48px]"
+                              >
+                                {saint.image_url ? (
+                                  <img src={saint.image_url} alt={title} className="w-6 h-6 rounded-full object-cover shrink-0" />
+                                ) : (
+                                  <div className="w-6 h-6 rounded-full bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+                                    {saintPickerType === 'patron' ? (
+                                      <User size={13} className="text-[#A1A1AA]" />
+                                    ) : (
+                                      <Crown size={13} className="text-[#A1A1AA]" />
+                                    )}
+                                  </div>
+                                )}
+                                <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">
+                                  <SearchHighlight text={title} query={query} />
+                                </span>
+                              </button>
+                            );
+                          })
+                        )}
+                      </>
+                    );
                   }
 
                   const filteredPopular = query
@@ -2168,26 +2213,51 @@ export default function AltarClient({
 
                   if (filteredPopular.length === 0) {
                     return (
-                      <div className="col-span-1 sm:col-span-2 text-center py-6 text-xs text-zinc-500 dark:text-zinc-400">
+                      <div className="col-span-1 sm:col-span-2 text-center py-6 text-xs text-zinc-500 dark:text-zinc-400 search-result-item">
                         <p className="mb-1 font-medium text-zinc-800 dark:text-zinc-200">No se encontraron resultados</p>
                         <p>Pulsa &ldquo;Elegir&rdquo; para colocar &ldquo;{customSaintText}&rdquo; como devoción en tu altar.</p>
                       </div>
                     );
                   }
 
-                  return filteredPopular.map((item) => {
-                    const title = formatSaintTitle(item, locale);
-
-                    return (
-                      <button
-                        key={item}
-                        onClick={() => selectSaint(item)}
-                        className="p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center justify-between cursor-pointer py-3 h-auto min-h-[48px]"
-                      >
-                        <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">{title}</span>
-                      </button>
-                    );
-                  });
+                  return (
+                    <>
+                      {query && (
+                        <div className="col-span-1 sm:col-span-2">
+                          <SearchFeedbackBar
+                            totalResults={filteredPopular.length}
+                            query={query}
+                            isPending={isSaintSearchPending}
+                            onClear={() => {
+                              setCustomSaintText('');
+                              startSaintSearchTransition(() => setSaintSearchQuery(''));
+                            }}
+                            labelSingular="devoción encontrada"
+                            labelPlural="devociones encontradas"
+                          />
+                        </div>
+                      )}
+                      {filteredPopular.map((item, index) => (
+                        <button
+                          key={item}
+                          onClick={() => selectSaint(item)}
+                          style={{ animationDelay: `${Math.min(index * 20, 200)}ms` }}
+                          className="search-result-item p-3 text-left rounded-xl bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#D4AF37]/20 border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/60 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 transition-all active:scale-95 flex items-center gap-2 cursor-pointer py-3 h-auto min-h-[48px]"
+                        >
+                          <div className="w-6 h-6 rounded-full bg-[#18181B] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+                            {saintPickerType === 'patron' ? (
+                              <User size={13} className="text-[#A1A1AA]" />
+                            ) : (
+                              <Crown size={13} className="text-[#A1A1AA]" />
+                            )}
+                          </div>
+                          <span className="line-clamp-2 whitespace-normal text-left leading-snug flex-1">
+                            <SearchHighlight text={item} query={query} />
+                          </span>
+                        </button>
+                      ))}
+                    </>
+                  );
                 })()}
               </div>
             </div>

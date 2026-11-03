@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
-import { Share2, Heart, Plus, X, Flame, CalendarClock, Loader2, Trash2, ShieldAlert, Bell } from 'lucide-react'
+import { Share2, Heart, Plus, X, Flame, CalendarClock, Loader2, Trash2, ShieldAlert, Bell, Search, Filter } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import RosaryIcon from '@/components/RosaryIcon'
@@ -14,6 +14,8 @@ import ReminderConsentModal from '@/components/ReminderConsentModal'
 import { getClientUserToken } from '@/lib/altarSync'
 import { useScrollLock } from '@/lib/scrollLock'
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation'
+import SearchFeedbackBar from '@/components/SearchFeedbackBar'
+import SearchHighlight from '@/components/SearchHighlight'
 
 interface Intention {
   id: string;
@@ -144,6 +146,10 @@ export default function ComunidadClient({
   // Parámetro de intercesión compartido (?id=...) y aviso Toast
   const [highlightedId, setHighlightedId] = useState<string | null>(initialIntentionId || null)
   const [toastMessage, setToastMessage] = useState<string | null>(null)
+  
+  // Búsqueda y Filtros Comunitarios
+  const [communitySearch, setCommunitySearch] = useState("")
+  const [communityCatFilter, setCommunityCatFilter] = useState("all")
   
   // Modal de acción solidaria (acompañar intención)
   const [activeIntention, setActiveIntention] = useState<Intention | null>(null)
@@ -462,6 +468,39 @@ export default function ComunidadClient({
   const sortedCommunityList = [...communityList].sort((a, b) => (b.prayers_count || 0) - (a.prayers_count || 0));
   const myIntentionsList = intentions.filter(item => item.user_token && item.user_token === userToken);
 
+  const filteredCommunityList = useMemo(() => {
+    let list = sortedCommunityList;
+    if (communityCatFilter !== 'all') {
+      list = list.filter((item) => item.category_key === communityCatFilter);
+    }
+    const q = communitySearch.trim().toLowerCase();
+    if (q) {
+      list = list.filter((item) => {
+        const title = (item.title || '').toLowerCase();
+        const desc = (item.description || item.text || '').toLowerCase();
+        const author = (item.author || '').toLowerCase();
+        return title.includes(q) || desc.includes(q) || author.includes(q);
+      });
+    }
+    return list;
+  }, [sortedCommunityList, communityCatFilter, communitySearch]);
+
+  const filteredMyIntentionsList = useMemo(() => {
+    let list = myIntentionsList;
+    if (communityCatFilter !== 'all') {
+      list = list.filter((item) => item.category_key === communityCatFilter);
+    }
+    const q = communitySearch.trim().toLowerCase();
+    if (q) {
+      list = list.filter((item) => {
+        const title = (item.title || '').toLowerCase();
+        const desc = (item.description || item.text || '').toLowerCase();
+        return title.includes(q) || desc.includes(q);
+      });
+    }
+    return list;
+  }, [myIntentionsList, communityCatFilter, communitySearch]);
+
   return (
     <main className="min-h-[100dvh] flex flex-col font-sans bg-background text-text-main p-4 pb-28 transition-colors duration-300">
       {/* Header */}
@@ -519,7 +558,7 @@ export default function ComunidadClient({
         </TabsList>
 
         {/* Botón de ancho completo limpio para Nueva Petición */}
-        <div className="w-full max-w-md mb-6">
+        <div className="w-full max-w-md mb-4">
           <button
             type="button"
             onClick={() => setIsCreating(true)}
@@ -528,6 +567,71 @@ export default function ComunidadClient({
             <Plus size={18} strokeWidth={2.5} />
             <span>{(dict.Community?.new_petition || "Nueva Petición").replace(/^\+\s*/, '')}</span>
           </button>
+        </div>
+
+        {/* Barra de Búsqueda y Filtros de la Comunidad */}
+        <div className="w-full max-w-md mb-5 flex flex-col gap-2.5">
+          <div className="relative">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500 pointer-events-none" size={16} />
+            <input
+              type="text"
+              value={communitySearch}
+              onChange={(e) => setCommunitySearch(e.target.value)}
+              placeholder="Buscar peticiones por intención o autor..."
+              className="w-full bg-[#EAE4D7] dark:bg-[#1E1E22] text-text-main text-sm border border-black/10 dark:border-white/10 rounded-xl pl-9 pr-9 py-2.5 outline-none placeholder:text-zinc-500 focus:border-[#D4AF37] transition-colors"
+            />
+            {communitySearch && (
+              <button
+                type="button"
+                onClick={() => setCommunitySearch('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-black dark:hover:text-white p-1 cursor-pointer transition-colors"
+                title="Limpiar búsqueda"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+
+          {/* Filtros de Categoría */}
+          <div className="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            <button
+              type="button"
+              onClick={() => setCommunityCatFilter('all')}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                communityCatFilter === 'all'
+                  ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-black shadow-xs'
+                  : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]'
+              }`}
+            >
+              Todas
+            </button>
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setCommunityCatFilter(cat.id)}
+                className={`px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                  communityCatFilter === cat.id
+                    ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-black shadow-xs'
+                    : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]'
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+
+          <SearchFeedbackBar
+            totalResults={filteredCommunityList.length}
+            query={communitySearch}
+            category={communityCatFilter !== 'all' ? categories.find(c => c.id === communityCatFilter)?.label : undefined}
+            onClear={() => {
+              setCommunitySearch('');
+              setCommunityCatFilter('all');
+            }}
+            labelSingular="petición"
+            labelPlural="peticiones"
+          />
         </div>
 
         {/* PESTAÑA: MIS INTENCIONES */}
@@ -542,8 +646,24 @@ export default function ComunidadClient({
                 + {(dict.Community?.new_petition || "Nueva Petición").replace(/^\+\s*/, '')}
               </button>
             </div>
+          ) : filteredMyIntentionsList.length === 0 ? (
+            <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/5 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm search-result-item">
+              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37]">
+                <Search size={22} className="opacity-80" />
+              </div>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 font-serif">
+                No tienes peticiones que coincidan con &ldquo;{communitySearch}&rdquo;.
+              </p>
+              <button
+                type="button"
+                onClick={() => { setCommunitySearch(''); setCommunityCatFilter('all'); }}
+                className="px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
+              >
+                Limpiar filtros
+              </button>
+            </div>
           ) : (
-            myIntentionsList.map((item) => {
+            filteredMyIntentionsList.map((item, index) => {
               const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
               const intentionTitle = item.title || item.description || 'Intención de oración';
               const shareUrl = `${origin}/${locale}/comunidad?id=${item.id}`;
@@ -571,6 +691,8 @@ export default function ComunidadClient({
                   onDelete={() => handleDeleteIntention(item.id)}
                   isDeleting={deletingId === item.id}
                   isHighlighted={highlightedId === item.id}
+                  searchQuery={communitySearch}
+                  animationIndex={index}
                   locale={locale}
                 />
               );
@@ -596,8 +718,24 @@ export default function ComunidadClient({
                 + {(dict.Community?.new_petition || "Nueva Petición").replace(/^\+\s*/, '')}
               </button>
             </div>
+          ) : filteredCommunityList.length === 0 ? (
+            <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/5 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm search-result-item">
+              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37]">
+                <Search size={22} className="opacity-80" />
+              </div>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400 font-serif">
+                No se encontraron peticiones en la comunidad para &ldquo;{communitySearch}&rdquo;.
+              </p>
+              <button
+                type="button"
+                onClick={() => { setCommunitySearch(''); setCommunityCatFilter('all'); }}
+                className="px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
+              >
+                Limpiar búsqueda
+              </button>
+            </div>
           ) : (
-            sortedCommunityList.map((item) => {
+            filteredCommunityList.map((item, index) => {
               const isGrace = Boolean(item.is_granted || grantedIds.includes(item.id) || item.category_key === 'thanksgiving');
               const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
               const intentionTitle = item.title || item.description || 'Intención de oración';
@@ -631,6 +769,8 @@ export default function ComunidadClient({
                   isGrace={isGrace}
                   canDeclareGrace={isMyIntention}
                   onDeclareGrace={() => handleDeclareGrace(item.id)}
+                  searchQuery={communitySearch}
+                  animationIndex={index}
                   locale={locale}
                 />
               );
@@ -968,6 +1108,8 @@ function IntentionCard({
   isGrace,
   canDeclareGrace,
   onDeclareGrace,
+  searchQuery,
+  animationIndex,
   locale = 'es',
 }: { 
   id?: string,
@@ -992,6 +1134,8 @@ function IntentionCard({
   isGrace?: boolean,
   canDeclareGrace?: boolean,
   onDeclareGrace?: () => void,
+  searchQuery?: string,
+  animationIndex?: number,
   locale?: string,
 }) {
   const cat = categories.find(c => c.id === categoryKey);
@@ -1000,7 +1144,8 @@ function IntentionCard({
   return (
     <div 
       id={id ? `intention-card-${id}` : undefined}
-      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 flex flex-col justify-between h-full relative overflow-hidden group shadow-sm transition-all duration-500 ${
+      style={animationIndex !== undefined ? { animationDelay: `${Math.min(animationIndex * 25, 250)}ms` } : undefined}
+      className={`search-result-item bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 flex flex-col justify-between h-full relative overflow-hidden group shadow-sm transition-all duration-500 ${
         isGrace
           ? 'border border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.18)] ring-1 ring-[#D4AF37]/35'
           : isHighlighted
@@ -1065,12 +1210,12 @@ function IntentionCard({
         <div className="flex-1 flex-grow mb-3">
           {title && title !== text && (
             <h4 className="text-lg font-semibold text-[#18181B] dark:text-[#F4F4F5] mt-1 mb-1">
-              {title}
+              <SearchHighlight text={title} query={searchQuery} />
             </h4>
           )}
           
           <p className="text-lg leading-relaxed italic text-[#18181B] dark:text-[#F4F4F5] font-serif">
-            &quot;{text}&quot;
+            &quot;<SearchHighlight text={text} query={searchQuery} />&quot;
           </p>
         </div>
 

@@ -16,10 +16,13 @@ import {
   Pause,
   Volume2,
   Loader2,
-  Shield
+  Shield,
+  Sparkles
 } from 'lucide-react'
 import type { DailyLiturgy } from '@/lib/liturgy'
 import LiturgyModal from '@/components/LiturgyModal'
+import SearchFeedbackBar from '@/components/SearchFeedbackBar'
+import SearchHighlight from '@/components/SearchHighlight'
 import {
   type SaintRecord,
   CATEGORY_LABELS,
@@ -174,6 +177,9 @@ export default function SantoralClient({
   const [search, setSearch] = useState("");
   const [isPending, startTransition] = useTransition();
   const [category, setCategory] = useState("Todos");
+  const [prayerSearchInput, setPrayerSearchInput] = useState("");
+  const [prayerSearch, setPrayerSearch] = useState("");
+  const [isPrayerPending, startPrayerTransition] = useTransition();
   const [visibleCount, setVisibleCount] = useState(24);
   const [selectedCatechismPrayer, setSelectedCatechismPrayer] = useState<CatechismPrayer | null>(null);
   const [selectedPsalm, setSelectedPsalm] = useState<RefugePsalm | null>(null);
@@ -441,6 +447,58 @@ export default function SantoralClient({
     });
   };
 
+  const handlePrayerSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const val = e.target.value;
+    setPrayerSearchInput(val);
+    startPrayerTransition(() => {
+      setPrayerSearch(val);
+    });
+  };
+
+  const handleClearPrayerSearch = () => {
+    setPrayerSearchInput("");
+    startPrayerTransition(() => {
+      setPrayerSearch("");
+    });
+  };
+
+  const filteredCatechismPrayers = useMemo(() => {
+    const q = prayerSearch.trim().toLowerCase();
+    if (!q) return CATECHISM_PRAYERS;
+    return CATECHISM_PRAYERS.filter((p) => {
+      const trans = getCatechismPrayerData(p.id, locale);
+      const title = (trans?.title || p.canonical_name).toLowerCase();
+      const latin = (p.latin_name || '').toLowerCase();
+      const content = (trans?.content || '').toLowerCase();
+      return title.includes(q) || latin.includes(q) || content.includes(q);
+    });
+  }, [prayerSearch, locale]);
+
+  const filteredYouthPrayers = useMemo(() => {
+    const q = prayerSearch.trim().toLowerCase();
+    if (!q) return YOUTH_PASTORAL_PRAYERS;
+    return YOUTH_PASTORAL_PRAYERS.filter((p) => {
+      const trans = getCatechismPrayerData(p.id, locale);
+      const title = (trans?.title || p.canonical_name).toLowerCase();
+      const latin = (p.latin_name || '').toLowerCase();
+      const content = (trans?.content || '').toLowerCase();
+      return title.includes(q) || latin.includes(q) || content.includes(q);
+    });
+  }, [prayerSearch, locale]);
+
+  const filteredRefugePsalms = useMemo(() => {
+    const q = prayerSearch.trim().toLowerCase();
+    const list = REFUGE_PSALMS[locale] || REFUGE_PSALMS.es;
+    if (!q) return list;
+    return list.filter((p) => {
+      const title = p.title.toLowerCase();
+      const latin = p.latinTitle.toLowerCase();
+      const sub = p.subtitle.toLowerCase();
+      const ant = (p.antiphon || '').toLowerCase();
+      return title.includes(q) || latin.includes(q) || sub.includes(q) || ant.includes(q);
+    });
+  }, [prayerSearch, locale]);
+
   return (
     <main className="flex-1 flex flex-col font-sans bg-background text-text-main p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full transition-colors duration-300 pb-28">
       {/* Header */}
@@ -540,6 +598,20 @@ export default function SantoralClient({
                 );
               })}
             </div>
+
+            {/* Barra de Retroalimentación Visual de Búsqueda y Filtros */}
+            <SearchFeedbackBar
+              totalResults={filteredSaints.length}
+              query={search}
+              category={category}
+              isPending={isPending}
+              onClear={() => {
+                handleClearSearch();
+                setCategory('Todos');
+              }}
+              labelSingular={sDict.saint_singular || "santo o advocación"}
+              labelPlural={sDict.saint_plural || "santos y devociones"}
+            />
           </div>
 
           {/* Tarjeta Principal "Hoy en la Iglesia Católica": Conexión en vivo API Calapi + saints_catalog */}
@@ -746,7 +818,7 @@ export default function SantoralClient({
             className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6 animate-in fade-in duration-300 transition-opacity ${isPending ? 'opacity-50' : 'opacity-100'
               }`}
           >
-            {filteredSaints.slice(0, visibleCount).map((s) => {
+            {filteredSaints.slice(0, visibleCount).map((s, index) => {
               const trans = s.saints_translations?.[0];
               const title = formatSaintTitle(trans?.title || s.title, locale);
               const patronage = trans?.patronage || s.patronage;
@@ -760,7 +832,8 @@ export default function SantoralClient({
                 <Link
                   key={s.id}
                   href={`/${locale}/santoral/${s.id}`}
-                  className={`group flex items-start justify-between p-4 rounded-xl cursor-pointer hover:bg-black/5 dark:hover:bg-[#1c1c1e] transition-all active:scale-[0.99] ${isLocal
+                  style={{ animationDelay: `${Math.min(index * 25, 250)}ms` }}
+                  className={`search-result-item group flex items-start justify-between p-4 rounded-xl cursor-pointer hover:bg-black/5 dark:hover:bg-[#1c1c1e] transition-all active:scale-[0.99] ${isLocal
                     ? 'bg-gradient-to-r from-[#EAE4D7] dark:from-[#1c1c1e] to-background dark:to-[#121214] border-l-2 border-l-[#D4AF37] border-y border-r border-black/5 dark:border-white/5 shadow-md'
                     : 'bg-[#F3EFE6] dark:bg-[#171719] border border-black/5 dark:border-white/[0.02]'
                     }`}
@@ -768,7 +841,7 @@ export default function SantoralClient({
                   <div className="flex flex-col gap-1.5 flex-1 min-w-0 pr-2">
                     <div className="flex items-start justify-between gap-2">
                       <h3 className={`font-serif text-base transition-colors line-clamp-2 leading-snug ${isLocal ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37]'}`}>
-                        {title}
+                        <SearchHighlight text={title} query={search} />
                       </h3>
                       <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] shrink-0 bg-[#D4AF37]/10 px-2.5 py-1 rounded-full border border-[#D4AF37]/20 mt-0.5 inline-flex items-center justify-center text-center leading-none">
                         {feastDate}
@@ -781,7 +854,7 @@ export default function SantoralClient({
                         <>
                           <span className="w-1 h-1 rounded-full bg-zinc-400"></span>
                           <span className="italic text-zinc-700 dark:text-zinc-300">
-                            {patronage}
+                            <SearchHighlight text={patronage} query={search} />
                           </span>
                         </>
                       )}
@@ -881,8 +954,66 @@ export default function SantoralClient({
 
       {/* FLUJO 2: ÁREA DE ORACIONES EN 3 MÓDULOS INDEPENDIENTES Y DIFERENCIADOS */}
       {activeTab === 'catecismo' && (
-        <div className="flex flex-col gap-8 animate-in fade-in duration-300">
+        <div className="flex flex-col gap-6 animate-in fade-in duration-300">
+          {/* Barra de búsqueda exclusiva para oraciones y salmos */}
+          <div className="flex flex-col gap-3">
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-[#27272A] dark:text-[#D4D4D8] pointer-events-none" size={18} />
+              <input
+                type="text"
+                placeholder={sDict.search_prayers_placeholder || "Buscar oración del catecismo o salmo de refugio..."}
+                value={prayerSearchInput}
+                onChange={handlePrayerSearchChange}
+                className="w-full bg-[#EAE4D7] dark:bg-[#27272A] text-text-main text-base border border-black/10 dark:border-transparent rounded-2xl pl-11 pr-11 py-3 outline-none placeholder:text-[#27272A]/70 dark:placeholder:text-[#D4D4D8]/70 focus:border-[#D4AF37]/50 transition-colors"
+              />
+              {isPrayerPending ? (
+                <Loader2 size={18} className="absolute right-4 top-1/2 -translate-y-1/2 text-[#D4AF37] animate-spin pointer-events-none" />
+              ) : prayerSearchInput ? (
+                <button
+                  type="button"
+                  onClick={handleClearPrayerSearch}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5] p-1 cursor-pointer transition-colors"
+                  title="Limpiar búsqueda"
+                >
+                  <X size={16} />
+                </button>
+              ) : null}
+            </div>
+
+            <SearchFeedbackBar
+              totalResults={filteredCatechismPrayers.length + filteredYouthPrayers.length + filteredRefugePsalms.length}
+              query={prayerSearch}
+              isPending={isPrayerPending}
+              onClear={handleClearPrayerSearch}
+              labelSingular="oración o salmo"
+              labelPlural="oraciones y salmos"
+            />
+          </div>
+
+          {/* EMPTY STATE PARA BÚSQUEDA DE ORACIONES Y SALMOS */}
+          {prayerSearch && (filteredCatechismPrayers.length + filteredYouthPrayers.length + filteredRefugePsalms.length === 0) && (
+            <div className="py-12 px-4 text-center flex flex-col items-center max-w-sm mx-auto search-result-item">
+              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center mb-3 text-[#78540B] dark:text-[#D4AF37]">
+                <Search size={22} className="opacity-80" />
+              </div>
+              <h3 className="font-serif text-base font-bold text-zinc-900 dark:text-zinc-100 mb-1.5">
+                No se encontraron oraciones o salmos
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-serif leading-relaxed">
+                No encontramos coincidencias para &ldquo;{prayerSearch}&rdquo;. Intenta con otro término (ej. Padre Nuestro, Credo, Salmo 23, Ángel de Dios).
+              </p>
+              <button
+                type="button"
+                onClick={handleClearPrayerSearch}
+                className="mt-4 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
+              >
+                Limpiar búsqueda
+              </button>
+            </div>
+          )}
+
           {/* MÓDULO 1 — ORACIONES FUNDAMENTALES DEL CATECISMO */}
+          {filteredCatechismPrayers.length > 0 && (
           <section aria-labelledby="catecismo-heading" className="flex flex-col gap-3">
             <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D6CFC2] dark:border-[#3F3F46] shadow-sm">
               <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
@@ -902,7 +1033,7 @@ export default function SantoralClient({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6 mt-1">
-              {CATECHISM_PRAYERS.map((prayer) => {
+              {filteredCatechismPrayers.map((prayer, index) => {
                 const trans = getCatechismPrayerData(prayer.id, locale);
                 const title = trans?.title || prayer.canonical_name;
                 const content = trans?.content || '';
@@ -915,7 +1046,8 @@ export default function SantoralClient({
                   <div
                     key={prayer.id}
                     onClick={() => setSelectedCatechismPrayer(prayer)}
-                    className="group p-5 rounded-2xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D6CFC2] dark:border-[#3F3F46] hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col justify-between gap-3 text-left"
+                    style={{ animationDelay: `${Math.min(index * 25, 200)}ms` }}
+                    className="search-result-item group p-5 rounded-2xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D6CFC2] dark:border-[#3F3F46] hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col justify-between gap-3 text-left"
                   >
                     {/* Cabecera Vertical de Ancho Completo (Sin Aplastamiento) */}
                     <div className="flex flex-col items-start gap-2 w-full">
@@ -926,7 +1058,7 @@ export default function SantoralClient({
 
                       {/* Línea 2: Título Completo de la Oración */}
                       <h3 className="w-full text-xl font-serif font-semibold leading-snug text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] transition-colors">
-                        {title}
+                        <SearchHighlight text={title} query={prayerSearch} />
                       </h3>
 
                       {/* Línea 3: Insignia Latina e Invocación */}
@@ -994,21 +1126,25 @@ export default function SantoralClient({
               })}
             </div>
           </section>
+          )}
 
           {/* Umbral Espacial Arquitectónico (Tadao Ando & Rafael Moneo): Separación Módulo 1 y 2 */}
-          <div className="mt-14 mb-8 pt-8 relative flex items-center justify-center w-full" aria-hidden="true">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full h-px bg-gradient-to-r from-transparent via-[#78530D]/30 dark:via-[#D4AF37]/35 to-transparent" />
+          {!prayerSearch && (
+            <div className="mt-14 mb-8 pt-8 relative flex items-center justify-center w-full" aria-hidden="true">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full h-px bg-gradient-to-r from-transparent via-[#78530D]/30 dark:via-[#D4AF37]/35 to-transparent" />
+              </div>
+              <div className="relative px-5 bg-background flex items-center justify-center">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-[#78530D] dark:text-[#E5C158]">
+                  <rect x="7" y="1" width="2" height="14" rx="0.5" fill="currentColor" />
+                  <rect x="2" y="5" width="12" height="2" rx="0.5" fill="currentColor" />
+                </svg>
+              </div>
             </div>
-            <div className="relative px-5 bg-background flex items-center justify-center">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-[#78530D] dark:text-[#E5C158]">
-                <rect x="7" y="1" width="2" height="14" rx="0.5" fill="currentColor" />
-                <rect x="2" y="5" width="12" height="2" rx="0.5" fill="currentColor" />
-              </svg>
-            </div>
-          </div>
+          )}
 
           {/* MÓDULO 2 — JÓVENES Y VIDA ESTUDIANTIL (PASTORAL EDUCATIVA) */}
+          {filteredYouthPrayers.length > 0 && (
           <section aria-labelledby="youth-pastoral-heading" className="flex flex-col gap-3">
             <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D6CFC2] dark:border-[#3F3F46] shadow-sm">
               <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
@@ -1028,7 +1164,7 @@ export default function SantoralClient({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:gap-6 mt-1">
-              {YOUTH_PASTORAL_PRAYERS.map((prayer) => {
+              {filteredYouthPrayers.map((prayer, index) => {
                 const trans = getCatechismPrayerData(prayer.id, locale);
                 const title = trans?.title || prayer.canonical_name;
                 const content = trans?.content || '';
@@ -1038,9 +1174,10 @@ export default function SantoralClient({
                   <div
                     key={prayer.id}
                     onClick={() => setSelectedCatechismPrayer(prayer)}
+                    style={{ animationDelay: `${Math.min(index * 25, 200)}ms` }}
                     role="button"
                     tabIndex={0}
-                    className="group p-5 rounded-2xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D6CFC2] dark:border-[#3F3F46] hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col justify-between gap-3 text-left"
+                    className="search-result-item group p-5 rounded-2xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D6CFC2] dark:border-[#3F3F46] hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col justify-between gap-3 text-left"
                   >
                     {/* Cabecera Vertical de Ancho Completo (Sin Aplastamiento) */}
                     <div className="flex flex-col items-start gap-2 w-full">
@@ -1051,7 +1188,7 @@ export default function SantoralClient({
 
                       {/* Línea 2: Título Completo de la Oración */}
                       <h3 className="w-full text-xl font-serif font-semibold leading-snug text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] transition-colors">
-                        {title}
+                        <SearchHighlight text={title} query={prayerSearch} />
                       </h3>
 
                       {/* Línea 3: Autor y Tema */}
@@ -1089,21 +1226,25 @@ export default function SantoralClient({
               })}
             </div>
           </section>
+          )}
 
           {/* Umbral Espacial Arquitectónico (Tadao Ando & Rafael Moneo): Separación Módulo 2 y 3 */}
-          <div className="mt-14 mb-8 pt-8 relative flex items-center justify-center w-full" aria-hidden="true">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full h-px bg-gradient-to-r from-transparent via-[#78530D]/30 dark:via-[#D4AF37]/35 to-transparent" />
+          {!prayerSearch && (
+            <div className="mt-14 mb-8 pt-8 relative flex items-center justify-center w-full" aria-hidden="true">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full h-px bg-gradient-to-r from-transparent via-[#78530D]/30 dark:via-[#D4AF37]/35 to-transparent" />
+              </div>
+              <div className="relative px-5 bg-background flex items-center justify-center">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-[#78530D] dark:text-[#E5C158]">
+                  <rect x="7" y="1" width="2" height="14" rx="0.5" fill="currentColor" />
+                  <rect x="2" y="5" width="12" height="2" rx="0.5" fill="currentColor" />
+                </svg>
+              </div>
             </div>
-            <div className="relative px-5 bg-background flex items-center justify-center">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-[#78530D] dark:text-[#E5C158]">
-                <rect x="7" y="1" width="2" height="14" rx="0.5" fill="currentColor" />
-                <rect x="2" y="5" width="12" height="2" rx="0.5" fill="currentColor" />
-              </svg>
-            </div>
-          </div>
+          )}
 
           {/* MÓDULO 3 — SALMOS DE REFUGIO Y FORTALEZA */}
+          {filteredRefugePsalms.length > 0 && (
           <section aria-labelledby="refuge-psalms-heading" className="flex flex-col gap-3">
             <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D6CFC2] dark:border-[#3F3F46] shadow-sm">
               <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
@@ -1123,13 +1264,14 @@ export default function SantoralClient({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6 mt-1">
-              {(REFUGE_PSALMS[locale] || REFUGE_PSALMS.es).map((psalm) => (
+              {filteredRefugePsalms.map((psalm, index) => (
                 <div
                   key={psalm.id}
                   onClick={() => setSelectedPsalm(psalm)}
+                  style={{ animationDelay: `${Math.min(index * 25, 200)}ms` }}
                   role="button"
                   tabIndex={0}
-                  className="group p-5 rounded-2xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D6CFC2] dark:border-[#3F3F46] hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col justify-between gap-3 text-left"
+                  className="search-result-item group p-5 rounded-2xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D6CFC2] dark:border-[#3F3F46] hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col justify-between gap-3 text-left"
                 >
                   {/* Cabecera Vertical de Ancho Completo */}
                   <div className="flex flex-col items-start gap-2 w-full">
@@ -1140,7 +1282,7 @@ export default function SantoralClient({
 
                     {/* Línea 2: Título Completo */}
                     <h3 className="w-full text-xl font-serif font-semibold leading-snug text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] transition-colors">
-                      {psalm.title}
+                      <SearchHighlight text={psalm.title} query={prayerSearch} />
                     </h3>
 
                     {/* Línea 3: Título Latino y Subtítulo */}
@@ -1177,6 +1319,7 @@ export default function SantoralClient({
               ))}
             </div>
           </section>
+          )}
         </div>
       )}
 
