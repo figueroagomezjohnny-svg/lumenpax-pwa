@@ -1299,19 +1299,26 @@ export default function AltarClient({
                   xmlns="http://www.w3.org/2000/svg" 
                   style={{ width: '270px', height: '366px', overflow: 'visible' }}
                   className="w-[270px] h-[366px] sm:w-[320px] sm:h-[434px] max-w-none select-none pointer-events-none origin-bottom"
-                  aria-label="Cruz Monumental de dos tablas puras con sombra proyectada arquitectónica y hendidura de luz viva inspirada en Tadao Ando y Rafael Moneo"
+                  aria-label="Cruz Monumental de dos tablas puras con luz solar del Espíritu Santo filtrándose y sombra proyectada áurea inspirada en Tadao Ando y Rafael Moneo"
                 >
                   <defs>
-                    {/* FILTRO DE SOMBRA PROYECTADA ARQUITECTÓNICA (Modo Claro) */}
-                    <filter id="altar-cast-shadow-light" x="-30%" y="-20%" width="160%" height="160%">
-                      <feDropShadow dx="0" dy="12" stdDeviation="10" floodColor="#261A0E" floodOpacity="0.22" />
-                      <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#261A0E" floodOpacity="0.14" />
+                    {/* FILTRO DE SOMBRA PROYECTADA SOLAR ÁUREA (Modo Claro - Luz Amarilla del Sol) */}
+                    <filter id="altar-cast-shadow-light" x="-40%" y="-30%" width="180%" height="180%">
+                      <feDropShadow dx="0" dy="0" stdDeviation="14" floodColor="#F59E0B" floodOpacity="0.55" />
+                      <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#D97706" floodOpacity="0.45" />
+                      <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#B45309" floodOpacity="0.35" />
                     </filter>
 
-                    {/* FILTRO DE SOMBRA PROYECTADA ARQUITECTÓNICA (Modo Oscuro) */}
-                    <filter id="altar-cast-shadow-dark" x="-30%" y="-20%" width="160%" height="160%">
-                      <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#000000" floodOpacity="0.65" />
-                      <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#000000" floodOpacity="0.40" />
+                    {/* FILTRO DE SOMBRA PROYECTADA SOLAR ÁUREA (Modo Oscuro - Luz Amarilla del Sol) */}
+                    <filter id="altar-cast-shadow-dark" x="-40%" y="-30%" width="180%" height="180%">
+                      <feDropShadow dx="0" dy="0" stdDeviation="16" floodColor="#F59E0B" floodOpacity="0.75" />
+                      <feDropShadow dx="0" dy="12" stdDeviation="14" floodColor="#D4AF37" floodOpacity="0.60" />
+                      <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#B45309" floodOpacity="0.45" />
+                    </filter>
+
+                    {/* FILTRO DE DIFUSIÓN DEL HALO SOLAR */}
+                    <filter id="solar-halo-diffuse" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="14" />
                     </filter>
 
                     {/* FILTRO DE RESPLANDOR ÓPTICO INTERIOR DE LA INCISIÓN */}
@@ -1322,6 +1329,31 @@ export default function AltarClient({
                         <feMergeNode in="SourceGraphic" />
                       </feMerge>
                     </filter>
+
+                    {/* HALO SOLAR DEL ESPÍRITU SANTO (Luz Amarilla del Sol Filtrándose) */}
+                    <radialGradient id="solar-holy-spirit-halo" cx="140" cy="116" r="140" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.95" />
+                      <stop offset="18%" stopColor="#FEF08A" stopOpacity="0.78" />
+                      <stop offset="38%" stopColor="#F59E0B" stopOpacity="0.50" />
+                      <stop offset="65%" stopColor="#D97706" stopOpacity="0.25" />
+                      <stop offset="85%" stopColor="#B45309" stopOpacity="0.08" />
+                      <stop offset="100%" stopColor="#B45309" stopOpacity="0" />
+                    </radialGradient>
+
+                    {/* AURA EXPANSIVA DE LUZ SOLAR FILTRADA */}
+                    <radialGradient id="solar-wide-ambience" cx="140" cy="116" r="190" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.60" />
+                      <stop offset="30%" stopColor="#FBBF24" stopOpacity="0.38" />
+                      <stop offset="65%" stopColor="#F59E0B" stopOpacity="0.16" />
+                      <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+                    </radialGradient>
+
+                    {/* HACES ETÉREOS DE LUZ SOLAR */}
+                    <linearGradient id="solar-ray-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.65" />
+                      <stop offset="45%" stopColor="#FEF08A" stopOpacity="0.30" />
+                      <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+                    </linearGradient>
 
                     {/* GRADIENTES MODO CLARO (Nogal Sagrado y Bronce Catedralicio) */}
                     <linearGradient id="board-v-light" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -1351,6 +1383,25 @@ export default function AltarClient({
                       <stop offset="100%" stopColor="#0D0D0F" />
                     </linearGradient>
                   </defs>
+
+                  {/* ════════════════════════════════════════════════════════
+                      0. HALO SOLAR DEL ESPÍRITU SANTO (Luz del Sol Filtrándose)
+                     ════════════════════════════════════════════════════════ */}
+                  <g className="pointer-events-none select-none">
+                    {/* Aureola Solar de Ambiente Sacro */}
+                    <circle cx="140" cy="116" r="150" fill="url(#solar-wide-ambience)" filter="url(#solar-halo-diffuse)" opacity="0.90" />
+                    {/* Núcleo Solar Radiante del Espíritu Santo */}
+                    <circle cx="140" cy="116" r="105" fill="url(#solar-holy-spirit-halo)" filter="url(#solar-halo-diffuse)" opacity="0.95" />
+                    {/* Haces etéreos de luz solar que se filtran a través del espacio */}
+                    <g filter="url(#solar-halo-diffuse)" opacity="0.38">
+                      <polygon points="140,116 20,10 60,0" fill="url(#solar-ray-1)" />
+                      <polygon points="140,116 260,10 220,0" fill="url(#solar-ray-1)" />
+                      <polygon points="140,116 5,210 15,250" fill="url(#solar-ray-1)" />
+                      <polygon points="140,116 275,210 265,250" fill="url(#solar-ray-1)" />
+                      <polygon points="140,116 0,110 0,122" fill="url(#solar-ray-1)" />
+                      <polygon points="140,116 280,110 280,122" fill="url(#solar-ray-1)" />
+                    </g>
+                  </g>
 
                   {/* ════════════════════════════════════════════════════════
                       MODO CLARO (PERGAMINO) - SOMBRA PROYECTADA + LUZ VIVA
