@@ -1291,16 +1291,28 @@ export default function AltarClient({
 
             {/* SANTUARIO PRINCIPAL DEL ALTAR (Eje Monumental Tadao Ando & Rafael Moneo) */}
             <div className="relative z-10 w-full max-w-lg mx-auto flex flex-col items-center pt-2">
-              {/* Cruz Monumental de Dos Tablas con Luz Dorada Viva (Sin Sombras Difusas) */}
-              <div className="relative flex justify-center items-center w-full z-10 -mb-10 sm:-mb-16 md:-mb-24">
+              {/* Cruz Monumental de Dos Tablas con Luz Cenital, Sombra Proyectada y Resplandor Áureo */}
+              <div className="relative flex justify-center items-center w-full z-10 -mb-10 sm:-mb-16 lg:-mb-24">
                 <svg 
                   viewBox="0 0 280 380" 
                   fill="none" 
                   xmlns="http://www.w3.org/2000/svg" 
-                  className="w-[195px] h-[265px] sm:w-[240px] sm:h-[325px] md:w-[270px] md:h-[366px] max-w-none select-none pointer-events-none origin-bottom"
-                  aria-label="Cruz Monumental de dos tablas puras con hendidura de luz dorada viva inspirada en Tadao Ando y Rafael Moneo"
+                  className="w-[195px] h-[265px] sm:w-[250px] sm:h-[340px] lg:w-[315px] lg:h-[428px] max-w-none select-none pointer-events-none origin-bottom"
+                  aria-label="Cruz Monumental de dos tablas puras con luz cenital, sombra proyectada arquitectónica y hendidura de luz dorada viva inspirada en Tadao Ando y Rafael Moneo"
                 >
                   <defs>
+                    {/* FILTRO DE SOMBRA PROYECTADA CENITAL ARQUITECTÓNICA (Modo Claro) */}
+                    <filter id="altar-cast-shadow-cenital-light" x="-30%" y="-20%" width="160%" height="160%">
+                      <feDropShadow dx="4" dy="8" stdDeviation="6" floodColor="#261A0E" floodOpacity="0.22" />
+                      <feDropShadow dx="1" dy="2" stdDeviation="2" floodColor="#261A0E" floodOpacity="0.15" />
+                    </filter>
+
+                    {/* FILTRO DE SOMBRA PROYECTADA CENITAL ARQUITECTÓNICA (Modo Oscuro) */}
+                    <filter id="altar-cast-shadow-cenital-dark" x="-30%" y="-20%" width="160%" height="160%">
+                      <feDropShadow dx="5" dy="9" stdDeviation="8" floodColor="#000000" floodOpacity="0.75" />
+                      <feDropShadow dx="2" dy="3" stdDeviation="3" floodColor="#000000" floodOpacity="0.45" />
+                    </filter>
+
                     {/* FILTRO DE RESPLANDOR ÓPTICO ÁUREO DE LA INCISIÓN (Halo de Luz Dorada) */}
                     <filter id="lumen-slit-gold-glow" x="-40%" y="-40%" width="180%" height="180%">
                       <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur1" />
@@ -1312,6 +1324,11 @@ export default function AltarClient({
                       </feMerge>
                     </filter>
 
+                    {/* FILTRO DE DIFUSIÓN DEL HALO DE LUZ SACRA TRASERO */}
+                    <filter id="sacred-backlight-blur" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="22" />
+                    </filter>
+
                     {/* APERTURA DE LUZ VIVA EN EL CRUCERO CENTRAL */}
                     <radialGradient id="crucero-lumen-aperture" cx="50%" cy="50%" r="50%">
                       <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
@@ -1321,50 +1338,67 @@ export default function AltarClient({
                       <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
                     </radialGradient>
 
-                    {/* GRADIENTES MODO CLARO (Nogal Sagrado - Iluminación Simétrica) */}
+                    {/* AURA SUAVE DE LUZ DORADA DE FONDO (Permite siluetear la cruz cenital en fondos oscuros) */}
+                    <radialGradient id="sacred-backlight-aura" cx="140" cy="116" r="160" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stopColor="#E5C158" stopOpacity="0.55" />
+                      <stop offset="35%" stopColor="#D4AF37" stopOpacity="0.30" />
+                      <stop offset="70%" stopColor="#B45309" stopOpacity="0.10" />
+                      <stop offset="100%" stopColor="#B45309" stopOpacity="0" />
+                    </radialGradient>
+
+                    {/* GRADIENTES CENITALES MODO CLARO (Nogal Sagrado - Iluminación desde Arriba-Izquierda) */}
                     <linearGradient id="board-v-light" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#3E2210" />
-                      <stop offset="50%" stopColor="#543116" />
-                      <stop offset="100%" stopColor="#3E2210" />
+                      <stop offset="0%" stopColor="#543116" />
+                      <stop offset="60%" stopColor="#3E2210" />
+                      <stop offset="100%" stopColor="#281408" />
                     </linearGradient>
                     <linearGradient id="board-h-light" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#3E2210" />
-                      <stop offset="50%" stopColor="#543116" />
-                      <stop offset="100%" stopColor="#3E2210" />
+                      <stop offset="0%" stopColor="#543116" />
+                      <stop offset="60%" stopColor="#3E2210" />
+                      <stop offset="100%" stopColor="#281408" />
                     </linearGradient>
 
-                    {/* GRADIENTES MODO OSCURO (Basalto y Piedra Tectónica - Iluminación Simétrica) */}
+                    {/* GRADIENTES CENITALES MODO OSCURO (Basalto Tectónico - Iluminación desde Arriba-Izquierda) */}
                     <linearGradient id="board-v-dark" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#222226" />
-                      <stop offset="50%" stopColor="#323238" />
-                      <stop offset="100%" stopColor="#222226" />
+                      <stop offset="0%" stopColor="#2D2D33" />
+                      <stop offset="60%" stopColor="#202024" />
+                      <stop offset="100%" stopColor="#141416" />
                     </linearGradient>
                     <linearGradient id="board-h-dark" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#222226" />
-                      <stop offset="50%" stopColor="#323238" />
-                      <stop offset="100%" stopColor="#222226" />
+                      <stop offset="0%" stopColor="#2D2D33" />
+                      <stop offset="60%" stopColor="#202024" />
+                      <stop offset="100%" stopColor="#141416" />
                     </linearGradient>
                   </defs>
 
                   {/* ════════════════════════════════════════════════════════
-                      MODO CLARO (PERGAMINO) - MADEROS PUROS + LUZ DORADA VIVA
+                      0. HALO SACRO TRASERO (Luz Dorada Difusa para Siluetear)
+                     ════════════════════════════════════════════════════════ */}
+                  <g className="pointer-events-none select-none">
+                    <circle cx="140" cy="116" r="140" fill="url(#sacred-backlight-aura)" filter="url(#sacred-backlight-blur)" opacity="0.80" />
+                  </g>
+
+                  {/* ════════════════════════════════════════════════════════
+                      MODO CLARO (PERGAMINO) - LUZ CENITAL + SOMBRA PROYECTADA
                      ════════════════════════════════════════════════════════ */}
                   <g className="dark:hidden">
-                    {/* 1. Maderos Limpios de Dos Tablas */}
-                    <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-light)" stroke="#200F05" strokeWidth="1" />
-                    <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-light)" stroke="#200F05" strokeWidth="1" />
+                    {/* 1. Maderos con Sombra Proyectada Cenital */}
+                    <g filter="url(#altar-cast-shadow-cenital-light)">
+                      <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-light)" stroke="#200F05" strokeWidth="1" />
+                      <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-light)" stroke="#200F05" strokeWidth="1" />
+                    </g>
 
-                    {/* Biseles arquitectónicos simétricos (Izquierda y Derecha, Superior e Inferior) */}
-                    {/* Travesaño Horizontal */}
-                    <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
-                    <line x1="19" y1="135.5" x2="261" y2="135.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
-                    <line x1="18.5" y1="97" x2="18.5" y2="135" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
-                    <line x1="261.5" y1="97" x2="261.5" y2="135" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
-                    {/* Mástil Vertical */}
-                    <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
-                    <line x1="159.5" y1="11" x2="159.5" y2="349" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
-                    <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
-                    <line x1="121" y1="349.5" x2="159" y2="349.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
+                    {/* Biseles Cenitales: Aristas Iluminadas (Superior e Izquierda) */}
+                    <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#E5C158" strokeWidth="1.2" opacity="0.85" />
+                    <line x1="18.5" y1="97" x2="18.5" y2="135" stroke="#E5C158" strokeWidth="1.2" opacity="0.85" />
+                    <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#E5C158" strokeWidth="1.2" opacity="0.85" />
+                    <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#E5C158" strokeWidth="1.2" opacity="0.85" />
+
+                    {/* Biseles en Penumbra Escultórica (Inferior y Derecha) */}
+                    <line x1="19" y1="135.5" x2="261" y2="135.5" stroke="#1A0D04" strokeWidth="1" opacity="0.60" />
+                    <line x1="261.5" y1="97" x2="261.5" y2="135" stroke="#1A0D04" strokeWidth="1" opacity="0.60" />
+                    <line x1="159.5" y1="11" x2="159.5" y2="349" stroke="#1A0D04" strokeWidth="1" opacity="0.60" />
+                    <line x1="121" y1="349.5" x2="159" y2="349.5" stroke="#1A0D04" strokeWidth="1" opacity="0.60" />
 
                     {/* 2. Hendidura de Luz Viva estilo Tadao Ando */}
                     <path 
@@ -1388,24 +1422,26 @@ export default function AltarClient({
                   </g>
 
                   {/* ════════════════════════════════════════════════════════
-                      MODO OSCURO - MADEROS PUROS + LUZ DORADA VIVA
+                      MODO OSCURO - LUZ CENITAL + SOMBRA PROYECTADA
                      ════════════════════════════════════════════════════════ */}
                   <g className="hidden dark:inline">
-                    {/* 1. Maderos Limpios con Perímetro Dorado Arquitectónico */}
-                    <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-dark)" stroke="#D4AF37" strokeOpacity="0.35" strokeWidth="1" />
-                    <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-dark)" stroke="#D4AF37" strokeOpacity="0.35" strokeWidth="1" />
+                    {/* 1. Maderos con Sombra Proyectada Cenital */}
+                    <g filter="url(#altar-cast-shadow-cenital-dark)">
+                      <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-dark)" stroke="#D4AF37" strokeOpacity="0.25" strokeWidth="1" />
+                      <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-dark)" stroke="#D4AF37" strokeOpacity="0.25" strokeWidth="1" />
+                    </g>
 
-                    {/* Biseles arquitectónicos simétricos (Izquierda y Derecha, Superior e Inferior) */}
-                    {/* Travesaño Horizontal */}
-                    <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
-                    <line x1="19" y1="135.5" x2="261" y2="135.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
-                    <line x1="18.5" y1="97" x2="18.5" y2="135" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
-                    <line x1="261.5" y1="97" x2="261.5" y2="135" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
-                    {/* Mástil Vertical */}
-                    <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
-                    <line x1="159.5" y1="11" x2="159.5" y2="349" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
-                    <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
-                    <line x1="121" y1="349.5" x2="159" y2="349.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
+                    {/* Biseles Cenitales: Aristas Iluminadas (Superior e Izquierda) */}
+                    <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#E5C158" strokeWidth="1.2" opacity="0.85" />
+                    <line x1="18.5" y1="97" x2="18.5" y2="135" stroke="#E5C158" strokeWidth="1.2" opacity="0.85" />
+                    <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#E5C158" strokeWidth="1.2" opacity="0.85" />
+                    <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#E5C158" strokeWidth="1.2" opacity="0.85" />
+
+                    {/* Biseles en Penumbra Escultórica (Inferior y Derecha) */}
+                    <line x1="19" y1="135.5" x2="261" y2="135.5" stroke="#45454C" strokeWidth="1" opacity="0.60" />
+                    <line x1="261.5" y1="97" x2="261.5" y2="135" stroke="#45454C" strokeWidth="1" opacity="0.60" />
+                    <line x1="159.5" y1="11" x2="159.5" y2="349" stroke="#45454C" strokeWidth="1" opacity="0.60" />
+                    <line x1="121" y1="349.5" x2="159" y2="349.5" stroke="#45454C" strokeWidth="1" opacity="0.60" />
 
                     {/* 2. Hendidura de Luz Viva estilo Tadao Ando */}
                     <path 
