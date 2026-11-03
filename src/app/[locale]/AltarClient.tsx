@@ -1302,9 +1302,9 @@ export default function AltarClient({
                 >
                   <defs>
                     {/* FILTRO DE RESPLANDOR ÓPTICO ÁUREO DE LA INCISIÓN (Halo de Luz Dorada) */}
-                    <filter id="lumen-slit-gold-glow" x="-30%" y="-30%" width="160%" height="160%">
-                      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur1" />
-                      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur2" />
+                    <filter id="lumen-slit-gold-glow" x="-40%" y="-40%" width="180%" height="180%">
+                      <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur1" />
+                      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur2" />
                       <feMerge>
                         <feMergeNode in="blur2" />
                         <feMergeNode in="blur1" />
@@ -1312,32 +1312,37 @@ export default function AltarClient({
                       </feMerge>
                     </filter>
 
-                    {/* GRADIENTES MODO CLARO (Nogal Sagrado y Bronce Catedralicio) */}
+                    {/* APERTURA DE LUZ VIVA EN EL CRUCERO CENTRAL */}
+                    <radialGradient id="crucero-lumen-aperture" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+                      <stop offset="35%" stopColor="#FFFDF5" stopOpacity="0.95" />
+                      <stop offset="65%" stopColor="#E5C158" stopOpacity="0.75" />
+                      <stop offset="85%" stopColor="#D4AF37" stopOpacity="0.45" />
+                      <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
+                    </radialGradient>
+
+                    {/* GRADIENTES MODO CLARO (Nogal Sagrado - Iluminación Simétrica) */}
                     <linearGradient id="board-v-light" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#5C3818" />
-                      <stop offset="35%" stopColor="#452710" />
-                      <stop offset="75%" stopColor="#301A0A" />
-                      <stop offset="100%" stopColor="#200F05" />
+                      <stop offset="0%" stopColor="#3E2210" />
+                      <stop offset="50%" stopColor="#543116" />
+                      <stop offset="100%" stopColor="#3E2210" />
                     </linearGradient>
                     <linearGradient id="board-h-light" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#5C3818" />
-                      <stop offset="35%" stopColor="#452710" />
-                      <stop offset="75%" stopColor="#301A0A" />
-                      <stop offset="100%" stopColor="#200F05" />
+                      <stop offset="0%" stopColor="#3E2210" />
+                      <stop offset="50%" stopColor="#543116" />
+                      <stop offset="100%" stopColor="#3E2210" />
                     </linearGradient>
 
-                    {/* GRADIENTES MODO OSCURO (Basalto y Piedra Tectónica) */}
+                    {/* GRADIENTES MODO OSCURO (Basalto y Piedra Tectónica - Iluminación Simétrica) */}
                     <linearGradient id="board-v-dark" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#2A2A30" />
-                      <stop offset="40%" stopColor="#1E1E22" />
-                      <stop offset="80%" stopColor="#141416" />
-                      <stop offset="100%" stopColor="#0D0D0F" />
+                      <stop offset="0%" stopColor="#222226" />
+                      <stop offset="50%" stopColor="#323238" />
+                      <stop offset="100%" stopColor="#222226" />
                     </linearGradient>
                     <linearGradient id="board-h-dark" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#2A2A30" />
-                      <stop offset="40%" stopColor="#1E1E22" />
-                      <stop offset="80%" stopColor="#141416" />
-                      <stop offset="100%" stopColor="#0D0D0F" />
+                      <stop offset="0%" stopColor="#222226" />
+                      <stop offset="50%" stopColor="#323238" />
+                      <stop offset="100%" stopColor="#222226" />
                     </linearGradient>
                   </defs>
 
@@ -1345,74 +1350,82 @@ export default function AltarClient({
                       MODO CLARO (PERGAMINO) - MADEROS PUROS + LUZ DORADA VIVA
                      ════════════════════════════════════════════════════════ */}
                   <g className="dark:hidden">
-                    {/* 1. Maderos Limpios de Dos Tablas (Línea Arquitectónica Pura sin Manchas de Sombra) */}
+                    {/* 1. Maderos Limpios de Dos Tablas */}
                     <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-light)" stroke="#200F05" strokeWidth="1" />
                     <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-light)" stroke="#200F05" strokeWidth="1" />
 
-                    {/* Biseles arquitectónicos de relieve (chiseled edge highlight) */}
+                    {/* Biseles arquitectónicos simétricos (Izquierda y Derecha, Superior e Inferior) */}
+                    {/* Travesaño Horizontal */}
                     <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
+                    <line x1="19" y1="135.5" x2="261" y2="135.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
                     <line x1="18.5" y1="97" x2="18.5" y2="135" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
+                    <line x1="261.5" y1="97" x2="261.5" y2="135" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
+                    {/* Mástil Vertical */}
                     <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
+                    <line x1="159.5" y1="11" x2="159.5" y2="349" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
                     <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
+                    <line x1="121" y1="349.5" x2="159" y2="349.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
 
-                    {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Halo Dorado que Atraviesa la Cruz) */}
-                    {/* Resplandor áureo litúrgico proyectado desde el interior de la incisión */}
+                    {/* 2. Hendidura de Luz Viva estilo Tadao Ando */}
                     <path 
                       d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
                       fill="#D4AF37" 
                       filter="url(#lumen-slit-gold-glow)" 
                       opacity="0.95"
                     />
-                    {/* Núcleo de luz blanca pura atravesando la incisión */}
                     <path 
                       d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
                       fill="#FFFFFF" 
                     />
 
-                    {/* 3. Foco de Luz en el Crucero (Intersección Sagrada) */}
-                    <circle cx="140" cy="116" r="14" fill="#D4AF37" opacity="0.75" filter="url(#lumen-slit-gold-glow)" />
-                    <circle cx="140" cy="116" r="12" fill="#FFFFFF" opacity="0.9" />
-                    <circle cx="140" cy="116" r="5" fill="#FFFFFF" />
-                    {/* Destello óptico sereno alineado con los ejes de la luz */}
-                    <polygon points="140,86 143,116 140,146 137,116" fill="#FFFFFF" opacity="0.95" />
-                    <polygon points="110,116 140,119 170,116 140,113" fill="#FFFFFF" opacity="0.95" />
+                    {/* 3. Foco de Luz en el Crucero (Mayor apertura de luz viva) */}
+                    <circle cx="140" cy="116" r="24" fill="url(#crucero-lumen-aperture)" filter="url(#lumen-slit-gold-glow)" />
+                    <circle cx="140" cy="116" r="17" fill="#E5C158" opacity="0.85" filter="url(#lumen-slit-gold-glow)" />
+                    <circle cx="140" cy="116" r="14" fill="#FFFFFF" opacity="0.95" />
+                    <circle cx="140" cy="116" r="7" fill="#FFFFFF" />
+                    <polygon points="140,76 143.5,116 140,156 136.5,116" fill="#FFFFFF" opacity="0.95" />
+                    <polygon points="100,116 140,119.5 180,116 140,112.5" fill="#FFFFFF" opacity="0.95" />
                   </g>
 
                   {/* ════════════════════════════════════════════════════════
                       MODO OSCURO - MADEROS PUROS + LUZ DORADA VIVA
                      ════════════════════════════════════════════════════════ */}
                   <g className="hidden dark:inline">
-                    {/* 1. Maderos Limpios de Dos Tablas (Línea Arquitectónica Pura sin Manchas de Sombra) */}
-                    <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-dark)" stroke="#09090B" strokeWidth="1" />
-                    <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-dark)" stroke="#09090B" strokeWidth="1" />
+                    {/* 1. Maderos Limpios con Perímetro Dorado Arquitectónico */}
+                    <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-dark)" stroke="#D4AF37" strokeOpacity="0.35" strokeWidth="1" />
+                    <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-dark)" stroke="#D4AF37" strokeOpacity="0.35" strokeWidth="1" />
 
-                    {/* Biseles arquitectónicos de relieve (chiseled edge highlight) */}
+                    {/* Biseles arquitectónicos simétricos (Izquierda y Derecha, Superior e Inferior) */}
+                    {/* Travesaño Horizontal */}
                     <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
+                    <line x1="19" y1="135.5" x2="261" y2="135.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
                     <line x1="18.5" y1="97" x2="18.5" y2="135" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
+                    <line x1="261.5" y1="97" x2="261.5" y2="135" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
+                    {/* Mástil Vertical */}
                     <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
+                    <line x1="159.5" y1="11" x2="159.5" y2="349" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
                     <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
+                    <line x1="121" y1="349.5" x2="159" y2="349.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
 
-                    {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Halo Dorado que Atraviesa la Cruz) */}
-                    {/* Resplandor áureo celestial proyectado desde el interior de la incisión */}
+                    {/* 2. Hendidura de Luz Viva estilo Tadao Ando */}
                     <path 
                       d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
                       fill="#E5C158" 
                       filter="url(#lumen-slit-gold-glow)" 
                       opacity="0.95"
                     />
-                    {/* Núcleo de luz blanca pura atravesando la incisión */}
                     <path 
                       d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
                       fill="#FFFFFF" 
                     />
 
-                    {/* 3. Foco de Luz en el Crucero (Intersección Sagrada) */}
-                    <circle cx="140" cy="116" r="14" fill="#E5C158" opacity="0.75" filter="url(#lumen-slit-gold-glow)" />
-                    <circle cx="140" cy="116" r="12" fill="#FFFFFF" opacity="0.9" />
-                    <circle cx="140" cy="116" r="5" fill="#FFFFFF" />
-                    {/* Destello óptico sereno alineado con los ejes de la luz */}
-                    <polygon points="140,86 143,116 140,146 137,116" fill="#FFFFFF" opacity="0.95" />
-                    <polygon points="110,116 140,119 170,116 140,113" fill="#FFFFFF" opacity="0.95" />
+                    {/* 3. Foco de Luz en el Crucero (Mayor apertura de luz viva) */}
+                    <circle cx="140" cy="116" r="24" fill="url(#crucero-lumen-aperture)" filter="url(#lumen-slit-gold-glow)" />
+                    <circle cx="140" cy="116" r="17" fill="#E5C158" opacity="0.85" filter="url(#lumen-slit-gold-glow)" />
+                    <circle cx="140" cy="116" r="14" fill="#FFFFFF" opacity="0.95" />
+                    <circle cx="140" cy="116" r="7" fill="#FFFFFF" />
+                    <polygon points="140,76 143.5,116 140,156 136.5,116" fill="#FFFFFF" opacity="0.95" />
+                    <polygon points="100,116 140,119.5 180,116 140,112.5" fill="#FFFFFF" opacity="0.95" />
                   </g>
                 </svg>
               </div>
