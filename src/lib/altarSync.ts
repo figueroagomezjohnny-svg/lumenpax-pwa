@@ -4,6 +4,7 @@
  */
 
 import { safeGetItem } from '@/lib/safeStorage';
+import { saveAltarCookie } from '@/lib/altarCookie';
 
 export interface AltarPreferencesPayload {
   patronSaintId?: string | null;
@@ -177,6 +178,11 @@ export function saveActiveAltarDevotions(
   try {
     const key = type === 'patron' ? 'patron_saint' : 'marian_devotion';
     localStorage.setItem(key, JSON.stringify(devotion));
+    if (type === 'patron') {
+      saveAltarCookie({ patronTitle: devotion.title, patronImageUrl: devotion.image_url, patronId: devotion.id });
+    } else {
+      saveAltarCookie({ marianTitle: devotion.title, marianImageUrl: devotion.image_url, marianId: devotion.id });
+    }
     window.dispatchEvent(new CustomEvent(ALTAR_DEVOTIONS_CHANGED_EVENT, { detail: { type, devotion } }));
     window.dispatchEvent(new Event('storage'));
   } catch {

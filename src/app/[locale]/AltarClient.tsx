@@ -19,6 +19,7 @@ import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 import { countryDevotionMap, type SaintRecord, formatSaintTitle, applyPinnedSaintsOrder, fuzzySearchSaints, fuzzySearchStrings } from '@/lib/saints';
 import { lightCandleAction } from '@/app/actions';
 import { supabase } from '@/lib/supabase/client';
+import { saveAltarCookie, type CachedAltar } from '@/lib/altarCookie';
 import LiturgyModal from '@/components/LiturgyModal';
 import LiturgicalImage from '@/components/LiturgicalImage';
 import { getCustodyTexts } from '@/lib/custody-i18n';
@@ -246,28 +247,30 @@ export default function AltarClient({
   locale, 
   country,
   liturgy,
-  initialSaints = []
+  initialSaints = [],
+  cachedAltar
 }: { 
   dict: Record<string, Record<string, string>>, 
   locale: string, 
   country: string,
   liturgy?: DailyLiturgy,
-  initialSaints?: SaintRecord[]
+  initialSaints?: SaintRecord[],
+  cachedAltar?: CachedAltar | null
 }) {
   const router = useRouter();
   const custodyTexts = getCustodyTexts(locale);
-  const [userName, setUserName] = useState("");
+  const [userName, setUserName] = useState(cachedAltar?.userName || "");
   const [isEditingName, setIsEditingName] = useState(false);
-  const [nameInput, setNameInput] = useState("");
+  const [nameInput, setNameInput] = useState(cachedAltar?.userName || "");
   const [showOnboarding, setShowOnboarding] = useState(false);
 
-  const [patronTitle, setPatronTitle] = useState("San Padre Pío de Pietrelcina");
-  const [patronImageUrl, setPatronImageUrl] = useState<string | null>(null);
-  const [patronId, setPatronId] = useState<string | null>(null);
+  const [patronTitle, setPatronTitle] = useState(cachedAltar?.patronTitle || "San Padre Pío de Pietrelcina");
+  const [patronImageUrl, setPatronImageUrl] = useState<string | null>(cachedAltar?.patronImageUrl || null);
+  const [patronId, setPatronId] = useState<string | null>(cachedAltar?.patronId || null);
 
-  const [marianTitle, setMarianTitle] = useState("Nuestra Señora del Socorro");
-  const [marianImageUrl, setMarianImageUrl] = useState<string | null>(null);
-  const [marianId, setMarianId] = useState<string | null>(null);
+  const [marianTitle, setMarianTitle] = useState(cachedAltar?.marianTitle || "Nuestra Señora del Socorro");
+  const [marianImageUrl, setMarianImageUrl] = useState<string | null>(cachedAltar?.marianImageUrl || null);
+  const [marianId, setMarianId] = useState<string | null>(cachedAltar?.marianId || null);
 
   const matchSaint = useCallback((target: string, idHint?: string | null) => {
     if (!initialSaints || initialSaints.length === 0) return null;
@@ -334,7 +337,7 @@ export default function AltarClient({
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
-  const [isCandleLit, setIsCandleLit] = useState(false);
+  const [isCandleLit, setIsCandleLit] = useState(Boolean(cachedAltar?.isCandleLit));
   const [, setActiveCandlesCount] = useState<number>(0);
   const [personalIntentions, setPersonalIntentions] = useState<PersonalIntention[]>([]);
   const [showMissionaryNotice, setShowMissionaryNotice] = useState(false);
@@ -596,19 +599,35 @@ export default function AltarClient({
     const onAltarRestored = () => {
       try {
         const rawP = localStorage.getItem('patron_saint');
+        let pTitle: string | undefined;
+        let pImg: string | null | undefined;
+        let pId: string | null | undefined;
         if (rawP) {
           const p = JSON.parse(rawP);
-          if (p.title) setPatronTitle(p.title);
-          if (p.image_url) setPatronImageUrl(p.image_url);
-          if (p.id) setPatronId(p.id);
+          if (p.title) { setPatronTitle(p.title); pTitle = p.title; }
+          if (p.image_url !== undefined) { setPatronImageUrl(p.image_url); pImg = p.image_url; }
+          if (p.id !== undefined) { setPatronId(p.id); pId = p.id; }
         }
         const rawM = localStorage.getItem('marian_devotion');
+        let mTitle: string | undefined;
+        let mImg: string | null | undefined;
+        let mId: string | null | undefined;
         if (rawM) {
           const m = JSON.parse(rawM);
-          if (m.title) setMarianTitle(m.title);
-          if (m.image_url) setMarianImageUrl(m.image_url);
-          if (m.id) setMarianId(m.id);
+          if (m.title) { setMarianTitle(m.title); mTitle = m.title; }
+          if (m.image_url !== undefined) { setMarianImageUrl(m.image_url); mImg = m.image_url; }
+          if (m.id !== undefined) { setMarianId(m.id); mId = m.id; }
         }
+        const rawName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
+        if (rawName) {
+          setUserName(rawName);
+          setNameInput(rawName);
+        }
+        saveAltarCookie({
+          ...(rawName ? { userName: rawName } : {}),
+          ...(pTitle ? { patronTitle: pTitle, patronImageUrl: pImg, patronId: pId } : {}),
+          ...(mTitle ? { marianTitle: mTitle, marianImageUrl: mImg, marianId: mId } : {}),
+        });
       } catch (err) {
         console.error(err);
       }
@@ -653,6 +672,8 @@ export default function AltarClient({
                 if (data.altar_name) {
                   localStorage.setItem('lumenpax_user_name', data.altar_name);
                   setUserName(data.altar_name);
+                  setNameInput(data.altar_name);
+                  saveAltarCookie({ userName: data.altar_name });
                 }
                 window.dispatchEvent(new CustomEvent(ALTAR_RESTORED_EVENT, { detail: data }));
               }
@@ -699,18 +720,18 @@ export default function AltarClient({
       } catch {}
     }
 
+    let storedName: string | null = null;
     try {
       const onboardingDone = localStorage.getItem('lumenpax_onboarding_completed') === 'true';
       if (!onboardingDone) {
         queueMicrotask(() => setShowOnboarding(true));
       }
 
-      const storedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
+      storedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
       if (storedName) {
-        queueMicrotask(() => {
-          setUserName(storedName);
-          setNameInput(storedName);
-        });
+        setUserName(storedName);
+        setNameInput(storedName);
+        saveAltarCookie({ userName: storedName });
       }
 
       // Ping silencioso en cada apertura del Altar para registrar actividad pastoral y reciclaje fraterno
@@ -795,55 +816,57 @@ export default function AltarClient({
 
     const savedIntentions = safeGetItem('personal_intentions');
 
-    queueMicrotask(() => {
-      if (foundPatron) {
-        setPatronTitle(foundPatron.title);
-        setPatronImageUrl(foundPatron.image_url || savedPatronImg || null);
-        setPatronId(foundPatron.id);
-      } else {
-        setPatronTitle(targetPatronName);
-        setPatronImageUrl(savedPatronImg || null);
-        setPatronId(savedPatronId || null);
-      }
-
-      if (foundMarian) {
-        setMarianTitle(foundMarian.title);
-        setMarianImageUrl(foundMarian.image_url || savedMarianImg || null);
-        setMarianId(foundMarian.id);
-      } else {
-        setMarianTitle(targetMarianName);
-        setMarianImageUrl(savedMarianImg || null);
-        setMarianId(savedMarianId || null);
-      }
-
-      if (savedIntentions) {
-        try {
-          const parsed: PersonalIntention[] = JSON.parse(savedIntentions);
-          setPersonalIntentions(parsed);
-          
-          const candleIntention = parsed.find(item => item.type === 'cirio');
-          if (candleIntention) {
-            const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || localStorage.getItem('lumenpax_is_custodio') === 'true');
-            if (candleIntention.expiresAt) {
-              const expDate = new Date(candleIntention.expiresAt);
-              setIsCandleLit(new Date() < expDate);
-            } else if (candleIntention.date) {
-              // Retrocompatibilidad: 9 días para custodios / edición fundacional, 24 horas para usuarios generales
-              const duration = isCustodio ? 9 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
-              const expDate = new Date(new Date(candleIntention.date).getTime() + duration);
-              setIsCandleLit(new Date() < expDate);
-            } else {
-              setIsCandleLit(false);
-            }
-          } else {
-            setIsCandleLit(false);
+    let resolvedCandleLit = false;
+    if (savedIntentions) {
+      try {
+        const parsed: PersonalIntention[] = JSON.parse(savedIntentions);
+        setPersonalIntentions(parsed);
+        
+        const candleIntention = parsed.find(item => item.type === 'cirio');
+        if (candleIntention) {
+          const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || localStorage.getItem('lumenpax_is_custodio') === 'true');
+          if (candleIntention.expiresAt) {
+            const expDate = new Date(candleIntention.expiresAt);
+            resolvedCandleLit = new Date() < expDate;
+          } else if (candleIntention.date) {
+            // Retrocompatibilidad: 9 días para custodios / edición fundacional, 24 horas para usuarios generales
+            const duration = isCustodio ? 9 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
+            const expDate = new Date(new Date(candleIntention.date).getTime() + duration);
+            resolvedCandleLit = new Date() < expDate;
           }
-        } catch (e) {
-          console.error(e);
         }
-      } else {
-        setIsCandleLit(false);
+      } catch (e) {
+        console.error(e);
       }
+    }
+
+    const finalPatronTitle = foundPatron ? foundPatron.title : targetPatronName;
+    const finalPatronImg = foundPatron ? (foundPatron.image_url || savedPatronImg || null) : (savedPatronImg || null);
+    const finalPatronId = foundPatron ? foundPatron.id : (savedPatronId || null);
+
+    const finalMarianTitle = foundMarian ? foundMarian.title : targetMarianName;
+    const finalMarianImg = foundMarian ? (foundMarian.image_url || savedMarianImg || null) : (savedMarianImg || null);
+    const finalMarianId = foundMarian ? foundMarian.id : (savedMarianId || null);
+
+    setPatronTitle(finalPatronTitle);
+    setPatronImageUrl(finalPatronImg);
+    setPatronId(finalPatronId);
+
+    setMarianTitle(finalMarianTitle);
+    setMarianImageUrl(finalMarianImg);
+    setMarianId(finalMarianId);
+
+    setIsCandleLit(resolvedCandleLit);
+
+    saveAltarCookie({
+      patronTitle: finalPatronTitle,
+      patronImageUrl: finalPatronImg,
+      patronId: finalPatronId,
+      marianTitle: finalMarianTitle,
+      marianImageUrl: finalMarianImg,
+      marianId: finalMarianId,
+      isCandleLit: resolvedCandleLit,
+      ...(storedName ? { userName: storedName } : {})
     });
   }, [country, matchSaint]);
 
@@ -899,6 +922,7 @@ export default function AltarClient({
       safeSetItem('user_name', nameInput.trim());
       safeSetItem('lumenpax_user_name', nameInput.trim());
       setUserName(nameInput.trim());
+      saveAltarCookie({ userName: nameInput.trim() });
     }
     setIsEditingName(false);
   };
@@ -928,6 +952,15 @@ export default function AltarClient({
       setMarianId(data.marianId || null);
       saveActiveAltarDevotions('marian', { id: data.marianId, title: data.marianTitle, image_url: data.marianImageUrl });
     }
+    saveAltarCookie({
+      userName: data.userName,
+      patronTitle: data.patronTitle,
+      patronImageUrl: data.patronImageUrl || null,
+      patronId: data.patronId || null,
+      marianTitle: data.marianTitle,
+      marianImageUrl: data.marianImageUrl || null,
+      marianId: data.marianId || null,
+    });
     setShowOnboarding(false);
   };
 
@@ -953,12 +986,14 @@ export default function AltarClient({
       setPatronImageUrl(chosenImg);
       setPatronId(chosenId);
       saveActiveAltarDevotions('patron', { id: chosenId, title: chosenTitle, image_url: chosenImg });
+      saveAltarCookie({ patronTitle: chosenTitle, patronImageUrl: chosenImg, patronId: chosenId });
       triggerSilentPreferencesBackup();
     } else if (saintPickerType === 'marian') {
       setMarianTitle(chosenTitle);
       setMarianImageUrl(chosenImg);
       setMarianId(chosenId);
       saveActiveAltarDevotions('marian', { id: chosenId, title: chosenTitle, image_url: chosenImg });
+      saveAltarCookie({ marianTitle: chosenTitle, marianImageUrl: chosenImg, marianId: chosenId });
       triggerSilentPreferencesBackup();
     }
     try {
@@ -1075,6 +1110,7 @@ export default function AltarClient({
     if (!candleLinked) return;
     triggerTactileFeedback(60);
     setIsCandleLit(true);
+    saveAltarCookie({ isCandleLit: true });
 
     const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || safeGetItem('lumenpax_is_custodio') === 'true');
     const candleDurationMs = isCustodio ? 9 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
@@ -2768,6 +2804,7 @@ export default function AltarClient({
                 safeSetItem('lumenpax_missionary_modal_shown', 'true');
                 setShowMissionaryNotice(false);
                 setIsCandleLit(true);
+                saveAltarCookie({ isCandleLit: true });
               }}
               className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-bold py-4 px-6 rounded-2xl text-xs uppercase tracking-widest transition-transform active:scale-95 shadow-[0_4px_25px_rgba(212,175,55,0.35)] cursor-pointer"
             >

@@ -1,16 +1,18 @@
-import { headers } from 'next/headers';
+import { headers, cookies } from 'next/headers';
 import { getDictionary } from './dictionaries';
 import AltarClient from './AltarClient';
 import { getDailyLiturgy } from '@/lib/liturgy';
 import { getSaintsCatalog, resolveTimezone, getUserLocalDate } from '@/lib/saints';
+import { ALTAR_CACHE_COOKIE, type CachedAltar } from '@/lib/altarCookie';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
 
   // Carga concurrente para evitar efecto cascada en SSR
-  const [dict, headersList, initialSaints] = await Promise.all([
+  const [dict, headersList, cookieStore, initialSaints] = await Promise.all([
     getDictionary(locale),
     headers(),
+    cookies(),
     getSaintsCatalog(locale),
   ]);
 
@@ -20,6 +22,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const localDateInfo = getUserLocalDate(userTimezone);
   const liturgy = await getDailyLiturgy(locale, localDateInfo.dateObj);
 
+  let cachedAltar: CachedAltar | null = null;
+  const rawCookie = cookieStore.get(ALTAR_CACHE_COOKIE)?.value;
+  if (rawCookie) {
+    try {
+      cachedAltar = JSON.parse(decodeURIComponent(rawCookie));
+    } catch {}
+  }
+
   return (
     <AltarClient 
       dict={dict} 
@@ -27,6 +37,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       country={country} 
       liturgy={liturgy} 
       initialSaints={initialSaints} 
+      cachedAltar={cachedAltar}
     />
   );
 }
