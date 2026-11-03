@@ -1327,33 +1327,27 @@ export default function AltarClient({
                 </button>
               </div>
 
-              {/* Centro: Cruz Monumental de Dos Tablas (LumenPax - Tadao Ando & Rafael Moneo) y la Luz del Espíritu Santo */}
+              {/* Centro: Cruz Monumental de Dos Tablas (LumenPax - Tadao Ando & Rafael Moneo) de Línea Limpia */}
               <div className="flex flex-col items-center justify-end h-full">
                 <div className="relative flex justify-center w-full z-20">
-                  {/* Capa 1: Resplandor Atmosférico Cenital estilo Catedral */}
+                  {/* Resplandor Atmosférico Etéreo y Limpio (Difusión Suave sin manchas ni formas duras) */}
                   <div 
                     aria-hidden="true"
-                    className="absolute -top-16 left-1/2 -translate-x-1/2 w-36 sm:w-48 h-96 sm:h-[450px] pointer-events-none -z-10 blur-3xl bg-gradient-to-b from-[#FFFDF5]/40 via-[#D4AF37]/25 to-transparent dark:from-[#FFFDF5]/25 dark:via-[#E5C158]/20 dark:to-transparent"
+                    className="absolute top-[120px] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[480px] h-[380px] sm:h-[480px] rounded-full pointer-events-none -z-10 blur-[70px] sm:blur-[90px] bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.95)_0%,rgba(254,243,199,0.30)_35%,transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.18)_0%,rgba(229,193,88,0.10)_40%,transparent_75%)]"
                   />
 
-                  {/* Capa 2: Halo Radial Glorioso del Espíritu Santo en el Crucero */}
-                  <div 
-                    aria-hidden="true"
-                    className="absolute top-[96px] sm:top-[115px] lg:top-[128px] left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 sm:w-96 h-72 sm:h-96 rounded-full pointer-events-none -z-10 bg-[radial-gradient(circle,rgba(255,248,220,0.70)_0%,rgba(212,175,55,0.30)_45%,transparent_72%)] dark:bg-[radial-gradient(circle,rgba(255,252,235,0.50)_0%,rgba(229,193,88,0.25)_45%,transparent_72%)]"
-                  />
-
-                  {/* Capa 3 & Cruz de Dos Tablas: Monumental, Pura, Tectónica y Exponencialmente Mayor */}
+                  {/* Cruz de Dos Tablas: Monumental, Pura, Tectónica y de Línea Arquitectónica Limpia */}
                   <svg 
                     viewBox="0 0 300 400" 
                     fill="none" 
                     xmlns="http://www.w3.org/2000/svg" 
-                    className="h-80 sm:h-96 lg:h-[440px] w-auto drop-shadow-[0_8px_40px_rgba(212,175,55,0.45)] dark:drop-shadow-[0_8px_50px_rgba(229,193,88,0.55)] origin-bottom select-none pointer-events-none"
-                    aria-label="Cruz Monumental de dos tablas puras atravesada por la luz viva del Espíritu Santo inspirada en Tadao Ando y Rafael Moneo"
+                    className="h-80 sm:h-96 lg:h-[440px] w-auto drop-shadow-[0_0_24px_rgba(254,240,138,0.35)] dark:drop-shadow-[0_0_28px_rgba(229,193,88,0.35)] origin-bottom select-none pointer-events-none"
+                    aria-label="Cruz Monumental de dos tablas puras atravesada por la luz viva inspirada en Tadao Ando y Rafael Moneo"
                   >
                     <defs>
-                      {/* FILTROS DE LUZ ÓPTICA */}
-                      <filter id="lumen-slit-glow" x="-40%" y="-40%" width="180%" height="180%">
-                        <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur" />
+                      {/* FILTRO DE LUZ ÓPTICA PARA LA HENDIDURA */}
+                      <filter id="lumen-slit-glow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
                         <feMerge>
                           <feMergeNode in="blur" />
                           <feMergeNode in="SourceGraphic" />
@@ -1375,59 +1369,11 @@ export default function AltarClient({
                         <stop offset="100%" stopColor="#101012" />
                       </linearGradient>
 
-                      {/* Haces celestiales modo oscuro */}
-                      <linearGradient id="ray-zenith-dark" x1="50%" y1="100%" x2="50%" y2="0%">
-                        <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.45" />
-                        <stop offset="40%" stopColor="#E5C158" stopOpacity="0.22" />
-                        <stop offset="100%" stopColor="#E5C158" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-nadir-dark" x1="50%" y1="0%" x2="50%" y2="100%">
-                        <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.65" />
-                        <stop offset="35%" stopColor="#E5C158" stopOpacity="0.35" />
-                        <stop offset="100%" stopColor="#E5C158" stopOpacity="0.06" />
-                      </linearGradient>
-                      <linearGradient id="ray-horiz-l-dark" x1="100%" y1="50%" x2="0%" y2="50%">
-                        <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.35" />
-                        <stop offset="60%" stopColor="#E5C158" stopOpacity="0.14" />
-                        <stop offset="100%" stopColor="#E5C158" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-horiz-r-dark" x1="0%" y1="50%" x2="100%" y2="50%">
-                        <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.35" />
-                        <stop offset="60%" stopColor="#E5C158" stopOpacity="0.14" />
-                        <stop offset="100%" stopColor="#E5C158" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-diag-ul-dark" x1="100%" y1="100%" x2="0%" y2="0%">
-                        <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.35" />
-                        <stop offset="50%" stopColor="#E5C158" stopOpacity="0.14" />
-                        <stop offset="100%" stopColor="#E5C158" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-diag-ur-dark" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.35" />
-                        <stop offset="50%" stopColor="#E5C158" stopOpacity="0.14" />
-                        <stop offset="100%" stopColor="#E5C158" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-diag-ll-dark" x1="100%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.32" />
-                        <stop offset="50%" stopColor="#E5C158" stopOpacity="0.12" />
-                        <stop offset="100%" stopColor="#E5C158" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-diag-lr-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.32" />
-                        <stop offset="50%" stopColor="#E5C158" stopOpacity="0.12" />
-                        <stop offset="100%" stopColor="#E5C158" stopOpacity="0" />
-                      </linearGradient>
-
-                      {/* Halo radial del crucero modo oscuro */}
-                      <radialGradient id="crucero-ambient-dark" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.40" />
-                        <stop offset="35%" stopColor="#E5C158" stopOpacity="0.24" />
-                        <stop offset="70%" stopColor="#D4AF37" stopOpacity="0.08" />
-                        <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
-                      </radialGradient>
+                      {/* Halo del crucero modo oscuro */}
                       <radialGradient id="crucero-bloom-dark" cx="50%" cy="50%" r="50%">
                         <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-                        <stop offset="25%" stopColor="#FFFBEB" stopOpacity="0.95" />
-                        <stop offset="55%" stopColor="#E5C158" stopOpacity="0.65" />
+                        <stop offset="30%" stopColor="#FFFBEB" stopOpacity="0.9" />
+                        <stop offset="65%" stopColor="#E5C158" stopOpacity="0.5" />
                         <stop offset="100%" stopColor="#E5C158" stopOpacity="0" />
                       </radialGradient>
 
@@ -1446,85 +1392,20 @@ export default function AltarClient({
                         <stop offset="100%" stopColor="#221105" />
                       </linearGradient>
 
-                      {/* Haces celestiales modo claro (luz matutina de alabastro) */}
-                      <linearGradient id="ray-zenith-light" x1="50%" y1="100%" x2="50%" y2="0%">
-                        <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.65" />
-                        <stop offset="40%" stopColor="#F59E0B" stopOpacity="0.28" />
-                        <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-nadir-light" x1="50%" y1="0%" x2="50%" y2="100%">
-                        <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.75" />
-                        <stop offset="35%" stopColor="#F59E0B" stopOpacity="0.38" />
-                        <stop offset="100%" stopColor="#D97706" stopOpacity="0.08" />
-                      </linearGradient>
-                      <linearGradient id="ray-horiz-l-light" x1="100%" y1="50%" x2="0%" y2="50%">
-                        <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.50" />
-                        <stop offset="60%" stopColor="#F59E0B" stopOpacity="0.18" />
-                        <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-horiz-r-light" x1="0%" y1="50%" x2="100%" y2="50%">
-                        <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.50" />
-                        <stop offset="60%" stopColor="#F59E0B" stopOpacity="0.18" />
-                        <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-diag-ul-light" x1="100%" y1="100%" x2="0%" y2="0%">
-                        <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.50" />
-                        <stop offset="50%" stopColor="#F59E0B" stopOpacity="0.20" />
-                        <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-diag-ur-light" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.50" />
-                        <stop offset="50%" stopColor="#F59E0B" stopOpacity="0.20" />
-                        <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-diag-ll-light" x1="100%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.45" />
-                        <stop offset="50%" stopColor="#F59E0B" stopOpacity="0.16" />
-                        <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="ray-diag-lr-light" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.45" />
-                        <stop offset="50%" stopColor="#F59E0B" stopOpacity="0.16" />
-                        <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
-                      </linearGradient>
-
-                      {/* Halo radial del crucero modo claro */}
-                      <radialGradient id="crucero-ambient-light" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.60" />
-                        <stop offset="35%" stopColor="#F59E0B" stopOpacity="0.28" />
-                        <stop offset="70%" stopColor="#D97706" stopOpacity="0.10" />
-                        <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
-                      </radialGradient>
+                      {/* Halo del crucero modo claro */}
                       <radialGradient id="crucero-bloom-light" cx="50%" cy="50%" r="50%">
                         <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-                        <stop offset="25%" stopColor="#FEF3C7" stopOpacity="0.95" />
-                        <stop offset="55%" stopColor="#F59E0B" stopOpacity="0.65" />
+                        <stop offset="30%" stopColor="#FEF3C7" stopOpacity="0.9" />
+                        <stop offset="65%" stopColor="#F59E0B" stopOpacity="0.45" />
                         <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
                       </radialGradient>
                     </defs>
 
                     {/* ════════════════════════════════════════════════════════
-                        MODO CLARO (PERGAMINO)
+                        MODO CLARO (PERGAMINO) - LÍNEA LIMPIA Y PURA
                        ════════════════════════════════════════════════════════ */}
                     <g className="dark:hidden">
-                      {/* 1. Halo ambiental atmosférico de fondo */}
-                      <circle cx="150" cy="120" r="130" fill="url(#crucero-ambient-light)" />
-
-                      {/* 2. Haces de luz celestiales volumétricos (Rafael Moneo) */}
-                      {/* Haz cenital ascendente al cielo */}
-                      <polygon points="144,120 70,0 230,0 156,120" fill="url(#ray-zenith-light)" />
-                      {/* Haz nadir descendente directo al Cirio Pascual */}
-                      <polygon points="144,120 95,400 205,400 156,120" fill="url(#ray-nadir-light)" />
-                      {/* Haces laterales */}
-                      <polygon points="146,118 0,85 0,145 146,122" fill="url(#ray-horiz-l-light)" />
-                      <polygon points="154,118 300,85 300,145 154,122" fill="url(#ray-horiz-r-light)" />
-                      {/* Haces diagonales */}
-                      <polygon points="147,117 0,0 45,0 149,119" fill="url(#ray-diag-ul-light)" />
-                      <polygon points="153,117 255,0 300,0 151,119" fill="url(#ray-diag-ur-light)" />
-                      <polygon points="147,121 0,225 0,295 149,123" fill="url(#ray-diag-ll-light)" />
-                      <polygon points="153,121 300,225 300,295 151,123" fill="url(#ray-diag-lr-light)" />
-
-                      {/* 3. Las Dos Tablas de Nogal Sagrado Macizas (36px de espesor arquitectónico) */}
+                      {/* 1. Las Dos Tablas de Nogal Sagrado Macizas (Sin Ornamentos ni Sombras Deformes) */}
                       {/* Madero horizontal (Patibulum) */}
                       <rect x="32" y="102" width="236" height="36" rx="2" fill="url(#board-h-light)" stroke="#221105" strokeWidth="1" />
                       {/* Madero vertical (Stipes) */}
@@ -1536,52 +1417,33 @@ export default function AltarClient({
                       <line x1="132.5" y1="17" x2="132.5" y2="345" stroke="#9A6A38" strokeWidth="1" opacity="0.7" />
                       <line x1="133" y1="16.5" x2="167" y2="16.5" stroke="#9A6A38" strokeWidth="1" opacity="0.7" />
 
-                      {/* 4. Hendidura de Luz Viva del Espíritu Santo (Incisión profunda de 7px) */}
-                      {/* Resplandor áureo cálido proyectado desde el interior de la incisión */}
+                      {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Incisión limpia en las dos tablas) */}
+                      {/* Resplandor áureo proyectado desde el interior de la incisión */}
                       <path 
                         d="M 146.5,22 L 153.5,22 L 153.5,116.5 L 262,116.5 L 262,123.5 L 153.5,123.5 L 153.5,340 L 146.5,340 L 146.5,123.5 L 38,123.5 L 38,116.5 L 146.5,116.5 Z" 
                         fill="#F59E0B" 
                         filter="url(#lumen-slit-glow)" 
-                        opacity="0.95"
+                        opacity="0.9"
                       />
-                      {/* Núcleo de luz blanca pura y deslumbrante atravesando el corazón de la Cruz */}
+                      {/* Núcleo de luz blanca pura atravesando la incisión */}
                       <path 
                         d="M 146.5,22 L 153.5,22 L 153.5,116.5 L 262,116.5 L 262,123.5 L 153.5,123.5 L 153.5,340 L 146.5,340 L 146.5,123.5 L 38,123.5 L 38,116.5 L 146.5,116.5 Z" 
                         fill="#FFFFFF" 
                       />
 
-                      {/* 5. Foco del Espíritu Santo en el Crucero (Intersección Sagrada) */}
-                      <circle cx="150" cy="120" r="22" fill="url(#crucero-bloom-light)" />
-                      <circle cx="150" cy="120" r="5" fill="#FFFFFF" />
-                      {/* Destello óptico en cruz sereno y majestuoso */}
-                      <polygon points="150,86 153,120 150,154 147,120" fill="#FFFFFF" opacity="0.95" />
-                      <polygon points="116,120 150,123 184,120 150,117" fill="#FFFFFF" opacity="0.95" />
-                      <polygon points="150,100 151.8,120 150,140 148.2,120" fill="#FFFFFF" opacity="0.9" />
-                      <polygon points="130,120 150,121.8 170,120 150,118.2" fill="#FFFFFF" opacity="0.9" />
+                      {/* 3. Foco de Luz en el Crucero (Intersección Sagrada) */}
+                      <circle cx="150" cy="120" r="18" fill="url(#crucero-bloom-light)" />
+                      <circle cx="150" cy="120" r="4.5" fill="#FFFFFF" />
+                      {/* Destello óptico sereno */}
+                      <polygon points="150,92 152.5,120 150,148 147.5,120" fill="#FFFFFF" opacity="0.9" />
+                      <polygon points="122,120 150,122.5 178,120 150,117.5" fill="#FFFFFF" opacity="0.9" />
                     </g>
 
                     {/* ════════════════════════════════════════════════════════
-                        MODO OSCURO
+                        MODO OSCURO - LÍNEA LIMPIA Y PURA
                        ════════════════════════════════════════════════════════ */}
                     <g className="hidden dark:inline">
-                      {/* 1. Halo ambiental atmosférico de fondo */}
-                      <circle cx="150" cy="120" r="130" fill="url(#crucero-ambient-dark)" />
-
-                      {/* 2. Haces de luz celestiales volumétricos (Rafael Moneo) */}
-                      {/* Haz cenital ascendente al cielo */}
-                      <polygon points="144,120 70,0 230,0 156,120" fill="url(#ray-zenith-dark)" />
-                      {/* Haz nadir descendente directo al Cirio Pascual */}
-                      <polygon points="144,120 95,400 205,400 156,120" fill="url(#ray-nadir-dark)" />
-                      {/* Haces laterales */}
-                      <polygon points="146,118 0,85 0,145 146,122" fill="url(#ray-horiz-l-dark)" />
-                      <polygon points="154,118 300,85 300,145 154,122" fill="url(#ray-horiz-r-dark)" />
-                      {/* Haces diagonales */}
-                      <polygon points="147,117 0,0 45,0 149,119" fill="url(#ray-diag-ul-dark)" />
-                      <polygon points="153,117 255,0 300,0 151,119" fill="url(#ray-diag-ur-dark)" />
-                      <polygon points="147,121 0,225 0,295 149,123" fill="url(#ray-diag-ll-dark)" />
-                      <polygon points="153,121 300,225 300,295 151,123" fill="url(#ray-diag-lr-dark)" />
-
-                      {/* 3. Las Dos Tablas de Basalto y Bronce Sacro Macizas (36px de espesor arquitectónico) */}
+                      {/* 1. Las Dos Tablas de Basalto y Bronce Sacro Macizas (Sin Ornamentos ni Sombras Deformes) */}
                       {/* Madero horizontal (Patibulum) */}
                       <rect x="32" y="102" width="236" height="36" rx="2" fill="url(#board-h-dark)" stroke="#101012" strokeWidth="1" />
                       {/* Madero vertical (Stipes) */}
@@ -1593,33 +1455,31 @@ export default function AltarClient({
                       <line x1="132.5" y1="17" x2="132.5" y2="345" stroke="#D4AF37" strokeWidth="1" opacity="0.6" />
                       <line x1="133" y1="16.5" x2="167" y2="16.5" stroke="#D4AF37" strokeWidth="1" opacity="0.6" />
 
-                      {/* 4. Hendidura de Luz Viva del Espíritu Santo (Incisión profunda de 7px) */}
+                      {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Incisión limpia en las dos tablas) */}
                       {/* Resplandor celestial áureo proyectado desde el interior de la incisión */}
                       <path 
                         d="M 146.5,22 L 153.5,22 L 153.5,116.5 L 262,116.5 L 262,123.5 L 153.5,123.5 L 153.5,340 L 146.5,340 L 146.5,123.5 L 38,123.5 L 38,116.5 L 146.5,116.5 Z" 
                         fill="#E5C158" 
                         filter="url(#lumen-slit-glow)" 
-                        opacity="0.95"
+                        opacity="0.9"
                       />
-                      {/* Núcleo de luz blanca pura atravesando el corazón de la Cruz */}
+                      {/* Núcleo de luz blanca pura atravesando la incisión */}
                       <path 
                         d="M 146.5,22 L 153.5,22 L 153.5,116.5 L 262,116.5 L 262,123.5 L 153.5,123.5 L 153.5,340 L 146.5,340 L 146.5,123.5 L 38,123.5 L 38,116.5 L 146.5,116.5 Z" 
                         fill="#FFFFFF" 
                       />
 
-                      {/* 5. Foco del Espíritu Santo en el Crucero (Intersección Sagrada) */}
-                      <circle cx="150" cy="120" r="22" fill="url(#crucero-bloom-dark)" />
-                      <circle cx="150" cy="120" r="5" fill="#FFFFFF" />
-                      {/* Destello óptico en cruz sereno y majestuoso */}
-                      <polygon points="150,86 153,120 150,154 147,120" fill="#FFFFFF" opacity="0.95" />
-                      <polygon points="116,120 150,123 184,120 150,117" fill="#FFFFFF" opacity="0.95" />
-                      <polygon points="150,100 151.8,120 150,140 148.2,120" fill="#FFFFFF" opacity="0.9" />
-                      <polygon points="130,120 150,121.8 170,120 150,118.2" fill="#FFFFFF" opacity="0.9" />
+                      {/* 3. Foco de Luz en el Crucero (Intersección Sagrada) */}
+                      <circle cx="150" cy="120" r="18" fill="url(#crucero-bloom-dark)" />
+                      <circle cx="150" cy="120" r="4.5" fill="#FFFFFF" />
+                      {/* Destello óptico sereno */}
+                      <polygon points="150,92 152.5,120 150,148 147.5,120" fill="#FFFFFF" opacity="0.95" />
+                      <polygon points="122,120 150,122.5 178,120 150,117.5" fill="#FFFFFF" opacity="0.95" />
                     </g>
                   </svg>
                 </div>
                 
-                {/* Cirio Pascual: Conexión sagrada con el haz de luz descendente de la Cruz */}
+                {/* Cirio Pascual: Conexión sagrada con el eje del altar */}
                 <div 
                   onClick={() => {
                     if (!candleLitVisual) openIntentions('cirio');
