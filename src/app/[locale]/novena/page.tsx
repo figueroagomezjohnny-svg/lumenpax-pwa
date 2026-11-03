@@ -32,7 +32,6 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   const [selectedSaint, setSelectedSaint] = useState(SAINTS[0]);
   const [novenaMode, setNovenaMode] = useState<'solo' | 'rosario'>('solo');
   const [currentDay, setCurrentDay] = useState<number>(1);
-  const [fontSizeLevel, setFontSizeLevel] = useState<number>(1);
   const [activeIntention, setActiveIntention] = useState<string | null>(null);
   const [showReminderModal, setShowReminderModal] = useState(false);
 
@@ -70,10 +69,6 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
     });
   }, []);
 
-  const changeFontSize = (delta: number) => {
-    setFontSizeLevel(prev => Math.max(0, Math.min(3, prev + delta)));
-  };
-
   const handleStart = () => {
     try {
       localStorage.setItem('active_novena', JSON.stringify({ saint: selectedSaint, mode: novenaMode, day: currentDay }));
@@ -94,13 +89,6 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
       setFlowState('prayer');
     }
   };
-
-  const prayerFontClasses = [
-    "prose-p:text-[16px] prose-p:leading-relaxed",
-    "prose-p:text-[18px] prose-p:leading-relaxed",
-    "prose-p:text-[21px] prose-p:leading-loose",
-    "prose-p:text-[24px] prose-p:leading-loose"
-  ][fontSizeLevel];
 
   // ---------------------------------------------
   // RENDERIZADO POR ESTADOS
@@ -230,29 +218,6 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
               <h2 className="text-lg sm:text-xl font-serif text-[#78540B] dark:text-[#D4AF37] font-bold leading-tight">{selectedSaint}</h2>
             </div>
           </div>
-
-          <div className="flex items-center gap-2">
-            {/* Ajuste de letra A- / A+ */}
-            <div className="flex items-center bg-black/5 dark:bg-[#1a1a1c] rounded-xl border border-black/10 dark:border-white/10 p-0.5">
-              <button 
-                onClick={() => changeFontSize(-1)}
-                disabled={fontSizeLevel <= 0}
-                className="px-2.5 py-1 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 cursor-pointer"
-                title="Reducir letra"
-              >
-                A-
-              </button>
-              <span className="w-[1px] h-3.5 bg-black/10 dark:bg-white/10"></span>
-              <button 
-                onClick={() => changeFontSize(1)}
-                disabled={fontSizeLevel >= 3}
-                className="px-2.5 py-1 text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 cursor-pointer"
-                title="Aumentar letra"
-              >
-                A+
-              </button>
-            </div>
-          </div>
         </header>
 
         {activeIntention && (
@@ -263,7 +228,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         )}
 
         <div className="flex-1 w-full space-y-4">
-          <div className={`prose prose-zinc dark:prose-invert prose-p:font-serif ${prayerFontClasses} prose-p:text-zinc-800 dark:prose-p:text-zinc-200`}>
+          <div className="prose prose-zinc dark:prose-invert prose-p:font-serif prose-p:text-lg sm:prose-p:text-xl prose-p:leading-relaxed prose-p:text-zinc-800 dark:prose-p:text-zinc-200">
             <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-[#D4AF37] first-letter:mr-3 first-letter:float-left leading-relaxed">
               Oh Señor Dios Todopoderoso, por intercesión de {selectedSaint}, que en este día {currentDay} del novenario nos recuerdas la virtud de la perseverancia, la fe viva y la entrega confiada a tu Divina Voluntad. Concede a tu siervo la gracia de elevar el corazón y alcanzar fortaleza en esta necesidad que con devoción te encomendamos.
             </p>

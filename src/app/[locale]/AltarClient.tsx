@@ -15,7 +15,7 @@ import { type DailyLiturgy } from '@/lib/liturgy';
 import { getDailyGospel } from '@/lib/dailyGospels';
 import ConfessionModal from '@/components/ConfessionModal';
 import SanctuaryGuideModal from '@/components/SanctuaryGuideModal';
-import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
+import { useModalBackNavigation, setNavigatingState } from '@/hooks/useModalBackNavigation';
 import { countryDevotionMap, type SaintRecord, formatSaintTitle, applyPinnedSaintsOrder, fuzzySearchSaints, fuzzySearchStrings } from '@/lib/saints';
 import { lightCandleAction } from '@/app/actions';
 import { supabase } from '@/lib/supabase/client';
@@ -404,49 +404,39 @@ export default function AltarClient({
   const [sacredHourDismissed, setSacredHourDismissed] = useState<string | null>(null);
 
   // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back en Modales del Altar)
+  // Preservan estrictamente la posición de scroll del usuario sin saltos forzados a la cabecera
   useModalBackNavigation(intentionsSheetOpen, () => {
     setIntentionsSheetOpen(false);
-    resetScrollToAltar();
   }, 'altar-intentions-sheet');
   useModalBackNavigation(Boolean(calendarConfirmation?.isOpen), () => {
     setCalendarConfirmation(null);
-    resetScrollToAltar();
   }, 'altar-calendar-confirmation');
   useModalBackNavigation(personalIntentionsSheetOpen, () => {
     setPersonalIntentionsSheetOpen(false);
-    resetScrollToAltar();
   }, 'altar-personal-intentions');
   useModalBackNavigation(Boolean(saintPickerType), () => {
     setSaintPickerType(null);
-    resetScrollToAltar();
   }, 'altar-saint-picker');
   useModalBackNavigation(settingsMenuOpen, () => {
     setSettingsMenuOpen(false);
-    resetScrollToAltar();
   }, 'altar-settings-menu');
   useModalBackNavigation(remindersModalOpen, () => {
     setRemindersModalOpen(false);
-    resetScrollToAltar();
   }, 'altar-reminders');
   useModalBackNavigation(sanctuaryGuideOpen, () => {
     setSanctuaryGuideOpen(false);
-    resetScrollToAltar();
   }, 'altar-sanctuary-guide');
   useModalBackNavigation(dailyStatusModalOpen, () => {
     setDailyStatusModalOpen(false);
-    resetScrollToAltar();
   }, 'altar-daily-status');
   useModalBackNavigation(liturgyModalOpen, () => {
     setLiturgyModalOpen(false);
-    resetScrollToAltar();
   }, 'altar-liturgy');
   useModalBackNavigation(toolsGuideModalOpen, () => {
     setToolsGuideModalOpen(false);
-    resetScrollToAltar();
   }, 'altar-tools-guide');
   useModalBackNavigation(confessionModalOpen, () => {
     setConfessionModalOpen(false);
-    resetScrollToAltar();
   }, 'altar-confession');
 
   useEffect(() => {
@@ -1103,6 +1093,7 @@ export default function AltarClient({
          description: text,
        });
      } else if (pendingAction === 'rosario') {
+       setNavigatingState(true);
        router.push(`/${locale}/rezo`);
      }
   }
@@ -1996,16 +1987,16 @@ export default function AltarClient({
                 </div>
               </div>
 
-              {/* Botón formativo discreto para conocer las herramientas */}
+              {/* Botón formativo discreto para conocer el santuario y sus recursos de oración */}
               <div className="flex justify-center w-full my-0.5">
                 <button
                   type="button"
                   onClick={() => setToolsGuideModalOpen(true)}
                   className="flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-full bg-[#78530D]/10 hover:bg-[#78530D]/20 border border-[#78530D]/40 dark:bg-[#D4AF37]/10 dark:hover:bg-[#D4AF37]/20 dark:border-[#D4AF37]/35 text-sm font-medium text-[#78530D] dark:text-[#E5C158] transition-all active:scale-95 cursor-pointer shadow-xs"
-                  title="Conoce el sentido sagrado y litúrgico de las herramientas de LumenPax"
+                  title="Conoce el sentido sagrado y litúrgico del santuario de LumenPax"
                 >
                   <Info size={15} className="text-[#78530D] dark:text-[#E5C158]" />
-                  <span>ⓘ {dict.Altar?.discover_tools || "Conocer las Herramientas"}</span>
+                  <span>{dict.Altar?.discover_tools || "Guía y Sentido del Santuario"}</span>
                 </button>
               </div>
               
@@ -2269,10 +2260,10 @@ export default function AltarClient({
       {/* MODAL 3: CREAR / SELECCIONAR PETICIÓN DE ALTAR */}
       {intentionsSheetOpen && (
         <div className="fixed inset-0 z-[110] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
-          <div className="absolute inset-0" onClick={() => { setIntentionsSheetOpen(false); resetScrollToAltar(); }}></div>
+          <div className="absolute inset-0" onClick={() => setIntentionsSheetOpen(false)}></div>
           
           <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white rounded-3xl p-6 sm:p-7 w-full max-w-md md:max-w-lg border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col z-10">
-            <button onClick={() => { setIntentionsSheetOpen(false); resetScrollToAltar(); }} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
+            <button onClick={() => setIntentionsSheetOpen(false)} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
               <X size={22} />
             </button>
             
@@ -2562,6 +2553,8 @@ export default function AltarClient({
                   <button
                     type="button"
                     onClick={() => {
+                      localStorage.setItem('lumenpax_active_rosary_intention', "Por las intenciones de la Santa Iglesia y la paz del mundo");
+                      setNavigatingState(true);
                       setIntentionsSheetOpen(false);
                       router.push(`/${locale}/rezo`);
                     }}
@@ -2658,7 +2651,6 @@ export default function AltarClient({
                     intention: calendarConfirmation.description
                   });
                   setCalendarConfirmation(null);
-                  resetScrollToAltar();
                 }}
                 className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-[#D4AF37]/50 hover:border-[#D4AF37] text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
               >
@@ -2691,10 +2683,10 @@ export default function AltarClient({
       {/* MODAL 4: MIS PETICIONES PERSONALES */}
       {personalIntentionsSheetOpen && (
         <div className="fixed inset-0 z-[110] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
-          <div className="absolute inset-0" onClick={() => { setPersonalIntentionsSheetOpen(false); resetScrollToAltar(); }}></div>
+          <div className="absolute inset-0" onClick={() => setPersonalIntentionsSheetOpen(false)}></div>
           
           <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white rounded-3xl p-6 sm:p-7 w-full max-w-md md:max-w-lg border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col z-10">
-            <button onClick={() => { setPersonalIntentionsSheetOpen(false); resetScrollToAltar(); }} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
+            <button onClick={() => setPersonalIntentionsSheetOpen(false)} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
               <X size={22} />
             </button>
             
@@ -2890,7 +2882,6 @@ export default function AltarClient({
           isOpen={liturgyModalOpen}
           onClose={() => {
             setLiturgyModalOpen(false);
-            resetScrollToAltar();
           }}
           liturgy={liturgy}
           locale={locale}
@@ -2902,10 +2893,8 @@ export default function AltarClient({
         isOpen={dailyStatusModalOpen}
         onClose={() => {
           setDailyStatusModalOpen(false);
-          resetScrollToAltar();
         }}
         locale={locale}
-        liturgy={liveLiturgy || liturgy}
         candle={{
           isLit: candleLitVisual,
           intention: candleLinked?.text || "",
@@ -2932,7 +2921,6 @@ export default function AltarClient({
           isOpen={reminderConsentTarget.isOpen}
           onClose={() => {
             setReminderConsentTarget(null);
-            resetScrollToAltar();
           }}
           type={reminderConsentTarget.type}
           title={reminderConsentTarget.title}
@@ -2948,19 +2936,17 @@ export default function AltarClient({
           isOpen={remindersModalOpen}
           onClose={() => {
             setRemindersModalOpen(false);
-            resetScrollToAltar();
           }}
           locale={locale}
           dict={dict}
         />
       )}
 
-      {/* MODAL FORMATIVO: CONOCER LAS HERRAMIENTAS */}
+      {/* MODAL FORMATIVO: GUÍA Y SENTIDO DEL SANTUARIO */}
       <ToolsGuideModal
         isOpen={toolsGuideModalOpen}
         onClose={() => {
           setToolsGuideModalOpen(false);
-          resetScrollToAltar();
         }}
         locale={locale}
       />
@@ -2970,7 +2956,6 @@ export default function AltarClient({
         isOpen={confessionModalOpen}
         onClose={() => {
           setConfessionModalOpen(false);
-          resetScrollToAltar();
         }}
         locale={locale}
       />
@@ -2980,7 +2965,6 @@ export default function AltarClient({
         isOpen={sanctuaryGuideOpen}
         onClose={() => {
           setSanctuaryGuideOpen(false);
-          resetScrollToAltar();
         }}
         locale={locale}
       />
@@ -2993,7 +2977,6 @@ export default function AltarClient({
             className="fixed inset-0 bg-black/75 dark:bg-black/85 backdrop-blur-xs transition-opacity duration-200 z-[140]"
             onClick={() => {
               setSettingsMenuOpen(false);
-              resetScrollToAltar();
             }}
             aria-hidden="true"
           />

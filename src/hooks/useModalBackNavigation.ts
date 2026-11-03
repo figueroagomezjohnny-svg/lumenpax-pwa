@@ -2,6 +2,30 @@
 
 import { useEffect, useRef, useCallback } from "react";
 
+declare global {
+  interface Window {
+    __lumenpax_navigating?: boolean;
+  }
+}
+
+/**
+ * Marca globalmente que la aplicación está realizando una navegación deliberada
+ * a otra ruta (ej. iniciar el Santo Rosario en /rezo), desactivando llamadas espurias
+ * a `window.history.back()` que abortarían la transición del enrutador de Next.js.
+ */
+export function setNavigatingState(navigating: boolean = true) {
+  if (typeof window !== "undefined") {
+    window.__lumenpax_navigating = navigating;
+    if (navigating) {
+      setTimeout(() => {
+        if (typeof window !== "undefined") {
+          window.__lumenpax_navigating = false;
+        }
+      }, 1500);
+    }
+  }
+}
+
 /**
  * Hook para blindar el gesto "Atrás" (swipe back o botón hardware) en modales y sub-vistas PWA.
  * Sincroniza la apertura de la sub-vista con el History Stack (`pushState` + `popstate`).
@@ -10,6 +34,7 @@ import { useEffect, useRef, useCallback } from "react";
  *   sin abandonar la página actual ni saltar a otra pestaña del historial.
  * - Si el usuario navega a otra página o pulsa un enlace, NO ejecuta history.back()
  *   evitando que el navegador retroceda a un módulo anterior no deseado.
+ * - Soporta modales anidados: no cierra un modal padre cuando un submodal hijo es desapilado.
  */
 export function useModalBackNavigation(
   isOpen: boolean,
@@ -18,6 +43,12 @@ export function useModalBackNavigation(
 ) {
   const isPushedRef = useRef(false);
   const initialPathRef = useRef<string>("");
+  const onCloseRef = useRef(onClose);
+
+  // Mantener la referencia a onClose siempre fresca sin disparar el desmontaje del effect
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -30,10 +61,15 @@ export function useModalBackNavigation(
       }
 
       // Interceptar popstate (gesto atrás o botón atrás físico)
-      const handlePopState = () => {
+      const handlePopState = (e: PopStateEvent) => {
         if (isPushedRef.current) {
+          // Si el estado al que se navega todavía corresponde a este modal, no lo cerramos
+          // (ej. desapilamiento de un sub-modal secundario que vuelve a este modal)
+          if (e.state?.modalId === modalId) {
+            return;
+          }
           isPushedRef.current = false;
-          onClose();
+          onCloseRef.current();
         }
       };
 
@@ -41,10 +77,13 @@ export function useModalBackNavigation(
 
       return () => {
         window.removeEventListener("popstate", handlePopState);
-        // Solo retrocedemos en el historial si seguimos en la misma ruta y el estado superior es exactamente nuestro modalId
+        // Solo retrocedemos en el historial si seguimos en la misma ruta, no estamos navegando
+        // a otra página y el estado superior es exactamente nuestro modalId
         if (isPushedRef.current) {
           isPushedRef.current = false;
           if (
+            typeof window !== "undefined" &&
+            !window.__lumenpax_navigating &&
             window.location.pathname === initialPathRef.current &&
             window.history.state?.modalId === modalId
           ) {
@@ -57,7 +96,7 @@ export function useModalBackNavigation(
     } else {
       isPushedRef.current = false;
     }
-  }, [isOpen, modalId, onClose]);
+  }, [isOpen, modalId]);
 
   // Manejador seguro para los botones visuales "< Volver" o "Cerrar"
   const handleClose = useCallback(() => {
@@ -65,6 +104,7 @@ export function useModalBackNavigation(
       isPushedRef.current = false;
       if (
         typeof window !== "undefined" &&
+        !window.__lumenpax_navigating &&
         window.location.pathname === initialPathRef.current &&
         window.history.state?.modalId === modalId
       ) {
@@ -73,8 +113,8 @@ export function useModalBackNavigation(
         } catch {}
       }
     }
-    onClose();
-  }, [modalId, onClose]);
+    onCloseRef.current();
+  }, [modalId]);
 
   return { handleClose };
 }

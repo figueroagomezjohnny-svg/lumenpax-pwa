@@ -1,9 +1,8 @@
 "use client"
-import React, { useState, useEffect, useRef, useMemo, useTransition } from 'react'
+import React, { useState, useEffect, useRef, useMemo, useTransition, useCallback } from 'react'
 import Link from 'next/link'
 import {
   Search,
-  Filter,
   ChevronLeft,
   ChevronRight,
   Church,
@@ -183,6 +182,15 @@ export default function SantoralClient({
   const [visibleCount, setVisibleCount] = useState(24);
   const [selectedCatechismPrayer, setSelectedCatechismPrayer] = useState<CatechismPrayer | null>(null);
   const [selectedPsalm, setSelectedPsalm] = useState<RefugePsalm | null>(null);
+
+  const handleCloseCatechismPrayer = useCallback(() => {
+    setSelectedCatechismPrayer(null);
+  }, []);
+
+  const handleClosePsalm = useCallback(() => {
+    setSelectedPsalm(null);
+  }, []);
+
   const [liturgyModalOpen, setLiturgyModalOpen] = useState(false);
   const [devConfig, setDevConfig] = useState<DevocionarioConfig | null>(null);
   const [deviceTodayMMDD, setDeviceTodayMMDD] = useState<string>(todayMMDD || getTodayMMDD());
@@ -580,7 +588,6 @@ export default function SantoralClient({
 
             {/* Categorías Oficiales de Santos */}
             <div className="flex items-center overflow-x-auto whitespace-nowrap gap-2 pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-              <Filter size={16} className="text-[#3F3F46] dark:text-[#E4E4E7] flex-shrink-0 ml-1 mr-1" />
               {CATEGORY_KEYS.map(cat => {
                 const label = cat === 'Todos' ? (sDict.all_categories || 'Todos') : (CATEGORY_LABELS[cat]?.[locale] || cat);
                 const isActive = category === cat;
@@ -1327,7 +1334,7 @@ export default function SantoralClient({
       {selectedCatechismPrayer && (
         <CatechismPrayerDetail
           prayer={selectedCatechismPrayer}
-          onClose={() => setSelectedCatechismPrayer(null)}
+          onClose={handleCloseCatechismPrayer}
           locale={locale}
           dict={dict}
           devConfig={devConfig}
@@ -1339,7 +1346,7 @@ export default function SantoralClient({
       {selectedPsalm && (
         <PsalmDetailModal
           psalm={selectedPsalm}
-          onClose={() => setSelectedPsalm(null)}
+          onClose={handleClosePsalm}
           locale={locale}
           dict={dict}
         />

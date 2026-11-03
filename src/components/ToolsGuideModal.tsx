@@ -12,6 +12,7 @@ import {
   Volume2
 } from "lucide-react";
 import RosaryIcon from "@/components/RosaryIcon";
+import { useScrollLock } from "@/lib/scrollLock";
 
 interface ToolsGuideModalProps {
   isOpen: boolean;
@@ -34,8 +35,8 @@ const GUIDE_TEXTS: Record<string, {
   }>;
 }> = {
   es: {
-    badge: "Guía Formativa · LumenPax",
-    title: "Herramientas de Oración y su Sentido Sacro",
+    badge: "Guía y Sentido del Santuario · LumenPax",
+    title: "Recursos de Oración y su Sentido Sacro",
     subtitle: "El origen litúrgico y espiritual de cada elemento presente en tu santuario",
     closeBtn: "Cerrar",
     actionBtn: "[ ENTRAR EN ORACIÓN ]",
@@ -80,8 +81,8 @@ const GUIDE_TEXTS: Record<string, {
     ]
   },
   en: {
-    badge: "Formative Guide · LumenPax",
-    title: "Sacred Prayer Tools & Their Meaning",
+    badge: "Sanctuary Guide & Meaning · LumenPax",
+    title: "Sacred Elements of Prayer & Their Meaning",
     subtitle: "The liturgical and spiritual purpose of each element in your sanctuary",
     closeBtn: "Close",
     actionBtn: "[ ENTER INTO PRAYER ]",
@@ -126,8 +127,8 @@ const GUIDE_TEXTS: Record<string, {
     ]
   },
   pt: {
-    badge: "Guia Formativo · LumenPax",
-    title: "Ferramentas de Oração e seu Sentido Sacro",
+    badge: "Guia do Santuário e seu Sentido · LumenPax",
+    title: "Recursos de Oração e seu Sentido Sagrado",
     subtitle: "O propósito litúrgico e espiritual de cada elemento em seu santuário",
     closeBtn: "Fechar",
     actionBtn: "[ ENTRAR EM ORAÇÃO ]",
@@ -172,8 +173,8 @@ const GUIDE_TEXTS: Record<string, {
     ]
   },
   it: {
-    badge: "Guida Formativa · LumenPax",
-    title: "Strumenti di Preghiera e il loro Senso Sacro",
+    badge: "Guida del Santuario e Senso Sacro · LumenPax",
+    title: "Risorse di Preghiera e loro Senso Sacro",
     subtitle: "L'origine liturgica e spirituale di ogni elemento del tuo santuario",
     closeBtn: "Chiudi",
     actionBtn: "[ ENTRARE IN PREGHIERA ]",
@@ -218,8 +219,8 @@ const GUIDE_TEXTS: Record<string, {
     ]
   },
   fr: {
-    badge: "Guide Formatif · LumenPax",
-    title: "Outils de Prière et leur Sens Sacré",
+    badge: "Guide du Sanctuaire et Sens Sacré · LumenPax",
+    title: "Ressources de Prière et leur Sens Sacré",
     subtitle: "La vocation liturgique et spirituelle de chaque élément de votre sanctuaire",
     closeBtn: "Fermer",
     actionBtn: "[ ENTRER EN PRIÈRE ]",
@@ -264,8 +265,8 @@ const GUIDE_TEXTS: Record<string, {
     ]
   },
   pl: {
-    badge: "Przewodnik Formacyjny · LumenPax",
-    title: "Narzędzia Modlitwy i ich Święty Sens",
+    badge: "Przewodnik i Sens Sanktuarium · LumenPax",
+    title: "Duchowe Znaki Modlitwy i ich Święty Sens",
     subtitle: "Liturgiczne i duchowe znaczenie każdego elementu Twojego sanktuarium",
     closeBtn: "Zamknij",
     actionBtn: "[ WEJDŹ W MODLITWĘ ]",
@@ -294,8 +295,7 @@ const GUIDE_TEXTS: Record<string, {
       {
         category: "Codzienna Modlitwa",
         title: "Osobisty Modlitewnik (Świt i Zmierzch)",
-        description: "Tryb czytania dużą czcionką z 12 Podstawowymi Modlitwami Katechizmu Kościoła Katolickiego.",
-        hasAudio: true
+        description: "Tryb czytania dużą czcionką z 12 Podstawowymi Modlitwami Katechizmu Kościoła Katolickiego."
       },
       {
         category: "Żywa Miłość",
@@ -306,6 +306,96 @@ const GUIDE_TEXTS: Record<string, {
         category: "Święte Podtrzymanie",
         title: "Kustodia & Fundusz Braterski",
         description: "Anonimowe wsparcie bez e-maili i kont, dzielące się kluczami i podtrzymujące ołtarze w strefach wojen."
+      }
+    ]
+  },
+  de: {
+    badge: "Leitfaden und Sinn des Heiligtums · LumenPax",
+    title: "Elemente des Gebets und ihr heiliger Sinn",
+    subtitle: "Der liturgische und geistliche Sinn jedes Elements in deinem Heiligtum",
+    closeBtn: "Schließen",
+    actionBtn: "[ INS GEBET EINTRETEN ]",
+    audioBadge: "Liturgisches Audio verfügbar",
+    tools: [
+      {
+        category: "Liturgische Mitte",
+        title: "Der Altar und das Heilige Triptychon",
+        description: "Geprägt durch das Osterkreuz Christi, empfängt es links deinen Schutzpatron und rechts die selige Jungfrau Maria."
+      },
+      {
+        category: "Votiv-Gemeinschaft",
+        title: "Die Gebetskerze (Stetes Licht)",
+        description: "Lebendiges Zeichen des Gebets, vereint in geistlicher Gemeinschaft mit tausenden Kerzen weltweit, ohne Algorithmen oder Werbung."
+      },
+      {
+        category: "Kanonische Andacht",
+        title: "Der Betrachtete Heilige Rosenkranz",
+        description: "Kanonische Folge der Geheimnisse mit statischem Perlenring, goldener Beleuchtung, haptischer Rückmeldung und Chorbegleitung."
+      },
+      {
+        category: "Gnadenzeit",
+        title: "Die Fürbitt-Novene",
+        description: "Neun aufeinanderfolgende Tage beharrlichen Gebets für Familie, Gesundheit oder drängende Anliegen."
+      },
+      {
+        category: "Tägliches Gebet",
+        title: "Persönliches Gebetbuch (Morgen und Abend)",
+        description: "Großschrift-Lesemodus mit den 12 Grundgebeten des Katechismus der Katholischen Kirche."
+      },
+      {
+        category: "Lebendige Nächstenliebe",
+        title: "Gemeinschafts- und Fürbittwand",
+        description: "Geschwisterlicher Raum, um Anliegen anzuvertrauen und sich mit einer Berührung Gebetsketten anzuschließen."
+      },
+      {
+        category: "Heilige Fürsorge",
+        title: "Kustodie & Brüderlicher Hilfsfonds",
+        description: "Anonyme Unterstützung ohne Registrierung, die Altäre in Krisen- und Kriegsgebieten weltweit aufrechterhält."
+      }
+    ]
+  },
+  tl: {
+    badge: "Gabay at Banal na Kahulugan · LumenPax",
+    title: "Mga Banal na Bahagi ng Panalangin",
+    subtitle: "Ang liturhikal at espiritwal na layunin ng bawat bahagi sa iyong santuwaryo",
+    closeBtn: "Isara",
+    actionBtn: "[ PUMASOK SA PANALANGIN ]",
+    audioBadge: "Mayroong liturhikal na audio",
+    tools: [
+      {
+        category: "Liturhikal na Sentro",
+        title: "Ang Dambana at Banal na Triptiko",
+        description: "Pinangungunahan ng Krus ni Kristo, tinatanggap sa kaliwa ang iyong Santong Patron at sa kanan ang Mahal na Birheng Maria."
+      },
+      {
+        category: "Banal na Pakikiisa",
+        title: "Ang Kandila ng Panalangin (Patuloy na Ilaw)",
+        description: "Buhay na tanda ng pananampalataya na kaisa ng libu-libong kandila sa buong mundo, malaya sa mga anunsyo at algorithm."
+      },
+      {
+        category: "Kanonikal na Debosyon",
+        title: "Ang Banal na Rosaryo sa Pagninilay",
+        description: "Kanonikal na pagkakasunod-sunod ng mga misteryo na may gintong ilaw ng mga butil, haptic feedback, at kasamang koro."
+      },
+      {
+        category: "Panahon ng Biyaya",
+        title: "Ang Nobena ng Pamamagitan",
+        description: "Siyam na araw ng matiyagang panalangin para sa kalusugan, pamilya, o mahalagang pangangailangan."
+      },
+      {
+        category: "Pang-araw-araw na Panalangin",
+        title: "Personal na Aklat-Dasalan (Umaga at Gabi)",
+        description: "Malaking titik na pagbasa kasama ang 12 Pangunahing Panalangin ng Katesismo ng Simbahang Katolika."
+      },
+      {
+        category: "Buhay na Kawanggawa",
+        title: "Dingding ng Komunidad at Pamamagitan",
+        description: "Kapatirang espasyo upang magtagubilin ng mga panalangin at makiisa sa isang pindot sa iba pang mga kapatid."
+      },
+      {
+        category: "Banal na Pagkalinga",
+        title: "Kustodiya at Kapatirang Pondo",
+        description: "Hindi nagpapakilalang tulong na walang account o email na nagpapanatili ng mga dambana sa mga lugar ng krisis at digmaan."
       }
     ]
   }
@@ -326,6 +416,8 @@ export default function ToolsGuideModal({
   onClose,
   locale = 'es'
 }: ToolsGuideModalProps) {
+  useScrollLock(isOpen);
+
   if (!isOpen) return null;
 
   const t = GUIDE_TEXTS[locale] || GUIDE_TEXTS.es;
