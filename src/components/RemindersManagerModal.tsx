@@ -10,6 +10,7 @@ import {
   isIOS,
   isIOSStandalone,
 } from "@/lib/PrayerReminders";
+import { useScrollLock } from "@/lib/scrollLock";
 
 interface RemindersManagerModalProps {
   isOpen: boolean;
@@ -24,6 +25,7 @@ export default function RemindersManagerModal({
   locale = "es",
   dict,
 }: RemindersManagerModalProps) {
+  useScrollLock(isOpen);
   const rDict = dict?.Reminders || {};
   const [testSent, setTestSent] = useState(false);
   const testTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -35,15 +37,6 @@ export default function RemindersManagerModal({
       }
     };
   }, []);
-
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      return () => {
-        document.body.style.overflow = "";
-      };
-    }
-  }, [isOpen]);
 
   if (!isOpen) return null;
 

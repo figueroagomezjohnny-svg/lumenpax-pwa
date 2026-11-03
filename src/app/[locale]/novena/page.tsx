@@ -9,6 +9,7 @@ import { CheckCircle2, ChevronLeft, ArrowRight, Flame, Bell } from 'lucide-react
 import { trackNovenaStart } from '@/app/actions';
 import ReminderConsentModal from '@/components/ReminderConsentModal';
 import { getReminders, markReminderDayCompleted } from '@/lib/PrayerReminders';
+import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 
 const SAINTS = [
   "Virgen del Carmen",
@@ -34,6 +35,8 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   const [fontSizeLevel, setFontSizeLevel] = useState<number>(1);
   const [activeIntention, setActiveIntention] = useState<string | null>(null);
   const [showReminderModal, setShowReminderModal] = useState(false);
+
+  useModalBackNavigation(showReminderModal, () => setShowReminderModal(false), 'novena-reminder');
 
   useEffect(() => {
     queueMicrotask(() => {

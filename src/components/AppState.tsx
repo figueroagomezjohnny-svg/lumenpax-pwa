@@ -5,6 +5,11 @@ import { getClientUserToken } from "@/lib/altarSync";
 
 export default function AppState() {
   useEffect(() => {
+    // Configurar restauración manual del scroll para eliminar desplazamientos bruscos en navegación PWA / popstate
+    if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
     // Inicializar token de usuario canónico y contador de sesiones
     try {
       getClientUserToken();

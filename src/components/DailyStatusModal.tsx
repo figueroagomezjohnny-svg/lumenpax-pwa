@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { X, Download, Share2, Flame, Church, Users, Check, AlertCircle } from "lucide-react";
 import type { DailyLiturgy } from "@/lib/liturgy";
+import { useScrollLock } from "@/lib/scrollLock";
 
 export type DailyStatusMode = "cirio" | "evangelio" | "comunidad";
 
@@ -100,6 +101,8 @@ export default function DailyStatusModal({
     }
   }, [isOpen, liturgy, candle, locale]);
 
+  useScrollLock(isOpen);
+
   // Manejo de tecla Escape
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -107,11 +110,9 @@ export default function DailyStatusModal({
     };
     if (isOpen) {
       window.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
     }
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
     };
   }, [isOpen, onClose]);
 

@@ -43,6 +43,7 @@ import {
   ALTAR_RESTORED_EVENT, 
   type ActiveAltarDevotions 
 } from "@/lib/altarSync";
+import { useScrollLock } from "@/lib/scrollLock";
 
 export type DevocionarioRoutine = "morning" | "night" | "youth" | "psalms";
 
@@ -183,6 +184,7 @@ export default function DevocionarioClient({
   useModalBackNavigation(showConfigModal, () => setShowConfigModal(false), 'devocionario-config');
   useModalBackNavigation(showAccompaniedModal, () => setShowAccompaniedModal(false), 'devocionario-accompanied');
   useModalBackNavigation(showConfessionModal, () => setShowConfessionModal(false), 'devocionario-confession');
+  useScrollLock(showConfigModal || showAccompaniedModal || showConfessionModal);
 
   // Menú desplegable superior de controles (A-/A+, LAT, Configurar)
   const [showControlsDropdown, setShowControlsDropdown] = useState(false);

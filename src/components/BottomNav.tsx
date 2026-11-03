@@ -301,6 +301,12 @@ export default function BottomNav({ locale, dict, settingsDict, children }: Adap
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={(e) => {
+                  if (active && typeof window !== 'undefined') {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
                 className={getMobileNavItemClassName(active)}
               >
                 <item.icon

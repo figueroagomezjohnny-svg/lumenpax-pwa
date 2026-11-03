@@ -12,6 +12,8 @@ import { declareGraceGrantedAction } from '../intercesion/actions'
 import ShareButton from '@/components/ShareButton'
 import ReminderConsentModal from '@/components/ReminderConsentModal'
 import { getClientUserToken } from '@/lib/altarSync'
+import { useScrollLock } from '@/lib/scrollLock'
+import { useModalBackNavigation } from '@/hooks/useModalBackNavigation'
 
 interface Intention {
   id: string;
@@ -161,6 +163,12 @@ export default function ComunidadClient({
   const [isCommunityNovena, setIsCommunityNovena] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [moderationAlert, setModerationAlert] = useState<string | null>(null)
+
+  // Blindaje de Historial PWA y Control de Scroll No Destructivo
+  useModalBackNavigation(isCreating, () => { setIsCreating(false); setModerationAlert(null); }, 'comunidad-crear');
+  useModalBackNavigation(Boolean(activeIntention), () => setActiveIntention(null), 'comunidad-oracion');
+  useModalBackNavigation(Boolean(reminderTarget?.isOpen), () => setReminderTarget(null), 'comunidad-recordatorio');
+  useScrollLock(isCreating || Boolean(activeIntention) || Boolean(reminderTarget?.isOpen));
 
   // Categorías i18n
   const categories = [

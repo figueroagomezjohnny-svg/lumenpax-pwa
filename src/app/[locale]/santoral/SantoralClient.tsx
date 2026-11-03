@@ -44,6 +44,7 @@ import { getDevocionarioConfig, saveDevocionarioConfig, type DevocionarioConfig 
 import { getActiveAltarDevotions, ALTAR_DEVOTIONS_CHANGED_EVENT, ALTAR_RESTORED_EVENT } from '@/lib/altarSync'
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation'
 import { useLiturgicalAudioPlayer } from '@/hooks/useLiturgicalAudioPlayer'
+import { useScrollLock } from '@/lib/scrollLock'
 
 // Categorías del Catálogo Oficial de Santos
 const CATEGORY_KEYS = [
@@ -464,6 +465,7 @@ export default function SantoralClient({
             } else {
               setActiveTab('santoral');
             }
+            if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
           className={`py-2.5 px-3 rounded-xl text-base font-serif font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${activeTab === 'santoral'
             ? 'bg-background dark:bg-[#27272a] text-[#78540B] dark:text-[#D4AF37] shadow-sm'
@@ -476,7 +478,10 @@ export default function SantoralClient({
 
         <button
           type="button"
-          onClick={() => setActiveTab('catecismo')}
+          onClick={() => {
+            setActiveTab('catecismo');
+            if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
           className={`py-2.5 px-3 rounded-xl text-base font-serif font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${activeTab === 'catecismo'
             ? 'bg-background dark:bg-[#27272a] text-[#78540B] dark:text-[#D4AF37] shadow-sm'
             : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
@@ -1225,15 +1230,14 @@ function PsalmDetailModal({
   const sDict = dict?.Saints || {};
   const devDict = dict?.Devocionario || {};
   const { handleClose } = useModalBackNavigation(true, onClose, `psalm-${psalm.id}`);
+  useScrollLock(true);
 
   useEffect(() => {
-    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') handleClose();
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
   }, [handleClose]);
@@ -1382,15 +1386,14 @@ function CatechismPrayerDetail({
   const devDict = dict?.Devocionario || {};
 
   const { handleClose } = useModalBackNavigation(true, onClose, `prayer-${prayer.id}`);
+  useScrollLock(true);
 
   useEffect(() => {
-    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') handleClose();
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = '';
       window.removeEventListener('keydown', onKey);
     };
   }, [handleClose]);

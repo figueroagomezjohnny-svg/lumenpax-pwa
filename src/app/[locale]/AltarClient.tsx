@@ -315,11 +315,20 @@ export default function AltarClient({
   const [saintSearchQuery, setSaintSearchQuery] = useState("");
   const [isSaintSearchPending, startSaintSearchTransition] = useTransition();
 
+  const resetScrollToAltar = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 120);
+  }, []);
+
   const handleCloseSaintPicker = useCallback(() => {
     setSaintPickerType(null);
     setCustomSaintText("");
     setSaintSearchQuery("");
-  }, []);
+    resetScrollToAltar();
+  }, [resetScrollToAltar]);
 
   const t = (k: UiKey) => ui(locale, k);
   const [isSaving, setIsSaving] = useState(false);
@@ -389,14 +398,6 @@ export default function AltarClient({
   const [sacredHour, setSacredHour] = useState<'angelus' | 'mercy' | null>(null);
   const [sacredHourDismissed, setSacredHourDismissed] = useState<string | null>(null);
 
-  const resetScrollToAltar = useCallback(() => {
-    if (typeof window === 'undefined') return;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 120);
-  }, []);
-
   // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back en Modales del Altar)
   useModalBackNavigation(intentionsSheetOpen, () => {
     setIntentionsSheetOpen(false);
@@ -410,14 +411,38 @@ export default function AltarClient({
     setPersonalIntentionsSheetOpen(false);
     resetScrollToAltar();
   }, 'altar-personal-intentions');
-  useModalBackNavigation(Boolean(saintPickerType), () => setSaintPickerType(null), 'altar-saint-picker');
-  useModalBackNavigation(settingsMenuOpen, () => setSettingsMenuOpen(false), 'altar-settings-menu');
-  useModalBackNavigation(remindersModalOpen, () => setRemindersModalOpen(false), 'altar-reminders');
-  useModalBackNavigation(sanctuaryGuideOpen, () => setSanctuaryGuideOpen(false), 'altar-sanctuary-guide');
-  useModalBackNavigation(dailyStatusModalOpen, () => setDailyStatusModalOpen(false), 'altar-daily-status');
-  useModalBackNavigation(liturgyModalOpen, () => setLiturgyModalOpen(false), 'altar-liturgy');
-  useModalBackNavigation(toolsGuideModalOpen, () => setToolsGuideModalOpen(false), 'altar-tools-guide');
-  useModalBackNavigation(confessionModalOpen, () => setConfessionModalOpen(false), 'altar-confession');
+  useModalBackNavigation(Boolean(saintPickerType), () => {
+    setSaintPickerType(null);
+    resetScrollToAltar();
+  }, 'altar-saint-picker');
+  useModalBackNavigation(settingsMenuOpen, () => {
+    setSettingsMenuOpen(false);
+    resetScrollToAltar();
+  }, 'altar-settings-menu');
+  useModalBackNavigation(remindersModalOpen, () => {
+    setRemindersModalOpen(false);
+    resetScrollToAltar();
+  }, 'altar-reminders');
+  useModalBackNavigation(sanctuaryGuideOpen, () => {
+    setSanctuaryGuideOpen(false);
+    resetScrollToAltar();
+  }, 'altar-sanctuary-guide');
+  useModalBackNavigation(dailyStatusModalOpen, () => {
+    setDailyStatusModalOpen(false);
+    resetScrollToAltar();
+  }, 'altar-daily-status');
+  useModalBackNavigation(liturgyModalOpen, () => {
+    setLiturgyModalOpen(false);
+    resetScrollToAltar();
+  }, 'altar-liturgy');
+  useModalBackNavigation(toolsGuideModalOpen, () => {
+    setToolsGuideModalOpen(false);
+    resetScrollToAltar();
+  }, 'altar-tools-guide');
+  useModalBackNavigation(confessionModalOpen, () => {
+    setConfessionModalOpen(false);
+    resetScrollToAltar();
+  }, 'altar-confession');
 
   useEffect(() => {
     const checkTime = () => {
@@ -2756,7 +2781,10 @@ export default function AltarClient({
       {liturgy && (
         <LiturgyModal
           isOpen={liturgyModalOpen}
-          onClose={() => setLiturgyModalOpen(false)}
+          onClose={() => {
+            setLiturgyModalOpen(false);
+            resetScrollToAltar();
+          }}
           liturgy={liturgy}
           locale={locale}
         />
@@ -2765,7 +2793,10 @@ export default function AltarClient({
       {/* Modal de Estados Litúrgicos e Historias 9:16 */}
       <DailyStatusModal
         isOpen={dailyStatusModalOpen}
-        onClose={() => setDailyStatusModalOpen(false)}
+        onClose={() => {
+          setDailyStatusModalOpen(false);
+          resetScrollToAltar();
+        }}
         locale={locale}
         liturgy={liveLiturgy || liturgy}
         candle={{
@@ -2808,7 +2839,10 @@ export default function AltarClient({
       {remindersModalOpen && (
         <RemindersManagerModal
           isOpen={remindersModalOpen}
-          onClose={() => setRemindersModalOpen(false)}
+          onClose={() => {
+            setRemindersModalOpen(false);
+            resetScrollToAltar();
+          }}
           locale={locale}
           dict={dict}
         />
@@ -2817,21 +2851,30 @@ export default function AltarClient({
       {/* MODAL FORMATIVO: CONOCER LAS HERRAMIENTAS */}
       <ToolsGuideModal
         isOpen={toolsGuideModalOpen}
-        onClose={() => setToolsGuideModalOpen(false)}
+        onClose={() => {
+          setToolsGuideModalOpen(false);
+          resetScrollToAltar();
+        }}
         locale={locale}
       />
 
       {/* MODAL PASTORAL: PREPARACIÓN PARA LA CONFESIÓN */}
       <ConfessionModal
         isOpen={confessionModalOpen}
-        onClose={() => setConfessionModalOpen(false)}
+        onClose={() => {
+          setConfessionModalOpen(false);
+          resetScrollToAltar();
+        }}
         locale={locale}
       />
 
       {/* MODAL FORMATIVO: GUÍA DEL SANTUARIO Y BENEFICIOS */}
       <SanctuaryGuideModal
         isOpen={sanctuaryGuideOpen}
-        onClose={() => setSanctuaryGuideOpen(false)}
+        onClose={() => {
+          setSanctuaryGuideOpen(false);
+          resetScrollToAltar();
+        }}
         locale={locale}
       />
 
@@ -2841,7 +2884,10 @@ export default function AltarClient({
           {/* Backdrop para cerrar al hacer clic afuera con oscurecimiento completo de la pantalla */}
           <div
             className="fixed inset-0 bg-black/75 dark:bg-black/85 backdrop-blur-xs transition-opacity duration-200 z-[140]"
-            onClick={() => setSettingsMenuOpen(false)}
+            onClick={() => {
+              setSettingsMenuOpen(false);
+              resetScrollToAltar();
+            }}
             aria-hidden="true"
           />
 

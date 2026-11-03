@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { X, Heart, ChevronRight, Flame } from "lucide-react";
 import { getConfessionGuide } from "@/lib/confession";
+import { useScrollLock } from "@/lib/scrollLock";
 
 interface ConfessionModalProps {
   isOpen: boolean;
@@ -11,6 +12,7 @@ interface ConfessionModalProps {
 }
 
 export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionModalProps) {
+  useScrollLock(isOpen);
   const guide = getConfessionGuide(locale);
   const [activeTab, setActiveTab] = useState<"examination" | "steps" | "contrition">("examination");
   const [checkedPoints, setCheckedPoints] = useState<Record<string, boolean>>({});
@@ -21,11 +23,9 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
     };
     if (isOpen) {
       window.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
     }
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
     };
   }, [isOpen, onClose]);
 

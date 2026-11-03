@@ -11,6 +11,7 @@ import {
   isIOSStandalone,
   getTodayDateString
 } from '@/lib/PrayerReminders';
+import { useScrollLock } from '@/lib/scrollLock';
 
 interface ReminderConsentModalProps {
   isOpen: boolean;
@@ -60,9 +61,10 @@ export default function ReminderConsentModal({
     };
   }, []);
 
+  useScrollLock(isOpen);
+
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
       // Ajustar preset inicial según tipo
       const id = setTimeout(() => {
         if (type === 'devotional_morning') {
@@ -73,14 +75,8 @@ export default function ReminderConsentModal({
       }, 0);
       return () => {
         clearTimeout(id);
-        document.body.style.overflow = '';
       };
-    } else {
-      document.body.style.overflow = '';
     }
-    return () => {
-      document.body.style.overflow = '';
-    };
   }, [isOpen, type]);
 
   if (!isOpen) return null;

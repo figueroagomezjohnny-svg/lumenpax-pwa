@@ -23,6 +23,7 @@ import {
 import RosaryIcon from '@/components/RosaryIcon';
 import LiturgicalQrModal from '@/components/LiturgicalQrModal';
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
+import { useScrollLock } from '@/lib/scrollLock';
 import { getClientUserToken } from '@/lib/altarSync';
 import {
   GlobalCauseItem,
@@ -916,6 +917,7 @@ export default function IntercesionClient({
   // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back en Intercesión)
   useModalBackNavigation(newModalOpen, () => setNewModalOpen(false), 'intercesion-new-modal');
   useModalBackNavigation(qrModalData.isOpen, () => setQrModalData((prev) => ({ ...prev, isOpen: false })), 'intercesion-qr-modal');
+  useScrollLock(newModalOpen || qrModalData.isOpen);
 
   // Nombres de categorías localizadas con fallback estricto en los 8 idiomas
   const categoryLabels: Record<string, string> = useMemo(() => {

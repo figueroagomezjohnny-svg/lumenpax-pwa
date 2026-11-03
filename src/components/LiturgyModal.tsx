@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { X, Calendar, Flame, Heart, Church } from 'lucide-react';
 import type { DailyLiturgy } from '@/lib/liturgy';
+import { useScrollLock } from '@/lib/scrollLock';
 
 interface LiturgyModalProps {
   isOpen: boolean;
@@ -17,17 +18,17 @@ export default function LiturgyModal({
   liturgy,
   locale
 }: LiturgyModalProps) {
+  useScrollLock(isOpen);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     if (isOpen) {
       window.addEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = 'hidden';
     }
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = '';
     };
   }, [isOpen, onClose]);
 
