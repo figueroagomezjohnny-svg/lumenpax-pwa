@@ -1559,11 +1559,11 @@ export default function IntercesionClient({
                         <button
                           type="button"
                           onClick={() => handleShareById(cause.id, cause.title)}
-                          className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5] font-semibold py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer truncate"
+                          className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5] font-semibold py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
                           title={t('share_btn', commDict.share_btn || commDict.share)}
                         >
                           <Share2 size={13} className="text-[#D4AF37] shrink-0" />
-                          <span className="truncate">{t('share_btn', commDict.share_btn || commDict.share)}</span>
+                          <span>{t('share_btn', commDict.share_btn || commDict.share)}</span>
                         </button>
 
                         <button
@@ -1579,10 +1579,10 @@ export default function IntercesionClient({
                             });
                           }}
                           title={t('qr_btn', commDict.qr_btn)}
-                          className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] font-semibold py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer truncate"
+                          className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] font-semibold py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
                         >
                           <QrCode size={13} className="text-[#D4AF37] shrink-0" />
-                          <span className="truncate">{t('qr_btn', commDict.qr_btn)}</span>
+                          <span>{t('qr_btn', commDict.qr_btn)}</span>
                         </button>
                       </div>
                     </div>
@@ -1669,14 +1669,14 @@ export default function IntercesionClient({
                           <button
                             type="button"
                             onClick={() => handleToggleGracePersonal(intent.id)}
-                            className={`py-2 px-2.5 rounded-xl border text-xs sm:text-sm font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 leading-tight truncate ${isGrace
+                            className={`py-2 px-2.5 rounded-xl border text-xs sm:text-sm font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 leading-tight ${isGrace
                                 ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37]'
                                 : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
                               }`}
                             title={isGrace ? (commDict.grace_granted_badge || 'Gracia concedida') : (commDict.declare_grace_btn || 'Testimoniar gracia concedida')}
                           >
                             <Flame size={13} className="shrink-0 text-[#78540B] dark:text-[#D4AF37]" />
-                            <span className="truncate">
+                            <span>
                               {isGrace
                                 ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
                                 : (commDict.declare_grace_btn || (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declare)}
@@ -1686,14 +1686,14 @@ export default function IntercesionClient({
                           <button
                             type="button"
                             onClick={() => handleSharePersonalViral(intent)}
-                            className={`py-2 px-2.5 rounded-xl border text-xs sm:text-sm font-semibold inline-flex items-center justify-center text-center gap-1.5 transition-colors cursor-pointer leading-tight truncate ${isGrace
+                            className={`py-2 px-2.5 rounded-xl border text-xs sm:text-sm font-semibold inline-flex items-center justify-center text-center gap-1.5 transition-colors cursor-pointer leading-tight ${isGrace
                                 ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] border-[#D4AF37] font-bold shadow-sm'
                                 : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
                               }`}
                             title={isGrace ? (commDict.testimony_btn || 'Testimonio') : (commDict.invite_to_pray_btn || 'Invitar a orar')}
                           >
                             {isGrace ? <span className="shrink-0">🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
-                            <span className="truncate">{isGrace ? (commDict.testimony_btn || 'Testimonio') : (commDict.invite_to_pray_btn || 'Invitar a orar')}</span>
+                            <span>{isGrace ? (commDict.testimony_btn || 'Testimonio') : (commDict.invite_to_pray_btn || 'Invitar a orar')}</span>
                           </button>
                         </div>
 
@@ -1861,13 +1861,13 @@ export default function IntercesionClient({
                           <button
                             type="button"
                             onClick={() => handleShareById(circle.id, circle.title, isGrace)}
-                            className={`py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer font-semibold truncate ${isGrace
+                            className={`py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer font-semibold text-center ${isGrace
                                 ? 'bg-[#D4AF37]/20 border border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/30'
                                 : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
                               }`}
                           >
                             {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
-                            <span className="truncate">{isGrace ? t('testimony_btn', commDict.testimony_btn) : t('invite_to_pray_btn', commDict.invite_to_pray_btn)}</span>
+                            <span>{isGrace ? t('testimony_btn', commDict.testimony_btn) : t('invite_to_pray_btn', commDict.invite_to_pray_btn)}</span>
                           </button>
 
                           <button
@@ -1883,10 +1883,10 @@ export default function IntercesionClient({
                               });
                             }}
                             title={t('qr_btn', commDict.qr_btn)}
-                            className="py-2 px-2.5 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer truncate"
+                            className="py-2 px-2.5 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
                           >
                             <QrCode size={13} className="text-[#D4AF37] shrink-0" />
-                            <span className="truncate">{t('qr_btn', commDict.qr_btn)}</span>
+                            <span>{t('qr_btn', commDict.qr_btn)}</span>
                           </button>
                         </div>
                       </div>

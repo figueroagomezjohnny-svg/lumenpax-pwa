@@ -1335,25 +1335,25 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               <div className="md:hidden w-full -mt-4 bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 rounded-2xl p-4 shadow-2xl text-center h-[360px] sm:h-[400px] flex flex-col justify-between overflow-hidden">
                 {/* Zona Superior (Encabezado/Misterio): shrink-0 */}
                 <div className="shrink-0 space-y-1 pb-1">
-                  <div className="flex items-center justify-between gap-2 text-xs font-serif font-bold text-[#78530D] dark:text-[#E5C158] uppercase tracking-wider">
-                    <span className="truncate">{activeMystery ? activeMystery.title : headerTitle(prayerMode, modeLabels)}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-serif font-bold text-[#78530D] dark:text-[#E5C158] uppercase tracking-wider">
+                    <span>{activeMystery ? activeMystery.title : headerTitle(prayerMode, modeLabels)}</span>
                     {currentPrayer.beadInDecade ? (
                       <span className="font-mono px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 shrink-0 text-[#78530D] dark:text-[#E5C158]">
                         Cuenta {activeBeadInDecade}/10
                       </span>
                     ) : (
-                      <span className="font-serif px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-xs truncate max-w-[150px] shrink-0 text-[#78530D] dark:text-[#E5C158]">
+                      <span className="font-serif px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-xs shrink-0 text-[#78530D] dark:text-[#E5C158]">
                         {currentPrayer.name.split('•')[0].trim()}
                       </span>
                     )}
                   </div>
-                  <h2 className="font-serif text-base sm:text-lg font-bold text-[#111113] dark:text-[#F4F4F5] line-clamp-1">
+                  <h2 className="font-serif text-base sm:text-lg font-bold text-[#111113] dark:text-[#F4F4F5] leading-snug">
                     {currentPrayer.name}
                   </h2>
                   {activeIntention && (
                     <div className="bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] px-2 py-0.5 rounded-lg text-xs font-serif flex items-center gap-1.5 shrink-0 justify-center">
                       <Flame size={12} className="shrink-0 text-[#D4AF37]" />
-                      <span className="truncate max-w-[240px]">
+                      <span>
                         {t('offered_for')} <strong>{activeIntention}</strong>
                       </span>
                     </div>

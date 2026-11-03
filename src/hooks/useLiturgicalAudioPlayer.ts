@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { AUDIO_FILES, type PrayerAudioKey } from "@/lib/audioMap";
+import { useWakeLock } from "@/hooks/useWakeLock";
 
 interface UseLiturgicalAudioOptions {
   id: string;
@@ -38,6 +39,9 @@ export function useLiturgicalAudioPlayer({
   const modeRef = useRef<"audio" | "tts" | null>(null);
 
   const audioLocale = useLatin ? "la" : locale;
+
+  // Screen Wake Lock API: Mantiene la pantalla encendida durante la reproducción litúrgica
+  useWakeLock(isPlaying);
 
   const stopAll = useCallback(() => {
     // 1. Detener elemento de audio HTML

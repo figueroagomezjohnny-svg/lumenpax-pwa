@@ -347,7 +347,7 @@ export default function ToolsGuideModal({
             <h2 id="tools-guide-title" className="text-base sm:text-lg font-serif font-bold text-[#F4F4F5] leading-tight">
               {t.title}
             </h2>
-            <p className="text-[11px] font-sans text-zinc-400 truncate mt-0.5">
+            <p className="text-[11px] font-sans text-zinc-400 mt-0.5 leading-snug">
               {t.subtitle}
             </p>
           </div>

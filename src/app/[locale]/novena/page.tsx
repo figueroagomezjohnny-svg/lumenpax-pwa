@@ -125,7 +125,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         {activeIntention && (
           <div className="mb-6 bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] px-4 py-2.5 rounded-2xl text-xs font-medium flex items-center gap-2 shadow-sm">
             <Flame size={16} className="shrink-0 text-[#D4AF37]" />
-            <span className="truncate">Ofrecido por: <strong>{activeIntention}</strong></span>
+            <span>Ofrecido por: <strong>{activeIntention}</strong></span>
           </div>
         )}
 
@@ -255,7 +255,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         {activeIntention && (
           <div className="mb-5 bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] px-4 py-2.5 rounded-2xl text-xs font-medium flex items-center gap-2 shadow-sm">
             <Flame size={16} className="shrink-0 text-[#D4AF37]" />
-            <span className="truncate">Intención de la Novena: <strong>{activeIntention}</strong></span>
+            <span>Intención de la Novena: <strong>{activeIntention}</strong></span>
           </div>
         )}
 

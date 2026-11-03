@@ -308,7 +308,7 @@ export default function BottomNav({ locale, dict, settingsDict, children }: Adap
                   strokeWidth={active ? 2.5 : 2}
                   className={active ? 'text-[#78540B] dark:text-[#D4AF37]' : ''}
                 />
-                <span className="text-xs font-medium tracking-wide text-center truncate max-w-full w-full block px-0.5">
+                <span className="text-xs font-medium tracking-wide text-center leading-tight max-w-full w-full block px-0.5">
                   {item.label}
                 </span>
               </Link>

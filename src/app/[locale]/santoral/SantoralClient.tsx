@@ -15,7 +15,8 @@ import {
   Headphones,
   Pause,
   Volume2,
-  Loader2
+  Loader2,
+  Shield
 } from 'lucide-react'
 import type { DailyLiturgy } from '@/lib/liturgy'
 import LiturgyModal from '@/components/LiturgyModal'
@@ -439,20 +440,6 @@ export default function SantoralClient({
     });
   };
 
-  // Early return para vista de detalle de oraciones del catecismo
-  if (selectedCatechismPrayer) {
-    return (
-      <CatechismPrayerDetail
-        prayer={selectedCatechismPrayer}
-        onClose={() => setSelectedCatechismPrayer(null)}
-        locale={locale}
-        dict={dict}
-        devConfig={devConfig}
-        onToggleRoutine={toggleDevocionarioRoutine}
-      />
-    );
-  }
-
   return (
     <main className="flex-1 flex flex-col font-sans bg-background text-text-main p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full transition-colors duration-300 pb-28">
       {/* Header */}
@@ -788,7 +775,7 @@ export default function SantoralClient({
                       {patronage && (
                         <>
                           <span className="w-1 h-1 rounded-full bg-zinc-400"></span>
-                          <span className="truncate italic text-zinc-700 dark:text-zinc-300 max-w-[220px]">
+                          <span className="italic text-zinc-700 dark:text-zinc-300">
                             {patronage}
                           </span>
                         </>
@@ -956,13 +943,20 @@ export default function SantoralClient({
                     </p>
 
                     {/* Pie de Tarjeta */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-black/10 dark:border-white/10 w-full" onClick={(e) => e.stopPropagation()}>
-                      <span className="text-sm sm:text-base text-[#78530D] dark:text-[#E5C158] font-serif font-semibold flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-black/10 dark:border-white/10 w-full">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedCatechismPrayer(prayer);
+                        }}
+                        className="text-sm sm:text-base text-[#78530D] dark:text-[#E5C158] font-serif font-semibold flex items-center gap-1.5 cursor-pointer hover:underline"
+                      >
                         <BookOpen size={15} className="text-[#78530D] dark:text-[#E5C158]" />
                         <span>{sDict.read_prayer || "Rezar oración"}</span>
-                      </span>
+                      </button>
 
-                      <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
                         <button
                           type="button"
                           onClick={(e) => toggleDevocionarioRoutine(prayer.id, 'morning', e)}
@@ -996,6 +990,19 @@ export default function SantoralClient({
             </div>
           </section>
 
+          {/* Umbral Espacial Arquitectónico (Tadao Ando & Rafael Moneo): Separación Módulo 1 y 2 */}
+          <div className="mt-14 mb-8 pt-8 relative flex items-center justify-center w-full" aria-hidden="true">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full h-px bg-gradient-to-r from-transparent via-[#78530D]/30 dark:via-[#D4AF37]/35 to-transparent" />
+            </div>
+            <div className="relative px-5 bg-background flex items-center justify-center">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-[#78530D] dark:text-[#E5C158]">
+                <rect x="7" y="1" width="2" height="14" rx="0.5" fill="currentColor" />
+                <rect x="2" y="5" width="12" height="2" rx="0.5" fill="currentColor" />
+              </svg>
+            </div>
+          </div>
+
           {/* MÓDULO 2 — JÓVENES Y VIDA ESTUDIANTIL (PASTORAL EDUCATIVA) */}
           <section aria-labelledby="youth-pastoral-heading" className="flex flex-col gap-3">
             <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D6CFC2] dark:border-[#3F3F46] shadow-sm">
@@ -1026,6 +1033,8 @@ export default function SantoralClient({
                   <div
                     key={prayer.id}
                     onClick={() => setSelectedCatechismPrayer(prayer)}
+                    role="button"
+                    tabIndex={0}
                     className="group p-5 rounded-2xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D6CFC2] dark:border-[#3F3F46] hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col justify-between gap-3 text-left"
                   >
                     {/* Cabecera Vertical de Ancho Completo (Sin Aplastamiento) */}
@@ -1055,10 +1064,17 @@ export default function SantoralClient({
 
                     {/* Pie de Tarjeta */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-black/10 dark:border-white/10 w-full">
-                      <span className="text-sm sm:text-base font-serif font-semibold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedCatechismPrayer(prayer);
+                        }}
+                        className="text-sm sm:text-base font-serif font-semibold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5 cursor-pointer hover:underline"
+                      >
                         <BookOpen size={15} className="text-[#78530D] dark:text-[#E5C158]" />
                         <span>Abrir oración completa →</span>
-                      </span>
+                      </button>
                       <span className="text-sm font-bold tracking-wider text-[#111113] dark:text-[#F4F4F5] bg-[#E2DAC6] dark:bg-[#27272A] px-2.5 py-1 rounded">
                         {prayer.latin_name}
                       </span>
@@ -1069,12 +1085,25 @@ export default function SantoralClient({
             </div>
           </section>
 
+          {/* Umbral Espacial Arquitectónico (Tadao Ando & Rafael Moneo): Separación Módulo 2 y 3 */}
+          <div className="mt-14 mb-8 pt-8 relative flex items-center justify-center w-full" aria-hidden="true">
+            <div className="absolute inset-0 flex items-center">
+              <div className="w-full h-px bg-gradient-to-r from-transparent via-[#78530D]/30 dark:via-[#D4AF37]/35 to-transparent" />
+            </div>
+            <div className="relative px-5 bg-background flex items-center justify-center">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" className="text-[#78530D] dark:text-[#E5C158]">
+                <rect x="7" y="1" width="2" height="14" rx="0.5" fill="currentColor" />
+                <rect x="2" y="5" width="12" height="2" rx="0.5" fill="currentColor" />
+              </svg>
+            </div>
+          </div>
+
           {/* MÓDULO 3 — SALMOS DE REFUGIO Y FORTALEZA */}
           <section aria-labelledby="refuge-psalms-heading" className="flex flex-col gap-3">
             <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#EAE4D7] dark:from-[#1c1c1f] to-background dark:to-[#121214] border border-[#D6CFC2] dark:border-[#3F3F46] shadow-sm">
               <div className="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#78530D] dark:text-[#E5C158] font-serif text-xl font-bold">🛡️</span>
+                  <Shield size={20} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
                   <h2 id="refuge-psalms-heading" className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5]">
                     {`Módulo 3 — ${MODULE_TITLES[locale]?.mod3 || MODULE_TITLES.es.mod3}`}
                   </h2>
@@ -1093,6 +1122,8 @@ export default function SantoralClient({
                 <div
                   key={psalm.id}
                   onClick={() => setSelectedPsalm(psalm)}
+                  role="button"
+                  tabIndex={0}
                   className="group p-5 rounded-2xl cursor-pointer bg-[#F3EFE6] dark:bg-[#171719] border border-[#D6CFC2] dark:border-[#3F3F46] hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 transition-all shadow-sm active:scale-[0.99] flex flex-col justify-between gap-3 text-left"
                 >
                   {/* Cabecera Vertical de Ancho Completo */}
@@ -1122,10 +1153,17 @@ export default function SantoralClient({
 
                   {/* Pie de Tarjeta */}
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-black/10 dark:border-white/10 w-full">
-                    <span className="text-sm sm:text-base font-serif font-semibold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedPsalm(psalm);
+                      }}
+                      className="text-sm sm:text-base font-serif font-semibold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5 cursor-pointer hover:underline"
+                    >
                       <BookOpen size={15} className="text-[#78530D] dark:text-[#E5C158]" />
                       <span>Rezar Salmo íntegro →</span>
-                    </span>
+                    </button>
                     <span className="text-sm font-mono text-[#27272A] dark:text-[#D4D4D8]">
                       {psalm.verses.length} versículos
                     </span>
@@ -1135,6 +1173,18 @@ export default function SantoralClient({
             </div>
           </section>
         </div>
+      )}
+
+      {/* Modal / Lector Inmersivo de Oración del Catecismo con Blindaje de Historial, Audio Coral y Wake Lock */}
+      {selectedCatechismPrayer && (
+        <CatechismPrayerDetail
+          prayer={selectedCatechismPrayer}
+          onClose={() => setSelectedCatechismPrayer(null)}
+          locale={locale}
+          dict={dict}
+          devConfig={devConfig}
+          onToggleRoutine={toggleDevocionarioRoutine}
+        />
       )}
 
       {/* Modal de Lectura Íntegra de Salmo de Refugio con Blindaje de Historial y Audio */}
@@ -1214,7 +1264,7 @@ function PsalmDetailModal({
             <ChevronLeft size={20} className="text-[#D4AF37]" />
             <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
           </button>
-          <span className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] truncate max-w-[150px] sm:max-w-xs hidden xs:inline">
+          <span className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] hidden xs:inline">
             {moduleTitle}
           </span>
         </div>
@@ -1383,7 +1433,7 @@ function CatechismPrayerDetail({
             <ChevronLeft size={20} className="text-[#D4AF37]" />
             <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">{sDict.back || "Volver"}</span>
           </button>
-          <span className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] truncate max-w-[150px] sm:max-w-xs hidden xs:inline">
+          <span className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] hidden xs:inline">
             {moduleTitle}
           </span>
         </div>

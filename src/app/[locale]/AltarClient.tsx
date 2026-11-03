@@ -1630,7 +1630,7 @@ export default function AltarClient({
                     />
                   </div>
 
-                  <span className="truncate">
+                  <span>
                     {candleLitVisual 
                       ? rt.lit 
                       : isHoldingCandle
@@ -1695,21 +1695,21 @@ export default function AltarClient({
                 return (
                   <div 
                     key={r.id} 
-                    className="w-full rounded-2xl bg-[#18181B] text-[#F4F4F5] border border-[#D4AF37]/50 p-3 sm:p-3.5 shadow-md flex items-center justify-between gap-3 animate-in fade-in transition-all"
+                    className="w-full rounded-2xl bg-[#18181B] text-[#F4F4F5] border border-[#D4AF37]/50 p-3 sm:p-3.5 shadow-md flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 animate-in fade-in transition-all"
                   >
-                    <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <div className="w-9 h-9 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
                         <Bell size={18} className={!progress.isCompletedToday ? "animate-bounce" : ""} />
                       </div>
                       <div className="min-w-0">
-                        <p className="font-serif text-xs sm:text-sm font-bold text-zinc-100 truncate">
+                        <p className="font-serif text-xs sm:text-sm font-bold text-zinc-100 leading-snug">
                           {progress.totalDays > 0 ? (
                             <>Día {progress.currentDay} de {progress.totalDays}: {r.title}</>
                           ) : (
                             <>{r.title}</>
                           )}
                         </p>
-                        <span className="text-xs sm:text-sm text-[#D4AF37] font-serif block truncate mt-0.5">
+                        <span className="text-xs sm:text-sm text-[#D4AF37] font-serif block mt-0.5 leading-snug">
                           {progress.isCompletedToday
                             ? (dict?.Reminders?.day_completed ? dict.Reminders.day_completed.replace('{day}', String(progress.currentDay)) : `✓ Día ${progress.currentDay} completado en paz`)
                             : (dict?.Reminders?.pending_commitment || "Compromiso de oración pendiente para hoy")}
@@ -1717,7 +1717,7 @@ export default function AltarClient({
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0 ml-auto sm:ml-0">
                       {!progress.isCompletedToday ? (
                         <button
                           type="button"
@@ -1759,10 +1759,10 @@ export default function AltarClient({
           <div className="w-full max-w-sm sm:max-w-md lg:max-w-none lg:col-span-5 flex flex-col gap-4 z-10">
             <div className="bg-[#F3EFE6]/60 dark:bg-[#27272A]/50 border border-[#D4AF37]/20 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 backdrop-blur-xs">
               {/* Encabezado Solemne del Panel */}
-              <div className="flex items-center justify-between border-b border-[#E5DFD3] dark:border-[#27272A] pb-3 gap-2">
+              <div className="flex flex-wrap sm:flex-nowrap items-center justify-between border-b border-[#E5DFD3] dark:border-[#27272A] pb-3 gap-2">
                 <div className="flex items-center gap-2 min-w-0 flex-1">
                   <BookOpen size={16} className="text-[#D4AF37] shrink-0" />
-                  <h3 className="font-serif font-bold text-sm sm:text-base text-zinc-900 dark:text-[#F4F4F5] truncate min-w-0">
+                  <h3 className="font-serif font-bold text-sm sm:text-base text-zinc-900 dark:text-[#F4F4F5] leading-snug">
                     {DEVOTIONAL_PANEL_TITLES[locale] || DEVOTIONAL_PANEL_TITLES.es}
                   </h3>
                 </div>
@@ -1901,7 +1901,7 @@ export default function AltarClient({
                 title={t('my_petitions')}
               >
                 <ListTodo size={16} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
-                <span className="truncate">{t('my_petitions')} ({personalIntentions.length})</span>
+                <span>{t('my_petitions')} ({personalIntentions.length})</span>
               </button>
 
               {/* Invitación Sacramental Solemne */}
@@ -2122,7 +2122,7 @@ export default function AltarClient({
                   <Flame size={13} className="text-amber-500 fill-amber-500" />
                   <span>Intención de tu Cirio encendido</span>
                 </span>
-                <p className="text-zinc-700 dark:text-zinc-200 italic truncate text-xs">
+                <p className="text-zinc-700 dark:text-zinc-200 italic text-xs leading-relaxed">
                   &quot;{candleLinked?.text || personalIntentions.find(i => i.type === 'cirio')?.text}&quot;
                 </p>
                 <button

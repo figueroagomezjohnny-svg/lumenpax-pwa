@@ -132,6 +132,18 @@ const YOUTH_ROUTINE_LABELS: Record<string, { tab: string; title: string; subtitl
   }
 };
 
+const ROUTINE_SHORT_LABELS: Record<string, { morning: string; night: string; youth: string; psalms: string }> = {
+  es: { morning: "Mañana", night: "Noche", youth: "Jóvenes", psalms: "Salmos" },
+  en: { morning: "Morning", night: "Night", youth: "Youth", psalms: "Psalms" },
+  pt: { morning: "Manhã", night: "Noite", youth: "Jovens", psalms: "Salmos" },
+  it: { morning: "Mattino", night: "Notte", youth: "Giovani", psalms: "Salmi" },
+  fr: { morning: "Matin", night: "Soir", youth: "Jeunes", psalms: "Psaumes" },
+  pl: { morning: "Poranek", night: "Wieczór", youth: "Młodzież", psalms: "Psalmy" },
+  de: { morning: "Morgen", night: "Abend", youth: "Jugend", psalms: "Psalmen" },
+  tl: { morning: "Umaga", night: "Gabi", youth: "Kabataan", psalms: "Mga Salmo" },
+  la: { morning: "Mane", night: "Nox", youth: "Iuventus", psalms: "Psalmi" }
+};
+
 interface DevocionarioClientProps {
   locale: string;
   initialMode: DevocionarioRoutine;
@@ -733,7 +745,7 @@ export default function DevocionarioClient({
                   }}
                   className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] text-xs font-serif transition-all cursor-pointer"
                 >
-                  <span className="truncate">{CALENDAR_REMINDER_LABELS[locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
+                  <span>{CALENDAR_REMINDER_LABELS[locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
                 </button>
               </div>
             )}
@@ -767,53 +779,57 @@ export default function DevocionarioClient({
           <button
             type="button"
             onClick={() => switchRoutine("morning")}
-            className={`py-2 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+            className={`py-2 px-1.5 sm:px-3 rounded-xl flex items-center justify-center gap-1 sm:gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
               activeRoutine === "morning"
                 ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm"
                 : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
             }`}
           >
             <Sun size={14} className={activeRoutine === "morning" ? "text-amber-500 fill-amber-500/20 shrink-0" : "shrink-0"} />
-            <span className="truncate">{texts.morningTitle}</span>
+            <span className="hidden sm:inline">{texts.morningTitle}</span>
+            <span className="sm:hidden">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).morning}</span>
           </button>
 
           <button
             type="button"
             onClick={() => switchRoutine("night")}
-            className={`py-2 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+            className={`py-2 px-1.5 sm:px-3 rounded-xl flex items-center justify-center gap-1 sm:gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
               activeRoutine === "night"
                 ? "bg-[#FAF8F5] dark:bg-[#27272A] text-indigo-700 dark:text-indigo-300 border border-indigo-400/40 shadow-sm"
                 : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
             }`}
           >
             <Moon size={14} className={activeRoutine === "night" ? "text-indigo-400 fill-indigo-400/20 shrink-0" : "shrink-0"} />
-            <span className="truncate">{texts.nightTitle}</span>
+            <span className="hidden sm:inline">{texts.nightTitle}</span>
+            <span className="sm:hidden">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).night}</span>
           </button>
 
           <button
             type="button"
             onClick={() => switchRoutine("youth")}
-            className={`py-2 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+            className={`py-2 px-1.5 sm:px-3 rounded-xl flex items-center justify-center gap-1 sm:gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
               activeRoutine === "youth"
                 ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm"
                 : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
             }`}
           >
             <BookOpen size={14} className={activeRoutine === "youth" ? "text-[#D4AF37] fill-[#D4AF37]/20 shrink-0" : "shrink-0"} />
-            <span className="truncate">{YOUTH_ROUTINE_LABELS[locale]?.tab || YOUTH_ROUTINE_LABELS.es.tab}</span>
+            <span className="hidden sm:inline">{YOUTH_ROUTINE_LABELS[locale]?.tab || YOUTH_ROUTINE_LABELS.es.tab}</span>
+            <span className="sm:hidden">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).youth}</span>
           </button>
 
           <button
             type="button"
             onClick={() => switchRoutine("psalms")}
-            className={`py-2 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+            className={`py-2 px-1.5 sm:px-3 rounded-xl flex items-center justify-center gap-1 sm:gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
               activeRoutine === "psalms"
                 ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm"
                 : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
             }`}
           >
             <Shield size={14} className={activeRoutine === "psalms" ? "text-[#D4AF37] fill-[#D4AF37]/20 shrink-0" : "shrink-0"} />
-            <span className="truncate">{ui(locale, 'refuge_psalms')}</span>
+            <span className="hidden sm:inline">{ui(locale, 'refuge_psalms')}</span>
+            <span className="sm:hidden">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).psalms}</span>
           </button>
         </div>
       </div>
@@ -1321,10 +1337,10 @@ export default function DevocionarioClient({
                       }`}
                     >
                       <div className="min-w-0">
-                        <div className="font-serif font-bold text-sm sm:text-base line-clamp-2 leading-snug">
+                        <div className="font-serif font-bold text-sm sm:text-base leading-snug">
                           {data?.title || p.canonical_name}
                         </div>
-                        <div className="text-xs font-mono opacity-70 truncate">
+                        <div className="text-xs font-mono opacity-70">
                           {p.latin_name}
                         </div>
                       </div>

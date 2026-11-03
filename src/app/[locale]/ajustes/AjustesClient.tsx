@@ -1377,7 +1377,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                         className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-xs"
                       >
                         {isSharing ? <RefreshCw size={14} className="animate-spin" /> : <Share2 size={14} />}
-                        <span className="truncate">{t.donorPanel.familyFixedShare}</span>
+                        <span>{t.donorPanel.familyFixedShare}</span>
                       </ShareButton>
                       <button
                         type="button"
@@ -1434,7 +1434,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                         className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-xs"
                       >
                         {isSharing ? <RefreshCw size={14} className="animate-spin" /> : <Share2 size={14} />}
-                        <span className="truncate">{t.donorPanel.provisionalShare}</span>
+                        <span>{t.donorPanel.provisionalShare}</span>
                       </ShareButton>
                       <button
                         type="button"
