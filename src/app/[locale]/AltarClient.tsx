@@ -145,10 +145,10 @@ const SACRED_HOUR_LABELS: Record<string, { angelus: string; mercy: string; mercy
 };
 
 const POPULAR_PATRONS = [
+  "San José",
   "San Padre Pío de Pietrelcina",
   "San José Gregorio Hernández",
   "Beato Carlo Acutis",
-  "San José",
   "San Judas Tadeo",
   "San Miguel Arcángel",
   "San Benito Abad",

@@ -876,6 +876,335 @@ export function normalizeSearchText(str: string): string {
 }
 
 /**
+ * Quita tratamientos honoríficos católicos habituales (San, Santa, Santo, Beato, Beata, Saint, São, etc.)
+ * y prefijos marianos para aislar el nombre de pila / advocación central.
+ */
+export function stripCatholicHonorifics(str: string): string {
+  return (str || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/^(san|santa|santo|santos|santas|saint|saints|sao|st\.?|ste\.?|blessed|beato|beata|bienheureux|bienheureuse|swiety|swieta)\s+/i, '')
+    .replace(/^(nuestra senora de la |nuestra senora de las |nuestra senora de los |nuestra senora del |nuestra senora de |nuestra senora |virgen de la |virgen del |virgen de |virgen |our lady of the |our lady of |our lady |nossa senhora da |nossa senhora do |nossa senhora de |nossa senhora |nostra signora della |nostra signora del |nostra signora di |nostra signora |notre-dame de la |notre-dame du |notre-dame de |notre-dame |matka boza z |matka boza )/i, '')
+    .trim()
+}
+
+/**
+ * Determina si una entidad o registro corresponde a San José,
+ * Esposo de la Santísima Virgen María, Padre terrenal de Jesús y Patrono Universal de la Iglesia Católica (Protdulía),
+ * distinguiéndolo claramente de santos que llevan "José" como nombre compuesto (ej. San José Gregorio, Mama Antula, San Juan José de la Cruz).
+ */
+export function isUniversalSaintJoseph(text: string): boolean {
+  const norm = normalizeSearchText(text);
+  if (!norm) return false;
+
+  // Descartar explícitamente santos compuestos, beatos y devociones particulares
+  if (
+    norm.includes('gregorio') ||
+    norm.includes('brochero') ||
+    norm.includes('sanchez del rio') ||
+    norm.includes('vaz') ||
+    norm.includes('calasanz') ||
+    norm.includes('cafasso') ||
+    norm.includes('cotolengo') ||
+    norm.includes('moscati') ||
+    norm.includes('orione') ||
+    norm.includes('manyanet') ||
+    norm.includes('piñatelli') ||
+    norm.includes('antonia') ||
+    norm.includes('candelaria') ||
+    norm.includes('rendiles') ||
+    norm.includes('alvarado') ||
+    norm.includes('cruz') // San Juan José de la Cruz
+  ) {
+    return false;
+  }
+
+  // Coincidencias exactas o atributos teológicos directos de San José
+  if (
+    norm === 'san jose' ||
+    norm === 'saint joseph' ||
+    norm === 'sao jose' ||
+    norm === 'san giuseppe' ||
+    norm === 'swiety jozef' ||
+    norm.startsWith('san jose,') ||
+    norm.startsWith('saint joseph,') ||
+    norm.startsWith('san jose -') ||
+    norm.startsWith('san jose (') ||
+    norm.includes('esposo de la virgen') ||
+    norm.includes('esposo de maria') ||
+    norm.includes('padre de jesus') ||
+    norm.includes('padre terrenal') ||
+    norm.includes('padre adoptivo') ||
+    norm.includes('patrono de la iglesia universal') ||
+    norm.includes('patrono universal') ||
+    norm.includes('patron of the universal church') ||
+    norm.includes('custodio de la sagrada familia')
+  ) {
+    return true;
+  }
+
+  const core = stripCatholicHonorifics(norm);
+  return core === 'jose' || core === 'joseph' || core === 'giuseppe' || core === 'jozef';
+}
+
+/**
+ * Jerarquía Eclesiástica y Precedencia Litúrgica de la Iglesia Católica:
+ * Determina el peso canónico e importancia universal de santos y advocaciones:
+ * - Nivel 1 (100.000 pts): San José (Patrono de la Iglesia Universal), Virgen María (Madre de Dios).
+ * - Nivel 2 (90.000 - 95.000 pts): Santos Pedro y Pablo, San Juan Bautista, Santos Arcángeles.
+ * - Nivel 3 (75.000 pts): Santos Apóstoles del Señor y Evangelistas.
+ * - Nivel 4 (50.000 pts): Doctores de la Iglesia y Grandes Fundadores (San Francisco de Asís, San Antonio, San Benito, Santo Tomás, San Agustín, Santa Teresa...).
+ * - Nivel 5 (25.000 pts): Santos de Devoción Católica Universal y Contemporáneos (Padre Pío, Madre Teresa, Juan Pablo II, Santa Faustina...).
+ * - Nivel 6 (5.000 pts): Demás santos del Martirologio Romano.
+ */
+export function getCatholicSaintPrecedence(
+  canonicalName: string,
+  title?: string,
+  category?: string,
+  patronage?: string
+): number {
+  const fullText = `${canonicalName || ''} ${title || ''} ${patronage || ''}`;
+  const norm = normalizeSearchText(fullText);
+
+  // 1. San José (Patrono de la Iglesia Universal - Protdulía, máxima devoción tras la Virgen María)
+  if (isUniversalSaintJoseph(fullText)) {
+    return 100000;
+  }
+
+  // 2. La Santísima Virgen María y sus solemnidades / advocaciones universales (Hiperdulía)
+  if (
+    category === 'mariana' ||
+    norm.includes('virgen') ||
+    norm.includes('nuestra senora') ||
+    norm.includes('our lady') ||
+    norm.includes('madonna') ||
+    norm.includes('nossa senhora') ||
+    norm.includes('notre-dame') ||
+    norm.includes('matka boza')
+  ) {
+    return 100000;
+  }
+
+  // 3. Santos Pedro y Pablo (Príncipes de los Apóstoles, Columnas de la Iglesia)
+  if (
+    (norm.includes('pedro') && (norm.includes('apostol') || norm.startsWith('san pedro') || norm.startsWith('saint peter') || norm.startsWith('sao pedro'))) &&
+    !norm.includes('claver') && !norm.includes('nolasco') && !norm.includes('chanel') && !norm.includes('alcan')
+  ) {
+    return 95000;
+  }
+  if (
+    (norm.includes('pablo') && (norm.includes('apostol') || norm.startsWith('san pablo') || norm.startsWith('saint paul') || norm.startsWith('sao paulo'))) &&
+    !norm.includes('miki') && !norm.includes('cruz') && !norm.includes('juan pablo')
+  ) {
+    return 95000;
+  }
+
+  // 4. San Juan Bautista (El Precursor)
+  if (norm.includes('juan bautista') || norm.includes('john the baptist') || norm.includes('giovanni battista') || norm.includes('precursor')) {
+    return 95000;
+  }
+
+  // 5. Santos Arcángeles (San Miguel, San Gabriel, San Rafael)
+  if (
+    norm.includes('arcangel') ||
+    norm.includes('archangel') ||
+    norm.includes('miguel arcangel') ||
+    norm.includes('gabriel arcangel') ||
+    norm.includes('rafael arcangel') ||
+    norm === 'san miguel' ||
+    norm === 'saint michael'
+  ) {
+    return 90000;
+  }
+
+  // 6. Santos Apóstoles y Evangelistas
+  if (
+    category === 'apostol' ||
+    norm.includes('apostol') ||
+    norm.includes('evangelista') ||
+    norm.includes('judas tadeo') ||
+    norm.includes('santiago el mayor') ||
+    norm.includes('san mateo') ||
+    norm.includes('san andres') ||
+    norm.includes('san lucas') ||
+    norm.includes('san marcos') ||
+    norm.includes('santo tomas apostol') ||
+    (norm.includes('san juan') && norm.includes('evangelista')) ||
+    norm.includes('san felipe') ||
+    norm.includes('san bartolome')
+  ) {
+    return 75000;
+  }
+
+  // 7. Doctores de la Iglesia Universal y Grandes Fundadores
+  if (
+    category === 'doctor' ||
+    norm.includes('doctor de la iglesia') ||
+    norm.includes('francisco de asis') ||
+    norm.includes('francis of assisi') ||
+    norm.includes('antonio de padua') ||
+    norm.includes('anthony of padua') ||
+    norm.includes('benito de nursia') ||
+    norm.includes('benito abad') ||
+    norm.includes('agustin de hipona') ||
+    norm.includes('augustine of hippo') ||
+    norm.includes('tomas de aquino') ||
+    norm.includes('thomas aquinas') ||
+    norm.includes('teresa de jesus') ||
+    norm.includes('teresa de avila') ||
+    norm.includes('juan de la cruz') ||
+    norm.includes('john of the cross') ||
+    norm.includes('teresa de lisieux') ||
+    norm.includes('teresita del nino jesus') ||
+    norm.includes('catalina de siena') ||
+    norm.includes('catherine of siena') ||
+    norm.includes('ignacio de loyola') ||
+    norm.includes('ignatius of loyola') ||
+    norm.includes('domingo de guzman') ||
+    norm.includes('juan bosco') ||
+    norm.includes('don bosco') ||
+    norm.includes('san jeronimo') ||
+    norm.includes('gregorio magno') ||
+    norm.includes('san ambrosio') ||
+    norm.includes('juan crisostomo') ||
+    norm.includes('alfonso maria de ligorio') ||
+    norm.includes('francisco de sales') ||
+    norm.includes('san buenaventura') ||
+    norm.includes('bernardo de claraval') ||
+    norm.includes('hildegarda de bingen') ||
+    norm.includes('ireneo de lyon')
+  ) {
+    return 50000;
+  }
+
+  // 8. Santos de Devoción Universal y Contemporáneos
+  if (
+    norm.includes('padre pio') ||
+    norm.includes('pietrelcina') ||
+    norm.includes('teresa de calcuta') ||
+    norm.includes('madre teresa') ||
+    norm.includes('juan pablo ii') ||
+    norm.includes('john paul ii') ||
+    norm.includes('faustina kowalska') ||
+    norm.includes('rita de casia') ||
+    norm.includes('rita of cascia') ||
+    norm.includes('martin de porres') ||
+    norm.includes('rosa de lima') ||
+    norm.includes('charbel') ||
+    norm.includes('expedito') ||
+    norm.includes('san sebastian') ||
+    norm.includes('san jorge') ||
+    norm.includes('san cristobal') ||
+    norm.includes('san cayetano') ||
+    norm.includes('san lorenzo') ||
+    norm.includes('esteban protomartir') ||
+    norm.includes('juan diego') ||
+    norm.includes('clara de asis') ||
+    norm.includes('luis gonzaga') ||
+    norm.includes('santa ines') ||
+    norm.includes('santa cecilia') ||
+    norm.includes('santa barbara') ||
+    norm.includes('gregorio hernandez') ||
+    norm.includes('carlo acutis') ||
+    norm.includes('maximiliano kolbe') ||
+    norm.includes('bernardita soubirous') ||
+    norm.includes('vicente de paul')
+  ) {
+    return 25000;
+  }
+
+  return 5000;
+}
+
+/**
+ * Calcula la puntuación combinada de relevancia textual y precedencia católica
+ * para ordenar rigurosamente los resultados de búsqueda.
+ */
+function calculateSaintSearchScore(
+  item: {
+    record: SaintRecord;
+    title: string;
+    canonical_name: string;
+    patronage: string;
+    biography: string;
+    normTitle: string;
+    normCanonical: string;
+    normPatronage: string;
+    normBio: string;
+  },
+  q: string,
+  qCore: string,
+  queryTokens: string[],
+  nameOnly: boolean,
+  fuzzyWeight?: number
+): number {
+  const normTitle = item.normTitle;
+  const normCanonical = item.normCanonical;
+  const coreTitle = stripCatholicHonorifics(normTitle);
+  const coreCanonical = stripCatholicHonorifics(normCanonical);
+
+  let relevance = 0;
+
+  if (fuzzyWeight !== undefined) {
+    // Coincidencia exclusivamente difusa por Fuse.js
+    relevance = Math.round(fuzzyWeight * 40000);
+  } else {
+    // 1. Coincidencia idéntica absoluta (máxima prioridad textual)
+    if (normTitle === q || normCanonical === q) {
+      relevance += 500000;
+    } else if (qCore && (coreTitle === qCore || coreCanonical === qCore)) {
+      relevance += 400000;
+    }
+
+    // 2. Prefijo exacto (inicia con la consulta de búsqueda)
+    if (normTitle.startsWith(q) || normCanonical.startsWith(q)) {
+      relevance += 180000;
+    } else if (qCore && (coreTitle.startsWith(qCore) || coreCanonical.startsWith(qCore))) {
+      relevance += 140000;
+    }
+
+    // 3. Sujeto principal del santo coincide con el nombre de búsqueda
+    // ej. En "San José", la palabra principal tras el honorífico es "jose"
+    // En "San Juan José de la Cruz", la palabra principal es "juan", no "jose"
+    const firstWordOfCore = coreTitle.split(/\s+/)[0] || '';
+    if (qCore && firstWordOfCore === qCore) {
+      relevance += 120000;
+    } else if (qCore && firstWordOfCore.startsWith(qCore)) {
+      relevance += 80000;
+    }
+
+    // 4. Coincidencia de palabra completa / límite de palabra
+    const boundaryRegex = new RegExp('(?:^|\\s+)' + q.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '(?:$|\\s+)');
+    if (boundaryRegex.test(normTitle) || boundaryRegex.test(normCanonical)) {
+      relevance += 60000;
+    }
+
+    // 5. Todos los tokens presentes
+    const matchesAll = queryTokens.length > 0 && queryTokens.every(t =>
+      normTitle.includes(t) || normCanonical.includes(t)
+    );
+    if (matchesAll) {
+      relevance += 30000;
+    }
+
+    // 6. Penalización por longitud para favorecer la entidad concisa sobre nombres largos compuestos
+    const lenDiff = Math.max(0, normTitle.length - q.length);
+    relevance -= Math.min(lenDiff, 50) * 120;
+  }
+
+  // Precedencia de la Iglesia Católica
+  const precedence = getCatholicSaintPrecedence(
+    item.canonical_name,
+    item.title,
+    item.record.category,
+    item.patronage
+  );
+
+  return relevance + precedence;
+}
+
+/**
  * Identifica si un registro o cadena corresponde a San Pío de Pietrelcina
  */
 export function isSanPioRecord(s: SaintRecord | string): boolean {
@@ -938,7 +1267,8 @@ interface SaintsSearchOptions {
 
 /**
  * Motor unificado de búsqueda difusa y exacta para el catálogo de santos.
- * Prioriza coincidencias exactas por subcadena y tokenización, complementado con Fuse.js.
+ * Prioriza coincidencias exactas y pondera por orden de precedencia de la Iglesia Católica,
+ * garantizando que figuras universales como San José aparezcan de primeros.
  */
 function executeSaintsSearch(
   saints: SaintRecord[],
@@ -953,6 +1283,8 @@ function executeSaintsSearch(
   if (!q) return saints
 
   const { nameOnly = false } = options
+  const qCore = stripCatholicHonorifics(q)
+  const queryTokens = q.split(/\s+/).filter(Boolean)
 
   const enriched = saints.map((s) => {
     const trTitle = formatSaintTitle(s.saints_translations?.[0]?.title || s.title || s.canonical_name, locale)
@@ -972,10 +1304,8 @@ function executeSaintsSearch(
     }
   })
 
-  // 1. Coincidencias exactas / subcadena / tokens completos (máxima prioridad)
-  const exactMatches: SaintRecord[] = []
-  const seenIds = new Set<string>()
-  const queryTokens = q.split(/\s+/).filter(Boolean)
+  // 1. Identificación y puntuación de candidatos con coincidencia directa o tokenizada
+  const scoredCandidates = new Map<string, { record: SaintRecord; score: number }>()
 
   enriched.forEach((item) => {
     const matchesAllTokens = queryTokens.length > 0 && queryTokens.every((tok) => {
@@ -984,13 +1314,15 @@ function executeSaintsSearch(
       return false
     })
 
-    if (
+    const isMatch =
       item.normTitle.includes(q) ||
       item.normCanonical.includes(q) ||
-      matchesAllTokens
-    ) {
-      exactMatches.push(item.record)
-      seenIds.add(item.record.id)
+      matchesAllTokens ||
+      (!nameOnly && (item.normPatronage.includes(q) || item.normBio.includes(q)))
+
+    if (isMatch) {
+      const score = calculateSaintSearchScore(item, q, qCore, queryTokens, nameOnly)
+      scoredCandidates.set(item.record.id, { record: item.record, score })
     }
   })
 
@@ -1013,27 +1345,33 @@ function executeSaintsSearch(
 
   const fuse = new Fuse(enriched, {
     keys: fuseKeys,
-    threshold: nameOnly ? 0.4 : 0.45,
+    threshold: nameOnly ? 0.38 : 0.42,
     ignoreLocation: true,
     minMatchCharLength: 2,
+    includeScore: true,
   })
 
   const fuzzyResults = fuse.search(q)
-  const results: SaintRecord[] = [...exactMatches]
-
   fuzzyResults.forEach((res) => {
-    if (!seenIds.has(res.item.record.id)) {
-      seenIds.add(res.item.record.id)
-      results.push(res.item.record)
+    const id = res.item.record.id
+    if (!scoredCandidates.has(id)) {
+      const fuzzyWeight = Math.max(0, 1 - (res.score ?? 0.4))
+      const score = calculateSaintSearchScore(res.item, q, qCore, queryTokens, nameOnly, fuzzyWeight)
+      scoredCandidates.set(id, { record: res.item.record, score })
     }
   })
+
+  // 3. Ordenar rigurosamente los resultados por puntuación combinada (Relevancia + Precedencia Católica)
+  const results = Array.from(scoredCandidates.values())
+    .sort((a, b) => b.score - a.score)
+    .map((item) => item.record)
 
   return results
 }
 
 /**
  * Búsqueda difusa tolerante a errores tipográficos y sin tildes con Fuse.js para SaintRecord[].
- * Busca en nombre, patronazgo y biografía.
+ * Busca en nombre, patronazgo y biografía con ordenamiento canónico de la Iglesia Católica.
  */
 export function fuzzySearchSaints(saints: SaintRecord[], query: string, locale: string = 'es'): SaintRecord[] {
   return executeSaintsSearch(saints, query, locale, { nameOnly: false })
@@ -1041,7 +1379,7 @@ export function fuzzySearchSaints(saints: SaintRecord[], query: string, locale: 
 
 /**
  * Búsqueda difusa limitada estrictamente al nombre de los santos (title, canonical_name).
- * Excluye patronazgo, biografía u oraciones para cumplir con la regla de búsqueda exclusiva por nombre.
+ * Prioriza santos principales de la Iglesia Católica (ej. San José antes que nombres compuestos).
  */
 export function searchSaintsByName(saints: SaintRecord[], query: string, locale: string = 'es'): SaintRecord[] {
   return executeSaintsSearch(saints, query, locale, { nameOnly: true })
@@ -1049,6 +1387,7 @@ export function searchSaintsByName(saints: SaintRecord[], query: string, locale:
 
 /**
  * Búsqueda difusa para listas de texto simple (ej. POPULAR_PATRONS, POPULAR_MARIAN).
+ * Con ponderación de precedencia católica para devociones principales.
  */
 export function fuzzySearchStrings(items: string[], query: string, locale: string = 'es'): string[] {
   const rawQ = (query || '').trim()
@@ -1056,31 +1395,54 @@ export function fuzzySearchStrings(items: string[], query: string, locale: strin
 
   const q = normalizeSearchText(rawQ)
   if (!q) return items
-
-  const enriched = items.map((item) => {
-    const formatted = formatSaintTitle(item, locale)
-    return {
-      original: item,
-      formatted,
-      normOriginal: normalizeSearchText(item),
-      normFormatted: normalizeSearchText(formatted),
-    }
-  })
-
-  const exact: string[] = []
-  const seen = new Set<string>()
+  const qCore = stripCatholicHonorifics(q)
   const queryTokens = q.split(/\s+/).filter(Boolean)
 
-  enriched.forEach((it) => {
+  const scoredMap = new Map<string, { original: string; score: number }>()
+
+  items.forEach((item) => {
+    const formatted = formatSaintTitle(item, locale)
+    const normOriginal = normalizeSearchText(item)
+    const normFormatted = normalizeSearchText(formatted)
+    const coreOriginal = stripCatholicHonorifics(normOriginal)
+    const coreFormatted = stripCatholicHonorifics(normFormatted)
+
     const matchesAllTokens = queryTokens.length > 0 && queryTokens.every(tok =>
-      it.normOriginal.includes(tok) || it.normFormatted.includes(tok)
+      normOriginal.includes(tok) || normFormatted.includes(tok)
     )
 
-    if (it.normOriginal.includes(q) || it.normFormatted.includes(q) || matchesAllTokens) {
-      exact.push(it.original)
-      seen.add(it.original)
+    const isMatch = normOriginal.includes(q) ||
+      normFormatted.includes(q) ||
+      matchesAllTokens
+
+    if (isMatch) {
+      let relevance = 0
+      if (normOriginal === q || normFormatted === q) relevance += 500000
+      else if (qCore && (coreOriginal === qCore || coreFormatted === qCore)) relevance += 400000
+
+      if (normOriginal.startsWith(q) || normFormatted.startsWith(q)) relevance += 180000
+      else if (qCore && (coreOriginal.startsWith(qCore) || coreFormatted.startsWith(qCore))) relevance += 140000
+
+      const firstWordOfCore = coreFormatted.split(/\s+/)[0] || ''
+      if (qCore && firstWordOfCore === qCore) relevance += 120000
+      else if (qCore && firstWordOfCore.startsWith(qCore)) relevance += 80000
+
+      if (matchesAllTokens) relevance += 30000
+
+      const lenDiff = Math.max(0, normFormatted.length - q.length)
+      relevance -= Math.min(lenDiff, 50) * 120
+
+      const precedence = getCatholicSaintPrecedence(item, formatted)
+      scoredMap.set(item, { original: item, score: relevance + precedence })
     }
   })
+
+  const enriched = items.map((item) => ({
+    original: item,
+    formatted: formatSaintTitle(item, locale),
+    normOriginal: normalizeSearchText(item),
+    normFormatted: normalizeSearchText(formatSaintTitle(item, locale)),
+  }))
 
   const fuse = new Fuse(enriched, {
     keys: [
@@ -1089,22 +1451,26 @@ export function fuzzySearchStrings(items: string[], query: string, locale: strin
       { name: 'formatted', weight: 0.5 },
       { name: 'original', weight: 0.5 },
     ],
-    threshold: 0.45,
+    threshold: 0.4,
     ignoreLocation: true,
     minMatchCharLength: 2,
+    includeScore: true,
   })
 
   const fuzzyResults = fuse.search(q)
-  const results: string[] = [...exact]
-
   fuzzyResults.forEach((res) => {
-    if (!seen.has(res.item.original)) {
-      seen.add(res.item.original)
-      results.push(res.item.original)
+    const item = res.item.original
+    if (!scoredMap.has(item)) {
+      const fuzzyWeight = Math.max(0, 1 - (res.score ?? 0.4))
+      const relevance = Math.round(fuzzyWeight * 40000)
+      const precedence = getCatholicSaintPrecedence(item, res.item.formatted)
+      scoredMap.set(item, { original: item, score: relevance + precedence })
     }
   })
 
-  return results
+  return Array.from(scoredMap.values())
+    .sort((a, b) => b.score - a.score)
+    .map(x => x.original)
 }
 
 const KNOWN_PATRONAGES: Record<string, Record<string, string>> = {
