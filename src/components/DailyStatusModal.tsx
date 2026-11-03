@@ -698,7 +698,7 @@ export default function DailyStatusModal({
               }`}
             >
               <Flame size={14} className={mode === "cirio" ? "text-[#121214]" : "text-[#D4AF37]"} />
-              <span className="truncate">{labelCandle}</span>
+              <span>{labelCandle}</span>
             </button>
 
             {/* Opción 2: Palabra y Pausa */}
@@ -712,7 +712,7 @@ export default function DailyStatusModal({
               }`}
             >
               <Church size={14} className={mode === "evangelio" ? "text-[#121214]" : "text-[#D4AF37]"} />
-              <span className="truncate">{labelGospel}</span>
+              <span>{labelGospel}</span>
             </button>
 
             {/* Opción 3: Cadena de Oración */}
@@ -726,7 +726,7 @@ export default function DailyStatusModal({
               }`}
             >
               <Users size={14} className={mode === "comunidad" ? "text-[#121214]" : "text-[#D4AF37]"} />
-              <span className="truncate">{labelCommunity}</span>
+              <span>{labelCommunity}</span>
             </button>
           </div>
         </div>
