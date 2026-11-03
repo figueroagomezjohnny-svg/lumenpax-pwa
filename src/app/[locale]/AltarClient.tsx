@@ -1289,269 +1289,276 @@ export default function AltarClient({
               </div>
             )}
 
-            {/* TRÍPTICO LAYOUT - Simétrico y Robusto */}
-            <div className="relative z-10 grid grid-cols-3 items-end gap-3 w-full max-w-lg mx-auto py-2">
-              {/* Lado Izquierdo: Santo Patrono */}
-              <div className="flex flex-col items-center justify-end h-full">
-                {/* Hornacina / Arco interactivo simétrico */}
-                <div 
-                  className="w-[115px] sm:w-[138px] aspect-[3/4] bg-[#27272A] border border-[#78530D]/40 dark:border-[#D4AF37]/30 rounded-t-full flex items-center justify-center hover:border-[#D4AF37] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all shadow-xl relative overflow-hidden cursor-pointer active:scale-95 transition-transform group"
-                  onClick={() => setSaintPickerType('patron')}
-                  role="button"
-                  tabIndex={0}
-                  title={`Toca para cambiar Santo Patrono (${formatSaintTitle(patronTitle, locale)})`}
+            {/* SANTUARIO PRINCIPAL DEL ALTAR (Eje Monumental Tadao Ando & Rafael Moneo) */}
+            <div className="relative z-10 w-full max-w-lg mx-auto flex flex-col items-center pt-2">
+              {/* Cruz Monumental de Dos Tablas con Sombra Proyectada Arquitectónica */}
+              <div className="relative flex justify-center items-center w-full z-10 -mb-24 sm:-mb-28">
+                <svg 
+                  viewBox="0 0 280 380" 
+                  fill="none" 
+                  xmlns="http://www.w3.org/2000/svg" 
+                  style={{ width: '270px', height: '366px', overflow: 'visible' }}
+                  className="w-[270px] h-[366px] sm:w-[320px] sm:h-[434px] max-w-none select-none pointer-events-none origin-bottom"
+                  aria-label="Cruz Monumental de dos tablas puras con sombra proyectada arquitectónica y hendidura de luz viva inspirada en Tadao Ando y Rafael Moneo"
                 >
-                  <LiturgicalImage 
-                    src={patronImageUrl || '/images/saint_default.jpg'} 
-                    alt={formatSaintTitle(patronTitle, locale)} 
-                    className="object-cover w-full h-full"
-                    containerClassName="rounded-t-full w-full h-full"
-                  />
-                  {/* Micro-icono minimalista en dorado */}
-                  <div 
-                    className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-black/70 border border-[#D4AF37]/60 text-[#D4AF37] flex items-center justify-center shadow-md backdrop-blur-xs pointer-events-none group-hover:scale-110 transition-transform"
-                    title="Cambiar devoción"
-                  >
-                    <Pencil size={11} className="text-[#D4AF37]" />
-                  </div>
-                </div>
-                 
-                {/* Título debajo del arco sin truncar con altura uniforme */}
-                <button
-                  type="button"
-                  onClick={() => handleGoToFicha('patron')}
-                  className="text-center text-sm sm:text-[15px] font-serif font-medium leading-snug text-[#111113] dark:text-[#F4F4F5] min-h-[2.75rem] flex items-center justify-center mt-2 w-full max-w-[115px] sm:max-w-[138px] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors cursor-pointer"
-                  title={`Ver ficha devocional de ${formatSaintTitle(patronTitle, locale)}`}
-                >
-                  {formatSaintTitle(patronTitle, locale)}
-                </button>
-              </div>
+                  <defs>
+                    {/* FILTRO DE SOMBRA PROYECTADA ARQUITECTÓNICA (Modo Claro) */}
+                    <filter id="altar-cast-shadow-light" x="-30%" y="-20%" width="160%" height="160%">
+                      <feDropShadow dx="0" dy="12" stdDeviation="10" floodColor="#261A0E" floodOpacity="0.22" />
+                      <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#261A0E" floodOpacity="0.14" />
+                    </filter>
 
-              {/* Centro: Cruz Monumental de Dos Tablas (LumenPax - Tadao Ando & Rafael Moneo) con Sombra Proyectada */}
-              <div className="flex flex-col items-center justify-end h-full">
-                <div className="relative flex justify-center w-full z-20">
-                  {/* Cruz de Dos Tablas con Sombra Proyectada Arquitectónica (Sin Manchas ni Halos Artificiales) */}
-                  <svg 
-                    viewBox="0 0 280 380" 
-                    fill="none" 
-                    xmlns="http://www.w3.org/2000/svg" 
-                    className="h-[345px] sm:h-[405px] lg:h-[460px] w-auto max-w-none select-none pointer-events-none origin-bottom"
-                    aria-label="Cruz Monumental de dos tablas puras con sombra proyectada arquitectónica y hendidura de luz viva inspirada en Tadao Ando y Rafael Moneo"
-                  >
-                    <defs>
-                      {/* FILTRO DE SOMBRA PROYECTADA ARQUITECTÓNICA (Modo Claro) */}
-                      <filter id="altar-cast-shadow-light" x="-30%" y="-20%" width="160%" height="160%">
-                        <feDropShadow dx="0" dy="12" stdDeviation="10" floodColor="#261A0E" floodOpacity="0.20" />
-                        <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#261A0E" floodOpacity="0.14" />
-                      </filter>
+                    {/* FILTRO DE SOMBRA PROYECTADA ARQUITECTÓNICA (Modo Oscuro) */}
+                    <filter id="altar-cast-shadow-dark" x="-30%" y="-20%" width="160%" height="160%">
+                      <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#000000" floodOpacity="0.65" />
+                      <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#000000" floodOpacity="0.40" />
+                    </filter>
 
-                      {/* FILTRO DE SOMBRA PROYECTADA ARQUITECTÓNICA (Modo Oscuro) */}
-                      <filter id="altar-cast-shadow-dark" x="-30%" y="-20%" width="160%" height="160%">
-                        <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#000000" floodOpacity="0.65" />
-                        <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#000000" floodOpacity="0.40" />
-                      </filter>
+                    {/* FILTRO DE RESPLANDOR ÓPTICO INTERIOR DE LA INCISIÓN */}
+                    <filter id="lumen-slit-glow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
 
-                      {/* FILTRO DE RESPLANDOR ÓPTICO INTERIOR DE LA INCISIÓN */}
-                      <filter id="lumen-slit-glow" x="-20%" y="-20%" width="140%" height="140%">
-                        <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur" />
-                        <feMerge>
-                          <feMergeNode in="blur" />
-                          <feMergeNode in="SourceGraphic" />
-                        </feMerge>
-                      </filter>
+                    {/* GRADIENTES MODO CLARO (Nogal Sagrado y Bronce Catedralicio) */}
+                    <linearGradient id="board-v-light" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#5C3818" />
+                      <stop offset="35%" stopColor="#452710" />
+                      <stop offset="75%" stopColor="#301A0A" />
+                      <stop offset="100%" stopColor="#200F05" />
+                    </linearGradient>
+                    <linearGradient id="board-h-light" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#5C3818" />
+                      <stop offset="35%" stopColor="#452710" />
+                      <stop offset="75%" stopColor="#301A0A" />
+                      <stop offset="100%" stopColor="#200F05" />
+                    </linearGradient>
 
-                      {/* GRADIENTES MODO CLARO (Nogal Sagrado y Bronce Catedralicio) */}
-                      <linearGradient id="board-v-light" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#5C3818" />
-                        <stop offset="35%" stopColor="#452710" />
-                        <stop offset="75%" stopColor="#301A0A" />
-                        <stop offset="100%" stopColor="#200F05" />
-                      </linearGradient>
-                      <linearGradient id="board-h-light" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#5C3818" />
-                        <stop offset="35%" stopColor="#452710" />
-                        <stop offset="75%" stopColor="#301A0A" />
-                        <stop offset="100%" stopColor="#200F05" />
-                      </linearGradient>
+                    {/* GRADIENTES MODO OSCURO (Basalto y Piedra Tectónica) */}
+                    <linearGradient id="board-v-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#2A2A30" />
+                      <stop offset="40%" stopColor="#1E1E22" />
+                      <stop offset="80%" stopColor="#141416" />
+                      <stop offset="100%" stopColor="#0D0D0F" />
+                    </linearGradient>
+                    <linearGradient id="board-h-dark" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stopColor="#2A2A30" />
+                      <stop offset="40%" stopColor="#1E1E22" />
+                      <stop offset="80%" stopColor="#141416" />
+                      <stop offset="100%" stopColor="#0D0D0F" />
+                    </linearGradient>
+                  </defs>
 
-                      {/* GRADIENTES MODO OSCURO (Basalto y Piedra Tectónica) */}
-                      <linearGradient id="board-v-dark" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#2A2A30" />
-                        <stop offset="40%" stopColor="#1E1E22" />
-                        <stop offset="80%" stopColor="#141416" />
-                        <stop offset="100%" stopColor="#0D0D0F" />
-                      </linearGradient>
-                      <linearGradient id="board-h-dark" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stopColor="#2A2A30" />
-                        <stop offset="40%" stopColor="#1E1E22" />
-                        <stop offset="80%" stopColor="#141416" />
-                        <stop offset="100%" stopColor="#0D0D0F" />
-                      </linearGradient>
-                    </defs>
-
-                    {/* ════════════════════════════════════════════════════════
-                        MODO CLARO (PERGAMINO) - SOMBRA PROYECTADA + LUZ VIVA
-                       ════════════════════════════════════════════════════════ */}
-                    <g className="dark:hidden">
-                      {/* 1. Maderos con Sombra Proyectada Arquitectónica */}
-                      <g filter="url(#altar-cast-shadow-light)">
-                        {/* Madero Horizontal (Patibulum) - Ancho y monumental */}
-                        <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-light)" stroke="#1A0D04" strokeWidth="1" />
-                        {/* Madero Vertical (Stipes) - Tectónico y elevado */}
-                        <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-light)" stroke="#1A0D04" strokeWidth="1" />
-                      </g>
-
-                      {/* Biseles arquitectónicos de relieve (chiseled edge highlight) */}
-                      <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
-                      <line x1="18.5" y1="97" x2="18.5" y2="135" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
-                      <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
-                      <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
-
-                      {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Incisión limpia en las dos tablas) */}
-                      {/* Resplandor áureo proyectado desde el interior de la incisión */}
-                      <path 
-                        d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
-                        fill="#F59E0B" 
-                        filter="url(#lumen-slit-glow)" 
-                        opacity="0.95"
-                      />
-                      {/* Núcleo de luz blanca pura atravesando la incisión */}
-                      <path 
-                        d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
-                        fill="#FFFFFF" 
-                      />
-
-                      {/* 3. Foco de Luz en el Crucero (Intersección Sagrada) */}
-                      <circle cx="140" cy="116" r="14" fill="#FFFFFF" opacity="0.9" />
-                      <circle cx="140" cy="116" r="5" fill="#FFFFFF" />
-                      {/* Destello óptico sereno alineado con los ejes de la luz */}
-                      <polygon points="140,86 143,116 140,146 137,116" fill="#FFFFFF" opacity="0.95" />
-                      <polygon points="110,116 140,119 170,116 140,113" fill="#FFFFFF" opacity="0.95" />
+                  {/* ════════════════════════════════════════════════════════
+                      MODO CLARO (PERGAMINO) - SOMBRA PROYECTADA + LUZ VIVA
+                     ════════════════════════════════════════════════════════ */}
+                  <g className="dark:hidden">
+                    {/* 1. Maderos con Sombra Proyectada Arquitectónica */}
+                    <g filter="url(#altar-cast-shadow-light)">
+                      {/* Madero Horizontal (Patibulum) - Ancho y monumental */}
+                      <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-light)" stroke="#1A0D04" strokeWidth="1" />
+                      {/* Madero Vertical (Stipes) - Tectónico y elevado */}
+                      <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-light)" stroke="#1A0D04" strokeWidth="1" />
                     </g>
 
-                    {/* ════════════════════════════════════════════════════════
-                        MODO OSCURO - SOMBRA PROYECTADA + LUZ VIVA
-                       ════════════════════════════════════════════════════════ */}
-                    <g className="hidden dark:inline">
-                      {/* 1. Maderos con Sombra Proyectada Arquitectónica */}
-                      <g filter="url(#altar-cast-shadow-dark)">
-                        {/* Madero Horizontal (Patibulum) - Ancho y monumental */}
-                        <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-dark)" stroke="#09090B" strokeWidth="1" />
-                        {/* Madero Vertical (Stipes) - Tectónico y elevado */}
-                        <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-dark)" stroke="#09090B" strokeWidth="1" />
-                      </g>
+                    {/* Biseles arquitectónicos de relieve (chiseled edge highlight) */}
+                    <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
+                    <line x1="18.5" y1="97" x2="18.5" y2="135" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
+                    <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
+                    <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
 
-                      {/* Biseles arquitectónicos de relieve (chiseled edge highlight) */}
-                      <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
-                      <line x1="18.5" y1="97" x2="18.5" y2="135" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
-                      <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
-                      <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
-
-                      {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Incisión limpia en las dos tablas) */}
-                      {/* Resplandor celestial áureo proyectado desde el interior de la incisión */}
-                      <path 
-                        d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
-                        fill="#E5C158" 
-                        filter="url(#lumen-slit-glow)" 
-                        opacity="0.95"
-                      />
-                      {/* Núcleo de luz blanca pura atravesando la incisión */}
-                      <path 
-                        d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
-                        fill="#FFFFFF" 
-                      />
-
-                      {/* 3. Foco de Luz en el Crucero (Intersección Sagrada) */}
-                      <circle cx="140" cy="116" r="14" fill="#FFFFFF" opacity="0.9" />
-                      <circle cx="140" cy="116" r="5" fill="#FFFFFF" />
-                      {/* Destello óptico sereno alineado con los ejes de la luz */}
-                      <polygon points="140,86 143,116 140,146 137,116" fill="#FFFFFF" opacity="0.95" />
-                      <polygon points="110,116 140,119 170,116 140,113" fill="#FFFFFF" opacity="0.95" />
-                    </g>
-                  </svg>
-                </div>
-                
-                {/* Cirio Pascual: Conexión sagrada con el eje del altar */}
-                <div 
-                  onClick={() => {
-                    if (!candleLitVisual) openIntentions('cirio');
-                  }}
-                  role={!candleLitVisual ? "button" : undefined}
-                  tabIndex={!candleLitVisual ? 0 : undefined}
-                  className={`flex flex-col items-center relative z-10 mt-2 sm:mt-3 select-none touch-none touch-callout-none [-webkit-touch-callout:none] ${!candleLitVisual ? "cursor-pointer active:scale-95 transition-transform" : ""}`}
-                >
-                  {/* Resplandor cálido gradual durante la pulsación de reverencia */}
-                  {candleHoldProgress > 0 && !candleLitVisual && (
-                    <div 
-                      aria-hidden="true"
-                      className="absolute -top-3 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full pointer-events-none transition-all duration-75"
-                      style={{
-                        background: `radial-gradient(circle, rgba(212,175,55,${0.25 + candleHoldProgress * 0.75}) 0%, rgba(245,158,11,${candleHoldProgress * 0.6}) 40%, transparent 75%)`,
-                        filter: `blur(${4 + candleHoldProgress * 6}px)`,
-                        transform: `translateX(-50%) scale(${0.8 + candleHoldProgress * 0.5})`
-                      }}
+                    {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Incisión limpia en las dos tablas) */}
+                    {/* Resplandor áureo proyectado desde el interior de la incisión */}
+                    <path 
+                      d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
+                      fill="#F59E0B" 
+                      filter="url(#lumen-slit-glow)" 
+                      opacity="0.95"
                     />
-                  )}
+                    {/* Núcleo de luz blanca pura atravesando la incisión */}
+                    <path 
+                      d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
+                      fill="#FFFFFF" 
+                    />
 
-                  {candleLitVisual && (
-                    <div className="relative w-6 h-8 sm:w-8 sm:h-12 mb-1 flex items-center justify-center">
-                      <div className="absolute inset-0 bg-[#D4AF37] rounded-full blur-md opacity-60 dark:opacity-40 animate-pulse shadow-[0_0_20px_rgba(212,175,55,0.7)] dark:shadow-[0_0_25px_rgba(212,175,55,0.4)]"></div>
-                      <div className="absolute bottom-0 left-1/2 w-3.5 h-7 sm:w-4 sm:h-8.5 bg-gradient-to-t from-amber-600 via-yellow-500 to-yellow-100 rounded-[50%_50%_20%_20%] origin-bottom animate-flicker shadow-[0_0_12px_rgba(245,158,11,0.85)]"></div>
-                      <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.45)_0%,rgba(212,175,55,0)_70%)] pointer-events-none"></div>
-                    </div>
-                  )}
-                  {candleEmber && (
-                    <div aria-hidden="true" className="relative w-6 h-7 sm:h-10 mb-1 flex items-end justify-center">
-                      <div className="w-2 h-2 rounded-full bg-orange-600 blur-[1px] animate-pulse shadow-[0_0_10px_rgba(234,88,12,0.8)]"></div>
-                    </div>
-                  )}
-                  {!candleLitVisual && !candleEmber && <div className="h-7 sm:h-10"></div>}
-                  
-                  <div className="w-8 sm:w-10 h-14 sm:h-20 bg-gradient-to-b from-[#FFFDF9] to-[#E5DFD3] dark:from-[#fdfbf7] dark:to-[#e3e1db] rounded-t-sm shadow-[0_4px_16px_rgba(212,175,55,0.25)] dark:shadow-[0_0_12px_rgba(212,175,55,0.15)] relative flex flex-col items-center justify-center border border-[#D8D0C0] dark:border-[#c8c6c0]">
-                     <span className="text-[#8c1c13] font-serif text-xs sm:text-sm leading-none mb-0.5 font-bold">Α</span>
-                     <svg width="12" height="16" viewBox="0 0 22 34" fill="none" className="text-[#8c1c13] my-0.5 sm:w-[14px] sm:h-[20px]">
-                       <rect x="10" y="0" width="2" height="34" fill="currentColor" />
-                       <rect x="2" y="10" width="18" height="2" fill="currentColor" />
-                     </svg>
-                     <span className="text-[#8c1c13] font-serif text-xs sm:text-sm leading-none mt-0.5 font-bold">Ω</span>
-                  </div>
-                </div>
+                    {/* 3. Foco de Luz en el Crucero (Intersección Sagrada) */}
+                    <circle cx="140" cy="116" r="14" fill="#FFFFFF" opacity="0.9" />
+                    <circle cx="140" cy="116" r="5" fill="#FFFFFF" />
+                    {/* Destello óptico sereno alineado con los ejes de la luz */}
+                    <polygon points="140,86 143,116 140,146 137,116" fill="#FFFFFF" opacity="0.95" />
+                    <polygon points="110,116 140,119 170,116 140,113" fill="#FFFFFF" opacity="0.95" />
+                  </g>
+
+                  {/* ════════════════════════════════════════════════════════
+                      MODO OSCURO - SOMBRA PROYECTADA + LUZ VIVA
+                     ════════════════════════════════════════════════════════ */}
+                  <g className="hidden dark:inline">
+                    {/* 1. Maderos con Sombra Proyectada Arquitectónica */}
+                    <g filter="url(#altar-cast-shadow-dark)">
+                      {/* Madero Horizontal (Patibulum) - Ancho y monumental */}
+                      <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-dark)" stroke="#09090B" strokeWidth="1" />
+                      {/* Madero Vertical (Stipes) - Tectónico y elevado */}
+                      <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-dark)" stroke="#09090B" strokeWidth="1" />
+                    </g>
+
+                    {/* Biseles arquitectónicos de relieve (chiseled edge highlight) */}
+                    <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
+                    <line x1="18.5" y1="97" x2="18.5" y2="135" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
+                    <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
+                    <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
+
+                    {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Incisión limpia en las dos tablas) */}
+                    {/* Resplandor celestial áureo proyectado desde el interior de la incisión */}
+                    <path 
+                      d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
+                      fill="#E5C158" 
+                      filter="url(#lumen-slit-glow)" 
+                      opacity="0.95"
+                    />
+                    {/* Núcleo de luz blanca pura atravesando la incisión */}
+                    <path 
+                      d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
+                      fill="#FFFFFF" 
+                    />
+
+                    {/* 3. Foco de Luz en el Crucero (Intersección Sagrada) */}
+                    <circle cx="140" cy="116" r="14" fill="#FFFFFF" opacity="0.9" />
+                    <circle cx="140" cy="116" r="5" fill="#FFFFFF" />
+                    {/* Destello óptico sereno alineado con los ejes de la luz */}
+                    <polygon points="140,86 143,116 140,146 137,116" fill="#FFFFFF" opacity="0.95" />
+                    <polygon points="110,116 140,119 170,116 140,113" fill="#FFFFFF" opacity="0.95" />
+                  </g>
+                </svg>
               </div>
 
-              {/* Lado Derecho: Advocación Mariana */}
-              <div className="flex flex-col items-center justify-end h-full">
-                {/* Hornacina / Arco interactivo simétrico */}
-                <div 
-                  className="w-[115px] sm:w-[138px] aspect-[3/4] bg-[#27272A] border border-[#78530D]/40 dark:border-[#D4AF37]/30 rounded-t-full flex items-center justify-center hover:border-[#D4AF37] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all shadow-xl relative overflow-hidden cursor-pointer active:scale-95 transition-transform group"
-                  onClick={() => setSaintPickerType('marian')}
-                  role="button"
-                  tabIndex={0}
-                  title={`Toca para cambiar Advocación Mariana (${formatSaintTitle(marianTitle, locale)})`}
-                >
-                  <LiturgicalImage 
-                    src={marianImageUrl || '/images/marian_default.jpg'} 
-                    alt={formatSaintTitle(marianTitle, locale)} 
-                    className="object-cover w-full h-full"
-                    containerClassName="rounded-t-full w-full h-full"
-                  />
-                  {/* Micro-icono minimalista en dorado */}
+              {/* TRÍPTICO DEVOCIONAL - Santo Patrono, Cirio Pascual y Advocación Mariana */}
+              <div className="relative z-20 grid grid-cols-3 items-end gap-3 w-full py-2">
+                {/* Lado Izquierdo: Santo Patrono */}
+                <div className="flex flex-col items-center justify-end h-full">
+                  {/* Hornacina / Arco interactivo simétrico */}
                   <div 
-                    className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-black/70 border border-[#D4AF37]/60 text-[#D4AF37] flex items-center justify-center shadow-md backdrop-blur-xs pointer-events-none group-hover:scale-110 transition-transform"
-                    title="Cambiar devoción"
+                    className="w-[115px] sm:w-[138px] aspect-[3/4] bg-[#27272A] border border-[#78530D]/40 dark:border-[#D4AF37]/30 rounded-t-full flex items-center justify-center hover:border-[#D4AF37] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all shadow-xl relative overflow-hidden cursor-pointer active:scale-95 transition-transform group"
+                    onClick={() => setSaintPickerType('patron')}
+                    role="button"
+                    tabIndex={0}
+                    title={`Toca para cambiar Santo Patrono (${formatSaintTitle(patronTitle, locale)})`}
                   >
-                    <Pencil size={11} className="text-[#D4AF37]" />
+                    <LiturgicalImage 
+                      src={patronImageUrl || '/images/saint_default.jpg'} 
+                      alt={formatSaintTitle(patronTitle, locale)} 
+                      className="object-cover w-full h-full"
+                      containerClassName="rounded-t-full w-full h-full"
+                    />
+                    {/* Micro-icono minimalista en dorado */}
+                    <div 
+                      className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-black/70 border border-[#D4AF37]/60 text-[#D4AF37] flex items-center justify-center shadow-md backdrop-blur-xs pointer-events-none group-hover:scale-110 transition-transform"
+                      title="Cambiar devoción"
+                    >
+                      <Pencil size={11} className="text-[#D4AF37]" />
+                    </div>
                   </div>
+                   
+                  {/* Título debajo del arco sin truncar con altura uniforme */}
+                  <button
+                    type="button"
+                    onClick={() => handleGoToFicha('patron')}
+                    className="text-center text-sm sm:text-[15px] font-serif font-medium leading-snug text-[#111113] dark:text-[#F4F4F5] min-h-[2.75rem] flex items-center justify-center mt-2 w-full max-w-[115px] sm:max-w-[138px] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors cursor-pointer"
+                    title={`Ver ficha devocional de ${formatSaintTitle(patronTitle, locale)}`}
+                  >
+                    {formatSaintTitle(patronTitle, locale)}
+                  </button>
                 </div>
-                 
-                {/* Título debajo del arco sin truncar con altura uniforme */}
-                <button
-                  type="button"
-                  onClick={() => handleGoToFicha('marian')}
-                  className="text-center text-sm sm:text-[15px] font-serif font-medium leading-snug text-[#111113] dark:text-[#F4F4F5] min-h-[2.75rem] flex items-center justify-center mt-2 w-full max-w-[115px] sm:max-w-[138px] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors cursor-pointer"
-                  title={`Ver ficha devocional de ${formatSaintTitle(marianTitle, locale)}`}
-                >
-                  {formatSaintTitle(marianTitle, locale)}
-                </button>
+
+                {/* Centro: Cirio Pascual (Eje Sagrado del Altar bajo la Cruz) */}
+                <div className="flex flex-col items-center justify-end h-full">
+                  {/* Cirio Pascual: Conexión sagrada con el eje del altar */}
+                  <div 
+                    onClick={() => {
+                      if (!candleLitVisual) openIntentions('cirio');
+                    }}
+                    role={!candleLitVisual ? "button" : undefined}
+                    tabIndex={!candleLitVisual ? 0 : undefined}
+                    className={`flex flex-col items-center relative z-10 select-none touch-none touch-callout-none [-webkit-touch-callout:none] ${!candleLitVisual ? "cursor-pointer active:scale-95 transition-transform" : ""}`}
+                  >
+                    {/* Resplandor cálido gradual durante la pulsación de reverencia */}
+                    {candleHoldProgress > 0 && !candleLitVisual && (
+                      <div 
+                        aria-hidden="true"
+                        className="absolute -top-3 left-1/2 -translate-x-1/2 w-14 h-14 rounded-full pointer-events-none transition-all duration-75"
+                        style={{
+                          background: `radial-gradient(circle, rgba(212,175,55,${0.25 + candleHoldProgress * 0.75}) 0%, rgba(245,158,11,${candleHoldProgress * 0.6}) 40%, transparent 75%)`,
+                          filter: `blur(${4 + candleHoldProgress * 6}px)`,
+                          transform: `translateX(-50%) scale(${0.8 + candleHoldProgress * 0.5})`
+                        }}
+                      />
+                    )}
+
+                    {candleLitVisual && (
+                      <div className="relative w-6 h-8 sm:w-8 sm:h-12 mb-1 flex items-center justify-center">
+                        <div className="absolute inset-0 bg-[#D4AF37] rounded-full blur-md opacity-60 dark:opacity-40 animate-pulse shadow-[0_0_20px_rgba(212,175,55,0.7)] dark:shadow-[0_0_25px_rgba(212,175,55,0.4)]"></div>
+                        <div className="absolute bottom-0 left-1/2 w-3.5 h-7 sm:w-4 sm:h-8.5 bg-gradient-to-t from-amber-600 via-yellow-500 to-yellow-100 rounded-[50%_50%_20%_20%] origin-bottom animate-flicker shadow-[0_0_12px_rgba(245,158,11,0.85)]"></div>
+                        <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.45)_0%,rgba(212,175,55,0)_70%)] pointer-events-none"></div>
+                      </div>
+                    )}
+                    {candleEmber && (
+                      <div aria-hidden="true" className="relative w-6 h-7 sm:h-10 mb-1 flex items-end justify-center">
+                        <div className="w-2 h-2 rounded-full bg-orange-600 blur-[1px] animate-pulse shadow-[0_0_10px_rgba(234,88,12,0.8)]"></div>
+                      </div>
+                    )}
+                    {!candleLitVisual && !candleEmber && <div className="h-7 sm:h-10"></div>}
+                    
+                    <div className="w-8 sm:w-10 h-14 sm:h-20 bg-gradient-to-b from-[#FFFDF9] to-[#E5DFD3] dark:from-[#fdfbf7] dark:to-[#e3e1db] rounded-t-sm shadow-[0_4px_16px_rgba(212,175,55,0.25)] dark:shadow-[0_0_12px_rgba(212,175,55,0.15)] relative flex flex-col items-center justify-center border border-[#D8D0C0] dark:border-[#c8c6c0]">
+                       <span className="text-[#8c1c13] font-serif text-xs sm:text-sm leading-none mb-0.5 font-bold">Α</span>
+                       <svg width="12" height="16" viewBox="0 0 22 34" fill="none" className="text-[#8c1c13] my-0.5 sm:w-[14px] sm:h-[20px]">
+                         <rect x="10" y="0" width="2" height="34" fill="currentColor" />
+                         <rect x="2" y="10" width="18" height="2" fill="currentColor" />
+                       </svg>
+                       <span className="text-[#8c1c13] font-serif text-xs sm:text-sm leading-none mt-0.5 font-bold">Ω</span>
+                    </div>
+                  </div>
+
+                  {/* Espacio para igualar la línea base del título de los santos */}
+                  <div className="min-h-[2.75rem] mt-2 flex items-center justify-center pointer-events-none" aria-hidden="true" />
+                </div>
+
+                {/* Lado Derecho: Advocación Mariana */}
+                <div className="flex flex-col items-center justify-end h-full">
+                  {/* Hornacina / Arco interactivo simétrico */}
+                  <div 
+                    className="w-[115px] sm:w-[138px] aspect-[3/4] bg-[#27272A] border border-[#78530D]/40 dark:border-[#D4AF37]/30 rounded-t-full flex items-center justify-center hover:border-[#D4AF37] hover:shadow-[0_0_20px_rgba(212,175,55,0.25)] transition-all shadow-xl relative overflow-hidden cursor-pointer active:scale-95 transition-transform group"
+                    onClick={() => setSaintPickerType('marian')}
+                    role="button"
+                    tabIndex={0}
+                    title={`Toca para cambiar Advocación Mariana (${formatSaintTitle(marianTitle, locale)})`}
+                  >
+                    <LiturgicalImage 
+                      src={marianImageUrl || '/images/marian_default.jpg'} 
+                      alt={formatSaintTitle(marianTitle, locale)} 
+                      className="object-cover w-full h-full"
+                      containerClassName="rounded-t-full w-full h-full"
+                    />
+                    {/* Micro-icono minimalista en dorado */}
+                    <div 
+                      className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-black/70 border border-[#D4AF37]/60 text-[#D4AF37] flex items-center justify-center shadow-md backdrop-blur-xs pointer-events-none group-hover:scale-110 transition-transform"
+                      title="Cambiar devoción"
+                    >
+                      <Pencil size={11} className="text-[#D4AF37]" />
+                    </div>
+                  </div>
+                   
+                  {/* Título debajo del arco sin truncar con altura uniforme */}
+                  <button
+                    type="button"
+                    onClick={() => handleGoToFicha('marian')}
+                    className="text-center text-sm sm:text-[15px] font-serif font-medium leading-snug text-[#111113] dark:text-[#F4F4F5] min-h-[2.75rem] flex items-center justify-center mt-2 w-full max-w-[115px] sm:max-w-[138px] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors cursor-pointer"
+                    title={`Ver ficha devocional de ${formatSaintTitle(marianTitle, locale)}`}
+                  >
+                    {formatSaintTitle(marianTitle, locale)}
+                  </button>
+                </div>
               </div>
             </div>
 
