@@ -1291,69 +1291,26 @@ export default function AltarClient({
 
             {/* SANTUARIO PRINCIPAL DEL ALTAR (Eje Monumental Tadao Ando & Rafael Moneo) */}
             <div className="relative z-10 w-full max-w-lg mx-auto flex flex-col items-center pt-2">
-              {/* Cruz Monumental de Dos Tablas con Sombra Proyectada Arquitectónica */}
-              <div className="relative flex justify-center items-center w-full z-10 -mb-24 sm:-mb-28">
+              {/* Cruz Monumental de Dos Tablas con Luz Dorada Viva (Sin Sombras Difusas) */}
+              <div className="relative flex justify-center items-center w-full z-10 -mb-10 sm:-mb-16 md:-mb-24">
                 <svg 
                   viewBox="0 0 280 380" 
                   fill="none" 
                   xmlns="http://www.w3.org/2000/svg" 
-                  style={{ width: '270px', height: '366px', overflow: 'visible' }}
-                  className="w-[270px] h-[366px] sm:w-[320px] sm:h-[434px] max-w-none select-none pointer-events-none origin-bottom"
-                  aria-label="Cruz Monumental de dos tablas puras con luz solar del Espíritu Santo filtrándose y sombra proyectada áurea inspirada en Tadao Ando y Rafael Moneo"
+                  className="w-[195px] h-[265px] sm:w-[240px] sm:h-[325px] md:w-[270px] md:h-[366px] max-w-none select-none pointer-events-none origin-bottom"
+                  aria-label="Cruz Monumental de dos tablas puras con hendidura de luz dorada viva inspirada en Tadao Ando y Rafael Moneo"
                 >
                   <defs>
-                    {/* FILTRO DE SOMBRA PROYECTADA SOLAR ÁUREA (Modo Claro - Luz Amarilla del Sol) */}
-                    <filter id="altar-cast-shadow-light" x="-40%" y="-30%" width="180%" height="180%">
-                      <feDropShadow dx="0" dy="0" stdDeviation="14" floodColor="#F59E0B" floodOpacity="0.55" />
-                      <feDropShadow dx="0" dy="10" stdDeviation="12" floodColor="#D97706" floodOpacity="0.45" />
-                      <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#B45309" floodOpacity="0.35" />
-                    </filter>
-
-                    {/* FILTRO DE SOMBRA PROYECTADA SOLAR ÁUREA (Modo Oscuro - Luz Amarilla del Sol) */}
-                    <filter id="altar-cast-shadow-dark" x="-40%" y="-30%" width="180%" height="180%">
-                      <feDropShadow dx="0" dy="0" stdDeviation="16" floodColor="#F59E0B" floodOpacity="0.75" />
-                      <feDropShadow dx="0" dy="12" stdDeviation="14" floodColor="#D4AF37" floodOpacity="0.60" />
-                      <feDropShadow dx="0" dy="4" stdDeviation="5" floodColor="#B45309" floodOpacity="0.45" />
-                    </filter>
-
-                    {/* FILTRO DE DIFUSIÓN DEL HALO SOLAR */}
-                    <filter id="solar-halo-diffuse" x="-50%" y="-50%" width="200%" height="200%">
-                      <feGaussianBlur stdDeviation="14" />
-                    </filter>
-
-                    {/* FILTRO DE RESPLANDOR ÓPTICO INTERIOR DE LA INCISIÓN */}
-                    <filter id="lumen-slit-glow" x="-20%" y="-20%" width="140%" height="140%">
-                      <feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="blur" />
+                    {/* FILTRO DE RESPLANDOR ÓPTICO ÁUREO DE LA INCISIÓN (Halo de Luz Dorada) */}
+                    <filter id="lumen-slit-gold-glow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur1" />
+                      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur2" />
                       <feMerge>
-                        <feMergeNode in="blur" />
+                        <feMergeNode in="blur2" />
+                        <feMergeNode in="blur1" />
                         <feMergeNode in="SourceGraphic" />
                       </feMerge>
                     </filter>
-
-                    {/* HALO SOLAR DEL ESPÍRITU SANTO (Luz Amarilla del Sol Filtrándose) */}
-                    <radialGradient id="solar-holy-spirit-halo" cx="140" cy="116" r="140" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.95" />
-                      <stop offset="18%" stopColor="#FEF08A" stopOpacity="0.78" />
-                      <stop offset="38%" stopColor="#F59E0B" stopOpacity="0.50" />
-                      <stop offset="65%" stopColor="#D97706" stopOpacity="0.25" />
-                      <stop offset="85%" stopColor="#B45309" stopOpacity="0.08" />
-                      <stop offset="100%" stopColor="#B45309" stopOpacity="0" />
-                    </radialGradient>
-
-                    {/* AURA EXPANSIVA DE LUZ SOLAR FILTRADA */}
-                    <radialGradient id="solar-wide-ambience" cx="140" cy="116" r="190" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.60" />
-                      <stop offset="30%" stopColor="#FBBF24" stopOpacity="0.38" />
-                      <stop offset="65%" stopColor="#F59E0B" stopOpacity="0.16" />
-                      <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
-                    </radialGradient>
-
-                    {/* HACES ETÉREOS DE LUZ SOLAR */}
-                    <linearGradient id="solar-ray-1" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#FFFBEB" stopOpacity="0.65" />
-                      <stop offset="45%" stopColor="#FEF08A" stopOpacity="0.30" />
-                      <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
-                    </linearGradient>
 
                     {/* GRADIENTES MODO CLARO (Nogal Sagrado y Bronce Catedralicio) */}
                     <linearGradient id="board-v-light" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -1385,35 +1342,12 @@ export default function AltarClient({
                   </defs>
 
                   {/* ════════════════════════════════════════════════════════
-                      0. HALO SOLAR DEL ESPÍRITU SANTO (Luz del Sol Filtrándose)
-                     ════════════════════════════════════════════════════════ */}
-                  <g className="pointer-events-none select-none">
-                    {/* Aureola Solar de Ambiente Sacro */}
-                    <circle cx="140" cy="116" r="150" fill="url(#solar-wide-ambience)" filter="url(#solar-halo-diffuse)" opacity="0.90" />
-                    {/* Núcleo Solar Radiante del Espíritu Santo */}
-                    <circle cx="140" cy="116" r="105" fill="url(#solar-holy-spirit-halo)" filter="url(#solar-halo-diffuse)" opacity="0.95" />
-                    {/* Haces etéreos de luz solar que se filtran a través del espacio */}
-                    <g filter="url(#solar-halo-diffuse)" opacity="0.38">
-                      <polygon points="140,116 20,10 60,0" fill="url(#solar-ray-1)" />
-                      <polygon points="140,116 260,10 220,0" fill="url(#solar-ray-1)" />
-                      <polygon points="140,116 5,210 15,250" fill="url(#solar-ray-1)" />
-                      <polygon points="140,116 275,210 265,250" fill="url(#solar-ray-1)" />
-                      <polygon points="140,116 0,110 0,122" fill="url(#solar-ray-1)" />
-                      <polygon points="140,116 280,110 280,122" fill="url(#solar-ray-1)" />
-                    </g>
-                  </g>
-
-                  {/* ════════════════════════════════════════════════════════
-                      MODO CLARO (PERGAMINO) - SOMBRA PROYECTADA + LUZ VIVA
+                      MODO CLARO (PERGAMINO) - MADEROS PUROS + LUZ DORADA VIVA
                      ════════════════════════════════════════════════════════ */}
                   <g className="dark:hidden">
-                    {/* 1. Maderos con Sombra Proyectada Arquitectónica */}
-                    <g filter="url(#altar-cast-shadow-light)">
-                      {/* Madero Horizontal (Patibulum) - Ancho y monumental */}
-                      <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-light)" stroke="#1A0D04" strokeWidth="1" />
-                      {/* Madero Vertical (Stipes) - Tectónico y elevado */}
-                      <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-light)" stroke="#1A0D04" strokeWidth="1" />
-                    </g>
+                    {/* 1. Maderos Limpios de Dos Tablas (Línea Arquitectónica Pura sin Manchas de Sombra) */}
+                    <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-light)" stroke="#200F05" strokeWidth="1" />
+                    <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-light)" stroke="#200F05" strokeWidth="1" />
 
                     {/* Biseles arquitectónicos de relieve (chiseled edge highlight) */}
                     <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
@@ -1421,12 +1355,12 @@ export default function AltarClient({
                     <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
                     <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#9A6A38" strokeWidth="1" opacity="0.75" />
 
-                    {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Incisión limpia en las dos tablas) */}
-                    {/* Resplandor áureo proyectado desde el interior de la incisión */}
+                    {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Halo Dorado que Atraviesa la Cruz) */}
+                    {/* Resplandor áureo litúrgico proyectado desde el interior de la incisión */}
                     <path 
                       d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
-                      fill="#F59E0B" 
-                      filter="url(#lumen-slit-glow)" 
+                      fill="#D4AF37" 
+                      filter="url(#lumen-slit-gold-glow)" 
                       opacity="0.95"
                     />
                     {/* Núcleo de luz blanca pura atravesando la incisión */}
@@ -1436,7 +1370,8 @@ export default function AltarClient({
                     />
 
                     {/* 3. Foco de Luz en el Crucero (Intersección Sagrada) */}
-                    <circle cx="140" cy="116" r="14" fill="#FFFFFF" opacity="0.9" />
+                    <circle cx="140" cy="116" r="14" fill="#D4AF37" opacity="0.75" filter="url(#lumen-slit-gold-glow)" />
+                    <circle cx="140" cy="116" r="12" fill="#FFFFFF" opacity="0.9" />
                     <circle cx="140" cy="116" r="5" fill="#FFFFFF" />
                     {/* Destello óptico sereno alineado con los ejes de la luz */}
                     <polygon points="140,86 143,116 140,146 137,116" fill="#FFFFFF" opacity="0.95" />
@@ -1444,16 +1379,12 @@ export default function AltarClient({
                   </g>
 
                   {/* ════════════════════════════════════════════════════════
-                      MODO OSCURO - SOMBRA PROYECTADA + LUZ VIVA
+                      MODO OSCURO - MADEROS PUROS + LUZ DORADA VIVA
                      ════════════════════════════════════════════════════════ */}
                   <g className="hidden dark:inline">
-                    {/* 1. Maderos con Sombra Proyectada Arquitectónica */}
-                    <g filter="url(#altar-cast-shadow-dark)">
-                      {/* Madero Horizontal (Patibulum) - Ancho y monumental */}
-                      <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-dark)" stroke="#09090B" strokeWidth="1" />
-                      {/* Madero Vertical (Stipes) - Tectónico y elevado */}
-                      <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-dark)" stroke="#09090B" strokeWidth="1" />
-                    </g>
+                    {/* 1. Maderos Limpios de Dos Tablas (Línea Arquitectónica Pura sin Manchas de Sombra) */}
+                    <rect x="18" y="96" width="244" height="40" rx="3" fill="url(#board-h-dark)" stroke="#09090B" strokeWidth="1" />
+                    <rect x="120" y="10" width="40" height="340" rx="3" fill="url(#board-v-dark)" stroke="#09090B" strokeWidth="1" />
 
                     {/* Biseles arquitectónicos de relieve (chiseled edge highlight) */}
                     <line x1="19" y1="96.5" x2="261" y2="96.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
@@ -1461,12 +1392,12 @@ export default function AltarClient({
                     <line x1="120.5" y1="11" x2="120.5" y2="349" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
                     <line x1="121" y1="10.5" x2="159" y2="10.5" stroke="#D4AF37" strokeWidth="1" opacity="0.65" />
 
-                    {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Incisión limpia en las dos tablas) */}
-                    {/* Resplandor celestial áureo proyectado desde el interior de la incisión */}
+                    {/* 2. Hendidura de Luz Viva estilo Tadao Ando (Halo Dorado que Atraviesa la Cruz) */}
+                    {/* Resplandor áureo celestial proyectado desde el interior de la incisión */}
                     <path 
                       d="M 135.5,16 L 144.5,16 L 144.5,111.5 L 256,111.5 L 256,120.5 L 144.5,120.5 L 144.5,344 L 135.5,344 L 135.5,120.5 L 24,120.5 L 24,111.5 L 135.5,111.5 Z" 
                       fill="#E5C158" 
-                      filter="url(#lumen-slit-glow)" 
+                      filter="url(#lumen-slit-gold-glow)" 
                       opacity="0.95"
                     />
                     {/* Núcleo de luz blanca pura atravesando la incisión */}
@@ -1476,7 +1407,8 @@ export default function AltarClient({
                     />
 
                     {/* 3. Foco de Luz en el Crucero (Intersección Sagrada) */}
-                    <circle cx="140" cy="116" r="14" fill="#FFFFFF" opacity="0.9" />
+                    <circle cx="140" cy="116" r="14" fill="#E5C158" opacity="0.75" filter="url(#lumen-slit-gold-glow)" />
+                    <circle cx="140" cy="116" r="12" fill="#FFFFFF" opacity="0.9" />
                     <circle cx="140" cy="116" r="5" fill="#FFFFFF" />
                     {/* Destello óptico sereno alineado con los ejes de la luz */}
                     <polygon points="140,86 143,116 140,146 137,116" fill="#FFFFFF" opacity="0.95" />
