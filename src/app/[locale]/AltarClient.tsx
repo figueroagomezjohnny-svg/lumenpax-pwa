@@ -389,8 +389,27 @@ export default function AltarClient({
   const [sacredHour, setSacredHour] = useState<'angelus' | 'mercy' | null>(null);
   const [sacredHourDismissed, setSacredHourDismissed] = useState<string | null>(null);
 
+  const resetScrollToAltar = useCallback(() => {
+    if (typeof window === 'undefined') return;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 120);
+  }, []);
+
   // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back en Modales del Altar)
-  useModalBackNavigation(personalIntentionsSheetOpen, () => setPersonalIntentionsSheetOpen(false), 'altar-personal-intentions');
+  useModalBackNavigation(intentionsSheetOpen, () => {
+    setIntentionsSheetOpen(false);
+    resetScrollToAltar();
+  }, 'altar-intentions-sheet');
+  useModalBackNavigation(Boolean(calendarConfirmation?.isOpen), () => {
+    setCalendarConfirmation(null);
+    resetScrollToAltar();
+  }, 'altar-calendar-confirmation');
+  useModalBackNavigation(personalIntentionsSheetOpen, () => {
+    setPersonalIntentionsSheetOpen(false);
+    resetScrollToAltar();
+  }, 'altar-personal-intentions');
   useModalBackNavigation(Boolean(saintPickerType), () => setSaintPickerType(null), 'altar-saint-picker');
   useModalBackNavigation(settingsMenuOpen, () => setSettingsMenuOpen(false), 'altar-settings-menu');
   useModalBackNavigation(remindersModalOpen, () => setRemindersModalOpen(false), 'altar-reminders');
@@ -956,12 +975,19 @@ export default function AltarClient({
       return;
     }
 
-     // Paso 1 del ritual: el Cirio solo vincula la intención; se enciende con la pulsación de 3.5 s
+     // Paso 1 del ritual: el Cirio vincula la intención y presenta la ventana de recordatorio / confirmación antes de volver al altar a encenderlo
      if (pendingAction === 'cirio') {
        setCandleLinked({ id: Date.now().toString(), text, category: newCat });
        setIntentionsSheetOpen(false);
        setNewText("");
        setSaveError(null);
+       setCalendarConfirmation({
+         isOpen: true,
+         type: 'cirio',
+         title: dict?.Altar?.candle_lit_title || "Cirio Encendido en tu Altar",
+         description: text,
+       });
+       resetScrollToAltar();
        return;
      }
 
@@ -1070,14 +1096,9 @@ export default function AltarClient({
 
     bindCandleToIntention(candleLinked.text);
     setCandleEmber(null);
-    setCalendarConfirmation({
-      isOpen: true,
-      type: 'cirio',
-      title: dict?.Calendar?.candle_event_title || "LumenPax — Cirio de Oración (9 Días)",
-      description: candleLinked.text,
-    });
     setCandleLinked(null);
-  }, [country, candleLinked, dict, setCalendarConfirmation]);
+    resetScrollToAltar();
+  }, [country, candleLinked, resetScrollToAltar]);
 
   const startCandleHold = useCallback(() => {
     if (isCandleLit || candleEmber || !candleLinked) return;
@@ -2117,10 +2138,10 @@ export default function AltarClient({
       {/* MODAL 3: CREAR / SELECCIONAR PETICIÓN DE ALTAR */}
       {intentionsSheetOpen && (
         <div className="fixed inset-0 z-[110] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
-          <div className="absolute inset-0" onClick={() => setIntentionsSheetOpen(false)}></div>
+          <div className="absolute inset-0" onClick={() => { setIntentionsSheetOpen(false); resetScrollToAltar(); }}></div>
           
           <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white rounded-3xl p-6 sm:p-7 w-full max-w-md md:max-w-lg border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col z-10">
-            <button onClick={() => setIntentionsSheetOpen(false)} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
+            <button onClick={() => { setIntentionsSheetOpen(false); resetScrollToAltar(); }} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
               <X size={22} />
             </button>
             
@@ -2440,6 +2461,7 @@ export default function AltarClient({
                 router.push(`/${locale}/novena`);
               }
               setCalendarConfirmation(null);
+              resetScrollToAltar();
             }} 
           />
           
@@ -2450,6 +2472,7 @@ export default function AltarClient({
                   router.push(`/${locale}/novena`);
                 }
                 setCalendarConfirmation(null);
+                resetScrollToAltar();
               }} 
               className="absolute top-4 right-4 text-zinc-500 hover:text-black dark:hover:text-white p-2 cursor-pointer"
             >
@@ -2504,6 +2527,7 @@ export default function AltarClient({
                     intention: calendarConfirmation.description
                   });
                   setCalendarConfirmation(null);
+                  resetScrollToAltar();
                 }}
                 className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-[#D4AF37]/50 hover:border-[#D4AF37] text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
               >
@@ -2519,6 +2543,7 @@ export default function AltarClient({
                     router.push(`/${locale}/novena`);
                   }
                   setCalendarConfirmation(null);
+                  resetScrollToAltar();
                 }}
                 className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-transform active:scale-95 shadow-md flex items-center justify-center cursor-pointer"
               >
@@ -2535,10 +2560,10 @@ export default function AltarClient({
       {/* MODAL 4: MIS PETICIONES PERSONALES */}
       {personalIntentionsSheetOpen && (
         <div className="fixed inset-0 z-[110] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
-          <div className="absolute inset-0" onClick={() => setPersonalIntentionsSheetOpen(false)}></div>
+          <div className="absolute inset-0" onClick={() => { setPersonalIntentionsSheetOpen(false); resetScrollToAltar(); }}></div>
           
           <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white rounded-3xl p-6 sm:p-7 w-full max-w-md md:max-w-lg border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col z-10">
-            <button onClick={() => setPersonalIntentionsSheetOpen(false)} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
+            <button onClick={() => { setPersonalIntentionsSheetOpen(false); resetScrollToAltar(); }} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
               <X size={22} />
             </button>
             
@@ -2767,7 +2792,10 @@ export default function AltarClient({
       {reminderConsentTarget && reminderConsentTarget.isOpen && (
         <ReminderConsentModal
           isOpen={reminderConsentTarget.isOpen}
-          onClose={() => setReminderConsentTarget(null)}
+          onClose={() => {
+            setReminderConsentTarget(null);
+            resetScrollToAltar();
+          }}
           type={reminderConsentTarget.type}
           title={reminderConsentTarget.title}
           intention={reminderConsentTarget.intention}
