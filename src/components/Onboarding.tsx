@@ -732,7 +732,7 @@ export default function Onboarding({
                 onClick={() => setStep(3)}
                 className="text-xs font-serif text-zinc-400 hover:text-[#D4AF37] underline underline-offset-4 transition-colors cursor-pointer"
               >
-                [ {texts.configure_devotions_later} ]
+                {texts.configure_devotions_later}
               </button>
             </div>
 
@@ -1053,7 +1053,7 @@ export default function Onboarding({
                 onClick={handleSkipDevocionario}
                 className="w-full py-2.5 text-xs font-serif text-zinc-400 hover:text-[#D4AF37] text-center transition-colors cursor-pointer"
               >
-                [ {texts.step4_skip_btn} ]
+                {texts.step4_skip_btn}
               </button>
             </div>
           </div>

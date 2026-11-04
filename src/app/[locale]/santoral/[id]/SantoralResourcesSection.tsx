@@ -63,7 +63,7 @@ export default function SantoralResourcesSection({
           >
             <Crown size={16} className="text-[#D4AF37] group-hover:scale-110 transition-transform" />
             <div className="flex flex-col items-center">
-              <span>{dict?.download_stamp || "[ ↓ Estampa Devocional ]"}</span>
+              <span>{dict?.download_stamp || "↓ Estampa Devocional"}</span>
               <span className="text-[10px] opacity-75 font-mono normal-case">2:3 • 1200×1800px</span>
             </div>
           </a>
@@ -78,7 +78,7 @@ export default function SantoralResourcesSection({
           >
             <Smartphone size={16} className="text-[#D4AF37] group-hover:scale-110 transition-transform" />
             <div className="flex flex-col items-center">
-              <span>{dict?.download_wallpaper || "[ ↓ Fondo de Altar ]"}</span>
+              <span>{dict?.download_wallpaper || "↓ Fondo de Altar"}</span>
               <span className="text-[10px] opacity-75 font-mono normal-case">9:16 • 1080×1920px</span>
             </div>
           </a>

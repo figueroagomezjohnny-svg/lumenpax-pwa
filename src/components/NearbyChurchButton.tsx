@@ -9,7 +9,7 @@ interface NearbyChurchButtonProps {
 }
 
 export default function NearbyChurchButton({
-  label = "[ 📍 Buscar Iglesia Católica Cercana ]",
+  label = "📍 Buscar Iglesia Católica Cercana",
   className = "inline-flex items-center justify-center gap-2 text-base font-semibold tracking-wide text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-3 px-4 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-center active:scale-98 cursor-pointer"
 }: NearbyChurchButtonProps) {
   const handleLocate = useCallback(() => {

@@ -244,6 +244,11 @@ const EMBED_PARISH_LABELS: Record<string, { title: string; desc: string; copyBtn
   },
 };
 
+function formatNovenaTitle(rawTitle: string): string {
+  if (!rawTitle) return "";
+  return rawTitle.replace(/Novena\s+por\s+(por|para)\s+/i, 'Novena por ');
+}
+
 export default function AltarClient({ 
   dict, 
   locale, 
@@ -721,8 +726,11 @@ export default function AltarClient({
 
       storedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
       if (storedName) {
-        setUserName(storedName);
-        setNameInput(storedName);
+        const nameToSet = storedName;
+        queueMicrotask(() => {
+          setUserName(nameToSet);
+          setNameInput(nameToSet);
+        });
         saveAltarCookie({ userName: storedName });
       }
 
@@ -812,7 +820,7 @@ export default function AltarClient({
     if (savedIntentions) {
       try {
         const parsed: PersonalIntention[] = JSON.parse(savedIntentions);
-        setPersonalIntentions(parsed);
+        queueMicrotask(() => setPersonalIntentions(parsed));
         
         const candleIntention = parsed.find(item => item.type === 'cirio');
         if (candleIntention) {
@@ -840,15 +848,17 @@ export default function AltarClient({
     const finalMarianImg = foundMarian ? (foundMarian.image_url || savedMarianImg || null) : (savedMarianImg || null);
     const finalMarianId = foundMarian ? foundMarian.id : (savedMarianId || null);
 
-    setPatronTitle(finalPatronTitle);
-    setPatronImageUrl(finalPatronImg);
-    setPatronId(finalPatronId);
+    queueMicrotask(() => {
+      setPatronTitle(finalPatronTitle);
+      setPatronImageUrl(finalPatronImg);
+      setPatronId(finalPatronId);
 
-    setMarianTitle(finalMarianTitle);
-    setMarianImageUrl(finalMarianImg);
-    setMarianId(finalMarianId);
+      setMarianTitle(finalMarianTitle);
+      setMarianImageUrl(finalMarianImg);
+      setMarianId(finalMarianId);
 
-    setIsCandleLit(resolvedCandleLit);
+      setIsCandleLit(resolvedCandleLit);
+    });
 
     saveAltarCookie({
       patronTitle: finalPatronTitle,
@@ -1584,12 +1594,25 @@ export default function AltarClient({
                   {/* Cirio Pascual: Conexión sagrada con el eje del altar */}
                   <div 
                     onClick={() => {
-                      if (!candleLitVisual) openIntentions('cirio');
+                      if (candleLinked && !candleLitVisual) {
+                        handleDirectCandleLight();
+                      } else if (!candleLitVisual) {
+                        openIntentions('cirio');
+                      }
                     }}
                     role={!candleLitVisual ? "button" : undefined}
                     tabIndex={!candleLitVisual ? 0 : undefined}
                     className={`flex flex-col items-center relative z-10 select-none touch-none touch-callout-none [-webkit-touch-callout:none] ${!candleLitVisual ? "cursor-pointer active:scale-95 transition-transform" : ""}`}
+                    title={candleLinked && !candleLitVisual ? "Toca para encender tu Cirio" : undefined}
                   >
+                    {/* Faro dorado suave que invita a tocar el Cirio cuando la ofrenda está lista */}
+                    {candleLinked && !candleLitVisual && !candleEmber && (
+                      <div 
+                        aria-hidden="true" 
+                        className="absolute -top-3 left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#D4AF37]/35 blur-xs animate-ping pointer-events-none" 
+                      />
+                    )}
+
                     {/* Resplandor cálido gradual durante la pulsación de reverencia */}
                     {candleHoldProgress > 0 && !candleLitVisual && (
                       <div 
@@ -1686,64 +1709,81 @@ export default function AltarClient({
                   </div>
                 )}
                 {!candleEmber && (
-                <button 
-                  type="button"
-                  onClick={() => {
-                    if (candleLitVisual || !candleLinked) openIntentions('cirio');
-                  }}
-                  onPointerDown={startCandleHold}
-                  onPointerUp={cancelCandleHold}
-                  onPointerLeave={cancelCandleHold}
-                  onPointerCancel={cancelCandleHold}
-                  onContextMenu={(e) => e.preventDefault()}
-                  className={`w-full py-3 px-4 rounded-xl sm:rounded-2xl font-bold text-[15px] sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 min-h-[48px] sm:min-h-[52px] shadow-sm select-none touch-none touch-callout-none [-webkit-touch-callout:none] relative overflow-hidden ${
-                    candleLitVisual
-                      ? "bg-[#D4AF37]/20 border-2 border-[#D4AF37] text-[#78530D] dark:text-[#E5C158] shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:bg-[#D4AF37]/30"
-                      : "bg-[#D4AF37] hover:bg-[#C59F2D] text-[#111113] font-bold shadow-[0_4px_18px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_24px_rgba(212,175,55,0.45)]"
-                  }`}
-                  aria-label={dict.Altar?.light_candle || rt.light}
-                >
-                  {/* Anillo de progreso en bronce para interacción de reverencia */}
-                  <div className="relative flex items-center justify-center shrink-0">
-                    <svg className="w-8 h-8 -rotate-90 pointer-events-none" viewBox="0 0 36 36">
-                      <circle
-                        cx="18"
-                        cy="18"
-                        r="15"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        className="text-black/15 dark:text-black/20"
-                      />
-                      {candleHoldProgress > 0 && !candleLitVisual && (
+                <div className="flex flex-col gap-2 w-full">
+                  {/* Banner guía cuando la ofrenda está lista para encenderse */}
+                  {candleLinked && !candleLitVisual && !candleEmber && (
+                    <div className="w-full text-center py-2 px-3 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-xs sm:text-sm font-serif font-semibold text-[#78540B] dark:text-[#E5C158] animate-in fade-in duration-200 shadow-2xs">
+                      <span>✨ Tu intención está lista. Toca el botón para encender tu Cirio en el Altar.</span>
+                    </div>
+                  )}
+
+                  <button 
+                    type="button"
+                    onClick={() => {
+                      if (candleLinked && !candleLitVisual) {
+                        handleDirectCandleLight();
+                      } else if (candleLitVisual || !candleLinked) {
+                        openIntentions('cirio');
+                      }
+                    }}
+                    onPointerDown={startCandleHold}
+                    onPointerUp={cancelCandleHold}
+                    onPointerLeave={cancelCandleHold}
+                    onPointerCancel={cancelCandleHold}
+                    onContextMenu={(e) => e.preventDefault()}
+                    className={`w-full py-3 px-4 rounded-xl sm:rounded-2xl font-bold text-[15px] sm:text-base transition-all duration-300 flex justify-center items-center gap-2.5 cursor-pointer active:scale-95 min-h-[48px] sm:min-h-[52px] shadow-sm select-none touch-none touch-callout-none [-webkit-touch-callout:none] relative overflow-hidden ${
+                      candleLitVisual
+                        ? "bg-[#D4AF37]/20 border-2 border-[#D4AF37] text-[#78540B] dark:text-[#E5C158] shadow-[0_0_20px_rgba(212,175,55,0.3)] hover:bg-[#D4AF37]/30"
+                        : candleLinked
+                        ? "bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold shadow-[0_0_28px_rgba(212,175,55,0.7)] ring-2 ring-[#D4AF37] animate-pulse"
+                        : "bg-[#D4AF37] hover:bg-[#C59F2D] text-[#111113] font-bold shadow-[0_4px_18px_rgba(212,175,55,0.35)] hover:shadow-[0_6px_24px_rgba(212,175,55,0.45)]"
+                    }`}
+                    aria-label={dict.Altar?.light_candle || rt.light}
+                  >
+                    {/* Anillo de progreso en bronce para interacción de reverencia */}
+                    <div className="relative flex items-center justify-center shrink-0">
+                      <svg className="w-8 h-8 -rotate-90 pointer-events-none" viewBox="0 0 36 36">
                         <circle
                           cx="18"
                           cy="18"
                           r="15"
                           fill="none"
-                          stroke="#78530D"
-                          strokeWidth="3.2"
-                          strokeDasharray={2 * Math.PI * 15}
-                          strokeDashoffset={2 * Math.PI * 15 * (1 - candleHoldProgress)}
-                          strokeLinecap="round"
-                          className="dark:stroke-[#D4AF37] drop-shadow-[0_0_6px_rgba(212,175,55,0.8)]"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          className="text-black/15 dark:text-black/20"
                         />
-                      )}
-                    </svg>
-                    <Flame 
-                      size={18} 
-                      className={`absolute ${candleLitVisual ? "text-amber-500 fill-amber-500 animate-pulse" : "text-[#111113] fill-[#111113]/20"}`}
-                    />
-                  </div>
+                        {candleHoldProgress > 0 && !candleLitVisual && (
+                          <circle
+                            cx="18"
+                            cy="18"
+                            r="15"
+                            fill="none"
+                            stroke="#78530D"
+                            strokeWidth="3.2"
+                            strokeDasharray={2 * Math.PI * 15}
+                            strokeDashoffset={2 * Math.PI * 15 * (1 - candleHoldProgress)}
+                            strokeLinecap="round"
+                            className="dark:stroke-[#D4AF37] drop-shadow-[0_0_6px_rgba(212,175,55,0.8)]"
+                          />
+                        )}
+                      </svg>
+                      <Flame 
+                        size={18} 
+                        className={`absolute ${candleLitVisual ? "text-amber-500 fill-amber-500 animate-pulse" : "text-[#111113] fill-[#111113]/20"}`}
+                      />
+                    </div>
 
-                  <span>
-                    {candleLitVisual 
-                      ? rt.lit 
-                      : isHoldingCandle
-                      ? `${rt.holding} ${Math.round(candleHoldProgress * 100)}%`
-                      : (dict.Altar?.light_candle || rt.light)}
-                  </span>
-                </button>
+                    <span>
+                      {candleLitVisual 
+                        ? rt.lit 
+                        : isHoldingCandle
+                        ? `${rt.holding} ${Math.round(candleHoldProgress * 100)}%`
+                        : candleLinked
+                        ? (dict.Altar?.tap_to_light || "🔥 Toca para Encender tu Cirio")
+                        : (dict.Altar?.light_candle || rt.light)}
+                    </span>
+                  </button>
+                </div>
                 )}
 
                 {/* Indicador de intención activa vinculada al Cirio (solo si ya fue seleccionada) */}
@@ -1801,21 +1841,21 @@ export default function AltarClient({
                 return (
                   <div 
                     key={r.id} 
-                    className="w-full rounded-2xl bg-[#18181B] text-[#F4F4F5] border border-[#D4AF37]/50 p-3 sm:p-3.5 shadow-md flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 animate-in fade-in transition-all"
+                    className="w-full rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] text-[#1C1917] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/50 p-3 sm:p-3.5 shadow-md flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 animate-in fade-in transition-all"
                   >
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                      <div className="w-9 h-9 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+                      <div className="w-9 h-9 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37] shrink-0">
                         <Bell size={18} className={!progress.isCompletedToday ? "animate-bounce" : ""} />
                       </div>
                       <div className="min-w-0">
-                        <p className="font-serif text-xs sm:text-sm font-bold text-zinc-100 leading-snug">
+                        <p className="font-serif text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
                           {progress.totalDays > 0 ? (
-                            <>Día {progress.currentDay} de {progress.totalDays}: {r.title}</>
+                            <>Día {progress.currentDay} de {progress.totalDays}: {formatNovenaTitle(r.title)}</>
                           ) : (
-                            <>{r.title}</>
+                            <>{formatNovenaTitle(r.title)}</>
                           )}
                         </p>
-                        <span className="text-xs sm:text-sm text-[#D4AF37] font-serif block mt-0.5 leading-snug">
+                        <span className="text-xs sm:text-sm text-[#78540B] dark:text-[#D4AF37] font-serif block mt-0.5 leading-snug">
                           {progress.isCompletedToday
                             ? (dict?.Reminders?.day_completed ? dict.Reminders.day_completed.replace('{day}', String(progress.currentDay)) : `✓ Día ${progress.currentDay} completado en paz`)
                             : (dict?.Reminders?.pending_commitment || "Compromiso de oración pendiente para hoy")}
@@ -2025,7 +2065,7 @@ export default function AltarClient({
                     className="inline-flex items-center justify-center gap-1.5 min-h-[46px] text-[15px] font-semibold text-[#78530D] dark:text-[#E5C158] hover:text-amber-950 dark:hover:text-[#F3EFE6] bg-[#78530D]/10 hover:bg-[#78530D]/20 dark:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37]/25 border border-[#78530D]/50 dark:border-[#D4AF37]/50 px-4 py-2 rounded-full transition-all active:scale-95 shadow-xs cursor-pointer"
                   >
                     <MapPin size={16} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
-                    <span>{dict.Altar?.find_church_btn || "[ 📍 Buscar Iglesia Católica Cercana ]"}</span>
+                    <span>{dict.Altar?.find_church_btn || "📍 Buscar Iglesia Católica Cercana"}</span>
                   </button>
                   <button
                     type="button"
@@ -2049,8 +2089,12 @@ export default function AltarClient({
           <div className="absolute inset-0" onClick={handleCloseSaintPicker}></div>
           
           <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#111113] dark:text-white rounded-3xl p-6 w-full max-w-md md:max-w-lg border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col z-10">
-            <button onClick={handleCloseSaintPicker} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
-              <X size={22} />
+            <button 
+              onClick={handleCloseSaintPicker} 
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label={dict?.Accessibility?.close_dialog || "Cerrar"}
+            >
+              <X size={18} />
             </button>
             
             <h3 className="font-serif text-[#78530D] dark:text-[#E5C158] text-2xl font-bold mb-1">
@@ -2263,8 +2307,12 @@ export default function AltarClient({
           <div className="absolute inset-0" onClick={() => setIntentionsSheetOpen(false)}></div>
           
           <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white rounded-3xl p-6 sm:p-7 w-full max-w-md md:max-w-lg border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col z-10">
-            <button onClick={() => setIntentionsSheetOpen(false)} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
-              <X size={22} />
+            <button 
+              onClick={() => setIntentionsSheetOpen(false)} 
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label={dict?.Accessibility?.close_dialog || "Cerrar"}
+            >
+              <X size={18} />
             </button>
             
             <div className="flex flex-col gap-0.5 mb-1">
@@ -2598,9 +2646,10 @@ export default function AltarClient({
                 setCalendarConfirmation(null);
                 resetScrollToAltar();
               }} 
-              className="absolute top-4 right-4 text-zinc-500 hover:text-black dark:hover:text-white p-2 cursor-pointer"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label={dict?.Accessibility?.close_dialog || "Cerrar"}
             >
-              <X size={20} />
+              <X size={18} />
             </button>
 
             <div className="flex items-center gap-2.5 mb-2">
@@ -2614,12 +2663,12 @@ export default function AltarClient({
               <div>
                 <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-xl font-bold">
                   {calendarConfirmation.type === 'cirio'
-                    ? (dict?.Altar?.candle_lit_title || "Cirio Encendido en tu Altar")
+                    ? (dict?.Altar?.candle_prepared_title || "Ofrenda de Oración para tu Altar")
                     : (dict?.Altar?.novena_started_title || "Novenario Encomendado")}
                 </h3>
                 <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-medium">
                   {calendarConfirmation.type === 'cirio'
-                    ? "Tu ofrenda arde ante el Señor y los santos"
+                    ? "Tu ofrenda está lista para encenderse ante el Señor y los santos"
                     : "9 días de oración constante"}
                 </span>
               </div>
@@ -2641,9 +2690,10 @@ export default function AltarClient({
               <button
                 type="button"
                 onClick={() => {
+                  const cleanDesc = (calendarConfirmation.description || '').replace(/^(por|para)\s+/i, '');
                   const targetTitle = calendarConfirmation.type === 'novena'
-                    ? (calendarConfirmation.description ? `Novena por ${calendarConfirmation.description}` : "Novena de Oración")
-                    : (calendarConfirmation.description ? `Cirio por ${calendarConfirmation.description}` : "Cirio de Oración");
+                    ? (cleanDesc ? `Novena por ${cleanDesc}` : "Novena de Oración")
+                    : (cleanDesc ? `Cirio por ${cleanDesc}` : "Cirio de Oración");
                   setReminderConsentTarget({
                     isOpen: true,
                     type: calendarConfirmation.type === 'novena' ? 'novena' : 'candle',
@@ -2655,23 +2705,26 @@ export default function AltarClient({
                 className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-[#D4AF37]/50 hover:border-[#D4AF37] text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
               >
                 <Bell size={16} className="text-[#D4AF37]" />
-                <span>{dict?.Reminders?.activate_btn || "[ 🔔 Activar recordatorio en la app ]"}</span>
+                <span>{dict?.Reminders?.activate_btn ? dict.Reminders.activate_btn.replace(/^\[\s*|\s*\]$/g, '') : "🔔 Activar recordatorio en la app"}</span>
               </button>
 
-              {/* Botón Principal: Continuar */}
+              {/* Botón Principal: Encender en Altar / Comenzar Novena */}
               <button
                 type="button"
                 onClick={() => {
-                  if (calendarConfirmation.type === 'novena') {
+                  if (calendarConfirmation.type === 'cirio') {
+                    handleDirectCandleLight();
+                    setCalendarConfirmation(null);
+                  } else if (calendarConfirmation.type === 'novena') {
                     router.push(`/${locale}/novena`);
+                    setCalendarConfirmation(null);
+                    resetScrollToAltar();
                   }
-                  setCalendarConfirmation(null);
-                  resetScrollToAltar();
                 }}
-                className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-transform active:scale-95 shadow-md flex items-center justify-center cursor-pointer"
+                className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-transform active:scale-95 shadow-md flex items-center justify-center cursor-pointer gap-2"
               >
                 {calendarConfirmation.type === 'cirio' 
-                  ? (dict?.Altar?.continue_in_altar || "Continuar en mi Altar") 
+                  ? "🔥 Encender Cirio en mi Altar →" 
                   : (dict?.Altar?.go_to_novena || "Comenzar la Oración de la Novena")}
               </button>
             </div>
@@ -2686,8 +2739,12 @@ export default function AltarClient({
           <div className="absolute inset-0" onClick={() => setPersonalIntentionsSheetOpen(false)}></div>
           
           <div className="relative bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#1C1917] dark:text-white rounded-3xl p-6 sm:p-7 w-full max-w-md md:max-w-lg border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col z-10">
-            <button onClick={() => setPersonalIntentionsSheetOpen(false)} className="absolute top-3 right-3 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-3 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer">
-              <X size={22} />
+            <button 
+              onClick={() => setPersonalIntentionsSheetOpen(false)} 
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label={dict?.Accessibility?.close_dialog || "Cerrar"}
+            >
+              <X size={18} />
             </button>
             
             <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-2xl font-bold mb-1">Mis Peticiones Personales</h3>

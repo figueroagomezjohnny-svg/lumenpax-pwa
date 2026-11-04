@@ -268,7 +268,7 @@ export default async function LegalesPage({
                   </h3>
                 </div>
                 <p className="text-base text-[#111113] dark:text-[#F4F4F5] leading-relaxed">
-                  Para resguardar el recogimiento de los fieles, cada tarjeta pública cuenta con un botón discreto de reporte comunitario ([ ⚑ Reportar ]). Si una petición acumula 3 reportes, se oculta preventivamente del muro público hasta ser revisada de forma exclusiva por el equipo de administración central.
+                  Para resguardar el recogimiento de los fieles, cada tarjeta pública cuenta con un botón discreto de reporte comunitario (⚑ Reportar). Si una petición acumula 3 reportes, se oculta preventivamente del muro público hasta ser revisada de forma exclusiva por el equipo de administración central.
                 </p>
               </div>
 

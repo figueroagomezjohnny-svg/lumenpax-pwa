@@ -55,10 +55,10 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
         <div className="p-5 sm:p-6 border-b border-[#E5DFD3] dark:border-[#27272A] relative bg-[#F3EFE6]/60 dark:bg-[#202024]/60">
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 text-zinc-500 hover:text-black dark:text-zinc-400 dark:hover:text-white p-2 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer transition-colors"
+            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center cursor-pointer transition-colors"
             aria-label="Cerrar preparación para la confesión"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
 
           <div className="flex items-center gap-2 mb-1.5">

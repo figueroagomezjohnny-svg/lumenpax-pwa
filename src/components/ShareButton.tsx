@@ -128,7 +128,7 @@ export default function ShareButton({
         {children || (
           <>
             <Share2 size={15} className="text-zinc-400 group-hover:text-[#D4AF37] transition-colors" />
-            <span className="tracking-wide">[ Compartir Causa ]</span>
+            <span className="tracking-wide">Compartir Causa</span>
           </>
         )}
       </button>

@@ -15,8 +15,7 @@ import {
   Pause,
   Volume2,
   Loader2,
-  Shield,
-  Sparkles
+  Shield
 } from 'lucide-react'
 import type { DailyLiturgy } from '@/lib/liturgy'
 import LiturgyModal from '@/components/LiturgyModal'

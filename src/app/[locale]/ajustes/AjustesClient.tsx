@@ -190,7 +190,7 @@ function CustodyBenefitsCard({ t, onOpenStatusModal }: { t: CustodyTexts; onOpen
             title="Crear estados verticales 9:16 para WhatsApp y descargar fondos litúrgicos (Beneficio abierto por Edición Fundacional)"
           >
             <Download size={14} className="text-[#D4AF37]" />
-            <span>[ 🎨 Crear Estado Litúrgico y Descargar Fondos ]</span>
+            <span>🎨 Crear Estado Litúrgico y Descargar Fondos</span>
           </button>
         </div>
       )}
@@ -1063,7 +1063,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     className="w-full sm:w-auto py-2.5 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-serif font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer flex items-center justify-center gap-2 shadow-xs active:scale-98"
                   >
                     <Shield size={14} className="text-[#D4AF37]" />
-                    <span>{cDict.keychain_save_btn || "[ Guardar llave en el llavero de mi teléfono ]"}</span>
+                    <span>{cDict.keychain_save_btn || "Guardar llave en el llavero de mi teléfono"}</span>
                   </button>
 
                   {keychainSavedToast && (
@@ -1151,7 +1151,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     title="Crear estados verticales 9:16 para WhatsApp y descargar fondos litúrgicos"
                   >
                     <Download size={14} className="text-[#D4AF37]" />
-                    <span>[ 🎨 Crear Estado Litúrgico y Descargar Fondos ]</span>
+                    <span>🎨 Crear Estado Litúrgico y Descargar Fondos</span>
                   </button>
                 </div>
               </div>
@@ -1771,21 +1771,21 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               href={`/${locale}/legales#terminos`}
               className="text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors font-semibold"
             >
-              [ {cDict.legal_terms_link || "Términos de Servicio"} ]
+              {cDict.legal_terms_link || "Términos de Servicio"}
             </Link>{" "}
             <span>{cDict.legal_and || "y"}{" "}</span>
             <Link
               href={`/${locale}/legales#privacidad`}
               className="text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors font-semibold"
             >
-              [ {cDict.legal_privacy_link || "Políticas de Privacidad"} ]
+              {cDict.legal_privacy_link || "Políticas de Privacidad"}
             </Link>{" "}
             <span className="opacity-60">•</span>{" "}
             <Link
               href={`/${locale}/legales#sostenimiento`}
               className="text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors font-semibold"
             >
-              [ {cDict.legal_stewardship_link || "Aviso Legal & Sostenimiento"} ]
+              {cDict.legal_stewardship_link || "Aviso Legal & Sostenimiento"}
             </Link>
           </p>
         </footer>

@@ -16,45 +16,59 @@ const TOAST_I18N: Record<string, {
 }> = {
   es: {
     message: "Para un recogimiento sin distracciones y acceso inmediato, instala LumenPax en tu pantalla de inicio.",
-    btn_install: "[ Instalar Santuario ]",
+    btn_install: "Instalar Santuario",
     ios_guide: "Toca el icono Compartir en la barra de tu navegador y selecciona 'Añadir a la pantalla de inicio'.",
     btn_understood: "Entendido",
     close_label: "Descartar recordatorio"
   },
   en: {
     message: "For recollection without distractions and immediate access, install LumenPax on your home screen.",
-    btn_install: "[ Install Sanctuary ]",
+    btn_install: "Install Sanctuary",
     ios_guide: "Tap the Share icon in your browser bar and select 'Add to Home Screen'.",
     btn_understood: "Got it",
     close_label: "Dismiss reminder"
   },
   pt: {
     message: "Para um recolhimento sem distrações e acesso imediato, instale o LumenPax na sua tela de início.",
-    btn_install: "[ Instalar Santuário ]",
+    btn_install: "Instalar Santuário",
     ios_guide: "Toque no ícone Compartilhar na barra do navegador e selecione 'Adicionar à Tela de Início'.",
     btn_understood: "Entendido",
     close_label: "Dispensar lembrete"
   },
   it: {
     message: "Per un raccoglimento senza distrazioni e accesso immediato, installa LumenPax sulla tua schermata iniziale.",
-    btn_install: "[ Installa Santuario ]",
+    btn_install: "Installa Santuario",
     ios_guide: "Tocca l'icona Condividi nella barra del browser e seleziona 'Aggiungi a schermata Home'.",
     btn_understood: "Ho capito",
     close_label: "Ignora promemoria"
   },
   fr: {
     message: "Pour un recueillement sans distractions et un accès immédiat, installez LumenPax sur votre écran d'accueil.",
-    btn_install: "[ Installer le Sanctuaire ]",
+    btn_install: "Installer le Sanctuaire",
     ios_guide: "Touchez l'icône Partager dans la barre de votre navigateur et sélectionnez 'Sur l'écran d'accueil'.",
     btn_understood: "Compris",
     close_label: "Ignorer le rappel"
   },
   pl: {
     message: "Dla skupienia bez rozproszeń i natychmiastowego dostępu, zainstaluj LumenPax na ekranie początkowym.",
-    btn_install: "[ Zainstaluj Sanktuarium ]",
+    btn_install: "Zainstaluj Sanktuarium",
     ios_guide: "Dotknij ikony Udostępnij na pasku przeglądarki i wybierz 'Do ekranu początkowego'.",
     btn_understood: "Rozumiem",
     close_label: "Odrzuć przypomnienie"
+  },
+  de: {
+    message: "Für ungestörte Einkehr und sofortigen Zugang installieren Sie LumenPax auf Ihrem Startbildschirm.",
+    btn_install: "Heiligtum installieren",
+    ios_guide: "Tippen Sie in der Browserleiste auf das Teilen-Symbol und wählen Sie 'Zum Home-Bildschirm'.",
+    btn_understood: "Verstanden",
+    close_label: "Erinnerung verwerfen"
+  },
+  tl: {
+    message: "Para sa pananalanging walang abala at agarang pag-access, i-install ang LumenPax sa iyong home screen.",
+    btn_install: "I-install ang Santuwaryo",
+    ios_guide: "Pindutin ang Share icon sa iyong browser at piliin ang 'Idagdag sa Home Screen'.",
+    btn_understood: "Naiintindihan",
+    close_label: "I-dismiss ang paalala"
   }
 };
 

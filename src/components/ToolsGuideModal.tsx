@@ -39,7 +39,7 @@ const GUIDE_TEXTS: Record<string, {
     title: "Recursos de Oración y su Sentido Sacro",
     subtitle: "El origen litúrgico y espiritual de cada elemento presente en tu santuario",
     closeBtn: "Cerrar",
-    actionBtn: "[ ENTRAR EN ORACIÓN ]",
+    actionBtn: "Entrar en Oración",
     audioBadge: "Audio litúrgico disponible",
     tools: [
       {
@@ -85,7 +85,7 @@ const GUIDE_TEXTS: Record<string, {
     title: "Sacred Elements of Prayer & Their Meaning",
     subtitle: "The liturgical and spiritual purpose of each element in your sanctuary",
     closeBtn: "Close",
-    actionBtn: "[ ENTER INTO PRAYER ]",
+    actionBtn: "Enter into Prayer",
     audioBadge: "Liturgical audio available",
     tools: [
       {
@@ -131,7 +131,7 @@ const GUIDE_TEXTS: Record<string, {
     title: "Recursos de Oração e seu Sentido Sagrado",
     subtitle: "O propósito litúrgico e espiritual de cada elemento em seu santuário",
     closeBtn: "Fechar",
-    actionBtn: "[ ENTRAR EM ORAÇÃO ]",
+    actionBtn: "Entrar em Oração",
     audioBadge: "Áudio litúrgico disponível",
     tools: [
       {
@@ -177,7 +177,7 @@ const GUIDE_TEXTS: Record<string, {
     title: "Risorse di Preghiera e loro Senso Sacro",
     subtitle: "L'origine liturgica e spirituale di ogni elemento del tuo santuario",
     closeBtn: "Chiudi",
-    actionBtn: "[ ENTRARE IN PREGHIERA ]",
+    actionBtn: "Entrare in Preghiera",
     audioBadge: "Audio liturgico disponibile",
     tools: [
       {
@@ -223,7 +223,7 @@ const GUIDE_TEXTS: Record<string, {
     title: "Ressources de Prière et leur Sens Sacré",
     subtitle: "La vocation liturgique et spirituelle de chaque élément de votre sanctuaire",
     closeBtn: "Fermer",
-    actionBtn: "[ ENTRER EN PRIÈRE ]",
+    actionBtn: "Entrer en Prière",
     audioBadge: "Audio liturgique disponible",
     tools: [
       {
@@ -269,7 +269,7 @@ const GUIDE_TEXTS: Record<string, {
     title: "Duchowe Znaki Modlitwy i ich Święty Sens",
     subtitle: "Liturgiczne i duchowe znaczenie każdego elementu Twojego sanktuarium",
     closeBtn: "Zamknij",
-    actionBtn: "[ WEJDŹ W MODLITWĘ ]",
+    actionBtn: "Wejdź w Modlitwę",
     audioBadge: "Dostępny dźwięk liturgiczny",
     tools: [
       {
@@ -314,7 +314,7 @@ const GUIDE_TEXTS: Record<string, {
     title: "Elemente des Gebets und ihr heiliger Sinn",
     subtitle: "Der liturgische und geistliche Sinn jedes Elements in deinem Heiligtum",
     closeBtn: "Schließen",
-    actionBtn: "[ INS GEBET EINTRETEN ]",
+    actionBtn: "Ins Gebet eintreten",
     audioBadge: "Liturgisches Audio verfügbar",
     tools: [
       {
@@ -359,7 +359,7 @@ const GUIDE_TEXTS: Record<string, {
     title: "Mga Banal na Bahagi ng Panalangin",
     subtitle: "Ang liturhikal at espiritwal na layunin ng bawat bahagi sa iyong santuwaryo",
     closeBtn: "Isara",
-    actionBtn: "[ PUMASOK SA PANALANGIN ]",
+    actionBtn: "Pumasok sa Panalangin",
     audioBadge: "Mayroong liturhikal na audio",
     tools: [
       {
@@ -424,22 +424,22 @@ export default function ToolsGuideModal({
 
   return (
     <div 
-      className="fixed inset-0 z-[140] flex items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[140] flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tools-guide-title"
     >
-      <div className="relative w-full max-w-xl bg-[#18181B] border border-[#D4AF37]/40 rounded-3xl shadow-[0_0_50px_rgba(212,175,55,0.22)] flex flex-col max-h-[90vh] overflow-hidden text-[#F4F4F5] animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-xl bg-[#FAF7F0] dark:bg-[#18181B] text-[#1C1917] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/40 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.35)] dark:shadow-[0_0_50px_rgba(212,175,55,0.22)] flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-200">
         {/* Cabecera */}
-        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10 bg-[#1f1f23]">
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[#E5DFD3] dark:border-white/10 bg-[#F3EFE6] dark:bg-[#1f1f23]">
           <div className="min-w-0 pr-2">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-none mb-1">
+            <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#78540B]/10 dark:bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#78540B]/25 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-none mb-1">
               {t.badge}
             </span>
-            <h2 id="tools-guide-title" className="text-base sm:text-lg font-serif font-bold text-[#F4F4F5] leading-tight">
+            <h2 id="tools-guide-title" className="text-base sm:text-lg font-serif font-bold text-[#1C1917] dark:text-[#F4F4F5] leading-tight">
               {t.title}
             </h2>
-            <p className="text-[11px] font-sans text-zinc-400 mt-0.5 leading-snug">
+            <p className="text-[11px] font-sans text-zinc-600 dark:text-zinc-400 mt-0.5 leading-snug">
               {t.subtitle}
             </p>
           </div>
@@ -447,45 +447,45 @@ export default function ToolsGuideModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-black/10 dark:border-white/10 shadow-xs"
             aria-label={t.closeBtn}
           >
             <X size={18} />
           </button>
         </div>
 
-        {/* Lista de Herramientas */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+        {/* Lista de Herramientas y Recursos Sacros */}
+        <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-3.5 bg-[#FAF7F0] dark:bg-[#18181B]">
           {t.tools.map((item, idx) => {
             const IconComponent = ICONS[idx] || BookOpen;
             return (
               <div 
                 key={idx}
-                className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-[#D4AF37]/40 transition-colors space-y-2"
+                className="p-4 rounded-2xl bg-[#F3EFE6] dark:bg-white/5 border border-[#D6CFC2] dark:border-white/10 hover:border-[#78530D]/40 dark:hover:border-[#D4AF37]/40 transition-colors space-y-2 shadow-2xs"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 flex items-center justify-center text-[#D4AF37] shrink-0">
-                      <IconComponent size={17} className="text-[#D4AF37]" />
+                    <div className="w-8 h-8 rounded-xl bg-[#78540B]/10 dark:bg-[#D4AF37]/15 border border-[#78540B]/25 dark:border-[#D4AF37]/35 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37] shrink-0">
+                      <IconComponent size={17} className="text-[#78540B] dark:text-[#D4AF37]" />
                     </div>
                     <div>
-                      <h3 className="font-serif text-sm sm:text-base font-bold text-zinc-100">
+                      <h3 className="font-serif text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100">
                         {item.title}
                       </h3>
-                      <span className="text-[10px] font-sans uppercase tracking-wider text-[#D4AF37] font-semibold">
+                      <span className="text-[10px] font-sans uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] font-semibold">
                         {item.category}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-zinc-300 font-sans leading-relaxed">
+                <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-sans leading-relaxed">
                   {item.description}
                 </p>
 
                 {item.hasAudio && (
-                  <div className="inline-flex items-center gap-1.5 mt-1 px-2.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25 text-[10px] sm:text-[11px] font-sans font-medium text-[#D4AF37]">
-                    <Volume2 size={12} className="text-[#D4AF37] shrink-0" />
+                  <div className="inline-flex items-center gap-1.5 mt-1 px-2.5 py-1 rounded-full bg-[#78540B]/10 dark:bg-[#D4AF37]/10 border border-[#78540B]/20 dark:border-[#D4AF37]/25 text-[10px] sm:text-[11px] font-sans font-medium text-[#78540B] dark:text-[#D4AF37]">
+                    <Volume2 size={12} className="text-[#78540B] dark:text-[#D4AF37] shrink-0" />
                     <span>{t.audioBadge}</span>
                   </div>
                 )}
@@ -495,13 +495,13 @@ export default function ToolsGuideModal({
         </div>
 
         {/* Pie con botón de cierre solemne */}
-        <div className="p-4 sm:p-5 border-t border-white/10 bg-[#1f1f23]/80">
+        <div className="p-4 sm:p-5 border-t border-[#E5DFD3] dark:border-white/10 bg-[#F3EFE6] dark:bg-[#1f1f23]/80">
           <button
             type="button"
             onClick={onClose}
-            className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2"
+            className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold py-3.5 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-md flex items-center justify-center gap-2"
           >
-            <Check size={15} />
+            <Check size={16} strokeWidth={2.5} />
             <span>{t.actionBtn}</span>
           </button>
         </div>

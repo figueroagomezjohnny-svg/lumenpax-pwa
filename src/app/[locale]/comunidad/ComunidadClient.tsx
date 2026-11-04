@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
-import { Share2, Heart, Plus, X, Flame, CalendarClock, Loader2, Trash2, ShieldAlert, Bell, Search, Filter } from 'lucide-react'
+import { Share2, Heart, Plus, X, Flame, CalendarClock, Loader2, Trash2, ShieldAlert, Bell, Search } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import RosaryIcon from '@/components/RosaryIcon'
@@ -79,14 +79,14 @@ function getShareMessage(locale: string, userName: string | null, intentionTitle
 }
 
 const REPORT_TEXT: Record<string, string> = {
-  es: '[ ⚑ Reportar ]',
-  en: '[ ⚑ Report ]',
-  pt: '[ ⚑ Denunciar ]',
-  it: '[ ⚑ Segnala ]',
-  fr: '[ ⚑ Signaler ]',
-  pl: '[ ⚑ Zgłoś ]',
-  de: '[ ⚑ Melden ]',
-  tl: '[ ⚑ I-ulat ]'
+  es: '⚑ Reportar',
+  en: '⚑ Report',
+  pt: '⚑ Denunciar',
+  it: '⚑ Segnala',
+  fr: '⚑ Signaler',
+  pl: '⚑ Zgłoś',
+  de: '⚑ Melden',
+  tl: '⚑ I-ulat'
 };
 
 const REPORT_TITLE: Record<string, string> = {
@@ -682,7 +682,7 @@ export default function ComunidadClient({
                   prayers={item.prayers_count || 1}
                   joinPrayerText={dict.Community?.join_prayer || "Me uno en oración"}
                   shareText={dict.Community?.share || "Compartir"}
-                  shareCauseText={dict.Community?.share_cause ? `[ ${dict.Community.share_cause} ]` : "[ Compartir Causa ]"}
+                  shareCauseText={dict.Community?.share_cause || "Compartir Causa"}
                   shareUrl={shareUrl}
                   shareTitle={shareTitle}
                   shareMessage={shareMessage}
@@ -756,7 +756,7 @@ export default function ComunidadClient({
                   prayers={item.prayers_count || 1}
                   joinPrayerText={dict.Community?.join_prayer || "Me uno en oración"}
                   shareText={dict.Community?.share || "Compartir"}
-                  shareCauseText={isGrace ? "[ 🕊️ Compartir Testimonio ]" : (dict.Community?.share_cause ? `[ ${dict.Community.share_cause} ]` : "[ Compartir Causa ]")}
+                  shareCauseText={isGrace ? "🕊️ Compartir Testimonio" : (dict.Community?.share_cause || "Compartir Causa")}
                   shareUrl={shareUrl}
                   shareTitle={shareTitle}
                   shareMessage={shareMessage}
@@ -786,8 +786,12 @@ export default function ComunidadClient({
         <div className="fixed inset-0 z-[110] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
           <div className="absolute inset-0" onClick={() => { setIsCreating(false); setModerationAlert(null); }} />
           <div className="relative bg-[#F3EFE6] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 sm:p-7 w-full max-w-md border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col overflow-y-auto z-10">
-            <button onClick={() => { setIsCreating(false); setModerationAlert(null); }} className="absolute top-6 right-6 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-2 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer">
-              <X size={20} />
+            <button 
+              onClick={() => { setIsCreating(false); setModerationAlert(null); }} 
+              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label={dict?.Accessibility?.close_dialog || "Cerrar"}
+            >
+              <X size={18} />
             </button>
             
             <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-2xl font-bold mb-3">
@@ -912,8 +916,12 @@ export default function ComunidadClient({
         <div className="fixed inset-0 z-[120] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
           <div className="absolute inset-0" onClick={() => setActiveIntention(null)} />
           <div className="relative bg-[#F3EFE6] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 sm:p-7 w-full max-w-md border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col overflow-y-auto z-10">
-            <button onClick={() => setActiveIntention(null)} className="absolute top-6 right-6 text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white p-2 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer">
-              <X size={20} />
+            <button 
+              onClick={() => setActiveIntention(null)} 
+              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label={dict?.Accessibility?.close_dialog || "Cerrar"}
+            >
+              <X size={18} />
             </button>
             
             <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-xl font-bold mb-1">
@@ -973,7 +981,7 @@ export default function ComunidadClient({
                   className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-black/10 dark:border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
                 >
                   <Bell size={16} className="text-[#D4AF37]" />
-                  <span>{dict?.Reminders?.activate_btn || "[ 🔔 Activar recordatorio en la app ]"}</span>
+                  <span>{dict?.Reminders?.activate_btn ? dict.Reminders.activate_btn.replace(/^\[\s*|\s*\]$/g, '') : "🔔 Activar recordatorio en la app"}</span>
                 </button>
 
                 {/* Botón Principal para confirmar y redirigir */}
@@ -1049,7 +1057,7 @@ export default function ComunidadClient({
                   className="w-full flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border border-black/10 dark:border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/10 transition-all cursor-pointer active:scale-98 shadow-sm"
                 >
                   <Bell size={16} className="text-[#D4AF37]" />
-                  <span>{dict?.Reminders?.activate_btn || "[ 🔔 Activar recordatorio en la app ]"}</span>
+                  <span>{dict?.Reminders?.activate_btn ? dict.Reminders.activate_btn.replace(/^\[\s*|\s*\]$/g, '') : "🔔 Activar recordatorio en la app"}</span>
                 </button>
               </div>
             )}
@@ -1261,7 +1269,7 @@ function IntentionCard({
           ) : (
             <Share2 size={15} className="text-zinc-400 dark:text-zinc-400 group-hover:text-[#D4AF37] transition-colors shrink-0" />
           )}
-          <span className="tracking-wide">{shareCauseText || "[ Compartir Causa ]"}</span>
+          <span className="tracking-wide">{shareCauseText || "Compartir Causa"}</span>
         </ShareButton>
       </div>
     </div>

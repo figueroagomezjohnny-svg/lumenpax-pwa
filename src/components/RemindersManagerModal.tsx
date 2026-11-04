@@ -86,7 +86,8 @@ export default function RemindersManagerModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-full text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+            aria-label="Cerrar"
           >
             <X size={18} />
           </button>

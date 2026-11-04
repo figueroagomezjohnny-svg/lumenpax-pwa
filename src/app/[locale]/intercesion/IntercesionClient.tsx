@@ -481,8 +481,8 @@ const INTERCESSION_UI_STRINGS: Record<string, Record<string, string>> = {
     circle_create_btn: "Crear y Compartir Círculo",
     communion_custody: "Comunión & Custodia",
     custodians_notice_p1: "La apertura de Círculos Cerrados con seguimiento en vivo para familiares y comunidades es un fruto reservado a los Custodios de LumenPax. Este cuidado resguarda la reverencia de la oración, evita la saturación técnica y sostiene gratuitamente el altar de comunidades en zonas bajo conflicto armado y emergencia humanitaria.",
-    open_circle_free_btn: "[ Abrir Círculo Cerrado (Acceso Libre) ]",
-    enter_key_btn: "[ Ingresar Llave de Acompañamiento ]",
+    open_circle_free_btn: "Abrir Círculo Cerrado (Acceso Libre)",
+    enter_key_btn: "Ingresar Llave de Acompañamiento",
     continue_personal_btn: "Continuar con una Intención Personal en mi dispositivo",
     commitment_title: "¿De qué forma deseas ofrecer tu oración por esta intención ante el Señor?",
     commit_candle_title: "Encender Cirio en mi Altar",
@@ -521,8 +521,8 @@ const INTERCESSION_UI_STRINGS: Record<string, Record<string, string>> = {
     circle_create_btn: "Create and Share Circle",
     communion_custody: "Communion & Custody",
     custodians_notice_p1: "Opening Closed Circles with live tracking for families and communities is reserved for LumenPax Custodians. This care preserves the reverence of prayer and supports altars in crisis areas.",
-    open_circle_free_btn: "[ Open Closed Circle (Free Access) ]",
-    enter_key_btn: "[ Enter Custodian Key ]",
+    open_circle_free_btn: "Open Closed Circle (Free Access)",
+    enter_key_btn: "Enter Custodian Key",
     continue_personal_btn: "Continue with a Personal Intention on my device",
     commitment_title: "In what way do you wish to offer your prayer for this intention before the Lord?",
     commit_candle_title: "Light a Candle on my Altar",
@@ -561,8 +561,8 @@ const INTERCESSION_UI_STRINGS: Record<string, Record<string, string>> = {
     circle_create_btn: "Criar e Compartilhar Círculo",
     communion_custody: "Comunhão & Custódia",
     custodians_notice_p1: "A criação de Círculos Fechados é reservada aos Custódios de LumenPax para preservar a reverência da oração e sustentar comunidades em emergência.",
-    open_circle_free_btn: "[ Abrir Círculo Fechado (Acesso Livre) ]",
-    enter_key_btn: "[ Inserir Chave de Custódio ]",
+    open_circle_free_btn: "Abrir Círculo Fechado (Acesso Livre)",
+    enter_key_btn: "Inserir Chave de Custódio",
     continue_personal_btn: "Continuar com uma Intenção Pessoal no meu dispositivo",
     commitment_title: "De que forma deseja oferecer sua oração por esta intenção diante do Senhor?",
     commit_candle_title: "Acender Vela no meu Altar",
@@ -601,8 +601,8 @@ const INTERCESSION_UI_STRINGS: Record<string, Record<string, string>> = {
     circle_create_btn: "Crea e Condividi Cerchio",
     communion_custody: "Comunione & Custodia",
     custodians_notice_p1: "La creazione di Cerchi Chiusi è riservata ai Custodi di LumenPax per custodire la preghiera e sostenere comunità in zone di emergenza.",
-    open_circle_free_btn: "[ Apri Cerchio Chiuso (Accesso Libero) ]",
-    enter_key_btn: "[ Inserisci Chiave di Custode ]",
+    open_circle_free_btn: "Apri Cerchio Chiuso (Accesso Libero)",
+    enter_key_btn: "Inserisci Chiave di Custode",
     continue_personal_btn: "Continua con un'Intenzione Personale sul mio dispositivo",
     commitment_title: "In che modo desideri offrire la tua preghiera per questa intenzione davanti al Signore?",
     commit_candle_title: "Accendi Cero sul mio Altare",
@@ -641,8 +641,8 @@ const INTERCESSION_UI_STRINGS: Record<string, Record<string, string>> = {
     circle_create_btn: "Créer et Partager le Cercle",
     communion_custody: "Communion & Garde",
     custodians_notice_p1: "L'ouverture de Cercles Fermés est réservée aux Gardiens de LumenPax pour protéger la prière et soutenir les communautés éprouvées.",
-    open_circle_free_btn: "[ Ouvrir un Cercle Fermé (Accès Libre) ]",
-    enter_key_btn: "[ Entrer la Clé de Gardien ]",
+    open_circle_free_btn: "Ouvrir un Cercle Fermé (Accès Libre)",
+    enter_key_btn: "Entrer la Clé de Gardien",
     continue_personal_btn: "Continuer avec une Intention Personnelle sur mon appareil",
     commitment_title: "De quelle manière souhaitez-vous offrir votre prière pour cette intention devant le Seigneur ?",
     commit_candle_title: "Allumer un Cierge sur mon Autel",
@@ -681,8 +681,8 @@ const INTERCESSION_UI_STRINGS: Record<string, Record<string, string>> = {
     circle_create_btn: "Utwórz i Udostępnij Krąg",
     communion_custody: "Komunia & Kustodia",
     custodians_notice_p1: "Tworzenie Zamkniętych Kręgów jest owocem zarezerwowanym dla Kustoszy LumenPax, wspierających modlitwę i ołtarze w strefach kryzysowych.",
-    open_circle_free_btn: "[ Otwórz Zamknięty Krąg (Wolny Dostęp) ]",
-    enter_key_btn: "[ Wprowadź Klucz Kustosza ]",
+    open_circle_free_btn: "Otwórz Zamknięty Krąg (Wolny Dostęp)",
+    enter_key_btn: "Wprowadź Klucz Kustosza",
     continue_personal_btn: "Kontynuuj z Intencją Osobistą na moim urządzeniu",
     commitment_title: "W jaki sposób pragniesz ofiarować swoją modlitwę w tej intencji przed Panem?",
     commit_candle_title: "Zapalić Świecę na moim Ołtarzu",
@@ -721,8 +721,8 @@ const INTERCESSION_UI_STRINGS: Record<string, Record<string, string>> = {
     circle_create_btn: "Kreis erstellen und teilen",
     communion_custody: "Gemeinschaft & Kustodie",
     custodians_notice_p1: "Geschlossene Kreise sind den Kustoden von LumenPax vorbehalten, um die Ehrfurcht des Gebets zu wahren und Gemeinschaften in Not zu tragen.",
-    open_circle_free_btn: "[ Geschlossenen Kreis öffnen (Freier Zugang) ]",
-    enter_key_btn: "[ Kustodenschlüssel eingeben ]",
+    open_circle_free_btn: "Geschlossenen Kreis öffnen (Freier Zugang)",
+    enter_key_btn: "Kustodenschlüssel eingeben",
     continue_personal_btn: "Mit persönlichem Anliegen auf meinem Gerät fortfahren",
     commitment_title: "Auf welche Weise möchtest du dein Gebet für dieses Anliegen vor dem Herrn darbringen?",
     commit_candle_title: "Kerze auf meinem Altar entzünden",
@@ -761,8 +761,8 @@ const INTERCESSION_UI_STRINGS: Record<string, Record<string, string>> = {
     circle_create_btn: "Gumawa at Ibahagi ang Pangkat",
     communion_custody: "Pakikipagkaisa at Pangangalaga",
     custodians_notice_p1: "Ang pagbubukas ng Saradong Pangkat ay nakalaan para sa mga Katiwala ng LumenPax upang mapanatili ang kabanalan ng panalangin at suportahan ang mga dambana sa mga lugar ng krisis.",
-    open_circle_free_btn: "[ Magbukas ng Saradong Pangkat (Libre) ]",
-    enter_key_btn: "[ Ipasok ang Susi ng Katiwala ]",
+    open_circle_free_btn: "Magbukas ng Saradong Pangkat (Libre)",
+    enter_key_btn: "Ipasok ang Susi ng Katiwala",
     continue_personal_btn: "Magpatuloy sa isang Personal na Intensiyon sa aking aparato",
     commitment_title: "Sa anong paraan mo nais ialay ang iyong panalangin para sa intensiyong ito sa harap ng Panginoon?",
     commit_candle_title: "Magsindi ng Kandila sa aking Dambana",
@@ -2025,9 +2025,10 @@ export default function IntercesionClient({
             <button
               type="button"
               onClick={() => setNewModalOpen(false)}
-              className="absolute top-4 right-4 text-[#57534E] hover:text-[#1C1917] dark:text-zinc-400 dark:hover:text-white p-2 cursor-pointer"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Cerrar"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
 
             {/* PASO 1: BIFURCACIÓN */}
@@ -2304,9 +2305,10 @@ export default function IntercesionClient({
             <button
               type="button"
               onClick={() => setCommitmentSheetOpen(false)}
-              className="absolute top-4 right-4 text-[#57534E] hover:text-[#1C1917] dark:text-zinc-400 dark:hover:text-white p-2 cursor-pointer"
+              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Cerrar"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
 
             <div className="space-y-1.5">
