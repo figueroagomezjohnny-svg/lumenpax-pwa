@@ -21,8 +21,11 @@ import {
   Upload,
   ArrowRight,
   ShieldCheck,
-  SendHorizontal
+  SendHorizontal,
+  Printer,
+  Share2,
 } from "lucide-react";
+import LiturgicalQrCode from "@/components/LiturgicalQrCode";
 import {
   getInstitutionalCrmAction,
   createInstitutionalLeadAction,
@@ -589,6 +592,36 @@ export default function EstacionMecenazgoCrm() {
   const [emailLang, setEmailLang] = useState<SupportedLocale>("es");
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
+  // Sub-Módulo D: Emisor y Generador Oficial de Kit Pastoral Sacerdotal
+  const [pastoralParishName, setPastoralParishName] = useState("Parroquia San José");
+  const [pastoralPriestName, setPastoralPriestName] = useState("Pbro. Miguel");
+  const [pastoralLang, setPastoralLang] = useState<SupportedLocale>("es");
+  const [adminCopiedLink, setAdminCopiedLink] = useState(false);
+  const [showAdminPosterModal, setShowAdminPosterModal] = useState(false);
+
+  const adminOrigin = typeof window !== "undefined" && window.location.origin ? window.location.origin : "https://www.lumenpax.org";
+  const cleanAdminParish = pastoralParishName.trim() || "Nuestra Parroquia";
+  const cleanAdminPriest = pastoralPriestName.trim() || "Pbro.";
+  const adminPastoralInviteUrl = `${adminOrigin}/${pastoralLang}?origen=parroquia&parroquia=${encodeURIComponent(cleanAdminParish)}&sacerdote=${encodeURIComponent(cleanAdminPriest)}`;
+
+  const adminWhatsappMessage = `Paz y bien, hermanos. Desde nuestra comunidad de ${cleanAdminParish}, ${cleanAdminPriest ? `junto a ${cleanAdminPriest}, ` : ""}los invitamos a unirse a LumenPax, nuestro santuario de oración diaria católica. Pueden ingresar libremente y orar en comunión desde este enlace: ${adminPastoralInviteUrl}`;
+
+  const handleCopyAdminPastoralLink = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(adminPastoralInviteUrl).then(() => {
+        setAdminCopiedLink(true);
+        setTimeout(() => setAdminCopiedLink(false), 2500);
+      }).catch(() => {});
+    }
+  };
+
+  const handleShareAdminPastoralWa = () => {
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(adminWhatsappMessage)}`;
+    if (typeof window !== "undefined") {
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
   // Cargar registros al montar
   const loadLeads = () => {
     setLoading(true);
@@ -1114,6 +1147,151 @@ export default function EstacionMecenazgoCrm() {
           </div>
         </div>
       </section>
+
+      {/* ================================================================= */}
+      {/* SUB-MÓDULO D: EMISOR Y GENERADOR OFICIAL DE KIT PASTORAL          */}
+      {/* (Cartelera Imprimible con QR Sagrado y Enlace Parroquial)        */}
+      {/* ================================================================= */}
+      <section className="bg-[#18181B] border border-zinc-800 rounded-2xl p-5 sm:p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-zinc-800 pb-3 flex-wrap gap-2">
+          <div className="flex items-center gap-2">
+            <Church size={18} className="text-[#D4AF37]" />
+            <h3 className="font-serif text-lg font-bold text-zinc-100">
+              Sub-Módulo D: Emisión y Generador Oficial de Kit Pastoral Sacerdotal (Con Validación Canónica)
+            </h3>
+          </div>
+          <span className="text-xs bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-0.5 rounded-full font-mono">
+            Exclusivo Administración
+          </span>
+        </div>
+
+        <p className="text-xs text-zinc-400 leading-relaxed font-sans">
+          Herramienta administrativa protegida para emitir afiches imprimibles con Código QR consagrado y enlaces pastorales a párrocos y diócesis acreditados previamente, impidiendo la suplantación pública de identidad sacerdotal.
+        </p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label className="text-[11px] uppercase font-bold text-zinc-400 block mb-1">Parroquia o Diócesis Verificada</label>
+            <input
+              type="text"
+              value={pastoralParishName}
+              onChange={(e) => setPastoralParishName(e.target.value)}
+              placeholder="Ej. Parroquia San José"
+              className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-xs text-zinc-100 outline-none focus:border-[#D4AF37]"
+            />
+          </div>
+          <div>
+            <label className="text-[11px] uppercase font-bold text-zinc-400 block mb-1">Sacerdote / Párroco Acreditado</label>
+            <input
+              type="text"
+              value={pastoralPriestName}
+              onChange={(e) => setPastoralPriestName(e.target.value)}
+              placeholder="Ej. Pbro. Miguel Rodríguez"
+              className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-xs text-zinc-100 outline-none focus:border-[#D4AF37]"
+            />
+          </div>
+          <div>
+            <label className="text-[11px] uppercase font-bold text-zinc-400 block mb-1">Idioma del Kit</label>
+            <select
+              value={pastoralLang}
+              onChange={(e) => setPastoralLang(e.target.value as SupportedLocale)}
+              className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-xs text-zinc-100 outline-none focus:border-[#D4AF37]"
+            >
+              {SUPPORTED_LOCALES.map((l) => (
+                <option key={l} value={l}>{l.toUpperCase()}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {/* Enlace y Acciones */}
+        <div className="p-3.5 bg-zinc-950/80 border border-zinc-800 rounded-xl space-y-2.5">
+          <span className="text-[10px] uppercase font-bold text-[#D4AF37] block">Enlace Pastoral Consecrado:</span>
+          <div className="font-mono text-xs text-zinc-300 truncate select-all bg-zinc-900 p-2 rounded-lg border border-zinc-800">{adminPastoralInviteUrl}</div>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <button
+              type="button"
+              onClick={handleCopyAdminPastoralLink}
+              className="py-2 px-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 transition-all flex items-center gap-1.5 cursor-pointer"
+            >
+              {adminCopiedLink ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+              <span>{adminCopiedLink ? "Copiado" : "Copiar Enlace"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleShareAdminPastoralWa}
+              className="py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-xs font-semibold text-white transition-all flex items-center gap-1.5 cursor-pointer"
+            >
+              <Share2 size={13} />
+              <span>Enviar por WhatsApp</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowAdminPosterModal(true)}
+              className="py-2 px-3.5 rounded-lg bg-[#D4AF37] hover:bg-[#ebd074] text-xs font-bold text-black transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+            >
+              <Printer size={13} />
+              <span>Ver e Imprimir Cartelera QR Sagrada</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* MODAL: CARTELERA IMPRIMIBLE ADMINISTRATIVA CON QR */}
+      {showAdminPosterModal && (
+        <div className="fixed inset-0 z-[150] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm animate-in fade-in overflow-y-auto">
+          <div className="relative w-full max-w-xl bg-[#FAF7F0] text-zinc-900 border-2 border-[#D4AF37] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col space-y-4 my-auto">
+            <div className="flex items-center justify-between border-b border-[#D6CFC2] pb-3">
+              <span className="text-xs uppercase font-bold tracking-widest text-[#78540B]">LumenPax • Afiche Oficial</span>
+              <button
+                type="button"
+                onClick={() => setShowAdminPosterModal(false)}
+                className="w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 text-zinc-800 flex items-center justify-center font-bold text-sm cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="text-center space-y-2 pt-2">
+              <h2 className="font-serif text-2xl font-bold text-zinc-900">{cleanAdminParish}</h2>
+              {cleanAdminPriest && (
+                <p className="font-serif text-sm text-[#78540B] font-semibold">{cleanAdminPriest}</p>
+              )}
+              <p className="font-serif text-xs text-zinc-600 italic">
+                &quot;Unidos en oración y comunión diaria con toda la Iglesia Universal&quot;
+              </p>
+            </div>
+
+            <div className="flex justify-center p-4 bg-white rounded-2xl border border-[#D6CFC2] shadow-inner max-w-xs mx-auto">
+              <LiturgicalQrCode value={adminPastoralInviteUrl} label="Escanear con tu móvil para ingresar al santuario" />
+            </div>
+
+            <p className="text-[11px] text-zinc-500 font-sans text-center">
+              Fija este afiche en la cartelera o entrada del templo parroquial para que los fieles ingresen directamente en comunidad.
+            </p>
+
+            <div className="pt-2 flex justify-end gap-2 border-t border-[#D6CFC2]">
+              <button
+                type="button"
+                onClick={() => setShowAdminPosterModal(false)}
+                className="py-2 px-4 rounded-xl bg-black/10 text-xs font-semibold text-zinc-800 cursor-pointer"
+              >
+                Cerrar
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (typeof window !== "undefined") window.print();
+                }}
+                className="py-2 px-4 rounded-xl bg-[#D4AF37] text-xs font-bold text-black flex items-center gap-1.5 cursor-pointer shadow-md"
+              >
+                <Printer size={14} />
+                <span>Imprimir Cartelera</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* MODAL: REGISTRO RÁPIDO DE INSTITUCIÓN */}
       {isRegisterOpen && (

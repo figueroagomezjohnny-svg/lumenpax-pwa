@@ -190,7 +190,7 @@ export default function VoluntaryContributionBetaSection({
               className="w-full py-3.5 px-4 rounded-xl border border-[#D4AF37]/50 bg-[#EAE4D7] dark:bg-[#27272A] text-zinc-500 dark:text-zinc-400 text-xs sm:text-sm font-serif font-bold uppercase tracking-wider cursor-not-allowed opacity-90 shadow-sm flex items-center justify-center gap-2 text-center"
             >
               <ShieldCheck size={16} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
-              <span>[ Recepción de Donaciones Cerrada en Versión Beta — Disponible en Versión 1.0 ]</span>
+              <span>Recepción de Donaciones Cerrada en Versión Beta — Disponible en Versión 1.0</span>
             </button>
           </div>
         </div>
