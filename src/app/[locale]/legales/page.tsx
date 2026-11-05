@@ -292,7 +292,7 @@ export default async function LegalesPage({
                   </h3>
                 </div>
                 <p className="text-base text-[#111113] dark:text-[#F4F4F5] leading-relaxed">
-                  {lDict.terms_p5_desc || "El arte sacro, el código fuente y las pistas sonoras de audio coral son propiedad del proyecto o se emplean bajo licencias canónicas y culturales de uso respetuoso."}
+                  {lDict.terms_p5_desc || "El arte sacro, el código fuente y las pistas sonoras de audio coral son propiedad del proyecto o se emplean bajo licencias respetuosas de arte sacro y de dominio público con la debida reverencia."}
                 </p>
               </div>
             </div>
@@ -311,7 +311,7 @@ export default async function LegalesPage({
                 </div>
                 <div>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
-                    {lDict.stewardship_title || "3. Aviso Legal, Naturaleza Canónica & Sostenimiento"}
+                    {lDict.stewardship_title || "3. Aviso Legal, Naturaleza de la Iniciativa & Sostenimiento"}
                   </h2>
                   <span className="text-sm font-semibold uppercase tracking-wider text-[#78530D] dark:text-[#E5C158]">
                     {lDict.stewardship_tag || "Transparencia & Independencia"}
@@ -329,7 +329,7 @@ export default async function LegalesPage({
                 <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158]">
                   <Church size={18} />
                   <h3 className="text-sm sm:text-[15px] font-bold tracking-wide">
-                    {lDict.stewardship_p1_title || "Naturaleza Canónica e Independiente:"}
+                    {lDict.stewardship_p1_title || "Iniciativa Laica e Independiente:"}
                   </h3>
                 </div>
                 <p className="text-base text-[#111113] dark:text-[#F4F4F5] leading-relaxed">
@@ -341,11 +341,11 @@ export default async function LegalesPage({
                 <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158]">
                   <CreditCard size={18} />
                   <h3 className="text-sm sm:text-[15px] font-bold tracking-wide">
-                    {lDict.stewardship_p2_title || "Naturaleza de los Aportes de Custodia ($10 USD):"}
+                    {lDict.stewardship_p2_title || "Naturaleza de los Aportes Voluntarios de Custodia:"}
                   </h3>
                 </div>
                 <p className="text-base text-[#111113] dark:text-[#F4F4F5] leading-relaxed">
-                  {lDict.stewardship_p2_desc || "Los aportes de los Custodios de $10 USD son ofrendas para infraestructura y no son donaciones caritativas deducibles (501c3). Pagos en criptomonedas son irreversibles."}
+                  {lDict.stewardship_p2_desc || "Los aportes voluntarios de los Custodios son ofrendas libres para infraestructura y mantenimiento del santuario, y no constituyen donaciones caritativas deducibles (501c3). Pagos en criptomonedas son irreversibles."}
                 </p>
               </div>
 

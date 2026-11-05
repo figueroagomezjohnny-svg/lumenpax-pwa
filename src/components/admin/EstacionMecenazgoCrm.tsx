@@ -1157,7 +1157,7 @@ export default function EstacionMecenazgoCrm() {
           <div className="flex items-center gap-2">
             <Church size={18} className="text-[#D4AF37]" />
             <h3 className="font-serif text-lg font-bold text-zinc-100">
-              Sub-Módulo D: Emisión y Generador Oficial de Kit Pastoral Sacerdotal (Con Validación Canónica)
+              Sub-Módulo D: Emisión y Generador Oficial de Kit Pastoral Sacerdotal (Con Validación Previa de Autenticidad)
             </h3>
           </div>
           <span className="text-xs bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-0.5 rounded-full font-mono">

@@ -38,6 +38,7 @@ CREATE TABLE IF NOT EXISTS donations_ledger (
     currency_original TEXT,
     amount_ves_settled NUMERIC,
     payment_channel TEXT NOT NULL CHECK (payment_channel IN ('cobro_card', 'crixto_binance', 'mecenazgo_b2b')),
+    igtf_provision_3pct NUMERIC,
     igtf_provision NUMERIC,
     notes TEXT
 );

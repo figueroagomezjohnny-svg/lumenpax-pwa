@@ -99,7 +99,7 @@ const GUIDE_TEXTS: Record<string, {
         description: "A living sign of faith and prayer. When lit, your offering joins in spiritual communion with thousands of candles lit by brothers and sisters worldwide, free from algorithms and invasive ads."
       },
       {
-        category: "Canonical Devotion",
+        category: "Devotion of the Church",
         title: "The Contemplative Holy Rosary",
         description: "Canonical sequence of mysteries (Joyful, Sorrowful, Glorious, and Luminous) featuring a static visual bead ring, sequential gold illumination, haptic response, choral accompaniment, and liturgical Latin toggle."
       },
@@ -191,7 +191,7 @@ const GUIDE_TEXTS: Record<string, {
         description: "Segno vivente di fede unito in comunione spirituale a migliaia di ceri nel mondo, senza algoritmi né pubblicità."
       },
       {
-        category: "Devozione Canonica",
+        category: "Devozione Ecclesiale",
         title: "Il Santo Rosario Meditato",
         description: "Misteri canonici con anello visivo statico, illuminazione dorata, risposta aptica, audio corale e commutatore in latino."
       },
@@ -283,7 +283,7 @@ const GUIDE_TEXTS: Record<string, {
         description: "Żywy znak modlitwy i wiary łączący w duchowej komunii tysiące płomieni na świecie, wolny od algorytmów i reklam."
       },
       {
-        category: "Dewocja Kanoniczna",
+        category: "Nabożeństwo Kościoła",
         title: "Rozważany Święty Różaniec",
         description: "Sekwencja tajemnic ze statycznym wieńcem, złotym podświetleniem, wibracją, podkładem chóralnym i łaciną."
       },
@@ -426,7 +426,7 @@ const GUIDE_TEXTS: Record<string, {
     tools: [
       { category: 'Pusat Liturgi', title: 'Altar dan Triptik Kudus', description: 'Dipimpin oleh Salib Kristus, menyambut Santo Pelindung dan Santa Perawan Maria sebagai perantara doa harian.' },
       { category: 'Persekutuan Votif', title: 'Lilin Doa (Pelita Tak Kunjung Padam)', description: 'Tanda iman yang hidup, bersatu secara rohani dengan ribuan lilin umat di seluruh dunia.' },
-      { category: 'Devosi Kanonik', title: 'Doa Rosario Suci Renungan', description: 'Urutan misteri kanonik dengan butiran emas, umpan balik haptik, dan iringan paduan suara.' },
+      { category: 'Devosi Gereja', title: 'Doa Rosario Suci Renungan', description: 'Urutan misteri kanonik dengan butiran emas, umpan balik haptik, dan iringan paduan suara.' },
       { category: 'Waktu Rahmat', title: 'Novena Permohonan', description: 'Sembilan hari doa bertekun bagi keluarga, kesehatan, atau intensi mendesak.' },
       { category: 'Doa Harian', title: 'Buku Doa Pribadi (Fajar & Senja)', description: 'Mode membaca huruf besar dengan 12 Doa Pokok Katekismus Gereja Katolik.' },
       { category: 'Kasih yang Hidup', title: 'Tembok Komunitas dan Syafaat', description: 'Ruang persaudaraan untuk menitipkan permohonan dan bersatu dalam rantai doa.' },
@@ -494,7 +494,7 @@ const GUIDE_TEXTS: Record<string, {
     tools: [
       { category: 'Liturgijsko Središte', title: 'Oltar i Sveti Triptih', description: 'Pod Kristovim uskrsnim križem ugošćuje vašeg Sveca Zaštitnika i Blaženu Djevicu Mariju.' },
       { category: 'Zavjetno Zajedništvo', title: 'Molitvena Svijeća (Vječno Svjetlo)', description: 'Živi znak vjere u duhovnom zajedništvu s tisućama svijeća vjernika diljem svijeta.' },
-      { category: 'Kanonska Pobožnost', title: 'Razmatrana Sveta Krunica', description: 'Kanonski niz otajstava sa zlatnim zrncima i kornim liturgijskim pjevanjem.' },
+      { category: 'Pobožnost Crkve', title: 'Razmatrana Sveta Krunica', description: 'Kanonski niz otajstava sa zlatnim zrncima i kornim liturgijskim pjevanjem.' },
       { category: 'Vrijeme Milosti', title: 'Devetnica Zagovora', description: 'Devet dana ustrajne molitve za obitelj, zdravlje ili posebne potrebe.' },
       { category: 'Svakodnevna Molitva', title: 'Osobni Molitvenik (Zora i Sumrak)', description: 'Pregledan krupni tekst s 12 Temeljnih Molitava Katekizma Katoličke Crkve.' },
       { category: 'Živa Ljubav', title: 'Zid Zajednice i Zagovora', description: 'Bratski prostor za povjeravanje nakana i povezivanje u lancu molitve.' },

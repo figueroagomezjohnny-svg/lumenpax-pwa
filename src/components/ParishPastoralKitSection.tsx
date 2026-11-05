@@ -79,7 +79,7 @@ Quedamos a la espera de la confirmación eclesial y de la emisión de nuestro af
       <div className="p-4 rounded-xl bg-white/70 dark:bg-[#202024]/70 border border-[#D4AF37]/35 flex items-start gap-3">
         <ShieldCheck size={20} className="text-[#D4AF37] shrink-0 mt-0.5" />
         <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#D4D4D8] leading-relaxed font-sans">
-          <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">Proceso de Validación Eclesial:</strong> Para salvaguardar la santidad del orden sacerdotal y evitar que personas no autorizadas se hagan pasar por sacerdotes o generen carteleras en nombre de una diócesis, la emisión de las credenciales y afiches oficiales pasa por una breve verificación canónica con nuestro equipo de secretaría pastoral.
+          <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">Proceso de Validación de Autenticidad:</strong> Para salvaguardar la santidad del ministerio presbiteral y evitar suplantaciones de identidad, la emisión de las credenciales y afiches oficiales pasa por una breve verificación previa de autenticidad con nuestro equipo de secretaría pastoral.
         </p>
       </div>
 

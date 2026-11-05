@@ -804,6 +804,22 @@ const SAMPLE_CATHOLIC_LEADS: InstitutionalCrmRecord[] = [
   },
   {
     id: 'lead-sample-4',
+    institution_name: 'Collège Saint-Ignace de Loyola (Port-au-Prince)',
+    institution_type: 'school',
+    country_code: 'HT',
+    language_code: 'ht',
+    contact_role: 'Direction Pastorale et Éducative',
+    contact_name: 'P. Jean-Baptiste Pierre, S.J.',
+    contact_email: 'direction@saintignace-haiti.edu',
+    website_url: 'https://saintignace-haiti.edu',
+    status: 'seeking_sponsor',
+    is_public_for_sponsorship: true,
+    notes: 'Kominote edikatif nan zòn vilnerab. Bezwen parennaj pou bay 400 elèv ak pwofesè aksè a lapriyè litijik.',
+    last_contacted_at: '2026-11-04T11:00:00Z',
+    created_at: '2026-11-02T14:00:00Z'
+  },
+  {
+    id: 'lead-sample-5',
     institution_name: 'Diócesis de San Cristóbal de Venezuela',
     institution_type: 'diocese',
     country_code: 'VE',
