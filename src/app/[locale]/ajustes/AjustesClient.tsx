@@ -37,6 +37,7 @@ import DailyStatusModal from "@/components/DailyStatusModal";
 import VoluntaryContributionBetaSection from "@/components/VoluntaryContributionBetaSection";
 import MecenazgoInstitucionalSection from "@/components/MecenazgoInstitucionalSection";
 import ParishPastoralKitSection from "@/components/ParishPastoralKitSection";
+import { SUPPORTED_LOCALES, LOCALE_NAMES, LOCALE_FLAGS } from "@/i18n";
 import { getCustodyTexts, type CustodyTexts } from "@/lib/custody-i18n";
 import { saveSanctuaryOffline, checkSanctuaryOffline } from "@/lib/offlineCache";
 import { saveKeyToDeviceKeychain, applyRestoredPreferences, getClientUserToken } from "@/lib/altarSync";
@@ -1469,6 +1470,54 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           {/* b) Mecenazgo y Apadrinamiento de Instituciones Católicas */}
           <MecenazgoInstitucionalSection locale={locale} />
         </div>
+
+        {/* 6. SELECTOR GLOBAL DE 15 IDIOMAS DEL SANTUARIO */}
+        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#3F3F46] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 transition-colors">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+              <Globe2 size={16} className="text-[#D4AF37]" />
+            </div>
+            <div>
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
+                {dict?.Settings?.language || "Idioma del Santuario"}
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-sans mt-0.5">
+                Disponible en 15 idiomas vivos de la Iglesia Universal más el Latín litúrgico.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 pt-2">
+            {SUPPORTED_LOCALES.map((loc) => {
+              const isCurrent = loc === locale;
+              return (
+                <button
+                  key={loc}
+                  type="button"
+                  onClick={() => {
+                    if (isCurrent) return;
+                    const segments = window.location.pathname.split('/').filter(Boolean);
+                    if (segments.length > 0 && (SUPPORTED_LOCALES as readonly string[]).includes(segments[0])) {
+                      segments[0] = loc;
+                    } else {
+                      segments.unshift(loc);
+                    }
+                    window.location.href = `/${segments.join('/')}`;
+                  }}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col gap-0.5 ${
+                    isCurrent
+                      ? "bg-[#D4AF37]/15 border-[#D4AF37] shadow-xs text-[#78540B] dark:text-[#E5C158]"
+                      : "bg-[#EAE4D7]/50 dark:bg-black/20 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40 text-zinc-800 dark:text-zinc-200"
+                  }`}
+                >
+                  <span className="text-base">{LOCALE_FLAGS[loc]}</span>
+                  <span className="text-xs uppercase font-bold tracking-wider">{loc}</span>
+                  <span className="text-[11px] font-sans truncate font-medium">{LOCALE_NAMES[loc]}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
 
         {/* 7. TÉRMINOS LEGALES Y CONDICIONES (DISCLAIMER AL PIE) */}
         <footer className="pt-6 border-t border-[#D6CFC2] dark:border-[#3F3F46] text-center space-y-2">

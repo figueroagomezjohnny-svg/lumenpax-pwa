@@ -92,7 +92,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
       note: "Sin crear contraseñas ni ceder tu correo electrónico. Tu devoción pertenece a Dios.",
     },
     block3: {
-      title: "Custodios ($10/mes), Llaves y Países en Crisis",
+      title: "Sostenimiento Voluntario e Invitaciones Fraternas",
       tag: "Sostenimiento Fraterno & Comunión Familiar",
       features: [
         "Audio Coral continuo con pantalla activa (Rosario, Catecismo y Salmos)",
@@ -103,8 +103,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
         "Descargas exclusivas: Fondo Móvil HD (1080×2400) y Esfera AMOLED Smartwatch",
       ],
       clarificationTitle: "Aclaratoria Canónica del Modelo de Custodia:",
-      clarificationText:
-        "El Custodio Titular ($10 USD / mes) recibe 15 llaves familiares para regalar a sus seres queridos y sostiene el Fondo Fraterno. Los sacerdotes reciben 50 llaves parroquiales gratuitas. Quienes reciben una llave o viven en países bajo emergencia humanitaria disfrutan de todos estos beneficios de forma personal (max_keys = 0), preservando la gratuidad del Evangelio.",
+      clarificationText: "LumenPax se encuentra en Versión Beta Fundacional. El 100% de las funciones del santuario son de acceso libre y universal. El módulo de donaciones permanece cerrado hasta la Versión 1.0. Cualquier usuario puede generar invitaciones fraternas ilimitadas para familiares y comunidad sin costo ni obligación.",
     },
     closeBtn: "Entendido, volver a la oración",
   },
@@ -157,7 +156,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
       note: "No passwords required, no email collected. Your devotion belongs to God.",
     },
     block3: {
-      title: "Custodians ($10/mo), Received Keys & Crisis Nations",
+      title: "Voluntary Stewardship & Fraternal Invitations",
       tag: "Fraternal Stewardship & Family Communion",
       features: [
         "Continuous active-screen Choral Audio (Rosary, Catechism, and Psalms)",
@@ -168,8 +167,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
         "Exclusive downloads: HD Lockscreen Wallpaper (1080×2400) & AMOLED Smartwatch Face",
       ],
       clarificationTitle: "Canonical Clarification of the Custody Model:",
-      clarificationText:
-        "The Titular Custodian ($10 USD / mo) receives 15 family keys to gift to loved ones and sustains the Worldwide Fraternal Fund. Priests receive 50 complimentary parish keys. Those who receive a key or live in nations under crisis receive all these blessings personally (max_keys = 0), keeping the Gospel free.",
+      clarificationText: "LumenPax is currently in Foundational Beta Version. 100% of sanctuary tools are completely free and universal. The donation module remains closed until Version 1.0. Any user can generate unlimited fraternal invitations for family and community at no cost.",
     },
     closeBtn: "Understood, return to prayer",
   },
@@ -222,7 +220,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
       note: "Sem necessidade de emails ou senhas. A sua oração pertence a Deus.",
     },
     block3: {
-      title: "Custódios ($10/mês), Chaves e Países em Crise",
+      title: "Sustento Voluntário e Convites Fraternos",
       tag: "Sustento Fraterno e Comunhão Familiar",
       features: [
         "Áudio Coral contínuo com tela ativa (Rosário, Catecismo e Salmos)",
@@ -233,8 +231,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
         "Descarregamentos exclusivos: Fundo HD (1080×2400) e Smartwatch AMOLED",
       ],
       clarificationTitle: "Esclarecimento Canónico:",
-      clarificationText:
-        "O Custódio Titular ($10/mês) recebe 15 chaves para presentear a sua família e sustenta o Fundo Fraterno. Os sacerdotes recebem 50 chaves paroquiais gratuitas. Quem recebe uma chave usufrui de todos os benefícios de forma pessoal (max_keys = 0).",
+      clarificationText: "LumenPax está em Versão Beta Fundacional. 100% das ferramentas do santuário são livres e de acesso universal. O módulo de doações permanece fechado até a Versão 1.0. Qualquer fiel pode compartilhar convites fraternos ilimitados sem custos.",
     },
     closeBtn: "Compreendido, voltar à oração",
   },
@@ -287,7 +284,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
       note: "Senza password né cessione di email. La tua devozione appartiene a Dio.",
     },
     block3: {
-      title: "Custodi ($10/mese), Chiavi e Paesi in Crisi",
+      title: "Sostegno Volontario e Inviti Fraterni",
       tag: "Sostegno Fraterno e Comunione Familiare",
       features: [
         "Audio Corale continuo in sottofondo (Rosario, Catechismo e Salmi)",
@@ -298,8 +295,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
         "Download esclusivi: Sfondo HD (1080×2400) e Smartwatch AMOLED",
       ],
       clarificationTitle: "Chiarimento Canonico:",
-      clarificationText:
-        "Il Custode Titolare ($10/mese) riceve 15 chiavi familiari per i propri cari e sostiene il Fondo Fraterno. I sacerdoti ricevono 50 chiavi parrocchiali gratuite. Chi riceve una chiave usufruisce di tutti i benefici personalmente (max_keys = 0).",
+      clarificationText: "LumenPax si trova in Versione Beta Fondazionale. Il 100% delle funzioni del santuario è gratuito e universale. Il modulo donazioni rimane chiuso fino alla Versione 1.0. Chiunque può condividere inviti fraterni illimitati senza costi.",
     },
     closeBtn: "Ho capito, torna alla preghiera",
   },
@@ -363,8 +359,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
         "Téléchargements exclusifs : Fond HD (1080×2400) et Cadran Smartwatch AMOLED",
       ],
       clarificationTitle: "Précision Canonique :",
-      clarificationText:
-        "Le Gardien Titulaire (10 $/mois) reçoit 15 clés pour ses proches et soutient le Fonds Fraternel. Les prêtres reçoivent 50 clés paroissiales gratuites. Les bénéficiaires d'une clé profitent de tous les bienfaits à titre personnel (max_keys = 0).",
+      clarificationText: "LumenPax est en Version Bêta Fondatrice. 100% des outils du sanctuaire sont gratuits et universels. Le module de don reste fermé jusqu'à la Version 1.0. Tout fidèle peut partager des invitations fraternelles illimitées sans aucun coût.",
     },
     closeBtn: "Bien compris, retourner à la prière",
   },
@@ -417,7 +412,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
       note: "Bez haseł i bez podawania adresu e-mail. Twoja modlitwa należy do Boga.",
     },
     block3: {
-      title: "Kustosze ($10/mies.), Klucze i Kraje w Kryzysie",
+      title: "Dobrowolne Wsparcie i Braterskie Zaproszenia",
       tag: "Wsparcie Braterskie i Wspólnota Rodzinna",
       features: [
         "Śpiew chóralny w tle (Różaniec, Katechizm i Psalmy)",
@@ -428,8 +423,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
         "Ekskluzywne tapety HD (1080×2400) i tarcza Smartwatch AMOLED",
       ],
       clarificationTitle: "Wyjaśnienie Kanoniczne:",
-      clarificationText:
-        "Kustosz Tytularny ($10/mies.) otrzymuje 15 kluczy dla rodziny i wspiera Fundusz Braterski. Kapłani otrzymują 50 darmowych kluczy parafialnych. Osoby otrzymujące klucz korzystają ze wszystkich funkcji osobiście (max_keys = 0).",
+      clarificationText: "LumenPax znajduje się w Wersji Beta. 100% narzędzi sanktuarium jest bezpłatnych i uniwersalnych. Moduł darowizn pozostaje zamknięty do Wersji 1.0. Każdy użytkownik może dzielić się nielimitowanymi zaproszeniami braterskimi bez opłat.",
     },
     closeBtn: "Rozumiem, wracam do modlitwy",
   },
@@ -482,7 +476,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
       note: "Keine Passwörter, keine E-Mails. Ihre Andacht gehört Gott allein.",
     },
     block3: {
-      title: "Kustoden ($10/Monat), Schlüssel & Krisenländer",
+      title: "Freiwillige Förderung und Brüderliche Einladungen",
       tag: "Brüderliche Unterstützung & Familiengebete",
       features: [
         "Kontinuierlicher Chorgesang im Hintergrund (Rosenkranz, Katechismus, Psalmen)",
@@ -547,7 +541,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
       note: "Walang password o hinihinging email. Ang iyong debosyon ay para sa Diyos.",
     },
     block3: {
-      title: "Mga Custodio ($10/buwan), mga Susi at Bansang may Krisis",
+      title: "Kusang-loob na Suporta at Kapatirang Paanyaya",
       tag: "Kapatirang Pagtulong at Pananalangin ng Pamilya",
       features: [
         "Tuluy-tuloy na Choral Audio na may aktibong screen (Rosaryo, Katekismo at Salmo)",
@@ -558,8 +552,7 @@ const GUIDE_TRANSLATIONS: Record<string, GuideContent> = {
         "Eksklusibong HD Wallpaper (1080×2400) at AMOLED Smartwatch Face",
       ],
       clarificationTitle: "Paglilinaw:",
-      clarificationText:
-        "Ang Titular Custodian ($10/buwan) ay tumatanggap ng 15 susi para sa pamilya at sumusuporta sa Fraternal Fund. Ang mga pari ay tumatanggap ng 50 susi nang libre. Ang mga tumatanggap ng susi ay nagtatamasa ng lahat ng biyayang ito nang personal (max_keys = 0).",
+      clarificationText: "Ang LumenPax ay nasa Pundasyong Bersyong Beta. 100% ng mga gamit sa dambana ay libre at unibersal. Ang modyul ng donasyon ay sarado hanggang sa Bersyon 1.0. Ang bawat deboto ay maaaring magbahagi ng walang-limitasyong mga paanyaya nang walang bayad.",
     },
     closeBtn: "Naiintindihan, bumalik sa panalangin",
   },

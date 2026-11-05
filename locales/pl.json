@@ -221,7 +221,19 @@
     "copied": "Skopiowano",
     "close": "Zamknij",
     "dialog_qr_label": "Zeskanuj, aby zapisać lub przenieść swój klucz",
-    "dialog_privileges_active": "Ciche Przywileje aktywowane na tym ołtarzu:"
+    "dialog_privileges_active": "Ciche Przywileje aktywowane na tym ołtarzu:",
+    "beta_notice_title": "KOMUNIKAT O WERSJI BETA",
+    "beta_notice_desc": "LumenPax znajduje się w Wersji Beta Fundacyjnej. Wszystkie narzędzia są w 100% bezpłatne, a moduł darowizn jest zamknięty do Wersji 1.0.",
+    "voluntary_contribution_title": "Wsparcie i Dobrowolne Ofiary",
+    "voluntary_contribution_desc": "To sanktuarium jest otwarte dla każdego. Możesz złożyć dobrowolną ofiarę w dogodnej dla Ciebie częstotliwości.",
+    "voluntary_contribution_clarification": "Dobrowolna ofiara nie daje dodatkowych funkcji, a jedynie Symboliczne Uznanie Kustosza.",
+    "voluntary_contribution_beta_btn": "[ Przyjmowanie Darowizn Zamknięte w Wersji Beta — Dostępne w Wersji 1.0 ]",
+    "mecenazgo_title": "Mecenat i Patronat nad Instytucjami Katolickimi",
+    "mecenazgo_desc": "Mecenat to droga wsparcia LumenPax w Seminariach Duchownych, Uniwersytetach i Parafiach.",
+    "mecenazgo_btn": "[ Poproś o Informacje lub Zgłoś Mecenat ]",
+    "pastoral_kit_title": "Zestaw Duszpasterski dla Kapłanów i Parafii",
+    "pastoral_kit_desc": "Wygeneruj link na WhatsApp oraz plakat do druku z kodem QR do gabloty parafialnej.",
+    "pastoral_kit_btn": "Wyświetl Plakat do Druku"
   },
   "Rosary": {
     "play_choral": "Odtwórz Różaniec w Audio Chóralnym",

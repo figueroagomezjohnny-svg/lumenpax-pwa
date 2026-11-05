@@ -159,6 +159,13 @@ export const RATE_LIMIT_MESSAGES: Record<SupportedLocale, string> = {
   pl: 'Zbyt wiele żądań. Odczekaj minutę przed ponowną próbą.',
   de: 'Zu viele Anfragen. Bitte warten Sie eine Minute, bevor Sie es erneut versuchen.',
   tl: 'Masyadong maraming kahilingan. Mangyaring maghintay ng isang minuto bago sumubok muli.',
+  ml: 'വളരെ കൂടുതൽ അഭ്യർത്ഥനകൾ. വീണ്ടും ശ്രമിക്കുന്നതിന് മുമ്പ് ദയവായി ഒരു മിനിറ്റ് കാത്തിരിക്കുക.',
+  id: 'Terlalu banyak permintaan. Harap tunggu sebentar sebelum mencoba lagi.',
+  vi: 'Quá nhiều yêu cầu. Vui lòng đợi một phút trước khi thử lại.',
+  ko: '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.',
+  sw: 'Maombi mengi mno. Tafadhali subiri dakika moja kabla ya kujaribu tena.',
+  hr: 'Previše zahtjeva. Molimo pričekajte minutu prije ponovnog pokušaja.',
+  ht: 'Twòp demann. Tanpri tann yon minit anvan ou reye.',
 };
 
 export function getRateLimitMessage(locale = 'es'): string {

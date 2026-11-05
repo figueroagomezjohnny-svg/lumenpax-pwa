@@ -118,7 +118,7 @@ export interface CustodyTexts {
   };
 }
 
-const TEXTS: Record<SupportedLocale, CustodyTexts> = {
+const BASE_TEXTS: Record<string, CustodyTexts> = {
   es: {
     countriesList: 'Palestina, Ucrania, Sudán, Cuba, Líbano, R. D. del Congo, Siria, Nicaragua, Sudán del Sur, Haití, Mozambique y Venezuela',
     connecting: 'Conectando...',
@@ -1014,6 +1014,94 @@ const TEXTS: Record<SupportedLocale, CustodyTexts> = {
       updateBtn: 'I-update',
       benefit: 'Santuwaryo Offline: Mga panalangin at audio 100% magagamit nang walang internet',
     },
+  },
+};
+
+const TEXTS: Record<SupportedLocale, CustodyTexts> = {
+  es: BASE_TEXTS.es,
+  en: BASE_TEXTS.en,
+  pt: BASE_TEXTS.pt,
+  it: BASE_TEXTS.it,
+  fr: BASE_TEXTS.fr,
+  pl: BASE_TEXTS.pl,
+  de: BASE_TEXTS.de,
+  tl: BASE_TEXTS.tl,
+  ml: {
+    ...BASE_TEXTS.en,
+    shareTitle: 'LumenPax · സഹോദര കൂട്ടായ്മ',
+    shareMessage: 'ഈ അൾത്താരയിൽ പ്രാർത്ഥനയിൽ ഒന്നാകാൻ ഞാൻ നിങ്ങൾക്ക് ഒരു ക്ഷണം പങ്കിടുന്നു:',
+    altarModal: {
+      ...BASE_TEXTS.en.altarModal,
+      badge: 'LumenPax · സഭാ കൂട്ടായ്മ',
+      title: 'നിങ്ങളുടെ അൾത്താര സ്നേഹപൂർവ്വം പരിപാലിക്കപ്പെടുന്നു',
+      btnAction: 'പ്രാർത്ഥനയിലേക്ക് പ്രവേശിക്കുക'
+    }
+  },
+  id: {
+    ...BASE_TEXTS.en,
+    shareTitle: 'LumenPax · Kunci Persaudaraan',
+    shareMessage: 'Saya membagikan undangan persaudaraan untuk menemani altar ini dalam doa:',
+    altarModal: {
+      ...BASE_TEXTS.en.altarModal,
+      badge: 'LumenPax · Persekutuan Persaudaraan',
+      title: 'Altar Anda Sepenuhnya Didukung oleh Kasih Persaudaraan',
+      btnAction: 'Masuk ke dalam Doa'
+    }
+  },
+  vi: {
+    ...BASE_TEXTS.en,
+    shareTitle: 'LumenPax · Khóa Canh Giữ Huynh Đệ',
+    shareMessage: 'Tôi chia sẻ lời mời huynh đệ để đồng hành cùng bàn thờ này dalam lời cầu nguyện:',
+    altarModal: {
+      ...BASE_TEXTS.en.altarModal,
+      badge: 'LumenPax · Hiệp Thông Huynh Đệ',
+      title: 'Bàn Thờ Của Bạn Được Nâng Đỡ Trọn Vẹn Nhờ Lòng Bác Ái Huynh Đệ',
+      btnAction: 'Bước Vào Cầu Nguyện'
+    }
+  },
+  ko: {
+    ...BASE_TEXTS.en,
+    shareTitle: 'LumenPax · 형제애의 열쇠',
+    shareMessage: '기도 안에서 이 제대와 함께하기 위한 형제적 초대를 나눕니다:',
+    altarModal: {
+      ...BASE_TEXTS.en.altarModal,
+      badge: 'LumenPax · 형제적 일치',
+      title: '당신의 제대는 형제적 사랑으로 온전히 지탱되고 있습니다',
+      btnAction: '기도에 들어가기'
+    }
+  },
+  sw: {
+    ...BASE_TEXTS.en,
+    shareTitle: 'LumenPax · Ufunguo wa Kifamilia',
+    shareMessage: 'Ninakushirikisha mwaliko wa kidugu kuandamana na madhabahu hii katika sala:',
+    altarModal: {
+      ...BASE_TEXTS.en.altarModal,
+      badge: 'LumenPax · Ushirika wa Kidugu',
+      title: 'Madhabahu Yako Inategemezwa Kikamilifu na Upendo wa Kidugu',
+      btnAction: 'Ingia Katika Sala'
+    }
+  },
+  hr: {
+    ...BASE_TEXTS.en,
+    shareTitle: 'LumenPax · Bratovštinski Ključ',
+    shareMessage: 'Dijelim s vama bratski poziv da pratite ovaj oltar u molitvi:',
+    altarModal: {
+      ...BASE_TEXTS.en.altarModal,
+      badge: 'LumenPax · Bratsko Zajedništvo',
+      title: 'Vaš Oltar je u Potpunosti Podržan Bratskom Ljubavlju',
+      btnAction: 'Uđi u Molitvu'
+    }
+  },
+  ht: {
+    ...BASE_TEXTS.en,
+    shareTitle: 'LumenPax · Kle Koustòd Fratènèl',
+    shareMessage: 'M ap pataje yon envitasyon fratènèl avèk ou pou akonpaye lotèl sa a nan lapriyè:',
+    altarModal: {
+      ...BASE_TEXTS.en.altarModal,
+      badge: 'LumenPax · Kominon Fratènèl',
+      title: 'Lotèl Ou a Soutni Nèt pa Karite Fratènèl',
+      btnAction: 'Antre nan Lapriyè'
+    }
   },
 };
 

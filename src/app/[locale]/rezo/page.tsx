@@ -52,6 +52,13 @@ const PRAYER_MODE_LABELS: Record<SupportedLocale, { rosary: string; chaplet: str
   pl: { rosary: 'Różaniec Święty', chaplet: 'Miłosierdzie Boże' },
   de: { rosary: 'Rosenkranz', chaplet: 'Barmherzigkeit' },
   tl: { rosary: 'Santo Rosaryo', chaplet: 'Banal na Awa' },
+  ml: { rosary: 'പരിശുദ്ധ ജപമാല', chaplet: 'ദൈവകരുണയുടെ കൊന്ത' },
+  id: { rosary: 'Rosario Suci', chaplet: 'Kerahiman Ilahi' },
+  vi: { rosary: 'Kinh Mân Côi', chaplet: 'Lòng Thương Xót Chúa' },
+  ko: { rosary: '묵주기도', chaplet: '하느님 자비의 기도' },
+  sw: { rosary: 'Rozari Takatifu', chaplet: 'Huruma ya Mungu' },
+  hr: { rosary: 'Sveta Krunica', chaplet: 'Božje Milosrđe' },
+  ht: { rosary: 'Chaplè Sen', chaplet: 'Mizerikòd Divin' },
 };
 
 const MYSTERY_NAMES: Record<string, Record<string, string>> = {
@@ -64,6 +71,13 @@ const MYSTERY_NAMES: Record<string, Record<string, string>> = {
     pl: "Tajemnice Radosne (Poniedziałek i Sobota)",
     de: "Freudenreiche Geheimnisse (Montag & Samstag)",
     tl: "Mahiwagang Tuwa (Lunes at Sabado)",
+    ml: "സന്തോഷകരമായ രഹസ്യങ്ങൾ (തിങ്കൾ, ശനി)",
+    id: "Peristiwa Gembira (Senin & Sabtu)",
+    vi: "Mầu Nhiệm Vui (Thứ Hai & Thứ Bảy)",
+    ko: "환희의 신비 (월요일 & 토요일)",
+    sw: "Matukio ya Furaha (Jumatatu & Jumamosi)",
+    hr: "Radosna Otajstva (Ponedjeljak i Subota)",
+    ht: "Mistè Jwaye (Lendi ak Samdi)",
   },
   sorrowful: {
     es: "Misterios Dolorosos (Martes y Viernes)",
@@ -74,6 +88,13 @@ const MYSTERY_NAMES: Record<string, Record<string, string>> = {
     pl: "Tajemnice Bolesne (Wtorek i Piątek)",
     de: "Schmerzhafte Geheimnisse (Dienstag & Freitag)",
     tl: "Mahiwagang Hapis (Martes at Biyernes)",
+    ml: "ദുഃഖകരമായ രഹസ്യങ്ങൾ (ചൊവ്വ, വെള്ളി)",
+    id: "Peristiwa Sedih (Selasa & Jumat)",
+    vi: "Mầu Nhiệm Thương (Thứ Ba & Thứ Sáu)",
+    ko: "고통의 신비 (화요일 & 금요일)",
+    sw: "Matukio ya Uchungu (Jumanne & Ijumaa)",
+    hr: "Žalosna Otajstva (Utorak i Petak)",
+    ht: "Mistè Douloure (Madi ak Vandredi)",
   },
   glorious: {
     es: "Misterios Gloriosos (Miércoles y Domingo)",
@@ -84,6 +105,13 @@ const MYSTERY_NAMES: Record<string, Record<string, string>> = {
     pl: "Tajemnice Chwalebne (Środa i Niedziela)",
     de: "Glorreiche Geheimnisse (Mittwoch & Sonntag)",
     tl: "Mahiwagang Luwalhati (Miyerkules at Linggo)",
+    ml: "മഹിമയുടെ രഹസ്യങ്ങൾ (ബുധൻ, ഞായർ)",
+    id: "Peristiwa Mulia (Rabu & Minggu)",
+    vi: "Mầu Nhiệm Mừng (Thứ Tư & Chủ Nhật)",
+    ko: "영광의 신비 (수요일 & 주일)",
+    sw: "Matukio ya Utukufu (Jumatano & Jumapili)",
+    hr: "Slavna Otajstva (Srijeda i Nedjelja)",
+    ht: "Mistè Glorye (Mèkredi ak Dimanch)",
   },
   luminous: {
     es: "Misterios Luminosos (Jueves)",
@@ -94,6 +122,13 @@ const MYSTERY_NAMES: Record<string, Record<string, string>> = {
     pl: "Tajemnice Światła (Czwartek)",
     de: "Lichtreiche Geheimnisse (Donnerstag)",
     tl: "Mahiwagang Liwanag (Huwebes)",
+    ml: "പ്രകാശത്തിന്റെ രഹസ്യങ്ങൾ (വ്യാഴം)",
+    id: "Peristiwa Terang (Kamis)",
+    vi: "Mầu Nhiệm Sáng (Thứ Năm)",
+    ko: "빛의 신비 (목요일)",
+    sw: "Matukio ya Nuru (Alhamisi)",
+    hr: "Otajstva Svjetla (Četvrtak)",
+    ht: "Mistè Limyè (Jedi)",
   },
 };
 
@@ -106,6 +141,13 @@ const RECOLLECTION_ALERT: Record<SupportedLocale, string> = {
   pl: "Wskazówka: Włącz tryb „Nie przeszkadzać” w urządzeniu, aby powiadomienia nie przerywały modlitwy.",
   de: "Tipp: Aktivieren Sie den 'Nicht stören'-Modus auf Ihrem Gerät, damit Benachrichtigungen Ihr Gebet nicht unterbrechen.",
   tl: "Payo: I-on ang 'Do Not Disturb' mode sa iyong device upang hindi maabala ang iyong panalangin ng mga abiso.",
+  ml: "ഉപദേശം: അറിയിപ്പുകൾ നിങ്ങളുടെ പ്രാർത്ഥനാ സമയത്തെ തടസ്സപ്പെടുത്താതിരിക്കാൻ നിങ്ങളുടെ ഉപകരണത്തിൽ 'ഡു നോട്ട് ഡിസ്റ്റർബ്' മോഡ് ഓൺ ചെയ്യുക.",
+  id: "Saran: Aktifkan mode 'Jangan Ganggu' pada perangkat Anda agar notifikasi tidak mengganggu waktu doa Anda.",
+  vi: "Lời khuyên: Bật chế độ 'Không làm phiền' trên thiết bị của bạn để thông báo không làm gián đoạn giờ cầu nguyện.",
+  ko: "팁: 기도 시간에 알림으로 방해받지 않도록 기기의 '방해 금지' 모드를 켜두세요.",
+  sw: "Ushauri: Washa hali ya 'Usisumbue' kwenye kifaa chako ili arifa zisitatanishe wakati wako wa sala.",
+  hr: "Savjet: Uključite način rada 'Ne uznemiravaj' na svom uređaju kako obavijesti ne bi ometale vaše vrijeme molitve.",
+  ht: "Konsèy: Limen mòd 'Pa Deranje' sou aparèy ou an pou notifikasyon yo pa koupe moman lapriyè ou.",
 };
 
 const BG_ACCOMPANIMENT_LABELS: Record<SupportedLocale, string> = {
@@ -117,6 +159,13 @@ const BG_ACCOMPANIMENT_LABELS: Record<SupportedLocale, string> = {
   pl: "Ciągłe Audio Chóralne",
   de: "Kontinuierliches Choraudio",
   tl: "Tuloy-tuloy na Koral na Audio",
+  ml: "തുടർച്ചയായ ക്വയർ ഓഡിയോ",
+  id: "Audio Paduan Suara Berkelanjutan",
+  vi: "Âm thanh Hợp xướng Liên tục",
+  ko: "연속 성가 합창 오디오",
+  sw: "Sauti ya Kwaya Inayoendelea",
+  hr: "Kontinuirani zborski audio",
+  ht: "Odyo Koral Kontinyèl",
 };
 
 export default function RezoPage(props: { params: Promise<{ locale: string }> }) {

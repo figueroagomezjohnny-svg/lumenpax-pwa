@@ -221,7 +221,19 @@
     "copied": "Copiada",
     "close": "Cerrar",
     "dialog_qr_label": "Escanea para respaldar o transferir tu llave",
-    "dialog_privileges_active": "Privilegios Silenciosos activados en este altar:"
+    "dialog_privileges_active": "Privilegios Silenciosos activados en este altar:",
+    "beta_notice_title": "AVISO DE VERSIÓN BETA",
+    "beta_notice_desc": "LumenPax se encuentra actualmente en Versión Beta Fundacional. Durante esta etapa de pruebas y consolidación, todas las herramientas del santuario son de acceso 100% libre y el módulo de recepción de donaciones permanece cerrado temporalmente hasta el lanzamiento de nuestra primera versión estable (Versión 1.0).",
+    "voluntary_contribution_title": "Sostenimiento y Aportes Voluntarios",
+    "voluntary_contribution_desc": "Este santuario es libre y abierto para todos. Si deseas ayudar a sostenerlo, puedes hacer un aporte voluntario —pequeño o grande, según tus posibilidades de hoy— en la frecuencia que te resulte más cómoda. Cada gesto mantiene encendida esta obra en el mundo.",
+    "voluntary_contribution_clarification": "El aporte voluntario no otorga beneficios funcionales adicionales (todo el mundo recibe las mismas funciones del santuario de forma universal), sino únicamente un Reconocimiento Simbólico de Custodio.",
+    "voluntary_contribution_beta_btn": "[ Recepción de Donaciones Cerrada en Versión Beta — Disponible en Versión 1.0 ]",
+    "mecenazgo_title": "Mecenazgo y Apadrinamiento de Instituciones Católicas",
+    "mecenazgo_desc": "El Mecenazgo es una vía directa mediante la cual bienhechores, familias, empresas o fundaciones pueden apadrinar la presencia e implementación formativa de LumenPax en Seminarios, Universidades Católicas, Colegios, Parroquias y Movimientos Juveniles.",
+    "mecenazgo_btn": "[ Solicitar Información o Postular Mecenazgo ]",
+    "pastoral_kit_title": "Kit Pastoral Exclusivo para Sacerdotes, Parroquias y Diócesis",
+    "pastoral_kit_desc": "Genera al instante un enlace fraterno para los grupos de WhatsApp de tu parroquia y un afiche sagrado imprimible con Código QR personalizado para fijar en la cartelera del templo.",
+    "pastoral_kit_btn": "Ver Cartelera Imprimible"
   },
   "Rosary": {
     "play_choral": "Reproducir Rosario en Audio Coral",

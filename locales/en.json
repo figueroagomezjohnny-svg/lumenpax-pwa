@@ -221,7 +221,19 @@
     "copied": "Copied",
     "close": "Close",
     "dialog_qr_label": "Scan to back up or transfer your key",
-    "dialog_privileges_active": "Silent Privileges activated on this altar:"
+    "dialog_privileges_active": "Silent Privileges activated on this altar:",
+    "beta_notice_title": "BETA VERSION NOTICE",
+    "beta_notice_desc": "LumenPax is currently in Foundational Beta Version. During this testing and consolidation phase, all sanctuary tools are 100% free to access, and the donation module remains temporarily closed until the launch of our first stable release (Version 1.0).",
+    "voluntary_contribution_title": "Stewardship & Voluntary Contributions",
+    "voluntary_contribution_desc": "This sanctuary is free and open to everyone. If you wish to help sustain it, you can make a voluntary contribution — small or large, according to your means today — at the frequency most comfortable for you. Every gesture keeps this work alight in the world.",
+    "voluntary_contribution_clarification": "Voluntary contributions confer no additional functional benefits (everyone receives all sanctuary features universally), but solely a Symbolic Custodian Recognition.",
+    "voluntary_contribution_beta_btn": "[ Donation Reception Closed in Beta Version — Available in Version 1.0 ]",
+    "mecenazgo_title": "Sponsorship & Patronage of Catholic Institutions",
+    "mecenazgo_desc": "Institutional Patronage is a direct pathway through which benefactors, families, businesses, or foundations can sponsor the presence and formative implementation of LumenPax in Seminaries, Catholic Universities, Schools, Parishes, and Youth Movements.",
+    "mecenazgo_btn": "[ Request Information or Apply for Patronage ]",
+    "pastoral_kit_title": "Pastoral Kit Exclusive for Priests, Parishes & Dioceses",
+    "pastoral_kit_desc": "Instantly generate a fraternal link for your parish WhatsApp groups and a sacred printable poster with a personalized QR Code ready for the church bulletin board.",
+    "pastoral_kit_btn": "View Printable Poster"
   },
   "Rosary": {
     "play_choral": "Play Rosary with Choral Audio",

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
-import { Handshake, Mail, Check, Copy, Building2, GraduationCap, Church, Users } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Handshake, Mail, Check, Copy, Building2, GraduationCap, Church, Users, Sparkles } from "lucide-react";
+import { getPublicSponsorshipInstitutionsAction, type InstitutionalCrmRecord } from "@/app/[locale]/admin/actions";
 
 interface MecenazgoInstitucionalSectionProps {
   locale?: string;
@@ -41,6 +42,7 @@ const VERIFIED_INSTITUTIONS = [
 export default function MecenazgoInstitucionalSection({
   locale = "es",
 }: MecenazgoInstitucionalSectionProps) {
+  const [institutionsList, setInstitutionsList] = useState(VERIFIED_INSTITUTIONS);
   const [selectedCategory, setSelectedCategory] = useState<string>(CATEGORIES[0].id);
   const [selectedInstitutionId, setSelectedInstitutionId] = useState<string>(VERIFIED_INSTITUTIONS[0].id);
   const [customName, setCustomName] = useState<string>("");
@@ -49,9 +51,34 @@ export default function MecenazgoInstitucionalSection({
   const [contactName, setContactName] = useState<string>("");
   const [copied, setCopied] = useState<boolean>(false);
 
+  useEffect(() => {
+    let mounted = true;
+    getPublicSponsorshipInstitutionsAction()
+      .then((res) => {
+        if (!mounted || !res.success || !res.data || res.data.length === 0) return;
+        const dynamicItems = res.data.map((lead: InstitutionalCrmRecord) => ({
+          id: lead.id,
+          name: lead.institution_name,
+          diocese: lead.contact_role || "Sede Institucional",
+          country: `${lead.country_code} · ${lead.institution_type.toUpperCase()}`
+        }));
+        setInstitutionsList([
+          ...dynamicItems,
+          ...VERIFIED_INSTITUTIONS.filter(v => v.id === "custom")
+        ]);
+        if (dynamicItems.length > 0) {
+          setSelectedInstitutionId(dynamicItems[0].id);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
   const activeCategoryObj = CATEGORIES.find(c => c.id === selectedCategory) || CATEGORIES[0];
   const isCustomInstitution = selectedInstitutionId === "custom";
-  const verifiedObj = VERIFIED_INSTITUTIONS.find(i => i.id === selectedInstitutionId);
+  const verifiedObj = institutionsList.find(i => i.id === selectedInstitutionId);
 
   const institutionDisplayName = isCustomInstitution
     ? (customName.trim() || "[Nombre de la Institución]")
@@ -158,7 +185,7 @@ Quedo a la espera de los lineamientos formativos y las vías de implementación 
             onChange={(e) => setSelectedInstitutionId(e.target.value)}
             className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#1c1c1f] text-sm text-zinc-900 dark:text-zinc-100 font-sans focus:outline-none focus:border-[#D4AF37] cursor-pointer"
           >
-            {VERIFIED_INSTITUTIONS.map((inst) => (
+            {institutionsList.map((inst) => (
               <option key={inst.id} value={inst.id}>
                 {inst.name} {inst.diocese ? `(${inst.diocese} — ${inst.country})` : ""}
               </option>

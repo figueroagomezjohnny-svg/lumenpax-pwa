@@ -398,6 +398,125 @@ const GUIDE_TEXTS: Record<string, {
         description: "Hindi nagpapakilalang tulong na walang account o email na nagpapanatili ng mga dambana sa mga lugar ng krisis at digmaan."
       }
     ]
+   },
+  ml: {
+    badge: 'സങ്കേത മാർഗ്ഗരേഖ · LumenPax',
+    title: 'പ്രാർത്ഥനാ ഘടകങ്ങളും അവയുടെ വിശുദ്ധ അർത്ഥവും',
+    subtitle: 'നിങ്ങളുടെ അൾത്താരയിലെ ഓരോ ഘടകത്തിന്റെയും ആത്മീയ പ്രാധാന്യം',
+    closeBtn: 'അടയ്ക്കുക',
+    actionBtn: 'പ്രാർത്ഥനയിലേക്ക് പ്രവേശിക്കുക',
+    audioBadge: 'ലിറ്റർജിക്കൽ ഓഡിയോ ലഭ്യമാണ്',
+    tools: [
+      { category: 'ലിറ്റർജിക്കൽ കേന്ദ്രം', title: 'അൾത്താരയും വിശുദ്ധ ത്രിത്വ രൂപരേഖയും', description: 'ക്രിസ്തുവിന്റെ ഉയർത്തെഴുന്നേൽപ്പിന്റെ കുരിശിൻ കീഴിൽ നിങ്ങളുടെ മധ്യസ്ഥ വിശുദ്ധരെയും പരിശുദ്ധ കന്യകാമറിയത്തെയും പ്രതിഷ്ഠിക്കുന്നു.' },
+      { category: 'പ്രതിഷ്ഠാ കൂട്ടായ്മ', title: 'പ്രാർത്ഥനാ മെഴുകുതിരി (അണയാത്ത ദീപം)', description: 'വിശ്വാസത്തിന്റെ ജീവിക്കുന്ന അടയാളം, ലോകമെമ്പാടുമുള്ള സഹോദരങ്ങളുടെ മെഴുകുതിരികളുമായി ആത്മീയ ഐക്യത്തിൽ ഒന്നിക്കുന്നു.' },
+      { category: 'സഭാ ഭക്തി', title: 'വിശുദ്ധ ജപമാല ധ്യാനം', description: 'സ്വർണ്ണ മണികളും ഹൃദ്യമായ പ്രതികരണവുമായി വിചിന്തനത്തോടെയുള്ള ജപമാല പ്രാർത്ഥന.' },
+      { category: 'കൃപയുടെ സമയം', title: 'മധ്യസ്ഥ നൊവേന', description: 'ആരോഗ്യം, കുടുംബം അല്ലെങ്കിൽ അത്യാവശ്യ കാര്യങ്ങൾക്കായി ഒൻപത് ദിവസത്തെ തുടർച്ചയായ പ്രാർത്ഥന.' },
+      { category: 'പ്രതിദിന പ്രാർത്ഥന', title: 'വ്യക്തിഗത ഭക്തിപുസ്തകം (പ്രഭാതവും സന്ധ്യയും)', description: 'കത്തോലിക്കാ മതബോധനത്തിന്റെ 12 അടിസ്ഥാന പ്രാർത്ഥനകൾ ഉൾക്കൊള്ളുന്ന വായന.' },
+      { category: 'ജീവിക്കുന്ന സ്നേഹം', title: 'സഹോദര കൂട്ടായ്മാ മതിൽ', description: 'പ്രാർത്ഥനാ നിയോഗങ്ങൾ സമർപ്പിക്കാനും മറ്റുള്ളവരുമായി ഐക്യപ്പെടാനുമുള്ള സ്ഥലം.' },
+      { category: 'വിശുദ്ധ സംരക്ഷണം', title: 'സഹോദര സംരക്ഷണവും ഫണ്ടും', description: 'യുദ്ധത്തിലും പ്രതിസന്ധിയിലുമുള്ള സഹോദരങ്ങളെ പ്രാർത്ഥനയിലൂടെ താങ്ങിനിർത്തുന്ന കൂട്ടായ്മ.' }
+    ]
+  },
+  id: {
+    badge: 'Panduan Santuari · LumenPax',
+    title: 'Unsur Doa Kudus dan Maknanya',
+    subtitle: 'Tujuan liturgis dan rohani dari setiap elemen di santuari Anda',
+    closeBtn: 'Tutup',
+    actionBtn: 'Masuk ke dalam Doa',
+    audioBadge: 'Audio liturgis tersedia',
+    tools: [
+      { category: 'Pusat Liturgi', title: 'Altar dan Triptik Kudus', description: 'Dipimpin oleh Salib Kristus, menyambut Santo Pelindung dan Santa Perawan Maria sebagai perantara doa harian.' },
+      { category: 'Persekutuan Votif', title: 'Lilin Doa (Pelita Tak Kunjung Padam)', description: 'Tanda iman yang hidup, bersatu secara rohani dengan ribuan lilin umat di seluruh dunia.' },
+      { category: 'Devosi Kanonik', title: 'Doa Rosario Suci Renungan', description: 'Urutan misteri kanonik dengan butiran emas, umpan balik haptik, dan iringan paduan suara.' },
+      { category: 'Waktu Rahmat', title: 'Novena Permohonan', description: 'Sembilan hari doa bertekun bagi keluarga, kesehatan, atau intensi mendesak.' },
+      { category: 'Doa Harian', title: 'Buku Doa Pribadi (Fajar & Senja)', description: 'Mode membaca huruf besar dengan 12 Doa Pokok Katekismus Gereja Katolik.' },
+      { category: 'Kasih yang Hidup', title: 'Tembok Komunitas dan Syafaat', description: 'Ruang persaudaraan untuk menitipkan permohonan dan bersatu dalam rantai doa.' },
+      { category: 'Pemeliharaan Suci', title: 'Kustodi & Dana Persaudaraan', description: 'Dukungan tanpa pamrih yang menopang altar di daerah krisis dan perang.' }
+    ]
+  },
+  vi: {
+    badge: 'Hướng Dẫn Nơi Thánh · LumenPax',
+    title: 'Các Yếu Tố Cầu Nguyện Thánh & Ý Nghĩa',
+    subtitle: 'Mục đích phụng vụ và thiêng liêng của từng thành phần trong nơi cầu nguyện',
+    closeBtn: 'Đóng',
+    actionBtn: 'Bước Vào Cầu Nguyện',
+    audioBadge: 'Có âm thanh phụng vụ',
+    tools: [
+      { category: 'Trung Tâm Phụng Vụ', title: 'Bàn Thờ & Triptych Thánh', description: 'Dưới bóng Thánh Giá Phục Sinh của Chúa Kitô, đón tiếp Thánh Bổn Mạng và Đức Mẹ chở che.' },
+      { category: 'Hiệp Thông Tận Hiến', title: 'Nến Cầu Nguyện (Đèn Cháy Liên Lỉ)', description: 'Dấu chỉ đức tin sống động, hiệp thông thiêng liêng cùng hàng ngàn tín hữu khắp thế giới.' },
+      { category: 'Lòng Sùng Kính', title: 'Kinh Mân Côi Suy Niệm', description: 'Mầu nhiệm Mân Côi trọn vẹn với chuỗi hạt sáng ngời, âm thanh cộng đoàn sốt sắng.' },
+      { category: 'Mùa Hồng Ân', title: 'Tuần Cửu Nhật Cầu Bầu', description: 'Chín ngày cầu nguyện kiên trì cho gia đình, sức khỏe và các nhu cầu khẩn cấp.' },
+      { category: 'Kinh Nguyện Hằng Ngày', title: 'Sách Kinh Cá Nhân (Bình Minh & Hoàng Hôn)', description: 'Chữ lớn trang trọng với 12 Kinh Cốt Lõi của Giáo Lý Hội Thánh Công Giáo.' },
+      { category: 'Bác Ái Sống Động', title: 'Bức Tường Hiệp Lời Cầu Nguyện', description: 'Nơi huynh đệ phó thác nguyện ước và liên kết với nhau trong một lời cầu.' },
+      { category: 'Canh Giữ Thánh Thiện', title: 'Quỹ Canh Giữ & Huynh Đệ', description: 'Sự chia sẻ nâng đỡ các bàn thờ tại những vùng chiến sự và thử thách gian nan.' }
+    ]
+  },
+  ko: {
+    badge: '성소 안내와 거룩한 의미 · LumenPax',
+    title: '기도의 거룩한 표징과 영적 의미',
+    subtitle: '당신의 기도 공간에 자리한 각 요소의 전례적 및 영성적 의미',
+    closeBtn: '닫기',
+    actionBtn: '기도에 들어가기',
+    audioBadge: '전례 오디오 지원',
+    tools: [
+      { category: '전례의 중심', title: '제대와 거룩한 삼분화', description: '그리스도의 부활 십자가 아래 수호성인과 성모 마리아를 일상의 전구자로 모십니다.' },
+      { category: '봉헌의 일치', title: '기도 촛불 (꺼지지 않는 등불)', description: '살아있는 신앙의 표징으로 전 세계 형제자매들의 기도와 영적으로 하나가 됩니다.' },
+      { category: '교회의 신심', title: '묵상 성 묵주기도', description: '황금빛 묵주알과 묵상 구절, 합창 반주와 함께 바치는 거룩한 묵주기도.' },
+      { category: '은총의 때', title: '전구의 9일 기도', description: '가족과 건강, 절박한 지향을 위하여 9일 동안 꾸준히 바치는 항구한 기도.' },
+      { category: '매일의 기도', title: '개인 기도서 (아침과 저녁)', description: '가톨릭교회 교리서의 12대 기본 기도문이 담긴 큰 글씨 묵상 기도.' },
+      { category: '살아있는 사랑', title: '공동체 지향과 중보의 벽', description: '기도 지향을 봉헌하고 전 세계 교우들과 함께 손 모으는 은총의 나눔터.' },
+      { category: '거룩한 수호', title: '수호자와 형제애 기금', description: '분쟁과 고난 속에 있는 박해받는 교회의 제대를 후원하는 익명의 자선.' }
+    ]
+  },
+  sw: {
+    badge: 'Mwongozo wa Patakatifu · LumenPax',
+    title: 'Vipengele Vitakatifu vya Sala na Maana Yake',
+    subtitle: 'Madhumuni ya kiliturujia na kiroho ya kila sehemu ya madhabahu yako',
+    closeBtn: 'Funga',
+    actionBtn: 'Ingia Katika Sala',
+    audioBadge: 'Sauti ya kiliturujia ipo',
+    tools: [
+      { category: 'Kituo cha Liturujia', title: 'Madhabahu na Picha Takatifu', description: 'Chini ya Msalaba wa Kristo, inakaribisha Mtakatifu Msimamizi na Bikira Maria kama waombezi wako.' },
+      { category: 'Ushirika wa Sadaka', title: 'Mshumaa wa Sala (Taa Inayowaka Daima)', description: 'Ishara hai ya imani inayoungana kiroho na maelfu ya mishumaa kote ulimwenguni.' },
+      { category: 'Ibada ya Kanisa', title: 'Rozari Takatifu ya Tafakari', description: 'Matendo ya Rozari Takatifu yenye sauti ya kwaya na tafakari za kina.' },
+      { category: 'Wakati wa Neema', title: 'Novena ya Maombezi', description: 'Siku tisa mfululizo za sala ya udumifu kwa afya, familia na mahitaji mbalimbali.' },
+      { category: 'Sala ya Kila Siku', title: 'Kitabu cha Sala Binafsi (Asubuhi na Jioni)', description: 'Sala 12 za Msingi za Katekisimu ya Kanisa Katoliki kwa maandishi makubwa.' },
+      { category: 'Upendo Hai', title: 'Ukuta wa Jumuiya na Maombezi', description: 'Nafasi ya kidugu ya kukabidhi nia na kuungana na sala za wengine.' },
+      { category: 'Ulinzi Mtakatifu', title: 'Walinzi na Mfuko wa Kidugu', description: 'Msaada wa hisani unaotegemeza madhabahu katika maeneo ya vita na dhiki.' }
+    ]
+  },
+  hr: {
+    badge: 'Vodič i Smisao Svetišta · LumenPax',
+    title: 'Sveti Znakovi Molitve i Njihov Smisao',
+    subtitle: 'Liturgijska i duhovna svrha svakog elementa u vašem svetištu',
+    closeBtn: 'Zatvori',
+    actionBtn: 'Uđi u Molitvu',
+    audioBadge: 'Liturgijski audio dostupan',
+    tools: [
+      { category: 'Liturgijsko Središte', title: 'Oltar i Sveti Triptih', description: 'Pod Kristovim uskrsnim križem ugošćuje vašeg Sveca Zaštitnika i Blaženu Djevicu Mariju.' },
+      { category: 'Zavjetno Zajedništvo', title: 'Molitvena Svijeća (Vječno Svjetlo)', description: 'Živi znak vjere u duhovnom zajedništvu s tisućama svijeća vjernika diljem svijeta.' },
+      { category: 'Kanonska Pobožnost', title: 'Razmatrana Sveta Krunica', description: 'Kanonski niz otajstava sa zlatnim zrncima i kornim liturgijskim pjevanjem.' },
+      { category: 'Vrijeme Milosti', title: 'Devetnica Zagovora', description: 'Devet dana ustrajne molitve za obitelj, zdravlje ili posebne potrebe.' },
+      { category: 'Svakodnevna Molitva', title: 'Osobni Molitvenik (Zora i Sumrak)', description: 'Pregledan krupni tekst s 12 Temeljnih Molitava Katekizma Katoličke Crkve.' },
+      { category: 'Živa Ljubav', title: 'Zid Zajednice i Zagovora', description: 'Bratski prostor za povjeravanje nakana i povezivanje u lancu molitve.' },
+      { category: 'Sveta Skrb', title: 'Kustodija i Bratski Fond', description: 'Anonimna potpora koja održava oltare u kriznim i ratom pogođenim područjima.' }
+    ]
+  },
+  ht: {
+    badge: 'Gid ak Sans Santuè a · LumenPax',
+    title: 'Eleman Sakre Lapriyè ak Sans Yo',
+    subtitle: 'Objektif litijik ak espirityèl chak eleman nan lotèl ou a',
+    closeBtn: 'Fèmen',
+    actionBtn: 'Antre nan Lapriyè',
+    audioBadge: 'Odyo litijik disponib',
+    tools: [
+      { category: 'Sant Litijik', title: 'Lotèl ak Triptik Sakre a', description: 'Anba Lakwa Pak Kris la, li akeyi Sen Patwon ou ak Manman Mari kòm entèsesè chak jou.' },
+      { category: 'Kominon Votif', title: 'Bout Chandel Lapriyè (Limyè Kontinye)', description: 'Yon siy vivan lafwa ki ini espirityèlman avèk milye chandel kwayan atravè mond lan.' },
+      { category: 'Devosyon Legliz la', title: 'Chaplè Sen Medite', description: 'Misteri chaplè yo ak grenn an lò, koral litijik ak tèks an kreyòl ak laten.' },
+      { category: 'Tan Gras', title: 'Nevenn Entèsesyon', description: 'Nèf jou lapriyè san rete pou fanmi, lasante oswa bezwen ijan.' },
+      { category: 'Lapriyè Chak Jou', title: 'Liv Priyè Pèsonèl (Maten ak Aswè)', description: 'Gwo lèt klè avèk 12 Priyè Fondamantal Katechis Legliz Katolik la.' },
+      { category: 'Karite Vivan', title: 'Mi Kominote ak Entèsesyon', description: 'Espas fratènèl pou depoze entansyon ou epi lapriyè ansanm ak frè ak sè yo.' },
+      { category: 'Pwoteksyon Sakre', title: 'Koustòd ak Fon Fratènèl', description: 'Soutyen san non ki kenbe limen lotèl frè ak sè nou yo nan zòn lagè ak kriz.' }
+    ]
   }
 };
 
@@ -447,10 +566,10 @@ export default function ToolsGuideModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-black/10 dark:border-white/10 shadow-xs"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/10 dark:bg-white/20 hover:bg-black/20 dark:hover:bg-white/30 text-zinc-900 dark:text-zinc-100 flex items-center justify-center transition-colors cursor-pointer shrink-0 border border-black/15 dark:border-white/25 shadow-xs"
             aria-label={t.closeBtn}
           >
-            <X size={18} />
+            <X size={18} strokeWidth={2.5} />
           </button>
         </div>
 

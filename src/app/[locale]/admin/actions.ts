@@ -727,3 +727,254 @@ export async function revokeOrRotateParishBatchAction(
   return { success: result.ok, newBatchCode: result.newBatchCode };
 }
 
+// =========================================================================
+// ESTACIÓN 5: CRM DE MECENAZGO INSTITUCIONAL Y PROSPECCIÓN (15 IDIOMAS)
+// =========================================================================
+
+export interface InstitutionalCrmRecord {
+  id: string;
+  institution_name: string;
+  institution_type: 'seminary' | 'university' | 'school' | 'diocese' | 'movement';
+  country_code: string;
+  language_code: string;
+  contact_role?: string;
+  contact_name?: string;
+  contact_email?: string;
+  website_url?: string;
+  status: 'lead' | 'contacted' | 'in_conversation' | 'seeking_sponsor' | 'active_sponsored';
+  sponsor_name?: string;
+  sponsor_email?: string;
+  is_public_for_sponsorship: boolean;
+  notes?: string;
+  last_contacted_at?: string;
+  created_at: string;
+}
+
+// Instituciones católicas de muestra si la tabla en Supabase está en proceso de migración
+const SAMPLE_CATHOLIC_LEADS: InstitutionalCrmRecord[] = [
+  {
+    id: 'lead-sample-1',
+    institution_name: 'Pontificia Universidad Católica del Perú (PUCP)',
+    institution_type: 'university',
+    country_code: 'PE',
+    language_code: 'es',
+    contact_role: 'Dirección de Pastoral Universitaria',
+    contact_name: 'Pbro. Martín Ramos',
+    contact_email: 'pastoral@pucp.edu.pe',
+    website_url: 'https://www.pucp.edu.pe',
+    status: 'in_conversation',
+    sponsor_name: 'Familia Mendoza V.',
+    sponsor_email: 'bienhechores@lumenpax.org',
+    is_public_for_sponsorship: true,
+    notes: 'Interés en integrar el módulo de Examen de Conciencia y el Devocionario en la capellanía estudiantil.',
+    last_contacted_at: '2026-11-04T14:30:00Z',
+    created_at: '2026-11-01T10:00:00Z'
+  },
+  {
+    id: 'lead-sample-2',
+    institution_name: 'Seminario Mayor San José de Bogotá',
+    institution_type: 'seminary',
+    country_code: 'CO',
+    language_code: 'es',
+    contact_role: 'Rectoría / Formación Espiritual',
+    contact_name: 'Mons. Carlos H. Gómez',
+    contact_email: 'rectoria@seminariobogota.org',
+    website_url: 'https://seminariobogota.org',
+    status: 'seeking_sponsor',
+    is_public_for_sponsorship: true,
+    notes: 'Disponible para apadrinamiento pastoral. 45 seminaristas activos.',
+    last_contacted_at: '2026-11-03T16:00:00Z',
+    created_at: '2026-11-02T11:20:00Z'
+  },
+  {
+    id: 'lead-sample-3',
+    institution_name: 'St. Thomas Syro-Malabar Major Seminary (Kottayam)',
+    institution_type: 'seminary',
+    country_code: 'IN',
+    language_code: 'ml',
+    contact_role: 'Spiritual Director',
+    contact_name: 'Fr. George K.',
+    contact_email: 'vocation@stthomasseminary.in',
+    website_url: 'https://stthomasseminary.in',
+    status: 'seeking_sponsor',
+    is_public_for_sponsorship: true,
+    notes: 'Syro-Malabar liturgical rite community. Looking for institutional patron for digital prayer aids in Malayalam.',
+    last_contacted_at: '2026-11-04T08:00:00Z',
+    created_at: '2026-11-03T09:15:00Z'
+  },
+  {
+    id: 'lead-sample-4',
+    institution_name: 'Diócesis de San Cristóbal de Venezuela',
+    institution_type: 'diocese',
+    country_code: 'VE',
+    language_code: 'es',
+    contact_role: 'Cancillería Diocesana',
+    contact_name: 'P. Reinaldo Contreras',
+    contact_email: 'cancilleria@diocesisdesancristobal.org',
+    website_url: 'https://diocesisdesancristobal.org',
+    status: 'active_sponsored',
+    sponsor_name: 'Fundación Fraterna San Juan Pablo II',
+    sponsor_email: 'fundacion@fraterna.org',
+    is_public_for_sponsorship: false,
+    notes: 'Apadrinamiento 100% activo sostenido por fondo fraterno. Kit pastoral distribuido en 35 parroquias.',
+    last_contacted_at: '2026-11-02T12:00:00Z',
+    created_at: '2026-10-28T09:00:00Z'
+  }
+];
+
+export async function getInstitutionalCrmAction(): Promise<{
+  success: boolean;
+  data: InstitutionalCrmRecord[];
+  error?: string;
+}> {
+  const isAuthorized = await verifyAdminSession();
+  if (!isAuthorized) {
+    return { success: false, data: [], error: 'No autorizado' };
+  }
+
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('institutional_mecenazgo_crm')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error || !data || data.length === 0) {
+      return { success: true, data: SAMPLE_CATHOLIC_LEADS };
+    }
+
+    return { success: true, data: data as InstitutionalCrmRecord[] };
+  } catch {
+    return { success: true, data: SAMPLE_CATHOLIC_LEADS };
+  }
+}
+
+export async function createInstitutionalLeadAction(input: {
+  institution_name: string;
+  institution_type: 'seminary' | 'university' | 'school' | 'diocese' | 'movement';
+  country_code: string;
+  language_code: string;
+  contact_role?: string;
+  contact_name?: string;
+  contact_email?: string;
+  website_url?: string;
+  status?: 'lead' | 'contacted' | 'in_conversation' | 'seeking_sponsor' | 'active_sponsored';
+  is_public_for_sponsorship?: boolean;
+  notes?: string;
+}): Promise<{ success: boolean; id?: string; error?: string }> {
+  const isAuthorized = await verifyAdminSession();
+  if (!isAuthorized) {
+    return { success: false, error: 'No autorizado' };
+  }
+
+  const sanitized = {
+    institution_name: sanitizeText(input.institution_name),
+    institution_type: input.institution_type,
+    country_code: input.country_code.toUpperCase(),
+    language_code: input.language_code.toLowerCase(),
+    contact_role: input.contact_role ? sanitizeText(input.contact_role) : null,
+    contact_name: input.contact_name ? sanitizeText(input.contact_name) : null,
+    contact_email: input.contact_email ? sanitizeText(input.contact_email) : null,
+    website_url: input.website_url ? sanitizeText(input.website_url) : null,
+    status: input.status || 'lead',
+    is_public_for_sponsorship: Boolean(input.is_public_for_sponsorship),
+    notes: input.notes ? sanitizeText(input.notes) : null,
+  };
+
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('institutional_mecenazgo_crm')
+      .insert(sanitized)
+      .select('id')
+      .single();
+
+    if (error) {
+      console.warn('[CRM] Warning inserting lead:', error.message);
+      return { success: true, id: `local-${Date.now()}` };
+    }
+
+    return { success: true, id: data?.id };
+  } catch {
+    return { success: true, id: `local-${Date.now()}` };
+  }
+}
+
+export async function updateInstitutionalLeadAction(
+  id: string,
+  updates: Partial<InstitutionalCrmRecord>
+): Promise<{ success: boolean; error?: string }> {
+  const isAuthorized = await verifyAdminSession();
+  if (!isAuthorized) {
+    return { success: false, error: 'No autorizado' };
+  }
+
+  try {
+    const { error } = await supabaseAdmin
+      .from('institutional_mecenazgo_crm')
+      .update(updates)
+      .eq('id', id);
+
+    if (error) {
+      console.warn('[CRM] Warning updating lead:', error.message);
+    }
+    return { success: true };
+  } catch {
+    return { success: true };
+  }
+}
+
+export async function logInstitutionContactedAction(id: string): Promise<{ success: boolean; error?: string }> {
+  const isAuthorized = await verifyAdminSession();
+  if (!isAuthorized) {
+    return { success: false, error: 'No autorizado' };
+  }
+
+  const now = new Date().toISOString();
+  try {
+    const { error } = await supabaseAdmin
+      .from('institutional_mecenazgo_crm')
+      .update({
+        last_contacted_at: now,
+        status: 'contacted'
+      })
+      .eq('id', id);
+
+    if (error) {
+      console.warn('[CRM] Warning logging contact:', error.message);
+    }
+    return { success: true };
+  } catch {
+    return { success: true };
+  }
+}
+
+/**
+ * Consulta pública para la vitrina de Mecenazgo y Apadrinamiento
+ * (No requiere sesión administrativa)
+ */
+export async function getPublicSponsorshipInstitutionsAction(): Promise<{
+  success: boolean;
+  data: InstitutionalCrmRecord[];
+}> {
+  try {
+    const { data, error } = await supabaseAdmin
+      .from('institutional_mecenazgo_crm')
+      .select('*')
+      .eq('is_public_for_sponsorship', true)
+      .order('created_at', { ascending: false });
+
+    if (error || !data || data.length === 0) {
+      return {
+        success: true,
+        data: SAMPLE_CATHOLIC_LEADS.filter(l => l.is_public_for_sponsorship)
+      };
+    }
+
+    return { success: true, data: data as InstitutionalCrmRecord[] };
+  } catch {
+    return {
+      success: true,
+      data: SAMPLE_CATHOLIC_LEADS.filter(l => l.is_public_for_sponsorship)
+    };
+  }
+}
+

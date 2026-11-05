@@ -58,7 +58,9 @@ import {
   Star,
   Download,
   Zap,
+  Handshake,
 } from 'lucide-react';
+import EstacionMecenazgoCrm from '@/components/admin/EstacionMecenazgoCrm';
 
 interface SaintAdminItem {
   id: string;
@@ -128,7 +130,7 @@ const INITIAL_DEVOTION_FORM: NewDevotionForm = {
   translations: INITIAL_TRANSLATIONS,
 };
 
-type AdminStationTab = 'difusion' | 'moderacion' | 'llaves' | 'telemetria_santoral';
+type AdminStationTab = 'difusion' | 'moderacion' | 'llaves' | 'telemetria_santoral' | 'mecenazgo_crm';
 
 export default function BunkerAdminPage() {
   const params = useParams();
@@ -904,6 +906,19 @@ export default function BunkerAdminPage() {
             <BarChart3 size={16} />
             <span>4. Telemetría & Santoral</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('mecenazgo_crm')}
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
+              activeTab === 'mecenazgo_crm'
+                ? 'bg-[#D4AF37] text-black shadow-md font-bold'
+                : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            <Handshake size={16} />
+            <span>5. Prospección, Mecenazgo & Secretaría (15 Idiomas)</span>
+          </button>
         </nav>
 
         {/* ================================================================= */}
@@ -1628,6 +1643,13 @@ export default function BunkerAdminPage() {
               </div>
             )}
           </section>
+        )}
+
+        {/* ================================================================= */}
+        {/* ESTACIÓN 5: PROSPECCIÓN, MECENAZGO & SECRETARÍA (15 IDIOMAS)       */}
+        {/* ================================================================= */}
+        {activeTab === 'mecenazgo_crm' && (
+          <EstacionMecenazgoCrm />
         )}
       </div>
 

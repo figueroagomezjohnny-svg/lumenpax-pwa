@@ -20,7 +20,7 @@ const COUNTRY_TO_LOCALE: Record<string, SupportedLocale> = {
   FR: 'fr', MC: 'fr', BE: 'fr', LU: 'fr', SN: 'fr', CI: 'fr', CD: 'fr',
   CG: 'fr', CM: 'fr', MG: 'fr', ML: 'fr', BF: 'fr', NE: 'fr', GN: 'fr',
   RW: 'fr', TD: 'fr', BI: 'fr', BJ: 'fr', TG: 'fr', CF: 'fr', GA: 'fr',
-  DJ: 'fr', KM: 'fr', HT: 'fr',
+  DJ: 'fr', KM: 'fr',
 
   // Polski (pl)
   PL: 'pl',
@@ -31,10 +31,31 @@ const COUNTRY_TO_LOCALE: Record<string, SupportedLocale> = {
   // Tagalog (tl)
   PH: 'tl',
 
+  // Bahasa Indonesia (id)
+  ID: 'id',
+
+  // Tiếng Việt (vi)
+  VN: 'vi',
+
+  // 한국어 - Korean (ko)
+  KR: 'ko',
+
+  // Kiswahili (sw)
+  KE: 'sw', TZ: 'sw', UG: 'sw',
+
+  // Hrvatski (hr)
+  HR: 'hr', BA: 'hr',
+
+  // Kreyòl Ayisyen (ht)
+  HT: 'ht',
+
+  // Malayalam (ml) - India (especialmente Kerala / Rito Siro-Malabar y Siro-Malankara)
+  // Nota: IN por defecto mapea a inglés o malayalam si se especifica en headers
+
   // English (en)
   US: 'en', GB: 'en', CA: 'en', AU: 'en', NZ: 'en', IE: 'en', ZA: 'en',
   JM: 'en', BS: 'en', BB: 'en', TT: 'en', GY: 'en', BZ: 'en', MT: 'en',
-  SG: 'en', IN: 'en', NG: 'en', KE: 'en', GH: 'en', UG: 'en'
+  SG: 'en', IN: 'en', NG: 'en', GH: 'en'
 };
 
 /**

@@ -221,7 +221,19 @@
     "copied": "Copiata",
     "close": "Chiudi",
     "dialog_qr_label": "Scansiona per salvare o trasferire la tua chiave",
-    "dialog_privileges_active": "Privilegi Silenziosi attivati su questo altare:"
+    "dialog_privileges_active": "Privilegi Silenziosi attivati su questo altare:",
+    "beta_notice_title": "AVVISO VERSIONE BETA",
+    "beta_notice_desc": "LumenPax si trova attualmente nella Versione Beta Fondazionale. Tutti gli strumenti sono al 100% gratuiti e le donazioni rimangono temporaneamente chiuse fino alla Versione 1.0.",
+    "voluntary_contribution_title": "Sostegno e Contributi Volontari",
+    "voluntary_contribution_desc": "Questo santuario è libero e aperto a tutti. Se desideri aiutarci a sostenerlo, puoi fare un'offerta volontaria nella frequenza più comoda per te.",
+    "voluntary_contribution_clarification": "Il contributo volontario non conferisce privilegi funzionali, ma solo un Riconoscimento Simbolico di Custode.",
+    "voluntary_contribution_beta_btn": "[ Ricezione Donazioni Chiusa in Versione Beta — Disponibile nella Versione 1.0 ]",
+    "mecenazgo_title": "Mecenatismo e Adozione di Istituzioni Cattoliche",
+    "mecenazgo_desc": "Il Mecenatismo permette a benefattori di sostenere LumenPax in Seminari, Università Cattoliche e Parrocchie.",
+    "mecenazgo_btn": "[ Richiedi Informazioni o Candita Mecenatismo ]",
+    "pastoral_kit_title": "Kit Pastorale per Sacerdoti, Parrocchie e Diocesi",
+    "pastoral_kit_desc": "Genera un link per i gruppi WhatsApp della parrocchia e una locandina stampabile con codice QR.",
+    "pastoral_kit_btn": "Visualizza Locandina Stampabile"
   },
   "Rosary": {
     "play_choral": "Riproduci Rosario in Audio Corale",

@@ -27,7 +27,14 @@ const INTERCESSION_FALLBACKS: Record<SupportedLocale, string> = {
   pl: 'Wstawiennictwo',
   de: 'Fürbitte',
   tl: 'Pamamagitan',
-  es: 'Intercesión'
+  es: 'Intercesión',
+  ml: 'മധ്യസ്ഥത',
+  id: 'Doa Syafaat',
+  vi: 'Cầu thay',
+  ko: '전구 기도',
+  sw: 'Maombezi',
+  hr: 'Zagovor',
+  ht: 'Lapriyè Entècesyon',
 };
 
 function getMobileNavItemClassName(isActive: boolean): string {

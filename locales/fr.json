@@ -221,7 +221,19 @@
     "copied": "Copiée",
     "close": "Fermer",
     "dialog_qr_label": "Scannez pour sauvegarder ou transférer votre clé",
-    "dialog_privileges_active": "Privilèges Silencieux activés sur cet autel :"
+    "dialog_privileges_active": "Privilèges Silencieux activés sur cet autel :",
+    "beta_notice_title": "AVIS DE VERSION BÊTA",
+    "beta_notice_desc": "LumenPax est actuellement en Version Bêta Fondationnelle. Tous les outils du sanctuaire sont 100% libres et le module de don reste fermé jusqu'à la Version 1.0.",
+    "voluntary_contribution_title": "Soutien et Dons Volontaires",
+    "voluntary_contribution_desc": "Ce sanctuaire est libre et ouvert à tous. Vous pouvez apporter une contribution volontaire selon vos possibilités.",
+    "voluntary_contribution_clarification": "Le don n'accorde aucun avantage fonctionnel, uniquement une Reconnaissance Symbolique de Custode.",
+    "voluntary_contribution_beta_btn": "[ Réception de Dons Fermée en Version Bêta — Disponible en Version 1.0 ]",
+    "mecenazgo_title": "Mécénat et Parrainage d'Institutions Catholiques",
+    "mecenazgo_desc": "Le Mécénat permet de parrainer la présence de LumenPax dans les Séminaires, Écoles et Paroisses.",
+    "mecenazgo_btn": "[ Demander des Renseignements ou Proposer un Mécénat ]",
+    "pastoral_kit_title": "Kit Pastoral Exclusif pour Prêtres et Paroisses",
+    "pastoral_kit_desc": "Générez un lien pour WhatsApp et une affiche imprimable avec QR Code pour l'église.",
+    "pastoral_kit_btn": "Voir l'Affiche Imprimable"
   },
   "Rosary": {
     "play_choral": "Écouter le Rosaire en Audio Choral",

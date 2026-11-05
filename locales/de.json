@@ -221,7 +221,19 @@
     "copied": "Kopiert",
     "close": "Schließen",
     "dialog_qr_label": "Scannen, um deinen Schlüssel zu sichern oder zu übertragen",
-    "dialog_privileges_active": "Stille Gnadenrechte auf diesem Altar aktiviert:"
+    "dialog_privileges_active": "Stille Gnadenrechte auf diesem Altar aktiviert:",
+    "beta_notice_title": "HINWEIS ZUR BETA-VERSION",
+    "beta_notice_desc": "LumenPax befindet sich in der grundlegenden Beta-Version. Alle Werkzeuge sind 100% frei zugänglich. Spenden sind bis Version 1.0 geschlossen.",
+    "voluntary_contribution_title": "Förderung & Freiwillige Beiträge",
+    "voluntary_contribution_desc": "Dieses Heiligtum ist für alle offen. Freiwillige Beiträge halten dieses Werk am Leben.",
+    "voluntary_contribution_clarification": "Freiwillige Beiträge gewähren keine Funktionsvorteile, sondern symbolische Hüter-Anerkennung.",
+    "voluntary_contribution_beta_btn": "[ Spendenempfang in Beta geschlossen — Verfügbar ab Version 1.0 ]",
+    "mecenazgo_title": "Mäzenatentum für Katholische Institutionen",
+    "mecenazgo_desc": "Direkte Patenschaft für Priesterseminare, katholische Schulen und Pfarreien.",
+    "mecenazgo_btn": "[ Informationen anfordern oder Patenschaft anmelden ]",
+    "pastoral_kit_title": "Pastorales Kit für Priester und Pfarreien",
+    "pastoral_kit_desc": "Erstellen Sie WhatsApp-Einladungslinks und druckbare Aushänge mit QR-Code für den Schaukasten.",
+    "pastoral_kit_btn": "Druckfähigen Aushang ansehen"
   },
   "Rosary": {
     "play_choral": "Rosenkranz mit Chor-Audio abspielen",

@@ -221,7 +221,19 @@
     "copied": "Nakopya",
     "close": "Isara",
     "dialog_qr_label": "I-scan upang i-backup o ilipat ang iyong susi",
-    "dialog_privileges_active": "Mga Tahimik na Pribilehiyo na aktibo sa dambanang ito:"
+    "dialog_privileges_active": "Mga Tahimik na Pribilehiyo na aktibo sa dambanang ito:",
+    "beta_notice_title": "PAUNAWA SA BERSYONG BETA",
+    "beta_notice_desc": "Ang LumenPax ay kasalukuyang nasa Bersyong Beta. Lahat ng gamit sa dambana ay 100% libre at sarado ang donasyon hanggang Bersyon 1.0.",
+    "voluntary_contribution_title": "Pangangalaga at Kusang-loob na Pag-aambag",
+    "voluntary_contribution_desc": "Bukas ang santuwaryong ito para sa lahat. Maaari kang mag-ambag nang kusa ayon sa iyong kakayahan.",
+    "voluntary_contribution_clarification": "Walang dagdag na pribilehiyo ang ambag kundi Simbolikong Pagkilala bilang Tagapangalaga.",
+    "voluntary_contribution_beta_btn": "[ Sarado ang Donasyon sa Bersyong Beta — Magagamit sa Bersyon 1.0 ]",
+    "mecenazgo_title": "Pagtangkilik sa mga Katolikong Institusyon",
+    "mecenazgo_desc": "Pagtustos ng mga tagatangkilik sa mga Seminaryo, Kolehiyo, at Parokya.",
+    "mecenazgo_btn": "[ Humiling ng Impormasyon ukol sa Pagtangkilik ]",
+    "pastoral_kit_title": "Kagamitang Pastoral para sa mga Pari at Parokya",
+    "pastoral_kit_desc": "Lumikha ng link para sa WhatsApp at maiimprintang poster na may QR Code para sa pisara ng simbahan.",
+    "pastoral_kit_btn": "Tingnan ang Maiimprintang Poster"
   },
   "Rosary": {
     "play_choral": "I-play ang Rosaryo na may Kasaliw na Koro",

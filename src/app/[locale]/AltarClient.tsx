@@ -327,11 +327,7 @@ export default function AltarClient({
   const [isSaintSearchPending, startSaintSearchTransition] = useTransition();
 
   const resetScrollToAltar = useCallback(() => {
-    if (typeof window === 'undefined') return;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }, 120);
+    // Preservar la posición de scroll del usuario de forma natural, sin saltos forzados a la cabecera
   }, []);
 
   const handleCloseSaintPicker = useCallback(() => {
@@ -1072,19 +1068,68 @@ export default function AltarClient({
       return;
     }
 
-     // Paso 1 del ritual: el Cirio vincula la intención y presenta la ventana de recordatorio / confirmación antes de volver al altar a encenderlo
+     // Ritual del Cirio: Encendido directo solemne, persistencia de intención y confirmación
      if (pendingAction === 'cirio') {
-       setCandleLinked({ id: Date.now().toString(), text, category: newCat });
+       const intentionId = Date.now().toString();
+       triggerTactileFeedback(60);
+       setIsCandleLit(true);
+       saveAltarCookie({ isCandleLit: true });
+
+       const candleDurationMs = 9 * 24 * 60 * 60 * 1000;
+       const expiresAt = new Date(Date.now() + candleDurationMs).toISOString();
+
+       const newIntention: PersonalIntention = {
+         id: intentionId,
+         type: 'cirio',
+         category: newCat,
+         text,
+         date: new Date().toISOString(),
+         expiresAt
+       };
+
+       try {
+         let saved: PersonalIntention[] = [];
+         try {
+           const raw = JSON.parse(localStorage.getItem('personal_intentions') || '[]');
+           if (Array.isArray(raw)) saved = raw;
+         } catch {
+           saved = [];
+         }
+         const updated = [...saved.filter(i => i.type !== 'cirio'), newIntention];
+         localStorage.setItem('personal_intentions', JSON.stringify(updated));
+         localStorage.setItem('lumenpax_personal_intentions', JSON.stringify(updated));
+         setPersonalIntentions(updated);
+         localStorage.setItem('lumenpax_active_cirio_intention', text);
+       } catch {}
+
+       let token = safeGetItem('lumenpax_user_token');
+       if (!token) {
+         token = typeof crypto !== 'undefined' && crypto.randomUUID
+           ? crypto.randomUUID()
+           : 'lumenpax_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
+         safeSetItem('lumenpax_user_token', token);
+       }
+
+       lightCandleAction({ user_token: token, customCountry: country })
+         .then((res) => {
+           if (res && res.success) {
+             setActiveCandlesCount(prev => prev + 1);
+           }
+         })
+         .catch(() => {});
+
+       bindCandleToIntention(text);
+       setCandleLinked({ id: intentionId, text, category: newCat });
        setIntentionsSheetOpen(false);
        setNewText("");
        setSaveError(null);
+
        setCalendarConfirmation({
          isOpen: true,
          type: 'cirio',
-         title: dict?.Altar?.candle_lit_title || "Cirio Encendido en tu Altar",
+         title: dict?.Altar?.candle_lit_title || "🔥 Cirio Encendido en tu Altar",
          description: text,
        });
-       resetScrollToAltar();
        return;
      }
 
@@ -2702,7 +2747,6 @@ export default function AltarClient({
                 router.push(`/${locale}/novena`);
               }
               setCalendarConfirmation(null);
-              resetScrollToAltar();
             }} 
           />
           
@@ -2713,7 +2757,6 @@ export default function AltarClient({
                   router.push(`/${locale}/novena`);
                 }
                 setCalendarConfirmation(null);
-                resetScrollToAltar();
               }} 
               className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
               aria-label={dict?.Accessibility?.close_dialog || "Cerrar"}
@@ -2724,7 +2767,7 @@ export default function AltarClient({
             <div className="flex items-center gap-2.5 mb-2">
               <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
                 {calendarConfirmation.type === 'cirio' ? (
-                  <Flame size={20} />
+                  <Flame size={20} className="text-amber-500 fill-amber-500 animate-pulse" />
                 ) : (
                   <CalendarClock size={20} />
                 )}
@@ -2732,12 +2775,12 @@ export default function AltarClient({
               <div>
                 <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-xl font-bold">
                   {calendarConfirmation.type === 'cirio'
-                    ? (dict?.Altar?.candle_prepared_title || "Ofrenda de Oración para tu Altar")
+                    ? "🔥 Cirio Encendido en tu Altar"
                     : (dict?.Altar?.novena_started_title || "Novenario Encomendado")}
                 </h3>
                 <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-medium">
                   {calendarConfirmation.type === 'cirio'
-                    ? "Tu ofrenda está lista para encenderse ante el Señor y los santos"
+                    ? "Tu ofrenda está encendida ante el Señor y los santos · 9 días de lámpara continua"
                     : "9 días de oración constante"}
                 </span>
               </div>
@@ -2777,23 +2820,21 @@ export default function AltarClient({
                 <span>{dict?.Reminders?.activate_btn ? dict.Reminders.activate_btn.replace(/^\[\s*|\s*\]$/g, '') : "🔔 Activar recordatorio en la app"}</span>
               </button>
 
-              {/* Botón Principal: Encender en Altar / Comenzar Novena */}
+              {/* Botón Principal: Permanecer en Oración / Comenzar Novena */}
               <button
                 type="button"
                 onClick={() => {
                   if (calendarConfirmation.type === 'cirio') {
-                    handleDirectCandleLight();
                     setCalendarConfirmation(null);
                   } else if (calendarConfirmation.type === 'novena') {
                     router.push(`/${locale}/novena`);
                     setCalendarConfirmation(null);
-                    resetScrollToAltar();
                   }
                 }}
                 className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-transform active:scale-95 shadow-md flex items-center justify-center cursor-pointer gap-2"
               >
                 {calendarConfirmation.type === 'cirio' 
-                  ? "🔥 Encender Cirio en mi Altar →" 
+                  ? "✓ Permanecer en Oración ante el Altar" 
                   : (dict?.Altar?.go_to_novena || "Comenzar la Oración de la Novena")}
               </button>
             </div>
