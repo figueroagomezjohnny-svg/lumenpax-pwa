@@ -638,3 +638,17 @@ export async function checkServerSemanticModeration(
 
   return { flagged: false };
 }
+
+/**
+ * Sanitiza textos públicos o parámetros de URL (nombres de parroquia, sacerdotes, etc.)
+ * eliminando etiquetas HTML, caracteres de control y acotando longitud máxima para prevenir inyecciones.
+ */
+export function sanitizeText(input: string | null | undefined, maxLength = 120): string {
+  if (!input) return '';
+  return input
+    .replace(/<[^>]*>/g, '')
+    .replace(/[\x00-\x1F\x7F]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, maxLength);
+}

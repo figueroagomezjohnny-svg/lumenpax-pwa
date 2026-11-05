@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
-import { supabaseAdmin, generateLumenKey, CUSTODIO_MAX_KEYS, releaseKeysForConvertedBeneficiary } from '@/lib/custodyKeys';
+import { supabaseAdmin, generateLumenKey, UNLIMITED_KEYS, releaseKeysForConvertedBeneficiary } from '@/lib/custodyKeys';
 import { isValidUserToken } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
@@ -254,7 +254,7 @@ export async function POST(request: Request) {
           restoration_key: finalKey,
           is_active: true,
           role: 'custodian',
-          max_keys: CUSTODIO_MAX_KEYS,
+          max_keys: UNLIMITED_KEYS,
           valid_until: validUntilDate,
           preferences_json: updatedPrefs,
         })
@@ -265,7 +265,7 @@ export async function POST(request: Request) {
         return new Response('Database error during custodian update', { status: 500 });
       }
     } else {
-      // Crear nuevo registro de Custodio Titular con 15 llaves
+      // Crear nuevo registro de Custodio de Honor con invitaciones ilimitadas
       finalKey = generateLumenKey();
 
       const { error: insertError } = await supabaseAdmin
@@ -275,14 +275,14 @@ export async function POST(request: Request) {
           restoration_key: finalKey,
           is_active: true,
           role: 'custodian',
-          max_keys: CUSTODIO_MAX_KEYS,
+          max_keys: UNLIMITED_KEYS,
           redeemed_keys: 0,
           valid_until: validUntilDate,
           preferences_json: {
             synced_at: new Date().toISOString(),
             processed_payments: [paymentId],
             last_payment_at: new Date().toISOString(),
-            plan: 'custodian_15_keys',
+            plan: 'custodian_unlimited_keys',
             amount_usd: 10.0,
           },
         });
@@ -317,14 +317,14 @@ export async function POST(request: Request) {
       // Registro de telemetría no bloqueante
     }
 
-    console.log(`[Webhooks/Payments] ✓ Custodio activado automáticamente con éxito. Llave: ${finalKey} (${CUSTODIO_MAX_KEYS} llaves)`);
+    console.log(`[Webhooks/Payments] ✓ Custodio activado automáticamente con éxito. Llave: ${finalKey} (Invitaciones Ilimitadas)`);
 
     return NextResponse.json({
       ok: true,
       activated: true,
       key: finalKey,
       role: 'custodian',
-      max_keys: CUSTODIO_MAX_KEYS,
+      max_keys: UNLIMITED_KEYS,
       valid_until: validUntilDate,
     });
   } catch (err: unknown) {

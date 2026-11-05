@@ -9,8 +9,7 @@ import {
 import {
   generateLumenKey,
   generateParishKey,
-  CUSTODIO_MAX_KEYS,
-  PARISH_MAX_KEYS,
+  UNLIMITED_KEYS,
 } from '@/lib/custodyKeys';
 import { sanitizeText } from '@/lib/security';
 
@@ -290,7 +289,7 @@ export async function generatePastoralKeyAction() {
       .insert({
         restoration_key: key,
         role: 'parish',
-        max_keys: PARISH_MAX_KEYS,
+        max_keys: UNLIMITED_KEYS,
         redeemed_keys: 0,
         is_active: true,
       });
@@ -305,12 +304,12 @@ export async function generatePastoralKeyAction() {
 Con alegría y gratitud por su ministerio sacerdotal y parroquial, le hacemos entrega de su Llave de Acceso Parroquial para LumenPax:
 
 LLAVE PARROQUIAL: ${key}
-Privilegio: Ministerio Sacerdotal & Parroquias (50 Llaves de Acompañamiento)
+Privilegio: Ministerio Sacerdotal & Parroquias (Invitaciones Fraternas Ilimitadas y Kit de Cartelera QR)
 
 Instrucciones para activar su Altar Parroquial:
 1. Ingrese desde su dispositivo a: https://lumenpax.com/es/ajustes
 2. En la sección «Restaurar mi Altar», introduzca su llave: ${key}
-3. Su Altar quedará respaldado anónimamente y dispondrá de 50 llaves de acompañamiento para bendecir a feligreses y enfermos de su comunidad.
+3. Su Altar quedará respaldado anónimamente y dispondrá de invitaciones ilimitadas y afiches con código QR para bendecir a feligreses y enfermos de su comunidad.
 
 En comunión fraterna de oraciones,
 Equipo de Custodios de LumenPax
@@ -320,7 +319,7 @@ buzon@lumenpax.com`;
       success: true,
       key,
       role: 'parish' as const,
-      max_keys: PARISH_MAX_KEYS,
+      max_keys: UNLIMITED_KEYS,
       emailTemplate,
     };
   } catch (err: unknown) {
@@ -350,7 +349,7 @@ export async function generateCustodianKeyAction() {
       .insert({
         restoration_key: key,
         role: 'custodian',
-        max_keys: CUSTODIO_MAX_KEYS,
+        max_keys: UNLIMITED_KEYS,
         redeemed_keys: 0,
         is_active: true,
       });
@@ -365,12 +364,12 @@ export async function generateCustodianKeyAction() {
 Agradecemos de corazón su generoso sostenimiento al santuario virtual y al Fondo Fraterno. Ponemos en sus manos su Llave de Custodio:
 
 LLAVE DE CUSTODIO: ${key}
-Privilegio: Custodio Titular (${CUSTODIO_MAX_KEYS} Llaves de Acompañamiento)
+Privilegio: Custodio de Honor (Invitaciones Fraternas Ilimitadas)
 
 Instrucciones de activación:
 1. Ingrese a https://lumenpax.com/es/ajustes
 2. En la sección «Restaurar mi Altar», introduzca su llave: ${key}
-3. Su Altar quedará respaldado y podrá crear Círculos Cerrados de Oración y entregar llaves a sus seres queridos.
+3. Su Altar quedará respaldado y podrá crear Círculos Cerrados de Oración y compartir invitaciones sin límites con sus seres queridos.
 
 En comunión de oraciones,
 Equipo de Custodios de LumenPax
@@ -380,7 +379,7 @@ buzon@lumenpax.com`;
       success: true,
       key,
       role: 'custodian' as const,
-      max_keys: CUSTODIO_MAX_KEYS,
+      max_keys: UNLIMITED_KEYS,
       emailTemplate,
     };
   } catch (err: unknown) {

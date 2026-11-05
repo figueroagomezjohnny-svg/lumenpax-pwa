@@ -8,7 +8,8 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, User, Search, Pencil, MapPin, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, HelpCircle } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, User, Search, Pencil, MapPin, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, HelpCircle, Church } from 'lucide-react';
+import { sanitizeText } from '@/lib/moderation';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
 import { type DailyLiturgy } from '@/lib/liturgy';
@@ -348,6 +349,11 @@ export default function AltarClient({
   const [, setActiveCandlesCount] = useState<number>(0);
   const [personalIntentions, setPersonalIntentions] = useState<PersonalIntention[]>([]);
   const [showMissionaryNotice, setShowMissionaryNotice] = useState(false);
+
+  // Bienvenida pastoral y comunión eclesial comunitaria
+  const [parishWelcome, setParishWelcome] = useState<{ parish: string; priest?: string } | null>(null);
+  const [linkedParish, setLinkedParish] = useState<string | null>(null);
+  const [linkedPriest, setLinkedPriest] = useState<string | null>(null);
 
   // Ritual táctil de encendido del cirio (3.5s) y confesión
   const [candleHoldProgress, setCandleHoldProgress] = useState(0);
@@ -710,6 +716,27 @@ export default function AltarClient({
           shouldCleanUrl = true;
         }
 
+        // BIENVENIDA PASTORAL PARROQUIAL
+        const qOrigen = urlParams.get('origen');
+        const qParroquia = urlParams.get('parroquia');
+        const qSacerdote = urlParams.get('sacerdote');
+        if (qOrigen === 'parroquia' || qParroquia) {
+          const safeParish = sanitizeText(qParroquia);
+          const safePriest = sanitizeText(qSacerdote);
+          if (safeParish) {
+            localStorage.setItem('lumenpax_linked_parish', safeParish);
+            if (safePriest) {
+              localStorage.setItem('lumenpax_linked_priest', safePriest);
+            }
+            queueMicrotask(() => {
+              setParishWelcome({ parish: safeParish, priest: safePriest });
+              setLinkedParish(safeParish);
+              setLinkedPriest(safePriest);
+            });
+            shouldCleanUrl = true;
+          }
+        }
+
         if (shouldCleanUrl) {
           triggerSilentPreferencesBackup();
           window.history.replaceState({}, '', window.location.pathname);
@@ -732,6 +759,15 @@ export default function AltarClient({
           setNameInput(nameToSet);
         });
         saveAltarCookie({ userName: storedName });
+      }
+
+      const savedParish = localStorage.getItem('lumenpax_linked_parish');
+      const savedPriest = localStorage.getItem('lumenpax_linked_priest');
+      if (savedParish) {
+        queueMicrotask(() => {
+          setLinkedParish(savedParish);
+          if (savedPriest) setLinkedPriest(savedPriest);
+        });
       }
 
       // Ping silencioso en cada apertura del Altar para registrar actividad pastoral y reciclaje fraterno
@@ -824,13 +860,12 @@ export default function AltarClient({
         
         const candleIntention = parsed.find(item => item.type === 'cirio');
         if (candleIntention) {
-          const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || localStorage.getItem('lumenpax_is_custodio') === 'true');
           if (candleIntention.expiresAt) {
             const expDate = new Date(candleIntention.expiresAt);
             resolvedCandleLit = new Date() < expDate;
           } else if (candleIntention.date) {
-            // Retrocompatibilidad: 9 días para custodios / edición fundacional, 24 horas para usuarios generales
-            const duration = isCustodio ? 9 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
+            // Edición abierta y universal: 9 días de lámpara continua votiva para todo usuario
+            const duration = 9 * 24 * 60 * 60 * 1000;
             const expDate = new Date(new Date(candleIntention.date).getTime() + duration);
             resolvedCandleLit = new Date() < expDate;
           }
@@ -1115,8 +1150,8 @@ export default function AltarClient({
     setIsCandleLit(true);
     saveAltarCookie({ isCandleLit: true });
 
-    const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || safeGetItem('lumenpax_is_custodio') === 'true');
-    const candleDurationMs = isCustodio ? 9 * 24 * 60 * 60 * 1000 : 24 * 60 * 60 * 1000;
+    // Lámpara continua de 9 días (novenario litúrgico) 100% gratuita y universal
+    const candleDurationMs = 9 * 24 * 60 * 60 * 1000;
     const expiresAt = new Date(Date.now() + candleDurationMs).toISOString();
 
     const newIntention: PersonalIntention = {
@@ -1278,6 +1313,33 @@ export default function AltarClient({
       <main className="flex-1 w-full px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col gap-6 pb-28 md:pb-12 items-center relative">
         {/* Halo resplandeciente central del altar */}
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[500px] lg:w-[600px] h-[340px] sm:h-[500px] lg:h-[600px] bg-[#D4AF37]/15 dark:bg-[#D4AF37]/5 rounded-full blur-[80px] sm:blur-[120px] pointer-events-none transition-opacity duration-500"></div>
+
+        {/* Banner de Bienvenida Eclesial Comunitaria al Fiel Invitado */}
+        {parishWelcome && (
+          <div className="w-full max-w-2xl mx-auto p-4 sm:p-5 rounded-2xl border-2 border-[#D4AF37] bg-[#FDFBF7] dark:bg-[#18181B] shadow-md flex items-start justify-between gap-3 animate-in fade-in slide-in-from-top-2 duration-300 transition-colors z-20">
+            <div className="flex items-start gap-3 text-left">
+              <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center shrink-0 mt-0.5">
+                <Church size={20} className="text-[#D4AF37]" />
+              </div>
+              <div className="space-y-1">
+                <span className="text-[11px] uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37] block">
+                  Invitación Pastoral Parroquial
+                </span>
+                <p className="font-serif text-sm sm:text-base text-[#18181B] dark:text-[#F4F4F5] leading-snug">
+                  Has recibido esta invitación pastoral de parte de <strong className="text-[#78540B] dark:text-[#D4AF37]">{parishWelcome.priest ? `${parishWelcome.priest} — ${parishWelcome.parish}` : parishWelcome.parish}</strong>. Bienvenido a tu santuario de oración diaria.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setParishWelcome(null)}
+              className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+              aria-label="Cerrar bienvenida"
+            >
+              <X size={18} />
+            </button>
+          </div>
+        )}
 
         {/* SANTUARIO PANORÁMICO DE 2 PANELES EN PANTALLAS GRANDES */}
         <div className="w-full flex flex-col items-center gap-6 lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start lg:max-w-6xl xl:max-w-7xl mx-auto">
@@ -1896,6 +1958,13 @@ export default function AltarClient({
                 );
               })()}
             </div>
+            {/* Sello de Comunión Parroquial Discreto */}
+            {linkedParish && (
+              <div className="w-full max-w-sm sm:max-w-md lg:max-w-lg mx-auto flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 text-xs text-zinc-600 dark:text-zinc-400 font-serif">
+                <Church size={14} className="text-[#D4AF37] shrink-0" />
+                <span>En comunión con la comunidad de <strong className="text-zinc-800 dark:text-zinc-200 font-semibold">{linkedParish}</strong>{linkedPriest ? ` (${linkedPriest})` : ''}</span>
+              </div>
+            )}
           </div>
 
           {/* ══════════════════════════════════════════════════════════════════
@@ -2769,8 +2838,7 @@ export default function AltarClient({
                    if(intent.type === 'rosario') { icon = <RosaryIcon size={18} className="text-[#D4AF37]"/>; typeLabel = "Rosario"; }
                    if(intent.type === 'novena') { icon = <CalendarClock size={18} className="text-[#D4AF37]"/>; typeLabel = "Novena"; }
 
-                   const isCustodio = typeof window !== 'undefined' && (new Date().getFullYear() <= 2026 || safeGetItem('lumenpax_is_custodio') === 'true');
-                   const isExpired = intent.type === 'cirio' && !isCustodio && Boolean(intent.expiresAt && new Date(intent.expiresAt) <= new Date());
+                   const isExpired = intent.type === 'cirio' && Boolean(intent.expiresAt && new Date(intent.expiresAt) <= new Date());
 
                    return (
                      <div key={intent.id} className="bg-[#EAE4D7] dark:bg-[#27272a] border border-black/5 dark:border-white/5 rounded-2xl p-4 flex flex-col gap-2 relative shadow-sm">

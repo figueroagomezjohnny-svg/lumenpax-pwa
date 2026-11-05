@@ -56,18 +56,20 @@ Decisión unánime: Se descartan de forma estricta los estilos de anticuario, mo
 - Privacidad: Sin registro de correos ni contraseñas. Se usa autenticación anónima y generación de `user_token` guardado en `localStorage`. Analítica cookieless.
 - Interacción: Prohibido el spam o newsletters. La viralidad ocurre vía `navigator.share` (Web Share API) traduciendo dinámicamente los mensajes al idioma del dispositivo emisor.
 
-## 4. Custodia y Sostenimiento Fraterno
-- **Cero Lenguaje Comercial**: Prohibido usar términos como "planes", "comprar", "checkout", "precios" u "ofertas". Se habla de ofrenda voluntaria, sostenimiento y compromiso fraterno.
-- **Cero Citas Bíblicas Persuasivas**: Prohibido utilizar pasajes bíblicos con fines de persuasión económica en las secciones de sostenimiento.
-- **Pausa de Pagos Individuales (Edición Fundacional hasta el 31 de Diciembre)**: Todas las experiencias de Custodio están activas en Acceso Libre. Botones individuales de cobro ocultos en la interfaz. Foco absoluto en Alianzas Institucionales (`alianzas@lumenpax.com`) y Ministerio Sacerdotal.
-- **Plan Único de Custodio ($10 USD / mes = 15 Llaves de Uso Directo)**:
-  1. *Custodio Titular ($10 USD / mes)*: `role = 'custodio'`, `max_keys = 15` dividido en:
-     - **5 Llaves Familiares Fijas (`family_fixed`)**: Para el núcleo familiar directo, permanentes mientras dure la custodia.
-     - **10 Llaves Misioneras Rotativas (`provisional_45d` — Ciclo de 45 Días)**: Al cabo de 45 días, la llave se restituye automáticamente al cupo del custodio sin bloquear al beneficiario (pasa a nivel libre).
-  2. *Ministerio Sacerdotal / Parroquia (`PARROQ-XXXX`, `role = 'parish'`, 50 Llaves Parroquiales Gratuitas)*: Con reciclaje pastoral fraterno a los 21 días de inactividad (`NOW() - last_active_at > 21 days`), regresando al cupo del párroco sin desproteger al fiel.
-  3. *Beneficiario Invitado o Fondo Misionero*: `role = 'custodio'`, `max_keys = 0` (acceso pleno a beneficios sin generar sub-llaves).
-- **Activación 100% Automatizada por Pago**: Los custodios regulares se activan mediante Webhook Server-to-Server criptográfico (`/api/webhooks/payments`) al confirmarse el pago por la pasarela financiera. La emisión manual en Admin queda reservada exclusivamente para Cortesía Sacerdotal / Parroquial / Mecenazgo Especial.
-- **Beneficios de Custodia**: Mecenazgo Misionero & Fondo Fraterno, 15 Llaves (5 fijas + 10 rotativas), Creación de Círculos Cerrados de Oración, Devocionario Personal (Alba y Ocaso), Lámpara Votiva Continua, Acompañamiento Coral Continuo con Pantalla Activa, hasta 3 intenciones simultáneas en el altar y acervo litúrgico descargable.
+## 4. Santuario Abierto, Custodia y Sostenimiento Fraterno (Antigravity 2.0)
+- **Universalidad y Cero Barreras**: Todas las herramientas contemplativas de LumenPax (Audio Coral continuo con pantalla activa, Cirio Perpetuo/Novenario continuo de 9 días, Descargables Sacros HD, Esferas Smartwatch AMOLED y Devocionario) son 100% abiertas, universales y gratuitas para todos los fieles sin excepción ni muros de pago.
+- **Invitaciones Fraternas Ilimitadas (`UNLIMITED_KEYS = 999999`)**: Se erradican las cuotas fijas (15 llaves, 50 llaves) y las expiraciones automáticas (45 días / 21 días). Todo usuario, custodio o párroco puede compartir enlaces o códigos de invitación sin límites de emisión ni topes mensuales, preservando únicamente el blindaje antifraude por huella digital (`device_fingerprint`).
+- **Modo Beta Fundacional Cerrado en Custodios**:
+  * Durante la fase Beta Fundacional, la pasarela de recepción de donaciones permanece cerrada hasta el lanzamiento de la Versión 1.0.
+  * Modelo de aporte voluntario libre: sin montos sugeridos, sin términos comerciales ("planes", "suscripción", "precio") y sin citas bíblicas persuasivas.
+  * El aporte voluntario no otorga beneficios funcionales (todos reciben el santuario completo), sino un Reconocimiento Simbólico de Custodio (insignia de gratitud litúrgica en el altar).
+  * Selector interactivo de modalidad (Aporte Único vs Aporte Recurrente: Mensual, Trimestral, Semestral, Anual), selector de país con moneda de referencia y botón en estado Beta inactivo.
+- **Mecenazgo y Apadrinamiento de Instituciones Católicas**:
+  * Vía directa para que familias, empresas o fundaciones apadrinen Seminarios, Universidades Católicas, Colegios, Parroquias y Movimientos Juveniles (`alianzas@lumenpax.com`).
+  * Selector interactivo con instituciones verificadas y opción de registro libre de nuevas instituciones.
+- **Kit Pastoral Exclusivo para Sacerdotes y Diócesis**:
+  * Generador inmediato de enlaces parroquiales para WhatsApp y Cartelera Sacra Imprimible con Código QR (`?origen=parroquia&parroquia=...&sacerdote=...`).
+  * Al ingresar, el fiel recibe una bienvenida pastoral comunitaria personalizada y un sello discreto de comunión con su parroquia en el altar.
 
 ## 5. Política de Audio y Roadmap (Aparcado - Condicionado a Solución sin Identidad)
 - **Decisión Arquitectónica Oficial**: Se aparca la reproducción con pantalla bloqueada. Solo se reabrirá si iOS/Safari habilita audio en segundo plano estable para PWA sin sesión o mediante vía nativa sin login ni pagos internos.

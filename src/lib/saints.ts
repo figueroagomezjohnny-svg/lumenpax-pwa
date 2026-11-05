@@ -1167,17 +1167,29 @@ function calculateSaintSearchScore(
     // 3. Sujeto principal del santo coincide con el nombre de búsqueda
     // ej. En "San José", la palabra principal tras el honorífico es "jose"
     // En "San Juan José de la Cruz", la palabra principal es "juan", no "jose"
-    const firstWordOfCore = coreTitle.split(/\s+/)[0] || '';
-    if (qCore && firstWordOfCore === qCore) {
+    const cleanCoreTitle = coreTitle.replace(/[,;:.()\-\/]/g, ' ');
+    const cleanCoreCanonical = coreCanonical.replace(/[,;:.()\-\/]/g, ' ');
+    const firstWordOfCore = cleanCoreTitle.split(/\s+/).filter(Boolean)[0] || '';
+    const firstWordOfCanonical = cleanCoreCanonical.split(/\s+/).filter(Boolean)[0] || '';
+    if (qCore && (firstWordOfCore === qCore || firstWordOfCanonical === qCore)) {
       relevance += 120000;
-    } else if (qCore && firstWordOfCore.startsWith(qCore)) {
+    } else if (qCore && (firstWordOfCore.startsWith(qCore) || firstWordOfCanonical.startsWith(qCore))) {
       relevance += 80000;
     }
 
-    // 4. Coincidencia de palabra completa / límite de palabra
-    const boundaryRegex = new RegExp('(?:^|\\s+)' + q.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&') + '(?:$|\\s+)');
+    // 4. Coincidencia de palabra completa / límite de palabra (incluye comas y signos de puntuación)
+    const escapedQ = q.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+    const boundaryRegex = new RegExp('(?:^|[\\s,;:.()\\-\\/])' + escapedQ + '(?:$|[\\s,;:.()\\-\\/])');
     if (boundaryRegex.test(normTitle) || boundaryRegex.test(normCanonical)) {
       relevance += 60000;
+    }
+
+    // 4b. Máxima precedencia eclesial: Si la consulta busca a San José y el registro es el Santo Patriarca Universal
+    if (
+      isUniversalSaintJoseph(`${item.canonical_name} ${item.title} ${item.patronage}`) &&
+      (qCore === 'jose' || qCore === 'joseph' || q === 'san jose' || q === 'saint joseph' || q === 'sao jose')
+    ) {
+      relevance += 350000;
     }
 
     // 5. Todos los tokens presentes

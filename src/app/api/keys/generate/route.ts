@@ -1,128 +1,92 @@
 import { NextResponse } from 'next/server';
 import {
   supabaseAdmin,
-  findCustodianByKey,
   normalizeKey,
   generateInvitationKey,
-  reclaimStaleKeysForOwner,
-  getPoolUsage,
-  getPoolCapacity,
+  generateParishKey,
   isParishRole,
-  type KeyPool,
+  findCustodianByKey,
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
-import { isValidKeyFormat } from '@/lib/security';
+import { isValidKeyFormat, isValidUserToken } from '@/lib/security';
 
 /**
- * POST /api/keys/generate  { owner_key, pool? }
- * Genera (o reutiliza una pendiente no canjeada) una llave de acompañamiento LP-
- * para un custodio (5 fijas familiares o 10 rotativas de 45 días) o sacerdote activo.
- * Protegido con Rate Limiting: Máximo 10 peticiones por minuto por IP.
+ * POST /api/keys/generate  { owner_key?, user_token?, parish_mode?, parish_name?, priest_name? }
+ * Genera un enlace/código de Invitación Fraterna Ilimitada (LP-XXXX-XXXX o PARROQ-XXXX-XXXX).
+ * En el modelo de Santuario Abierto de LumenPax, cualquier usuario o párroco puede invitar
+ * a familiares, amigos y fieles sin límites de cupos ni fechas de vencimiento.
+ * Protegido con Rate Limiting: Máximo 20 peticiones por minuto por IP.
  */
 export async function POST(request: Request) {
   try {
     const ip = getClientIp(request);
-    const limit = checkRateLimit(ip, 'keys_generate', 10, 60);
+    const limit = checkRateLimit(ip, 'keys_generate', 20, 60);
     if (!limit.allowed) {
       return rateLimitResponse('es', limit.resetSeconds);
     }
 
     const body = await request.json().catch(() => ({}));
-    const ownerKey = normalizeKey(body.owner_key);
-    const requestedPool = body.pool as KeyPool | undefined;
+    const rawOwnerKey = normalizeKey(body.owner_key);
+    const userToken = typeof body.user_token === 'string' ? body.user_token.trim().slice(0, 100) : '';
+    const isParishRequest = Boolean(body.parish_mode);
 
-    if (!ownerKey || !isValidKeyFormat(ownerKey)) {
+    // Identificador del emisor para vincular comunión fraterna
+    let creatorToken = rawOwnerKey;
+    if (!creatorToken && userToken && isValidUserToken(userToken)) {
+      creatorToken = userToken;
+    }
+
+    // Si se envía una owner_key con formato, validar su validez
+    if (rawOwnerKey && !isValidKeyFormat(rawOwnerKey)) {
       return NextResponse.json(
         { ok: false, error: 'Formato de llave titular inválido.' },
         { status: 400 }
       );
     }
 
-    const rawOwner = await findCustodianByKey(ownerKey);
-    const isAuthorizedRole =
-      rawOwner &&
-      rawOwner.is_active &&
-      (rawOwner.role === 'custodio' ||
-        rawOwner.role === 'custodian' ||
-        rawOwner.role === 'parish' ||
-        rawOwner.role === 'pastoral');
-
-    if (!isAuthorizedRole || !rawOwner) {
-      return NextResponse.json(
-        { ok: false, error: 'Las llaves de acompañamiento son un beneficio exclusivo para custodios activos.' },
-        { status: 403 }
-      );
-    }
-
-    // Restituir llaves caducadas (45 días) o inactivas (21 días pastoral) antes de evaluar cupo
-    const owner = await reclaimStaleKeysForOwner(rawOwner);
-
-    const available = owner.max_keys - owner.redeemed_keys;
-    if (available <= 0) {
-      return NextResponse.json(
-        { ok: false, error: 'Has alcanzado el límite de llaves de acompañamiento disponibles.', available: 0 },
-        { status: 409 }
-      );
-    }
-
-    // Determinar la bolsa adecuada (family_fixed o provisional_45d para custodios, pastoral para párrocos)
-    let targetPool: KeyPool = 'family_fixed';
-    if (isParishRole(owner.role)) {
-      targetPool = 'pastoral';
-    } else {
-      const usage = await getPoolUsage(owner);
-      const capFamily = getPoolCapacity(owner, 'family_fixed');
-      const capProv = getPoolCapacity(owner, 'provisional_45d');
-
-      if (requestedPool === 'family_fixed' && usage.family_fixed < capFamily) {
-        targetPool = 'family_fixed';
-      } else if (requestedPool === 'provisional_45d' && usage.provisional_45d < capProv) {
-        targetPool = 'provisional_45d';
-      } else if (usage.family_fixed < capFamily) {
-        targetPool = 'family_fixed';
-      } else if (usage.provisional_45d < capProv) {
-        targetPool = 'provisional_45d';
-      } else {
-        return NextResponse.json(
-          { ok: false, error: 'No quedan cupos disponibles en las bolsas de llaves.', available: 0 },
-          { status: 409 }
-        );
+    // Si es un sacerdote/parroquia que ya tiene restoration_key registrada
+    let isParish = isParishRequest;
+    if (rawOwnerKey) {
+      const owner = await findCustodianByKey(rawOwnerKey);
+      if (owner && isParishRole(owner.role)) {
+        isParish = true;
       }
     }
 
-    // Reutilizar una invitación aún no canjeada de la misma bolsa para no dispersar cupos
-    let pendingQuery = supabaseAdmin
-      .from('shared_custodian_keys')
-      .select('key_code, key_pool')
-      .eq('creator_token', owner.restoration_key)
-      .eq('is_redeemed', false)
-      .eq('is_expired_or_reclaimed', false);
+    // Reutilizar una invitación fraterna pendiente del mismo emisor para no fragmentar enlaces
+    if (creatorToken) {
+      const { data: existing } = await supabaseAdmin
+        .from('shared_custodian_keys')
+        .select('key_code, key_pool')
+        .eq('creator_token', creatorToken)
+        .eq('is_redeemed', false)
+        .eq('is_expired_or_reclaimed', false)
+        .limit(1)
+        .maybeSingle();
 
-    if (!isParishRole(owner.role)) {
-      pendingQuery = pendingQuery.eq('key_pool', targetPool);
+      if (existing?.key_code) {
+        return NextResponse.json({
+          ok: true,
+          key: existing.key_code,
+          reused: true,
+          is_unlimited: true,
+          pool: existing.key_pool || (isParish ? 'pastoral' : 'invitacion'),
+          message: 'Invitación fraterna lista para compartir.',
+        });
+      }
     }
 
-    const { data: pending } = await pendingQuery.limit(1).maybeSingle();
+    // Generar nueva llave única: PARROQ- para parroquias, LP- para invitaciones fraternas
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const key = isParish ? generateParishKey() : generateInvitationKey();
+      const targetPool = isParish ? 'pastoral' : 'invitacion';
 
-    if (pending?.key_code) {
-      return NextResponse.json({
-        ok: true,
-        key: pending.key_code,
-        reused: true,
-        available,
-        pool: pending.key_pool || targetPool,
-      });
-    }
-
-    // Crear una nueva llave única LP-
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const key = generateInvitationKey();
       const { error } = await supabaseAdmin
         .from('shared_custodian_keys')
         .insert({
           key_code: key,
-          creator_token: owner.restoration_key,
-          role_granted: 'custodian',
+          creator_token: creatorToken || key,
+          role_granted: isParish ? 'parish' : 'custodian',
           is_redeemed: false,
           key_pool: targetPool,
           is_expired_or_reclaimed: false,
@@ -133,16 +97,26 @@ export async function POST(request: Request) {
           ok: true,
           key,
           reused: false,
-          available,
+          is_unlimited: true,
           pool: targetPool,
+          message: 'Nueva invitación fraterna ilimitada generada con éxito.',
         });
       }
-      if (error.code !== '23505') throw new Error(error.message);
+
+      if (error.code !== '23505') {
+        throw new Error(error.message);
+      }
     }
 
-    return NextResponse.json({ ok: false, error: 'No se pudo generar la llave.' }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: 'No se pudo generar la invitación fraterna.' },
+      { status: 500 }
+    );
   } catch (err) {
     console.error('[keys/generate]', err);
-    return NextResponse.json({ ok: false, error: 'Error del servidor al generar la llave.' }, { status: 500 });
+    return NextResponse.json(
+      { ok: false, error: 'Error del servidor al generar la invitación.' },
+      { status: 500 }
+    );
   }
 }

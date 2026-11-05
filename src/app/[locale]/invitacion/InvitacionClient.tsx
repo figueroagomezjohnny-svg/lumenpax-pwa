@@ -35,19 +35,19 @@ export default function InvitacionClient({
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo aceptar la llave.");
 
-      // Beneficios de custodia (cirio continuo, arte y temas) sin cupos para compartir
+      // Acceso fraterno ilimitado para custodiar y compartir el santuario
       try {
         localStorage.setItem("lumenpax_custodio_key", invitationKey);
         localStorage.setItem("lumenpax_is_custodio", "true");
         localStorage.setItem("lumenpax_custody_role", "invitado");
-        localStorage.setItem("lumenpax_max_keys", "0");
+        localStorage.setItem("lumenpax_max_keys", "999999");
       } catch {
         // Almacenamiento no disponible en navegación privada estricta
       }
 
       router.push(`/${locale}`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "No se pudo aceptar la llave.");
+      setError(err instanceof Error ? err.message : "No se pudo aceptar la invitación.");
       setIsRedeeming(false);
     }
   };
@@ -69,7 +69,7 @@ export default function InvitacionClient({
         </span>
 
         <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-snug text-[#1C1917] dark:text-[#F4F4F5] mb-4">
-          Has recibido una Llave de Acompañamiento para custodiar este altar.
+          Has recibido una Invitación Fraterna para unirte a este santuario de oración diaria.
         </h1>
 
         {isValidFormat ? (
@@ -85,7 +85,7 @@ export default function InvitacionClient({
               className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-bold py-4 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-60 cursor-pointer flex items-center justify-center gap-2 shadow-[0_4px_24px_rgba(212,175,55,0.25)]"
             >
               {isRedeeming ? <RefreshCw size={16} className="animate-spin" /> : <Flame size={16} />}
-              <span>{isRedeeming ? "Encendiendo..." : "Aceptar y Encender Mi Altar"}</span>
+              <span>{isRedeeming ? "Encendiendo..." : "Aceptar y Entrar a Mi Altar"}</span>
             </button>
           </>
         ) : (
