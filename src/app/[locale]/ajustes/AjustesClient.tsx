@@ -37,7 +37,7 @@ import DailyStatusModal from "@/components/DailyStatusModal";
 import VoluntaryContributionBetaSection from "@/components/VoluntaryContributionBetaSection";
 import MecenazgoInstitucionalSection from "@/components/MecenazgoInstitucionalSection";
 import ParishPastoralKitSection from "@/components/ParishPastoralKitSection";
-import { SUPPORTED_LOCALES, LOCALE_NAMES, LOCALE_FLAGS } from "@/i18n";
+import { SUPPORTED_LOCALES, ORDERED_LOCALES, LOCALE_NAMES, LOCALE_FLAGS, LOCALE_SPANISH_NAMES } from "@/i18n";
 import { getCustodyTexts, type CustodyTexts } from "@/lib/custody-i18n";
 import { saveSanctuaryOffline, checkSanctuaryOffline } from "@/lib/offlineCache";
 import { saveKeyToDeviceKeychain, applyRestoredPreferences, getClientUserToken } from "@/lib/altarSync";
@@ -1364,23 +1364,30 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
         </div>
 
         {/* 6. SELECTOR GLOBAL DE 15 IDIOMAS DEL SANTUARIO */}
-        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#3F3F46] rounded-2xl p-6 sm:p-8 shadow-sm space-y-4 transition-colors">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
-              <Globe2 size={16} className="text-[#D4AF37]" />
+        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#3F3F46] rounded-2xl p-6 sm:p-8 shadow-sm space-y-5 transition-colors">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-black/5 dark:border-white/5 pb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/40 flex items-center justify-center shrink-0 shadow-2xs">
+                <Globe2 size={20} className="text-[#D4AF37]" />
+              </div>
+              <div>
+                <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
+                  {dict?.Settings?.language || "Idioma del Santuario"}
+                </h2>
+                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-sans mt-0.5">
+                  Selecciona la lengua para oraciones, lecturas y toda la interfaz del santuario.
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
-                {dict?.Settings?.language || "Idioma del Santuario"}
-              </h2>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-sans mt-0.5">
-                Disponible en 15 idiomas vivos de la Iglesia Universal más el Latín litúrgico.
-              </p>
+            <div className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#78540B] dark:text-[#E5C158] text-xs font-semibold">
+              <span>15 Idiomas Vivos</span>
+              <span className="opacity-60">•</span>
+              <span>Latín Litúrgico</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 pt-2">
-            {SUPPORTED_LOCALES.map((loc) => {
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 pt-1">
+            {ORDERED_LOCALES.map((loc) => {
               const isCurrent = loc === locale;
               return (
                 <button
@@ -1396,15 +1403,48 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     }
                     window.location.href = `/${segments.join('/')}`;
                   }}
-                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex flex-col gap-0.5 ${
+                  className={`group relative p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between gap-2.5 ${
                     isCurrent
-                      ? "bg-[#D4AF37]/15 border-[#D4AF37] shadow-xs text-[#78540B] dark:text-[#E5C158]"
-                      : "bg-[#EAE4D7]/50 dark:bg-black/20 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40 text-zinc-800 dark:text-zinc-200"
+                      ? "bg-[#D4AF37]/15 dark:bg-[#D4AF37]/10 border-[#D4AF37] shadow-sm ring-1 ring-[#D4AF37]/50"
+                      : "bg-white/80 dark:bg-[#202024]/80 border-black/8 dark:border-white/8 hover:border-[#D4AF37]/50 hover:bg-white dark:hover:bg-[#27272A] hover:shadow-2xs"
                   }`}
                 >
-                  <span className="text-base">{LOCALE_FLAGS[loc]}</span>
-                  <span className="text-xs uppercase font-bold tracking-wider">{loc}</span>
-                  <span className="text-[11px] font-sans truncate font-medium">{LOCALE_NAMES[loc]}</span>
+                  <div className="flex items-center justify-between w-full">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xl leading-none" role="img" aria-label={LOCALE_NAMES[loc]}>
+                        {LOCALE_FLAGS[loc]}
+                      </span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider ${
+                          isCurrent
+                            ? "bg-[#D4AF37] text-[#121214]"
+                            : "bg-black/5 dark:bg-white/10 text-zinc-600 dark:text-zinc-300"
+                        }`}
+                      >
+                        {loc}
+                      </span>
+                    </div>
+                    {isCurrent ? (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#78540B] dark:text-[#E5C158]">
+                        <Check size={13} strokeWidth={3} className="text-[#D4AF37]" />
+                      </span>
+                    ) : (
+                      <span className="w-1.5 h-1.5 rounded-full bg-black/10 dark:bg-white/10 group-hover:bg-[#D4AF37]/60 transition-colors" />
+                    )}
+                  </div>
+
+                  <div className="min-w-0">
+                    <span
+                      className={`block font-serif text-sm sm:text-base font-bold leading-tight truncate ${
+                        isCurrent ? "text-[#78540B] dark:text-[#E5C158]" : "text-zinc-900 dark:text-zinc-100"
+                      }`}
+                    >
+                      {LOCALE_NAMES[loc]}
+                    </span>
+                    <span className="block text-[11px] font-sans text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">
+                      {LOCALE_SPANISH_NAMES[loc]}
+                    </span>
+                  </div>
                 </button>
               );
             })}

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { Globe, X, Check } from 'lucide-react';
-import { SUPPORTED_LOCALES, LOCALE_NAMES, LOCALE_FLAGS, type SupportedLocale } from '@/i18n';
+import { SUPPORTED_LOCALES, ORDERED_LOCALES, LOCALE_NAMES, LOCALE_FLAGS, type SupportedLocale } from '@/i18n';
 
 interface LanguageSelectorProps {
   currentLocale: string;
@@ -97,7 +97,7 @@ export default function LanguageSelector({ currentLocale }: LanguageSelectorProp
 
             {/* Rejilla de los 15 idiomas */}
             <div className="p-3 sm:p-4 overflow-y-auto max-h-[60vh] grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {SUPPORTED_LOCALES.map((loc) => {
+              {ORDERED_LOCALES.map((loc) => {
                 const isSelected = loc === activeLocale;
                 return (
                   <button

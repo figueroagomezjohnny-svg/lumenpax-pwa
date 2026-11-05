@@ -65,6 +65,52 @@ export const LOCALE_FLAGS: Record<SupportedLocale, string> = {
   ht: '🇭🇹',
 };
 
+/**
+ * Nombres de referencia en Español para claridad administrativa y ecuménica.
+ */
+export const LOCALE_SPANISH_NAMES: Record<SupportedLocale, string> = {
+  es: 'Español',
+  en: 'Inglés',
+  pt: 'Portugués',
+  it: 'Italiano',
+  fr: 'Francés',
+  de: 'Alemán',
+  pl: 'Polaco',
+  hr: 'Croata',
+  tl: 'Tagalo (Filipino)',
+  id: 'Indonesio',
+  vi: 'Vietnamita',
+  ko: 'Coreano',
+  ml: 'Malayalam (India)',
+  sw: 'Suajili (África Oriental)',
+  ht: 'Criollo Haitiano',
+};
+
+/**
+ * Orden litúrgico y armónico para selectores visuales:
+ * 3 filas balanceadas de 5 columnas (15 idiomas sin espacios vacíos).
+ * - Fila 1: Principales lenguas de tradición católica occidental y americana.
+ * - Fila 2: Europa central, eslava y sudeste asiático.
+ * - Fila 3: Lejano oriente, rito siro-malabar, África subsahariana y el Caribe.
+ */
+export const ORDERED_LOCALES: readonly SupportedLocale[] = [
+  'es', // Español
+  'en', // English
+  'pt', // Português
+  'it', // Italiano
+  'fr', // Français
+  'de', // Deutsch
+  'pl', // Polski
+  'hr', // Hrvatski
+  'tl', // Tagalog
+  'id', // Bahasa Indonesia
+  'vi', // Tiếng Việt
+  'ko', // 한국어
+  'ml', // മലയാളം
+  'sw', // Kiswahili
+  'ht', // Kreyòl Ayisyen
+] as const;
+
 export function isSupportedLocale(locale: unknown): locale is SupportedLocale {
   return typeof locale === 'string' && (SUPPORTED_LOCALES as readonly string[]).includes(locale);
 }

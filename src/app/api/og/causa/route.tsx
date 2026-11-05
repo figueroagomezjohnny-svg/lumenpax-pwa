@@ -23,6 +23,13 @@ const GRACE_BADGE_TEXTS: Record<string, string> = {
   pl: '🕊️ Dziękczynienie — Modlitwa Wysłuchana',
   de: '🕊️ Danksagung — Erhörtes Gebet',
   tl: '🕊️ Pasasalamat — Dinirig na Panalangin',
+  ml: '🕊️ കൃതജ്ഞത — പ്രാർത്ഥന കേൾക്കപ്പെട്ടു',
+  id: '🕊️ Ucapan Syukur — Doa Terkabul',
+  vi: '🕊️ Tạ Ơn — Lời Cầu Đã Được Nhậm',
+  ko: '🕊️ 감사 기도 — 응답받은 기도',
+  sw: '🕊️ Shukrani — Sala Iliyosikilizwa',
+  hr: '🕊️ Zahvalnica — Uslišana Molitva',
+  ht: '🕊️ Aksyon de Gras — Lapriyè Egzose',
 };
 
 const GRACE_SUBTITLE_TEXTS: Record<string, string> = {
@@ -34,6 +41,13 @@ const GRACE_SUBTITLE_TEXTS: Record<string, string> = {
   pl: 'Świadectwo Wiary w LumenPax',
   de: 'Glaubenszeugnis auf LumenPax',
   tl: 'Patotoo ng Pananampalataya sa LumenPax',
+  ml: 'ലുമെൻപാക്സിലെ വിശ്വാസ സാക്ഷ്യം',
+  id: 'Kesaksian Iman di LumenPax',
+  vi: 'Lời Chứng Đức Tin trên LumenPax',
+  ko: '루멘팍스(LumenPax) 신앙 증언',
+  sw: 'Ushuhuda wa Imani ndani ya LumenPax',
+  hr: 'Svjedočanstvo Vjere na LumenPaxu',
+  ht: 'Temwayaj Lafwa sou LumenPax',
 };
 
 const GRACE_FOOTER_TEXTS: Record<string, string> = {
@@ -45,6 +59,13 @@ const GRACE_FOOTER_TEXTS: Record<string, string> = {
   pl: '🕊️ Dziękujemy Bogu w LumenPax • Dołącz do dziękczynienia',
   de: '🕊️ Wir danken Gott auf LumenPax • Schließe dich unserem Lobpreis an',
   tl: '🕊️ Nagpapasalamat kami sa Diyos sa LumenPax • Makiisa sa aming papuri',
+  ml: '🕊️ ലുമെൻപാക്സിൽ ഞങ്ങൾ ദൈവത്തിന് നന്ദി പറയുന്നു • ഞങ്ങളുടെ സ്തുതിയിൽ പങ്കുചേരൂ',
+  id: '🕊️ Kami bersyukur kepada Allah di LumenPax • Bergabunglah dalam pujian kami',
+  vi: '🕊️ Tạ ơn Chúa cùng LumenPax • Hiệp ý ngợi khen',
+  ko: '🕊️ 루멘팍스에서 주님께 감사드립니다 • 함께 찬미합시다',
+  sw: '🕊️ Tunamshukuru Mungu katika LumenPax • Ungana nasi kumsifu',
+  hr: '🕊️ Zahvaljujemo Bogu na LumenPaxu • Pridružite se slavljenju',
+  ht: '🕊️ Nou di Bondye mèsi sou LumenPax • Vin mete vwa w nan louwanj lan',
 };
 
 const FOOTER_TEXTS: Record<string, string> = {
@@ -56,6 +77,13 @@ const FOOTER_TEXTS: Record<string, string> = {
   pl: '🕯️ Świeca Modlitewna Płonie w LumenPax • Dołącz do modlitwy',
   de: '🕯️ Gebetskerze brennt auf LumenPax • Schließe dich im Gebet an',
   tl: '🕯️ Kandila ng Panalangin sa LumenPax • Makiisa sa pananalangin',
+  ml: '🕯️ ലുമെൻപാക്സിൽ പ്രാർത്ഥനാ തിരി കത്തുന്നു • പ്രാർത്ഥനയിൽ പങ്കുചേരൂ',
+  id: '🕯️ Lilin Doa Menyala di LumenPax • Bersatu dalam doa',
+  vi: '🕯️ Nến Cầu Nguyện đang sáng tại LumenPax • Hiệp ý cầu nguyện',
+  ko: '🕯️ 루멘팍스에 밝혀진 기도 초 • 기도 안에 함께해요',
+  sw: '🕯️ Mshumaa wa Sala Unawaka LumenPax • Ungana katika sala',
+  hr: '🕯️ Molitvena Svijeća Gori na LumenPaxu • Ujedinite se u molitvi',
+  ht: '🕯️ Balenn Lapriyè Limen sou LumenPax • Fè yon sèl nan lapriyè',
 };
 
 const SUBTITLE_TEXTS: Record<string, string> = {
@@ -67,6 +95,13 @@ const SUBTITLE_TEXTS: Record<string, string> = {
   pl: 'Intencje Ojca Świętego',
   de: 'Gebetsanliegen des Heiligen Vaters',
   tl: 'Intensiyon ng Santo Papa',
+  ml: 'പരിശുദ്ധ പിതാവിൻ്റെ നിയോഗം',
+  id: 'Intensi Bapa Suci',
+  vi: 'Ý Cầu Nguyện của Đức Thánh Cha',
+  ko: '교황님의 기도 지향',
+  sw: 'Nia ya Baba Mtakatifu',
+  hr: 'Nakana Svetoga Oca',
+  ht: 'Entansyon Sen Papa a',
 };
 
 const FAMILY_PEACE_NAMES: Record<string, string> = {
@@ -78,6 +113,13 @@ const FAMILY_PEACE_NAMES: Record<string, string> = {
   pl: 'Pokój w Rodzinie',
   de: 'Familienfrieden',
   tl: 'Kapayapaan sa Pamilya',
+  ml: 'കുടുംബ സമാധാനം',
+  id: 'Damai dalam Keluarga',
+  vi: 'Bình An Gia Đình',
+  ko: '가정의 평화',
+  sw: 'Amani ya Familia',
+  hr: 'Mir u Obitelji',
+  ht: 'Lapè nan Fanmi',
 };
 
 const CATEGORY_NAMES: Record<string, Record<string, string>> = {
@@ -90,6 +132,13 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     pl: 'Zdrowie i Uzdrowienie',
     de: 'Gesundheit und Heilung',
     tl: 'Kalusugan at Pagpapagaling',
+    ml: 'ആരോഗ്യവും രോഗശാന്തിയും',
+    id: 'Kesehatan dan Kesembuhan',
+    vi: 'Sức Khỏe và Chữa Lành',
+    ko: '건강과 치유',
+    sw: 'Afya na Uponyaji',
+    hr: 'Zdravlje i Ozdravljenje',
+    ht: 'Sante ak Gerizon',
   },
   world_peace_wisdom: {
     es: 'Paz en el Mundo',
@@ -100,6 +149,13 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     pl: 'Pokój na Świecie',
     de: 'Weltfrieden',
     tl: 'Kapayapaan sa Daigdig',
+    ml: 'ലോകസമാധാനം',
+    id: 'Perdamaian Dunia',
+    vi: 'Hòa Bình Thế Giới',
+    ko: '세계 평화',
+    sw: 'Amani Ulimwenguni',
+    hr: 'Mir u Svijetu',
+    ht: 'Lapè nan Mond lan',
   },
   church_mission: {
     es: 'Misión de la Iglesia',
@@ -110,6 +166,13 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     pl: 'Misja Kościoła',
     de: 'Sendung der Kirche',
     tl: 'Misyon ng Simbahan',
+    ml: 'സഭയുടെ ദൗത്യം',
+    id: 'Misi Gereja',
+    vi: 'Sứ Vụ Giáo Hội',
+    ko: '교회의 사명',
+    sw: 'Utume wa Kanisa',
+    hr: 'Poslanje Crkve',
+    ht: 'Misyon Legliz la',
   },
   family_peace: FAMILY_PEACE_NAMES,
   peace_family: FAMILY_PEACE_NAMES,
@@ -122,6 +185,13 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     pl: 'Praca i Potrzeby',
     de: 'Arbeit und Nöte',
     tl: 'Hanapbuhay at Pangangailangan',
+    ml: 'തൊഴിലും ആവശ്യങ്ങളും',
+    id: 'Pekerjaan dan Kebutuhan',
+    vi: 'Công Ăn Việc Làm và Nhu Cầu',
+    ko: '생업과 지향',
+    sw: 'Kazi na Mahitaji',
+    hr: 'Rad i Potrebe',
+    ht: 'Travay ak Bezwen',
   },
   departed: {
     es: 'Eterno Descanso',
@@ -132,6 +202,13 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     pl: 'Wieczny Odpoczynek',
     de: 'Ewige Ruhe',
     tl: 'Walang-hanggang Kapahingahan',
+    ml: 'നിത്യവിശ്രാന്തി',
+    id: 'Istirahat Kekal',
+    vi: 'Cầu Cho Các Linh Hồn',
+    ko: '영원한 안식',
+    sw: 'Pumziko la Milele',
+    hr: 'Vječni Pokoj',
+    ht: 'Repo Etnèl',
   },
   thanksgiving: {
     es: 'Acción de Gracias',
@@ -142,6 +219,13 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     pl: 'Dziękczynienie',
     de: 'Danksagung',
     tl: 'Pasasalamat',
+    ml: 'കൃതജ്ഞതാ സ്തോത്രം',
+    id: 'Ucapan Syukur',
+    vi: 'Tạ Ơn Thiên Chúa',
+    ko: '감사 기도',
+    sw: 'Shukrani',
+    hr: 'Zahvaljivanje',
+    ht: 'Aksyon de Gras',
   },
   vocations: {
     es: 'Vocaciones y Misión',
@@ -152,6 +236,13 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     pl: 'Powołania i Misja',
     de: 'Berufungen und Sendung',
     tl: 'Bokasyon at Misyon',
+    ml: 'ദൈവവിളികളും ദൗത്യവും',
+    id: 'Panggilan dan Misi',
+    vi: 'Ơn Gọi và Sứ Vụ',
+    ko: '성소와 선교',
+    sw: 'Wito na Utume',
+    hr: 'Zvanja i Poslanje',
+    ht: 'Vokasyon ak Misyon',
   },
   special: {
     es: 'Causa y Emergencia Humanitaria',
@@ -162,6 +253,13 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     pl: 'Pilna Sprawa Humanitarna',
     de: 'Humanitäre Notsituation',
     tl: 'Kagipitang Pantao',
+    ml: 'മാനുഷിക അടിയന്തരാവസ്ഥ',
+    id: 'Kebutuhan Mendesak & Kemanusiaan',
+    vi: 'Khẩn Cấp Nhân Đạo',
+    ko: '인도주의적 긴급 지향',
+    sw: 'Dharura ya Kibinadamu',
+    hr: 'Humanitarna Potreba',
+    ht: 'Ijans Imanitè',
   },
 };
 
@@ -174,6 +272,13 @@ const PRAYERS_LABEL: Record<string, string> = {
   pl: 'wiernych zjednoczonych na modlitwie',
   de: 'Gläubige im Gebet vereint',
   tl: 'mga mananampalatayang nagkakaisa sa panalangin',
+  ml: 'പ്രാർത്ഥനയിൽ ഒന്നുചേർന്ന വിശ്വാസികൾ',
+  id: 'umat beriman bersatu dalam doa',
+  vi: 'tín hữu hiệp ý cầu nguyện',
+  ko: '기도로 일치된 신자들',
+  sw: 'waamini walioungana katika sala',
+  hr: 'vjernika ujedinjenih u molitvi',
+  ht: 'fidèl ki ini nan lapriyè',
 };
 
 /**

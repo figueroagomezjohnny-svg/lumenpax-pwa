@@ -421,6 +421,13 @@ const INVOCATIONS: Record<string, string> = {
   pl: 'Módl się za nami',
   de: 'Bitte für uns',
   tl: 'Ipanalangin mo kami',
+  ml: 'ഞങ്ങൾക്കുവേണ്ടി പ്രാർത്ഥിക്കണമേ',
+  id: 'Doakanlah kami',
+  vi: 'Cầu cho chúng con',
+  ko: '저희를 위하여 빌어주소서',
+  sw: 'Utuombee',
+  hr: 'Moli za nas',
+  ht: 'Lapriyè pou nou',
   la: 'Ora pro nobis',
 };
 
