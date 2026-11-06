@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumenpax-offline-v3';
+const CACHE_NAME = 'lumenpax-v2.5-15langs';
 
 const STATIC_PRECACHE = [
   '/offline.html',
@@ -11,18 +11,23 @@ const STATIC_PRECACHE = [
   '/images/saint_default.jpg'
 ];
 
-// Rutas principales (se intentan cachear una a una; un fallo no aborta la instalación)
+// Rutas principales en los 15 idiomas vivos (se intentan cachear una a una; un fallo no aborta la instalación)
 const ROUTES = ['', '/rezo', '/santoral', '/comunidad', '/intercesion', '/devocionario', '/novena', '/ajustes'];
-const PRECACHE_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'de', 'tl'];
+const PRECACHE_LOCALES = [
+  'es', 'en', 'pt', 'it', 'fr',
+  'de', 'pl', 'hr', 'tl', 'id',
+  'vi', 'ko', 'ml', 'sw', 'ht'
+];
 const ROUTE_PRECACHE = PRECACHE_LOCALES.flatMap((l) => ROUTES.map((r) => `/${l}${r}`));
 
 self.addEventListener('install', (event) => {
+  self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
       return cache.addAll(STATIC_PRECACHE).then(() =>
         Promise.all(ROUTE_PRECACHE.map((route) => cache.add(route).catch(() => {})))
       );
-    }).then(() => self.skipWaiting())
+    })
   );
 });
 
@@ -52,10 +57,15 @@ self.addEventListener('fetch', (event) => {
   if (!url.protocol.startsWith('http')) return;
 
   // Ignorar llamadas de Supabase o APIs externas para no interferir con datos dinámicos
-  if (url.hostname.includes('supabase.co')) return;
+  if (url.hostname.includes('supabase.co') || url.pathname.startsWith('/api/')) return;
 
-  // Para navegación HTML (páginas como /es/rezo, /es/novena, etc.): Network-First con fallback a Caché
-  if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
+  // Para navegación HTML y bundles de código (_next): Network-First con fallback a Caché
+  // Esto garantiza que cualquier actualización de UI/idiomas se refleje de inmediato en vivo
+  if (
+    request.mode === 'navigate' ||
+    request.headers.get('accept')?.includes('text/html') ||
+    url.pathname.startsWith('/_next/')
+  ) {
     event.respondWith(
       fetch(request)
         .then((response) => {
@@ -68,19 +78,22 @@ self.addEventListener('fetch', (event) => {
         .catch(() => {
           return caches.match(request).then((cachedResponse) => {
             if (cachedResponse) return cachedResponse;
-            return caches.match('/offline.html');
+            if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
+              return caches.match('/offline.html');
+            }
+            return Response.error();
           });
         })
     );
     return;
   }
 
-  // Para assets estáticos (_next, fuentes, iconos, audios mp3): Cache-First con Network Fallback
+  // Para assets multimedia estáticos (fuentes, iconos, imágenes, audios mp3): Cache-First con Network Fallback
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (response.status === 200 && (url.pathname.startsWith('/_next/') || url.pathname.match(/\.(png|jpg|jpeg|svg|webp|woff2|ico|mp3)$/))) {
+        if (response.status === 200 && url.pathname.match(/\.(png|jpg|jpeg|svg|webp|woff2|ico|mp3)$/)) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
@@ -109,6 +122,10 @@ self.addEventListener('notificationclick', (event) => {
 });
 
 self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+    return;
+  }
   if (event.data && event.data.type === 'SHOW_NOTIFICATION') {
     const { title, options } = event.data;
     if (self.registration && self.registration.showNotification) {

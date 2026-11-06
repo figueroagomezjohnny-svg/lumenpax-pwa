@@ -59,6 +59,13 @@ const HOW_IT_WORKS_LABELS: Record<string, string> = {
   pl: "Jak działa LumenPax",
   de: "Wie LumenPax funktioniert",
   tl: "Paano gumagana ang LumenPax",
+  ml: "LumenPax എങ്ങനെ പ്രവർത്തിക്കുന്നു",
+  id: "Cara kerja LumenPax",
+  vi: "Cách LumenPax hoạt động",
+  ko: "LumenPax 작동 방식",
+  sw: "Jinsi LumenPax inavyofanya kazi",
+  hr: "Kako funkcionira LumenPax",
+  ht: "Kijan LumenPax fonksyone",
 };
 
 const RENEWAL_ALERT_LABELS: Record<string, { message: string; button: string }> = {
@@ -652,7 +659,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     </span>
                   </h2>
                   <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] mt-0.5">
-                    Acceso búnker verificado: Difusión en 6 idiomas, moderación y telemetría litúrgica.
+                    Acceso búnker verificado: Difusión en 15 idiomas, moderación y telemetría litúrgica.
                   </p>
                 </div>
               </div>

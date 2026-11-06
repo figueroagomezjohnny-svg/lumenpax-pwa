@@ -22,6 +22,13 @@ const LANGUAGE_SPEECH_MAP: Record<string, string[]> = {
   pl: ["pl-PL", "pl"],
   de: ["de-DE", "de-AT", "de-CH", "de"],
   tl: ["fil-PH", "tl-PH", "en-US", "es-ES"],
+  ko: ["ko-KR", "ko"],
+  vi: ["vi-VN", "vi"],
+  ml: ["ml-IN", "ml"],
+  id: ["id-ID", "id"],
+  sw: ["sw-KE", "sw-TZ", "sw"],
+  hr: ["hr-HR", "hr"],
+  ht: ["ht-HT", "fr-CA", "fr-FR", "ht"],
   la: ["it-IT", "la", "es-ES"] // El latín eclesiástico se pronuncia con dicción clásica italiana
 };
 

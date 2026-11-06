@@ -5,6 +5,25 @@ import {
   type PrayerAudioKey 
 } from '@/lib/audioMap';
 
+const ROSARY_SPEECH_MAP: Record<string, string[]> = {
+  es: ['es-ES', 'es-MX', 'es-US', 'es'],
+  en: ['en-US', 'en-GB', 'en-CA', 'en'],
+  pt: ['pt-BR', 'pt-PT', 'pt'],
+  it: ['it-IT', 'it'],
+  fr: ['fr-FR', 'fr-CA', 'fr'],
+  pl: ['pl-PL', 'pl'],
+  de: ['de-DE', 'de-AT', 'de-CH', 'de'],
+  tl: ['fil-PH', 'tl-PH', 'en-US', 'es-ES'],
+  ko: ['ko-KR', 'ko'],
+  vi: ['vi-VN', 'vi'],
+  ml: ['ml-IN', 'ml'],
+  id: ['id-ID', 'id'],
+  sw: ['sw-KE', 'sw-TZ', 'sw'],
+  hr: ['hr-HR', 'hr'],
+  ht: ['ht-HT', 'fr-CA', 'fr-FR', 'ht'],
+  la: ['it-IT', 'la', 'es-ES'],
+};
+
 export interface UseRosaryAudioOptions {
   locale: string;
   audioKey?: PrayerAudioKey | string;
@@ -116,7 +135,21 @@ export function useRosaryAudio({
             const utterance = new SpeechSynthesisUtterance(cleanText);
             utterance.rate = 0.92;
             utterance.pitch = 1.0;
-            utterance.lang = localeRef.current === 'la' ? 'it-IT' : localeRef.current;
+            const targetLangTags = ROSARY_SPEECH_MAP[localeRef.current] || [localeRef.current];
+            const availableVoices = window.speechSynthesis.getVoices();
+            let matchedVoice: SpeechSynthesisVoice | null = null;
+            for (const tag of targetLangTags) {
+              matchedVoice = availableVoices.find(
+                (v) => v.lang.toLowerCase() === tag.toLowerCase() || v.lang.toLowerCase().startsWith(tag.toLowerCase())
+              ) || null;
+              if (matchedVoice) break;
+            }
+            if (matchedVoice) {
+              utterance.voice = matchedVoice;
+              utterance.lang = matchedVoice.lang;
+            } else {
+              utterance.lang = targetLangTags[0] || 'es-ES';
+            }
 
             utterance.onend = () => {
               if (!audioOnRef.current || isCancelled()) return;

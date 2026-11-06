@@ -133,6 +133,25 @@ const YOUTH_ROUTINE_LABELS: Record<string, { tab: string; title: string; subtitl
   }
 };
 
+const DEVOCIONARIO_SPEECH_MAP: Record<string, string[]> = {
+  es: ["es-ES", "es-MX", "es-US", "es"],
+  en: ["en-US", "en-GB", "en-CA", "en"],
+  pt: ["pt-BR", "pt-PT", "pt"],
+  it: ["it-IT", "it"],
+  fr: ["fr-FR", "fr-CA", "fr"],
+  pl: ["pl-PL", "pl"],
+  de: ["de-DE", "de-AT", "de-CH", "de"],
+  tl: ["fil-PH", "tl-PH", "en-US", "es-ES"],
+  ko: ["ko-KR", "ko"],
+  vi: ["vi-VN", "vi"],
+  ml: ["ml-IN", "ml"],
+  id: ["id-ID", "id"],
+  sw: ["sw-KE", "sw-TZ", "sw"],
+  hr: ["hr-HR", "hr"],
+  ht: ["ht-HT", "fr-CA", "fr-FR", "ht"],
+  la: ["it-IT", "la", "es-ES"],
+};
+
 const ROUTINE_SHORT_LABELS: Record<string, { morning: string; night: string; youth: string; psalms: string }> = {
   es: { morning: "Mañana", night: "Noche", youth: "Jóvenes", psalms: "Salmos" },
   en: { morning: "Morning", night: "Night", youth: "Youth", psalms: "Psalms" },
@@ -142,6 +161,13 @@ const ROUTINE_SHORT_LABELS: Record<string, { morning: string; night: string; you
   pl: { morning: "Poranek", night: "Wieczór", youth: "Młodzież", psalms: "Psalmy" },
   de: { morning: "Morgen", night: "Abend", youth: "Jugend", psalms: "Psalmen" },
   tl: { morning: "Umaga", night: "Gabi", youth: "Kabataan", psalms: "Mga Salmo" },
+  ml: { morning: "പ്രഭാതം", night: "രാത്രി", youth: "യുവജനങ്ങൾ", psalms: "സങ്കീർത്തനങ്ങൾ" },
+  id: { morning: "Pagi", night: "Malam", youth: "Orang Muda", psalms: "Mazmur" },
+  vi: { morning: "Buổi Sáng", night: "Buổi Tối", youth: "Giới Trẻ", psalms: "Thánh Vịnh" },
+  ko: { morning: "아침", night: "밤", youth: "청년", psalms: "시편" },
+  sw: { morning: "Asubuhi", night: "Usiku", youth: "Vijana", psalms: "Zaburi" },
+  hr: { morning: "Jutro", night: "Večer", youth: "Mladi", psalms: "Psalmi" },
+  ht: { morning: "Maten", night: "Aswe", youth: "Jèn", psalms: "Sòm" },
   la: { morning: "Mane", night: "Nox", youth: "Iuventus", psalms: "Psalmi" }
 };
 
@@ -464,7 +490,21 @@ export default function DevocionarioClient({
         const utterance = new SpeechSynthesisUtterance(clean);
         utterance.rate = 0.92;
         utterance.pitch = 1.0;
-        utterance.lang = audioLocale === "la" ? "it-IT" : audioLocale;
+        const targetLangTags = DEVOCIONARIO_SPEECH_MAP[audioLocale] || [audioLocale];
+        const availableVoices = window.speechSynthesis.getVoices();
+        let matchedVoice: SpeechSynthesisVoice | null = null;
+        for (const tag of targetLangTags) {
+          matchedVoice = availableVoices.find(
+            (v) => v.lang.toLowerCase() === tag.toLowerCase() || v.lang.toLowerCase().startsWith(tag.toLowerCase())
+          ) || null;
+          if (matchedVoice) break;
+        }
+        if (matchedVoice) {
+          utterance.voice = matchedVoice;
+          utterance.lang = matchedVoice.lang;
+        } else {
+          utterance.lang = targetLangTags[0] || "es-ES";
+        }
         utterance.onend = () => {
           if (cancelled) return;
           if (currentAudioIndex < activePrayers.length - 1) {

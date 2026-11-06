@@ -1339,8 +1339,9 @@ export default function AltarClient({
           </div>
         </div>
 
-        {/* Agrupación a la extrema derecha: Icono de Engranaje (⚙️ Ajustes) */}
-        <div className="relative shrink-0">
+        {/* Agrupación a la extrema derecha: Selector de 15 Idiomas + Icono de Engranaje (⚙️ Ajustes) */}
+        <div className="relative shrink-0 flex items-center gap-1.5 sm:gap-2">
+          <LanguageSelector currentLocale={locale} />
           <button
             type="button"
             onClick={() => setSettingsMenuOpen((prev) => !prev)}

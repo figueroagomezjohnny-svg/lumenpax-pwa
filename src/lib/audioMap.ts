@@ -4,7 +4,7 @@
  * Estructura física en disco:
  *   public/audio/rosario/<locale>/<key>.mp3
  *
- *   <locale> ∈ es | en | pt | it | fr | pl | la
+ *   <locale> ∈ es | en | pt | it | fr | pl | de | tl | ko | vi | ml | id | sw | hr | ht | la
  *
  * Las claves coinciden exactamente con las definidas en scripts/rosary-texts.json.
  * Cada oración se reproduce como un archivo corto y se encadena a la siguiente cuenta.
@@ -14,7 +14,24 @@
 
 export const AUDIO_BASE_PATH = '/audio/rosario';
 
-export const AUDIO_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'de', 'tl', 'la'] as const;
+export const AUDIO_LOCALES = [
+  'es',
+  'en',
+  'pt',
+  'it',
+  'fr',
+  'pl',
+  'de',
+  'tl',
+  'ko',
+  'vi',
+  'ml',
+  'id',
+  'sw',
+  'hr',
+  'ht',
+  'la',
+] as const;
 export type AudioLocale = (typeof AUDIO_LOCALES)[number];
 
 /** Claves canónicas del Santo Rosario según scripts/rosary-texts.json */

@@ -24,13 +24,34 @@ export default function AppState() {
       // Navegación en modo incógnito estricto o almacenamiento bloqueado
     }
 
-    // Registrar Service Worker para soporte offline
+    // Registrar Service Worker para soporte offline y forzar verificación de versión nueva
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
+      const registerAndRefreshSw = () => {
         navigator.serviceWorker
-          .register("/sw.js")
+          .register("/sw.js", { updateViaCache: "none" })
+          .then((reg) => {
+            reg.update().catch(() => {});
+            if (reg.waiting) {
+              reg.waiting.postMessage({ type: "SKIP_WAITING" });
+            }
+            reg.addEventListener("updatefound", () => {
+              const newWorker = reg.installing;
+              if (!newWorker) return;
+              newWorker.addEventListener("statechange", () => {
+                if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+                  newWorker.postMessage({ type: "SKIP_WAITING" });
+                }
+              });
+            });
+          })
           .catch(() => {});
-      });
+      };
+
+      if (document.readyState === "complete") {
+        registerAndRefreshSw();
+      } else {
+        window.addEventListener("load", registerAndRefreshSw);
+      }
     }
 
     // Capturar evento de instalación nativo antes de que se pierda
