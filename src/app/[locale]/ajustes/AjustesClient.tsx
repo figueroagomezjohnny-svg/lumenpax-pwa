@@ -101,6 +101,34 @@ const RENEWAL_ALERT_LABELS: Record<string, { message: string; button: string }> 
     message: "🕯️ Ang buwanang ikot ng iyong Pag-iingat ay malapit nang mag-renew. I-renew ang iyong pangako upang mapanatiling nakasindi ang iyong 15 susi ng pamilya at ang iyong patuloy na ilawan.",
     button: "I-renew ang Pag-iingat",
   },
+  ko: {
+    message: "🕯️ 수호자 월간 주기가 곧 갱신됩니다. 15개의 가족 열쇠와 끊임없는 등불을 계속 밝히기 위해 서약을 갱신해 주세요.",
+    button: "수호자 갱신",
+  },
+  vi: {
+    message: "🕯️ Chu kỳ Bảo trợ hằng tháng của bạn sắp đến hạn gia hạn. Hãy gia hạn cam kết để giữ cho 15 chìa khóa gia đình và ngọn đèn chầu luôn cháy sáng.",
+    button: "Gia hạn Bảo trợ",
+  },
+  ml: {
+    message: "🕯️ നിങ്ങളുടെ പ്രതിമാസ കസ്റ്റഡി കാലയളവ് പുതുക്കാറായി. നിങ്ങളുടെ 15 കുടുംബ താക്കോലുകളും കെടാവിളക്കും സജീവമായി നിലനിർത്താൻ പ്രതിജ്ഞ പുതുക്കുക.",
+    button: "കസ്റ്റഡി പുതുക്കുക",
+  },
+  id: {
+    message: "🕯️ Siklus bulanan Penjagaan Anda hampir berakhir. Perbarui komitmen Anda agar 15 kunci keluarga dan pelita abadi Anda tetap menyala.",
+    button: "Perbarui Penjagaan",
+  },
+  sw: {
+    message: "🕯️ Mzunguko wa kila mwezi wa Ulinzi wako unakaribia kuhuishwa. Huisha ahadi yako ili kuweka funguo zako 15 za familia na taa yako ya kudumu ikiwaka.",
+    button: "Huisha Ulinzi",
+  },
+  hr: {
+    message: "🕯️ Mjesečni ciklus vašeg Čuvanja uskoro se obnavlja. Obnovite svoju predanost kako biste održali aktivnima svojih 15 obiteljskih ključeva i vječnu svjetiljku.",
+    button: "Obnovi Čuvanje",
+  },
+  ht: {
+    message: "🕯️ Sik mansyèl Gadyen ou an prèske rive nan dat renouvèlman. Renouvle angajman w pou kenbe 15 kle fanmi w yo ak lanp pèpetyèl ou a limen.",
+    button: "Renouvle Gadyen",
+  },
 };
 
 type CustodyRole = "custodio" | "parish" | "pastoral" | "invitado";
@@ -1402,6 +1430,10 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   type="button"
                   onClick={() => {
                     if (isCurrent) return;
+                    try {
+                      document.cookie = `NEXT_LOCALE=${loc}; path=/; max-age=31536000; SameSite=Lax`;
+                      localStorage.setItem('lumenpax_locale', loc);
+                    } catch {}
                     const segments = window.location.pathname.split('/').filter(Boolean);
                     if (segments.length > 0 && (SUPPORTED_LOCALES as readonly string[]).includes(segments[0])) {
                       segments[0] = loc;

@@ -34,7 +34,7 @@ export const AUDIO_LOCALES = [
 ] as const;
 export type AudioLocale = (typeof AUDIO_LOCALES)[number];
 
-/** Claves canónicas del Santo Rosario según scripts/rosary-texts.json */
+/** Claves canónicas del Santo Rosario, Coronilla y Catecismo según scripts/rosary-texts.json */
 export type RosaryCanonicalAudioKey =
   | 'signum_crucis'
   | 'credo'
@@ -62,7 +62,19 @@ export type RosaryCanonicalAudioKey =
   | 'mystery_luminous_2'
   | 'mystery_luminous_3'
   | 'mystery_luminous_4'
-  | 'mystery_luminous_5';
+  | 'mystery_luminous_5'
+  | 'guardian_angel'
+  | 'act_of_contrition'
+  | 'angelus'
+  | 'anima_christi'
+  | 'veni_sancte_spiritus'
+  | 'sub_tuum_praesidium'
+  | 'padre_eterno'
+  | 'por_su_dolorosa_pasion'
+  | 'santo_dios'
+  | 'misericordia_opening'
+  | 'misericordia_blood_water'
+  | 'misericordia_conclusion';
 
 /** Identificadores de oración usados por el Rosario y Catecismo (canónicos + alias). */
 export type PrayerAudioKey =

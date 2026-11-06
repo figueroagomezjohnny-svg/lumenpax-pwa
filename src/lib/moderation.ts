@@ -20,6 +20,13 @@ export const LOCALIZED_MODERATION_WARNINGS: Record<string, string> = {
   pl: 'Aby zachować powagę i miłosierdzie tej przestrzeni, prosimy o zweryfikowanie swojej intencji. Obraźliwe lub złośliwe wyrażenia nie są dozwolone na ołtarzu.',
   de: 'Um die Würde und Nächstenliebe dieses Ortes zu wahren, bitten wir dich, dein Anliegen zu überprüfen. Anstößige oder böswillige Ausdrücke sind am Altar nicht gestattet.',
   tl: 'Upang mapanatili ang kabanalan at pagmamahal sa espasyong ito, mangyaring suriin ang iyong kahilingan. Ang mga nakakasakit o masasamang pahayag ay hindi pinahihintulutan sa dambana.',
+  ko: '이 공간의 거룩함과 애덕을 지키기 위해 청원 내용을 다시 확인해 주십시오. 모욕적이거나 악의적인 표현은 제단에서 허용되지 않습니다.',
+  vi: 'Để giữ gìn sự trang nghiêm và đức bác ái của không gian thánh thiêng này, xin vui lòng xem lại lời cầu nguyện của bạn. Những ngôn từ xúc phạm hoặc ác ý không được phép trên bàn thờ.',
+  ml: 'ഈ ഇടത്തിന്റെ പവിത്രതയും സ്നേഹവും കാത്തുസൂക്ഷിക്കുന്നതിനായി, ദയവായി നിങ്ങളുടെ നിയോഗം പുനഃപരിശോധിക്കുക. അപകീർത്തികരമോ ദുരുദ്ദേശ്യപരമോ ആയ വാക്കുകൾ അൾത്താരയിൽ അനുവദനീയമല്ല.',
+  id: 'Demi menjaga kekhidmatan dan kasih di ruang suci ini, mohon tinjau kembali permohonan Anda. Ungkapan yang menyinggung atau berniat buruk tidak diperkenankan di altar.',
+  sw: 'Ili kuhifadhi utakatifu na upendo wa mahali hapa, tafadhali kagua ombi lako. Maneno ya matusi au yenye nia mbaya hayaruhusiwi kwenye altare.',
+  hr: 'Radi očuvanja svetosti i ljubavi ovog prostora, molimo vas da preispitate svoju molbu. Uvredljivi ili zlonamjerni izrazi nisu dopušteni na oltaru.',
+  ht: 'Pou prezève solanite ak charite espas sa a, nou mande w revize demann ou an. Ekspresyon ofansif oswa ki gen move entansyon pa pèmèt sou lotèl la.',
   la: 'Ad huius spatii sollemnitatem caritatemque servandam, quaesumus preces tuas recognoscas. Dicta contumeliosa aut malevola ad altare non admittuntur.',
 };
 
@@ -31,8 +38,8 @@ const DIACRITICS_REGEX = /[\u0300-\u036f]/g;
 const VV_REGEX = /vv/g;
 const UNSPACED_LETTERS_REGEX = /(?<=\b[a-z0-9])\s+(?=[a-z0-9]\b)/gi;
 const UNSPACED_PUNCT_REGEX = /(?<=\b[a-z0-9])[._\-~*#/\\]+(?=[a-z0-9]\b)/gi;
-const NON_ALPHA_REGEX = /[^a-z]/g;
-const DEDUP_LETTERS_REGEX = /(.)\1{2,}/g;
+const NON_ALPHA_REGEX = /[^\p{L}\p{M}]/gu;
+const DEDUP_LETTERS_REGEX = /(.)\1{2,}/gu;
 
 const LEET_MAP: Record<string, string> = {
   '@': 'a',
@@ -79,8 +86,10 @@ export function normalizeTextForModeration(input: string): {
   // 1. Minúsculas
   let text = safeInput.toLowerCase();
 
-  // 2. Descomponer y eliminar diacríticos / tildes
-  text = text.normalize('NFD').replace(DIACRITICS_REGEX, '');
+  // 2. Descomponer y eliminar diacríticos / tildes latinas preservando sílabas NFC (ej. Hangul/Malayalam)
+  text = text.normalize('NFD').replace(DIACRITICS_REGEX, '').normalize('NFC');
+  // Normalizar letra vietnamita đ -> d
+  text = text.replace(/đ/g, 'd');
 
   // 3. Sustitución de homoglifos y leetspeak
   text = text.replace(VV_REGEX, 'w');
@@ -442,6 +451,76 @@ const PROHIBITED_ROOTS: { root: string; matchType: 'exact_word' | 'contains' }[]
   { root: 'puke', matchType: 'exact_word' },
   { root: 'titi', matchType: 'exact_word' },
   { root: 'leche', matchType: 'exact_word' },
+
+  // --- INDONESIO (ID) ---
+  { root: 'anjing', matchType: 'exact_word' },
+  { root: 'bangsat', matchType: 'contains' },
+  { root: 'bajingan', matchType: 'contains' },
+  { root: 'kontol', matchType: 'contains' },
+  { root: 'memek', matchType: 'contains' },
+  { root: 'ngentot', matchType: 'contains' },
+  { root: 'goblok', matchType: 'contains' },
+  { root: 'tolol', matchType: 'exact_word' },
+  { root: 'pelacur', matchType: 'contains' },
+  { root: 'lonte', matchType: 'contains' },
+  { root: 'jancok', matchType: 'contains' },
+  { root: 'keparat', matchType: 'contains' },
+
+  // --- SUAJILI (SW) ---
+  { root: 'mkundu', matchType: 'contains' },
+  { root: 'msenge', matchType: 'contains' },
+  { root: 'malaya', matchType: 'exact_word' },
+  { root: 'kuma', matchType: 'exact_word' },
+  { root: 'kumamako', matchType: 'contains' },
+  { root: 'mboo', matchType: 'exact_word' },
+  { root: 'mpumbavu', matchType: 'contains' },
+  { root: 'shenzi', matchType: 'contains' },
+
+  // --- CROATA (HR) ---
+  { root: 'kurac', matchType: 'contains' },
+  { root: 'picka', matchType: 'contains' },
+  { root: 'jebem', matchType: 'contains' },
+  { root: 'jebote', matchType: 'contains' },
+  { root: 'sranje', matchType: 'contains' },
+  { root: 'govno', matchType: 'contains' },
+  { root: 'peder', matchType: 'contains' },
+  { root: 'kurva', matchType: 'contains' },
+  { root: 'supak', matchType: 'contains' },
+
+  // --- CRIOLLO HAITIANO (HT) ---
+  { root: 'koko', matchType: 'exact_word' },
+  { root: 'zozo', matchType: 'exact_word' },
+  { root: 'bouzen', matchType: 'contains' },
+  { root: 'masisi', matchType: 'contains' },
+  { root: 'manmanw', matchType: 'contains' },
+  { root: 'langet', matchType: 'contains' },
+
+  // --- VIETNAMITA (VI) ---
+  { root: 'duma', matchType: 'contains' },
+  { root: 'ditme', matchType: 'contains' },
+  { root: 'vaicalon', matchType: 'contains' },
+  { root: 'concho', matchType: 'contains' },
+  { root: 'khonnan', matchType: 'contains' },
+  { root: 'matday', matchType: 'contains' },
+
+  // --- COREANO (KO - Hangul) ---
+  { root: '씨발', matchType: 'contains' },
+  { root: '시발', matchType: 'contains' },
+  { root: '병신', matchType: 'contains' },
+  { root: '개새끼', matchType: 'contains' },
+  { root: '미친놈', matchType: 'contains' },
+  { root: '미친년', matchType: 'contains' },
+  { root: '썅', matchType: 'contains' },
+  { root: '좆', matchType: 'contains' },
+  { root: '보지', matchType: 'contains' },
+  { root: '자지', matchType: 'contains' },
+
+  // --- MALAYALAM (ML) ---
+  { root: 'തായോളി', matchType: 'contains' },
+  { root: 'മൈര്', matchType: 'contains' },
+  { root: 'പൂറി', matchType: 'contains' },
+  { root: 'കുണ്ണ', matchType: 'contains' },
+  { root: 'വേശ്യ', matchType: 'contains' },
 ];
 
 /**
@@ -489,6 +568,32 @@ const MALICIOUS_SEMANTIC_PATTERNS: RegExp[] = [
   // Tagalo / Filipino
   /(sana\s+)?(mamatay|masunog|mabulok|magdusa|maaksidente)\s+(ka|siya|sila|kayo)/i,
   /(isinusumpa|sumpain|mamatay\s+ka\s+na|papatayin|puksain)/i,
+
+  // Indonesio (ID)
+  /(semoga|mudah\s+mudahan|harap)\s+(dia|mereka|kamu|kau)\s+(mati|mampus|celaka|masuk\s+neraka|hancur|menderita)/i,
+  /(kutuk|terkutuklah|mati\s+saja|bunuh\s+diri)/i,
+
+  // Suajili (SW)
+  /(natumai|naomba)\s+(afe|wafe|ateseke|achomeke\s+motoni|aangamie)/i,
+  /(nalaani|laana\s+iwe\s+juu|kifo\s+kwa)/i,
+
+  // Croata (HR)
+  /(nadam\s+se\s+da\s+ce|neka)\s+(umrijeti|crknuti|gorjeti\s+u\s+paklu|patiti|propasti)/i,
+  /(proklinjem|smrt\s+za|crkni)/i,
+
+  // Criollo Haitiano (HT)
+  /(mwen\s+espere|se\s+pou)\s+(li|yo|ou)\s+(mouri|boule\s+nan\s+lanfe|soufri|peri)/i,
+  /(madichon\s+pou|lanmo\s+pou)/i,
+
+  // Vietnamita (VI)
+  /(mong\s+cho|cau\s+cho|hy\s+vong)\s+(no|chung\s+no|may|anh\s+ta|co\s+ta)\s+(chet\s+di|chet\s+som|xuong\s+dia\s+nguc|bi\s+tai\s+nan|tan\s+nat)/i,
+  /(nguyen\s+rua|chet\s+tiet|di\s+chet\s+di|giet\s+chet)/i,
+
+  // Coreano (KO)
+  /(죽어버려|죽어라|뒤져라|지옥에\s*가라|망해라|저주한다|죽기를\s*바란다|벼락\s*맞아)/i,
+
+  // Malayalam (ML)
+  /(ചത്തുപോകട്ടെ|നശിച്ചുപോകട്ടെ|നരകത്തിൽ\s*പോകട്ടെ|ശപിക്കുന്നു|തുലഞ്ഞു\s*പോകട്ടെ)/i,
 ];
 
 // Raíces con búsqueda 'contains' para substrings

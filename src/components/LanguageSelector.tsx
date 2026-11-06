@@ -29,7 +29,11 @@ export default function LanguageSelector({ currentLocale }: LanguageSelectorProp
     } else {
       segments.unshift(newLocale);
     }
-    const newPath = `/${segments.join('/')}`;
+    const newPath = `${segments.length > 0 ? '/' + segments.join('/') : '/' + newLocale}${typeof window !== 'undefined' ? window.location.search : ''}`;
+    try {
+      document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`;
+      localStorage.setItem('lumenpax_locale', newLocale);
+    } catch {}
     setIsOpen(false);
     router.push(newPath);
     router.refresh();

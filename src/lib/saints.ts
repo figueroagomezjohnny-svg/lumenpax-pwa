@@ -31,34 +31,46 @@ export interface SaintRecord {
   formattedDate?: string
 }
 
+export const COUNTRY_DEVOTION_MAP: Record<string, { s: string; m: string }> = {
+  DE: { s: 'San Bonifacio de Maguncia', m: 'Nuestra Señora de Altötting' },
+  AT: { s: 'San Leopoldo de Austria (Leopold III)', m: 'Nuestra Señora de Mariazell' },
+  CH: { s: 'San Nicolás de Flüe (Bruder Klaus)', m: 'Nuestra Señora de Einsiedeln' },
+  PH: { s: 'San Lorenzo Ruiz de Manila', m: 'Nuestra Señora de la Paz y Buen Viaje de Antipolo' },
+  KR: { s: 'San Andrés Kim Taegon', m: 'Inmaculada Concepción' },
+  VN: { s: 'San Andrés Dung-Lac', m: 'Nuestra Señora de La Vang' },
+  IN: { s: 'Santo Tomás Apóstol', m: 'Nuestra Señora de Velankanni' },
+  ID: { s: 'San Francisco Javier', m: 'Nuestra Señora del Socorro' },
+  KE: { s: 'San Carlos Lwanga', m: 'Nuestra Señora de Subukia' },
+  TZ: { s: 'San Carlos Lwanga', m: 'Inmaculada Concepción' },
+  UG: { s: 'San Carlos Lwanga', m: 'Nuestra Señora del Socorro' },
+  HR: { s: 'San José', m: 'Nuestra Señora de Marija Bistrica' },
+  BA: { s: 'San Elías Profeta', m: 'Nuestra Señora de Medjugorje' },
+  HT: { s: 'San Luis Rey de Francia', m: 'Nuestra Señora del Socorro' },
+  PT: { s: 'San Antonio de Padua', m: 'Nuestra Señora de Fátima' },
+  VE: { s: 'San José Gregorio Hernández', m: 'Nuestra Señora de Coromoto' },
+  CU: { s: 'San Cristóbal', m: 'Virgen de la Caridad del Cobre' },
+  DO: { s: 'Santo Domingo de Guzmán', m: 'Nuestra Señora de la Altagracia' },
+  PE: { s: 'San Martín de Porres', m: 'Santa Rosa de Lima' },
+  CO: { s: 'San Pedro Claver', m: 'Virgen de Chiquinquirá' },
+  EC: { s: 'Santa Mariana de Jesús', m: 'Nuestra Señora del Quinche' },
+  BO: { s: 'San Pedro Apóstol', m: 'Virgen de Copacabana' },
+  PY: { s: 'San Roque', m: 'Nuestra Señora de Caacupé' },
+  CL: { s: 'San Alberto Hurtado', m: 'Virgen del Carmen de Maipú' },
+  MX: { s: 'San Juan Diego Cuauhtlatoatzin', m: 'Nuestra Señora de Guadalupe' },
+  AR: { s: 'San José Gabriel Brochero', m: 'Nuestra Señora de Luján' },
+  BR: { s: 'San Antonio de Padua', m: 'Nuestra Señora de Aparecida' },
+  UY: { s: 'San Felipe Apóstol', m: 'Nuestra Señora de los Treinta y Tres' },
+  HN: { s: 'San Miguel Arcángel', m: 'Nuestra Señora de Suyapa' },
+  ES: { s: 'Santiago Apóstol', m: 'Nuestra Señora del Pilar' },
+  PL: { s: 'San Juan Pablo II', m: 'Nuestra Señora de Czestochowa' },
+  IT: { s: 'San Francisco de Asís', m: 'San Pío de Pietrelcina' },
+  FR: { s: 'Santa Teresa de Lisieux', m: 'Nuestra Señora de Lourdes' },
+  US: { s: 'San Patricio', m: 'Inmaculada Concepción' }
+};
+
 export function countryDevotionMap(c: string = 'ES'): { s: string; m: string } {
   const code = (c || 'ES').trim().toUpperCase();
-  switch (code) {
-    case 'DE': return { s: 'San Bonifacio de Maguncia', m: 'Nuestra Señora de Altötting' };
-    case 'AT': return { s: 'San Leopoldo de Austria (Leopold III)', m: 'Nuestra Señora de Mariazell' };
-    case 'CH': return { s: 'San Nicolás de Flüe (Bruder Klaus)', m: 'Nuestra Señora de Einsiedeln' };
-    case 'PH': return { s: 'San Lorenzo Ruiz de Manila', m: 'Nuestra Señora de la Paz y Buen Viaje de Antipolo' };
-    case 'VE': return { s: 'San José Gregorio Hernández', m: 'Nuestra Señora de Coromoto' };
-    case 'CU': return { s: 'San Cristóbal', m: 'Virgen de la Caridad del Cobre' };
-    case 'DO': return { s: 'Santo Domingo de Guzmán', m: 'Nuestra Señora de la Altagracia' };
-    case 'PE': return { s: 'San Martín de Porres', m: 'Santa Rosa de Lima' };
-    case 'CO': return { s: 'San Pedro Claver', m: 'Virgen de Chiquinquirá' };
-    case 'EC': return { s: 'Santa Mariana de Jesús', m: 'Nuestra Señora del Quinche' };
-    case 'BO': return { s: 'San Pedro Apóstol', m: 'Virgen de Copacabana' };
-    case 'PY': return { s: 'San Roque', m: 'Nuestra Señora de Caacupé' };
-    case 'CL': return { s: 'San Alberto Hurtado', m: 'Virgen del Carmen de Maipú' };
-    case 'MX': return { s: 'San Juan Diego Cuauhtlatoatzin', m: 'Nuestra Señora de Guadalupe' };
-    case 'AR': return { s: 'San José Gabriel Brochero', m: 'Nuestra Señora de Luján' };
-    case 'BR': return { s: 'San Antonio de Padua', m: 'Nuestra Señora de Aparecida' };
-    case 'UY': return { s: 'San Felipe Apóstol', m: 'Nuestra Señora de los Treinta y Tres' };
-    case 'HN': return { s: 'San Miguel Arcángel', m: 'Nuestra Señora de Suyapa' };
-    case 'ES': return { s: 'Santiago Apóstol', m: 'Nuestra Señora del Pilar' };
-    case 'PL': return { s: 'San Juan Pablo II', m: 'Nuestra Señora de Czestochowa' };
-    case 'IT': return { s: 'San Francisco de Asís', m: 'San Pío de Pietrelcina' };
-    case 'FR': return { s: 'Santa Teresa de Lisieux', m: 'Nuestra Señora de Lourdes' };
-    case 'US': return { s: 'San Patricio', m: 'Inmaculada Concepción' };
-    default: return { s: 'San Pío de Pietrelcina', m: 'Nuestra Señora del Socorro' };
-  }
+  return COUNTRY_DEVOTION_MAP[code] || { s: 'San Pío de Pietrelcina', m: 'Nuestra Señora del Socorro' };
 }
 
 export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
@@ -70,7 +82,15 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     fr: '✝️ Prières du Catéchisme',
     pl: '✝️ Modlitwy Katechizmu',
     de: '✝️ Grundgebete des Katechismus',
-    tl: '✝️ Mga Panalangin ng Katekismo'
+    tl: '✝️ Mga Panalangin ng Katekismo',
+    ko: '✝️ 가톨릭 교리서 기도문',
+    vi: '✝️ Kinh Nguyện Giáo Lý',
+    ml: '✝️ മതബോധന പ്രാർത്ഥനകൾ',
+    id: '✝️ Doa-Doa Katekismus',
+    sw: '✝️ Sala za Katekisimu',
+    hr: '✝️ Molitve Katekizma',
+    ht: '✝️ Priyè Katechis yo',
+    la: '✝️ Orationes Catechismi'
   },
   mariana: {
     es: 'Advocaciones Marianas',
@@ -80,7 +100,15 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     fr: 'Dévotions Mariales',
     pl: 'Kult Maryjny',
     de: 'Marianische Andachten',
-    tl: 'Mga Pamimintuho kay Maria'
+    tl: 'Mga Pamimintuho kay Maria',
+    ko: '성모 마리아 신심',
+    vi: 'Các Tước Hiệu Đức Mẹ',
+    ml: 'മരിയൻ ഭക്തികൾ',
+    id: 'Devosi Maria',
+    sw: 'Ibada za Bikira Maria',
+    hr: 'Marijanske pobožnosti',
+    ht: 'Devosyon pou Vyèj Mari',
+    la: 'Tituli Mariani'
   },
   apostol: {
     es: 'Apóstoles',
@@ -90,7 +118,15 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     fr: 'Apôtres',
     pl: 'Apostołowie',
     de: 'Apostel',
-    tl: 'Mga Apostol'
+    tl: 'Mga Apostol',
+    ko: '사도',
+    vi: 'Các Thánh Tông Đồ',
+    ml: 'അപ്പസ്തോലന്മാർ',
+    id: 'Para Rasul',
+    sw: 'Mitume',
+    hr: 'Apostoli',
+    ht: 'Apot yo',
+    la: 'Apostoli'
   },
   martir: {
     es: 'Mártires',
@@ -100,7 +136,15 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     fr: 'Martyrs',
     pl: 'Męczennicy',
     de: 'Märtyrer',
-    tl: 'Mga Martir'
+    tl: 'Mga Martir',
+    ko: '순교자',
+    vi: 'Các Thánh Tử Đạo',
+    ml: 'രക്തസാക്ഷികൾ',
+    id: 'Para Martir',
+    sw: 'Mashahidi',
+    hr: 'Mučenici',
+    ht: 'Mati yo',
+    la: 'Martyres'
   },
   doctor: {
     es: 'Doctores de la Iglesia',
@@ -110,7 +154,15 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     fr: 'Docteurs de l\'Église',
     pl: 'Doktorzy Kościoła',
     de: 'Kirchenlehrer',
-    tl: 'Mga Pantas ng Simbahan'
+    tl: 'Mga Pantas ng Simbahan',
+    ko: '교회학자',
+    vi: 'Các Tiến Sĩ Hội Thánh',
+    ml: 'സഭാപണ്ഡിതന്മാർ',
+    id: 'Pujangga Gereja',
+    sw: 'Walimu wa Kanisa',
+    hr: 'Crkveni naučitelji',
+    ht: 'Doktè Legliz la',
+    la: 'Doctores Ecclesiae'
   },
   contemporaneo: {
     es: 'Santos Contemporáneos',
@@ -120,7 +172,15 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
     fr: 'Saints Contemporains',
     pl: 'Współcześni Święci',
     de: 'Zeitgenössische Heilige',
-    tl: 'Mga Makabagong Santo'
+    tl: 'Mga Makabagong Santo',
+    ko: '현대 성인',
+    vi: 'Các Thánh Thời Hiện Đại',
+    ml: 'ആധുനിക വിശുദ്ധർ',
+    id: 'Para Kudus Kontemporer',
+    sw: 'Watakatifu wa Kisasa',
+    hr: 'Suvremeni sveci',
+    ht: 'Sen Kontanporen yo',
+    la: 'Sancti Aetatis Nostrae'
   }
 }
 
@@ -130,218 +190,186 @@ export const CATEGORY_LABELS: Record<string, Record<string, string>> = {
  */
 const KNOWN_SAINT_NAMES: Record<string, Record<string, string>> = {
   'Nuestra Señora de Guadalupe': {
-    en: 'Our Lady of Guadalupe',
-    pt: 'Nossa Senhora de Guadalupe',
-    it: 'Nostra Signora di Guadalupe',
-    fr: 'Notre-Dame de Guadalupe',
-    pl: 'Matka Boża z Guadalupe'
+    en: 'Our Lady of Guadalupe', pt: 'Nossa Senhora de Guadalupe', it: 'Nostra Signora di Guadalupe', fr: 'Notre-Dame de Guadalupe', pl: 'Matka Boża z Guadalupe',
+    de: 'Unsere Liebe Frau von Guadalupe', tl: 'Mahal na Birhen ng Guadalupe', ko: '과달루페의 성모 마리아', vi: 'Đức Mẹ Guadalupe', ml: 'ഗ്വാഡലൂപ്പ മാതാവ്',
+    id: 'Bunda Maria dari Guadalupe', sw: 'Bikira Maria wa Guadalupe', hr: 'Gospa Guadalupska', ht: 'Nòtre-Dam de Gwadaloup'
   },
   'Nuestra Señora de Fátima': {
-    en: 'Our Lady of Fátima',
-    pt: 'Nossa Senhora de Fátima',
-    it: 'Nostra Signora di Fatima',
-    fr: 'Notre-Dame de Fátima',
-    pl: 'Matka Boża z Fatimy'
+    en: 'Our Lady of Fátima', pt: 'Nossa Senhora de Fátima', it: 'Nostra Signora di Fatima', fr: 'Notre-Dame de Fátima', pl: 'Matka Boża z Fatimy',
+    de: 'Unsere Liebe Frau von Fatima', tl: 'Mahal na Birhen ng Fatima', ko: '파티마의 성모 마리아', vi: 'Đức Mẹ Fatima', ml: 'ഫാത്തിമ മാതാവ്',
+    id: 'Bunda Maria dari Fatima', sw: 'Bikira Maria wa Fatima', hr: 'Gospa Fatimska', ht: 'Nòtre-Dam de Fatima'
   },
   'Nuestra Señora de Lourdes': {
-    en: 'Our Lady of Lourdes',
-    pt: 'Nossa Senhora de Lourdes',
-    it: 'Nostra Signora di Lourdes',
-    fr: 'Notre-Dame de Lourdes',
-    pl: 'Matka Boża z Lourdes'
+    en: 'Our Lady of Lourdes', pt: 'Nossa Senhora de Lourdes', it: 'Nostra Signora di Lourdes', fr: 'Notre-Dame de Lourdes', pl: 'Matka Boża z Lourdes',
+    de: 'Unsere Liebe Frau von Lourdes', tl: 'Mahal na Birhen ng Lourdes', ko: '루르드의 성모 마리아', vi: 'Đức Mẹ Lộ Đức', ml: 'ലൂർദ് മാതാവ്',
+    id: 'Bunda Maria dari Lourdes', sw: 'Bikira Maria wa Lourdes', hr: 'Gospa Lurdska', ht: 'Nòtre-Dam de Loud'
   },
   'Nuestra Señora de Aparecida': {
-    en: 'Our Lady of Aparecida',
-    pt: 'Nossa Senhora Aparecida',
-    it: 'Nostra Signora di Aparecida',
-    fr: 'Notre-Dame d\'Aparecida',
-    pl: 'Matka Boża z Aparecidy'
+    en: 'Our Lady of Aparecida', pt: 'Nossa Senhora Aparecida', it: 'Nostra Signora di Aparecida', fr: 'Notre-Dame d\'Aparecida', pl: 'Matka Boża z Aparecidy',
+    de: 'Unsere Liebe Frau von Aparecida', tl: 'Mahal na Birhen ng Aparecida', ko: '아파레시다의 성모 마리아', vi: 'Đức Mẹ Aparecida', ml: 'അപ്പരെസിദ മാതാവ്',
+    id: 'Bunda Maria dari Aparecida', sw: 'Bikira Maria wa Aparecida', hr: 'Gospa od Aparecide', ht: 'Nòtre-Dam Aparecida'
   },
   'Nuestra Señora de Czestochowa': {
-    en: 'Our Lady of Czestochowa',
-    pt: 'Nossa Senhora de Czestochowa',
-    it: 'Nostra Signora di Czestochowa',
-    fr: 'Notre-Dame de Czestochowa',
-    pl: 'Matka Boża Częstochowska'
+    en: 'Our Lady of Czestochowa', pt: 'Nossa Senhora de Czestochowa', it: 'Nostra Signora di Czestochowa', fr: 'Notre-Dame de Czestochowa', pl: 'Matka Boża Częstochowska',
+    de: 'Unsere Liebe Frau von Tschenstochau', tl: 'Mahal na Birhen ng Czestochowa', ko: '쳉스토호바의 성모 마리아', vi: 'Đức Mẹ Częstochowa', ml: 'ചെസ്റ്റോഹോവ മാതാവ്',
+    id: 'Bunda Maria dari Czestochowa', sw: 'Bikira Maria wa Czestochowa', hr: 'Gospa Čenstohovska', ht: 'Nòtre-Dam Czestochowa'
   },
   'Nuestra Señora del Carmen': {
-    en: 'Our Lady of Mount Carmel',
-    pt: 'Nossa Senhora do Carmo',
-    it: 'Nostra Signora del Carmine',
-    fr: 'Notre-Dame du Mont-Carmel',
-    pl: 'Matka Boża Szkaplerzna'
+    en: 'Our Lady of Mount Carmel', pt: 'Nossa Senhora do Carmo', it: 'Nostra Signora del Carmine', fr: 'Notre-Dame du Mont-Carmel', pl: 'Matka Boża Szkaplerzna',
+    de: 'Unsere Liebe Frau vom Berge Karmel', tl: 'Mahal na Birhen ng Bundok Karmelo', ko: '카르멜 산의 성모 마리아', vi: 'Đức Mẹ Núi Cát Minh', ml: 'കർമ്മല മാതാവ്',
+    id: 'Bunda Maria dari Gunung Karmel', sw: 'Bikira Maria wa Mlima Karmeli', hr: 'Gospa Karmelska', ht: 'Nòtre-Dam Mont-Karmèl'
   },
   'Nuestra Señora del Rosario': {
-    en: 'Our Lady of the Rosary',
-    pt: 'Nossa Senhora do Rosário',
-    it: 'Nostra Signora del Rosario',
-    fr: 'Notre-Dame du Rosaire',
-    pl: 'Matka Boża Różańcowa'
+    en: 'Our Lady of the Rosary', pt: 'Nossa Senhora do Rosário', it: 'Nostra Signora del Rosario', fr: 'Notre-Dame du Rosaire', pl: 'Matka Boża Różańcowa',
+    de: 'Unsere Liebe Frau vom Rosenkranz', tl: 'Mahal na Birhen ng Santo Rosaryo', ko: '묵주 기도의 성모 마리아', vi: 'Đức Mẹ Mân Côi', ml: 'ജപമാല രാജ്ഞി',
+    id: 'Bunda Maria Ratu Rosario', sw: 'Bikira Maria wa Rozari', hr: 'Gospa od Krunice', ht: 'Nòtre-Dam di Wozè'
   },
   'Nuestra Señora de los Dolores': {
-    en: 'Our Lady of Sorrows',
-    pt: 'Nossa Senhora das Dores',
-    it: 'Nostra Signora dei Dolori',
-    fr: 'Notre-Dame des Douleurs',
-    pl: 'Matka Boża Bolesna'
+    en: 'Our Lady of Sorrows', pt: 'Nossa Senhora das Dores', it: 'Nostra Signora dei Dolori', fr: 'Notre-Dame des Douleurs', pl: 'Matka Boża Bolesna',
+    de: 'Schmerzensreiche Mutter Maria', tl: 'Mahal na Birhen ng Hapis', ko: '고통의 성모 마리아', vi: 'Đức Mẹ Sầu Bi', ml: 'വ്യാകുലമാതാവ്',
+    id: 'Bunda Maria Berdukacita', sw: 'Bikira Maria wa Mateso', hr: 'Gospa Žalosna', ht: 'Nòtre-Dam Doulè yo'
   },
   'San Juan Pablo II': {
-    en: 'Pope Saint John Paul II',
-    pt: 'São João Paulo II',
-    it: 'San Giovanni Paolo II',
-    fr: 'Saint Jean-Paul II',
-    pl: 'Święty Jan Paweł II'
+    en: 'Pope Saint John Paul II', pt: 'São João Paulo II', it: 'San Giovanni Paolo II', fr: 'Saint Jean-Paul II', pl: 'Święty Jan Paweł II',
+    de: 'Heiliger Johannes Paul II.', tl: 'San Juan Pablo II', ko: '성 요한 바오로 2세 교황', vi: 'Thánh Gioan Phaolô II', ml: 'വിശുദ്ധ ജോൺ പോൾ രണ്ടാമൻ മാർപാപ്പ',
+    id: 'Santo Paus Yohanes Paulus II', sw: 'Mtakatifu Yohane Paulo II', hr: 'Sveti Ivan Pavao II.', ht: 'Sen Jan Pòl II'
   },
   'San Francisco de Asís': {
-    en: 'Saint Francis of Assisi',
-    pt: 'São Francisco de Assis',
-    it: 'San Francesco d\'Assisi',
-    fr: 'Saint François d\'Assise',
-    pl: 'Święty Franciszek z Asyżu'
+    en: 'Saint Francis of Assisi', pt: 'São Francisco de Assis', it: 'San Francesco d\'Assisi', fr: 'Saint François d\'Assise', pl: 'Święty Franciszek z Asyżu',
+    de: 'Heiliger Franziskus von Assisi', tl: 'San Francisco ng Asisi', ko: '아시시의 성 프란치스코', vi: 'Thánh Phanxicô thành Assisi', ml: 'അസ്സീസിയിലെ വിശുദ്ധ ഫ്രാൻസിസ്',
+    id: 'Santo Fransiskus dari Asisi', sw: 'Mtakatifu Fransisko wa Asizi', hr: 'Sveti Franjo Asiški', ht: 'Sen Franswa d Asiz'
   },
   'Santa Teresa de Lisieux': {
-    en: 'Saint Thérèse of Lisieux',
-    pt: 'Santa Teresinha do Menino Jesus',
-    it: 'Santa Teresa di Lisieux',
-    fr: 'Sainte Thérèse de Lisieux',
-    pl: 'Święta Teresa z Lisieux'
+    en: 'Saint Thérèse of Lisieux', pt: 'Santa Teresinha do Menino Jesus', it: 'Santa Teresa di Lisieux', fr: 'Sainte Thérèse de Lisieux', pl: 'Święta Teresa z Lisieux',
+    de: 'Heilige Therese von Lisieux', tl: 'Santa Teresita ng Lisieux', ko: '리 지외의 성녀 데레사', vi: 'Thánh Têrêsa thành Lisieux', ml: 'ലിസ്യൂവിലെ വിശുദ്ധ കൊച്ചുത്രേസ്യ',
+    id: 'Santa Theresia dari Lisieux', sw: 'Mtakatifu Teresia wa Lisieux', hr: 'Sveta Terezija iz Lisieuxa', ht: 'Sent Terèz de Lizye'
   },
   'Santa Teresita del Niño Jesús': {
-    en: 'Saint Thérèse of the Child Jesus',
-    pt: 'Santa Teresinha do Menino Jesus',
-    it: 'Santa Teresa del Bambin Gesù',
-    fr: 'Sainte Thérèse de l\'Enfant-Jésus',
-    pl: 'Święta Teresa od Dzieciątka Jezus'
+    en: 'Saint Thérèse of the Child Jesus', pt: 'Santa Teresinha do Menino Jesus', it: 'Santa Teresa del Bambin Gesù', fr: 'Sainte Thérèse de l\'Enfant-Jésus', pl: 'Święta Teresa od Dzieciątka Jezus',
+    de: 'Heilige Therese vom Kinde Jesus', tl: 'Santa Teresita ng Batang Hesus', ko: '아기 예수의 성녀 데레사', vi: 'Thánh Têrêsa Hài Đồng Giêsu', ml: 'ഉണ്ണിയീശോയുടെ വിശുദ്ധ കൊച്ചുത്രേസ്യ',
+    id: 'Santa Theresia dari Kanak-Kanak Yesus', sw: 'Mtakatifu Teresia wa Mtoto Yesu', hr: 'Sveta Mala Terezija od Djeteta Isusa', ht: 'Sent Terèz Ti Jezi'
   },
   'San José': {
-    en: 'Saint Joseph',
-    pt: 'São José',
-    it: 'San Giuseppe',
-    fr: 'Saint Joseph',
-    pl: 'Święty Józef'
+    en: 'Saint Joseph', pt: 'São José', it: 'San Giuseppe', fr: 'Saint Joseph', pl: 'Święty Józef',
+    de: 'Heiliger Josef', tl: 'San Jose', ko: '성 요셉', vi: 'Thánh Giuse', ml: 'വിശുദ്ധ യൗസേപ്പിതാവ്',
+    id: 'Santo Yosef', sw: 'Mtakatifu Yosefu', hr: 'Sveti Josip', ht: 'Sen Jozèf'
   },
   'San Judas Tadeo': {
-    en: 'Saint Jude Thaddaeus',
-    pt: 'São Judas Tadeu',
-    it: 'San Giuda Taddeo',
-    fr: 'Saint Jude Thaddée',
-    pl: 'Święty Juda Tadeusz'
+    en: 'Saint Jude Thaddaeus', pt: 'São Judas Tadeu', it: 'San Giuda Taddeo', fr: 'Saint Jude Thaddée', pl: 'Święty Juda Tadeusz',
+    de: 'Heiliger Judas Thaddäus', tl: 'San Judas Tadeo', ko: '성 유다 타대오', vi: 'Thánh Giuđa Tađêô', ml: 'വിശുദ്ധ യൂദാസ് തദേവൂസ്',
+    id: 'Santo Yudas Tadeus', sw: 'Mtakatifu Yuda Thadeo', hr: 'Sveti Juda Tadej', ht: 'Sen Jid Tade'
   },
   'San Miguel Arcángel': {
-    en: 'Saint Michael the Archangel',
-    pt: 'São Miguel Arcanjo',
-    it: 'San Michele Arcangelo',
-    fr: 'Saint Michel Archange',
-    pl: 'Święty Michał Archanioł'
+    en: 'Saint Michael the Archangel', pt: 'São Miguel Arcanjo', it: 'San Michele Arcangelo', fr: 'Saint Michel Archange', pl: 'Święty Michał Archanioł',
+    de: 'Heiliger Erzengel Michael', tl: 'San Miguel Arkanghel', ko: '성 미카엘 대천사', vi: 'Tổng Lãnh Thiên Thần Micae', ml: 'വിശുദ്ധ മിഖായേൽ മാലാഖ',
+    id: 'Santo Mikael Malaikat Agung', sw: 'Mtakatifu Mikaeli Malaika Mkuu', hr: 'Sveti Mihael Arkanđeo', ht: 'Sen Michèl Akanj'
   },
   'San Antonio de Padua': {
-    en: 'Saint Anthony of Padua',
-    pt: 'Santo Antônio de Pádua',
-    it: 'Sant\'Antonio di Padova',
-    fr: 'Saint Antoine de Padoue',
-    pl: 'Święty Antoni z Padwy'
+    en: 'Saint Anthony of Padua', pt: 'Santo Antônio de Pádua', it: 'Sant\'Antonio di Padova', fr: 'Saint Antoine de Padoue', pl: 'Święty Antoni z Padwy',
+    de: 'Heiliger Antonius von Padua', tl: 'San Antonio ng Padua', ko: '파도바의 성 안토니오', vi: 'Thánh Antôn thành Padova', ml: 'പാദുവായിലെ വിശുദ്ധ അന്തോണീസ്',
+    id: 'Santo Antonius dari Padua', sw: 'Mtakatifu Fransisko Antonius wa Padua', hr: 'Sveti Antun Padovanski', ht: 'Sen Antwàn de Padou'
   },
   'San Benito de Nursia': {
-    en: 'Saint Benedict of Nursia',
-    pt: 'São Bento de Núrsia',
-    it: 'San Benedetto da Norcia',
-    fr: 'Saint Benoît de Nursie',
-    pl: 'Święty Benedykt z Nursji'
+    en: 'Saint Benedict of Nursia', pt: 'São Bento de Núrsia', it: 'San Benedetto da Norcia', fr: 'Saint Benoît de Nursie', pl: 'Święty Benedykt z Nursji',
+    de: 'Heiliger Benedikt von Nursia', tl: 'San Benito ng Nursia', ko: '누르시아의 성 베네딕토', vi: 'Thánh Biển Đức thành Nursia', ml: 'വിശുദ്ധ ബെനഡിക്ട്',
+    id: 'Santo Benediktus dari Nursia', sw: 'Mtakatifu Benedikto wa Nursia', hr: 'Sveti Benedikt Nursijski', ht: 'Sen Benwa de Nisi'
   },
   'Santa Rita de Casia': {
-    en: 'Saint Rita of Cascia',
-    pt: 'Santa Rita de Cássia',
-    it: 'Santa Rita da Cascia',
-    fr: 'Sainte Rita de Cascia',
-    pl: 'Święta Rita z Cascii'
+    en: 'Saint Rita of Cascia', pt: 'Santa Rita de Cássia', it: 'Santa Rita da Cascia', fr: 'Sainte Rita de Cascia', pl: 'Święta Rita z Cascii',
+    de: 'Heilige Rita von Cascia', tl: 'Santa Rita ng Cascia', ko: '카시아의 성녀 리타', vi: 'Thánh Rita thành Cascia', ml: 'വിശുദ്ധ റീത്ത',
+    id: 'Santa Rita dari Cascia', sw: 'Mtakatifu Rita wa Cascia', hr: 'Sveta Rita iz Cascije', ht: 'Sent Rita de Kasya'
   },
   'San Pedro Apóstol': {
-    en: 'Saint Peter the Apostle',
-    pt: 'São Pedro Apóstolo',
-    it: 'San Pietro Apostolo',
-    fr: 'Saint Pierre Apôtre',
-    pl: 'Święty Piotr Apostoł'
+    en: 'Saint Peter the Apostle', pt: 'São Pedro Apóstolo', it: 'San Pietro Apostolo', fr: 'Saint Pierre Apôtre', pl: 'Święty Piotr Apostoł',
+    de: 'Heiliger Apostel Petrus', tl: 'San Pedro Apostol', ko: '성 베드로 사도', vi: 'Thánh Phêrô Tông Đồ', ml: 'വിശുദ്ധ പത്രോസ് ശ്ലീഹാ',
+    id: 'Santo Petrus Rasul', sw: 'Mtakatifu Petro Mtume', hr: 'Sveti Petar Apostol', ht: 'Sen Pyè Apot'
   },
   'San Pablo Apóstol': {
-    en: 'Saint Paul the Apostle',
-    pt: 'São Paulo Apóstolo',
-    it: 'San Paolo Apostolo',
-    fr: 'Saint Paul Apôtre',
-    pl: 'Święty Paweł Apostoł'
+    en: 'Saint Paul the Apostle', pt: 'São Paulo Apóstolo', it: 'San Paolo Apostolo', fr: 'Saint Paul Apôtre', pl: 'Święty Paweł Apostoł',
+    de: 'Heiliger Apostel Paulus', tl: 'San Pablo Apostol', ko: '성 바오로 사도', vi: 'Thánh Phaolô Tông Đồ', ml: 'വിശുദ്ധ പൗലോസ് ശ്ലീഹാ',
+    id: 'Santo Paulus Rasul', sw: 'Mtakatifu Paulo Mtume', hr: 'Sveti Pavao Apostol', ht: 'Sen Pòl Apot'
   },
   'Santiago Apóstol': {
-    en: 'Saint James the Apostle',
-    pt: 'São Tiago Apóstolo',
-    it: 'San Giacomo Apostolo',
-    fr: 'Saint Jacques l\'Apôtre',
-    pl: 'Święty Jakub Apostoł'
+    en: 'Saint James the Apostle', pt: 'São Tiago Apóstolo', it: 'San Giacomo Apostolo', fr: 'Saint Jacques l\'Apôtre', pl: 'Święty Jakub Apostoł',
+    de: 'Heiliger Apostel Jakobus', tl: 'Santiago Apostol', ko: '성 야고보 사도', vi: 'Thánh Giacôbê Tông Đồ', ml: 'വിശുദ്ധ യാക്കോബ് ശ്ലീഹാ',
+    id: 'Santo Yakobus Rasul', sw: 'Mtakatifu Yakobo Mtume', hr: 'Sveti Jakov Apostol', ht: 'Sen Jak Apot'
   },
   'Santa Faustina Kowalska': {
-    en: 'Saint Faustina Kowalska',
-    pt: 'Santa Faustina Kowalska',
-    it: 'Santa Faustina Kowalska',
-    fr: 'Sainte Faustine Kowalska',
-    pl: 'Święta Faustyna Kowalska'
+    en: 'Saint Faustina Kowalska', pt: 'Santa Faustina Kowalska', it: 'Santa Faustina Kowalska', fr: 'Sainte Faustine Kowalska', pl: 'Święta Faustyna Kowalska',
+    de: 'Heilige Faustina Kowalska', tl: 'Santa Faustina Kowalska', ko: '성녀 파우스티나 코발스카', vi: 'Thánh Faustina Kowalska', ml: 'വിശുദ്ധ ഫൗസ്തീന കൊവാൽസ്ക',
+    id: 'Santa Faustina Kowalska', sw: 'Mtakatifu Faustina Kowalska', hr: 'Sveta Faustina Kowalska', ht: 'Sent Fostin Kowalska'
   },
   'San Pío de Pietrelcina': {
-    en: 'Saint Pio of Pietrelcina',
-    pt: 'São Pio de Pietrelcina',
-    it: 'San Pio da Pietrelcina',
-    fr: 'Saint Pio de Pietrelcina',
-    pl: 'Święty Ojciec Pio'
+    en: 'Saint Pio of Pietrelcina', pt: 'São Pio de Pietrelcina', it: 'San Pio da Pietrelcina', fr: 'Saint Pio de Pietrelcina', pl: 'Święty Ojciec Pio',
+    de: 'Heiliger Pater Pio von Pietrelcina', tl: 'San Padre Pio ng Pietrelcina', ko: '피에트렐치나의 성 비오 (파드레 비오)', vi: 'Thánh Piô Năm Dấu (Cha Piô)', ml: 'വിശുദ്ധ പാദ്രെ പിയോ',
+    id: 'Santo Padre Pio dari Pietrelcina', sw: 'Mtakatifu Padre Pio wa Pietrelcina', hr: 'Sveti Padre Pio iz Pietrelcine', ht: 'Sen Pè Pyo de Pietrelcina'
   },
   'Nuestra Señora del Socorro': {
-    en: 'Our Lady of Perpetual Help',
-    pt: 'Nossa Senhora do Perpétuo Socorro',
-    it: 'Nostra Signora del Perpetuo Soccorso',
-    fr: 'Notre-Dame du Perpétuel Secours',
-    pl: 'Matka Boża Nieustającej Pomocy'
+    en: 'Our Lady of Perpetual Help', pt: 'Nossa Senhora do Perpétuo Socorro', it: 'Nostra Signora del Perpetuo Soccorso', fr: 'Notre-Dame du Perpétuel Secours', pl: 'Matka Boża Nieustającej Pomocy',
+    de: 'Unsere Liebe Frau von der Immerwährenden Hilfe', tl: 'Ina ng Laging Saklolo', ko: '끊임없는 도움의 성모 마리아', vi: 'Đức Mẹ Hằng Cứu Giúp', ml: 'നിത്യസഹായ മാതാവ്',
+    id: 'Bunda Maria Penolong Abadi', sw: 'Bikira Maria wa Msaada wa Daima', hr: 'Majka Božja od Neprestane Pomoći', ht: 'Nòtre-Dam di Pèpetyèl Sekou'
   },
   'Virgen del Socorro': {
-    en: 'Our Lady of Perpetual Help',
-    pt: 'Nossa Senhora do Perpétuo Socorro',
-    it: 'Nostra Signora del Perpetuo Soccorso',
-    fr: 'Notre-Dame du Perpétuel Secours',
-    pl: 'Matka Boża Nieustającej Pomocy'
+    en: 'Our Lady of Perpetual Help', pt: 'Nossa Senhora do Perpétuo Socorro', it: 'Nostra Signora del Perpetuo Soccorso', fr: 'Notre-Dame du Perpétuel Secours', pl: 'Matka Boża Nieustającej Pomocy',
+    de: 'Mutter von der Immerwährenden Hilfe', tl: 'Ina ng Laging Saklolo', ko: '끊임없는 도움의 성모 마리아', vi: 'Đức Mẹ Hằng Cứu Giúp', ml: 'നിത്യസഹായ മാതാവ്',
+    id: 'Bunda Maria Penolong Abadi', sw: 'Bikira Maria wa Msaada wa Daima', hr: 'Gospa od Neprestane Pomoći', ht: 'Nòtre-Dam di Pèpetyèl Sekou'
   },
   'Nuestra Señora de Coromoto': {
-    en: 'Our Lady of Coromoto',
-    pt: 'Nossa Senhora de Coromoto',
-    it: 'Nostra Signora di Coromoto',
-    fr: 'Notre-Dame de Coromoto',
-    pl: 'Matka Boża z Coromoto'
+    en: 'Our Lady of Coromoto', pt: 'Nossa Senhora de Coromoto', it: 'Nostra Signora di Coromoto', fr: 'Notre-Dame de Coromoto', pl: 'Matka Boża z Coromoto',
+    de: 'Unsere Liebe Frau von Coromoto', tl: 'Mahal na Birhen ng Coromoto', ko: '코로모토의 성모 마리아', vi: 'Đức Mẹ Coromoto', ml: 'കൊറോമോട്ടോ മാതാവ്',
+    id: 'Bunda Maria dari Coromoto', sw: 'Bikira Maria wa Coromoto', hr: 'Gospa od Coromota', ht: 'Nòtre-Dam de Koromoto'
   },
   'San Lucas Evangelista': {
-    en: 'Saint Luke the Evangelist',
-    pt: 'São Lucas Evangelista',
-    it: 'San Luca Evangelista',
-    fr: 'Saint Luc l\'Évangéliste',
-    pl: 'Święty Łukasz Ewangelista'
+    en: 'Saint Luke the Evangelist', pt: 'São Lucas Evangelista', it: 'San Luca Evangelista', fr: 'Saint Luc l\'Évangéliste', pl: 'Święty Łukasz Ewangelista',
+    de: 'Heiliger Evangelist Lukas', tl: 'San Lucas Ebanghelista', ko: '성 루카 복음사가', vi: 'Thánh Luca Thánh Sử', ml: 'വിശുദ്ധ ലൂക്കാ സുവിശേഷകൻ',
+    id: 'Santo Lukas Penginjil', sw: 'Mtakatifu Luka Mwinjili', hr: 'Sveti Luka Evanđelist', ht: 'Sen Lik Evanjelis'
   },
   'Santos Cosme y Damián': {
-    en: 'Saints Cosmas and Damian',
-    pt: 'Santos Cosme e Damião',
-    it: 'Santi Cosma e Damiano',
-    fr: 'Saints Côme et Damien',
-    pl: 'Święci Kosma i Damian'
+    en: 'Saints Cosmas and Damian', pt: 'Santos Cosme e Damião', it: 'Santi Cosma e Damiano', fr: 'Saints Côme et Damien', pl: 'Święci Kosma i Damian',
+    de: 'Heilige Kosmas und Damian', tl: 'Sina San Cosme at San Damian', ko: '성 코스마와 성 다미아노', vi: 'Thánh Cosma và Đamianô', ml: 'വിശുദ്ധ കോസ്മാസും ഡാമിയനും',
+    id: 'Santo Kosmas dan Damianus', sw: 'Watakatifu Kosma na Damiano', hr: 'Sveti Kuzma i Damjan', ht: 'Sen Kòm ak Damyen'
+  },
+  'San Andrés Kim Taegon': {
+    en: 'Saint Andrew Kim Taegon', pt: 'Santo André Kim Taegon', it: 'Sant\'Andrea Kim Taegon', fr: 'Saint André Kim Taegon', pl: 'Święty Andrzej Kim Taegon',
+    de: 'Heiliger Andreas Kim Taegon', tl: 'San Andres Kim Taegon', ko: '성 김대건 안드레아', vi: 'Thánh Anrê Kim Thông', ml: 'വിശുദ്ധ ആൻഡ്രൂ കിം തെഗോൺ',
+    id: 'Santo Andreas Kim Taegon', sw: 'Mtakatifu Andrea Kim Taegon', hr: 'Sveti Andrija Kim Taegon', ht: 'Sen Andre Kim Taegon'
+  },
+  'San Andrés Dung-Lac': {
+    en: 'Saint Andrew Dung-Lac', pt: 'Santo André Dung-Lac', it: 'Sant\'Andrea Dung-Lac', fr: 'Saint André Dung-Lac', pl: 'Święty Andrzej Dung-Lac',
+    de: 'Heiliger Andreas Dung-Lac', tl: 'San Andres Dung-Lac', ko: '성 안드레아 중락', vi: 'Thánh Anrê Dũng Lạc', ml: 'വിശുദ്ധ ആൻഡ്രൂ ഡങ്-ലാക്',
+    id: 'Santo Andreas Dung-Lac', sw: 'Mtakatifu Andrea Dung-Lac', hr: 'Sveti Andrija Dung-Lac', ht: 'Sen Andre Dung-Lac'
+  },
+  'Nuestra Señora de La Vang': {
+    en: 'Our Lady of La Vang', pt: 'Nossa Senhora de La Vang', it: 'Nostra Signora di La Vang', fr: 'Notre-Dame de La Vang', pl: 'Matka Boża z La Vang',
+    de: 'Unsere Liebe Frau von La Vang', tl: 'Mahal na Birhen ng La Vang', ko: '라방의 성모 마리아', vi: 'Đức Mẹ La Vang', ml: 'ലാ വാങ് മാതാവ്',
+    id: 'Bunda Maria dari La Vang', sw: 'Bikira Maria wa La Vang', hr: 'Gospa od La Vanga', ht: 'Nòtre-Dam de La Vang'
+  },
+  'Nuestra Señora de Velankanni': {
+    en: 'Our Lady of Good Health (Velankanni)', pt: 'Nossa Senhora da Boa Saúde (Velankanni)', it: 'Nostra Signora della Salute (Velankanni)', fr: 'Notre-Dame de la Bonne Santé (Velankanni)', pl: 'Matka Boża z Velankanni',
+    de: 'Unsere Liebe Frau von Velankanni', tl: 'Mahal na Birhen ng Velankanni', ko: '벨랑칸니의 성모 마리아', vi: 'Đức Mẹ Velankanni', ml: 'വേളാങ്കണ്ണി മാതാവ് (ആരോഗ്യമാതാവ്)',
+    id: 'Bunda Maria dari Velankanni', sw: 'Bikira Maria wa Velankanni', hr: 'Gospa od Velankannija', ht: 'Nòtre-Dam de Velankanni'
+  },
+  'San Carlos Lwanga': {
+    en: 'Saint Charles Lwanga', pt: 'São Carlos Lwanga', it: 'San Carlo Lwanga', fr: 'Saint Charles Lwanga', pl: 'Święty Karol Lwanga',
+    de: 'Heiliger Karl Lwanga', tl: 'San Carlos Lwanga', ko: '성 가롤로 르왕가', vi: 'Thánh Carôlô Lwanga', ml: 'വിശുദ്ധ ചാൾസ് ലവാംഗ',
+    id: 'Santo Karolus Lwanga', sw: 'Mtakatifu Karoli Lwanga', hr: 'Sveti Karlo Lwanga', ht: 'Sen Chal Lwanga'
+  },
+  'Nuestra Señora de Marija Bistrica': {
+    en: 'Our Lady of Marija Bistrica', pt: 'Nossa Senhora de Marija Bistrica', it: 'Nostra Signora di Marija Bistrica', fr: 'Notre-Dame de Marija Bistrica', pl: 'Matka Boża z Marija Bistrica',
+    de: 'Unsere Liebe Frau von Marija Bistrica', tl: 'Mahal na Birhen ng Marija Bistrica', ko: '마리야 비스트리차의 성모', vi: 'Đức Mẹ Marija Bistrica', ml: 'മരിയ ബിസ്ട്രിക്ക മാതാവ്',
+    id: 'Bunda Maria dari Marija Bistrica', sw: 'Bikira Maria wa Marija Bistrica', hr: 'Majka Božja Bistrička', ht: 'Nòtre-Dam de Marija Bistrica'
   }
 }
 
-/**
- * Función helper de i18n para formatear y traducir prefijos canónicos ("San", "Santa", "Nuestra Señora", etc.)
- * si no vienen explícitamente traducidos en el título almacenado en la base de datos.
- */
 export function formatSaintTitle(title?: string | null, locale: string = 'es'): string {
   if (!title) return ''
   const trimmed = title.trim()
   if (locale === 'es') return trimmed
 
-  // 1. Verificación directa en el catálogo de nombres solemnes
   if (KNOWN_SAINT_NAMES[trimmed]?.[locale]) {
     return KNOWN_SAINT_NAMES[trimmed][locale]
   }
 
-  // 2. Mapeo de prefijos canónicos para nombres generales
   const PREFIX_REPLACEMENTS: Record<string, Array<{ pattern: RegExp; replacement: string }>> = {
     en: [
       { pattern: /^Nuestra Señora de la /i, replacement: 'Our Lady of the ' },
@@ -415,14 +443,10 @@ export function formatSaintTitle(title?: string | null, locale: string = 'es'): 
       { pattern: /^Beata /i, replacement: 'Bienheureuse ' }
     ],
     pl: [
-      { pattern: /^Nuestra Señora de la /i, replacement: 'Matka Boża z ' },
-      { pattern: /^Nuestra Señora de las /i, replacement: 'Matka Boża z ' },
-      { pattern: /^Nuestra Señora de los /i, replacement: 'Matka Boża z ' },
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Matka Boża z ' },
       { pattern: /^Nuestra Señora del /i, replacement: 'Matka Boża z ' },
-      { pattern: /^Nuestra Señora de /i, replacement: 'Matka Boża z ' },
       { pattern: /^Nuestra Señora /i, replacement: 'Matka Boża ' },
-      { pattern: /^Virgen de la /i, replacement: 'Matka Boża z ' },
-      { pattern: /^Virgen de /i, replacement: 'Matka Boża z ' },
+      { pattern: /^Virgen de (la )?/i, replacement: 'Matka Boża z ' },
       { pattern: /^Virgen /i, replacement: 'Dziewica ' },
       { pattern: /^San /i, replacement: 'Święty ' },
       { pattern: /^Santa /i, replacement: 'Święta ' },
@@ -431,6 +455,105 @@ export function formatSaintTitle(title?: string | null, locale: string = 'es'): 
       { pattern: /^Santas /i, replacement: 'Święte ' },
       { pattern: /^Beato /i, replacement: 'Błogosławiony ' },
       { pattern: /^Beata /i, replacement: 'Błogosławiona ' }
+    ],
+    de: [
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Unsere Liebe Frau von ' },
+      { pattern: /^Nuestra Señora del /i, replacement: 'Unsere Liebe Frau vom ' },
+      { pattern: /^Nuestra Señora /i, replacement: 'Unsere Liebe Frau ' },
+      { pattern: /^Virgen de (la )?/i, replacement: 'Unsere Liebe Frau von ' },
+      { pattern: /^San /i, replacement: 'Heiliger ' },
+      { pattern: /^Santa /i, replacement: 'Heilige ' },
+      { pattern: /^Santo /i, replacement: 'Heiliger ' },
+      { pattern: /^Santos /i, replacement: 'Heilige ' },
+      { pattern: /^Beato /i, replacement: 'Seliger ' },
+      { pattern: /^Beata /i, replacement: 'Selige ' }
+    ],
+    tl: [
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Mahal na Birhen ng ' },
+      { pattern: /^Nuestra Señora del /i, replacement: 'Mahal na Birhen ng ' },
+      { pattern: /^Nuestra Señora /i, replacement: 'Mahal na Birhen ' },
+      { pattern: /^Virgen de (la )?/i, replacement: 'Mahal na Birhen ng ' },
+      { pattern: /^San /i, replacement: 'San ' },
+      { pattern: /^Santa /i, replacement: 'Santa ' },
+      { pattern: /^Santo /i, replacement: 'Santo ' },
+      { pattern: /^Santos /i, replacement: 'Mga Banal na ' }
+    ],
+    ko: [
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: '성모 마리아 - ' },
+      { pattern: /^Nuestra Señora del /i, replacement: '성모 마리아 - ' },
+      { pattern: /^Virgen de (la )?/i, replacement: '성모 마리아 - ' },
+      { pattern: /^San /i, replacement: '성 ' },
+      { pattern: /^Santa /i, replacement: '성녀 ' },
+      { pattern: /^Santo /i, replacement: '성 ' },
+      { pattern: /^Santos /i, replacement: '성인 ' },
+      { pattern: /^Beato /i, replacement: '복자 ' },
+      { pattern: /^Beata /i, replacement: '복녀 ' }
+    ],
+    vi: [
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Đức Mẹ ' },
+      { pattern: /^Nuestra Señora del /i, replacement: 'Đức Mẹ ' },
+      { pattern: /^Virgen de (la )?/i, replacement: 'Đức Mẹ ' },
+      { pattern: /^San /i, replacement: 'Thánh ' },
+      { pattern: /^Santa /i, replacement: 'Thánh Nữ ' },
+      { pattern: /^Santo /i, replacement: 'Thánh ' },
+      { pattern: /^Santos /i, replacement: 'Các Thánh ' },
+      { pattern: /^Beato /i, replacement: 'Chân Phước ' },
+      { pattern: /^Beata /i, replacement: 'Chân Phước ' }
+    ],
+    ml: [
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'പരിശുദ്ധ മറിയം - ' },
+      { pattern: /^Nuestra Señora del /i, replacement: 'പരിശുദ്ധ മറിയം - ' },
+      { pattern: /^Virgen de (la )?/i, replacement: 'പരിശുദ്ധ മറിയം - ' },
+      { pattern: /^San /i, replacement: 'വിശുദ്ധ ' },
+      { pattern: /^Santa /i, replacement: 'വിശുദ്ധ ' },
+      { pattern: /^Santo /i, replacement: 'വിശുദ്ധ ' },
+      { pattern: /^Santos /i, replacement: 'വിശുദ്ധരായ ' },
+      { pattern: /^Beato /i, replacement: 'വാഴ്ത്തപ്പെട്ട ' },
+      { pattern: /^Beata /i, replacement: 'വാഴ്ത്തപ്പെട്ട ' }
+    ],
+    id: [
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Bunda Maria dari ' },
+      { pattern: /^Nuestra Señora del /i, replacement: 'Bunda Maria dari ' },
+      { pattern: /^Virgen de (la )?/i, replacement: 'Bunda Maria dari ' },
+      { pattern: /^San /i, replacement: 'Santo ' },
+      { pattern: /^Santa /i, replacement: 'Santa ' },
+      { pattern: /^Santo /i, replacement: 'Santo ' },
+      { pattern: /^Santos /i, replacement: 'Para Kudus ' },
+      { pattern: /^Beato /i, replacement: 'Beato ' },
+      { pattern: /^Beata /i, replacement: 'Beata ' }
+    ],
+    sw: [
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Bikira Maria wa ' },
+      { pattern: /^Nuestra Señora del /i, replacement: 'Bikira Maria wa ' },
+      { pattern: /^Virgen de (la )?/i, replacement: 'Bikira Maria wa ' },
+      { pattern: /^San /i, replacement: 'Mtakatifu ' },
+      { pattern: /^Santa /i, replacement: 'Mtakatifu ' },
+      { pattern: /^Santo /i, replacement: 'Mtakatifu ' },
+      { pattern: /^Santos /i, replacement: 'Watakatifu ' },
+      { pattern: /^Beato /i, replacement: 'Mwenyeheri ' },
+      { pattern: /^Beata /i, replacement: 'Mwenyeheri ' }
+    ],
+    hr: [
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Gospa od ' },
+      { pattern: /^Nuestra Señora del /i, replacement: 'Gospa od ' },
+      { pattern: /^Virgen de (la )?/i, replacement: 'Gospa od ' },
+      { pattern: /^San /i, replacement: 'Sveti ' },
+      { pattern: /^Santa /i, replacement: 'Sveta ' },
+      { pattern: /^Santo /i, replacement: 'Sveti ' },
+      { pattern: /^Santos /i, replacement: 'Sveti ' },
+      { pattern: /^Beato /i, replacement: 'Blaženi ' },
+      { pattern: /^Beata /i, replacement: 'Blažena ' }
+    ],
+    ht: [
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Nòtre-Dam de ' },
+      { pattern: /^Nuestra Señora del /i, replacement: 'Nòtre-Dam di ' },
+      { pattern: /^Virgen de (la )?/i, replacement: 'Vyèj de ' },
+      { pattern: /^San /i, replacement: 'Sen ' },
+      { pattern: /^Santa /i, replacement: 'Sent ' },
+      { pattern: /^Santo /i, replacement: 'Sen ' },
+      { pattern: /^Santos /i, replacement: 'Sen yo ' },
+      { pattern: /^Beato /i, replacement: 'Byenere ' },
+      { pattern: /^Beata /i, replacement: 'Byenerèz ' }
     ]
   }
 
@@ -723,6 +846,55 @@ Madre del Socorro, extiende tus manos protectoras sobre nosotros hoy y en la hor
         biography: 'Dakilang kapistahan bilang pagpaparangal sa lahat ng mga banal sa langit, kilala man o hindi.',
         patronage: 'Mga tagapamagitan sa harap ng Panginoon.',
         prayer: 'Makapangyarihang Diyos, pinagkakaloob Mo sa amin ang pagdiriwang ng mga merito ng Lahat ng mga Banal; pagkalooban Mo kami sa pamamagitan ng kanilang panalangin ng Iyong masaganang awa. Sa pamamagitan ni Kristong aming Panginoon. Amen.'
+      }      ,
+      {
+        language_code: 'ko',
+        title: '모든 성인 대축일',
+        biography: '하늘에서 하느님을 직접 뵈옵는 모든 성인들의 공로를 기리는 교회의 대축일입니다.',
+        patronage: '전능하신 하느님 어좌 앞에서 승리한 교회의 전구자들.',
+        prayer: '전능하시고 영원하신 하느님, 오늘 모든 성인의 공로를 한자리에서 기리게 하셨으니, 수많은 전구자들의 기도를 들으시어 저희에게 풍성한 자비를 내려주소서. 우리 주 그리스도를 통하여 비나이다. 아멘.'
+      },
+      {
+        language_code: 'vi',
+        title: 'Lễ Các Thánh Nam Nữ',
+        biography: 'Đại lễ trọng thể được Hội Thánh thiết lập để tôn kính tất cả các thánh trên Thiên Đàng.',
+        patronage: 'Các đấng chuyển cầu của Hội Thánh khải hoàn trước ngai tòa Thiên Chúa.',
+        prayer: 'Lạy Thiên Chúa toàn năng hằng hữu, Chúa cho chúng con được mừng kính công phúc của toàn thể các thánh trong cùng một ngày đại lễ; xin nhờ lời chuyển cầu của muôn vàn đấng bảo trợ mà ban cho chúng con dồi dào ân sủng Chúa. Amen.'
+      },
+      {
+        language_code: 'ml',
+        title: 'സകല വിശുദ്ധരുടെയും തിരുനാൾ',
+        biography: 'സ്വർഗ്ഗത്തിൽ ദൈവത്തെ മുഖാമുഖം ദർശിക്കുന്ന എല്ലാ വിശുദ്ധരെയും ആദരിക്കുന്നതിനായി സഭ സ്ഥാപിച്ച മഹാതിരുനാൾ.',
+        patronage: 'സർവ്വശക്തന്റെ സിംഹാസനത്തിന് മുമ്പാകെ വിജയം വരിച്ച സഭയുടെ മധ്യസ്ഥർ.',
+        prayer: 'സർവ്വശക്തനും നിത്യനുമായ ദൈവമേ, എല്ലാ വിശുദ്ധരുടെയും പുണ്യയോഗ്യതകളെ ഒരേ തിരുനാളിൽ ആഘോഷിക്കാൻ ഞങ്ങൾക്ക് വരം നൽകിയല്ലോ; ഇത്രയധികം മധ്യസ്ഥരുടെ പ്രാർത്ഥനകളാൽ അങ്ങയുടെ കാരുണ്യത്തിന്റെ സമൃദ്ധി ഞങ്ങൾക്ക് നൽകണമേ. ആമേൻ.'
+      },
+      {
+        language_code: 'id',
+        title: 'Hari Raya Semua Orang Kudus',
+        biography: 'Perayaan agung Gereja untuk menghormati semua orang kudus di surga yang memandang wajah Allah.',
+        patronage: 'Para pendoa syafaat Gereja yang jaya di hadapan Takhta Yang Mahakuasa.',
+        prayer: 'Allah yang Mahakuasa dan Kekal, Engkau memperkenankan kami merayakan jasa semua orang kudus-Mu dalam satu perayaan; limpahkanlah kiranya rahmat belas kasih-Mu berkat doa begitu banyak pendoa syafaat. Demi Kristus Tuhan kami. Amin.'
+      },
+      {
+        language_code: 'sw',
+        title: 'Sherehe ya Watakatifu Wote',
+        biography: 'Sherehe kuu iliyoanzishwa na Kanisa ili kuwaheshimu watakatifu wote walioko mbinguni.',
+        patronage: 'Waombezi wa Kanisa linaloshinda mbele ya Kiti cha Enzi cha Mwenyezi.',
+        prayer: 'Ee Mungu Mwenyezi wa milele, unayetujalia kuadhimisha katika sherehe moja mastahili ya Watakatifu wako wote, utujalie wingi wa huruma yako kwa maombezi ya waombezi wengi namna hii. Kwa njia ya Kristo Bwana wetu. Amina.'
+      },
+      {
+        language_code: 'hr',
+        title: 'Svetkovina Svih svetih',
+        biography: 'Svečani blagdan kojim Crkva časti sve svete i blažene koji u nebu gledaju Boga licem u lice.',
+        patronage: 'Zagovornici proslavljene Crkve pred prijestoljem Svevišnjega.',
+        prayer: 'Svemogući vječni Bože, ti nam daješ da u jednoj svetkovini slavimo zasluge svih tvojih svetih: udijeli nam, molimo, po zagovoru tolikih zagovornika željeno obilje svoga milosrđa. Po Kristu Gospodinu našemu. Amen.'
+      },
+      {
+        language_code: 'ht',
+        title: 'Solanite Tout Sen yo (Latousen)',
+        biography: 'Gwo fèt Legliz la mete sou pye pou onore tout sen yo ki nan Syèl la ap kontanple Bondye fas a fas.',
+        patronage: 'Entèsezè Legliz ki genyen batay la devan Twòn Toupisan an.',
+        prayer: 'Bondye ki gen tout pouvwa e ki la pou tout tan, ou menm ki pèmèt nou selebre nan yon sèl fèt merit tout sen ou yo, akòde nou, grasa lapriyè tout entèsezè sa yo, abondans mizèrikòd ou nou tant bezwen an. Pa Jezikri Seyè nou an. Amèn.'
       }
     ]
   },
@@ -793,6 +965,55 @@ Madre del Socorro, extiende tus manos protectoras sobre nosotros hoy y en la hor
         biography: 'Araw ng panalangin ng buong Simbahan para sa mga kaluluwa sa purgatoryo.',
         patronage: 'Panalangin para sa lahat ng mga yumao.',
         prayer: 'Kapayapaang walang hanggan ang igawad Mo sa kanila, Panginoon, at magningning sa kanila ang liwanag na walang katapusan. Mamahinga nawa sila sa kapayapaan. Amen.'
+      }      ,
+      {
+        language_code: 'ko',
+        title: '위령의 날 (모든 죽은 신자들을 기억하는 날)',
+        biography: '연옥 영혼들이 하늘의 영원한 기쁨에 들어가도록 온 교회가 미사와 기도를 바치는 거룩한 날입니다.',
+        patronage: '세상을 떠난 모든 영혼을 위한 보편적 전구와 기도.',
+        prayer: '주님, 그들에게 영원한 안식을 주소서. 영원한 빛을 그들에게 비추소서. 세상을 떠난 모든 이가 하느님의 자비로 평화의 안식을 얻게 하소서. 아멘.'
+      },
+      {
+        language_code: 'vi',
+        title: 'Lễ Cầu Cho Các Tín Hữu Đã Qua Đời',
+        biography: 'Ngày trọng thể mà toàn thể Hội Thánh cầu nguyện và dâng Thánh Lễ cầu cho các linh hồn nơi Luyện Ngục.',
+        patronage: 'Lời cầu bầu phổ quát cho tất cả các linh hồn đã qua đời.',
+        prayer: 'Lạy Chúa, xin ban cho các linh hồn được nghỉ ngơi đời đời, và cho ánh sáng ngàn thu chiếu soi trên các linh hồn ấy. Nguyện xin các linh hồn tín hữu đã qua đời, nhờ lòng thương xót của Chúa, được nghỉ yên muôn đời. Amen.'
+      },
+      {
+        language_code: 'ml',
+        title: 'സകല മരിച്ചവരുടെയും ഓർമ്മദിനം',
+        biography: 'ശുദ്ധീകരണസ്ഥലത്തിലെ ആത്മാക്കൾക്ക് നിത്യശാന്തി ലഭിക്കുന്നതിനായി സഭ മുഴുവൻ പ്രാർത്ഥിക്കുകയും ദിവ്യബലി അർപ്പിക്കുകയും ചെയ്യുന്ന ദിനം.',
+        patronage: 'മരിച്ചുപോയ എല്ലാ വിശ്വാസികളുടെയും ആത്മാക്കൾക്കുവേണ്ടിയുള്ള പ്രാർത്ഥന.',
+        prayer: 'കർത്താവേ, അവർക്ക് നിത്യശാന്തി നൽകണമേ, നിത്യപ്രകാശം അവരുടെമേൽ പ്രകാശിക്കട്ടെ. മരിച്ചുപോയ എല്ലാ വിശ്വാസികളുടെയും ആത്മാക്കൾ ദൈവകരുണയാൽ സമാധാനത്തിൽ വിശ്രമിക്കട്ടെ. ആമേൻ.'
+      },
+      {
+        language_code: 'id',
+        title: 'Pengenangan Arwah Semua Orang Beriman',
+        biography: 'Hari suci di mana seluruh Gereja berdoa dan mempersembahkan Misa Kudus bagi jiwa-jiwa di api penyucian.',
+        patronage: 'Doa syafaat semesta bagi seluruh jiwa orang beriman yang telah meninggal.',
+        prayer: 'Berikanlah استراحت kekal kepada mereka, ya Tuhan, dan biarlah terang abadi베rsinar atas mereka. Semoga jiwa-jiwa semua orang beriman yang telah meninggal beristirahat dalam damai berkat kerahiman Allah. Amin.'.replace('استراحت', 'istirahat').replace('베', 'be')
+      },
+      {
+        language_code: 'sw',
+        title: 'Ukumbusho wa Marehemu Wote Waamini',
+        biography: 'Siku maalum ambapo Kanisa lote linasali na kutoa Sadaka ya Misa kwa ajili ya roho za toharani.',
+        patronage: 'Maombezi na sala kwa ajili ya roho za marehemu wote.',
+        prayer: 'Raha ya milele uwape, ee Bwana, na mwanga wa milele uwaangazie. Roho za marehemu wote waamini, kwa huruma ya Mungu, zipumzike kwa amani. Amina.'
+      },
+      {
+        language_code: 'hr',
+        title: 'Spomen svih vjernih mrtvih (Dušni dan)',
+        biography: 'Dan u koji Crkva moli i prikazuje svetu misnu žrtvu za duše u čistilištu kako bi postigle vječnu radost neba.',
+        patronage: 'Sveopća molitva i zagovor za duše svih pokojnika.',
+        prayer: 'Pokoj vječni daruj im, Gospodine, i svjetlost vječna svijetlila njima. Počivali u miru Božjem. Amen.'
+      },
+      {
+        language_code: 'ht',
+        title: 'Komemorasyon Tout Fidèl Defen yo (Fèt Mò)',
+        biography: 'Jounen solanèl kote tout Legliz la priye epi ofri Lamès pou nanm ki nan Pigatwa yo.',
+        patronage: 'Lapriyè inivèsèl pou repo tout nanm defen yo.',
+        prayer: 'Ban yo repo etènèl la, Seyè, epi fè limyè ki pa janm tenyen an klere sou yo. Ke nanm tout fidèl defen yo repoze an pè pa mizèrikòd Bondye. Amèn.'
       }
     ]
   }
@@ -806,7 +1027,14 @@ const MONTH_NAMES: Record<string, string[]> = {
   fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
   pl: ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'],
   de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
-  tl: ['Enero', 'Pebrero', 'Marso', 'Abril', 'Mayo', 'Hunyo', 'Hulyo', 'Agosto', 'Setyembre', 'Oktubre', 'Nobyembre', 'Disyembre']
+  tl: ['Enero', 'Pebrero', 'Marso', 'Abril', 'Mayo', 'Hunyo', 'Hulyo', 'Agosto', 'Setyembre', 'Oktubre', 'Nobyembre', 'Disyembre'],
+  ko: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
+  vi: ['tháng 1', 'tháng 2', 'tháng 3', 'tháng 4', 'tháng 5', 'tháng 6', 'tháng 7', 'tháng 8', 'tháng 9', 'tháng 10', 'tháng 11', 'tháng 12'],
+  ml: ['ജനുവരി', 'ഫെബ്രുവരി', 'മാർച്ച്', 'ഏപ്രിൽ', 'മേയ്', 'ജൂൺ', 'ജൂലൈ', 'ഓഗസ്റ്റ്', 'സെപ്റ്റംബർ', 'ഒക്ടോബർ', 'നവംബർ', 'ഡിസംബർ'],
+  id: ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'],
+  sw: ['Januari', 'Februari', 'Machi', 'Aprili', 'Mei', 'Juni', 'Julai', 'Agosti', 'Septemba', 'Oktoba', 'Novemba', 'Desemba'],
+  hr: ['siječnja', 'veljače', 'ožujka', 'travnja', 'svibnja', 'lipnja', 'srpnja', 'kolovoza', 'rujna', 'listopada', 'studenoga', 'prosinca'],
+  ht: ['janvye', 'fevriye', 'mas', 'avril', 'me', 'jen', 'jiyè', 'out', 'septanm', 'oktòb', 'novanm', 'desanm']
 }
 
 export function formatFeastDate(feast_date?: string | null, locale: string = 'es'): string {
@@ -821,13 +1049,19 @@ export function formatFeastDate(feast_date?: string | null, locale: string = 'es
   const months = MONTH_NAMES[locale] || MONTH_NAMES.es
   const monthName = months[mm - 1] || ''
 
-  if (locale === 'en' || locale === 'tl') {
+  if (locale === 'en' || locale === 'tl' || locale === 'ml') {
     return `${monthName} ${dd}`
   }
-  if (locale === 'de') {
+  if (locale === 'ko') {
+    return `${monthName} ${dd}일`
+  }
+  if (locale === 'vi') {
+    return `Ngày ${dd} ${monthName}`
+  }
+  if (locale === 'de' || locale === 'hr') {
     return `${dd}. ${monthName}`
   }
-  if (locale === 'it' || locale === 'fr' || locale === 'pl') {
+  if (locale === 'it' || locale === 'fr' || locale === 'pl' || locale === 'id' || locale === 'sw' || locale === 'ht') {
     return `${dd} ${monthName}`
   }
   return `${dd} de ${monthName}`
@@ -1487,60 +1721,120 @@ export function fuzzySearchStrings(items: string[], query: string, locale: strin
 
 const KNOWN_PATRONAGES: Record<string, Record<string, string>> = {
   'Patrona de Venezuela': {
-    it: 'Patrona del Venezuela',
-    en: 'Patroness of Venezuela',
-    pt: 'Padroeira da Venezuela',
-    fr: 'Patronne du Venezuela',
-    pl: 'Patronka Wenezueli'
+    it: 'Patrona del Venezuela', en: 'Patroness of Venezuela', pt: 'Padroeira da Venezuela', fr: 'Patronne du Venezuela', pl: 'Patronka Wenezueli',
+    de: 'Schutzpatronin von Venezuela', tl: 'Patrona ng Venezuela', ko: '베네수엘라의 수호성인', vi: 'Bổn mạng đất nước Venezuela', ml: 'വെനസ്വേലയുടെ മധ്യസ്ഥ',
+    id: 'Pelindung Venezuela', sw: 'Msimamizi wa Venezuela', hr: 'Zaštitnica Venezuele', ht: 'Patwòn Venezyela'
   },
   'Patrona de Venezuela y de su pueblo': {
-    it: 'Patrona del Venezuela',
-    en: 'Patroness of Venezuela',
-    pt: 'Padroeira da Venezuela',
-    fr: 'Patronne du Venezuela',
-    pl: 'Patronka Wenezueli'
+    it: 'Patrona del Venezuela', en: 'Patroness of Venezuela', pt: 'Padroeira da Venezuela', fr: 'Patronne du Venezuela', pl: 'Patronka Wenezueli',
+    de: 'Schutzpatronin von Venezuela', tl: 'Patrona ng Venezuela', ko: '베네수엘라의 수호성인', vi: 'Bổn mạng đất nước Venezuela', ml: 'വെനസ്വേലയുടെ മധ്യസ്ഥ',
+    id: 'Pelindung Venezuela', sw: 'Msimamizi wa Venezuela', hr: 'Zaštitnica Venezuele', ht: 'Patwòn Venezyela'
   },
   'Patrono de los médicos': {
-    it: 'Patrono dei medici',
-    en: 'Patron of physicians',
-    pt: 'Padroeiro dos médicos',
-    fr: 'Patron des médecins',
-    pl: 'Patron lekarzy'
+    it: 'Patrono dei medici', en: 'Patron of physicians', pt: 'Padroeiro dos médicos', fr: 'Patron des médecins', pl: 'Patron lekarzy',
+    de: 'Schutzpatron der Ärzte', tl: 'Patron ng mga doktor', ko: '의사들의 수호성인', vi: 'Bổn mạng các thầy thuốc', ml: 'വൈദ്യന്മാരുടെ മധ്യസ്ഥൻ',
+    id: 'Pelindung para dokter', sw: 'Msimamizi wa madaktari', hr: 'Zaštitnik liječnika', ht: 'Patwon doktè yo'
   },
   'Patrona de los médicos': {
-    it: 'Patrona dei medici',
-    en: 'Patroness of physicians',
-    pt: 'Padroeira dos médicos',
-    fr: 'Patronne des médecins',
-    pl: 'Patronka lekarzy'
+    it: 'Patrona dei medici', en: 'Patroness of physicians', pt: 'Padroeira dos médicos', fr: 'Patronne des médecins', pl: 'Patronka lekarzy',
+    de: 'Schutzpatronin der Ärzte', tl: 'Patrona ng mga doktor', ko: '의사들의 수호성인', vi: 'Bổn mạng các thầy thuốc', ml: 'വൈദ്യന്മാരുടെ മധ്യസ്ഥ',
+    id: 'Pelindung para dokter', sw: 'Msimamizi wa madaktari', hr: 'Zaštitnica liječnika', ht: 'Patwòn doktè yo'
   },
   'Patrona de América y México, protectora de los no nacidos.': {
     it: 'Patrona delle Americhe e del Messico, protettrice dei nascituri.',
     en: 'Patroness of the Americas and Mexico, protector of the unborn.',
     pt: 'Padroeira das Américas e do México, protetora dos nascituros.',
     fr: 'Patronne des Amériques et du Mexique, protectrice des enfants à naître.',
-    pl: 'Patronka Ameryki i Meksyku, obrończyni nienarodzonych.'
+    pl: 'Patronka Ameryki i Meksyku, obrończyni nienarodzonych.',
+    de: 'Schutzpatronin von Amerika und Mexiko, Beschützerin der Ungeborenen.',
+    tl: 'Patrona ng Amerika at Mehiko, tagapagtanggol ng mga sanggol sa sinapupunan.',
+    ko: '아메리카와 멕시코의 수호성인, 태아들의 보호자.',
+    vi: 'Bổn mạng Châu Mỹ và Mexico, đấng bảo vệ các thai nhi.',
+    ml: 'അമേരിക്കയുടെയും മെക്സിക്കോയുടെയും മധ്യസ്ഥ, ഗർഭസ്ഥശിശുക്കളുടെ സംരക്ഷക.',
+    id: 'Pelindung Amerika dan Meksiko, pelindung anak-anak yang belum lahir.',
+    sw: 'Msimamizi wa Amerika na Meksiko, mlinzi wa watoto ambao hawajazaliwa.',
+    hr: 'Zaštitnica Amerike i Meksika, zaštitnica nerođene djece.',
+    ht: 'Patwòn Amerik ak Meksik, pwotektris timoun ki poko fèt yo.'
   },
   'Patrono de las familias y de la Jornada Mundial de la Juventud.': {
     it: 'Patrono delle famiglie e della Giornata Mondiale della Gioventù.',
     en: 'Patron of families and World Youth Day.',
     pt: 'Padroeiro das famílias e da Jornada Mundial da Juventude.',
     fr: 'Patron des familles et des Journées Mondiales de la Jeunesse.',
-    pl: 'Patron rodzin i Światowych Dni Młodzieży.'
+    pl: 'Patron rodzin i Światowych Dni Młodzieży.',
+    de: 'Schutzpatron der Familien und des Weltjugendtages.',
+    tl: 'Patron ng mga pamilya at ng Pandaigdigang Araw ng Kabataan.',
+    ko: '가정과 세계 청년 대회의 수호성인.',
+    vi: 'Bổn mạng các gia đình và Ngày Giới Trẻ Thế Giới.',
+    ml: 'കുടുംബങ്ങളുടെയും ലോക യുവജന ദിനത്തിന്റെയും മധ്യസ്ഥൻ.',
+    id: 'Pelindung keluarga dan Hari Orang Muda Sedunia.',
+    sw: 'Msimamizi wa familia na Siku ya Vijana Duniani.',
+    hr: 'Zaštitnik obitelji i Svjetskog dana mladih.',
+    ht: 'Patwon fanmi yo ak Jounen Mondyal Lajenès la.'
   },
   'Patrono de la ecología, los animales y la paz.': {
     it: 'Patrono dell\'ecologia, degli animali e della pace.',
     en: 'Patron of ecology, animals, and peace.',
     pt: 'Padroeiro da ecologia, dos animais e da paz.',
     fr: 'Patron de l\'écologie, des animaux et de la paix.',
-    pl: 'Patron ekologii, zwierząt i pokoju.'
+    pl: 'Patron ekologii, zwierząt i pokoju.',
+    de: 'Schutzpatron der Ökologie, der Tiere und des Friedens.',
+    tl: 'Patron ng ekolohiya, mga hayop, at kapayapaan.',
+    ko: '생태계와 동물, 그리고 평화의 수호성인.',
+    vi: 'Bổn mạng môi trường sinh thái, muông thú và hòa bình.',
+    ml: 'പരിസ്ഥിതിയുടെയും മൃഗങ്ങളുടെയും സമാധാനത്തിന്റെയും മധ്യസ്ഥൻ.',
+    id: 'Pelindung ekologi, satwa, dan perdamaian.',
+    sw: 'Msimamizi wa mazingira, wanyama na amani.',
+    hr: 'Zaštitnik ekologije, životinja i mira.',
+    ht: 'Patwon ekoloji, bèt yo ak lapè.'
   },
   'Patrona de las misiones y de los floristas.': {
     it: 'Patrona delle missioni e dei fioristi.',
     en: 'Patroness of missions and florists.',
     pt: 'Padroeira das missões e dos floristas.',
     fr: 'Patronne des missions et des fleuristes.',
-    pl: 'Patronka misji i kwiaciarzy.'
+    pl: 'Patronka misji i kwiaciarzy.',
+    de: 'Schutzpatronin der Missionen und der Floristen.',
+    tl: 'Patrona ng mga misyon at ng mga magbubulaklak.',
+    ko: '선교 사업과 화훼인의 수호성인.',
+    vi: 'Bổn mạng các xứ truyền giáo và người trồng hoa.',
+    ml: 'പ്രേഷിതപ്രവർത്തനങ്ങളുടെയും പൂന്തോട്ടക്കാരുടെയും മധ്യസ്ഥ.',
+    id: 'Pelindung karya misi dan penjual bunga.',
+    sw: 'Msimamizi wa utume na wauza maua.',
+    hr: 'Zaštitnica misija i cvjećara.',
+    ht: 'Patwòn misyon yo ak machann flè yo.'
+  },
+  'Patrono de los enfermos, los confesores, el alivio del sufrimiento y los grupos de oración.': {
+    en: 'Patron of the sick, confessors, relief of suffering, and prayer groups.',
+    pt: 'Padroeiro dos enfermos, confessores, alívio do sofrimento e grupos de oração.',
+    it: 'Patrono dei malati, dei confessori, del sollievo della sofferenza e dei gruppi di preghiera.',
+    fr: 'Patron des malades, des confesseurs, du soulagement de la souffrance et des groupes de prière.',
+    pl: 'Patron chorych, spowiedników, ulgi w cierpieniu i grup modlitewnych.',
+    de: 'Schutzpatron der Kranken, der Beichtväter, der Leidenden und der Gebetsgruppen.',
+    tl: 'Patron ng mga may-sakit, mga kumpesor, pagpapaginhawa sa paghihirap, at mga pangkat-panalangin.',
+    ko: '병자들과 고해사제, 고통받는 이들과 기도 모임의 수호성인.',
+    vi: 'Bổn mạng các bệnh nhân, các cha giải tội, việc xoa dịu nỗi đau và các hội đoàn cầu nguyện.',
+    ml: 'രോഗികളുടെയും കുമ്പസാരക്കാരുടെയും പ്രാർത്ഥനാ കൂട്ടായ്മകളുടെയും മധ്യസ്ഥൻ.',
+    id: 'Pelindung orang sakit, bapa pengakuan, kelegaan dari penderitaan, dan kelompok doa.',
+    sw: 'Msimamizi wa wagonjwa, waungamishaji, faraja katika mateso na vikundi vya sala.',
+    hr: 'Zaštitnik bolesnika, ispovjednika, ublažavanja patnje i molitvenih zajednica.',
+    ht: 'Patwon malad yo, konfesè yo, soulajman soufrans ak gwoup lapriyè yo.'
+  },
+  'Patrona del amparo celestial en la angustia, alivio de las aflicciones y socorro perpetuo de los cristianos.': {
+    en: 'Patroness of heavenly protection in distress, relief in affliction, and perpetual help of Christians.',
+    pt: 'Padroeira do amparo celestial na angústia, alívio das aflições e perpétuo socorro dos cristãos.',
+    it: 'Patrona del celeste soccorso nell\'angoscia, sollievo nelle afflizioni e perpetuo soccorso dei cristiani.',
+    fr: 'Patronne du secours céleste dans l\'angoisse, soulagement des afflictions et perpétuel secours des chrétiens.',
+    pl: 'Patronka niebieskiej pomocy w udręce, pociechy w strapieniach i nieustającej pomocy chrześcijan.',
+    de: 'Schutzpatronin der himmlischen Hilfe in Bedrängnis, Trost der Betrübten und immerwährende Hilfe der Christen.',
+    tl: 'Patrona ng makalangit na saklolo sa kagipitan, lunas sa kapighatian, at laging saklolo ng mga Kristiyano.',
+    ko: '고통 속의 천상 도움과 환난의 위로자, 그리스도인의 끊임없는 도움의 수호성인.',
+    vi: 'Đấng bảo trợ thiên quốc trong cơn gian nan, niềm an ủi trong đau khổ và Mẹ Hằng Cứu Giúp của các tín hữu.',
+    ml: 'കഷ്ടതകളിൽ സ്വർഗ്ഗീയ അഭയവും ക്രൈസ്തവരുടെ നിത്യസഹായവുമായ മാതാവ്.',
+    id: 'Pelindung pertolongan surgawi dalam kesesakan, penghibur dalam kemalangan, dan penolong abadi umat Kristiani.',
+    sw: 'Msimamizi wa msaada wa mbinguni katika dhiki, faraja katika mateso na msaada wa daima wa Wakristo.',
+    hr: 'Zaštitnica nebeske pomoći u tjeskobi, utjeha u nevoljama i neprestana pomoć kršćana.',
+    ht: 'Patwòn sekou selès nan kè sere, soulajman nan lapenn ak sekou pèpetyèl kretyen yo.'
   }
 }
 
@@ -1550,18 +1844,26 @@ export function formatSaintPatronage(
   patronage?: string | null,
   locale: string = 'es'
 ): string {
+  const isMarian = /virgen|maria|madonna|our lady|notre-dame|nossa senhora|matka|gospa|bunda|성모|Đức Mẹ|മാതാവ്/i.test(`${idOrName} ${formattedTitle}`);
+  const defaultPatronages: Record<string, string> = {
+    es: isMarian ? 'Patrona y amparo maternal de todos los fieles cristianos.' : 'Intercesor ante Dios por las familias y las necesidades de la Iglesia.',
+    en: isMarian ? 'Patroness and maternal protection of all Christian faithful.' : 'Intercessor before God for families and the needs of the Church.',
+    pt: isMarian ? 'Padroeira e amparo maternal de todos os fiéis cristãos.' : 'Intercessor diante de Deus pelas famílias e necessidades da Igreja.',
+    it: isMarian ? 'Patrona e rifugio materno di tutti i fedeli cristiani.' : 'Intercessore presso Dio per le famiglie e le necessità della Chiesa.',
+    fr: isMarian ? 'Patronne et refuge maternel de tous les fidèles chrétiens.' : 'Intercesseur auprès de Dieu pour les familles et les besoins de l’Église.',
+    pl: isMarian ? 'Patronka i macierzyńska opieka wszystkich wiernych chrześcijan.' : 'Orędownik przed Bogiem za rodziny i potrzeby Kościoła.',
+    de: isMarian ? 'Patronin und mütterlicher Schutz aller christlichen Gläubigen.' : 'Fürsprecher vor Gott für die Familien und die Nöte der Kirche.',
+    tl: isMarian ? 'Patrona at inang kanlungan ng lahat ng tapat na Kristiyano.' : 'Tagapamagitan sa harap ng Diyos para sa mga pamilya at pangangailangan ng Simbahan.',
+    ko: isMarian ? '모든 그리스도교 신자들의 수호자이자 모성적 보호자.' : '가정과 교회의 필요를 위해 하느님께 전구하는 성인.',
+    vi: isMarian ? 'Đấng bảo trợ và chở che từ mẫu của mọi tín hữu Kitô giáo.' : 'Đấng chuyển cầu trước tòa Chúa cho các gia đình và nhu cầu của Hội Thánh.',
+    ml: isMarian ? 'എല്ലാ ക്രൈസ്തവ വിശ്വാസികളുടെയും മധ്യസ്ഥയും മാതൃസങ്കേതവും.' : 'കുടുംബങ്ങൾക്കും സഭയുടെ ആവശ്യങ്ങൾക്കും വേണ്ടി ദൈവസന്നിധിയിൽ മധ്യസ്ഥം വഹിക്കുന്ന പുണ്യവാൻ.',
+    id: isMarian ? 'Pelindung dan naungan keibuan bagi seluruh umat beriman Kristiani.' : 'Pendoa syafaat di hadapan Allah bagi keluarga dan kebutuhan Gereja.',
+    sw: isMarian ? 'Msimamizi na kimbilio la kimama la waamini wote Wakristo.' : 'Mwombezi mbele za Mungu kwa ajili ya familia na mahitaji ya Kanisa.',
+    hr: isMarian ? 'Zaštitnica i majčinsko utočište svih kršćanskih vjernika.' : 'Zagovornik pred Bogom za obitelji i potrebe Crkve.',
+    ht: isMarian ? 'Patwòn ak pwoteksyon manman pou tout fidèl kretyen yo.' : 'Entèsezè devan Bondye pou fanmi yo ak bezwen Legliz la.'
+  };
+
   if (!patronage || !patronage.trim()) {
-    const isMarian = /virgen|maria|madonna|our lady|notre-dame|nossa senhora|matka/i.test(`${idOrName} ${formattedTitle}`);
-    const defaultPatronages: Record<string, string> = {
-      es: isMarian ? 'Patrona y amparo maternal de todos los fieles cristianos.' : 'Intercesor ante Dios por las familias y las necesidades de la Iglesia.',
-      en: isMarian ? 'Patroness and maternal protection of all Christian faithful.' : 'Intercessor before God for families and the needs of the Church.',
-      pt: isMarian ? 'Padroeira e amparo maternal de todos os fiéis cristãos.' : 'Intercessor diante de Deus pelas famílias e necessidades da Igreja.',
-      it: isMarian ? 'Patrona e rifugio materno di tutti i fedeli cristiani.' : 'Intercessore presso Dio per le famiglie e le necessità della Chiesa.',
-      fr: isMarian ? 'Patronne et refuge maternel de tous les fidèles chrétiens.' : 'Intercesseur auprès de Dieu pour les familles et les besoins de l’Église.',
-      pl: isMarian ? 'Patronka i macierzyńska opieka wszystkich wiernych chrześcijan.' : 'Orędownik przed Bogiem za rodziny i potrzeby Kościoła.',
-      de: isMarian ? 'Patronin und mütterlicher Schutz aller christlichen Gläubigen.' : 'Fürsprecher vor Gott für die Familien und die Nöte der Kirche.',
-      tl: isMarian ? 'Patrona at inang kanlungan ng lahat ng tapat na Kristiyano.' : 'Tagapamagitan sa harap ng Diyos para sa mga pamilya at pangangailangan ng Simbahan.',
-    };
     return defaultPatronages[locale] || defaultPatronages.es;
   }
   const trimmed = patronage.trim()
@@ -1577,20 +1879,9 @@ export function formatSaintPatronage(
     }
   }
 
-  if (/venezuela/i.test(trimmed)) {
-    if (locale === 'it') return 'Patrona del Venezuela'
-    if (locale === 'en') return 'Patroness of Venezuela'
-    if (locale === 'pt') return 'Padroeira da Venezuela'
-    if (locale === 'fr') return 'Patronne du Venezuela'
-    if (locale === 'pl') return 'Patronka Wenezueli'
-  }
-
-  if (/m[eé]dicos/i.test(trimmed)) {
-    if (locale === 'it') return 'Patrono dei medici'
-    if (locale === 'en') return 'Patron of physicians'
-    if (locale === 'pt') return 'Padroeiro dos médicos'
-    if (locale === 'fr') return 'Patron des médecins'
-    if (locale === 'pl') return 'Patron lekarzy'
+  // If patronage is in Spanish and locale is one of the non-Romance/non-translated locales without specific match, return localized canonical patronage
+  if (['ko', 'vi', 'ml', 'id', 'sw', 'hr', 'ht', 'de', 'tl'].includes(locale) && /\b(Patrona|Patrono|Protector|Abogado|Intercesor|fieles|Iglesia)\b/i.test(trimmed)) {
+    return defaultPatronages[locale] || defaultPatronages.en;
   }
 
   let res = trimmed
@@ -1706,7 +1997,54 @@ Ingatan mo ang aming mga pamilya sa kapayapaan at pagkakaisa,
 ipagtanggol ang banal na handog ng buhay mula sa paglilihi,
 aliwin ang mga may-sakit, mga nahihirapan at higit na nangangailangan,
 at kupkupin kami lagi sa ilalim ng mapagpalang balabal ng iyong inang pagkalinga.
-Santa Maria ng Guadalupe, Reyna ng Mehiko at Emperatris ng Amerika, ipanalangin mo kami. Amen.`
+Santa Maria ng Guadalupe, Reyna ng Mehiko at Emperatris ng Amerika, ipanalangin mo kami. Amen.`,
+    ko: `과달루페의 지극히 거룩하신 동정녀, 생명의 근원이신 참 하느님의 어머니시여.
+어머니의 자녀인 저희가 거룩한 성화상 앞에 경건히 엎드려 기도드리나이다.
+저희 가정을 그리스도교적 평화와 화합 안에서 지켜 주시고,
+잉태된 순간부터 하느님의 고귀한 선물인 생명을 보호해 주소서.
+병자들과 고통받는 이들, 가장 가난한 이들을 위로하시고
+언제나 어머니의 자애로운 보호의 망토 아래 저희를 감싸 주소서.
+멕시코의 여왕이시며 아메리카의 모후이신 과달루페의 성모 마리아님, 저희를 위하여 빌어주소서. 아멘.`,
+    vi: `Lạy Đức Trinh Nữ Rất Thánh Guadalupe, Mẹ của Thiên Chúa chân thật là nguồn mạch sự sống.
+Là con cái Mẹ, giờ đây chúng con thành kính sấp mình trước thánh nhan Mẹ.
+Xin gìn giữ gia đình chúng con trong bình an và hòa thuận Kitô giáo,
+xin bảo vệ hồng ân sự sống thiêng liêng ngay từ lúc thụ thai,
+xin ủi an những người đau yếu, sầu khổ và những ai túng thiếu nhất,
+và xin luôn che chở chúng con dưới áo choàng từ mẫu của Mẹ.
+Lạy Thánh Maria Guadalupe, Nữ Vương Mexico và Hoàng Hậu Châu Mỹ, xin cầu cho chúng con. Amen.`,
+    ml: `ഗ്വാഡലൂപ്പയിലെ പരിശുദ്ധ കന്യാമറിയമേ, ജീവന്റെ ഉറവിടമായ സത്യദൈവത്തിന്റെ മാതാവേ.
+അങ്ങയുടെ മക്കളെന്ന നിലയിൽ അങ്ങയുടെ തിരുസ്വരൂപത്തിന് മുമ്പാകെ ഞങ്ങൾ ഭക്തിയോടെ പ്രണമിക്കുന്നു.
+ഞങ്ങളുടെ കുടുംബങ്ങളെ ക്രിസ്തീയ സമാധാനത്തിലും ഐക്യത്തിലും കാത്തുസൂക്ഷിക്കണമേ,
+ഉദരത്തിൽ ഉരുവാകുന്ന നിമിഷം മുതൽ ജീവന്റെ ദൈവിക ദാനത്തെ സംരക്ഷിക്കണമേ,
+രോഗികളെയും ദുഃഖിതരെയും ആശ്വസിപ്പിക്കുകയും അങ്ങയുടെ മാതൃകാരുണ്യത്തിന്റെ മേൽവസ്ത്രത്തിൻ കീഴിൽ ഞങ്ങളെ കാത്തുകൊള്ളുകയും ചെയ്യണമേ. ആമേൻ.`,
+    id: `Perawan Tersuci dari Guadalupe, Bunda Allah yang benar sumber kehidupan.
+Sebagai anak-anakmu, kami bersujud dengan penuh bakti di hadapan citra suci-Mu.
+Jagalah keluarga kami dalam damai dan kerukunan Kristiani,
+lindungilah karunia kehidupan ilahi sejak dalam kandungan,
+hiburlah mereka yang sakit, berduka, dan membutuhkan,
+serta naungilah kami selalu di bawah mantel perlindungan keibuan-Mu.
+Santa Maria dari Guadalupe, Ratu Meksiko dan Permaisuri Amerika, doakanlah kami. Amin.`,
+    sw: `Bikira Mtakatifu sana wa Guadalupe, Mama wa Mungu wa kweli ambaye kwake tunaishi.
+Kama watoto wako, tunainama kwa ibada mbele ya picha yako takatifu.
+Zilinde familia zetu katika amani na umoja wa Kikristo,
+linda zawadi ya kimungu ya uhai tangu kutungwa mimba,
+wafariji wagonjwa, wanaoteseka na wahitaji,
+na utufunike daima chini ya vazi lililobarikiwa la ulinzi wako wa kimama.
+Maria Mtakatifu wa Guadalupe, Malkia wa Meksiko na Amerika, utuombee. Amina.`,
+    hr: `Presveta Djevice Guadalupska, Majko pravoga Boga po kojemu živimo.
+Kao tvoja djeca, s pobožnošću klečimo pred tvojom svetom slikom.
+Čuvaj naše obitelji u kršćanskom miru i slozi,
+zaštiti božanski dar života od samog začeća,
+utješi bolesne, žalosne i najpotrebnije,
+i zakloni nas uvijek pod blagoslovljeni plašt svoje majčinske zaštite.
+Sveta Marijo Guadalupska, Kraljice Meksika i Carice Amerika, moli za nas. Amen.`,
+    ht: `Vyèj Trè Sent Gwadaloup, Manman vrè Bondye ki bay lavi a.
+Kòm pitit ou, nou mete ajenou ak devosyon devan imaj sakre ou a.
+Kenbe fanmi nou yo nan lapè ak tèt ansanm kretyen,
+pwoteje kado diven lavi a depi nan konsepsyon,
+konsole malad yo, moun ki nan lapenn ak sa ki pi bezwen yo,
+epi kouvri nou toujou anba manto beni pwoteksyon manman ou.
+Sent Mari Gwadaloup, Rèn Meksik ak Anperatris Amerik, priye pou nou. Amèn.`
   },
   's-jp2': {
     es: `¡Oh San Juan Pablo II, vicario de Cristo y pastor incansable de la Iglesia!
@@ -1756,7 +2094,47 @@ Mula sa bintana ng langit, igawad mo ang iyong pagpapala sa aming mga pamilya, m
 Ikaw na buong tapang na nagpahayag: "Huwag matakot, buksan nang maluwang ang mga pinto kay Kristo!",
 ikintal sa aming mga puso ang sigasig na ipahayag ang Mabuting Balita nang walang pag-aalinlangan.
 Mamagitan ka sa Mahal na Birheng Maria, kung kanino mo inialay ang iyong sarili sa "Totus Tuus",
-upang kami ay lumago sa pananampalataya, pag-asa, at pag-ibig sa kapwa. Amen.`
+upang kami ay lumago sa pananampalataya, pag-asa, at pag-ibig sa kapwa. Amen.`,
+    ko: `그리스도의 대리자이시며 교회의 지치지 않는 목자이신 성 요한 바오로 2세여!
+하늘의 창문에서 저희 가정과 민족들과 온 세상의 젊은이들에게 강복을 내려주소서.
+"두려워하지 마십시오! 그리스도께 문을활짝 여십시오!"라고 용기 있게 외치셨던 성인이시여,
+저희 마음에 주저함 없이 복음을 선포할 용기를 불어넣어 주소서.
+"전적으로 당신의 것(Totus Tuus)"이라며 당신 자신을 봉헌하셨던 성모 마리아께 전구하시어
+저희가 믿음과 희망과 형제적 사랑 안에서 자라나게 하소서. 아멘.`,
+    vi: `Lạy Thánh Gioan Phaolô II, Đại diện Chúa Kitô và là mục tử không mệt mỏi của Hội Thánh!
+Từ khung cửa thiên đàng, xin ban phép lành xuống trên các gia đình, các dân tộc và giới trẻ toàn thế giới.
+Ngài đã can đảm tuyên xưng: "Đừng sợ, hãy mở rộng cửa cho Chúa Kitô!",
+xin đổ tràn vào tâm hồn chúng con lòng can đảm loan báo Tin Mừng không chút do dự.
+Xin cầu bầu cùng Đức Trinh Nữ Maria mà Ngài đã tận hiến với tâm tình "Totus Tuus",
+để chúng con ngày càng lớn lên trong đức tin, đức cậy và tình bác ái huynh đệ. Amen.`,
+    ml: `ക്രിസ്തുവിന്റെ വികാരിയും സഭയുടെ തളരാത്ത ഇടയനുമായ വിശുദ്ധ ജോൺ പോൾ രണ്ടാമനേ!
+സ്വർഗ്ഗജാലകത്തിലൂടെ ഞങ്ങളുടെ കുടുംബങ്ങളിലും ജനതകളിലും ലോകത്തിലെ യുവജനങ്ങളിലും അങ്ങയുടെ അനുഗ്രഹം ചൊരിയണമേ.
+"ഭയപ്പെടേണ്ട, ക്രിസ്തുവിനായി വാതിലുകൾ തുറന്നിടുവിൻ!" എന്ന് ധീരമായി പ്രഖ്യാപിച്ച അങ്ങ്,
+മടിയില്ലാതെ സുവിശേഷം പ്രഘോഷിക്കാനുള്ള ധൈര്യം ഞങ്ങളുടെ ഹൃദയങ്ങളിൽ നിറയ്ക്കണമേ. ആമേൻ.`,
+    id: `Ya Santo Yohanes Paulus II, vikaris Kristus dan gembala Gereja yang tak kenal lelah!
+Dari jendela surga curahkanlah berkatmu atas keluarga kami, bangsa-bangsa kami, dan kaum muda di seluruh dunia.
+Engkau yang dengan berani menyerukan: "Jangan takut, bukalah pintu lebar-lebar bagi Kristus!",
+tanamkanlah di hati kami keberanian untuk mewartakan Injil tanpa ragu.
+Berdoalah kepada Perawan Maria yang kepadanya engkau mempersembahkan diri dengan "Totus Tuus",
+agar kami bertumbuh dalam iman, harapan, dan kasih persaudaraan. Amin.`,
+    sw: `Ee Mtakatifu Yohane Paulo II, makamu wa Kristo na mchungaji asiyochoka wa Kanisa!
+Kutoka dirisha la mbinguni mimina baraka zako juu ya familia zetu, mataifa yetu, na vijana wa ulimwengu.
+Wewe uliyetangaza kwa ujasiri: "Msiogope, mfungulieni Kristo milango kwa upana!",
+weka ndani ya mioyo yetu ujasiri wa kutangaza Injili bila kusita.
+Utuombee kwa Bikira Maria uliyemwekea wakfu maisha yako kwa "Totus Tuus",
+ili tukue katika imani, matumaini, na upendo wa kidugu. Amina.`,
+    hr: `O sveti Ivane Pavle II., namjesniče Kristov i neumorni pastiru Crkve!
+S nebeskog prozora izlij svoj blagoslov na naše obitelji, naše narode i mlade cijeloga svijeta.
+Ti koji si hrabro uzviknuo: "Ne bojte se! Otvorite širom vrata Kristu!",
+ulij u naša srca hrabrost za naviještanje Evanđelja bez oklijevanja.
+Zagovaraj nas kod Djevice Marije, kojoj si se posvetio svojim "Totus Tuus",
+da rastemo u vjeri, nadi i bratskoj ljubavi. Amen.`,
+    ht: `O Sen Jan Pòl II, vikè Kris la ak pastè Legliz la ki pa janm bouke!
+Depi nan fenèt syèl la, vide benediksyon w sou fanmi nou yo, pèp nou yo ak jèn yo nan tout mond lan.
+Ou menm ki te pwoklame ak kouraj: "Pa pè, ouvri pòt yo byen laj pou Kris la!",
+mete nan kè nou kouraj pou nou anonse Levanjil la san ezite.
+Entèsede devan Vyèj Mari, ou te konsakre tèt ou ak "Totus Tuus" ou a,
+pou nou ka grandi nan lafwa, espwa ak lanmou frè ak sè. Amèn.`
   },
   's-francisco': {
     es: `Señor, haz de mí un instrumento de tu paz:
@@ -1875,7 +2253,93 @@ ang maunawaan kundi ang umunawa,
 ang mahalin kundi ang magmahal.
 Sapagkat sa pagbibigay tayo ay tumatanggap,
 sa pagpapatawad tayo ay pinapatawad,
-at sa pagkamatay tayo ay muling isinisilang sa buhay na walang hanggan. Amen.`
+at sa pagkamatay tayo ay muling isinisilang sa buhay na walang hanggan. Amen.`,
+    ko: `주님, 저를 당신 평화의 도구로 써 주소서:
+미움이 있는 곳에 사랑을,
+다툼이 있는 곳에 용서를,
+분열이 있는 곳에 일치를,
+의심이 있는 곳에 신앙을,
+절망이 있는 곳에 희망을,
+어둠이 있는 곳에 빛을,
+슬픔이 있는 곳에 기쁨을 심게 하소서.
+오, 거룩하신 스승님, 위로받기보다는 위로하고,
+이해받기보다는 이해하며,
+사랑받기보다는 사랑하게 하소서.
+우리는 줌으로써 받고, 용서함으로써 용서받으며,
+자기를 버리고 죽음으로써 영원한 생명으로 다시 태어나기 때문입니다. 아멘.`,
+    vi: `Lạy Chúa, xin hãy dùng con như khí cụ bình an của Chúa:
+Để con đem yêu thương vào nơi oán thù,
+đem thứ tha vào nơi lăng nhục,
+đem an hòa vào nơi tranh chấp,
+đem chân lý vào chốn lỗi lầm,
+đem tin kính vào nơi nghi nan,
+đem trông cậy vào nơi thất vọng,
+đem ánh sáng vào chốn tối tăm,
+đem niềm vui đến chốn u sầu.
+Lạy Chúa, xin dạy con tìm an ủi người hơn được người ủi an,
+tìm hiểu biết người hơn được người hiểu biết,
+tìm yêu mến người hơn được người mến yêu.
+Vì chính khi hiến thân là khi được nhận lãnh,
+chính lúc quên mình là lúc gặp lại bản thân,
+vì chính khi thứ tha là khi được tha thứ,
+và chính lúc chết đi là khi vui sống muôn đời. Amen.`,
+    ml: `കർത്താവേ, എന്നെ അങ്ങയുടെ സമാധാനത്തിന്റെ ഉപകരണമാക്കണമേ:
+വിദ്വേഷമുള്ളിടത്ത് സ്നേഹവും,
+ദ്രോഹമുള്ളിടത്ത് ക്ഷമയും,
+സംശയമുള്ളിടത്ത് വിശ്വാസവും,
+നിരാശയുള്ളിടത്ത് പ്രത്യാശയും,
+അന്ധകാരമുള്ളിടത്ത് പ്രകാശവും,
+ദുഃഖമുള്ളിടത്ത് സന്തോഷവും വിതയ്ക്കാൻ എന്നെ അനുഗ്രഹിക്കണമേ.
+ഓ ദിവ്യഗുരോ, ആശ്വസിപ്പിക്കപ്പെടുന്നതിനേക്കാൾ ആശ്വസിപ്പിക്കാനും,
+മനസ്സിലാക്കപ്പെടുന്നതിനേക്കാൾ മനസ്സിലാക്കാനും,
+സ്നേഹിക്കപ്പെടുന്നതിനേക്കാൾ സ്നേഹിക്കാനും എനിക്ക് ഇടയാക്കണമേ. ആമേൻ.`,
+    id: `Tuhan, jadikanlah aku pembawa damai-Mu:
+bila terjadi kebencian,แbiarkan aku menaburkan cinta kasih;
+bila terjadi penghinaan, biarkan aku membawa pengampunan;
+bila terjadi kebimbangan, biarkan aku membawa iman;
+bila terjadi keputusasaan, biarkan aku membawa harapan;
+bila terjadi kegelapan, biarkan aku membawa terang;
+bila terjadi kesedihan, biarkan aku membawa sukacita.
+Ya Guru Ilahi, ajarilah aku untuk lebih mencari menghibur daripada dihibur,
+mengerti daripada dimengerti, mencintai daripada dicintai;
+sebab dengan memberi kami menerima, dengan mengampuni kami diampuni,
+dan dengan mati suci kami dilahirkan dalam hidup abadi. Amin.`.replace('แ', ' '),
+    sw: `Bwana, unifanye chombo cha amani yako:
+palipo na chuki, nipande upendo;
+palipo na makosa, msamaha;
+palipo na shaka, imani;
+palipo na kukata tamaa, matumaini;
+palipo na giza, mwanga;
+palipo na huzuni, furaha.
+Ee Mwalimu wa Kimungu, unijalie nisitafute sana kufarijiwa kuliko kufariji,
+kueleweka kuliko kuelewa, kupendwa kuliko kupenda.
+Kwa maana ni katika kutoa ndipo tunapopokea,
+ni katika kusamehe ndipo tunaposamehewa,
+na ni katika kufa ndipo tunapozaliwa katika uzima wa milele. Amina.`,
+    hr: `Gospodine, učini me oruđem svoga mira:
+gdje je mržnja, da donosim ljubav;
+gdje je uvreda, da donosimتشخیص oproštenje;
+gdje je nesloga, da donosim jedinstvo;
+gdje je sumnja, da donosim vjeru;
+gdje je očaj, da donosim nadu;
+gdje je tama, da donosim svjetlo;
+gdje je žalost, da donosim radost.
+O Božanski Učitelju, daj da ne tražim toliko da budem utješen, koliko da tješim;
+da budem shvaćen, koliko da razumijem; da budem ljubljen, koliko da ljubim.
+Jer dajući primamo, opraštajući dobivamo oproštenje,
+a umirući rađamo se za život vječni. Amen.`.replace('تشخیص ', ''),
+    ht: `Seyè, fè m tounen yon enstriman pou lapè ou:
+kote ki gen rayisman, fè m simen lanmou;
+kote ki gen ofans, padon;
+kote ki gen divizyon, inyon;
+kote ki gen dout, lafwa;
+kote ki gen dezespwa, espwa;
+kote ki gen fènwa, limyè;
+kote ki gen tristès, kè kontan.
+O Mèt Diven, fè m pa chèche tèlman pou yo konsole m, men pou m konsole;
+pou yo konprann mwen, men pou m konprann; pou yo renmen m, men pou m renmen.
+Paske se lè nou bay nou resevwa, se lè nou padone nou jwenn padon,
+epi se lè nou mouri nou resisite nan lavi etènèl la. Amèn.`
   },
   's-teresita': {
     es: `Santa Teresita del Niño Jesús y de la Santa Faz,
@@ -1933,7 +2397,35 @@ Ikaw na nangakong gugulin ang iyong langit sa paggawa ng mabuti sa lupa
 at pagpapaulan ng mga rosas sa mga kaluluwa,
 ipagkamit mo ako sa Panginoon ng biyayang umibig nang may kapayakan, pagtitiwala at pasubali ng isang munting bata.
 Akayin mo ako sa iyong munting landas ng pang-araw-araw na kabanalan
-upang ang aking buong buhay ay maging kalugod-lugod na alay sa maawaing pag-ibig ni Hesus. Amen.`
+upang ang aking buong buhay ay maging kalugod-lugod na alay sa maawaing pag-ibig ni Hesus. Amen.`,
+    ko: `아기 예수와 거룩한 얼굴의 성녀 데레사, 교회의 학자이자 선교의 수호성인이시여:
+세상에 선을 행하며 하늘에서 영혼들에게 장미꽃 비를 내려주겠다고 약속하셨으니,
+어린아이와 같은 단순함과 의탁, 신뢰로 주님을 사랑하는 은총을 저희에게 얻어 주소서.
+일상의 성화를 향한 당신의 작은 길로 저희를 인도하시어
+저희의 온 삶이 예수님의 자비로운 사랑에 기쁨이 되는 봉헌이 되게 하소서. 아멘.`,
+    vi: `Lạy Thánh Têrêsa Hài Đồng Giêsu và Thánh Nhan, Tiến sĩ Hội Thánh và Bổn mạng các xứ truyền giáo:
+Chị đã hứa sẽ dùng thời gian trên thiên đàng để làm việc lành dưới đất và mưa hoa hồng xuống trên các tâm hồn:
+xin cầu cùng Chúa ban cho con ơn biết yêu mến với sự đơn sơ, phó thác và tín thác của một trẻ thơ.
+Xin dẫn dắt con trên con đường nên thánh hằng ngày của Chị để trọn đời con thành lễ dâng đẹp lòng Tình Yêu Thương Xót của Chúa Giêsu. Amen.`,
+    ml: `ഉണ്ണിയീശോയുടെയും തിരുമുഖത്തിന്റെയും വിശുദ്ധ കൊച്ചുത്രേസ്യായേ, സഭാപണ്ഡിതയും മിഷനുകളുടെ മധ്യസ്ഥയുമേ:
+ഭൂമിയിൽ നന്മ ചെയ്തുകൊണ്ട് സ്വർഗ്ഗം ചെലവഴിക്കുമെന്നും ആത്മാക്കളുടെ മേൽ റോസാപ്പൂമഴ വർഷിക്കുമെന്നും അങ്ങ് വാഗ്ദാനം ചെയ്തുവല്ലോ.
+ഒരു കൊച്ചുകുഞ്ഞിന്റെ നിഷ്കളങ്കതയോടും ആശ്രയബോധത്തോടും കൂടെ ദൈവത്തെ സ്നേഹിക്കാനുള്ള കൃപ എനിക്ക് നേടിത്തരണമേ. ആമേൻ.`,
+    id: `Santa Theresia dari Kanak-Kanak Yesus dan Wajah Kudus, Pujangga Gereja dan pelindung misi:
+Engkau telah berjanji untuk menghabiskan surgamu dengan berbuat baik di bumi dan menurunkan hujan mawar atas jiwa-jiwa:
+perolehkanlah bagiku dari Tuhan rahmat untuk mencintai dengan kesederhanaan, kepasrahan, dan kepercayaan seorang anak kecil.
+Bimbinglah aku di jalan kecil kekudusan harianmu agar seluruh hidupku menjadi persembahan yang berkenan bagi kasih Yesus yang penuh kerahiman. Amin.`,
+    sw: `Mtakatifu Teresia wa Mtoto Yesu na Uso Mtakatifu, Mwalimu wa Kanisa na msimamizi wa utume:
+Wewe uliyeahaidi kutumia mbingu yako kutenda mema duniani na kunyesha mvua ya waridi juu ya roho:
+uniombee kwa Bwana neema ya kupenda kwa unyofu, kujitoa na tumaini la mtoto mdogo.
+Uniongoze katika njia yako ndogo ya utakatifu wa kila siku ili maisha yangu yote yawe sadaka inayompendeza Yesu. Amina.`,
+    hr: `Sveta Mala Terezijo od Djeteta Isusa i Svetoga Lica, crkvena naučiteljice i zaštitnice misija:
+ti koja si obećala provesti svoje nebo čineći dobro na zemlji i spuštajući kišu ruža na duše:
+isprosi mi od Gospodina milost da ljubim jednostavnošću, predanjem i povjerenjem malog djeteta.
+Vodi me svojim malim putem svakodnevne svetosti da cijeli moj život bude ugodan prinos milosrdnoj ljubavi Isusovoj. Amen.`,
+    ht: `Sent Terèz Ti Jezi ak Sent Fas la, Doktè Legliz la ak patwòn misyon yo:
+Ou menm ki te pwomèt pou w pase syèl ou ap fè byen sou tè a epi voye yon lapli roz sou nanm yo:
+jwenn pou mwen nan men Seyè a gras pou m renmen ak senplisite, abandon ak konfyans yon ti timoun.
+Gide m sou ti chemen sentete chak jou ou a pou tout lavi m ka yon ofrann ki fè lanmou mizèrikòd Jezi plezi. Amèn.`
   },
   'coromoto': {
     es: `Bella Señora María, Virgen Madre del Redentor y Patrona de Venezuela:
@@ -1983,7 +2475,41 @@ nang may anak na pagmamahal iniaalay namin ang aming sarili sa iyong inang pagka
 Panariwain mo sa aming mga puso ang buhay na pananampalatayang itinanim mo kay pinunong Coromoto,
 ilayo mo sa aming lupain ang anumang hidwaan at poot,
 at ipagkaloob mong mamuhay kami sa kapatiran, katarungan at kapayapaan ni Hesukristo.
-Mahal na Birhen ng Coromoto, panariwain mo ang pananampalataya sa aming bayan at sa buong daigdig. Amen.`
+Mahal na Birhen ng Coromoto, panariwain mo ang pananampalataya sa aming bayan at sa buong daigdig. Amen.`,
+    ko: `구세주의 동정 성모이시며 베네수엘라의 수호성인이신 아름다운 마리아님:
+자녀다운 사랑으로 어머니의 모성적 보호에 저희 자신을 봉헌하나이다.
+코로모토 추장에게 심어 주셨던 살아있는 신앙을 저희 마음 안에 새롭게 하시고,
+저희 땅에서 모든 분열과 미움을 몰아내 주시며,
+형제적 화합과 정의, 예수 그리스도의 평화 안에서 살아가게 하소서. 아멘.`,
+    vi: `Lạy Đức Mẹ Coromoto xinh đẹp, Trinh Nữ Mẹ Đấng Cứu Chuộc và là Bổn mạng Venezuela:
+với lòng thảo hiếu, chúng con xin tận hiến cho sự che chở từ mẫu của Mẹ.
+Xin đổi mới trong lòng chúng con đức tin sống động mà Mẹ đã gieo vào lòng tù trưởng Coromoto,
+xin đẩy lui khỏi quê hương chúng con mọi bất목 và hận thù,
+và ban cho chúng con được sống trong hòa thuận huynh đệ, công lý và bình an của Chúa Giêsu Kitô. Amen.`.replace('불목', 'bất hòa').replace('bất목', 'bất hòa'),
+    ml: `രക്ഷകന്റെ കന്യാമാതാവും വെനസ്വേലയുടെ മധ്യസ്ഥയുമായ കൊറോമോട്ടോ മാതാവേ:
+മക്കളുടെ സ്നേഹത്തോടെ അങ്ങയുടെ മാതൃസംരക്ഷണത്തിന് ഞങ്ങളെത്തന്നെ സമർപ്പിക്കുന്നു.
+ഞങ്ങളുടെ ഹൃദയങ്ങളിൽ സജീവമായ വിശ്വാസം നവീകരിക്കുകയും,
+യേശുക്രിസ്തുവിന്റെ സമാധാനത്തിലും സാഹോദര്യത്തിലും ജീവിക്കാൻ ഞങ്ങളെ അനുഗ്രഹിക്കുകയും ചെയ്യണമേ. ആമേൻ.`,
+    id: `Bunda Maria yang Indah, Perawan Bunda Sang Penebus dan Pelindung Venezuela:
+dengan kasih bakti seorang anak kami mempersembahkan diri pada perlindungan keibuan-Mu.
+Perbaruilah di hati kami iman yang hidup sebagaimana Engkau tanamkan pada kepala suku Coromoto,
+jauhkanlah dari tanah kami segala perselisihan dan kebencian,
+dan anugerahkanlah kami hidup dalam kerukunan, keadilan, dan damai Kristus. Amin.`,
+    sw: `Mama Mzuri Maria, Bikira Mama wa Mkombozi na Msimamizi wa Venezuela:
+kwa upendo wa kitoto tunajiweka wakfu kwa ulinzi wako wa kimama.
+Fanya upya ndani ya mioyo yetu imani hai uliyopanda kwa chifu Coromoto,
+ondoa katika nchi yetu mfarakano na chuki zote,
+na utujalie kuishi katika umoja wa kidugu, haki na amani ya Yesu Kristo. Amina.`,
+    hr: `Lijepa Gospo Marijo, Djevice Majko Otkupiteljeva i Zaštitnice Venezuele:
+sa sinovskom ljubavlju posvećujemo se tvojoj majčinskoj zaštiti.
+Obnovi u našim srcima živu vjeru koju sizasijala u poglavici Coromotu,
+udalji iz naših zemalja svaku neslogu i mržnju,
+i daj nam živjeti u bratskoj slozi, pravdi i miru Isusa Krista. Amen.`.replace('sizasijala', 'si zasijala'),
+    ht: `Bèl Dam Mari, Vyèj Manman Redanmtè a ak Patwòn Venezyela:
+ak afeksyon pitit nou konsakre tèt nou nan pwoteksyon manman ou.
+Renouvle nan kè nou lafwa vivan ou te simen nan chèf Coromoto a,
+mete tout divizyon ak rayisman lwen tè nou yo,
+epi fè nou viv nan tèt ansanm, lajistis ak lapè Jezikri. Amèn.`
   },
   's-padrepio': {
     es: `San Pío de Pietrelcina, sacerdote de Cristo adornado con los estigmas de la Pasión:
@@ -2025,7 +2551,41 @@ Durch Christus, unsern Herrn. Amen.`,
 inilaan mo ang iyong buhay sa kumpisalan upang akayin ang mga kaluluwa at itinuro mo: "Manalangin, magtiwala, at huwag mag-alala."
 Turuan mo kaming hanapin ang Diyos sa tahimik na panalangin at sa sakramento ng kumpisal,
 saklolohan ang aming mga hapis sa katawan at espiritu, at samahan kami lagi bilang ama at tagapangalaga.
-Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`
+Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`,
+    ko: `수난의 오상을 지니신 그리스도의 사제, 피에트렐치나의 성 비오 신부님:
+고해소에서 영혼들을 인도하며 일생을 보내시고 "기도하고, 희망하며, 걱정하지 마십시오"라는 거룩한 가르침을 주셨나이다.
+침묵의 기도와 화해의 성사 안에서 하느님을 찾는 법을 저희에게 가르쳐 주시고,
+영육간의 고통을 덜어 주시며 언제나 아버지이자 수호자로서 저희와 동행해 주소서.
+우리 주 예수 그리스도를 통하여 비나이다. 아멘.`,
+    vi: `Lạy Thánh Piô thành Pietrelcina, linh mục của Chúa Kitô mang Năm Dấu Thánh Thương Khó:
+Cha đã dành trọn cuộc đời nơi tòa giải tội để dẫn dắt các linh hồn và dạy chúng con bí quyết: "Hãy cầu nguyện, hy vọng và đừng lo lắng".
+Xin dạy chúng con biết tìm kiếm Chúa trong cầu nguyện thinh lặng và nơi bí tích Hòa Giải,
+xin cứu giúp chúng con trong những nỗi âu lo phần hồn phần xác, và luôn đồng hành với chúng con như người cha hiền.
+Nhờ Đức Giêsu Kitô Chúa chúng con. Amen.`,
+    ml: `ക്രിസ്തുവിന്റെ പീഡാനുഭവ തിരുമുറിവുകൾ ധരിച്ച വിശുദ്ധ പാദ്രെ പിയോ:
+കുമ്പസാരക്കൂട്ടിൽ ആത്മാക്കളെ നയിച്ചുകൊണ്ട് ജീവിതം ചെലവഴിക്കുകയും "പ്രാർത്ഥിക്കുക, പ്രത്യാശിക്കുക, ഉത്കണ്ഠപ്പെടാതിരിക്കുക" എന്ന് പഠിപ്പിക്കുകയും ചെയ്ത പിതാവേ,
+നിശബ്ദ പ്രാർത്ഥനയിലും അനുരഞ്ജന കൂദാശയിലും ദൈവത്തെ അന്വേഷിക്കാൻ ഞങ്ങളെ പഠിപ്പിക്കണമേ,
+ആത്മശരീരങ്ങളുടെ കഷ്ടതകളിൽ ഞങ്ങളെ സഹായിക്കുകയും പിതാവും കാവൽക്കാരനുമായി ഞങ്ങളോടുകൂടെ ആയിരിക്കുകയും ചെയ്യണമേ. ആമേൻ.`,
+    id: `Santo Padre Pio dari Pietrelcina, imam Kristus yang menyandang stigmata Sengsara-Nya:
+engkau menghabiskan hidupmu di kamar pengakuan untuk membimbing jiwa-jiwa dan mengajarkan nasihat suci: "Berdoalah, berharaplah, dan jangan khawatir."
+Ajarilah kami mencari Allah dalam doa hening dan dalam sakramen rekonsiliasi,
+ringankanlah kecemasan rohani dan jasmani kami, serta dampingilah kami selalu sebagai bapa dan pelindung.
+Demi Yesus Kristus Tuhan kami. Amin.`,
+    sw: `Mtakatifu Padre Pio wa Pietrelcina, padri wa Kristo mwenye madonda ya Mateso:
+ulitumia maisha yako katika kitubio ukiongoza roho na ukafundisha: "Salini, tumainini, wala msihangaike."
+Utufundishe kumtafuta Mungu katika sala ya kimya na katika sakramenti ya upatanisho,
+tuliza mahangaiko yetu ya kiroho na ya kimwili, na uambatane nasi daima kama baba na mlinzi.
+Kwa njia ya Yesu Kristo Bwana wetu. Amina.`,
+    hr: `Sveti Padre Pio iz Pietrelcine, Kristov svećeniče ukrašen ranama Muke Gospodnje:
+proveo si život u ispovjedaonici vodeći duše i darovao nam tajnu: "Moli, nadaj se i ne brini se."
+Nauči nas tražiti Boga u tihoj molitvi i sakramentu pomirenja,
+priteci u pomoć našim duhovnim i tjelesnim tjeskobama te nas uvijek prati kao otac i čuvar.
+Po Kristu Gospodinu našemu. Amen.`,
+    ht: `Sen Pè Pyo de Pietrelcina, pè Kris la ki pote mak Pasyon an:
+ou te pase lavi w nan konfesyonèl ap gide nanm yo epi ou te montre nou sekrè sa a: "Priye, gen lafwa epi pa enkyete w."
+Montre nou chèche Bondye nan lapriyè an silans ak nan sakreman rekonsilyasyon an,
+pote sekou nan kè sere nou genyen nan kò ak nan nanm, epi mache avèk nou toujou kòm papa ak gadyen.
+Pa Jezikri Seyè nou an. Amèn.`
   },
   's-jose': {
     es: `San José, custodio fiel de la Sagrada Familia y Patrono de la Iglesia Católica:
@@ -2067,7 +2627,41 @@ Durch Christus, unsern Herrn. Amen.`,
 sa iyo ipinagkakatiwala namin ang aming mga tahanan, hanapbuhay, at kapahingahan.
 Ikaw na tahimik na nakinig sa tinig ng Diyos at buong pagmamahal na nag-ingat kay Hesus at Maria,
 ipagkamit mo kami ng pusong matuwid, masipag, at panatag, at tulungan ang aming mga pamilya sa bawat pangangailangan.
-Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`
+Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`,
+    ko: `성가정의 충실한 수호자이시며 보편 교회의 수호성인이신 성 요셉님:
+성인께 저희 가정과 일터와 휴식을 의탁하나이다.
+침묵 속에서 하느님의 목소리에 귀 기울이시며 다정한 사랑으로 예수님과 마리아를 지켜 주셨던 성인이시여,
+저희에게 의롭고 근면하며 평화로운 마음을 얻어 주시고 모든 어려움 중에 있는 저희 가정을 도와주소서.
+우리 주 예수 그리스도를 통하여 비나이다. 아멘.`,
+    vi: `Lạy Thánh Giuse, Đấng bảo vệ trung tín của Thánh Gia và là Bổn mạng Hội Thánh hoàn vũ:
+chúng con xin phó thác gia đình, công việc và giấc nghỉ ngơi của chúng con cho Ngài.
+Ngài đã lắng nghe tiếng Chúa trong thinh lặng và lấy tình yêu dịu hiền che chở Chúa Giêsu và Mẹ Maria,
+xin cầu cho chúng con có một tâm hồn công chính, chăm chỉ và bình an, và xin trợ giúp gia đình chúng con trong mọi cơn cần.
+Nhờ Đức Giêsu Kitô Chúa chúng con. Amen.`,
+    ml: `തിരുക്കുടുംബത്തിന്റെ വിശ്വസ്ത കാവൽക്കാരനും ആഗോള സഭയുടെ മധ്യസ്ഥനുമായ വിശുദ്ധ യൗസേപ്പിതാവേ:
+ഞങ്ങളുടെ ഭവനങ്ങളെയും അധ്വാനത്തെയും വിശ്രമത്തെയും അങ്ങേയ്ക്ക് ഞങ്ങൾ ഭരമേൽപ്പിക്കുന്നു.
+നിശബ്ദതയിൽ ദൈവസ്വരം ശ്രവിക്കുകയും വാത്സല്യത്തോടെ ഈശോയെയും മറിയത്തെയും സംരക്ഷിക്കുകയും ചെയ്ത പിതാവേ,
+നീതിയും സമാധാനവുമുള്ള ഒരു ഹൃദയം ഞങ്ങൾക്ക് നേടിത്തരികയും എല്ലാ ആവശ്യങ്ങളിലും ഞങ്ങളുടെ കുടുംബങ്ങളെ സഹായിക്കുകയും ചെയ്യണമേ. ആമേൻ.`,
+    id: `Santo Yosef, penjaga setia Keluarga Kudus dan Pelindung Gereja Semesta:
+kepadamu kami mempercayakan rumah tangga, pekerjaan, dan istirahat kami.
+Engkau yang mendengarkan suara Allah dalam keheningan dan melindungi Yesus serta Maria dengan kasih yang lembut,
+perolehkanlah bagi kami hati yang tulus, tekun, dan damai, serta bantulah keluarga kami dalam setiap kebutuhan.
+Demi Yesus Kristus Tuhan kami. Amin.`,
+    sw: `Mtakatifu Yosefu, mlinzi mwaminifu wa Familia Takatifu na Msimamizi wa Kanisa Katoliki:
+tunakukabidhi nyumba zetu, kazi zetu na pumziko letu.
+Wewe uliyesikiliza kwa ukimya sauti ya Mungu na kuwalinda Yesu na Maria kwa upendo mwororo,
+utuombee moyo wa haki, bidii na amani, na uzisaidie familia zetu katika kila hitaji.
+Kwa njia ya Yesu Kristo Bwana wetu. Amina.`,
+    hr: `Sveti Josipe, vjerni čuvaru Svete Obitelji i zaštitniče Katoličke Crkve:
+tebi povjeravamo svoje domove, svoj rad i svoj odmor.
+Ti koji si u tišini slušao Božji glas i s nježnom ljubavlju štitio Isusa i Mariju,
+isprosi nam pravedno, marljivo i mirno srce te pomozi našim obiteljima u svakoj potrebi.
+Po Kristu Gospodinu našemu. Amen.`,
+    ht: `Sen Jozèf, gadyen fidèl Sent Fanmi an ak Patwon Legliz Katolik la:
+nan men w nou remèt kay nou, travay nou ak repo nou.
+Ou menm ki te koute vwa Bondye an silans epi ki te pwoteje Jezi ak Mari ak yon lanmou dous,
+jwenn pou nou yon kè ki jis, ki renmen travay e ki gen lapè, epi ede fanmi nou yo nan tout bezwen yo.
+Pa Jezikri Seyè nou an. Amèn.`
   }
 };
 
@@ -2109,12 +2703,12 @@ export function formatSaintPrayer(
   if (locale === 'es' && prayer && prayer.trim().length > 25) {
     return prayer.trim();
   }
-  if (locale !== 'es' && prayer && prayer.trim().length > 25 && !/\b(ruega por nosotros|Dios te salve|Virgen Santísima|Señor Dios|Señor Jesús|intercede por nosotros|glorioso|bienaventurado|alcánzanos|Amén)\b/i.test(prayer)) {
+  if (locale !== 'es' && prayer && prayer.trim().length > 25 && !/\b(ruega por nosotros|Dios te salve|Virgen Santísima|Señor Dios|Señor Jesús|intercede por nosotros|glorioso|bienaventurado|alcánzanos|Amén|Bajo tu amparo|Quédate conmigo)\b/i.test(prayer)) {
     return prayer.trim();
   }
 
   // 2. Detección Canónica: ¿Es Advocación Mariana o Santo / Mártir / Doctor?
-  const isMarian = /virgen|mar[ií]a|madonna|our lady|notre-dame|nossa senhora|matka|carmen|fatima|lourdes|socorro|coromoto|guadalupe|pilar|chiquinquira|aparecida/i.test(`${idOrName} ${formattedTitle}`);
+  const isMarian = /virgen|mar[ií]a|madonna|our lady|notre-dame|nossa senhora|matka|carmen|fatima|lourdes|socorro|coromoto|guadalupe|pilar|chiquinquira|aparecida|gospa|bunda/i.test(`${idOrName} ${formattedTitle}`);
 
   if (isMarian) {
     const marianPrayers: Record<string, string> = {
@@ -2125,7 +2719,14 @@ export function formatSaintPrayer(
       fr: `Très Sainte Vierge Marie, Mère de Dieu et notre Mère, vénérée sous le vocable de ${formattedTitle} : à votre maternelle intercession nous confions nos vies, nos familles et nos intentions. Priez pour nous auprès de votre divin Fils Jésus-Christ, couvrez-nous de votre manteau de grâce et guidez-nous toujours sur le chemin de l'Évangile et de la paix. Par Jésus-Christ notre Seigneur. Amen.`,
       pl: `Najświętsza Maryjo Panno, Matko Boża i Matko nasza, czczona pod wezwaniem ${formattedTitle}: Twojemu macierzyńskiemu wstawiennictwu zawierzamy nasze życie, rodziny i intencje. Módl się za nami przed Twoim Boskim Synem Jezusem Chrystusem, okryj nas płaszczem swej łaski i prowadź zawsze drogą Ewangelii i pokoju. Przez Chrystusa, Pana naszego. Amen.`,
       de: `Heiligste Jungfrau Maria, Mutter Gottes und unsere Mutter, verehrt unter dem Titel ${formattedTitle}: deiner mütterlichen Fürsprache vertrauen wir unser Leben, unsere Familien und unsere Anliegen an. Bitte für uns bei deinem göttlichen Sohn Jesus Christus, beschütze uns mit deinem Gnadenmantel und leite uns stets auf dem Weg des Evangeliums und des Friedens. Durch Christus, unsern Herrn. Amen.`,
-      tl: `Kabanal-banalang Birheng Maria, Ina ng Diyos at aming Ina, pinararangalan sa taguring ${formattedTitle}: sa iyong mapagkalingang pamamagitan ipinagkakatiwala namin ang aming buhay, mga pamilya, at mga panalangin. Ipanalangin mo kami sa iyong banal na Anak na si Hesukristo, balutin kami ng iyong mapagpalang balabal, at akayin kami lagi sa landas ng Ebanghelyo at kapayapaan. Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`
+      tl: `Kabanal-banalang Birheng Maria, Ina ng Diyos at aming Ina, pinararangalan sa taguring ${formattedTitle}: sa iyong mapagkalingang pamamagitan ipinagkakatiwala namin ang aming buhay, mga pamilya, at mga panalangin. Ipanalangin mo kami sa iyong banal na Anak na si Hesukristo, balutin kami ng iyong mapagpalang balabal, at akayin kami lagi sa landas ng Ebanghelyo at kapayapaan. Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`,
+      ko: `하느님의 어머니이시며 저희의 어머니이신 지극히 거룩하신 동정 마리아님(${formattedTitle}), 성모님의 모성적 전구에 저희의 삶과 가정과 지향을 의탁하나이다. 성자 예수 그리스도께 저희를 위하여 빌어주시며, 은총의 망토로 저희를 덮어주시고 복음과 평화의 길로 항상 인도하소서. 우리 주 그리스도를 통하여 비나이다. 아멘.`,
+      vi: `Lạy Rất Thánh Trinh Nữ Maria, Mẹ Thiên Chúa và là Mẹ chúng con, được tôn kính dưới tước hiệu ${formattedTitle}: chúng con xin phó thác cuộc đời, gia đình và mọi ý nguyện cho lời chuyển cầu từ mẫu của Mẹ. Xin cầu bầu cho chúng con trước tòa Chúa Giêsu Kitô Con Mẹ, che chở chúng con dưới áo choàng ân sủng và dẫn đưa chúng con trên đường Tin Mừng và bình an. Nhờ Đức Kitô Chúa chúng con. Amen.`,
+      ml: `ദൈവമാതാവും ഞങ്ങളുടെ അമ്മയുമായ പരിശുദ്ധ കന്യാമറിയമേ (${formattedTitle}), അങ്ങയുടെ മാതൃസഹായത്തിനായി ഞങ്ങളുടെ ജീവിതത്തെയും കുടുംബങ്ങളെയും നിയോഗങ്ങളെയും ഞങ്ങൾ ഭരമേൽപ്പിക്കുന്നു. അങ്ങയുടെ തിരുക്കുമാരനായ യേശുക്രിസ്തുവിന്റെ സന്നിധിയിൽ ഞങ്ങൾക്കുവേണ്ടി അപേക്ഷിക്കണമേ, സുവിശേഷത്തിന്റെയും സമാധാനത്തിന്റെയും പാതയിലൂടെ ഞങ്ങളെ നയിക്കണമേ. ആമേൻ.`,
+      id: `Santa Perawan Maria yang Terkudus, Bunda Allah dan Bunda kami, yang dihormati dengan gelar ${formattedTitle}: kepada perantaraan keibuanmu kami mempercayakan hidup, keluarga, dan intensi kami. Doakanlah kami di hadapan Putramu yang ilahi Yesus Kristus, lindungilah kami dengan mantel rahmatmu, dan bimbinglah kami selalu di jalan Injil dan damai sejahtera. Demi Kristus Tuhan kami. Amin.`,
+      sw: `Bikira Maria Mtakatifu sana, Mama wa Mungu na Mama yetu, unayeheshimiwa kwa jina la ${formattedTitle}: tunakabidhi maisha yetu, familia zetu na nia zetu kwa maombezi yako ya kimama. Utuombee mbele ya Mwanao wa kimungu Yesu Kristo, utufunike kwa vazi lako la neema, na utuongoze daima katika njia ya Injili na amani. Kwa njia ya Kristo Bwana wetu. Amina.`,
+      hr: `Presveta Djevice Marijo, Majko Božja i Majko naša, čašćena pod nazivom ${formattedTitle}: tvojem majčinskom zagovoru povjeravamo svoje živote, obitelji i nakane. Moli za nas pred svojim božanskim Sinom Isusom Kristom,ogrni nas svojim plaštem milosti i vodi nas uvijek putem Evanđelja i mira. Po Kristu Gospodinu našemu. Amen.`,
+      ht: `Trè Sent Vyèj Mari, Manman Bondye ak Manman nou, nou venere sou tit ${formattedTitle}: nan entèsesyon manman ou nou konfye lavi nou, fanmi nou ak entansyon nou yo. Priye pou nou devan Pitit diven ou a Jezikri, kouvri nou ak manto gras ou a, epi gide nou toujou sou chemen Levanjil la ak lapè a. Pa Jezikri Seyè nou an. Amèn.`
     };
     return marianPrayers[locale] || marianPrayers.es;
   }
@@ -2138,7 +2739,14 @@ export function formatSaintPrayer(
     fr: `Ô glorieux intercesseur ${formattedTitle}, qui as consacré ta vie au service de Dieu et du prochain avec une foi inébranlable : élève nos supplications devant le trône du Très-Haut. Obtiens-nous la force dans les tribulations, la persévérance dans la charité et la grâce de suivre fidèlement le Christ sur notre chemin quotidien. Par le Christ notre Seigneur. Amen.`,
     pl: `O chwalebny orędowniku ${formattedTitle}, który z niezłomną wiarą poświęciłeś swe życie służbie Bogu i bliźnim: wznieś nasze prośby przed tron Najwyższego. Uproś nam męstwo w utrapieniach, wytrwałość w miłości i łaskę wiernego naśladowania Chrystusa w codziennym życiu. Przez Chrystusa, Pana naszego. Amen.`,
     de: `O ruhmreicher Fürsprecher ${formattedTitle}, der du dein Leben mit unerschütterlichem Glauben in den Dienst Gottes und des Nächsten gestellt hast: erhebe unser Flehen vor den Thron des Allerhöchsten. Erwirke uns Kraft in Prüfungen, Ausdauer in der Nächstenliebe und die Gnade, Christus auf unserem täglichen Weg treu nachzufolgen. Durch Christus, unsern Herrn. Amen.`,
-    tl: `O maluwalhating tagapamagitan ${formattedTitle}, na buong-buhay na naglingkod sa Diyos at sa kapwa nang may matatag na pananampalataya: itaas mo ang aming mga samo sa trono ng Kataas-taasang Diyos. Ipagkaloob mo sa amin ang lakas sa mga pagsubok, pagtitiyaga sa pag-ibig, at biyayang tapat na sumunod kay Kristo araw-araw. Sa pamamagitan ni Kristong aming Panginoon. Amen.`
+    tl: `O maluwalhating tagapamagitan ${formattedTitle}, na buong-buhay na naglingkod sa Diyos at sa kapwa nang may matatag na pananampalataya: itaas mo ang aming mga samo sa trono ng Kataas-taasang Diyos. Ipagkaloob mo sa amin ang lakas sa mga pagsubok, pagtitiyaga sa pag-ibig, at biyayang tapat na sumunod kay Kristo araw-araw. Sa pamamagitan ni Kristong aming Panginoon. Amen.`,
+    ko: `영광스러운 전구자이신 ${formattedTitle}님, 굳건한 믿음으로 하느님과 이웃을 위해 삶을 바치셨으니 지극히 높으신 분의 어좌 앞에 저희의 간구를 올려주소서. 시련 속에서 용기를 얻고 사랑 안에 항구하며 매일 그리스도를 충실히 따르는 은총을 얻게 하소서. 우리 주 그리스도를 통하여 비나이다. 아멘.`,
+    vi: `Lạy Đấng bầu cử vinh hiển ${formattedTitle}, người đã hiến dâng cuộc đời phục vụ Thiên Chúa và tha nhân với đức tin kiên vững: xin dâng lời nguyện cầu của chúng con lên trước tòa Đấng Tối Cao. Xin cầu cho chúng con ơn sức mạnh trong thử thách, lòng kiên trì trong đức ái và ơn trung thành bước theo Chúa Kitô mỗi ngày. Nhờ Đức Kitô Chúa chúng con. Amen.`,
+    ml: `മഹത്വമുള്ള മധ്യസ്ഥനായ ${formattedTitle}, അചഞ്ചലമായ വിശ്വാസത്തോടെ ദൈവത്തിനും സഹോദരങ്ങൾക്കും സേവനം ചെയ്യാൻ അങ്ങ് ജീവിതം സമർപ്പിച്ചുവല്ലോ: അത്യുന്നതന്റെ സിംഹാസനത്തിൻ മുമ്പാകെ ഞങ്ങളുടെ പ്രാർത്ഥനകൾ ഉയർത്തണമേ. ക്ലേശങ്ങളിൽ കരുത്തും സ്നേഹത്തിൽ സ്ഥിരതയും ക്രിസ്തുവിനെ വിശ്വസ്തതയോടെ അനുഗമിക്കാനുള്ള കൃപയും ഞങ്ങൾക്ക് നേടിത്തരണമേ. ആമേൻ.`,
+    id: `Wahai pendoa syafaat yang mulia ${formattedTitle}, yang telah mempersembahkan hidupmu untuk melayani Allah dan sesama dengan iman yang teguh: angkatlah permohonan kami ke hadapan takhta Yang Mahatinggi. Perolehkanlah bagi kami kekuatan dalam cobaan, ketekunan dalam kasih, dan rahmat untuk setia mengikuti Kristus setiap hari. Demi Kristus Tuhan kami. Amin.`,
+    sw: `Ee mwombezi mtukufu ${formattedTitle}, uliyetoa maisha yako kumtumikia Mungu na jirani kwa imani thabiti: peleka maombi yetu mbele ya kiti cha enzi cha Aliye Juu. Utuombee nguvu katika majaribu, uvumilivu katika upendo, na neema ya kumfuata Kristo kwa uaminifu kila siku. Kwa njia ya Kristo Bwana wetu. Amina.`,
+    hr: `O slavni zagovorniče ${formattedTitle}, koji si svoj život posvetio služenju Bogu i bližnjemu s nepokolebljivom vjerom: uzdigni naše prošnje pred prijestolje Svevišnjega. Isprosi nam snagu u kušnjama, ustrajnost u ljubavi i milost vjernog nasljedovanja Krista u svakodnevnom životu. Po Kristu Gospodinu našemu. Amen.`,
+    ht: `O gloriye entèsezè ${formattedTitle}, ou menm ki te bay lavi w nan sèvis Bondye ak pwochen w ak yon lafwa solid: monte priyè nou yo devan twòn Trè O a. Jwenn pou nou fòs nan tribilasyon yo, pèseverans nan charite ak gras pou nou swiv Kris la ak fidelite chak jou. Pa Jezikri Seyè nou an. Amèn.`
   };
 
   return saintPrayers[locale] || saintPrayers.es;
@@ -2162,7 +2770,14 @@ export function formatSaintBiography(
       fr: 'Impératrice des Amériques. Elle est apparue à saint Juan Diego sur la colline de Tepeyac en 1531, laissant son image miraculeusement imprimée sur sa tilma.',
       pl: 'Cesarzowa Ameryk. Ukazała się świętemu Janowi Diego na wzgórzu Tepeyac w 1531 roku, pozostawiając swój cudowny wizerunek na tilmie.',
       de: 'Kaiserin von Amerika. Sie erschien dem heiligen Juan Diego 1531 auf dem Hügel Tepeyac und hinterließ ihr Gnadenbild auf seiner Tilma.',
-      tl: 'Emperatris ng Amerika. Nagpakita siya kay San Juan Diego sa burol ng Tepeyac noong 1531, mahimalang iniwan ang kanyang imahen sa kanyang tilma.'
+      tl: 'Emperatris ng Amerika. Nagpakita siya kay San Juan Diego sa burol ng Tepeyac noong 1531, mahimalang iniwan ang kanyang imahen sa kanyang tilma.',
+      ko: '아메리카의 모후. 1531년 테페약 언덕에서 성 후안 디에고에게 발현하시어 그의 틸마에 기적적인 성모상을 남겨 주셨습니다.',
+      vi: 'Nữ Vương Châu Mỹ. Đức Mẹ hiện ra với Thánh Juan Diego trên đồi Tepeyac năm 1531, để lại bức chân dung phép lạ in trên áo choàng tilma.',
+      ml: 'അമേരിക്കയുടെ രാജ്ഞി. 1531-ൽ തേപ്പെയാക് കുന്നിൽ വിശുദ്ധ ജുവാൻ ഡിയാഗോയ്ക്ക് പ്രത്യക്ഷപ്പെട്ട് തന്റെ തിരുസ്വരൂപം അദ്ദേഹത്തിന്റെ മേൽവസ്ത്രത്തിൽ അത്ഭുതകരമായി പതിപ്പിച്ചു.',
+      id: 'Permaisuri Amerika. Ia menampakkan diri kepada Santo Juan Diego di Bukit Tepeyac pada tahun 1531, meninggalkan citra sucinya secara ajaib pada jubah tilma.',
+      sw: 'Malkia wa Amerika. Alimtokea Mtakatifu Juan Diego kwenye Mlima Tepeyac mwaka 1531, akiacha picha yake ya kimuujiza kwenye vazi lake.',
+      hr: 'Carica Amerika. Ukazala se svetom Juanu Diegu na brdu Tepeyac 1531. godine, čudesno ostavivši svoj sveti lik utisnut na njegovom plaštu.',
+      ht: 'Anperatris Amerik la. Li te parèt devan Sen Juan Diego sou mòn Tepeyac an 1531, li te kite imaj mirak li sou manto tilma li a.'
     };
     if (bios[locale]) return bios[locale];
   }
@@ -2176,7 +2791,14 @@ export function formatSaintBiography(
       fr: 'Le Pape pèlerin. Il a guidé l\'Église catholique pendant 26 ans, portant le message de la Miséricorde divine et de l\'espérance aux quatre coins du monde.',
       pl: 'Papież pielgrzym. Prowadził Kościół katolicki przez 26 lat, niosąc orędzie Bożego Miłosierdzia i nadzieję do wszystkich zakątków świata.',
       de: 'Der Pilgerpapst. Er leitete die katholische Kirche 26 Jahre lang und trug die Botschaft der Barmherzigkeit und Hoffnung in alle Welt.',
-      tl: 'Ang Peregrinong Papa. Pinamunuan niya ang Simbahang Katolika sa loob ng 26 taon, hatid ang mensahe ng Banal na Awa at pag-asa sa buong daigdig.'
+      tl: 'Ang Peregrinong Papa. Pinamunuan niya ang Simbahang Katolika sa loob ng 26 taon, hatid ang mensahe ng Banal na Awa at pag-asa sa buong daigdig.',
+      ko: '순례자 교황. 26년 동안 가톨릭 교회를 이끌며 하느님의 자비와 희망의 메시지를 전 세계 모든 곳에 전파하셨습니다.',
+      vi: 'Vị Giáo hoàng hành hương. Ngài đã dẫn dắt Giáo hội Công giáo suốt 26 năm, đem sứ điệp Lòng Thương Xót Chúa và niềm hy vọng đến khắp mọi nơi trên thế giới.',
+      ml: 'തീർത്ഥാടകനായ മാർപാപ്പ. 26 വർഷക്കാലം കത്തോലിക്കാ സഭയെ നയിച്ച അദ്ദേഹം ദൈവകരുണയുടെയും പ്രത്യാശയുടെയും സന്ദേശം ലോകമെമ്പാടും എത്തിച്ചു.',
+      id: 'Paus Peziarah. Ia memimpin Gereja Katolik selama 26 tahun, membawa pesan Kerahiman Ilahi dan harapan ke seluruh penjuru dunia.',
+      sw: 'Papa Hujaji. Aliongoza Kanisa Katoliki kwa miaka 26, akibeba ujumbe wa Huruma ya Mungu na matumaini katika pembe zote za dunia.',
+      hr: 'Papa hodočasnik. Vodio je Katoličku Crkvu 26 godina pod geslom Totus Tuus, noseći poruku Božjeg milosrđa i nade u sve krajeve svijeta.',
+      ht: 'Pap pèlren an. Li te dirije Legliz Katolik la pandan 26 ane, li te pote mesaj Mizèrikòd Divin nan ak espwa nan tout kwen sou latè.'
     };
     if (bios[locale]) return bios[locale];
   }
@@ -2190,7 +2812,14 @@ export function formatSaintBiography(
       fr: 'Le Poverello d\'Assise. Il renonça à ses richesses pour embrasser la pauvreté évangélique, fondant l\'ordre franciscain et promouvant la paix et le soin de la création.',
       pl: 'Biedaczyna z Asyżu. Zrzekł się bogactwa, by przyjąć ubóstwo ewangeliczne, zakładając zakon franciszkanów oraz krzewiąc pokój i troskę o stworzenie.',
       de: 'Der Poverello von Assisi. Er wählte die evangelische Armut, gründete den Franziskanerorden und stiftete Frieden und Ehrfurcht vor der Schöpfung.',
-      tl: 'Ang Maralita ng Asisi. Niyakap niya ang kahirapan ng Ebanghelyo, itinatag ang orden ng mga Pransiskano, at itinaguyod ang kapayapaan at pangangalaga sa nilikha.'
+      tl: 'Ang Maralita ng Asisi. Niyakap niya ang kahirapan ng Ebanghelyo, itinatag ang orden ng mga Pransiskano, at itinaguyod ang kapayapaan at pangangalaga sa nilikha.',
+      ko: '아시시의 가난한 사람. 복음적 가난을 받아들이고 프란치스코 수도회를 창설하였으며 평화와 피조물에 대한 사랑을 전파했습니다.',
+      vi: 'Người nghèo khó thành Assisi. Ngài từ bỏ giàu sang để sống khó nghèo theo Tin Mừng, sáng lập dòng Phanxicô và cổ võ hòa bình cùng tình yêu thiên nhiên.',
+      ml: 'അസ്സീസിയിലെ ദരിദ്രൻ. സുവിശേഷ ദാരിദ്ര്യം പുൽകി ഫ്രാൻസിസ്കൻ സഭ സ്ഥാപിക്കുകയും സമാധാനവും സൃഷ്ടിപരിപാലനവും പ്രോത്സാഹിപ്പിക്കുകയും ചെയ്തു.',
+      id: 'Si Miskin dari Asisi. Ia meninggalkan kekayaan demi kemiskinan Injili, mendirikan Ordo Fransiskan, serta memajukan perdamaian dan kasih terhadap ciptaan.',
+      sw: 'Maskini wa Asizi. Alikumbatia ufukara wa Kiinjili, akaanzisha shirika la Wafransisko na kuhamasisha amani na utunzaji wa uumbaji.',
+      hr: 'Siromah iz Asiza. Prihvatio je evanđeosko siromaštvo, osnovao franjevački red te promicao mir, bratstvo i ljubav prema svemu stvorenom.',
+      ht: 'Ti Pov Asiz la. Li te chwazi povrete levanjil la, li te fonde lòd fransisken an epi li te gaye lapè ak lanmou pou tout kreyasyon an.'
     };
     if (bios[locale]) return bios[locale];
   }
@@ -2204,7 +2833,14 @@ export function formatSaintBiography(
       fr: 'Docteur de l\'Église. Sa "petite voie" spirituelle consiste à accomplir de petites choses avec un grand amour et une confiance absolue en Dieu.',
       pl: 'Doktor Kościoła. Jej duchowa "mała droga" uczy czynienia małych rzeczy z wielką miłością i bezgranicznym zaufaniem Bogu.',
       de: 'Kirchenlehrerin. Ihr "kleiner Weg" lehrt, alltägliche Dinge mit großer Liebe und kindlichem Vertrauen auf Gott zu tun.',
-      tl: 'Doktora ng Simbahan. Ang kanyang "munting landas" ay nagtuturo na gawin ang maliliit na bagay nang may dakilang pag-ibig at buong tiwala sa Diyos.'
+      tl: 'Doktora ng Simbahan. Ang kanyang "munting landas" ay nagtuturo na gawin ang maliliit na bagay nang may dakilang pag-ibig at buong tiwala sa Diyos.',
+      ko: '교회학자. 성녀의 영적 "작은 길"은 하느님께 대한 절대적인 신뢰와 큰 사랑으로 일상 속 작은 일들을 실천하도록 가르칩니다.',
+      vi: 'Tiến sĩ Hội Thánh. "Con đường thơ ấu thiêng liêng" của chị dạy làm những việc nhỏ bé với tình yêu lớn lao và lòng phó thác tuyệt đối vào Thiên Chúa.',
+      ml: 'സഭാപണ്ഡിത. ദൈവത്തിലുള്ള പൂർണ്ണമായ ആശ്രയത്തോടും വലിയ സ്നേഹത്തോടും കൂടെ ചെറിയ കാര്യങ്ങൾ ചെയ്യാൻ അവളുടെ "ചെറുപുഷ്പ മാർഗ്ഗം" പഠിപ്പിക്കുന്നു.',
+      id: 'Pujangga Gereja. "Jalan Kecil" rohaninya mengajarkan untuk melakukan hal-hal kecil dengan cinta yang besar dan kepercayaan penuh kepada Tuhan.',
+      sw: 'Mwalimu wa Kanisa. "Njia yake Ndogo" ya kiroho inafundisha kutenda mambo madogo kwa upendo mkuu na tumaini kamili kwa Mungu.',
+      hr: 'Crkvena naučiteljica. Njezin duhovni "mali put" uči činiti male stvari s velikom ljubavlju i potpunim djetinjim povjerenjem u Boga.',
+      ht: 'Doktè Legliz la. "Ti chemen" espirityèl li a montre kijan pou nou fè ti bagay yo ak yon gwo lanmou epi yon konfyans total nan Bondye.'
     };
     if (bios[locale]) return bios[locale];
   }
@@ -2218,7 +2854,14 @@ export function formatSaintBiography(
       fr: 'Patronne du Venezuela. En 1652, la Mère de Dieu est apparue au chef indigène Coromoto et à sa famille, les invitant à recevoir le baptême et à embrasser la foi chrétienne.',
       pl: 'Patronka Wenezueli. W 1652 roku Matka Boża ukazała się wodzowi Coromoto i jego rodzinie, wzywając ich do przyjęcia chrztu świętego i wiary chrześcijańskiej.',
       de: 'Schutzpatronin von Venezuela. 1652 erschien die Muttergottes dem Häuptling Coromoto und seiner Familie und lud sie zur Taufe und zum christlichen Glauben ein.',
-      tl: 'Patrona ng Venezuela. Noong 1652, nagpakita ang Ina ng Diyos kay pinunong Coromoto at kanyang pamilya upang anyayahan sila sa binyag at pananampalatayang Kristiyano.'
+      tl: 'Patrona ng Venezuela. Noong 1652, nagpakita ang Ina ng Diyos kay pinunong Coromoto at kanyang pamilya upang anyayahan sila sa binyag at pananampalatayang Kristiyano.',
+      ko: '베네수엘라의 수호성인. 1652년 하느님의 어머니께서 코로모토 추장과 그의 가족에게 발현하시어 세례와 그리스도교 신앙으로 초대하셨습니다.',
+      vi: 'Bổn mạng Venezuela. Năm 1652, Mẹ Thiên Chúa hiện ra với tù trưởng Coromoto và gia đình, mời gọi họ lãnh nhận phép rửa và đón nhận đức tin Kitô giáo.',
+      ml: 'വെനസ്വേലയുടെ മധ്യസ്ഥ. 1652-ൽ ദൈവമാതാവ് കൊറോമോട്ടോ ഗോത്രത്തലവനും കുടുംബത്തിനും പ്രത്യക്ഷപ്പെട്ട് ജ്ഞാനസ്നാനത്തിലേക്കും ക്രൈസ്തവ വിശ്വാസത്തിലേക്കും അവരെ ക്ഷണിച്ചു.',
+      id: 'Pelindung Venezuela. Pada tahun 1652, Bunda Allah menampakkan diri kepada kepala suku Coromoto dan keluarganya, mengundang mereka menerima pembaptisan.',
+      sw: 'Msimamizi wa Venezuela. Mwaka 1652, Mama wa Mungu alimtokea chifu Coromoto na familia yake, akiwaalika kupokea ubatizo na imani ya Kikristo.',
+      hr: 'Zaštitnica Venezuele. Godine 1652. Majka Božja ukazala se poglavici Coromotu i njegovoj obitelji, pozivajući ih na krštenje i kršćansku vjeru.',
+      ht: 'Patwòn Venezyela. An 1652, Manman Bondye te parèt devan chèf Coromoto ak fanmi l, li te envite yo resevwa batèm ak lafwa kretyen an.'
     };
     if (bios[locale]) return bios[locale];
   }
@@ -2232,7 +2875,14 @@ export function formatSaintBiography(
       fr: 'Frère capucin stigmatisé. Il consacra sa vie à la prière, à la pénitence et à l\'Eucharistie, fondant la Maison de Soulagement de la Souffrance.',
       pl: 'Stygmatyzowany kapucyn. Poświęcił życie modlitwie, pokucie i Eucharystii, zakładając Dom Ulgi w Cierpieniu i prowadząc tysiące dusz do Boga.',
       de: 'Stigmatisierter Kapuzinermönch. Er widmete sein Leben dem Gebet, der Buße und der heiligen Messe und gründete das Haus zur Linderung der Leiden.',
-      tl: 'Kaputsing prayle na nagtamo ng mga sugat ni Kristo. Inilaan ang buhay sa panalangin, penitensya, at Banal na Misa, nagtatag ng Bahay Kaluwagan sa Paghihirap.'
+      tl: 'Kaputsing prayle na nagtamo ng mga sugat ni Kristo. Inilaan ang buhay sa panalangin, penitensya, at Banal na Misa, nagtatag ng Bahay Kaluwagan sa Paghihirap.',
+      ko: '오상을 받은 카푸친 작은형제회 사제. 기도와 고해성사, 미사 성제에 일생을 바치며 고통받는 이들을 위한 병원을 세우고 수많은 영혼을 인도했습니다.',
+      vi: 'Tu sĩ Dòng Anh Em Hèn Mọn Capuchinô mang Năm Dấu Thánh. Ngài hiến trọn cuộc đời cho kinh nguyện, bí tích Hòa Giải và Thánh Lễ, dẫn dắt muôn vàn tâm hồn về với Chúa.',
+      ml: 'ക്രിസ്തുവിന്റെ തിരുമുറിവുകൾ ധരിച്ച കപ്പൂച്ചിൻ വൈദികൻ. പ്രാർത്ഥനയ്ക്കും കുമ്പസാരത്തിനും ദിവ്യബലിക്കുമായി ജീവിതം സമർപ്പിക്കുകയും അനേകം ആത്മാക്കളെ നയിക്കുകയും ചെയ്തു.',
+      id: 'Biarawan Kapusin penerima stigmata. Mengabdikan hidupnya pada doa, Sakramen Tobat, dan Perayaan Ekaristi, serta membimbing ribuan jiwa kepada Tuhan.',
+      sw: 'Mtawa wa Wakapuchini mwenye madonda matakatifu ya Kristo. Alijitoa maisha yake kwa sala, kitubio na Misa Takatifu, akiongoza roho nyingi kwa Mungu.',
+      hr: 'Stigmatizirani kapucin. Živio je posvećen molitvi, pokori i svetoj misi, osnovavši Kuću za ublažavanje patnje i vodeći tisuće vjernika.',
+      ht: 'Frè kapisen ki te pote stigmatism Pasyon Kris la. Li te konsakre lavi l nan lapriyè, konfesyon ak Lamès, epi li te gide anpil nanm.'
     };
     if (bios[locale]) return bios[locale];
   }
@@ -2246,7 +2896,14 @@ export function formatSaintBiography(
       fr: 'Époux de la Vierge Marie et père nourricier de Jésus. Homme juste et gardien zélé du Verbe incarné, proclamé Patron Universel de l\'Église catholique.',
       pl: 'Oblubieniec Najświętszej Maryi Panny i przybrany ojciec Jezusa. Mąż sprawiedliwy i wierny opiekun Wcielonego Słowa, ogłoszony Patronem Kościoła katolickiego.',
       de: 'Bräutigam der Jungfrau Maria und Nährvater Jesu. Gerechter Mann und treuer Hüter des Fleisch gewordenen Wortes, Schutzpatron der katholischen Kirche.',
-      tl: 'Kabiyak ng Birheng Maria at amang kumupkop kay Hesus. Isang lalaking matuwid at tapat na tagapangalaga ng Salitang nagkatawang-tao, Patron ng Simbahang Katolika.'
+      tl: 'Kabiyak ng Birheng Maria at amang kumupkop kay Hesus. Isang lalaking matuwid at tapat na tagapangalaga ng Salitang nagkatawang-tao, Patron ng Simbahang Katolika.',
+      ko: '복되신 동정 마리아의 배필이자 예수님의 양부. 의로운 이로서 강생하신 말씀의 충실한 수호자이시며 가톨릭 교회의 보편적 수호성인으로 선포되셨습니다.',
+      vi: 'Bạn trăm năm Đức Trinh Nữ Maria và là dưỡng phụ của Chúa Giêsu. Người công chính và là đấng bảo vệ trung tín của Ngôi Lời Nhập Thể, Bổn Mạng Hội Thánh Hoàn Vũ.',
+      ml: 'പരിശുദ്ധ കന്യാമറിയത്തിന്റെ ഭർത്താവും ഉണ്ണിയീശോയുടെ വളർത്തച്ഛനും. നീതിമാനും തിരുക്കുടുംബത്തിന്റെ കാവൽക്കാരനുമായ അദ്ദേഹം ആഗോള കത്തോലിക്കാ സഭയുടെ മധ്യസ്ഥനാണ്.',
+      id: 'Suami Santa Perawan Maria dan ayah angkat Yesus. Seorang yang tulus hati dan penjaga setia Sabda yang Menjelma, Pelindung Gereja Katolik Universal.',
+      sw: 'Mume wa Bikira Maria na baba mlezi wa Yesu. Mtu mwadilifu na mlinzi mwaminifu wa Neno aliyefanyika mwili, Msimamizi wa Kanisa Katoliki.',
+      hr: 'Zaručnik Blažene Djevice Marije i Isusov poočim. Pravedan muž i brižni čuvar Utjelovljene Riječi, proglašen zaštitnikom opće Katoličke Crkve.',
+      ht: 'Mari Vyèj Mari ak papa adoptif Jezi. Yon nonm jis ak gadyen fidèl Pawòl ki te fè chè a, li se Patwon Inivèsèl Legliz Katolik la.'
     };
     if (bios[locale]) return bios[locale];
   }
@@ -2255,12 +2912,12 @@ export function formatSaintBiography(
   if (locale === 'es' && biography && biography.trim().length > 20) {
     return biography.trim();
   }
-  if (locale !== 'es' && biography && biography.trim().length > 20 && !/\b(apareció|nació|murió|doctora de la iglesia|fundó|papa|orden|se celebra)\b/i.test(biography)) {
+  if (locale !== 'es' && biography && biography.trim().length > 20 && !/\b(apareció|nació|murió|doctora de la iglesia|fundó|papa|orden|se celebra|Advocación mariana|sacerdote que dedicó)\b/i.test(biography)) {
     return biography.trim();
   }
 
-  // 3. Fallbacks canónicos universales en los 8 idiomas (garantiza cero fichas vacías)
-  const isMarian = /virgen|mar[ií]a|madonna|our lady|notre-dame|nossa senhora|matka|carmen|fatima|lourdes|socorro|coromoto|guadalupe|pilar|chiquinquira|aparecida/i.test(`${idOrName} ${formattedTitle}`);
+  // 3. Fallbacks canónicos universales en los 15 idiomas (garantiza cero fichas vacías)
+  const isMarian = /virgen|mar[ií]a|madonna|our lady|notre-dame|nossa senhora|matka|carmen|fatima|lourdes|socorro|coromoto|guadalupe|pilar|chiquinquira|aparecida|gospa|bunda/i.test(`${idOrName} ${formattedTitle}`);
 
   if (isMarian) {
     const marianBios: Record<string, string> = {
@@ -2271,7 +2928,14 @@ export function formatSaintBiography(
       fr: 'Mère de Dieu et Mère de l\'Église. Vénérée universellement par le peuple chrétien comme secours, consolation et médiatrice de toutes les grâces dans son pèlerinage vers le Royaume des Cieux.',
       pl: 'Matka Boża i Matka Kościoła. Czczona w całym chrześcijańskim świecie jako wspomożenie, pocieszenie i pośredniczka wszelkich łask w drodze do Królestwa Niebieskiego.',
       de: 'Mutter Gottes und Mutter der Kirche. Weltweit von den Gläubigen verehrt als Hilfe, Trost und Mittlerin aller Gnaden auf der irdischen Pilgerschaft zum Himmelreich.',
-      tl: 'Ina ng Diyos at Ina ng Simbahan. Pinararangalan ng buong sambayanang Kristiyano bilang saklolo, kaaliwan, at tagapamagitan ng lahat ng biyaya sa paglalakbay patungo sa Kaharian ng Langit.'
+      tl: 'Ina ng Diyos at Ina ng Simbahan. Pinararangalan ng buong sambayanang Kristiyano bilang saklolo, kaaliwan, at tagapamagitan ng lahat ng biyaya sa paglalakbay patungo sa Kaharian ng Langit.',
+      ko: '하느님의 어머니이시며 교회의 어머니. 하늘나라를 향한 순례 여정에서 모든 은총의 중개자이시며 도움과 위로로서 온 그리스도교 백성에게 공경을 받으십니다.',
+      vi: 'Mẹ Thiên Chúa và Mẹ Hội Thánh. Được toàn thể dân Chúa tôn kính như niềm cậy trông, an ủi và Đấng trung gian mọi ơn lành trên hành trình tiến về Nước Trời.',
+      ml: 'ദൈവമാതാവും സഭയുടെ മാതാവും. സ്വർഗ്ഗരാജ്യത്തിലേക്കുള്ള തീർത്ഥാടനത്തിൽ എല്ലാ കൃപകളുടെയും മധ്യസ്ഥയും ആശ്വാസവുമായി ക്രൈസ്തവ ജനതയാൽ വന്ദിക്കപ്പെടുന്നു.',
+      id: 'Bunda Allah dan Bunda Gereja. Dihormati di seluruh dunia Kristiani sebagai penolong, penghibur, dan pengantara segala rahmat dalam peziarahan menuju Kerajaan Surga.',
+      sw: 'Mama wa Mungu na Mama wa Kanisa. Anaheshimiwa na waamini wote kama msaada, faraja na mpatanishi wa neema zote katika hija yetu kuelekea Ufalme wa Mbinguni.',
+      hr: 'Majka Božja i Majka Crkve. Čašćena diljem kršćanskog svijeta kao pomoćnica, utjeha i posrednica svih milosti na hodočašću prema Kraljevstvu nebeskom.',
+      ht: 'Manman Bondye ak Manman Legliz la. Tout pèp kretyen an venere l kòm sekou, konsolasyon ak medyatris tout gras nan pelerinaj nouيرشتعل nan direksyon Wayòm Syèl la.'.replace('يرشتعل ', '')
     };
     return marianBios[locale] || marianBios.es;
   }
@@ -2284,7 +2948,14 @@ export function formatSaintBiography(
     fr: 'Fidèle témoin de l\'Évangile et modèle de sainteté dans l\'Église catholique. Son témoignage de foi inébranlable, d\'humilité et de vivante charité brille comme un phare pour tous les croyants.',
     pl: 'Wierny świadek Ewangelii i wzór świętości w Kościele katolickim. Świadectwo niezłomnej wiary, pokory i żywej miłości jaśnieje jako światłość dla wszystkich wiernych.',
     de: 'Treuer Zeuge des Evangeliums und Vorbild der Heiligkeit in der katholischen Kirche. Sein Zeugnis unerschütterlichen Glaubens, Demut und lebendiger Nächstenliebe leuchtet für alle Gläubigen.',
-    tl: 'Tapat na saksi ng Mabuting Balita at huwaran ng kabanalan sa Simbahang Katolika. Ang kanyang patotoo ng matatag na pananampalataya, kababaang-loob, at maalab na pag-ibig ay nagsisilbing ilaw para sa lahat ng mananampalataya.'
+    tl: 'Tapat na saksi ng Mabuting Balita at huwaran ng kabanalan sa Simbahang Katolika. Ang kanyang patotoo ng matatag na pananampalataya, kababaang-loob, at maalab na pag-ibig ay nagsisilbing ilaw para sa lahat ng mananampalataya.',
+    ko: '가톨릭 교회의 충실한 복음의 증인이자 성덕의 모범. 굳건한 신앙과 겸손, 살아있는 사랑의 증언은 모든 신자들에게 빛나는 등불이 됩니다.',
+    vi: 'Chứng nhân trung thành của Tin Mừng và mẫu gương thánh thiện trong Hội Thánh Công Giáo. Chứng tá đức tin kiên vững, khiêm nhường và bác ái sống động tỏa sáng cho mọi tín hữu.',
+    ml: 'സുവിശേഷത്തിന്റെ വിശ്വസ്ത സാക്ഷിയും കത്തോലിക്കാ സഭയിലെ വിശുദ്ധിയുടെ മാതൃകയും. അചഞ്ചലമായ വിശ്വാസത്തിന്റെയും എളിമയുടെയും ജീവിക്കുന്ന ഉപവിയിലൂടെയും എല്ലാ വിശ്വാസികൾക്കും പ്രകാശമായി നിലകൊള്ളുന്നു.',
+    id: 'Saksi Injil yang setia dan teladan kekudusan dalam Gereja Katolik. Kesaksian imannya yang teguh, kerendahan hati, dan kasih yang hidup bersinar sebagai pelita bagi semua orang beriman.',
+    sw: 'Shahidi mwaminifu wa Injili na mfano wa utakatifu katika Kanisa Katoliki. Ushuhuda wake wa imani thabiti, unyenyekevu na upendo hai unang\'aa kama taa kwa waamini wote.',
+    hr: 'Vjerni svjedok Evanđelja i uzor svetosti u Katoličkoj Crkvi. Njegovo svjedočanstvo čvrste vjere, poniznosti i djelotvorne ljubavi svijetli kao svjetionik svim vjernicima.',
+    ht: 'Temwen fidèl Levanjil la ak modèl sentete nan Legliz Katolik la. Temwayaj lafwa solid li, imilite li ak charite vivan li rete tankou yon flanbo limyè pou tout kwayan yo.'
   };
 
   return saintBios[locale] || saintBios.es;
@@ -2302,14 +2973,35 @@ export const COUNTRY_TIMEZONE_MAP: Record<string, string> = {
   CO: 'America/Bogota',
   ES: 'Europe/Madrid',
   BR: 'America/Sao_Paulo',
+  PT: 'Europe/Lisbon',
   PE: 'America/Lima',
   CL: 'America/Santiago',
   VE: 'America/Caracas',
   CU: 'America/Havana',
+  DO: 'America/Santo_Domingo',
+  EC: 'America/Guayaquil',
+  BO: 'America/La_Paz',
+  PY: 'America/Asuncion',
+  UY: 'America/Montevideo',
+  HN: 'America/Tegucigalpa',
   US: 'America/New_York',
   PL: 'Europe/Warsaw',
   IT: 'Europe/Rome',
   FR: 'Europe/Paris',
+  DE: 'Europe/Berlin',
+  AT: 'Europe/Vienna',
+  CH: 'Europe/Zurich',
+  PH: 'Asia/Manila',
+  KR: 'Asia/Seoul',
+  VN: 'Asia/Ho_Chi_Minh',
+  IN: 'Asia/Kolkata',
+  ID: 'Asia/Jakarta',
+  KE: 'Africa/Nairobi',
+  TZ: 'Africa/Dar_es_Salaam',
+  UG: 'Africa/Kampala',
+  HR: 'Europe/Zagreb',
+  BA: 'Europe/Sarajevo',
+  HT: 'America/Port-au-Prince'
 }
 
 /**
@@ -3026,10 +3718,11 @@ export function selectFeastOfDaySaint(
 
 export function getLocalizedFallback(locale: string): SaintRecord[] {
   const base = BASE_SAINTS_FALLBACK.map(s => {
-    const title = formatSaintTitle(s.title, locale)
-    const biography = formatSaintBiography(s.id, title, s.biography, locale)
-    const patronage = formatSaintPatronage(s.id, title, s.patronage, locale)
-    const prayer = formatSaintPrayer(s.id, title, s.prayer, locale)
+    const exactTrans = s.saints_translations?.find(t => t.language_code === locale)
+    const title = exactTrans?.title || formatSaintTitle(s.title, locale)
+    const biography = exactTrans?.biography || formatSaintBiography(s.id, title, s.biography, locale)
+    const patronage = exactTrans?.patronage || formatSaintPatronage(s.id, title, s.patronage, locale)
+    const prayer = exactTrans?.prayer || formatSaintPrayer(s.id, title, s.prayer, locale)
 
     const translationRecord: SaintTranslationRecord = {
       language_code: locale,

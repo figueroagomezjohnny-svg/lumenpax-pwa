@@ -65,7 +65,14 @@ const MOMENT_BADGES: Record<string, { morning: string; evening: string; anytime:
   fr: { morning: '☀️ Matin', evening: '🌙 Soir', anytime: '☩ Traditionnelle' },
   pl: { morning: '☀️ Rano', evening: '🌙 Wieczór', anytime: '☩ Tradycyjna' },
   de: { morning: '☀️ Morgen', evening: '🌙 Abend', anytime: '☩ Traditionell' },
-  tl: { morning: '☀️ Umaga', evening: '🌙 Gabi', anytime: '☩ Tradisyonal' }
+  tl: { morning: '☀️ Umaga', evening: '🌙 Gabi', anytime: '☩ Tradisyonal' },
+  ko: { morning: '☀️ 아침', evening: '🌙 저녁', anytime: '☩ 전통 기도' },
+  vi: { morning: '☀️ Sáng', evening: '🌙 Tối', anytime: '☩ Truyền thống' },
+  ml: { morning: '☀️ പ്രഭാതം', evening: '🌙 സന്ധ്യ', anytime: '☩ പരമ്പരാഗതം' },
+  id: { morning: '☀️ Pagi', evening: '🌙 Malam', anytime: '☩ Tradisional' },
+  sw: { morning: '☀️ Asubuhi', evening: '🌙 Jioni', anytime: '☩ Jadi' },
+  hr: { morning: '☀️ Jutro', evening: '🌙 Večer', anytime: '☩ Tradicionalna' },
+  ht: { morning: '☀️ Maten', evening: '🌙 Aswè', anytime: '☩ Tradisyonèl' },
 };
 
 const SAINTS_TAB_LABELS: Record<string, string> = {
@@ -76,7 +83,14 @@ const SAINTS_TAB_LABELS: Record<string, string> = {
   fr: 'Saints',
   pl: 'Święci',
   de: 'Heilige',
-  tl: 'Mga Banal'
+  tl: 'Mga Banal',
+  ko: '성인 축일표',
+  vi: 'Các Thánh',
+  ml: 'വിശുദ്ധർ',
+  id: 'Para Kudus',
+  sw: 'Watakatifu',
+  hr: 'Sveci',
+  ht: 'Sen yo',
 };
 
 const PRAYERS_TAB_LABELS: Record<string, string> = {
@@ -87,7 +101,14 @@ const PRAYERS_TAB_LABELS: Record<string, string> = {
   fr: 'Prières et Psaumes',
   pl: 'Modlitwy i Psalmy',
   de: 'Gebete & Psalmen',
-  tl: 'Panalangin at Salmo'
+  tl: 'Panalangin at Salmo',
+  ko: '기도문과 시편',
+  vi: 'Kinh Nguyện & Thánh Vịnh',
+  ml: 'പ്രാർത്ഥനകളും സങ്കീർത്തനങ്ങളും',
+  id: 'Doa & Mazmur',
+  sw: 'Sala na Zaburi',
+  hr: 'Molitve i Psalmi',
+  ht: 'Priyè ak Sòm',
 };
 
 const MODULE_TITLES: Record<string, { mod1: string; mod2: string; mod3: string }> = {
@@ -131,6 +152,41 @@ const MODULE_TITLES: Record<string, { mod1: string; mod2: string; mod3: string }
     mod2: "Pastoral ng Kabataan at Buhay Estudyante",
     mod3: "Mga Salmo ng Kanlungan at Lakas",
   },
+  ko: {
+    mod1: "가톨릭 교리서 기도문",
+    mod2: "청년 사목 및 학업 성화 기도",
+    mod3: "피난처와 힘의 시편",
+  },
+  vi: {
+    mod1: "Kinh Nguyện Giáo Lý",
+    mod2: "Mục Vụ Giới Trẻ và Đời Sống Sinh Viên",
+    mod3: "Thánh Vịnh Nương Náu và Sức Mạnh",
+  },
+  ml: {
+    mod1: "മതബോധന പ്രാർത്ഥനകൾ",
+    mod2: "യുവജന പ്രേഷിതത്വവും വിദ്യാർത്ഥി ജീവിതവും",
+    mod3: "അഭയത്തിന്റെയും ശക്തിയുടെയും സങ്കീർത്തനങ്ങൾ",
+  },
+  id: {
+    mod1: "Doa-Doa Katekismus",
+    mod2: "Pastoral Orang Muda & Kehidupan Pelajar",
+    mod3: "Mazmur Perlindungan & Kekuatan",
+  },
+  sw: {
+    mod1: "Sala za Katekisimu",
+    mod2: "Utume wa Vijana na Maisha ya Wanafunzi",
+    mod3: "Zaburi za Kimbilio na Nguvu",
+  },
+  hr: {
+    mod1: "Molitve Katekizma",
+    mod2: "Pastoral Mladih i Studentski Život",
+    mod3: "Psalmi Utočišta i Snage",
+  },
+  ht: {
+    mod1: "Priyè Katechis yo",
+    mod2: "Pastoral Jèn yo ak Lavi Etidyan",
+    mod3: "Sòm Refij ak Fòs",
+  },
 };
 
 const YOUTH_PASTORAL_DESCRIPTIONS: Record<string, string> = {
@@ -142,6 +198,13 @@ const YOUTH_PASTORAL_DESCRIPTIONS: Record<string, string> = {
   pl: "Otwarte dla wszystkich młodych, studentów i rodzin. Przestrzeń modlitwy w codziennych wyzwaniach (egzaminy, lęki, powołanie i spowiedź), idealna także do wspierania duszpasterstwa szkół, uniwersytetów i grup młodzieżowych.",
   de: "Offen für alle Jugendlichen, Studierenden und Familien. Ein Gebetsraum für alltägliche Herausforderungen (Prüfungen, Ängste, Berufung und Beichte), ideal auch zur Begleitung der Schulseelsorge, Universitäten und Jugendgruppen.",
   tl: "Bukas para sa lahat ng kabataan, mag-aaral, at mga pamilya. Isang puwang ng panalangin para sa pang-araw-araw na hamon (pagsusulit, pagkabalisa, bokasyon at kumpisal), angkop din upang suportahan ang pastoral ng mga paaralan, unibersidad at grupong pangkabataan.",
+  ko: "모든 청년, 학생, 가정을 위해 열려 있습니다. 시험, 불안, 성소 식별, 고해성사 등 일상의 도전을 위한 기도 공간이며, 가톨릭 학교와 대학교 및 청년 사목 공동체와 함께하기에 이상적입니다.",
+  vi: "Mở rộng cho mọi bạn trẻ, sinh viên và các gia đình. Một không gian cầu nguyện cho những thử thách hằng ngày (thi cử, lo âu, ơn gọi và xưng tội), rất lý tưởng để đồng hành cùng mục vụ học đường và các nhóm giới trẻ.",
+  ml: "എല്ലാ യുവജനങ്ങൾക്കും വിദ്യാർത്ഥികൾക്കും കുടുംബങ്ങൾക്കുമായി തുറന്നിരിക്കുന്നു. ദൈനംദിന വെല്ലുവിളികൾക്ക് (പരീക്ഷകൾ, ഉത്കണ്ഠ, ദൈവവിളി, കുമ്പസാരം) ഒരു പ്രാർത്ഥനാ ഇടം; സ്കൂളുകൾ, സർവ്വകലാശാലകൾ, യുവജന ഗ്രൂപ്പുകൾ എന്നിവയ്ക്കും അനുയോജ്യം.",
+  id: "Terbuka bagi semua kaum muda, pelajar, dan keluarga. Ruang doa untuk menghadapi tantangan harian (ujian, kecemasan, panggilan hidup, dan pengakuan dosa), sangat tepat untuk mendampingi pastoral sekolah, universitas, dan kelompok OMK.",
+  sw: "Wazi kwa vijana wote, wanafunzi na familia. Nafasi ya sala kwa changamoto za kila siku (mitihani, wasiwasi, wito na kitubio), pia inafaa kusaidia utume wa shule, vyuo vikuu na vikundi vya vijana.",
+  hr: "Otvoreno za sve mlade, studente i obitelji. Prostor molitve za svakodnevne izazove (ispiti, tjeskoba, poziv i ispovijed), idealan i za praćenje pastorala škola, sveučilišta i zajednica mladih.",
+  ht: "Louvri pou tout jèn, etidyan ak fanmi yo. Yon espas lapriyè pou defi chak jou yo (egzamen, enkyetid, vokasyon ak konfesyon), ideyal tou pou akonpaye pastoral lekòl, inivèsite ak gwoup jèn yo.",
 };
 
 export default function SantoralClient({

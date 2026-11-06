@@ -113,14 +113,9 @@ const CATEGORY_LABELS: Record<string, string> = {
   special: 'Emergencia Humanitaria',
 };
 
-const INITIAL_TRANSLATIONS: Record<string, TranslationFormData> = {
-  es: { title: '', patronage: '', biography: '', prayer: '' },
-  en: { title: '', patronage: '', biography: '', prayer: '' },
-  pt: { title: '', patronage: '', biography: '', prayer: '' },
-  it: { title: '', patronage: '', biography: '', prayer: '' },
-  fr: { title: '', patronage: '', biography: '', prayer: '' },
-  pl: { title: '', patronage: '', biography: '', prayer: '' },
-};
+const INITIAL_TRANSLATIONS: Record<string, TranslationFormData> = Object.fromEntries(
+  SUPPORTED_LOCALES.map(({ code }) => [code, { title: '', patronage: '', biography: '', prayer: '' }])
+);
 
 const INITIAL_DEVOTION_FORM: NewDevotionForm = {
   canonical_name: '',
@@ -162,14 +157,9 @@ export default function BunkerAdminPage() {
   const [newCauseDesc, setNewCauseDesc] = useState('');
   const [newCauseCat, setNewCauseCat] = useState('world_peace_wisdom');
   const [newCauseLangTab, setNewCauseLangTab] = useState<SupportedLocaleCode>('es');
-  const [newCauseTranslations, setNewCauseTranslations] = useState<Record<string, { title: string; description: string }>>({
-    es: { title: '', description: '' },
-    en: { title: '', description: '' },
-    pt: { title: '', description: '' },
-    it: { title: '', description: '' },
-    fr: { title: '', description: '' },
-    pl: { title: '', description: '' },
-  });
+  const [newCauseTranslations, setNewCauseTranslations] = useState<Record<string, { title: string; description: string }>>(() =>
+    Object.fromEntries(SUPPORTED_LOCALES.map(({ code }) => [code, { title: '', description: '' }]))
+  );
   const [savingCause, setSavingCause] = useState(false);
 
   // ESTACIÓN 2: MODERACIÓN DEL MURO
@@ -362,13 +352,27 @@ export default function BunkerAdminPage() {
       case 'it':
         return `Accendiamo un cero in veglia per ${title}. Per quale fratello o familiare preghiamo oggi? Scrivi il suo nome qui sotto per unirlo alla nostra preghiera comunitaria.`;
       case 'fr':
-        return `Nous allumons un cierge en veillée pour ${title}. Pour quel proche ou membre de la famille prions-nous aujourd'hui ? Écrivez son nom ci-dessous para l'unir à notre prière communautaire.`;
+        return `Nous allumons un cierge en veillée pour ${title}. Pour quel proche ou membre de la famille prions-nous aujourd'hui ? Écrivez son nom ci-dessous pour l'unir à notre prière communautaire.`;
       case 'pl':
         return `Zapalamy świecę na czuwaniu w intencji ${title}. Za którego brata lub członka rodziny modlimy się dzisiaj? Napisz jego imię poniżej, aby dołączyć go do naszej wspólnej modlitwy.`;
       case 'de':
         return `Wir zünden eine Kerze zur Wache für ${title} an. Für welchen Angehörigen oder welches Familienmitglied beten wir heute? Schreiben Sie den Namen unten, um sich unserem Gemeinschaftsgebet anzuschließen.`;
       case 'tl':
         return `Nagsisindi tayo ng kandila sa pagbabantay para sa ${title}. Para sa sinong kapatid o miyembro ng pamilya tayo nananalangin ngayon? Isulat ang kanilang pangalan sa ibaba upang makasama sa ating pananalangin ng komunidad.`;
+      case 'ko':
+        return `${title} 지향을 위해 철야 봉헌 초를 켭니다. 오늘 우리는 어느 형제자매나 가족을 위해 기도합니까? 아래에 이름을 남겨 공동체 기도에 함께해 주세요.`;
+      case 'vi':
+        return `Chúng ta thắp ngọn nến canh thức cầu nguyện cho ${title}. Hôm nay chúng ta cầu xin cho người anh chị em hay người thân nào? Hãy viết tên của họ bên dưới để cùng hiệp thông trong lời cầu nguyện cộng đoàn.`;
+      case 'ml':
+        return `${title} എന്ന നിയോഗത്തിനായി നാം ജാഗരണ മെഴുകുതിരി തെളിയിക്കുന്നു. ഇന്ന് ഏത് സഹോദരനും കുടുംബാംഗത്തിനും വേണ്ടിയാണ് നാം പ്രാർത്ഥിക്കുന്നത്? നമ്മുടെ സമൂഹ പ്രാർത്ഥനയിൽ ചേർക്കാൻ അവരുടെ പേര് താഴെ കുറിക്കുക.`;
+      case 'id':
+        return `Kita menyalakan lilin vigili untuk ${title}. Untuk saudara atau anggota keluarga mana kita berdoa hari ini? Tuliskan nama mereka di bawah ini untuk menyatukannya dalam doa komunitas kita.`;
+      case 'sw':
+        return `Tunawasha mshumaa wa mkesha kwa ajili ya ${title}. Ni ndugu au mwanafamilia yupi tunayemwombea leo? Andika jina lake hapa chini ili kumjumuisha katika sala yetu ya jumuiya.`;
+      case 'hr':
+        return `Palimo zavjetnu svijeću u bdijenju za ${title}. Za kojeg brata ili člana obitelji danas molimo? Napišite njegovo ime ispod kako bismo ga uključili u našu zajedničku molitvu.`;
+      case 'ht':
+        return `Nou limen yon balèn nan veye lapriyè pou ${title}. Pou ki frè oswa manm fanmi n ap priye jodi a? Ekri non li anba a pou ajoute l nan lapriyè kominotè nou an.`;
       case 'es':
       default:
         return `Encendemos un cirio en oración por ${title}. ¿Por qué hermano o familiar pedimos hoy? Escribe su nombre abajo para sumarlo a nuestra oración comunitaria.`;
@@ -392,6 +396,20 @@ export default function BunkerAdminPage() {
         return `Schließen Sie sich dem Gebet an und zünden Sie Ihre Kerze am Gemeinschaftsaltar an: ${url}`;
       case 'tl':
         return `Makiisa sa panalangin at sindihan ang iyong kandila sa Altar ng Komunidad: ${url}`;
+      case 'ko':
+        return `공동체 제단에서 기도에 동참하고 봉헌 초를 켜세요: ${url}`;
+      case 'vi':
+        return `Hãy hiệp thông cầu nguyện và thắp nến tại Bàn Thờ Cộng Đoàn: ${url}`;
+      case 'ml':
+        return `പ്രാർത്ഥനയിൽ പങ്കുചേരൂ, കമ്മ്യൂണിറ്റി അൾത്താരയിൽ നിങ്ങളുടെ മെഴുകുതിരി തെളിയിക്കൂ: ${url}`;
+      case 'id':
+        return `Bergabunglah dalam doa dan nyalakan lilin Anda di Altar Komunitas: ${url}`;
+      case 'sw':
+        return `Ungana nasi katika sala na uwashe mshumaa wako kwenye Altare ya Jumuiya: ${url}`;
+      case 'hr':
+        return `Pridružite se molitvi i upalite svoju svijeću na Oltaru Zajednice: ${url}`;
+      case 'ht':
+        return `Rantre nan lapriyè epi limen balèn ou sou Lotèl Kominotè a: ${url}`;
       case 'es':
       default:
         return `Únete en oración y enciende tu cirio en el Altar Comunitario: ${url}`;
@@ -865,7 +883,7 @@ export default function BunkerAdminPage() {
             }`}
           >
             <Share2 size={16} />
-            <span>1. Difusión & Causas (8 Idiomas)</span>
+            <span>1. Difusión & Causas (15 Idiomas)</span>
           </button>
 
           <button
@@ -1047,8 +1065,8 @@ export default function BunkerAdminPage() {
                     </h2>
                   </div>
 
-                  {/* Conmutador de las 8 Banderas */}
-                  <div className="grid grid-cols-4 sm:grid-cols-8 gap-1 bg-[#121214] p-1.5 rounded-xl border border-zinc-800">
+                  {/* Conmutador de las 15 Banderas */}
+                  <div className="grid grid-cols-5 sm:grid-cols-5 gap-1.5 bg-[#121214] p-2 rounded-xl border border-zinc-800">
                     {SUPPORTED_LOCALES.map(({ code, label, flag }) => (
                       <button
                         key={code}
@@ -1566,7 +1584,7 @@ export default function BunkerAdminPage() {
                       className="bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
                     >
                       <Plus size={14} />
-                      <span>+ Nueva Devoción (8 Idiomas)</span>
+                      <span>+ Nueva Devoción (15 Idiomas)</span>
                     </button>
                   </div>
                 </div>
@@ -1634,7 +1652,7 @@ export default function BunkerAdminPage() {
                             className="w-full py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
                           >
                             <Languages size={13} className="text-[#D4AF37]" />
-                            <span>Gestionar Traducciones (8 Idiomas)</span>
+                            <span>Gestionar Traducciones (15 Idiomas)</span>
                           </button>
                         </div>
                       </div>
@@ -1661,10 +1679,10 @@ export default function BunkerAdminPage() {
           <DialogHeader>
             <DialogTitle className="font-serif text-xl font-bold flex items-center gap-2">
               <Globe size={18} className="text-[#D4AF37]" />
-              <span>Registrar Intención del Santo Padre (8 Idiomas)</span>
+              <span>Registrar Intención del Santo Padre (15 Idiomas)</span>
             </DialogTitle>
             <DialogDescription className="text-xs text-zinc-400">
-              Registra una petición oficial de la Red Mundial de Oración del Papa León XIV o un llamado de urgencia pontificio (ej. Ángelus, X/Twitter), visible en todo el santuario y lista para difusión en 8 idiomas.
+              Registra una petición oficial de la Red Mundial de Oración del Papa León XIV o un llamado de urgencia pontificio (ej. Ángelus, X/Twitter), visible en todo el santuario y lista para difusión en 15 idiomas.
             </DialogDescription>
           </DialogHeader>
 
@@ -1727,11 +1745,11 @@ export default function BunkerAdminPage() {
 
             {/* Pestañas de Traducción Rápida */}
             <div className="pt-2 border-t border-zinc-800 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-col gap-2">
                 <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
-                  Traducciones de la Causa:
+                  Traducciones de la Causa (15 Idiomas):
                 </span>
-                <div className="flex gap-1">
+                <div className="flex flex-wrap gap-1">
                   {SUPPORTED_LOCALES.map(({ code, flag }) => (
                     <button
                       key={code}
@@ -1861,9 +1879,9 @@ export default function BunkerAdminPage() {
 
             {/* Pestañas de idioma para la devoción */}
             <div className="pt-2 border-t border-zinc-800 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-zinc-400 uppercase">Textos Litúrgicos:</span>
-                <div className="flex gap-1">
+              <div className="flex flex-col gap-2">
+                <span className="text-xs font-semibold text-zinc-400 uppercase">Textos Litúrgicos (15 Idiomas):</span>
+                <div className="flex flex-wrap gap-1">
                   {SUPPORTED_LOCALES.map(({ code, flag }) => (
                     <button
                       key={code}
@@ -1941,7 +1959,7 @@ export default function BunkerAdminPage() {
           </DialogHeader>
 
           <form onSubmit={handleSaveTranslation} className="space-y-4 pt-2">
-            <div className="flex gap-1 bg-[#121214] p-1.5 rounded-xl border border-zinc-800">
+            <div className="flex flex-wrap gap-1 bg-[#121214] p-1.5 rounded-xl border border-zinc-800">
               {SUPPORTED_LOCALES.map(({ code, flag }) => (
                 <button
                   key={code}

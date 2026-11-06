@@ -403,6 +403,209 @@ export const CONFESSION_GUIDES: Record<string, ConfessionGuideData> = {
     actOfContrition: "Panginoon kong Hesukristo, Diyos na totoo at Tao namang totoo, gumawa at sumakop sa akin; pinagsisisihan kong masakit sa tanang loob ko ang dilang pagkakasala ko sa Iyo, Ikaw nga ang Diyos ko, Panginoon ko at Ama ko, na iniibig ko nang lalo sa lahat. Nagtitika akong matibay na matibay na di na muling magkakasala sa Iyo, at magkukumpisal ako ng lahat ng kasalanan ko. Amen.",
     absolutionNote: "Lumapit nang may tiwala sa kumpisalan: naghihintay si Kristong Mabuting Pastol upang yakapin ka ng Kanyang habag.",
     closeBtn: "Isara ang Pagsusuri"
+  },
+  ko: {
+    title: "고해성사 준비",
+    subtitle: "화해와 참회의 성사 (가톨릭 교회 교리서)",
+    stepsTitle: "합당한 고해성사를 위한 5단계",
+    steps: [
+      { number: 1, title: "양심 성찰", desc: "마지막으로 잘 본 고해성사 이후에 지은 모든 죄를 하느님 앞에서 겸손히 성찰합니다." },
+      { number: 2, title: "통회 (죄에 대한 아픔)", desc: "무한히 선하신 하느님을 거스르고 이웃에게 상처를 준 것에 대해 진심으로 아파하고 뉘우칩니다." },
+      { number: 3, title: "정개 (굳은 결심)", desc: "다시는 죄를 짓지 않고 죄의 가까운 기회를 피하겠다고 굳게 결심합니다." },
+      { number: 4, title: "사제에게 고백", desc: "그리스도의 대리자인 사제에게 모든 대죄를 진실하고 겸손하게 고백합니다." },
+      { number: 5, title: "보속 이행", desc: "영적 회복과 보상을 위해 사제가 정해 준 기도나 선행을 성실히 실천합니다." }
+    ],
+    examinationTitle: "십계명에 따른 양심 성찰",
+    commandments: [
+      { number: 1, commandment: "한 분이신 하느님을 흠숭하여라", points: ["매일의 기도를 소홀히 하거나 재물, 허영, 권력을 하느님보다 앞세우지 않았습니까?", "미신이나 점술에 의지한 적이 있습니까?"] },
+      { number: 2, commandment: "하느님의 이름을 함부로 부르지 마라", points: ["하느님의 거룩하신 이름을 분노나 경솔함으로 부르거나 하느님께 드린 서약을 어기지 않았습니까?"] },
+      { number: 3, commandment: "주일을 거룩히 지내라", points: ["중대한 이유 없이 주일이나 의무 축일 미사에 빠지지 않았습니까?", "주일을 하느님과 가정을 위해 거룩히 보냈습니까?"] },
+      { number: 4, commandment: "부모에게 효도하여라", points: ["부모님이나 어른들께 불순종하거나 무례하게 대하고 감사를 잊지 않았습니까?", "가족의 영적·물질적 돌봄을 소홀히 하지 않았습니까?"] },
+      { number: 5, commandment: "살인하지 마라", points: ["마음속에 미움, 원한, 복수심을 품거나 말과 행동으로 남에게 상처를 주지 않았습니까?", "자신의 건강을 해치거나 무고한 생명을 존중하지 않은 적이 있습니까?"] },
+      { number: 6, commandment: "간음하지 마라", points: ["성령의 성전인 몸의 순결을 거스르는 행위를 하거나 음란물을 보지 않았습니까?"] },
+      { number: 7, commandment: "도둑질하지 마라", points: ["남의 물건을 탐내어 가지거나 직장과 학업에서 부정행위를 하지 않았습니까?", "가난하고 소외된 이웃에게 인색하지 않았습니까?"] },
+      { number: 8, commandment: "거짓 증언하지 마라", points: ["거짓말을 하거나 험담, 비방, 경솔한 판단으로 타인의 명예를 훼손하지 않았습니까?"] },
+      { number: 9, commandment: "남의 배우자를 탐내지 마라", points: ["마음속으로 불순한 생각이나 정욕을 일부러 품지 않았습니까?"] },
+      { number: 10, commandment: "남의 재물을 탐내지 마라", points: ["하느님께 감사하기보다 타인의 재물이나 재능, 성공을 시기하고 질투하지 않았습니까?"] }
+    ],
+    actOfContritionTitle: "통회기도",
+    actOfContrition: "오 저의 하느님, 제가 주님을 거슬러 지은 모든 죄를 진심으로 통회하나이다. 주님은 지극히 선하시고 마땅히 모든 사랑과 공경을 받으실 분이시기에 제 죄를 미워하며, 주님의 은총으로 다시는 죄를 짓지 않고 죄의 기회를 멀리하기로 굳게 결심하나이다. 아멘.",
+    absolutionNote: "자녀다운 신뢰로 고해소로 나아가십시오. 착하신 목자 그리스도께서 끝없는 자비로 당신을 안아주십니다.",
+    closeBtn: "성찰 닫기"
+  },
+  vi: {
+    title: "Chuẩn Bị Xưng Tội",
+    subtitle: "Bí tích Hòa Giải và Sám Hối (Giáo Lý Hội Thánh Công Giáo)",
+    stepsTitle: "5 Bước Để Xưng Tội Nên",
+    steps: [
+      { number: 1, title: "Xét Mình", desc: "Khiêm tốn nhìn lại trước mặt Chúa tất cả những tội lỗi đã phạm từ lần xưng tội thành sự cuối cùng." },
+      { number: 2, title: "Ăn Năn Dốc Lòng Chừa", desc: "Thành thật đau buồn trong tâm hồn vì đã xúc phạm đến Thiên Chúa nhân lành vô cùng và làm tổn thương anh chị em." },
+      { number: 3, title: "Quyết Tâm Chừa Cải", desc: "Dốc lòng vững chắc không tái phạm và xa lánh các dịp tội gần." },
+      { number: 4, title: "Xưng Tội Với Linh Mục", desc: "Thành tâm, khiêm nhường và trọn vẹn thú nhận mọi tội trọng với vị đại diện Chúa Kitô." },
+      { number: 5, title: "Làm Việc Đền Tội", desc: "Thực hiện các kinh nguyện hoặc việc lành do linh mục chỉ định để đền bù và phục hồi đức ái." }
+    ],
+    examinationTitle: "Xét Mình Theo Mười Điều Răn Đức Chúa Trời",
+    commandments: [
+      { number: 1, commandment: "Thờ phượng một Đức Chúa Trời và kính mến Người trên hết mọi sự", points: ["Con có xao nhãng kinh nguyện hằng ngày hoặc đặt tiền bạc, danh vọng, thú vui lên trên Thiên Chúa không?", "Con có tin theo mê tín dị đoan hay bói toán không?"] },
+      { number: 2, commandment: "Chớ kêu tên Đức Chúa Trời vô cớ", points: ["Con có gọi Danh Thánh Chúa cách thiếu tôn kính, lúc tức giận hay lỗi lời hứa với Chúa không?"] },
+      { number: 3, commandment: "Giữ ngày Chúa Nhật", points: ["Con có bỏ lễ Chúa Nhật hoặc lễ trọng buộc mà không có lý do chính đáng không?", "Con có dành ngày Chúa Nhật cho Chúa và gia đình không?"] },
+      { number: 4, commandment: "Thảo kính cha mẹ", points: ["Con có bất hiếu, vô lễ, thiếu vâng lời hoặc thiếu biết ơn đối với cha mẹ và người trên không?"] },
+      { number: 5, commandment: "Chớ giết người", points: ["Con có nuôi lòng thù hận, giận dữ, báo thù hoặc làm tổn thương người khác bằng lời nói và hành động không?"] },
+      { number: 6, commandment: "Chớ làm sự dâm dục", points: ["Con có phạm tội lỗi đức khiết tịnh hoặc xem văn hóa phẩm đồi trụy, xúc phạm đền thờ Chúa Thánh Thần không?"] },
+      { number: 7, commandment: "Chớ lấy của người", points: ["Con có lấy của người khác, gian lận trong công việc, học tập hoặc thiếu bác ái với người nghèo không?"] },
+      { number: 8, commandment: "Chớ làm chứng dối", points: ["Con có nói dối, vu khống, nói hành hoặc làm hại thanh danh của người khác không?"] },
+      { number: 9, commandment: "Chớ muốn vợ chồng người", points: ["Con có cố tình chiều theo những tư tưởng và ước muốn bất khiết trong lòng không?"] },
+      { number: 10, commandment: "Chớ tham của người", points: ["Con có ganh tị, đố kỵ với tài sản hay thành công của tha nhân thay vì tạ ơn Chúa không?"] }
+    ],
+    actOfContritionTitle: "Kinh Ăn Năn Tội",
+    actOfContrition: "Lạy Chúa Giêsu, Chúa con và Đấng Cứu Chuộc con, con hết lòng ăn năn thống hối mọi tội lỗi con đã phạm cho đến nay, vì con đã xúc phạm đến Chúa là Đấng vô cùng nhân lành và đáng mến trên hết mọi sự. Nhờ ơn Chúa giúp, con quyết tâm chừa cải, không dám phạm tội nữa và lánh xa các dịp tội. Amen.",
+    absolutionNote: "Hãy đến tòa giải tội với lòng tín thác của người con: Chúa Kitô Mục Tử Nhân Lành đang chờ đón bạn bằng lòng thương xót vô biên.",
+    closeBtn: "Đóng Bản Xét Mình"
+  },
+  ml: {
+    title: "കുമ്പസാരത്തിനുള്ള ഒരുക്കം",
+    subtitle: "അനുരഞ്ജനത്തിന്റെയും അനുതാപത്തിന്റെയും കൂദാശ (കത്തോലിക്കാ സഭയുടെ മതബോധന ഗ്രന്ഥം)",
+    stepsTitle: "നല്ല കുമ്പസാരത്തിനുള്ള 5 പടികൾ",
+    steps: [
+      { number: 1, title: "ആത്മശോധന", desc: "കഴിഞ്ഞ നല്ല കുമ്പസാരത്തിനുശേഷം വന്നുപോയ എല്ലാ പാപങ്ങളും ദൈവവചനം മുൻനിർത്തി എളിമയോടെ ഓർമ്മിക്കുക." },
+      { number: 2, title: "മനസ്താപം", desc: "അനന്തനന്മയായ ദൈവത്തെ വേദനിപ്പിച്ചതിലും സഹോദരങ്ങളെ ദ്രോഹിച്ചതിലും ഹൃദയപൂർവ്വം ദുഃഖിക്കുക." },
+      { number: 3, title: "മനോനിയോഗം", desc: "ഇനിമേൽ പാപം ചെയ്യുകയില്ലെന്നും പാപസാഹചര്യങ്ങൾ ഉപേക്ഷിക്കുമെന്നും ദൃഢമായി തീരുമാനിക്കുക." },
+      { number: 4, title: "പാപസങ്കീർത്തനം", desc: "വൈദികന്റെ പക്കൽ എല്ലാ ഗൗരവമായ പാപങ്ങളും സത്യസന്ധതയോടെയും എളിമയോടെയും ഏറ്റുപറയുക." },
+      { number: 5, title: "പ്രായശ്ചിത്തം നിറവേറ്റൽ", desc: "വൈദികൻ നിർദ്ദേശിക്കുന്ന പ്രാർത്ഥനകളോ സുകൃതങ്ങളോ ഭക്തിയോടെ നിറവേറ്റുക." }
+    ],
+    examinationTitle: "പത്തു കല്പനകളെ ആസ്പദമാക്കിയുള്ള ആത്മശോധന",
+    commandments: [
+      { number: 1, commandment: "നിന്റെ കർത്താവായ ദൈവം ഞാനാകുന്നു; മറ്റൊരു ദൈവം നിനക്കുണ്ടാകരുത്", points: ["ഞാൻ അനുദിന പ്രാർത്ഥനകൾ മുടക്കുകയോ സമ്പത്തിനും അഹങ്കാരത്തിനും ദൈവത്തേക്കാൾ പ്രാധാന്യം നൽകുകയോ ചെയ്തിട്ടുണ്ടോ?", "അന്ധവിശ്വാസങ്ങളിലോ ജ്യോതിഷത്തിലോ ആശ്രയിച്ചിട്ടുണ്ടോ?"] },
+      { number: 2, commandment: "ദൈവത്തിന്റെ തിരുനാമം വൃഥാ പ്രയോഗിക്കരുത്", points: ["ദൈവത്തിന്റെ പരിശുദ്ധ നാമം അനാദരവോടെയോ കോപത്തോടെയോ ഉപയോഗിച്ചിട്ടുണ്ടോ?"] },
+      { number: 3, commandment: "കർത്താവിന്റെ ദിവസം പരിശുദ്ധമായി ആചരിക്കണം", points: ["ഗൗരവമായ കാരണമില്ലാതെ ഞായറാഴ്ചകളിലോ കടമുള്ള ദിവസങ്ങളിലോ വിശുദ്ധ കുർബാന മുടക്കിയിട്ടുണ്ടോ?"] },
+      { number: 4, commandment: "മാതാപിതാക്കന്മാരെ ബഹുമാനിക്കുക", points: ["മാതാപിതാക്കളോടും മുതിർന്നവരോടും അനാദരവോ അനുസരണക്കേടോ കാണിച്ചിട്ടുണ്ടോ?"] },
+      { number: 5, commandment: "കൊല്ലരുത്", points: ["മനസ്സിൽ വിദ്വേഷമോ പകയോ സൂക്ഷിക്കുകയോ വാക്കുകൊണ്ടോ പ്രവൃത്തികൊണ്ടോ മറ്റുള്ളവരെ മുറിപ്പെടുത്തുകയോ ചെയ്തിട്ടുണ്ടോ?"] },
+      { number: 6, commandment: "വ്യഭിചാരം ചെയ്യരുത്", points: ["പരിശുദ്ധാത്മാവിന്റെ ആലയമായ ശരീരത്തിന്റെ വിശുദ്ധിക്ക് വിരുദ്ധമായി പാപം ചെയ്യുകയോ അശ്ലീല ദൃശ്യങ്ങൾ കാണുകയോ ചെയ്തിട്ടുണ്ടോ?"] },
+      { number: 7, commandment: "മോഷ്ടിക്കരുത്", points: ["അന്യന്റെ മുതൽ അപഹരിക്കുകയോ ജോലിയിലും പഠനത്തിലും വഞ്ചന കാണിക്കുകയോ ചെയ്തിട്ടുണ്ടോ?"] },
+      { number: 8, commandment: "കള്ളസാക്ഷ്യം പറയരുത്", points: ["നുണ പറയുകയോ പരദൂഷണം വഴി മറ്റുള്ളവരുടെ സത്കീർത്തി നശിപ്പിക്കുകയോ ചെയ്തിട്ടുണ്ടോ?"] },
+      { number: 9, commandment: "അന്യന്റെ ഭാര്യയെ മോഹിക്കരുത്", points: ["മനസ്സിൽ അശുദ്ധമായ ചിന്തകളും ആഗ്രഹങ്ങളും മനഃപൂർവ്വം താലോലിച്ചിട്ടുണ്ടോ?"] },
+      { number: 10, commandment: "അന്യന്റെ വസ്തുക്കൾ മോഹിക്കരുത്", points: ["മറ്റുള്ളവരുടെ നേട്ടങ്ങളിലും സമ്പത്തിലും അസൂയപ്പെട്ടിട്ടുണ്ടോ?"] }
+    ],
+    actOfContritionTitle: "മനസ്താപപ്രകരണം",
+    actOfContrition: "എന്റെ ദൈവമേ, ഏറ്റവും നല്ലവനും എല്ലാറ്റിനുമുപരി സ്നേഹിക്കപ്പെടുവാൻ യോഗ്യനുമായ അങ്ങേക്കെതിരായി പാപം ചെയ്തുപോയതിനാൽ പൂർണ്ണഹൃദയത്തോടെ ഞാൻ മനസ്തപിക്കുന്നു. അങ്ങയുടെ തിരുവുള്ളത്തെ ദ്രോഹിച്ചതിനാൽ എന്റെ പാപങ്ങളെ ഞാൻ വെറുക്കുന്നു. അങ്ങയുടെ പ്രസാദവരത്തിന്റെ സഹായത്താൽ ഇനിമേൽ പാപം ചെയ്യുകയില്ലെന്നും പാപസാഹചര്യങ്ങളെ ഉപേക്ഷിക്കുമെന്നും ഞാൻ ദൃഢമായി പ്രതിജ്ഞ ചെയ്യുന്നു. ആമ്മേൻ.",
+    absolutionNote: "മക്കളുടെ ആശ്രയബോധത്തോടെ കുമ്പസാരക്കൂട്ടിലേക്ക് അടുക്കുക: നല്ല ഇടയനായ ക്രിസ്തു അനന്തമായ കരുണയോടെ നിങ്ങളെ കാത്തിരിക്കുന്നു.",
+    closeBtn: "ആത്മശോധന അടയ്ക്കുക"
+  },
+  id: {
+    title: "Persiapan Pengakuan Dosa",
+    subtitle: "Sakramen Tobat dan Rekonsiliasi (Katekismus Gereja Katolik)",
+    stepsTitle: "5 Langkah Pengakuan Dosa yang Baik",
+    steps: [
+      { number: 1, title: "Pemeriksaan Batin", desc: "Mengingat dengan rendah hati di hadapan Allah semua dosa yang telah diperbuat sejak pengakuan dosa terakhir yang sah." },
+      { number: 2, title: "Penyesalan Dosa (Kontrisi)", desc: "Kesedihan hati yang tulus karena telah melukai kasih Allah yang Mahabaik dan sesama." },
+      { number: 3, title: "Niat untuk Memperbaiki Diri", desc: "Keputusan teguh untuk tidak berdosa lagi dan menjauhi kesempatan-kesempatan terdekat untuk berdosa." },
+      { number: 4, title: "Mengaku Dosa kepada Imam", desc: "Menyatakan semua dosa berat dengan jujur, rendah hati, dan utuh kepada imam." },
+      { number: 5, title: "Melaksanakan Penitensi (Silih)", desc: "Melakukan doa atau karya silih yang diberikan oleh imam untuk pemulihan rohani." }
+    ],
+    examinationTitle: "Pemeriksaan Batin Berdasarkan 10 Perintah Allah",
+    commandments: [
+      { number: 1, commandment: "Jangan menyembah berhala, berbaktilah kepada-Ku saja dan cintailah Aku lebih dari segala sesuatu", points: ["Apakah saya melalaikan doa harian atau menempatkan uang, kesombongan, dan kuasa di atas Allah?", "Apakah saya terlibat dalam takhayul, ramalan, atau okultisme?"] },
+      { number: 2, commandment: "Jangan menyebut nama Tuhan Allahmu dengan tidak hormat", points: ["Apakah saya menggunakan Nama Kudus Allah dengan marah, sembarangan, atau mengingkari janji kepada-Nya?"] },
+      { number: 3, commandment: "Kuduskanlah hari Tuhan", points: ["Apakah saya meninggalkan Misa Kudus pada hari Minggu atau hari raya wajib tanpa alasan berat?"] },
+      { number: 4, commandment: "Hormatilah ibu-bapamu", points: ["Apakah saya tidak hormat, tidak taat, atau mengabaikan kebutuhan orang tua dan keluarga?"] },
+      { number: 5, commandment: "Jangan membunuh", points: ["Apakah saya menyimpan dendam, kebencian, kemarahan, atau melukai sesama dengan kata-kata kasar dan kekerasan?"] },
+      { number: 6, commandment: "Jangan berzinah", points: ["Apakah saya berdosa melawan kemurnian atau mengonsumsi pornografi yang mencemari bait Roh Kudus?"] },
+      { number: 7, commandment: "Jangan mencuri", points: ["Apakah saya mengambil milik orang lain, berlaku curang dalam pekerjaan/studi, atau tidak peduli pada orang miskin?"] },
+      { number: 8, commandment: "Jangan bersaksi dusta tentang sesamamu", points: ["Apakah saya berbohong, memfitnah, bergosip, atau merusak nama baik sesama?"] },
+      { number: 9, commandment: "Jangan mengingini istri atau suami sesamamu", points: ["Apakah saya dengan sengaja membiarkan pikiran dan keinginan tidak murni di dalam hati?"] },
+      { number: 10, commandment: "Jangan mengingini milik sesamamu secara tidak adil", points: ["Apakah saya merasa iri hati atau dengki terhadap keberhasilan dan milik orang lain?"] }
+    ],
+    actOfContritionTitle: "Doa Tobat",
+    actOfContrition: "Ya Allahku, aku menyesal dengan segenap hati atas semua dosaku, dan aku membenci dosa-dosaku itu karena aku telah menghina Engkau, Tuhan yang Mahabaik dan patut dicintai di atas segala sesuatu. Dengan bantuan rahmat-Mu, aku berniat teguh untuk tidak berbuat dosa lagi dan menghindari segala kesempatan berdosa. Amin.",
+    absolutionNote: "Datanglah ke ruang pengakuan dengan kepercayaan seorang anak: Kristus Gembala Baik menanti untuk merangkul Anda dengan kerahiman-Nya.",
+    closeBtn: "Tutup Pemeriksaan"
+  },
+  sw: {
+    title: "Maandalizi ya Kitubio (Maungamo)",
+    subtitle: "Sakramenti ya Upatanisho na Kitubio (Katekisimu ya Kanisa Katoliki)",
+    stepsTitle: "Hatua 5 za Maungamo Mema",
+    steps: [
+      { number: 1, title: "Uchunguzi wa Dhamiri", desc: "Kukumbuka kwa unyenyekevu mbele za Mungu dhambi zote zilizotendwa tangu maungamo ya mwisho yaliyofanywa vyema." },
+      { number: 2, title: "Majuto ya Dhambi", desc: "Huzuni ya kweli moyoni kwa kumchukiza Mungu aliye mwema kabisa na kuwajeruhi jirani." },
+      { number: 3, title: "Kusudi Imara la Kuacha Dhambi", desc: "Azimio thabiti la kutotenda dhambi tena na kuepuka nafasi za karibu za dhambi." },
+      { number: 4, title: "Kuungama Dhambi kwa Padre", desc: "Kutaja kwa unyenyekevu na uaminifu dhambi zote za mauti kwa kuhani wa Kristo." },
+      { number: 5, title: "Kutimizia Malipizi (Kitubio)", desc: "Kusali au kutenda matendo ya malipizi uliyopewa na padre ili kurudisha upendo wa kiroho." }
+    ],
+    examinationTitle: "Uchunguzi wa Dhamiri Kulingana na Amri 10 za Mungu",
+    commandments: [
+      { number: 1, commandment: "Mimi ni Bwana Mungu wako: usiwe na miungu mingine ila Mimi", points: ["Je, nimepuuza sala ya kila siku au kuweka mali, kiburi au mamlaka mbele ya Mungu?", "Je, nimeshiriki katika ushirikina au ramli?"] },
+      { number: 2, commandment: "Usilitaje bure Jina la Bwana Mungu wako", points: ["Je, nimelitaja Jina Takatifu la Mungu kwa hasira, mzaha au kuvunja viapo nilivyomwekea?"] },
+      { number: 3, commandment: "Ikumbuke siku ya Bwana uaitakase", points: ["Je, nimekosa Misa Takatifu siku ya Jumapili au sikukuu za amri bila sababu nzito?"] },
+      { number: 4, commandment: "Waheshimu baba yako na mama yako", points: ["Je, nimekosa adabu, utii au shukrani kwa wazazi na wazee wangu?"] },
+      { number: 5, commandment: "Usiue", points: ["Je, nimeweka chuki, kinyongo, hasira au kuwadhuru wengine kwa maneno makali au vitendo?"] },
+      { number: 6, commandment: "Usizini", points: ["Je, nimetenda dhambi za uchafu au kutazama ponografia na kulichafua hekalu la Roho Mtakatifu?"] },
+      { number: 7, commandment: "Usiibe", points: ["Je, nimechukua mali ya wengine, kudanganya kazini au masomoni, au kuwapuuza maskini?"] },
+      { number: 8, commandment: "Usishuhudie uongo", points: ["Je, nimesema uongo, kusengenya, au kuharibu sifa njema ya jirani?"] },
+      { number: 9, commandment: "Usitamani mke au mume wa jirani yako", points: ["Je, nimeruhusu kwa makusudi mawazo na tamaa chafu moyoni mwangu?"] },
+      { number: 10, commandment: "Usitamani mali ya jirani yako", points: ["Je, nimeona wivu au kijicho juu ya mafanikio au mali ya wengine badala ya kumshukuru Mungu?"] }
+    ],
+    actOfContritionTitle: "Sala ya Majuto",
+    actOfContrition: "Mungu wangu, najuta kwa moyo wote kwa sababu ya dhambi zangu zote, na nazichukia kwa sababu zimekuchukiza Wewe, Mungu wangu, uliye mwema kabisa na unayestahili kupendwa kuliko vyote. Nakusudia kwa dhati, kwa msaada wa neema yako, kutotenda dhambi tena na kuepuka nafasi za dhambi. Amina.",
+    absolutionNote: "Jongea kwenye kitubio kwa imani ya kitoto: Kristo Mchungaji Mwema anakungoja kukukumbatia kwa huruma yake isiyo na mwisho.",
+    closeBtn: "Funga Uchunguzi"
+  },
+  hr: {
+    title: "Priprema za Svetu Ispovijed",
+    subtitle: "Sakrament Pomirenja i Pokore (Katekizam Katoličke Crkve)",
+    stepsTitle: "5 Koraka za Dobru Ispovijed",
+    steps: [
+      { number: 1, title: "Ispit Savjesti", desc: "Ponizno pred Bogom prepoznati sve grijehe počinjene od posljednje valjane ispovijedi." },
+      { number: 2, title: "Kajanje za Grijehe", desc: "Iskrena bol duše što smo uvrijedili neizmjerno dobroga Boga i povrijedili bližnje." },
+      { number: 3, title: "Čvrsta Odluka", desc: "Odlučna nakana da više nećemo griješiti te da ćemo izbjegavati grešne prigode." },
+      { number: 4, title: "Ispovijed Svećeniku", desc: "Iskreno, ponizno i cjelovito očitovanje svih teških grijeha ispovjedniku." },
+      { number: 5, title: "Izvršenje Pokore", desc: "Izmoliti ili izvršiti djelo zadovoljštine koje nam je svećenik odredio." }
+    ],
+    examinationTitle: "Ispit Savjesti prema 10 Božjih Zapovijedi",
+    commandments: [
+      { number: 1, commandment: "Ja sam Gospodin, Bog tvoj: nemaj drugih bogova uz mene", points: ["Jesam li zanemario svakodnevnu molitvu ili stavio novac, taštinu i moć ispred Boga?", "Jesam li se bavio praznovjerjem, horoskopima ili okultizmom?"] },
+      { number: 2, commandment: "Ne izusti imena Gospodina, Boga svoga, uzalud", points: ["Jesam li izgovarao sveto Ime Božje u srdžbi, psovci ili prekršio obećanja dana Bogu?"] },
+      { number: 3, commandment: "Spomeni se da svetkuješ dan Gospodnji", points: ["Jesam li bez teškoga razloga propustio svetu Misu nedjeljom ili zapovjednim blagdanom?"] },
+      { number: 4, commandment: "Poštuj oca i majku da dugo živiš i dobro ti bude na zemlji", points: ["Jesam li bio neposlušan, nezahvalan ili bez poštovanja prema roditeljima i starijima?"] },
+      { number: 5, commandment: "Ne ubij", points: ["Jesam li u srcu gajio mržnju, srdžbu, osvetu ili vrijeđao druge riječima i djelima?"] },
+      { number: 6, commandment: "Ne sagriješi bludno", points: ["Jesam li griješio protiv čistoće ili gledao pornografiju, vrijeđajući hram Duha Svetoga?"] },
+      { number: 7, commandment: "Ne ukradi", points: ["Jesam li uzeo tuđe, varao na poslu ili u školi, ili bio neosjetljiv za potrebe siromašnih?"] },
+      { number: 8, commandment: "Ne reci lažna svjedočanstva", points: ["Jesam li lagao, ogovarao, klevetao ili narušio dobar glas bližnjega?"] },
+      { number: 9, commandment: "Ne poželi tuđeg ženidbenog druga", points: ["Jesam li svjesno pristajao na nečiste misli i želje u srcu?"] },
+      { number: 10, commandment: "Ne poželi nikakve tuđe stvari", points: ["Jesam li bio zavidan na tuđem uspjehu, darovima ili imetku umjesto da zahvaljujem Bogu?"] }
+    ],
+    actOfContritionTitle: "Čin Kajanja",
+    actOfContrition: "Moj Bože, kajem se od svega srca za sve svoje grijehe i mrzim ih, jer sam griješeći uvrijedio Tebe, koji si neizmjerno dobar i dostojan svake ljubavi. Čvrsto odlučujem, uz pomoć Tvoje milosti, da više neću griješiti i da ću bježati od svake grešne prigode. Amen.",
+    absolutionNote: "Pristupite ispovjedaonici sa sinovskim pouzdanjem: Krist Dobri Pastir čeka vas da vas zagrli svojim neizmjernim milosrđem.",
+    closeBtn: "Zatvori Ispit"
+  },
+  ht: {
+    title: "Preparasyon pou Konfesyon",
+    subtitle: "Sakreman Rekonsilyasyon ak Penitans (Katechis Legliz Katolik)",
+    stepsTitle: "5 Etap pou yon Bon Konfesyon",
+    steps: [
+      { number: 1, title: "Egzamen Konsyans", desc: "Sonje avèk imilite devan Bondye tout peche nou fè depi dènye bon konfesyon nou an." },
+      { number: 2, title: "Lapenn pou Peche yo (Kontrisyon)", desc: "Vre doulè nan nanm nou paske nou te ofanse Bondye ki infiniman bon epi nou te blese frè ak sè nou yo." },
+      { number: 3, title: "Fèm Rezolisyon pou Chanje", desc: "Yon desizyon fèm pou nou pa peche ankò epi pou nou evite tout okazyon peche." },
+      { number: 4, title: "Konfese Peche yo bay Pè a", desc: "Deklare tout peche grav yo avèk imilite, senserite ak verite bay pè a." },
+      { number: 5, title: "Akonpli Penitans la", desc: "Fè lapriyè oswa aksyon reparasyon pè a ba nou an pou nou repare tò espiritwèl nou." }
+    ],
+    examinationTitle: "Egzamen Konsyans sou 10 Kòmandman Bondye yo",
+    commandments: [
+      { number: 1, commandment: "Se pou ou renmen Bondye plis pase tout bagay", points: ["Èske mwen te neglije lapriyè chak jou oswa mete lajan, lògèy ak pouvwa anvan Bondye?", "Èske mwen te mele nan sipèstisyon oswa divinò?"] },
+      { number: 2, commandment: "Pa sèvi ak non Bondye anven", points: ["Èske mwen te itilize Non Sen Bondye a nan kòlè, san respè, oswa kase pwomès mwen te fè Li?"] },
+      { number: 3, commandment: "Sonje sanktifye jou Granmèt la", points: ["Èske mwen te manke Lamès Dimanch oswa jou fèt obligasyon san gwo rezon?"] },
+      { number: 4, commandment: "Onore papa ou ak manman ou", points: ["Èske mwen te manke respè, dezobeyi oswa neglije ede paran mwen ak granmoun yo?"] },
+      { number: 5, commandment: "Pa touye", points: ["Èske mwen te kenbe rankin, rayisman, anvi vanjans nan kè mwen oswa blese lòt moun ak pawòl?"] },
+      { number: 6, commandment: "Pa fè aksyon malpwòp", points: ["Èske mwen te peche kont chastete oswa gade pònografi ki sal tanp Sentespri a?"] },
+      { number: 7, commandment: "Pa vòlè", points: ["Èske mwen te pran sa ki pa pou mwen, triche nan travay oswa lekòl, oswa fèmen kè mwen devan pòv yo?"] },
+      { number: 8, commandment: "Pa bay fo temwayaj ni fè manti", points: ["Èske mwen te bay manti, fè tripotay, kalomni oswa detwi repitasyon pwochen mwen?"] },
+      { number: 9, commandment: "Pa anvi madanm oswa mari pwochen ou", points: ["Èske mwen te aksepte panse oswa dezi malpwòp nan kè mwen?"] },
+      { number: 10, commandment: "Pa anvi byen pwochen ou", points: ["Èske mwen te gen jalouzi oswa anvi sou byen ak siksè lòt moun olye mwen remèsye Bondye?"] }
+    ],
+    actOfContritionTitle: "Ak Kontrisyon",
+    actOfContrition: "Bondye mwen, mwen gen gwo lapenn ak tout kè mwen poutèt tout peche mwen fè, epi mwen rayi yo paske lè mwen peche mwen ofanse ou, ou menm ki tou bon epi ki merite tout lanmou mwen. Mwen pran gwo rezolisyon, avèk sekou gras ou a, pou mwen pa peche ankò epi pou mwen kouri lwen tout okazyon peche. Amèn.",
+    absolutionNote: "Pwoche bò konfesyonèl la ak konfyans yon pitit: Kris Bon Bèje a ap tann ou pou li anbrase ou ak mizèrikòd li ki pa gen finisman.",
+    closeBtn: "Fèmen Egzamen an"
   }
 };
 

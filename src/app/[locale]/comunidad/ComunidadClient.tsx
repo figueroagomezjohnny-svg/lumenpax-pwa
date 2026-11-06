@@ -50,6 +50,20 @@ function getShareMessage(locale: string, userName: string | null, intentionTitle
         return 'Wir danken Gott für die Früchte dieses Gebets auf LumenPax. Schließe dich unserem Lobpreis hier an:';
       case 'tl':
         return 'Nagpapasalamat kami sa Diyos para sa mga bunga ng panalanging ito sa LumenPax. Makiisa sa aming papuri dito:';
+      case 'ko':
+        return 'LumenPax에서 이 기도의 열매에 대해 하느님께 감사드립니다. 여기서 우리의 찬미에 함께해 주세요:';
+      case 'vi':
+        return 'Chúng tôi tạ ơn Chúa vì những hoa trái của lời cầu nguyện này trên LumenPax. Hãy cùng hiệp lời tạ ơn tại đây:';
+      case 'ml':
+        return 'LumenPax-ലെ ഈ പ്രാർത്ഥനയുടെ ഫലങ്ങൾക്കായി ഞങ്ങൾ ദൈവത്തിന് നന്ദി പറയുന്നു. ഞങ്ങളുടെ സ്തുതിപ്പിൽ പങ്കുചേരൂ:';
+      case 'id':
+        return 'Kami mengucap syukur kepada Tuhan atas buah-buah doa ini di LumenPax. Bergabunglah dalam pujian kami di sini:';
+      case 'sw':
+        return 'Tunamshukuru Mungu kwa matunda ya sala hii kwenye LumenPax. Ungana nasi katika sifa hapa:';
+      case 'hr':
+        return 'Zahvaljujemo Bogu za plodove ove molitve na LumenPaxu. Pridružite se našoj zahvali ovdje:';
+      case 'ht':
+        return 'Nou remèsye Bondye pou fwi lapriyè sa a sou LumenPax. Rantre nan louwanj nou an isit la:';
       case 'es':
       default:
         return 'Damos gracias a Dios por los frutos de esta oración en LumenPax. Únete a nuestra alabanza aquí:';
@@ -72,6 +86,20 @@ function getShareMessage(locale: string, userName: string | null, intentionTitle
       return `${name ? name + ' lädt dich ein' : 'Ich lade dich ein'}, dich einer Gebetskette auf LumenPax anzuschließen: „${intentionTitle}“. Begleite uns hier:`;
     case 'tl':
       return `Inaanyayahan ka ${name ? 'ni ' + name : 'ko'} na makiisa sa tanikala ng panalangin sa LumenPax: "${intentionTitle}". Samahan kami dito:`;
+    case 'ko':
+      return `${name ? name + '님이' : '제가'} LumenPax 기도 고리에 함께하기를 청합니다: "${intentionTitle}". 여기서 함께 기도해 주세요:`;
+    case 'vi':
+      return `${name ? name + ' mời bạn' : 'Tôi mời bạn'} cùng hiệp thông trong chuỗi cầu nguyện trên LumenPax: "${intentionTitle}". Hãy tham gia tại đây:`;
+    case 'ml':
+      return `LumenPax-ലെ പ്രാർത്ഥനാ ശൃംഖലയിൽ പങ്കുചേരാൻ ${name ? name : 'ഞാൻ'} നിങ്ങളെ ക്ഷണിക്കുന്നു: "${intentionTitle}". ഇവിടെ ഞങ്ങളോടൊപ്പം ചേരുക:`;
+    case 'id':
+      return `${name ? name + ' mengundang Anda' : 'Saya mengundang Anda'} untuk bergabung dalam rantai doa di LumenPax: "${intentionTitle}". Mari berdoa bersama di sini:`;
+    case 'sw':
+      return `${name ? name + ' anakualika' : 'Ninakualika'} kuungana katika mnyororo wa maombi kwenye LumenPax: "${intentionTitle}". Ungana nasi hapa:`;
+    case 'hr':
+      return `${name ? name + ' vas poziva' : 'Pozivam vas'} da se pridružite molitvenom lancu na LumenPaxu: „${intentionTitle}”. Pridružite nam se ovdje:`;
+    case 'ht':
+      return `${name ? name + ' envite w' : 'Mwen envite w'} rantre nan yon chèn lapriyè sou LumenPax: "${intentionTitle}". Vin priye avèk nou isit la:`;
     case 'es':
     default:
       return `${name ? name + ' te invita' : 'Te invito'} a unirte en cadena de oración en LumenPax: "${intentionTitle}". Acompáñanos aquí:`;
@@ -86,7 +114,14 @@ const REPORT_TEXT: Record<string, string> = {
   fr: '⚑ Signaler',
   pl: '⚑ Zgłoś',
   de: '⚑ Melden',
-  tl: '⚑ I-ulat'
+  tl: '⚑ I-ulat',
+  ko: '⚑ 신고',
+  vi: '⚑ Báo cáo',
+  ml: '⚑ റിപ്പോർട്ട്',
+  id: '⚑ Laporkan',
+  sw: '⚑ Ripoti',
+  hr: '⚑ Prijavi',
+  ht: '⚑ Rapòte',
 };
 
 const REPORT_TITLE: Record<string, string> = {
@@ -97,7 +132,14 @@ const REPORT_TITLE: Record<string, string> = {
   fr: 'Signaler la demande aux modérateurs',
   pl: 'Zgłoś prośbę administratorom',
   de: 'Anliegen den Administratoren melden',
-  tl: 'I-ulat ang kahilingan sa mga tagapangasiwa'
+  tl: 'I-ulat ang kahilingan sa mga tagapangasiwa',
+  ko: '관리자에게 청원 신고하기',
+  vi: 'Báo cáo lời cầu nguyện cho quản trị viên',
+  ml: 'അഡ്മിനിസ്ട്രേറ്റർമാർക്ക് നിയോഗം റിപ്പോർട്ട് ചെയ്യുക',
+  id: 'Laporkan permohonan kepada moderator',
+  sw: 'Ripoti ombi kwa wasimamizi',
+  hr: 'Prijavi molbu administratorima',
+  ht: 'Rapòte demann nan bay administratè yo',
 };
 
 const DELETE_TITLE: Record<string, string> = {
@@ -108,7 +150,14 @@ const DELETE_TITLE: Record<string, string> = {
   fr: 'Retirer ma demande du mur',
   pl: 'Usuń moją prośbę z tablicy',
   de: 'Mein Anliegen von der Gebetswand entfernen',
-  tl: 'Alisin ang aking kahilingan sa dingding'
+  tl: 'Alisin ang aking kahilingan sa dingding',
+  ko: '기도 나눔터에서 내 청원 내리기',
+  vi: 'Gỡ lời cầu nguyện của tôi khỏi tường',
+  ml: 'പ്രാർത്ഥനാ മതിലിൽ നിന്ന് എന്റെ നിയോഗം നീക്കം ചെയ്യുക',
+  id: 'Hapus permohonan saya dari dinding doa',
+  sw: 'Ondoa ombi langu kwenye ukuta',
+  hr: 'Ukloni moju molbu sa zida',
+  ht: 'Retire demann mwen an sou mi an',
 };
 
 const GRACE_BADGE_TEXT: Record<string, string> = {
@@ -119,7 +168,14 @@ const GRACE_BADGE_TEXT: Record<string, string> = {
   fr: '🕊️ Action de Grâce — Prière Exaucée',
   pl: '🕊️ Dziękczynienie — Wysłuchana Modlitwa',
   de: '🕊️ Danksagung — Erhörtes Gebet',
-  tl: '🕊️ Pasasalamat — Dininig na Panalangin'
+  tl: '🕊️ Pasasalamat — Dininig na Panalangin',
+  ko: '🕊️ 감사 기도 — 응답받은 기도',
+  vi: '🕊️ Tạ Ơn — Lời Cầu Nguyện Được Nhậm Lời',
+  ml: '🕊️ കൃതജ്ഞത — പ്രാർത്ഥനയ്ക്ക് ഉത്തരം ലഭിച്ചു',
+  id: '🕊️ Syukur — Doa yang Dikabulkan',
+  sw: '🕊️ Shukrani — Sala Iliyojibiwa',
+  hr: '🕊️ Zahvala — Uslišana Molitva',
+  ht: '🕊️ Aksyon de Gras — Priyè ki Reponn',
 };
 
 export default function ComunidadClient({ 

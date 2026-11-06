@@ -65,7 +65,7 @@
     "report_title": "I-ulat ang kahilingan sa mga tagapangasiwa",
     "join_prayer_btn": "Kaisa ako sa panalangin",
     "share_btn": "Ibahagi",
-    "qr_btn": "QR Code",
+    "qr_btn": "Kodigong QR",
     "intentions_in_altar": "Mga Intensiyon sa aking Dambana",
     "intentions_in_altar_desc": "Pribado. Nakaimbak lamang sa aparatong ito.",
     "no_personal_intentions": "Wala ka pang naitalang mga personal na intensiyon.",
@@ -301,7 +301,7 @@
   "Legal": {
     "title": "Mga Tuntunin, Pagkapribado at Pagpapanatili",
     "subtitle": "Katuruang etikal, pag-iingat ng datos, at katapatan ng digital na santuwaryong LumenPax.",
-    "last_updated": "Versión 1.0 — Octubre 2026",
+    "last_updated": "Bersyon 1.0 — Oktubre 2026",
     "back_to_settings": "Bumalik sa Tagapangalaga",
     "nav_privacy": "Zero-Knowledge na Pagkapribado",
     "nav_terms": "Mga Tuntunin ng Paggamit",

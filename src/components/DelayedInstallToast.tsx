@@ -69,6 +69,55 @@ const TOAST_I18N: Record<string, {
     ios_guide: "Pindutin ang Share icon sa iyong browser at piliin ang 'Idagdag sa Home Screen'.",
     btn_understood: "Naiintindihan",
     close_label: "I-dismiss ang paalala"
+  },
+  ko: {
+    message: "방해 없는 묵상과 즉각적인 접속을 위해 홈 화면에 LumenPax를 설치하세요.",
+    btn_install: "성소 앱 설치",
+    ios_guide: "브라우저 하단의 공유 아이콘을 누른 후 '홈 화면에 추가'를 선택하세요.",
+    btn_understood: "확인",
+    close_label: "알림 닫기"
+  },
+  vi: {
+    message: "Để cầu nguyện trọn vẹn không xao lãng và truy cập tức thì, hãy cài đặt LumenPax vào màn hình chính.",
+    btn_install: "Cài đặt Đền Thánh",
+    ios_guide: "Nhấn vào biểu tượng Chia sẻ trên thanh trình duyệt và chọn 'Thêm vào Màn hình chính'.",
+    btn_understood: "Đã hiểu",
+    close_label: "Đóng lời nhắc"
+  },
+  ml: {
+    message: "തടസ്സങ്ങളില്ലാത്ത പ്രാർത്ഥനയ്ക്കും വേഗത്തിലുള്ള പ്രവേശനത്തിനും LumenPax നിങ്ങളുടെ ഹോം സ്ക്രീനിൽ ഇൻസ്റ്റാൾ ചെയ്യുക.",
+    btn_install: "സങ്കേതം ഇൻസ്റ്റാൾ ചെയ്യുക",
+    ios_guide: "ബ്രൗസർ ബാറിലെ Share ഐക്കണിൽ ടാപ്പുചെയ്‌ത് 'Add to Home Screen' തിരഞ്ഞെടുക്കുക.",
+    btn_understood: "മനസ്സിലായി",
+    close_label: "അറിയിപ്പ് ഒഴിവാക്കുക"
+  },
+  id: {
+    message: "Untuk keheningan doa tanpa gangguan dan akses cepat, instal LumenPax di layar utama Anda.",
+    btn_install: "Instal Tempat Suci",
+    ios_guide: "Ketuk ikon Bagikan di bilah browser Anda dan pilih 'Tambahkan ke Layar Utama'.",
+    btn_understood: "Mengerti",
+    close_label: "Tutup pengingat"
+  },
+  sw: {
+    message: "Kwa ajili ya sala tulivu isiyo na usumbufu na ufikiaji wa haraka, sakinisha LumenPax kwenye skrini yako ya mwanzo.",
+    btn_install: "Sakinisha Patakatifu",
+    ios_guide: "Gusa aikoni ya Kushiriki (Share) kwenye kivinjari chako na uchague 'Ongeza kwenye Skrini ya Mwanzo'.",
+    btn_understood: "Nimeelewa",
+    close_label: "Funga kikumbusho"
+  },
+  hr: {
+    message: "Za sabranost bez ometanja i trenutačni pristup, instalirajte LumenPax na svoj početni zaslon.",
+    btn_install: "Instaliraj Svetište",
+    ios_guide: "Dodirnite ikonu Dijeli u traci preglednika i odaberite 'Dodaj na početni zaslon'.",
+    btn_understood: "Razumijem",
+    close_label: "Odbaci podsjetnik"
+  },
+  ht: {
+    message: "Pou yon rekèyman san distraksyon ak aksè imedya, enstale LumenPax sou ekran akèy ou.",
+    btn_install: "Enstale Sanktyè a",
+    ios_guide: "Peze ikòn Pataje nan ba navigatè w la epi chwazi 'Ajoute sou ekran akèy la'.",
+    btn_understood: "Konprann",
+    close_label: "Fèmen rapèl la"
   }
 };
 

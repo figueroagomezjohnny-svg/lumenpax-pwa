@@ -16,6 +16,13 @@ const FULLSCREEN_LABELS: Record<string, { enter: string; exit: string }> = {
   pl: { enter: "Pełny Ekran", exit: "Opuść Pełny Ekran" },
   de: { enter: "Vollbild", exit: "Vollbild Beenden" },
   tl: { enter: "Buong Screen", exit: "Lumabas sa Buong Screen" },
+  ko: { enter: "전체 화면", exit: "전체 화면 종료" },
+  vi: { enter: "Toàn Màn Hình", exit: "Thoát Toàn Màn Hình" },
+  ml: { enter: "ഫുൾ സ്ക്രീൻ", exit: "ഫുൾ സ്ക്രീൻ വിടുക" },
+  id: { enter: "Layar Penuh", exit: "Keluar Layar Penuh" },
+  sw: { enter: "Skrini Kamili", exit: "Ondoka Skrini Kamili" },
+  hr: { enter: "Cijeli Zaslon", exit: "Izađi iz Cijelog Zaslona" },
+  ht: { enter: "Tout Ekran", exit: "Soti nan Tout Ekran" },
   la: { enter: "Totum Scrinium", exit: "Exire de Toto Scrinio" },
 };
 
@@ -321,7 +328,7 @@ export default function BottomNav({ locale, dict, settingsDict, children }: Adap
                   strokeWidth={active ? 2.5 : 2}
                   className={active ? 'text-[#78540B] dark:text-[#D4AF37]' : ''}
                 />
-                <span className="text-xs font-medium tracking-wide text-center leading-tight max-w-full w-full block px-0.5">
+                <span className="text-xs font-medium tracking-wide text-center leading-tight max-w-full w-full block px-0.5 truncate">
                   {item.label}
                 </span>
               </Link>

@@ -56,6 +56,13 @@ const CONFESSION_BTN_LABELS: Record<string, string> = {
   pl: "Przygotowanie do Spowiedzi (Rachunek Sumienia)",
   de: "Beichtvorbereitung (Gewissenserforschung)",
   tl: "Paghahanda para sa Kumpisal (Pagsusuri ng Budhi)",
+  ko: "고해성사 준비 (양심 성찰)",
+  vi: "Chuẩn bị Xưng Tội (Xét Mình)",
+  ml: "കുമ്പസാരത്തിനുള്ള ഒരുക്കം (മനസ്സാക്ഷി പരിശോധന)",
+  id: "Persiapan Pengakuan Dosa (Pemeriksaan Batin)",
+  sw: "Maandalizi ya Kitubio (Uchunguzi wa Dhamiri)",
+  hr: "Priprava za Ispovijed (Ispit Savjesti)",
+  ht: "Preparasyon pou Konfesyon (Egzamen Konsyans)",
 };
 
 const SANCTUARY_GUIDE_MENU_LABELS: Record<string, string> = {
@@ -67,6 +74,13 @@ const SANCTUARY_GUIDE_MENU_LABELS: Record<string, string> = {
   pl: "Przewodnik po Sanktuarium",
   de: "Heiligtum-Leitfaden",
   tl: "Gabay sa Santuwaryo",
+  ko: "성소 안내",
+  vi: "Hướng Dẫn Đền Thánh",
+  ml: "സങ്കേത സഹായി",
+  id: "Panduan Tempat Suci",
+  sw: "Mwongozo wa Patakatifu",
+  hr: "Vodič kroz Svetište",
+  ht: "Gid Sanktyè a",
 };
 
 const SETTINGS_MODAL_TITLES: Record<string, string> = {
@@ -78,6 +92,13 @@ const SETTINGS_MODAL_TITLES: Record<string, string> = {
   pl: "Ustawienia Ołtarza",
   de: "Altar-Einstellungen",
   tl: "Mga Setting ng Altar",
+  ko: "제단 설정",
+  vi: "Cài Đặt Bàn Thờ",
+  ml: "അൾത്താര ക്രമീകരണങ്ങൾ",
+  id: "Pengaturan Altar",
+  sw: "Mipangilio ya Altare",
+  hr: "Postavke Oltara",
+  ht: "Paramèt Lotèl la",
 };
 
 const DEVOTIONAL_PANEL_TITLES: Record<string, string> = {
@@ -89,6 +110,13 @@ const DEVOTIONAL_PANEL_TITLES: Record<string, string> = {
   pl: "Modlitewnik & Życie Sakramentalne",
   de: "Andachtsbuch & Sakramentales Leben",
   tl: "Aklat-Debosyon at Buhay Sakramental",
+  ko: "기도서 및 성사 생활",
+  vi: "Kinh Nguyện & Đời Sống Bí Tích",
+  ml: "പ്രാർത്ഥനാഗ്രന്ഥവും കൂദാശാ ജീവിതവും",
+  id: "Buku Devosi & Hidup Sakramental",
+  sw: "Kitabu cha Sala na Maisha ya Sakramenti",
+  hr: "Molitvenik i Sakramentalni Život",
+  ht: "Devosyonè ak Lavi Sakramantèl",
 };
 
 const DAILY_PRAYER_BADGE_LABELS: Record<string, string> = {
@@ -100,6 +128,13 @@ const DAILY_PRAYER_BADGE_LABELS: Record<string, string> = {
   pl: "Codzienna Modlitwa",
   de: "Tägliches Gebet",
   tl: "Pang-araw-araw na Panalangin",
+  ko: "매일 기도",
+  vi: "Cầu Nguyện Hằng Ngày",
+  ml: "ദൈനംദിന പ്രാർത്ഥന",
+  id: "Doa Harian",
+  sw: "Sala ya Kila Siku",
+  hr: "Dnevna Molitva",
+  ht: "Priyè Chak Jou",
 };
 
 const SACRED_HOUR_LABELS: Record<string, { angelus: string; mercy: string; mercyAction: string }> = {
@@ -142,6 +177,41 @@ const SACRED_HOUR_LABELS: Record<string, { angelus: string; mercy: string; mercy
     angelus: "🔔 Oras ng Angelus — Huminto sandali upang batiin ang Mahal na Birhen",
     mercy: "🕊️ 3:00 PM: Oras ng Banal na Awa — Sumama sa panalangin",
     mercyAction: "Magdasal ng Koronilya",
+  },
+  ko: {
+    angelus: "🔔 삼종기도 시간 — 잠시 멈추어 성모님께 인사드리세요",
+    mercy: "🕊️ 오후 3:00: 하느님 자비의 시간 — 기도에 함께하세요",
+    mercyAction: "자비의 묵주기도",
+  },
+  vi: {
+    angelus: "🔔 Giờ Kinh Truyền Tin — Dừng lại đôi phút để kính chào Đức Mẹ",
+    mercy: "🕊️ 15:00: Giờ Lòng Chúa Thương Xót — Hãy hiệp lời cầu nguyện",
+    mercyAction: "Lần Chuỗi Thương Xót",
+  },
+  ml: {
+    angelus: "🔔 കർത്താവിന്റെ മാലാഖയുടെ സമയം — പരിശുദ്ധ അമ്മയെ വന്ദിക്കാൻ ഒരു നിമിഷം",
+    mercy: "🕊️ 3:00 PM: കരുണയുടെ സമയം — പ്രാർത്ഥനയിൽ പങ്കുചേരുക",
+    mercyAction: "കരുണയുടെ ജപമാല",
+  },
+  id: {
+    angelus: "🔔 Jam Malaikat Tuhan (Angelus) — Berhenti sejenak menyapa Bunda Maria",
+    mercy: "🕊️ 15:00: Jam Kerahiman Ilahi — Mari bersatu dalam doa",
+    mercyAction: "Doa Koronka",
+  },
+  sw: {
+    angelus: "🔔 Saa ya Malaika wa Bwana — Tulia kidogo kumsalimu Mama Bikira Maria",
+    mercy: "🕊️ Saa 9:00 Alasiri: Saa ya Huruma ya Mungu — Ungana nasi katika sala",
+    mercyAction: "Sali Taji ya Huruma",
+  },
+  hr: {
+    angelus: "🔔 Sat Anđeo Gospodnji — Zastanite na trenutak i pozdravite Gospu",
+    mercy: "🕊️ 15:00: Sat Božjeg Milosrđa — Pridružite se u molitvi",
+    mercyAction: "Moli Krunicu Milosrđa",
+  },
+  ht: {
+    angelus: "🔔 Lè Anjelis la — Kanpe yon ti moman pou salye Manman Mari",
+    mercy: "🕊️ 3:00 PM: Lè Mizèrikòd Divin — Rantre nan lapriyè",
+    mercyAction: "Priye Chaplè a",
   },
 };
 
@@ -242,6 +312,48 @@ const EMBED_PARISH_LABELS: Record<string, { title: string; desc: string; copyBtn
     desc: 'I-embed sa iyong bulletin, blog ng parokya o website ng diyosesis ang Altar at Kapistahan ng araw sa real-time (320x180 px):',
     copyBtn: 'Kopyahin ang iframe code',
     copiedToast: '✓ Naikopya ang code sa clipboard',
+  },
+  ko: {
+    title: '본당 및 웹사이트용: 오늘의 제단 위젯 삽입',
+    desc: '본당 주보, 블로그 또는 교구 웹사이트에 실시간 오늘의 제단과 축일표를 삽입하세요 (320x180 px):',
+    copyBtn: 'iframe 코드 복사',
+    copiedToast: '✓ 클립보드에 코드가 복사되었습니다',
+  },
+  vi: {
+    title: 'Dành cho Giáo xứ & Trang web: Nhúng Bàn Thờ Trong Ngày',
+    desc: 'Nhúng Bàn Thờ và Lịch Công Giáo theo thời gian thực vào bản tin giáo xứ, blog hoặc trang web giáo phận (320x180 px):',
+    copyBtn: 'Sao chép mã iframe',
+    copiedToast: '✓ Đã sao chép mã vào bộ nhớ tạm',
+  },
+  ml: {
+    title: 'ഇടവകകൾക്കും വെബ്‌സൈറ്റുകൾക്കും: ഇന്നത്തെ അൾത്താര ഉൾപ്പെടുത്തുക',
+    desc: 'നിങ്ങളുടെ ഇടവക ബുള്ളറ്റിനിലോ ബ്ലോഗിലോ രൂപതാ വെബ്സൈറ്റിലോ തത്സമയ ദൈനംദിന അൾത്താര ഉൾപ്പെടുത്തുക (320x180 px):',
+    copyBtn: 'iframe കോഡ് പകർത്തുക',
+    copiedToast: '✓ കോഡ് ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി',
+  },
+  id: {
+    title: 'Untuk Paroki dan Situs Web: Sematkan Altar Harian',
+    desc: 'Sematkan Altar dan Kalender Liturgi harian secara real-time di buletin paroki, blog, atau situs keuskupan Anda (320x180 px):',
+    copyBtn: 'Salin kode iframe',
+    copiedToast: '✓ Kode disalin ke papan klip',
+  },
+  sw: {
+    title: 'Kwa Parokia na Tovuti: Pachika Altare ya Siku',
+    desc: 'Pachika Altare na Sikukuu ya siku moja kwa moja kwenye jarida la parokia, blogu au tovuti ya jimbo (320x180 px):',
+    copyBtn: 'Nakili msimbo wa iframe',
+    copiedToast: '✓ Msimbo umenakiliwa',
+  },
+  hr: {
+    title: 'Za Župe i Web-stranice: Ugradite Oltar Dana',
+    desc: 'Ugradite dnevni Oltar i Kalendar svetaca u stvarnom vremenu u župni listić, blog ili biskupijsku stranicu (320x180 px):',
+    copyBtn: 'Kopiraj iframe kod',
+    copiedToast: '✓ Kod kopiran u međuspremnik',
+  },
+  ht: {
+    title: 'Pou Pawas ak Sit Entènèt: Entegre Lotèl Jounen an',
+    desc: 'Entegre Lotèl ak Sen jounen an an tan reyèl nan bilten pawas ou, blòg oswa sit dyosèz la (320x180 px):',
+    copyBtn: 'Kopye kòd iframe lan',
+    copiedToast: '✓ Kòd la kopye',
   },
 };
 
@@ -871,11 +983,15 @@ export default function AltarClient({
       }
     }
 
-    const finalPatronTitle = foundPatron ? foundPatron.title : targetPatronName;
+    const finalPatronTitle = foundPatron
+      ? (foundPatron.saints_translations?.[0]?.title || foundPatron.title)
+      : targetPatronName;
     const finalPatronImg = foundPatron ? (foundPatron.image_url || savedPatronImg || null) : (savedPatronImg || null);
     const finalPatronId = foundPatron ? foundPatron.id : (savedPatronId || null);
 
-    const finalMarianTitle = foundMarian ? foundMarian.title : targetMarianName;
+    const finalMarianTitle = foundMarian
+      ? (foundMarian.saints_translations?.[0]?.title || foundMarian.title)
+      : targetMarianName;
     const finalMarianImg = foundMarian ? (foundMarian.image_url || savedMarianImg || null) : (savedMarianImg || null);
     const finalMarianId = foundMarian ? foundMarian.id : (savedMarianId || null);
 
@@ -901,7 +1017,7 @@ export default function AltarClient({
       isCandleLit: resolvedCandleLit,
       ...(storedName ? { userName: storedName } : {})
     });
-  }, [country, matchSaint]);
+  }, [country, matchSaint, locale]);
 
   // Mecenazgo Misionero / Fondo Fraterno para comunidades en crisis
   useEffect(() => {
@@ -1462,6 +1578,24 @@ export default function AltarClient({
                         ? 'Édition Fondatrice en Accès Libre'
                         : locale === 'pl'
                         ? 'Edycja Założycielska z Wolnym Dostępem'
+                        : locale === 'de'
+                        ? 'Gründungsausgabe mit Freiem Zugang'
+                        : locale === 'tl'
+                        ? 'Edisyong Pundasyonal na may Malayang Access'
+                        : locale === 'ko'
+                        ? '창립 기념 무료 개방 에디션'
+                        : locale === 'vi'
+                        ? 'Phiên Bản Nền Tảng Truy Cập Tự Do'
+                        : locale === 'ml'
+                        ? 'സൗജന്യ പ്രവേശനമുള്ള ഫൗണ്ടേഷണൽ പതിപ്പ്'
+                        : locale === 'id'
+                        ? 'Edisi Pendirian Akses Terbuka'
+                        : locale === 'sw'
+                        ? 'Toleo la Msingi la Ufikiaji Huru'
+                        : locale === 'hr'
+                        ? 'Osnivačko Izdanje Slobodnog Pristupa'
+                        : locale === 'ht'
+                        ? 'Edisyon Fondatris Aksè Lib'
                         : 'Edición Fundacional de Acceso Libre'}
                     </span>
                   </div>
@@ -1476,6 +1610,24 @@ export default function AltarClient({
                       ? 'Pour accompagner votre vie de prière en ce temps de grâce, tous les outils contemplatifs de LumenPax (Audio Choral continu avec écran actif, Cierge Perpétuel et Téléchargements Sacrés) vous sont entièrement ouverts et gratuits jusqu’au 31 décembre. À partir de janvier, vous pourrez choisir de soutenir cette œuvre en tant que Gardien.'
                       : locale === 'pl'
                       ? 'Aby towarzyszyć Twojemu życiu modlitewnemu w tym czasie łaski, wszystkie narzędzia kontemplacyjne LumenPax (ciągłe Chóralne Audio przy aktywnym ekranie, Wieczna Świeca i Święte Materiały do pobrania) są dla Ciebie całkowicie otwarte i bezpłatne do 31 grudnia. Od stycznia będziesz mógł wesprzeć to dzieło jako Kustosz.'
+                      : locale === 'de'
+                      ? 'Um dein Gebetsleben in dieser Zeit der Gnade zu begleiten, stehen dir alle kontemplativen Werkzeuge von LumenPax (durchgehendes Chor-Audio bei aktivem Bildschirm, Ewiges Licht und Sakrale Downloads) bis zum 31. Dezember völlig offen und kostenfrei zur Verfügung. Ab Januar kannst du dieses Werk als Kustos unterstützen.'
+                      : locale === 'tl'
+                      ? 'Upang samahan ang iyong buhay-panalangin sa panahong ito ng biyaya, ang lahat ng kagamitang pagninilay ng LumenPax (tuluy-tuloy na Choral Audio habang bukas ang screen, Walang-patid na Kandila, at Banal na Downloads) ay ganap na bukas at libre para sa iyo hanggang Disyembre 31. Simula sa Enero, maaari mong piliing suportahan ang gawaing ito bilang Katiwala.'
+                      : locale === 'ko'
+                      ? '이 은총의 시기에 여러분의 기도 생활과 함께하기 위해, LumenPax의 모든 관상 도구(화면 켜짐 상태의 연속 성가 오디오, 영원한 등불, 성화 다운로드)가 12월 31일까지 완전히 무료로 개방됩니다. 1월부터는 수호자로서 이 사도직을 후원하실 수 있습니다.'
+                      : locale === 'vi'
+                      ? 'Để đồng hành cùng đời sống cầu nguyện của bạn trong mùa hồng ân này, toàn bộ công cụ chiêm niệm của LumenPax (Âm thanh Thánh ca liên tục, Nến Chầu Vĩnh Cửu và Tải xuống Ảnh Thánh) được mở hoàn toàn miễn phí cho đến hết ngày 31 tháng 12. Từ tháng Giêng, bạn có thể chọn nâng đỡ sứ vụ này với tư cách Người Bảo Trợ.'
+                      : locale === 'ml'
+                      ? 'കൃപയുടെ ഈ കാലത്ത് നിങ്ങളുടെ പ്രാർത്ഥനാ ജീവിതത്തിന് കൂട്ടായിരിക്കാൻ, LumenPax-ലെ എല്ലാ ധ്യാന ഉപകരണങ്ങളും (തുടർച്ചയായ കോറൽ ഓഡിയോ, കെടാവിളക്ക്, വിശുദ്ധ ഡൗൺലോഡുകൾ) ഡിസംബർ 31 വരെ പൂർണ്ണമായും സൗജന്യമായി തുറന്നിരിക്കുന്നു. ജനുവരി മുതൽ ഒരു കസ്റ്റോഡിയനായി ഈ ശുശ്രൂഷയെ താങ്ങാൻ നിങ്ങൾക്ക് തിരഞ്ഞെടുക്കാം.'
+                      : locale === 'id'
+                      ? 'Untuk menemani hidup doa Anda di masa penuh rahmat ini, seluruh sarana kontemplatif LumenPax (Audio Paduan Suara berkelanjutan dengan layar aktif, Lilin Abadi, dan Unduhan Suci) terbuka sepenuhnya secara gratis hingga 31 Desember. Mulai Januari, Anda dapat memilih untuk menopang karya ini sebagai Penjaga.'
+                      : locale === 'sw'
+                      ? 'Ili kusindikiza maisha yako ya sala katika wakati huu wa neema, zana zote za tafakuri za LumenPax (Sauti ya Kwaya endelevu, Mshumaa wa Kudumu, na Vipakuliwa Vitakatifu) ziko wazi na bila malipo kwako hadi tarehe 31 Desemba. Kuanzia Januari, unaweza kuchagua kutegemeza kazi hii kama Mlinzi.'
+                      : locale === 'hr'
+                      ? 'Kako bismo pratili vaš molitveni život u ovom vremenu milosti, svi kontemplativni alati LumenPaxa (neprekidni zborski zvuk uz aktivan zaslon, Vječna svijeća i Sveta preuzimanja) potpuno su vam otvoreni i besplatni do 31. prosinca. Od siječnja možete odabrati poduprijeti ovo djelo kao Čuvar.'
+                      : locale === 'ht'
+                      ? 'Pou akonpaye lavi lapriyè w nan tan gras sa a, tout zouti kontanplatif LumenPax yo (Odyo Koral kontinyèl ak ekran aktif, Balèn Pèpetyèl ak Telechajman Sakre) louvri nèt e gratis pou ou jiska 31 desanm. Apati janvye, ou ka chwazi soutni zèv sa a kòm Gadyen.'
                       : 'Para acompañar tu vida de oración en este tiempo de gracia, todas las herramientas contemplativas de LumenPax (Audio Coral continuo con pantalla activa, Cirio Perpetuo y Descargables Sacros) están completamente abiertas y gratuitas para ti hasta el 31 de diciembre. A partir de enero, podrás optar por sostener esta obra como Custodio.'}
                   </p>
                 </div>

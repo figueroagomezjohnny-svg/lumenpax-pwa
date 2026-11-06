@@ -2,7 +2,7 @@
   "Altar": {
     "mission": "Missione",
     "light_candle": "Accendi Cero",
-    "pray_rosary": "Santo Rosario",
+    "pray_rosary": "Il Santo Rosario",
     "find_church": "Trova la chiesa cattolica più vicina",
     "sacramental_call_title": "La grazia sacramentale ti attende nel tempio fisico.",
     "sacramental_call_desc": "LumenPax accompagna la tua preghiera quotidiana, ma la pienezza della vita cristiana vive nella Santa Messa, nella Santa Comunione e nel Sacramento della Riconciliazione (Confessione).",
@@ -295,13 +295,13 @@
     "action_enter_prayer": "ENTRARE IN PREGHIERA",
     "altar_devotions_title": "Le Mie Devozioni dell'Altare",
     "altar_devotions_subtitle": "Le tue due devozioni consacrate nel Trittico personale del tuo Altare.",
-    "patron_saint_label": "Santo Patrono",
+    "patron_saint_label": "Il Santo Patrono",
     "marian_devotion_label": "Devozione Mariana"
   },
   "Legal": {
     "title": "Termini, Privacy & Sostegno",
     "subtitle": "Quadro etico, sovranità dei dati e trasparenza del santuario digitale LumenPax.",
-    "last_updated": "Versión 1.0 — Octubre 2026",
+    "last_updated": "Versione 1.0 — Ottobre 2026",
     "back_to_settings": "Torna a Custodia",
     "nav_privacy": "Privacy Zero-Knowledge",
     "nav_terms": "Termini di Servizio",

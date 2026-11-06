@@ -470,6 +470,769 @@ export const PRAYERS: Record<string, PrayerTexts> = {
         { title: "Ang Pagtatatag ng Banal na Eukaristiya", fruit: "Pagsamba sa Banal na Sakramento" }
       ]
     }
+  },
+  ko: {
+    "title": "묵주기도",
+    "signOfCross": "성부와 성자와 성령의 이름으로. 아멘.",
+    "actOfContrition": "오 저의 하느님, 제가 주님을 거슬러 지은 모든 죄를 진심으로 통회하나이다. 주님은 지극히 선하시고 마땅히 모든 사랑과 공경을 받으실 분이시기에 제 죄를 미워하며, 주님의 은총으로 다시는 죄를 짓지 않고 죄의 기회를 멀리하기로 굳게 결심하나이다. 아멘.",
+    "creed": "전능하신 천주 성부, 천지의 창조주를 저는 믿나이다. 그 외아들 우리 주 예수 그리스도님, 성령으로 인하여 동정 마리아께 잉태되어 나시고, 본시오 빌라도 통치 아래에서 고난을 받으시고, 십자가에 못 박혀 돌아가시고 묻히셨으며, 저승에 가시어 사흘날에 죽은 이들 가운데에서 부활하시고, 하늘에 올라 전능하신 천주 성부 오른편에 앉아 계시며, 그리로부터 산 이와 죽은 이를 심판하러 오시리라 믿나이다. 성령을 믿으며, 거룩하고 보편된 교회와 모든 성인의 통공을 믿으며, 죄의 용서와 육신의 부활을 믿으며, 영원한 삶을 믿나이다. 아멘.",
+    "ourFather": "하늘에 계신 우리 아버지, 아버지의 이름이 거룩히 빛나시며, 아버지의 나라가 오시며, 아버지의 뜻이 하늘에서와 같이 땅에서도 이루어지소서 오늘 저희에게 일용할 양식을 주시고, 저희에게 잘못한 이를 저희가 용서하오니 저희 죄를 용서하시고, 저희를 유혹에 빠지지 않게 하시고, 악에서 구하소서. 아멘.",
+    "hailMary": "은총이 가득하신 마리아님, 기뻐하소서! 주님께서 함께 계시니 여인 중에 복되시며, 태중의 아들 예수님 또한 복되시나이다 천주의 성모 마리아님, 이제와 저희 죽을 때에 저희 죄인을 위하여 빌어주소서. 아멘.",
+    "gloryBe": "영광이 성부와 성자와 성령께 처음과 같이 이제와 항상 영원히. 아멘.",
+    "fatima": "예수님, 저희 죄를 용서하시며, 저희를 지옥 불에서 구하시고, 연옥 영혼들을 돌보시며, 가장 버림받은 영혼들을 돌보소서. 아멘.",
+    "salveRegina": "모후이시며 사랑이 넘친 어머니, 우리의 생명, 기쁨, 희망이신 어머니, 당신 우러러 하와의 그 자손들이 눈물을 흘리며 부르짖나이다. 슬픔의 골짜기에서 우리들의 탄식 소리를 들어주소서. 우리들의 주보 성모님, 인자하신 눈으로 우리를 굽어보소서. 귀양살이 끝날 때에 당신의 아들 우리 주 예수님을 뵙게 하소서. 너그러우시고 자애로우시며 오! 아름다우신 동정 마리아님! 천주의 성모님, 저희를 위하여 빌어주시어 그리스도께서 약속하신 영원한 생명을 얻게 하소서. 아멘.",
+    "litanySummary": "주님, 자비를 베푸소서. 그리스도님, 자비를 베푸소서. 주님, 자비를 베푸소서. 천주의 성모 마리아님, 저희를 위하여 빌어주소서. 세상의 죄를 없애시는 하느님의 어린양, 주님, 저희를 용서하소서.",
+    "purityHailMary1": "성부 하느님의 딸이신 마리아님, 은총이 가득하시니 기뻐하소서! 주님께서 함께 계시니 여인 중에 복되시며, 태중의 아들 예수님 또한 복되시나이다. 천주의 성모 마리아님, 이제와 저희 죽을 때에 저희 죄인을 위하여 빌어주소서. 아멘.",
+    "purityHailMary2": "성자 하느님의 어머니이신 마리아님, 은총이 가득하시니 기뻐하소서! 주님께서 함께 계시니 여인 중에 복되시며, 태중의 아들 예수님 또한 복되시나이다. 천주의 성모 마리아님, 이제와 저희 죽을 때에 저희 죄인을 위하여 빌어주소서. 아멘.",
+    "purityHailMary3": "성령 하느님의 정배이신 마리아님, 은총이 가득하시니 기뻐하소서! 주님께서 함께 계시니 여인 중에 복되시며, 태중의 아들 예수님 또한 복되시나이다. 천주의 성모 마리아님, 이제와 저희 죽을 때에 저희 죄인을 위하여 빌어주소서. 아멘.",
+    "purityPraise": "지극히 거룩하신 삼위일체의 성전이며 감실이신 마리아님, 원죄 없이 잉태되신 동정녀시여, 기뻐하소서. 아멘.",
+    "popeIntentionsTitle": "교황님의 지향을 위하여",
+    "popeIntentionsDesc": "전대사를 얻기 위하여 교황님의 지향과 교회의 필요를 두고 주님의 기도, 성모송, 영광송을 바칩니다.",
+    "closingPrayer": "하느님, 외아드님이 삶과 죽음과 부활로써 저희에게 영원한 구원의 상급을 마련해 주셨나이다. 복되신 동정 마리아의 거룩한 묵주기도로 이 신비들을 묵상하며, 그 안에 담긴 바를 본받고 약속된 바를 얻게 하소서. 우리 주 그리스도를 통하여 비나이다. 아멘.",
+    "mysteries": {
+      "joyful": [
+        {
+          "title": "마리아께서 예수님을 잉태하심",
+          "fruit": "겸손"
+        },
+        {
+          "title": "마리아께서 엘리사벳을 찾아보심",
+          "fruit": "이웃 사랑"
+        },
+        {
+          "title": "마리아께서 예수님을 낳으심",
+          "fruit": "마음의 가난"
+        },
+        {
+          "title": "마리아께서 예수님을 성전에 바치심",
+          "fruit": "순명과 정결"
+        },
+        {
+          "title": "마리아께서 잃으셨던 예수님을 성전에서 찾으심",
+          "fruit": "예수님을 찾는 기쁨"
+        }
+      ],
+      "sorrowful": [
+        {
+          "title": "예수님께서 우리를 위하여 피땀 흘리심",
+          "fruit": "죄에 대한 통회"
+        },
+        {
+          "title": "예수님께서 우리를 위하여 매맞으심",
+          "fruit": "정결과 극기"
+        },
+        {
+          "title": "예수님께서 우리를 위하여 가시관 쓰심",
+          "fruit": "도덕적 용기"
+        },
+        {
+          "title": "예수님께서 우리를 위하여 십자가 지심",
+          "fruit": "인내"
+        },
+        {
+          "title": "예수님께서 우리를 위하여 십자가에 못 박혀 돌아가심",
+          "fruit": "용서와 구원"
+        }
+      ],
+      "glorious": [
+        {
+          "title": "예수님께서 부활하심",
+          "fruit": "믿음"
+        },
+        {
+          "title": "예수님께서 승천하심",
+          "fruit": "희망"
+        },
+        {
+          "title": "성령께서 강림하심",
+          "fruit": "하느님 사랑"
+        },
+        {
+          "title": "마리아께서 하늘에 올림을 받으심",
+          "fruit": "선종의 은총"
+        },
+        {
+          "title": "마리아께서 천상 모후의 관을 받으심",
+          "fruit": "성모님의 전구에 대한 신뢰"
+        }
+      ],
+      "luminous": [
+        {
+          "title": "예수님께서 세례 받으심",
+          "fruit": "성령께 대한 개방"
+        },
+        {
+          "title": "예수님께서 카나에서 첫 기적을 행하심",
+          "fruit": "마리아를 통하여 예수님께로"
+        },
+        {
+          "title": "예수님께서 하느님 나라를 선포하심",
+          "fruit": "회개"
+        },
+        {
+          "title": "예수님께서 거룩하게 변모하심",
+          "fruit": "성덕에의 열망"
+        },
+        {
+          "title": "예수님께서 성체성사를 제정하심",
+          "fruit": "성체 경배"
+        }
+      ]
+    }
+  },
+  vi: {
+    "title": "Kinh Mân Côi",
+    "signOfCross": "Nhân danh Cha và Con và Thánh Thần. Amen.",
+    "actOfContrition": "Lạy Chúa Giêsu, Chúa con và Đấng Cứu Chuộc con, con hết lòng ăn năn thống hối mọi tội lỗi con đã phạm cho đến nay, vì con đã xúc phạm đến Chúa là Đấng vô cùng nhân lành và đáng mến trên hết mọi sự. Nhờ ơn Chúa giúp, con quyết tâm chừa cải, không dám phạm tội nữa và lánh xa các dịp tội. Amen.",
+    "creed": "Tôi tin kính Đức Chúa Trời là Cha phép tắc vô cùng dựng nên trời đất. Tôi tin kính Đức Chúa Giêsu Kitô là Con Một Đức Chúa Cha cùng là Chúa chúng tôi; bởi phép Đức Chúa Thánh Thần mà Người xuống thai, sinh bởi Bà Maria Đồng Trinh: chịu nạn đời quan Phongxiô Philatô, chịu đóng đanh trên cây Thánh Giá, chết và táng xác; xuống ngục tổ tông, ngày thứ ba bởi trong kẻ chết mà sống lại; lên trời ngự bên hữu Đức Chúa Cha phép tắc vô cùng; ngày sau bởi trời lại xuống phán xét kẻ sống và kẻ chết. Tôi tin kính Đức Chúa Thánh Thần. Tôi tin có Hội Thánh hằng có ở khắp thế này, các thánh thông công. Tôi tin phép tha tội. Tôi tin xác loài người ngày sau sống lại. Tôi tin hằng sống vậy. Amen.",
+    "ourFather": "Lạy Cha chúng con ở trên trời, chúng con nguyện danh Cha cả sáng, nước Cha trị đến, ý Cha thể hiện dưới đất cũng như trên trời Xin Cha cho chúng con hôm nay lương thực hằng ngày, và tha nợ chúng con như chúng con cũng tha kẻ có nợ chúng con. Xin chớ để chúng con sa chước cám dỗ, nhưng cứu chúng con cho khỏi sự dữ. Amen.",
+    "hailMary": "Kính mừng Maria đầy ơn phúc, Đức Chúa Trời ở cùng Bà, Bà có phúc lạ hơn mọi người nữ, và Giêsu con lòng Bà gồm phúc lạ Thánh Maria Đức Mẹ Chúa Trời, cầu cho chúng con là kẻ có tội khi nay và trong giờ lâm tử. Amen.",
+    "gloryBe": "Sáng danh Đức Chúa Cha và Đức Chúa Con, và Đức Chúa Thánh Thần Như đã có trước vô cùng và bây giờ và hằng có, và đời đời chẳng cùng. Amen.",
+    "fatima": "Lạy Chúa Giêsu, xin tha tội cho chúng con, xin cứu chúng con khỏi sa hỏa ngục, xin đem các linh hồn lên Thiên Đàng, nhất là những linh hồn cần đến lòng Chúa thương xót hơn. Amen.",
+    "salveRegina": "Lạy Nữ Vương Mẹ nhân lành làm cho chúng con được sống, được vui, được cậy. Thân lạy Mẹ! Chúng con, con cháu Еva ở chốn khách đày kêu đến cùng Bà; chúng con ở nơi khóc lóc than thở kêu khẩn Bà thương. Hỡi Ôi! Bà là Chúa bầu chúng con, xin ghé mặt thương xem chúng con. Đến sau khỏi đày, xin cho chúng con được thấy Đức Chúa Giêsu con lòng Bà gồm phúc lạ. Ôi khoan thay! Nhân thay! Dịu thay! Thánh Maria trọn đời đồng trinh. Amen.",
+    "litanySummary": "Xin Chúa thương xót chúng con. Xin Chúa Kitô thương xót chúng con. Xin Chúa thương xót chúng con. Thánh Maria Đức Mẹ Chúa Trời, cầu cho chúng con. Lạy Chiên Thiên Chúa, Đấng xóa tội trần gian, xin tha tội cho chúng con.",
+    "purityHailMary1": "Kính mừng Maria, Ái Nữ của Đức Chúa Cha, đầy ơn phúc, Đức Chúa Trời ở cùng Bà, Bà có phúc lạ hơn mọi người nữ, và Giêsu con lòng Bà gồm phúc lạ. Thánh Maria Đức Mẹ Chúa Trời, cầu cho chúng con là kẻ có tội khi nay và trong giờ lâm tử. Amen.",
+    "purityHailMary2": "Kính mừng Maria, Mẹ của Đức Chúa Con, đầy ơn phúc, Đức Chúa Trời ở cùng Bà, Bà có phúc lạ hơn mọi người nữ, và Giêsu con lòng Bà gồm phúc lạ. Thánh Maria Đức Mẹ Chúa Trời, cầu cho chúng con là kẻ có tội khi nay và trong giờ lâm tử. Amen.",
+    "purityHailMary3": "Kính mừng Maria, Hiền Thê của Đức Chúa Thánh Thần, đầy ơn phúc, Đức Chúa Trời ở cùng Bà, Bà có phúc lạ hơn mọi người nữ, và Giêsu con lòng Bà gồm phúc lạ. Thánh Maria Đức Mẹ Chúa Trời, cầu cho chúng con là kẻ có tội khi nay và trong giờ lâm tử. Amen.",
+    "purityPraise": "Kính mừng Maria, Đền Thờ và Nhà Tạm của Ba Ngôi Cực Thánh, Trinh Nữ được thụ thai vô nhiễm nguyên tội. Amen.",
+    "popeIntentionsTitle": "Cầu theo ý Đức Giáo Hoàng",
+    "popeIntentionsDesc": "Chúng ta đọc một Kinh Lạy Cha, một Kinh Kính Mừng và một Kinh Sáng Danh theo ý Đức Giáo Hoàng và các nhu cầu của Hội Thánh để lãnh nhận ơn đại xá.",
+    "closingPrayer": "Lạy Chúa, Con Một Chúa đã dùng cuộc sống, sự chết và sự phục sinh của Người mà mua cho chúng con phần thưởng sự sống đời đời; xin ban cho chúng con khi suy niệm các mầu nhiệm Kinh Mân Côi Rất Thánh của Đức Trinh Nữ Maria, biết bắt chước những gì các mầu nhiệm ấy chứa đựng và đạt được những gì các mầu nhiệm ấy hứa ban. Nhờ Đức Kitô Chúa chúng con. Amen.",
+    "mysteries": {
+      "joyful": [
+        {
+          "title": "Thiên thần truyền tin cho Đức Bà chịu thai",
+          "fruit": "Khiêm nhường"
+        },
+        {
+          "title": "Đức Bà đi viếng Bà Thánh Isave",
+          "fruit": "Yêu thương tha nhân"
+        },
+        {
+          "title": "Đức Bà sinh Đức Chúa Giêsu nơi hang đá",
+          "fruit": "Tinh thần khó nghèo"
+        },
+        {
+          "title": "Đức Bà dâng Đức Chúa Giêsu trong Đền Thánh",
+          "fruit": "Vâng lời và trong sạch"
+        },
+        {
+          "title": "Đức Bà tìm được Đức Chúa Giêsu trong Đền Thánh",
+          "fruit": "Niềm vui tìm thấy Chúa Giêsu"
+        }
+      ],
+      "sorrowful": [
+        {
+          "title": "Đức Chúa Giêsu lo buồn đổ mồ hôi máu",
+          "fruit": "Ăn năn tội lỗi"
+        },
+        {
+          "title": "Đức Chúa Giêsu chịu đánh đòn",
+          "fruit": "Trong sạch và hãm mình"
+        },
+        {
+          "title": "Đức Chúa Giêsu chịu đội mão gai",
+          "fruit": "Can đảm thiêng liêng"
+        },
+        {
+          "title": "Đức Chúa Giêsu vác cây Thánh Giá",
+          "fruit": "Nhẫn nại trong đau khổ"
+        },
+        {
+          "title": "Đức Chúa Giêsu chịu chết trên cây Thánh Giá",
+          "fruit": "Ơn cứu độ và tha thứ"
+        }
+      ],
+      "glorious": [
+        {
+          "title": "Đức Chúa Giêsu sống lại",
+          "fruit": "Đức tin"
+        },
+        {
+          "title": "Đức Chúa Giêsu lên trời",
+          "fruit": "Đức cậy"
+        },
+        {
+          "title": "Đức Chúa Thánh Thần hiện xuống",
+          "fruit": "Lòng mến Chúa"
+        },
+        {
+          "title": "Đức Chúa Trời đem Đức Bà lên trời",
+          "fruit": "Ơn chết lành"
+        },
+        {
+          "title": "Đức Chúa Trời thưởng Đức Bà trên trời",
+          "fruit": "Cậy trông vào Đức Mẹ"
+        }
+      ],
+      "luminous": [
+        {
+          "title": "Đức Chúa Giêsu chịu phép Rửa tại sông Giođan",
+          "fruit": "Mở lòng đón nhận Chúa Thánh Thần"
+        },
+        {
+          "title": "Đức Chúa Giêsu làm phép lạ tại tiệc cưới Cana",
+          "fruit": "Đến với Chúa Giêsu qua Mẹ Maria"
+        },
+        {
+          "title": "Đức Chúa Giêsu rao giảng Nước Trời",
+          "fruit": "Sám hối ăn năn"
+        },
+        {
+          "title": "Đức Chúa Giêsu biến hình trên núi Tabo",
+          "fruit": "Khao khát nên thánh"
+        },
+        {
+          "title": "Đức Chúa Giêsu lập Bí tích Thánh Thể",
+          "fruit": "Tôn thờ Thánh Thể"
+        }
+      ]
+    }
+  },
+  ml: {
+    "title": "പരിശുദ്ധ ജപമാല",
+    "signOfCross": "പിതാവിന്റെയും പുത്രന്റെയും പരിശുദ്ധാത്മാവിന്റെയും നാമത്തിൽ. ആമ്മേൻ.",
+    "actOfContrition": "എന്റെ ദൈവമേ, ഏറ്റവും നല്ലവനും എല്ലാറ്റിനുമുപരി സ്നേഹിക്കപ്പെടുവാൻ യോഗ്യനുമായ അങ്ങേക്കെതിരായി പാപം ചെയ്തുപോയതിനാൽ പൂർണ്ണഹൃദയത്തോടെ ഞാൻ മനസ്തപിക്കുന്നു. അങ്ങയുടെ തിരുവുള്ളത്തെ ദ്രോഹിച്ചതിനാൽ എന്റെ പാപങ്ങളെ ഞാൻ വെറുക്കുന്നു. അങ്ങയുടെ പ്രസാദവരത്തിന്റെ സഹായത്താൽ ഇനിമേൽ പാപം ചെയ്യുകയില്ലെന്നും പാപസാഹചര്യങ്ങളെ ഉപേക്ഷിക്കുമെന്നും ഞാൻ ദൃഢമായി പ്രതിജ്ഞ ചെയ്യുന്നു. ആമ്മേൻ.",
+    "creed": "സ്വർഗ്ഗവും ഭൂമിയും സൃഷ്ടിച്ച സർവ്വശക്തനായ പിതാവായ ദൈവത്തിൽ ഞാൻ വിശ്വസിക്കുന്നു. അവിടുത്തെ ഏകപുത്രനും ഞങ്ങളുടെ കർത്താവുമായ ഈശോമിശിഹായിലും ഞാൻ വിശ്വസിക്കുന്നു. ഈ പുത്രൻ പരിശുദ്ധാത്മാവിനാൽ ഗർഭസ്ഥനായി കന്യകാമറിയത്തിൽ നിന്നു പിറന്ന്, പന്തിയോസ് പീലാത്തോസിന്റെ കാലത്ത് പീഡകൾ സഹിച്ച്, കുരിശിൽ തറയ്ക്കപ്പെട്ട്, മരിച്ച് അടക്കപ്പെട്ട്, പാതാളങ്ങളിൽ ഇറങ്ങി, മരിച്ചവരുടെ ഇടയിൽനിന്ന് മൂന്നാം നാൾ ഉയിർത്ത്, സ്വർഗ്ഗത്തിലേയ്ക്കെഴുന്നള്ളി, സർവ്വശക്തനായ പിതാവായ ദൈവത്തിന്റെ വലത്തുഭാഗത്ത് ഇരിക്കുന്നു; അവിടെനിന്ന് ജീവിക്കുന്നവരെയും മരിച്ചവരെയും വിധിക്കാൻ വരുമെന്നും ഞാൻ വിശ്വസിക്കുന്നു. പരിശുദ്ധാത്മാവിലും ഞാൻ വിശ്വസിക്കുന്നു. വിശുദ്ധ കത്തോലിക്കാ സഭയിലും, പുണ്യവാന്മാരുടെ ഐക്യത്തിലും, പാപങ്ങളുടെ മോചനത്തിലും, ശരീരത്തിന്റെ ഉയിർപ്പിലും, നിത്യമായ ജീവിതത്തിലും ഞാൻ വിശ്വസിക്കുന്നു. ആമ്മേൻ.",
+    "ourFather": "സ്വർഗ്ഗസ്ഥനായ ഞങ്ങളുടെ പിതാവേ, അങ്ങയുടെ നാമം പൂജിതമാകണമേ; അങ്ങയുടെ രാജ്യം വരണമേ; അങ്ങയുടെ തിരുമനസ്സ് സ്വർഗ്ഗത്തിലെപ്പോലെ ഭൂമിയിലുമാകണമേ അന്നന്നു വേണ്ട ആഹാരം ഇന്ന് ഞങ്ങൾക്കു തരണമേ; ഞങ്ങളോടു തെറ്റുചെയ്യുന്നവരോട് ഞങ്ങൾ ക്ഷമിക്കുന്നതുപോലെ ഞങ്ങളുടെ തെറ്റുകൾ ഞങ്ങളോടും ക്ഷമിക്കണമേ; ഞങ്ങളെ പ്രലോഭനത്തിൽ ഉൾപ്പെടുത്തരുതേ; തിന്മയിൽനിന്നു ഞങ്ങളെ രക്ഷിക്കണമേ. ആമ്മേൻ.",
+    "hailMary": "നന്മനിറഞ്ഞ മറിയമേ, നിനക്കു സ്വസ്തി! കർത്താവ് നിന്നോടുകൂടെ. സ്ത്രീകളിൽ നീ അനുഗ്രഹിക്കപ്പെട്ടവളാകുന്നു; നിന്റെ ഉദരഫലമായ ഈശോ അനുഗ്രഹിക്കപ്പെട്ടവനാകുന്നു പരിശുദ്ധ മറിയമേ, തമ്പുരാന്റെ അമ്മേ, പാപികളായ ഞങ്ങൾക്കുവേണ്ടി ഇപ്പോഴും ഞങ്ങളുടെ മരണസമയത്തും തമ്പുരാനോടു അപേക്ഷിക്കണമേ. ആമ്മേൻ.",
+    "gloryBe": "പിതാവിനും പുത്രനും പരിശുദ്ധാത്മാവിനും സ്തുതി ആദിയിലെപ്പോലെ ഇപ്പോഴും എപ്പോഴും എന്നേക്കും. ആമ്മേൻ.",
+    "fatima": "ഓ എന്റെ ഈശോയേ, ഞങ്ങളുടെ പാപങ്ങൾ പൊറുക്കേണമേ. നരകാഗ്നിയിൽ നിന്ന് ഞങ്ങളെ രക്ഷിക്കേണമേ. എല്ലാ ആത്മാക്കളെയും വിശിഷ്യാ അങ്ങയുടെ കാരുണ്യം കൂടുതൽ ആവശ്യമുള്ളവരെയും സ്വർഗ്ഗത്തിലേക്ക് ആനയിക്കേണമേ. ആമ്മേൻ.",
+    "salveRegina": "പരിശുദ്ധ രാജ്ഞീ, കരുണയുടെ മാതാവേ, സ്വസ്തി! ഞങ്ങളുടെ ജീവനും മാധുര്യവും ശരണവുമേ, സ്വസ്തി! ഹവ്വായുടെ പുറന്തള്ളപ്പെട്ട മക്കളായ ഞങ്ങൾ അങ്ങേ പക്കൽ നിലവിളിക്കുന്നു. കണ്ണുനീരിന്റെ ഈ താഴ്‌വരയിൽ വിങ്ങിപ്പൊട്ടി കരഞ്ഞുകൊണ്ട് അങ്ങേ പക്കൽ ഞങ്ങൾ നെടുവീർപ്പിടുന്നു. ആകയാൽ ഞങ്ങളുടെ മദ്ധ്യസ്ഥേ, അങ്ങയുടെ കരുണയുള്ള കണ്ണുകൾ ഞങ്ങളുടെ നേരെ തിരിക്കണമേ. ഞങ്ങളുടെ ഈ പ്രവാസത്തിനു ശേഷം അങ്ങയുടെ ഉദരത്തിന്റെ അനുഗ്രഹീത ഫലമായ ഈശോയെ ഞങ്ങൾക്കു കാണിച്ചുതരണമേ. കരുണയും വാത്സല്യവും മാധുര്യവും നിറഞ്ഞ കന്യകാമറിയമേ! ആമ്മേൻ.",
+    "litanySummary": "കർത്താവേ, കനിയണമേ. മിശിഹായേ, കനിയണമേ. കർത്താവേ, കനിയണമേ. പരിശുദ്ധ മറിയമേ, തമ്പുരാന്റെ അമ്മേ, ഞങ്ങൾക്കുവേണ്ടി അപേക്ഷിക്കണമേ. ലോകത്തിന്റെ പാപങ്ങൾ നീക്കുന്ന ദൈവത്തിന്റെ കുഞ്ഞാടേ, കർത്താവേ, ഞങ്ങളുടെ പാപങ്ങൾ പൊറുക്കണമേ.",
+    "purityHailMary1": "പിതാവായ ദൈവത്തിന്റെ മകളായ മറിയമേ, നന്മനിറഞ്ഞവളേ, നിനക്കു സ്വസ്തി! കർത്താവ് നിന്നോടുകൂടെ. സ്ത്രീകളിൽ നീ അനുഗ്രഹിക്കപ്പെട്ടവളാകുന്നു; നിന്റെ ഉദരഫലമായ ഈശോ അനുഗ്രഹിക്കപ്പെട്ടവനാകുന്നു. പരിശുദ്ധ മറിയമേ, തമ്പുരാന്റെ അമ്മേ, പാപികളായ ഞങ്ങൾക്കുവേണ്ടി ഇപ്പോഴും ഞങ്ങളുടെ മരണസമയത്തും തമ്പുരാനോടു അപേക്ഷിക്കണമേ. ആമ്മേൻ.",
+    "purityHailMary2": "പുത്രനായ ദൈവത്തിന്റെ മാതാവായ മറിയമേ, നന്മനിറഞ്ഞവളേ, നിനക്കു സ്വസ്തി! കർത്താവ് നിന്നോടുകൂടെ. സ്ത്രീകളിൽ നീ അനുഗ്രഹിക്കപ്പെട്ടവളാകുന്നു; നിന്റെ ഉദരഫലമായ ഈശോ അനുഗ്രഹിക്കപ്പെട്ടവനാകുന്നു. പരിശുദ്ധ മറിയമേ, തമ്പുരാന്റെ അമ്മേ, പാപികളായ ഞങ്ങൾക്കുവേണ്ടി ഇപ്പോഴും ഞങ്ങളുടെ മരണസമയത്തും തമ്പുരാനോടു അപേക്ഷിക്കണമേ. ആമ്മേൻ.",
+    "purityHailMary3": "പരിശുദ്ധാത്മാവായ ദൈവത്തിന്റെ മണവാട്ടിയായ മറിയമേ, നന്മനിറഞ്ഞവളേ, നിനക്കു സ്വസ്തി! കർത്താവ് നിന്നോടുകൂടെ. സ്ത്രീകളിൽ നീ അനുഗ്രഹിക്കപ്പെട്ടവളാകുന്നു; നിന്റെ ഉദരഫലമായ ഈശോ അനുഗ്രഹിക്കപ്പെട്ടവനാകുന്നു. പരിശുദ്ധ മറിയമേ, തമ്പുരാന്റെ അമ്മേ, പാപികളായ ഞങ്ങൾക്കുവേണ്ടി ഇപ്പോഴും ഞങ്ങളുടെ മരണസമയത്തും തമ്പുരാനോടു അപേക്ഷിക്കണമേ. ആമ്മേൻ.",
+    "purityPraise": "പരിശുദ്ധ ത്രിത്വത്തിന്റെ ആലയവും സക്രാരിയുമായ മറിയമേ, ജന്മപാപമില്ലാതെ ഉത്ഭവിച്ച കന്യകയേ, സ്വസ്തി. ആമ്മേൻ.",
+    "popeIntentionsTitle": "പരിശുദ്ധ പിതാവിന്റെ നിയോഗങ്ങൾക്കായി",
+    "popeIntentionsDesc": "പൂർണ്ണ ദണ്ഡവിമോചനം പ്രാപിക്കുന്നതിനായി പരിശുദ്ധ മാർപാപ്പയുടെ നിയോഗങ്ങൾക്കും തിരുസഭയുടെ ആവശ്യങ്ങൾക്കുമായി ഒരു സ്വർഗ്ഗസ്ഥനായ പിതാവേ, ഒരു നന്മനിറഞ്ഞ മറിയമേ, ഒരു ത്രിത്വസ്തുതി എന്നിവ ചൊല്ലുന്നു.",
+    "closingPrayer": "ദൈവമേ, അങ്ങയുടെ ഏകജാതൻ തന്റെ ജീവിതം, മരണം, ഉയിർപ്പ് എന്നിവ വഴി നിത്യരക്ഷയുടെ സമ്മാനങ്ങൾ ഞങ്ങൾക്കായി നേടിത്തന്നുവല്ലോ. പരിശുദ്ധ കന്യകാമറിയത്തിന്റെ ജപമാലയിലെ ഈ രഹസ്യങ്ങൾ ധ്യാനിക്കുന്ന ഞങ്ങൾ, അവ ഉൾക്കൊള്ളുന്നവ അനുകരിക്കുവാനും അവ വാഗ്ദാനം ചെയ്യുന്നവ പ്രാപിക്കുവാനും അനുഗ്രഹം നൽകണമേ എന്ന് ഞങ്ങൾ അപേക്ഷിക്കുന്നു. ഞങ്ങളുടെ കർത്താവായ മിശിഹാ വഴി. ആമ്മേൻ.",
+    "mysteries": {
+      "joyful": [
+        {
+          "title": "മംഗളവാർത്ത",
+          "fruit": "എളിമ"
+        },
+        {
+          "title": "മറിയം ഏലീശ്വായെ സന്ദർശിക്കുന്നു",
+          "fruit": "പരസ്നേഹം"
+        },
+        {
+          "title": "ഈശോയുടെ തിരുപ്പിറവി",
+          "fruit": "ആത്മീയ ദാരിദ്ര്യം"
+        },
+        {
+          "title": "ഉണ്ണിയീശോയെ ദേവാലയത്തിൽ സമർപ്പിക്കുന്നു",
+          "fruit": "അനുസരണവും വിശുദ്ധിയും"
+        },
+        {
+          "title": "ഉണ്ണിയീശോയെ ദേവാലയത്തിൽ കണ്ടെത്തുന്നു",
+          "fruit": "ഈശോയെ കണ്ടെത്തുന്നതിലുള്ള സന്തോഷം"
+        }
+      ],
+      "sorrowful": [
+        {
+          "title": "ഗെത്സെമനി തോട്ടത്തിലെ രക്തം വിയർക്കൽ",
+          "fruit": "പാപങ്ങളെക്കുറിച്ചുള്ള മനസ്താപം"
+        },
+        {
+          "title": "ഈശോ ചമ്മട്ടിയടിയേൽക്കുന്നു",
+          "fruit": "ശരീരശുദ്ധി"
+        },
+        {
+          "title": "ഈശോയെ മുൾമുടി ധരിപ്പിക്കുന്നു",
+          "fruit": "ധാർമ്മിക ധൈര്യം"
+        },
+        {
+          "title": "ഈശോയുടെ കുരിശുവഹനം",
+          "fruit": "ക്ഷമ"
+        },
+        {
+          "title": "ഈശോയുടെ കുരിശുമരണം",
+          "fruit": "പാപമോചനവും രക്ഷയും"
+        }
+      ],
+      "glorious": [
+        {
+          "title": "ഈശോയുടെ ഉയിർപ്പ്",
+          "fruit": "വിശ്വാസം"
+        },
+        {
+          "title": "ഈശോയുടെ സ്വർഗ്ഗാരോഹണം",
+          "fruit": "പ്രത്യാശ"
+        },
+        {
+          "title": "പരിശുദ്ധാത്മാവിന്റെ ആഗമനം",
+          "fruit": "ദൈവസ്നേഹം"
+        },
+        {
+          "title": "പരിശുദ്ധ മറിയത്തിന്റെ സ്വർഗ്ഗാരോപണം",
+          "fruit": "നല്ല മരണത്തിനുള്ള കൃപ"
+        },
+        {
+          "title": "പരിശുദ്ധ മറിയത്തിന്റെ കിരീടധാരണം",
+          "fruit": "മറിയത്തിന്റെ മാദ്ധ്യസ്ഥ്യത്തിലുള്ള ശരണം"
+        }
+      ],
+      "luminous": [
+        {
+          "title": "ജോർദ്ദാൻ നദിയിലെ ഈശോയുടെ ജ്ഞാനസ്നാനം",
+          "fruit": "പരിശുദ്ധാത്മാവിനോടുള്ള വിധേയത്വം"
+        },
+        {
+          "title": "കാനായിലെ കല്യാണവിരുന്ന്",
+          "fruit": "മറിയത്തിലൂടെ ഈശോയിലേക്ക്"
+        },
+        {
+          "title": "ദൈവരാജ്യ പ്രഘോഷണം",
+          "fruit": "മാനസാന്തരം"
+        },
+        {
+          "title": "താബോർ മലയിലെ രൂപാന്തരീകരണം",
+          "fruit": "വിശുദ്ധിക്കായുള്ള ആഗ്രഹം"
+        },
+        {
+          "title": "പരിശുദ്ധ കുർബാനയുടെ സ്ഥാപനം",
+          "fruit": "ദിവ്യകാരുണ്യ ആരാധന"
+        }
+      ]
+    }
+  },
+  id: {
+    "title": "Rosario Suci",
+    "signOfCross": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin.",
+    "actOfContrition": "Ya Allahku, aku menyesal dengan segenap hati atas semua dosaku, dan aku membenci dosa-dosaku itu karena aku telah menghina Engkau, Tuhan yang Mahabaik dan patut dicintai di atas segala sesuatu. Dengan bantuan rahmat-Mu, aku berniat teguh untuk tidak berbuat dosa lagi dan menghindari segala kesempatan berdosa. Amin.",
+    "creed": "Aku percaya akan Allah, Bapa yang Mahakuasa, pencipta langit dan bumi. Dan akan Yesus Kristus, Putra-Nya yang tunggal, Tuhan kita, yang dikandung dari Roh Kudus, dilahirkan oleh Perawan Maria; yang menderita sengsara dalam pemerintahan Pontius Pilatus, disalibkan, wafat, dan dimakamkan; yang turun ke tempat penantian, pada hari ketiga bangkit dari antara orang mati; yang naik ke surga, duduk di sebelah kanan Allah Bapa yang Mahakuasa; dari situ Ia akan datang mengadili orang yang hidup dan yang mati. Aku percaya akan Roh Kudus, Gereja Katolik yang kudus, persekutuan para kudus, pengampunan dosa, kebangkitan badan, kehidupan kekal. Amin.",
+    "ourFather": "Bapa kami yang ada di surga, dimuliakanlah nama-Mu. Datanglah kerajaan-Mu. Jadilah kehendak-Mu di atas bumi seperti di dalam surga Berilah kami rezeki pada hari ini, dan ampunilah kesalahan kami, seperti kami pun mengampuni yang bersalah kepada kami. Dan janganlah masukkan kami ke dalam pencobaan, tetapi bebaskanlah kami dari yang jahat. Amin.",
+    "hailMary": "Salam Maria, penuh rahmat, Tuhan sertamu, terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin.",
+    "gloryBe": "Kemuliaan kepada Bapa dan Putra dan Roh Kudus Seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin.",
+    "fatima": "Ya Yesus yang baik, ampunilah dosa-dosa kami. Selamatkanlah kami dari api neraka, dan hantarlah segala jiwa ke dalam surga, terlebih jiwa-jiwa yang sangat membutuhkan kerahiman-Mu. Amin.",
+    "salveRegina": "Salam, Ya Ratu, Bunda yang berbelas kasih, hidup, hiburan dan harapan kami. Kami semua memanjatkan permohonan, kami amat susah, mengeluh, mengesah dalam lembah duka ini. Ya Ibunda, ya pelindung kami, limpahkanlah kasih sayang-Mu yang besar kepada kami. Dan Yesus, Putra-Mu yang terpuji itu, semoga Kau tunjukkan kepada kami. O Ratu, o Ibu, o Maria Bunda Kristus. Doakanlah kami, ya Santa Bunda Allah, supaya kami dapat menikmati janji Kristus. Amin.",
+    "litanySummary": "Tuhan, kasihanilah kami. Kristus, kasihanilah kami. Tuhan, kasihanilah kami. Santa Maria, Bunda Allah, doakanlah kami. Anak Domba Allah, yang menghapus dosa dunia, sayangilah kami, ya Tuhan.",
+    "purityHailMary1": "Salam Maria, Putri Allah Bapa, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, Bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin.",
+    "purityHailMary2": "Salam Maria, Bunda Allah Putra, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, Bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin.",
+    "purityHailMary3": "Salam Maria, Mempelai Allah Roh Kudus, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, Bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin.",
+    "purityPraise": "Salam Maria, Bait dan Tabernakel Tritunggal Mahakudus, Perawan yang dikandung tanpa noda dosa asal. Amin.",
+    "popeIntentionsTitle": "Untuk Intensi Bapa Suci",
+    "popeIntentionsDesc": "Kita mendoakan satu Bapa Kami, Salam Maria, dan Kemuliaan untuk intensi Bapa Suci dan kebutuhan Gereja guna memperoleh indulgensi penuh.",
+    "closingPrayer": "Ya Allah, Putra-Mu yang tunggal, dengan hidup, wafat, dan kebangkitan-Nya, telah memperoleh bagi kami ganjaran keselamatan kekal; kami mohon, perkenankanlah kami yang merenungkan misteri-misteri Rosario Tersuci Santa Perawan Maria ini, dapat meneladani apa yang terkandung di dalamnya dan memperoleh apa yang dijanjikannya. Demi Kristus, Tuhan kami. Amin.",
+    "mysteries": {
+      "joyful": [
+        {
+          "title": "Maria menerima kabar gembira dari Malaikat Gabriel",
+          "fruit": "Kerendahan hati"
+        },
+        {
+          "title": "Maria mengunjungi Elisabet",
+          "fruit": "Kasih kepada sesama"
+        },
+        {
+          "title": "Yesus dilahirkan di Betlehem",
+          "fruit": "Semangat kemiskinan"
+        },
+        {
+          "title": "Yesus dipersembahkan dalam Bait Allah",
+          "fruit": "Ketaatan dan kemurnian"
+        },
+        {
+          "title": "Yesus diketemukan dalam Bait Allah",
+          "fruit": "Sukacita menemukan Yesus"
+        }
+      ],
+      "sorrowful": [
+        {
+          "title": "Yesus berdoa kepada Bapa-Nya dalam sakratul maut",
+          "fruit": "Penyesalan atas dosa"
+        },
+        {
+          "title": "Yesus didera",
+          "fruit": "Kemurnian dan mati raga"
+        },
+        {
+          "title": "Yesus dimahkotai duri",
+          "fruit": "Keberanian moral"
+        },
+        {
+          "title": "Yesus memanggul salib-Nya ke gunung Kalvari",
+          "fruit": "Kesabaran"
+        },
+        {
+          "title": "Yesus wafat di salib",
+          "fruit": "Pengampunan dan keselamatan"
+        }
+      ],
+      "glorious": [
+        {
+          "title": "Yesus bangkit dari antara orang mati",
+          "fruit": "Iman"
+        },
+        {
+          "title": "Yesus naik ke surga",
+          "fruit": "Harapan"
+        },
+        {
+          "title": "Roh Kudus turun atas para Rasul",
+          "fruit": "Kasih kepada Allah"
+        },
+        {
+          "title": "Maria diangkat ke surga",
+          "fruit": "Rahmat kematian yang bahagia"
+        },
+        {
+          "title": "Maria dimahkotai di surga",
+          "fruit": "Kepercayaan pada perantaraan Maria"
+        }
+      ],
+      "luminous": [
+        {
+          "title": "Yesus dibaptis di Sungai Yordan",
+          "fruit": "Keterbukaan kepada Roh Kudus"
+        },
+        {
+          "title": "Yesus menyatakan diri-Nya dalam pesta pernikahan di Kana",
+          "fruit": "Menuju Yesus melalui Maria"
+        },
+        {
+          "title": "Yesus memberitakan Kerajaan Allah",
+          "fruit": "Pertobatan"
+        },
+        {
+          "title": "Yesus menampakkan kemuliaan-Nya",
+          "fruit": "Kerinduan akan kekudusan"
+        },
+        {
+          "title": "Yesus menetapkan Ekaristi",
+          "fruit": "Adorasi Ekaristi"
+        }
+      ]
+    }
+  },
+  sw: {
+    "title": "Rozari Takatifu",
+    "signOfCross": "Kwa jina la Baba, na la Mwana, na la Roho Mtakatifu. Amina.",
+    "actOfContrition": "Mungu wangu, najuta kwa moyo wote kwa sababu ya dhambi zangu zote, na nazichukia kwa sababu zimekuchukiza Wewe, Mungu wangu, uliye mwema kabisa na unayestahili kupendwa kuliko vyote. Nakusudia kwa dhati, kwa msaada wa neema yako, kutotenda dhambi tena na kuepuka nafasi za dhambi. Amina.",
+    "creed": "Nasadiki kwa Mungu, Baba Mwenyezi, Muumba mbingu na dunia. Na kwa Yesu Kristo, Mwanae wa pekee, Bwana wetu, aliyetungwa kwa Roho Mtakatifu, akazaliwa na Bikira Maria, akateswa kwa mamlaka ya Ponsyo Pilato, akasulibiwa, akafa, akazikwa, akashuka kuzimu; siku ya tatu akafufuka katika wafu, akapaa mbinguni, amekaa kuume kwa Mungu Baba Mwenyezi, toka huko atakuja kuwahukumu wazima na wafu. Nasadiki kwa Roho Mtakatifu, Kanisa takatifu katoliki, ushirika wa watakatifu, maondoleo ya dhambi, ufufuko wa miili, na uzima wa milele. Amina.",
+    "ourFather": "Baba yetu uliye mbinguni, jina lako litukuzwe; ufalme wako ufike, utakalo lifanyike duniani kama mbinguni Utupe leo mkate wetu wa kila siku, utusamehe makosa yetu, kama tunavyowasamehe na sisi waliotukosea. Usitutie katika kishawishi, lakini utuopoe maovuni. Amina.",
+    "hailMary": "Salamu Maria, umejaa neema, Bwana yu nawe; umebarikiwa kuliko wanawake wote, na Yesu mzao wa tumbo lako amebarikiwa Maria Mtakatifu, Mama wa Mungu, utuombee sisi wakosefu, sasa na saa ya kufa kwetu. Amina.",
+    "gloryBe": "Atukuzwe Baba, na Mwana, na Roho Mtakatifu Kama mwanzo, na sasa, na siku zote, na milele. Amina.",
+    "fatima": "Ee Yesu wangu, utusamehe dhambi zetu, utukinge na moto wa milele, ongoza roho zote mbinguni, hasa zile zinazohitaji zaidi huruma yako. Amina.",
+    "salveRegina": "Salamu Malkia, Mama mwenye huruma, uzima, tulizo na matumaini yetu, salamu. Tunakusihi uhamishoni sisi watoto wa Eva. Tunakulilia tukilalamika na kuhuzunika katika bonde hili la machozi. Haya basi, Mwombezi wetu, utuangalie kwa macho yako ya huruma. Na mwisho wa uhamisho huu utuonyeshe Yesu, mzao mbarikiwa wa tumbo lako. Ee mpole, ee mwema, ee mpendelevu Bikira Maria. Utuombee, ee Mzazi Mtakatifu wa Mungu, tupate kustahili ahadi za Kristo. Amina.",
+    "litanySummary": "Bwana utuhurumie. Kristo utuhurumie. Bwana utuhurumie. Maria Mtakatifu, Mama wa Mungu, utuombee. Mwana-Kondoo wa Mungu, uondoaye dhambi za ulimwengu, utusamehe, Ee Bwana.",
+    "purityHailMary1": "Salamu Maria, Binti wa Mungu Baba, umejaa neema, Bwana yu nawe. Umebarikiwa kuliko wanawake wote, na Yesu mzao wa tumbo lako amebarikiwa. Maria Mtakatifu, Mama wa Mungu, utuombee sisi wakosefu, sasa na saa ya kufa kwetu. Amina.",
+    "purityHailMary2": "Salamu Maria, Mama wa Mungu Mwana, umejaa neema, Bwana yu nawe. Umebarikiwa kuliko wanawake wote, na Yesu mzao wa tumbo lako amebarikiwa. Maria Mtakatifu, Mama wa Mungu, utuombee sisi wakosefu, sasa na saa ya kufa kwetu. Amina.",
+    "purityHailMary3": "Salamu Maria, Bibi Arusi wa Mungu Roho Mtakatifu, umejaa neema, Bwana yu nawe. Umebarikiwa kuliko wanawake wote, na Yesu mzao wa tumbo lako amebarikiwa. Maria Mtakatifu, Mama wa Mungu, utuombee sisi wakosefu, sasa na saa ya kufa kwetu. Amina.",
+    "purityPraise": "Salamu Maria, Hekalu na Tabernakulo ya Utatu Mtakatifu, Bikira aliyetungwa mimba pasipo dhambi ya asili. Amina.",
+    "popeIntentionsTitle": "Kwa Nia za Baba Mtakatifu",
+    "popeIntentionsDesc": "Tunasali Baba Yetu, Salamu Maria na Atukuzwe kwa nia za Baba Mtakatifu na mahitaji ya Kanisa ili kupata rehema kamili.",
+    "closingPrayer": "Ee Mungu, ambaye Mwanao wa pekee kwa maisha yake, kifo chake na ufufuko wake ametupatia tuzo za uzima wa milele: utujalie, tunakuomba, ili tukitafakari mafumbo haya ya Rozari Takatifu sana ya Bikira Maria Mbarikiwa, tuige yaliyomo na tupate yanayoahidi. Kwa njia ya Kristo Bwana wetu. Amina.",
+    "mysteries": {
+      "joyful": [
+        {
+          "title": "Malaika Gabrieli anampasha habari Maria",
+          "fruit": "unyenyekevu"
+        },
+        {
+          "title": "Maria anakwenda kumtembelea Elizabeti",
+          "fruit": "Upendo kwa jirani"
+        },
+        {
+          "title": "Yesu anazaliwa Betlehemu",
+          "fruit": "Umaskini wa roho"
+        },
+        {
+          "title": "Yesu anatolewa Hekaluni",
+          "fruit": "Utii na usafi wa moyo"
+        },
+        {
+          "title": "Maria anamkuta Yesu Hekaluni",
+          "fruit": "Furaha ya kumkuta Yesu"
+        }
+      ],
+      "sorrowful": [
+        {
+          "title": "Yesu anatoka jasho la damu bustanini Getsemani",
+          "fruit": "Majuto ya dhambi"
+        },
+        {
+          "title": "Yesu anapigwa mijeledi",
+          "fruit": "Usafi wa mwili na roho"
+        },
+        {
+          "title": "Yesu anavikwa taji la miiba",
+          "fruit": "Ujasiri wa kimaadili"
+        },
+        {
+          "title": "Yesu anachukua Msalaba",
+          "fruit": "Uvumilivu"
+        },
+        {
+          "title": "Yesu anakufa Msalabani",
+          "fruit": "Msamaha na wokovu"
+        }
+      ],
+      "glorious": [
+        {
+          "title": "Yesu anafufuka",
+          "fruit": "Imani"
+        },
+        {
+          "title": "Yesu anapaa mbinguni",
+          "fruit": "Matumaini"
+        },
+        {
+          "title": "Roho Mtakatifu anawashukia Mitume",
+          "fruit": "Upendo kwa Mungu"
+        },
+        {
+          "title": "Bikira Maria anapalizwa mbinguni",
+          "fruit": "Neema ya kifo chema"
+        },
+        {
+          "title": "Bikira Maria anawekwa kuwa Malkia wa mbingu na nchi",
+          "fruit": "Matumaini katika maombezi ya Maria"
+        }
+      ],
+      "luminous": [
+        {
+          "title": "Yesu anabatizwa katika Mto Yordani",
+          "fruit": "Uwazi kwa Roho Mtakatifu"
+        },
+        {
+          "title": "Yesu anageuza maji kuwa divai huko Kana",
+          "fruit": "Kwa Yesu kupitia Maria"
+        },
+        {
+          "title": "Yesu anatangaza Ufalme wa Mungu",
+          "fruit": "Wongofu"
+        },
+        {
+          "title": "Yesu anageuka sura",
+          "fruit": "Tamaa ya utakatifu"
+        },
+        {
+          "title": "Yesu anaweka Ekaristi Takatifu",
+          "fruit": "Kuabudu Ekaristi"
+        }
+      ]
+    }
+  },
+  hr: {
+    "title": "Sveta Krunica",
+    "signOfCross": "U ime Oca i Sina i Duha Svetoga. Amen.",
+    "actOfContrition": "Moj Bože, kajem se od svega srca za sve svoje grijehe i mrzim ih, jer sam griješeći uvrijedio Tebe, koji si neizmjerno dobar i dostojan svake ljubavi. Čvrsto odlučujem, uz pomoć Tvoje milosti, da više neću griješiti i da ću bježati od svake grešne prigode. Amen.",
+    "creed": "Vjerujem u Boga, Oca svemogućega, Stvoritelja neba i zemlje. I u Isusa Krista, Sina njegova jedinoga, Gospodina našega, koji je začet po Duhu Svetom, rođen od Marije Djevice, mučen pod Poncijem Pilatom, raspet, umro i pokopan; sašao nad pakao, treći dan uskrsnuo od mrtvih; uzašao na nebesa, sjedi o desnu Boga Oca svemogućega; odonud će doći suditi žive i mrtve. Vjerujem u Duha Svetoga, svetu Crkvu katoličku, općinstvo svetih, oproštenje grijeha, uskrsnuće tijela, život vječni. Amen.",
+    "ourFather": "Oče naš, koji jesi na nebesima, sveti se ime tvoje, dođi kraljevstvo tvoje, budi volja tvoja, kako na nebu tako i na zemlji Kruh naš svagdanji daj nam danas, i otpusti nam duge naše, kako i mi otpuštamo dužnicima našim, i ne uvedi nas u napast, nego izbavi nas od zla. Amen.",
+    "hailMary": "Zdravo Marijo, milosti puna, Gospodin s tobom, blagoslovljena ti među ženama i blagoslovljen plod utrobe tvoje, Isus Sveta Marijo, Majko Božja, moli za nas grešnike, sada i na času smrti naše. Amen.",
+    "gloryBe": "Slava Ocu i Sinu i Duhu Svetomu Kako bijaše na početku, tako i sada i vazda i u vijeke vjekova. Amen.",
+    "fatima": "O moj Isuse, oprosti nam naše grijehe, očuvaj nas od paklenoga ognja, dovedi u raj sve duše, osobito one kojima je najpotrebnije tvoje milosrđe. Amen.",
+    "salveRegina": "Zdravo Kraljice, Majko milosrđa, živote, slasti i ufanje naše, zdravo. K tebi vapijemo prognani sinovi Evini. K tebi uzdišemo tugujući i plačući u ovoj suznoj dolini. Svrni, dakle, zagovornice naša, one svoje milostive oči na nas te nam poslije ovoga progona pokaži Isusa, blagoslovljeni plod utrobe svoje. O blaga, o mila, o slatka Djevice Marijo! Moli za nas, sveta Bogorodice, da dostojni postanemo obećanja Kristovih. Amen.",
+    "litanySummary": "Gospodine, smiluj se. Kriste, smiluj se. Gospodine, smiluj se. Sveta Marijo, Majko Božja, moli za nas. Jaganjče Božji, koji oduzimaš grijehe svijeta, oprosti nam, Gospodine.",
+    "purityHailMary1": "Zdravo Marijo, Kćeri Boga Oca, milosti puna, Gospodin s tobom. Blagoslovljena ti među ženama i blagoslovljen plod utrobe tvoje, Isus. Sveta Marijo, Majko Božja, moli za nas grešnike, sada i na času smrti naše. Amen.",
+    "purityHailMary2": "Zdravo Marijo, Majko Boga Sina, milosti puna, Gospodin s tobom. Blagoslovljena ti među ženama i blagoslovljen plod utrobe tvoje, Isus. Sveta Marijo, Majko Božja, moli za nas grešnike, sada i na času smrti naše. Amen.",
+    "purityHailMary3": "Zdravo Marijo, Zaručnice Duha Svetoga, milosti puna, Gospodin s tobom. Blagoslovljena ti među ženama i blagoslovljen plod utrobe tvoje, Isus. Sveta Marijo, Majko Božja, moli za nas grešnike, sada i na času smrti naše. Amen.",
+    "purityPraise": "Zdravo Marijo, Hrame i Svetohranište Presvetoga Trojstva, Djevice bez istočnoga grijeha začeta. Amen.",
+    "popeIntentionsTitle": "Na nakanu Svetoga Oca",
+    "popeIntentionsDesc": "Molimo Oče naš, Zdravo Marijo i Slava Ocu na nakanu Svetoga Oca i za potrebe Crkve kako bismo zadobili potpuni oprost.",
+    "closingPrayer": "Bože, čiji nam je Jedinorođeni Sin svojim životom, smrću i uskrsnućem stekao nagrade vječnoga spasenja, podaj nam, molimo Te, da razmišljajući ova otajstva presvete Krunice Blažene Djevice Marije nasljedujemo što ona sadrže i postignemo što ona obećavaju. Po istom Kristu Gospodinu našem. Amen.",
+    "mysteries": {
+      "joyful": [
+        {
+          "title": "Navještenje Gospodinovo",
+          "fruit": "Poniznost"
+        },
+        {
+          "title": "Pohod Blažene Djevice Marije Elizabeti",
+          "fruit": "Ljubav prema bližnjemu"
+        },
+        {
+          "title": "Rođenje Isusovo u Betlehemu",
+          "fruit": "Siromaštvo duhom"
+        },
+        {
+          "title": "Prikazanje Isusovo u Hramu",
+          "fruit": "Poslušnost i čistoća"
+        },
+        {
+          "title": "Pronalazak Isusa u Hramu",
+          "fruit": "Radost u pronalaženju Isusa"
+        }
+      ],
+      "sorrowful": [
+        {
+          "title": "Isusova muka u Maslinskom vrtu",
+          "fruit": "Kajanje za grijehe"
+        },
+        {
+          "title": "Bičevanje Isusovo",
+          "fruit": "Čistoća i mrtvljenje"
+        },
+        {
+          "title": "Krunjenje trnovom krunom",
+          "fruit": "Moralna hrabrost"
+        },
+        {
+          "title": "Isus nosi teški križ na Kalvariju",
+          "fruit": "Strpljivost u patnji"
+        },
+        {
+          "title": "Raspeće i smrt Isusova na križu",
+          "fruit": "Oproštenje i spasenje"
+        }
+      ],
+      "glorious": [
+        {
+          "title": "Uskrsnuće Gospodina našega Isusa Krista",
+          "fruit": "Vjera"
+        },
+        {
+          "title": "Uzašašće Isusovo na nebo",
+          "fruit": "Ufanje"
+        },
+        {
+          "title": "Silazak Duha Svetoga na apostole",
+          "fruit": "Ljubav prema Bogu"
+        },
+        {
+          "title": "Uznesenje Blažene Djevice Marije na nebo",
+          "fruit": "Milost sretne smrti"
+        },
+        {
+          "title": "Krunjenje Blažene Djevice Marije na nebu",
+          "fruit": "Pouzdanje u Marijin zagovor"
+        }
+      ],
+      "luminous": [
+        {
+          "title": "Krštenje Isusovo na rijeci Jordanu",
+          "fruit": "Otvorenost Duhu Svetomu"
+        },
+        {
+          "title": "Isusovo samoobjavljenje na svadbi u Kani",
+          "fruit": "K Isusu po Mariji"
+        },
+        {
+          "title": "Navještaj Kraljevstva Božjega",
+          "fruit": "Obraćenje"
+        },
+        {
+          "title": "Preobraženje Isusovo na gori Taboru",
+          "fruit": "Želja za svetošću"
+        },
+        {
+          "title": "Ustanovljenje presvete Euharistije",
+          "fruit": "Klanjanje Presvetom Oltarskom Sakramentu"
+        }
+      ]
+    }
+  },
+  ht: {
+    "title": "Sen Wozè",
+    "signOfCross": "Nan non Papa a, ak Pitit la, ak Sentespri a. Amèn.",
+    "actOfContrition": "Bondye mwen, mwen gen gwo lapenn ak tout kè mwen poutèt tout peche mwen fè, epi mwen rayi yo paske lè mwen peche mwen ofanse ou, ou menm ki tou bon epi ki merite tout lanmou mwen. Mwen pran gwo rezolisyon, avèk sekou gras ou a, pou mwen pa peche ankò epi pou mwen kouri lwen tout okazyon peche. Amèn.",
+    "creed": "Mwen kwè nan Bondye, Papa ki gen tout pouvwa, ki kreye syèl la ak tè a. Mwen kwè nan Jezikri, sèl Pitit li a, Granmèt nou an, ki te fèt pa pouvwa Sentespri a, ki te sòti nan vant Mari ki vyèj, ki te soufri anba lòd Pons Pilat, yo te klouwe li sou kwa, li te mouri epi yo te antere li, li te desann kote mò yo ye a, sou twazyèm jou a li te leve soti vivan nan pami mò yo, li te monte nan syèl la, li chita adwat Bondye Papa a ki gen tout pouvwa; se la li va soti pou li vin jije moun ki vivan yo ak moun ki mouri yo. Mwen kwè nan Sentespri a, nan Legliz katolik ki sen an, nan kominyon sen yo, nan padon peche yo, nan leve kò a ap leve soti vivan, ak nan lavi ki p'ap janm fini an. Amèn.",
+    "ourFather": "Papa nou ki nan syèl la, se pou yo respekte non ou, se pou yo rekonèt se ou ki wa, se pou volonte ou fèt sou tè a tankou nan syèl la Pen nou bezwen chak jou a, ban nou li jodi a. Padone fòt nou yo, tankou nou menm nou padone moun ki fè nou fòt. Pa kite nou pran nan pyèj, men delivre nou anba tout sa ki mal. Amèn.",
+    "hailMary": "Jezi Mari, ou plen gras, Granmèt la avèk ou; ou beni pase tout fanm, epi Jezi, pitit ou pote nan vant ou a, li beni tou Sent Mari, Manman Bondye, lapriyè pou nou menm ki pechè, kounye a ak lè n'ap mouri. Amèn.",
+    "gloryBe": "Glwa pou Papa a, ak pou Pitit la, ak pou Sentespri a Tankou li te ye nan kòmansman an, kounye a e pou tout tan gen tan. Amèn.",
+    "fatima": "O Jezi mwen, padone peche nou yo, prezève nou anba dife lanfè, mennen tout nanm yo nan syèl la, sitou sa yo ki pi bezwen mizèrikòd ou a. Amèn.",
+    "salveRegina": "Salve Rèn, Manman mizèrikòd, lavi nou, dousè nou, ak espwa nou, salve. Se nan pye ou nou rele, nou menm pitit Èv ki nan egzil. Se nan pye ou n'ap pouse soupi, n'ap plenn epi n'ap kriye nan vale dlo nan je sa a. Tanpri, ou menm k'ap plede pou nou an, vire je mizèrikòd ou yo sou nou; epi apre egzil sa a, montre nou Jezi, pitit ki beni nan vant ou a. O Mari ki gen bon kè, ki gen kè sansib, o dous Vyèj Mari! Lapriyè pou nou, Manman Bondye ki sen, pou nou kapab merite pwomès Jezikri yo. Amèn.",
+    "litanySummary": "Granmèt, gen pitye pou nou. Kris, gen pitye pou nou. Granmèt, gen pitye pou nou. Sent Mari, Manman Bondye, lapriyè pou nou. Mouton Bondye ki wete peche mond lan, padone nou, Granmèt.",
+    "purityHailMary1": "Jezi Mari, Pitit Fi Bondye Papa a, ou plen gras, Granmèt la avèk ou. Ou beni pase tout fanm, epi Jezi, pitit ou pote nan vant ou a, li beni tou. Sent Mari, Manman Bondye, lapriyè pou nou menm ki pechè, kounye a ak lè n'ap mouri. Amèn.",
+    "purityHailMary2": "Jezi Mari, Manman Bondye Pitit la, ou plen gras, Granmèt la avèk ou. Ou beni pase tout fanm, epi Jezi, pitit ou pote nan vant ou a, li beni tou. Sent Mari, Manman Bondye, lapriyè pou nou menm ki pechè, kounye a ak lè n'ap mouri. Amèn.",
+    "purityHailMary3": "Jezi Mari, Lamarye Bondye Sentespri a, ou plen gras, Granmèt la avèk ou. Ou beni pase tout fanm, epi Jezi, pitit ou pote nan vant ou a, li beni tou. Sent Mari, Manman Bondye, lapriyè pou nou menm ki pechè, kounye a ak lè n'ap mouri. Amèn.",
+    "purityPraise": "Jezi Mari, Tanp ak Tabènak Trè Sent Trinite a, Vyèj ki te fèt san tach peche orijinèl la. Amèn.",
+    "popeIntentionsTitle": "Pou entansyon Pap la",
+    "popeIntentionsDesc": "Nou priye yon Papa Nou, yon Jezi Mari ak yon Glwa pou Papa a pou entansyon Sent Papa a ak bezwen Legliz la pou nou resevwa endiljans yo.",
+    "closingPrayer": "O Bondye, sèl Pitit ou a, pa lavi li, lanmò li ak rezirèksyon li, te genyen pou nou rekonpans lavi ki p'ap janm fini an: tanpri souple, fè nou menm k'ap medite mistè sa yo nan Wozè ki sen anpil Vyèj Mari ki beni an, nou imite sa ki ladan yo epi nou jwenn sa yo pwomèt la. Pa pouvwa menm Kris la, Granmèt nou an. Amèn.",
+    "mysteries": {
+      "joyful": [
+        {
+          "title": "Anonsyasyon Granmèt la",
+          "fruit": "Imilite"
+        },
+        {
+          "title": "Vizitasyon Mari kay Elizabèt",
+          "fruit": "Lanmou pou pwochen an"
+        },
+        {
+          "title": "Nesans Jezi nan Betleyèm",
+          "fruit": "Lespri povrete"
+        },
+        {
+          "title": "Prezantasyon Jezi nan Tanp lan",
+          "fruit": "Obeyisans ak pite"
+        },
+        {
+          "title": "Yo jwenn Jezi nan Tanp lan",
+          "fruit": "Kè kontan pou jwenn Jezi"
+        }
+      ],
+      "sorrowful": [
+        {
+          "title": "Agoni Jezi nan Jaden Oliv yo",
+          "fruit": "Wègrè pou peche nou yo"
+        },
+        {
+          "title": "Yo bat Jezi ak fwèt",
+          "fruit": "Pite kò ak nanm"
+        },
+        {
+          "title": "Yo mete kouwòn pikan sou tèt Jezi",
+          "fruit": "Kouraj moral"
+        },
+        {
+          "title": "Jezi pote Kwa a",
+          "fruit": "Pasyans nan soufrans"
+        },
+        {
+          "title": "Jezi mouri sou Kwa a",
+          "fruit": "Padon ak delivrans"
+        }
+      ],
+      "glorious": [
+        {
+          "title": "Rezirèksyon Jezi",
+          "fruit": "Lafwa"
+        },
+        {
+          "title": "Asansyon Jezi nan syèl la",
+          "fruit": "Lesperans"
+        },
+        {
+          "title": "Desant Sentespri a sou Apòt yo",
+          "fruit": "Lanmou pou Bondye"
+        },
+        {
+          "title": "Asonpsyon Mari nan syèl la",
+          "fruit": "Gras yon bon lanmò"
+        },
+        {
+          "title": "Kouwònman Mari kòm Rèn syèl la ak tè a",
+          "fruit": "Konfyans nan lapriyè Mari"
+        }
+      ],
+      "luminous": [
+        {
+          "title": "Batèm Jezi nan Rivyè Jouden an",
+          "fruit": "Kè ouvè pou Sentespri a"
+        },
+        {
+          "title": "Mirak Jezi nan nòs Kana a",
+          "fruit": "Ale jwenn Jezi pa mwayen Mari"
+        },
+        {
+          "title": "Jezi pwoklame Wayòm Bondye a",
+          "fruit": "Konvèsyon"
+        },
+        {
+          "title": "Transfigirasyon Jezi",
+          "fruit": "Dezi pou sentete"
+        },
+        {
+          "title": "Enstitisyon Lekaristi a",
+          "fruit": "Adorasyon Lekaristi"
+        }
+      ]
+    }
   }
 };
 
@@ -695,6 +1458,153 @@ export const DIVINE_MERCY_PRAYERS: Record<string, DivineMercyTexts> = {
       "Ikatlong Dekada: Pagbabayad-sala para sa mga Kasalanan ng Mundo",
       "Ikaapat na Dekada: Pagtitiwala sa mga Sugat ng Manunubos",
       "Ikalimang Dekada: Tagumpay ng Maawaing Pag-ibig"
+    ]
+  },
+  ko: {
+    "title": "하느님 자비의 5단 기도",
+    "signOfCross": "성부와 성자와 성령의 이름으로. 아멘.",
+    "openingPrayer": "예수님, 당신은 돌아가셨으나 영혼들을 위하여 생명의 샘이 터져 나왔고 온 세상에 자비의 바다가 열렸나이다. 오 생명의 샘이시며 헤아릴 수 없는 하느님의 자비시여, 온 세상을 감싸시고 당신 자신을 저희에게 남김없이 부어주소서.",
+    "ourFather": "하늘에 계신 우리 아버지, 아버지의 이름이 거룩히 빛나시며, 아버지의 나라가 오시며, 아버지의 뜻이 하늘에서와 같이 땅에서도 이루어지소서 오늘 저희에게 일용할 양식을 주시고, 저희에게 잘못한 이를 저희가 용서하오니 저희 죄를 용서하시고, 저희를 유혹에 빠지지 않게 하시고, 악에서 구하소서. 아멘.",
+    "hailMary": "은총이 가득하신 마리아님, 기뻐하소서! 주님께서 함께 계시니 여인 중에 복되시며, 태중의 아들 예수님 또한 복되시나이다 천주의 성모 마리아님, 이제와 저희 죽을 때에 저희 죄인을 위하여 빌어주소서. 아멘.",
+    "creed": "전능하신 천주 성부, 천지의 창조주를 저는 믿나이다. 그 외아들 우리 주 예수 그리스도님, 성령으로 인하여 동정 마리아께 잉태되어 나시고, 본시오 빌라도 통치 아래에서 고난을 받으시고, 십자가에 못 박혀 돌아가시고 묻히셨으며, 저승에 가시어 사흘날에 죽은 이들 가운데에서 부활하시고, 하늘에 올라 전능하신 천주 성부 오른편에 앉아 계시며, 그리로부터 산 이와 죽은 이를 심판하러 오시리라 믿나이다. 성령을 믿으며, 거룩하고 보편된 교회와 모든 성인의 통공을 믿으며, 죄의 용서와 육신의 부활을 믿으며, 영원한 삶을 믿나이다. 아멘.",
+    "bloodAndWater": "저희를 위한 자비의 샘으로 예수님의 성심에서 흘러나온 피와 물이여, 당신께 의탁하나이다!",
+    "eternalFather": "영원하신 아버지, 저희와 온 세상의 죄를 보속하는 마음으로 지극히 사랑하시는 아드님 우리 주 예수 그리스도의 몸과 피, 영혼과 신성을 바치나이다.",
+    "sorrowfulPassion": "예수님의 수난을 보시어 저희와 온 세상에 자비를 베푸소서.",
+    "holyGod": "거룩하신 하느님, 전능하신 하느님, 영원하신 하느님, 저희와 온 세상에 자비를 베푸소서.",
+    "closingPrayer": "자비가 끝이 없으시고 동정의 보화가 마르지 않으시는 영원하신 하느님, 저희를 너그러이 굽어보시고 저희 안에 당신의 자비를 더욱 키워주시어, 어려운 순간에도 절망하거나 낙담하지 않고, 사랑과 자비 자체이신 당신의 거룩하신 뜻에 큰 신뢰로 순종하게 하소서. 아멘.",
+    "jesusITrustInYou": "예수님, 당신께 의탁하나이다!",
+    "decades": [
+      "제1단: 그리스도의 수난 봉헌",
+      "제2단: 하느님의 자비를 구하는 간구",
+      "제3단: 세상의 죄를 위한 보속",
+      "제4단: 구세주의 상처에 대한 신뢰",
+      "제5단: 자비로운 사랑의 승리"
+    ]
+  },
+  vi: {
+    "title": "Chuỗi Kinh Lòng Chúa Thương Xót",
+    "signOfCross": "Nhân danh Cha và Con và Thánh Thần. Amen.",
+    "openingPrayer": "Lạy Chúa Giêsu, Chúa đã tắt thở, nhưng nguồn sự sống đã tuôn trào cho các linh hồn và đại dương thương xót đã mở ra cho toàn thế giới. Ôi Nguồn Sự Sống, Lòng Thương Xót Chúa khôn dò, xin bao bọc toàn thế giới và đổ tràn trên chúng con.",
+    "ourFather": "Lạy Cha chúng con ở trên trời, chúng con nguyện danh Cha cả sáng, nước Cha trị đến, ý Cha thể hiện dưới đất cũng như trên trời Xin Cha cho chúng con hôm nay lương thực hằng ngày, và tha nợ chúng con như chúng con cũng tha kẻ có nợ chúng con. Xin chớ để chúng con sa chước cám dỗ, nhưng cứu chúng con cho khỏi sự dữ. Amen.",
+    "hailMary": "Kính mừng Maria đầy ơn phúc, Đức Chúa Trời ở cùng Bà, Bà có phúc lạ hơn mọi người nữ, và Giêsu con lòng Bà gồm phúc lạ Thánh Maria Đức Mẹ Chúa Trời, cầu cho chúng con là kẻ có tội khi nay và trong giờ lâm tử. Amen.",
+    "creed": "Tôi tin kính Đức Chúa Trời là Cha phép tắc vô cùng dựng nên trời đất. Tôi tin kính Đức Chúa Giêsu Kitô là Con Một Đức Chúa Cha cùng là Chúa chúng tôi; bởi phép Đức Chúa Thánh Thần mà Người xuống thai, sinh bởi Bà Maria Đồng Trinh: chịu nạn đời quan Phongxiô Philatô, chịu đóng đanh trên cây Thánh Giá, chết và táng xác; xuống ngục tổ tông, ngày thứ ba bởi trong kẻ chết mà sống lại; lên trời ngự bên hữu Đức Chúa Cha phép tắc vô cùng; ngày sau bởi trời lại xuống phán xét kẻ sống và kẻ chết. Tôi tin kính Đức Chúa Thánh Thần. Tôi tin có Hội Thánh hằng có ở khắp thế này, các thánh thông công. Tôi tin phép tha tội. Tôi tin xác loài người ngày sau sống lại. Tôi tin hằng sống vậy. Amen.",
+    "bloodAndWater": "Ôi Máu và Nước đã tuôn trào từ Trái Tim Chúa Giêsu như thác nguồn thương xót cho chúng con, con tín thác vào Chúa!",
+    "eternalFather": "Lạy Cha Hằng Hữu, con xin dâng lên Cha Mình và Máu, Linh Hồn và Thần Tính của Con rất yêu dấu Cha là Đức Giêsu Kitô, Chúa chúng con, để đền vì tội lỗi chúng con và toàn thế giới.",
+    "sorrowfulPassion": "Vì cuộc Khổ Nạn đau thương của Chúa Giêsu Kitô, xin Cha thương xót chúng con và toàn thế giới.",
+    "holyGod": "Lạy Đấng Chí Thánh, Đấng Toàn Năng, Đấng Bất Tử, xin thương xót chúng con và toàn thế giới.",
+    "closingPrayer": "Lạy Chúa Hằng Hữu, lòng thương xót Chúa vô cùng và kho tàng từ bi không bao giờ vơi cạn, xin đoái nhìn chúng con cách nhân từ và gia tăng lòng thương xót Chúa trong chúng con, để trong những lúc khó khăn chúng con không thất vọng hay ngã lòng, nhưng với lòng tín thác lớn lao, chúng con xin vâng theo thánh ý Chúa là Tình Yêu và Lòng Thương Xót tuyệt đối. Amen.",
+    "jesusITrustInYou": "Lạy Chúa Giêsu, con tín thác vào Chúa!",
+    "decades": [
+      "Chục Thứ Nhất: Dâng Cuộc Khổ Nạn của Chúa Kitô",
+      "Chục Thứ Hai: Cầu Xin Lòng Thương Xót Chúa",
+      "Chục Thứ Ba: Đền Tạ Tội Lỗi Thế Giới",
+      "Chục Thứ Tư: Tín Thác vào Năm Dấu Thánh Chúa Cứu Thế",
+      "Chục Thứ Năm: Chiến Thắng của Tình Yêu Thương Xót"
+    ]
+  },
+  ml: {
+    "title": "ദൈവകരുണയുടെ ജപമാല",
+    "signOfCross": "പിതാവിന്റെയും പുത്രന്റെയും പരിശുദ്ധാത്മാവിന്റെയും നാമത്തിൽ. ആമ്മേൻ.",
+    "openingPrayer": "ഈശോയേ, അങ്ങ് പ്രാണൻ വെടിഞ്ഞു; എന്നാൽ ആത്മാക്കൾക്കായി ജീവന്റെ ഉറവ പൊട്ടിപ്പുറപ്പെടുകയും ലോകം മുഴുവനുമായി കരുണയുടെ സമുദ്രം തുറക്കപ്പെടുകയും ചെയ്തു. ഓ ജീവന്റെ ഉറവയേ, അഗ്രാഹ്യമായ ദൈവകരുണയേ, ലോകം മുഴുവനെയും ആശ്ലേഷിച്ച് ഞങ്ങളുടെ മേൽ അങ്ങയെത്തന്നെ ചൊരിയണമേ.",
+    "ourFather": "സ്വർഗ്ഗസ്ഥനായ ഞങ്ങളുടെ പിതാവേ, അങ്ങയുടെ നാമം പൂജിതമാകണമേ; അങ്ങയുടെ രാജ്യം വരണമേ; അങ്ങയുടെ തിരുമനസ്സ് സ്വർഗ്ഗത്തിലെപ്പോലെ ഭൂമിയിലുമാകണമേ അന്നന്നു വേണ്ട ആഹാരം ഇന്ന് ഞങ്ങൾക്കു തരണമേ; ഞങ്ങളോടു തെറ്റുചെയ്യുന്നവരോട് ഞങ്ങൾ ക്ഷമിക്കുന്നതുപോലെ ഞങ്ങളുടെ തെറ്റുകൾ ഞങ്ങളോടും ക്ഷമിക്കണമേ; ഞങ്ങളെ പ്രലോഭനത്തിൽ ഉൾപ്പെടുത്തരുതേ; തിന്മയിൽനിന്നു ഞങ്ങളെ രക്ഷിക്കണമേ. ആമ്മേൻ.",
+    "hailMary": "നന്മനിറഞ്ഞ മറിയമേ, നിനക്കു സ്വസ്തി! കർത്താവ് നിന്നോടുകൂടെ. സ്ത്രീകളിൽ നീ അനുഗ്രഹിക്കപ്പെട്ടവളാകുന്നു; നിന്റെ ഉദരഫലമായ ഈശോ അനുഗ്രഹിക്കപ്പെട്ടവനാകുന്നു പരിശുദ്ധ മറിയമേ, തമ്പുരാന്റെ അമ്മേ, പാപികളായ ഞങ്ങൾക്കുവേണ്ടി ഇപ്പോഴും ഞങ്ങളുടെ മരണസമയത്തും തമ്പുരാനോടു അപേക്ഷിക്കണമേ. ആമ്മേൻ.",
+    "creed": "സ്വർഗ്ഗവും ഭൂമിയും സൃഷ്ടിച്ച സർവ്വശക്തനായ പിതാവായ ദൈവത്തിൽ ഞാൻ വിശ്വസിക്കുന്നു. അവിടുത്തെ ഏകപുത്രനും ഞങ്ങളുടെ കർത്താവുമായ ഈശോമിശിഹായിലും ഞാൻ വിശ്വസിക്കുന്നു. ഈ പുത്രൻ പരിശുദ്ധാത്മാവിനാൽ ഗർഭസ്ഥനായി കന്യകാമറിയത്തിൽ നിന്നു പിറന്ന്, പന്തിയോസ് പീലാത്തോസിന്റെ കാലത്ത് പീഡകൾ സഹിച്ച്, കുരിശിൽ തറയ്ക്കപ്പെട്ട്, മരിച്ച് അടക്കപ്പെട്ട്, പാതാളങ്ങളിൽ ഇറങ്ങി, മരിച്ചവരുടെ ഇടയിൽനിന്ന് മൂന്നാം നാൾ ഉയിർത്ത്, സ്വർഗ്ഗത്തിലേയ്ക്കെഴുന്നള്ളി, സർവ്വശക്തനായ പിതാവായ ദൈവത്തിന്റെ വലത്തുഭാഗത്ത് ഇരിക്കുന്നു; അവിടെനിന്ന് ജീവിക്കുന്നവരെയും മരിച്ചവരെയും വിധിക്കാൻ വരുമെന്നും ഞാൻ വിശ്വസിക്കുന്നു. പരിശുദ്ധാത്മാവിലും ഞാൻ വിശ്വസിക്കുന്നു. വിശുദ്ധ കത്തോലിക്കാ സഭയിലും, പുണ്യവാന്മാരുടെ ഐക്യത്തിലും, പാപങ്ങളുടെ മോചനത്തിലും, ശരീരത്തിന്റെ ഉയിർപ്പിലും, നിത്യമായ ജീവിതത്തിലും ഞാൻ വിശ്വസിക്കുന്നു. ആമ്മേൻ.",
+    "bloodAndWater": "ഞങ്ങൾക്കുവേണ്ടി കരുണയുടെ ഉറവയായി ഈശോയുടെ തിരുഹൃദയത്തിൽനിന്ന് ഒഴുകിയിറങ്ങിയ തിരുരക്തമേ, തിരുജലമേ, അങ്ങയിൽ ഞാൻ ശരണപ്പെടുന്നു!",
+    "eternalFather": "നിത്യപിതാവേ, ഞങ്ങളുടെയും ലോകം മുഴുവന്റെയും പാപങ്ങളുടെ പരിഹാരത്തിനായി അങ്ങയുടെ വാത്സല്യപുത്രനും ഞങ്ങളുടെ കർത്താവുമായ ഈശോമിശിഹായുടെ തിരുശരീരവും തിരുരക്തവും ആത്മാവും ദൈവത്വവും അങ്ങേയ്ക്ക് ഞാൻ കാഴ്ചവയ്ക്കുന്നു.",
+    "sorrowfulPassion": "ഈശോയുടെ അതിദാരുണമായ പീഡാനുഭവത്തെക്കുറിച്ച്, ഞങ്ങളുടെ മേലും ലോകം മുഴുവന്റെ മേലും കരുണയായിരിക്കണമേ.",
+    "holyGod": "പരിശുദ്ധനായ ദൈവമേ, പരിശുദ്ധനായ ബലവാനേ, പരിശുദ്ധനായ അമർത്യനേ, ഞങ്ങളുടെ മേലും ലോകം മുഴുവന്റെ മേലും കരുണയായിരിക്കണമേ.",
+    "closingPrayer": "കരുണയ്ക്ക് അവസാനമില്ലാത്തവനും അലിവിന്റെ നിധി വറ്റാത്തവനുമായ നിത്യദൈവമേ, ഞങ്ങളുടെ മേൽ കരുണാപൂർവ്വം കടാക്ഷിക്കണമേ. പ്രയാസമേറിയ നിമിഷങ്ങളിൽ ഞങ്ങൾ നിരാശപ്പെടാതെ, സ്നേഹവും കരുണയും തന്നെയായ അങ്ങയുടെ തിരുമനസ്സിന് പൂർണ്ണ ശരണത്തോടെ കീഴ്പ്പെടുവാൻ ഞങ്ങളിൽ അങ്ങയുടെ കരുണ വർദ്ധിപ്പിക്കണമേ. ആമ്മേൻ.",
+    "jesusITrustInYou": "ഈശോയേ, അങ്ങയിൽ ഞാൻ ശരണപ്പെടുന്നു!",
+    "decades": [
+      "ഒന്നാം ദശകം: മിശിഹായുടെ പീഡാനുഭവ സമർപ്പണം",
+      "രണ്ടാം ദശകം: ദൈവകരുണയ്ക്കായുള്ള യാചന",
+      "മൂന്നാം ദശകം: ലോകപാപങ്ങൾക്കായുള്ള പരിഹാരം",
+      "നാലാം ദശകം: രക്ഷകന്റെ തിരുമുറിവുകളിലുള്ള ശരണം",
+      "അഞ്ചാം ദശകം: കാരുണ്യസ്നേഹത്തിന്റെ വിജയം"
+    ]
+  },
+  id: {
+    "title": "Koronka Kerahiman Ilahi",
+    "signOfCross": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin.",
+    "openingPrayer": "Ya Yesus, Engkau telah wafat, namun sumber kehidupan telah memancar bagi jiwa-jiwa dan samudra kerahiman telah terbuka bagi seluruh dunia. O Sumber Kehidupan, Kerahiman Ilahi yang tak terselami, naungilah seluruh dunia dan curahkanlah diri-Mu atas kami.",
+    "ourFather": "Bapa kami yang ada di surga, dimuliakanlah nama-Mu. Datanglah kerajaan-Mu. Jadilah kehendak-Mu di atas bumi seperti di dalam surga Berilah kami rezeki pada hari ini, dan ampunilah kesalahan kami, seperti kami pun mengampuni yang bersalah kepada kami. Dan janganlah masukkan kami ke dalam pencobaan, tetapi bebaskanlah kami dari yang jahat. Amin.",
+    "hailMary": "Salam Maria, penuh rahmat, Tuhan sertamu, terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin.",
+    "creed": "Aku percaya akan Allah, Bapa yang Mahakuasa, pencipta langit dan bumi. Dan akan Yesus Kristus, Putra-Nya yang tunggal, Tuhan kita, yang dikandung dari Roh Kudus, dilahirkan oleh Perawan Maria; yang menderita sengsara dalam pemerintahan Pontius Pilatus, disalibkan, wafat, dan dimakamkan; yang turun ke tempat penantian, pada hari ketiga bangkit dari antara orang mati; yang naik ke surga, duduk di sebelah kanan Allah Bapa yang Mahakuasa; dari situ Ia akan datang mengadili orang yang hidup dan yang mati. Aku percaya akan Roh Kudus, Gereja Katolik yang kudus, persekutuan para kudus, pengampunan dosa, kebangkitan badan, kehidupan kekal. Amin.",
+    "bloodAndWater": "O Darah dan Air, yang memancar dari Hati Yesus sebagai sumber kerahiman bagi kami, Engkaulah andalanku!",
+    "eternalFather": "Bapa yang Kekal, kupersembahkan kepada-Mu Tubuh dan Darah, Jiwa dan Keallahan Putra-Mu yang terkasih, Tuhan kami Yesus Kristus, sebagai silih atas dosa-dosa kami dan dosa seluruh dunia.",
+    "sorrowfulPassion": "Demi sengsara-Nya yang pedih, tunjukkanlah belas kasih-Mu kepada kami dan kepada seluruh dunia.",
+    "holyGod": "Allah yang Kudus, Allah yang Perkasa, Allah yang Kekal, kasihanilah kami dan seluruh dunia.",
+    "closingPrayer": "Allah yang Kekal, yang kerahiman-Nya tak terbatas dan perbendaharaan belas kasih-Nya tak kunjung habis, pandanglah kami dengan penuh kasih dan tambahkanlah kerahiman-Mu di dalam diri kami, supaya dalam saat-saat sulit kami tidak putus asa atau tawar hati, melainkan dengan kepercayaan besar menyerahkan diri kami kepada kehendak-Mu yang kudus, yaitu Kasih dan Kerahiman itu sendiri. Amin.",
+    "jesusITrustInYou": "Yesus, Engkaulah andalanku!",
+    "decades": [
+      "Dekade Pertama: Persembahan Sengsara Kristus",
+      "Dekade Kedua: Permohonan Kerahiman Ilahi",
+      "Dekade Ketiga: Silih atas Dosa-dosa Dunia",
+      "Dekade Keempat: Kepercayaan pada Luka-luka Sang Penebus",
+      "Dekade Kelima: Kemenangan Kasih yang Berbelas Kasih"
+    ]
+  },
+  sw: {
+    "title": "Tasbihi ya Huruma ya Mungu",
+    "signOfCross": "Kwa jina la Baba, na la Mwana, na la Roho Mtakatifu. Amina.",
+    "openingPrayer": "Ulikata roho, Ee Yesu, lakini chemchemi ya uzima ilibubujika kwa ajili ya roho za watu na bahari ya huruma ikafunguliwa kwa ajili ya dunia nzima. Ee Chemchemi ya Uzima, Huruma ya Mungu isiyopimika, ikumbatie dunia nzima na ujimimine juu yetu.",
+    "ourFather": "Baba yetu uliye mbinguni, jina lako litukuzwe; ufalme wako ufike, utakalo lifanyike duniani kama mbinguni Utupe leo mkate wetu wa kila siku, utusamehe makosa yetu, kama tunavyowasamehe na sisi waliotukosea. Usitutie katika kishawishi, lakini utuopoe maovuni. Amina.",
+    "hailMary": "Salamu Maria, umejaa neema, Bwana yu nawe; umebarikiwa kuliko wanawake wote, na Yesu mzao wa tumbo lako amebarikiwa Maria Mtakatifu, Mama wa Mungu, utuombee sisi wakosefu, sasa na saa ya kufa kwetu. Amina.",
+    "creed": "Nasadiki kwa Mungu, Baba Mwenyezi, Muumba mbingu na dunia. Na kwa Yesu Kristo, Mwanae wa pekee, Bwana wetu, aliyetungwa kwa Roho Mtakatifu, akazaliwa na Bikira Maria, akateswa kwa mamlaka ya Ponsyo Pilato, akasulibiwa, akafa, akazikwa, akashuka kuzimu; siku ya tatu akafufuka katika wafu, akapaa mbinguni, amekaa kuume kwa Mungu Baba Mwenyezi, toka huko atakuja kuwahukumu wazima na wafu. Nasadiki kwa Roho Mtakatifu, Kanisa takatifu katoliki, ushirika wa watakatifu, maondoleo ya dhambi, ufufuko wa miili, na uzima wa milele. Amina.",
+    "bloodAndWater": "Ee Damu na Maji, vilivyobubujika kutoka Moyoni mwa Yesu kama chemchemi ya huruma kwa ajili yetu, ninakutumainia Wewe!",
+    "eternalFather": "Baba wa Milele, ninakutolea Mwili na Damu, Roho na Umungu wa Mwanao mpendwa sana, Bwana wetu Yesu Kristo, kwa ajili ya malipizi ya dhambi zetu na za dunia nzima.",
+    "sorrowfulPassion": "Kwa ajili ya Mateso yake makali, utuhurumie sisi na dunia nzima.",
+    "holyGod": "Mungu Mtakatifu, Mungu Mwenye Nguvu, Mungu Asiyekufa, utuhurumie sisi na dunia nzima.",
+    "closingPrayer": "Mungu wa Milele, ambaye huruma yake haina mwisho na hazina ya wema haina kikomo, ututazame kwa wema na uongeze huruma yako ndani yetu, ili katika nyakati ngumu tusikate tamaa wala kuvunjika moyo, bali kwa matumaini makubwa tujikabidhi kwa mapenzi yako matakatifu, ambayo ni Upendo na Huruma yenyewe. Amina.",
+    "jesusITrustInYou": "Yesu, ninakutumainia Wewe!",
+    "decades": [
+      "Fungu la Kwanza: Sadaka ya Mateso ya Kristo",
+      "Fungu la Pili: Dua ya Huruma ya Mungu",
+      "Fungu la Tatu: Malipizi ya Dhambi za Dunia",
+      "Fungu la Nne: Matumaini katika Madonda ya Mkombozi",
+      "Fungu la Tano: Ushindi wa Upendo wenye Huruma"
+    ]
+  },
+  hr: {
+    "title": "Krunica Božjeg Milosrđa",
+    "signOfCross": "U ime Oca i Sina i Duha Svetoga. Amen.",
+    "openingPrayer": "Izdisao si, Isuse, ali je izvor života potekao za duše i otvorilo se more milosrđa za cijeli svijet. O Izvore života, neizmjerno Božje milosrđe, obuhvati cijeli svijet i izlij se na nas.",
+    "ourFather": "Oče naš, koji jesi na nebesima, sveti se ime tvoje, dođi kraljevstvo tvoje, budi volja tvoja, kako na nebu tako i na zemlji Kruh naš svagdanji daj nam danas, i otpusti nam duge naše, kako i mi otpuštamo dužnicima našim, i ne uvedi nas u napast, nego izbavi nas od zla. Amen.",
+    "hailMary": "Zdravo Marijo, milosti puna, Gospodin s tobom, blagoslovljena ti među ženama i blagoslovljen plod utrobe tvoje, Isus Sveta Marijo, Majko Božja, moli za nas grešnike, sada i na času smrti naše. Amen.",
+    "creed": "Vjerujem u Boga, Oca svemogućega, Stvoritelja neba i zemlje. I u Isusa Krista, Sina njegova jedinoga, Gospodina našega, koji je začet po Duhu Svetom, rođen od Marije Djevice, mučen pod Poncijem Pilatom, raspet, umro i pokopan; sašao nad pakao, treći dan uskrsnuo od mrtvih; uzašao na nebesa, sjedi o desnu Boga Oca svemogućega; odonud će doći suditi žive i mrtve. Vjerujem u Duha Svetoga, svetu Crkvu katoličku, općinstvo svetih, oproštenje grijeha, uskrsnuće tijela, život vječni. Amen.",
+    "bloodAndWater": "O Krvi i Vodo, što potekoste iz Srca Isusova kao izvor milosrđa za nas, uzdam se u Tebe!",
+    "eternalFather": "Vječni Oče, prikazujem Ti Tijelo i Krv, Dušu i Božanstvo Tvoga preljubljenoga Sina, Gospodina našega Isusa Krista, kao zadovoljštinu za grijehe naše i cijeloga svijeta.",
+    "sorrowfulPassion": "Po Njegovoj prežalosnoj muci, budi milosrdan nama i cijelomu svijetu.",
+    "holyGod": "Sveti Bože, Sveti Jaki, Sveti Besmrtni, smiluj se nama i cijelomu svijetu.",
+    "closingPrayer": "Vječni Bože, u kojemu je milosrđe neizmjerno i blago samilosti neiscrpivo, pogledaj milostivo na nas i umnoži u nama svoje milosrđe, da u teškim trenucima ne očajavamo niti klonemo duhom, nego da se s velikim pouzdanjem podložimo Tvojoj svetoj volji, koja je sama Ljubav i Milosrđe. Amen.",
+    "jesusITrustInYou": "Isuse, uzdam se u Tebe!",
+    "decades": [
+      "Prva Desetica: Prikazanje Muke Kristove",
+      "Druga Desetica: vapaj za Božje Milosrđe",
+      "Treća Desetica: Zadovoljština za Grijehe Svijeta",
+      "Četvrta Desetica: Pouzdanje u Rane Otkupiteljeve",
+      "Peta Desetica: Pobjeda Milosrdne Ljubavi"
+    ]
+  },
+  ht: {
+    "title": "Chaplè Mizèrikòd Divin nan",
+    "signOfCross": "Nan non Papa a, ak Pitit la, ak Sentespri a. Amèn.",
+    "openingPrayer": "Ou te rann dènye souf ou, Jezi, men sous lavi a te koule pou nanm yo epi lanmè mizèrikòd la te louvri pou tout mond lan. O Sous Lavi, Mizèrikòd Bondye nou pa ka mezire a, anvlope tout mond lan epi vide tèt ou sou nou.",
+    "ourFather": "Papa nou ki nan syèl la, se pou yo respekte non ou, se pou yo rekonèt se ou ki wa, se pou volonte ou fèt sou tè a tankou nan syèl la Pen nou bezwen chak jou a, ban nou li jodi a. Padone fòt nou yo, tankou nou menm nou padone moun ki fè nou fòt. Pa kite nou pran nan pyèj, men delivre nou anba tout sa ki mal. Amèn.",
+    "hailMary": "Jezi Mari, ou plen gras, Granmèt la avèk ou; ou beni pase tout fanm, epi Jezi, pitit ou pote nan vant ou a, li beni tou Sent Mari, Manman Bondye, lapriyè pou nou menm ki pechè, kounye a ak lè n'ap mouri. Amèn.",
+    "creed": "Mwen kwè nan Bondye, Papa ki gen tout pouvwa, ki kreye syèl la ak tè a. Mwen kwè nan Jezikri, sèl Pitit li a, Granmèt nou an, ki te fèt pa pouvwa Sentespri a, ki te sòti nan vant Mari ki vyèj, ki te soufri anba lòd Pons Pilat, yo te klouwe li sou kwa, li te mouri epi yo te antere li, li te desann kote mò yo ye a, sou twazyèm jou a li te leve soti vivan nan pami mò yo, li te monte nan syèl la, li chita adwat Bondye Papa a ki gen tout pouvwa; se la li va soti pou li vin jije moun ki vivan yo ak moun ki mouri yo. Mwen kwè nan Sentespri a, nan Legliz katolik ki sen an, nan kominyon sen yo, nan padon peche yo, nan leve kò a ap leve soti vivan, ak nan lavi ki p'ap janm fini an. Amèn.",
+    "bloodAndWater": "O San ak Dlo ki te koule soti nan Kè Jezi tankou yon sous mizèrikòd pou nou, mwen mete konfyans mwen nan Ou!",
+    "eternalFather": "Papa ki la pou tout tan, mwen ofri ou Kò ak San, Nanm ak Divinite Pitit ou a ou renmen anpil la, Granmèt nou Jezikri, pou repare peche nou yo ak peche tout mond lan.",
+    "sorrowfulPassion": "Poutèt Pasyon li ki te fè l' soufri anpil la, gen mizèrikòd pou nou ak pou tout mond lan.",
+    "holyGod": "Bondye ki Sen, Bondye ki gen tout fòs, Bondye ki p'ap janm mouri, gen pitye pou nou ak pou tout mond lan.",
+    "closingPrayer": "Bondye ki la pou tout tan, nan ou menm mizèrikòd la pa gen finisman epi trezò konpasyon an p'ap janm fini, gade nou avèk bonte epi ogmante mizèrikòd ou nan nou, pou nan moman difisil yo nou pa dezespere ni dekouraje, men avèk yon gwo konfyans nou soumèt tèt nou anba volonte ou ki sen, ki se Lanmou ak Mizèrikòd la menm. Amèn.",
+    "jesusITrustInYou": "Jezi, mwen mete konfyans mwen nan Ou!",
+    "decades": [
+      "Premye Dizèn: Ofrann Pasyon Kris la",
+      "Dezyèm Dizèn: Siplikasyon pou Mizèrikòd Bondye",
+      "Twazyèm Dizèn: Reparasyon pou Peche Mond lan",
+      "Katriyèm Dizèn: Konfyans nan Blesi Sovè a",
+      "Senkyèm Dizèn: Viktwa Lanmou ki gen Mizèrikòd la"
     ]
   }
 };
@@ -1512,6 +2422,1167 @@ export const REFUGE_PSALMS: Record<string, RefugePsalm[]> = {
         { num: 4, text: "Umasa ka sa Panginoon, O Israel! Sapagkat sa Panginoon naroon ang kagandahang-loob, at sa Kanya ay may saganang pagtubos. At Kanyang tutubusin ang Israel sa lahat ng kanyang mga kasamaan." }
       ]
     }
+  ],
+  ko: [
+    {
+      "id": "psalm_91",
+      "number": 91,
+      "vulgateNumber": 90,
+      "latinTitle": "Qui habitat in adiutorio Altissimi",
+      "title": "시편 91 (90)",
+      "subtitle": "지극히 높으신 분의 날개 아래 보호받음",
+      "audioKey": "psalm_91",
+      "antiphon": "그분께서 당신 천사들에게 명령하시어 네 모든 길에서 너를 지키게 하시리라.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "지극히 높으신 분의 거처에 사는 이, 전능하신 분의 그늘에 머무는 이여, 주님께 아뢰어라. “저의 피신처, 저의 산성, 제가 의지하는 저의 하느님!”"
+        },
+        {
+          "num": 2,
+          "text": "그분께서 너를 사냥꾼의 덫에서, 파멸시키는 역병에서 구해 주시리라. 당신 깃털로 너를 덮어 주시리니 네가 그분 날개 밑으로 피신하리라. 그분의 진실이 너의 방패와 갑옷이 되리라."
+        },
+        {
+          "num": 3,
+          "text": "너는 두려워하지 않으리라, 밤의 공포도, 낮에 날아드는 화살도, 어둠 속을 떠도는 역병도, 대낮에 설쳐 대는 괴질도."
+        },
+        {
+          "num": 4,
+          "text": "네 곁에서 천 명이, 네 오른쪽에서 만 명이 쓰러져도 너에게는 미치지 않으리라. 너는 두 눈으로 바라보며 악인들이 받는 보응을 보리라."
+        },
+        {
+          "num": 5,
+          "text": "주님은 너의 피신처, 네가 지극히 높으신 분을 너의 거처로 삼았기에 어떠한 불행도 너에게 닥치지 않고 어떠한 재앙도 네 천막에 가까이 오지 못하리라."
+        },
+        {
+          "num": 6,
+          "text": "그분께서 당신 천사들에게 명령하시어 네 모든 길에서 너를 지키게 하시리라. 네 발이 돌에 차이지 않도록 그들이 너를 손으로 받쳐 주리라."
+        },
+        {
+          "num": 7,
+          "text": "너는 독사와 살무사 위를 걸어가고 힘센 사자와 용을 짓밟으리라."
+        },
+        {
+          "num": 8,
+          "text": "“그가 나를 사랑하니 내가 그를 구해 주고 그가 내 이름을 아니 내가 그를 들어 높이리라. 그가 나를 부르면 내가 대답하고 환난 때에 내가 그와 함께 있으리라. 내가 그를 구하여 영광스럽게 하고 그를 장수로 흡족하게 하며 내 구원을 그에게 보여 주리라.”"
+        }
+      ]
+    },
+    {
+      "id": "psalm_23",
+      "number": 23,
+      "vulgateNumber": 22,
+      "latinTitle": "Dominus pascit me",
+      "title": "시편 23 (22)",
+      "subtitle": "주님은 나의 목자",
+      "audioKey": "psalm_23",
+      "antiphon": "주님은 나의 목자, 나는 아쉬울 것 없어라.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "주님은 나의 목자, 나는 아쉬울 것 없어라. 푸른 풀밭에 나를 쉬게 하시고 잔잔한 물가로 나를 이끄시어 내 영혼에 생기 돋우어 주시네."
+        },
+        {
+          "num": 2,
+          "text": "그분 이름 위하여 바른길로 나를 이끄시네. 어둠의 골짜기를 간다 하여도 재앙을 두려워하지 않으리니 당신께서 저와 함께 계시기 때문이옵니다. 당신의 막대기와 지팡이가 저에게 위안을 주나이다."
+        },
+        {
+          "num": 3,
+          "text": "원수들 보는 앞에서 저에게 상을 차려 주시고 제 머리에 향유를 발라 주시니 제 술잔도 가득 차 넘치나이다."
+        },
+        {
+          "num": 4,
+          "text": "제 한평생 모든 날에 은총과 자애만이 저를 따르리니 저는 아득한 날까지 주님의 집에 살으오리다."
+        }
+      ]
+    },
+    {
+      "id": "psalm_51",
+      "number": 51,
+      "vulgateNumber": 50,
+      "latinTitle": "Miserere mei, Deus",
+      "title": "시편 51 (50)",
+      "subtitle": "미제레레 — 참회와 하느님의 자비",
+      "audioKey": "psalm_51",
+      "antiphon": "하느님, 당신 자애에 따라 저를 불쌍히 여기소서.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "하느님, 당신 자애에 따라 저를 불쌍히 여기소서. 당신의 크신 자비에 따라 저의 죄악을 지워 주소서. 저의 잘못을 말끔히 씻어 주시고 저의 죄를 깨끗이 없애 주소서."
+        },
+        {
+          "num": 2,
+          "text": "정녕 저는 제 죄악을 알고 제 죄는 늘 제 앞에 있나이다. 당신께, 오로지 당신께 잘못을 저지르고 당신 눈에 악한 짓을 제가 하였나이다."
+        },
+        {
+          "num": 3,
+          "text": "당신께서는 마음속의 진실을 기뻐하시고 제 깊은 곳에 지혜를 가르치시나이다. 우슬초로 저의 죄를 없애 주소서, 제가 깨끗해지리이다. 저를 씻어 주소서, 눈보다 더 희어지리이다."
+        },
+        {
+          "num": 4,
+          "text": "기쁨과 즐거움의 소리를 들려주소서. 당신께서 부수셨던 뼈들이 기뻐 춤추리이다. 제 죄에서 당신 얼굴을 돌리시고 저의 모든 허물을 지워 주소서."
+        },
+        {
+          "num": 5,
+          "text": "하느님, 제 안에 깨끗한 마음을 만들어 주시고 제 안에 굳건한 영을 새롭게 해 주소서. 당신 앞에서 저를 내치지 마시고 당신의 거룩한 영을 제게서 거두지 마소서."
+        },
+        {
+          "num": 6,
+          "text": "당신 구원의 기쁨을 제게 돌려주시고 한결같은 영으로 저를 받쳐 주소서. 주님, 제 입술을 열어 주소서. 제 입이 당신 찬양을 전하리이다."
+        }
+      ]
+    },
+    {
+      "id": "psalm_121",
+      "number": 121,
+      "vulgateNumber": 120,
+      "latinTitle": "Levavi oculos meos in montes",
+      "title": "시편 121 (120)",
+      "subtitle": "나의 도움은 주님에게서 오네",
+      "audioKey": "psalm_121",
+      "antiphon": "나의 도움은 하늘과 땅을 만드신 주님에게서 오네.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "나는 산들을 향하여 눈을 드네. 나의 도움은 어디에서 오는가? 나의 도움은 주님에게서 오네, 하늘과 땅을 만드신 분에게서."
+        },
+        {
+          "num": 2,
+          "text": "그분은 네 발이 흔들리지 않게 하시고 너를 지키시는 분은 졸지 않으시네. 보라, 이스라엘을 지키시는 분은 졸지도 잠들지도 않으시네."
+        },
+        {
+          "num": 3,
+          "text": "주님은 너를 지키시는 분, 주님은 네 오른쪽에 서 계신 네 그늘이시네. 낮에는 해가 너를 해치지 못하고 밤에는 달이 너를 해치지 못하리라."
+        },
+        {
+          "num": 4,
+          "text": "주님께서 너를 모든 악에서 지켜 주시고 네 생명을 지켜 주시리라. 주님께서 네가 나아갈 때나 들어올 때나 지금부터 영원까지 지켜 주시리라."
+        }
+      ]
+    },
+    {
+      "id": "psalm_130",
+      "number": 130,
+      "vulgateNumber": 129,
+      "latinTitle": "De profundis clamavi ad te",
+      "title": "시편 130 (129)",
+      "subtitle": "깊은 구렁 속에서 — 고뇌 속의 부르짖음과 세상을 떠난 이들을 위한 기도",
+      "audioKey": "psalm_130",
+      "antiphon": "깊은 구렁 속에서 주님, 당신께 부르짖사오니, 주님, 제 소리를 들어주소서.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "깊은 구렁 속에서 주님, 당신께 부르짖나이다. 주님, 제 소리를 들어주소서. 제 애원의 소리에 당신 귀를 기울여 주소서."
+        },
+        {
+          "num": 2,
+          "text": "주님, 당신께서 죄악을 헤아리신다면, 주님, 감당할 자 누구이리이까? 그러나 당신께는 용서가 있기에 사람들이 당신을 경외하리이다."
+        },
+        {
+          "num": 3,
+          "text": "나는 주님을 기다리네, 내 영혼이 기다리네. 그분의 말씀을 나는 바라네. 파수꾼이 새벽을 기다리기보다 내 영혼이 주님을 더 기다리네."
+        },
+        {
+          "num": 4,
+          "text": "파수꾼이 새벽을 기다리기보다 이스라엘은 주님을 더 기다려라. 주님께는 자애가 있고 풍요로운 구원이 있네. 그분께서는 이스라엘을 모든 죄악에서 구원하시리라."
+        }
+      ]
+    }
+  ],
+  vi: [
+    {
+      "id": "psalm_91",
+      "number": 91,
+      "vulgateNumber": 90,
+      "latinTitle": "Qui habitat in adiutorio Altissimi",
+      "title": "Thánh Vịnh 91 (90)",
+      "subtitle": "Được che chở dưới cánh Đấng Tối Cao",
+      "audioKey": "psalm_91",
+      "antiphon": "Người truyền cho thiên sứ gìn giữ bạn trên mọi nẻo đường.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Hỡi người sống trong nơi ẩn náu của Đấng Tối Cao, và cư ngụ dưới bóng Đấng Toàn Năng, hãy thưa cùng Chúa: “Ngài là đồn lũy, là nơi con ẩn náu, là Thiên Chúa của con, Đấng con hết lòng tin tưởng”."
+        },
+        {
+          "num": 2,
+          "text": "Chính Người sẽ giải thoát bạn khỏi lưới thợ săn và khỏi dịch bệnh hiểm nghèo. Người lấy lông vũ che chở bạn, dưới cánh Người bạn tìm được nơi ẩn náu; lòng thành tín của Người là khiên mộc và giáp trụ."
+        },
+        {
+          "num": 3,
+          "text": "Bạn sẽ không sợ kinh hoàng ban đêm, hay tên bay ban ngày, cũng chẳng sợ dịch bệnh hoành hành trong bóng tối, hay tai ương tàn phá lúc giữa trưa."
+        },
+        {
+          "num": 4,
+          "text": "Dù ngàn người ngã xuống bên cạnh bạn, và vạn người gục bên tay phải, nhưng tai họa sẽ chẳng tới gần bạn. Bạn chỉ cần mở mắt nhìn là thấy kẻ dữ bị báo ứng."
+        },
+        {
+          "num": 5,
+          "text": "Bởi bạn đã nhận Chúa làm nơi ẩn náu, chọn Đấng Tối Cao làm chốn nương thân, nên sẽ không gặp điều ác hại, và tai ương chẳng bén mảng tới lều bạn."
+        },
+        {
+          "num": 6,
+          "text": "Vì Người truyền cho các thiên sứ gìn giữ bạn trên mọi nẻo đường. Các vị sẽ nâng đỡ bạn trên tay, kẻo chân bạn vấp phải đá."
+        },
+        {
+          "num": 7,
+          "text": "Bạn sẽ bước đi trên rắn lục và hổ mang, đạp lên sư tử và thuồng luồng."
+        },
+        {
+          "num": 8,
+          "text": "“Vì người đó gắn bó với Ta nên Ta sẽ giải thoát; Ta sẽ che chở vì người đó biết danh Ta. Khi kêu cầu Ta, Ta sẽ đáp lời; lúc gian nan, Ta ở bên cạnh, giải thoát và ban vinh quang. Ta sẽ cho hưởng trường thọ và thấy ơn cứu độ của Ta.”"
+        }
+      ]
+    },
+    {
+      "id": "psalm_23",
+      "number": 23,
+      "vulgateNumber": 22,
+      "latinTitle": "Dominus pascit me",
+      "title": "Thánh Vịnh 23 (22)",
+      "subtitle": "Chúa là Mục Tử chăn dắt tôi",
+      "audioKey": "psalm_23",
+      "antiphon": "Chúa là mục tử chăn dắt tôi, tôi chẳng thiếu thốn gì.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Chúa là mục tử chăn dắt tôi, tôi chẳng thiếu thốn gì. Trong đồng cỏ xanh tươi, Người cho tôi nằm nghỉ. Người đưa tôi tới dòng nước trong lành và bổ sức cho tâm hồn tôi."
+        },
+        {
+          "num": 2,
+          "text": "Người dẫn tôi trên đường ngay nẻo chính vì danh dự của Người. Dù qua lũng tối âm u, con sợ gì nguy khốn, vì có Chúa ở cùng: côn trượng Ngài bảo vệ khiến con vững dạ an tâm."
+        },
+        {
+          "num": 3,
+          "text": "Chúa dọn sẵn bàn tiệc cho con ngay trước mặt quân thù; đầu con, Chúa xức đượm dầu thơm, ly rượu con đầy tràn chan chứa."
+        },
+        {
+          "num": 4,
+          "text": "Lòng nhân hậu và tình thương Chúa ấp ủ tôi suốt cả cuộc đời, và tôi được ở đền nhà Chúa những ngày tháng thật dài lâu."
+        }
+      ]
+    },
+    {
+      "id": "psalm_51",
+      "number": 51,
+      "vulgateNumber": 50,
+      "latinTitle": "Miserere mei, Deus",
+      "title": "Thánh Vịnh 51 (50)",
+      "subtitle": "Miserere — Lòng thống hối và Lòng Thương Xót Chúa",
+      "audioKey": "psalm_51",
+      "antiphon": "Lạy Thiên Chúa, xin lấy lòng nhân hậu xót thương con.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Lạy Thiên Chúa, xin lấy lòng nhân hậu xót thương con, mở lượng hải hà xóa tội con đã phạm. Xin rửa con sạch hết lỗi lầm, tội lỗi con, xin Ngài thanh tẩy."
+        },
+        {
+          "num": 2,
+          "text": "Vâng, con biết tội mình đã phạm, lỗi lầm cứ ám ảnh ngày đêm. Con đắc tội với Chúa, với một mình Chúa, dám làm điều dữ trái mắt Ngài."
+        },
+        {
+          "num": 3,
+          "text": "Ngài ưa thích tâm hồn chân thật, dạy con thấu triệt sự khôn ngoan trong đáy lòng. Xin dùng cành hương thảo rảy nước thanh tẩy con, con sẽ được tinh tuyền; xin rửa con cho sạch, con sẽ trắng hơn tuyết."
+        },
+        {
+          "num": 4,
+          "text": "Xin cho con được nghe tiếng reo mừng hoan hỷ, để xương cốt bị Ngài nghiền nát được nhảy múa tưng bừng. Xin ngoảnh mặt đừng nhìn tội con phạm, và xóa hết mọi lỗi lầm trong con."
+        },
+        {
+          "num": 5,
+          "text": "Lạy Chúa Trời, xin tạo cho con một tấm lòng trong trắng, đổi mới tinh thần cho con nên chung thủy. Xin đừng nỡ đuổi con không cho gần Nhan Thánh, đừng cất khỏi lòng con Thánh Thần của Ngài."
+        },
+        {
+          "num": 6,
+          "text": "Xin ban lại cho con niềm vui vì được Ngài cứu độ, và lấy tinh thần quảng đại đỡ nâng con. Lạy Chúa, xin mở miệng con, cho con cất tiếng ngợi khen Ngài."
+        }
+      ]
+    },
+    {
+      "id": "psalm_121",
+      "number": 121,
+      "vulgateNumber": 120,
+      "latinTitle": "Levavi oculos meos in montes",
+      "title": "Thánh Vịnh 121 (120)",
+      "subtitle": "Ơn phù trợ đến từ Đức Chúa",
+      "audioKey": "psalm_121",
+      "antiphon": "Ơn phù trợ tôi đến từ Đức Chúa, Đấng dựng nên cả đất lẫn trời.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Tôi ngước mắt nhìn lên rặng núi: ơn phù trợ tôi đến từ đâu? Ơn phù trợ tôi đến từ Đức Chúa, Đấng dựng nên cả đất lẫn trời."
+        },
+        {
+          "num": 2,
+          "text": "Người chẳng để chân bạn xiêu té, Đấng gìn giữ bạn không ngủ gật bao giờ. Đấng gìn giữ Israel quả chẳng hề chợp mắt ngủ quên."
+        },
+        {
+          "num": 3,
+          "text": "Chính Chúa là Đấng gìn giữ bạn, Chúa là bóng mát che chở bên tay hữu bạn. Mặt trời sẽ không hại bạn ban ngày, và mặt trăng cũng chẳng hại chi ban đêm."
+        },
+        {
+          "num": 4,
+          "text": "Chúa gìn giữ bạn khỏi mọi điều bất hạnh, Người gìn giữ linh hồn bạn. Chúa gìn giữ bạn lúc ra đi cũng như lúc trở về, từ giờ đây cho đến muôn đời."
+        }
+      ]
+    },
+    {
+      "id": "psalm_130",
+      "number": 130,
+      "vulgateNumber": 129,
+      "latinTitle": "De profundis clamavi ad te",
+      "title": "Thánh Vịnh 130 (129)",
+      "subtitle": "De Profundis — Tiếng kêu từ vực sâu và cầu cho các tín hữu đã qua đời",
+      "audioKey": "psalm_130",
+      "antiphon": "Từ vực sâu con kêu lên Chúa; lạy Chúa, xin nghe tiếng con.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Từ vực sâu con kêu lên Chúa, lạy Chúa, xin thương nghe tiếng con! Dám xin Ngài lắng tai để ý nghe lời con tha thiết nguyện cầu."
+        },
+        {
+          "num": 2,
+          "text": "Ôi lạy Chúa, nếu Ngài chấp tội, nào có ai đứng vững được chăng? Nhưng Chúa vẫn rộng lòng tha thứ, để chúng con biết kính sợ Ngài."
+        },
+        {
+          "num": 3,
+          "text": "Mong đợi Chúa, tôi hết lòng mong đợi, cậy trông ở lời Người. Hồn tôi trông chờ Chúa còn hơn lính gác mong đợi rạng đông."
+        },
+        {
+          "num": 4,
+          "text": "Hơn lính gác mong đợi rạng đông, cậy trông Chúa đi, hỡi Israel! Bởi vì Chúa luôn luôn từ bi, và hằng rộng tay cứu chuộc. Chính Người sẽ cứu chuộc Israel khỏi mọi tội lỗi."
+        }
+      ]
+    }
+  ],
+  ml: [
+    {
+      "id": "psalm_91",
+      "number": 91,
+      "vulgateNumber": 90,
+      "latinTitle": "Qui habitat in adiutorio Altissimi",
+      "title": "സങ്കീർത്തനം 91 (90)",
+      "subtitle": "അത്യുന്നതന്റെ ചിറകുകൾക്കടിയിലെ സംരക്ഷണം",
+      "audioKey": "psalm_91",
+      "antiphon": "നിന്റെ എല്ലാ വഴികളിലും നിന്നെ കാത്തുസൂക്ഷിക്കാൻ അവിടുന്ന് തന്റെ ദൂതന്മാരോട് കല്പിക്കും.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "അത്യുന്നതന്റെ സങ്കേതത്തിൽ വസിക്കുകയും സർവ്വശക്തന്റെ തണലിൽ കഴിയുകയും ചെയ്യുന്നവൻ കർത്താവിനോടു പറയും: “എന്റെ അഭയവും എന്റെ കോട്ടയും ഞാൻ ആശ്രയിക്കുന്ന എന്റെ ദൈവവും” എന്ന്."
+        },
+        {
+          "num": 2,
+          "text": "വേടന്റെ കെണിയിൽനിന്നും മാരകമായ മഹാമാരിയിൽനിന്നും അവിടുന്ന് നിന്നെ രക്ഷിക്കും. തന്റെ തൂവലുകൾകൊണ്ട് അവിടുന്ന് നിന്നെ മറയ്ക്കും; അവിടുത്തെ ചിറകുകളുടെ കീഴിൽ നീ അഭയം തേടും; അവിടുത്തെ വിശ്വസ്തത നിനക്ക് പരിചയും കവചവുമാണ്."
+        },
+        {
+          "num": 3,
+          "text": "രാത്രിയിലെ ഭീകരതയെയോ പകൽ പറക്കുന്ന അമ്പിനെയോ ഇരുട്ടിൽ സഞ്ചരിക്കുന്ന മഹാമാരിയെയോ നട്ടുച്ചയ്ക്ക് സംഹരിക്കുന്ന ബാധയെയോ നീ ഭയപ്പെടുകയില്ല."
+        },
+        {
+          "num": 4,
+          "text": "നിന്റെ പാർശ്വത്തിൽ ആയിരം പേരും വലത്തുഭാഗത്ത് പതിനായിരം പേരും വീണേക്കാം; എന്നാൽ അത് നിന്നെ സമീപിക്കുകയില്ല. നീ കണ്ണുകൊണ്ട് നോക്കി ദുഷ്ടന്മാരുടെ പ്രതിഫലം കാണും."
+        },
+        {
+          "num": 5,
+          "text": "കർത്താവിനെ നീ നിന്റെ അഭയസ്ഥാനമാക്കുകയും അത്യുന്നതനെ നിന്റെ വാസസ്ഥലമാക്കുകയും ചെയ്തതിനാൽ ഒരു അനർത്ഥവും നിനക്ക് ഭവിക്കുകയില്ല; ഒരു ബാധയും നിന്റെ കൂടാരത്തെ സമീപിക്കുകയില്ല."
+        },
+        {
+          "num": 6,
+          "text": "നിന്റെ എല്ലാ വഴികളിലും നിന്നെ കാത്തുസൂക്ഷിക്കാൻ അവിടുന്ന് തന്റെ ദൂതന്മാരോട് കല്പിക്കും. നിന്റെ പാദം കല്ലിൽ തട്ടാതിരിക്കാൻ അവർ നിന്നെ കൈകളിൽ വഹിച്ചുകൊള്ളും."
+        },
+        {
+          "num": 7,
+          "text": "സിംഹത്തിന്മേലും അണലിമേലും നീ ചവിട്ടിനടക്കും; ബാലസിംഹത്തെയും സർപ്പത്തെയും നീ ചവിട്ടിമെതിക്കും."
+        },
+        {
+          "num": 8,
+          "text": "“അവൻ എന്നോട് സ്നേഹത്തിൽ ഒട്ടിനിൽക്കുന്നതിനാൽ ഞാൻ അവനെ രക്ഷിക്കും; എന്റെ നാമം അറിയുന്നതിനാൽ ഞാൻ അവനെ സംരക്ഷിക്കും. അവൻ എന്നെ വിളിച്ചപേക്ഷിക്കുമ്പോൾ ഞാൻ ഉത്തരമരുളും; കഷ്ടതയിൽ ഞാൻ അവനോടുകൂടെ ഉണ്ടായിരിക്കും; ഞാൻ അവനെ മോചിപ്പിക്കുകയും മഹത്വപ്പെടുത്തുകയും ചെയ്യും. ദീർഘായുസ്സുകൊണ്ട് ഞാൻ അവനെ തൃപ്തനാക്കുകയും എന്റെ രക്ഷ അവനു കാണിച്ചുകൊടുക്കുകയും ചെയ്യും.”"
+        }
+      ]
+    },
+    {
+      "id": "psalm_23",
+      "number": 23,
+      "vulgateNumber": 22,
+      "latinTitle": "Dominus pascit me",
+      "title": "സങ്കീർത്തനം 23 (22)",
+      "subtitle": "കർത്താവ് എന്റെ ഇടയനാകുന്നു",
+      "audioKey": "psalm_23",
+      "antiphon": "കർത്താവ് എന്റെ ഇടയനാകുന്നു; എനിക്കൊന്നിനും കുറവുണ്ടാകുകയില്ല.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "കർത്താവ് എന്റെ ഇടയനാകുന്നു; എനിക്കൊന്നിനും കുറവുണ്ടാകുകയില്ല. പച്ചയായ പുൽത്തകിടിയിൽ അവിടുന്ന് എന്നെ ശയിപ്പിക്കുന്നു; ശാന്തമായ ജലാശയത്തിലേക്ക് അവിടുന്ന് എന്നെ നയിക്കുന്നു; എന്റെ ആത്മാവിന് അവിടുന്ന് ഉന്മേഷം നൽകുന്നു."
+        },
+        {
+          "num": 2,
+          "text": "തന്റെ നാമത്തെപ്രതി അവിടുന്ന് എന്നെ നീതിയുടെ പാതയിലൂടെ നയിക്കുന്നു. മരണത്തിന്റെ നിഴൽവീണ താഴ്‌വരയിലൂടെയാണ് ഞാൻ നടക്കുന്നതെങ്കിലും ഞാൻ തിന്മയെ ഭയപ്പെടുകയില്ല; എന്തെന്നാൽ അങ്ങ് എന്നോടുകൂടെയുണ്ട്; അങ്ങയുടെ വടിയും ദണ്ഡും എനിക്ക് ആശ്വാസമേകുന്നു."
+        },
+        {
+          "num": 3,
+          "text": "എന്റെ ശത്രുക്കളുടെ മുമ്പിൽ അങ്ങ് എനിക്കായി ഒരു മേശ ഒരുക്കുന്നു; എന്റെ ശിരസ്സ് അങ്ങ് തൈലംകൊണ്ട് അഭിഷേകം ചെയ്യുന്നു; എന്റെ പാനപാത്രം കവിഞ്ഞൊഴുകുന്നു."
+        },
+        {
+          "num": 4,
+          "text": "എന്റെ ആയുസ്സിന്റെ ദിനങ്ങളത്രയും നന്മയും കരുണയും എന്നെ അനുഗമിക്കും; കർത്താവിന്റെ ആലയത്തിൽ ഞാൻ എന്നേക്കും വസിക്കും."
+        }
+      ]
+    },
+    {
+      "id": "psalm_51",
+      "number": 51,
+      "vulgateNumber": 50,
+      "latinTitle": "Miserere mei, Deus",
+      "title": "സങ്കീർത്തനം 51 (50)",
+      "subtitle": "മിസെരേരെ — അനുതാപവും ദൈവകരുണയും",
+      "audioKey": "psalm_51",
+      "antiphon": "ദൈവമേ, അങ്ങയുടെ കാരുണ്യത്തിനൊത്ത് എന്നോടു കനിയണമേ.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "ദൈവമേ, അങ്ങയുടെ കാരുണ്യത്തിനൊത്ത് എന്നോടു കനിയണമേ; അങ്ങയുടെ മഹത്തായ മനസ്സലിവിനൊത്ത് എന്റെ അതിക്രമങ്ങൾ മായ്ച്ചുകളയണമേ. എന്റെ അകൃത്യത്തിൽനിന്ന് എന്നെ പൂർണ്ണമായി കഴുകണമേ; എന്റെ പാപത്തിൽനിന്ന് എന്നെ ശുദ്ധീകരിക്കണമേ."
+        },
+        {
+          "num": 2,
+          "text": "എന്തെന്നാൽ എന്റെ അതിക്രമങ്ങൾ ഞാൻ അറിയുന്നു; എന്റെ പാപം എപ്പോഴും എന്റെ മുമ്പിലുണ്ട്. അങ്ങേയ്ക്കെതിരായി, അങ്ങേയ്ക്കു മാത്രമെതിരായി ഞാൻ പാപം ചെയ്തു; അങ്ങയുടെ ദൃഷ്ടിയിൽ തിന്മയായത് ഞാൻ പ്രവർത്തിച്ചു."
+        },
+        {
+          "num": 3,
+          "text": "അങ്ങ് അന്തരംഗത്തിൽ സത്യസന്ധത ആഗ്രഹിക്കുന്നു; എന്റെ ഹൃദയരഹസ്യത്തിൽ അങ്ങ് എനിക്ക് ജ്ഞാനം ഉപദേശിച്ചുതരുന്നു. സോപ്പാകൊണ്ട് എന്നെ ശുദ്ധീകരിക്കണമേ, ഞാൻ നിർമ്മലനാകും; എന്നെ കഴുകണമേ, ഞാൻ മഞ്ഞിനേക്കാൾ വെണ്മയുള്ളവനാകും."
+        },
+        {
+          "num": 4,
+          "text": "ആനന്ദവും സന്തോഷവും ഞാൻ കേൾക്കാനിടയാക്കണമേ; അങ്ങ് തകർത്ത അസ്ഥികൾ ആനന്ദിച്ചുല്ലസിക്കട്ടെ. എന്റെ പാപങ്ങളിൽനിന്ന് അങ്ങയുടെ മുഖം മറയ്ക്കണമേ; എന്റെ എല്ലാ അകൃത്യങ്ങളും മായ്ച്ചുകളയണമേ."
+        },
+        {
+          "num": 5,
+          "text": "ദൈവമേ, നിർമ്മലമായ ഒരു ഹൃദയം എന്നിൽ സൃഷ്ടിക്കണമേ; സ്ഥിരതയുള്ള ഒരു ആത്മാവിനെ എന്റെ ഉള്ളിൽ നവീകരിക്കണമേ. അങ്ങയുടെ സന്നിധിയിൽനിന്ന് എന്നെ തള്ളിക്കളയരുതേ; അങ്ങയുടെ പരിശുദ്ധാത്മാവിനെ എന്നിൽനിന്ന് എടുത്തുമാറ്റരുതേ."
+        },
+        {
+          "num": 6,
+          "text": "അങ്ങയുടെ രക്ഷയുടെ ആനന്ദം എനിക്ക് തിരികെത്തരണമേ; സന്നദ്ധതയുള്ള ആത്മാവിനാൽ എന്നെ താങ്ങിനിർത്തണമേ. കർത്താവേ, എന്റെ അധരങ്ങളെ തുറക്കണമേ; എന്റെ അധരം അങ്ങയുടെ സ്തുതി പ്രഘോഷിക്കും."
+        }
+      ]
+    },
+    {
+      "id": "psalm_121",
+      "number": 121,
+      "vulgateNumber": 120,
+      "latinTitle": "Levavi oculos meos in montes",
+      "title": "സങ്കീർത്തനം 121 (120)",
+      "subtitle": "എന്റെ സഹായം കർത്താവിൽനിന്നു വരുന്നു",
+      "audioKey": "psalm_121",
+      "antiphon": "ആകാശവും ഭൂമിയും സൃഷ്ടിച്ച കർത്താവിൽനിന്നാണ് എനിക്ക് സഹായം വരുന്നത്.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "ഞാൻ പർവ്വതങ്ങളിലേക്ക് കണ്ണുകൾ ഉയർത്തുന്നു; എനിക്ക് സഹായം എവിടെനിന്നു വരും? ആകാശവും ഭൂമിയും സൃഷ്ടിച്ച കർത്താവിൽനിന്നാണ് എനിക്ക് സഹായം വരുന്നത്."
+        },
+        {
+          "num": 2,
+          "text": "നിന്റെ പാദം വഴുതുവാൻ അവിടുന്ന് സമ്മതിക്കുകയില്ല; നിന്നെ കാക്കുന്നവൻ മയങ്ങുകയില്ല. ഇതാ, ഇസ്രായേലിന്റെ കാവൽക്കാരൻ മയങ്ങുകയോ ഉറങ്ങുകയോ ഇല്ല."
+        },
+        {
+          "num": 3,
+          "text": "കർത്താവാണ് നിന്റെ കാവൽക്കാരൻ; നിന്റെ വലത്തുഭാഗത്ത് കർത്താവ് നിനക്ക് തണലായി നിൽക്കുന്നു. പകൽ സൂര്യനോ രാത്രി ചന്ദ്രനോ നിന്നെ ഉപദ്രവിക്കുകയില്ല."
+        },
+        {
+          "num": 4,
+          "text": "എല്ലാ തിന്മകളിലുംനിന്ന് കർത്താവ് നിന്നെ കാത്തുകൊള്ളും; അവിടുന്ന് നിന്റെ ജീവനെ സംരക്ഷിക്കും. നിന്റെ വ്യാപാരങ്ങളെ ഇന്നുമുതൽ എന്നേക്കും കർത്താവ് കാത്തുസൂക്ഷിക്കും."
+        }
+      ]
+    },
+    {
+      "id": "psalm_130",
+      "number": 130,
+      "vulgateNumber": 129,
+      "latinTitle": "De profundis clamavi ad te",
+      "title": "സങ്കീർത്തനം 130 (129)",
+      "subtitle": "അഗാധത്തിൽനിന്ന് — കഷ്ടതയിലും മരിച്ചവർക്കുവേണ്ടിയുമുള്ള നിലവിളി",
+      "audioKey": "psalm_130",
+      "antiphon": "കർത്താവേ, അഗാധത്തിൽനിന്ന് ഞാൻ അങ്ങയെ വിളിച്ചപേക്ഷിക്കുന്നു; കർത്താവേ, എന്റെ ശബ്ദം കേൾക്കണമേ.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "കർത്താവേ, അഗാധത്തിൽനിന്ന് ഞാൻ അങ്ങയെ വിളിച്ചപേക്ഷിക്കുന്നു; കർത്താവേ, എന്റെ ശബ്ദം കേൾക്കണമേ. എന്റെ യാചനയുടെ സ്വരത്തിലേക്ക് അങ്ങയുടെ കാതുകൾ ശ്രദ്ധയുള്ളതായിരിക്കട്ടെ."
+        },
+        {
+          "num": 2,
+          "text": "കർത്താവേ, അങ്ങ് കുറ്റങ്ങൾ കണക്കിട്ടാൽ കർത്താവേ, ആർക്കു പിടിച്ചുനിൽക്കാനാവും? എന്നാൽ അങ്ങയെ ഭയപ്പെടേണ്ടതിന് അങ്ങയുടെ പക്കൽ പാപമോചനമുണ്ട്."
+        },
+        {
+          "num": 3,
+          "text": "ഞാൻ കർത്താവിനായി കാത്തിരിക്കുന്നു, എന്റെ ആത്മാവ് കാത്തിരിക്കുന്നു; അവിടുത്തെ വചനത്തിൽ ഞാൻ പ്രത്യാശ വയ്ക്കുന്നു. പ്രഭാതത്തിനായി കാത്തിരിക്കുന്ന കാവൽക്കാരെക്കാൾ അധികമായി എന്റെ ആത്മാവ് കർത്താവിനായി കാത്തിരിക്കുന്നു."
+        },
+        {
+          "num": 4,
+          "text": "ഇസ്രായേൽ കർത്താവിൽ പ്രത്യാശ വയ്ക്കട്ടെ; എന്തെന്നാൽ കർത്താവിന്റെ പക്കൽ കാരുണ്യവും സമൃദ്ധമായ വീണ്ടെടുപ്പുമുണ്ട്. അവിടുന്ന് ഇസ്രായേലിനെ അതിന്റെ എല്ലാ അകൃത്യങ്ങളിൽനിന്നും വീണ്ടെടുക്കും."
+        }
+      ]
+    }
+  ],
+  id: [
+    {
+      "id": "psalm_91",
+      "number": 91,
+      "vulgateNumber": 90,
+      "latinTitle": "Qui habitat in adiutorio Altissimi",
+      "title": "Mazmur 91 (90)",
+      "subtitle": "Perlindungan di bawah sayap Yang Mahatinggi",
+      "audioKey": "psalm_91",
+      "antiphon": "Ia akan memerintahkan malaikat-malaikat-Nya untuk menjaga engkau di segala jalanmu.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Orang yang duduk dalam lindungan Yang Mahatinggi dan bermalam dalam naungan Yang Mahakuasa akan berkata kepada Tuhan: «Tempat perlindunganku dan kubu pertahananku, Allahku, yang kupercayai»."
+        },
+        {
+          "num": 2,
+          "text": "Sungguh, Dialah yang akan melepaskan engkau dari jerat penangkap burung, dari penyakit sampar yang busuk. Dengan kepak-Nya Ia akan menudungi engkau, di bawah sayap-Nya engkau akan berlindung, kesetiaan-Nya ialah perisai dan pagar tembok."
+        },
+        {
+          "num": 3,
+          "text": "Engkau tak usah takut terhadap kedahsyatan malam, terhadap panah yang terbang di waktu siang, terhadap penyakit sampar yang berjalan di dalam gelap, terhadap penyakit menular yang mengamuk di waktu petang."
+        },
+        {
+          "num": 4,
+          "text": "Walau seribu orang rebah di sisimu, dan sepuluh ribu di sebelah kananmu, tetapi itu tidak akan menimpamu. Engkau hanya menontonnya dengan matamu sendiri dan melihat pembalasan terhadap orang-orang fasik."
+        },
+        {
+          "num": 5,
+          "text": "Sebab Tuhan ialah tempat perlindunganmu, Yang Mahatinggi telah kaubuat tempat perteduhanmu, malapetaka tidak akan menimpa kamu, dan tulah tidak akan mendekat kepada kemahmu."
+        },
+        {
+          "num": 6,
+          "text": "Sebab malaikat-malaikat-Nya akan diperintahkan-Nya kepadamu untuk menjaga engkau di segala jalanmu. Mereka akan menatang engkau di atas tangannya, supaya kakimu jangan terantuk kepada batu."
+        },
+        {
+          "num": 7,
+          "text": "Singa dan ular tedung akan kaulangkahi, engkau akan menginjak anak singa dan ular naga."
+        },
+        {
+          "num": 8,
+          "text": "«Sungguh, hatinya melekat kepada-Ku, maka Aku akan meluputkannya, Aku akan membentenginya, sebab ia mengenal nama-Ku. Bila ia berseru kepada-Ku, Aku akan menjawab, Aku akan menyertai dia dalam kesesakan, Aku akan meluputkannya dan memuliakannya. Dengan panjang umur akan Kukenyangkan dia, dan akan Kuperlihatkan kepadanya keselamatan dari-Ku.»"
+        }
+      ]
+    },
+    {
+      "id": "psalm_23",
+      "number": 23,
+      "vulgateNumber": 22,
+      "latinTitle": "Dominus pascit me",
+      "title": "Mazmur 23 (22)",
+      "subtitle": "Tuhan adalah Gembalaku",
+      "audioKey": "psalm_23",
+      "antiphon": "Tuhan adalah gembalaku, takkan kekurangan aku.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Tuhan adalah gembalaku, takkan kekurangan aku. Ia membaringkan aku di padang yang berumput hijau, Ia membimbing aku ke air yang tenang; Ia menyegarkan jiwaku."
+        },
+        {
+          "num": 2,
+          "text": "Ia menuntun aku di jalan yang benar oleh karena nama-Nya. Sekalipun aku berjalan dalam lembah kekelaman, aku tidak takut bahaya, sebab Engkau besertaku; gada-Mu dan tongkat-Mu, itulah yang menghibur aku."
+        },
+        {
+          "num": 3,
+          "text": "Engkau menyediakan hidangan bagiku, di hadapan lawanku; Engkau mengurapi kepalaku dengan minyak; pialaku penuh melimpah."
+        },
+        {
+          "num": 4,
+          "text": "Kebajikan dan kemurahan belaka akan mengikuti aku, seumur hidupku; dan aku akan diam dalam rumah Tuhan sepanjang masa."
+        }
+      ]
+    },
+    {
+      "id": "psalm_51",
+      "number": 51,
+      "vulgateNumber": 50,
+      "latinTitle": "Miserere mei, Deus",
+      "title": "Mazmur 51 (50)",
+      "subtitle": "Miserere — Pertobatan dan Kerahiman Allah",
+      "audioKey": "psalm_51",
+      "antiphon": "Kasihanilah aku, ya Allah, menurut kasih setia-Mu.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Kasihanilah aku, ya Allah, menurut kasih setia-Mu, hapuskanlah pelanggaranku menurut rahmat-Mu yang besar! Bersihkanlah aku seluruhnya dari kesalahanku, dan tahirkanlah aku dari dosaku!"
+        },
+        {
+          "num": 2,
+          "text": "Sebab aku sendiri sadar akan pelanggaranku, aku senantiasa bergumul dengan dosaku. Terhadap Engkau, terhadap Engkau sajalah aku telah berdosa dan melakukan apa yang Kauanggap jahat."
+        },
+        {
+          "num": 3,
+          "text": "Sesungguhnya, Engkau berkenan akan kebenaran dalam batin, dan dengan diam-diam Engkau memberitahukan hikmat kepadaku. Bersihkanlah aku dari pada dosaku dengan hisop, maka aku menjadi tahir, basuhlah aku, maka aku menjadi lebih putih dari salju!"
+        },
+        {
+          "num": 4,
+          "text": "Biarlah aku mendengar kegirangan dan sukacita, biarlah tulang yang Kauremukkan bersorak-sorak kembali! Sembunyikanlah wajah-Mu terhadap dosaku, hapuskanlah segala kesalahanku!"
+        },
+        {
+          "num": 5,
+          "text": "Jadikanlah hatiku tahir, ya Allah, dan perbaharuilah batinku dengan roh yang teguh! Janganlah membuang aku dari hadapan-Mu, dan janganlah mengambil roh-Mu yang kudus dari padaku!"
+        },
+        {
+          "num": 6,
+          "text": "Bangkitkanlah kembali padaku kegirangan karena selamat yang dari pada-Mu, dan lengkapilah aku dengan roh yang rela! Ya Tuhan, bukalah bibirku, supaya mulutku memberitakan puji-pujian kepada-Mu!"
+        }
+      ]
+    },
+    {
+      "id": "psalm_121",
+      "number": 121,
+      "vulgateNumber": 120,
+      "latinTitle": "Levavi oculos meos in montes",
+      "title": "Mazmur 121 (120)",
+      "subtitle": "Pertolonganku ialah dari Tuhan",
+      "audioKey": "psalm_121",
+      "antiphon": "Pertolonganku ialah dari Tuhan, yang menjadikan langit dan bumi.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Aku melayangkan mataku ke gunung-gunung; dari manakah akan datang pertolonganku? Pertolonganku ialah dari Tuhan, yang menjadikan langit dan bumi."
+        },
+        {
+          "num": 2,
+          "text": "Ia takkan membiarkan kakimu goyah, Penjagamu tidak akan terlelap. Sesungguhnya tidak terlelap dan tidak tertidur Penjaga Israel."
+        },
+        {
+          "num": 3,
+          "text": "Tuhanlah Penjagamu, Tuhanlah naunganmu di sebelah tangan kananmu. Matahari tidak menyakiti engkau pada waktu siang, atau bulan pada waktu malam."
+        },
+        {
+          "num": 4,
+          "text": "Tuhan akan menjaga engkau terhadap segala kecelakaan; Ia akan menjaga nyawamu. Tuhan akan menjaga keluar masukmu, dari sekarang sampai selama-lamanya."
+        }
+      ]
+    },
+    {
+      "id": "psalm_130",
+      "number": 130,
+      "vulgateNumber": 129,
+      "latinTitle": "De profundis clamavi ad te",
+      "title": "Mazmur 130 (129)",
+      "subtitle": "De Profundis — Seruan dari jurang kesesakan dan bagi arwah",
+      "audioKey": "psalm_130",
+      "antiphon": "Dari jurang yang dalam aku berseru kepada-Mu, ya Tuhan; Tuhan, dengarkanlah suaraku.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Dari jurang yang dalam aku berseru kepada-Mu, ya Tuhan! Tuhan, dengarkanlah suaraku! Biarlah telinga-Mu menaruh perhatian kepada suara permohonanku."
+        },
+        {
+          "num": 2,
+          "text": "Jika Engkau, ya Tuhan, mengingat-ingat kesalahan-kesalahan, Tuhan, siapakah yang dapat tahan? Tetapi pada-Mu ada pengampunan, supaya Engkau ditakuti orang."
+        },
+        {
+          "num": 3,
+          "text": "Aku menanti-nantikan Tuhan, jiwaku menanti-nanti, dan aku mengharapkan firman-Nya. Jiwaku mengharapkan Tuhan lebih dari pada pengawal mengharapkan pagi."
+        },
+        {
+          "num": 4,
+          "text": "Berharaplah kepada Tuhan, hai Israel! Sebab pada Tuhan ada kasih setia, dan Ia banyak kali membebaskan. Dialah yang akan membebaskan Israel dari segala kesalahannya."
+        }
+      ]
+    }
+  ],
+  sw: [
+    {
+      "id": "psalm_91",
+      "number": 91,
+      "vulgateNumber": 90,
+      "latinTitle": "Qui habitat in adiutorio Altissimi",
+      "title": "Zaburi 91 (90)",
+      "subtitle": "Ulinzi chini ya mabawa ya Aliye Juu",
+      "audioKey": "psalm_91",
+      "antiphon": "Atawaagiza malaika zake wakulinde katika njia zako zote.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Aketiye mahali pa siri pake Aliye Juu, na kukaa katika uvuli wake Mwenyezi, atasema juu ya Bwana: «Kimbilio langu na ngome yangu, Mungu wangu ninayemtumaini»."
+        },
+        {
+          "num": 2,
+          "text": "Maana Yeye atakuokoa na mtego wa mwindaji, na katika tauni iharibuyo. Kwa manyoya yake atakufunika, chini ya mbawa zake utapata kimbilio; uaminifu wake ni ngao na kigao."
+        },
+        {
+          "num": 3,
+          "text": "Hutaogopa hofu ya usiku, wala mshale urukao mchana, wala tauni ipitayo gizani, wala uharibifu uharibuo adhuhuri."
+        },
+        {
+          "num": 4,
+          "text": "Ijapo watu elfu wataanguka ubavuni pako, na kumi elfu mkono wako wa kuume, lakini haitakukaribia wewe. Utatazama tu kwa macho yako na kuona malipo ya waovu."
+        },
+        {
+          "num": 5,
+          "text": "Kwa kuwa umemfanya Bwana kuwa kimbilio lako, na Aliye Juu kuwa makao yako, mabaya hayatakupata wewe, wala tauni haitakaribia hema yako."
+        },
+        {
+          "num": 6,
+          "text": "Kwa maana atakuagizia malaika zake wakulinde katika njia zako zote. Mikononi mwao watakuchukua, usije ukajikwaa mguu wako katika jiwe."
+        },
+        {
+          "num": 7,
+          "text": "Utakanyaga simba na nyoka, mwana-simba na joka utawaseta kwa miguu."
+        },
+        {
+          "num": 8,
+          "text": "«Kwa kuwa ameshikamana nami kwa upendo, nitamwokoa; nitamlinda kwa kuwa amelijua jina langu. Ataniita nami nitamwitikia; nitakuwa pamoja naye taabuni, nitamwokoa na kumtukuza. Kwa siku nyingi nitamshibisha, nami nitamwonyesha wokovu wangu.»"
+        }
+      ]
+    },
+    {
+      "id": "psalm_23",
+      "number": 23,
+      "vulgateNumber": 22,
+      "latinTitle": "Dominus pascit me",
+      "title": "Zaburi 23 (22)",
+      "subtitle": "Bwana ndiye Mchungaji wangu",
+      "audioKey": "psalm_23",
+      "antiphon": "Bwana ndiye mchungaji wangu, sitapungukiwa na kitu.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Bwana ndiye mchungaji wangu, sitapungukiwa na kitu. Katika malisho ya majani mabichi hunilaza, kando ya maji ya utulivu huniongoza. Hunihuisha nafsi yangu."
+        },
+        {
+          "num": 2,
+          "text": "Huniongoza katika njia za haki kwa ajili ya jina lake. Naam, nijapopita kati ya bonde la uvuli wa mauti, sitaogopa mabaya; kwa maana Wewe upo pamoja nami; fimbo yako na gongo lako vyanifariji."
+        },
+        {
+          "num": 3,
+          "text": "Waandaa meza mbele yangu, machoni pa watesi wangu. Umenipaka mafuta kichwani pangu, na kikombe changu kinafurika."
+        },
+        {
+          "num": 4,
+          "text": "Hakika wema na fadhili zitanifuata siku zote za maisha yangu, nami nitakaa nyumbani mwa Bwana milele."
+        }
+      ]
+    },
+    {
+      "id": "psalm_51",
+      "number": 51,
+      "vulgateNumber": 50,
+      "latinTitle": "Miserere mei, Deus",
+      "title": "Zaburi 51 (50)",
+      "subtitle": "Miserere — Toba na Huruma ya Mungu",
+      "audioKey": "psalm_51",
+      "antiphon": "Ee Mungu, unirehemu sawasawa na fadhili zako.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Ee Mungu, unirehemu sawasawa na fadhili zako; kiasi cha wingi wa rehema zako, uyafute makosa yangu. Unioshe kabisa na uovu wangu, unitakase dhambi zangu."
+        },
+        {
+          "num": 2,
+          "text": "Maana nimejua mimi makosa yangu, na dhambi yangu i mbele yangu daima. Nimekutenda dhambi Wewe peke yako, na kufanya maovu mbele za macho yako."
+        },
+        {
+          "num": 3,
+          "text": "Tazama, wapendezwa na kweli iliyo moyoni; nawe utanijulisha hekima kwa siri. Unisafishe kwa hisopo nami nitakuwa safi; unioshe, nami nitakuwa mweupe kuliko theluji."
+        },
+        {
+          "num": 4,
+          "text": "Unifanye kusikia furaha na shangwe, mifupa uliyoiponda ifurahi. Ufumbie macho dhambi zangu, uzifute hatia zangu zote."
+        },
+        {
+          "num": 5,
+          "text": "Ee Mungu, uniumbie moyo safi, uifanye upya roho iliyotulia ndani yangu. Usinitenge na uso wako, wala roho yako mtakatifu usiniondolee."
+        },
+        {
+          "num": 6,
+          "text": "Unirudishie furaha ya wokovu wako, unitegemeze kwa roho ya wepesi. Ee Bwana, uifumbue midomo yangu, na kinywa changu kitazinena sifa zako."
+        }
+      ]
+    },
+    {
+      "id": "psalm_121",
+      "number": 121,
+      "vulgateNumber": 120,
+      "latinTitle": "Levavi oculos meos in montes",
+      "title": "Zaburi 121 (120)",
+      "subtitle": "Msaada wangu u katika Bwana",
+      "audioKey": "psalm_121",
+      "antiphon": "Msaada wangu u katika Bwana, aliyezifanya mbingu na nchi.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Nitayainua macho yangu niitazame milima: msaada wangu utatoka wapi? Msaada wangu u katika Bwana, aliyezifanya mbingu na nchi."
+        },
+        {
+          "num": 2,
+          "text": "Asiuache mguu wako usogezwe; asisinzie akulindaye. Tazama, yeye aliye mlinzi wa Israeli hatasinzia wala hatalala usingizi."
+        },
+        {
+          "num": 3,
+          "text": "Bwana ndiye mlinzi wako, Bwana ni uvuli kwako mkono wako wa kuume. Jua halitakupiga mchana, wala mwezi wakati wa usiku."
+        },
+        {
+          "num": 4,
+          "text": "Bwana atakulinda na mabaya yote, atailinda nafsi yako. Bwana atakulinda utokapo na uingiapo, tangu sasa na hata milele."
+        }
+      ]
+    },
+    {
+      "id": "psalm_130",
+      "number": 130,
+      "vulgateNumber": 129,
+      "latinTitle": "De profundis clamavi ad te",
+      "title": "Zaburi 130 (129)",
+      "subtitle": "De Profundis — Kilio kutoka vilindini na kwa ajili ya marehemu",
+      "audioKey": "psalm_130",
+      "antiphon": "Kutoka vilindini nimekulilia, Ee Bwana; Bwana, uisikie sauti yangu.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Kutoka vilindini nimekulilia, Ee Bwana; Ee Bwana, uisikie sauti yangu! Masikio yako na yaisikilize sauti ya dua zangu."
+        },
+        {
+          "num": 2,
+          "text": "Bwana, kama Wewe ungehesabu maovu, Ee Bwana, nani angesimama? Lakini kwako kuna msamaha, ili Wewe uogopwe."
+        },
+        {
+          "num": 3,
+          "text": "Nimemngoja Bwana, roho yangu imengoja, na neno lake nimelitumainia. Nafsi yangu inamngoja Bwana kuliko walinzi wangojavyo asubuhi."
+        },
+        {
+          "num": 4,
+          "text": "Ee Israeli, umtarajie Bwana; maana kwa Bwana kuna fadhili, na kwake kuna ukombozi mwingi. Yeye atamkomboa Israeli na maovu yake yote."
+        }
+      ]
+    }
+  ],
+  hr: [
+    {
+      "id": "psalm_91",
+      "number": 91,
+      "vulgateNumber": 90,
+      "latinTitle": "Qui habitat in adiutorio Altissimi",
+      "title": "Psalam 91 (90)",
+      "subtitle": "Zaštita pod krilima Svevišnjega",
+      "audioKey": "psalm_91",
+      "antiphon": "Anđelima svojim zapovjedi za tebe da te čuvaju na svim putovima tvojim.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Ti što prebivaš pod zaštitom Svevišnjega, što počivaš u sjeni Svemogućega, reci Gospodinu: «Utočište moje i utvrdo moja, Bože moj u koga se uzdam!»"
+        },
+        {
+          "num": 2,
+          "text": "Jer on će te osloboditi od zamke ptičarske, od kuge pogubne. Svojim će te krilima zaštititi i pod njegova ćeš se krila skloniti: vjernost je njegova štit i obrana."
+        },
+        {
+          "num": 3,
+          "text": "Nećeš se bojati strašila noćnoga ni strelice što leti danju, ni kuge što se šulja kroz tmine, ni pošasti što pustoši o podne."
+        },
+        {
+          "num": 4,
+          "text": "Past će tisuća pokraj tebe i deset tisuća s desne tvoje, ali tebi se neće približiti. Tek što okom pogledaš, već ćeš vidjeti plaću grešnika."
+        },
+        {
+          "num": 5,
+          "text": "Jer Gospodin je utočište tvoje, Svevišnjega si izabrao za okrilje svoje. Neće te snaći nesreća, nevolja se neće prikučiti šatoru tvojemu."
+        },
+        {
+          "num": 6,
+          "text": "Jer anđelima svojim zapovjedi da te čuvaju na svim putovima tvojim. Na rukama će te nositi da se ne spotakneš o kamen."
+        },
+        {
+          "num": 7,
+          "text": "Nogom ćeš gaziti lava i ljuticu, zgazit ćeš lavića i zmaja."
+        },
+        {
+          "num": 8,
+          "text": "«Izbavit ću ga jer me ljubi, zaštitit ću ga jer poznaje ime moje. Zazvat će me, a ja ću ga uslišati, s njim ću biti u nevolji, spasit ću ga i proslaviti. Nasitit ću ga danima mnogim, pokazat ću mu spasenje svoje.»"
+        }
+      ]
+    },
+    {
+      "id": "psalm_23",
+      "number": 23,
+      "vulgateNumber": 22,
+      "latinTitle": "Dominus pascit me",
+      "title": "Psalam 23 (22)",
+      "subtitle": "Gospodin je pastir moj",
+      "audioKey": "psalm_23",
+      "antiphon": "Gospodin je pastir moj: ni u čem ja ne oskudijevam.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Gospodin je pastir moj: ni u čem ja ne oskudijevam; na poljanama zelenim on mi daje odmora. Na vrutke me tihane vodi i krijepi dušu moju."
+        },
+        {
+          "num": 2,
+          "text": "Stazama pravim on me upravlja radi imena svojega. Pa da mi je i dolinom smrti proći, zla se ne bojim, jer si ti sa mnom: tvoj štap i palica tvoja utjeha su meni."
+        },
+        {
+          "num": 3,
+          "text": "Trpezu preda mnom prostireš na oči dušmanima mojim. Uljem mi glavu mažeš, čaša se moja prelijeva."
+        },
+        {
+          "num": 4,
+          "text": "Dobrota i milost pratit će mene sve dane života moga. U Gospodnjem ću domu prebivati kroz dane mnoge."
+        }
+      ]
+    },
+    {
+      "id": "psalm_51",
+      "number": 51,
+      "vulgateNumber": 50,
+      "latinTitle": "Miserere mei, Deus",
+      "title": "Psalam 51 (50)",
+      "subtitle": "Miserere — Pokajanje i Božje milosrđe",
+      "audioKey": "psalm_51",
+      "antiphon": "Smiluj mi se, Bože, po milosrđu svome.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Smiluj mi se, Bože, po milosrđu svome, po velikom smilovanju izbriši moje bezakonje! Operi me svega od moje krivice, od grijeha me moga očisti!"
+        },
+        {
+          "num": 2,
+          "text": "Bezakonje svoje priznajem, grijeh je moj svagda preda mnom. Tebi, samom tebi ja sam zgriješio i učinio što je zlo pred tobom."
+        },
+        {
+          "num": 3,
+          "text": "Evo, ti ljubiš srce iskreno, u dubini duše učiš me mudrosti. Poškropi me izopom da se očistim, operi me, i bit ću bjelji od snijega!"
+        },
+        {
+          "num": 4,
+          "text": "Objavi mi radost i veselje, nek se obraduju kosti satrvene! Odvrati lice od grijeha mojih, izbriši svu moju krivicu!"
+        },
+        {
+          "num": 5,
+          "text": "Čisto srce stvori mi, Bože, i duh postojan obnovi u meni! Ne odbaci me od lica svojega i svoga svetog duha ne oduzmi od mene!"
+        },
+        {
+          "num": 6,
+          "text": "Vrati mi radost svoga spasenja i učvrsti me duhom spremnim! Otvori, Gospodine, usne moje, i usta će moja navješćivati hvalu tvoju."
+        }
+      ]
+    },
+    {
+      "id": "psalm_121",
+      "number": 121,
+      "vulgateNumber": 120,
+      "latinTitle": "Levavi oculos meos in montes",
+      "title": "Psalam 121 (120)",
+      "subtitle": "Pomoć je moja od Gospodina",
+      "audioKey": "psalm_121",
+      "antiphon": "Pomoć je moja od Gospodina koji stvori nebo i zemlju.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "K brdima oči svoje uzdižem: odakle će mi doći pomoć? Pomoć je moja od Gospodina koji stvori nebo i zemlju."
+        },
+        {
+          "num": 2,
+          "text": "Tvojoj nozi on posrnuti ne da i neće zadrijemati onaj što te čuva. Ne, ne drijema i ne spava onaj što čuva Izraela."
+        },
+        {
+          "num": 3,
+          "text": "Gospodin je čuvar tvoj, Gospodin je zasjen tvoj s desne tvoje! Neće ti sunce nauditi danju ni mjesec noću."
+        },
+        {
+          "num": 4,
+          "text": "Čuvao te Gospodin od zla svakoga, čuvao dušu tvoju! Čuvao Gospodin tvoj izlazak i povratak odsada dovijeka."
+        }
+      ]
+    },
+    {
+      "id": "psalm_130",
+      "number": 130,
+      "vulgateNumber": 129,
+      "latinTitle": "De profundis clamavi ad te",
+      "title": "Psalam 130 (129)",
+      "subtitle": "De Profundis — Vapaj iz dubine i za pokojne",
+      "audioKey": "psalm_130",
+      "antiphon": "Iz dubine vapijem tebi, Gospodine: Gospodine, usliši glas moj!",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Iz dubine vapijem tebi, Gospodine: Gospodine, usliši glas moj! Neka pazi uho tvoje na glas moga vapaja!"
+        },
+        {
+          "num": 2,
+          "text": "Ako se, Gospodine, grijeha budeš spominjao, Gospodine, tko će opstati? Al' u tebe je praštanje, da bi te se bojali."
+        },
+        {
+          "num": 3,
+          "text": "U Gospodina ja se uzdam, duša se moja u njegovu uzda riječ. Duša moja čeka Gospodina više no zoru straža noćna."
+        },
+        {
+          "num": 4,
+          "text": "Više no zoru straža noćna nek Izrael čeka Gospodina. Jer je u Gospodina milosrđe i obilno je u njega otkupljenje; on će otkupiti Izraela od svih grijeha njegovih."
+        }
+      ]
+    }
+  ],
+  ht: [
+    {
+      "id": "psalm_91",
+      "number": 91,
+      "vulgateNumber": 90,
+      "latinTitle": "Qui habitat in adiutorio Altissimi",
+      "title": "Sòm 91 (90)",
+      "subtitle": "Pwoteksyon anba zèl Bondye ki anwo nèt la",
+      "audioKey": "psalm_91",
+      "antiphon": "Li bay zanj li yo lòd pou yo veye sou ou nan tout chemen ou yo.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Moun ki rete anba pwoteksyon Bondye ki anwo nèt la, ki poze nan lonbraj Toutpuisan an, li di Granmèt la: «Ou se refij mwen ak fòtrès mwen, Bondye mwen, nan ou mwen mete konfyans mwen!»"
+        },
+        {
+          "num": 2,
+          "text": "Se li menm k'ap delivre ou anba pyèj chasè a, ak anba maladi k'ap detwi a. L'ap kouvri ou ak plim zèl li, anba zèl li w'ap jwenn refij; fidelite li se yon boukliye ak yon zam pwoteksyon."
+        },
+        {
+          "num": 3,
+          "text": "Ou p'ap pè laperèz lannwit, ni flèch k'ap vole lajounen, ni maladi k'ap mache nan fènwa, ni epidemi k'ap fè ravaj gwo midi."
+        },
+        {
+          "num": 4,
+          "text": "Mil moun mèt tonbe bò kote ou, dimil adwat ou, sa p'ap rive sou ou. W'ap sèlman gade ak je ou epi w'ap wè rekonpans mechan yo."
+        },
+        {
+          "num": 5,
+          "text": "Paske ou pran Granmèt la pou refij ou, ou fè Bondye ki anwo nèt la tounen abri ou, okenn malè p'ap rive ou, okenn kalamite p'ap pwoche bò tant ou."
+        },
+        {
+          "num": 6,
+          "text": "Paske li bay zanj li yo lòd pou ou, pou yo veye sou ou nan tout chemen ou yo. Y'ap pote ou sou men yo, pou pye ou pa konyen sou wòch."
+        },
+        {
+          "num": 7,
+          "text": "W'ap mache sou koulèv ak vipè, w'ap pile lyon ak dragon anba pye ou."
+        },
+        {
+          "num": 8,
+          "text": "«Paske li atache ak mwen, m'ap delivre li; m'ap pwoteje li paske li konnen non mwen. L'ap rele mwen epi m'ap reponn li; m'ap avèk li nan tribilasyon, m'ap delivre li epi m'ap ba li glwa. M'ap ba li lavi ki long epi m'ap fè li wè delivrans mwen an.»"
+        }
+      ]
+    },
+    {
+      "id": "psalm_23",
+      "number": 23,
+      "vulgateNumber": 22,
+      "latinTitle": "Dominus pascit me",
+      "title": "Sòm 23 (22)",
+      "subtitle": "Granmèt la se Bèje mwen",
+      "audioKey": "psalm_23",
+      "antiphon": "Granmèt la se bèje mwen, mwen p'ap manke anyen.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Granmèt la se bèje mwen: mwen p'ap manke anyen. Nan savann zèb vèt li fè mwen kouche; li mennen mwen bò dlo ki trankil, li remonte nanm mwen."
+        },
+        {
+          "num": 2,
+          "text": "Li kondui mwen nan chemen ki dwat poutèt non li. Menm si m'ap mache nan ravin fènwa lanmò a, mwen p'ap pè okenn mal, paske ou la avèk mwen: baton ou ak bwa ou se yo ki ban mwen kouraj."
+        },
+        {
+          "num": 3,
+          "text": "Ou pare yon tab devan mwen anfas lènmi mwen yo; ou vide lwil santi bon sou tèt mwen, gode mwen plen ap debòde."
+        },
+        {
+          "num": 4,
+          "text": "Wi, bonte ak gras ap suiv mwen chak jou nan lavi mwen, epi m'ap rete nan kay Granmèt la pou tout tan."
+        }
+      ]
+    },
+    {
+      "id": "psalm_51",
+      "number": 51,
+      "vulgateNumber": 50,
+      "latinTitle": "Miserere mei, Deus",
+      "title": "Sòm 51 (50)",
+      "subtitle": "Miserere — Repantans ak Mizèrikòd Bondye",
+      "audioKey": "psalm_51",
+      "antiphon": "Gen pitye pou mwen, Bondye, dapre bonte ou.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Gen pitye pou mwen, Bondye, dapre bonte ou; dapre gwo mizèrikòd ou a, efase fòt mwen yo. Lave mwen nèt anba fot mwen an, epi netwaye mwen anba peche mwen an."
+        },
+        {
+          "num": 2,
+          "text": "Paske mwen rekonèt fot mwen, epi peche mwen toujou la devan mwen. Se kont ou menm, kont ou menm sèl mwen peche, mwen fè sa ki mal devan je ou."
+        },
+        {
+          "num": 3,
+          "text": "Men ou renmen verite nan fon kè a, epi nan sekrè ou aprann mwen sajès. Netwaye mwen avèk izòp epi m'ap vin pwòp; lave mwen epi m'ap vin pi blan pase lanèj."
+        },
+        {
+          "num": 4,
+          "text": "Fè mwen tande kè kontan ak lajwa, pou zo ou te kraze yo kapab danse. Vire figi ou lwen peche mwen yo, efase tout fòt mwen yo."
+        },
+        {
+          "num": 5,
+          "text": "Kreye nan mwen yon kè ki pwòp, o Bondye, epi renouvle yon lespri ki fèm nan mwen. Pa chase mwen lwen prezans ou, epi pa retire Sentespri ou la nan mwen."
+        },
+        {
+          "num": 6,
+          "text": "Ban mwen kè kontan delivrans ou a ankò, epi soutni mwen ak yon lespri ki plen bon volonte. Granmèt, louvri bouch mwen, epi bouch mwen va pwoklame lwanj ou."
+        }
+      ]
+    },
+    {
+      "id": "psalm_121",
+      "number": 121,
+      "vulgateNumber": 120,
+      "latinTitle": "Levavi oculos meos in montes",
+      "title": "Sòm 121 (120)",
+      "subtitle": "Sekou mwen soti nan Granmèt la",
+      "audioKey": "psalm_121",
+      "antiphon": "Sekou mwen soti nan Granmèt la, ki te fè syèl la ak tè a.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Mwen leve je mwen gade sou mòn yo: ki bò sekou mwen ap soti? Sekou mwen soti nan Granmèt la, ki te fè syèl la ak tè a."
+        },
+        {
+          "num": 2,
+          "text": "Li p'ap kite pye ou glise; sa a k'ap veye sou ou a p'ap kabicha. Non, li p'ap kabicha ni li p'ap dòmi, sa a k'ap veye sou Izrayèl la."
+        },
+        {
+          "num": 3,
+          "text": "Granmèt la se gadyen ou, Granmèt la se lonbraj ou sou bò men dwat ou. Lajounen solèy la p'ap boule ou, ni lalin nan pandan lannwit."
+        },
+        {
+          "num": 4,
+          "text": "Granmèt la ap pwoteje ou kont tout mal, l'ap veye sou lavi ou. Granmèt la ap veye sou ou lè w'ap soti ak lè w'ap antre, kounye a e pou tout tan."
+        }
+      ]
+    },
+    {
+      "id": "psalm_130",
+      "number": 130,
+      "vulgateNumber": 129,
+      "latinTitle": "De profundis clamavi ad te",
+      "title": "Sòm 130 (129)",
+      "subtitle": "De Profundis — Rele nan soufrans ak lapriyè pou mò yo",
+      "audioKey": "psalm_130",
+      "antiphon": "Nan fon kote mwen ye a mwen rele nan pye ou, Granmèt; Granmèt, tande vwa mwen.",
+      "verses": [
+        {
+          "num": 1,
+          "text": "Nan fon kote mwen ye a mwen rele nan pye ou, Granmèt; Granmèt, tande vwa mwen! Se pou zòrèy ou yo koute vwa siplikasyon mwen!"
+        },
+        {
+          "num": 2,
+          "text": "Si ou kenbe kont peche yo, Granmèt, Granmèt, ki moun ki va kapab kanpe? Men bò kote ou gen padon, pou yo kapab gen krentif pou ou."
+        },
+        {
+          "num": 3,
+          "text": "Mwen espere nan Granmèt la, nanm mwen espere, epi m'ap tann pawòl li. Nanm mwen ap tann Granmèt la plis pase gad k'ap tann douvanjou."
+        },
+        {
+          "num": 4,
+          "text": "Plis pase gad k'ap tann douvanjou, se pou Izrayèl mete espwa li nan Granmèt la, paske bò kote Granmèt la gen mizèrikòd ak delivrans an abondans. Se li menm ki va delivre Izrayèl anba tout fòt li yo."
+        }
+      ]
+    }
   ]
 };
-

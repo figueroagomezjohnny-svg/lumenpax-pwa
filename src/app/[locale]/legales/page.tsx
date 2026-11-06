@@ -44,6 +44,42 @@ const LEGAL_METADATA_TITLES: Record<string, { title: string; description: string
     title: 'Warunki, Prywatność & Wsparcie | LumenPax',
     description: 'Ramy etyczne, architektura Zero-Knowledge i przejrzystość cyfrowego sanktuarium LumenPax.',
   },
+  de: {
+    title: 'Nutzungsbedingungen, Datenschutz & Unterstützung | LumenPax',
+    description: 'Ethischer Rahmen, Zero-Knowledge-Architektur und Transparenz des digitalen Heiligtums LumenPax.',
+  },
+  tl: {
+    title: 'Mga Tuntunin, Privacy at Pagtangkilik | LumenPax',
+    description: 'Balangkas na etikal, arkitekturang Zero-Knowledge, at pagiging bukas ng digital na santuwaryo ng LumenPax.',
+  },
+  ko: {
+    title: '이용약관, 개인정보 보호 및 후원 | LumenPax',
+    description: 'LumenPax 디지털 성소의 윤리적 기준, 제로 지식(Zero-Knowledge) 아키텍처 및 투명성 안내.',
+  },
+  vi: {
+    title: 'Điều khoản, Quyền riêng tư & Đồng hành | LumenPax',
+    description: 'Khuôn khổ đạo đức, kiến trúc Zero-Knowledge và sự minh bạch của đền thánh kỹ thuật số LumenPax.',
+  },
+  ml: {
+    title: 'നിബന്ധനകൾ, സ്വകാര്യത & പരിപാലനം | LumenPax',
+    description: 'LumenPax ഡിജിറ്റൽ സങ്കേതത്തിന്റെ ധാർമ്മിക ചട്ടക്കൂടും സീറോ-നോളജ് സുരക്ഷയും സുതാര്യതയും.',
+  },
+  id: {
+    title: 'Ketentuan, Privasi & Dukungan | LumenPax',
+    description: 'Kerangka etis, arsitektur Zero-Knowledge, dan transparansi tempat suci digital LumenPax.',
+  },
+  sw: {
+    title: 'Masharti, Faragha na Ulezi | LumenPax',
+    description: 'Mfumo wa kimaadili, usanifu wa Zero-Knowledge na uwazi wa patakatifu pa kidijitali pa LumenPax.',
+  },
+  hr: {
+    title: 'Uvjeti, Privatnost i Podrška | LumenPax',
+    description: 'Etički okvir, Zero-Knowledge arhitektura i transparentnost digitalnog svetišta LumenPax.',
+  },
+  ht: {
+    title: 'Kondisyon, Konfidansyalite ak Soutyen | LumenPax',
+    description: 'Kad etik, achitekti Zero-Knowledge ak transparans sanktyè dijital LumenPax la.',
+  },
 };
 
 export async function generateMetadata({

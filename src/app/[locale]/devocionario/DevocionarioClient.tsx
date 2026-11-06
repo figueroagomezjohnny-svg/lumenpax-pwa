@@ -87,6 +87,46 @@ const CONFESSION_BANNER_LABELS: Record<string, { title: string; subtitle: string
     title: "Paghahanda para sa Kumpisal",
     subtitle: "Maikling Pagsusuri ng Budhi ayon sa 10 Utos ng Diyos at Katesismo",
     open: "Simulan →"
+  },
+  ko: {
+    title: "고해성사 준비",
+    subtitle: "십계명과 가톨릭 교회 교리서에 따른 간략한 양심 성찰",
+    open: "시작하기 →"
+  },
+  vi: {
+    title: "Chuẩn Bị Xưng Tội",
+    subtitle: "Xét Mình Vắn Tắt theo Mười Điều Răn và Giáo Lý",
+    open: "Bắt đầu →"
+  },
+  ml: {
+    title: "കുമ്പസാരത്തിനുള്ള ഒരുക്കം",
+    subtitle: "പത്തു കല്പനകളും മതബോധനഗ്രന്ഥവും അനുസരിച്ചുള്ള ലഘു ആത്മശോധന",
+    open: "ആരംഭിക്കുക →"
+  },
+  id: {
+    title: "Persiapan Pengakuan Dosa",
+    subtitle: "Pemeriksaan Batin Singkat menurut 10 Perintah Allah dan Katekismus",
+    open: "Mulai →"
+  },
+  sw: {
+    title: "Maandalizi ya Kitubio",
+    subtitle: "Uchunguzi Mfupi wa Dhamiri kulingana na Amri 10 za Mungu na Katekisimu",
+    open: "Anza →"
+  },
+  hr: {
+    title: "Priprava za Ispovijed",
+    subtitle: "Kratki ispit savjesti prema 10 Božjih zapovijedi i Katekizmu",
+    open: "Započni →"
+  },
+  ht: {
+    title: "Preparasyon pou Konfesyon",
+    subtitle: "Ti Egzamen Konsyans dapre 10 Kòmandman yo ak Katechis la",
+    open: "Kòmanse →"
+  },
+  la: {
+    title: "Praeparatio ad Confessionem",
+    subtitle: "Breve Examen Conscientiae secundum Decalogum et Catechismum",
+    open: "Incipe →"
   }
 };
 
@@ -130,6 +170,46 @@ const YOUTH_ROUTINE_LABELS: Record<string, { tab: string; title: string; subtitl
     tab: "Kabataan at Paaralan",
     title: "Kabataan at Buhay-Estudyante (Pastoral sa Edukasyon)",
     subtitle: "Karunungan sa pag-aaral, kapayapaan, bokasyon, kalinisan ng puso, at Gabay sa Kumpisal"
+  },
+  ko: {
+    tab: "청년 및 학교",
+    title: "청년 및 학생 생활 (교육 사목)",
+    subtitle: "학업과 시험 전의 지혜, 불안 속의 평화, 성소, 순결 및 간략한 고해성사 준비 안내"
+  },
+  vi: {
+    tab: "Giới Trẻ & Học Đường",
+    title: "Giới Trẻ & Đời Sống Sinh Viên Học Sinh (Mục Vụ Giáo Dục)",
+    subtitle: "Ơn khôn ngoan trước khi học tập và thi cử, bình an trong lo âu, ơn gọi, sự trong sạch và Hướng Dẫn Xưng Tội Vắn Tắt"
+  },
+  ml: {
+    tab: "യുവജനങ്ങളും വിദ്യാലയങ്ങളും",
+    title: "യുവജനങ്ങളും വിദ്യാർത്ഥി ജീവിതവും (വിദ്യാഭ്യാസ അജപാലനം)",
+    subtitle: "പഠനത്തിനും പരീക്ഷകൾക്കും മുമ്പുള്ള ജ്ഞാനം, ഉത്കണ്ഠയിൽ സമാധാനം, ദൈവവിളി, വിശുദ്ധി, ലഘു കുമ്പസാര സഹായി"
+  },
+  id: {
+    tab: "Kaum Muda & Sekolah",
+    title: "Kaum Muda & Kehidupan Pelajar (Pastoral Pendidikan)",
+    subtitle: "Kebijaksanaan sebelum belajar dan ujian, damai dalam kecemasan, panggilan, kemurnian, dan Panduan Singkat Pengakuan Dosa"
+  },
+  sw: {
+    tab: "Vijana na Shule",
+    title: "Vijana na Maisha ya Wanafunzi (Uchungaji wa Elimu)",
+    subtitle: "Hekima kabla ya kusoma na mitihani, amani katika wasiwasi, wito, usafi wa moyo na Mwongozo Mfupi wa Kitubio"
+  },
+  hr: {
+    tab: "Mladi i Škole",
+    title: "Mladi i Studentski Život (Obrazovni Pastoral)",
+    subtitle: "Mudrost prije učenja i ispita, mir u tjeskobi, poziv, čistoća i Kratki vodič za ispovijed"
+  },
+  ht: {
+    tab: "Jèn yo ak Lekòl",
+    title: "Jèn yo ak Lavi Etidyan (Pastoral Edikatif)",
+    subtitle: "Sajès anvan etid ak egzamen, lapè nan kè sote, vokasyon, pite ak Ti Gid pou Konfesyon"
+  },
+  la: {
+    tab: "Iuventus et Scholae",
+    title: "Iuventus et Vita Scholastica (Pastoralis Educativa)",
+    subtitle: "Sapientia ante studium, pax in anxietate, vocatio, puritas et Brevis Dux ad Confessionem"
   }
 };
 
