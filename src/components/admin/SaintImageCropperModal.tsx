@@ -186,15 +186,23 @@ export default function SaintImageCropperModal({
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('No se pudo inicializar el motor gráfico del navegador.');
 
+      // Helper para carga asíncrona segura tanto de data URLs como de URLs remotas
+      const loadImgElement = (src: string): Promise<HTMLImageElement> => {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          if (!src.startsWith('data:')) img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Fallo al cargar la imagen para renderizado en lienzo.'));
+          img.src = src;
+          if (img.complete && img.naturalWidth > 0) {
+            resolve(img);
+          }
+        });
+      };
+
       // 1. Dibujar capa de fondo
       if (bgMode === 'blur') {
-        const tempImg = new Image();
-        if (!imageSrc.startsWith('data:')) tempImg.crossOrigin = 'anonymous';
-        await new Promise((res, rej) => {
-          tempImg.onload = res;
-          tempImg.onerror = rej;
-          tempImg.src = imageSrc;
-        });
+        const tempImg = await loadImgElement(imageSrc);
         ctx.filter = 'blur(28px) brightness(0.65)';
         ctx.drawImage(tempImg, -60, -60, 720, 920);
         ctx.filter = 'none';
@@ -210,13 +218,7 @@ export default function SaintImageCropperModal({
       }
 
       // 2. Dibujar imagen escalada y desplazada
-      const img = new Image();
-      if (!imageSrc.startsWith('data:')) img.crossOrigin = 'anonymous';
-      await new Promise((res, rej) => {
-        img.onload = res;
-        img.onerror = rej;
-        img.src = imageSrc;
-      });
+      const img = await loadImgElement(imageSrc);
 
       const aspect = img.naturalWidth / img.naturalHeight;
       let baseW = 600;
@@ -255,7 +257,10 @@ export default function SaintImageCropperModal({
 
       const data = await res.json();
       if (data.success && data.imageUrl) {
-        onSaved(saint.id, data.imageUrl);
+        const savedUrl = data.imageUrl.includes('?t=')
+          ? data.imageUrl
+          : `${data.imageUrl.split('?')[0]}?t=${Date.now()}`;
+        onSaved(saint.id, savedUrl);
         onClose();
       } else {
         throw new Error(data.error || 'Error al guardar imagen en Storage.');

@@ -673,10 +673,14 @@ export default function BunkerAdminPage() {
   };
 
   const handleCropperSaved = (saintId: string, newImageUrl: string) => {
+    const finalUrl = newImageUrl.includes('?t=')
+      ? newImageUrl
+      : `${newImageUrl.split('?')[0]}?t=${Date.now()}`;
+
     setSaints((prev) =>
-      prev.map((s) => (s.id === saintId ? { ...s, image_url: newImageUrl } : s))
+      prev.map((s) => (s.id === saintId ? { ...s, image_url: finalUrl } : s))
     );
-    setInputUrls((prev) => ({ ...prev, [saintId]: newImageUrl }));
+    setInputUrls((prev) => ({ ...prev, [saintId]: finalUrl }));
     setToast({
       type: 'success',
       message: '✓ Retrato oficial guardado con encuadre litúrgico perfecto.',
@@ -721,10 +725,14 @@ export default function BunkerAdminPage() {
       const data = await res.json();
 
       if (data.success && data.imageUrl) {
+        const finalUrl = data.imageUrl.includes('?t=')
+          ? data.imageUrl
+          : `${data.imageUrl.split('?')[0]}?t=${Date.now()}`;
+
         setSaints((prev) =>
-          prev.map((s) => (s.id === id ? { ...s, image_url: data.imageUrl } : s))
+          prev.map((s) => (s.id === id ? { ...s, image_url: finalUrl } : s))
         );
-        setInputUrls((prev) => ({ ...prev, [id]: data.imageUrl }));
+        setInputUrls((prev) => ({ ...prev, [id]: finalUrl }));
         setSavingStatus((prev) => ({ ...prev, [id]: 'saved' }));
         setToast({
           type: 'success',

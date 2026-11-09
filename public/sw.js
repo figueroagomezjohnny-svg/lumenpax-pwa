@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumenpax-v3.1-366-offline';
+const CACHE_NAME = 'lumenpax-v3.2-366-offline';
 const SACRED_ART_CACHE = 'lumenpax-sacred-art-cache';
 
 const STATIC_PRECACHE = [
@@ -72,6 +72,43 @@ self.addEventListener('fetch', (event) => {
     (url.hostname.includes('wikimedia.org') && url.pathname.match(/\.(jpg|jpeg|png|webp)$/i));
 
   if (isSacredArt) {
+    const hasCacheBuster = url.searchParams.has('t') || url.searchParams.has('v');
+
+    if (hasCacheBuster) {
+      // Busteo activo de caché: Network-First para reflejar cambios inmediatos del administrador
+      event.respondWith(
+        fetch(request)
+          .then((response) => {
+            if (response && response.status === 200) {
+              const copy = response.clone();
+              caches.open(SACRED_ART_CACHE).then((cache) => {
+                cache.put(request, copy);
+                // Purgar versiones antiguas de este mismo archivo base en caché
+                const baseUrl = url.origin + url.pathname;
+                cache.keys().then((keys) => {
+                  for (const key of keys) {
+                    if (key.url.startsWith(baseUrl) && key.url !== request.url) {
+                      cache.delete(key);
+                    }
+                  }
+                });
+              });
+            }
+            return response;
+          })
+          .catch(() => {
+            return caches.match(request).then((cached) => {
+              if (cached) return cached;
+              const fallback = url.pathname.toLowerCase().includes('marian')
+                ? '/images/marian_default.jpg'
+                : '/images/saint_default.jpg';
+              return caches.match(fallback);
+            });
+          })
+      );
+      return;
+    }
+
     event.respondWith(
       caches.open(SACRED_ART_CACHE).then((cache) => {
         return cache.match(request).then((cached) => {

@@ -281,7 +281,7 @@ export async function fetchAndProcessSaintImageCore(saintId, canonicalName, cust
       .upload(storagePath, processedBuffer, {
         contentType: 'image/webp',
         upsert: true,
-        cacheControl: '31536000',
+        cacheControl: '3600',
       });
 
     if (uploadError) {
@@ -289,22 +289,37 @@ export async function fetchAndProcessSaintImageCore(saintId, canonicalName, cust
       return { success: false, error: `Error en Storage: ${uploadError.message}` };
     }
 
-    // 5. URL pública
+    // 5. URL pública con busteo de caché (?t=timestamp) para propagación inmediata
     const { data: urlData } = supabase.storage
       .from(STORAGE_BUCKET)
       .getPublicUrl(storagePath);
 
-    const publicUrl = urlData.publicUrl;
+    const timestamp = Date.now();
+    const basePublicUrl = (urlData.publicUrl || '').split('?')[0];
+    const publicUrl = `${basePublicUrl}?t=${timestamp}`;
 
     // 6. Actualizar campo image_url en saints_catalog
-    const { error: dbError } = await supabase
-      .from('saints_catalog')
-      .update({ image_url: publicUrl })
-      .eq('id', cleanSaintId);
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cleanSaintId);
+    let updateQuery = supabase.from('saints_catalog').update({ image_url: publicUrl });
+    if (isUuid) {
+      updateQuery = updateQuery.eq('id', cleanSaintId);
+    } else {
+      updateQuery = updateQuery.eq('canonical_name', canonicalName || cleanSaintId);
+    }
+
+    const { data: updatedRows, error: dbError } = await updateQuery.select('id');
 
     if (dbError) {
       console.error('[LumenPax ImageProcessor] Error actualizando BD:', dbError);
       return { success: false, error: `Error en BD: ${dbError.message}` };
+    }
+
+    // Fallback: si se buscó por UUID pero no coincidió con ninguna fila, intentar por canonical_name
+    if (isUuid && (!updatedRows || updatedRows.length === 0) && canonicalName) {
+      await supabase
+        .from('saints_catalog')
+        .update({ image_url: publicUrl })
+        .eq('canonical_name', canonicalName);
     }
 
     return {

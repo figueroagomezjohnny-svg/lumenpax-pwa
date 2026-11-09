@@ -56,6 +56,7 @@ export default function LiturgicalImage({
     <div className={`relative w-full h-full overflow-hidden ${containerClassName}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
+        key={imgSrc}
         src={hasError ? defaultFallback : imgSrc}
         alt={alt}
         className={`object-cover object-top w-full h-full transition-transform duration-700 ${pureColorClassName}`}

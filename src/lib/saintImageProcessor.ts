@@ -34,10 +34,19 @@ export async function fetchAndProcessSaintImage(
 
   if (result.success) {
     try {
-      const { revalidateTag } = await import('next/cache');
-      // En Next.js 16 se especifica { expire: 0 } para purga inmediata
-      (revalidateTag as unknown as (tag: string, profile?: unknown) => void)('saints', { expire: 0 });
-      (revalidateTag as unknown as (tag: string, profile?: unknown) => void)('saints_catalog', { expire: 0 });
+      const { revalidateTag, revalidatePath } = await import('next/cache');
+      const locales = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'de', 'tl', 'ko', 'vi', 'ml', 'id', 'sw', 'hr', 'ht'];
+      const tags = ['saints', 'saints_catalog', ...locales.map((l) => `saints_${l}`)];
+      for (const tag of tags) {
+        try {
+          (revalidateTag as unknown as (t: string, p?: unknown) => void)(tag, { expire: 0 });
+        } catch {
+          (revalidateTag as unknown as (t: string) => void)(tag);
+        }
+      }
+      revalidatePath('/[locale]/admin', 'page');
+      revalidatePath('/[locale]/santoral', 'page');
+      revalidatePath('/[locale]', 'page');
     } catch {
       // Ignorar fuera del runtime de Next.js
     }
