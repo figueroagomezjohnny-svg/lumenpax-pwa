@@ -269,7 +269,8 @@
     "test_notification": "Thử thông báo",
     "pray_today": "Cầu nguyện hôm nay →",
     "day_completed": "✓ Đã hoàn thành Ngày {day} trong bình an",
-    "permission_granted": "Đã bật lời nhắc trong bình an! Chúng tôi sẽ đồng hành cùng bạn mỗi ngày."
+    "permission_granted": "Đã bật lời nhắc trong bình an! Chúng tôi sẽ đồng hành cùng bạn mỗi ngày.",
+    "pending_commitment": "Lời cam kết cầu nguyện đang chờ hôm nay"
   },
   "Devocionario": {
     "morning_title": "Kinh Sáng",

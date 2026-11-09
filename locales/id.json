@@ -269,7 +269,8 @@
     "test_notification": "Uji notifikasi",
     "pray_today": "Berdoa hari ini →",
     "day_completed": "✓ Hari ke-{day} selesai dalam damai",
-    "permission_granted": "Pengingat diaktifkan dalam damai! Kami akan menemani Anda setiap hari."
+    "permission_granted": "Pengingat diaktifkan dalam damai! Kami akan menemani Anda setiap hari.",
+    "pending_commitment": "Komitmen doa tertunda untuk hari ini"
   },
   "Devocionario": {
     "morning_title": "Doa Pagi",

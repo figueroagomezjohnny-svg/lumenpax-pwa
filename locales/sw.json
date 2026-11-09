@@ -269,7 +269,8 @@
     "test_notification": "Jaribu arifa",
     "pray_today": "Sali leo →",
     "day_completed": "✓ Siku ya {day} imekamilika kwa amani",
-    "permission_granted": "Kikumbusho kimewashwa kwa amani! Tutaandamana nawe kila siku."
+    "permission_granted": "Kikumbusho kimewashwa kwa amani! Tutaandamana nawe kila siku.",
+    "pending_commitment": "Ahadi ya sala inayosubiri leo"
   },
   "Devocionario": {
     "morning_title": "Sala ya Asubuhi",

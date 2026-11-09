@@ -269,7 +269,8 @@
     "test_notification": "Hinweis testen",
     "pray_today": "Heute beten →",
     "day_completed": "✓ Tag {day} in Frieden vollendet",
-    "permission_granted": "Erinnerung in Frieden aktiviert! Wir begleiten dich jeden Tag."
+    "permission_granted": "Erinnerung in Frieden aktiviert! Wir begleiten dich jeden Tag.",
+    "pending_commitment": "Ausstehende Gebetsverpflichtung für heute"
   },
   "Devocionario": {
     "morning_title": "Morgengebet",

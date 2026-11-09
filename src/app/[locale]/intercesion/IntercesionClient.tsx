@@ -1493,6 +1493,366 @@ function getViralBannerDescription(locale: string, catName: string) {
   }
 }
 
+const SEARCH_PLACEHOLDER: Record<string, string> = {
+  es: "Buscar causas de oración por título o intención...",
+  en: "Search prayer intentions by title or intention...",
+  pt: "Pesquisar intenções de oração por título ou intenção...",
+  it: "Cerca intenzioni di preghiera per titolo o intenzione...",
+  fr: "Rechercher des intentions de prière par titre ou intention...",
+  pl: "Szukaj intencji modlitewnych po tytule lub treści...",
+  de: "Gebetsanliegen nach Titel oder Absicht suchen...",
+  tl: "Maghanap ng mga layunin sa panalangin ayon sa pamagat...",
+  ko: "제목이나 지향으로 기도 지향 검색...",
+  vi: "Tìm kiếm ý cầu nguyện theo tiêu đề hoặc nội dung...",
+  ml: "പ്രാർത്ഥനാ നിയോഗങ്ങൾ തിരയുക...",
+  id: "Cari ujud doa berdasarkan judul atau intensi...",
+  sw: "Tafuta nia za sala kwa jina au kusudi...",
+  hr: "Pretraži molitvene nakane po naslovu ili sadržaju...",
+  ht: "Chèche entansyon lapriyè pa tit oswa kontni...",
+};
+
+const ALL_CATEGORIES_LABEL: Record<string, string> = {
+  es: "Todas",
+  en: "All",
+  pt: "Todas",
+  it: "Tutte",
+  fr: "Toutes",
+  pl: "Wszystkie",
+  de: "Alle",
+  tl: "Lahat",
+  ko: "전체",
+  vi: "Tất cả",
+  ml: "എല്ലാം",
+  id: "Semua",
+  sw: "Zote",
+  hr: "Sve",
+  ht: "Tout",
+};
+
+const CLEAR_SEARCH_LABEL: Record<string, string> = {
+  es: "Limpiar búsqueda",
+  en: "Clear search",
+  pt: "Limpar pesquisa",
+  it: "Cancella ricerca",
+  fr: "Effacer la recherche",
+  pl: "Wyczyść wyszukiwanie",
+  de: "Suche löschen",
+  tl: "Linisin ang paghahanap",
+  ko: "검색 지우기",
+  vi: "Xóa tìm kiếm",
+  ml: "തിരച്ചിൽ മായ്ക്കുക",
+  id: "Hapus pencarian",
+  sw: "Futa utafutaji",
+  hr: "Očisti pretragu",
+  ht: "Efase rechèch la",
+};
+
+const CAUSES_SEARCH_SINGULAR: Record<string, string> = {
+  es: "causa",
+  en: "cause",
+  pt: "causa",
+  it: "causa",
+  fr: "cause",
+  pl: "sprawa",
+  de: "Anliegen",
+  tl: "dahilan",
+  ko: "지향",
+  vi: "ý nguyện",
+  ml: "നിയോഗം",
+  id: "ujuda",
+  sw: "nia",
+  hr: "nakana",
+  ht: "kòz",
+};
+
+const CAUSES_SEARCH_PLURAL: Record<string, string> = {
+  es: "causas",
+  en: "causes",
+  pt: "causas",
+  it: "cause",
+  fr: "causes",
+  pl: "sprawy",
+  de: "Anliegen",
+  tl: "mga layunin",
+  ko: "지향",
+  vi: "ý nguyện",
+  ml: "നിയോഗങ്ങൾ",
+  id: "ujud-ujud",
+  sw: "nia",
+  hr: "nakane",
+  ht: "kòz yo",
+};
+
+const NO_CAUSES_FOUND_MSG: Record<string, (q: string) => string> = {
+  es: (q) => `No se encontraron causas para "${q}".`,
+  en: (q) => `No causes found for "${q}".`,
+  pt: (q) => `Nenhuma causa encontrada para "${q}".`,
+  it: (q) => `Nessuna causa trovata per "${q}".`,
+  fr: (q) => `Aucune cause trouvée pour « ${q} ».`,
+  pl: (q) => `Nie znaleziono spraw dla „${q}”.`,
+  de: (q) => `Keine Gebetsanliegen für „${q}“ gefunden.`,
+  tl: (q) => `Walang natagpuang layunin para sa "${q}".`,
+  ko: (q) => `"${q}"에 대한 기도 지향을 찾을 수 없습니다.`,
+  vi: (q) => `Không tìm thấy ý nguyện nào cho "${q}".`,
+  ml: (q) => `"${q}" എന്നതിനായി നിയോഗങ്ങളൊന്നും കണ്ടെത്തിയില്ല.`,
+  id: (q) => `Tidak ada ujud doa yang ditemukan untuk "${q}".`,
+  sw: (q) => `Hakuna nia zilizopatikana kwa "${q}".`,
+  hr: (q) => `Nisu pronađene nakane za "${q}".`,
+  ht: (q) => `Pa gen kòz ki jwenn pou "${q}".`,
+};
+
+const OFFICIAL_GLOBAL_CAUSES_I18N: Record<string, Record<string, { title: string; description: string }>> = {
+  church: {
+    es: {
+      title: 'Por la Iglesia, los sacerdotes y obispos',
+      description: 'Oremos por la Santa Iglesia de Dios, por la fidelidad de sus sacerdotes y obispos y la santificación de todo el pueblo fiel en comunión con Pedro.',
+    },
+    en: {
+      title: 'For the Church, priests, and bishops',
+      description: "Let us pray for God's Holy Church, for the faithfulness of its priests and bishops, and the sanctification of all faithful people in communion with Peter.",
+    },
+    pt: {
+      title: 'Pela Igreja, os sacerdotes e bispos',
+      description: 'Oremos pela Santa Igreja de Deus, pela fidelidade dos seus sacerdotes e bispos e pela santificação de todo o povo fiel em comunhão com Pedro.',
+    },
+    it: {
+      title: 'Per la Chiesa, i sacerdoti e i vescovi',
+      description: 'Preghiamo per la Santa Chiesa di Dio, per la fedeltà dei suoi sacerdoti e vescovi e la santificazione di tutto il popolo fedele in comunione con Pietro.',
+    },
+    fr: {
+      title: "Pour l'Église, les prêtres et les évêques",
+      description: "Prions pour la Sainte Église de Dieu, pour la fidélité de ses prêtres et évêques et la sanctification de tout le peuple fidèle en communion avec Pierre.",
+    },
+    pl: {
+      title: 'Za Kościół, kapłanów i biskupów',
+      description: 'Módlmy się za Święty Kościół Boży, o wierność jego kapłanów i biskupów oraz uświęcenie całego ludu wiernego w komunii z Piotrem.',
+    },
+    de: {
+      title: 'Für die Kirche, die Priester und Bischöfe',
+      description: 'Beten wir für die heilige Kirche Gottes, für die Treue ihrer Priester und Bischöfe und für die Heiligung des ganzen gläubigen Volkes in Gemeinschaft mit Petrus.',
+    },
+    tl: {
+      title: 'Para sa Simbahan, mga pari at obispo',
+      description: 'Manalangin tayo para sa Banal na Simbahan ng Diyos, sa katapatan ng kanyang mga pari at obispo, at sa pagpapabanal ng buong sambayanang tapat kaisa ni Pedro.',
+    },
+    ko: {
+      title: '교회와 사제, 주교단을 위하여',
+      description: '하느님의 거룩한 교회와 사제, 주교들의 충실함, 그리고 베드로와 일치 안에서 모든 신자들의 성화를 위하여 기도합시다.',
+    },
+    vi: {
+      title: 'Cầu cho Hội Thánh, các linh mục và giám mục',
+      description: 'Chúng ta hãy cầu nguyện cho Hội Thánh Chúa, cho sự trung thành của các linh mục, giám mục và sự thánh hóa của toàn thể đoàn dân tín hữu hiệp thông cùng Thánh Phêrô.',
+    },
+    ml: {
+      title: 'തിരുസഭയ്ക്കും വൈദികർക്കും മെത്രാന്മാർക്കും വേണ്ടി',
+      description: 'ദൈവത്തിന്റെ പരിശുദ്ധ സഭയ്ക്കും വൈദികരുടെയും മെത്രാന്മാരുടെയും വിശ്വസ്തതയ്ക്കും പത്രോസിനോടുള്ള കൂട്ടായ്മയിൽ എല്ലാ വിശ്വാസികളുടെയും വിശുദ്ധീകരണത്തിനും വേണ്ടി പ്രാർത്ഥിക്കാം.',
+    },
+    id: {
+      title: 'Bagi Gereja, para imam, dan uskup',
+      description: 'Marilah berdoa bagi Gereja Allah yang kudus, kesetiaan para imam dan uskup, serta pengudusan seluruh umat beriman dalam persekutuan dengan Petrus.',
+    },
+    sw: {
+      title: 'Kwa ajili ya Kanisa, mapadre na maaskofu',
+      description: 'Tuombee Kanisa Takatifu la Mungu, uaminifu wa mapadre na maaskofu wake, na utakaso wa waamini wote katika umoja na Petro.',
+    },
+    hr: {
+      title: 'Za Crkvu, svećenike i biskupe',
+      description: 'Molimo za svetu Crkvu Božju, za vjernost njezinih svećenika i biskupa te za posvećenje cijeloga vjernoga puka u zajedništvu s Petrom.',
+    },
+    ht: {
+      title: 'Pou Legliz la, prèt yo ak evèk yo',
+      description: 'Ann lapriyè pou Legliz Sen Bondye a, pou fidelite prèt ak evèk li yo, epi pou sanktifikasyon tout pèp fidèl la nan kominyon ak Pyè.',
+    },
+  },
+  peace: {
+    es: {
+      title: 'Por la paz en las naciones en guerra y el consuelo de las víctimas',
+      description: 'Suplicamos el cese del fuego, la reconciliación entre los pueblos heridos por el odio y el socorro para los refugiados y huérfanos.',
+    },
+    en: {
+      title: 'For peace in nations at war and solace for victims',
+      description: 'We pray for ceasefires, reconciliation among peoples wounded by hatred, and relief for refugees and orphans.',
+    },
+    pt: {
+      title: 'Pela paz nas nações em guerra e o consolo das víctimas',
+      description: 'Suplicamos pelo cessar-fogo, reconciliação entre os povos feridos pelo ódio e alívio para os refugiados e órfãos.',
+    },
+    it: {
+      title: 'Per la pace nelle nazioni in guerra e il conforto delle vittime',
+      description: "Supplichiamo per il cessate il fuoco, la riconciliazione tra i popoli feriti dall'odio e il soccorso ai rifugiati e agli orfani.",
+    },
+    fr: {
+      title: 'Pour la paix dans les nations en guerre et le réconfort des victimes',
+      description: 'Nous supplions pour le cessez-le-feu, la réconciliation entre les peuples blessés par la haine et le secours aux réfugiés et orphelins.',
+    },
+    pl: {
+      title: 'O pokój w narodach ogarniętych wojną i pocieszenie dla ofiar',
+      description: 'Błagamy o zawieszenie broni, pojednanie między narodami zranionymi nienawiścią oraz ratunek dla uchodźców i sierot.',
+    },
+    de: {
+      title: 'Für den Frieden in kriegführenden Nationen und den Trost der Opfer',
+      description: 'Wir flehen um Waffenstillstand, Versöhnung zwischen den vom Hass verwundeten Völkern und Hilfe für Flüchtlinge und Waisen.',
+    },
+    tl: {
+      title: 'Para sa kapayapaan sa mga bansang may digmaan at kaaliwan ng mga biktima',
+      description: 'Nagsusumamo tayo para sa pagtigil ng putukan, pagkakasundo ng mga bayang sinugatan ng poot, at saklolo para sa mga refugee at ulila.',
+    },
+    ko: {
+      title: '전쟁 중인 나라들의 평화와 희생자들의 위로를 위하여',
+      description: '휴전과 증오로 상처받은 민족들의 화해, 그리고 난민과 고아들을 향한 구원의 손길을 간절히 청합니다.',
+    },
+    vi: {
+      title: 'Cầu cho hòa bình tại các quốc gia chiến tranh và an ủi các nạn nhân',
+      description: 'Chúng con tha thiết nài xin lệnh ngừng bắn, sự hòa giải giữa các dân tộc bị tổn thương vì hận thù, và sự cứu trợ cho những người tị nạn cùng trẻ mồ côi.',
+    },
+    ml: {
+      title: 'യുദ്ധക്കെടുതി അനുഭവിക്കുന്ന രാജ്യങ്ങളിലെ സമാധാനത്തിനും ഇരകളുടെ ആശ്വാസത്തിനും വേണ്ടി',
+      description: 'വെടിനിർത്തലിനും വിദ്വേഷത്താൽ മുറിവേറ്റ ജനതകൾ തമ്മിലുള്ള അനുരഞ്ജനത്തിനും അഭയാർത്ഥികൾക്കും അനാഥർക്കുമുള്ള സഹായത്തിനും വേണ്ടി ഞങ്ങൾ പ്രാർത്ഥിക്കുന്നു.',
+    },
+    id: {
+      title: 'Bagi perdamaian di bangsa-bangsa yang dilanda perang dan penghiburan bagi korban',
+      description: 'Kami memohon gencatan senjata, rekonsiliasi antar bangsa yang terluka oleh kebencian, serta bantuan bagi para pengungsi dan anak yatim.',
+    },
+    sw: {
+      title: 'Kwa ajili ya amani katika mataifa yenye vita na faraja kwa wahanga',
+      description: 'Tunaomba kusitishwa kwa mapigano, upatanisho kati ya watu waliojeruhiwa na chuki, na misaada kwa wakimbizi na yatima.',
+    },
+    hr: {
+      title: 'Za mir u narodima pogođenim ratom i utjehu žrtava',
+      description: 'Usrdno molimo za prekid vatre, pomirenje među narodima ranjenim mržnjom i pomoć izbjeglicama i siročadi.',
+    },
+    ht: {
+      title: 'Pou lapè nan peyi ki nan lagè ak konsolasyon pou viktim yo',
+      description: 'Nou sipliye pou sispann tire, rekonsilyasyon ant pèp ki blese pa lahèn, ak sekou pou refijye ak òfelen yo.',
+    },
+  },
+  humanitarian: {
+    es: {
+      title: 'Por los damnificados de catástrofes naturales y emergencias humanitarias',
+      description: 'Por las familias que han perdido su hogar ante terremotos, inundaciones y sequías, para que encuentren auxilio solidario y esperanza.',
+    },
+    en: {
+      title: 'For victims of natural disasters and humanitarian emergencies',
+      description: 'For families who have lost their homes in earthquakes, floods, and droughts, that they may find solidarity and hope.',
+    },
+    pt: {
+      title: 'Pelos desabrigados de desastres naturais e emergências humanitárias',
+      description: 'Pelas famílias que perderam seus lares em terremotos, inundações e secas, para que encontrem auxílio solidário e esperança.',
+    },
+    it: {
+      title: 'Per i colpiti da catastrofi naturali ed emergenze umanitarie',
+      description: 'Per le famiglie che hanno perso la propria casa a causa di terremoti, alluvioni e siccità, affinché trovino soccorso solidale e speranza.',
+    },
+    fr: {
+      title: 'Pour les sinistrés des catastrophes naturelles et urgences humanitaires',
+      description: "Pour les familles ayant perdu leur foyer lors de séismes, inondations et sécheresses, afin qu'elles trouvent secours et espérance.",
+    },
+    pl: {
+      title: 'Za poszkodowanych w katastrofach naturalnych i kryzysach humanitarnych',
+      description: 'Za rodziny, które straciły dom w trzęsieniach ziemi, powodziach i suszach, aby odnalazły braterską pomoc i nadzieję.',
+    },
+    de: {
+      title: 'Für die Opfer von Naturkatastrophen und humanitären Notlagen',
+      description: 'Für die Familien, die durch Erdbeben, Überschwemmungen und Dürren ihre Heimat verloren haben, damit sie geschwisterliche Hilfe und Hoffnung finden.',
+    },
+    tl: {
+      title: 'Para sa mga biktima ng likas na sakuna at kagipitang pantao',
+      description: 'Para sa mga pamilyang nawalan ng tahanan sa lindol, baha, at tagtuyot, upang makatagpo sila ng mapagkalingang tulong at pag-asa.',
+    },
+    ko: {
+      title: '자연재해 피해자와 인도주의적 위기에 처한 이들을 위하여',
+      description: '지진, 홍수, 가뭄으로 삶의 터전을 잃은 가정들이 연대의 도움과 희망을 찾을 수 있도록 기도합니다.',
+    },
+    vi: {
+      title: 'Cầu cho các nạn nhân thiên tai và những hoàn cảnh khẩn cấp nhân đạo',
+      description: 'Cầu cho những gia đình bị mất nhà cửa vì động đất, lũ lụt và hạn hán, xin cho họ tìm được sự nâng đỡ đầy tình huynh đệ và niềm hy vọng.',
+    },
+    ml: {
+      title: 'പ്രകൃതിദുരന്തങ്ങളാലും മാനുഷിക പ്രതിസന്ധികളാലും ദുരിതമനുഭവിക്കുന്നവർക്കായി',
+      description: 'ഭൂകമ്പം, പ്രളയം, വരൾച്ച എന്നിവയാൽ ഭവനങ്ങൾ നഷ്ടപ്പെട്ട കുടുംബങ്ങൾക്ക് സാന്ത്വനവും പ്രതീക്ഷയും ലഭിക്കുന്നതിനായി പ്രാർത്ഥിക്കുന്നു.',
+    },
+    id: {
+      title: 'Bagi korban bencana alam dan kedaruratan kemanusiaan',
+      description: 'Bagi keluarga-keluarga yang kehilangan tempat tinggal akibat gempa bumi, banjir, dan kekeringan, agar menemukan pertolongan penuh solidaritas dan harapan.',
+    },
+    sw: {
+      title: 'Kwa ajili ya wahanga wa majanga ya asili na dharura za kibinadamu',
+      description: 'Kwa familia zilizopoteza makazi kwa matetemeko ya ardhi, mafuriko na ukame, ili zipate msaada wa mshikamano na matumaini.',
+    },
+    hr: {
+      title: 'Za stradale u prirodnim katastrofama i humanitarnim krizama',
+      description: 'Za obitelji koje su izgubile domove u potresima, poplavama i sušama, da pronađu bratsku pomoć i nadu.',
+    },
+    ht: {
+      title: 'Pou viktim katastwòf natirèl ak ijans imanitè yo',
+      description: 'Pou fanmi ki pèdi kay yo nan tranblemanntè, inondasyon ak sechrès, pou yo jwenn sekou ak espwa nan solidarite.',
+    },
+  },
+};
+
+function getLocalizedOfficialCause(
+  cause: { id?: string; category_key?: string; title: string; description: string; translations_json?: Record<string, unknown> | null },
+  activeLocale: string
+): { title: string; description: string } {
+  const norm = (activeLocale || 'es').toLowerCase().slice(0, 2);
+
+  // 1. Si translations_json tiene una traducción explícita para este locale
+  if (cause.translations_json && typeof cause.translations_json === 'object') {
+    const transObj = cause.translations_json as Record<string, unknown>;
+    const localeTrans = transObj[norm] as { title?: string; description?: string } | undefined;
+    if (localeTrans && typeof localeTrans === 'object' && localeTrans.title && localeTrans.description) {
+      return { title: localeTrans.title, description: localeTrans.description };
+    }
+  }
+
+  // 2. Identificar si es una causa canónica de la Santa Sede por id, categoría o palabras clave
+  const id = cause.id || '';
+  const cat = cause.category_key || '';
+  const lowerTitle = (cause.title || '').toLowerCase();
+
+  let causeKey: 'church' | 'peace' | 'humanitarian' | null = null;
+
+  if (
+    id === 'global-cause-church' ||
+    cat === 'church_mission' ||
+    lowerTitle.includes('iglesia') ||
+    lowerTitle.includes('sacerdotes') ||
+    lowerTitle.includes('priests') ||
+    lowerTitle.includes('bishops')
+  ) {
+    causeKey = 'church';
+  } else if (
+    id === 'global-cause-peace' ||
+    cat === 'world_peace_wisdom' ||
+    lowerTitle.includes('paz en las naciones') ||
+    lowerTitle.includes('peace in nations') ||
+    lowerTitle.includes('paix dans les nations') ||
+    lowerTitle.includes('pokój w narodach') ||
+    lowerTitle.includes('frieden')
+  ) {
+    causeKey = 'peace';
+  } else if (
+    id === 'global-cause-humanitarian' ||
+    lowerTitle.includes('damnificados') ||
+    lowerTitle.includes('catástrofes') ||
+    lowerTitle.includes('disasters') ||
+    lowerTitle.includes('desastres') ||
+    lowerTitle.includes('humanitarias') ||
+    lowerTitle.includes('humanitarian')
+  ) {
+    causeKey = 'humanitarian';
+  }
+
+  if (causeKey) {
+    const langEntry = OFFICIAL_GLOBAL_CAUSES_I18N[causeKey][norm] || OFFICIAL_GLOBAL_CAUSES_I18N[causeKey].es;
+    if (langEntry) {
+      return { title: langEntry.title, description: langEntry.description };
+    }
+  }
+
+  return { title: cause.title, description: cause.description };
+}
+
 const CANONICAL_CATEGORIES = [
   'health',
   'family_peace',
@@ -1535,13 +1895,16 @@ export default function IntercesionClient({
     const q = intercessionSearch.trim().toLowerCase();
     if (q) {
       list = list.filter((cause) => {
+        const localized = getLocalizedOfficialCause(cause, locale);
         const title = (cause.title || '').toLowerCase();
         const desc = (cause.description || '').toLowerCase();
-        return title.includes(q) || desc.includes(q);
+        const locTitle = (localized.title || '').toLowerCase();
+        const locDesc = (localized.description || '').toLowerCase();
+        return title.includes(q) || desc.includes(q) || locTitle.includes(q) || locDesc.includes(q);
       });
     }
     return list;
-  }, [globalCauses, reportsMap, intercessionCategory, intercessionSearch]);
+  }, [globalCauses, reportsMap, intercessionCategory, intercessionSearch, locale]);
 
   const availableCategories = useMemo(() => {
     const cats = new Set<string>();
@@ -2206,7 +2569,7 @@ export default function IntercesionClient({
                 type="text"
                 value={intercessionSearch}
                 onChange={(e) => setIntercessionSearch(e.target.value)}
-                placeholder="Buscar causas de oración por título o intención..."
+                placeholder={SEARCH_PLACEHOLDER[locale] || SEARCH_PLACEHOLDER.es}
                 className="w-full bg-[#EAE4D7] dark:bg-[#1E1E22] text-text-main text-sm border border-black/10 dark:border-white/10 rounded-xl pl-10 pr-10 py-2.5 outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-500 font-sans"
               />
               {intercessionSearch && (
@@ -2214,7 +2577,7 @@ export default function IntercesionClient({
                   type="button"
                   onClick={() => setIntercessionSearch('')}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 rounded-md transition-colors"
-                  aria-label="Limpiar búsqueda"
+                  aria-label={CLEAR_SEARCH_LABEL[locale] || CLEAR_SEARCH_LABEL.es}
                 >
                   <X size={15} />
                 </button>
@@ -2233,7 +2596,7 @@ export default function IntercesionClient({
                       : 'bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 hover:bg-black/10 dark:hover:bg-white/10'
                   }`}
                 >
-                  Todas
+                  {ALL_CATEGORIES_LABEL[locale] || ALL_CATEGORIES_LABEL.es}
                 </button>
                 {availableCategories.map((catKey) => {
                   const label = categoryLabels[catKey] || catKey;
@@ -2264,8 +2627,8 @@ export default function IntercesionClient({
                 setIntercessionSearch('');
                 setIntercessionCategory('all');
               }}
-              labelSingular="causa"
-              labelPlural="causas"
+              labelSingular={CAUSES_SEARCH_SINGULAR[locale] || CAUSES_SEARCH_SINGULAR.es}
+              labelPlural={CAUSES_SEARCH_PLURAL[locale] || CAUSES_SEARCH_PLURAL.es}
             />
           </div>
 
@@ -2275,19 +2638,20 @@ export default function IntercesionClient({
                 <Search size={22} className="opacity-80" />
               </div>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 font-serif">
-                No se encontraron causas para &ldquo;{intercessionSearch}&rdquo;.
+                {(NO_CAUSES_FOUND_MSG[locale] || NO_CAUSES_FOUND_MSG.es)(intercessionSearch)}
               </p>
               <button
                 type="button"
                 onClick={() => { setIntercessionSearch(''); setIntercessionCategory('all'); }}
                 className="px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
               >
-                Limpiar búsqueda
+                {CLEAR_SEARCH_LABEL[locale] || CLEAR_SEARCH_LABEL.es}
               </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 xl:gap-6">
               {filteredGlobalCauses.map((cause, index) => {
+                const localized = getLocalizedOfficialCause(cause, locale);
                 const catLabel = categoryLabels[cause.category_key] || categoryLabels.church_mission;
                 return (
                   <div
@@ -2319,10 +2683,10 @@ export default function IntercesionClient({
 
                       <div className="flex-1 flex-grow mb-4">
                         <h3 className="font-serif text-xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2 leading-snug">
-                          <SearchHighlight text={cause.title} query={intercessionSearch} />
+                          <SearchHighlight text={localized.title} query={intercessionSearch} />
                         </h3>
                         <p className="text-base sm:text-lg text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
-                          <SearchHighlight text={cause.description} query={intercessionSearch} />
+                          <SearchHighlight text={localized.description} query={intercessionSearch} />
                         </p>
                       </div>
                     </div>
@@ -2333,9 +2697,9 @@ export default function IntercesionClient({
                         onClick={() => {
                           setSelectedTarget({
                             id: cause.id,
-                            title: cause.title,
+                            title: localized.title,
                             category: cause.category_key,
-                            description: cause.description,
+                            description: localized.description,
                           });
                           setCommitmentSheetOpen(true);
                         }}
@@ -2348,7 +2712,7 @@ export default function IntercesionClient({
                       <div className="grid grid-cols-2 gap-2">
                         <button
                           type="button"
-                          onClick={() => handleShareById(cause.id, cause.title)}
+                          onClick={() => handleShareById(cause.id, localized.title)}
                           className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5] font-semibold py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
                           title={t('share_btn', commDict.share_btn || commDict.share)}
                         >
@@ -2363,7 +2727,7 @@ export default function IntercesionClient({
                             const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(cause.id)}`;
                             setQrModalData({
                               isOpen: true,
-                              title: cause.title,
+                              title: localized.title,
                               subtitle: t('tab_holy_father', commDict.tab_holy_father),
                               url: shareUrl,
                             });

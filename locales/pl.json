@@ -269,7 +269,8 @@
     "test_notification": "Przetestuj alert",
     "pray_today": "Módl się dzisiaj →",
     "day_completed": "✓ Dzień {day} ukończony w pokoju",
-    "permission_granted": "Przypomnienie włączone w pokoju! Będziemy Ci towarzyszyć każdego dnia."
+    "permission_granted": "Przypomnienie włączone w pokoju! Będziemy Ci towarzyszyć każdego dnia.",
+    "pending_commitment": "Zobowiązanie modlitewne oczekujące na dziś"
   },
   "Devocionario": {
     "morning_title": "Modlitwa Poranna",

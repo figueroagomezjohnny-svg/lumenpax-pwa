@@ -269,7 +269,8 @@
     "test_notification": "Tester l'alerte",
     "pray_today": "Prier aujourd'hui →",
     "day_completed": "✓ Jour {day} accompli dans la paix",
-    "permission_granted": "Rappel activé dans la paix ! Nous vous accompagnerons chaque jour."
+    "permission_granted": "Rappel activé dans la paix ! Nous vous accompagnerons chaque jour.",
+    "pending_commitment": "Engagement de prière en attente pour aujourd'hui"
   },
   "Devocionario": {
     "morning_title": "Prière du Matin",

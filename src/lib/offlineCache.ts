@@ -5,7 +5,7 @@
  * de oración y las pistas de audio disponibles para el locale activo.
  */
 
-export const SANCTUARY_CACHE_NAME = 'lumenpax-sanctuary-v2.6-full15';
+export const SANCTUARY_CACHE_NAME = 'lumenpax-sanctuary-v2.7-i18n-pure';
 
 /** Lista canónica de pistas modulares requeridas por el Santuario */
 export const SANCTUARY_AUDIO_FILES: string[] = [

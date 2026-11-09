@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumenpax-v2.6-full15';
+const CACHE_NAME = 'lumenpax-v2.7-i18n-pure';
 
 const STATIC_PRECACHE = [
   '/offline.html',

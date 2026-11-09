@@ -178,6 +178,606 @@ const GRACE_BADGE_TEXT: Record<string, string> = {
   ht: '🕊️ Aksyon de Gras — Priyè ki Reponn',
 };
 
+const CATEGORY_LABELS_FALLBACK: Record<string, Record<string, string>> = {
+  es: {
+    health: 'Salud y Sanación',
+    family_peace: 'Familia y Reconciliación',
+    work_needs: 'Trabajo y Necesidades',
+    departed: 'Eterno Descanso',
+    thanksgiving: 'Acción de Gracias',
+    vocations: 'Vocaciones y Vida Consagrada',
+    church_mission: 'Por la Iglesia, los sacerdotes y obispos',
+    world_peace_wisdom: 'Paz Mundial y Sabiduría',
+    special: 'Intención Especial',
+  },
+  en: {
+    health: 'Health & Healing',
+    family_peace: 'Family & Reconciliation',
+    work_needs: 'Work & Needs',
+    departed: 'Eternal Rest',
+    thanksgiving: 'Thanksgiving',
+    vocations: 'Vocations & Consecrated Life',
+    church_mission: 'For the Church, Priests & Bishops',
+    world_peace_wisdom: 'World Peace & Wisdom',
+    special: 'Special Intention',
+  },
+  pt: {
+    health: 'Saúde e Cura',
+    family_peace: 'Família e Reconciliação',
+    work_needs: 'Trabalho e Necessidades',
+    departed: 'Descanso Eterno',
+    thanksgiving: 'Ação de Graças',
+    vocations: 'Vocações e Vida Consagrada',
+    church_mission: 'Pela Igreja, Sacerdotes e Bispos',
+    world_peace_wisdom: 'Paz Mundial e Sabedoria',
+    special: 'Intenção Especial',
+  },
+  it: {
+    health: 'Salute e Guarigione',
+    family_peace: 'Famiglia e Riconciliazione',
+    work_needs: 'Lavoro e Necessità',
+    departed: 'Eterno Riposo',
+    thanksgiving: 'Ringraziamento',
+    vocations: 'Vocazioni e Vita Consacrata',
+    church_mission: 'Per la Chiesa, Sacerdoti e Vescovi',
+    world_peace_wisdom: 'Pace Mondiale e Sapienza',
+    special: 'Intenzione Speciale',
+  },
+  fr: {
+    health: 'Santé et Guérison',
+    family_peace: 'Famille et Réconciliation',
+    work_needs: 'Travail et Nécessités',
+    departed: 'Repos Éternel',
+    thanksgiving: 'Action de Grâce',
+    vocations: 'Vocations et Vie Consacrée',
+    church_mission: 'Pour l’Église, les Prêtres et les Évêques',
+    world_peace_wisdom: 'Paix dans le Monde et Sagesse',
+    special: 'Intention Particulière',
+  },
+  pl: {
+    health: 'Zdrowie i Uzdrowienie',
+    family_peace: 'Rodzina i Pojednanie',
+    work_needs: 'Praca i Potrzeby',
+    departed: 'Wieczny Odpoczynek',
+    thanksgiving: 'Dziękczynienie',
+    vocations: 'Powołania i Życie Konsekrowane',
+    church_mission: 'Za Kościół, Kapłanów i Biskupów',
+    world_peace_wisdom: 'Pokój na Świecie i Mądrość',
+    special: 'Intencja Specjalna',
+  },
+  de: {
+    health: 'Gesundheit & Heilung',
+    family_peace: 'Familie & Versöhnung',
+    work_needs: 'Arbeit & Nöte',
+    departed: 'Ewige Ruhe',
+    thanksgiving: 'Danksagung',
+    vocations: 'Berufungen & Geistliches Leben',
+    church_mission: 'Für die Kirche, Priester und Bischöfe',
+    world_peace_wisdom: 'Weltfrieden & Weisheit',
+    special: 'Besonderes Anliegen',
+  },
+  tl: {
+    health: 'Kalusugan at Pagpapagaling',
+    family_peace: 'Pamilya at Pagkakasundo',
+    work_needs: 'Trabaho at Pangangailangan',
+    departed: 'Kapayapaang Walang Hanggan',
+    thanksgiving: 'Pasasalamat',
+    vocations: 'Bokasyon at Buhay Konsagrado',
+    church_mission: 'Para sa Simbahan, mga Pari at Obispo',
+    world_peace_wisdom: 'Kapayapaan sa Daigdig at Karunungan',
+    special: 'Natatanging Kahilingan',
+  },
+  ko: {
+    health: '건강과 치유',
+    family_peace: '가정의 평화와 화해',
+    work_needs: '일터와 생계의 필요',
+    departed: '영원한 안식 (연령)',
+    thanksgiving: '감사 기도',
+    vocations: '성소와 봉헌 생활',
+    church_mission: '교회와 사제·주교단을 위하여',
+    world_peace_wisdom: '세계 평화와 지혜',
+    special: '특별 기도 지향',
+  },
+  vi: {
+    health: 'Sức Khỏe & Chữa Lành',
+    family_peace: 'Gia Đình & Hòa Giải',
+    work_needs: 'Công Việc & Nhu Cầu',
+    departed: 'Các Đẳng Linh Hồn',
+    thanksgiving: 'Tạ Ơn Chúa',
+    vocations: 'Ơn Gọi & Đời Sống Thánh Hiến',
+    church_mission: 'Cầu Cho Hội Thánh, Linh Mục & Giám Mục',
+    world_peace_wisdom: 'Hòa Bình Thế Giới & ơn Khôn Ngoan',
+    special: 'Ý Chỉ Đặc Biệt',
+  },
+  ml: {
+    health: 'ആരോഗ്യവും രോഗശാന്തിയും',
+    family_peace: 'കുടുംബ സമാധാനവും അനുരഞ്ജനവും',
+    work_needs: 'തൊഴിലും ആവശ്യങ്ങളും',
+    departed: 'നിത്യശാന്തി',
+    thanksgiving: 'കൃതജ്ഞതാ പ്രാർത്ഥന',
+    vocations: 'ദൈവവിളിയും സമർപ്പിത ജീവിതവും',
+    church_mission: 'സഭയ്ക്കും വൈദികർക്കും മെത്രാന്മാർക്കും വേണ്ടി',
+    world_peace_wisdom: 'ലോകസമാധാനവും ജ്ഞാനവും',
+    special: 'പ്രത്യേക നിയോഗം',
+  },
+  id: {
+    health: 'Kesehatan & Kesembuhan',
+    family_peace: 'Keluarga & Rekonsiliasi',
+    work_needs: 'Pekerjaan & Kebutuhan',
+    departed: 'Istirahat Kekal',
+    thanksgiving: 'Ucapan Syukur',
+    vocations: 'Panggilan & Hidup Bakti',
+    church_mission: 'Bagi Gereja, Imam, dan Uskup',
+    world_peace_wisdom: 'Perdamaian Dunia & Kebijaksanaan',
+    special: 'Intensi Khusus',
+  },
+  sw: {
+    health: 'Afya na Uponyaji',
+    family_peace: 'Familia na Upatanisho',
+    work_needs: 'Kazi na Mahitaji',
+    departed: 'Pumziko la Milele',
+    thanksgiving: 'Shukrani',
+    vocations: 'Miito na Maisha ya Wakfu',
+    church_mission: 'Kwa ajili ya Kanisa, Mapadre na Maaskofu',
+    world_peace_wisdom: 'Amani ya Dunia na Hekima',
+    special: 'Nia Maalum',
+  },
+  hr: {
+    health: 'Zdravlje i Ozdravljenje',
+    family_peace: 'Obitelj i Pomirenje',
+    work_needs: 'Posao i Potrebe',
+    departed: 'Vječni Pokoj',
+    thanksgiving: 'Zahvala',
+    vocations: 'Zvanja i Posvećeni Život',
+    church_mission: 'Za Crkvu, Svećenike i Biskupe',
+    world_peace_wisdom: 'Mir u Svijetu i Mudrost',
+    special: 'Posebna Nakana',
+  },
+  ht: {
+    health: 'Sante ak Gerizon',
+    family_peace: 'Fanmi ak Rekonsilyasyon',
+    work_needs: 'Travay ak Bezwen',
+    departed: 'Repo Etènèl',
+    thanksgiving: 'Aksyon de Gras',
+    vocations: 'Vokasyon ak Lavi Konsakre',
+    church_mission: 'Pou Legliz la, Prèt ak Evèk yo',
+    world_peace_wisdom: 'Lapè nan Mond lan ak Sajès',
+    special: 'Entansyon Espesyal',
+  },
+};
+
+const OFFICIAL_GLOBAL_CAUSES_I18N: Record<string, Record<string, { title: string; description: string }>> = {
+  church: {
+    es: {
+      title: 'Por la Iglesia, los sacerdotes y obispos',
+      description: 'Oremos por la Santa Iglesia de Dios, por la fidelidad de sus sacerdotes y obispos y la santificación de todo el pueblo fiel en comunión con Pedro.',
+    },
+    en: {
+      title: 'For the Church, priests, and bishops',
+      description: "Let us pray for God's Holy Church, for the faithfulness of its priests and bishops, and the sanctification of all faithful people in communion with Peter.",
+    },
+    pt: {
+      title: 'Pela Igreja, os sacerdotes e bispos',
+      description: 'Oremos pela Santa Igreja de Deus, pela fidelidade dos seus sacerdotes e bispos e pela santificação de todo o povo fiel em comunhão com Pedro.',
+    },
+    it: {
+      title: 'Per la Chiesa, i sacerdoti e i vescovi',
+      description: 'Preghiamo per la Santa Chiesa di Dio, per la fedeltà dei suoi sacerdoti e vescovi e la santificazione di tutto il popolo fedele in comunione con Pietro.',
+    },
+    fr: {
+      title: "Pour l'Église, les prêtres et les évêques",
+      description: "Prions pour la Sainte Église de Dieu, pour la fidélité de ses prêtres et évêques et la sanctification de tout le peuple fidèle en communion avec Pierre.",
+    },
+    pl: {
+      title: 'Za Kościół, kapłanów i biskupów',
+      description: 'Módlmy się za Święty Kościół Boży, o wierność jego kapłanów i biskupów oraz uświęcenie całego ludu wiernego w komunii z Piotrem.',
+    },
+    de: {
+      title: 'Für die Kirche, die Priester und Bischöfe',
+      description: 'Beten wir für die heilige Kirche Gottes, für die Treue ihrer Priester und Bischöfe und für die Heiligung des ganzen gläubigen Volkes in Gemeinschaft mit Petrus.',
+    },
+    tl: {
+      title: 'Para sa Simbahan, mga pari at obispo',
+      description: 'Manalangin tayo para sa Banal na Simbahan ng Diyos, sa katapatan ng kanyang mga pari at obispo, at sa pagpapabanal ng buong sambayanang tapat kaisa ni Pedro.',
+    },
+    ko: {
+      title: '교회와 사제, 주교단을 위하여',
+      description: '하느님의 거룩한 교회와 사제, 주교들의 충실함, 그리고 베드로와 일치 안에서 모든 신자들의 성화를 위하여 기도합시다.',
+    },
+    vi: {
+      title: 'Cầu cho Hội Thánh, các linh mục và giám mục',
+      description: 'Chúng ta hãy cầu nguyện cho Hội Thánh Chúa, cho sự trung thành của các linh mục, giám mục và sự thánh hóa của toàn thể đoàn dân tín hữu hiệp thông cùng Thánh Phêrô.',
+    },
+    ml: {
+      title: 'തിരുസഭയ്ക്കും വൈദികർക്കും മെത്രാന്മാർക്കും വേണ്ടി',
+      description: 'ദൈവത്തിന്റെ പരിശുദ്ധ സഭയ്ക്കും വൈദികരുടെയും മെത്രാന്മാരുടെയും വിശ്വസ്തതയ്ക്കും പത്രോസിനോടുള്ള കൂട്ടായ്മയിൽ എല്ലാ വിശ്വാസികളുടെയും വിശുദ്ധീകരണത്തിനും വേണ്ടി പ്രാർത്ഥിക്കാം.',
+    },
+    id: {
+      title: 'Bagi Gereja, para imam, dan uskup',
+      description: 'Marilah berdoa bagi Gereja Allah yang kudus, kesetiaan para imam dan uskup, serta pengudusan seluruh umat beriman dalam persekutuan dengan Petrus.',
+    },
+    sw: {
+      title: 'Kwa ajili ya Kanisa, mapadre na maaskofu',
+      description: 'Tuombee Kanisa Takatifu la Mungu, uaminifu wa mapadre na maaskofu wake, na utakaso wa waamini wote katika umoja na Petro.',
+    },
+    hr: {
+      title: 'Za Crkvu, svećenike i biskupe',
+      description: 'Molimo za svetu Crkvu Božju, za vjernost njezinih svećenika i biskupa te za posvećenje cijeloga vjernoga puka u zajedništvu s Petrom.',
+    },
+    ht: {
+      title: 'Pou Legliz la, prèt yo ak evèk yo',
+      description: 'Ann lapriyè pou Legliz Sen Bondye a, pou fidelite prèt ak evèk li yo, epi pou sanktifikasyon tout pèp fidèl la nan kominyon ak Pyè.',
+    },
+  },
+  peace: {
+    es: {
+      title: 'Por la paz en las naciones en guerra y el consuelo de las víctimas',
+      description: 'Suplicamos el cese del fuego, la reconciliación entre los pueblos heridos por el odio y el socorro para los refugiados y huérfanos.',
+    },
+    en: {
+      title: 'For peace in nations at war and solace for victims',
+      description: 'We pray for ceasefires, reconciliation among peoples wounded by hatred, and relief for refugees and orphans.',
+    },
+    pt: {
+      title: 'Pela paz nas nações em guerra e o consolo das vítimas',
+      description: 'Suplicamos pelo cessar-fogo, reconciliação entre os povos feridos pelo ódio e alívio para os refugiados e órfãos.',
+    },
+    it: {
+      title: 'Per la pace nelle nazioni in guerra e il conforto delle vittime',
+      description: "Supplichiamo per il cessate il fuoco, la riconciliazione tra i popoli feriti dall'odio e il soccorso ai rifugiati e agli orfani.",
+    },
+    fr: {
+      title: 'Pour la paix dans les nations en guerre et le réconfort des victimes',
+      description: 'Nous supplions pour le cessez-le-feu, la réconciliation entre les peuples blessés par la haine et le secours aux réfugiés et orphelins.',
+    },
+    pl: {
+      title: 'O pokój w narodach ogarniętych wojną i pocieszenie dla ofiar',
+      description: 'Błagamy o zawieszenie broni, pojednanie między narodami zranionymi nienawiścią oraz ratunek dla uchodźców i sierot.',
+    },
+    de: {
+      title: 'Für den Frieden in kriegführenden Nationen und den Trost der Opfer',
+      description: 'Wir flehen um Waffenstillstand, Versöhnung zwischen den vom Hass verwundeten Völkern und Hilfe für Flüchtlinge und Waisen.',
+    },
+    tl: {
+      title: 'Para sa kapayapaan sa mga bansang may digmaan at kaaliwan ng mga biktima',
+      description: 'Nagsusumamo tayo para sa pagtigil ng putukan, pagkakasundo ng mga bayang sinugatan ng poot, at saklolo para sa mga refugee at ulila.',
+    },
+    ko: {
+      title: '전쟁 중인 나라들의 평화와 희생자들의 위로를 위하여',
+      description: '휴전과 증오로 상처받은 민족들의 화해, 그리고 난민과 고아들을 향한 구원의 손길을 간절히 청합니다.',
+    },
+    vi: {
+      title: 'Cầu cho hòa bình tại các quốc gia chiến tranh và an ủi các nạn nhân',
+      description: 'Chúng con tha thiết nài xin lệnh ngừng bắn, sự hòa giải giữa các dân tộc bị tổn thương vì hận thù, và sự cứu trợ cho những người tị nạn cùng trẻ mồ côi.',
+    },
+    ml: {
+      title: 'യുദ്ധക്കെടുതി അനുഭവിക്കുന്ന രാജ്യങ്ങളിലെ സമാധാനത്തിനും ഇരകളുടെ ആശ്വാസത്തിനും വേണ്ടി',
+      description: 'വെടിനിർത്തലിനും വിദ്വേഷത്താൽ മുറിവേറ്റ ജനതകൾ തമ്മിലുള്ള അനുരഞ്ജനത്തിനും അഭയാർത്ഥികൾക്കും അനാഥർക്കുമുള്ള സഹായത്തിനും വേണ്ടി ഞങ്ങൾ പ്രാർത്ഥിക്കുന്നു.',
+    },
+    id: {
+      title: 'Bagi perdamaian di bangsa-bangsa yang dilanda perang dan penghiburan bagi korban',
+      description: 'Kami memohon gencatan senjata, rekonsiliasi antar bangsa yang terluka oleh kebencian, serta bantuan bagi para pengungsi dan anak yatim.',
+    },
+    sw: {
+      title: 'Kwa ajili ya amani katika mataifa yenye vita na faraja kwa wahanga',
+      description: 'Tunaomba kusitishwa kwa mapigano, upatanisho kati ya watu waliojeruhiwa na chuki, na misaada kwa wakimbizi na yatima.',
+    },
+    hr: {
+      title: 'Za mir u narodima pogođenim ratom i utjehu žrtava',
+      description: 'Usrdno molimo za prekid vatre, pomirenje među narodima ranjenim mržnjom i pomoć izbjeglicama i siročadi.',
+    },
+    ht: {
+      title: 'Pou lapè nan peyi ki nan lagè ak konsolasyon pou viktim yo',
+      description: 'Nou sipliye pou sispann tire, rekonsilyasyon ant pèp ki blese pa lahèn, ak sekou pou refijye ak òfelen yo.',
+    },
+  },
+  humanitarian: {
+    es: {
+      title: 'Por los damnificados de catástrofes naturales y emergencias humanitarias',
+      description: 'Por las familias que han perdido su hogar ante terremotos, inundaciones y sequías, para que encuentren auxilio solidario y esperanza.',
+    },
+    en: {
+      title: 'For victims of natural disasters and humanitarian emergencies',
+      description: 'For families who have lost their homes in earthquakes, floods, and droughts, that they may find solidarity and hope.',
+    },
+    pt: {
+      title: 'Pelos desabrigados de desastres naturais e emergências humanitárias',
+      description: 'Pelas famílias que perderam seus lares em terremotos, inundações e secas, para que encontrem auxílio solidário e esperança.',
+    },
+    it: {
+      title: 'Per i colpiti da catastrofi naturali ed emergenze umanitarie',
+      description: 'Per le famiglie che hanno perso la propria casa a causa di terremoti, alluvioni e siccità, affinché trovino soccorso solidale e speranza.',
+    },
+    fr: {
+      title: 'Pour les sinistrés des catastrophes naturelles et urgences humanitaires',
+      description: "Pour les familles ayant perdu leur foyer lors de séismes, inondations et sécheresses, afin qu'elles trouvent secours et espérance.",
+    },
+    pl: {
+      title: 'Za poszkodowanych w katastrofach naturalnych i kryzysach humanitarnych',
+      description: 'Za rodziny, które straciły dom w trzęsieniach ziemi, powodziach i suszach, aby odnalazły braterską pomoc i nadzieję.',
+    },
+    de: {
+      title: 'Für die Opfer von Naturkatastrophen und humanitären Notlagen',
+      description: 'Für die Familien, die durch Erdbeben, Überschwemmungen und Dürren ihre Heimat verloren haben, damit sie geschwisterliche Hilfe und Hoffnung finden.',
+    },
+    tl: {
+      title: 'Para sa mga biktima ng likas na sakuna at kagipitang pantao',
+      description: 'Para sa mga pamilyang nawalan ng tahanan sa lindol, baha, at tagtuyot, upang makatagpo sila ng mapagkalingang tulong at pag-asa.',
+    },
+    ko: {
+      title: '자연재해 피해자와 인도주의적 위기에 처한 이들을 위하여',
+      description: '지진, 홍수, 가뭄으로 삶의 터전을 잃은 가정들이 연대의 도움과 희망을 찾을 수 있도록 기도합니다.',
+    },
+    vi: {
+      title: 'Cầu cho các nạn nhân thiên tai và những hoàn cảnh khẩn cấp nhân đạo',
+      description: 'Cầu cho những gia đình bị mất nhà cửa vì động đất, lũ lụt và hạn hán, xin cho họ tìm được sự nâng đỡ đầy tình huynh đệ và niềm hy vọng.',
+    },
+    ml: {
+      title: 'പ്രകൃതിദുരന്തങ്ങളാലും മാനുഷിക പ്രതിസന്ധികളാലും ദുരിതമനുഭവിക്കുന്നവർക്കായി',
+      description: 'ഭൂകമ്പം, പ്രളയം, വരൾച്ച എന്നിവയാൽ ഭവനങ്ങൾ നഷ്ടപ്പെട്ട കുടുംബങ്ങൾക്ക് സാന്ത്വനവും പ്രതീക്ഷയും ലഭിക്കുന്നതിനായി പ്രാർത്ഥിക്കുന്നു.',
+    },
+    id: {
+      title: 'Bagi korban bencana alam dan kedaruratan kemanusiaan',
+      description: 'Bagi keluarga-keluarga yang kehilangan tempat tinggal akibat gempa bumi, banjir, dan kekeringan, agar menemukan pertolongan penuh solidaritas dan harapan.',
+    },
+    sw: {
+      title: 'Kwa ajili ya wahanga wa majanga ya asili na dharura za kibinadamu',
+      description: 'Kwa familia zilizopoteza makazi kwa matetemeko ya ardhi, mafuriko na ukame, ili zipate msaada wa mshikamano na matumaini.',
+    },
+    hr: {
+      title: 'Za stradale u prirodnim katastrofama i humanitarnim krizama',
+      description: 'Za obitelji koje su izgubile domove u potresima, poplavama i sušama, da pronađu bratsku pomoć i nadu.',
+    },
+    ht: {
+      title: 'Pou viktim katastwòf natirèl ak ijans imanitè yo',
+      description: 'Pou fanmi ki pèdi kay yo nan tranblemanntè, inondasyon ak sechrès, pou yo jwenn sekou ak espwa nan solidarite.',
+    },
+  },
+};
+
+function resolveLocalizedIntention(
+  item: Intention,
+  activeLocale: string
+): { title: string; description: string } {
+  const norm = (activeLocale || 'es').toLowerCase().slice(0, 2);
+
+  if (item.translations_json && typeof item.translations_json === 'object') {
+    const transObj = item.translations_json as Record<string, unknown>;
+    const localeTrans = transObj[norm] as { title?: string; description?: string } | undefined;
+    if (localeTrans && typeof localeTrans === 'object' && localeTrans.title && localeTrans.description) {
+      return { title: localeTrans.title, description: localeTrans.description };
+    }
+  }
+
+  const id = item.id || '';
+  const cat = item.category_key || '';
+  const lowerTitle = (item.title || '').toLowerCase();
+
+  let causeKey: 'church' | 'peace' | 'humanitarian' | null = null;
+  if (
+    id === 'global-cause-church' ||
+    cat === 'church_mission' ||
+    lowerTitle.includes('iglesia') ||
+    lowerTitle.includes('sacerdotes') ||
+    lowerTitle.includes('priests') ||
+    lowerTitle.includes('bishops')
+  ) {
+    causeKey = 'church';
+  } else if (
+    id === 'global-cause-peace' ||
+    cat === 'world_peace_wisdom' ||
+    lowerTitle.includes('paz en las naciones') ||
+    lowerTitle.includes('peace in nations') ||
+    lowerTitle.includes('paix dans les nations') ||
+    lowerTitle.includes('pokój w narodach') ||
+    lowerTitle.includes('frieden')
+  ) {
+    causeKey = 'peace';
+  } else if (
+    id === 'global-cause-humanitarian' ||
+    lowerTitle.includes('damnificados') ||
+    lowerTitle.includes('catástrofes') ||
+    lowerTitle.includes('disasters') ||
+    lowerTitle.includes('desastres') ||
+    lowerTitle.includes('humanitarias') ||
+    lowerTitle.includes('humanitarian')
+  ) {
+    causeKey = 'humanitarian';
+  }
+
+  if (causeKey) {
+    const langEntry = OFFICIAL_GLOBAL_CAUSES_I18N[causeKey][norm] || OFFICIAL_GLOBAL_CAUSES_I18N[causeKey].es;
+    if (langEntry) {
+      return { title: langEntry.title, description: langEntry.description };
+    }
+  }
+
+  return {
+    title: item.title || '',
+    description: item.description || item.text || item.title || '',
+  };
+}
+
+const SEARCH_COMMUNITY_PLACEHOLDER: Record<string, string> = {
+  es: "Buscar peticiones por intención o autor...",
+  en: "Search petitions by intention or author...",
+  pt: "Pesquisar pedidos por intenção ou autor...",
+  it: "Cerca richieste per intenzione o autore...",
+  fr: "Rechercher des demandes par intention ou auteur...",
+  pl: "Szukaj próśb według intencji lub autora...",
+  de: "Bitten nach Anliegen oder Autor suchen...",
+  tl: "Maghanap ng mga kahilingan ayon sa layunin o may-akda...",
+  ko: "지향이나 작성자로 청원 검색...",
+  vi: "Tìm kiếm lời cầu nguyện theo ý chỉ hoặc tác giả...",
+  ml: "നിയോഗമോ രചയിതാവോ അനുസരിച്ച് അപേക്ഷകൾ തിരയുക...",
+  id: "Cari permohonan berdasarkan intensi atau penulis...",
+  sw: "Tafuta maombi kwa nia au mwandishi...",
+  hr: "Pretraži molbe po nakani ili autoru...",
+  ht: "Chèche demann pa entansyon oswa otè...",
+};
+
+const COMMUNITY_ALL_CATEGORIES: Record<string, string> = {
+  es: "Todas",
+  en: "All",
+  pt: "Todas",
+  it: "Tutte",
+  fr: "Toutes",
+  pl: "Wszystkie",
+  de: "Alle",
+  tl: "Lahat",
+  ko: "전체",
+  vi: "Tất cả",
+  ml: "എല്ലാം",
+  id: "Semua",
+  sw: "Zote",
+  hr: "Sve",
+  ht: "Tout",
+};
+
+const CLEAR_COMMUNITY_SEARCH: Record<string, string> = {
+  es: "Limpiar búsqueda",
+  en: "Clear search",
+  pt: "Limpar pesquisa",
+  it: "Cancella ricerca",
+  fr: "Effacer la recherche",
+  pl: "Wyczyść wyszukiwanie",
+  de: "Suche löschen",
+  tl: "Linisin ang paghahanap",
+  ko: "검색 지우기",
+  vi: "Xóa tìm kiếm",
+  ml: "തിരച്ചിൽ മായ്ക്കുക",
+  id: "Hapus pencarian",
+  sw: "Futa utafutaji",
+  hr: "Očisti pretragu",
+  ht: "Efase rechèch la",
+};
+
+const PETITION_SINGULAR: Record<string, string> = {
+  es: "petición",
+  en: "petition",
+  pt: "pedido",
+  it: "richiesta",
+  fr: "demande",
+  pl: "prośba",
+  de: "Bitte",
+  tl: "kahilingan",
+  ko: "청원",
+  vi: "lời cầu",
+  ml: "അപേക്ഷ",
+  id: "permohonan",
+  sw: "ombi",
+  hr: "molba",
+  ht: "demann",
+};
+
+const PETITION_PLURAL: Record<string, string> = {
+  es: "peticiones",
+  en: "petitions",
+  pt: "pedidos",
+  it: "richieste",
+  fr: "demandes",
+  pl: "prośby",
+  de: "Bitten",
+  tl: "mga kahilingan",
+  ko: "청원",
+  vi: "các lời cầu",
+  ml: "അപേക്ഷകൾ",
+  id: "permohonan",
+  sw: "maombi",
+  hr: "molbe",
+  ht: "demann yo",
+};
+
+const YOU_LABEL: Record<string, string> = {
+  es: "Tú",
+  en: "You",
+  pt: "Você",
+  it: "Tu",
+  fr: "Vous",
+  pl: "Ty",
+  de: "Du",
+  tl: "Ikaw",
+  ko: "나",
+  vi: "Bạn",
+  ml: "നിങ്ങൾ",
+  id: "Anda",
+  sw: "Wewe",
+  hr: "Ti",
+  ht: "Ou menm",
+};
+
+const COMMUNITY_MEMBER_LABEL: Record<string, string> = {
+  es: "Un miembro de la comunidad",
+  en: "A community member",
+  pt: "Um membro da comunidade",
+  it: "Un membro della comunità",
+  fr: "Un membre de la communauté",
+  pl: "Członek wspólnoty",
+  de: "Ein Mitglied der Gemeinschaft",
+  tl: "Isang kasapi ng komunidad",
+  ko: "공동체 일원",
+  vi: "Một thành viên cộng đoàn",
+  ml: "സമൂഹത്തിലെ ഒരംഗം",
+  id: "Seorang anggota komunitas",
+  sw: "Mshiriki wa jumuiya",
+  hr: "Član zajednice",
+  ht: "Yon manm nan kominote a",
+};
+
+const NO_COMMUNITY_PETITIONS_FOUND: Record<string, (q: string) => string> = {
+  es: (q) => `No se encontraron peticiones en la comunidad para "${q}".`,
+  en: (q) => `No petitions found in the community for "${q}".`,
+  pt: (q) => `Nenhum pedido encontrado na comunidade para "${q}".`,
+  it: (q) => `Nessuna richiesta trovata nella comunità per "${q}".`,
+  fr: (q) => `Aucune demande trouvée dans la communauté pour « ${q} ».`,
+  pl: (q) => `Nie znaleziono próśb we wspólnocie dla „${q}”.`,
+  de: (q) => `Keine Bitten in der Gemeinschaft für „${q}“ gefunden.`,
+  tl: (q) => `Walang natagpuang kahilingan sa komunidad para sa "${q}".`,
+  ko: (q) => `"${q}"에 대한 공동체 청원을 찾을 수 없습니다.`,
+  vi: (q) => `Không tìm thấy lời cầu nguyện nào trong cộng đoàn cho "${q}".`,
+  ml: (q) => `"${q}" എന്നതിനായി സമൂഹത്തിൽ അപേക്ഷകളൊന്നും കണ്ടെത്തിയില്ല.`,
+  id: (q) => `Tidak ada permohonan yang ditemukan di komunitas untuk "${q}".`,
+  sw: (q) => `Hakuna maombi yaliyopatikana katika jumuiya kwa "${q}".`,
+  hr: (q) => `Nisu pronađene molbe u zajednici za "${q}".`,
+  ht: (q) => `Pa gen demann ki jwenn nan kominote a pou "${q}".`,
+};
+
+const NO_MY_MATCH_MSG: Record<string, (q: string) => string> = {
+  es: (q) => `No tienes peticiones que coincidan con "${q}".`,
+  en: (q) => `You have no petitions matching "${q}".`,
+  pt: (q) => `Você não tem pedidos correspondentes a "${q}".`,
+  it: (q) => `Non hai richieste corrispondenti a "${q}".`,
+  fr: (q) => `Vous n'avez aucune demande correspondant à « ${q} ».`,
+  pl: (q) => `Nie masz próśb pasujących do „${q}”.`,
+  de: (q) => `Sie haben keine Bitten, die zu „${q}“ passen.`,
+  tl: (q) => `Wala kang mga kahilingan na tumutugma sa "${q}".`,
+  ko: (q) => `"${q}"와(과) 일치하는 청원이 없습니다.`,
+  vi: (q) => `Bạn không có lời cầu nào khớp với "${q}".`,
+  ml: (q) => `"${q}" എന്നതിന് പൊരുത്തപ്പെടുന്ന അപേക്ഷകളൊന്നും നിങ്ങൾക്കില്ല.`,
+  id: (q) => `Anda tidak memiliki permohonan yang cocok dengan "${q}".`,
+  sw: (q) => `Huna maombi yanayolingana na "${q}".`,
+  hr: (q) => `Nemate molbi koje odgovaraju "${q}".`,
+  ht: (q) => `Ou pa gen okenn demann ki koresponn ak "${q}".`,
+};
+
+const NO_MY_PETITIONS_YET: Record<string, string> = {
+  es: "Aún no has publicado intenciones en la comunidad.",
+  en: "You have not published any intentions in the community yet.",
+  pt: "Você ainda não publicou intenções na comunidade.",
+  it: "Non hai ancora pubblicato intenzioni nella comunità.",
+  fr: "Vous n'avez pas encore publié d'intentions dans la communauté.",
+  pl: "Nie opublikowałeś jeszcze intencji we wspólnocie.",
+  de: "Sie haben noch keine Gebetsanliegen in der Gemeinschaft veröffentlicht.",
+  tl: "Hindi ka pa naglalathala ng mga layunin sa komunidad.",
+  ko: "아직 공동체에 기도 지향을 게시하지 않았습니다.",
+  vi: "Bạn chưa đăng ý nguyện nào trong cộng đoàn.",
+  ml: "നിങ്ങൾ ഇതുവരെ സമൂഹത്തിൽ പ്രാർത്ഥനാ നിയോഗങ്ങൾ പ്രസിദ്ധീകരിച്ചിട്ടില്ല.",
+  id: "Anda belum mempublikasikan intensi di komunitas.",
+  sw: "Bado hujachapisha nia katika jumuiya.",
+  hr: "Još niste objavili nakane u zajednici.",
+  ht: "Ou poko pibliye entansyon nan kominote a.",
+};
+
 export default function ComunidadClient({ 
   dict, 
   locale,
@@ -232,16 +832,17 @@ export default function ComunidadClient({
   useModalBackNavigation(Boolean(reminderTarget?.isOpen), () => setReminderTarget(null), 'comunidad-recordatorio');
   useScrollLock(isCreating || Boolean(activeIntention) || Boolean(reminderTarget?.isOpen));
 
-  // Categorías i18n
+  // Categorías i18n sincronizadas en 15 idiomas
+  const fb = CATEGORY_LABELS_FALLBACK[locale] || CATEGORY_LABELS_FALLBACK.es;
   const categories = [
-    { id: 'health', label: dict?.Categories?.health || 'Salud y Sanación' },
-    { id: 'thanksgiving', label: dict?.Categories?.thanksgiving || 'Acción de Gracias' },
-    { id: 'peace_family', label: dict?.Categories?.peace_family || 'Familia y Reconciliación' },
-    { id: 'work_needs', label: dict?.Categories?.work_needs || 'Trabajo y Necesidades' },
-    { id: 'departed', label: dict?.Categories?.departed || 'Eterno Descanso' },
-    { id: 'special', label: dict?.Categories?.special || 'Intención Especial' },
-    { id: 'church_mission', label: dict?.Categories?.church_mission || 'Por la Iglesia, los sacerdotes y obispos' },
-    { id: 'world_peace_wisdom', label: dict?.Categories?.world_peace_wisdom || 'Paz Mundial y Sabiduría' }
+    { id: 'health', label: dict?.Categories?.health || fb.health },
+    { id: 'thanksgiving', label: dict?.Categories?.thanksgiving || fb.thanksgiving },
+    { id: 'peace_family', label: dict?.Categories?.peace_family || fb.family_peace },
+    { id: 'work_needs', label: dict?.Categories?.work_needs || fb.work_needs },
+    { id: 'departed', label: dict?.Categories?.departed || fb.departed },
+    { id: 'special', label: dict?.Categories?.special || fb.special },
+    { id: 'church_mission', label: dict?.Categories?.church_mission || fb.church_mission },
+    { id: 'world_peace_wisdom', label: dict?.Categories?.world_peace_wisdom || fb.world_peace_wisdom }
   ];
 
   // Auto-cierre del Toast
@@ -295,9 +896,14 @@ export default function ComunidadClient({
   };
 
   const openIntentionModal = useCallback((item: Intention) => {
-    setActiveIntention(item);
+    const { title: displayTitle, description: displayText } = resolveLocalizedIntention(item, locale);
+    setActiveIntention({
+      ...item,
+      title: displayTitle,
+      description: displayText,
+    });
     setSelectedCommitmentType(null);
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -532,14 +1138,21 @@ export default function ComunidadClient({
     const q = communitySearch.trim().toLowerCase();
     if (q) {
       list = list.filter((item) => {
+        const { title: locTitle, description: locDesc } = resolveLocalizedIntention(item, locale);
         const title = (item.title || '').toLowerCase();
         const desc = (item.description || item.text || '').toLowerCase();
         const author = (item.author || '').toLowerCase();
-        return title.includes(q) || desc.includes(q) || author.includes(q);
+        return (
+          title.includes(q) ||
+          desc.includes(q) ||
+          author.includes(q) ||
+          locTitle.toLowerCase().includes(q) ||
+          locDesc.toLowerCase().includes(q)
+        );
       });
     }
     return list;
-  }, [sortedCommunityList, communityCatFilter, communitySearch]);
+  }, [sortedCommunityList, communityCatFilter, communitySearch, locale]);
 
   const filteredMyIntentionsList = useMemo(() => {
     let list = myIntentionsList;
@@ -549,13 +1162,19 @@ export default function ComunidadClient({
     const q = communitySearch.trim().toLowerCase();
     if (q) {
       list = list.filter((item) => {
+        const { title: locTitle, description: locDesc } = resolveLocalizedIntention(item, locale);
         const title = (item.title || '').toLowerCase();
         const desc = (item.description || item.text || '').toLowerCase();
-        return title.includes(q) || desc.includes(q);
+        return (
+          title.includes(q) ||
+          desc.includes(q) ||
+          locTitle.toLowerCase().includes(q) ||
+          locDesc.toLowerCase().includes(q)
+        );
       });
     }
     return list;
-  }, [myIntentionsList, communityCatFilter, communitySearch]);
+  }, [myIntentionsList, communityCatFilter, communitySearch, locale]);
 
   return (
     <main className="min-h-[100dvh] flex flex-col font-sans bg-background text-text-main p-4 pb-28 transition-colors duration-300">
@@ -633,7 +1252,7 @@ export default function ComunidadClient({
               type="text"
               value={communitySearch}
               onChange={(e) => setCommunitySearch(e.target.value)}
-              placeholder="Buscar peticiones por intención o autor..."
+              placeholder={SEARCH_COMMUNITY_PLACEHOLDER[locale] || SEARCH_COMMUNITY_PLACEHOLDER.es}
               className="w-full bg-[#EAE4D7] dark:bg-[#1E1E22] text-text-main text-sm border border-black/10 dark:border-white/10 rounded-xl pl-9 pr-9 py-2.5 outline-none placeholder:text-zinc-500 focus:border-[#D4AF37] transition-colors"
             />
             {communitySearch && (
@@ -641,7 +1260,7 @@ export default function ComunidadClient({
                 type="button"
                 onClick={() => setCommunitySearch('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-black dark:hover:text-white p-1 cursor-pointer transition-colors"
-                title="Limpiar búsqueda"
+                title={CLEAR_COMMUNITY_SEARCH[locale] || CLEAR_COMMUNITY_SEARCH.es}
               >
                 <X size={14} />
               </button>
@@ -659,7 +1278,7 @@ export default function ComunidadClient({
                   : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]'
               }`}
             >
-              Todas
+              {COMMUNITY_ALL_CATEGORIES[locale] || COMMUNITY_ALL_CATEGORIES.es}
             </button>
             {categories.map((cat) => (
               <button
@@ -685,8 +1304,8 @@ export default function ComunidadClient({
               setCommunitySearch('');
               setCommunityCatFilter('all');
             }}
-            labelSingular="petición"
-            labelPlural="peticiones"
+            labelSingular={PETITION_SINGULAR[locale] || PETITION_SINGULAR.es}
+            labelPlural={PETITION_PLURAL[locale] || PETITION_PLURAL.es}
           />
         </div>
 
@@ -694,7 +1313,7 @@ export default function ComunidadClient({
         <TabsContent value="mis-intenciones" className="w-full max-w-md flex flex-col gap-4">
           {myIntentionsList.length === 0 ? (
             <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/5 rounded-xl p-8 text-center flex flex-col items-center gap-3">
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">Aún no has publicado intenciones en la comunidad.</p>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">{NO_MY_PETITIONS_YET[locale] || NO_MY_PETITIONS_YET.es}</p>
               <button
                 onClick={() => setIsCreating(true)}
                 className="text-xs text-[#78540B] dark:text-[#D4AF37] font-semibold uppercase tracking-wider hover:underline cursor-pointer"
@@ -708,20 +1327,21 @@ export default function ComunidadClient({
                 <Search size={22} className="opacity-80" />
               </div>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 font-serif">
-                No tienes peticiones que coincidan con &ldquo;{communitySearch}&rdquo;.
+                {(NO_MY_MATCH_MSG[locale] || NO_MY_MATCH_MSG.es)(communitySearch)}
               </p>
               <button
                 type="button"
                 onClick={() => { setCommunitySearch(''); setCommunityCatFilter('all'); }}
                 className="px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
               >
-                Limpiar filtros
+                {CLEAR_COMMUNITY_SEARCH[locale] || CLEAR_COMMUNITY_SEARCH.es}
               </button>
             </div>
           ) : (
             filteredMyIntentionsList.map((item, index) => {
+              const { title: displayTitle, description: displayText } = resolveLocalizedIntention(item, locale);
               const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
-              const intentionTitle = item.title || item.description || 'Intención de oración';
+              const intentionTitle = displayTitle || displayText || 'Intención de oración';
               const shareUrl = `${origin}/${locale}/comunidad?id=${item.id}`;
               const shareTitle = dict.Community?.share_title || 'LumenPax — Cadena de Oración';
               const shareMessage = getShareMessage(locale, userName, intentionTitle);
@@ -730,9 +1350,9 @@ export default function ComunidadClient({
                 <IntentionCard 
                   key={item.id}
                   id={item.id}
-                  author={userName || "Tú"}
-                  title={item.title}
-                  text={item.description || item.title || ''}
+                  author={userName || (YOU_LABEL[locale] || "Tú")}
+                  title={displayTitle}
+                  text={displayText}
                   categoryKey={item.category_key}
                   categories={categories}
                   prayers={item.prayers_count || 1}
@@ -780,21 +1400,22 @@ export default function ComunidadClient({
                 <Search size={22} className="opacity-80" />
               </div>
               <p className="text-sm text-zinc-600 dark:text-zinc-400 font-serif">
-                No se encontraron peticiones en la comunidad para &ldquo;{communitySearch}&rdquo;.
+                {(NO_COMMUNITY_PETITIONS_FOUND[locale] || NO_COMMUNITY_PETITIONS_FOUND.es)(communitySearch)}
               </p>
               <button
                 type="button"
                 onClick={() => { setCommunitySearch(''); setCommunityCatFilter('all'); }}
                 className="px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
               >
-                Limpiar búsqueda
+                {CLEAR_COMMUNITY_SEARCH[locale] || CLEAR_COMMUNITY_SEARCH.es}
               </button>
             </div>
           ) : (
             filteredCommunityList.map((item, index) => {
+              const { title: displayTitle, description: displayText } = resolveLocalizedIntention(item, locale);
               const isGrace = Boolean(item.is_granted || grantedIds.includes(item.id) || item.category_key === 'thanksgiving');
               const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
-              const intentionTitle = item.title || item.description || 'Intención de oración';
+              const intentionTitle = displayTitle || displayText || 'Intención de oración';
               const shareUrl = `${origin}/${locale}/comunidad?id=${item.id}${isGrace ? '&grace=1' : ''}`;
               const shareTitle = isGrace ? 'LumenPax — 🕊️ Acción de Gracias' : (dict.Community?.share_title || 'LumenPax — Cadena de Oración');
               const shareMessage = getShareMessage(locale, userName, intentionTitle, isGrace);
@@ -804,9 +1425,9 @@ export default function ComunidadClient({
                 <IntentionCard 
                   key={item.id}
                   id={item.id}
-                  author={item.author || (item.user_token === userToken ? (userName || "Tú") : "Un miembro de la comunidad")}
-                  title={item.title}
-                  text={item.description || item.title || ''}
+                  author={item.author || (item.user_token === userToken ? (userName || (YOU_LABEL[locale] || "Tú")) : (COMMUNITY_MEMBER_LABEL[locale] || "Un miembro de la comunidad"))}
+                  title={displayTitle}
+                  text={displayText}
                   categoryKey={item.category_key}
                   categories={categories}
                   prayers={item.prayers_count || 1}

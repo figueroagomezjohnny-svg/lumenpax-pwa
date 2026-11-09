@@ -145,7 +145,7 @@ const FALLBACK_GLOBAL_CAUSES: Record<string, Array<{
     {
       id: 'global-cause-humanitarian',
       category_key: 'special',
-      title: 'Per i colpite da catastrofi naturali ed emergenze umanitarie',
+      title: 'Per i colpiti da catastrofi naturali ed emergenze umanitarie',
       description: 'Per le famiglie che hanno perso la propria casa a causa di terremoti, alluvioni e siccità, affinché trovino soccorso solidale e speranza.',
       prayers_count: 1105,
       candles_count: 670,
@@ -203,6 +203,240 @@ const FALLBACK_GLOBAL_CAUSES: Record<string, Array<{
       candles_count: 670,
     },
   ],
+  de: [
+    {
+      id: 'global-cause-church',
+      category_key: 'church_mission',
+      title: 'Für die Kirche, die Priester und Bischöfe',
+      description: 'Beten wir für die heilige Kirche Gottes, für die Treue ihrer Priester und Bischöfe und für die Heiligung des ganzen gläubigen Volkes in Gemeinschaft mit Petrus.',
+      prayers_count: 1420,
+      candles_count: 890,
+    },
+    {
+      id: 'global-cause-peace',
+      category_key: 'world_peace_wisdom',
+      title: 'Für den Frieden in kriegführenden Nationen und den Trost der Opfer',
+      description: 'Wir flehen um Waffenstillstand, Versöhnung zwischen den vom Hass verwundeten Völkern und Hilfe für Flüchtlinge und Waisen.',
+      prayers_count: 2854,
+      candles_count: 1740,
+    },
+    {
+      id: 'global-cause-humanitarian',
+      category_key: 'special',
+      title: 'Für die Opfer von Naturkatastrophen und humanitären Notlagen',
+      description: 'Für die Familien, die durch Erdbeben, Überschwemmungen und Dürren ihre Heimat verloren haben, damit sie geschwisterliche Hilfe und Hoffnung finden.',
+      prayers_count: 1105,
+      candles_count: 670,
+    },
+  ],
+  tl: [
+    {
+      id: 'global-cause-church',
+      category_key: 'church_mission',
+      title: 'Para sa Simbahan, mga pari at obispo',
+      description: 'Manalangin tayo para sa Banal na Simbahan ng Diyos, sa katapatan ng kanyang mga pari at obispo, at sa pagpapabanal ng buong sambayanang tapat kaisa ni Pedro.',
+      prayers_count: 1420,
+      candles_count: 890,
+    },
+    {
+      id: 'global-cause-peace',
+      category_key: 'world_peace_wisdom',
+      title: 'Para sa kapayapaan sa mga bansang may digmaan at kaaliwan ng mga biktima',
+      description: 'Nagsusumamo tayo para sa pagtigil ng putukan, pagkakasundo ng mga bayang sinugatan ng poot, at saklolo para sa mga refugee at ulila.',
+      prayers_count: 2854,
+      candles_count: 1740,
+    },
+    {
+      id: 'global-cause-humanitarian',
+      category_key: 'special',
+      title: 'Para sa mga biktima ng likas na sakuna at kagipitang pantao',
+      description: 'Para sa mga pamilyang nawalan ng tahanan sa lindol, baha, at tagtuyot, upang makatagpo sila ng mapagkalingang tulong at pag-asa.',
+      prayers_count: 1105,
+      candles_count: 670,
+    },
+  ],
+  ko: [
+    {
+      id: 'global-cause-church',
+      category_key: 'church_mission',
+      title: '교회와 사제, 주교단을 위하여',
+      description: '하느님의 거룩한 교회와 사제, 주교들의 충실함, 그리고 베드로와 일치 안에서 모든 신자들의 성화를 위하여 기도합시다.',
+      prayers_count: 1420,
+      candles_count: 890,
+    },
+    {
+      id: 'global-cause-peace',
+      category_key: 'world_peace_wisdom',
+      title: '전쟁 중인 나라들의 평화와 희생자들의 위로를 위하여',
+      description: '휴전과 증오로 상처받은 민족들의 화해, 그리고 난민과 고아들을 향한 구원의 손길을 간절히 청합니다.',
+      prayers_count: 2854,
+      candles_count: 1740,
+    },
+    {
+      id: 'global-cause-humanitarian',
+      category_key: 'special',
+      title: '자연재해 피해자와 인도주의적 위기에 처한 이들을 위하여',
+      description: '지진, 홍수, 가뭄으로 삶의 터전을 잃은 가정들이 연대의 도움과 희망을 찾을 수 있도록 기도합니다.',
+      prayers_count: 1105,
+      candles_count: 670,
+    },
+  ],
+  vi: [
+    {
+      id: 'global-cause-church',
+      category_key: 'church_mission',
+      title: 'Cầu cho Hội Thánh, các linh mục và giám mục',
+      description: 'Chúng ta hãy cầu nguyện cho Hội Thánh Chúa, cho sự trung thành của các linh mục, giám mục và sự thánh hóa của toàn thể đoàn dân tín hữu hiệp thông cùng Thánh Phêrô.',
+      prayers_count: 1420,
+      candles_count: 890,
+    },
+    {
+      id: 'global-cause-peace',
+      category_key: 'world_peace_wisdom',
+      title: 'Cầu cho hòa bình tại các quốc gia chiến tranh và an ủi các nạn nhân',
+      description: 'Chúng con tha thiết nài xin lệnh ngừng bắn, sự hòa giải giữa các dân tộc bị tổn thương vì hận thù, và sự cứu trợ cho những người tị nạn cùng trẻ mồ côi.',
+      prayers_count: 2854,
+      candles_count: 1740,
+    },
+    {
+      id: 'global-cause-humanitarian',
+      category_key: 'special',
+      title: 'Cầu cho các nạn nhân thiên tai và những hoàn cảnh khẩn cấp nhân đạo',
+      description: 'Cầu cho những gia đình bị mất nhà cửa vì động đất, lũ lụt và hạn hán, xin cho họ tìm được sự nâng đỡ đầy tình huynh đệ và niềm hy vọng.',
+      prayers_count: 1105,
+      candles_count: 670,
+    },
+  ],
+  ml: [
+    {
+      id: 'global-cause-church',
+      category_key: 'church_mission',
+      title: 'തിരുസഭയ്ക്കും വൈദികർക്കും മെത്രാന്മാർക്കും വേണ്ടി',
+      description: 'ദൈവത്തിന്റെ പരിശുദ്ധ സഭയ്ക്കും വൈദികരുടെയും മെത്രാന്മാരുടെയും വിശ്വസ്തതയ്ക്കും പത്രോസിനോടുള്ള കൂട്ടായ്മയിൽ എല്ലാ വിശ്വാസികളുടെയും വിശുദ്ധീകരണത്തിനും വേണ്ടി പ്രാർത്ഥിക്കാം.',
+      prayers_count: 1420,
+      candles_count: 890,
+    },
+    {
+      id: 'global-cause-peace',
+      category_key: 'world_peace_wisdom',
+      title: 'യുദ്ധക്കെടുതി അനുഭവിക്കുന്ന രാജ്യങ്ങളിലെ സമാധാനത്തിനും ഇരകളുടെ ആശ്വാസത്തിനും വേണ്ടി',
+      description: 'വെടിനിർത്തലിനും വിദ്വേഷത്താൽ മുറിവേറ്റ ജനതകൾ തമ്മിലുള്ള അനുരഞ്ജനത്തിനും അഭയാർത്ഥികൾക്കും അനാഥർക്കുമുള്ള സഹായത്തിനും വേണ്ടി ഞങ്ങൾ പ്രാർത്ഥിക്കുന്നു.',
+      prayers_count: 2854,
+      candles_count: 1740,
+    },
+    {
+      id: 'global-cause-humanitarian',
+      category_key: 'special',
+      title: 'പ്രകൃതിദുരന്തങ്ങളാലും മാനുഷിക പ്രതിസന്ധികളാലും ദുരിതമനുഭവിക്കുന്നവർക്കായി',
+      description: 'ഭൂകമ്പം, പ്രളയം, വരൾച്ച എന്നിവയാൽ ഭവനങ്ങൾ നഷ്ടപ്പെട്ട കുടുംബങ്ങൾക്ക് സാന്ത്വനവും പ്രതീക്ഷയും ലഭിക്കുന്നതിനായി പ്രാർത്ഥിക്കുന്നു.',
+      prayers_count: 1105,
+      candles_count: 670,
+    },
+  ],
+  id: [
+    {
+      id: 'global-cause-church',
+      category_key: 'church_mission',
+      title: 'Bagi Gereja, para imam, dan uskup',
+      description: 'Marilah berdoa bagi Gereja Allah yang kudus, kesetiaan para imam dan uskup, serta pengudusan seluruh umat beriman dalam persekutuan dengan Petrus.',
+      prayers_count: 1420,
+      candles_count: 890,
+    },
+    {
+      id: 'global-cause-peace',
+      category_key: 'world_peace_wisdom',
+      title: 'Bagi perdamaian di bangsa-bangsa yang dilanda perang dan penghiburan bagi korban',
+      description: 'Kami memohon gencatan senjata, rekonsiliasi antar bangsa yang terluka oleh kebencian, serta bantuan bagi para pengungsi dan anak yatim.',
+      prayers_count: 2854,
+      candles_count: 1740,
+    },
+    {
+      id: 'global-cause-humanitarian',
+      category_key: 'special',
+      title: 'Bagi korban bencana alam dan kedaruratan kemanusiaan',
+      description: 'Bagi keluarga-keluarga yang kehilangan tempat tinggal akibat gempa bumi, banjir, dan kekeringan, agar menemukan pertolongan penuh solidaritas dan harapan.',
+      prayers_count: 1105,
+      candles_count: 670,
+    },
+  ],
+  sw: [
+    {
+      id: 'global-cause-church',
+      category_key: 'church_mission',
+      title: 'Kwa ajili ya Kanisa, mapadre na maaskofu',
+      description: 'Tuombee Kanisa Takatifu la Mungu, uaminifu wa mapadre na maaskofu wake, na utakaso wa waamini wote katika umoja na Petro.',
+      prayers_count: 1420,
+      candles_count: 890,
+    },
+    {
+      id: 'global-cause-peace',
+      category_key: 'world_peace_wisdom',
+      title: 'Kwa ajili ya amani katika mataifa yenye vita na faraja kwa wahanga',
+      description: 'Tunaomba kusitishwa kwa mapigano, upatanisho kati ya watu waliojeruhiwa na chuki, na misaada kwa wakimbizi na yatima.',
+      prayers_count: 2854,
+      candles_count: 1740,
+    },
+    {
+      id: 'global-cause-humanitarian',
+      category_key: 'special',
+      title: 'Kwa ajili ya wahanga wa majanga ya asili na dharura za kibinadamu',
+      description: 'Kwa familia zilizopoteza makazi kwa matetemeko ya ardhi, mafuriko na ukame, ili zipate msaada wa mshikamano na matumaini.',
+      prayers_count: 1105,
+      candles_count: 670,
+    },
+  ],
+  hr: [
+    {
+      id: 'global-cause-church',
+      category_key: 'church_mission',
+      title: 'Za Crkvu, svećenike i biskupe',
+      description: 'Molimo za svetu Crkvu Božju, za vjernost njezinih svećenika i biskupa te za posvećenje cijeloga vjernoga puka u zajedništvu s Petrom.',
+      prayers_count: 1420,
+      candles_count: 890,
+    },
+    {
+      id: 'global-cause-peace',
+      category_key: 'world_peace_wisdom',
+      title: 'Za mir u narodima pogođenim ratom i utjehu žrtava',
+      description: 'Usrdno molimo za prekid vatre, pomirenje među narodima ranjenim mržnjom i pomoć izbjeglicama i siročadi.',
+      prayers_count: 2854,
+      candles_count: 1740,
+    },
+    {
+      id: 'global-cause-humanitarian',
+      category_key: 'special',
+      title: 'Za stradale u prirodnim katastrofama i humanitarnim krizama',
+      description: 'Za obitelji koje su izgubile domove u potresima, poplavama i sušama, da pronađu bratsku pomoć i nadu.',
+      prayers_count: 1105,
+      candles_count: 670,
+    },
+  ],
+  ht: [
+    {
+      id: 'global-cause-church',
+      category_key: 'church_mission',
+      title: 'Pou Legliz la, prèt yo ak evèk yo',
+      description: 'Ann lapriyè pou Legliz Sen Bondye a, pou fidelite prèt ak evèk li yo, epi pou sanktifikasyon tout pèp fidèl la nan kominyon ak Pyè.',
+      prayers_count: 1420,
+      candles_count: 890,
+    },
+    {
+      id: 'global-cause-peace',
+      category_key: 'world_peace_wisdom',
+      title: 'Pou lapè nan peyi ki nan lagè ak konsolasyon pou viktim yo',
+      description: 'Nou sipliye pou sispann tire, rekonsilyasyon ant pèp ki blese pa lahèn, ak sekou pou refijye ak òfelen yo.',
+      prayers_count: 2854,
+      candles_count: 1740,
+    },
+    {
+      id: 'global-cause-humanitarian',
+      category_key: 'special',
+      title: 'Pou viktim katastwòf natirèl ak ijans imanitè yo',
+      description: 'Pou fanmi ki pèdi kay yo nan tranblemanntè, inondasyon ak sechrès, pou yo jwenn sekou ak espwa nan solidarite.',
+      prayers_count: 1105,
+      candles_count: 670,
+    },
+  ],
 };
 
 /**
@@ -251,10 +485,30 @@ export async function getGlobalCausesAction(locale: string = 'es'): Promise<Glob
           if (typeof transObj.reports_count === 'number') {
             reportsCount = transObj.reports_count;
           }
-          const trans = (transObj[normLocale] || transObj['es']) as { title?: string; description?: string } | undefined;
+          const trans = transObj[normLocale] as { title?: string; description?: string } | undefined;
           if (trans && typeof trans === 'object') {
             if (trans.title) finalTitle = trans.title;
             if (trans.description) finalDesc = trans.description;
+          }
+        }
+
+        // Sincronización oficial de las causas de la Santa Sede en los 15 idiomas canónicos
+        const officialList = FALLBACK_GLOBAL_CAUSES[normLocale] || FALLBACK_GLOBAL_CAUSES.es;
+        const officialMatch = officialList.find((c) => {
+          if (c.id === item.id) return true;
+          const lowerTitle = (item.title || '').toLowerCase();
+          if (c.id === 'global-cause-church' && (item.category_key === 'church_mission' || lowerTitle.includes('iglesia') || lowerTitle.includes('church') || lowerTitle.includes('sacerdotes'))) return true;
+          if (c.id === 'global-cause-peace' && (item.category_key === 'world_peace_wisdom' || lowerTitle.includes('paz') || lowerTitle.includes('peace') || lowerTitle.includes('paix') || lowerTitle.includes('pokój') || lowerTitle.includes('frieden'))) return true;
+          if (c.id === 'global-cause-humanitarian' && (lowerTitle.includes('damnificados') || lowerTitle.includes('desastres') || lowerTitle.includes('catástrofes') || lowerTitle.includes('disaster') || lowerTitle.includes('humanitarias') || lowerTitle.includes('humanitarian'))) return true;
+          return false;
+        });
+
+        if (officialMatch) {
+          const transObj = (item.translations_json && typeof item.translations_json === 'object') ? (item.translations_json as Record<string, unknown>) : null;
+          const hasExactLocaleTrans = Boolean(transObj && transObj[normLocale] && typeof transObj[normLocale] === 'object');
+          if (!hasExactLocaleTrans) {
+            finalTitle = officialMatch.title;
+            finalDesc = officialMatch.description;
           }
         }
 

@@ -269,7 +269,8 @@
     "test_notification": "Probar aviso",
     "pray_today": "Orar hoy →",
     "day_completed": "✓ Día {day} completado en paz",
-    "permission_granted": "¡Recordatorio activado en paz! Te acompañaremos cada día."
+    "permission_granted": "¡Recordatorio activado en paz! Te acompañaremos cada día.",
+    "pending_commitment": "Compromiso de oración pendiente para hoy"
   },
   "Devocionario": {
     "morning_title": "Oración de la Mañana",

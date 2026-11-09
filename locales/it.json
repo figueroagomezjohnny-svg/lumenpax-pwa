@@ -269,7 +269,8 @@
     "test_notification": "Prova avviso",
     "pray_today": "Prega oggi →",
     "day_completed": "✓ Giorno {day} completato in pace",
-    "permission_granted": "Promemoria attivato in pace! Ti accompagneremo ogni giorno."
+    "permission_granted": "Promemoria attivato in pace! Ti accompagneremo ogni giorno.",
+    "pending_commitment": "Impegno di preghiera in sospeso per oggi"
   },
   "Devocionario": {
     "morning_title": "Preghiera del Mattino",

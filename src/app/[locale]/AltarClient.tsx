@@ -357,10 +357,259 @@ const EMBED_PARISH_LABELS: Record<string, { title: string; desc: string; copyBtn
   },
 };
 
-function formatNovenaTitle(rawTitle: string): string {
+const NOVENA_PREFIX_LABELS: Record<string, string> = {
+  es: "Novena:",
+  en: "Novena:",
+  pt: "Novena:",
+  it: "Novena:",
+  fr: "Neuvaine :",
+  pl: "Nowenna:",
+  de: "Novene:",
+  tl: "Nobena:",
+  ml: "നൊവേന:",
+  id: "Novena:",
+  vi: "Tuần cửu nhật:",
+  ko: "9일 기도:",
+  sw: "Novena:",
+  hr: "Devetnica:",
+  ht: "Nèvenn:",
+};
+
+const KNOWN_NOVENA_DEVOTIONS: Array<{
+  regex: RegExp;
+  names: Record<string, string>;
+}> = [
+  {
+    regex: /socorro/i,
+    names: {
+      es: "Nuestra Señora del Perpetuo Socorro",
+      en: "Our Lady of Perpetual Help",
+      pt: "Nossa Senhora do Perpétuo Socorro",
+      it: "Madonna del Perpetuo Soccorso",
+      fr: "Notre-Dame du Perpétuel Secours",
+      pl: "Matka Boża Nieustającej Pomocy",
+      de: "Mutter von der immerwährenden Hilfe",
+      tl: "Ina ng Laging Saklolo",
+      ml: "നിത്യസഹായ മാതാവ്",
+      id: "Bunda Maria Penolong Abadi",
+      vi: "Đức Mẹ Hằng Cứu Giúp",
+      ko: "영원한 도움의 성모",
+      sw: "Bikira Maria wa Msaada wa Daima",
+      hr: "Gospa od Neprestane Pomoći",
+      ht: "Notre-Dame du Perpétuel Secours",
+    },
+  },
+  {
+    regex: /guadalupe/i,
+    names: {
+      es: "Virgen de Guadalupe",
+      en: "Our Lady of Guadalupe",
+      pt: "Nossa Senhora de Guadalupe",
+      it: "Nostra Signora di Guadalupe",
+      fr: "Notre-Dame de Guadalupe",
+      pl: "Matka Boża z Guadalupe",
+      de: "Unsere Liebe Frau von Guadalupe",
+      tl: "Birhen ng Guadalupe",
+      ml: "ഗ്വാദലൂപ്പ മാതാവ്",
+      id: "Bunda Maria dari Guadalupe",
+      vi: "Đức Mẹ Guadalupe",
+      ko: "과달루페의 성모",
+      sw: "Bikira Maria wa Guadalupe",
+      hr: "Gospa od Guadalupe",
+      ht: "Notre-Dame de Guadalupe",
+    },
+  },
+  {
+    regex: /fatima/i,
+    names: {
+      es: "Virgen de Fátima",
+      en: "Our Lady of Fatima",
+      pt: "Nossa Senhora de Fátima",
+      it: "Madonna di Fatima",
+      fr: "Notre-Dame de Fatima",
+      pl: "Matka Boża Fatimska",
+      de: "Unsere Liebe Frau von Fatima",
+      tl: "Birhen ng Fatima",
+      ml: "ഫാത്തിമ മാതാവ്",
+      id: "Bunda Maria dari Fatima",
+      vi: "Đức Mẹ Fatima",
+      ko: "파티마의 성모",
+      sw: "Bikira Maria wa Fatima",
+      hr: "Gospa Fatimska",
+      ht: "Notre-Dame de Fatima",
+    },
+  },
+  {
+    regex: /carmen/i,
+    names: {
+      es: "Virgen del Carmen",
+      en: "Our Lady of Mount Carmel",
+      pt: "Nossa Senhora do Carmo",
+      it: "Beata Vergine del Carmelo",
+      fr: "Notre-Dame du Mont-Carmel",
+      pl: "Matka Boża z Góry Karmel",
+      de: "Unsere Liebe Frau vom Berge Karmel",
+      tl: "Birhen ng Carmen",
+      ml: "കർമ്മല മാതാവ്",
+      id: "Bunda Maria dari Gunung Karmel",
+      vi: "Đức Mẹ Núi Cát Minh",
+      ko: "가르멜 산의 성모",
+      sw: "Bikira Maria wa Mlima Karmeli",
+      hr: "Gospa od Karmela",
+      ht: "Notre-Dame du Mont-Carmel",
+    },
+  },
+  {
+    regex: /(pio|p\u00edo)/i,
+    names: {
+      es: "Padre Pío de Pietrelcina",
+      en: "Saint Pio of Pietrelcina",
+      pt: "São Padre Pio de Pietrelcina",
+      it: "San Pio da Pietrelcina",
+      fr: "Saint Padre Pio de Pietrelcina",
+      pl: "Święty Ojciec Pio z Pietrelciny",
+      de: "Heiliger Pater Pio von Pietrelcina",
+      tl: "San Padre Pio ng Pietrelcina",
+      ml: "വിശുദ്ധ പാദ്രെ പിയോ",
+      id: "Santo Padre Pio dari Pietrelcina",
+      vi: "Thánh Padre Pio thành Pietrelcina",
+      ko: "피에트렐치나의 성 비오",
+      sw: "Mtakatifu Padre Pio wa Pietrelcina",
+      hr: "Sveti Otac Pio iz Pietrelcine",
+      ht: "Sen Padre Pio de Pietrelcina",
+    },
+  },
+  {
+    regex: /(judas|tadeo)/i,
+    names: {
+      es: "San Judas Tadeo",
+      en: "Saint Jude Thaddeus",
+      pt: "São Judas Tadeu",
+      it: "San Giuda Taddeo",
+      fr: "Saint Jude Thaddée",
+      pl: "Święty Juda Tadeusz",
+      de: "Heiliger Judas Thaddäus",
+      tl: "San Hudas Tadeo",
+      ml: "വിശുദ്ധ യൂദാ തദേവൂസ്",
+      id: "Santo Yudas Tadeus",
+      vi: "Thánh Giu-đa Ta-đê-ô",
+      ko: "성 유다 타대오",
+      sw: "Mtakatifu Yuda Tadei",
+      hr: "Sveti Juda Tadej",
+      ht: "Sen Jid Tade",
+    },
+  },
+  {
+    regex: /benito/i,
+    names: {
+      es: "San Benito Abad",
+      en: "Saint Benedict of Nursia",
+      pt: "São Bento Abade",
+      it: "San Benedetto Abate",
+      fr: "Saint Benoît de Nursie",
+      pl: "Święty Benedykt z Nursji",
+      de: "Heiliger Benedikt von Nursia",
+      tl: "San Benito Abad",
+      ml: "വിശുദ്ധ ബെനഡിക്റ്റ്",
+      id: "Santo Benediktus dari Nursia",
+      vi: "Thánh Bê-nê-đik-tô",
+      ko: "누르시아의 성 베네딕토",
+      sw: "Mtakatifu Benedikto wa Nursia",
+      hr: "Sveti Benedikt iz Nursije",
+      ht: "Sen Benoît",
+    },
+  },
+  {
+    regex: /miguel/i,
+    names: {
+      es: "San Miguel Arcángel",
+      en: "Saint Michael the Archangel",
+      pt: "São Miguel Arcanjo",
+      it: "San Michele Arcangelo",
+      fr: "Saint Michel Archange",
+      pl: "Święty Michał Archanioł",
+      de: "Heiliger Erzengel Michael",
+      tl: "San Miguel Arkanghel",
+      ml: "വിശുദ്ധ മിഖായേൽ മാലാഖ",
+      id: "Santo Mikhael Malaikat Agung",
+      vi: "Thánh Micae Tổng Lãnh Thiên Thần",
+      ko: "성 미카엘 대천사",
+      sw: "Mtakatifu Mikaeli Malaika Mkuu",
+      hr: "Sveti Mihael Arkanđeo",
+      ht: "Sen Michèl Akanj",
+    },
+  },
+];
+
+function formatNovenaTitle(rawTitle: string, locale: string = 'es'): string {
   if (!rawTitle) return "";
-  return rawTitle.replace(/Novena\s+por\s+(por|para)\s+/i, 'Novena por ');
+  const prefix = NOVENA_PREFIX_LABELS[locale] || NOVENA_PREFIX_LABELS.es || "Novena:";
+
+  for (const devotion of KNOWN_NOVENA_DEVOTIONS) {
+    if (devotion.regex.test(rawTitle)) {
+      const devName = devotion.names[locale] || devotion.names.es;
+      return `${prefix} ${devName}`;
+    }
+  }
+
+  return rawTitle
+    .replace(/Novena\s+(?:por\s+)+(?:para\s+)?/i, `${prefix} `)
+    .replace(/^Novena:\s*/i, `${prefix} `);
 }
+
+const PENDING_COMMITMENT_LABELS: Record<string, string> = {
+  es: "Compromiso de oración pendiente para hoy",
+  en: "Prayer commitment pending for today",
+  pt: "Compromisso de oração pendente para hoje",
+  it: "Impegno di preghiera in sospeso per oggi",
+  fr: "Engagement de prière en attente pour aujourd'hui",
+  pl: "Zobowiązanie modlitewne oczekujące na dziś",
+  de: "Ausstehende Gebetsverpflichtung für heute",
+  tl: "Nakabinbing pangako sa panalangin para sa araw na ito",
+  ko: "오늘 완료해야 할 기도 지향",
+  vi: "Cam kết cầu nguyện đang chờ hôm nay",
+  ml: "ഇന്നത്തേക്ക് ബാക്കിയുള്ള പ്രാർത്ഥനാ പ്രതിബദ്ധത",
+  id: "Komitmen doa tertunda untuk hari ini",
+  sw: "Ahadi ya sala inayosubiri leo",
+  hr: "Obveza molitve na čekanju za danas",
+  ht: "Angajman lapriyè ki an atant pou jodi a",
+};
+
+const LEARN_MORE_LABELS: Record<string, string> = {
+  es: "Conocer ⓘ",
+  en: "Learn ⓘ",
+  pt: "Conhecer ⓘ",
+  it: "Scopri ⓘ",
+  fr: "Découvrir ⓘ",
+  pl: "Dowiedz się ⓘ",
+  de: "Erfahren ⓘ",
+  tl: "Alamin ⓘ",
+  ko: "알아보기 ⓘ",
+  vi: "Tìm hiểu ⓘ",
+  ml: "അറിയുക ⓘ",
+  id: "Pelajari ⓘ",
+  sw: "Fahamu ⓘ",
+  hr: "Saznajte ⓘ",
+  ht: "Aprann ⓘ",
+};
+
+const GOSPEL_OF_DAY_LABELS: Record<string, string> = {
+  es: "Evangelio del Día",
+  en: "Gospel of the Day",
+  pt: "Evangelho do Dia",
+  it: "Vangelo del Giorno",
+  fr: "Évangile du Jour",
+  pl: "Ewangelia Dnia",
+  de: "Evangelium des Tages",
+  tl: "Ebanghelyo ng Araw",
+  ko: "오늘의 복음",
+  vi: "Phúc Âm Hôm Nay",
+  ml: "ഇന്നത്തെ സുവിശേഷം",
+  id: "Injil Hari Ini",
+  sw: "Injili ya Leo",
+  hr: "Evanđelje Dana",
+  ht: "Levanjil Jounen an",
+};
 
 export default function AltarClient({ 
   dict, 
@@ -2110,15 +2359,19 @@ export default function AltarClient({
                       <div className="min-w-0">
                         <p className="font-serif text-xs sm:text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
                           {progress.totalDays > 0 ? (
-                            <>Día {progress.currentDay} de {progress.totalDays}: {formatNovenaTitle(r.title)}</>
+                            <>
+                              {(dict?.Reminders?.day_progress || "Día {day} de {total}")
+                                .replace('{day}', String(progress.currentDay))
+                                .replace('{total}', String(progress.totalDays))}: {formatNovenaTitle(r.title, locale)}
+                            </>
                           ) : (
-                            <>{formatNovenaTitle(r.title)}</>
+                            <>{formatNovenaTitle(r.title, locale)}</>
                           )}
                         </p>
                         <span className="text-xs sm:text-sm text-[#78540B] dark:text-[#D4AF37] font-serif block mt-0.5 leading-snug">
                           {progress.isCompletedToday
                             ? (dict?.Reminders?.day_completed ? dict.Reminders.day_completed.replace('{day}', String(progress.currentDay)) : `✓ Día ${progress.currentDay} completado en paz`)
-                            : (dict?.Reminders?.pending_commitment || "Compromiso de oración pendiente para hoy")}
+                            : (dict?.Reminders?.pending_commitment || PENDING_COMMITMENT_LABELS[locale] || PENDING_COMMITMENT_LABELS.es)}
                         </span>
                       </div>
                     </div>
@@ -2256,7 +2509,9 @@ export default function AltarClient({
                       title="Conocer el significado del tiempo litúrgico y del color en la Iglesia Católica"
                     >
                       <span className="leading-snug">{liveLiturgy.colorName[locale] || liveLiturgy.colorName.es}</span>
-                      <span className="shrink-0 font-bold underline underline-offset-2">Conocer ⓘ</span>
+                      <span className="shrink-0 font-bold underline underline-offset-2">
+                        {LEARN_MORE_LABELS[locale] || LEARN_MORE_LABELS.es}
+                      </span>
                     </button>
                   </div>
                 )}
@@ -2265,7 +2520,7 @@ export default function AltarClient({
                 <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2">
                   <span className="text-sm sm:text-[15px] uppercase tracking-wider font-semibold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5 min-w-0">
                     <BookOpen className="w-4 h-4 text-[#78530D] dark:text-[#E5C158] shrink-0" />
-                    <span className="leading-snug">{dict.Altar?.gospel_of_day || "Evangelio del Día"}</span>
+                    <span className="leading-snug">{dict.Altar?.gospel_of_day || GOSPEL_OF_DAY_LABELS[locale] || GOSPEL_OF_DAY_LABELS.es}</span>
                   </span>
                   <span className="text-sm font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-2.5 py-1 rounded-md border border-[#78530D]/30 dark:border-[#D4AF37]/30 whitespace-nowrap shrink-0 shadow-2xs">
                     {dailyGospel.citation}

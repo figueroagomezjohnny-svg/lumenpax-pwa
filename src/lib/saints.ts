@@ -301,18 +301,43 @@ const KNOWN_SAINT_NAMES: Record<string, Record<string, string>> = {
   },
   'San Pío de Pietrelcina': {
     en: 'Saint Pio of Pietrelcina', pt: 'São Pio de Pietrelcina', it: 'San Pio da Pietrelcina', fr: 'Saint Pio de Pietrelcina', pl: 'Święty Ojciec Pio',
-    de: 'Heiliger Pater Pio von Pietrelcina', tl: 'San Padre Pio ng Pietrelcina', ko: '피에트렐치나의 성 비오 (파드레 비오)', vi: 'Thánh Piô Năm Dấu (Cha Piô)', ml: 'വിശുദ്ധ പാദ്രെ പിയോ',
-    id: 'Santo Padre Pio dari Pietrelcina', sw: 'Mtakatifu Padre Pio wa Pietrelcina', hr: 'Sveti Padre Pio iz Pietrelcine', ht: 'Sen Pè Pyo de Pietrelcina'
+    de: 'Hl. Pater Pio von Pietrelcina', tl: 'San Padre Pio ng Pietrelcina', ko: '피에트렐치나의 성 비오', vi: 'Thánh Piô Năm Dấu (Cha Piô)', ml: 'വിശുദ്ധ പാദ്രെ പിയോ',
+    id: 'Santo Padre Pio dari Pietrelcina', sw: 'Mtakatifu Pio wa Pietrelcina', hr: 'Sveti Padre Pio iz Pietrelcine', ht: 'Sen Pè Pyo de Pietrelcina'
+  },
+  'Padre Pío de Pietrelcina': {
+    en: 'Saint Pio of Pietrelcina', pt: 'São Pio de Pietrelcina', it: 'San Pio da Pietrelcina', fr: 'Saint Pio de Pietrelcina', pl: 'Święty Ojciec Pio z Pietrelciny',
+    de: 'Hl. Pater Pio von Pietrelcina', tl: 'San Padre Pio ng Pietrelcina', ko: '피에트렐치나의 성 비오', vi: 'Thánh Piô Năm Dấu (Cha Piô)', ml: 'വിശുദ്ധ പാദ്രെ പിയോ',
+    id: 'Santo Padre Pio dari Pietrelcina', sw: 'Mtakatifu Pio wa Pietrelcina', hr: 'Sveti Otac Pio iz Pietrelcine', ht: 'Sen Pè Pyo de Pietrelcina'
+  },
+  'San Padre Pío de Pietrelcina': {
+    en: 'Saint Padre Pio of Pietrelcina', pt: 'São Padre Pio de Pietrelcina', it: 'San Padre Pio da Pietrelcina', fr: 'Saint Padre Pio de Pietrelcina', pl: 'Święty Ojciec Pio z Pietrelciny',
+    de: 'Hl. Pater Pio von Pietrelcina', tl: 'San Padre Pio ng Pietrelcina', ko: '피에트렐치나의 성 비오', vi: 'Thánh Cha Piô thành Pietrelcina', ml: 'പിയട്രെൽചിനയിലെ വിശുദ്ധ പാദ്രെ പിയോ',
+    id: 'Santo Padre Pio dari Pietrelcina', sw: 'Mtakatifu Pio wa Pietrelcina', hr: 'Sveti Otac Pio iz Pietrelcine', ht: 'Sen Pè Pyo de Pietrelcina'
+  },
+  'Padre Pío': {
+    en: 'Padre Pio', pt: 'Padre Pio', it: 'Padre Pio', fr: 'Padre Pio', pl: 'Ojciec Pio',
+    de: 'Pater Pio', tl: 'Padre Pio', ko: '파드레 비오', vi: 'Cha Piô', ml: 'പാദ്രെ പിയോ',
+    id: 'Padre Pio', sw: 'Padre Pio', hr: 'Otac Pio', ht: 'Pè Pyo'
   },
   'Nuestra Señora del Socorro': {
     en: 'Our Lady of Perpetual Help', pt: 'Nossa Senhora do Perpétuo Socorro', it: 'Nostra Signora del Perpetuo Soccorso', fr: 'Notre-Dame du Perpétuel Secours', pl: 'Matka Boża Nieustającej Pomocy',
-    de: 'Unsere Liebe Frau von der Immerwährenden Hilfe', tl: 'Ina ng Laging Saklolo', ko: '끊임없는 도움의 성모 마리아', vi: 'Đức Mẹ Hằng Cứu Giúp', ml: 'നിത്യസഹായ മാതാവ്',
-    id: 'Bunda Maria Penolong Abadi', sw: 'Bikira Maria wa Msaada wa Daima', hr: 'Majka Božja od Neprestane Pomoći', ht: 'Nòtre-Dam di Pèpetyèl Sekou'
+    de: 'Unsere Liebe Frau von der Immerwährenden Hilfe', tl: 'Ina ng Laging Saklolo', ko: '도움의 성모', vi: 'Đức Mẹ Hằng Cứu Giúp', ml: 'നിത്യസഹായ മാതാവ്',
+    id: 'Bunda Maria Penolong Abadi', sw: 'Bikira Maria wa Msaada', hr: 'Majka Božja od Neprestane Pomoći', ht: 'Nòtredam de Sekou'
   },
   'Virgen del Socorro': {
     en: 'Our Lady of Perpetual Help', pt: 'Nossa Senhora do Perpétuo Socorro', it: 'Nostra Signora del Perpetuo Soccorso', fr: 'Notre-Dame du Perpétuel Secours', pl: 'Matka Boża Nieustającej Pomocy',
-    de: 'Mutter von der Immerwährenden Hilfe', tl: 'Ina ng Laging Saklolo', ko: '끊임없는 도움의 성모 마리아', vi: 'Đức Mẹ Hằng Cứu Giúp', ml: 'നിത്യസഹായ മാതാവ്',
-    id: 'Bunda Maria Penolong Abadi', sw: 'Bikira Maria wa Msaada wa Daima', hr: 'Gospa od Neprestane Pomoći', ht: 'Nòtre-Dam di Pèpetyèl Sekou'
+    de: 'Unsere Liebe Frau von der Immerwährenden Hilfe', tl: 'Ina ng Laging Saklolo', ko: '도움의 성모', vi: 'Đức Mẹ Hằng Cứu Giúp', ml: 'നിത്യസഹായ മാതാവ്',
+    id: 'Bunda Maria Penolong Abadi', sw: 'Bikira Maria wa Msaada', hr: 'Gospa od Neprestane Pomoći', ht: 'Nòtredam de Sekou'
+  },
+  'Nuestra Señora del Perpetuo Socorro': {
+    en: 'Our Lady of Perpetual Help', pt: 'Nossa Senhora do Perpétuo Socorro', it: 'Nostra Signora del Perpetuo Soccorso', fr: 'Notre-Dame du Perpétuel Secours', pl: 'Matka Boża Nieustającej Pomocy',
+    de: 'Unsere Liebe Frau von der Immerwährenden Hilfe', tl: 'Ina ng Laging Saklolo', ko: '도움의 성모', vi: 'Đức Mẹ Hằng Cứu Giúp', ml: 'നിത്യസഹായ മാതാവ്',
+    id: 'Bunda Maria Penolong Abadi', sw: 'Bikira Maria wa Msaada', hr: 'Majka Božja od Neprestane Pomoći', ht: 'Nòtredam de Sekou'
+  },
+  'San José de Calasanz': {
+    en: 'Saint Joseph Calasanz', pt: 'São José de Calasanz', it: 'San Giuseppe Calasanzio', fr: 'Saint Joseph de Calasanz', pl: 'Święty Józef Kalasanty',
+    de: 'Hl. Joseph von Calasanza', tl: 'San Jose de Calasanz', ko: '성 요셉 칼라산즈', vi: 'Thánh Giuse Canasanzio', ml: 'വിശുദ്ധ ജോസഫ് കാലാസാൻസ്',
+    id: 'Santo Yosef dari Calasanz', sw: 'Mtakatifu Yosefu wa Kalasanz', hr: 'Sveti Josip Kalasancijski', ht: 'Sen Jozèf Kalasans'
   },
   'Nuestra Señora de Coromoto': {
     en: 'Our Lady of Coromoto', pt: 'Nossa Senhora de Coromoto', it: 'Nostra Signora di Coromoto', fr: 'Notre-Dame de Coromoto', pl: 'Matka Boża z Coromoto',
@@ -479,81 +504,105 @@ export function formatSaintTitle(title?: string | null, locale: string = 'es'): 
       { pattern: /^Santos /i, replacement: 'Mga Banal na ' }
     ],
     ko: [
-      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: '성모 마리아 - ' },
-      { pattern: /^Nuestra Señora del /i, replacement: '성모 마리아 - ' },
-      { pattern: /^Virgen de (la )?/i, replacement: '성모 마리아 - ' },
+      { pattern: /^Nuestra Señora de la Paz/i, replacement: '평화의 모후 ' },
+      { pattern: /^Nuestra Señora de la Inmaculada Concepción/i, replacement: '원죄 없이 잉태되신 성모 ' },
+      { pattern: /^Inmaculada Concepción/i, replacement: '원죄 없이 잉태되신 성모 ' },
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: '성모 ' },
+      { pattern: /^Nuestra Señora del /i, replacement: '성모 ' },
+      { pattern: /^Nuestra Señora /i, replacement: '성모 ' },
+      { pattern: /^Virgen de (la )?/i, replacement: '성모 ' },
+      { pattern: /^Virgen /i, replacement: '성모 ' },
       { pattern: /^San /i, replacement: '성 ' },
       { pattern: /^Santa /i, replacement: '성녀 ' },
       { pattern: /^Santo /i, replacement: '성 ' },
-      { pattern: /^Santos /i, replacement: '성인 ' },
+      { pattern: /^Santos /i, replacement: '성 ' },
+      { pattern: /^Santas /i, replacement: '성녀 ' },
       { pattern: /^Beato /i, replacement: '복자 ' },
       { pattern: /^Beata /i, replacement: '복녀 ' }
     ],
     vi: [
       { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Đức Mẹ ' },
       { pattern: /^Nuestra Señora del /i, replacement: 'Đức Mẹ ' },
+      { pattern: /^Nuestra Señora /i, replacement: 'Đức Mẹ ' },
       { pattern: /^Virgen de (la )?/i, replacement: 'Đức Mẹ ' },
+      { pattern: /^Virgen /i, replacement: 'Đức Mẹ ' },
       { pattern: /^San /i, replacement: 'Thánh ' },
-      { pattern: /^Santa /i, replacement: 'Thánh Nữ ' },
+      { pattern: /^Santa /i, replacement: 'Thánh ' },
       { pattern: /^Santo /i, replacement: 'Thánh ' },
       { pattern: /^Santos /i, replacement: 'Các Thánh ' },
-      { pattern: /^Beato /i, replacement: 'Chân Phước ' },
-      { pattern: /^Beata /i, replacement: 'Chân Phước ' }
+      { pattern: /^Santas /i, replacement: 'Các Thánh ' },
+      { pattern: /^Beato /i, replacement: 'Chân phước ' },
+      { pattern: /^Beata /i, replacement: 'Chân phước ' }
     ],
     ml: [
-      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'പരിശുദ്ധ മറിയം - ' },
-      { pattern: /^Nuestra Señora del /i, replacement: 'പരിശുദ്ധ മറിയം - ' },
-      { pattern: /^Virgen de (la )?/i, replacement: 'പരിശുദ്ധ മറിയം - ' },
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'പരിശുദ്ധ മറിയം ' },
+      { pattern: /^Nuestra Señora del /i, replacement: 'പരിശുദ്ധ മറിയം ' },
+      { pattern: /^Nuestra Señora /i, replacement: 'പരിശുദ്ധ മറിയം ' },
+      { pattern: /^Virgen de (la )?/i, replacement: 'മാതാവ് ' },
+      { pattern: /^Virgen /i, replacement: 'മാതാവ് ' },
       { pattern: /^San /i, replacement: 'വിശുദ്ധ ' },
       { pattern: /^Santa /i, replacement: 'വിശുദ്ധ ' },
       { pattern: /^Santo /i, replacement: 'വിശുദ്ധ ' },
-      { pattern: /^Santos /i, replacement: 'വിശുദ്ധരായ ' },
+      { pattern: /^Santos /i, replacement: 'വിശുദ്ധർ ' },
+      { pattern: /^Santas /i, replacement: 'വിശുദ്ധർ ' },
       { pattern: /^Beato /i, replacement: 'വാഴ്ത്തപ്പെട്ട ' },
       { pattern: /^Beata /i, replacement: 'വാഴ്ത്തപ്പെട്ട ' }
     ],
     id: [
       { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Bunda Maria dari ' },
       { pattern: /^Nuestra Señora del /i, replacement: 'Bunda Maria dari ' },
+      { pattern: /^Nuestra Señora /i, replacement: 'Bunda Maria ' },
       { pattern: /^Virgen de (la )?/i, replacement: 'Bunda Maria dari ' },
+      { pattern: /^Virgen /i, replacement: 'Bunda Maria dari ' },
       { pattern: /^San /i, replacement: 'Santo ' },
       { pattern: /^Santa /i, replacement: 'Santa ' },
       { pattern: /^Santo /i, replacement: 'Santo ' },
       { pattern: /^Santos /i, replacement: 'Para Kudus ' },
+      { pattern: /^Santas /i, replacement: 'Para Kudus ' },
       { pattern: /^Beato /i, replacement: 'Beato ' },
       { pattern: /^Beata /i, replacement: 'Beata ' }
     ],
     sw: [
       { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Bikira Maria wa ' },
       { pattern: /^Nuestra Señora del /i, replacement: 'Bikira Maria wa ' },
+      { pattern: /^Nuestra Señora /i, replacement: 'Bikira Maria wa ' },
       { pattern: /^Virgen de (la )?/i, replacement: 'Bikira Maria wa ' },
+      { pattern: /^Virgen /i, replacement: 'Bikira Maria wa ' },
       { pattern: /^San /i, replacement: 'Mtakatifu ' },
       { pattern: /^Santa /i, replacement: 'Mtakatifu ' },
       { pattern: /^Santo /i, replacement: 'Mtakatifu ' },
       { pattern: /^Santos /i, replacement: 'Watakatifu ' },
+      { pattern: /^Santas /i, replacement: 'Watakatifu ' },
       { pattern: /^Beato /i, replacement: 'Mwenyeheri ' },
       { pattern: /^Beata /i, replacement: 'Mwenyeheri ' }
     ],
     hr: [
       { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Gospa od ' },
       { pattern: /^Nuestra Señora del /i, replacement: 'Gospa od ' },
+      { pattern: /^Nuestra Señora /i, replacement: 'Gospa od ' },
       { pattern: /^Virgen de (la )?/i, replacement: 'Gospa od ' },
+      { pattern: /^Virgen /i, replacement: 'Djevica ' },
       { pattern: /^San /i, replacement: 'Sveti ' },
       { pattern: /^Santa /i, replacement: 'Sveta ' },
       { pattern: /^Santo /i, replacement: 'Sveti ' },
       { pattern: /^Santos /i, replacement: 'Sveti ' },
+      { pattern: /^Santas /i, replacement: 'Sveti ' },
       { pattern: /^Beato /i, replacement: 'Blaženi ' },
       { pattern: /^Beata /i, replacement: 'Blažena ' }
     ],
     ht: [
-      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Nòtre-Dam de ' },
-      { pattern: /^Nuestra Señora del /i, replacement: 'Nòtre-Dam di ' },
-      { pattern: /^Virgen de (la )?/i, replacement: 'Vyèj de ' },
+      { pattern: /^Nuestra Señora de (la |las |los )?/i, replacement: 'Nòtredam de ' },
+      { pattern: /^Nuestra Señora del /i, replacement: 'Nòtredam de ' },
+      { pattern: /^Nuestra Señora /i, replacement: 'Nòtredam de ' },
+      { pattern: /^Virgen de (la )?/i, replacement: 'Nòtredam de ' },
+      { pattern: /^Virgen /i, replacement: 'Vyèj ' },
       { pattern: /^San /i, replacement: 'Sen ' },
       { pattern: /^Santa /i, replacement: 'Sent ' },
       { pattern: /^Santo /i, replacement: 'Sen ' },
-      { pattern: /^Santos /i, replacement: 'Sen yo ' },
+      { pattern: /^Santos /i, replacement: 'Sen ' },
+      { pattern: /^Santas /i, replacement: 'Sent ' },
       { pattern: /^Beato /i, replacement: 'Byenere ' },
-      { pattern: /^Beata /i, replacement: 'Byenerèz ' }
+      { pattern: /^Beata /i, replacement: 'Byenere ' }
     ]
   }
 

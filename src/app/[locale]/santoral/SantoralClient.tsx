@@ -111,6 +111,60 @@ const PRAYERS_TAB_LABELS: Record<string, string> = {
   ht: 'Priyè ak Sòm',
 };
 
+const TODAY_IN_CHURCH_LABELS: Record<string, string> = {
+  es: "Hoy en la Iglesia Católica",
+  en: "Today in the Catholic Church",
+  pt: "Hoje na Igreja Católica",
+  it: "Oggi nella Chiesa Cattolica",
+  fr: "Aujourd'hui dans l'Église Catholique",
+  pl: "Dzisiaj w Kościele Katolickim",
+  de: "Heute in der Katholischen Kirche",
+  tl: "Ngayon sa Simbahang Katolika",
+  ko: "오늘의 가톨릭 교회 전례",
+  vi: "Hôm nay trong Giáo hội Công giáo",
+  ml: "ഇന്ന് കത്തോലിക്കാ സഭയിൽ",
+  id: "Hari ini dalam Gereja Katolik",
+  sw: "Leo katika Kanisa Katoliki",
+  hr: "Danas u Katoličkoj Crkvi",
+  ht: "Jodi a nan Legliz Katolik la",
+};
+
+const LITURGICAL_COLOR_LABELS: Record<string, string> = {
+  es: "Color litúrgico:",
+  en: "Liturgical color:",
+  pt: "Cor litúrgica:",
+  it: "Colore liturgico:",
+  fr: "Couleur liturgique :",
+  pl: "Kolor liturgiczny:",
+  de: "Liturgische Farbe:",
+  tl: "Kulay na liturhikal:",
+  ko: "전례 색상:",
+  vi: "Màu phụng vụ:",
+  ml: "ആരാധനാക്രമ നിറം:",
+  id: "Warna liturgi:",
+  sw: "Rangi ya liturujia:",
+  hr: "Liturgijska boja:",
+  ht: "Koulè litijik:",
+};
+
+const LITURGICAL_CYCLE_LABELS: Record<string, string> = {
+  es: "• Ciclo {cycle}",
+  en: "• Cycle {cycle}",
+  pt: "• Ciclo {cycle}",
+  it: "• Ciclo {cycle}",
+  fr: "• Année {cycle}",
+  pl: "• Cykl {cycle}",
+  de: "• Lesejahr {cycle}",
+  tl: "• Taon {cycle}",
+  ko: "• {cycle}해",
+  vi: "• Chu kỳ {cycle}",
+  ml: "• ചക്രം {cycle}",
+  id: "• Tahun {cycle}",
+  sw: "• Mzunguko {cycle}",
+  hr: "• Godina {cycle}",
+  ht: "• Ane {cycle}",
+};
+
 const MODULE_TITLES: Record<string, { mod1: string; mod2: string; mod3: string }> = {
   es: {
     mod1: "Oraciones del Catecismo",
@@ -719,7 +773,7 @@ export default function SantoralClient({
                           style={{ backgroundColor: activeLit.hex, color: activeLit.hex }}
                         />
                         <span className="text-sm font-bold uppercase tracking-wider text-[#111113] dark:text-[#F4F4F5] font-serif">
-                          Hoy en la Iglesia Católica
+                          {sDict.today_in_church || TODAY_IN_CHURCH_LABELS[locale || 'es'] || TODAY_IN_CHURCH_LABELS.es}
                         </span>
                         <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-medium hidden sm:inline">
                           • {activeLit.formattedDate}
@@ -753,8 +807,14 @@ export default function SantoralClient({
                           : ''}
                       </h3>
                       <p className="w-full text-[15px] font-medium text-[#27272A] dark:text-[#E4E4E7] mt-2 flex items-center gap-2 flex-wrap">
-                        <span className="font-serif">Color litúrgico: {activeLit.colorName[locale || 'es'] || activeLit.colorName.es}</span>
-                        {activeLit.cycle && <span className="opacity-90">• Ciclo {activeLit.cycle}</span>}
+                        <span className="font-serif">
+                          {sDict.liturgical_color || LITURGICAL_COLOR_LABELS[locale || 'es'] || LITURGICAL_COLOR_LABELS.es} {activeLit.colorName[locale || 'es'] || activeLit.colorName.es}
+                        </span>
+                        {activeLit.cycle && (
+                          <span className="opacity-90">
+                            {(LITURGICAL_CYCLE_LABELS[locale || 'es'] || LITURGICAL_CYCLE_LABELS.es).replace('{cycle}', activeLit.cycle)}
+                          </span>
+                        )}
                       </p>
                       <div className="pt-2">
                         <div className="inline-flex items-center gap-1.5 mt-3 min-h-[40px] px-4 py-2 rounded-xl bg-black/5 dark:bg-white/10 text-sm font-semibold text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/30 dark:border-white/10 group-hover:border-[#78530D] dark:group-hover:border-[#D4AF37]/50 transition-colors">

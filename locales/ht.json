@@ -269,7 +269,8 @@
     "test_notification": "Teste avètisman",
     "pray_today": "Priye jodi a →",
     "day_completed": "✓ Jou {day} fini nan lapè",
-    "permission_granted": "Rapèl la aktive nan lapè! N ap akonpaye w chak jou."
+    "permission_granted": "Rapèl la aktive nan lapè! N ap akonpaye w chak jou.",
+    "pending_commitment": "Angajman lapriyè ki an atant pou jodi a"
   },
   "Devocionario": {
     "morning_title": "Lapriyè Maten",

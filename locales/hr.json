@@ -269,7 +269,8 @@
     "test_notification": "Isprobaj obavijest",
     "pray_today": "Moli danas →",
     "day_completed": "✓ Dan {day} dovršen u miru",
-    "permission_granted": "Podsjetnik je aktiviran u miru! Pratit ćemo te svakoga dana."
+    "permission_granted": "Podsjetnik je aktiviran u miru! Pratit ćemo te svakoga dana.",
+    "pending_commitment": "Molitvena obveza na čekanju za danas"
   },
   "Devocionario": {
     "morning_title": "Jutarnja Molitva",

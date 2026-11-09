@@ -26,6 +26,25 @@ const FULLSCREEN_LABELS: Record<string, { enter: string; exit: string }> = {
   la: { enter: "Totum Scrinium", exit: "Exire de Toto Scrinio" },
 };
 
+const LITURGICAL_ALTAR_LABELS: Record<string, string> = {
+  es: "Altar Litúrgico",
+  en: "Liturgical Altar",
+  pt: "Altar Litúrgico",
+  it: "Altare Liturgico",
+  fr: "Autel Liturgique",
+  pl: "Ołtarz Liturgiczny",
+  de: "Liturgischer Altar",
+  tl: "Altar na Liturhikal",
+  ml: "ആരാധനാക്രമ ബലിപീഠം",
+  id: "Altar Liturgis",
+  vi: "Bàn Thờ Phụng Vụ",
+  ko: "전례 제대",
+  sw: "Madhabahu ya Liturujia",
+  hr: "Liturgijski Oltar",
+  ht: "Lotèl Litijik",
+  la: "Altare Liturgicum",
+};
+
 const INTERCESSION_FALLBACKS: Record<SupportedLocale, string> = {
   en: 'Intercession',
   pt: 'Intercessão',
@@ -198,7 +217,7 @@ export default function BottomNav({ locale, dict, settingsDict, children }: Adap
                 LumenPax
               </span>
               <span className="text-xs uppercase tracking-widest font-sans font-bold text-[#78540B] dark:text-[#D4AF37] mt-1.5 leading-none truncate">
-                Altar Litúrgico
+                {LITURGICAL_ALTAR_LABELS[locale] || LITURGICAL_ALTAR_LABELS.es}
               </span>
             </div>
           </Link>

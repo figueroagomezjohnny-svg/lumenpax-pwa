@@ -269,7 +269,8 @@
     "test_notification": "Subukan ang abiso",
     "pray_today": "Manalangin ngayon →",
     "day_completed": "✓ Araw {day} natapos nang mapayapa",
-    "permission_granted": "Mapayapang napagana ang paalala! Sasamahan ka namin araw-araw."
+    "permission_granted": "Mapayapang napagana ang paalala! Sasamahan ka namin araw-araw.",
+    "pending_commitment": "Nakabinbing panata sa panalangin para sa araw na ito"
   },
   "Devocionario": {
     "morning_title": "Panalangin sa Umaga",

@@ -269,7 +269,8 @@
     "test_notification": "알림 테스트",
     "pray_today": "오늘 기도하기 →",
     "day_completed": "✓ 평화 속에 {day}일째 기도 완료",
-    "permission_granted": "평화 속에 알림이 켜졌습니다! 매일 기도로 동반하겠습니다."
+    "permission_granted": "평화 속에 알림이 켜졌습니다! 매일 기도로 동반하겠습니다.",
+    "pending_commitment": "오늘의 미완료 기도 약속"
   },
   "Devocionario": {
     "morning_title": "아침 기도",

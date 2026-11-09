@@ -269,7 +269,8 @@
     "test_notification": "Test alert",
     "pray_today": "Pray today →",
     "day_completed": "✓ Day {day} completed in peace",
-    "permission_granted": "Reminder enabled in peace! We will accompany you daily."
+    "permission_granted": "Reminder enabled in peace! We will accompany you daily.",
+    "pending_commitment": "Prayer commitment pending for today"
   },
   "Devocionario": {
     "morning_title": "Morning Prayer",
