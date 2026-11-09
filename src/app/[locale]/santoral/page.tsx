@@ -38,8 +38,10 @@ export default async function SantoralPage({ params }: { params?: Promise<{ loca
   // Obtener liturgia con la fecha exacta en la zona horaria del usuario
   const liturgy = await getDailyLiturgy(locale, localDateInfo.dateObj);
 
-  // Motor Litúrgico Híbrido (365 días): PASO A (Búsqueda Local) -> PASO B (Salvavidas API Externa Calapi)
-  const hybridFeast = await getHybridFeastOfDay(locale, localDateInfo.dateObj, rawSaints);
+  // Motor Litúrgico 100% Offline-First: Prioridad canónica absoluta al catálogo sagrado de 366 días
+  const localMatch = rawSaints.find(s => s.feast_date === localDateInfo.mmdd);
+  const hybridFeast = !localMatch ? await getHybridFeastOfDay(locale, localDateInfo.dateObj, rawSaints) : null;
+  const todaySaint = localMatch || hybridFeast?.saint || rawSaints[0];
 
   // 2. Ordenamiento cronológico dinámico en el servidor:
   // Festividades del día de "hoy" y días inmediatamente posteriores (orden ascendente),
@@ -51,8 +53,8 @@ export default async function SantoralPage({ params }: { params?: Promise<{ loca
       country={country} 
       liturgy={liturgy} 
       initialSaints={initialSaints} 
-      initialTodaySaint={hybridFeast.saint}
-      isInitialExternal={hybridFeast.isExternal}
+      initialTodaySaint={todaySaint}
+      isInitialExternal={false}
       locale={locale} 
       todayMMDD={localDateInfo.mmdd}
       userTimezone={userTimezone}

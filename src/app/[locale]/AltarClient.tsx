@@ -995,15 +995,12 @@ export default function AltarClient({
       .then((data: DailyLiturgy | null) => {
         if (data) {
           const catalogMatch = initialSaints?.find(s => s.feast_date === localMmdd);
-          const isGenericWeekday =
-            !data.celebrationTitle ||
-            data.celebrationTitle === data.seasonName ||
-            data.celebrationTitle.toLowerCase().includes(data.seasonName.toLowerCase());
-          if (catalogMatch && isGenericWeekday) {
+          if (catalogMatch) {
             setLiveLiturgy({
               ...data,
-              celebrationTitle: `${data.celebrationTitle} · ${formatSaintTitle(catalogMatch.title, locale)}`,
-              optionalCelebrationTitle: formatSaintTitle(catalogMatch.title, locale)
+              // Independencia canónica absoluta: el santo titular proviene de nuestro catálogo sagrado de 366 días
+              celebrationTitle: formatSaintTitle(catalogMatch.title, locale),
+              optionalCelebrationTitle: data.celebrationTitle !== data.seasonName ? data.celebrationTitle : undefined
             });
           } else {
             setLiveLiturgy(data);

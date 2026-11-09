@@ -1626,7 +1626,7 @@ export default function BunkerAdminPage() {
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                Catálogo del Santoral ({saints.length})
+                Catálogo del Santoral ({saints.length} Devociones · {new Set(saints.map((s) => s.feast_date)).size}/366 Días)
               </button>
             </div>
 
@@ -1980,7 +1980,7 @@ export default function BunkerAdminPage() {
                                 <SearchHighlight text={saint.canonical_name} query={saintsSearch} />
                               </h4>
 
-                              {/* Herramientas Rápidas de Carga de Imagen y Encuadre */}
+                              {/* Herramientas Rápidas de Curaduría de Imágenes */}
                               <div className="flex flex-wrap items-center gap-1.5 pt-1">
                                 <label
                                   htmlFor={`upload-saint-${saint.id}`}
@@ -1988,7 +1988,7 @@ export default function BunkerAdminPage() {
                                   title="Subir archivo desde la memoria de tu computador y abrir el editor de encuadre 3:4"
                                 >
                                   <Upload size={12} />
-                                  <span>Subir PC</span>
+                                  <span>📁 Subir Imagen</span>
                                 </label>
                                 <input
                                   id={`upload-saint-${saint.id}`}
@@ -2000,26 +2000,26 @@ export default function BunkerAdminPage() {
 
                                 <button
                                   type="button"
-                                  onClick={() => handleOpenCropperForSaint(saint)}
-                                  className="text-[11px] px-2 py-1 rounded-lg bg-[#121214] text-zinc-300 border border-zinc-700 hover:border-[#D4AF37] transition-colors flex items-center gap-1 cursor-pointer"
-                                  title="Ajustar encuadre, zoom y centrar rostro de la imagen actual"
-                                >
-                                  <Scissors size={11} className="text-[#D4AF37]" />
-                                  <span>Encuadrar</span>
-                                </button>
-
-                                <button
-                                  type="button"
                                   onClick={() => handleSearchWikimedia(saint.id, saint.canonical_name)}
-                                  className={`text-[11px] px-2 py-1 rounded-lg border transition-colors flex items-center gap-1 cursor-pointer ${
+                                  className={`text-[11px] px-2.5 py-1 rounded-lg border transition-colors flex items-center gap-1 cursor-pointer font-medium ${
                                     isWikiOpen
                                       ? 'bg-[#D4AF37] text-black font-bold border-[#D4AF37]'
                                       : 'bg-[#121214] text-zinc-300 border-zinc-700 hover:border-[#D4AF37]'
                                   }`}
-                                  title="Buscar miniaturas en Wikimedia Commons"
+                                  title="Buscar retratos oficiales y grabados en Wikimedia Commons"
                                 >
-                                  <Search size={11} />
-                                  <span>Wikimedia</span>
+                                  <Search size={12} className={isWikiOpen ? 'text-black' : 'text-[#D4AF37]'} />
+                                  <span>🔍 Buscar Foto Oficial</span>
+                                </button>
+
+                                <button
+                                  type="button"
+                                  onClick={() => handleOpenCropperForSaint(saint)}
+                                  className="text-[11px] px-2 py-1 rounded-lg bg-[#121214] text-zinc-300 border border-zinc-700 hover:border-[#D4AF37] transition-colors flex items-center gap-1 cursor-pointer"
+                                  title="Ajustar encuadre litúrgico, zoom y centrar rostro en proporción 3:4"
+                                >
+                                  <Scissors size={11} className="text-[#D4AF37]" />
+                                  <span>✂️ Encuadrar 3:4</span>
                                 </button>
                               </div>
                             </div>
