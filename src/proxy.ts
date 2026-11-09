@@ -119,7 +119,8 @@ export function proxy(request: NextRequest) {
     pathname.startsWith('/audio/') ||
     pathname === '/favicon.ico' ||
     pathname === '/manifest.json' ||
-    pathname === '/robots.txt'
+    pathname === '/robots.txt' ||
+    pathname === '/sw.js'
   ) {
     return NextResponse.next();
   }
@@ -199,8 +200,9 @@ export const config = {
      * - _next/image (optimización de imágenes)
      * - favicon.ico (icono)
      * - manifest.json (manifiesto PWA)
+     * - sw.js (service worker PWA)
      * - audio/ (archivos de audio del rosario)
      */
-    '/((?!_next/static|_next/image|favicon.ico|manifest.json|audio/).*)',
+    '/((?!_next/static|_next/image|favicon.ico|manifest.json|sw.js|audio/).*)',
   ],
 }
