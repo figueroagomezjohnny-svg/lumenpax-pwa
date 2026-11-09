@@ -58,23 +58,6 @@ const COUNTRY_TO_LOCALE: Record<string, SupportedLocale> = {
   SG: 'en', IN: 'en', NG: 'en', GH: 'en'
 };
 
-/**
- * Comparación segura en tiempo constante que previene ataques de canal lateral (timing attacks).
- */
-function timingSafeEqualStr(a: string, b: string): boolean {
-  if (typeof a !== 'string' || typeof b !== 'string') return false;
-  const aLen = a.length;
-  const bLen = b.length;
-  let mismatch = aLen === bLen ? 0 : 1;
-  const maxLen = Math.max(aLen, bLen);
-  for (let i = 0; i < maxLen; i++) {
-    const charA = i < aLen ? a.charCodeAt(i) : 0;
-    const charB = i < bLen ? b.charCodeAt(i) : 0;
-    mismatch |= charA ^ charB;
-  }
-  return mismatch === 0;
-}
-
 function getLocale(request: NextRequest): string {
   // 1. Detectar el país de conexión a través de las cabeceras GeoIP de los proveedores o edge
   const countryHeader = 
@@ -125,53 +108,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // 2. CERROJO PROVISIONAL CON INTERRUPTOR (HTTP Basic Auth)
-  const stagingUser = process.env.STAGING_USER;
-  const stagingPassword = process.env.STAGING_PASSWORD;
-
-  // MODO INTERRUPTOR: Solo se activa si ambas variables están definidas y no están vacías
-  if (stagingUser && stagingPassword && stagingUser.trim() !== '' && stagingPassword.trim() !== '') {
-    const authHeader = request.headers.get('authorization');
-    let authenticated = false;
-
-    if (authHeader && authHeader.startsWith('Basic ')) {
-      try {
-        const base64Credentials = authHeader.split(' ')[1] || '';
-        const credentials = Buffer.from(base64Credentials, 'base64').toString('utf-8');
-        const colonIndex = credentials.indexOf(':');
-        if (colonIndex !== -1) {
-          const user = credentials.substring(0, colonIndex);
-          const password = credentials.substring(colonIndex + 1);
-          
-          // Comparación en tiempo constante para mitigar ataques de canal lateral (timing attacks)
-          const isUserMatch = timingSafeEqualStr(user, stagingUser);
-          const isPasswordMatch = timingSafeEqualStr(password, stagingPassword);
-          
-          if (isUserMatch && isPasswordMatch) {
-            authenticated = true;
-          }
-        }
-      } catch {
-        authenticated = false;
-      }
-    }
-
-    if (!authenticated) {
-      return new NextResponse('Acceso restringido - Entorno privado de pruebas LumenPax', {
-        status: 401,
-        headers: {
-          'WWW-Authenticate': 'Basic realm="LumenPax Staging Privado"',
-        },
-      });
-    }
-  }
-
-  // 3. Ignorar endpoints de API y archivos estáticos con extensión
+  // 2. Ignorar endpoints de API y archivos estáticos con extensión
   if (pathname.startsWith('/api') || pathname.includes('.')) {
     return NextResponse.next();
   }
 
-  // 4. Lógica de Enrutamiento e Idiomas (i18n)
+  // 3. Lógica de Enrutamiento e Idiomas (i18n)
   const pathnameHasLocale = SUPPORTED_LOCALES.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`
   );
