@@ -1,4 +1,3 @@
-# Entorno provisional de pruebas (Staging en Vercel) - Bloqueo total a motores de búsqueda.
-# IMPORTANTE: Cambiar 'Disallow: /' por 'Allow: /' cuando se conecte el dominio público definitivo de LumenPax.
+# LumenPax - Altar Litúrgico Digital
 User-agent: *
-Disallow: /
+Allow: /

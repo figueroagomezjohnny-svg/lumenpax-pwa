@@ -131,6 +131,367 @@ const RENEWAL_ALERT_LABELS: Record<string, { message: string; button: string }> 
   },
 };
 
+const BETA_BANNER_TITLE: Record<string, string> = {
+  es: "AVISO DE VERSIÓN BETA ABIERTA",
+  en: "OPEN BETA VERSION NOTICE",
+  pt: "AVISO DE VERSÃO BETA ABERTA",
+  it: "AVVISO DI VERSIONE BETA APERTA",
+  fr: "AVIS DE VERSION BÊTA OUVERTE",
+  pl: "OGŁOSZENIE O OTWARTEJ WERSJI BETA",
+  de: "HINWEIS ZUR OFFENEN BETA-VERSION",
+  tl: "PAUNAWA UKOL SA BERSYONG OPEN BETA",
+  ko: "오픈 베타 버전 안내",
+  vi: "THÔNG BÁO PHIÊN BẢN BETA MỞ",
+  ml: "ഓപ്പൺ ബീറ്റാ പതിപ്പ് അറിയിപ്പ്",
+  id: "PEMBERITAHUAN VERSI BETA TERBUKA",
+  sw: "ILANI YA TOLEO LA MAJARIBIO YA WAZI (OPEN BETA)",
+  hr: "OBAVIJEST O OTVORENOJ BETA VERZIJI",
+  ht: "AVI SOU VÈSYON BETA LOUVRI",
+};
+
+const BETA_BANNER_MESSAGE: Record<string, string> = {
+  es: "LumenPax se encuentra en Versión Beta Abierta. Todas las funciones espirituales del santuario están abiertas gratuitamente para todo el mundo. Al tratarse de una versión en evolución, podemos presentar algunos errores que iremos subsanando progresivamente; agradecemos de corazón tu reporte de errores y tus sugerencias en nuestro correo oficial.",
+  en: "LumenPax is currently in Open Beta. All spiritual functions of the sanctuary are freely open to everyone in the world. As this is an evolving version, some errors may occur which we will progressively fix; we sincerely appreciate your bug reports and suggestions sent to our official email.",
+  pt: "O LumenPax encontra-se em Versão Beta Aberta. Todas as funções espirituais do santuário estão abertas gratuitamente para todo o mundo. Por se tratar de uma versão em evolução, podem surgir alguns erros que corrigiremos progressivamente; agradecemos de coração o envio de relatos de erros e sugestões ao nosso e-mail oficial.",
+  it: "LumenPax si trova in Versione Beta Aperta. Tutte le funzioni spirituali del santuario sono aperte gratuitamente per tutto il mondo. Trattandosi di una versione in continua evoluzione, potrebbero presentarsi alcuni errori che correggeremo progressivamente; vi ringraziamo di cuore per la segnalazione di errori e per i vostri suggerimenti alla nostra email ufficiale.",
+  fr: "LumenPax est actuellement en Version Bêta Ouverte. Toutes les fonctions spirituelles du sanctuaire sont ouvertes gratuitement à tous dans le monde entier. S'agissant d'une version en pleine évolution, quelques erreurs peuvent survenir et nous les corrigerons progressivement ; nous vous remercions de tout cœur pour vos signalements d'erreurs et vos suggestions à notre adresse officielle.",
+  pl: "LumenPax znajduje się obecnie w Otwartej Wersji Beta. Wszystkie funkcje duchowe sanktuarium są otwarte bezpłatnie dla wszystkich na całym świecie. Ponieważ jest to wersja rozwijająca się, mogą pojawić się pewne błędy, które będziemy stopniowo naprawiać; serdecznie dziękujemy za zgłaszanie błędów oraz sugestii na nasz oficjalny adres e-mail.",
+  de: "LumenPax befindet sich in der Offenen Beta-Version. Alle spirituellen Funktionen des Heiligtums stehen allen Menschen weltweit kostenlos offen. Da es sich um eine weiterentwickelte Version handelt, können vereinzelt Fehler auftreten, die wir schrittweise beheben; wir danken Ihnen von Herzen für Fehlerberichte und Anregungen an unsere offizielle E-Mail-Adresse.",
+  tl: "Ang LumenPax ay kasalukuyang nasa Open Beta Version. Ang lahat ng espirituwal na gawaing-santuwaryo ay bukas nang libre para sa lahat sa buong daigdig. Dahil ito ay patuloy pang pinapaunlad, maaaring may ilang kakulangan na aming unti-unting aayusin; taos-puso kaming nagpapasalamat sa inyong pag-uulat ng mga aberya at mungkahi sa aming opisyal na email.",
+  ko: "LumenPax는 현재 오픈 베타 버전으로 운영 중입니다. 성지의 모든 영적 기능은 전 세계 모든 이에게 무료로 열려 있습니다. 지속적으로 발전하는 과정에 있어 일부 오류가 발생할 수 있으며 순차적으로 수정해 나갈 예정입니다. 공식 이메일로 보내주시는 오류 제보와 소중한 제안에 진심으로 감사드립니다.",
+  vi: "LumenPax hiện đang trong Phiên bản Beta Mở. Tất cả các tính năng linh đạo của thánh địa đều được mở miễn phí cho mọi người trên toàn thế giới. Do đây là phiên bản đang trong quá trình hoàn thiện, có thể xuất hiện một số lỗi mà chúng tôi sẽ dần khắc phục; chúng tôi chân thành cảm ơn các báo cáo lỗi và góp ý của quý vị gửi về email chính thức.",
+  ml: "LumenPax ഇപ്പോൾ ഓപ്പൺ ബീറ്റാ പതിപ്പിലാണ്. തിരുസങ്കേതത്തിലെ എല്ലാ ആത്മീയ ശുശ്രൂഷകളും ലോകമെമ്പാടുമുള്ള എല്ലാവർക്കും സൗജന്യമായി ലഭ്യമാണ്. ഇതൊരു പരിവർത്തന ഘട്ടത്തിലുള്ള പതിപ്പായതിനാൽ ചില പിഴവുകൾ ഉണ്ടായേക്കാം, അവ ഞങ്ങൾ ഘട്ടംഘട്ടമായി പരിഹരിക്കും; ഔദ്യോഗിക ഇമെയിൽ വഴി നിങ്ങൾ നൽകുന്ന പിഴവ് റിപ്പോർട്ടുകൾക്കും നിർദ്ദേശങ്ങൾക്കും ഹൃദയം നിറഞ്ഞ നന്ദി അറിയിക്കുന്നു.",
+  id: "LumenPax saat ini berada dalam Versi Beta Terbuka. Semua sarana rohani tempat suci ini terbuka gratis untuk semua orang di dunia. Mengingat ini adalah versi yang sedang terus disempurnakan, mungkin terdapat beberapa kendala yang akan kami perbaiki secara bertahap; kami dengan tulus berterima kasih atas laporan kendala dan saran Anda ke email resmi kami.",
+  sw: "LumenPax sasa ipo katika Toleo la Majaribio ya Wazi (Open Beta). Kazi zote za kiroho za patakatifu zipo wazi bila malipo kwa kila mtu ulimwenguni kote. Kwa kuwa toleo hili linazidi kuboreshwa, makosa madogo yanaweza kujitokeza ambayo tutayarekebisha hatua kwa hatua; tunashukuru kwa dhati ripoti zako za hitilafu na mapendekezo yako kwenye barua pepe yetu rasmi.",
+  hr: "LumenPax se trenutno nalazi u Otvorenoj Beta Verziji. Sve duhovne funkcije svetišta besplatno su otvorene za sve ljude diljem svijeta. Budući da se radi o verziji u razvoju, mogu se pojaviti određene pogreške koje ćemo postupno otklanjati; od srca zahvaljujemo na vašim prijavama pogrešaka i prijedlozima na našu službenu e-poštu.",
+  ht: "LumenPax trouve l kounye a nan Vèsyon Beta Louvri. Tout fonksyon espirityèl sanktiyè a louvri gratis pou tout moun nan lemonn antye. Piske se yon vèsyon k ap evolye, ka gen kèk erè n ap korije piti piti; nou di w mèsi ak tout kè nou pou rapò erè ak sijesyon w voye nan imèl ofisyèl nou an.",
+};
+
+const LOCKED_BADGE_LABELS: Record<string, string> = {
+  es: "🔒 EN ESPERA — DISPONIBLE EN VERSIÓN 1.0",
+  en: "🔒 ON HOLD — AVAILABLE IN VERSION 1.0",
+  pt: "🔒 EM ESPERA — DISPONÍVEL NA VERSÃO 1.0",
+  it: "🔒 IN SOSPESO — DISPONIBILE NELLA VERSIONE 1.0",
+  fr: "🔒 EN ATTENTE — DISPONIBLE DANS LA VERSION 1.0",
+  pl: "🔒 WSTRZYMANE — DOSTĘPNE W WERSJI 1.0",
+  de: "🔒 IN WARTELISTE — VERFÜGBAR IN VERSION 1.0",
+  tl: "🔒 NAKABINBIN — MAGIGING AVAILABLE SA VERSION 1.0",
+  ko: "🔒 대기 중 — 버전 1.0에서 제공 예정",
+  vi: "🔒 TẠM HOÃN — CÓ SẴN TRONG PHIÊN BẢN 1.0",
+  ml: "🔒 കാത്തിരിപ്പിൽ — പതിപ്പ് 1.0-ൽ ലഭ്യമാകും",
+  id: "🔒 DITUNDA — TERSEDIA DI VERSI 1.0",
+  sw: "🔒 IMESITISHWA — ITAPATIKANA KATIKA TOLEO 1.0",
+  hr: "🔒 NA ČEKANJU — DOSTUPNO U VERZIJI 1.0",
+  ht: "🔒 AN ATANT — DISPONIB NAN VÈSYON 1.0",
+};
+
+const SUGGESTION_BOX_LABELS: Record<string, {
+  title: string;
+  bugPill: string;
+  suggestionPill: string;
+  areaLabel: string;
+  placeholder: string;
+  sendBtn: string;
+  copyEmailBtn: string;
+  copiedToast: string;
+}> = {
+  es: {
+    title: "Buzón de Sugerencias & Reporte de Errores",
+    bugPill: "🐞 Reportar un Error",
+    suggestionPill: "💡 Enviar una Sugerencia",
+    areaLabel: "Área o función afectada:",
+    placeholder: "Describe aquí el error encontrado o tu sugerencia fraterna para enriquecer LumenPax...",
+    sendBtn: "✉️ Enviar Reporte por Correo",
+    copyEmailBtn: "📋 Copiar Correo Oficial (buzon@lumenpax.org)",
+    copiedToast: "¡Copiado!",
+  },
+  en: {
+    title: "Suggestions Box & Bug Report",
+    bugPill: "🐞 Report a Bug",
+    suggestionPill: "💡 Send a Suggestion",
+    areaLabel: "Affected area or feature:",
+    placeholder: "Describe here the issue encountered or your fraternal suggestion to enrich LumenPax...",
+    sendBtn: "✉️ Send Report by Email",
+    copyEmailBtn: "📋 Copy Official Email (buzon@lumenpax.org)",
+    copiedToast: "Copied!",
+  },
+  pt: {
+    title: "Caixa de Sugestões e Relato de Erros",
+    bugPill: "🐞 Relatar um Erro",
+    suggestionPill: "💡 Enviar uma Sugestão",
+    areaLabel: "Área ou função afetada:",
+    placeholder: "Descreva aqui o erro encontrado ou sua sugestão fraterna para enriquecer o LumenPax...",
+    sendBtn: "✉️ Enviar Relato por E-mail",
+    copyEmailBtn: "📋 Copiar E-mail Oficial (buzon@lumenpax.org)",
+    copiedToast: "Copiado!",
+  },
+  it: {
+    title: "Casella dei Suggerimenti & Segnalazione Errori",
+    bugPill: "🐞 Segnala un Errore",
+    suggestionPill: "💡 Invia un Suggerimento",
+    areaLabel: "Area o funzione interessata:",
+    placeholder: "Descrivi qui l'errore riscontrato o il tuo suggerimento fraterno per arricchire LumenPax...",
+    sendBtn: "✉️ Invia Segnalazione via Email",
+    copyEmailBtn: "📋 Copia Email Ufficiale (buzon@lumenpax.org)",
+    copiedToast: "Copiato!",
+  },
+  fr: {
+    title: "Boîte à Suggestions & Signalement d'Erreurs",
+    bugPill: "🐞 Signaler une Erreur",
+    suggestionPill: "💡 Envoyer une Suggestion",
+    areaLabel: "Zone ou fonction concernée :",
+    placeholder: "Décrivez ici l'erreur constatée ou votre suggestion fraternelle pour enrichir LumenPax...",
+    sendBtn: "✉️ Envoyer le Rapport par Courriel",
+    copyEmailBtn: "📋 Copier le Courriel Officiel (buzon@lumenpax.org)",
+    copiedToast: "Copié !",
+  },
+  pl: {
+    title: "Skrzynka Sugestii i Zgłaszania Błędów",
+    bugPill: "🐞 Zgłoś Błąd",
+    suggestionPill: "💡 Prześlij Sugestię",
+    areaLabel: "Obszar lub funkcja:",
+    placeholder: "Opisz tutaj napotkany błąd lub braterską sugestię, aby wzbogacić LumenPax...",
+    sendBtn: "✉️ Wyślij Zgłoszenie E-mailem",
+    copyEmailBtn: "📋 Kopiuj Oficjalny E-mail (buzon@lumenpax.org)",
+    copiedToast: "Skopiowano!",
+  },
+  de: {
+    title: "Vorschlags- & Fehlerberichts-Postfach",
+    bugPill: "🐞 Einen Fehler melden",
+    suggestionPill: "💡 Einen Vorschlag senden",
+    areaLabel: "Betroffener Bereich oder Funktion:",
+    placeholder: "Beschreiben Sie hier den Fehler oder Ihren geschwisterlichen Vorschlag für LumenPax...",
+    sendBtn: "✉️ Bericht per E-Mail senden",
+    copyEmailBtn: "📋 Offizielle E-Mail kopieren (buzon@lumenpax.org)",
+    copiedToast: "Kopiert!",
+  },
+  tl: {
+    title: "Kahon ng Mungkahi at Ulat ng Aberya",
+    bugPill: "🐞 Mag-ulat ng Aberya",
+    suggestionPill: "💡 Magpadala ng Mungkahi",
+    areaLabel: "Apektadong bahagi o gamit:",
+    placeholder: "Ilarawan dito ang napansing aberya o ang iyong mungkahi upang mapagyaman ang LumenPax...",
+    sendBtn: "✉️ Ipadala ang Ulat sa Email",
+    copyEmailBtn: "📋 Kopyahin ang Opisyal na Email (buzon@lumenpax.org)",
+    copiedToast: "Nakopya!",
+  },
+  ko: {
+    title: "제안 및 오류 제보함",
+    bugPill: "🐞 오류 제보하기",
+    suggestionPill: "💡 제안 보내기",
+    areaLabel: "해당 영역 또는 기능:",
+    placeholder: "발견하신 오류나 LumenPax를 더욱 풍요롭게 할 소중한 제안을 남겨주세요...",
+    sendBtn: "✉️ 이메일로 제보 보내기",
+    copyEmailBtn: "📋 공식 이메일 복사 (buzon@lumenpax.org)",
+    copiedToast: "복사되었습니다!",
+  },
+  vi: {
+    title: "Hộp Góp Ý & Báo Cáo Lỗi",
+    bugPill: "🐞 Báo Cáo Lỗi",
+    suggestionPill: "💡 Gửi Góp Ý",
+    areaLabel: "Khu vực hoặc tính năng liên quan:",
+    placeholder: "Mô tả chi tiết lỗi phát sinh hoặc ý kiến đóng góp chân thành của bạn để hoàn thiện LumenPax...",
+    sendBtn: "✉️ Gửi Báo Cáo Qua Email",
+    copyEmailBtn: "📋 Sao chép Email Chính Thức (buzon@lumenpax.org)",
+    copiedToast: "Đã sao chép!",
+  },
+  ml: {
+    title: "നിർദ്ദേശങ്ങളും പിഴവ് റിപ്പോർട്ട് ബോക്സും",
+    bugPill: "🐞 പിഴവ് റിപ്പോർട്ട് ചെയ്യുക",
+    suggestionPill: "💡 നിർദ്ദേശം സമർപ്പിക്കുക",
+    areaLabel: "ബാധിച്ച മേഖല അല്ലെങ്കിൽ സവിശേഷത:",
+    placeholder: "കണ്ടെത്തിയ പിഴവോ LumenPax അനുഭവത്തെ സമ്പന്നമാക്കാനുള്ള നിർദ്ദേശങ്ങളോ ഇവിടെ വിവരിക്കുക...",
+    sendBtn: "✉️ ഇമെയിൽ വഴി റിപ്പോർട്ട് അയയ്ക്കുക",
+    copyEmailBtn: "📋 ഔദ്യോഗിക ഇമെയിൽ പകർത്തുക (buzon@lumenpax.org)",
+    copiedToast: "പകർത്തി!",
+  },
+  id: {
+    title: "Kotak Saran & Laporan Kendala",
+    bugPill: "🐞 Laporkan Kendala",
+    suggestionPill: "💡 Kirim Saran",
+    areaLabel: "Bagian atau fitur terkait:",
+    placeholder: "Jelaskan kendala yang dialami atau saran persaudaraan Anda untuk memperkaya sarana LumenPax...",
+    sendBtn: "✉️ Kirim Laporan via Email",
+    copyEmailBtn: "📋 Salin Email Resmi (buzon@lumenpax.org)",
+    copiedToast: "Tersalin!",
+  },
+  sw: {
+    title: "Sanduku la Mapendekezo na Ripoti za Hitilafu",
+    bugPill: "🐞 Ripoti Hitilafu",
+    suggestionPill: "💡 Tuma Pendekezo",
+    areaLabel: "Eneo au kipengele husika:",
+    placeholder: "Eleza hapa hitilafu uliyoiona au pendekezo lako la kidugu kuboresha LumenPax...",
+    sendBtn: "✉️ Tuma Ripoti kwa Barua Pepe",
+    copyEmailBtn: "📋 Nakili Barua Pepe Rasmi (buzon@lumenpax.org)",
+    copiedToast: "Imenakiliwa!",
+  },
+  hr: {
+    title: "Pretinac za Prijedloge i Prijavu Pogrešaka",
+    bugPill: "🐞 Prijavi Pogrešku",
+    suggestionPill: "💡 Pošalji Prijedlog",
+    areaLabel: "Područje ili funkcija:",
+    placeholder: "Ovdje opišite uočenu pogrešku ili bratski prijedlog za obogaćivanje LumenPax-a...",
+    sendBtn: "✉️ Pošalji Prijavu E-poštom",
+    copyEmailBtn: "📋 Kopiraj Službenu E-poštu (buzon@lumenpax.org)",
+    copiedToast: "Kopirano!",
+  },
+  ht: {
+    title: "Bwat Sijesyon ak Rapò Erè",
+    bugPill: "🐞 Rapòte yon Erè",
+    suggestionPill: "💡 Voye yon Sijesyon",
+    areaLabel: "Zòn oswa fonksyon konsène a:",
+    placeholder: "Dekri isit la erè ou jwenn nan oswa bèl sijesyon ou genyen pou anrichi LumenPax...",
+    sendBtn: "✉️ Voye Rapò a pa Imèl",
+    copyEmailBtn: "📋 Kopiye Imèl Ofisyèl (buzon@lumenpax.org)",
+    copiedToast: "Kopiye!",
+  },
+};
+
+const REPORT_AREAS: { id: string; labels: Record<string, string> }[] = [
+  {
+    id: "altar",
+    labels: {
+      es: "Altar Litúrgico",
+      en: "Liturgical Altar",
+      pt: "Altar Litúrgico",
+      it: "Altare Liturgico",
+      fr: "Autel Liturgique",
+      pl: "Ołtarz Liturgiczny",
+      de: "Liturgischer Altar",
+      tl: "Altar Liturhiko",
+      ko: "전례 제대",
+      vi: "Bàn Thờ Phụng Vụ",
+      ml: "ലിറ്റർജിക്കൽ അൾത്താര",
+      id: "Altar Liturgis",
+      sw: "Madhabahu ya Liturujia",
+      hr: "Liturgijski Oltar",
+      ht: "Otèl Litijik",
+    },
+  },
+  {
+    id: "rosary",
+    labels: {
+      es: "Santo Rosario / Audio",
+      en: "Holy Rosary / Audio",
+      pt: "Santo Rosário / Áudio",
+      it: "Santo Rosario / Audio",
+      fr: "Saint Rosaire / Audio",
+      pl: "Różaniec Święty / Audio",
+      de: "Rosenkranz / Audio",
+      tl: "Banal na Rosaryo / Audio",
+      ko: "묵주 기도 / 오디오",
+      vi: "Kinh Mân Côi / Âm thanh",
+      ml: "വിശുദ്ധ ജപമാല / ഓഡിയോ",
+      id: "Doa Rosario / Audio",
+      sw: "Rozari Takatifu / Sauti",
+      hr: "Krunica / Audio",
+      ht: "Sen Rozè / Odyo",
+    },
+  },
+  {
+    id: "intercession",
+    labels: {
+      es: "Intercesión Litúrgica",
+      en: "Liturgical Intercession",
+      pt: "Intercessão Litúrgica",
+      it: "Intercessione Liturgica",
+      fr: "Intercession Liturgique",
+      pl: "Wstawiennictwo Liturgiczne",
+      de: "Liturgische Fürbitte",
+      tl: "Panalanging Pamamagitan",
+      ko: "전례적 전구 기도",
+      vi: "Lời Nguyện Chuyển Cầu",
+      ml: "മധ്യസ്ഥ പ്രാർത്ഥന",
+      id: "Doa Syafaat Liturgis",
+      sw: "Maombezi ya Kiliturujia",
+      hr: "Liturgijski Zagovor",
+      ht: "Lapriyè Entèsesyon",
+    },
+  },
+  {
+    id: "saints",
+    labels: {
+      es: "Santoral y Oraciones",
+      en: "Saints & Devotions",
+      pt: "Santoral e Orações",
+      it: "Santorale e Preghiere",
+      fr: "Sanctoral et Prières",
+      pl: "Święci i Modlitwy",
+      de: "Heiligenkalender & Gebete",
+      tl: "Mga Santo at Panalangin",
+      ko: "성인 축일 및 기도서",
+      vi: "Các Thánh & Lời Nguyện",
+      ml: "വിശുദ്ധരും പ്രാർത്ഥനകളും",
+      id: "Orang Kudus & Doa",
+      sw: "Watakatifu na Sala",
+      hr: "Sveci i Molitve",
+      ht: "Sen ak Lapriyè",
+    },
+  },
+  {
+    id: "i18n",
+    labels: {
+      es: "Traducción / Idioma",
+      en: "Translation / Language",
+      pt: "Tradução / Idioma",
+      it: "Traduzione / Lingua",
+      fr: "Traduction / Langue",
+      pl: "Tłumaczenie / Język",
+      de: "Übersetzung / Sprache",
+      tl: "Pagsasalin / Wika",
+      ko: "번역 / 언어",
+      vi: "Bản dịch / Ngôn ngữ",
+      ml: "വിവർത്തനം / ഭാഷ",
+      id: "Terjemahan / Bahasa",
+      sw: "Tafsiri / Lugha",
+      hr: "Prijevod / Jezik",
+      ht: "Tradiksyon / Lang",
+    },
+  },
+  {
+    id: "other",
+    labels: {
+      es: "Otro Asunto",
+      en: "Other",
+      pt: "Outro Assunto",
+      it: "Altro Argomento",
+      fr: "Autre Sujet",
+      pl: "Inny Temat",
+      de: "Anderes Anliegen",
+      tl: "Iba Pa",
+      ko: "기타 사항",
+      vi: "Vấn đề khác",
+      ml: "മറ്റ് കാര്യങ്ങൾ",
+      id: "Hal Lain",
+      sw: "Jambo Jingine",
+      hr: "Ostalo",
+      ht: "Lòt Bagay",
+    },
+  },
+];
+
+function LockedSectionWrapper({
+  children,
+  locale,
+}: {
+  children: React.ReactNode;
+  locale: string;
+}) {
+  const badge = LOCKED_BADGE_LABELS[locale] || LOCKED_BADGE_LABELS.es;
+  return (
+    <div className="relative group my-4">
+      <div className="mb-2 flex items-center justify-end">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#E5C158] shadow-xs select-none">
+          {badge}
+        </span>
+      </div>
+      <div className="opacity-40 pointer-events-none select-none grayscale-[35%] transition-all">
+        {children}
+      </div>
+    </div>
+  );
+}
+
 type CustodyRole = "custodio" | "parish" | "pastoral" | "invitado";
 
 interface KeyStatusResponse {
@@ -278,6 +639,32 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   const [userRestorationKey, setUserRestorationKey] = useState<string | null>(null);
   const [restoreAsParent, setRestoreAsParent] = useState(false);
   const [keychainSavedToast, setKeychainSavedToast] = useState(false);
+
+  // Estados para el Buzón de Sugerencias y Reporte de Errores (Beta Abierta)
+  const [reportType, setReportType] = useState<"bug" | "suggestion">("bug");
+  const [reportArea, setReportArea] = useState<string>("altar");
+  const [reportText, setReportText] = useState("");
+  const [isEmailCopied, setIsEmailCopied] = useState(false);
+
+  const handleSendReportEmail = () => {
+    const subjectPrefix = reportType === "bug" ? "Error" : "Sugerencia";
+    const areaObj = REPORT_AREAS.find((a) => a.id === reportArea);
+    const areaLabel = areaObj?.labels[locale] || areaObj?.labels.es || reportArea;
+    const subject = encodeURIComponent(`[LumenPax Beta - ${subjectPrefix}] ${areaLabel} (${locale.toUpperCase()})`);
+    const bodyContent = `Tipo: ${reportType === "bug" ? "Reporte de Error" : "Sugerencia"}\nÁrea: ${areaLabel}\nIdioma: ${locale}\nFecha: ${new Date().toISOString()}\n\nDescripción:\n${reportText.trim() || "(Sin descripción adicional)"}`;
+    const mailtoUrl = `mailto:buzon@lumenpax.org?subject=${subject}&body=${encodeURIComponent(bodyContent)}`;
+    window.open(mailtoUrl, "_blank");
+  };
+
+  const handleCopyOfficialEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("buzon@lumenpax.org");
+      setIsEmailCopied(true);
+      setTimeout(() => setIsEmailCopied(false), 2500);
+    } catch {
+      // Fallback
+    }
+  };
 
   // Estado del Búnker Fantasma para el Equipo de LumenPax
   const [isTeamDevice, setIsTeamDevice] = useState(false);
@@ -724,6 +1111,118 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           </p>
         </header>
 
+        {/* BANNER OFICIAL VERSIÓN BETA EXTENDIDA & BUZÓN DE SUGERENCIAS / ERRORES */}
+        <section className="rounded-2xl border-2 border-[#D4AF37] bg-[#F3EFE6] dark:bg-[#18181B] p-6 sm:p-8 shadow-xl relative overflow-hidden space-y-6 animate-in fade-in">
+          <div className="flex items-start sm:items-center justify-between gap-3 flex-wrap border-b border-[#D4AF37]/30 pb-4">
+            <div className="flex items-center gap-2.5">
+              <span className="text-2xl shrink-0">✨</span>
+              <div>
+                <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] block">
+                  {BETA_BANNER_TITLE[locale] || BETA_BANNER_TITLE.es}
+                </span>
+                <h2 className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5]">
+                  {SUGGESTION_BOX_LABELS[locale]?.title || SUGGESTION_BOX_LABELS.es.title}
+                </h2>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-mono text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 shadow-xs">
+              Beta 3.0 • Open
+            </span>
+          </div>
+
+          <p className="text-sm sm:text-base leading-relaxed text-[#27272A] dark:text-[#E4E4E7] font-serif">
+            {BETA_BANNER_MESSAGE[locale] || BETA_BANNER_MESSAGE.es}
+          </p>
+
+          <div className="rounded-xl bg-white/80 dark:bg-[#202024]/90 border border-[#D4AF37]/40 p-4 sm:p-5 space-y-4 shadow-sm">
+            {/* Selector de motivo */}
+            <div className="flex items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                onClick={() => setReportType("bug")}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
+                  reportType === "bug"
+                    ? "bg-[#D4AF37] text-[#121214] shadow-sm font-bold"
+                    : "bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10"
+                }`}
+              >
+                <span>{SUGGESTION_BOX_LABELS[locale]?.bugPill || SUGGESTION_BOX_LABELS.es.bugPill}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setReportType("suggestion")}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
+                  reportType === "suggestion"
+                    ? "bg-[#D4AF37] text-[#121214] shadow-sm font-bold"
+                    : "bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10"
+                }`}
+              >
+                <span>{SUGGESTION_BOX_LABELS[locale]?.suggestionPill || SUGGESTION_BOX_LABELS.es.suggestionPill}</span>
+              </button>
+            </div>
+
+            {/* Selector de área */}
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-[#1C1917] dark:text-[#F4F4F5]">
+                {SUGGESTION_BOX_LABELS[locale]?.areaLabel || SUGGESTION_BOX_LABELS.es.areaLabel}
+              </label>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                {REPORT_AREAS.map((area) => {
+                  const isSelected = reportArea === area.id;
+                  const label = area.labels[locale] || area.labels.es;
+                  return (
+                    <button
+                      key={area.id}
+                      type="button"
+                      onClick={() => setReportArea(area.id)}
+                      className={`p-2 rounded-lg text-xs font-medium text-left transition-all border cursor-pointer active:scale-98 ${
+                        isSelected
+                          ? "bg-[#D4AF37]/25 border-[#D4AF37] text-[#78540B] dark:text-[#E5C158] font-bold shadow-xs"
+                          : "bg-white dark:bg-[#18181B] border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/40"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Campo de texto libre */}
+            <div className="space-y-1.5">
+              <textarea
+                rows={3}
+                value={reportText}
+                onChange={(e) => setReportText(e.target.value)}
+                placeholder={SUGGESTION_BOX_LABELS[locale]?.placeholder || SUGGESTION_BOX_LABELS.es.placeholder}
+                className="w-full bg-white dark:bg-[#18181B] border border-black/15 dark:border-white/15 rounded-xl p-3 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#D4AF37] transition-colors resize-none shadow-inner"
+              />
+            </div>
+
+            {/* Botones de acción */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={handleSendReportEmail}
+                className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-sm flex items-center justify-center gap-2"
+              >
+                <Mail size={15} />
+                <span>{SUGGESTION_BOX_LABELS[locale]?.sendBtn || SUGGESTION_BOX_LABELS.es.sendBtn}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCopyOfficialEmail}
+                className="px-4 py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-[#D4AF37]/20 border border-black/10 dark:border-white/10 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+              >
+                {isEmailCopied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+                <span>{isEmailCopied ? (SUGGESTION_BOX_LABELS[locale]?.copiedToast || "¡Copiado!") : (SUGGESTION_BOX_LABELS[locale]?.copyEmailBtn || "Copiar Correo Oficial")}</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
         {/* 1. SECCIÓN DE MISIÓN Y PRIVACIDAD (TRANSPARENCIA) */}
         <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#3F3F46] rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden transition-colors">
           <div className="flex items-center gap-2 mb-3">
@@ -742,7 +1241,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               {cDict.custody_fraternity || "• Custodia y fraternidad comunitaria"}
             </span>
             <a
-              href="mailto:buzon@lumenpax.com"
+              href="mailto:buzon@lumenpax.org"
               className="text-[15px] font-medium text-[#78530D] dark:text-[#E5C158] hover:underline underline-offset-4 transition-colors inline-flex items-center gap-1.5"
             >
               <Mail size={15} className="text-[#78530D] dark:text-[#E5C158]" />
@@ -751,32 +1250,33 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           </div>
         </section>
 
-        {/* 2. ESTADO DE CUSTODIO VS COMPROMISO INICIAL */}
-        {isCustodioActive ? (
-          <div className="space-y-8">
-            {/* Aviso Fraterno de Renovación Próxima para Custodios (72h antes o dentro de 3 días de gracia) */}
-            {maxKeys === 15 && isRenewalWindow && (
-              <div className="p-4 sm:p-5 rounded-2xl bg-[#D4AF37]/15 border-2 border-[#D4AF37] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md animate-in fade-in">
-                <div className="flex items-start gap-3.5">
-                  <span className="text-2xl shrink-0 mt-0.5">🕯️</span>
-                  <div className="space-y-1">
-                    <p className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] leading-relaxed">
-                      {RENEWAL_ALERT_LABELS[locale]?.message || RENEWAL_ALERT_LABELS.es.message}
-                    </p>
-                    {validUntil && (
-                      <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] font-mono">
-                        {isGracePeriod ? "Período de gracia activo · " : "Vence: "}
-                        {new Date(validUntil).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
+        {/* 2. ESTADO DE CUSTODIO VS COMPROMISO INICIAL (EN ESPERA - BLOQUEADO EN BETA) */}
+        <LockedSectionWrapper locale={locale}>
+          {isCustodioActive ? (
+            <div className="space-y-8">
+              {/* Aviso Fraterno de Renovación Próxima para Custodios (72h antes o dentro de 3 días de gracia) */}
+              {maxKeys === 15 && isRenewalWindow && (
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#D4AF37]/15 border-2 border-[#D4AF37] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md animate-in fade-in">
+                  <div className="flex items-start gap-3.5">
+                    <span className="text-2xl shrink-0 mt-0.5">🕯️</span>
+                    <div className="space-y-1">
+                      <p className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] leading-relaxed">
+                        {RENEWAL_ALERT_LABELS[locale]?.message || RENEWAL_ALERT_LABELS.es.message}
                       </p>
-                    )}
+                      {validUntil && (
+                        <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] font-mono">
+                          {isGracePeriod ? "Período de gracia activo · " : "Vence: "}
+                          {new Date(validUntil).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="w-full sm:w-auto shrink-0 bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] font-bold py-2 px-3.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-xs">
+                    <Shield size={14} className="text-[#D4AF37]" />
+                    <span>Cobertura Activa · Lanzamiento</span>
                   </div>
                 </div>
-                <div className="w-full sm:w-auto shrink-0 bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] font-bold py-2 px-3.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-xs">
-                  <Shield size={14} className="text-[#D4AF37]" />
-                  <span>Cobertura Activa · Lanzamiento</span>
-                </div>
-              </div>
-            )}
+              )}
 
             {/* Tarjeta de Llave Activa Vinculada y Privilegios Litúrgicos */}
             <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
@@ -1388,15 +1888,18 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
             <VoluntaryContributionBetaSection country={country} locale={locale} />
           </section>
         )}
+        </LockedSectionWrapper>
 
-        {/* 4. ACREDITACIÓN SACERDOTAL Y MECENAZGO INSTITUCIONAL */}
-        <div className="space-y-8">
-          {/* a) Kit Pastoral Exclusivo para Sacerdotes y Diócesis (100% Gratuito) */}
-          <ParishPastoralKitSection locale={locale} />
+        {/* 4. ACREDITACIÓN SACERDOTAL Y MECENAZGO INSTITUCIONAL (EN ESPERA - BLOQUEADO EN BETA) */}
+        <LockedSectionWrapper locale={locale}>
+          <div className="space-y-8">
+            {/* a) Kit Pastoral Exclusivo para Sacerdotes y Diócesis (100% Gratuito) */}
+            <ParishPastoralKitSection locale={locale} />
 
-          {/* b) Mecenazgo y Apadrinamiento de Instituciones Católicas */}
-          <MecenazgoInstitucionalSection locale={locale} />
-        </div>
+            {/* b) Mecenazgo y Apadrinamiento de Instituciones Católicas */}
+            <MecenazgoInstitucionalSection locale={locale} />
+          </div>
+        </LockedSectionWrapper>
 
         {/* 6. SELECTOR GLOBAL DE 15 IDIOMAS DEL SANTUARIO */}
         <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#3F3F46] rounded-2xl p-6 sm:p-8 shadow-sm space-y-5 transition-colors">
