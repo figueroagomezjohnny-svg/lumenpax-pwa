@@ -419,47 +419,52 @@ export default function SantoralClient({
   // Devociones del país del usuario (importadas directamente desde el módulo central)
   const localDevotions = useMemo(() => countryDevotionMap(country), [country]);
 
-  // Lista unificada: datos de Supabase + respaldo, garantizando orden cronológico y cobertura de 366 fechas desde hoy
+  // Offline-First: Catálogo local reactivo respaldado en localStorage para zonas sin conexión
+  const [offlineSaints, setOfflineSaints] = useState<SaintRecord[]>(() => {
+    if (typeof window !== 'undefined' && (!initialSaints || initialSaints.length === 0)) {
+      try {
+        const cached = localStorage.getItem(`lumenpax_offline_saints_v1_${locale}`);
+        if (cached) return JSON.parse(cached);
+      } catch {}
+    }
+    return [];
+  });
+
+  // Guardar en localStorage cuando initialSaints esté disponible
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      if (initialSaints && initialSaints.length > 0) {
+        localStorage.setItem(`lumenpax_offline_saints_v1_${locale}`, JSON.stringify(initialSaints));
+      } else if (offlineSaints.length === 0) {
+        const cached = localStorage.getItem(`lumenpax_offline_saints_v1_${locale}`);
+        if (cached) {
+          setOfflineSaints(JSON.parse(cached));
+        }
+      }
+    } catch {}
+  }, [initialSaints, locale, offlineSaints.length]);
+
+  // Lista unificada: datos de Supabase + respaldo canónico offline de 366 fechas desde hoy
   const allSaints = useMemo(() => {
-    const baseList = (initialSaints && initialSaints.length > 0) ? initialSaints : getLocalizedFallback(locale);
-    // Blindaje de 366 fechas: Garantizar que ninguna fecha del año falte (ej. 11-01 Todos los Santos, 11-02 Fieles Difuntos)
+    const baseList = (initialSaints && initialSaints.length > 0)
+      ? initialSaints
+      : (offlineSaints.length > 0 ? offlineSaints : getLocalizedFallback(locale));
+
+    // Blindaje canónico de 366 fechas: Garantizar que ninguna fecha del año falte
     const existingDates = new Set(baseList.map(s => s.feast_date));
     const merged = [...baseList];
 
-    for (const entry of ROMAN_MARTYROLOGY_366) {
+    const fallback366 = getLocalizedFallback(locale);
+    for (const entry of fallback366) {
       if (!existingDates.has(entry.feast_date)) {
-        const title = entry.titles[locale] || entry.titles['en'] || entry.titles['es'] || entry.canonical_name;
-        const formattedTitle = formatSaintTitle(title, locale);
-        const prayer = formatSaintPrayer(entry.id, formattedTitle, null, locale);
-        const biography = formatSaintBiography(entry.id, formattedTitle, null, locale);
-        const patronage = formatSaintPatronage(entry.id, formattedTitle, null, locale);
-
-        merged.push({
-          id: entry.id,
-          canonical_name: entry.canonical_name,
-          feast_date: entry.feast_date,
-          category: entry.category,
-          image_url: null,
-          saints_translations: [{
-            language_code: locale,
-            title: formattedTitle,
-            biography,
-            patronage,
-            prayer
-          }],
-          title: formattedTitle,
-          biography,
-          patronage,
-          prayer,
-          language_code: locale,
-          formattedDate: formatFeastDate(entry.feast_date, locale)
-        });
+        merged.push(entry);
         existingDates.add(entry.feast_date);
       }
     }
 
     return sortSaintsChronologically(merged, todayMMDD || getTodayMMDD());
-  }, [initialSaints, locale, todayMMDD]);
+  }, [initialSaints, offlineSaints, locale, todayMMDD]);
 
   // Filtrado de Santos: LIMITADO EXCLUSIVAMENTE AL NOMBRE DEL SANTO.
   // Excluye completamente oraciones del catecismo, biografías y patronazgos.

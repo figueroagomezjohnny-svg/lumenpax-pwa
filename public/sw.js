@@ -1,4 +1,5 @@
-const CACHE_NAME = 'lumenpax-v3.0-open-beta';
+const CACHE_NAME = 'lumenpax-v3.1-366-offline';
+const SACRED_ART_CACHE = 'lumenpax-sacred-art-cache';
 
 const STATIC_PRECACHE = [
   '/offline.html',
@@ -23,11 +24,19 @@ const ROUTE_PRECACHE = PRECACHE_LOCALES.flatMap((l) => ROUTES.map((r) => `/${l}$
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_PRECACHE).then(() =>
-        Promise.all(ROUTE_PRECACHE.map((route) => cache.add(route).catch(() => {})))
-      );
-    })
+    Promise.all([
+      caches.open(CACHE_NAME).then((cache) => {
+        return cache.addAll(STATIC_PRECACHE).then(() =>
+          Promise.all(ROUTE_PRECACHE.map((route) => cache.add(route).catch(() => {})))
+        );
+      }),
+      caches.open(SACRED_ART_CACHE).then((cache) => {
+        return cache.addAll([
+          '/images/marian_default.jpg',
+          '/images/saint_default.jpg'
+        ]).catch(() => {});
+      })
+    ])
   );
 });
 
@@ -36,7 +45,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME) {
+          if (key !== CACHE_NAME && key !== SACRED_ART_CACHE) {
             return caches.delete(key);
           }
         })
@@ -56,11 +65,40 @@ self.addEventListener('fetch', (event) => {
   // Ignorar extensiones de navegador y esquemas no http
   if (!url.protocol.startsWith('http')) return;
 
-  // Ignorar llamadas de Supabase o APIs externas para no interferir con datos dinámicos
+  // 1. Detección y Caché Permanente de Arte Sacro (Offline-First para zonas sin red)
+  const isSacredArt =
+    (url.hostname.includes('supabase.co') && url.pathname.includes('/storage/v1/object/public/sacred_art/')) ||
+    url.pathname.startsWith('/images/') ||
+    (url.hostname.includes('wikimedia.org') && url.pathname.match(/\.(jpg|jpeg|png|webp)$/i));
+
+  if (isSacredArt) {
+    event.respondWith(
+      caches.open(SACRED_ART_CACHE).then((cache) => {
+        return cache.match(request).then((cached) => {
+          if (cached) return cached;
+          return fetch(request)
+            .then((response) => {
+              if (response && response.status === 200) {
+                cache.put(request, response.clone());
+              }
+              return response;
+            })
+            .catch(() => {
+              const fallback = url.pathname.toLowerCase().includes('marian')
+                ? '/images/marian_default.jpg'
+                : '/images/saint_default.jpg';
+              return caches.match(fallback);
+            });
+        });
+      })
+    );
+    return;
+  }
+
+  // Ignorar llamadas de Supabase REST o APIs de servidor para no interferir con datos de sesión
   if (url.hostname.includes('supabase.co') || url.pathname.startsWith('/api/')) return;
 
-  // Para navegación HTML y bundles de código (_next): Network-First con fallback a Caché
-  // Esto garantiza que cualquier actualización de UI/idiomas se refleje de inmediato en vivo
+  // 2. Para navegación HTML y bundles de código (_next): Network-First con fallback a Caché
   if (
     request.mode === 'navigate' ||
     request.headers.get('accept')?.includes('text/html') ||
@@ -88,7 +126,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Para assets multimedia estáticos (fuentes, iconos, imágenes, audios mp3): Cache-First con Network Fallback
+  // 3. Para assets multimedia estáticos (fuentes, iconos, audios mp3): Cache-First con Network Fallback
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;

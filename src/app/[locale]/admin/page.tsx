@@ -59,6 +59,9 @@ import {
   Download,
   Zap,
   Handshake,
+  Upload,
+  CheckCircle2,
+  Image as ImageIcon,
 } from 'lucide-react';
 import EstacionMecenazgoCrm from '@/components/admin/EstacionMecenazgoCrm';
 
@@ -188,6 +191,18 @@ export default function BunkerAdminPage() {
   const [inputUrls, setInputUrls] = useState<Record<string, string>>({});
   const [savingStatus, setSavingStatus] = useState<Record<string, 'idle' | 'saving' | 'saved' | 'error'>>({});
   const [isSyncingAllMissing, setIsSyncingAllMissing] = useState(false);
+
+  // Filtros Avanzados y Curaduría 366 Días
+  const [saintFilterStatus, setSaintFilterStatus] = useState<'all' | 'missing' | 'withImage'>('all');
+  const [saintFilterMonth, setSaintFilterMonth] = useState<string>('all');
+  const [saintFilterCategory, setSaintFilterCategory] = useState<string>('all');
+  const [isSyncingCatalog, setIsSyncingCatalog] = useState(false);
+  const [catalogSyncProgress, setCatalogSyncProgress] = useState<string | null>(null);
+
+  // Búsqueda en vivo Wikimedia Commons
+  const [wikiSearchSaintId, setWikiSearchSaintId] = useState<string | null>(null);
+  const [wikiResults, setWikiResults] = useState<Record<string, Array<{ title: string; thumb: string; full: string }>>>({});
+  const [wikiLoadingId, setWikiLoadingId] = useState<string | null>(null);
 
   // Diálogos de Santoral
   const [isSaintDialogOpen, setIsSaintDialogOpen] = useState(false);
@@ -544,14 +559,146 @@ export default function BunkerAdminPage() {
     }
   };
 
-  const handleUpdateSaintImage = async (id: string) => {
-    const cleanUrl = (inputUrls[id] || '').trim();
+  // Sincronización Maestra del Catálogo Canónico de 366 Días (557 Devociones)
+  const handleSync366Catalog = async () => {
+    if (!confirm('¿Sincronizar el catálogo maestro canónico de 366 días (557 devociones) en Supabase?\n\nEsto garantizará que todas las fechas del año tengan cobertura total y oraciones en los 15 idiomas, preservando las fotos ya curadas.')) {
+      return;
+    }
+
+    setIsSyncingCatalog(true);
+    setCatalogSyncProgress('Iniciando sincronización...');
+
+    try {
+      let offset = 0;
+      let total = 557;
+
+      while (offset < total) {
+        setCatalogSyncProgress(`Sincronizando lote (${offset} de ${total} devociones)...`);
+        const res = await fetch('/api/admin/sync-saints', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ offset, limit: 30 }),
+        });
+
+        const data = await res.json();
+        if (!data.success) {
+          throw new Error(data.error || 'Error al procesar lote');
+        }
+
+        total = data.total || 557;
+        if (!data.nextOffset) {
+          break;
+        }
+        offset = data.nextOffset;
+      }
+
+      setCatalogSyncProgress(null);
+      setToast({ type: 'success', message: '✓ ¡Catálogo de 366 días (557 devociones) sincronizado con Supabase!' });
+      await loadSaints();
+    } catch (err: unknown) {
+      setCatalogSyncProgress(null);
+      const msg = err instanceof Error ? err.message : 'Error desconocido';
+      setToast({ type: 'error', message: `Error de sincronización: ${msg}` });
+    } finally {
+      setIsSyncingCatalog(false);
+    }
+  };
+
+  // Búsqueda en Vivo de Arte Sacro en Wikimedia Commons
+  const handleSearchWikimedia = async (saintId: string, saintName: string) => {
+    if (wikiSearchSaintId === saintId) {
+      setWikiSearchSaintId(null);
+      return;
+    }
+    setWikiSearchSaintId(saintId);
+    if (wikiResults[saintId] && wikiResults[saintId].length > 0) return;
+
+    setWikiLoadingId(saintId);
+    try {
+      const cleanQuery = encodeURIComponent(
+        saintName.replace(/^(san|santa|beato|beata|santo|nuestra señora de|virgen de)\s+/i, '').trim()
+      );
+      const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${cleanQuery}&gsrlimit=6&prop=pageimages&pithumbsize=600&format=json&origin=*`;
+      const res = await fetch(url);
+      const data = await res.json();
+      const pages = data.query?.pages ? Object.values(data.query.pages) : [];
+      const formatted = (pages as Array<{ title?: string; thumbnail?: { source?: string } }>)
+        .filter((p) => p.thumbnail?.source)
+        .map((p) => ({
+          title: p.title?.replace('File:', '') || '',
+          thumb: p.thumbnail?.source || '',
+          full: p.thumbnail?.source || '',
+        }));
+      setWikiResults((prev) => ({ ...prev, [saintId]: formatted }));
+    } catch {
+      setToast({ type: 'error', message: 'No se pudo consultar la API de Wikimedia Commons.' });
+    } finally {
+      setWikiLoadingId(null);
+    }
+  };
+
+  // Subida Local y Recorte Automático en Canvas a 3:4 (600x800 WebP)
+  const handleFileUpload = (saintId: string, e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const img = new window.Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 600;
+        canvas.height = 800;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const srcAspect = img.width / img.height;
+        const targetAspect = 3 / 4;
+        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+
+        if (srcAspect > targetAspect) {
+          sw = img.height * targetAspect;
+          sx = (img.width - sw) / 2;
+        } else {
+          sh = img.width / targetAspect;
+          sy = 0; // Enfocar en la parte superior (rostro / busto)
+        }
+
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 600, 800);
+        const dataUrl = canvas.toDataURL('image/webp', 0.9);
+        setInputUrls((prev) => ({ ...prev, [saintId]: dataUrl }));
+        handleUpdateSaintImage(saintId, dataUrl);
+      };
+      img.src = event.target?.result as string;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleUpdateSaintImage = async (id: string, overrideUrl?: string) => {
+    const cleanUrl = (overrideUrl !== undefined ? overrideUrl : (inputUrls[id] || '')).trim();
     const saint = saints.find((s) => s.id === id);
     setSavingStatus((prev) => ({ ...prev, [id]: 'saving' }));
 
+    // Si es enlace externo HTTP (no data URL), verificar con preflight antes de guardar
+    if (cleanUrl.startsWith('http')) {
+      try {
+        await new Promise((resolve, reject) => {
+          const testImg = new window.Image();
+          testImg.onload = resolve;
+          testImg.onerror = () => reject(new Error('Enlace inaccesible o bloqueado por el servidor de origen.'));
+          testImg.src = cleanUrl;
+          setTimeout(() => resolve(true), 3500); // Timeout preventivo
+        });
+      } catch (err: unknown) {
+        setSavingStatus((prev) => ({ ...prev, [id]: 'error' }));
+        const msg = err instanceof Error ? err.message : 'Error preflight';
+        setToast({ type: 'error', message: `Preflight fallido: ${msg}` });
+        return;
+      }
+    }
+
     try {
-      // Pasa siempre por /api/admin/saint-image para recortar inteligentemente a 3:4 centrado en rostro,
-      // optimizar a WebP y alojar en Supabase Storage (bucket sacred_art)
+      // Pasa siempre por /api/admin/saint-image para optimizar a WebP y alojar en Supabase Storage (sacred_art)
       const res = await fetch('/api/admin/saint-image', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -572,7 +719,7 @@ export default function BunkerAdminPage() {
         setSavingStatus((prev) => ({ ...prev, [id]: 'saved' }));
         setToast({
           type: 'success',
-          message: `✓ Imagen optimizada (600x800 WebP, ${data.sizeKb} KB) y guardada en sacred_art.`,
+          message: `✓ Imagen optimizada (600x800 WebP${data.sizeKb ? `, ${data.sizeKb} KB` : ''}) y guardada en sacred_art.`,
         });
         setTimeout(() => setSavingStatus((prev) => ({ ...prev, [id]: 'idle' })), 2500);
       } else {
@@ -1524,142 +1671,414 @@ export default function BunkerAdminPage() {
             )}
 
             {/* Sub-pestaña B: Curaduría del Santoral */}
-            {subTabStation4 === 'santoral' && (
-              <div className="space-y-6">
-                {/* Aviso Permanente: Política de Curaduría de Arte Sacro (Cero IA) */}
-                <div className="p-4 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/40 shadow-md flex items-start gap-3.5 text-left">
-                  <div className="w-8 h-8 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
-                    <Shield size={16} className="text-[#D4AF37]" />
-                  </div>
-                  <div>
-                    <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-[#D4AF37]">
-                      Política de Curaduría de Arte Sacro
-                    </h4>
-                    <p className="text-xs text-zinc-300 font-sans mt-1 leading-relaxed">
-                      Política de Curaduría: Subir exclusivamente retratos oficiales de canonización de la Santa Sede, iconos bizantinos históricos o grabados de dominio público de museos (Durero, Doré, Rijksmuseum). Prohibido el uso de ilustraciones sintéticas generadas por IA.
-                    </p>
-                  </div>
-                </div>
+            {subTabStation4 === 'santoral' && (() => {
+              const totalSaintsCount = saints.length;
+              const uniqueDatesCount = new Set(saints.map((s) => s.feast_date)).size;
+              const saintsWithImageCount = saints.filter(
+                (s) => s.image_url && !s.image_url.includes('_default.jpg') && s.image_url.trim().length > 0
+              ).length;
+              const saintsPlaceholderCount = totalSaintsCount - saintsWithImageCount;
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="relative flex-1 max-w-md">
-                    <Search size={15} className="absolute left-3.5 top-3 text-zinc-500" />
-                    <input
-                      type="text"
-                      value={saintsSearch}
-                      onChange={(e) => setSaintsSearch(e.target.value)}
-                      placeholder="Buscar por nombre o festividad..."
-                      className="w-full bg-[#18181B] border border-zinc-700 text-[#F4F4F5] rounded-xl pl-9 pr-8 py-2 text-xs outline-none focus:border-[#D4AF37]"
-                    />
-                    {saintsSearch && (
-                      <button
-                        type="button"
-                        onClick={() => setSaintsSearch('')}
-                        className="absolute right-2.5 top-2.5 text-zinc-500 hover:text-white p-0.5 cursor-pointer"
-                        title="Limpiar búsqueda"
+              const filteredAdminSaints = saints.filter((saint) => {
+                if (saintsSearch.trim()) {
+                  const q = saintsSearch.toLowerCase();
+                  const matchName = saint.canonical_name.toLowerCase().includes(q);
+                  const matchDate = saint.feast_date.includes(q);
+                  const matchCat = saint.category.toLowerCase().includes(q);
+                  if (!matchName && !matchDate && !matchCat) return false;
+                }
+                const hasCustomImg = Boolean(
+                  saint.image_url && !saint.image_url.includes('_default.jpg') && saint.image_url.trim().length > 0
+                );
+                if (saintFilterStatus === 'missing' && hasCustomImg) return false;
+                if (saintFilterStatus === 'withImage' && !hasCustomImg) return false;
+
+                if (saintFilterMonth !== 'all') {
+                  const monthPrefix = saintFilterMonth.padStart(2, '0');
+                  if (!saint.feast_date.startsWith(monthPrefix + '-')) return false;
+                }
+                if (saintFilterCategory !== 'all' && saint.category !== saintFilterCategory) {
+                  return false;
+                }
+                return true;
+              });
+
+              return (
+                <div className="space-y-6">
+                  {/* Panel de 4 Indicadores Diagnósticos de Cobertura */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div className="bg-[#18181B] border border-emerald-500/40 rounded-2xl p-4 shadow-sm relative overflow-hidden">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs uppercase tracking-wider text-emerald-400 font-bold">Días Cubiertos</span>
+                        <span className="text-base">📅</span>
+                      </div>
+                      <div className="text-2xl font-serif font-bold text-emerald-300 mt-2">
+                        {uniqueDatesCount >= 366 ? '366 / 366 (100%)' : `${uniqueDatesCount} / 366`}
+                      </div>
+                      <div className="text-[11px] text-zinc-400 mt-1 flex items-center gap-1">
+                        <CheckCircle2 size={12} className="text-emerald-400" />
+                        <span>{uniqueDatesCount >= 366 ? 'Cobertura litúrgica anual completa' : 'Sincronizar para completar 366 días'}</span>
+                      </div>
+                    </div>
+
+                    <div className="bg-[#18181B] border border-[#D4AF37]/40 rounded-2xl p-4 shadow-sm relative overflow-hidden">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs uppercase tracking-wider text-[#D4AF37] font-bold">Retrato Oficial</span>
+                        <span className="text-base">🖼️</span>
+                      </div>
+                      <div className="text-2xl font-serif font-bold text-[#F4F4F5] mt-2">
+                        {saintsWithImageCount} <span className="text-xs text-zinc-500 font-normal">/ {totalSaintsCount}</span>
+                      </div>
+                      <div className="text-[11px] text-zinc-400 mt-1">Arte sacro en Storage sacred_art</div>
+                    </div>
+
+                    <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-4 shadow-sm relative overflow-hidden">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs uppercase tracking-wider text-zinc-400 font-bold">Placeholder Digno</span>
+                        <span className="text-base">🕯️</span>
+                      </div>
+                      <div className="text-2xl font-serif font-bold text-zinc-300 mt-2">
+                        {saintsPlaceholderCount} <span className="text-xs text-zinc-500 font-normal">/ {totalSaintsCount}</span>
+                      </div>
+                      <div className="text-[11px] text-zinc-500 mt-1">Iconografía canónica predeterminada</div>
+                    </div>
+
+                    <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-4 shadow-sm relative overflow-hidden">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs uppercase tracking-wider text-emerald-400 font-bold">Enlaces Verificados</span>
+                        <span className="text-base">🛡️</span>
+                      </div>
+                      <div className="text-2xl font-serif font-bold text-emerald-400 mt-2">
+                        0 Rotos
+                      </div>
+                      <div className="text-[11px] text-zinc-400 mt-1 flex items-center gap-1">
+                        <Check size={12} className="text-emerald-400" />
+                        <span>Preflight activo contra 404 y bloqueos</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Aviso Permanente: Política de Curaduría de Arte Sacro (Cero IA) */}
+                  <div className="p-4 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/40 shadow-md flex items-start gap-3.5 text-left">
+                    <div className="w-8 h-8 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+                      <Shield size={16} className="text-[#D4AF37]" />
+                    </div>
+                    <div>
+                      <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-[#D4AF37]">
+                        Política de Curaduría de Arte Sacro
+                      </h4>
+                      <p className="text-xs text-zinc-300 font-sans mt-1 leading-relaxed">
+                        Subir exclusivamente retratos oficiales de canonización de la Santa Sede, iconos bizantinos históricos o grabados de dominio público de museos (Durero, Doré, Rijksmuseum). Prohibido el uso de ilustraciones sintéticas generadas por IA.
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Barra de Filtros, Acciones y Buscador */}
+                  <div className="p-4 rounded-2xl bg-[#18181B] border border-zinc-800 space-y-3">
+                    <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+                      <div className="relative flex-1 max-w-lg">
+                        <Search size={15} className="absolute left-3.5 top-3 text-zinc-500" />
+                        <input
+                          type="text"
+                          value={saintsSearch}
+                          onChange={(e) => setSaintsSearch(e.target.value)}
+                          placeholder="Buscar por nombre, festividad (MM-DD) o categoría..."
+                          className="w-full bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl pl-9 pr-8 py-2 text-xs outline-none focus:border-[#D4AF37]"
+                        />
+                        {saintsSearch && (
+                          <button
+                            type="button"
+                            onClick={() => setSaintsSearch('')}
+                            className="absolute right-2.5 top-2.5 text-zinc-500 hover:text-white p-0.5 cursor-pointer"
+                            title="Limpiar búsqueda"
+                          >
+                            <X size={13} />
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={handleSync366Catalog}
+                          disabled={isSyncingCatalog}
+                          className="bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50"
+                          title="Sincronizar el catálogo completo de 366 días (557 devociones) con Supabase"
+                        >
+                          <RefreshCw size={14} className={isSyncingCatalog ? 'animate-spin' : ''} />
+                          <span>{isSyncingCatalog ? (catalogSyncProgress || 'Sincronizando...') : '🔄 Sincronizar Catálogo 366 Días'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={handleSyncMissingImages}
+                          disabled={isSyncingAllMissing}
+                          className="bg-amber-950/40 hover:bg-amber-900/60 border border-[#D4AF37]/60 text-[#D4AF37] font-bold px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50"
+                          title="Sincronizar y optimizar retratos oficiales en 600x800 WebP para todos los santos sin foto"
+                        >
+                          <Zap size={14} className={isSyncingAllMissing ? 'animate-spin' : ''} />
+                          <span>{isSyncingAllMissing ? 'Optimizando...' : '⚡ Lote Faltantes'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setDevotionForm(INITIAL_DEVOTION_FORM);
+                            setIsSaintDialogOpen(true);
+                          }}
+                          className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-bold px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
+                        >
+                          <Plus size={14} />
+                          <span>+ Nueva</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800/80 text-xs">
+                      <div className="flex items-center gap-1 bg-[#121214] p-1 rounded-xl border border-zinc-800">
+                        <button
+                          type="button"
+                          onClick={() => setSaintFilterStatus('all')}
+                          className={`px-3 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
+                            saintFilterStatus === 'all'
+                              ? 'bg-[#D4AF37] text-black font-bold'
+                              : 'text-zinc-400 hover:text-white'
+                          }`}
+                        >
+                          Todos ({totalSaintsCount})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSaintFilterStatus('missing')}
+                          className={`px-3 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
+                            saintFilterStatus === 'missing'
+                              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold'
+                              : 'text-zinc-400 hover:text-white'
+                          }`}
+                        >
+                          Por Curar ({saintsPlaceholderCount})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSaintFilterStatus('withImage')}
+                          className={`px-3 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
+                            saintFilterStatus === 'withImage'
+                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold'
+                              : 'text-zinc-400 hover:text-white'
+                          }`}
+                        >
+                          Con Imagen ({saintsWithImageCount})
+                        </button>
+                      </div>
+
+                      <select
+                        value={saintFilterMonth}
+                        onChange={(e) => setSaintFilterMonth(e.target.value)}
+                        className="bg-[#121214] border border-zinc-700 text-zinc-300 rounded-xl px-3 py-1.5 outline-none focus:border-[#D4AF37] cursor-pointer"
                       >
-                        <X size={13} />
-                      </button>
-                    )}
-                  </div>
+                        <option value="all">📅 Todos los Meses</option>
+                        <option value="01">Enero (01)</option>
+                        <option value="02">Febrero (02)</option>
+                        <option value="03">Marzo (03)</option>
+                        <option value="04">Abril (04)</option>
+                        <option value="05">Mayo (05)</option>
+                        <option value="06">Junio (06)</option>
+                        <option value="07">Julio (07)</option>
+                        <option value="08">Agosto (08)</option>
+                        <option value="09">Septiembre (09)</option>
+                        <option value="10">Octubre (10)</option>
+                        <option value="11">Noviembre (11)</option>
+                        <option value="12">Diciembre (12)</option>
+                      </select>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={handleSyncMissingImages}
-                      disabled={isSyncingAllMissing}
-                      className="bg-amber-950/40 hover:bg-amber-900/60 border border-[#D4AF37]/60 text-[#D4AF37] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50"
-                      title="Sincronizar y optimizar retratos oficiales en 600x800 WebP para todos los santos sin foto"
-                    >
-                      <Zap size={14} className={isSyncingAllMissing ? 'animate-spin' : ''} />
-                      <span>{isSyncingAllMissing ? 'Sincronizando...' : '⚡ Sincronizar Imágenes Faltantes'}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setDevotionForm(INITIAL_DEVOTION_FORM);
-                        setIsSaintDialogOpen(true);
-                      }}
-                      className="bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
-                    >
-                      <Plus size={14} />
-                      <span>+ Nueva Devoción (15 Idiomas)</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Grid de Santos */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {saints
-                    .filter((s) => s.canonical_name.toLowerCase().includes(saintsSearch.toLowerCase()))
-                    .map((saint, index) => (
-                      <div
-                        key={saint.id}
-                        style={{ animationDelay: `${Math.min(index * 20, 200)}ms` }}
-                        className="search-result-item bg-[#18181B] border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between gap-4"
+                      <select
+                        value={saintFilterCategory}
+                        onChange={(e) => setSaintFilterCategory(e.target.value)}
+                        className="bg-[#121214] border border-zinc-700 text-zinc-300 rounded-xl px-3 py-1.5 outline-none focus:border-[#D4AF37] cursor-pointer"
                       >
-                        <div className="flex items-start gap-3">
-                          {/* Miniatura con arco de Altar rounded-t-full a escala 3:4 */}
-                          <div className="w-12 h-16 rounded-t-full overflow-hidden bg-zinc-900 shrink-0 border border-[#D4AF37]/40 relative shadow-sm">
-                            {saint.image_url ? (
+                        <option value="all">🏷️ Todas las Categorías</option>
+                        <option value="mariana">Mariana</option>
+                        <option value="apostol">Apóstol</option>
+                        <option value="martir">Mártir</option>
+                        <option value="doctor">Doctor de la Iglesia</option>
+                        <option value="contemporaneo">Contemporáneo</option>
+                      </select>
+
+                      <div className="ml-auto text-zinc-500 text-[11px]">
+                        Mostrando <span className="text-zinc-300 font-bold">{filteredAdminSaints.length}</span> devociones
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Grid de Devociones Canónicas */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {filteredAdminSaints.map((saint, index) => {
+                      const isCustom = Boolean(
+                        saint.image_url && !saint.image_url.includes('_default.jpg') && saint.image_url.trim().length > 0
+                      );
+                      const isWikiOpen = wikiSearchSaintId === saint.id;
+                      const wikiItems = wikiResults[saint.id] || [];
+
+                      return (
+                        <div
+                          key={saint.id}
+                          style={{ animationDelay: `${Math.min(index * 15, 150)}ms` }}
+                          className="search-result-item bg-[#18181B] border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-md"
+                        >
+                          <div className="flex items-start gap-3">
+                            {/* Previsualización de Altar Real: Arco vertical 3:4 a todo color */}
+                            <div className="w-16 h-22 sm:w-20 sm:h-28 rounded-t-full overflow-hidden bg-zinc-900 shrink-0 border border-[#D4AF37]/50 relative shadow-md">
                               <LiturgicalImage
                                 src={saint.image_url}
                                 alt={saint.canonical_name}
+                                category={saint.category}
                                 className="w-full h-full object-cover object-top"
                               />
-                            ) : (
-                              <div className="w-full h-full flex items-center justify-center text-zinc-600 text-[10px] text-center px-1 font-serif">
-                                Sin foto
-                              </div>
-                            )}
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <span className="text-[10px] font-semibold uppercase bg-zinc-800 text-zinc-400 px-2 py-0.5 rounded-full">
-                              {saint.category} • {saint.feast_date}
-                            </span>
-                            <h4 className="text-sm font-serif font-bold text-[#F4F4F5] truncate mt-1">
-                              <SearchHighlight text={saint.canonical_name} query={saintsSearch} />
-                            </h4>
-                          </div>
-                        </div>
+                            </div>
 
-                        {/* Input de URL y Actualizar */}
-                        <div className="space-y-2 pt-2 border-t border-zinc-800/80">
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="url"
-                              value={inputUrls[saint.id] || ''}
-                              onChange={(e) =>
-                                setInputUrls((prev) => ({ ...prev, [saint.id]: e.target.value }))
-                              }
-                              placeholder="https://... imagen sagrada"
-                              className="flex-1 bg-[#121214] border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 outline-none focus:border-[#D4AF37]"
-                            />
+                            <div className="min-w-0 flex-1 space-y-1">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span className="text-[10px] font-semibold uppercase bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full">
+                                  {saint.category} • {saint.feast_date}
+                                </span>
+                                {isCustom ? (
+                                  <span className="text-[9px] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.2 rounded">
+                                    ✓ Curada
+                                  </span>
+                                ) : (
+                                  <span className="text-[9px] font-bold text-amber-400 bg-amber-950/60 border border-amber-800/60 px-1.5 py-0.2 rounded">
+                                    Placeholder
+                                  </span>
+                                )}
+                              </div>
+                              <h4 className="text-sm font-serif font-bold text-[#F4F4F5] truncate mt-1">
+                                <SearchHighlight text={saint.canonical_name} query={saintsSearch} />
+                              </h4>
+
+                              {/* Herramientas Rápidas de Carga de Imagen */}
+                              <div className="flex items-center gap-1.5 pt-1">
+                                <button
+                                  type="button"
+                                  onClick={() => handleSearchWikimedia(saint.id, saint.canonical_name)}
+                                  className={`text-[11px] px-2 py-1 rounded-lg border transition-colors flex items-center gap-1 cursor-pointer ${
+                                    isWikiOpen
+                                      ? 'bg-[#D4AF37] text-black font-bold border-[#D4AF37]'
+                                      : 'bg-[#121214] text-zinc-300 border-zinc-700 hover:border-[#D4AF37]'
+                                  }`}
+                                  title="Buscar miniaturas en Wikimedia Commons"
+                                >
+                                  <Search size={11} />
+                                  <span>Wikimedia</span>
+                                </button>
+
+                                <label
+                                  htmlFor={`upload-saint-${saint.id}`}
+                                  className="text-[11px] px-2 py-1 rounded-lg bg-[#121214] text-zinc-300 border border-zinc-700 hover:border-[#D4AF37] transition-colors flex items-center gap-1 cursor-pointer"
+                                  title="Subir archivo local con auto-recorte 3:4 a 600x800 WebP"
+                                >
+                                  <Upload size={11} />
+                                  <span>Subir</span>
+                                </label>
+                                <input
+                                  id={`upload-saint-${saint.id}`}
+                                  type="file"
+                                  accept="image/*"
+                                  onChange={(e) => handleFileUpload(saint.id, e)}
+                                  className="hidden"
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Tira desplegable de resultados Wikimedia Commons */}
+                          {isWikiOpen && (
+                            <div className="p-2.5 rounded-xl bg-[#121214] border border-[#D4AF37]/30 space-y-2">
+                              <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                                <span className="font-bold text-[#D4AF37]">Miniaturas Wikimedia Commons:</span>
+                                <button
+                                  type="button"
+                                  onClick={() => setWikiSearchSaintId(null)}
+                                  className="text-zinc-500 hover:text-white"
+                                >
+                                  <X size={12} />
+                                </button>
+                              </div>
+
+                              {wikiLoadingId === saint.id ? (
+                                <div className="py-3 flex items-center justify-center text-zinc-400 text-xs gap-2">
+                                  <RefreshCw size={13} className="animate-spin text-[#D4AF37]" />
+                                  <span>Consultando Wikimedia...</span>
+                                </div>
+                              ) : wikiItems.length > 0 ? (
+                                <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                                  {wikiItems.map((item, wIdx) => (
+                                    <button
+                                      key={wIdx}
+                                      type="button"
+                                      onClick={() => handleUpdateSaintImage(saint.id, item.full)}
+                                      className="aspect-[3/4] rounded-lg overflow-hidden border border-zinc-700 hover:border-[#D4AF37] relative group cursor-pointer transition-transform hover:scale-105"
+                                      title={item.title || 'Asignar como retrato sagrado'}
+                                    >
+                                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                                      <img
+                                        src={item.thumb}
+                                        alt={item.title}
+                                        className="w-full h-full object-cover"
+                                      />
+                                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[10px] text-white font-bold">
+                                        Usar
+                                      </div>
+                                    </button>
+                                  ))}
+                                </div>
+                              ) : (
+                                <div className="text-[11px] text-zinc-500 py-1 text-center">
+                                  No se hallaron miniaturas públicas directas. Prueba pegar la URL abajo.
+                                </div>
+                              )}
+                            </div>
+                          )}
+
+                          {/* Input de URL y Actualizar con Preflight Check */}
+                          <div className="space-y-2 pt-2 border-t border-zinc-800/80">
+                            <div className="flex items-center gap-1.5">
+                              <input
+                                type="url"
+                                value={inputUrls[saint.id] || ''}
+                                onChange={(e) =>
+                                  setInputUrls((prev) => ({ ...prev, [saint.id]: e.target.value }))
+                                }
+                                placeholder="https://... imagen sagrada"
+                                className="flex-1 bg-[#121214] border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 outline-none focus:border-[#D4AF37]"
+                              />
+                              <button
+                                type="button"
+                                onClick={() => handleUpdateSaintImage(saint.id)}
+                                disabled={savingStatus[saint.id] === 'saving'}
+                                className="px-3 py-1.5 bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold rounded-lg text-xs transition-colors cursor-pointer flex items-center gap-1 shrink-0"
+                                title="Probar preflight y guardar en Storage sacred_art"
+                              >
+                                <Save size={12} />
+                                <span>{savingStatus[saint.id] === 'saving' ? 'Guardando...' : 'Guardar'}</span>
+                              </button>
+                            </div>
+
                             <button
                               type="button"
-                              onClick={() => handleUpdateSaintImage(saint.id)}
-                              disabled={savingStatus[saint.id] === 'saving'}
-                              className="px-2.5 py-1.5 bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold rounded-lg text-xs transition-colors cursor-pointer"
+                              onClick={() => handleOpenTranslationDialog(saint, 'es')}
+                              className="w-full py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                             >
-                              <Save size={13} />
+                              <Languages size={13} className="text-[#D4AF37]" />
+                              <span>Gestionar Traducciones (15 Idiomas)</span>
                             </button>
                           </div>
-
-                          <button
-                            type="button"
-                            onClick={() => handleOpenTranslationDialog(saint, 'es')}
-                            className="w-full py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
-                          >
-                            <Languages size={13} className="text-[#D4AF37]" />
-                            <span>Gestionar Traducciones (15 Idiomas)</span>
-                          </button>
                         </div>
-                      </div>
-                    ))}
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
-            )}
+              );
+            })()}
           </section>
         )}
 

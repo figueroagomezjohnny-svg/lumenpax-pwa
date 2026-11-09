@@ -3,6 +3,7 @@ import { unstable_cache } from 'next/cache'
 import Fuse from 'fuse.js'
 import { translateCelebrationTitle, translateRank, getDailyLiturgy } from './liturgy'
 import { ROMAN_MARTYROLOGY_366, getMartyrologyEntryByDate } from './romanMartyrology365'
+import { CANONICAL_SAINTS_366, type CanonicalSaintDef } from './canonicalSaints366'
 
 export type SaintCategory = 'mariana' | 'apostol' | 'martir' | 'doctor' | 'contemporaneo'
 
@@ -3306,39 +3307,15 @@ async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRec
       }
     })
 
-    // Enriquecimiento perpetuo: Si alguna de las 366 fechas del Martirologio no está en Supabase, se incorpora
+    // Enriquecimiento perpetuo: Cobertura total de los 366 días (557 devociones) si faltan en Supabase
     const existingDates = new Set(records.map(r => r.feast_date))
-    for (const entry of ROMAN_MARTYROLOGY_366) {
-      if (!existingDates.has(entry.feast_date)) {
-        const title = entry.titles[locale] || entry.titles['en'] || entry.titles['es'] || entry.canonical_name
-        const formattedTitle = formatSaintTitle(title, locale)
-        const prayer = formatSaintPrayer(entry.id, formattedTitle, null, locale)
-        const biography = formatSaintBiography(entry.id, formattedTitle, null, locale)
-        const patronage = formatSaintPatronage(entry.id, formattedTitle, null, locale)
-
-        const translationRecord: SaintTranslationRecord = {
-          language_code: locale,
-          title: formattedTitle,
-          biography,
-          patronage,
-          prayer
-        }
-
-        records.push({
-          id: entry.id,
-          canonical_name: entry.canonical_name,
-          feast_date: entry.feast_date,
-          category: entry.category,
-          image_url: null,
-          saints_translations: [translationRecord],
-          title: formattedTitle,
-          biography,
-          patronage,
-          prayer,
-          language_code: locale,
-          formattedDate: formatFeastDate(entry.feast_date, locale)
-        })
+    const existingNames = new Set(records.map(r => r.canonical_name.toLowerCase()))
+    const canonical = getCanonicalSaints366(locale)
+    for (const entry of canonical) {
+      if (!existingNames.has(entry.canonical_name.toLowerCase()) || !existingDates.has(entry.feast_date)) {
+        records.push(entry)
         existingDates.add(entry.feast_date)
+        existingNames.add(entry.canonical_name.toLowerCase())
       }
     }
 
@@ -3358,35 +3335,13 @@ export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintReco
     )
     const records = await cachedFn()
     const existingDates = new Set(records.map(r => r.feast_date))
-    for (const entry of ROMAN_MARTYROLOGY_366) {
-      if (!existingDates.has(entry.feast_date)) {
-        const title = entry.titles[locale] || entry.titles['en'] || entry.titles['es'] || entry.canonical_name
-        const formattedTitle = formatSaintTitle(title, locale)
-        const prayer = formatSaintPrayer(entry.id, formattedTitle, null, locale)
-        const biography = formatSaintBiography(entry.id, formattedTitle, null, locale)
-        const patronage = formatSaintPatronage(entry.id, formattedTitle, null, locale)
-
-        records.push({
-          id: entry.id,
-          canonical_name: entry.canonical_name,
-          feast_date: entry.feast_date,
-          category: entry.category,
-          image_url: null,
-          saints_translations: [{
-            language_code: locale,
-            title: formattedTitle,
-            biography,
-            patronage,
-            prayer
-          }],
-          title: formattedTitle,
-          biography,
-          patronage,
-          prayer,
-          language_code: locale,
-          formattedDate: formatFeastDate(entry.feast_date, locale)
-        })
+    const existingNames = new Set(records.map(r => r.canonical_name.toLowerCase()))
+    const canonical = getCanonicalSaints366(locale)
+    for (const entry of canonical) {
+      if (!existingNames.has(entry.canonical_name.toLowerCase()) || !existingDates.has(entry.feast_date)) {
+        records.push(entry)
         existingDates.add(entry.feast_date)
+        existingNames.add(entry.canonical_name.toLowerCase())
       }
     }
     return sortSaintsChronologically(records, getTodayMMDD())
@@ -3808,8 +3763,65 @@ export function selectFeastOfDaySaint(
 }
 
 
+/**
+ * Convierte el catálogo canónico perpetuo de 366 días (557 devociones) al formato SaintRecord[]
+ * totalmente localizado para el idioma activo (15 idiomas).
+ */
+export function getCanonicalSaints366(locale: string = 'es'): SaintRecord[] {
+  return CANONICAL_SAINTS_366.map((s) => {
+    const title = s.titles[locale] || s.titles['es'] || formatSaintTitle(s.canonical_name, locale)
+    const biography = formatSaintBiography(s.id, title, s.es_bio, locale)
+    const patronage = formatSaintPatronage(s.id, title, s.es_patronage, locale)
+    const prayer = formatSaintPrayer(s.id, title, s.es_prayer, locale)
+
+    const translation: SaintTranslationRecord = {
+      language_code: locale,
+      title,
+      biography,
+      patronage,
+      prayer
+    }
+
+    return {
+      id: s.id,
+      canonical_name: s.canonical_name,
+      feast_date: s.feast_date,
+      category: s.category,
+      image_url: s.image_url,
+      saints_translations: [translation],
+      title,
+      biography,
+      patronage,
+      prayer,
+      language_code: locale,
+      formattedDate: formatFeastDate(s.feast_date, locale)
+    }
+  })
+}
+
+/**
+ * Busca devociones canónicas por fecha ('MM-DD')
+ */
+export function getCanonicalSaintsByDate(mmdd: string, locale: string = 'es'): SaintRecord[] {
+  const all = getCanonicalSaints366(locale)
+  return all.filter((s) => s.feast_date === mmdd)
+}
+
+/**
+ * Busca una devoción canónica por ID o canonical_name
+ */
+export function getCanonicalSaintById(idOrName: string, locale: string = 'es'): SaintRecord | undefined {
+  const all = getCanonicalSaints366(locale)
+  const query = idOrName.toLowerCase().trim()
+  return all.find((s) => s.id.toLowerCase() === query || s.canonical_name.toLowerCase() === query)
+}
+
 export function getLocalizedFallback(locale: string): SaintRecord[] {
-  const base = BASE_SAINTS_FALLBACK.map(s => {
+  const canonical = getCanonicalSaints366(locale)
+  const baseIds = new Set(BASE_SAINTS_FALLBACK.map(s => s.id))
+  const baseNames = new Set(BASE_SAINTS_FALLBACK.map(s => s.canonical_name.toLowerCase()))
+
+  const base: SaintRecord[] = BASE_SAINTS_FALLBACK.map(s => {
     const exactTrans = s.saints_translations?.find(t => t.language_code === locale)
     const title = exactTrans?.title || formatSaintTitle(s.title, locale)
     const biography = exactTrans?.biography || formatSaintBiography(s.id, title, s.biography, locale)
@@ -3836,40 +3848,13 @@ export function getLocalizedFallback(locale: string): SaintRecord[] {
     }
   })
 
-  const existingDates = new Set(base.map(r => r.feast_date))
-  for (const entry of ROMAN_MARTYROLOGY_366) {
-    if (!existingDates.has(entry.feast_date)) {
-      const title = entry.titles[locale] || entry.titles['en'] || entry.titles['es'] || entry.canonical_name
-      const formattedTitle = formatSaintTitle(title, locale)
-      const prayer = formatSaintPrayer(entry.id, formattedTitle, null, locale)
-      const biography = formatSaintBiography(entry.id, formattedTitle, null, locale)
-      const patronage = formatSaintPatronage(entry.id, formattedTitle, null, locale)
-
-      base.push({
-        id: entry.id,
-        canonical_name: entry.canonical_name,
-        feast_date: entry.feast_date,
-        category: entry.category,
-        image_url: null,
-        saints_translations: [{
-          language_code: locale,
-          title: formattedTitle,
-          biography,
-          patronage,
-          prayer
-        }],
-        title: formattedTitle,
-        biography,
-        patronage,
-        prayer,
-        language_code: locale,
-        formattedDate: formatFeastDate(entry.feast_date, locale)
-      })
-      existingDates.add(entry.feast_date)
+  for (const c of canonical) {
+    if (!baseIds.has(c.id) && !baseNames.has(c.canonical_name.toLowerCase())) {
+      base.push(c)
     }
   }
 
-  return base
+  return sortSaintsChronologically(base, getTodayMMDD())
 }
 
 /**

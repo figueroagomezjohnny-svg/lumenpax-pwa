@@ -1013,6 +1013,16 @@ export default function AltarClient({
       .catch(() => {});
   }, [locale, initialSaints]);
 
+  // Offline-First: Respaldo y disponibilidad del santoral para zonas de conflicto o desconexión
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      if (initialSaints && initialSaints.length > 0) {
+        localStorage.setItem(`lumenpax_offline_saints_v1_${locale}`, JSON.stringify(initialSaints));
+      }
+    } catch {}
+  }, [locale, initialSaints]);
+
   // Aviso semanal sereno de "Edición Fundacional de Acceso Libre" (máximo 1 vez cada 7 días)
   useEffect(() => {
     if (typeof window === 'undefined') return;
