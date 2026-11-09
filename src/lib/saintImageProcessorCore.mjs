@@ -229,24 +229,36 @@ export async function fetchAndProcessSaintImageCore(saintId, canonicalName, cust
       };
     }
 
-    // 2. Descargar imagen
-    const imageResponse = await fetch(targetUrl, {
-      headers: {
-        'User-Agent': WIKIMEDIA_USER_AGENT,
-        Accept: 'image/webp,image/png,image/jpeg,image/*,*/*',
-      },
-    });
+    // 2. Obtener buffer de imagen (soporte nativo para subidas desde la memoria del computador en base64 y URLs remotas)
+    let rawBuffer;
+    if (targetUrl.startsWith('data:')) {
+      try {
+        const commaIdx = targetUrl.indexOf(',');
+        const base64Data = commaIdx !== -1 ? targetUrl.slice(commaIdx + 1) : targetUrl;
+        rawBuffer = Buffer.from(base64Data, 'base64');
+      } catch (e) {
+        return { success: false, error: 'No se pudo decodificar el archivo de imagen local en memoria.' };
+      }
+    } else {
+      const imageResponse = await fetch(targetUrl, {
+        headers: {
+          'User-Agent': WIKIMEDIA_USER_AGENT,
+          Accept: 'image/webp,image/png,image/jpeg,image/*,*/*',
+        },
+      });
 
-    if (!imageResponse.ok) {
-      return {
-        success: false,
-        error: `Fallo al descargar imagen desde ${targetUrl} (HTTP ${imageResponse.status})`,
-      };
+      if (!imageResponse.ok) {
+        return {
+          success: false,
+          error: `Fallo al descargar imagen desde ${targetUrl.slice(0, 80)} (HTTP ${imageResponse.status})`,
+        };
+      }
+
+      rawBuffer = Buffer.from(await imageResponse.arrayBuffer());
     }
 
-    const rawBuffer = Buffer.from(await imageResponse.arrayBuffer());
-    if (rawBuffer.length === 0) {
-      return { success: false, error: 'El archivo descargado está vacío.' };
+    if (!rawBuffer || rawBuffer.length === 0) {
+      return { success: false, error: 'El archivo de imagen está vacío o corrupto.' };
     }
 
     // 3. Procesar con Sharp (recorte 600x800 con attention, WEBP 82)

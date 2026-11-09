@@ -62,8 +62,10 @@ import {
   Upload,
   CheckCircle2,
   Image as ImageIcon,
+  Scissors,
 } from 'lucide-react';
 import EstacionMecenazgoCrm from '@/components/admin/EstacionMecenazgoCrm';
+import SaintImageCropperModal from '@/components/admin/SaintImageCropperModal';
 
 interface SaintAdminItem {
   id: string;
@@ -203,6 +205,11 @@ export default function BunkerAdminPage() {
   const [wikiSearchSaintId, setWikiSearchSaintId] = useState<string | null>(null);
   const [wikiResults, setWikiResults] = useState<Record<string, Array<{ title: string; thumb: string; full: string }>>>({});
   const [wikiLoadingId, setWikiLoadingId] = useState<string | null>(null);
+
+  // Estudio / Modal de Encuadre Litúrgico (Proporción 3:4)
+  const [cropperModalOpen, setCropperModalOpen] = useState(false);
+  const [selectedSaintForCrop, setSelectedSaintForCrop] = useState<SaintAdminItem | null>(null);
+  const [cropInitialSource, setCropInitialSource] = useState<string | null>(null);
 
   // Diálogos de Santoral
   const [isSaintDialogOpen, setIsSaintDialogOpen] = useState(false);
@@ -637,41 +644,43 @@ export default function BunkerAdminPage() {
     }
   };
 
-  // Subida Local y Recorte Automático en Canvas a 3:4 (600x800 WebP)
+  // Subida Local desde el Computador con Apertura Inmediata del Estudio de Encuadre 3:4
   const handleFileUpload = (saintId: string, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    const saint = saints.find((s) => s.id === saintId);
+    if (!saint) return;
 
     const reader = new FileReader();
     reader.onload = (event) => {
-      const img = new window.Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 600;
-        canvas.height = 800;
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
-
-        const srcAspect = img.width / img.height;
-        const targetAspect = 3 / 4;
-        let sx = 0, sy = 0, sw = img.width, sh = img.height;
-
-        if (srcAspect > targetAspect) {
-          sw = img.height * targetAspect;
-          sx = (img.width - sw) / 2;
-        } else {
-          sh = img.width / targetAspect;
-          sy = 0; // Enfocar en la parte superior (rostro / busto)
-        }
-
-        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 600, 800);
-        const dataUrl = canvas.toDataURL('image/webp', 0.9);
-        setInputUrls((prev) => ({ ...prev, [saintId]: dataUrl }));
-        handleUpdateSaintImage(saintId, dataUrl);
-      };
-      img.src = event.target?.result as string;
+      const dataUrl = event.target?.result as string;
+      if (dataUrl) {
+        setSelectedSaintForCrop(saint);
+        setCropInitialSource(dataUrl);
+        setCropperModalOpen(true);
+      }
     };
     reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
+  // Abrir Estudio de Encuadre Litúrgico para cualquier devoción o imagen
+  const handleOpenCropperForSaint = (saint: SaintAdminItem, initialSrc?: string) => {
+    const source = (initialSrc || inputUrls[saint.id] || saint.image_url || '').trim();
+    setSelectedSaintForCrop(saint);
+    setCropInitialSource(source || null);
+    setCropperModalOpen(true);
+  };
+
+  const handleCropperSaved = (saintId: string, newImageUrl: string) => {
+    setSaints((prev) =>
+      prev.map((s) => (s.id === saintId ? { ...s, image_url: newImageUrl } : s))
+    );
+    setInputUrls((prev) => ({ ...prev, [saintId]: newImageUrl }));
+    setToast({
+      type: 'success',
+      message: '✓ Retrato oficial guardado con encuadre litúrgico perfecto.',
+    });
   };
 
   const handleUpdateSaintImage = async (id: string, overrideUrl?: string) => {
@@ -1926,14 +1935,22 @@ export default function BunkerAdminPage() {
                           className="search-result-item bg-[#18181B] border border-zinc-800 rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-md"
                         >
                           <div className="flex items-start gap-3">
-                            {/* Previsualización de Altar Real: Arco vertical 3:4 a todo color */}
-                            <div className="w-16 h-22 sm:w-20 sm:h-28 rounded-t-full overflow-hidden bg-zinc-900 shrink-0 border border-[#D4AF37]/50 relative shadow-md">
+                            {/* Previsualización de Altar Real: Arco vertical 3:4 con acceso directo al estudio de encuadre */}
+                            <div
+                              onClick={() => handleOpenCropperForSaint(saint)}
+                              className="w-16 h-22 sm:w-20 sm:h-28 rounded-t-full overflow-hidden bg-zinc-900 shrink-0 border border-[#D4AF37]/50 relative shadow-md cursor-pointer group"
+                              title="Hacer clic para abrir el estudio de encuadre litúrgico y ajuste 3:4"
+                            >
                               <LiturgicalImage
                                 src={saint.image_url}
                                 alt={saint.canonical_name}
                                 category={saint.category}
-                                className="w-full h-full object-cover object-top"
+                                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                               />
+                              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-[10px] text-[#D4AF37] font-bold p-1 text-center">
+                                <Scissors size={14} className="mb-0.5" />
+                                <span>Ajustar</span>
+                              </div>
                             </div>
 
                             <div className="min-w-0 flex-1 space-y-1">
@@ -1955,8 +1972,34 @@ export default function BunkerAdminPage() {
                                 <SearchHighlight text={saint.canonical_name} query={saintsSearch} />
                               </h4>
 
-                              {/* Herramientas Rápidas de Carga de Imagen */}
-                              <div className="flex items-center gap-1.5 pt-1">
+                              {/* Herramientas Rápidas de Carga de Imagen y Encuadre */}
+                              <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                                <label
+                                  htmlFor={`upload-saint-${saint.id}`}
+                                  className="text-[11px] px-2.5 py-1 rounded-lg bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 text-[#D4AF37] border border-[#D4AF37]/60 transition-colors flex items-center gap-1 cursor-pointer font-bold shadow-sm"
+                                  title="Subir archivo desde la memoria de tu computador y abrir el editor de encuadre 3:4"
+                                >
+                                  <Upload size={12} />
+                                  <span>Subir PC</span>
+                                </label>
+                                <input
+                                  id={`upload-saint-${saint.id}`}
+                                  type="file"
+                                  accept="image/*"
+                                  onChange={(e) => handleFileUpload(saint.id, e)}
+                                  className="hidden"
+                                />
+
+                                <button
+                                  type="button"
+                                  onClick={() => handleOpenCropperForSaint(saint)}
+                                  className="text-[11px] px-2 py-1 rounded-lg bg-[#121214] text-zinc-300 border border-zinc-700 hover:border-[#D4AF37] transition-colors flex items-center gap-1 cursor-pointer"
+                                  title="Ajustar encuadre, zoom y centrar rostro de la imagen actual"
+                                >
+                                  <Scissors size={11} className="text-[#D4AF37]" />
+                                  <span>Encuadrar</span>
+                                </button>
+
                                 <button
                                   type="button"
                                   onClick={() => handleSearchWikimedia(saint.id, saint.canonical_name)}
@@ -1970,22 +2013,6 @@ export default function BunkerAdminPage() {
                                   <Search size={11} />
                                   <span>Wikimedia</span>
                                 </button>
-
-                                <label
-                                  htmlFor={`upload-saint-${saint.id}`}
-                                  className="text-[11px] px-2 py-1 rounded-lg bg-[#121214] text-zinc-300 border border-zinc-700 hover:border-[#D4AF37] transition-colors flex items-center gap-1 cursor-pointer"
-                                  title="Subir archivo local con auto-recorte 3:4 a 600x800 WebP"
-                                >
-                                  <Upload size={11} />
-                                  <span>Subir</span>
-                                </label>
-                                <input
-                                  id={`upload-saint-${saint.id}`}
-                                  type="file"
-                                  accept="image/*"
-                                  onChange={(e) => handleFileUpload(saint.id, e)}
-                                  className="hidden"
-                                />
                               </div>
                             </div>
                           </div>
@@ -1994,7 +2021,7 @@ export default function BunkerAdminPage() {
                           {isWikiOpen && (
                             <div className="p-2.5 rounded-xl bg-[#121214] border border-[#D4AF37]/30 space-y-2">
                               <div className="flex items-center justify-between text-[11px] text-zinc-400">
-                                <span className="font-bold text-[#D4AF37]">Miniaturas Wikimedia Commons:</span>
+                                <span className="font-bold text-[#D4AF37]">Miniaturas Wikimedia Commons (Clic para encuadrar):</span>
                                 <button
                                   type="button"
                                   onClick={() => setWikiSearchSaintId(null)}
@@ -2015,9 +2042,9 @@ export default function BunkerAdminPage() {
                                     <button
                                       key={wIdx}
                                       type="button"
-                                      onClick={() => handleUpdateSaintImage(saint.id, item.full)}
+                                      onClick={() => handleOpenCropperForSaint(saint, item.full)}
                                       className="aspect-[3/4] rounded-lg overflow-hidden border border-zinc-700 hover:border-[#D4AF37] relative group cursor-pointer transition-transform hover:scale-105"
-                                      title={item.title || 'Asignar como retrato sagrado'}
+                                      title={item.title || 'Abrir en el estudio de encuadre'}
                                     >
                                       {/* eslint-disable-next-line @next/next/no-img-element */}
                                       <img
@@ -2025,21 +2052,22 @@ export default function BunkerAdminPage() {
                                         alt={item.title}
                                         className="w-full h-full object-cover"
                                       />
-                                      <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[10px] text-white font-bold">
-                                        Usar
+                                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-[10px] text-white font-bold p-1">
+                                        <Scissors size={12} className="text-[#D4AF37] mb-0.5" />
+                                        <span>Encuadrar</span>
                                       </div>
                                     </button>
                                   ))}
                                 </div>
                               ) : (
                                 <div className="text-[11px] text-zinc-500 py-1 text-center">
-                                  No se hallaron miniaturas públicas directas. Prueba pegar la URL abajo.
+                                  No se hallaron miniaturas públicas directas. Prueba pegar la URL abajo o subir un archivo.
                                 </div>
                               )}
                             </div>
                           )}
 
-                          {/* Input de URL y Actualizar con Preflight Check */}
+                          {/* Input de URL y Actualizar con Preflight Check + Botón de Encuadre */}
                           <div className="space-y-2 pt-2 border-t border-zinc-800/80">
                             <div className="flex items-center gap-1.5">
                               <input
@@ -2048,18 +2076,34 @@ export default function BunkerAdminPage() {
                                 onChange={(e) =>
                                   setInputUrls((prev) => ({ ...prev, [saint.id]: e.target.value }))
                                 }
-                                placeholder="https://... imagen sagrada"
+                                placeholder="https://... imagen de otra fuente"
                                 className="flex-1 bg-[#121214] border border-zinc-700 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 outline-none focus:border-[#D4AF37]"
                               />
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const url = (inputUrls[saint.id] || '').trim();
+                                  if (url) {
+                                    handleOpenCropperForSaint(saint, url);
+                                  } else {
+                                    handleOpenCropperForSaint(saint);
+                                  }
+                                }}
+                                className="px-2.5 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-[#D4AF37] border border-zinc-700 font-bold rounded-lg text-xs transition-colors cursor-pointer flex items-center gap-1 shrink-0"
+                                title="Abrir esta imagen en el estudio de encuadre para ajustar zoom y posición"
+                              >
+                                <Scissors size={12} />
+                                <span>Ajustar</span>
+                              </button>
                               <button
                                 type="button"
                                 onClick={() => handleUpdateSaintImage(saint.id)}
                                 disabled={savingStatus[saint.id] === 'saving'}
                                 className="px-3 py-1.5 bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold rounded-lg text-xs transition-colors cursor-pointer flex items-center gap-1 shrink-0"
-                                title="Probar preflight y guardar en Storage sacred_art"
+                                title="Guardar directo en Storage sacred_art"
                               >
                                 <Save size={12} />
-                                <span>{savingStatus[saint.id] === 'saving' ? 'Guardando...' : 'Guardar'}</span>
+                                <span>{savingStatus[saint.id] === 'saving' ? '...' : 'Guardar'}</span>
                               </button>
                             </div>
 
@@ -2467,6 +2511,17 @@ export default function BunkerAdminPage() {
           </form>
         </DialogContent>
       </Dialog>
+
+      {/* ===================================================================== */}
+      {/* ESTUDIO DE ENCUADRE LITÚRGICO Y AJUSTE VISUAL 3:4 (DESDE PC O WEB)   */}
+      {/* ===================================================================== */}
+      <SaintImageCropperModal
+        isOpen={cropperModalOpen}
+        onClose={() => setCropperModalOpen(false)}
+        saint={selectedSaintForCrop}
+        initialImageSource={cropInitialSource}
+        onSaved={handleCropperSaved}
+      />
     </main>
   );
 }
