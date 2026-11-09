@@ -470,9 +470,12 @@ export default function SantoralClient({
 
     const q = search.trim();
 
-    // 1. Cuando el buscador está vacío: orden de prioridad fijo
+    // 1. Cuando el buscador está vacío: orden estrictamente cronológico circular desde hoy
     if (!q) {
-      return applyPinnedSaintsOrder(categorySaints, category);
+      if (category === 'mariana') {
+        return applyPinnedSaintsOrder(categorySaints, category);
+      }
+      return categorySaints;
     }
 
     // 2. Búsqueda limitada estrictamente al nombre de los santos de la lista
@@ -953,7 +956,7 @@ export default function SantoralClient({
               const patronage = trans?.patronage || s.patronage;
               const biography = trans?.biography || s.biography;
               const prayer = trans?.prayer || s.prayer;
-              const feastDate = s.formattedDate || formatFeastDate(s.feast_date, locale);
+              const feastDate = formatFeastDate(s.feast_date, locale);
               const isLocal = s.canonical_name === localDevotions.s || s.canonical_name === localDevotions.m;
               const catLabel = CATEGORY_LABELS[s.category]?.[locale] || s.category;
 
@@ -972,7 +975,7 @@ export default function SantoralClient({
                       <h3 className={`font-serif text-base transition-colors line-clamp-2 leading-snug ${isLocal ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37]'}`}>
                         <SearchHighlight text={title} query={search} />
                       </h3>
-                      <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] shrink-0 bg-[#D4AF37]/10 px-2.5 py-1 rounded-full border border-[#D4AF37]/20 mt-0.5 inline-flex items-center justify-center text-center leading-none">
+                      <span className="text-xs sm:text-sm font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] shrink-0 bg-[#D4AF37]/10 px-2.5 py-1 rounded-full border border-[#D4AF37]/20 mt-0.5 inline-flex items-center justify-center text-center leading-none">
                         {feastDate}
                       </span>
                     </div>

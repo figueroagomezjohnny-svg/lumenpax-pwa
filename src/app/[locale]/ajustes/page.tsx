@@ -32,6 +32,46 @@ const CUSTODY_METADATA: Record<string, { title: string; description: string }> =
     title: 'Kustodia & Wsparcie | LumenPax',
     description: 'Misja, przejrzystość i podtrzymanie cyfrowego sanktuarium LumenPax.',
   },
+  de: {
+    title: 'Kustodie & Unterstützung | LumenPax',
+    description: 'Die Mission, Transparenz und der Erhalt des digitalen Heiligtums LumenPax.',
+  },
+  tl: {
+    title: 'Pangangalaga & Pagtataguyod | LumenPax',
+    description: 'Ang misyon, transparency, at pagpapanatili ng digital santuwaryo ng LumenPax.',
+  },
+  ko: {
+    title: '관리 & 후원 | LumenPax',
+    description: '디지털 성역 LumenPax의 사명, 투명성 및 지속적인 후원.',
+  },
+  vi: {
+    title: 'Giám Hộ & Duy Trì | LumenPax',
+    description: 'Sứ mạng, tính minh bạch và sự duy trì của thánh đường kỹ thuật số LumenPax.',
+  },
+  ml: {
+    title: 'സംരക്ഷണവും പരിപാലനവും | LumenPax',
+    description: 'ലുമെൻപാക്സ് ഡിജിറ്റൽ സങ്കേതത്തിന്റെ ദൗത്യം, സുതാര്യത, പരിപാലനം.',
+  },
+  id: {
+    title: 'Kustodi & Pemeliharaan | LumenPax',
+    description: 'Misi, transparansi, dan pemeliharaan tempat suci digital LumenPax.',
+  },
+  sw: {
+    title: 'Ulinzi na Utunzaji | LumenPax',
+    description: 'Dhamira, uwazi na utunzaji wa patakatifu pa kidijitali pa LumenPax.',
+  },
+  hr: {
+    title: 'Kustodija & Održavanje | LumenPax',
+    description: 'Misija, transparentnost i održavanje digitalnog svetišta LumenPax.',
+  },
+  ht: {
+    title: 'Gadyen & Soutyen | LumenPax',
+    description: 'Misyon, transparans ak soutyen sanityè dijital LumenPax la.',
+  },
+  la: {
+    title: 'Custodia & Sustentatio | LumenPax',
+    description: 'Missio, perspicuitas et sustentatio sanctuarii digitalis LumenPax.',
+  },
 };
 
 export async function generateMetadata({

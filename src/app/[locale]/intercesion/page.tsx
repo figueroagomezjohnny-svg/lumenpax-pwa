@@ -39,6 +39,38 @@ const INTERCESSION_METADATA: Record<string, { base: string; desc: string }> = {
     base: 'Liturhikal na Pamamagitan at mga Panawagan ng Banal na Luklukan | LumenPax',
     desc: 'Makiisa sa panalangin sa mga panawagan ng Santo Papa at ng Banal na Luklukan sa harap ng dambana ng panalangin.',
   },
+  ko: {
+    base: '전례 전구 기도 & 교황청의 호소 | LumenPax',
+    desc: '기도의 제대 앞에서 교황님과 교황청의 호소에 기도로 동참하십시오.',
+  },
+  vi: {
+    base: 'Cầu Thay Phụng Vụ & Lời Kêu Gọi Của Tòa Thánh | LumenPax',
+    desc: 'Hiệp thông cầu nguyện cùng những lời kêu gọi của Đức Thánh Cha và Tòa Thánh trước bàn thờ phụng vụ.',
+  },
+  ml: {
+    base: 'ആരാധനാക്രമ മധ്യസ്ഥ പ്രാർത്ഥനയും പരിശുദ്ധ സിംഹാസനത്തിന്റെ ആഹ്വാനങ്ങളും | LumenPax',
+    desc: 'പ്രാർത്ഥനാ ബലിപീഠത്തിന് മുന്നിൽ പരിശുദ്ധ പിതാവിന്റെയും പരിശുദ്ധ സിംഹാസനത്തിന്റെയും ആഹ്വാനങ്ങളോട് ഒപ്പം പ്രാർത്ഥിക്കുക.',
+  },
+  id: {
+    base: 'Doa Syafaat Liturgis & Seruan Takhta Suci | LumenPax',
+    desc: 'Bersatu dalam doa bersama seruan Bapa Suci dan Takhta Suci di hadapan altar doa.',
+  },
+  sw: {
+    base: 'Maombezi ya Kiliturujia & Wito wa Vatikani | LumenPax',
+    desc: 'Ungana katika sala na wito wa Baba Mtakatifu na Vatikani mbele ya madhabahu ya sala.',
+  },
+  hr: {
+    base: 'Liturgijski Zagovor & Pozivi Svete Stolice | LumenPax',
+    desc: 'Pridružite se u molitvi pozivima Svetog Oca i Svete Stolice pred oltarom molitve.',
+  },
+  ht: {
+    base: 'Entèsesyon Litijik & Apèl Sen Sièj la | LumenPax',
+    desc: 'Ini nan lapriyè ak apèl Sen Papa a ak Sen Sièj la devan lotèl lapriyè a.',
+  },
+  la: {
+    base: 'Intercessio Liturgica & Appellationes Sanctae Sedis | LumenPax',
+    desc: 'Coniunge te in oratione cum appellationibus Sancti Patris et Sanctae Sedis ante altare orationis.',
+  },
 };
 
 const OG_META_LABELS: Record<string, { thanksTitle: string; thanksDesc: string; chainTitle: string; generalIntention: string }> = {
@@ -89,6 +121,54 @@ const OG_META_LABELS: Record<string, { thanksTitle: string; thanksDesc: string; 
     thanksDesc: 'Nagpapasalamat tayo sa Diyos para sa mga bunga ng panalanging ito sa LumenPax. Makiisa sa aming pagpupuri.',
     chainTitle: 'Kadena ng Panalangin',
     generalIntention: 'Kahilingan sa Panalangin · LumenPax',
+  },
+  ko: {
+    thanksTitle: '🕊️ 감사 기도',
+    thanksDesc: 'LumenPax에서 이루어진 이 기도의 열매에 대해 하느님께 감사드립니다. 공동체의 찬미에 동참하십시오.',
+    chainTitle: '기도의 고리',
+    generalIntention: '기도 지향 · LumenPax',
+  },
+  vi: {
+    thanksTitle: '🕊️ Lễ Tạ Ơn',
+    thanksDesc: 'Chúng con tạ ơn Chúa vì những hoa trái của lời cầu nguyện này trên LumenPax. Hãy hiệp thông trong lời ca ngợi.',
+    chainTitle: 'Chuỗi Cầu Nguyện',
+    generalIntention: 'Ý Nguyện Cầu Nguyện · LumenPax',
+  },
+  ml: {
+    thanksTitle: '🕊️ കൃതജ്ഞതാ പ്രാർത്ഥന',
+    thanksDesc: 'ലുമെൻപാക്സിലെ ഈ പ്രാർത്ഥനയുടെ ഫലങ്ങൾക്ക് ഞങ്ങൾ ദൈവത്തിന് നന്ദി പറയുന്നു. ഞങ്ങളുടെ സമൂഹ സ്തുതിയിൽ പങ്കുചേരൂ.',
+    chainTitle: 'പ്രാർത്ഥനാ ശൃംഖല',
+    generalIntention: 'പ്രാർത്ഥനാ നിയോഗം · LumenPax',
+  },
+  id: {
+    thanksTitle: '🕊️ Doa Syukur',
+    thanksDesc: 'Kami bersyukur kepada Tuhan atas buah doa ini di LumenPax. Bergabunglah dalam pujian komunitas kami.',
+    chainTitle: 'Rantai Doa',
+    generalIntention: 'Intensi Doa · LumenPax',
+  },
+  sw: {
+    thanksTitle: '🕊️ Shukrani',
+    thanksDesc: 'Tunamshukuru Mungu kwa matunda ya sala hii katika LumenPax. Ungana na sifa zetu za kijumuiya.',
+    chainTitle: 'Mnyororo wa Sala',
+    generalIntention: 'Nia ya Sala · LumenPax',
+  },
+  hr: {
+    thanksTitle: '🕊️ Zahvala',
+    thanksDesc: 'Zahvaljujemo Bogu na plodovima ove molitve na LumenPaxu. Pridružite se našoj zajedničkoj hvali.',
+    chainTitle: 'Molitveni Lanac',
+    generalIntention: 'Molitvena Nakana · LumenPax',
+  },
+  ht: {
+    thanksTitle: '🕊️ Aksyon de Gras',
+    thanksDesc: 'Nou di Bondye mèsi pou fwi lapriyè sa a sou LumenPax. Vin jwenn lwanj kominotè nou an.',
+    chainTitle: 'Chèn Lapriyè',
+    generalIntention: 'Entansyon Lapriyè · LumenPax',
+  },
+  la: {
+    thanksTitle: '🕊️ Gratiarum Actio',
+    thanksDesc: 'Gratias agimus Deo pro fructibus huius orationis in LumenPax. Adiunge te laudi nostrae communitatis.',
+    chainTitle: 'Catena Orationis',
+    generalIntention: 'Intentio in Oratione · LumenPax',
   },
 };
 

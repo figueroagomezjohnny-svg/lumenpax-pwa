@@ -8,7 +8,7 @@ import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useRouter } from 'next/navigation';
-import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, User, Search, Pencil, MapPin, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, HelpCircle, Church } from 'lucide-react';
+import { X, Flame, CalendarClock, ListTodo, Plus, Check, Shield, Crown, Info, User, Search, Pencil, MapPin, Sun, Moon, Bell, Loader2, ChevronDown, Copy, Settings, BookOpen, HelpCircle, Church, ArrowRight } from 'lucide-react';
 import { sanitizeText } from '@/lib/moderation';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
@@ -611,6 +611,108 @@ const GOSPEL_OF_DAY_LABELS: Record<string, string> = {
   ht: "Levanjil Jounen an",
 };
 
+const GLOBAL_CAUSES_I18N: Record<string, Array<{ id: string; cat: string; title: string }>> = {
+  es: [
+    { id: 'church', cat: 'church_mission', title: 'Por la Iglesia, los sacerdotes y obispos' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Por la paz en las naciones en guerra y el consuelo de las víctimas' },
+    { id: 'human', cat: 'special', title: 'Por los damnificados de catástrofes naturales y emergencias humanitarias' },
+  ],
+  en: [
+    { id: 'church', cat: 'church_mission', title: 'For the Church, priests, and bishops' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'For peace in nations at war and comfort for victims' },
+    { id: 'human', cat: 'special', title: 'For victims of natural disasters and humanitarian crises' },
+  ],
+  pt: [
+    { id: 'church', cat: 'church_mission', title: 'Pela Igreja, pelos sacerdotes e bispos' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Pela paz nas nações em guerra e conforto às vítimas' },
+    { id: 'human', cat: 'special', title: 'Pelos atingidos por catástrofes naturais e emergências humanitárias' },
+  ],
+  it: [
+    { id: 'church', cat: 'church_mission', title: 'Per la Chiesa, i sacerdoti e i vescovi' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Per la pace nelle nazioni in guerra e il conforto delle vittime' },
+    { id: 'human', cat: 'special', title: 'Per le vittime di calamità naturali ed emergenze umanitarie' },
+  ],
+  fr: [
+    { id: 'church', cat: 'church_mission', title: 'Pour l’Église, les prêtres et les évêques' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Pour la paix dans les nations en guerre et le réconfort des victimes' },
+    { id: 'human', cat: 'special', title: 'Pour les sinistrés des catastrophes naturelles et urgences humanitaires' },
+  ],
+  pl: [
+    { id: 'church', cat: 'church_mission', title: 'Za Kościół, kapłanów i biskupów' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'O pokój w narodach ogarniętych wojną i pocieszenie dla ofiar' },
+    { id: 'human', cat: 'special', title: 'Za poszkodowanych w katastrofach naturalnych i kryzysach humanitarnych' },
+  ],
+  de: [
+    { id: 'church', cat: 'church_mission', title: 'Für die Kirche, die Priester und Bischöfe' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Für den Frieden in kriegsführenden Nationen und den Trost der Opfer' },
+    { id: 'human', cat: 'special', title: 'Für die Opfer von Naturkatastrophen und humanitären Notlagen' },
+  ],
+  tl: [
+    { id: 'church', cat: 'church_mission', title: 'Para sa Simbahan, mga pari, at mga obispo' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Para sa kapayapaan sa mga bansang may digmaan at kaaliwan ng mga biktima' },
+    { id: 'human', cat: 'special', title: 'Para sa mga nasalanta ng mga sakuna at kagipitang makatao' },
+  ],
+  ko: [
+    { id: 'church', cat: 'church_mission', title: '교회와 사제, 주교들을 위하여' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: '전쟁 중인 나라들의 평화와 희생자들의 위로를 위하여' },
+    { id: 'human', cat: 'special', title: '자연재해와 인도주의적 위기 피해자들을 위하여' },
+  ],
+  vi: [
+    { id: 'church', cat: 'church_mission', title: 'Cầu cho Giáo Hội, các linh mục và giám mục' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Cầu cho hòa bình tại các quốc gia có chiến tranh và an ủi các nạn nhân' },
+    { id: 'human', cat: 'special', title: 'Cầu cho các nạn nhân thiên tai và các tình huống khẩn cấp nhân đạo' },
+  ],
+  ml: [
+    { id: 'church', cat: 'church_mission', title: 'സഭയ്ക്കും വൈദികർക്കും മെത്രാന്മാർക്കും വേണ്ടി' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'യുദ്ധക്കെടുതി അനുഭവിക്കുന്ന ജനതകളുടെ സമാധാനത്തിനും ഇരകളുടെ ആശ്വാസത്തിനും വേണ്ടി' },
+    { id: 'human', cat: 'special', title: 'പ്രകൃതിദുരന്തങ്ങളിൽപ്പെട്ടവർക്കും മാനുഷിക അടിയന്തരാവസ്ഥകളിൽ അകപ്പെട്ടവർക്കും വേണ്ടി' },
+  ],
+  id: [
+    { id: 'church', cat: 'church_mission', title: 'Bagi Gereja, para imam, dan uskup' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Bagi perdamaian di bangsa-bangsa yang berperang dan penghiburan bagi para korban' },
+    { id: 'human', cat: 'special', title: 'Bagi korban bencana alam dan darurat kemanusiaan' },
+  ],
+  sw: [
+    { id: 'church', cat: 'church_mission', title: 'Kwa ajili ya Kanisa, makasisi na maaskofu' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Kwa ajili ya amani katika mataifa yenye vita na faraja kwa waathirika' },
+    { id: 'human', cat: 'special', title: 'Kwa ajili ya waathirika wa maafa ya asili na dharura za kibinadamu' },
+  ],
+  hr: [
+    { id: 'church', cat: 'church_mission', title: 'Za Crkvu, svećenike i biskupe' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Za mir u zaraćenim narodima i utjehu žrtvama' },
+    { id: 'human', cat: 'special', title: 'Za stradale u prirodnim katastrofama i humanitarnim krizama' },
+  ],
+  ht: [
+    { id: 'church', cat: 'church_mission', title: 'Pou Legliz la, pè yo ak evèk yo' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Pou lapè nan nasyon ki nan lagè yo ak konsolasyon pou viktim yo' },
+    { id: 'human', cat: 'special', title: 'Pou moun ki viktim katastwòf natirèl ak ijans imanitè' },
+  ],
+  la: [
+    { id: 'church', cat: 'church_mission', title: 'Pro Ecclesia, sacerdotibus ac episcopis' },
+    { id: 'peace', cat: 'world_peace_wisdom', title: 'Pro pace in nationibus bello afflictis et solacio victimarum' },
+    { id: 'human', cat: 'special', title: 'Pro calamitatum naturalium et necessitatum humanitariarum victimis' },
+  ],
+};
+
+const CONTINUE_WITH_INTENTION_LABELS: Record<string, string> = {
+  es: "Continuar con esta intención →",
+  en: "Continue with this intention →",
+  pt: "Continuar com esta intenção →",
+  it: "Continua con questa intenzione →",
+  fr: "Continuer avec cette intention →",
+  pl: "Kontynuuj z tą intencją →",
+  de: "Mit diesem Anliegen fortfahren →",
+  tl: "Magpatuloy sa kahilingang ito →",
+  ko: "이 지향으로 계속하기 →",
+  vi: "Tiếp tục với ý nguyện này →",
+  ml: "ഈ നിയോഗവുമായി തുടരുക →",
+  id: "Lanjutkan dengan intensi ini →",
+  sw: "Endelea na nia hii →",
+  hr: "Nastavi s ovom nakanom →",
+  ht: "Kontinye ak entansyon sa a →",
+  la: "Perge cum hac intentione →",
+};
+
 export default function AltarClient({ 
   dict, 
   locale, 
@@ -750,6 +852,21 @@ export default function AltarClient({
   const [pendingAction, setPendingAction] = useState<string>('cirio');
   const [newCat, setNewCat] = useState('health');
   const [newText, setNewText] = useState("");
+  const [selectedIntentionId, setSelectedIntentionId] = useState<string | null>(null);
+  const [isAutoAdvancing, setIsAutoAdvancing] = useState(false);
+
+  const handleSelectIntention = (cat: string, text: string, id: string) => {
+    setNewCat(cat);
+    setNewText(text);
+    setSelectedIntentionId(id);
+    if (saveError) setSaveError(null);
+    triggerTactileFeedback(40);
+
+    setIsAutoAdvancing(true);
+    setTimeout(() => {
+      executeAction(text, cat);
+    }, 320);
+  };
   
   const [personalIntentionsSheetOpen, setPersonalIntentionsSheetOpen] = useState(false);
   const [missionOpen, setMissionOpen] = useState(false);
@@ -1421,9 +1538,11 @@ export default function AltarClient({
     setIntentionsSheetOpen(true);
   };
 
-  const executeAction = () => {
+  const executeAction = (overrideText?: unknown, overrideCat?: string) => {
     // Intercesión: para cirio y novena se requiere intención; para el Rosario se permite intención de cirio o general
-    let text = newText.trim();
+    const activeCat = overrideCat || newCat;
+    const customText = typeof overrideText === 'string' ? overrideText : undefined;
+    let text = (customText !== undefined ? customText : newText).trim();
     if (!text && pendingAction === 'rosario') {
       text = candleLinked?.text || (isCandleLit ? personalIntentions.find(i => i.type === 'cirio')?.text : '') || "Por las intenciones de la Santa Iglesia y la paz del mundo";
     }
@@ -1446,7 +1565,7 @@ export default function AltarClient({
        const newIntention: PersonalIntention = {
          id: intentionId,
          type: 'cirio',
-         category: newCat,
+         category: activeCat,
          text,
          date: new Date().toISOString(),
          expiresAt
@@ -1484,9 +1603,11 @@ export default function AltarClient({
          .catch(() => {});
 
        bindCandleToIntention(text);
-       setCandleLinked({ id: intentionId, text, category: newCat });
+       setCandleLinked({ id: intentionId, text, category: activeCat });
        setIntentionsSheetOpen(false);
        setNewText("");
+       setSelectedIntentionId(null);
+       setIsAutoAdvancing(false);
        setSaveError(null);
 
        setCalendarConfirmation({
@@ -1511,7 +1632,7 @@ export default function AltarClient({
         const newIntention: PersonalIntention = {
           id: Date.now().toString(),
           type: pendingAction,
-          category: newCat,
+          category: activeCat,
           text,
           date: new Date().toISOString(),
           expiresAt: null
@@ -1531,12 +1652,15 @@ export default function AltarClient({
         console.error(e);
         setSaveError(t('sheet_error'));
         setIsSaving(false);
+        setIsAutoAdvancing(false);
         return;
      }
 
      setIsSaving(false);
      setIntentionsSheetOpen(false);
      setNewText("");
+     setSelectedIntentionId(null);
+     setIsAutoAdvancing(false);
      
       if (pendingAction === 'novena') {
        setCalendarConfirmation({
@@ -2952,30 +3076,30 @@ export default function AltarClient({
                   {/* Grupo 1: Causas del Mundo */}
                   {altarGroupTab === 'global' && (
                     <div className="space-y-2 pt-1">
-                      {[
-                        { id: 'church', cat: 'church_mission', title: 'Por la Iglesia, los sacerdotes y obispos' },
-                        { id: 'peace', cat: 'world_peace_wisdom', title: 'Por la paz en las naciones en guerra y el consuelo de las víctimas' },
-                        { id: 'human', cat: 'special', title: 'Por los damnificados de catástrofes naturales y emergencias humanitarias' },
-                      ].map((cause) => {
-                        const isSelected = newText === cause.title;
+                      {(GLOBAL_CAUSES_I18N[locale] || GLOBAL_CAUSES_I18N.es).map((cause) => {
+                        const isSelected = selectedIntentionId === cause.id || newText === cause.title;
                         return (
                           <button
                             key={cause.id}
                             type="button"
-                            onClick={() => {
-                              setNewCat(cause.cat);
-                              setNewText(cause.title);
-                              if (saveError) setSaveError(null);
-                            }}
-                            className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                            onClick={() => handleSelectIntention(cause.cat, cause.title, cause.id)}
+                            className={`w-full text-left p-3.5 rounded-xl border transition-all duration-200 cursor-pointer ${
                               isSelected
-                                ? 'bg-[#D4AF37]/15 border-[#D4AF37] shadow-sm'
-                                : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40'
+                                ? 'bg-[#D4AF37]/25 border-[#D4AF37] ring-2 ring-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.35)] scale-[1.01]'
+                                : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10'
                             }`}
                           >
-                            <span className="text-xs sm:text-sm uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
-                              {categories.find(c => c.id === cause.cat)?.label || 'Causa Universal'}
-                            </span>
+                            <div className="flex items-center justify-between gap-2 mb-1">
+                              <span className="text-xs uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block">
+                                {categories.find(c => c.id === cause.cat)?.label || 'Causa Universal'}
+                              </span>
+                              {isSelected && (
+                                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 px-2 py-0.5 rounded-full border border-[#D4AF37]/40">
+                                  <Check size={12} strokeWidth={3} />
+                                  <span>{isAutoAdvancing ? '...' : 'OK'}</span>
+                                </span>
+                              )}
+                            </div>
                             <span className="text-sm sm:text-base font-serif font-bold text-zinc-900 dark:text-zinc-100 line-clamp-2">
                               {cause.title}
                             </span>
@@ -2990,29 +3114,33 @@ export default function AltarClient({
                     <div className="space-y-2 pt-1">
                       {personalIntentions.length === 0 ? (
                         <p className="text-xs text-center py-4 text-zinc-500">
-                          Aún no has guardado peticiones personales. Puedes escribir una nueva en la otra pestaña.
+                          {dict.Altar?.no_personal_intentions || 'Aún no has guardado peticiones personales. Puedes escribir una nueva en la otra pestaña.'}
                         </p>
                       ) : (
                         personalIntentions.map((item) => {
-                          const isSelected = newText === item.text;
+                          const isSelected = selectedIntentionId === item.id || newText === item.text;
                           return (
                             <button
                               key={item.id}
                               type="button"
-                              onClick={() => {
-                                setNewCat(item.category);
-                                setNewText(item.text);
-                                if (saveError) setSaveError(null);
-                              }}
-                              className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                              onClick={() => handleSelectIntention(item.category, item.text, item.id)}
+                              className={`w-full text-left p-3.5 rounded-xl border transition-all duration-200 cursor-pointer ${
                                 isSelected
-                                  ? 'bg-[#D4AF37]/15 border-[#D4AF37] shadow-sm'
-                                  : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40'
+                                  ? 'bg-[#D4AF37]/25 border-[#D4AF37] ring-2 ring-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.35)] scale-[1.01]'
+                                  : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10'
                               }`}
                             >
-                              <span className="text-xs sm:text-sm uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
-                                {categories.find(c => c.id === item.category)?.label || 'Personal'}
-                              </span>
+                              <div className="flex items-center justify-between gap-2 mb-1">
+                                <span className="text-xs uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block">
+                                  {categories.find(c => c.id === item.category)?.label || 'Personal'}
+                                </span>
+                                {isSelected && (
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 px-2 py-0.5 rounded-full border border-[#D4AF37]/40">
+                                    <Check size={12} strokeWidth={3} />
+                                    <span>{isAutoAdvancing ? '...' : 'OK'}</span>
+                                  </span>
+                                )}
+                              </div>
                               <span className="text-sm sm:text-base font-serif italic text-zinc-900 dark:text-zinc-100 line-clamp-2">
                                 &quot;{item.text}&quot;
                               </span>
@@ -3028,32 +3156,36 @@ export default function AltarClient({
                     <div className="space-y-2 pt-1">
                       {altarCircles.length === 0 ? (
                         <div className="text-xs text-center py-4 text-zinc-500 space-y-1">
-                          <p>No tienes Círculos Cerrados activos.</p>
+                          <p>{dict.Altar?.no_closed_circles || 'No tienes Círculos Cerrados activos.'}</p>
                           <Link href={`/${locale}/intercesion`} className="text-[#78540B] dark:text-[#D4AF37] underline block">
-                            Conocer Círculos de Intercesión →
+                            {dict.Altar?.learn_circles || 'Conocer Círculos de Intercesión →'}
                           </Link>
                         </div>
                       ) : (
                         altarCircles.map((circle) => {
-                          const isSelected = newText === circle.title;
+                          const isSelected = selectedIntentionId === circle.id || newText === circle.title;
                           return (
                             <button
                               key={circle.id}
                               type="button"
-                              onClick={() => {
-                                setNewCat(circle.category_key);
-                                setNewText(circle.title);
-                                if (saveError) setSaveError(null);
-                              }}
-                              className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer ${
+                              onClick={() => handleSelectIntention(circle.category_key, circle.title, circle.id)}
+                              className={`w-full text-left p-3.5 rounded-xl border transition-all duration-200 cursor-pointer ${
                                 isSelected
-                                  ? 'bg-[#D4AF37]/15 border-[#D4AF37] shadow-sm'
-                                  : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40'
+                                  ? 'bg-[#D4AF37]/25 border-[#D4AF37] ring-2 ring-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.35)] scale-[1.01]'
+                                  : 'bg-[#EAE4D7] dark:bg-black/30 border-black/5 dark:border-white/5 hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10'
                               }`}
                             >
-                              <span className="text-xs sm:text-sm uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block mb-0.5">
-                                Círculo Cerrado
-                              </span>
+                              <div className="flex items-center justify-between gap-2 mb-1">
+                                <span className="text-xs uppercase font-bold text-[#78540B] dark:text-[#D4AF37] block">
+                                  {categories.find(c => c.id === circle.category_key)?.label || 'Círculo Cerrado'}
+                                </span>
+                                {isSelected && (
+                                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/20 px-2 py-0.5 rounded-full border border-[#D4AF37]/40">
+                                    <Check size={12} strokeWidth={3} />
+                                    <span>{isAutoAdvancing ? '...' : 'OK'}</span>
+                                  </span>
+                                )}
+                              </div>
                               <span className="text-sm sm:text-base font-serif font-bold text-zinc-900 dark:text-zinc-100 line-clamp-2">
                                 {circle.title}
                               </span>
@@ -3064,15 +3196,27 @@ export default function AltarClient({
                     </div>
                   )}
 
-                  {/* Botón de Confirmación para selección existente */}
-                  <button 
-                    onClick={executeAction} 
-                    disabled={!newText.trim() || isSaving}
-                    className="mt-3 w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black py-3.5 font-bold uppercase tracking-widest rounded-xl active:scale-95 transition-transform shadow-[0_4px_20px_rgba(212,175,55,0.3)] text-xs flex items-center justify-center gap-2 disabled:opacity-40 min-h-[48px] cursor-pointer"
-                  >
-                    <Plus size={16} strokeWidth={3} />
-                    <span>{isSaving ? t('sheet_saving') : t('sheet_confirm')}</span>
-                  </button>
+                  {/* Botón flotante de confirmación y encendido (Alternativa explícita) */}
+                  <div className="sticky bottom-0 pt-3 pb-1 bg-gradient-to-t from-[#FDFBF7] dark:from-[#18181B] via-[#FDFBF7]/95 dark:via-[#18181B]/95 to-transparent z-10">
+                    <button 
+                      type="button"
+                      onClick={() => executeAction()} 
+                      disabled={!newText.trim() || isSaving || isAutoAdvancing}
+                      className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black py-3.5 px-4 font-bold uppercase tracking-wider rounded-xl active:scale-95 transition-all shadow-[0_4px_20px_rgba(212,175,55,0.3)] text-xs sm:text-sm flex items-center justify-center gap-2 disabled:opacity-40 min-h-[48px] cursor-pointer"
+                    >
+                      {isSaving || isAutoAdvancing ? (
+                        <>
+                          <Loader2 size={16} className="animate-spin text-black" />
+                          <span>{t('sheet_saving') || '...'}</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{CONTINUE_WITH_INTENTION_LABELS[locale] || CONTINUE_WITH_INTENTION_LABELS.es}</span>
+                          <ArrowRight size={16} strokeWidth={2.5} />
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               ) : (
                 /* Modo: Escribir Nueva Intención Rápida */
@@ -3108,7 +3252,7 @@ export default function AltarClient({
                   </div>
 
                   <button 
-                    onClick={executeAction} 
+                    onClick={() => executeAction()} 
                     disabled={!newText.trim() || isSaving}
                     className="mt-1 bg-[#D4AF37] hover:bg-[#ebd074] text-black py-3.5 font-bold uppercase tracking-widest rounded-xl active:scale-95 transition-transform shadow-[0_4px_20px_rgba(212,175,55,0.3)] text-xs flex items-center justify-center gap-2 disabled:opacity-40 min-h-[48px] cursor-pointer"
                   >

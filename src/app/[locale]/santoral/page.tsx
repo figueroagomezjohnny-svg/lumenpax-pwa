@@ -44,11 +44,7 @@ export default async function SantoralPage({ params }: { params?: Promise<{ loca
   // 2. Ordenamiento cronológico dinámico en el servidor:
   // Festividades del día de "hoy" y días inmediatamente posteriores (orden ascendente),
   // enviando al fondo de la lista las fechas de los meses que ya transcurrieron en el año en curso.
-  // Con orden de prioridad fijo: San Pío de Pietrelcina siempre de primero en la lista general.
-  const initialSaints = applyPinnedSaintsOrder(
-    sortSaintsChronologically(rawSaints, localDateInfo.mmdd),
-    'Todos'
-  );
+  const initialSaints = sortSaintsChronologically(rawSaints, localDateInfo.mmdd);
 
   return (
     <SantoralClient 

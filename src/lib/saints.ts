@@ -386,14 +386,51 @@ const KNOWN_SAINT_NAMES: Record<string, Record<string, string>> = {
   }
 }
 
+const REVERSE_SAINT_MAP: Map<string, Record<string, string>> = new Map();
+
+function getReverseSaintMap(): Map<string, Record<string, string>> {
+  if (REVERSE_SAINT_MAP.size === 0) {
+    for (const [esKey, translations] of Object.entries(KNOWN_SAINT_NAMES)) {
+      const full: Record<string, string> = { es: esKey, ...translations };
+      REVERSE_SAINT_MAP.set(esKey.toLowerCase(), full);
+      for (const [, val] of Object.entries(translations)) {
+        if (val) {
+          REVERSE_SAINT_MAP.set(val.toLowerCase(), full);
+        }
+      }
+    }
+    const socorroEntry = KNOWN_SAINT_NAMES['Nuestra Señora del Socorro'];
+    if (socorroEntry) {
+      const full = { es: 'Nuestra Señora del Socorro', ...socorroEntry };
+      REVERSE_SAINT_MAP.set('our lady of socorro', full);
+      REVERSE_SAINT_MAP.set('virgen del socorro', full);
+      REVERSE_SAINT_MAP.set('madre del socorro', full);
+    }
+    const pioEntry = KNOWN_SAINT_NAMES['San Pío de Pietrelcina'];
+    if (pioEntry) {
+      const full = { es: 'San Pío de Pietrelcina', ...pioEntry };
+      REVERSE_SAINT_MAP.set('saint pio de pietrelcina', full);
+      REVERSE_SAINT_MAP.set('saint pio of pietrelcina', full);
+      REVERSE_SAINT_MAP.set('padre pio', full);
+      REVERSE_SAINT_MAP.set('padre pio of pietrelcina', full);
+    }
+  }
+  return REVERSE_SAINT_MAP;
+}
+
 export function formatSaintTitle(title?: string | null, locale: string = 'es'): string {
   if (!title) return ''
   const trimmed = title.trim()
-  if (locale === 'es') return trimmed
 
-  if (KNOWN_SAINT_NAMES[trimmed]?.[locale]) {
-    return KNOWN_SAINT_NAMES[trimmed][locale]
+  const map = getReverseSaintMap();
+  const matched = map.get(trimmed.toLowerCase());
+  if (matched) {
+    const localized = matched[locale];
+    if (localized) return localized;
+    if (locale === 'es') return matched.es;
   }
+
+  if (locale === 'es') return trimmed
 
   const PREFIX_REPLACEMENTS: Record<string, Array<{ pattern: RegExp; replacement: string }>> = {
     en: [
@@ -1095,25 +1132,31 @@ export function formatFeastDate(feast_date?: string | null, locale: string = 'es
   const dd = parseInt(parts[1], 10)
   if (isNaN(mm) || isNaN(dd) || mm < 1 || mm > 12) return clean
 
-  const months = MONTH_NAMES[locale] || MONTH_NAMES.es
-  const monthName = months[mm - 1] || ''
+  try {
+    const d = new Date(2024, mm - 1, dd)
+    const intlLocale = locale === 'la' ? 'it' : (locale === 'tl' ? 'fil' : locale)
+    return new Intl.DateTimeFormat(intlLocale, { month: 'long', day: 'numeric' }).format(d)
+  } catch {
+    const months = MONTH_NAMES[locale] || MONTH_NAMES.es
+    const monthName = months[mm - 1] || ''
 
-  if (locale === 'en' || locale === 'tl' || locale === 'ml') {
-    return `${monthName} ${dd}`
+    if (locale === 'en' || locale === 'tl' || locale === 'ml') {
+      return `${monthName} ${dd}`
+    }
+    if (locale === 'ko') {
+      return `${monthName} ${dd}일`
+    }
+    if (locale === 'vi') {
+      return `Ngày ${dd} ${monthName}`
+    }
+    if (locale === 'de' || locale === 'hr') {
+      return `${dd}. ${monthName}`
+    }
+    if (locale === 'it' || locale === 'fr' || locale === 'pl' || locale === 'id' || locale === 'sw' || locale === 'ht') {
+      return `${dd} ${monthName}`
+    }
+    return `${dd} de ${monthName}`
   }
-  if (locale === 'ko') {
-    return `${monthName} ${dd}일`
-  }
-  if (locale === 'vi') {
-    return `Ngày ${dd} ${monthName}`
-  }
-  if (locale === 'de' || locale === 'hr') {
-    return `${dd}. ${monthName}`
-  }
-  if (locale === 'it' || locale === 'fr' || locale === 'pl' || locale === 'id' || locale === 'sw' || locale === 'ht') {
-    return `${dd} ${monthName}`
-  }
-  return `${dd} de ${monthName}`
 }
 
 /**
@@ -3299,7 +3342,7 @@ async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRec
       }
     }
 
-    return records
+    return sortSaintsChronologically(records, getTodayMMDD())
   } catch (err) {
     console.warn('[LumenPax] Error cargando santos desde Supabase, usando catálogo base:', err)
     return getLocalizedFallback(locale)
@@ -3346,7 +3389,7 @@ export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintReco
         existingDates.add(entry.feast_date)
       }
     }
-    return records
+    return sortSaintsChronologically(records, getTodayMMDD())
   } catch {
     return getLocalizedFallback(locale)
   }
