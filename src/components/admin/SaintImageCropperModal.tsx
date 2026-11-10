@@ -20,8 +20,11 @@ import {
   RefreshCw,
   X,
   Sparkles,
+  Search,
+  ExternalLink,
 } from 'lucide-react';
 import { formatSaintTitle } from '@/lib/saints';
+import type { WikipediaCandidateImage } from '@/lib/wikipediaExtractor';
 
 export interface SaintImageCropperModalProps {
   isOpen: boolean;
@@ -59,6 +62,12 @@ export default function SaintImageCropperModal({
   const [urlInput, setUrlInput] = useState('');
   const [isDraggingFileOver, setIsDraggingFileOver] = useState(false);
 
+  // Búsqueda y Extracción de Wikipedia dentro del modal
+  const [isWikiOpen, setIsWikiOpen] = useState(false);
+  const [wikiCandidates, setWikiCandidates] = useState<WikipediaCandidateImage[]>([]);
+  const [isWikiLoading, setIsWikiLoading] = useState(false);
+  const [wikiSearchQuery, setWikiSearchQuery] = useState('');
+
   const fileInputRef = useRef<HTMLInputElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
 
@@ -76,7 +85,42 @@ export default function SaintImageCropperModal({
     setScale(1.0);
     setPan({ x: 0, y: 0 });
     setUrlInput('');
+    setIsWikiOpen(false);
+    setWikiCandidates([]);
+    setWikiSearchQuery(saint.canonical_name || '');
   }, [isOpen, saint, initialImageSource]);
+
+  const handleFetchWikiImages = async (customQ?: string) => {
+    if (!saint) return;
+    setIsWikiLoading(true);
+    setErrorMsg(null);
+    try {
+      const q = (customQ !== undefined ? customQ : wikiSearchQuery).trim();
+      const res = await fetch('/api/admin/wikipedia-extract', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          saintId: saint.id,
+          canonicalName: saint.canonical_name,
+          category: saint.category,
+          customQuery: q || undefined,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && Array.isArray(data.candidates)) {
+        setWikiCandidates(data.candidates);
+        if (data.candidates.length === 0) {
+          setErrorMsg('No se encontraron imágenes en Wikipedia para esta consulta.');
+        }
+      } else {
+        setErrorMsg(data.error || 'No se pudo consultar Wikipedia.');
+      }
+    } catch {
+      setErrorMsg('Error de conexión con el extractor de Wikipedia.');
+    } finally {
+      setIsWikiLoading(false);
+    }
+  };
 
   const loadImage = (src: string) => {
     setErrorMsg(null);
@@ -597,6 +641,94 @@ export default function SaintImageCropperModal({
                 >
                   Cargar
                 </button>
+              </div>
+
+              {/* Sección de Extracción y Selección de Wikipedia */}
+              <div className="pt-2 border-t border-zinc-800/80">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const willOpen = !isWikiOpen;
+                    setIsWikiOpen(willOpen);
+                    if (willOpen && wikiCandidates.length === 0) {
+                      handleFetchWikiImages();
+                    }
+                  }}
+                  className="w-full py-2 px-3 rounded-xl bg-amber-950/30 hover:bg-amber-950/50 text-[#D4AF37] border border-[#D4AF37]/50 font-bold text-xs flex items-center justify-between transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <Search size={13} />
+                    <span>🏛️ Explorar Imágenes de Wikipedia</span>
+                  </span>
+                  <span className="text-[10px] text-zinc-400">
+                    {isWikiOpen ? 'Ocultar' : 'Ver Opciones'}
+                  </span>
+                </button>
+
+                {isWikiOpen && (
+                  <div className="mt-2 p-2.5 rounded-xl bg-[#121214] border border-[#D4AF37]/30 space-y-2">
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="text"
+                        value={wikiSearchQuery}
+                        onChange={(e) => setWikiSearchQuery(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') handleFetchWikiImages();
+                        }}
+                        placeholder="Buscar otro nombre en Wikipedia..."
+                        className="flex-1 bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs text-zinc-200 outline-none focus:border-[#D4AF37]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleFetchWikiImages()}
+                        disabled={isWikiLoading}
+                        className="px-2.5 py-1 bg-[#D4AF37] text-black font-bold rounded-lg text-xs hover:bg-[#ebd074] transition-colors cursor-pointer disabled:opacity-50"
+                      >
+                        {isWikiLoading ? <RefreshCw size={12} className="animate-spin" /> : 'Buscar'}
+                      </button>
+                    </div>
+
+                    {isWikiLoading ? (
+                      <div className="py-4 text-center text-xs text-zinc-400 flex items-center justify-center gap-2">
+                        <RefreshCw size={13} className="animate-spin text-[#D4AF37]" />
+                        <span>Consultando Wikipedia y Wikimedia...</span>
+                      </div>
+                    ) : wikiCandidates.length > 0 ? (
+                      <div className="grid grid-cols-4 gap-1.5 max-h-48 overflow-y-auto p-0.5">
+                        {wikiCandidates.map((cand, cIdx) => (
+                          <button
+                            key={cIdx}
+                            type="button"
+                            onClick={() => {
+                              loadImage(cand.url);
+                            }}
+                            className="aspect-[3/4] rounded-lg overflow-hidden border border-zinc-700 hover:border-[#D4AF37] relative group cursor-pointer transition-transform hover:scale-105"
+                            title={`Clic para cargar en el encuadrador: ${cand.title}`}
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={cand.thumbUrl || cand.url}
+                              alt={cand.title}
+                              className="w-full h-full object-cover"
+                            />
+                            {cand.isLead && (
+                              <span className="absolute top-0.5 left-0.5 bg-[#D4AF37] text-black text-[8px] font-bold px-1 rounded">
+                                ⭐
+                              </span>
+                            )}
+                            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[9px] text-white font-bold p-1 text-center">
+                              Cargar
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="text-[11px] text-zinc-500 text-center py-1.5">
+                        Sin resultados. Prueba escribir el nombre exacto arriba.
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>

@@ -58,20 +58,69 @@ export async function searchSaintImageUrl(canonicalName) {
   const clean = (canonicalName || '').trim();
   if (!clean) return null;
 
-  const variations = [clean];
+  const variationsSet = new Set();
+  const add = (s) => {
+    if (!s) return;
+    const str = s.trim().replace(/\s+/g, ' ');
+    if (str.length >= 2 && !variationsSet.has(str)) {
+      variationsSet.add(str);
+    }
+  };
 
-  // Variante sin prefijo litúrgico ("San", "Santa", "Santo", "Beato", "Beata")
-  const stripped = clean.replace(/^(san|santa|santo|beato|beata)\s+/i, '').trim();
-  if (stripped && stripped !== clean) {
-    variations.push(stripped);
+  add(clean);
+
+  // Extraer texto dentro de paréntesis (ej. "Edith Stein", "Hermano Klaus", "La Chinita")
+  const matchParen = clean.match(/\(([^)]+)\)/);
+  if (matchParen && matchParen[1]) {
+    add(matchParen[1].trim());
   }
 
-  // Variantes marianas ("Nuestra Señora de..." <-> "Virgen de...")
-  if (/^nuestra\s+se[nñ]ora\s+de\s+/i.test(clean)) {
-    variations.push(clean.replace(/^nuestra\s+se[nñ]ora\s+de\s+/i, 'Virgen de '));
-  } else if (/^virgen\s+de\s+/i.test(clean)) {
-    variations.push(clean.replace(/^virgen\s+de\s+/i, 'Nuestra Señora de '));
+  // Texto sin paréntesis
+  const withoutParen = clean.replace(/\([^)]+\)/g, '').trim();
+  if (withoutParen && withoutParen !== clean) {
+    add(withoutParen);
   }
+
+  // Separar por comas (ej. "San Pedro de Verona, Mártir" -> "San Pedro de Verona")
+  const parts = withoutParen.split(/,|—|-/);
+  if (parts.length > 1 && parts[0].trim()) {
+    add(parts[0].trim());
+  }
+
+  // Variantes marianas bidireccionales
+  if (/^nuestra\s+se[nñ]ora\s+de\s+/i.test(withoutParen)) {
+    add(withoutParen.replace(/^nuestra\s+se[nñ]ora\s+de\s+/i, 'Virgen de '));
+  } else if (/^virgen\s+de\s+/i.test(withoutParen)) {
+    add(withoutParen.replace(/^virgen\s+de\s+/i, 'Nuestra Señora de '));
+  } else if (/^nuestra\s+se[nñ]ora\s+del\s+/i.test(withoutParen)) {
+    add(withoutParen.replace(/^nuestra\s+se[nñ]ora\s+del\s+/i, 'Virgen del '));
+  } else if (/^virgen\s+del\s+/i.test(withoutParen)) {
+    add(withoutParen.replace(/^virgen\s+del\s+/i, 'Nuestra Señora del '));
+  }
+
+  // Normalización de latín
+  const latinNormalized = withoutParen
+    .replace(/^sanctus\s+/i, 'San ')
+    .replace(/^sancta\s+/i, 'Santa ')
+    .replace(/^sancti\s+/i, 'Santos ')
+    .replace(/^sanctae\s+/i, 'Santas ')
+    .replace(/^beatus\s+/i, 'Beato ')
+    .replace(/^beata\s+/i, 'Beata ');
+  if (latinNormalized !== withoutParen) {
+    add(latinNormalized);
+  }
+
+  // Variante sin prefijo litúrgico
+  const stripped = latinNormalized.replace(/^(san|santa|santo|santos|santas|beato|beata|los siete santos)\s+/i, '').trim();
+  if (stripped && stripped !== latinNormalized) {
+    add(stripped);
+    const subParts = stripped.split(/,|—|-/);
+    if (subParts.length > 1 && subParts[0].trim()) {
+      add(subParts[0].trim());
+    }
+  }
+
+  const variations = Array.from(variationsSet);
 
   // 1. Wikipedia en español (REST API Summary)
   for (const name of variations) {

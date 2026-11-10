@@ -63,9 +63,12 @@ import {
   CheckCircle2,
   Image as ImageIcon,
   Scissors,
+  ExternalLink,
+  Sparkles,
 } from 'lucide-react';
 import EstacionMecenazgoCrm from '@/components/admin/EstacionMecenazgoCrm';
 import SaintImageCropperModal from '@/components/admin/SaintImageCropperModal';
+import type { WikipediaCandidateImage } from '@/lib/wikipediaExtractor';
 
 interface SaintAdminItem {
   id: string;
@@ -201,10 +204,15 @@ export default function BunkerAdminPage() {
   const [isSyncingCatalog, setIsSyncingCatalog] = useState(false);
   const [catalogSyncProgress, setCatalogSyncProgress] = useState<string | null>(null);
 
-  // Búsqueda en vivo Wikimedia Commons
+  // Búsqueda y Extracción Inteligente de Wikipedia para Curaduría
   const [wikiSearchSaintId, setWikiSearchSaintId] = useState<string | null>(null);
-  const [wikiResults, setWikiResults] = useState<Record<string, Array<{ title: string; thumb: string; full: string }>>>({});
+  const [wikiResults, setWikiResults] = useState<Record<string, WikipediaCandidateImage[]>>({});
   const [wikiLoadingId, setWikiLoadingId] = useState<string | null>(null);
+  const [wikiCustomQueries, setWikiCustomQueries] = useState<Record<string, string>>({});
+  const [isExtractingBatch, setIsExtractingBatch] = useState(false);
+  const [batchExtractProgress, setBatchExtractProgress] = useState<string | null>(null);
+  const [isAutoApprovingBatch, setIsAutoApprovingBatch] = useState(false);
+  const [autoApproveProgress, setAutoApproveProgress] = useState<string | null>(null);
 
   // Estudio / Modal de Encuadre Litúrgico (Proporción 3:4)
   const [cropperModalOpen, setCropperModalOpen] = useState(false);
@@ -611,37 +619,233 @@ export default function BunkerAdminPage() {
     }
   };
 
-  // Búsqueda en Vivo de Arte Sacro en Wikimedia Commons
-  const handleSearchWikimedia = async (saintId: string, saintName: string) => {
-    if (wikiSearchSaintId === saintId) {
+  // Búsqueda y Extracción de Imágenes de Wikipedia para Curaduría
+  const handleSearchWikipedia = async (saint: SaintAdminItem, customQ?: string) => {
+    if (wikiSearchSaintId === saint.id && !customQ) {
       setWikiSearchSaintId(null);
       return;
     }
-    setWikiSearchSaintId(saintId);
-    if (wikiResults[saintId] && wikiResults[saintId].length > 0) return;
+    setWikiSearchSaintId(saint.id);
+    if (!customQ && wikiResults[saint.id] && wikiResults[saint.id].length > 0) return;
 
-    setWikiLoadingId(saintId);
+    setWikiLoadingId(saint.id);
     try {
-      const cleanQuery = encodeURIComponent(
-        saintName.replace(/^(san|santa|beato|beata|santo|nuestra señora de|virgen de)\s+/i, '').trim()
-      );
-      const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${cleanQuery}&gsrlimit=6&prop=pageimages&pithumbsize=600&format=json&origin=*`;
-      const res = await fetch(url);
+      const q = (customQ !== undefined ? customQ : (wikiCustomQueries[saint.id] || '')).trim();
+      const res = await fetch('/api/admin/wikipedia-extract', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          saintId: saint.id,
+          canonicalName: saint.canonical_name,
+          title: formatSaintTitle(saint.canonical_name, locale),
+          category: saint.category,
+          customQuery: q || undefined,
+        }),
+      });
       const data = await res.json();
-      const pages = data.query?.pages ? Object.values(data.query.pages) : [];
-      const formatted = (pages as Array<{ title?: string; thumbnail?: { source?: string } }>)
-        .filter((p) => p.thumbnail?.source)
-        .map((p) => ({
-          title: p.title?.replace('File:', '') || '',
-          thumb: p.thumbnail?.source || '',
-          full: p.thumbnail?.source || '',
-        }));
-      setWikiResults((prev) => ({ ...prev, [saintId]: formatted }));
+      if (data.success && Array.isArray(data.candidates)) {
+        setWikiResults((prev) => ({ ...prev, [saint.id]: data.candidates }));
+        if (data.candidates.length === 0) {
+          setToast({
+            type: 'error',
+            message: `No se hallaron retratos directos en Wikipedia para "${saint.canonical_name}". Prueba un término alternativo arriba.`,
+          });
+        } else {
+          setToast({
+            type: 'success',
+            message: `✓ Se extrajeron ${data.candidates.length} imágenes de Wikipedia para su revisión.`,
+          });
+        }
+      } else {
+        setToast({ type: 'error', message: data.error || 'Error al consultar Wikipedia.' });
+      }
     } catch {
-      setToast({ type: 'error', message: 'No se pudo consultar la API de Wikimedia Commons.' });
+      setToast({ type: 'error', message: 'Error de conexión con el extractor de Wikipedia.' });
     } finally {
       setWikiLoadingId(null);
     }
+  };
+
+  // Aprobación directa en 1 clic de una imagen de Wikipedia para alojarla en Supabase
+  const handleApproveWikipediaImage = async (saint: SaintAdminItem, candidate: WikipediaCandidateImage) => {
+    setSavingStatus((prev) => ({ ...prev, [saint.id]: 'saving' }));
+    setToast({
+      type: 'success',
+      message: `Optimizando y alojando retrato de "${saint.canonical_name}" en Supabase Storage...`,
+    });
+
+    try {
+      const res = await fetch('/api/admin/saint-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          saintId: saint.id,
+          canonicalName: saint.canonical_name,
+          customImageUrl: candidate.url,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (data.success && data.imageUrl) {
+        const finalUrl = data.imageUrl.includes('?t=')
+          ? data.imageUrl
+          : `${data.imageUrl.split('?')[0]}?t=${Date.now()}`;
+
+        setSaints((prev) =>
+          prev.map((s) => (s.id === saint.id ? { ...s, image_url: finalUrl } : s))
+        );
+        setInputUrls((prev) => ({ ...prev, [saint.id]: finalUrl }));
+        setSavingStatus((prev) => ({ ...prev, [saint.id]: 'saved' }));
+        setToast({
+          type: 'success',
+          message: `✓ ¡Retrato oficial de "${candidate.articleTitle || saint.canonical_name}" aprobado y curado con éxito! (${data.sizeKb || ''} KB WebP)`,
+        });
+      } else {
+        setSavingStatus((prev) => ({ ...prev, [saint.id]: 'error' }));
+        setToast({ type: 'error', message: data.error || 'Error al guardar la imagen seleccionada.' });
+      }
+    } catch {
+      setSavingStatus((prev) => ({ ...prev, [saint.id]: 'error' }));
+      setToast({ type: 'error', message: 'Error de conexión al procesar la imagen.' });
+    }
+  };
+
+  // Extracción por Lote de Wikipedia para todas las devociones pendientes
+  const handleBatchExtractWikipedia = async () => {
+    const pending = saints.filter(
+      (s) => !s.image_url || s.image_url.includes('_default.jpg') || s.image_url.trim().length === 0
+    );
+
+    if (pending.length === 0) {
+      setToast({ type: 'success', message: '¡Todas las devociones ya cuentan con imagen oficial curada!' });
+      return;
+    }
+
+    if (
+      !confirm(
+        `¿Deseas extraer automáticamente imágenes de Wikipedia para las ${pending.length} devociones pendientes?\n\nLas imágenes se subirán al módulo de curaduría para que puedas revisarlas y aprobarlas con 1 clic.`
+      )
+    ) {
+      return;
+    }
+
+    setIsExtractingBatch(true);
+    setToast({ type: 'success', message: `Extrayendo candidatos de Wikipedia para ${pending.length} devociones...` });
+
+    try {
+      const CHUNK_SIZE = 15;
+      let totalExtractedCount = 0;
+
+      for (let i = 0; i < pending.length; i += CHUNK_SIZE) {
+        const chunk = pending.slice(i, i + CHUNK_SIZE);
+        setBatchExtractProgress(`${i + 1} - ${Math.min(i + CHUNK_SIZE, pending.length)} de ${pending.length}`);
+
+        const res = await fetch('/api/admin/wikipedia-extract', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            items: chunk.map((s) => ({
+              saintId: s.id,
+              canonicalName: s.canonical_name,
+              title: formatSaintTitle(s.canonical_name, locale),
+              category: s.category,
+            })),
+          }),
+        });
+
+        const data = await res.json();
+        if (data.success && data.results) {
+          setWikiResults((prev) => ({ ...prev, ...data.results }));
+          totalExtractedCount += Object.keys(data.results).length;
+        }
+      }
+
+      setToast({
+        type: 'success',
+        message: `✓ ¡Extracción completada! Se cargaron candidatos para ${totalExtractedCount} devociones en el módulo de curaduría.`,
+      });
+    } catch {
+      setToast({ type: 'error', message: 'Error durante la extracción por lote de Wikipedia.' });
+    } finally {
+      setIsExtractingBatch(false);
+      setBatchExtractProgress(null);
+    }
+  };
+
+  // Auto-Aprobar por Lote los retratos oficiales principales de Wikipedia ya cargados
+  const handleBatchAutoApproveWikipedia = async () => {
+    const candidatesToApprove: Array<{ saint: SaintAdminItem; candidate: WikipediaCandidateImage }> = [];
+
+    for (const saint of saints) {
+      const isPlaceholder =
+        !saint.image_url || saint.image_url.includes('_default.jpg') || saint.image_url.trim().length === 0;
+      if (isPlaceholder && wikiResults[saint.id] && wikiResults[saint.id].length > 0) {
+        const lead = wikiResults[saint.id].find((c) => c.isLead) || wikiResults[saint.id][0];
+        if (lead) {
+          candidatesToApprove.push({ saint, candidate: lead });
+        }
+      }
+    }
+
+    if (candidatesToApprove.length === 0) {
+      setToast({
+        type: 'error',
+        message: 'No hay candidatos de Wikipedia cargados en espera de aprobación. Haz clic en "Extraer de Wikipedia (Lote)" primero.',
+      });
+      return;
+    }
+
+    if (
+      !confirm(
+        `¿Aprobar y guardar automáticamente el retrato oficial de Wikipedia para ${candidatesToApprove.length} devociones?\n\nCada imagen será optimizada a 600x800 WebP con detección de rostro y alojada en Supabase Storage.`
+      )
+    ) {
+      return;
+    }
+
+    setIsAutoApprovingBatch(true);
+    let approvedCount = 0;
+
+    for (let i = 0; i < candidatesToApprove.length; i++) {
+      const { saint, candidate } = candidatesToApprove[i];
+      setAutoApproveProgress(`${i + 1} / ${candidatesToApprove.length}`);
+
+      try {
+        const res = await fetch('/api/admin/saint-image', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            saintId: saint.id,
+            canonicalName: saint.canonical_name,
+            customImageUrl: candidate.url,
+          }),
+        });
+
+        const data = await res.json();
+        if (data.success && data.imageUrl) {
+          const finalUrl = data.imageUrl.includes('?t=')
+            ? data.imageUrl
+            : `${data.imageUrl.split('?')[0]}?t=${Date.now()}`;
+
+          setSaints((prev) =>
+            prev.map((s) => (s.id === saint.id ? { ...s, image_url: finalUrl } : s))
+          );
+          approvedCount++;
+        }
+      } catch {
+        // Continuar
+      }
+      await new Promise((r) => setTimeout(r, 200));
+    }
+
+    setIsAutoApprovingBatch(false);
+    setAutoApproveProgress(null);
+    setToast({
+      type: 'success',
+      message: `✓ ¡Se aprobaron y curaron ${approvedCount} de ${candidatesToApprove.length} imágenes con éxito!`,
+    });
+    await loadSaints();
   };
 
   // Subida Local desde el Computador con Apertura Inmediata del Estudio de Encuadre 3:4
@@ -1828,9 +2032,43 @@ export default function BunkerAdminPage() {
 
                         <button
                           type="button"
+                          onClick={handleBatchExtractWikipedia}
+                          disabled={isExtractingBatch}
+                          className="bg-amber-950/40 hover:bg-amber-900/60 border border-[#D4AF37]/60 text-[#D4AF37] font-bold px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50"
+                          title="Buscar y extraer imágenes de santos y advocaciones desde Wikipedia para subirlas al módulo de curaduría para su revisión"
+                        >
+                          <Search size={14} className={isExtractingBatch ? 'animate-spin' : ''} />
+                          <span>{isExtractingBatch ? (batchExtractProgress ? `Extrayendo (${batchExtractProgress})...` : 'Extrayendo...') : '🏛️ Extraer de Wikipedia (Lote)'}</span>
+                        </button>
+
+                        {(() => {
+                          const candidatesReadyCount = saints.filter(
+                            (s) =>
+                              (!s.image_url || s.image_url.includes('_default.jpg') || s.image_url.trim().length === 0) &&
+                              wikiResults[s.id]?.length
+                          ).length;
+
+                          if (candidatesReadyCount === 0) return null;
+
+                          return (
+                            <button
+                              type="button"
+                              onClick={handleBatchAutoApproveWikipedia}
+                              disabled={isAutoApprovingBatch}
+                              className="bg-emerald-950/60 hover:bg-emerald-900/80 border border-emerald-500/60 text-emerald-300 font-bold px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50 animate-pulse"
+                              title="Aprobar y guardar automáticamente todas las imágenes de Wikipedia cargadas en el módulo de curaduría"
+                            >
+                              <Check size={14} className={isAutoApprovingBatch ? 'animate-spin' : ''} />
+                              <span>{isAutoApprovingBatch ? (autoApproveProgress ? `Aprobando (${autoApproveProgress})...` : 'Aprobando...') : `⚡ Auto-Aprobar Lote (${candidatesReadyCount})`}</span>
+                            </button>
+                          );
+                        })()}
+
+                        <button
+                          type="button"
                           onClick={handleSyncMissingImages}
                           disabled={isSyncingAllMissing}
-                          className="bg-amber-950/40 hover:bg-amber-900/60 border border-[#D4AF37]/60 text-[#D4AF37] font-bold px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50"
+                          className="bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-300 font-bold px-3 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50"
                           title="Sincronizar y optimizar retratos oficiales en 600x800 WebP para todos los santos sin foto"
                         >
                           <Zap size={14} className={isSyncingAllMissing ? 'animate-spin' : ''} />
@@ -1998,18 +2236,20 @@ export default function BunkerAdminPage() {
                                   className="hidden"
                                 />
 
-                                <button
+                                 <button
                                   type="button"
-                                  onClick={() => handleSearchWikimedia(saint.id, saint.canonical_name)}
+                                  onClick={() => handleSearchWikipedia(saint)}
                                   className={`text-[11px] px-2.5 py-1 rounded-lg border transition-colors flex items-center gap-1 cursor-pointer font-medium ${
                                     isWikiOpen
                                       ? 'bg-[#D4AF37] text-black font-bold border-[#D4AF37]'
+                                      : wikiItems.length > 0
+                                      ? 'bg-amber-950/50 text-[#D4AF37] border-[#D4AF37]/60 font-semibold'
                                       : 'bg-[#121214] text-zinc-300 border-zinc-700 hover:border-[#D4AF37]'
                                   }`}
-                                  title="Buscar retratos oficiales y grabados en Wikimedia Commons"
+                                  title="Buscar y extraer retratos oficiales y pinturas sagradas en Wikipedia"
                                 >
                                   <Search size={12} className={isWikiOpen ? 'text-black' : 'text-[#D4AF37]'} />
-                                  <span>🔍 Buscar Foto Oficial</span>
+                                  <span>{wikiItems.length > 0 ? `🏛️ Wikipedia (${wikiItems.length})` : '🔍 Buscar en Wikipedia'}</span>
                                 </button>
 
                                 <button
@@ -2025,51 +2265,134 @@ export default function BunkerAdminPage() {
                             </div>
                           </div>
 
-                          {/* Tira desplegable de resultados Wikimedia Commons */}
+                          {/* Cajón de Revisión de Imágenes Extraídas de Wikipedia */}
                           {isWikiOpen && (
-                            <div className="p-2.5 rounded-xl bg-[#121214] border border-[#D4AF37]/30 space-y-2">
+                            <div className="p-3 rounded-xl bg-[#121214] border border-[#D4AF37]/40 space-y-2.5 shadow-inner">
                               <div className="flex items-center justify-between text-[11px] text-zinc-400">
-                                <span className="font-bold text-[#D4AF37]">Miniaturas Wikimedia Commons (Clic para encuadrar):</span>
+                                <span className="font-bold text-[#D4AF37] flex items-center gap-1.5">
+                                  <Sparkles size={12} />
+                                  <span>Candidatos de Wikipedia para Revisión ({wikiItems.length}):</span>
+                                </span>
                                 <button
                                   type="button"
                                   onClick={() => setWikiSearchSaintId(null)}
-                                  className="text-zinc-500 hover:text-white"
+                                  className="text-zinc-500 hover:text-white p-0.5 cursor-pointer"
+                                  title="Cerrar panel de candidatos"
                                 >
-                                  <X size={12} />
+                                  <X size={13} />
+                                </button>
+                              </div>
+
+                              {/* Búsqueda rápida personalizada dentro de la tarjeta */}
+                              <div className="flex items-center gap-1.5">
+                                <input
+                                  type="text"
+                                  value={wikiCustomQueries[saint.id] || ''}
+                                  onChange={(e) =>
+                                    setWikiCustomQueries((prev) => ({ ...prev, [saint.id]: e.target.value }))
+                                  }
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter') handleSearchWikipedia(saint, wikiCustomQueries[saint.id]);
+                                  }}
+                                  placeholder="Ajustar término en Wikipedia (ej. advocación, apodo)..."
+                                  className="flex-1 bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-xs text-zinc-200 outline-none focus:border-[#D4AF37]"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => handleSearchWikipedia(saint, wikiCustomQueries[saint.id])}
+                                  disabled={wikiLoadingId === saint.id}
+                                  className="px-2.5 py-1 bg-[#D4AF37] text-black font-bold rounded-lg text-xs hover:bg-[#ebd074] transition-colors cursor-pointer shrink-0 disabled:opacity-50"
+                                >
+                                  {wikiLoadingId === saint.id ? (
+                                    <RefreshCw size={11} className="animate-spin" />
+                                  ) : (
+                                    'Buscar'
+                                  )}
                                 </button>
                               </div>
 
                               {wikiLoadingId === saint.id ? (
-                                <div className="py-3 flex items-center justify-center text-zinc-400 text-xs gap-2">
+                                <div className="py-4 flex items-center justify-center text-zinc-400 text-xs gap-2">
                                   <RefreshCw size={13} className="animate-spin text-[#D4AF37]" />
-                                  <span>Consultando Wikimedia...</span>
+                                  <span>Extrayendo imágenes oficiales de Wikipedia...</span>
                                 </div>
                               ) : wikiItems.length > 0 ? (
-                                <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                                   {wikiItems.map((item, wIdx) => (
-                                    <button
+                                    <div
                                       key={wIdx}
-                                      type="button"
-                                      onClick={() => handleOpenCropperForSaint(saint, item.full)}
-                                      className="aspect-[3/4] rounded-lg overflow-hidden border border-zinc-700 hover:border-[#D4AF37] relative group cursor-pointer transition-transform hover:scale-105"
-                                      title={item.title || 'Abrir en el estudio de encuadre'}
+                                      className="flex flex-col bg-zinc-900/90 rounded-xl overflow-hidden border border-zinc-800 hover:border-[#D4AF37] transition-all p-1.5 gap-1.5"
                                     >
-                                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                                      <img
-                                        src={item.thumb}
-                                        alt={item.title}
-                                        className="w-full h-full object-cover"
-                                      />
-                                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-[10px] text-white font-bold p-1">
-                                        <Scissors size={12} className="text-[#D4AF37] mb-0.5" />
-                                        <span>Encuadrar</span>
+                                      <div className="aspect-[3/4] rounded-lg overflow-hidden relative group bg-black/40">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                          src={item.thumbUrl || item.url}
+                                          alt={item.title}
+                                          className="w-full h-full object-cover"
+                                        />
+                                        {item.isLead && (
+                                          <span className="absolute top-1 left-1 bg-[#D4AF37] text-black text-[9px] font-bold px-1.5 py-0.5 rounded shadow">
+                                            ⭐ Principal
+                                          </span>
+                                        )}
+                                        {item.articleUrl && (
+                                          <a
+                                            href={item.articleUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="absolute top-1 right-1 bg-black/70 hover:bg-black text-zinc-300 hover:text-white p-1 rounded transition-colors"
+                                            title="Ver artículo original en Wikipedia"
+                                            onClick={(e) => e.stopPropagation()}
+                                          >
+                                            <ExternalLink size={10} />
+                                          </a>
+                                        )}
                                       </div>
-                                    </button>
+
+                                      <div className="min-w-0">
+                                        <div
+                                          className="text-[10px] font-semibold text-zinc-300 truncate"
+                                          title={item.title}
+                                        >
+                                          {item.title}
+                                        </div>
+                                        <div className="text-[9px] text-zinc-500 uppercase tracking-wider truncate">
+                                          {item.source === 'wikipedia_es'
+                                            ? 'Wikipedia ES'
+                                            : item.source === 'wikipedia_en'
+                                            ? 'Wikipedia EN'
+                                            : 'Commons'}
+                                        </div>
+                                      </div>
+
+                                      {/* Acciones de Curaduría */}
+                                      <div className="flex items-center gap-1 mt-auto pt-1 border-t border-zinc-800/60">
+                                        <button
+                                          type="button"
+                                          onClick={() => handleApproveWikipediaImage(saint, item)}
+                                          disabled={savingStatus[saint.id] === 'saving'}
+                                          className="flex-1 py-1 px-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] rounded-lg flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-sm disabled:opacity-50"
+                                          title="Aprobar y guardar directamente en Supabase Storage (recorte 3:4 con IA de rostro)"
+                                        >
+                                          <Check size={11} />
+                                          <span>Aprobar</span>
+                                        </button>
+                                        <button
+                                          type="button"
+                                          onClick={() => handleOpenCropperForSaint(saint, item.url)}
+                                          className="py-1 px-1.5 bg-zinc-800 hover:bg-zinc-700 text-[#D4AF37] font-semibold text-[10px] rounded-lg border border-zinc-700 flex items-center justify-center gap-0.5 transition-colors cursor-pointer shrink-0"
+                                          title="Encuadrar y ajustar zoom manualmente"
+                                        >
+                                          <Scissors size={10} />
+                                          <span>Encuadrar</span>
+                                        </button>
+                                      </div>
+                                    </div>
                                   ))}
                                 </div>
                               ) : (
-                                <div className="text-[11px] text-zinc-500 py-1 text-center">
-                                  No se hallaron miniaturas públicas directas. Prueba pegar la URL abajo o subir un archivo.
+                                <div className="text-[11px] text-zinc-500 py-2 text-center">
+                                  No se hallaron imágenes directas. Prueba escribir otro nombre arriba (ej. nombre popular) o subir un archivo local.
                                 </div>
                               )}
                             </div>
