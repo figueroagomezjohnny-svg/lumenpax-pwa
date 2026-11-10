@@ -863,15 +863,42 @@ export default function Onboarding({
     }
   }, []);
 
-  // Adaptación devocional según país al inicio
+  // Adaptación devocional según país al inicio (respetando siempre preferencias previas si existen)
   useEffect(() => {
-    const devotion = countryDevotionMap(country);
-    if (devotion) {
+    if (typeof window === "undefined") return;
+    try {
+      const existingP = localStorage.getItem('patron_saint');
+      const existingM = localStorage.getItem('marian_devotion');
+      let pTitle: string | null = null;
+      let mTitle: string | null = null;
+      if (existingP) {
+        try {
+          const parsed = JSON.parse(existingP);
+          pTitle = (parsed && typeof parsed === 'object' ? parsed.title : existingP) || null;
+        } catch {
+          pTitle = existingP.trim() || null;
+        }
+      }
+      if (existingM) {
+        try {
+          const parsed = JSON.parse(existingM);
+          mTitle = (parsed && typeof parsed === 'object' ? parsed.title : existingM) || null;
+        } catch {
+          mTitle = existingM.trim() || null;
+        }
+      }
+
+      const devotion = countryDevotionMap(country);
       const id = setTimeout(() => {
-        setPatron(devotion.s);
-        setMarian(devotion.m);
+        if (pTitle) setPatron(pTitle);
+        else if (devotion) setPatron(devotion.s);
+
+        if (mTitle) setMarian(mTitle);
+        else if (devotion) setMarian(devotion.m);
       }, 0);
       return () => clearTimeout(id);
+    } catch {
+      // ignore
     }
   }, [country]);
 

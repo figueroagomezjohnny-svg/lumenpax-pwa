@@ -84,9 +84,9 @@ function safeParseJson<T>(raw: string | null): T | null {
 }
 
 interface SaintStorageItem {
-  id?: string;
+  id?: string | null;
   title?: string;
-  image_url?: string;
+  image_url?: string | null;
   prayer?: string | null;
 }
 
@@ -97,6 +97,29 @@ interface CatalogAltarEntry {
   image_url?: string | null;
   prayer?: string | null;
   saints_translations?: Array<{ title?: string; prayer?: string | null }>;
+}
+
+export function parseSaintStorage(raw: string | null): SaintStorageItem | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object') {
+      return {
+        id: parsed.id || null,
+        title: parsed.title || '',
+        image_url: parsed.image_url || null,
+        prayer: parsed.prayer || null,
+      };
+    }
+    if (typeof parsed === 'string' && parsed.trim()) {
+      return { id: null, title: parsed.trim(), image_url: null, prayer: null };
+    }
+  } catch {
+    if (typeof raw === 'string' && raw.trim()) {
+      return { id: null, title: raw.trim(), image_url: null, prayer: null };
+    }
+  }
+  return null;
 }
 
 /**
@@ -118,8 +141,8 @@ export function getActiveAltarDevotions(catalog?: CatalogAltarEntry[], locale: s
     };
   }
 
-  const patronItem = safeParseJson<SaintStorageItem>(safeGetItem('patron_saint'));
-  const marianItem = safeParseJson<SaintStorageItem>(safeGetItem('marian_devotion'));
+  const patronItem = parseSaintStorage(safeGetItem('patron_saint'));
+  const marianItem = parseSaintStorage(safeGetItem('marian_devotion'));
 
   const findInCatalog = (item: SaintStorageItem | null, fallbackTitle: string) => {
     if (!item) return { id: null, title: fallbackTitle, imageUrl: null, prayer: null };
@@ -196,8 +219,8 @@ export function saveActiveAltarDevotions(
 export function collectLocalPreferences(): AltarPreferencesPayload {
   if (typeof window === 'undefined') return {};
 
-  const patron = safeParseJson<SaintStorageItem>(safeGetItem('patron_saint'));
-  const marian = safeParseJson<SaintStorageItem>(safeGetItem('marian_devotion'));
+  const patron = parseSaintStorage(safeGetItem('patron_saint'));
+  const marian = parseSaintStorage(safeGetItem('marian_devotion'));
   const devocionarioConfig = safeParseJson<Record<string, Record<string, boolean>>>(
     safeGetItem('lumenpax_devocionario_config')
   );
@@ -286,25 +309,31 @@ export function applyRestoredPreferences(preferences: RestoredPreferences): void
 
   try {
     // 1. Restaurar Santo Patrono
-    if (preferences.patronSaintId || preferences.patronTitle) {
+    const patronTitle = preferences.patronTitle || preferences.patron_title;
+    const patronId = preferences.patronSaintId || preferences.patron_saint_id || null;
+    const patronImg = preferences.patronImageUrl || preferences.patron_image_url || null;
+    if (patronTitle) {
       localStorage.setItem(
         'patron_saint',
         JSON.stringify({
-          id: preferences.patronSaintId || preferences.patron_saint_id || 'virgen_carmen',
-          title: preferences.patronTitle || preferences.patron_title || 'Nuestra Señora del Carmen',
-          image_url: preferences.patronImageUrl || preferences.patron_image_url || null,
+          id: patronId,
+          title: patronTitle,
+          image_url: patronImg,
         })
       );
     }
 
     // 2. Restaurar Advocación Mariana
-    if (preferences.marianAdvocationId || preferences.marianTitle) {
+    const marianTitle = preferences.marianTitle || preferences.marian_title;
+    const marianId = preferences.marianAdvocationId || preferences.marian_advocation_id || null;
+    const marianImg = preferences.marianImageUrl || preferences.marian_image_url || null;
+    if (marianTitle) {
       localStorage.setItem(
         'marian_devotion',
         JSON.stringify({
-          id: preferences.marianAdvocationId || preferences.marian_advocation_id || 'virgen_socorro',
-          title: preferences.marianTitle || preferences.marian_title || 'Nuestra Señora del Socorro',
-          image_url: preferences.marianImageUrl || preferences.marian_image_url || null,
+          id: marianId,
+          title: marianTitle,
+          image_url: marianImg,
         })
       );
     }

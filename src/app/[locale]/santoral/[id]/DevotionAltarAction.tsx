@@ -3,16 +3,20 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Shield } from 'lucide-react';
-import { triggerSilentPreferencesBackup } from '@/lib/altarSync';
+import { saveActiveAltarDevotions, triggerSilentPreferencesBackup } from '@/lib/altarSync';
 
 export default function DevotionAltarAction({
+  id,
   title,
   category,
+  imageUrl,
   locale,
   dict
 }: {
+  id?: string;
   title: string;
   category: string;
+  imageUrl?: string | null;
   locale: string;
   dict?: {
     placed_on_altar?: string;
@@ -26,11 +30,15 @@ export default function DevotionAltarAction({
 
   const handlePlaceOnAltar = () => {
     try {
-      if (category === 'mariana') {
-        localStorage.setItem('marian_devotion', title);
-      } else {
-        localStorage.setItem('patron_saint', title);
-      }
+      const type = category === 'mariana' ? 'marian' : 'patron';
+      saveActiveAltarDevotions(type, {
+        id: id || null,
+        title,
+        image_url: imageUrl || null,
+      });
+      try {
+        localStorage.setItem('lumenpax_onboarding_completed', 'true');
+      } catch {}
       triggerSilentPreferencesBackup(500);
     } catch {
       // Navegación en modo incógnito estricto o almacenamiento bloqueado

@@ -114,8 +114,10 @@ export default async function SaintDevotionPage({
 
           {/* Acción para fijar directamente en el Altar personal */}
           <DevotionAltarAction 
+            id={saint.id}
             title={saintTitle} 
             category={saint.category} 
+            imageUrl={saint.image_url || null}
             locale={locale} 
             dict={{
               placed_on_altar: sDict.placed_on_altar,
