@@ -3605,14 +3605,14 @@ export default function AltarClient({
 
                       <div className="relative">
                         <pre className="p-2.5 rounded-xl bg-[#121214] border border-[#27272A] text-xs font-mono text-[#D4AF37] overflow-x-auto whitespace-pre-wrap break-all select-all leading-tight">
-                          {`<iframe src="https://lumenpax.com/${locale}/embed/altar" width="320" height="180" frameborder="0" style="border:none;border-radius:16px;overflow:hidden;" title="LumenPax — Altar Litúrgico"></iframe>`}
+                          {`<iframe src="https://www.lumenpax.org/${locale}/embed/altar" width="320" height="180" frameborder="0" style="border:none;border-radius:16px;overflow:hidden;" title="LumenPax — Altar Litúrgico"></iframe>`}
                         </pre>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => {
-                          const snippet = `<iframe src="https://lumenpax.com/${locale}/embed/altar" width="320" height="180" frameborder="0" style="border:none;border-radius:16px;overflow:hidden;" title="LumenPax — Altar Litúrgico"></iframe>`;
+                          const snippet = `<iframe src="https://www.lumenpax.org/${locale}/embed/altar" width="320" height="180" frameborder="0" style="border:none;border-radius:16px;overflow:hidden;" title="LumenPax — Altar Litúrgico"></iframe>`;
                           navigator.clipboard.writeText(snippet);
                           setEmbedCopied(true);
                           setTimeout(() => setEmbedCopied(false), 3000);
@@ -3622,6 +3622,16 @@ export default function AltarClient({
                         {embedCopied ? <Check size={13} /> : <Copy size={13} />}
                         <span>{embedCopied ? embedLabels.copiedToast : embedLabels.copyBtn}</span>
                       </button>
+
+                      <div className="pt-2 text-center border-t border-[#D4AF37]/20">
+                        <Link
+                          href={`/${locale}/parroquias`}
+                          onClick={() => setMissionOpen(false)}
+                          className="inline-flex items-center gap-1.5 text-xs text-[#78540B] dark:text-[#D4AF37] hover:underline font-semibold"
+                        >
+                          <span>🏛️ Centro para Parroquias y Colegios (Cartelera QR y Widget) →</span>
+                        </Link>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -3856,6 +3866,21 @@ export default function AltarClient({
                   ❓
                 </span>
               </button>
+
+              {/* 3.5. Kit para Parroquias y Colegios */}
+              <Link
+                href={`/${locale}/parroquias`}
+                onClick={() => setSettingsMenuOpen(false)}
+                className="flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-xl bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border border-[#D4AF37]/30 text-xs sm:text-sm text-[#78540B] dark:text-[#D4AF37] font-medium transition-all text-left active:scale-98"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="text-base">🏛️</span>
+                  <span>{locale === 'en' ? 'Parishes & Schools Hub' : 'Parroquias y Colegios'}</span>
+                </div>
+                <span className="text-xs text-[#78540B] dark:text-[#D4AF37] font-mono">
+                  QR ↗
+                </span>
+              </Link>
 
               {/* 4. Selector de Idioma */}
               <div className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">

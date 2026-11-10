@@ -47,7 +47,7 @@ if (fs.existsSync(envPath)) {
   }
 }
 
-const WIKIMEDIA_USER_AGENT = 'LumenPax-App/1.0 (https://lumenpax.com; buzon@lumenpax.com) Node/fetch';
+const WIKIMEDIA_USER_AGENT = 'LumenPax-App/1.0 (https://www.lumenpax.org; buzon@lumenpax.org) Node/fetch';
 const STORAGE_BUCKET = 'sacred_art';
 const FALLBACK_SERVICE_ROLE_KEY =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhubGxlbHl4ZHdlenhtZXZnZHhrIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MTMxNjQwMCwiZXhwIjoyMTA2ODkyNDAwfQ.vk_q7LypGsJExrp9y2l296Npc4ejdDKBS72lGyuVUEs';

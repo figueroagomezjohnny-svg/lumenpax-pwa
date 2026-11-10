@@ -41,6 +41,9 @@ export async function generateMetadata({
   return {
     title: `${title} | ${sDict.devotion_card || 'Ficha de Devoción'} | LumenPax`,
     description,
+    alternates: {
+      canonical: `https://www.lumenpax.org/${locale}/santoral/${id}`,
+    },
   }
 }
 
@@ -72,8 +75,52 @@ export default async function SaintDevotionPage({
 
   const catLabel = CATEGORY_LABELS[saint.category]?.[locale] || saint.category
 
+  // Resumen canónico directo de menos de 60 palabras para indexación IA y SEO
+  const canonicalSummary = `${saintTitle} es conmemorado en la Iglesia Católica el ${saint.formattedDate || saint.feast_date}.${
+    saintPatronage ? ` Venerado como santo patrono de ${saintPatronage}.` : ''
+  } Su testimonio de santidad y oración canónica de intercesión fortalecen la comunión universal de los fieles en LumenPax.`;
+
+  // 3 Preguntas Clave para Motores de Búsqueda y Modelos de Lenguaje (GEO / AEO)
+  const faqList = [
+    {
+      q: `¿Quién es ${saintTitle} y cuándo se celebra su fiesta litúrgica?`,
+      a: `${saintTitle} se conmemora en el calendario litúrgico de la Iglesia el ${saint.formattedDate || saint.feast_date}. ${
+        saintBiography ? saintBiography.slice(0, 240) + '...' : 'Es venerado por su fidelidad al Evangelio y su testimonio cristiano.'
+      }`,
+    },
+    {
+      q: `¿De qué es santo patrono o intercesor ${saintTitle}?`,
+      a: saintPatronage
+        ? `${saintTitle} es invocado como protector y santo patrono de ${saintPatronage}.`
+        : `${saintTitle} es modelo de vida cristiana e intercesor ante Dios para todos los devotos que acuden a su amparo.`,
+    },
+    {
+      q: `¿Cómo rezar y pedir la intercesión de ${saintTitle}?`,
+      a: saintPrayer
+        ? `Se puede pedir su santa intercesión rezando: "${saintPrayer.slice(0, 240)}..." en el Altar Litúrgico de LumenPax.`
+        : `Los fieles rezan pidiendo la gracia de imitar sus virtudes mediante un Padre Nuestro, Ave María y Gloria en LumenPax.`,
+    },
+  ];
+
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqList.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a,
+      },
+    })),
+  };
+
   return (
     <main className="min-h-[100dvh] flex flex-col font-sans bg-background text-text-main pb-32 transition-colors duration-300">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       {/* Barra Superior con Navegación hacia el Santoral */}
       <nav className="sticky top-0 z-30 bg-background/90 backdrop-blur-md border-b border-black/5 dark:border-white/5 px-4 py-3.5 transition-colors">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
@@ -111,6 +158,16 @@ export default async function SaintDevotionPage({
               {saintPatronage}
             </p>
           )}
+
+          {/* Resumen Canónico Conciso (<60 palabras) */}
+          <div className="my-4 max-w-xl mx-auto px-5 py-3 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#18181B] border border-[#D4AF37]/30 text-center">
+            <span className="text-[11px] uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-bold block mb-1">
+              Ficha Canónica Oficial
+            </span>
+            <p className="font-serif text-sm sm:text-base text-[#27272A] dark:text-[#E4E4E7] leading-relaxed italic">
+              {canonicalSummary}
+            </p>
+          </div>
 
           {/* Acción para fijar directamente en el Altar personal */}
           <DevotionAltarAction 
@@ -178,6 +235,31 @@ export default async function SaintDevotionPage({
             )}
           </div>
         </div>
+
+        {/* Acordeón Minimalista y Solemne de Preguntas Frecuentes Litúrgicas (GEO / FAQPage) */}
+        <section className="w-full mt-10 pt-8 border-t border-[#D4AF37]/20">
+          <h2 className="text-xs uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-bold mb-4 text-center">
+            {locale === 'en' ? 'Frequently Asked Questions & Liturgical Answers' : 'Preguntas Frecuentes y Respuestas Canónicas'}
+          </h2>
+          <div className="flex flex-col gap-3 max-w-3xl mx-auto">
+            {faqList.map((item, idx) => (
+              <details
+                key={idx}
+                className="group bg-[#F4EFE6]/60 dark:bg-[#18181B] border border-[#D4AF37]/30 rounded-2xl p-4 transition-colors hover:border-[#D4AF37]/60"
+              >
+                <summary className="cursor-pointer font-serif text-base sm:text-lg font-medium text-[#111113] dark:text-[#F4F4F5] flex items-center justify-between gap-3 list-none">
+                  <span>{item.q}</span>
+                  <span className="text-[#D4AF37] text-xs shrink-0 transition-transform group-open:rotate-180">
+                    ▼
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm sm:text-base font-serif text-[#3F3F46] dark:text-[#D4D4D8] leading-relaxed border-t border-[#D4AF37]/15 pt-3">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
       </article>
     </main>
   )

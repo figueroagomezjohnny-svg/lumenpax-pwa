@@ -6,7 +6,7 @@ if (typeof globalThis.WebSocket === 'undefined') {
   globalThis.WebSocket = class DummyWebSocket {};
 }
 
-export const WIKIMEDIA_USER_AGENT = 'LumenPax-App/1.0 (https://lumenpax.com; buzon@lumenpax.com) Node/fetch';
+export const WIKIMEDIA_USER_AGENT = 'LumenPax-App/1.0 (https://www.lumenpax.org; buzon@lumenpax.org) Node/fetch';
 export const STORAGE_BUCKET = 'sacred_art';
 
 const FALLBACK_SERVICE_ROLE_KEY =

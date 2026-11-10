@@ -50,7 +50,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Solicitar Acreditación y Kit Pastoral",
     btn_copy: "Copiar Solicitud",
     btn_copied: "Solicitud Copiada",
-    footer_notice: "Atención y validación pastoral directa con nuestro equipo eclesial a través de alianzas@lumenpax.com.",
+    footer_notice: "Atención y validación pastoral directa con nuestro equipo eclesial a través de alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Nombre de la Parroquia / Diócesis]",
       fallback_priest: "[Nombre del Sacerdote / Párroco]",
@@ -76,7 +76,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Request Accreditation and Pastoral Kit",
     btn_copy: "Copy Application Email",
     btn_copied: "Application Copied",
-    footer_notice: "Direct pastoral validation and care via alianzas@lumenpax.com.",
+    footer_notice: "Direct pastoral validation and care via alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Parish / Diocese Name]",
       fallback_priest: "[Priest / Pastor Name]",
@@ -102,7 +102,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Solicitar Acreditação e Kit Pastoral",
     btn_copy: "Copiar Solicitação",
     btn_copied: "Solicitação Copiada",
-    footer_notice: "Atendimento e validação pastoral direta através de alianzas@lumenpax.com.",
+    footer_notice: "Atendimento e validação pastoral direta através de alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Nome da Paróquia / Diocese]",
       fallback_priest: "[Nome do Sacerdote / Pároco]",
@@ -128,7 +128,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Richiedi Accreditamento e Kit Pastorale",
     btn_copy: "Copia Richiesta",
     btn_copied: "Richiesta Copiata",
-    footer_notice: "Assistenza e validazione pastorale diretta tramite alianzas@lumenpax.com.",
+    footer_notice: "Assistenza e validazione pastorale diretta tramite alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Nome della Parrocchia / Diocesi]",
       fallback_priest: "[Nome del Sacerdote / Parroco]",
@@ -154,7 +154,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Demander l'Accréditation et le Kit Pastoral",
     btn_copy: "Copier la Demande",
     btn_copied: "Demande Copiée",
-    footer_notice: "Assistance et validation pastorale directe via alianzas@lumenpax.com.",
+    footer_notice: "Assistance et validation pastorale directe via alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Nom de la Paroisse / Diocèse]",
       fallback_priest: "[Nom du Prêtre / Curé]",
@@ -180,7 +180,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Poproś o Akredytację i Zestaw Duszpasterski",
     btn_copy: "Kopiuj Zgłoszenie",
     btn_copied: "Zgłoszenie Skopiowane",
-    footer_notice: "Bezpośrednia opieka i weryfikacja duszpasterska pod adresem alianzas@lumenpax.com.",
+    footer_notice: "Bezpośrednia opieka i weryfikacja duszpasterska pod adresem alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Nazwa Parafii / Diecezji]",
       fallback_priest: "[Imię i Nazwisko Kapłana / Proboszcza]",
@@ -206,7 +206,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Akkreditierung und Pastorales Kit Anfordern",
     btn_copy: "Anfrage Kopieren",
     btn_copied: "Anfrage Kopiert",
-    footer_notice: "Direkte pastorale Begleitung und Prüfung über alianzas@lumenpax.com.",
+    footer_notice: "Direkte pastorale Begleitung und Prüfung über alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Name der Pfarrei / Diözese]",
       fallback_priest: "[Name des Priesters / Pfarrers]",
@@ -232,7 +232,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Humingi ng Akreditasyon at Kagamitang Pastoral",
     btn_copy: "Kopyahin ang Kahilingan",
     btn_copied: "Nakopya ang Kahilingan",
-    footer_notice: "Direktang ugnayan at pagpapatunay sa alianzas@lumenpax.com.",
+    footer_notice: "Direktang ugnayan at pagpapatunay sa alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Pangalan ng Parokya / Diyosesis]",
       fallback_priest: "[Pangalan ng Pari / Kura Paroko]",
@@ -258,7 +258,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "사목 공인 및 목회 키트 신청",
     btn_copy: "신청서 복사",
     btn_copied: "신청서 복사 완료",
-    footer_notice: "alianzas@lumenpax.com을 통해 사목 전담팀과 직접 확인 및 소통하실 수 있습니다.",
+    footer_notice: "alianzas@lumenpax.org을 통해 사목 전담팀과 직접 확인 및 소통하실 수 있습니다.",
     email: {
       fallback_parish: "[본당 또는 교구명]",
       fallback_priest: "[사제 / 주임신부 성명]",
@@ -284,7 +284,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Đăng ký Xác thực & Bộ Công cụ Mục vụ",
     btn_copy: "Sao chép Đơn Đăng ký",
     btn_copied: "Đã sao chép Đơn",
-    footer_notice: "Liên hệ và xác thực mục vụ trực tiếp qua alianzas@lumenpax.com.",
+    footer_notice: "Liên hệ và xác thực mục vụ trực tiếp qua alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Tên Giáo xứ / Giáo phận]",
       fallback_priest: "[Tên Linh mục / Cha sở]",
@@ -310,7 +310,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "അക്രഡിറ്റേഷനും പാസ്റ്ററൽ കിറ്റിനും അപേക്ഷിക്കുക",
     btn_copy: "അപേക്ഷ പകർത്തുക",
     btn_copied: "അപേക്ഷ പകർത്തി",
-    footer_notice: "alianzas@lumenpax.com വഴി നേരിട്ടുള്ള പാസ്റ്ററൽ പരിശോധനയും സഹായവും.",
+    footer_notice: "alianzas@lumenpax.org വഴി നേരിട്ടുള്ള പാസ്റ്ററൽ പരിശോധനയും സഹായവും.",
     email: {
       fallback_parish: "[ഇടവകയുടെ / രൂപതയുടെ പേര്]",
       fallback_priest: "[വൈദികന്റെ / വികാരിയുടെ പേര്]",
@@ -336,7 +336,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Ajukan Akreditasi dan Paket Pastoral",
     btn_copy: "Salin Pengajuan",
     btn_copied: "Pengajuan Disalin",
-    footer_notice: "Layanan dan verifikasi pastoral langsung melalui alianzas@lumenpax.com.",
+    footer_notice: "Layanan dan verifikasi pastoral langsung melalui alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Nama Paroki / Keuskupan]",
       fallback_priest: "[Nama Imam / Pastor Paroki]",
@@ -362,7 +362,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Omba Uidhinishaji na Zana za Kichungaji",
     btn_copy: "Nakili Maombi",
     btn_copied: "Maombi Yamenakiliwa",
-    footer_notice: "Uthibitisho na huduma ya kichungaji ya moja kwa moja kupitia alianzas@lumenpax.com.",
+    footer_notice: "Uthibitisho na huduma ya kichungaji ya moja kwa moja kupitia alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Jina la Parokia / Jimbo]",
       fallback_priest: "[Jina la Padre / Paroko]",
@@ -388,7 +388,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Zatražite Akreditaciju i Pastoralni Komplet",
     btn_copy: "Kopiraj Zahtjev",
     btn_copied: "Zahtjev Kopiran",
-    footer_notice: "Izravna pastoralna provjera i podrška na alianzas@lumenpax.com.",
+    footer_notice: "Izravna pastoralna provjera i podrška na alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Naziv Župe / Biskupije]",
       fallback_priest: "[Ime Svećenika / Župnika]",
@@ -414,7 +414,7 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     btn_submit: "Mande Akreditasyon ak Twous Pastoral",
     btn_copy: "Kopye Demann lan",
     btn_copied: "Demann Kopye",
-    footer_notice: "Sèvis ak verifikasyon pastoral dirèk nan alianzas@lumenpax.com.",
+    footer_notice: "Sèvis ak verifikasyon pastoral dirèk nan alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Non Pawas / Dyosèz la]",
       fallback_priest: "[Non Prèt / Kire a]",
@@ -448,12 +448,12 @@ export default function ParishPastoralKitSection({
     lang: locale.toUpperCase(),
   });
 
-  const mailtoUrl = `mailto:alianzas@lumenpax.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+  const mailtoUrl = `mailto:alianzas@lumenpax.org?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 
   const handleCopyRequest = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard
-        .writeText(`Para: alianzas@lumenpax.com\nAsunto: ${emailSubject}\n\n${emailBody}`)
+        .writeText(`Para: alianzas@lumenpax.org\nAsunto: ${emailSubject}\n\n${emailBody}`)
         .then(() => {
           setCopied(true);
           setTimeout(() => setCopied(false), 2500);

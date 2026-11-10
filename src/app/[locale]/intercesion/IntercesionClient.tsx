@@ -2180,7 +2180,7 @@ export default function IntercesionClient({
 
   // Manejo de compartir intención personal con Palanca Viral segura (?cat=) y testimonio de gracia (?grace=1)
   const handleSharePersonalViral = async (intention: LocalPersonalIntention) => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.lumenpax.org';
     const cleanCat = resolveCategoryKey(intention.category) || 'health';
     const catName = categoryLabels[cleanCat] || categoryLabels.health;
     const isGrace = Boolean(intention.is_granted);
@@ -2248,7 +2248,7 @@ export default function IntercesionClient({
 
   // Manejo de compartir Causa del Mundo o Círculo Cerrado (?id=) con soporte de testimonio de gracia (?grace=1)
   const handleShareById = async (id: string, title: string, isGrace: boolean = false) => {
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.lumenpax.org';
     const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(id)}${isGrace ? '&grace=1' : ''}`;
     let shareText = '';
 
@@ -2723,7 +2723,7 @@ export default function IntercesionClient({
                         <button
                           type="button"
                           onClick={() => {
-                            const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+                            const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.lumenpax.org';
                             const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(cause.id)}`;
                             setQrModalData({
                               isOpen: true,
@@ -3028,7 +3028,7 @@ export default function IntercesionClient({
                           <button
                             type="button"
                             onClick={() => {
-                              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+                              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.lumenpax.org';
                               const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(circle.id)}${isGrace ? '&grace=1' : ''}`;
                               setQrModalData({
                                 isOpen: true,

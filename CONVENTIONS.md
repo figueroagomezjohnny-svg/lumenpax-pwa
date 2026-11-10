@@ -65,7 +65,7 @@ Decisión unánime: Se descartan de forma estricta los estilos de anticuario, mo
   * El aporte voluntario no otorga beneficios funcionales (todos reciben el santuario completo), sino un Reconocimiento Simbólico de Custodio (insignia de gratitud litúrgica en el altar).
   * Selector interactivo de modalidad (Aporte Único vs Aporte Recurrente: Mensual, Trimestral, Semestral, Anual), selector de país con moneda de referencia y botón en estado Beta inactivo.
 - **Mecenazgo y Apadrinamiento de Instituciones Católicas**:
-  * Vía directa para que familias, empresas o fundaciones apadrinen Seminarios, Universidades Católicas, Colegios, Parroquias y Movimientos Juveniles (`alianzas@lumenpax.com`).
+  * Vía directa para que familias, empresas o fundaciones apadrinen Seminarios, Universidades Católicas, Colegios, Parroquias y Movimientos Juveniles (`alianzas@lumenpax.org`).
   * Selector interactivo con instituciones verificadas y opción de registro libre de nuevas instituciones.
 - **Kit Pastoral Exclusivo para Sacerdotes y Diócesis**:
   * Generador inmediato de enlaces parroquiales para WhatsApp y Cartelera Sacra Imprimible con Código QR (`?origen=parroquia&parroquia=...&sacerdote=...`).

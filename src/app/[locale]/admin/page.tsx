@@ -238,6 +238,29 @@ export default function BunkerAdminPage() {
   const [transLoading, setTransLoading] = useState(false);
   const [transSaving, setTransSaving] = useState(false);
 
+  // Notificación IndexNow (Bing, Copilot, ChatGPT Search)
+  const [indexNowLoading, setIndexNowLoading] = useState(false);
+  const [indexNowFeedback, setIndexNowFeedback] = useState<string | null>(null);
+
+  const handleTriggerIndexNow = async () => {
+    setIndexNowLoading(true);
+    setIndexNowFeedback(null);
+    try {
+      const res = await fetch('/api/indexnow', { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        setIndexNowFeedback(`⚡ ¡Éxito! ${data.urlCount} URLs principales en 15 idiomas notificadas a Bing, Copilot y ChatGPT Search.`);
+      } else {
+        setIndexNowFeedback(`⚠️ IndexNow: ${data.message || 'Error al notificar URLs'}`);
+      }
+    } catch {
+      setIndexNowFeedback(`❌ Error de conexión al notificar a IndexNow`);
+    } finally {
+      setIndexNowLoading(false);
+      setTimeout(() => setIndexNowFeedback(null), 8000);
+    }
+  };
+
   // Auto-cierre de Toast
   useEffect(() => {
     if (toast) {
@@ -435,7 +458,7 @@ export default function BunkerAdminPage() {
   };
 
   const getPost2Text = (causeId: string, lang: SupportedLocaleCode): string => {
-    const url = `https://lumenpax.com/${lang}/intercesion?id=${causeId}`;
+    const url = `https://www.lumenpax.org/${lang}/intercesion?id=${causeId}`;
     switch (lang) {
       case 'en':
         return `Join in prayer and light your candle at the Community Altar: ${url}`;
@@ -1244,6 +1267,17 @@ export default function BunkerAdminPage() {
           <div className="flex items-center gap-2.5 flex-wrap">
             <button
               type="button"
+              onClick={handleTriggerIndexNow}
+              disabled={indexNowLoading}
+              className="px-3.5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50 active:scale-98"
+              title="Notificar lote de URLs principales de www.lumenpax.org en 15 idiomas a Bing y ChatGPT Search"
+            >
+              <Zap size={14} className={indexNowLoading ? 'animate-spin' : ''} />
+              <span>{indexNowLoading ? 'Notificando...' : '⚡ Notificar URLs a Bing / ChatGPT (IndexNow)'}</span>
+            </button>
+
+            <button
+              type="button"
               onClick={loadAllData}
               className="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-300 transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Refrescar datos"
@@ -1263,6 +1297,20 @@ export default function BunkerAdminPage() {
             </button>
           </div>
         </header>
+
+        {/* Notificación Feedback de IndexNow */}
+        {indexNowFeedback && (
+          <div className="p-3.5 rounded-xl bg-[#18181B] border border-[#D4AF37]/50 text-xs font-mono text-[#D4AF37] shadow-xl flex items-center justify-between gap-3 animate-in fade-in duration-200">
+            <span>{indexNowFeedback}</span>
+            <button
+              type="button"
+              onClick={() => setIndexNowFeedback(null)}
+              className="text-zinc-400 hover:text-white p-1"
+            >
+              <X size={14} />
+            </button>
+          </div>
+        )}
 
         {/* NAVEGACIÓN PRINCIPAL DE LAS 4 ESTACIONES */}
         <nav className="flex items-center gap-2 border-b border-zinc-800 pb-3 flex-wrap">
@@ -1704,7 +1752,7 @@ export default function BunkerAdminPage() {
                   <span>Emisión Solemne de Llaves de Custodia</span>
                 </h2>
                 <p className="text-xs text-zinc-400 mt-1 max-w-xl">
-                  Genera llaves oficiales para sacerdotes de parroquia o bienhechores del santuario para responder formalmente desde buzon@lumenpax.com.
+                  Genera llaves oficiales para sacerdotes de parroquia o bienhechores del santuario para responder formalmente desde buzon@lumenpax.org.
                 </p>
               </div>
 
@@ -1713,7 +1761,7 @@ export default function BunkerAdminPage() {
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
                   <h3 className="text-xs font-bold text-[#F4F4F5] uppercase tracking-wider">
-                    Función Principal — Ministerio Sacerdotal (Validación Humana vía buzon@lumenpax.com)
+                    Función Principal — Ministerio Sacerdotal (Validación Humana vía buzon@lumenpax.org)
                   </h3>
                 </div>
 
@@ -1816,7 +1864,7 @@ export default function BunkerAdminPage() {
 
                   <div>
                     <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
-                      Plantilla Oficial para buzon@lumenpax.com
+                      Plantilla Oficial para buzon@lumenpax.org
                     </label>
                     <pre className="p-4 rounded-xl bg-black/60 border border-zinc-800 text-xs font-sans text-zinc-300 whitespace-pre-wrap leading-relaxed select-all">
                       {generatedKeyResult.emailTemplate}

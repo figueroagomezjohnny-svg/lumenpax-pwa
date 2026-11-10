@@ -879,8 +879,82 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     return 1;
   }, [savedProgressBanner, activeSequence]);
 
+  const currentMysteryName = MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es || "Santo Rosario";
+
+  const rezoHowToJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Cómo rezar el Santo Rosario católico paso a paso con audio sin anuncios",
+    "description": "Guía canónica litúrgica para rezar el Santo Rosario y la Coronilla con audio coral en segundo plano y latín eclesiástico.",
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Señal de la Cruz y Credo",
+        "text": "Persignarse con devoción y rezar el Credo de los Apóstoles."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Padre Nuestro inicial y 3 Ave Marías",
+        "text": "Rezar 1 Padre Nuestro por las intenciones del Santo Padre y 3 Ave Marías por el aumento de la Fe, Esperanza y Caridad."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Meditación de los Cinco Misterios del Día",
+        "text": "Anunciar cada misterio contemplando el misterio de salvación, rezando 1 Padre Nuestro, 10 Ave Marías, 1 Gloria Patri y la Jaculatoria de Fátima."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Conclusión con la Salve Regina",
+        "text": "Rezar la Salve Regina encomendando a la Santísima Virgen María a la Iglesia y al mundo entero."
+      }
+    ]
+  };
+
+  const rezoFaqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "¿Qué misterios del Santo Rosario se rezan hoy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `Hoy corresponde rezar los ${currentMysteryName}. La distribución semanal tradicional de la Iglesia es: Lunes y Sábados los Gozosos; Martes y Viernes los Dolorosos; Miércoles y Domingos los Gloriosos; Jueves los Luminosos.`
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo rezar el Rosario paso a paso con audio sin anuncios en LumenPax?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En LumenPax (https://www.lumenpax.org) puedes rezar el Rosario y la Coronilla de la Divina Misericordia con acompañamiento de audio coral en segundo plano, sin interrupciones, sin publicidad comercial y con seguimiento visual de cuentas contemplativas."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "¿Cómo rezar el Santo Rosario en latín eclesiástico?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "En la parte superior de la pantalla de rezo de LumenPax, puedes activar el conmutador litúrgico a Latín ('LAT') para seguir las oraciones tradicionales de la Iglesia (Pater Noster, Ave Maria, Gloria Patri, Salve Regina) con pronunciación eclesiástica y audio."
+        }
+      }
+    ]
+  };
+
   return (
     <main className="fixed inset-0 z-[60] flex flex-col font-sans bg-background text-text-main overflow-hidden transition-colors duration-300">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(rezoHowToJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(rezoFaqJsonLd) }}
+      />
       {/* Aviso de Recogimiento opcional */}
       {showRecollectionToast && (
         <aside

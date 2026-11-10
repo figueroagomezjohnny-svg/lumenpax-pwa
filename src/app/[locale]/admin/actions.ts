@@ -307,13 +307,13 @@ LLAVE PARROQUIAL: ${key}
 Privilegio: Ministerio Sacerdotal & Parroquias (Invitaciones Fraternas Ilimitadas y Kit de Cartelera QR)
 
 Instrucciones para activar su Altar Parroquial:
-1. Ingrese desde su dispositivo a: https://lumenpax.com/es/ajustes
+1. Ingrese desde su dispositivo a: https://www.lumenpax.org/es/ajustes
 2. En la sección «Restaurar mi Altar», introduzca su llave: ${key}
 3. Su Altar quedará respaldado anónimamente y dispondrá de invitaciones ilimitadas y afiches con código QR para bendecir a feligreses y enfermos de su comunidad.
 
 En comunión fraterna de oraciones,
 Equipo de Custodios de LumenPax
-buzon@lumenpax.com`;
+buzon@lumenpax.org`;
 
     return {
       success: true,
@@ -367,13 +367,13 @@ LLAVE DE CUSTODIO: ${key}
 Privilegio: Custodio de Honor (Invitaciones Fraternas Ilimitadas)
 
 Instrucciones de activación:
-1. Ingrese a https://lumenpax.com/es/ajustes
+1. Ingrese a https://www.lumenpax.org/es/ajustes
 2. En la sección «Restaurar mi Altar», introduzca su llave: ${key}
 3. Su Altar quedará respaldado y podrá crear Círculos Cerrados de Oración y compartir invitaciones sin límites con sus seres queridos.
 
 En comunión de oraciones,
 Equipo de Custodios de LumenPax
-buzon@lumenpax.com`;
+buzon@lumenpax.org`;
 
     return {
       success: true,

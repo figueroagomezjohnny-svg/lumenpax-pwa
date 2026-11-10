@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import SantoralClient from './SantoralClient';
 import { getDailyLiturgy } from '@/lib/liturgy';
@@ -12,6 +13,19 @@ import {
 import { getDictionary } from '../dictionaries';
 
 export const revalidate = 3600;
+
+export async function generateMetadata({ params }: { params?: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = params ? await params : { locale: 'es' };
+  return {
+    title: locale === 'en' ? 'Liturgical Saints Calendar (366 Days) | LumenPax' : 'Santoral Litúrgico y Devocional Católico (366 Días) | LumenPax',
+    description: locale === 'en' 
+      ? 'Comprehensive liturgical Catholic saints calendar with canonical biographies, patronages, and intercession prayers.'
+      : 'Santoral católico litúrgico completo de 366 días con hagiografías canónicas, patronazgos y oraciones de intercesión.',
+    alternates: {
+      canonical: `https://www.lumenpax.org/${locale}/santoral`,
+    },
+  };
+}
 
 export default async function SantoralPage({ params }: { params?: Promise<{ locale: string }> }) {
   const { locale } = params ? await params : { locale: 'es' };
@@ -48,17 +62,58 @@ export default async function SantoralPage({ params }: { params?: Promise<{ loca
   // enviando al fondo de la lista las fechas de los meses que ya transcurrieron en el año en curso.
   const initialSaints = sortSaintsChronologically(rawSaints, localDateInfo.mmdd);
 
+  const todayTitle = todaySaint?.title || 'Santo del Día';
+  const todayFeast = todaySaint?.formattedDate || localDateInfo.mmdd;
+  const todayPatronage = todaySaint?.patronage || '';
+
+  const santoralFaqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": `¿Qué santo se celebra hoy en la Iglesia Católica?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `Hoy la Iglesia Católica celebra a ${todayTitle} (${todayFeast}). ${todayPatronage ? `Es patrono de ${todayPatronage}.` : ''}`
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `¿Cuántos santos están registrados en el Santoral de LumenPax?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `LumenPax integra un santoral canónico perpetuo de 366 días de cobertura litúrgica total, accesible 100% offline y sin anuncios en https://www.lumenpax.org/${locale}/santoral.`
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `¿Cómo pedir la intercesión de los santos en LumenPax?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `Cada ficha hagiográfica contiene la oración oficial de intercesión de la Iglesia y permite entronizar la imagen del santo en el Altar Litúrgico personal con cirio de 7 días.`
+        }
+      }
+    ]
+  };
+
   return (
-    <SantoralClient 
-      country={country} 
-      liturgy={liturgy} 
-      initialSaints={initialSaints} 
-      initialTodaySaint={todaySaint}
-      isInitialExternal={false}
-      locale={locale} 
-      todayMMDD={localDateInfo.mmdd}
-      userTimezone={userTimezone}
-      dict={dict}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(santoralFaqJsonLd) }}
+      />
+      <SantoralClient 
+        country={country} 
+        liturgy={liturgy} 
+        initialSaints={initialSaints} 
+        initialTodaySaint={todaySaint}
+        isInitialExternal={false}
+        locale={locale} 
+        todayMMDD={localDateInfo.mmdd}
+        userTimezone={userTimezone}
+        dict={dict}
+      />
+    </>
   );
 }

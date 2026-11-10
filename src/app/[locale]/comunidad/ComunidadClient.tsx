@@ -1340,7 +1340,7 @@ export default function ComunidadClient({
           ) : (
             filteredMyIntentionsList.map((item, index) => {
               const { title: displayTitle, description: displayText } = resolveLocalizedIntention(item, locale);
-              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.lumenpax.org';
               const intentionTitle = displayTitle || displayText || 'Intención de oración';
               const shareUrl = `${origin}/${locale}/comunidad?id=${item.id}`;
               const shareTitle = dict.Community?.share_title || 'LumenPax — Cadena de Oración';
@@ -1414,7 +1414,7 @@ export default function ComunidadClient({
             filteredCommunityList.map((item, index) => {
               const { title: displayTitle, description: displayText } = resolveLocalizedIntention(item, locale);
               const isGrace = Boolean(item.is_granted || grantedIds.includes(item.id) || item.category_key === 'thanksgiving');
-              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://lumenpax.com';
+              const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.lumenpax.org';
               const intentionTitle = displayTitle || displayText || 'Intención de oración';
               const shareUrl = `${origin}/${locale}/comunidad?id=${item.id}${isGrace ? '&grace=1' : ''}`;
               const shareTitle = isGrace ? 'LumenPax — 🕊️ Acción de Gracias' : (dict.Community?.share_title || 'LumenPax — Cadena de Oración');

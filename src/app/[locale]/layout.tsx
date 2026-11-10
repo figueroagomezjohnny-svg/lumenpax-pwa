@@ -6,6 +6,7 @@ import AppState from "@/components/AppState";
 import AppleExperienceBanner from "@/components/AppleExperienceBanner";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { getDictionary } from "./dictionaries";
+import { SUPPORTED_LOCALES } from "@/i18n";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -89,10 +90,43 @@ export async function generateMetadata({
   const { locale } = await params;
   const meta = METADATA_BY_LOCALE[locale] || METADATA_BY_LOCALE.es;
 
+  const hreflangLanguages: Record<string, string> = {};
+  for (const loc of SUPPORTED_LOCALES) {
+    hreflangLanguages[loc] = `https://www.lumenpax.org/${loc}`;
+  }
+  hreflangLanguages["x-default"] = "https://www.lumenpax.org/es";
+
   return {
+    metadataBase: new URL("https://www.lumenpax.org"),
     title: meta.title,
     description: meta.description,
     manifest: "/manifest.json",
+    alternates: {
+      canonical: `https://www.lumenpax.org/${locale}`,
+      languages: hreflangLanguages,
+    },
+    openGraph: {
+      title: meta.title,
+      description: meta.description,
+      url: `https://www.lumenpax.org/${locale}`,
+      siteName: "LumenPax",
+      locale: locale,
+      type: "website",
+      images: [
+        {
+          url: "/icons/icon-512.png",
+          width: 512,
+          height: 512,
+          alt: "LumenPax — Altar Litúrgico Católico Digital",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.description,
+      images: ["/icons/icon-512.png"],
+    },
     icons: {
       icon: [
         { url: "/favicon.ico" },
@@ -111,8 +145,15 @@ export async function generateMetadata({
       "apple-mobile-web-app-capable": "yes",
     },
     robots: {
-      index: false,
-      follow: false,
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
   };
 }

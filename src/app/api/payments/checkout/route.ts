@@ -38,7 +38,7 @@ export async function POST(request: Request) {
       request.headers.get('origin') ||
       (forwardedHost ? `https://${forwardedHost}` : null) ||
       process.env.NEXT_PUBLIC_APP_URL ||
-      'https://lumenpax.com';
+      'https://www.lumenpax.org';
 
     const orderId = `LP_${cleanUserToken}_${Date.now()}`;
     const orderDescription = `LumenPax Custodio - Plan Único (15 Llaves) | token:${cleanUserToken}`;

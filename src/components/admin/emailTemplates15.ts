@@ -2401,6 +2401,74 @@ Sekretarya pou Ede Pawas yo · LumenPax`,
 /**
  * Función Generadora Inteligente de Correspondencia Bilingüe en 15 Idiomas
  */
+// ============================================================================
+// BLOQUE DE REGALO PASTORAL INSTITUCIONAL (15 IDIOMAS)
+// Widget Litúrgico <iframe> + Generador de Cartelera QR Parroquial
+// ============================================================================
+
+export const PASTORAL_GIFT_BLOCK: Record<SupportedLocale, { text: string; textEs: string }> = {
+  es: {
+    text: `\n\n--- 🎁 Regalo Litúrgico para su Institución o Parroquia ---\n• Widget gratuito para su web: https://www.lumenpax.org/es/embed/altar\n• Generador de cartelera con Código QR para el templo: https://www.lumenpax.org/es/parroquias\n• Altar litúrgico oficial: https://www.lumenpax.org/es`,
+    textEs: `\n\n--- 🎁 Regalo Litúrgico para su Institución o Parroquia ---\n• Widget gratuito para su web: https://www.lumenpax.org/es/embed/altar\n• Generador de cartelera con Código QR para el templo: https://www.lumenpax.org/es/parroquias\n• Altar litúrgico oficial: https://www.lumenpax.org/es`,
+  },
+  en: {
+    text: `\n\n--- 🎁 Liturgical Gift for your Community or School ---\n• Free embeddable widget for your website: https://www.lumenpax.org/en/embed/altar\n• Printable QR noticeboard poster generator: https://www.lumenpax.org/en/parroquias\n• Official digital altar: https://www.lumenpax.org/en`,
+    textEs: `\n\n--- 🎁 Regalo Litúrgico para su Institución o Parroquia ---\n• Widget gratuito para su web: https://www.lumenpax.org/en/embed/altar\n• Generador de cartelera con Código QR para el templo: https://www.lumenpax.org/en/parroquias\n• Altar litúrgico oficial: https://www.lumenpax.org/en`,
+  },
+  pt: {
+    text: `\n\n--- 🎁 Presente Litúrgico para a sua Paróquia ou Instituição ---\n• Widget gratuito para o seu site: https://www.lumenpax.org/pt/embed/altar\n• Gerador de cartaz com Código QR para a igreja: https://www.lumenpax.org/pt/parroquias\n• Altar litúrgico oficial: https://www.lumenpax.org/pt`,
+    textEs: `\n\n--- 🎁 Presente Litúrgico (tradução em português): Widget e Cartaz QR adicionados.`,
+  },
+  it: {
+    text: `\n\n--- 🎁 Dono Liturgico per la vostra Parrocchia o Scuola ---\n• Widget gratuito per il vostro sito web: https://www.lumenpax.org/it/embed/altar\n• Generatore di locandine con QR Code per la chiesa: https://www.lumenpax.org/it/parroquias\n• Altare liturgico ufficiale: https://www.lumenpax.org/it`,
+    textEs: `\n\n--- 🎁 Dono Liturgico (traduzione in italiano): Widget e Locandina QR.`,
+  },
+  fr: {
+    text: `\n\n--- 🎁 Cadeau Liturgique pour votre Communauté ---\n• Widget gratuit pour votre site internet : https://www.lumenpax.org/fr/embed/altar\n• Générateur d'affiches avec QR Code pour l'église : https://www.lumenpax.org/fr/parroquias\n• Sanctuaire liturgique officiel : https://www.lumenpax.org/fr`,
+    textEs: `\n\n--- 🎁 Cadeau Liturgique (traduction en français): Widget et Affiche QR.`,
+  },
+  pl: {
+    text: `\n\n--- 🎁 Dar Liturgiczny dla Waszej Parafii i Szkoły ---\n• Darmowy widżet na stronę internetową: https://www.lumenpax.org/pl/embed/altar\n• Generator plakatów z kodem QR do gabloty parafialnej: https://www.lumenpax.org/pl/parroquias\n• Oficjalny ołtarz liturgiczny: https://www.lumenpax.org/pl`,
+    textEs: `\n\n--- 🎁 Dar Liturgiczny (tłumaczenie po polsku): Widżet i Plakat QR.`,
+  },
+  de: {
+    text: `\n\n--- 🎁 Liturgisches Geschenk für Ihre Pfarrei oder Schule ---\n• Kostenloses Widget für Ihre Internetseite: https://www.lumenpax.org/de/embed/altar\n• QR-Code Aushang-Generator für den Kircheneingang: https://www.lumenpax.org/de/parroquias\n• Offizieller digitaler Altar: https://www.lumenpax.org/de`,
+    textEs: `\n\n--- 🎁 Liturgisches Geschenk (deutsche Übersetzung): Widget und QR-Aushang.`,
+  },
+  tl: {
+    text: `\n\n--- 🎁 Liturhikong Regalo para sa Inyong Pamayanan ---\n• Libreng widget para sa inyong website: https://www.lumenpax.org/tl/embed/altar\n• Generator ng poster na may QR Code para sa simbahan: https://www.lumenpax.org/tl/parroquias\n• Opisyal na altar: https://www.lumenpax.org/tl`,
+    textEs: `\n\n--- 🎁 Liturhikong Regalo (Tagalog): Widget at Poster QR.`,
+  },
+  ml: {
+    text: `\n\n--- 🎁 നിങ്ങളുടെ ഇടവകയ്ക്കായുള്ള സഭാ ഉപഹാരം ---\n• വെബ്സൈറ്റിനായുള്ള സൗജന്യ വിഡ്ജറ്റ്: https://www.lumenpax.org/ml/embed/altar\n• പള്ളി നോട്ടീസ് ബോർഡിനായുള്ള ക്യുആർ പോസ്റ്റർ: https://www.lumenpax.org/ml/parroquias\n• ഔദ്യോഗിക ബലിപീഠം: https://www.lumenpax.org/ml`,
+    textEs: `\n\n--- 🎁 സഭാ ഉപഹാരം (Malayalam): Widget & QR Poster.`,
+  },
+  id: {
+    text: `\n\n--- 🎁 Hadiah Liturgis untuk Paroki atau Komunitas Anda ---\n• Widget gratis untuk situs web Anda: https://www.lumenpax.org/id/embed/altar\n• Generator poster dengan Kode QR untuk gereja: https://www.lumenpax.org/id/parroquias\n• Altar liturgis resmi: https://www.lumenpax.org/id`,
+    textEs: `\n\n--- 🎁 Hadiah Liturgis (Bahasa Indonesia): Widget & Poster QR.`,
+  },
+  vi: {
+    text: `\n\n--- 🎁 Món Quà Phụng Vụ Dành Cho Giáo Xứ ---\n• Tiện ích nhúng miễn phí cho trang web: https://www.lumenpax.org/vi/embed/altar\n• Trình tạo áp phích có mã QR cho nhà thờ: https://www.lumenpax.org/vi/parroquias\n• Bàn thờ phụng vụ chính thức: https://www.lumenpax.org/vi`,
+    textEs: `\n\n--- 🎁 Món Quà Phụng Vụ (Tiếng Việt): Widget & Áp phích QR.`,
+  },
+  ko: {
+    text: `\n\n--- 🎁 본당 및 교육기관을 위한 전례 선물 ---\n• 홈페이지용 무료 임베드 위젯: https://www.lumenpax.org/ko/embed/altar\n• 성당 게시판용 QR 코드 포스터 생성기: https://www.lumenpax.org/ko/parroquias\n• 공식 디지털 전례 제대: https://www.lumenpax.org/ko`,
+    textEs: `\n\n--- 🎁 전례 선물 (한국어): 위젯 및 QR 포스터 링크 추가됨.`,
+  },
+  sw: {
+    text: `\n\n--- 🎁 Zawadi ya Kiliturujia kwa Parokia Yenu ---\n• Widget ya bure kwa tovuti yenu: https://www.lumenpax.org/sw/embed/altar\n• Mtengenezaji wa bango lenye QR Code kwa ajili ya kanisa: https://www.lumenpax.org/sw/parroquias\n• Madhabahu rasmi ya kidijitali: https://www.lumenpax.org/sw`,
+    textEs: `\n\n--- 🎁 Zawadi ya Kiliturujia (Kiswahili): Widget & Bango la QR.`,
+  },
+  hr: {
+    text: `\n\n--- 🎁 Liturgijski Dar za Vašu Župu ili Školu ---\n• Besplatni widget za vašu web stranicu: https://www.lumenpax.org/hr/embed/altar\n• Izrada plakata s QR kodom za crkvu: https://www.lumenpax.org/hr/parroquias\n• Službeni liturgijski oltar: https://www.lumenpax.org/hr`,
+    textEs: `\n\n--- 🎁 Liturgijski Dar (Hrvatski): Widget i Župni QR Plakat.`,
+  },
+  ht: {
+    text: `\n\n--- 🎁 Kado Litijik pou Pawas oswa Kominote w la ---\n• Widget gratis pou sit entènèt ou: https://www.lumenpax.org/ht/embed/altar\n• Dèlko afich ak Kòd QR pou legliz la: https://www.lumenpax.org/ht/parroquias\n• Lotèl litijik ofisyèl: https://www.lumenpax.org/ht`,
+    textEs: `\n\n--- 🎁 Kado Litijik (Kreyòl Ayisyen): Widget ak Afich QR.`,
+  },
+};
+
 export function generateCorrespondenceEmail(params: {
   mode: EmailMode;
   templateId?: Modo1TemplateId;
@@ -2469,6 +2537,11 @@ export function generateCorrespondenceEmail(params: {
     finalBody += `\n\n--- En referencia a su comunicación previa ---\n${quotePreview}`;
     finalBodyEs += `\n\n--- En referencia a su comunicación previa ---\n${quotePreview}`;
   }
+
+  // Inclusión automática del Regalo Pastoral Institucional (Widget iframe + Cartelera QR Parroquial)
+  const pastoralGift = PASTORAL_GIFT_BLOCK[lang] || PASTORAL_GIFT_BLOCK.es;
+  finalBody += pastoralGift.text;
+  finalBodyEs += pastoralGift.textEs;
 
   return {
     subject: template.subject,

@@ -66,7 +66,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Solicitar Información o Postular Mecenazgo",
     btn_copy: "Copiar Correo de Solicitud",
     btn_copied: "Solicitud Copiada",
-    footer_notice: "Atención directa con nuestro equipo eclesial a través de alianzas@lumenpax.com.",
+    footer_notice: "Atención directa con nuestro equipo eclesial a través de alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Seminario Mayor / Menor",
       university: "Universidad Católica",
@@ -119,7 +119,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Request Information or Apply for Patronage",
     btn_copy: "Copy Request Email",
     btn_copied: "Request Copied",
-    footer_notice: "Direct ecclesial coordination with our team at alianzas@lumenpax.com.",
+    footer_notice: "Direct ecclesial coordination with our team at alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Major / Minor Seminary",
       university: "Catholic University",
@@ -172,7 +172,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Solicitar Informações ou Inscrever Mecenato",
     btn_copy: "Copiar E-mail de Solicitação",
     btn_copied: "Solicitação Copiada",
-    footer_notice: "Atendimento direto com nossa equipe eclesial em alianzas@lumenpax.com.",
+    footer_notice: "Atendimento direto com nossa equipe eclesial em alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Seminário Maior / Menor",
       university: "Universidade Católica",
@@ -225,7 +225,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Richiedi Informazioni o Proponi Mecenatismo",
     btn_copy: "Copia Email di Richiesta",
     btn_copied: "Richiesta Copiata",
-    footer_notice: "Assistenza diretta con la nostra segreteria ecclesiale all'indirizzo alianzas@lumenpax.com.",
+    footer_notice: "Assistenza diretta con la nostra segreteria ecclesiale all'indirizzo alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Seminario Maggiore / Minore",
       university: "Università Cattolica",
@@ -278,7 +278,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Demander des Renseignements ou Déposer une Candidature",
     btn_copy: "Copier le Courriel de Demande",
     btn_copied: "Demande Copiée",
-    footer_notice: "Contact direct avec notre secrétariat ecclésial à alianzas@lumenpax.com.",
+    footer_notice: "Contact direct avec notre secrétariat ecclésial à alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Grand / Petit Séminaire",
       university: "Université Catholique",
@@ -331,7 +331,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Zapytaj o Informacje lub Zgłoś Mecenat",
     btn_copy: "Kopiuj Treść Wiadomości",
     btn_copied: "Zgłoszenie Skopiowane",
-    footer_notice: "Bezpośredni kontakt z naszym zespołem kościelnym pod adresem alianzas@lumenpax.com.",
+    footer_notice: "Bezpośredni kontakt z naszym zespołem kościelnym pod adresem alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Wyższe / Niższe Seminarium Duchowne",
       university: "Uniwersytet Katolicki",
@@ -384,7 +384,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Informationen Anfordern oder Mäzenatentum Beantragen",
     btn_copy: "Anfrage-E-Mail Kopieren",
     btn_copied: "Anfrage Kopiert",
-    footer_notice: "Direkter Kontakt zu unserem kirchlichen Team unter alianzas@lumenpax.com.",
+    footer_notice: "Direkter Kontakt zu unserem kirchlichen Team unter alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Priesterseminar (Großes / Kleines)",
       university: "Katholische Universität",
@@ -437,7 +437,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Humingi ng Impormasyon o Mag-alok ng Pagtangkilik",
     btn_copy: "Kopyahin ang Liham ng Kahilingan",
     btn_copied: "Nakopya ang Kahilingan",
-    footer_notice: "Direktang ugnayan sa aming pangkat pansimbahan sa alianzas@lumenpax.com.",
+    footer_notice: "Direktang ugnayan sa aming pangkat pansimbahan sa alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Mataas / Mababang Seminaryo",
       university: "Pamantasang Katoliko",
@@ -490,7 +490,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "정보 요청 및 기관 후원 신청",
     btn_copy: "신청 이메일 복사",
     btn_copied: "신청 내용 복사됨",
-    footer_notice: "alianzas@lumenpax.com을 통해 교회 전담팀과 직접 소통하실 수 있습니다.",
+    footer_notice: "alianzas@lumenpax.org을 통해 교회 전담팀과 직접 소통하실 수 있습니다.",
     institution_types: {
       seminary: "대신학교 / 소신학교",
       university: "가톨릭 대학교",
@@ -543,7 +543,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Yêu cầu Thông tin hoặc Đăng ký Bảo trợ",
     btn_copy: "Sao chép Thư Yêu cầu",
     btn_copied: "Đã sao chép Thư",
-    footer_notice: "Liên hệ trực tiếp với ban mục vụ giáo hội tại alianzas@lumenpax.com.",
+    footer_notice: "Liên hệ trực tiếp với ban mục vụ giáo hội tại alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Đại / Tiểu Chủng viện",
       university: "Đại học Công giáo",
@@ -596,7 +596,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "വിവരങ്ങൾ ചോദിക്കുക അല്ലെങ്കിൽ സ്പോൺസർഷിപ്പ് അപേക്ഷിക്കുക",
     btn_copy: "അപേക്ഷാ ഇമെയിൽ പകർത്തുക",
     btn_copied: "അപേക്ഷ പകർത്തി",
-    footer_notice: "alianzas@lumenpax.com വഴി ഞങ്ങളുടെ സഭാ ടീമുമായി നേരിട്ട് ബന്ധപ്പെടാം.",
+    footer_notice: "alianzas@lumenpax.org വഴി ഞങ്ങളുടെ സഭാ ടീമുമായി നേരിട്ട് ബന്ധപ്പെടാം.",
     institution_types: {
       seminary: "മേജർ / മൈനർ സെമിനാരി",
       university: "കത്തോലിക്കാ സർവകലാശാല",
@@ -649,7 +649,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Minta Informasi atau Ajukan Kedermawanan",
     btn_copy: "Salin Surel Pengajuan",
     btn_copied: "Pengajuan Disalin",
-    footer_notice: "Layanan langsung bersama tim gerejawi kami melalui alianzas@lumenpax.com.",
+    footer_notice: "Layanan langsung bersama tim gerejawi kami melalui alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Seminari Tinggi / Menengah",
       university: "Universitas Katolik",
@@ -702,7 +702,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Omba Maelezo au Wasilisha Ufadhili",
     btn_copy: "Nakili Barua Pepe ya Maombi",
     btn_copied: "Maombi Yamenakiliwa",
-    footer_notice: "Mawasiliano ya moja kwa moja na timu yetu ya kikanisa kupitia alianzas@lumenpax.com.",
+    footer_notice: "Mawasiliano ya moja kwa moja na timu yetu ya kikanisa kupitia alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Seminari Kuu / Ndogo",
       university: "Chuo Kikuu cha Kikatoliki",
@@ -755,7 +755,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Zatražite Informacije ili Prijavite Mecenatstvo",
     btn_copy: "Kopiraj E-poštu Zahtjeva",
     btn_copied: "Zahtjev Kopiran",
-    footer_notice: "Izravna crkvena koordinacija s našim timom na alianzas@lumenpax.com.",
+    footer_notice: "Izravna crkvena koordinacija s našim timom na alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Bogoslovno / Malo Sjemenište",
       university: "Katoličko Sveučilište",
@@ -808,7 +808,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
     btn_sponsor_general: "Mande Enfòmasyon oswa Aplike pou Mesena",
     btn_copy: "Kopye Imèl Demann lan",
     btn_copied: "Demann Kopye",
-    footer_notice: "Kontak dirèk avèk ekip eklezyal nou an nan alianzas@lumenpax.com.",
+    footer_notice: "Kontak dirèk avèk ekip eklezyal nou an nan alianzas@lumenpax.org.",
     institution_types: {
       seminary: "Gran / Ti Seminè",
       university: "Inivèsite Katolik",
@@ -1019,12 +1019,12 @@ export default function MecenazgoInstitucionalSection({
         lang: locale.toUpperCase(),
       });
 
-  const mailtoUrl = `mailto:alianzas@lumenpax.com?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
+  const mailtoUrl = `mailto:alianzas@lumenpax.org?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(emailBody)}`;
 
   const handleCopyRequest = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       navigator.clipboard
-        .writeText(`Para: alianzas@lumenpax.com\nAsunto: ${emailSubject}\n\n${emailBody}`)
+        .writeText(`Para: alianzas@lumenpax.org\nAsunto: ${emailSubject}\n\n${emailBody}`)
         .then(() => {
           setCopied(true);
           setTimeout(() => setCopied(false), 2500);

@@ -83,7 +83,7 @@ export default function ShareButton({
       }
 
       // Asegurar URL absoluta
-      const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
+      const origin = typeof window !== "undefined" ? window.location.origin : "https://www.lumenpax.org";
       const finalUrl = targetUrl.startsWith("http")
         ? targetUrl
         : `${origin}${targetUrl.startsWith("/") ? "" : "/"}${targetUrl}`;

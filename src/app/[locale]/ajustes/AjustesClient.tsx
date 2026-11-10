@@ -942,7 +942,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo generar la llave.");
 
-      const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
+      const origin = typeof window !== "undefined" ? window.location.origin : "https://www.lumenpax.org";
       const url = `${origin}/${locale}/invitacion?key=${data.key}`;
       const poolSuffix = pool === "family_fixed" ? " (Familiar)" : pool === "provisional_45d" ? " (45 Días)" : "";
       const text = "Te comparto una llave de custodia para acompañar este altar en oración:";
@@ -1529,7 +1529,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     <ShareButton
                       title={t.shareTitle}
                       text={t.shareMessage}
-                      url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
+                      url={`${typeof window !== "undefined" ? window.location.origin : "https://www.lumenpax.org"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
                       onShareStart={() => handlePrepareShareKey()}
                       fallbackMessage={t.shareFallbackCopied}
                       disabled={isSharing || availableKeys <= 0}
@@ -1545,7 +1545,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     <button
                       type="button"
                       onClick={() => {
-                        const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
+                        const origin = typeof window !== "undefined" ? window.location.origin : "https://www.lumenpax.org";
                         const inviteUrl = `${origin}/${locale}/invitacion?key=${activeCustodioKey || ""}`;
                         setQrModalData({
                           isOpen: true,
@@ -1679,7 +1679,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       <ShareButton
                         title={t.shareTitle}
                         text={t.shareMessage}
-                        url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
+                        url={`${typeof window !== "undefined" ? window.location.origin : "https://www.lumenpax.org"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
                         onShareStart={() => handlePrepareShareKey("family_fixed")}
                         fallbackMessage={t.shareFallbackCopied}
                         disabled={isSharing || fixedAvailable <= 0}
@@ -1691,7 +1691,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       <button
                         type="button"
                         onClick={() => {
-                          const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
+                          const origin = typeof window !== "undefined" ? window.location.origin : "https://www.lumenpax.org";
                           const inviteUrl = `${origin}/${locale}/invitacion?key=${activeCustodioKey || ""}`;
                           setQrModalData({
                             isOpen: true,
@@ -1736,7 +1736,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       <ShareButton
                         title={t.shareTitle}
                         text={t.shareMessage}
-                        url={`${typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
+                        url={`${typeof window !== "undefined" ? window.location.origin : "https://www.lumenpax.org"}/${locale}/invitacion?key=${activeCustodioKey || ""}`}
                         onShareStart={() => handlePrepareShareKey("provisional_45d")}
                         fallbackMessage={t.shareFallbackCopied}
                         disabled={isSharing || provisionalAvailable <= 0}
@@ -1748,7 +1748,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       <button
                         type="button"
                         onClick={() => {
-                          const origin = typeof window !== "undefined" ? window.location.origin : "https://lumenpax.com";
+                          const origin = typeof window !== "undefined" ? window.location.origin : "https://www.lumenpax.org";
                           const inviteUrl = `${origin}/${locale}/invitacion?key=${activeCustodioKey || ""}`;
                           setQrModalData({
                             isOpen: true,
@@ -2019,6 +2019,13 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               className="text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors font-semibold"
             >
               {cDict.legal_stewardship_link || "Aviso Legal & Sostenimiento"}
+            </Link>{" "}
+            <span className="opacity-60">•</span>{" "}
+            <Link
+              href={`/${locale}/parroquias`}
+              className="text-[#78530D] dark:text-[#E5C158] hover:underline underline-offset-4 transition-colors font-semibold"
+            >
+              🏛️ Kit Parroquias & Colegios
             </Link>
           </p>
         </footer>

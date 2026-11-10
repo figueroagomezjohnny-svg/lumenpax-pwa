@@ -40,7 +40,7 @@ function exportMorningPrayerIcs(timeHHMM: string = "07:00") {
 
   const summary = "LumenPax — Oración de la Mañana";
   const description =
-    "Consagra tu día al Señor en tu Santuario Digital Católico (https://lumenpax.com).";
+    "Consagra tu día al Señor en tu Santuario Digital Católico (https://www.lumenpax.org).";
 
   const icsContent = [
     "BEGIN:VCALENDAR",
@@ -49,14 +49,14 @@ function exportMorningPrayerIcs(timeHHMM: string = "07:00") {
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    `UID:lumenpax-morning-${Date.now()}@lumenpax.com`,
+    `UID:lumenpax-morning-${Date.now()}@lumenpax.org`,
     `DTSTAMP:${formatIcsTime(now)}`,
     `DTSTART:${formatIcsTime(eventDate)}`,
     `DTEND:${formatIcsTime(endDate)}`,
     "RRULE:FREQ=DAILY;INTERVAL=1",
     `SUMMARY:${summary}`,
     `DESCRIPTION:${description}`,
-    "URL:https://lumenpax.com",
+    "URL:https://www.lumenpax.org",
     "STATUS:CONFIRMED",
     "BEGIN:VALARM",
     "TRIGGER:-PT5M",

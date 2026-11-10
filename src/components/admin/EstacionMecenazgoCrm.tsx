@@ -40,6 +40,7 @@ import {
   type Modo2ResponseStrategy,
   generateCorrespondenceEmail
 } from "@/components/admin/emailTemplates15";
+import InstitutionalSignatureGenerator from "./InstitutionalSignatureGenerator";
 
 // Búsquedas pre-traducidas en 15 idiomas para prospección institucional
 const SEARCH_QUERIES_BY_LANG: Record<string, {
@@ -945,6 +946,10 @@ export default function EstacionMecenazgoCrm() {
           </div>
         </div>
       </section>
+
+      {/* GENERADOR DE FIRMA INSTITUCIONAL HTML ("SELLO DE VIGILIA EN VIVO") */}
+      <InstitutionalSignatureGenerator />
+
       {/* SUB-MÓDULO D: EMISOR Y GENERADOR OFICIAL DE KIT PASTORAL          */}
       {/* (Cartelera Imprimible con QR Sagrado y Enlace Parroquial)        */}
       {/* ================================================================= */}

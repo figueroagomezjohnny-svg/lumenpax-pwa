@@ -1,3 +1,0 @@
-# LumenPax - Altar Litúrgico Digital
-User-agent: *
-Allow: /
