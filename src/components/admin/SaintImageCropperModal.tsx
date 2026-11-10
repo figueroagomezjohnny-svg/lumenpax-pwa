@@ -21,6 +21,7 @@ import {
   X,
   Sparkles,
 } from 'lucide-react';
+import { formatSaintTitle } from '@/lib/saints';
 
 export interface SaintImageCropperModalProps {
   isOpen: boolean;
@@ -306,7 +307,7 @@ export default function SaintImageCropperModal({
             </DialogTitle>
           </div>
           <p className="text-xs text-zinc-400 text-left mt-1">
-            Ajusta el encuadre exacto para <strong className="text-white">{saint.canonical_name}</strong> ({saint.feast_date}). Arrastra con el ratón o dedo para centrar el rostro, halo o reliquia sagrada.
+            Ajusta el encuadre exacto para <strong className="text-white">{formatSaintTitle(saint.canonical_name, 'es')}</strong> ({saint.feast_date}). Arrastra con el ratón o dedo para centrar el rostro, halo o reliquia sagrada.
           </p>
         </DialogHeader>
 

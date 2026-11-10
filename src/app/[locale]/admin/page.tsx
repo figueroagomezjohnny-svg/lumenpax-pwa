@@ -1977,7 +1977,7 @@ export default function BunkerAdminPage() {
                                 )}
                               </div>
                               <h4 className="text-sm font-serif font-bold text-[#F4F4F5] truncate mt-1">
-                                <SearchHighlight text={saint.canonical_name} query={saintsSearch} />
+                                <SearchHighlight text={formatSaintTitle(saint.canonical_name, locale)} query={saintsSearch} />
                               </h4>
 
                               {/* Herramientas Rápidas de Curaduría de Imágenes */}

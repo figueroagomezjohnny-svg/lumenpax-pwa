@@ -400,6 +400,38 @@ function getReverseSaintMap(): Map<string, Record<string, string>> {
         }
       }
     }
+
+    // Indexar exhaustivamente el catálogo canónico perpetuo de los 366 días (15 idiomas con prefijos oficiales)
+    for (const item of CANONICAL_SAINTS_366) {
+      const full: Record<string, string> = { es: item.titles?.es || item.canonical_name, ...item.titles };
+      
+      // Indexar por canonical_name latino/oficial
+      REVERSE_SAINT_MAP.set(item.canonical_name.toLowerCase(), full);
+
+      // Indexar variantes sin Sanctus/Sancta o con Sanctus/Sancta
+      const normLatin = item.canonical_name
+        .replace(/^(Sanctus|Sancta|Sancti|Sanctae|Beatus|Beata|Beati)\s+/i, '')
+        .trim().toLowerCase();
+      if (normLatin && !REVERSE_SAINT_MAP.has(normLatin)) {
+        REVERSE_SAINT_MAP.set(normLatin, full);
+      }
+
+      // Indexar por cada traducción en los 15 idiomas
+      if (item.titles) {
+        for (const title of Object.values(item.titles)) {
+          if (title && typeof title === 'string') {
+            REVERSE_SAINT_MAP.set(title.toLowerCase(), full);
+            const strippedTitle = title
+              .replace(/^(San |Santa |Santo |Santos |Santas |Beato |Beata |Beatos |Saint |Sainte |Saints |São |Święty |Święta |Hl\.)\s+/i, '')
+              .trim().toLowerCase();
+            if (strippedTitle && !REVERSE_SAINT_MAP.has(strippedTitle)) {
+              REVERSE_SAINT_MAP.set(strippedTitle, full);
+            }
+          }
+        }
+      }
+    }
+
     const socorroEntry = KNOWN_SAINT_NAMES['Nuestra Señora del Socorro'];
     if (socorroEntry) {
       const full = { es: 'Nuestra Señora del Socorro', ...socorroEntry };
@@ -424,14 +456,39 @@ export function formatSaintTitle(title?: string | null, locale: string = 'es'): 
   const trimmed = title.trim()
 
   const map = getReverseSaintMap();
-  const matched = map.get(trimmed.toLowerCase());
+  
+  // 1. Búsqueda directa
+  let matched = map.get(trimmed.toLowerCase());
+
+  // 2. Normalización de prefijos latinos del Martirologio Romano al español canónico
+  const latinNormalized = trimmed
+    .replace(/^Sanctus\s+/i, 'San ')
+    .replace(/^Sancta\s+/i, 'Santa ')
+    .replace(/^Sancti\s+/i, 'Santos ')
+    .replace(/^Sanctae\s+/i, 'Santas ')
+    .replace(/^Beatus\s+/i, 'Beato ')
+    .replace(/^Beata\s+/i, 'Beata ')
+    .replace(/^Beati\s+/i, 'Beatos ');
+
+  if (!matched && latinNormalized !== trimmed) {
+    matched = map.get(latinNormalized.toLowerCase());
+  }
+
+  // 3. Búsqueda sin prefijos devocionales
+  if (!matched) {
+    const stripped = trimmed
+      .replace(/^(Sanctus|Sancta|Sancti|Sanctae|Beatus|Beata|Beati|San|Santa|Santo|Santos|Santas|Saint|Sainte|Saints|São|Święty|Święta|Hl\.)\s+/i, '')
+      .trim().toLowerCase();
+    matched = map.get(stripped);
+  }
+
   if (matched) {
     const localized = matched[locale];
     if (localized) return localized;
     if (locale === 'es') return matched.es;
   }
 
-  if (locale === 'es') return trimmed
+  if (locale === 'es') return latinNormalized;
 
   const PREFIX_REPLACEMENTS: Record<string, Array<{ pattern: RegExp; replacement: string }>> = {
     en: [
