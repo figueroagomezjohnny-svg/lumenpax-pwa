@@ -421,10 +421,13 @@ export async function getAdminTelemetryAction(): Promise<{
   }
 
   try {
-    // 1. Cirios activos
+    // 1. Cirios activos (filtrando expirados no perpetuos)
+    const nowIso = new Date().toISOString();
     const { count: candlesCount } = await supabaseAdmin
       .from('candles')
-      .select('*', { count: 'exact', head: true });
+      .select('*', { count: 'exact', head: true })
+      .eq('is_active', true)
+      .or(`is_perpetual.eq.true,expires_at.gt.${nowIso}`);
 
     // 2. Suma de oraciones en intenciones
     const { data: prayersData } = await supabaseAdmin
@@ -479,6 +482,60 @@ export async function getAdminTelemetryAction(): Promise<{
   } catch (err: unknown) {
     console.error('[Admin] Excepción en getAdminTelemetryAction:', err);
     return { success: false, error: 'Error al recopilar métricas anónimas' };
+  }
+}
+
+/**
+ * Server Action para reiniciar la telemetría, métricas y contadores de LumenPax.
+ */
+export async function resetAdminTelemetryAction(): Promise<{
+  success: boolean;
+  error?: string;
+  message?: string;
+}> {
+  const isAuthorized = await verifyAdminSession();
+  if (!isAuthorized) {
+    return { success: false, error: 'Acceso no autorizado al búnker administrativo.' };
+  }
+
+  try {
+    // 1. Eliminar métricas diarias acumuladas
+    const { error: dmErr } = await supabaseAdmin
+      .from('daily_metrics')
+      .delete()
+      .neq('country_code', 'DUMMY_NEVER_MATCH');
+
+    if (dmErr) {
+      console.error('[Admin] Error reseteando daily_metrics:', dmErr);
+    }
+
+    // 2. Eliminar cirios en el altar
+    const { error: cErr } = await supabaseAdmin
+      .from('candles')
+      .delete()
+      .neq('id', '00000000-0000-0000-0000-000000000000');
+
+    if (cErr) {
+      console.error('[Admin] Error reseteando candles:', cErr);
+    }
+
+    // 3. Resetear el contador de oraciones en las intenciones
+    const { error: intErr } = await supabaseAdmin
+      .from('intentions')
+      .update({ prayers_count: 0 })
+      .neq('id', '00000000-0000-0000-0000-000000000000');
+
+    if (intErr) {
+      console.error('[Admin] Error reseteando prayers_count en intentions:', intErr);
+    }
+
+    return {
+      success: true,
+      message: '✓ Telemetría y contadores reiniciados exitosamente a cero.',
+    };
+  } catch (err: unknown) {
+    console.error('[Admin] Excepción en resetAdminTelemetryAction:', err);
+    return { success: false, error: 'Error al reiniciar la telemetría.' };
   }
 }
 

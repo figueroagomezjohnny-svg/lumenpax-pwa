@@ -15,6 +15,7 @@ import {
   generatePastoralKeyAction,
   generateCustodianKeyAction,
   getAdminTelemetryAction,
+  resetAdminTelemetryAction,
   createSaintDevotionAction,
   upsertSaintTranslationAction,
   type IntentionItemAdmin,
@@ -266,6 +267,30 @@ export default function BunkerAdminPage() {
       setTelemetry(res.data);
     }
   }, []);
+
+  const handleResetTelemetry = async () => {
+    if (
+      !confirm(
+        '¿Deseas reiniciar toda la telemetría, métricas históricas y contadores de oración a cero?\n\nEsta acción limpiará los registros de daily_metrics y reiniciará los contadores de cirios y oraciones acumuladas.'
+      )
+    ) {
+      return;
+    }
+    setTelemetryLoading(true);
+    try {
+      const res = await resetAdminTelemetryAction();
+      if (res.success) {
+        setToast({ type: 'success', message: res.message || '✓ Telemetría reiniciada a cero.' });
+        await loadTelemetry();
+      } else {
+        setToast({ type: 'error', message: res.error || 'Error al reiniciar telemetría.' });
+      }
+    } catch {
+      setToast({ type: 'error', message: 'Error de conexión al reiniciar la telemetría.' });
+    } finally {
+      setTelemetryLoading(false);
+    }
+  };
 
   const loadSaints = useCallback(async () => {
     setSaintsLoading(true);
@@ -1837,6 +1862,41 @@ export default function BunkerAdminPage() {
             {/* Sub-pestaña A: Telemetría */}
             {subTabStation4 === 'telemetria' && (
               <div className="space-y-6">
+                {/* Barra de Acciones de Telemetría */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-[#18181B] border border-zinc-800 rounded-2xl">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#F4F4F5] uppercase tracking-wider flex items-center gap-2">
+                      <BarChart3 size={16} className="text-[#D4AF37]" />
+                      <span>Telemetría y Métricas en Tiempo Real</span>
+                    </h3>
+                    <p className="text-xs text-zinc-400 mt-0.5">
+                      Contadores agregados anónimos de oración, cirios y custodios del Altar.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => loadTelemetry()}
+                      disabled={telemetryLoading}
+                      className="px-3.5 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                      title="Refrescar métricas"
+                    >
+                      <RefreshCw size={13} className={telemetryLoading ? 'animate-spin' : ''} />
+                      <span>Actualizar</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleResetTelemetry}
+                      disabled={telemetryLoading}
+                      className="px-3.5 py-2 bg-red-950/30 hover:bg-red-950/60 text-red-300 border border-red-800/60 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                      title="Reiniciar todos los contadores de telemetría a cero"
+                    >
+                      <Trash2 size={13} />
+                      <span>Reiniciar Telemetría</span>
+                    </button>
+                  </div>
+                </div>
+
                 {/* Tarjetas de Métricas */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-5">
