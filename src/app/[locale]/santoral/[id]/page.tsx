@@ -260,6 +260,23 @@ export default async function SaintDevotionPage({
             ))}
           </div>
         </section>
+
+        {/* Enlace sutil para correcciones o patronos comunitarios */}
+        <div className="w-full text-center mt-12 pt-6 border-t border-black/10 dark:border-white/10">
+          <a
+            href={`mailto:buzon@lumenpax.org?subject=${encodeURIComponent(`Corrección o Patrono: ${saintTitle}`)}`}
+            className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-[#78530D] dark:hover:text-[#E5C158] underline decoration-dotted transition-colors inline-block"
+          >
+            {sDict.report_saint_fix || "¿Notas algún detalle por corregir o falta el patrono de tu comunidad? Avísanos aquí"}
+          </a>
+        </div>
+
+        {/* Memoria local para acceso rápido de continuación */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{localStorage.setItem('lumenpax_last_viewed_saint',JSON.stringify({id:${JSON.stringify(saint.id)},title:${JSON.stringify(saintTitle)},date:${JSON.stringify(saint.feast_date)}}));}catch(e){}`
+          }}
+        />
       </article>
     </main>
   )

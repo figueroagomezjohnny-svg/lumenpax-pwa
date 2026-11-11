@@ -37,6 +37,8 @@ export interface ClosedCircleItem {
   is_global_cause: boolean;
   is_granted?: boolean;
   reports_count?: number;
+  author?: string;
+  participants?: Array<{ name: string; role?: string }>;
 }
 
 const FALLBACK_GLOBAL_CAUSES: Record<string, Array<{
@@ -543,16 +545,28 @@ export async function getJoinedCirclesAction(ids: string[]): Promise<ClosedCircl
   try {
     const { data, error } = await supabaseAdmin
       .from('intentions')
-      .select('id, category_key, title, description, prayers_count, candles_count, created_at, is_public, is_global_cause, translations_json')
+      .select('id, category_key, title, description, prayers_count, candles_count, created_at, is_public, is_global_cause, author, translations_json')
       .in('id', cleanIds)
       .eq('is_public', false);
 
     if (error || !data) return [];
 
     return data.map((item) => {
+      const trans = item.translations_json && typeof item.translations_json === 'object'
+        ? (item.translations_json as Record<string, unknown>)
+        : null;
       const isGranted =
         item.category_key === 'thanksgiving' ||
-        Boolean(item.translations_json && typeof item.translations_json === 'object' && (item.translations_json as Record<string, unknown>).is_granted);
+        Boolean(trans?.is_granted);
+
+      const rawParticipants = Array.isArray(trans?.participants)
+        ? (trans!.participants as Array<{ name: string; role?: string }>)
+        : [];
+      const participants = rawParticipants.length > 0
+        ? rawParticipants
+        : item.author
+        ? [{ name: item.author }]
+        : [];
 
       return {
         id: item.id,
@@ -565,6 +579,8 @@ export async function getJoinedCirclesAction(ids: string[]): Promise<ClosedCircl
         is_public: false,
         is_global_cause: false,
         is_granted: isGranted,
+        author: item.author || undefined,
+        participants,
       };
     });
   } catch (err) {
@@ -699,6 +715,12 @@ export async function createClosedCircleAction(input: {
   }
 
   try {
+    const authorName = input.author && input.author.trim() ? input.author.trim() : null;
+    const transJson: Record<string, unknown> = {};
+    if (authorName) {
+      transJson.participants = [{ name: authorName, role: 'fundador', at: new Date().toISOString() }];
+    }
+
     const { data, error } = await supabaseAdmin
       .from('intentions')
       .insert([
@@ -712,6 +734,8 @@ export async function createClosedCircleAction(input: {
           is_global_cause: false,
           prayers_count: 1,
           candles_count: 1,
+          author: authorName,
+          translations_json: authorName ? transJson : null,
         },
       ])
       .select('id, created_at')
@@ -736,6 +760,8 @@ export async function joinPrayerCommitAction(input: {
   id: string;
   type: 'cirio' | 'rosario' | 'novena';
   user_token?: string;
+  participant_name?: string;
+  participant_role?: string;
 }): Promise<{ success: boolean; newPrayersCount?: number; newCandlesCount?: number; error?: string }> {
   const { id, type } = input;
   if (!id) return { success: false, error: 'ID requerido' };
@@ -748,7 +774,7 @@ export async function joinPrayerCommitAction(input: {
   try {
     const { data: current, error: getError } = await supabaseAdmin
       .from('intentions')
-      .select('prayers_count, candles_count')
+      .select('prayers_count, candles_count, translations_json')
       .eq('id', id)
       .maybeSingle();
 
@@ -759,12 +785,27 @@ export async function joinPrayerCommitAction(input: {
     const nextPrayers = (current.prayers_count || 0) + 1;
     const nextCandles = type === 'cirio' ? (current.candles_count || 0) + 1 : (current.candles_count || 1);
 
+    const updates: Record<string, unknown> = {
+      prayers_count: nextPrayers,
+      candles_count: nextCandles,
+    };
+
+    if (input.participant_name && input.participant_name.trim()) {
+      const pName = input.participant_name.trim();
+      const pRole = input.participant_role ? input.participant_role.trim() : undefined;
+      const existingTrans = (current.translations_json && typeof current.translations_json === 'object')
+        ? { ...(current.translations_json as Record<string, unknown>) }
+        : {};
+      const currentParticipants = Array.isArray(existingTrans.participants)
+        ? [...existingTrans.participants]
+        : [];
+      currentParticipants.push({ name: pName, role: pRole, at: new Date().toISOString() });
+      updates.translations_json = { ...existingTrans, participants: currentParticipants };
+    }
+
     const { error: updateError } = await supabaseAdmin
       .from('intentions')
-      .update({
-        prayers_count: nextPrayers,
-        candles_count: nextCandles,
-      })
+      .update(updates)
       .eq('id', id);
 
     if (updateError) {

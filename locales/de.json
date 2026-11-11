@@ -21,7 +21,13 @@
     "daily_status_copied": "Bild heruntergeladen und bereit zum Teilen!",
     "daily_status_mode_community": "Gebetskette",
     "daily_status_cta_line1": "🕯️ ENTFINDE DEINE KERZE ODER BETE DEN ROSENKRANZ",
-    "daily_status_cta_line2": "Kostenlos, ohne Registrierung und ohne Werbung auf:"
+    "daily_status_cta_line2": "Kostenlos, ohne Registrierung und ohne Werbung auf:",
+    "post_lighting_circle_invite": "Betest du für jemanden aus deiner Familie oder Gemeinschaft? Verwandle dieses Anliegen in eine Gebetskapelle und teile sie, damit andere ihre Kerze neben deiner entzünden.",
+    "post_lighting_circle_btn": "🕯️ Gebetskapelle gründen",
+    "design_monastic": "Monastisch Klassisch",
+    "design_modern": "Zeitgenössisch Licht / Editorial",
+    "mode_jaculatory": "Lateinische Stoßgebete",
+    "mode_vigil": "Meine Aktive Gebetswache"
   },
   "Nav": {
     "altar": "Altar",
@@ -82,7 +88,11 @@
     "testimony_btn": "Zeugnis",
     "invite_to_pray_btn": "Zum Gebet einladen",
     "declare_grace_btn": "Gnade bezeugen",
-    "grace_granted_badge": "✓ Gnade empfangen"
+    "grace_granted_badge": "✓ Gnade empfangen",
+    "relay_share_msg": "Ich habe meine Kerze in unserer Gebetskapelle entzündet: „{title}“. Bete mit und entzünde deine Kerze auf {url}",
+    "grace_declared_msg": "✨ Gebetserhörung! Wir danken Gott, dass Er unser Gebet in der Kapelle erhört hat: „{title}“. Zeugnis auf {url}",
+    "declare_grace_action": "✨ Gebetserhörung / Danksagung verkünden",
+    "candle_lit_by": "Kerze entzündet von"
   },
   "Categories": {
     "church_mission": "Für die Kirche, Priester und Bischöfe",
@@ -138,7 +148,15 @@
     "prefix_our_lady": "Unsere Liebe Frau",
     "prefix_virgin": "Jungfrau",
     "prefix_blessed_m": "Sel.",
-    "prefix_blessed_f": "Sel."
+    "prefix_blessed_f": "Sel.",
+    "filter_all": "Alle",
+    "filter_health": "Gesundheit & Kranke",
+    "filter_family": "Familie & Heim",
+    "filter_work": "Arbeit & Lebensunterhalt",
+    "filter_studies": "Studium & Seelenfrieden",
+    "filter_causes": "Aussichtslose Anliegen",
+    "continue_reading": "Dort fortsetzen, wo du aufgehört hast",
+    "report_saint_fix": "Fehlt der Patron deiner Gemeinde oder ist ein Detail zu korrigieren? Teile es uns hier mit"
   },
   "Custody": {
     "title": "Hüterschaft & Sostenimiento",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Informationen anfordern oder Patenschaft anmelden ]",
     "pastoral_kit_title": "Pastorales Kit für Priester und Pfarreien",
     "pastoral_kit_desc": "Erstellen Sie WhatsApp-Einladungslinks und druckbare Aushänge mit QR-Code für den Schaukasten.",
-    "pastoral_kit_btn": "Druckfähigen Aushang ansehen"
+    "pastoral_kit_btn": "Druckfähigen Aushang ansehen",
+    "voluntary_support_btn": "🕯️ Ich möchte dieses Heiligtum freiwillig unterstützen",
+    "beta_foundational_notice": "LumenPax ist ein freies, werbefreies und 100 % privates Heiligtum, getragen von einer betenden Gemeinschaft von Hütern. Wir befinden uns derzeit in der grundlegenden Beta-Version, sodass alle spirituellen Werkzeuge und Ressourcen für alle 100 % frei und offen sind. Freiwillige Beiträge und die Bestätigung von Hütern werden demnächst direkt in der App ohne invasive Zahlungsdienstleister freigeschaltet. Anregungen richten Sie bitte an buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Rosenkranz mit Chor-Audio abspielen",

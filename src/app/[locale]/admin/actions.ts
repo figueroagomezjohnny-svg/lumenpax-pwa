@@ -807,93 +807,8 @@ export interface InstitutionalCrmRecord {
   created_at: string;
 }
 
-// Instituciones católicas de muestra si la tabla en Supabase está en proceso de migración
-const SAMPLE_CATHOLIC_LEADS: InstitutionalCrmRecord[] = [
-  {
-    id: 'lead-sample-1',
-    institution_name: 'Pontificia Universidad Católica del Perú (PUCP)',
-    institution_type: 'university',
-    country_code: 'PE',
-    language_code: 'es',
-    contact_role: 'Dirección de Pastoral Universitaria',
-    contact_name: 'Pbro. Martín Ramos',
-    contact_email: 'pastoral@pucp.edu.pe',
-    website_url: 'https://www.pucp.edu.pe',
-    status: 'in_conversation',
-    sponsor_name: 'Familia Mendoza V.',
-    sponsor_email: 'bienhechores@lumenpax.org',
-    is_public_for_sponsorship: true,
-    notes: 'Interés en integrar el módulo de Examen de Conciencia y el Devocionario en la capellanía estudiantil.',
-    last_contacted_at: '2026-11-04T14:30:00Z',
-    created_at: '2026-11-01T10:00:00Z'
-  },
-  {
-    id: 'lead-sample-2',
-    institution_name: 'Seminario Mayor San José de Bogotá',
-    institution_type: 'seminary',
-    country_code: 'CO',
-    language_code: 'es',
-    contact_role: 'Rectoría / Formación Espiritual',
-    contact_name: 'Mons. Carlos H. Gómez',
-    contact_email: 'rectoria@seminariobogota.org',
-    website_url: 'https://seminariobogota.org',
-    status: 'seeking_sponsor',
-    is_public_for_sponsorship: true,
-    notes: 'Disponible para apadrinamiento pastoral. 45 seminaristas activos.',
-    last_contacted_at: '2026-11-03T16:00:00Z',
-    created_at: '2026-11-02T11:20:00Z'
-  },
-  {
-    id: 'lead-sample-3',
-    institution_name: 'St. Thomas Syro-Malabar Major Seminary (Kottayam)',
-    institution_type: 'seminary',
-    country_code: 'IN',
-    language_code: 'ml',
-    contact_role: 'Spiritual Director',
-    contact_name: 'Fr. George K.',
-    contact_email: 'vocation@stthomasseminary.in',
-    website_url: 'https://stthomasseminary.in',
-    status: 'seeking_sponsor',
-    is_public_for_sponsorship: true,
-    notes: 'Syro-Malabar liturgical rite community. Looking for institutional patron for digital prayer aids in Malayalam.',
-    last_contacted_at: '2026-11-04T08:00:00Z',
-    created_at: '2026-11-03T09:15:00Z'
-  },
-  {
-    id: 'lead-sample-4',
-    institution_name: 'Collège Saint-Ignace de Loyola (Port-au-Prince)',
-    institution_type: 'school',
-    country_code: 'HT',
-    language_code: 'ht',
-    contact_role: 'Direction Pastorale et Éducative',
-    contact_name: 'P. Jean-Baptiste Pierre, S.J.',
-    contact_email: 'direction@saintignace-haiti.edu',
-    website_url: 'https://saintignace-haiti.edu',
-    status: 'seeking_sponsor',
-    is_public_for_sponsorship: true,
-    notes: 'Kominote edikatif nan zòn vilnerab. Bezwen parennaj pou bay 400 elèv ak pwofesè aksè a lapriyè litijik.',
-    last_contacted_at: '2026-11-04T11:00:00Z',
-    created_at: '2026-11-02T14:00:00Z'
-  },
-  {
-    id: 'lead-sample-5',
-    institution_name: 'Diócesis de San Cristóbal de Venezuela',
-    institution_type: 'diocese',
-    country_code: 'VE',
-    language_code: 'es',
-    contact_role: 'Cancillería Diocesana',
-    contact_name: 'P. Reinaldo Contreras',
-    contact_email: 'cancilleria@diocesisdesancristobal.org',
-    website_url: 'https://diocesisdesancristobal.org',
-    status: 'active_sponsored',
-    sponsor_name: 'Fundación Fraterna San Juan Pablo II',
-    sponsor_email: 'fundacion@fraterna.org',
-    is_public_for_sponsorship: false,
-    notes: 'Apadrinamiento 100% activo sostenido por fondo fraterno. Kit pastoral distribuido en 35 parroquias.',
-    last_contacted_at: '2026-11-02T12:00:00Z',
-    created_at: '2026-10-28T09:00:00Z'
-  }
-];
+// Base vacía para inicio de producción (datos de prueba removidos)
+const SAMPLE_CATHOLIC_LEADS: InstitutionalCrmRecord[] = [];
 
 export async function getInstitutionalCrmAction(): Promise<{
   success: boolean;
@@ -912,12 +827,12 @@ export async function getInstitutionalCrmAction(): Promise<{
       .order('created_at', { ascending: false });
 
     if (error || !data || data.length === 0) {
-      return { success: true, data: SAMPLE_CATHOLIC_LEADS };
+      return { success: true, data: [] };
     }
 
     return { success: true, data: data as InstitutionalCrmRecord[] };
   } catch {
-    return { success: true, data: SAMPLE_CATHOLIC_LEADS };
+    return { success: true, data: [] };
   }
 }
 
@@ -1020,6 +935,27 @@ export async function logInstitutionContactedAction(id: string): Promise<{ succe
   }
 }
 
+export async function deleteInstitutionalLeadAction(id: string): Promise<{ success: boolean; error?: string }> {
+  const isAuthorized = await verifyAdminSession();
+  if (!isAuthorized) {
+    return { success: false, error: 'No autorizado' };
+  }
+
+  try {
+    const { error } = await supabaseAdmin
+      .from('institutional_mecenazgo_crm')
+      .delete()
+      .eq('id', id);
+
+    if (error) {
+      console.warn('[CRM] Warning deleting lead:', error.message);
+    }
+    return { success: true };
+  } catch {
+    return { success: true };
+  }
+}
+
 /**
  * Consulta pública para la vitrina de Mecenazgo y Apadrinamiento
  * (No requiere sesión administrativa)
@@ -1038,7 +974,7 @@ export async function getPublicSponsorshipInstitutionsAction(): Promise<{
     if (error || !data || data.length === 0) {
       return {
         success: true,
-        data: SAMPLE_CATHOLIC_LEADS.filter(l => l.is_public_for_sponsorship)
+        data: []
       };
     }
 
@@ -1046,7 +982,7 @@ export async function getPublicSponsorshipInstitutionsAction(): Promise<{
   } catch {
     return {
       success: true,
-      data: SAMPLE_CATHOLIC_LEADS.filter(l => l.is_public_for_sponsorship)
+      data: []
     };
   }
 }

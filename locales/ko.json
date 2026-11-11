@@ -21,7 +21,13 @@
     "daily_status_copied": "이미지가 다운로드되었으며 공유할 준비가 되었습니다!",
     "daily_status_mode_community": "기도 고리",
     "daily_status_cta_line1": "🕯️ 봉헌초를 켜거나 오디오 묵주기도를 바치세요",
-    "daily_status_cta_line2": "회원가입과 광고 없이 100% 무료 제공:"
+    "daily_status_cta_line2": "회원가입과 광고 없이 100% 무료 제공:",
+    "post_lighting_circle_invite": "가족이나 공동체를 위해 기도하시나요? 이 지향을 가족 기도처로 전환하고 공유하여 함께 촛불을 밝힐 수 있도록 초대하세요.",
+    "post_lighting_circle_btn": "🕯️ 가족 기도처 만들기",
+    "design_monastic": "수도원 클래식",
+    "design_modern": "현대적 감성 / 빛",
+    "mode_jaculatory": "라틴어 화살기도",
+    "mode_vigil": "나의 활성 철야 기도"
   },
   "Nav": {
     "altar": "제대",
@@ -82,7 +88,11 @@
     "testimony_btn": "은총 증언",
     "invite_to_pray_btn": "기도에 초대하기",
     "declare_grace_btn": "은총 응답 선포",
-    "grace_granted_badge": "✓ 응답받은 은총"
+    "grace_granted_badge": "✓ 응답받은 은총",
+    "relay_share_msg": "우리의 비밀 기도처 «{title}»에 촛불을 밝혔습니다. 함께 기도하며 당신의 촛불도 켜주세요: {url}",
+    "grace_declared_msg": "✨ 은총 응답! 우리 기도처 «{title}»의 기도를 들어주신 하느님께 감사드립니다. 은총 증언: {url}",
+    "declare_grace_action": "✨ 은총 응답 선포 / 감사 기도",
+    "candle_lit_by": "촛불을 밝힌 이:"
   },
   "Categories": {
     "church_mission": "교회와 사제 및 주교들을 위하여",
@@ -138,7 +148,15 @@
     "prefix_our_lady": "성모",
     "prefix_virgin": "동정녀",
     "prefix_blessed_m": "복자",
-    "prefix_blessed_f": "복녀"
+    "prefix_blessed_f": "복녀",
+    "filter_all": "전체",
+    "filter_health": "건강과 환자",
+    "filter_family": "가정과 가족",
+    "filter_work": "직업과 생계",
+    "filter_studies": "학업과 마음의 평화",
+    "filter_causes": "불가능한 지향",
+    "continue_reading": "마지막으로 읽던 곳 이어보기",
+    "report_saint_fix": "수정할 부분이나 본당 주보성인이 빠져 있나요? 이곳으로 알려주세요"
   },
   "Custody": {
     "title": "성소 수호 & 후원",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ 후원 안내 요청 및 결연 신청 ]",
     "pastoral_kit_title": "사제 및 본당/교구를 위한 전용 사목 키트",
     "pastoral_kit_desc": "본당 단체 대화방용 초대 링크와 성당 게시판용 맞춤형 QR 코드가 포함된 인쇄용 성화를 즉시 생성합니다.",
-    "pastoral_kit_btn": "인쇄용 포스터 보기"
+    "pastoral_kit_btn": "인쇄용 포스터 보기",
+    "voluntary_support_btn": "🕯️ 이 성소를 자발적으로 후원하고 싶습니다",
+    "beta_foundational_notice": "루멘팍스는 기도하는 수호자 공동체가 유지하는 광고 없는 100% 비공개 무료 성소입니다. 현재 기초 베타 버전으로 모든 영적 도구와 자료가 누구에게나 100% 무료로 열려 있습니다. 자발적 후원은 곧 앱 내에서 직접 활성화될 예정입니다. 의견이나 문의는 buzon@lumenpax.org로 보내주세요."
   },
   "Rosary": {
     "play_choral": "합창 오디오로 묵주기도 재생",

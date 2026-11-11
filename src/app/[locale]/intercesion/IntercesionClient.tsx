@@ -27,6 +27,7 @@ import SearchFeedbackBar from '@/components/SearchFeedbackBar';
 import SearchHighlight from '@/components/SearchHighlight';
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 import { useScrollLock } from '@/lib/scrollLock';
+import { triggerTactileFeedback } from '@/lib/haptics';
 import { getClientUserToken } from '@/lib/altarSync';
 import {
   GlobalCauseItem,
@@ -45,6 +46,8 @@ export interface IntercesionClientProps {
   initialGlobalCauses: GlobalCauseItem[];
   viralCat?: string;
   viralId?: string;
+  initialCreateCircle?: boolean;
+  initialCircleTitle?: string;
 }
 
 export interface LocalPersonalIntention {
@@ -109,6 +112,42 @@ export const GRACE_BTN_TEXT: Record<string, { declare: string; declared: string 
   sw: { declare: 'Shuhudia Neema', declared: '✓ Neema Imepokelewa' },
   hr: { declare: 'Posvjedoči Milost', declared: '✓ Milost Uslišana' },
   ht: { declare: 'Temwaye Gras', declared: '✓ Gras Akòde' },
+};
+
+export const CIRIO_BY_LABELS: Record<string, string> = {
+  es: "Cirio encendido por...",
+  en: "Candle lit by...",
+  pt: "Vela acesa por...",
+  it: "Candela accesa da...",
+  fr: "Cierge allumé par...",
+  pl: "Świeca zapalona przez...",
+  de: "Kerze entzündet von...",
+  tl: "Kandilang sinindihan ni...",
+  ml: "തിരി തെളിച്ചത്...",
+  id: "Lilin dinyalakan oleh...",
+  vi: "Nến thắp bởi...",
+  ko: "촛불을 밝힌 분...",
+  sw: "Mshumaa uliowashwa na...",
+  hr: "Svijeću zapalio/la...",
+  ht: "Balèn limen pa...",
+};
+
+export const CAPILLA_ILUMINADA_LABELS: Record<string, string> = {
+  es: "Capilla Iluminada",
+  en: "Illuminated Chapel",
+  pt: "Capela Iluminada",
+  it: "Cappella Illuminata",
+  fr: "Chapelle Illuminée",
+  pl: "Rozświetlona Kaplica",
+  de: "Erleuchtete Kapelle",
+  tl: "Naliliwanagang Kapilya",
+  ml: "പ്രകാശിതമായ ചാപ്പൽ",
+  id: "Kapel Bercahaya",
+  vi: "Nguyện Đường Thắp Sáng",
+  ko: "빛나는 기도처",
+  sw: "Chumba cha Sala Kilichoangaziwa",
+  hr: "Osvijetljena Kapela",
+  ht: "Chapèl Limen",
 };
 
 const BROTHER_IN_FAITH: Record<string, string> = {
@@ -1871,6 +1910,8 @@ export default function IntercesionClient({
   initialGlobalCauses,
   viralCat,
   viralId,
+  initialCreateCircle,
+  initialCircleTitle,
 }: IntercesionClientProps) {
   const router = useRouter();
   const commDict = dict?.Community || {};
@@ -1920,6 +1961,7 @@ export default function IntercesionClient({
   // Círculos cerrados a los que pertenece el usuario (UUIDs en localStorage)
   const [joinedCircleIds, setJoinedCircleIds] = useState<string[]>([]);
   const [joinedCircles, setJoinedCircles] = useState<ClosedCircleItem[]>([]);
+  const [createdCircleIds, setCreatedCircleIds] = useState<string[]>([]);
   const [grantedCircleIds, setGrantedCircleIds] = useState<string[]>([]);
 
   // Estatus de Custodio (Abierto gratuitamente en la Edición Fundacional hasta diciembre)
@@ -1946,8 +1988,13 @@ export default function IntercesionClient({
   const [circleCat, setCircleCat] = useState<string>('health');
   const [circleTitle, setCircleTitle] = useState<string>('');
   const [circleDesc, setCircleDesc] = useState<string>('');
+  const [circleAuthor, setCircleAuthor] = useState<string>('');
   const [circleSaving, setCircleSaving] = useState(false);
   const [circleError, setCircleError] = useState<string | null>(null);
+
+  // Participante opcional para compromiso de oración
+  const [commitParticipantName, setCommitParticipantName] = useState<string>('');
+  const [commitParticipantRole, setCommitParticipantRole] = useState<string>('');
 
   // Recepción de enlaces virales
   const [featuredViralCategory, setFeaturedViralCategory] = useState<string | null>(null);
@@ -2061,6 +2108,15 @@ export default function IntercesionClient({
       }
       setJoinedCircleIds(circleIds);
 
+      // Cargar círculos creados por este usuario
+      try {
+        const rawCreated = localStorage.getItem('lumenpax_created_circles');
+        if (rawCreated) {
+          const parsedC = JSON.parse(rawCreated);
+          if (Array.isArray(parsedC)) setCreatedCircleIds(parsedC);
+        }
+      } catch { }
+
       // Si viene viralId en la URL, agregarlo automáticamente a lumenpax_joined_circles
       if (viralId) {
         getIntentionByIdAction(viralId, locale).then((res) => {
@@ -2091,8 +2147,23 @@ export default function IntercesionClient({
           setFeaturedViralCategory(resolved);
         }
       }
+
+      // Si viene solicitud de creación de círculo (?create=circle o initialCreateCircle)
+      const urlParams = new URLSearchParams(window.location.search);
+      const shouldCreate = initialCreateCircle || urlParams.get('create') === 'circle';
+      const urlTitle = initialCircleTitle || urlParams.get('title') || '';
+
+      if (shouldCreate) {
+        setActiveTab('personal');
+        setNewModalStep('circle_form');
+        if (urlTitle) {
+          setCircleTitle(urlTitle);
+          setCircleDesc(urlTitle);
+        }
+        setNewModalOpen(true);
+      }
     });
-  }, [locale, viralCat, viralId, resolveCategoryKey]);
+  }, [locale, viralCat, viralId, initialCreateCircle, initialCircleTitle, resolveCategoryKey]);
 
   // Cargar datos en vivo de los Círculos Cerrados
   useEffect(() => {
@@ -2126,8 +2197,11 @@ export default function IntercesionClient({
 
   // Declarar Gracia Concedida en Círculo Cerrado (Supabase y localStorage)
   const handleDeclareGraceCircle = async (circleId: string) => {
+    const isCurrentlyGranted = Boolean(grantedCircleIds.includes(circleId) || joinedCircles.find(c => c.id === circleId)?.is_granted);
+    const nextGranted = !isCurrentlyGranted;
+
     setGrantedCircleIds((prev) => {
-      const next = prev.includes(circleId) ? prev : [...prev, circleId];
+      const next = nextGranted ? (prev.includes(circleId) ? prev : [...prev, circleId]) : prev.filter(id => id !== circleId);
       try {
         localStorage.setItem('lumenpax_granted_intentions', JSON.stringify(next));
       } catch { }
@@ -2135,13 +2209,23 @@ export default function IntercesionClient({
     });
 
     setJoinedCircles((prev) =>
-      prev.map((c) => (c.id === circleId ? { ...c, is_granted: true, category_key: 'thanksgiving' } : c))
+      prev.map((c) => (c.id === circleId ? { ...c, is_granted: nextGranted, category_key: nextGranted ? 'thanksgiving' : c.category_key } : c))
     );
 
-    try {
-      await declareGraceGrantedAction(circleId, localUserName);
-    } catch (e) {
-      console.error('[Intercesión] Error al declarar gracia en círculo:', e);
+    triggerTactileFeedback(60);
+    setShareFeedback(
+      nextGranted
+        ? (locale === 'es' ? '✨ Acción de Gracias declarada en la Capilla' : '✨ Thanksgiving declared in Chapel')
+        : (locale === 'es' ? 'Intención en súplica activa' : 'Intention active in supplication')
+    );
+    setTimeout(() => setShareFeedback(null), 3000);
+
+    if (nextGranted) {
+      try {
+        await declareGraceGrantedAction(circleId, localUserName);
+      } catch (e) {
+        console.error('[Intercesión] Error al declarar gracia en círculo:', e);
+      }
     }
   };
 
@@ -2246,38 +2330,141 @@ export default function IntercesionClient({
     }
   };
 
+  const copyToClipboard = async (text: string) => {
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        setShareFeedback(locale === 'es' ? 'Mensaje y enlace copiados al portapapeles' : 'Message and link copied to clipboard');
+        setTimeout(() => setShareFeedback(null), 3000);
+      }
+    } catch { }
+  };
+
   // Manejo de compartir Causa del Mundo o Círculo Cerrado (?id=) con soporte de testimonio de gracia (?grace=1)
-  const handleShareById = async (id: string, title: string, isGrace: boolean = false) => {
+  const handleShareById = async (id: string, title: string, isGrace: boolean = false, isCircle: boolean = false) => {
     const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.lumenpax.org';
     const shareUrl = `${origin}/${locale}/intercesion?id=${encodeURIComponent(id)}${isGrace ? '&grace=1' : ''}`;
     let shareText = '';
 
     if (isGrace) {
-      const gratitudeMsg = GRATITUDE_SHARE_MESSAGES[locale] || GRATITUDE_SHARE_MESSAGES.es;
-      shareText = `LumenPax — ${title}\n\n${gratitudeMsg} ${shareUrl}`;
+      const template = dict?.Community?.grace_declared_msg || "✨ ¡Gracia Concedida! Damos gracias a Dios por escuchar nuestra oración en la capilla: «{title}». Testimonio en {url}";
+      shareText = template.replace('{title}', title).replace('{url}', shareUrl);
+    } else if (isCircle || joinedCircleIds.includes(id)) {
+      const template = dict?.Community?.relay_share_msg || "Ya encendí mi cirio en nuestra capilla privada: «{title}». Únete en oración y enciende el tuyo en {url}";
+      shareText = template.replace('{title}', title).replace('{url}', shareUrl);
     } else {
-      shareText = `LumenPax — Cadena de Oración: "${title}". Acompáñanos a orar por esta causa aquí:`;
+      shareText = `LumenPax — Cadena de Oración: "${title}". Acompáñanos a orar por esta causa aquí: ${shareUrl}`;
     }
 
     const shareTitle = isGrace
-      ? `LumenPax · ${GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es} · ${title}`
+      ? `LumenPax · ${commDict.grace_granted_badge || GRACE_ANSWERED_BADGE[locale] || 'Acción de Gracias'} · ${title}`
       : `LumenPax · ${title}`;
 
-    if (navigator.share) {
+    if (typeof navigator !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
           title: shareTitle,
           text: shareText,
           url: shareUrl,
         });
-      } catch {
-        // Cancelado
+      } catch (err: unknown) {
+        if ((err as Error)?.name !== 'AbortError') {
+          await copyToClipboard(shareText);
+        }
       }
     } else {
-      await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
-      setShareFeedback(locale === 'es' ? 'Enlace copiado al portapapeles' : 'Link copied to clipboard');
-      setTimeout(() => setShareFeedback(null), 3000);
+      await copyToClipboard(shareText);
     }
+  };
+
+  // Obtener participantes de la Capilla Iluminada (Supabase + localStorage)
+  const getCircleParticipants = useCallback((circle: ClosedCircleItem): Array<{ name: string; role?: string }> => {
+    let localList: Array<{ name: string; role?: string }> = [];
+    try {
+      const raw = localStorage.getItem(`lumenpax_circle_participants_${circle.id}`);
+      if (raw) localList = JSON.parse(raw);
+    } catch { }
+
+    const remoteList = circle.participants || (circle.author ? [{ name: circle.author }] : []);
+    const combined = [...remoteList];
+    for (const item of localList) {
+      if (!combined.some(c => c.name.toLowerCase() === item.name.toLowerCase())) {
+        combined.push(item);
+      }
+    }
+    return combined;
+  }, []);
+
+  // Visualización litúrgica de «Capilla Iluminada» para Círculos Cerrados
+  const renderCapillaIluminada = (circle: ClosedCircleItem) => {
+    const participants = getCircleParticipants(circle);
+    const totalCandles = Math.max(circle.candles_count || 1, participants.length, 1);
+    const displayCount = Math.min(totalCandles, 12);
+    const cirioByLabel = CIRIO_BY_LABELS[locale] || CIRIO_BY_LABELS.es;
+    const chapelTitle = CAPILLA_ILUMINADA_LABELS[locale] || CAPILLA_ILUMINADA_LABELS.es;
+
+    return (
+      <div className="my-3 p-3 sm:p-3.5 rounded-xl bg-[#D4AF37]/5 dark:bg-[#D4AF37]/10 border border-[#D4AF37]/30 transition-all">
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <div className="flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#E5C158]">
+            <Flame size={14} className="text-[#D4AF37] fill-[#D4AF37] animate-pulse" />
+            <span>{chapelTitle}</span>
+          </div>
+          <span className="text-[11px] font-mono font-semibold text-[#78540B]/80 dark:text-[#E5C158]/80 bg-[#D4AF37]/15 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
+            {totalCandles} {totalCandles === 1 ? 'cirio' : 'cirios'}
+          </span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          {participants.length > 0 ? (
+            <>
+              {participants.slice(0, 12).map((p, pIdx) => (
+                <div
+                  key={`p-${pIdx}`}
+                  className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-xs font-serif text-[#78540B] dark:text-[#E5C158] shadow-2xs animate-in fade-in"
+                  title={`${cirioByLabel} ${p.name}`}
+                >
+                  <div className="relative flex items-center justify-center shrink-0">
+                    <div className="w-2 h-2 rounded-full bg-[#D4AF37] blur-[2px] animate-ping opacity-75" />
+                    <Flame size={13} className="text-[#D4AF37] fill-[#D4AF37] relative z-10 animate-pulse" />
+                  </div>
+                  <span className="font-medium max-w-[140px] truncate" dir="auto">{p.name}</span>
+                  {p.role && <span className="text-[10px] opacity-75 italic">({p.role})</span>}
+                </div>
+              ))}
+              {totalCandles > participants.length && Array.from({ length: Math.min(totalCandles - participants.length, 12 - participants.length) }).map((_, fIdx) => (
+                <div
+                  key={`anon-${fIdx}`}
+                  className="inline-flex items-center gap-1 py-1 px-2 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/25 text-xs font-serif text-[#78540B]/90 dark:text-[#E5C158]/90"
+                  title={`${cirioByLabel} Hermano en comunión #${participants.length + fIdx + 1}`}
+                >
+                  <Flame size={12} className="text-[#D4AF37] fill-[#D4AF37] animate-pulse" />
+                  <span className="text-[11px] italic opacity-80">{cirioByLabel}</span>
+                </div>
+              ))}
+            </>
+          ) : (
+            <div className="flex flex-col gap-1.5 w-full">
+              <div className="flex flex-wrap items-center gap-2">
+                {Array.from({ length: displayCount }).map((_, idx) => (
+                  <div
+                    key={`flame-${idx}`}
+                    className="relative flex items-center justify-center p-1.5 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 shadow-2xs group cursor-default transition-transform hover:scale-110"
+                    title={`${cirioByLabel} Comunión en oración #${idx + 1}`}
+                  >
+                    <div className="w-3 h-3 rounded-full bg-[#D4AF37] blur-[3px] animate-ping opacity-60 absolute" />
+                    <Flame size={15} className="text-[#D4AF37] fill-[#D4AF37] relative z-10 animate-pulse" />
+                  </div>
+                ))}
+              </div>
+              <p className="text-[11px] font-serif italic text-[#78540B]/80 dark:text-[#E5C158]/80 pt-0.5">
+                {cirioByLabel} {totalCandles} {totalCandles === 1 ? 'persona en oración' : 'personas en comunión de oración'}
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    );
   };
 
   // Guardar Intención Personal en localStorage
@@ -2321,13 +2508,14 @@ export default function IntercesionClient({
 
     try {
       const userToken = localStorage.getItem('lumenpax_user_token') || 'anon_user';
+      const authorName = (circleAuthor || localUserName || '').trim();
       const res = await createClosedCircleAction({
         user_token: userToken,
         category_key: circleCat,
         title,
         description: desc || title,
         locale,
-        author: localUserName.trim() || undefined,
+        author: authorName || undefined,
       });
 
       if (!res.success || !res.data) {
@@ -2341,6 +2529,16 @@ export default function IntercesionClient({
       setJoinedCircleIds(updatedIds);
       localStorage.setItem('lumenpax_joined_circles', JSON.stringify(updatedIds));
 
+      const updatedCreated = [newId, ...createdCircleIds];
+      setCreatedCircleIds(updatedCreated);
+      localStorage.setItem('lumenpax_created_circles', JSON.stringify(updatedCreated));
+
+      if (authorName) {
+        try {
+          localStorage.setItem(`lumenpax_circle_participants_${newId}`, JSON.stringify([{ name: authorName, role: 'fundador' }]));
+        } catch { }
+      }
+
       // Agregar a lista en pantalla
       const newCircleItem: ClosedCircleItem = {
         id: newId,
@@ -2352,17 +2550,20 @@ export default function IntercesionClient({
         created_at: res.data.created_at,
         is_public: false,
         is_global_cause: false,
+        author: authorName || undefined,
+        participants: authorName ? [{ name: authorName, role: 'fundador' }] : [],
       };
       setJoinedCircles(prev => [newCircleItem, ...prev]);
 
       // Resetear formulario y cerrar modal
       setCircleTitle('');
       setCircleDesc('');
+      setCircleAuthor('');
       setNewModalOpen(false);
       setActiveTab('personal');
 
-      // Compartir de inmediato el enlace del círculo
-      handleShareById(newId, title);
+      // Compartir de inmediato el enlace del círculo usando relay_share_msg nativo
+      handleShareById(newId, title, false, true);
     } catch (err: unknown) {
       setCircleError(err instanceof Error ? err.message : 'Error inesperado.');
     } finally {
@@ -2374,6 +2575,9 @@ export default function IntercesionClient({
   const handleCommitPrayer = async (type: 'cirio' | 'rosario' | 'novena') => {
     if (!selectedTarget) return;
 
+    const participantName = (commitParticipantName || localUserName || '').trim();
+    const participantRole = commitParticipantRole.trim() || undefined;
+
     // Incrementar en Supabase si no es causa estática
     try {
       const userToken = localStorage.getItem('lumenpax_user_token') || undefined;
@@ -2381,9 +2585,24 @@ export default function IntercesionClient({
         id: selectedTarget.id,
         type,
         user_token: userToken,
+        participant_name: participantName || undefined,
+        participant_role: participantRole,
       });
     } catch {
       // fallo silencioso
+    }
+
+    // Si es círculo y se encendió cirio con nombre, persistir participante localmente
+    if (selectedTarget.isCircle && participantName) {
+      try {
+        const key = `lumenpax_circle_participants_${selectedTarget.id}`;
+        const raw = localStorage.getItem(key);
+        const list: Array<{ name: string; role?: string }> = raw ? JSON.parse(raw) : [];
+        if (!list.some(p => p.name.toLowerCase() === participantName.toLowerCase())) {
+          list.push({ name: participantName, role: participantRole });
+          localStorage.setItem(key, JSON.stringify(list));
+        }
+      } catch { }
     }
 
     // Actualizar contadores locales optimistas
@@ -2400,15 +2619,20 @@ export default function IntercesionClient({
     );
 
     setJoinedCircles(prev =>
-      prev.map(c =>
-        c.id === selectedTarget.id
-          ? {
+      prev.map(c => {
+        if (c.id === selectedTarget.id) {
+          const updatedParts = participantName && !c.participants?.some(p => p.name.toLowerCase() === participantName.toLowerCase())
+            ? [...(c.participants || []), { name: participantName, role: participantRole }]
+            : (c.participants || []);
+          return {
             ...c,
             prayers_count: c.prayers_count + 1,
             candles_count: type === 'cirio' ? c.candles_count + 1 : c.candles_count,
-          }
-          : c
-      )
+            participants: updatedParts,
+          };
+        }
+        return c;
+      })
     );
 
     // Guardar en intenciones personales del altar
@@ -2428,7 +2652,18 @@ export default function IntercesionClient({
       // ignore
     }
 
+    const wasCircle = selectedTarget.isCircle;
+    const targetTitle = selectedTarget.title;
+    const targetId = selectedTarget.id;
+
     setCommitmentSheetOpen(false);
+    setCommitParticipantName('');
+    setCommitParticipantRole('');
+
+    if (wasCircle && type === 'cirio') {
+      // Relevo nativo: invitar a relevar con mensaje de cirio encendido
+      handleShareById(targetId, targetTitle, false, true);
+    }
 
     if (type === 'rosario') {
       router.push(`/${locale}/rezo`);
@@ -2924,16 +3159,16 @@ export default function IntercesionClient({
                   return (
                     <div
                       key={circle.id}
-                      className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl p-5 relative shadow-md transition-all duration-300 flex flex-col justify-between h-full overflow-hidden ${isGrace
-                          ? 'border border-[#D4AF37] shadow-[0_0_25px_rgba(212,175,55,0.20)] ring-1 ring-[#D4AF37]/35'
-                          : 'border-2 border-[#D4AF37]/40'
+                      className={`rounded-2xl p-5 relative shadow-md transition-all duration-300 flex flex-col justify-between h-full overflow-hidden ${isGrace
+                          ? 'border-2 border-[#D4AF37] bg-[#D4AF37]/10 dark:bg-[#D4AF37]/10 shadow-[0_0_30px_rgba(212,175,55,0.25)] ring-1 ring-[#D4AF37]/40'
+                          : 'border-2 border-[#D4AF37]/40 bg-[#F3EFE6] dark:bg-[#27272A]'
                         }`}
                     >
                       <div>
                         {/* Etiqueta superior de Gracia Concedida */}
                         {isGrace && (
-                          <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full animate-in fade-in mb-2">
-                            <span>{commDict.grace_granted_badge || GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
+                          <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#E5C158] bg-[#D4AF37]/20 border border-[#D4AF37]/45 px-3 py-1 rounded-full animate-in fade-in mb-2 shadow-2xs">
+                            <span>✨ {commDict.grace_granted_badge || GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
                           </div>
                         )}
 
@@ -2943,12 +3178,12 @@ export default function IntercesionClient({
                           </span>
                           <div className="flex items-center gap-3 text-sm font-mono ml-auto">
                             <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
-                              <Flame size={13} className="text-[#D4AF37]" />
-                              <strong>{circle.candles_count}</strong> {t('cirios', dict?.Altar?.cirio)}
+                              <Flame size={13} className="text-[#D4AF37] fill-[#D4AF37]" />
+                              <strong>{circle.candles_count}</strong> {t('cirios', dict?.Altar?.cirio || 'cirios')}
                             </span>
                             <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
                               <Users size={13} className="text-[#D4AF37]" />
-                              <strong>{circle.prayers_count}</strong> {t('united', commDict.faithful_united)}
+                              <strong>{circle.prayers_count}</strong> {t('united', commDict.faithful_united || 'unidos')}
                             </span>
                             <button
                               type="button"
@@ -2962,7 +3197,7 @@ export default function IntercesionClient({
                           </div>
                         </div>
 
-                        <div className="flex-1 flex-grow mb-3">
+                        <div className="flex-1 flex-grow mb-2">
                           <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-1">
                             {circle.title}
                           </h3>
@@ -2973,21 +3208,24 @@ export default function IntercesionClient({
                           )}
                         </div>
 
-                        {/* Botón discreto para Declarar Gracia Concedida */}
+                        {/* Capilla Iluminada */}
+                        {renderCapillaIluminada(circle)}
+
+                        {/* Botón para Declarar Gracia Concedida / Acción de Gracias */}
                         <div className="pt-1 mb-2">
                           <button
                             type="button"
                             onClick={() => handleDeclareGraceCircle(circle.id)}
                             className={`py-1.5 px-3 rounded-lg border text-xs sm:text-sm font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 leading-tight ${isGrace
-                                ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37]'
+                                ? 'border-[#D4AF37] bg-[#D4AF37]/25 text-[#78540B] dark:text-[#E5C158] font-bold shadow-2xs'
                                 : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
                               }`}
                           >
-                            <Flame size={12} className="shrink-0 text-[#78540B] dark:text-[#D4AF37]" />
+                            <span>✨</span>
                             <span>
                               {isGrace
-                                ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
-                                : (commDict.declare_grace_btn || (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declare)}
+                                ? (commDict.grace_granted_badge || '✨ Gracia Concedida / Acción de Gracias')
+                                : '[ ✨ Declarar Gracia Concedida / Acción de Gracias ]'}
                             </span>
                           </button>
                         </div>
@@ -3009,20 +3247,40 @@ export default function IntercesionClient({
                           className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer font-semibold"
                         >
                           <Flame size={15} className="shrink-0 text-[#121214]" />
-                          <span>{t('join_circle_btn', commDict.join_prayer_btn)}</span>
+                          <span>{t('join_circle_btn', commDict.join_prayer_btn || 'Unirme al Círculo')}</span>
+                        </button>
+
+                        {/* Botón de Relevo / Gratitud conectado exclusivamente a Web Share API */}
+                        <button
+                          type="button"
+                          onClick={() => handleShareById(circle.id, circle.title, isGrace, true)}
+                          className={`w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all inline-flex items-center justify-center gap-2 cursor-pointer font-bold text-center active:scale-98 shadow-xs ${
+                            isGrace
+                              ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-bold border border-[#D4AF37]'
+                              : 'bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 border border-[#D4AF37] text-[#78540B] dark:text-[#E5C158]'
+                          }`}
+                        >
+                          {isGrace ? (
+                            <>
+                              <span>✨</span>
+                              <span>{dict.Community?.testimony_btn || commDict.testimony_btn || 'Compartir Testimonio de Gracia'}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Flame size={15} className="text-[#D4AF37] fill-[#D4AF37] shrink-0 animate-pulse" />
+                              <span>{dict.Community?.relay_btn || '🕯️ Ya encendí mi cirio · Invitar Relevo'}</span>
+                            </>
+                          )}
                         </button>
 
                         <div className="grid grid-cols-2 gap-2">
                           <button
                             type="button"
-                            onClick={() => handleShareById(circle.id, circle.title, isGrace)}
-                            className={`py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer font-semibold text-center ${isGrace
-                                ? 'bg-[#D4AF37]/20 border border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/30'
-                                : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
-                              }`}
+                            onClick={() => handleShareById(circle.id, circle.title, isGrace, true)}
+                            className="py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer font-semibold text-center bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]"
                           >
-                            {isGrace ? <span>🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
-                            <span>{isGrace ? t('testimony_btn', commDict.testimony_btn) : t('invite_to_pray_btn', commDict.invite_to_pray_btn)}</span>
+                            <Share2 size={13} className="text-[#D4AF37] shrink-0" />
+                            <span>{t('invite_to_pray_btn', commDict.invite_to_pray_btn || 'Invitar a orar')}</span>
                           </button>
 
                           <button
@@ -3033,7 +3291,7 @@ export default function IntercesionClient({
                               setQrModalData({
                                 isOpen: true,
                                 title: circle.title,
-                                subtitle: isGrace ? t('testimony_btn', commDict.testimony_btn) : t('closed_circles', commDict.closed_circles),
+                                subtitle: isGrace ? (commDict.testimony_btn || 'Acción de Gracias') : (commDict.closed_circles || 'Círculo Cerrado'),
                                 url: shareUrl,
                               });
                             }}
@@ -3041,7 +3299,7 @@ export default function IntercesionClient({
                             className="py-2 px-2.5 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
                           >
                             <QrCode size={13} className="text-[#D4AF37] shrink-0" />
-                            <span>{t('qr_btn', commDict.qr_btn)}</span>
+                            <span>{t('qr_btn', commDict.qr_btn || 'Código QR')}</span>
                           </button>
                         </div>
                       </div>
@@ -3268,6 +3526,20 @@ export default function IntercesionClient({
                     />
                   </div>
 
+                  <div>
+                    <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
+                      {locale === 'es' ? 'Tu nombre o rol familiar (opcional)' : 'Your name or family role (optional)'}
+                    </label>
+                    <input
+                      type="text"
+                      value={circleAuthor}
+                      onChange={(e) => setCircleAuthor(e.target.value)}
+                      maxLength={60}
+                      placeholder={locale === 'es' ? 'Ej. Papá, María, 할머니, Hermano Juan' : 'e.g. Dad, Mary, 할머니, Brother John'}
+                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-[#57534E]/60 dark:placeholder:text-zinc-600 outline-none"
+                    />
+                  </div>
+
                   <button
                     type="button"
                     disabled={circleSaving || !circleTitle.trim()}
@@ -3361,6 +3633,37 @@ export default function IntercesionClient({
                 </p>
               )}
             </div>
+
+            {selectedTarget.isCircle && (() => {
+              const matchingCircle = joinedCircles.find(c => c.id === selectedTarget.id);
+              return matchingCircle ? renderCapillaIluminada(matchingCircle) : null;
+            })()}
+
+            {selectedTarget.isCircle && (
+              <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[#D4AF37]/30 space-y-2">
+                <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block">
+                  {locale === 'es' ? 'Tu nombre o rol familiar (opcional para encender cirio)' : 'Your name or family role (optional to light candle)'}
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input
+                    type="text"
+                    value={commitParticipantName}
+                    onChange={(e) => setCommitParticipantName(e.target.value)}
+                    maxLength={40}
+                    placeholder={locale === 'es' ? 'Tu nombre (ej. Carlos, Anna, 마리아)' : 'Name (e.g. Anna, John, 마리아)'}
+                    className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-[#1C1917] dark:text-[#F4F4F5] outline-none"
+                  />
+                  <input
+                    type="text"
+                    value={commitParticipantRole}
+                    onChange={(e) => setCommitParticipantRole(e.target.value)}
+                    maxLength={30}
+                    placeholder={locale === 'es' ? 'Rol familiar (ej. Mamá, Abuelo, Tía)' : 'Role (e.g. Mom, Grandpa, Aunt)'}
+                    className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-[#1C1917] dark:text-[#F4F4F5] outline-none"
+                  />
+                </div>
+              </div>
+            )}
 
             <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA]">
               {ui.commitment_title}

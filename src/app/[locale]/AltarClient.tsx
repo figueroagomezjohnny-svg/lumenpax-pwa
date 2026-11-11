@@ -1854,6 +1854,7 @@ export default function AltarClient({
   }, []);
 
   const candleLitVisual = isCandleLit && !candleEmber;
+  const activeCandleText = candleLinked?.text || personalIntentions.find(i => i.type === 'cirio')?.text || (typeof window !== 'undefined' ? localStorage.getItem('lumenpax_active_cirio_intention') : '') || '';
 
   return (
     <div className="min-h-screen flex flex-col w-full font-sans bg-background text-text-main relative transition-colors duration-300">
@@ -2495,6 +2496,32 @@ export default function AltarClient({
                         : (dict.Altar?.light_candle || rt.light)}
                     </span>
                   </button>
+
+                  {/* Puente Inmediato: Invitación cálida de un solo toque tras encender el cirio */}
+                  {candleLitVisual && !candleEmber && (
+                    <div className="w-full mt-2 p-3.5 sm:p-4 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex flex-col gap-2.5 text-center shadow-sm animate-in fade-in duration-300">
+                      {activeCandleText && (
+                        <div className="flex items-center justify-center gap-1.5 text-xs text-[#78540B] dark:text-[#E5C158] font-serif italic">
+                          <Flame size={13} className="text-amber-500 fill-amber-500 shrink-0 animate-pulse" />
+                          <span className="line-clamp-2">&quot;{activeCandleText}&quot;</span>
+                        </div>
+                      )}
+                      <p className="text-xs sm:text-[13px] font-serif leading-relaxed text-[#78540B] dark:text-[#E5C158]">
+                        {dict.Altar?.post_lighting_circle_invite || "¿Oras por alguien de tu familia o comunidad? Convierte esta intención en una Capilla Familiar y compártela para que enciendan su cirio junto al tuyo."}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const targetTitle = activeCandleText || '';
+                          router.push(`/${locale}/intercesion?create=circle${targetTitle ? `&title=${encodeURIComponent(targetTitle)}` : ''}`);
+                        }}
+                        className="w-full py-2.5 px-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-bold text-xs sm:text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-95 shadow-sm"
+                      >
+                        <Flame size={15} className="text-zinc-950 fill-zinc-950 shrink-0" />
+                        <span>{dict.Altar?.post_lighting_circle_btn || "🕯️ Crear Capilla Familiar"}</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
                 )}
 
@@ -3272,6 +3299,18 @@ export default function AltarClient({
                           );
                         })
                       )}
+                      <div className="pt-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIntentionsSheetOpen(false);
+                            router.push(`/${locale}/intercesion?create=circle${newText ? `&title=${encodeURIComponent(newText)}` : ''}`);
+                          }}
+                          className="w-full py-2.5 px-3 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#E5C158] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                        >
+                          <span>+ {dict.Altar?.post_lighting_circle_btn || 'Crear Capilla Familiar'}</span>
+                        </button>
+                      </div>
                     </div>
                   )}
 
@@ -3622,16 +3661,6 @@ export default function AltarClient({
                         {embedCopied ? <Check size={13} /> : <Copy size={13} />}
                         <span>{embedCopied ? embedLabels.copiedToast : embedLabels.copyBtn}</span>
                       </button>
-
-                      <div className="pt-2 text-center border-t border-[#D4AF37]/20">
-                        <Link
-                          href={`/${locale}/parroquias`}
-                          onClick={() => setMissionOpen(false)}
-                          className="inline-flex items-center gap-1.5 text-xs text-[#78540B] dark:text-[#D4AF37] hover:underline font-semibold"
-                        >
-                          <span>🏛️ Centro para Parroquias y Colegios (Cartelera QR y Widget) →</span>
-                        </Link>
-                      </div>
                     </div>
                   )}
                 </div>
@@ -3866,21 +3895,6 @@ export default function AltarClient({
                   ❓
                 </span>
               </button>
-
-              {/* 3.5. Kit para Parroquias y Colegios */}
-              <Link
-                href={`/${locale}/parroquias`}
-                onClick={() => setSettingsMenuOpen(false)}
-                className="flex items-center justify-between gap-3 px-2.5 py-2.5 rounded-xl bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border border-[#D4AF37]/30 text-xs sm:text-sm text-[#78540B] dark:text-[#D4AF37] font-medium transition-all text-left active:scale-98"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="text-base">🏛️</span>
-                  <span>{locale === 'en' ? 'Parishes & Schools Hub' : 'Parroquias y Colegios'}</span>
-                </div>
-                <span className="text-xs text-[#78540B] dark:text-[#D4AF37] font-mono">
-                  QR ↗
-                </span>
-              </Link>
 
               {/* 4. Selector de Idioma */}
               <div className="flex items-center justify-between gap-3 px-2 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5">

@@ -21,7 +21,13 @@
     "daily_status_copied": "Slika je preuzeta i spremna za dijeljenje!",
     "daily_status_mode_community": "Molitveni Lanac",
     "daily_status_cta_line1": "🕯️ UPALI SVOJU SVIJEĆU ILI MOLI KRUNICU UZ AUDIO",
-    "daily_status_cta_line2": "Besplatno, bez računa i bez oglasa na:"
+    "daily_status_cta_line2": "Besplatno, bez računa i bez oglasa na:",
+    "post_lighting_circle_invite": "Moliš li za nekoga iz svoje obitelji ili zajednice? Pretvori ovu nakanu u Obiteljsku kapelu i podijeli je kako bi zapalili svoju svijeću uz tvoju.",
+    "post_lighting_circle_btn": "🕯️ Stvori Obiteljsku kapelu",
+    "design_monastic": "Samostanski Klasični",
+    "design_modern": "Suvremeni / Svjetlo",
+    "mode_jaculatory": "Latinski Zazivi",
+    "mode_vigil": "Moje Aktivno Bdijenje"
   },
   "Nav": {
     "altar": "Oltar",
@@ -82,7 +88,11 @@
     "testimony_btn": "Svjedočanstvo",
     "invite_to_pray_btn": "Pozovi na molitvu",
     "declare_grace_btn": "Objavi Uslišanu Milost",
-    "grace_granted_badge": "✓ Uslišana Milost"
+    "grace_granted_badge": "✓ Uslišana Milost",
+    "relay_share_msg": "Zapalio sam svoju svijeću u našoj obiteljskoj kapeli: „{title}”. Pridruži se molitvi i zapali svoju na {url}",
+    "grace_declared_msg": "✨ Uslišana milost! Zahvaljujemo Bogu na uslišanju naše molitve u kapeli: „{title}”. Svjedočanstvo na {url}",
+    "declare_grace_action": "✨ Proglasi uslišanu milost / Zahvala",
+    "candle_lit_by": "Svijeću zapalio/la"
   },
   "Categories": {
     "church_mission": "Za Crkvu, svećenike i biskupe",
@@ -138,7 +148,15 @@
     "prefix_our_lady": "Naša Gospa",
     "prefix_virgin": "Djevica",
     "prefix_blessed_m": "Blaženi",
-    "prefix_blessed_f": "Blažena"
+    "prefix_blessed_f": "Blažena",
+    "filter_all": "Sve",
+    "filter_health": "Zdravlje i Bolesni",
+    "filter_family": "Obitelj i Dom",
+    "filter_work": "Rad i Prehrana",
+    "filter_studies": "Učenje i Mir Duše",
+    "filter_causes": "Nemoguće Nakane",
+    "continue_reading": "Nastavi gdje si stao",
+    "report_saint_fix": "Primjećujete detalj za ispravak ili nedostaje zaštitnik vaše zajednice? Javite nam ovdje"
   },
   "Custody": {
     "title": "Čuvanje i Uzdržavanje Svetišta",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Zatražite Informacije ili Prijavite Mecenat ]",
     "pastoral_kit_title": "Pastoralni Komplet za Svećenike i Župe",
     "pastoral_kit_desc": "Generirajte poveznicu za župne WhatsApp grupe i plakat za ispis s QR kodom za oglasnu ploču crkve.",
-    "pastoral_kit_btn": "Prikaži Plakat za Ispis"
+    "pastoral_kit_btn": "Prikaži Plakat za Ispis",
+    "voluntary_support_btn": "🕯️ Želim dobrovoljno podržati ovo Svetište",
+    "beta_foundational_notice": "LumenPax je besplatno, bez reklama i 100% privatno svetište koje održava zajednica čuvara u molitvi. Trenutačno se nalazimo u Temeljnoj Beta verziji, stoga su svi duhovni alati 100% besplatni i otvoreni za sve. Dobrovoljni prilozi bit će uskoro omogućeni unutar aplikacije. Za prijedloge pišite nam na buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Pokreni Krunicu uz Zborski Audio",

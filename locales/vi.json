@@ -21,7 +21,13 @@
     "daily_status_copied": "Đã tải ảnh xuống và sẵn sàng chia sẻ!",
     "daily_status_mode_community": "Chuỗi Cầu Nguyện Hiệp Thông",
     "daily_status_cta_line1": "🕯️ THẮP NẾN HOẶC LẦN HẠT MÂN CÔI BẰNG ÂM THANH",
-    "daily_status_cta_line2": "Miễn phí, không cần tài khoản và không quảng cáo tại:"
+    "daily_status_cta_line2": "Miễn phí, không cần tài khoản và không quảng cáo tại:",
+    "post_lighting_circle_invite": "Bạn đang cầu nguyện cho gia đình hay cộng đoàn? Hãy chuyển ý chỉ này thành Nguyện đường Gia đình và chia sẻ để họ cùng thắp nến bên bạn.",
+    "post_lighting_circle_btn": "🕯️ Mở Nguyện đường Gia đình",
+    "design_monastic": "Cổ Điển Tu Viện",
+    "design_modern": "Bản Tin Trẻ / Ánh Sáng",
+    "mode_jaculatory": "Lời Nguyện Ngắn Latinh",
+    "mode_vigil": "Giờ Canh Thức Của Tôi"
   },
   "Nav": {
     "altar": "Bàn Thờ",
@@ -82,7 +88,11 @@
     "testimony_btn": "Chứng Từ",
     "invite_to_pray_btn": "Mời gọi cầu nguyện",
     "declare_grace_btn": "Tuyên Xưng Hồng Ân",
-    "grace_granted_badge": "✓ Hồng Ân Đã Nhận"
+    "grace_granted_badge": "✓ Hồng Ân Đã Nhận",
+    "relay_share_msg": "Tôi đã thắp ngọn nến trong nguyện đường riêng của chúng ta: «{title}». Hãy cùng cầu nguyện và thắp nến tại {url}",
+    "grace_declared_msg": "✨ Ơn Lành Đã Ban! Chúng con tạ ơn Chúa vì đã lắng nghe lời cầu nguyện nơi nguyện đường: «{title}». Lời chứng tại {url}",
+    "declare_grace_action": "✨ Công bố Ơn Lành / Tạ Ơn Thiên Chúa",
+    "candle_lit_by": "Ngọn nến thắp bởi"
   },
   "Categories": {
     "church_mission": "Cầu cho Hội Thánh, các Linh mục và Giám mục",
@@ -138,7 +148,15 @@
     "prefix_our_lady": "Đức Mẹ",
     "prefix_virgin": "Đức Trinh Nữ",
     "prefix_blessed_m": "Chân Phước",
-    "prefix_blessed_f": "Chân Phước"
+    "prefix_blessed_f": "Chân Phước",
+    "filter_all": "Tất cả",
+    "filter_health": "Sức khỏe & Bệnh nhân",
+    "filter_family": "Gia đình & Mái ấm",
+    "filter_work": "Công việc & Mưu sinh",
+    "filter_studies": "Học tập & Bình an",
+    "filter_causes": "Những Vấn Đề Bất Khả",
+    "continue_reading": "Tiếp tục nơi bạn vừa dừng",
+    "report_saint_fix": "Bạn thấy có chi tiết cần sửa đổi hoặc thiếu vị thánh bảo trợ của giáo xứ? Hãy báo cho chúng tôi tại đây"
   },
   "Custody": {
     "title": "Canh Giữ & Nâng Đỡ Linh Đài",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Yêu cầu Thông tin hoặc Đăng ký Bảo trợ ]",
     "pastoral_kit_title": "Bộ Công cụ Mục vụ Dành riêng cho Linh mục & Giáo xứ",
     "pastoral_kit_desc": "Tạo ngay liên kết tham gia cho nhóm Zalo/WhatsApp giáo xứ và áp-phích trang trọng có mã QR để dán bảng tin nhà thờ.",
-    "pastoral_kit_btn": "Xem Áp-phích Bản In"
+    "pastoral_kit_btn": "Xem Áp-phích Bản In",
+    "voluntary_support_btn": "🕯️ Tôi muốn tự nguyện nâng đỡ Nguyện đường này",
+    "beta_foundational_notice": "LumenPax là nguyện đường tự do, không quảng cáo và hoàn toàn riêng tư được duy trì bởi cộng đoàn những người gìn giữ trong cầu nguyện. Hiện tại chúng tôi đang trong Phiên bản Beta Nền tảng, tất cả công cụ tâm linh đều miễn phí 100% cho mọi người. Tính năng đóng góp tự nguyện sẽ sớm được mở trong ứng dụng. Mọi đóng góp ý kiến xin gửi về buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Phát Kinh Mân Côi Âm Thanh Hợp Xướng",

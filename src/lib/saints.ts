@@ -1249,14 +1249,150 @@ export function sortSaintsChronologically(saints: SaintRecord[], todayMMDD?: str
 }
 
 /**
- * Normaliza una cadena removiendo tildes y diacríticos y convirtiéndola a minúsculas
+ * Normaliza una cadena removiendo tildes y diacríticos y convirtiéndola a minúsculas,
+ * preservando la recomposición canónica NFC para alfabetos no latinos (ej. Hangul coreano)
+ * y unificando variantes tipográficas (ej. đ / Đ vietnamitas).
  */
 export function normalizeSearchText(str: string): string {
   return (str || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .normalize('NFC')
     .toLowerCase()
     .trim()
+}
+
+/**
+ * Normaliza el nombre canónico de un santo aislando su raíz principal:
+ * - Remueve diacríticos y tildes mediante descomposición NFD.
+ * - Pasa a minúsculas y unifica variantes tipográficas.
+ * - Remueve paréntesis, apellidos secundarios, patronímicos y nombres de nacimiento entre paréntesis.
+ * - Elimina prefijos honoríficos católicos universales (san, santo, santa, beato, beata, saint, st., st, são, święty, sveti, sant, etc.).
+ * - Elimina prefijos marianos y títulos eclesiásticos secundarios (papa, obispo, mártir, doctor, etc.).
+ */
+export function normalizeCanonicalRoot(name: string): string {
+  if (!name) return ''
+  // 1. Remover paréntesis y su contenido (ej. "(Karol Wojtyła)", "(Papa)", "(Leopold III)")
+  let cleaned = name.replace(/\s*\([^)]*\)/g, ' ')
+
+  // 2. Descomposición NFD, remoción de acentos/tildes y normalización
+  cleaned = cleaned
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[đĐ]/g, 'd')
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^a-z0-9\u3131-\uD79D\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+  // 3. Eliminar prefijos honoríficos católicos
+  const honorificRegex = /^(san|santo|santa|santos|santas|beato|beata|saint|saints|st|ste|sao|swiety|swieta|sveti|sant|blessed|sanctus|sancta)\b\s*/i
+  while (honorificRegex.test(cleaned)) {
+    cleaned = cleaned.replace(honorificRegex, '').trim()
+  }
+
+  // 4. Eliminar prefijos marianos comunes
+  const marianRegex = /^(nuestra senora( de( la| las| los| l)?)?|virgen( de( la| las| los| l)?)?|our lady( of( the)?)?|nossa senhora( d[aoe])?|nostra signora( dell?[ao])?|notre dame( d[eu])?|matka boza( z)?|beata maria virgo( de)?)\b\s*/i
+  if (marianRegex.test(cleaned)) {
+    cleaned = cleaned.replace(marianRegex, '').trim()
+  }
+
+  // 5. Eliminar títulos eclesiales sufijos secundarios habituales (ej. ", papa", ", obispo", etc.)
+  cleaned = cleaned
+    .replace(/\b(papa|obispo|martir|martires|doctor|presbitero|virgen|religioso|apostol|confesor|evangelista|diacono|rey|reina|patriarca)\b/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+  return cleaned
+}
+
+/**
+ * Deduplicación estricta y canónica de registros del Santoral.
+ * Unifica por feast_date ('MM-DD') y por raíz canónica normalizada del nombre.
+ * Si ya existe un registro para esa fecha o con la misma raíz canónica, no se agrega un duplicado.
+ */
+export function deduplicateSaintsStrict(saints: SaintRecord[]): SaintRecord[] {
+  const seenDates = new Set<string>()
+  const seenRoots = new Set<string>()
+  const result: SaintRecord[] = []
+
+  for (const s of saints) {
+    if (!s) continue
+    const date = (s.feast_date || '').trim()
+    const rawName = s.canonical_name || s.title || ''
+    const root = normalizeCanonicalRoot(rawName)
+
+    // Si ya existe un registro para esa fecha o con la misma raíz canónica, no se debe agregar un duplicado.
+    if ((date && seenDates.has(date)) || (root && seenRoots.has(root))) {
+      continue
+    }
+
+    if (date) seenDates.add(date)
+    if (root) seenRoots.add(root)
+    result.push(s)
+  }
+
+  return result
+}
+
+/**
+ * Mapa multicultural de alias y apelativos populares en los 15 idiomas
+ * que resuelven a santos y advocaciones canónicas correspondientes.
+ */
+export const MULTICULTURAL_DEVOTION_ALIASES: Record<string, string[]> = {
+  // es
+  'la chinita': ['chiquinquira'],
+  'chinita': ['chiquinquira'],
+  'vallita': ['valle'],
+  'guadalupana': ['guadalupe'],
+  'morenita': ['guadalupe'],
+  'pilarica': ['pilar'],
+  'divina pastora': ['divina pastora'],
+  'jose gregorio': ['jose gregorio', 'gregorio hernandez'],
+  // pt
+  'aparecida': ['aparecida'],
+  'padroeira': ['aparecida'],
+  'maezinha': ['aparecida'],
+  // pl
+  'czestochowska': ['czestochowa'],
+  'czarna madonna': ['czestochowa'],
+  'jp2': ['juan pablo ii', 'john paul ii', 'ioannes paulus ii', 'jan pawel ii', 'karol wojtyla'],
+  'jp ii': ['juan pablo ii', 'john paul ii', 'ioannes paulus ii', 'jan pawel ii'],
+  // hr
+  'gospa': ['maria', 'mater dei', 'marija bistrica', 'medjugorje'],
+  // tl
+  'sto. nino': ['nino de cebu', 'santo nino', 'cebu'],
+  'sto nino': ['nino de cebu', 'santo nino', 'cebu'],
+  'black nazareno': ['jesus nazareno', 'nazareno', 'quiapo'],
+  'mama mary': ['maria', 'mater dei', 'madre de dios', 'mary'],
+  // id
+  'bunda maria': ['maria', 'mater dei', 'madre de dios', 'mary'],
+  // ml
+  'alphonsamma': ['alphonsa', 'alfonsa'],
+  'chavara': ['chavara', 'kuriakose'],
+  'muthappan': ['jorge', 'george', 'sebastian'],
+  // vi
+  'duc me la vang': ['la vang', 'lavang'],
+  'la vang': ['la vang', 'lavang'],
+  // ko
+  '성모님': ['maria', 'mater dei', 'madre de dios', 'mary'],
+  'seongmo-nim': ['maria', 'mater dei', 'madre de dios', 'mary'],
+  'seongmonim': ['maria', 'mater dei', 'madre de dios', 'mary'],
+  '김대건': ['kim taegon', 'andres kim'],
+  'kim dae-geon': ['kim taegon', 'andres kim'],
+  // sw
+  'bikira maria': ['maria', 'mater dei', 'madre de dios', 'mary'],
+  'mashahidi wa uganda': ['carlos lwanga', 'lwanga', 'uganda'],
+  // ht
+  'manman perpetuel sekou': ['perpetuo socorro', 'perpetual help', 'perpetuel secours'],
+  'manman pepetwel sekou': ['perpetuo socorro', 'perpetual help', 'perpetuel secours'],
+  // en / fr / it / de
+  'little flower': ['teresa de lisieux', 'therese de lisieux', 'teresita del nino jesus', 'petite therese'],
+  'padre pio': ['pio de pietrelcina', 'padre pio'],
+  'st. jude': ['judas tadeo', 'jude thaddaeus', 'saint jude'],
+  'st jude': ['judas tadeo', 'jude thaddaeus', 'saint jude']
 }
 
 /**
@@ -1682,10 +1818,28 @@ function executeSaintsSearch(
   const qCore = stripCatholicHonorifics(q)
   const queryTokens = q.split(/\s+/).filter(Boolean)
 
+  // Resolver alias multicultural si la consulta coincide directa o parcialmente
+  const directAliasTargets = MULTICULTURAL_DEVOTION_ALIASES[q] || []
+  const partialAliasTargets = Object.entries(MULTICULTURAL_DEVOTION_ALIASES)
+    .filter(([aliasKey]) => q.includes(aliasKey) || aliasKey.includes(q))
+    .flatMap(([, targets]) => targets)
+
+  const resolvedAliasTargets = Array.from(new Set([...directAliasTargets, ...partialAliasTargets]))
+
   const enriched = saints.map((s) => {
     const trTitle = formatSaintTitle(s.saints_translations?.[0]?.title || s.title || s.canonical_name, locale)
     const trPatronage = !nameOnly ? (s.saints_translations?.[0]?.patronage || s.patronage || '') : ''
     const trBio = !nameOnly ? (s.saints_translations?.[0]?.biography || s.biography || '') : ''
+    const normTitle = normalizeSearchText(trTitle)
+    const normCanonical = normalizeSearchText(s.canonical_name)
+
+    // Asociar alias si el santo corresponde a alguna advocación canónica del mapa multicultural
+    const matchedAliases: string[] = []
+    for (const [alias, targets] of Object.entries(MULTICULTURAL_DEVOTION_ALIASES)) {
+      if (targets.some(t => normTitle.includes(t) || normCanonical.includes(t) || s.id.toLowerCase().includes(t))) {
+        matchedAliases.push(alias)
+      }
+    }
 
     return {
       record: s,
@@ -1693,31 +1847,44 @@ function executeSaintsSearch(
       canonical_name: s.canonical_name,
       patronage: trPatronage,
       biography: trBio,
-      normTitle: normalizeSearchText(trTitle),
-      normCanonical: normalizeSearchText(s.canonical_name),
+      normTitle,
+      normCanonical,
       normPatronage: !nameOnly ? normalizeSearchText(trPatronage) : '',
       normBio: !nameOnly ? normalizeSearchText(trBio) : '',
+      aliases: matchedAliases,
+      aliasString: matchedAliases.join(' ')
     }
   })
 
-  // 1. Identificación y puntuación de candidatos con coincidencia directa o tokenizada
+  // 1. Identificación y puntuación de candidatos con coincidencia directa, tokenizada o por alias
   const scoredCandidates = new Map<string, { record: SaintRecord; score: number }>()
 
   enriched.forEach((item) => {
     const matchesAllTokens = queryTokens.length > 0 && queryTokens.every((tok) => {
       if (item.normTitle.includes(tok) || item.normCanonical.includes(tok)) return true
+      if (item.aliasString.includes(tok)) return true
       if (!nameOnly && (item.normPatronage.includes(tok) || item.normBio.includes(tok))) return true
       return false
     })
 
+    const matchesAlias = resolvedAliasTargets.length > 0 && resolvedAliasTargets.some((target) => {
+      return item.normTitle.includes(target) || item.normCanonical.includes(target) || item.record.id.toLowerCase().includes(target)
+    })
+
     const isMatch =
+      matchesAlias ||
       item.normTitle.includes(q) ||
       item.normCanonical.includes(q) ||
+      item.aliasString.includes(q) ||
       matchesAllTokens ||
       (!nameOnly && (item.normPatronage.includes(q) || item.normBio.includes(q)))
 
     if (isMatch) {
-      const score = calculateSaintSearchScore(item, q, qCore, queryTokens, nameOnly)
+      let score = calculateSaintSearchScore(item, q, qCore, queryTokens, nameOnly)
+      if (matchesAlias) {
+        // Bonificación de máxima prioridad para apelativos populares y nombres de cariño
+        score += 480000
+      }
       scoredCandidates.set(item.record.id, { record: item.record, score })
     }
   })
@@ -1727,12 +1894,14 @@ function executeSaintsSearch(
     ? [
         { name: 'normTitle', weight: 0.7 },
         { name: 'title', weight: 0.6 },
+        { name: 'aliasString', weight: 0.8 },
         { name: 'normCanonical', weight: 0.5 },
         { name: 'canonical_name', weight: 0.4 },
       ]
     : [
         { name: 'normTitle', weight: 0.7 },
         { name: 'title', weight: 0.6 },
+        { name: 'aliasString', weight: 0.8 },
         { name: 'normCanonical', weight: 0.5 },
         { name: 'canonical_name', weight: 0.4 },
         { name: 'normPatronage', weight: 0.25 },
@@ -3364,19 +3533,11 @@ async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRec
       }
     })
 
-    // Enriquecimiento perpetuo: Cobertura total de los 366 días (557 devociones) si faltan en Supabase
-    const existingDates = new Set(records.map(r => r.feast_date))
-    const existingNames = new Set(records.map(r => r.canonical_name.toLowerCase()))
+    // Enriquecimiento perpetuo: Cobertura total de los 366 días deduplicando estrictamente
     const canonical = getCanonicalSaints366(locale)
-    for (const entry of canonical) {
-      if (!existingNames.has(entry.canonical_name.toLowerCase()) || !existingDates.has(entry.feast_date)) {
-        records.push(entry)
-        existingDates.add(entry.feast_date)
-        existingNames.add(entry.canonical_name.toLowerCase())
-      }
-    }
+    const combined = deduplicateSaintsStrict([...records, ...canonical])
 
-    return sortSaintsChronologically(records, getTodayMMDD())
+    return sortSaintsChronologically(combined, getTodayMMDD())
   } catch (err) {
     console.warn('[LumenPax] Error cargando santos desde Supabase, usando catálogo base:', err)
     return getLocalizedFallback(locale)
@@ -3391,19 +3552,11 @@ export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintReco
       { revalidate: 3600, tags: ['saints', `saints_${locale}`] }
     )
     const records = await cachedFn()
-    const existingDates = new Set(records.map(r => r.feast_date))
-    const existingNames = new Set(records.map(r => r.canonical_name.toLowerCase()))
     const canonical = getCanonicalSaints366(locale)
-    for (const entry of canonical) {
-      if (!existingNames.has(entry.canonical_name.toLowerCase()) || !existingDates.has(entry.feast_date)) {
-        records.push(entry)
-        existingDates.add(entry.feast_date)
-        existingNames.add(entry.canonical_name.toLowerCase())
-      }
-    }
-    return sortSaintsChronologically(records, getTodayMMDD())
+    const combined = deduplicateSaintsStrict([...records, ...canonical])
+    return sortSaintsChronologically(combined, getTodayMMDD())
   } catch {
-    return getLocalizedFallback(locale)
+    return deduplicateSaintsStrict(getLocalizedFallback(locale))
   }
 }
 
@@ -3821,12 +3974,53 @@ export function selectFeastOfDaySaint(
 
 
 /**
+ * Correcciones litúrgicas para fechas del martirologio con devociones canónicas universales auténticas.
+ */
+export const PLACEHOLDER_FEAST_CORRECTIONS: Record<string, string> = {
+  '05-11': 'San Ignacio de Láconi',
+  '06-17': 'San Raniero de Pisa',
+  '06-20': 'San Silverio, Papa',
+  '06-23': 'San José Cafasso',
+  '07-02': 'San Bernardino Realino',
+  '07-10': 'Santas Rufina y Segunda',
+  '07-17': 'San Alejo',
+  '08-03': 'Santa Lidia',
+  '08-07': 'San Cayetano de Thiene',
+  '08-13': 'Santos Ponciano e Hipólito',
+  '08-18': 'Santa Elena',
+  '08-31': 'San Ramón Nonato',
+  '09-04': 'Santa Rosalía',
+  '09-18': 'San José de Cupertino',
+  '09-24': 'Nuestra Señora de la Merced',
+  '09-26': 'Santos Cosme y Damián',
+  '10-06': 'San Bruno de Colonia',
+  '10-08': 'Santa Pelagia',
+  '10-20': 'Santa María Bertilla Boscardin',
+  '10-21': 'Santa Úrsula',
+  '10-31': 'San Alonso Rodríguez',
+  '11-07': 'San Willibrordo',
+  '11-08': 'Santos Cuatro Coronados',
+  '11-20': 'San Bernardo de Hildesheim',
+  '11-26': 'San Leonardo de Porto Maurizio',
+  '11-28': 'San Jaime de la Marca',
+  '12-01': 'San Eloy de Noyon',
+  '12-15': 'Santa María Crucificada di Rosa',
+  '12-18': 'San Juan de Mata',
+}
+
+/**
  * Convierte el catálogo canónico perpetuo de 366 días (557 devociones) al formato SaintRecord[]
  * totalmente localizado para el idioma activo (15 idiomas).
  */
 export function getCanonicalSaints366(locale: string = 'es'): SaintRecord[] {
   return CANONICAL_SAINTS_366.map((s) => {
-    const title = s.titles[locale] || s.titles['es'] || formatSaintTitle(s.canonical_name, locale)
+    let canonicalName = s.canonical_name
+    let rawTitle = s.titles[locale] || s.titles['es'] || formatSaintTitle(s.canonical_name, locale)
+    if (s.id.startsWith('martyrology-') && PLACEHOLDER_FEAST_CORRECTIONS[s.feast_date]) {
+      canonicalName = PLACEHOLDER_FEAST_CORRECTIONS[s.feast_date]
+      rawTitle = formatSaintTitle(canonicalName, locale)
+    }
+    const title = rawTitle
     const biography = formatSaintBiography(s.id, title, s.es_bio, locale)
     const patronage = formatSaintPatronage(s.id, title, s.es_patronage, locale)
     const prayer = formatSaintPrayer(s.id, title, s.es_prayer, locale)
@@ -3841,7 +4035,7 @@ export function getCanonicalSaints366(locale: string = 'es'): SaintRecord[] {
 
     return {
       id: s.id,
-      canonical_name: s.canonical_name,
+      canonical_name: canonicalName,
       feast_date: s.feast_date,
       category: s.category,
       image_url: s.image_url,
@@ -3875,8 +4069,6 @@ export function getCanonicalSaintById(idOrName: string, locale: string = 'es'): 
 
 export function getLocalizedFallback(locale: string): SaintRecord[] {
   const canonical = getCanonicalSaints366(locale)
-  const baseIds = new Set(BASE_SAINTS_FALLBACK.map(s => s.id))
-  const baseNames = new Set(BASE_SAINTS_FALLBACK.map(s => s.canonical_name.toLowerCase()))
 
   const base: SaintRecord[] = BASE_SAINTS_FALLBACK.map(s => {
     const exactTrans = s.saints_translations?.find(t => t.language_code === locale)
@@ -3905,13 +4097,9 @@ export function getLocalizedFallback(locale: string): SaintRecord[] {
     }
   })
 
-  for (const c of canonical) {
-    if (!baseIds.has(c.id) && !baseNames.has(c.canonical_name.toLowerCase())) {
-      base.push(c)
-    }
-  }
-
-  return sortSaintsChronologically(base, getTodayMMDD())
+  // Deduplicación estricta definitiva para unificar por feast_date y raíz canónica normalizada
+  const combined = deduplicateSaintsStrict([...base, ...canonical])
+  return sortSaintsChronologically(combined, getTodayMMDD())
 }
 
 /**

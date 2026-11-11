@@ -21,7 +21,13 @@
     "daily_status_copied": "Gambar berhasil diunduh dan siap dibagikan!",
     "daily_status_mode_community": "Rantai Doa",
     "daily_status_cta_line1": "🕯️ NYALAKAN LILIN ATAU DOAKAN ROSARIO DENGAN AUDIO",
-    "daily_status_cta_line2": "Gratis, tanpa akun dan tanpa iklan di:"
+    "daily_status_cta_line2": "Gratis, tanpa akun dan tanpa iklan di:",
+    "post_lighting_circle_invite": "Apakah Anda berdoa untuk keluarga atau komunitas? Ubah intensi ini menjadi Kapel Doa Pribadi dan bagikan agar lilin mereka menyala bersama lilin Anda.",
+    "post_lighting_circle_btn": "🕯️ Buat Kapel Keluarga",
+    "design_monastic": "Klasik Monastik",
+    "design_modern": "Editorial Kontemporer / Terang",
+    "mode_jaculatory": "Aspirasi Latin",
+    "mode_vigil": "Vigili Aktif Saya"
   },
   "Nav": {
     "altar": "Altar",
@@ -82,7 +88,11 @@
     "testimony_btn": "Kesaksian",
     "invite_to_pray_btn": "Undang berdoa",
     "declare_grace_btn": "Nyatakan Rahmat Terkabul",
-    "grace_granted_badge": "✓ Rahmat Terkabul"
+    "grace_granted_badge": "✓ Rahmat Terkabul",
+    "relay_share_msg": "Saya telah menyalakan lilin di kapel doa pribadi kita: \"{title}\". Bergabunglah dalam doa dan nyalakan lilin Anda di {url}",
+    "grace_declared_msg": "✨ Rahmat Dikabulkan! Kami bersyukur kepada Tuhan atas terkabulnya doa kami di kapel: \"{title}\". Kesaksian di {url}",
+    "declare_grace_action": "✨ Nyatakan Rahmat Dikabulkan / Ucapan Syukur",
+    "candle_lit_by": "Lilin dinyalakan oleh"
   },
   "Categories": {
     "church_mission": "Bagi Gereja, para Imam, dan Uskup",
@@ -138,7 +148,15 @@
     "prefix_our_lady": "Bunda Maria",
     "prefix_virgin": "Perawan",
     "prefix_blessed_m": "Beato",
-    "prefix_blessed_f": "Beata"
+    "prefix_blessed_f": "Beata",
+    "filter_all": "Semua",
+    "filter_health": "Kesehatan & Sakit",
+    "filter_family": "Keluarga & Rumah",
+    "filter_work": "Pekerjaan & Nafkah",
+    "filter_studies": "Studi & Ketenangan",
+    "filter_causes": "Perkara Mustahil",
+    "continue_reading": "Lanjutkan dari terakhir dibaca",
+    "report_saint_fix": "Ada detail yang perlu diperbaiki atau pelindung komunitas Anda belum ada? Beritahu kami di sini"
   },
   "Custody": {
     "title": "Penjagaan & Dukungan Tempat Suci",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Minta Informasi atau Ajukan Patronase ]",
     "pastoral_kit_title": "Paket Pastoral Khusus Imam, Paroki, dan Keuskupan",
     "pastoral_kit_desc": "Hasilkan tautan undangan WhatsApp paroki dan poster cetak ber-QR Code untuk papan pengumuman gereja.",
-    "pastoral_kit_btn": "Lihat Poster Siap Cetak"
+    "pastoral_kit_btn": "Lihat Poster Siap Cetak",
+    "voluntary_support_btn": "🕯️ Saya ingin mendukung Suaka ini secara sukarela",
+    "beta_foundational_notice": "LumenPax adalah tempat suci yang bebas iklan dan 100% privat yang didukung oleh komunitas penjaga dalam doa. Saat ini kami berada dalam Versi Beta Fondasi, sehingga semua sarana rohani 100% gratis dan terbuka untuk semua. Penerimaan dukungan sukarela akan segera diaktifkan di dalam aplikasi. Untuk saran, hubungi kami di buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Putar Rosario dengan Audio Paduan Suara",

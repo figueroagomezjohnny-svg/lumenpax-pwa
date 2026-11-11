@@ -15,7 +15,8 @@ import {
   Pause,
   Volume2,
   Loader2,
-  Shield
+  Shield,
+  Bookmark
 } from 'lucide-react'
 import type { DailyLiturgy } from '@/lib/liturgy'
 import LiturgyModal from '@/components/LiturgyModal'
@@ -35,7 +36,9 @@ import {
   getLocalizedFallback,
   formatSaintBiography,
   formatSaintPatronage,
-  formatSaintPrayer
+  formatSaintPrayer,
+  deduplicateSaintsStrict,
+  normalizeCanonicalRoot
 } from '@/lib/saints'
 import { ROMAN_MARTYROLOGY_366 } from '@/lib/romanMartyrology365'
 import { schedulePatronFeastReminders } from '@/lib/PrayerReminders'
@@ -56,6 +59,51 @@ const CATEGORY_KEYS = [
   'doctor',
   'contemporaneo'
 ]
+
+export type SpiritualNeedFilter = 'all' | 'health' | 'family' | 'work' | 'studies' | 'causes';
+
+export const SPIRITUAL_FILTERS: Array<{
+  id: SpiritualNeedFilter;
+  dictKey: 'filter_all' | 'filter_health' | 'filter_family' | 'filter_work' | 'filter_studies' | 'filter_causes';
+  fallback: string;
+  icon: string;
+}> = [
+  { id: 'all', dictKey: 'filter_all', fallback: 'Todos', icon: '✦' },
+  { id: 'health', dictKey: 'filter_health', fallback: 'Salud y Enfermos', icon: '🩺' },
+  { id: 'family', dictKey: 'filter_family', fallback: 'Familia y Hogar', icon: '🏡' },
+  { id: 'work', dictKey: 'filter_work', fallback: 'Trabajo y Sustento', icon: '⚒️' },
+  { id: 'studies', dictKey: 'filter_studies', fallback: 'Estudios y Ansiedad', icon: '📖' },
+  { id: 'causes', dictKey: 'filter_causes', fallback: 'Causas Imposibles', icon: '🕊️' },
+];
+
+function matchesSpiritualNeed(saint: SaintRecord, filter: SpiritualNeedFilter): boolean {
+  if (filter === 'all') return true;
+
+  const textToScan = [
+    saint.canonical_name,
+    saint.title,
+    saint.patronage,
+    saint.biography,
+    saint.saints_translations?.[0]?.title,
+    saint.saints_translations?.[0]?.patronage,
+    saint.saints_translations?.[0]?.biography
+  ].filter(Boolean).join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  switch (filter) {
+    case 'health':
+      return /salud|enferm|medic|hospital|sanacion|cirujan|cancer|peste|lepra|cura|dolor|health|sick|illness|doctor|healing|hospital|doent|doenca|saude|malad|sante|krank|zdrow|chor|afya|wagonjwa|sakit|kalusugan|benh|camilo|gregorio hernandez|peregrino|lucas|blas|pantaleon|rafael|dinfna|roque|cosme|damian|agueda/i.test(textToScan);
+    case 'family':
+      return /familia|hogar|matrimon|espos|madre|padre|hijo|embaraz|parto|nino|casam|family|home|marriage|mother|father|child|pregnant|foyer|mariage|famiglia|casa|rodzina|dom|lar|pamilya|tahanan|gia dinh|kutumba|sagrada familia|jose|joaquin|ana|monica|rita|isabel|gerardo mayela/i.test(textToScan);
+    case 'work':
+      return /trabaj|sustent|obrer|empleo|pan|agricult|pescad|comerc|artesan|work|labor|job|employ|livelihood|bread|farmer|trabalh|travail|lavor|prac|arbeit|kazi|hanapbuhay|cong viec|cayetano|cajetan|jose obrero|isidro|crispin|homobono|lorenzo/i.test(textToScan);
+    case 'studies':
+      return /estudi|escuela|universi|examen|profesor|sabidur|ansiedad|paz mental|tranquil|studi|student|school|exam|teacher|wisdom|anxiety|peace of mind|mental|etud|nauka|studen|masomo|wanafunzi|pag-aaral|estudyante|hoc tap|sinh vien|tomas de aquino|thomas aquinas|cupertino|catalina de alejandria|juan bosco|john bosco|dinfna|dymphna|alberto magno/i.test(textToScan);
+    case 'causes':
+      return /imposibl|desesperad|casos dificil|causa perdid|urgente|impossibl|desperate|hopeless|lost cause|disperat|niemozliw|sprawy beznadziejn|mambo yasiyowezekan|bat kha thi|judas tadeo|jude thaddaeus|rita de casia|filomena|expedito|antonio de padua|charbel/i.test(textToScan);
+    default:
+      return true;
+  }
+}
 
 const MOMENT_BADGES: Record<string, { morning: string; evening: string; anytime: string }> = {
   es: { morning: '☀️ Mañana', evening: '🌙 Noche', anytime: '☩ Tradicional' },
@@ -292,6 +340,28 @@ export default function SantoralClient({
   const [search, setSearch] = useState("");
   const [isPending, startTransition] = useTransition();
   const [category, setCategory] = useState("Todos");
+  const [spiritualFilter, setSpiritualFilter] = useState<SpiritualNeedFilter>('all');
+  const [lastViewedSaint, setLastViewedSaint] = useState<{ id: string; title: string; date?: string } | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('lumenpax_last_viewed_saint');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.id && parsed?.title) {
+          setLastViewedSaint(parsed);
+        }
+      }
+    } catch {}
+  }, []);
+
+  const recordLastViewedSaint = useCallback((id: string, title: string, date?: string) => {
+    try {
+      const payload = { id, title, date };
+      localStorage.setItem('lumenpax_last_viewed_saint', JSON.stringify(payload));
+      setLastViewedSaint(payload);
+    } catch {}
+  }, []);
   const [prayerSearchInput, setPrayerSearchInput] = useState("");
   const [prayerSearch, setPrayerSearch] = useState("");
   const [isPrayerPending, startPrayerTransition] = useTransition();
@@ -446,46 +516,43 @@ export default function SantoralClient({
   }, [initialSaints, locale, offlineSaints.length]);
 
   // Lista unificada: datos de Supabase + respaldo canónico offline de 366 fechas desde hoy
+  // con deduplicación canónica estricta para garantizar que jamás se rendericen dos tarjetas
+  // del mismo santo o advocación mariana ni festividades repetidas para la misma fecha.
   const allSaints = useMemo(() => {
     const baseList = (initialSaints && initialSaints.length > 0)
       ? initialSaints
       : (offlineSaints.length > 0 ? offlineSaints : getLocalizedFallback(locale));
 
-    // Blindaje canónico de 366 fechas: Garantizar que ninguna fecha del año falte
-    const existingDates = new Set(baseList.map(s => s.feast_date));
-    const merged = [...baseList];
-
     const fallback366 = getLocalizedFallback(locale);
-    for (const entry of fallback366) {
-      if (!existingDates.has(entry.feast_date)) {
-        merged.push(entry);
-        existingDates.add(entry.feast_date);
-      }
-    }
+    const consolidated = deduplicateSaintsStrict([...baseList, ...fallback366]);
 
-    return sortSaintsChronologically(merged, todayMMDD || getTodayMMDD());
+    return sortSaintsChronologically(consolidated, todayMMDD || getTodayMMDD());
   }, [initialSaints, offlineSaints, locale, todayMMDD]);
 
-  // Filtrado de Santos: LIMITADO EXCLUSIVAMENTE AL NOMBRE DEL SANTO.
-  // Excluye completamente oraciones del catecismo, biografías y patronazgos.
+  // Filtrado de Santos con soporte para categoría oficial y píldoras de necesidad espiritual
   const filteredSaints = useMemo(() => {
     const categorySaints = category === "Todos"
       ? allSaints
       : allSaints.filter(s => s.category === category);
+
+    let base = categorySaints;
+    if (spiritualFilter !== 'all') {
+      base = base.filter(s => matchesSpiritualNeed(s, spiritualFilter));
+    }
 
     const q = search.trim();
 
     // 1. Cuando el buscador está vacío: orden estrictamente cronológico circular desde hoy
     if (!q) {
       if (category === 'mariana') {
-        return applyPinnedSaintsOrder(categorySaints, category);
+        return applyPinnedSaintsOrder(base, category);
       }
-      return categorySaints;
+      return base;
     }
 
     // 2. Búsqueda limitada estrictamente al nombre de los santos de la lista
-    return searchSaintsByName(categorySaints, q, locale);
-  }, [allSaints, search, category, locale]);
+    return searchSaintsByName(base, q, locale);
+  }, [allSaints, search, category, spiritualFilter, locale]);
 
   // Festividad de Hoy con Motor Litúrgico Híbrido (365 días):
   // PASO A: Búsqueda Local en allSaints por deviceTodayMMDD (prioriza 'mariana' o azar)
@@ -710,6 +777,29 @@ export default function SantoralClient({
               ) : null}
             </div>
 
+            {/* Píldoras de Filtro Rápido por Necesidad Espiritual */}
+            <div className="flex items-center overflow-x-auto whitespace-nowrap gap-2 pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+              {SPIRITUAL_FILTERS.map((f) => {
+                const label = (sDict[f.dictKey] as string) || f.fallback;
+                const isActive = spiritualFilter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setSpiritualFilter(f.id)}
+                    className={`flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer flex items-center gap-1.5 min-h-[36px] ${
+                      isActive
+                        ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-[#121214] shadow-xs scale-[1.02]'
+                        : 'bg-[#F3EFE6] text-zinc-700 border border-[#B8B0A0] dark:bg-[#1E1E22] dark:text-[#F4F4F5] dark:border-zinc-700 hover:border-[#78530D] dark:hover:border-[#D4AF37]'
+                    }`}
+                  >
+                    <span className="text-xs">{f.icon}</span>
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
             {/* Categorías Oficiales de Santos */}
             <div className="flex items-center overflow-x-auto whitespace-nowrap gap-2 pb-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
               {CATEGORY_KEYS.map(cat => {
@@ -739,10 +829,38 @@ export default function SantoralClient({
               onClear={() => {
                 handleClearSearch();
                 setCategory('Todos');
+                setSpiritualFilter('all');
               }}
               labelSingular={sDict.saint_singular || "santo o advocación"}
               labelPlural={sDict.saint_plural || "santos y devociones"}
             />
+
+            {/* Acceso Rápido: Continuar donde lo dejé (Memoria Local) */}
+            {lastViewedSaint && !search && (
+              <div className="flex items-center justify-between p-3.5 rounded-2xl bg-gradient-to-r from-[#D4AF37]/15 via-[#F3EFE6] to-[#D4AF37]/10 dark:from-[#D4AF37]/15 dark:via-[#1a1a1c] dark:to-[#121214] border border-[#D4AF37]/35 shadow-xs">
+                <div className="flex items-center gap-2.5 min-w-0 pr-2">
+                  <div className="w-8 h-8 rounded-full bg-[#D4AF37]/20 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37] shrink-0">
+                    <Bookmark size={15} />
+                  </div>
+                  <div className="flex flex-col min-w-0">
+                    <span className="text-[11px] uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] font-bold">
+                      {sDict.continue_reading || "Continuar donde lo dejé"}
+                    </span>
+                    <span className="font-serif text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                      {lastViewedSaint.title}
+                    </span>
+                  </div>
+                </div>
+                <Link
+                  href={`/${locale}/santoral/${lastViewedSaint.id}`}
+                  onClick={() => recordLastViewedSaint(lastViewedSaint.id, lastViewedSaint.title, lastViewedSaint.date)}
+                  className="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#78540B] text-white dark:bg-[#D4AF37] dark:text-[#121214] hover:opacity-90 transition-opacity flex items-center gap-1 shadow-xs cursor-pointer"
+                >
+                  <span>{sDict.read_prayer || "Rezar"}</span>
+                  <ChevronLeft size={14} className="rotate-180" />
+                </Link>
+              </div>
+            )}
           </div>
 
           {/* Tarjeta Principal "Hoy en la Iglesia Católica": Conexión en vivo API Calapi + saints_catalog */}
@@ -898,6 +1016,7 @@ export default function SantoralClient({
                     ) : (
                       <Link
                         href={`/${locale}/santoral/${todaySaint.id}`}
+                        onClick={() => recordLastViewedSaint(todaySaint.id, todayTitle, todaySaint.feast_date)}
                         className="group relative p-5 sm:p-6 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border border-[#D6CFC2] dark:border-[#3F3F46] block"
                         style={{
                           boxShadow: `0 0 25px ${activeLit?.haloRgba || 'rgba(212,175,55,0.1)'}, 0 4px 15px rgba(0,0,0,0.03)`
@@ -942,6 +1061,22 @@ export default function SantoralClient({
                             </div>
                           </div>
                         )}
+
+                        {/* Enlace sutil de reporte pastoral / corrección / patrono */}
+                        <div className="mt-4 pt-2.5 border-t border-black/5 dark:border-white/5 text-[11px] text-zinc-500 hover:text-[#78530D] dark:hover:text-[#E5C158]">
+                          <span
+                            role="button"
+                            tabIndex={0}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              window.location.href = `mailto:buzon@lumenpax.org?subject=${encodeURIComponent(`Corrección o Patrono: ${todayTitle}`)}`;
+                            }}
+                            className="underline decoration-dotted transition-colors hover:underline cursor-pointer"
+                          >
+                            {sDict.report_saint_fix || "¿Notas algún detalle por corregir o falta el patrono de tu comunidad? Avísanos aquí"}
+                          </span>
+                        </div>
                       </Link>
                     )}
                   </div>
@@ -969,6 +1104,7 @@ export default function SantoralClient({
                 <Link
                   key={s.id}
                   href={`/${locale}/santoral/${s.id}`}
+                  onClick={() => recordLastViewedSaint(s.id, title, s.feast_date)}
                   style={{ animationDelay: `${Math.min(index * 25, 250)}ms` }}
                   className={`search-result-item group flex items-start justify-between p-4 rounded-xl cursor-pointer hover:bg-black/5 dark:hover:bg-[#1c1c1e] transition-all active:scale-[0.99] ${isLocal
                     ? 'bg-gradient-to-r from-[#EAE4D7] dark:from-[#1c1c1e] to-background dark:to-[#121214] border-l-2 border-l-[#D4AF37] border-y border-r border-black/5 dark:border-white/5 shadow-md'
@@ -1021,6 +1157,22 @@ export default function SantoralClient({
                         </div>
                       </div>
                     )}
+
+                    {/* Enlace de corrección o patrono al pie de la ficha */}
+                    <div className="mt-2 pt-1.5 border-t border-black/5 dark:border-white/5">
+                      <span
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          if (typeof window !== 'undefined') {
+                            window.location.href = `mailto:buzon@lumenpax.org?subject=${encodeURIComponent(`Corrección o Patrono: ${title}`)}`;
+                          }
+                        }}
+                        className="text-[10px] sm:text-[11px] text-zinc-500 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] underline decoration-dotted transition-colors inline-block"
+                      >
+                        {sDict.report_saint_fix || "¿Notas algún detalle por corregir o falta el patrono de tu comunidad? Avísanos aquí"}
+                      </span>
+                    </div>
                   </div>
                   <ChevronLeft size={16} className={`rotate-180 transition-colors shrink-0 mt-1 ${isLocal ? 'text-[#D4AF37]' : 'text-zinc-400 group-hover:text-[#D4AF37]'}`} />
                 </Link>

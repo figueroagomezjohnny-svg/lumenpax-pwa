@@ -21,7 +21,13 @@
     "daily_status_copied": "Image téléchargée et prête à être partagée !",
     "daily_status_mode_community": "Chaîne de Prière",
     "daily_status_cta_line1": "🕯️ ALLUMEZ VOTRE CIERGE OU PRIEZ LE CHAPELET AUDIO",
-    "daily_status_cta_line2": "Gratuit, sans inscription et sans publicité sur :"
+    "daily_status_cta_line2": "Gratuit, sans inscription et sans publicité sur :",
+    "post_lighting_circle_invite": "Priez-vous pour un proche ou votre communauté ? Transformez cette intention en une Chapelle Familiale et partagez-la pour qu'ils allument leur cierge à vos côtés.",
+    "post_lighting_circle_btn": "🕯️ Créer une Chapelle Familiale",
+    "design_monastic": "Classique Monastique",
+    "design_modern": "Éditorial Jeune / Lumière",
+    "mode_jaculatory": "Jaculatoires en Latin",
+    "mode_vigil": "Ma Veillée Active"
   },
   "Nav": {
     "altar": "Autel",
@@ -82,7 +88,11 @@
     "testimony_btn": "Témoignage",
     "invite_to_pray_btn": "Inviter à prier",
     "declare_grace_btn": "Déclarer une Grâce",
-    "grace_granted_badge": "✓ Grâce Accordée"
+    "grace_granted_badge": "✓ Grâce Accordée",
+    "relay_share_msg": "J'ai allumé mon cierge dans notre chapelle privée : « {title} ». Rejoignez-nous dans la prière et allumez le vôtre sur {url}",
+    "grace_declared_msg": "✨ Grâce Accordée ! Nous rendons grâce à Dieu pour avoir exaucé notre prière dans la chapelle : « {title} ». Témoignage sur {url}",
+    "declare_grace_action": "✨ Déclarer Grâce Accordée / Action de Grâce",
+    "candle_lit_by": "Cierge allumé par"
   },
   "Categories": {
     "church_mission": "Pour l'Église, les prêtres et les évêques",
@@ -138,7 +148,15 @@
     "prefix_blessed_f": "Bienheureuse",
     "search_by_name": "Rechercher un saint, une sainte ou une dévotion...",
     "saint_not_found": "Saint, sainte ou dévotion non trouvée",
-    "empty_state_desc": "Nous n'avons pas encore ce saint, cette sainte ou cette dévotion mariale dans notre liste, mais nous continuons à travailler pour en ajouter d'autres. Veuillez vérifier l'orthographe du nom ou essayer un autre terme de recherche."
+    "empty_state_desc": "Nous n'avons pas encore ce saint, cette sainte ou cette dévotion mariale dans notre liste, mais nous continuons à travailler pour en ajouter d'autres. Veuillez vérifier l'orthographe du nom ou essayer un autre terme de recherche.",
+    "filter_all": "Tous",
+    "filter_health": "Santé et Malades",
+    "filter_family": "Famille et Foyer",
+    "filter_work": "Travail et Subsistance",
+    "filter_studies": "Études et Paix Intérieure",
+    "filter_causes": "Causes Impossibles",
+    "continue_reading": "Reprendre là où vous étiez",
+    "report_saint_fix": "Une correction à apporter ou le saint patron de votre paroisse manque-t-il ? Écrivez-nous ici"
   },
   "Custody": {
     "title": "Custodie & Soutien",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Demander des Renseignements ou Proposer un Mécénat ]",
     "pastoral_kit_title": "Kit Pastoral Exclusif pour Prêtres et Paroisses",
     "pastoral_kit_desc": "Générez un lien pour WhatsApp et une affiche imprimable avec QR Code pour l'église.",
-    "pastoral_kit_btn": "Voir l'Affiche Imprimable"
+    "pastoral_kit_btn": "Voir l'Affiche Imprimable",
+    "voluntary_support_btn": "🕯️ Je souhaite soutenir volontairement ce Sanctuaire",
+    "beta_foundational_notice": "LumenPax est un sanctuaire libre, sans publicité et 100% privé soutenu par une communauté de gardiens en prière. Nous sommes actuellement en Version Bêta Fondatrice : tous les outils et ressources spirituelles sont 100% libres et ouverts à tous. La réception de contributions volontaires et la confirmation des gardiens seront activées prochainement dans l'application sans passerelles invasives. Pour toute suggestion ou signalement, écrivez directement à buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Écouter le Rosaire en Audio Choral",

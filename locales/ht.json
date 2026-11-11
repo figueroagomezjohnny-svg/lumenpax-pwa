@@ -21,7 +21,13 @@
     "daily_status_copied": "Imaj la telechaje epi li pare pou pataje!",
     "daily_status_mode_community": "Chèn Lapriyè",
     "daily_status_cta_line1": "🕯️ LIMEN BALÈN OU OSWA PRIYE CHAPLÈ A AN ODYO",
-    "daily_status_cta_line2": "Gratis, san kont epi san reklam sou:"
+    "daily_status_cta_line2": "Gratis, san kont epi san reklam sou:",
+    "post_lighting_circle_invite": "Èske w ap priye pou yon moun nan fanmi w oswa kominote w? Fè entansyon sa a tounen yon Chapèl Fanmi epi pataje l pou yo ka limen balèn yo bò kote pa w la.",
+    "post_lighting_circle_btn": "🕯️ Kreye Chapèl Fanmi",
+    "design_monastic": "Klasik Monastik",
+    "design_modern": "Editoryal Jèn / Limyè",
+    "mode_jaculatory": "Jakilatwa an Laten",
+    "mode_vigil": "Veye Lapriyè Mwen"
   },
   "Nav": {
     "altar": "Lotèl",
@@ -82,7 +88,11 @@
     "testimony_btn": "Temwayaj",
     "invite_to_pray_btn": "Envite priye",
     "declare_grace_btn": "Deklare Lagras",
-    "grace_granted_badge": "✓ Lagras Resevwa"
+    "grace_granted_badge": "✓ Lagras Resevwa",
+    "relay_share_msg": "Mwen deja limen balèn mwen nan chapèl prive nou an: «{title}». Vin lapriyè avèk nou epi limen pa w la sou {url}",
+    "grace_declared_msg": "✨ Gras Akòde! Nou rann Bondye gras paske Li koute priyè nou nan chapèl la: «{title}». Temwayaj sou {url}",
+    "declare_grace_action": "✨ Deklare Gras Akòde / Aksyon de Gras",
+    "candle_lit_by": "Balèn limen pa"
   },
   "Categories": {
     "church_mission": "Pou Legliz la, pè yo ak evèk yo",
@@ -138,7 +148,15 @@
     "prefix_our_lady": "Nòtre Dam",
     "prefix_virgin": "Vyèj",
     "prefix_blessed_m": "Byenere",
-    "prefix_blessed_f": "Byenerèz"
+    "prefix_blessed_f": "Byenerèz",
+    "filter_all": "Tout",
+    "filter_health": "Sante ak Malad",
+    "filter_family": "Fanmi ak Kay",
+    "filter_work": "Travay ak Vivans",
+    "filter_studies": "Etid ak Lapè Lespri",
+    "filter_causes": "Kòz Enposib",
+    "continue_reading": "Kontinye kote w te rete a",
+    "report_saint_fix": "Èske w remake yon detay pou korije oswa patwon kominote w la manke? Fè nou konnen sa isit la"
   },
   "Custody": {
     "title": "Koustòd & Soutyen Sanktyè a",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Mande Enfòmasyon oswa Aplike pou Mesenat ]",
     "pastoral_kit_title": "Kit Pastoral pou Pè ak Pawas",
     "pastoral_kit_desc": "Jenere yon lyen pou gwoup WhatsApp pawas la ak yon afich pou enprime avèk Kòd QR pou afiche nan legliz la.",
-    "pastoral_kit_btn": "Gade Afich pou Enprime"
+    "pastoral_kit_btn": "Gade Afich pou Enprime",
+    "voluntary_support_btn": "🕯️ Mwen ta renmen soutni Sanityè sa a volontèman",
+    "beta_foundational_notice": "LumenPax se yon sanityè gratis, san piblisite epi 100% prive ke yon kominote gadyen nan lapriyè soutni. Kounye a nou nan Vèsyon Beta Fondasyon an, se poutèt sa tout resous espirityèl yo 100% lib pou tout moun. Resepsyon kontribisyon volontè ap disponib byento nan aplikasyon an. Pou sijesyon, ekri nan buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Jwe Chaplè a an Odyo Koral",

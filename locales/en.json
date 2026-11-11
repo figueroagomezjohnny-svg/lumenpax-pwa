@@ -21,7 +21,13 @@
     "daily_status_copied": "Image downloaded and ready to share!",
     "daily_status_mode_community": "Prayer Chain",
     "daily_status_cta_line1": "🕯️ LIGHT YOUR CANDLE OR PRAY THE AUDIO ROSARY",
-    "daily_status_cta_line2": "Free, no accounts, and no ads at:"
+    "daily_status_cta_line2": "Free, no accounts, and no ads at:",
+    "post_lighting_circle_invite": "Praying for someone in your family or community? Turn this intention into a Family Chapel and share it so they can light their candle beside yours.",
+    "post_lighting_circle_btn": "🕯️ Create Family Chapel",
+    "design_monastic": "Monastic Classic",
+    "design_modern": "Contemporary Light / Editorial",
+    "mode_jaculatory": "Latin Aspirations",
+    "mode_vigil": "My Active Vigil"
   },
   "Nav": {
     "altar": "Altar",
@@ -82,7 +88,11 @@
     "testimony_btn": "Testimony",
     "invite_to_pray_btn": "Invite to pray",
     "declare_grace_btn": "Declare Grace",
-    "grace_granted_badge": "✓ Grace Granted"
+    "grace_granted_badge": "✓ Grace Granted",
+    "relay_share_msg": "I have lit my candle in our private chapel: \"{title}\". Join in prayer and light yours at {url}",
+    "grace_declared_msg": "✨ Grace Granted! We give thanks to God for hearing our prayer in the chapel: \"{title}\". Testimony at {url}",
+    "declare_grace_action": "✨ Declare Grace Granted / Thanksgiving",
+    "candle_lit_by": "Candle lit by"
   },
   "Categories": {
     "church_mission": "For the Church, Priests & Bishops",
@@ -138,7 +148,15 @@
     "prefix_our_lady": "Our Lady",
     "prefix_virgin": "Virgin",
     "prefix_blessed_m": "Blessed",
-    "prefix_blessed_f": "Blessed"
+    "prefix_blessed_f": "Blessed",
+    "filter_all": "All",
+    "filter_health": "Health & Sick",
+    "filter_family": "Family & Home",
+    "filter_work": "Work & Livelihood",
+    "filter_studies": "Studies & Peace of Mind",
+    "filter_causes": "Impossible Causes",
+    "continue_reading": "Continue where you left off",
+    "report_saint_fix": "Notice a detail to correct or is your community patron missing? Let us know here"
   },
   "Custody": {
     "title": "Custody & Stewardship",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Request Information or Apply for Patronage ]",
     "pastoral_kit_title": "Pastoral Kit Exclusive for Priests, Parishes & Dioceses",
     "pastoral_kit_desc": "Instantly generate a fraternal link for your parish WhatsApp groups and a sacred printable poster with a personalized QR Code ready for the church bulletin board.",
-    "pastoral_kit_btn": "View Printable Poster"
+    "pastoral_kit_btn": "View Printable Poster",
+    "voluntary_support_btn": "🕯️ I wish to voluntarily support this Sanctuary",
+    "beta_foundational_notice": "LumenPax is a free, ad-free, and 100% private sanctuary sustained by a community of praying custodians. We are currently in the Foundational Beta Version, so all spiritual tools and resources are 100% free and open to everyone. Voluntary contributions and custodian confirmation will be enabled soon within the app without invasive gateways. If you wish to send a suggestion or report an issue, write directly to buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Play Rosary with Choral Audio",

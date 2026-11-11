@@ -1847,7 +1847,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             </p>
 
             {activeIntention && (
-              <div className="bg-[#EAE4D7] dark:bg-[#121214] border border-[#D4AF37]/20 p-3.5 rounded-2xl w-full mb-6 text-left">
+              <div className="bg-[#EAE4D7] dark:bg-[#121214] border border-[#D4AF37]/20 p-3.5 rounded-2xl w-full mb-4 text-left">
                 <span className="text-xs text-[#D4AF37] uppercase tracking-wider font-bold block mb-1">
                   {t('your_intention')}
                 </span>
@@ -1856,6 +1856,20 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 </p>
               </div>
             )}
+
+            {/* Puente Inmediato: Invitación cálida de un solo toque para convertir la intención en Capilla Familiar / Círculo Privado */}
+            <div className="w-full mb-6 p-4 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex flex-col gap-2.5 text-center shadow-sm animate-in fade-in duration-300">
+              <p className="text-xs sm:text-sm font-serif leading-relaxed text-[#78540B] dark:text-[#E5C158]">
+                {ui(params.locale, 'post_lighting_circle_invite')}
+              </p>
+              <Link
+                href={`/${params.locale}/intercesion?create=circle${activeIntention ? `&title=${encodeURIComponent(activeIntention)}` : ''}`}
+                className="w-full py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-md"
+              >
+                <Flame size={16} className="text-zinc-950 fill-zinc-950" />
+                <span>{ui(params.locale, 'post_lighting_circle_btn')}</span>
+              </Link>
+            </div>
 
             <div className="flex flex-col gap-3 w-full">
               {novenaContext ? (

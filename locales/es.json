@@ -21,7 +21,13 @@
     "daily_status_copied": "¡Imagen descargada y lista para compartir!",
     "daily_status_mode_community": "Cadena de Oración",
     "daily_status_cta_line1": "🕯️ ENCIENDE TU CIRIO O REZA EL ROSARIO EN AUDIO",
-    "daily_status_cta_line2": "Gratis, sin cuentas y sin anuncios en:"
+    "daily_status_cta_line2": "Gratis, sin cuentas y sin anuncios en:",
+    "post_lighting_circle_invite": "¿Oras por alguien de tu familia o comunidad? Convierte esta intención en una Capilla Familiar y compártela para que enciendan su cirio junto al tuyo.",
+    "post_lighting_circle_btn": "🕯️ Crear Capilla Familiar",
+    "design_monastic": "Clásico Monástico",
+    "design_modern": "Juvenil Editorial / Luz",
+    "mode_jaculatory": "Jaculatorias en Latín",
+    "mode_vigil": "Mi Vigilia Activa"
   },
   "Nav": {
     "altar": "Altar",
@@ -82,7 +88,11 @@
     "testimony_btn": "Testimonio",
     "invite_to_pray_btn": "Invitar a orar",
     "declare_grace_btn": "Declarar Gracia",
-    "grace_granted_badge": "✓ Gracia Concedida"
+    "grace_granted_badge": "✓ Gracia Concedida",
+    "relay_share_msg": "Ya encendí mi cirio en nuestra capilla privada: «{title}». Únete en oración y enciende el tuyo en {url}",
+    "grace_declared_msg": "✨ ¡Gracia Concedida! Damos gracias a Dios por escuchar nuestra oración en la capilla: «{title}». Testimonio en {url}",
+    "declare_grace_action": "✨ Declarar Gracia Concedida / Acción de Gracias",
+    "candle_lit_by": "Cirio encendido por"
   },
   "Categories": {
     "church_mission": "Por la Iglesia, los sacerdotes y obispos",
@@ -138,7 +148,15 @@
     "prefix_our_lady": "Nuestra Señora",
     "prefix_virgin": "Virgen",
     "prefix_blessed_m": "Beato",
-    "prefix_blessed_f": "Beata"
+    "prefix_blessed_f": "Beata",
+    "filter_all": "Todos",
+    "filter_health": "Salud y Enfermos",
+    "filter_family": "Familia y Hogar",
+    "filter_work": "Trabajo y Sustento",
+    "filter_studies": "Estudios y Ansiedad",
+    "filter_causes": "Causas Imposibles",
+    "continue_reading": "Continuar donde lo dejé",
+    "report_saint_fix": "¿Notas algún detalle por corregir o falta el patrono de tu comunidad? Avísanos aquí"
   },
   "Custody": {
     "title": "Custodia & Sostenimiento",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Solicitar Información o Postular Mecenazgo ]",
     "pastoral_kit_title": "Kit Pastoral Exclusivo para Sacerdotes, Parroquias y Diócesis",
     "pastoral_kit_desc": "Genera al instante un enlace fraterno para los grupos de WhatsApp de tu parroquia y un afiche sagrado imprimible con Código QR personalizado para fijar en la cartelera del templo.",
-    "pastoral_kit_btn": "Ver Cartelera Imprimible"
+    "pastoral_kit_btn": "Ver Cartelera Imprimible",
+    "voluntary_support_btn": "🕯️ Deseo apoyar voluntariamente este Santuario",
+    "beta_foundational_notice": "LumenPax es un santuario libre, sin publicidad y 100% privado sostenido por una comunidad de custodios en oración. Actualmente nos encontramos en la Versión Beta Fundacional, por lo que todas las herramientas y recursos espirituales son 100% libres y abiertos para todos. La recepción de aportes voluntarios y confirmación de custodios se habilitará próximamente dentro de la aplicación sin intermediarios ni pasarelas invasivas. Si deseas enviar una sugerencia o reportar alguna incidencia, escríbenos directamente a buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Reproducir Rosario en Audio Coral",

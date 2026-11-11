@@ -21,7 +21,13 @@
     "daily_status_copied": "Obraz pobrany i gotowy do udostępnienia!",
     "daily_status_mode_community": "Łańcuch Modlitwy",
     "daily_status_cta_line1": "🕯️ ZAPAL ŚWIECĘ LUB ODMÓW RÓŻANIEC W AUDIO",
-    "daily_status_cta_line2": "Za darmo, bez rejestracji i bez reklam na:"
+    "daily_status_cta_line2": "Za darmo, bez rejestracji i bez reklam na:",
+    "post_lighting_circle_invite": "Modlisz się za kogoś z rodziny lub wspólnoty? Przekształć tę intencję w Kaplicę Rodzinną i podziel się nią, aby zapalili swoją świecę obok twojej.",
+    "post_lighting_circle_btn": "🕯️ Utwórz Kaplicę Rodzinną",
+    "design_monastic": "Klasyczny Monastyczny",
+    "design_modern": "Współczesny / Światło",
+    "mode_jaculatory": "Aspiracje Łacińskie",
+    "mode_vigil": "Moje Aktywne Czuwanie"
   },
   "Nav": {
     "altar": "Ołtarz",
@@ -82,7 +88,11 @@
     "testimony_btn": "Świadectwo",
     "invite_to_pray_btn": "Zaproś do modlitwy",
     "declare_grace_btn": "Zadeklaruj Łaskę",
-    "grace_granted_badge": "✓ Łaska Otrzymana"
+    "grace_granted_badge": "✓ Łaska Otrzymana",
+    "relay_share_msg": "Zapaliłem moją świecę w naszej prywatnej kaplicy: „{title}”. Dołącz do modlitwy i zapal swoją na {url}",
+    "grace_declared_msg": "✨ Łaska Otrzymana! Dziękujemy Bogu za wysłuchanie naszej modlitwy w kaplicy: „{title}”. Świadectwo na {url}",
+    "declare_grace_action": "✨ Zadeklaruj Otrzymaną Łaskę / Dziękczynienie",
+    "candle_lit_by": "Świeca zapalona przez"
   },
   "Categories": {
     "church_mission": "Za Kościół, kapłanów i biskupów",
@@ -138,7 +148,15 @@
     "prefix_blessed_f": "Błogosławiona",
     "search_by_name": "Szukaj świętego, świętej lub wezwania...",
     "saint_not_found": "Nie znaleziono świętego, świętej ani wezwania",
-    "empty_state_desc": "Nie mamy jeszcze tego świętego, świętej ani wezwania maryjnego na naszej liście, ale stale pracujemy nad dodawaniem kolejnych. Sprawdź poprawność pisowni lub spróbuj innego kryterium wyszukiwania."
+    "empty_state_desc": "Nie mamy jeszcze tego świętego, świętej ani wezwania maryjnego na naszej liście, ale stale pracujemy nad dodawaniem kolejnych. Sprawdź poprawność pisowni lub spróbuj innego kryterium wyszukiwania.",
+    "filter_all": "Wszystkie",
+    "filter_health": "Zdrowie i Chorzy",
+    "filter_family": "Rodzina i Dom",
+    "filter_work": "Praca i Utrzymanie",
+    "filter_studies": "Nauka i Pokój Ducha",
+    "filter_causes": "Sprawy Niemożliwe",
+    "continue_reading": "Kontynuuj tam, gdzie skończyłeś",
+    "report_saint_fix": "Zauważyłeś błąd lub brakuje patrona twojej parafii? Daj nam znać tutaj"
   },
   "Custody": {
     "title": "Kustodia & Wsparcie",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Poproś o Informacje lub Zgłoś Mecenat ]",
     "pastoral_kit_title": "Zestaw Duszpasterski dla Kapłanów i Parafii",
     "pastoral_kit_desc": "Wygeneruj link na WhatsApp oraz plakat do druku z kodem QR do gabloty parafialnej.",
-    "pastoral_kit_btn": "Wyświetl Plakat do Druku"
+    "pastoral_kit_btn": "Wyświetl Plakat do Druku",
+    "voluntary_support_btn": "🕯️ Chcę dobrowolnie wesprzeć to Sanktuarium",
+    "beta_foundational_notice": "LumenPax jest wolnym od reklam i w 100% prywatnym sanktuarium podtrzymywanym przez modlącą się wspólnotę kustoszy. Obecnie znajdujemy się w Wersji Beta Fundacyjnej, dlatego wszystkie narzędzia i zasoby duchowe są w 100% darmowe i otwarte dla każdego. Przyjmowanie dobrowolnych ofiar zostanie wkrótce włączone bezpośrednio w aplikacji. Jeśli chcesz przesłać sugestię, napisz na buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Odtwórz Różaniec w Audio Chóralnym",

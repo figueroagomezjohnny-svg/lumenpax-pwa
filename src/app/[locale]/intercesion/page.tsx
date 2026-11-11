@@ -255,13 +255,13 @@ export default async function IntercesionPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams?: Promise<{ id?: string; cat?: string; grace?: string }>;
+  searchParams?: Promise<{ id?: string; cat?: string; grace?: string; create?: string; title?: string }>;
 }) {
   const { locale } = await params;
 
   // Carga concurrente para evitar efecto cascada en SSR
   const [resolvedSearchParams, dict, initialCauses] = await Promise.all([
-    searchParams ? searchParams : Promise.resolve({ id: undefined, cat: undefined }),
+    searchParams ? searchParams : Promise.resolve({ id: undefined, cat: undefined, grace: undefined, create: undefined, title: undefined }),
     getDictionary(locale),
     getGlobalCausesAction(locale),
   ]);
@@ -273,6 +273,8 @@ export default async function IntercesionPage({
       initialGlobalCauses={initialCauses}
       viralCat={resolvedSearchParams.cat}
       viralId={resolvedSearchParams.id}
+      initialCreateCircle={resolvedSearchParams.create === 'circle'}
+      initialCircleTitle={resolvedSearchParams.title}
     />
   );
 }

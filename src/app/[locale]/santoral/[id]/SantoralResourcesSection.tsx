@@ -1,6 +1,6 @@
 "use client";
 
-import { Smartphone, Watch, Sparkles, Crown } from 'lucide-react';
+import { Smartphone, Sparkles, Crown } from 'lucide-react';
 
 interface SantoralResourcesSectionProps {
   saintId: string;
@@ -60,7 +60,7 @@ export default function SantoralResourcesSection({
         </div>
       </div>
 
-      {/* 2. EDICIÓN ALTA DEFINICIÓN (FONDO HD Y SMARTWATCH AMOLED - 100% LIBRE PARA TODOS) */}
+      {/* 2. EDICIÓN ALTA DEFINICIÓN (FONDO HD - 100% LIBRE PARA TODOS) */}
       <div className="pt-2 border-t border-[#D4AF37]/20">
         <div className="flex items-center justify-center gap-1.5 mb-2.5">
           <Sparkles size={13} className="text-[#D4AF37]" />
@@ -69,37 +69,20 @@ export default function SantoralResourcesSection({
           </h4>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="max-w-md mx-auto">
           {/* Fondo Móvil Alta Definición (1080x2400px - 300px superiores despejados) */}
           <a
             href={`/api/og/descargable?id=${encodedId}&locale=${locale}&format=hd_wallpaper&isCustodian=true&download=1`}
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="border-2 border-[#D4AF37] bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] rounded-2xl py-3 px-3 font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 active:scale-98 shadow-md cursor-pointer group text-center"
+            className="border-2 border-[#D4AF37] bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] rounded-2xl py-3 px-4 font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 active:scale-98 shadow-md cursor-pointer group text-center"
           >
             <Smartphone size={15} className="text-[#D4AF37] group-hover:scale-110 transition-transform" />
             <div className="flex flex-col items-center">
               <span>Fondo Lockscreen HD</span>
               <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono normal-case">
                 1080×2400px • Reloj despejado
-              </span>
-            </div>
-          </a>
-
-          {/* Esfera Minimalista para Smartwatch AMOLED (800x800px) */}
-          <a
-            href={`/api/og/descargable?id=${encodedId}&locale=${locale}&format=smartwatch&isCustodian=true&download=1`}
-            target="_blank"
-            rel="noopener noreferrer"
-            download
-            className="border-2 border-[#D4AF37] bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] rounded-2xl py-3 px-3 font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 active:scale-98 shadow-md cursor-pointer group text-center"
-          >
-            <Watch size={15} className="text-[#D4AF37] group-hover:scale-110 transition-transform" />
-            <div className="flex flex-col items-center">
-              <span>Esfera Smartwatch AMOLED</span>
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono normal-case">
-                800×800px • Negro puro #000000
               </span>
             </div>
           </a>

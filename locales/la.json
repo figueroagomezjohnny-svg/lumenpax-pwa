@@ -11,5 +11,33 @@
   },
   "Nav": {
     "pray": "Oratio"
+  },
+  "Altar": {
+    "post_lighting_circle_invite": "Pro familia vel communitate tua oras? Hanc intentionem in Sacellum Familiare converte et communica ut cereum iuxta tuum accendant.",
+    "post_lighting_circle_btn": "🕯️ Crea Sacellum Familiare",
+    "design_monastic": "Classicum Monasticum",
+    "design_modern": "Modernum / Lux",
+    "mode_jaculatory": "Iaculatoriae Latine",
+    "mode_vigil": "Vigilia Mea Activa"
+  },
+  "Community": {
+    "relay_share_msg": "Cereum meum in sacello nostro accendi: «{title}». Adiunge te in oratione et tuum accende in {url}",
+    "grace_declared_msg": "✨ Gratia Concessa! Deo gratias agimus pro oratione nostra exaudita in sacello: «{title}». Testimonium in {url}",
+    "declare_grace_action": "✨ Gratiam Concessam Declarare / Gratiarum Actio",
+    "candle_lit_by": "Cereus accensus a"
+  },
+  "Saints": {
+    "filter_all": "Omnes",
+    "filter_health": "Salus et Infirmi",
+    "filter_family": "Familia et Domus",
+    "filter_work": "Labor et Victus",
+    "filter_studies": "Studia et Pax Mentis",
+    "filter_causes": "Causae Impossibiles",
+    "continue_reading": "Perge ubi desisti",
+    "report_saint_fix": "Animadvertisne aliquid corrigendum vel deest patronus communitatis tuae? Nuntia nobis hic"
+  },
+  "Custody": {
+    "voluntary_support_btn": "🕯️ Hoc Sanctuarium sponte sustentare cupio",
+    "beta_foundational_notice": "LumenPax est sanctuarium liberum, sine praeconiis et omnino privatum, a fidelium communitate in oratione sustentatum. Nunc in Editione Fundamentali Beta versamur, ideo omnia subsidia spiritalia 100% libera sunt omnibus. Conlationes voluntariae mox intra applicationem aperientur. Scriptiones ad buzon@lumenpax.org mittantur."
   }
 }

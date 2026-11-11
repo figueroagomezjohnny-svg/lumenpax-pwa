@@ -24,12 +24,14 @@ import {
   SendHorizontal,
   Printer,
   Share2,
+  Trash2,
 } from "lucide-react";
 import LiturgicalQrCode from "@/components/LiturgicalQrCode";
 import {
   getInstitutionalCrmAction,
   createInstitutionalLeadAction,
   updateInstitutionalLeadAction,
+  deleteInstitutionalLeadAction,
   logInstitutionContactedAction,
   type InstitutionalCrmRecord
 } from "@/app/[locale]/admin/actions";
@@ -231,8 +233,12 @@ export default function EstacionMecenazgoCrm() {
       .then((res) => {
         if (res.success && res.data) {
           setLeads(res.data);
-          if (res.data.length > 0 && !selectedLead) {
-            setSelectedLead(res.data[0]);
+          if (res.data.length > 0) {
+            if (!selectedLead || !res.data.some(l => l.id === selectedLead.id)) {
+              setSelectedLead(res.data[0]);
+            }
+          } else {
+            setSelectedLead(null);
           }
         }
       })
@@ -242,6 +248,16 @@ export default function EstacionMecenazgoCrm() {
   useEffect(() => {
     loadLeads();
   }, []);
+
+  // Eliminar Institución del Pipeline
+  const handleDeleteLead = async (id: string) => {
+    if (!confirm("¿Eliminar esta institución del pipeline?")) return;
+    await deleteInstitutionalLeadAction(id);
+    setLeads(prev => prev.filter(l => l.id !== id));
+    if (selectedLead?.id === id) {
+      setSelectedLead(null);
+    }
+  };
 
   // Construir consulta pre-traducida para Google
   const activeSearchQuery = useMemo(() => {
@@ -541,109 +557,125 @@ export default function EstacionMecenazgoCrm() {
               </tr>
             </thead>
             <tbody className="divide-y divide-zinc-800/80 bg-zinc-950/40">
-              {leads.map((lead) => {
-                const isSelected = selectedLead?.id === lead.id;
-                return (
-                  <tr
-                    key={lead.id}
-                    onClick={() => {
-                      setSelectedLead(lead);
-                      if (lead.language_code && (SUPPORTED_LOCALES as readonly string[]).includes(lead.language_code)) {
-                        setEmailLang(lead.language_code as SupportedLocale);
-                      }
-                    }}
-                    className={`hover:bg-zinc-800/50 cursor-pointer transition-colors ${
-                      isSelected ? "bg-[#D4AF37]/10 border-l-2 border-[#D4AF37]" : ""
-                    }`}
-                  >
-                    <td className="p-3 min-w-[200px]">
-                      <span className="font-serif font-bold text-zinc-100 block">
-                        {lead.institution_name}
-                      </span>
-                      <span className="text-[10px] text-zinc-500 uppercase tracking-wider">
-                        {lead.institution_type}
-                      </span>
-                    </td>
-
-                    <td className="p-3 whitespace-nowrap">
-                      <span className="font-mono text-zinc-300 font-bold">
-                        {lead.country_code}
-                      </span>{" "}
-                      <span className="text-[10px] text-zinc-500 uppercase">
-                        ({lead.language_code})
-                      </span>
-                    </td>
-
-                    <td className="p-3 min-w-[180px]">
-                      <span className="text-zinc-300 block font-medium">
-                        {lead.contact_name || lead.contact_role || "Sin contacto directo"}
-                      </span>
-                      {lead.contact_email ? (
-                        <a
-                          href={`mailto:${lead.contact_email}`}
-                          onClick={(e) => e.stopPropagation()}
-                          className="text-[#D4AF37] hover:underline text-[11px] truncate block"
-                        >
-                          {lead.contact_email}
-                        </a>
-                      ) : (
-                        <span className="text-zinc-600 text-[10px]">Sin correo</span>
-                      )}
-                    </td>
-
-                    <td className="p-3 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
-                      <select
-                        value={lead.status}
-                        onChange={(e) => handleStatusChange(lead.id, e.target.value as any)}
-                        className="bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-[11px] text-zinc-200 outline-none focus:border-[#D4AF37]"
-                      >
-                        <option value="lead">1. Por Contactar</option>
-                        <option value="contacted">2. 1er Correo Enviado</option>
-                        <option value="in_conversation">3. En Conversación</option>
-                        <option value="seeking_sponsor">4. En Vitrina (Busca Padrino)</option>
-                        <option value="active_sponsored">5. Mecenazgo Activo</option>
-                      </select>
-                    </td>
-
-                    <td className="p-3 text-center" onClick={(e) => e.stopPropagation()}>
-                      <button
-                        type="button"
-                        onClick={() => handleTogglePublic(lead)}
-                        className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
-                          lead.is_public_for_sponsorship
-                            ? "bg-[#D4AF37]/20 border-[#D4AF37] text-[#D4AF37]"
-                            : "bg-zinc-900 border-zinc-700 text-zinc-500 hover:text-zinc-300"
-                        }`}
-                        title={lead.is_public_for_sponsorship ? "Visible en vitrina pública de apadrinamiento" : "Oculto de vitrina pública"}
-                      >
-                        {lead.is_public_for_sponsorship ? <Eye size={14} /> : <EyeOff size={14} />}
-                      </button>
-                    </td>
-
-                    <td className="p-3 min-w-[150px]">
-                      {lead.sponsor_name ? (
-                        <span className="text-emerald-400 font-semibold block text-[11px]">
-                          ✓ {lead.sponsor_name}
+              {leads.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="p-8 text-center text-zinc-500 font-sans">
+                    No hay instituciones en el pipeline actualmente. Utiliza &ldquo;+ Registrar Institución&rdquo; para agregar una nueva.
+                  </td>
+                </tr>
+              ) : (
+                leads.map((lead) => {
+                  const isSelected = selectedLead?.id === lead.id;
+                  return (
+                    <tr
+                      key={lead.id}
+                      onClick={() => {
+                        setSelectedLead(lead);
+                        if (lead.language_code && (SUPPORTED_LOCALES as readonly string[]).includes(lead.language_code)) {
+                          setEmailLang(lead.language_code as SupportedLocale);
+                        }
+                      }}
+                      className={`hover:bg-zinc-800/50 cursor-pointer transition-colors ${
+                        isSelected ? "bg-[#D4AF37]/10 border-l-2 border-[#D4AF37]" : ""
+                      }`}
+                    >
+                      <td className="p-3 min-w-[200px]">
+                        <span className="font-serif font-bold text-zinc-100 block">
+                          {lead.institution_name}
                         </span>
-                      ) : (
-                        <span className="text-zinc-600 text-[10px]">Sin padrino</span>
-                      )}
-                    </td>
+                        <span className="text-[10px] text-zinc-500 uppercase tracking-wider">
+                          {lead.institution_type}
+                        </span>
+                      </td>
 
-                    <td className="p-3 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
-                      <button
-                        type="button"
-                        onClick={() => handleLogContact(lead.id)}
-                        className="py-1 px-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-semibold border border-zinc-700 transition-colors inline-flex items-center gap-1 cursor-pointer"
-                        title="Registrar que se envió correo hoy"
-                      >
-                        <Clock size={11} className="text-[#D4AF37]" />
-                        <span>Log Envío</span>
-                      </button>
-                    </td>
-                  </tr>
-                );
-              })}
+                      <td className="p-3 whitespace-nowrap">
+                        <span className="font-mono text-zinc-300 font-bold">
+                          {lead.country_code}
+                        </span>{" "}
+                        <span className="text-[10px] text-zinc-500 uppercase">
+                          ({lead.language_code})
+                        </span>
+                      </td>
+
+                      <td className="p-3 min-w-[180px]">
+                        <span className="text-zinc-300 block font-medium">
+                          {lead.contact_name || lead.contact_role || "Sin contacto directo"}
+                        </span>
+                        {lead.contact_email ? (
+                          <a
+                            href={`mailto:${lead.contact_email}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="text-[#D4AF37] hover:underline text-[11px] truncate block"
+                          >
+                            {lead.contact_email}
+                          </a>
+                        ) : (
+                          <span className="text-zinc-600 text-[10px]">Sin correo</span>
+                        )}
+                      </td>
+
+                      <td className="p-3 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                        <select
+                          value={lead.status}
+                          onChange={(e) => handleStatusChange(lead.id, e.target.value as any)}
+                          className="bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-[11px] text-zinc-200 outline-none focus:border-[#D4AF37]"
+                        >
+                          <option value="lead">1. Por Contactar</option>
+                          <option value="contacted">2. 1er Correo Enviado</option>
+                          <option value="in_conversation">3. En Conversación</option>
+                          <option value="seeking_sponsor">4. En Vitrina (Busca Padrino)</option>
+                          <option value="active_sponsored">5. Mecenazgo Activo</option>
+                        </select>
+                      </td>
+
+                      <td className="p-3 text-center" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          onClick={() => handleTogglePublic(lead)}
+                          className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
+                            lead.is_public_for_sponsorship
+                              ? "bg-[#D4AF37]/20 border-[#D4AF37] text-[#D4AF37]"
+                              : "bg-zinc-900 border-zinc-700 text-zinc-500 hover:text-zinc-300"
+                          }`}
+                          title={lead.is_public_for_sponsorship ? "Visible en vitrina pública de apadrinamiento" : "Oculto de vitrina pública"}
+                        >
+                          {lead.is_public_for_sponsorship ? <Eye size={14} /> : <EyeOff size={14} />}
+                        </button>
+                      </td>
+
+                      <td className="p-3 min-w-[150px]">
+                        {lead.sponsor_name ? (
+                          <span className="text-emerald-400 font-semibold block text-[11px]">
+                            ✓ {lead.sponsor_name}
+                          </span>
+                        ) : (
+                          <span className="text-zinc-600 text-[10px]">Sin padrino</span>
+                        )}
+                      </td>
+
+                      <td className="p-3 text-right whitespace-nowrap space-x-1.5" onClick={(e) => e.stopPropagation()}>
+                        <button
+                          type="button"
+                          onClick={() => handleLogContact(lead.id)}
+                          className="py-1 px-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-semibold border border-zinc-700 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                          title="Registrar que se envió correo hoy"
+                        >
+                          <Clock size={11} className="text-[#D4AF37]" />
+                          <span>Log Envío</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteLead(lead.id)}
+                          className="py-1 px-2 rounded-lg bg-zinc-800 hover:bg-red-950/40 text-zinc-400 hover:text-red-400 text-[11px] font-semibold border border-zinc-700 hover:border-red-800/60 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                          title="Eliminar institución"
+                        >
+                          <Trash2 size={11} />
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </table>
         </div>

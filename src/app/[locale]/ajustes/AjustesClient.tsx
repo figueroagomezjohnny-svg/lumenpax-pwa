@@ -20,7 +20,8 @@ import {
   Globe2,
   ExternalLink,
   Download,
-  HelpCircle
+  HelpCircle,
+  ShieldCheck
 } from "lucide-react";
 import ShareButton from "@/components/ShareButton";
 import {
@@ -34,9 +35,6 @@ import LiturgicalQrCode from "@/components/LiturgicalQrCode";
 import SanctuaryGuideModal from "@/components/SanctuaryGuideModal";
 import LiturgicalQrModal from "@/components/LiturgicalQrModal";
 import DailyStatusModal from "@/components/DailyStatusModal";
-import VoluntaryContributionBetaSection from "@/components/VoluntaryContributionBetaSection";
-import MecenazgoInstitucionalSection from "@/components/MecenazgoInstitucionalSection";
-import ParishPastoralKitSection from "@/components/ParishPastoralKitSection";
 import { SUPPORTED_LOCALES, ORDERED_LOCALES, LOCALE_NAMES, LOCALE_FLAGS, LOCALE_SPANISH_NAMES } from "@/i18n";
 import { getCustodyTexts, type CustodyTexts } from "@/lib/custody-i18n";
 import { saveSanctuaryOffline, checkSanctuaryOffline } from "@/lib/offlineCache";
@@ -165,24 +163,6 @@ const BETA_BANNER_MESSAGE: Record<string, string> = {
   sw: "LumenPax sasa ipo katika Toleo la Majaribio ya Wazi (Open Beta). Kazi zote za kiroho za patakatifu zipo wazi bila malipo kwa kila mtu ulimwenguni kote. Kwa kuwa toleo hili linazidi kuboreshwa, makosa madogo yanaweza kujitokeza ambayo tutayarekebisha hatua kwa hatua; tunashukuru kwa dhati ripoti zako za hitilafu na mapendekezo yako kwenye barua pepe yetu rasmi.",
   hr: "LumenPax se trenutno nalazi u Otvorenoj Beta Verziji. Sve duhovne funkcije svetišta besplatno su otvorene za sve ljude diljem svijeta. Budući da se radi o verziji u razvoju, mogu se pojaviti određene pogreške koje ćemo postupno otklanjati; od srca zahvaljujemo na vašim prijavama pogrešaka i prijedlozima na našu službenu e-poštu.",
   ht: "LumenPax trouve l kounye a nan Vèsyon Beta Louvri. Tout fonksyon espirityèl sanktiyè a louvri gratis pou tout moun nan lemonn antye. Piske se yon vèsyon k ap evolye, ka gen kèk erè n ap korije piti piti; nou di w mèsi ak tout kè nou pou rapò erè ak sijesyon w voye nan imèl ofisyèl nou an.",
-};
-
-const LOCKED_BADGE_LABELS: Record<string, string> = {
-  es: "🔒 EN ESPERA — DISPONIBLE EN VERSIÓN 1.0",
-  en: "🔒 ON HOLD — AVAILABLE IN VERSION 1.0",
-  pt: "🔒 EM ESPERA — DISPONÍVEL NA VERSÃO 1.0",
-  it: "🔒 IN SOSPESO — DISPONIBILE NELLA VERSIONE 1.0",
-  fr: "🔒 EN ATTENTE — DISPONIBLE DANS LA VERSION 1.0",
-  pl: "🔒 WSTRZYMANE — DOSTĘPNE W WERSJI 1.0",
-  de: "🔒 IN WARTELISTE — VERFÜGBAR IN VERSION 1.0",
-  tl: "🔒 NAKABINBIN — MAGIGING AVAILABLE SA VERSION 1.0",
-  ko: "🔒 대기 중 — 버전 1.0에서 제공 예정",
-  vi: "🔒 TẠM HOÃN — CÓ SẴN TRONG PHIÊN BẢN 1.0",
-  ml: "🔒 കാത്തിരിപ്പിൽ — പതിപ്പ് 1.0-ൽ ലഭ്യമാകും",
-  id: "🔒 DITUNDA — TERSEDIA DI VERSI 1.0",
-  sw: "🔒 IMESITISHWA — ITAPATIKANA KATIKA TOLEO 1.0",
-  hr: "🔒 NA ČEKANJU — DOSTUPNO U VERZIJI 1.0",
-  ht: "🔒 AN ATANT — DISPONIB NAN VÈSYON 1.0",
 };
 
 const SUGGESTION_BOX_LABELS: Record<string, {
@@ -470,28 +450,6 @@ const REPORT_AREAS: { id: string; labels: Record<string, string> }[] = [
   },
 ];
 
-function LockedSectionWrapper({
-  children,
-  locale,
-}: {
-  children: React.ReactNode;
-  locale: string;
-}) {
-  const badge = LOCKED_BADGE_LABELS[locale] || LOCKED_BADGE_LABELS.es;
-  return (
-    <div className="relative group my-4">
-      <div className="mb-2 flex items-center justify-end">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#E5C158] shadow-xs select-none">
-          {badge}
-        </span>
-      </div>
-      <div className="opacity-40 pointer-events-none select-none grayscale-[35%] transition-all">
-        {children}
-      </div>
-    </div>
-  );
-}
-
 type CustodyRole = "custodio" | "parish" | "pastoral" | "invitado";
 
 interface KeyStatusResponse {
@@ -616,6 +574,9 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   // Estado para el modal de custodia
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogType, setDialogType] = useState<"custodio" | null>(null);
+
+  // Estado para despliegue voluntario del recuadro informativo de custodios (Beta Fundacional)
+  const [showSupportNotice, setShowSupportNotice] = useState(false);
 
   // Rol de custodia y cupos de llaves de acompañamiento
   const [custodyRole, setCustodyRole] = useState<CustodyRole | null>(null);
@@ -1111,7 +1072,34 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           </p>
         </header>
 
-        {/* BANNER OFICIAL VERSIÓN BETA EXTENDIDA & BUZÓN DE SUGERENCIAS / ERRORES */}
+        {/* a) SECCIÓN DE MISIÓN Y PRIVACIDAD (TRANSPARENCIA) */}
+        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#3F3F46] rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden transition-colors">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#78530D] dark:bg-[#D4AF37]" />
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
+              {cDict.mission_title || "La Misión de LumenPax"}
+            </h2>
+          </div>
+
+          <p className="text-base text-[#111113] dark:text-[#F4F4F5] leading-relaxed font-sans mb-6">
+            {cDict.mission_desc || "Este altar digital nace para unir en oración a los católicos del mundo. Es un espacio libre de publicidad, algoritmos y recolección de datos personales. El anonimato de tus intenciones está protegido por diseño."}
+          </p>
+
+          <div className="pt-4 border-t border-[#D6CFC2] dark:border-[#3F3F46] flex flex-col gap-3">
+            <span className="text-[15px] font-medium text-[#78530D] dark:text-[#E5C158] font-serif italic">
+              {cDict.custody_fraternity || "• Custodia y fraternidad comunitaria"}
+            </span>
+            <a
+              href="mailto:buzon@lumenpax.org"
+              className="text-[15px] font-medium text-[#78530D] dark:text-[#E5C158] hover:underline underline-offset-4 transition-colors inline-flex items-center gap-1.5"
+            >
+              <Mail size={15} className="text-[#78530D] dark:text-[#E5C158]" />
+              <span>{cDict.custodian_suggestions || "Sugerencias a los custodios"}</span>
+            </a>
+          </div>
+        </section>
+
+        {/* b) BUZÓN OFICIAL DE SUGERENCIAS Y REPORTE DE ERRORES (VERSIÓN BETA ABIERTA EN 15 IDIOMAS) */}
         <section className="rounded-2xl border-2 border-[#D4AF37] bg-[#F3EFE6] dark:bg-[#18181B] p-6 sm:p-8 shadow-xl relative overflow-hidden space-y-6 animate-in fade-in">
           <div className="flex items-start sm:items-center justify-between gap-3 flex-wrap border-b border-[#D4AF37]/30 pb-4">
             <div className="flex items-center gap-2.5">
@@ -1223,37 +1211,69 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           </div>
         </section>
 
-        {/* 1. SECCIÓN DE MISIÓN Y PRIVACIDAD (TRANSPARENCIA) */}
-        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#3F3F46] rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden transition-colors">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#78530D] dark:bg-[#D4AF37]" />
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
-              {cDict.mission_title || "La Misión de LumenPax"}
-            </h2>
-          </div>
-
-          <p className="text-base text-[#111113] dark:text-[#F4F4F5] leading-relaxed font-sans mb-6">
-            {cDict.mission_desc || "Este altar digital nace para unir en oración a los católicos del mundo. Es un espacio libre de publicidad, algoritmos y recolección de datos personales. El anonimato de tus intenciones está protegido por diseño."}
-          </p>
-
-          <div className="pt-4 border-t border-[#D6CFC2] dark:border-[#3F3F46] flex flex-col gap-3">
-            <span className="text-[15px] font-medium text-[#78530D] dark:text-[#E5C158] font-serif italic">
-              {cDict.custody_fraternity || "• Custodia y fraternidad comunitaria"}
-            </span>
-            <a
-              href="mailto:buzon@lumenpax.org"
-              className="text-[15px] font-medium text-[#78530D] dark:text-[#E5C158] hover:underline underline-offset-4 transition-colors inline-flex items-center gap-1.5"
+        {/* c) y d) BOTÓN VOLUNTARIO DISCRETO Y RECUADRO INFORMATIVO DE CUSTODIOS (VERSIÓN BETA FUNDACIONAL) */}
+        <section className="space-y-4">
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowSupportNotice((prev) => !prev)}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-[#D4AF37]/50 bg-[#F3EFE6] dark:bg-[#18181B] hover:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-sm sm:text-base tracking-wide transition-all shadow-sm hover:shadow-md cursor-pointer active:scale-98"
             >
-              <Mail size={15} className="text-[#78530D] dark:text-[#E5C158]" />
-              <span>{cDict.custodian_suggestions || "Sugerencias a los custodios"}</span>
-            </a>
+              <span>{cDict.voluntary_support_btn || "🕯️ Deseo apoyar voluntariamente este Santuario"}</span>
+            </button>
           </div>
+
+          {showSupportNotice && (
+            <div className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/60 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-4 animate-in fade-in duration-300">
+              <div className="flex items-center justify-between border-b border-[#D4AF37]/30 pb-3.5">
+                <div className="flex items-center gap-2.5">
+                  <Flame className="text-[#D4AF37] shrink-0" size={20} />
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5]">
+                    {cDict.community_custody || cDict.dialog_custody_title || "Compromiso de Custodio"}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowSupportNotice(false)}
+                  className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 p-1 rounded-lg transition-colors cursor-pointer"
+                  aria-label={cDict.close || "Cerrar"}
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="space-y-3.5">
+                <p className="text-sm sm:text-base leading-relaxed text-[#27272A] dark:text-[#E4E4E7] font-serif">
+                  {cDict.beta_foundational_notice}
+                </p>
+
+                {cDict.custody_desc && (
+                  <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] font-sans leading-relaxed pt-2 border-t border-[#D6CFC2]/60 dark:border-[#3F3F46]/60">
+                    {cDict.custody_desc}
+                  </p>
+                )}
+
+                <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[#78540B] dark:text-[#D4AF37]">
+                    <ShieldCheck size={15} />
+                    <span>Santuario 100% Libre • Sin Publicidad • Privacidad Total</span>
+                  </span>
+                  <a
+                    href="mailto:buzon@lumenpax.org"
+                    className="inline-flex items-center gap-1.5 text-[#78530D] dark:text-[#E5C158] hover:underline font-semibold"
+                  >
+                    <Mail size={13} />
+                    <span>buzon@lumenpax.org</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
         </section>
 
-        {/* 2. ESTADO DE CUSTODIO VS COMPROMISO INICIAL (EN ESPERA - BLOQUEADO EN BETA) */}
-        <LockedSectionWrapper locale={locale}>
-          {isCustodioActive ? (
-            <div className="space-y-8">
+        {/* GESTIÓN DE CUSTODIO ACTIVO (PARA DISPOSITIVOS CON LLAVE VINCULADA) */}
+        {isCustodioActive && (
+          <div className="space-y-8 animate-in fade-in">
               {/* Aviso Fraterno de Renovación Próxima para Custodios (72h antes o dentro de 3 días de gracia) */}
               {maxKeys === 15 && isRenewalWindow && (
                 <div className="p-4 sm:p-5 rounded-2xl bg-[#D4AF37]/15 border-2 border-[#D4AF37] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md animate-in fade-in">
@@ -1600,11 +1620,6 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               </section>
             )}
 
-            {/* Vista Previa Beta para usuarios con llave sin cupo */}
-            {custodyRole !== "parish" && custodyRole !== "pastoral" && maxKeys === 0 && (
-              <VoluntaryContributionBetaSection country={country} locale={locale} />
-            )}
-
             {/* PANEL DE CUSTODIO DONANTE ACTIVO (role === 'custodio' y max_keys > 0) */}
             {custodyRole !== "parish" && custodyRole !== "pastoral" && maxKeys > 0 && (
               <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
@@ -1851,55 +1866,39 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               </section>
             )}
           </div>
-        ) : (
-          /* VARIANTE A: NO ES CUSTODIO (EN PAÍSES REGULARES) */
-          <section className="space-y-5">
-            {/* Tarjeta de Respaldo Anónimo para usuario gratuito */}
-            {userRestorationKey && !isCustodioActive && (
-              <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-[#1f1f23] border border-[#D4AF37]/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
-                <div className="space-y-1">
-                  <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
-                    • {cDict.anonymous_backup_key_label || "Llave de Respaldo Anónimo del Altar"}
-                  </span>
-                  <span className="font-mono text-base font-bold text-zinc-900 dark:text-zinc-100">
-                    {userRestorationKey}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={handleSaveKeychain}
-                    className="py-2 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-serif font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5"
-                  >
-                    <Shield size={14} className="text-[#D4AF37]" />
-                    <span>{cDict.keychain_save_btn || "Guardar en Llavero"}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyText(userRestorationKey)}
-                    className="py-2 px-3 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] transition-all flex items-center gap-1.5 cursor-pointer"
-                  >
-                    {copiedKey ? <Check size={14} /> : <Copy size={14} />}
-                    <span>{copiedKey ? (cDict.copied || "Copiada") : (cDict.copy || "Copiar")}</span>
-                  </button>
-                </div>
-              </div>
-            )}
-            <VoluntaryContributionBetaSection country={country} locale={locale} />
-          </section>
         )}
-        </LockedSectionWrapper>
 
-        {/* 4. ACREDITACIÓN SACERDOTAL Y MECENAZGO INSTITUCIONAL (EN ESPERA - BLOQUEADO EN BETA) */}
-        <LockedSectionWrapper locale={locale}>
-          <div className="space-y-8">
-            {/* a) Kit Pastoral Exclusivo para Sacerdotes y Diócesis (100% Gratuito) */}
-            <ParishPastoralKitSection locale={locale} />
-
-            {/* b) Mecenazgo y Apadrinamiento de Instituciones Católicas */}
-            <MecenazgoInstitucionalSection locale={locale} />
+        {/* Tarjeta de Respaldo Anónimo para usuario regular */}
+        {userRestorationKey && !isCustodioActive && (
+          <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-[#1f1f23] border border-[#D4AF37]/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
+            <div className="space-y-1">
+              <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
+                • {cDict.anonymous_backup_key_label || "Llave de Respaldo Anónimo del Altar"}
+              </span>
+              <span className="font-mono text-base font-bold text-zinc-900 dark:text-zinc-100">
+                {userRestorationKey}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleSaveKeychain}
+                className="py-2 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-serif font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5"
+              >
+                <Shield size={14} className="text-[#D4AF37]" />
+                <span>{cDict.keychain_save_btn || "Guardar en Llavero"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleCopyText(userRestorationKey)}
+                className="py-2 px-3 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] transition-all flex items-center gap-1.5 cursor-pointer"
+              >
+                {copiedKey ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copiedKey ? (cDict.copied || "Copiada") : (cDict.copy || "Copiar")}</span>
+              </button>
+            </div>
           </div>
-        </LockedSectionWrapper>
+        )}
 
         {/* 6. SELECTOR GLOBAL DE 15 IDIOMAS DEL SANTUARIO */}
         <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#3F3F46] rounded-2xl p-6 sm:p-8 shadow-sm space-y-5 transition-colors">
@@ -2019,13 +2018,6 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               className="text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors font-semibold"
             >
               {cDict.legal_stewardship_link || "Aviso Legal & Sostenimiento"}
-            </Link>{" "}
-            <span className="opacity-60">•</span>{" "}
-            <Link
-              href={`/${locale}/parroquias`}
-              className="text-[#78530D] dark:text-[#E5C158] hover:underline underline-offset-4 transition-colors font-semibold"
-            >
-              🏛️ Kit Parroquias & Colegios
             </Link>
           </p>
         </footer>

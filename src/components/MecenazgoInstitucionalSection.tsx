@@ -847,68 +847,7 @@ const I18N_MECENAZGO: Record<string, I18nMecenazgoText> = {
 };
 
 // 4 Opciones base por defecto mientras la tabla se va poblando desde /admin
-const DEFAULT_PUBLIC_INSTITUTIONS: InstitutionalCrmRecord[] = [
-  {
-    id: "base-sem-bogota",
-    institution_name: "Seminario Mayor San José de Bogotá",
-    institution_type: "seminary",
-    country_code: "CO",
-    language_code: "es",
-    contact_role: "Rectoría / Formación Espiritual",
-    contact_name: "Mons. Carlos H. Gómez",
-    contact_email: "rectoria@seminariobogota.org",
-    website_url: "https://seminariobogota.org",
-    status: "seeking_sponsor",
-    is_public_for_sponsorship: true,
-    notes: "Disponible para apadrinamiento pastoral. 45 seminaristas en formación sacerdotal.",
-    created_at: new Date().toISOString()
-  },
-  {
-    id: "base-univ-pucp",
-    institution_name: "Pontificia Universidad Católica del Perú (PUCP)",
-    institution_type: "university",
-    country_code: "PE",
-    language_code: "es",
-    contact_role: "Dirección de Pastoral Universitaria",
-    contact_name: "Pbro. Martín Ramos",
-    contact_email: "pastoral@pucp.edu.pe",
-    website_url: "https://www.pucp.edu.pe",
-    status: "seeking_sponsor",
-    is_public_for_sponsorship: true,
-    notes: "Capellanía estudiantil y formación de jóvenes en comunidad universitaria.",
-    created_at: new Date().toISOString()
-  },
-  {
-    id: "base-sem-kottayam",
-    institution_name: "St. Thomas Syro-Malabar Major Seminary (Kottayam)",
-    institution_type: "seminary",
-    country_code: "IN",
-    language_code: "ml",
-    contact_role: "Spiritual Director",
-    contact_name: "Fr. George K.",
-    contact_email: "vocation@stthomasseminary.in",
-    website_url: "https://stthomasseminary.in",
-    status: "seeking_sponsor",
-    is_public_for_sponsorship: true,
-    notes: "Comunidad de rito litúrgico Siro-Malabar en Kerala. Búsqueda de mecenas para ayudas de oración digital en Malayalam.",
-    created_at: new Date().toISOString()
-  },
-  {
-    id: "base-col-haiti",
-    institution_name: "Collège Saint-Ignace de Loyola (Port-au-Prince)",
-    institution_type: "school",
-    country_code: "HT",
-    language_code: "ht",
-    contact_role: "Direction Pastorale et Éducative",
-    contact_name: "P. Jean-Baptiste Pierre, S.J.",
-    contact_email: "direction@saintignace-haiti.edu",
-    website_url: "https://saintignace-haiti.edu",
-    status: "seeking_sponsor",
-    is_public_for_sponsorship: true,
-    notes: "Comunidad educativa en zona vulnerable. Requiere apadrinamiento formativo para 400 alumnos y docentes.",
-    created_at: new Date().toISOString()
-  }
-];
+const DEFAULT_PUBLIC_INSTITUTIONS: InstitutionalCrmRecord[] = [];
 
 function getFlagEmoji(countryCode: string): string {
   if (!countryCode || countryCode.length !== 2) return "🌐";
@@ -978,19 +917,12 @@ export default function MecenazgoInstitucionalSection({
     let isMounted = true;
     getPublicSponsorshipInstitutionsAction()
       .then((res) => {
-        if (isMounted && res.success && res.data && res.data.length > 0) {
-          const ids = new Set(res.data.map((d) => d.id));
-          const merged = [...res.data];
-          for (const def of DEFAULT_PUBLIC_INSTITUTIONS) {
-            if (!ids.has(def.id) && !merged.some((m) => m.institution_name === def.institution_name)) {
-              merged.push(def);
-            }
-          }
-          setPublicInstitutions(merged);
+        if (isMounted && res.success && res.data) {
+          setPublicInstitutions(res.data);
         }
       })
       .catch(() => {
-        // En caso de fallo o desconexión, se mantienen las 4 opciones base
+        if (isMounted) setPublicInstitutions([]);
       });
     return () => {
       isMounted = false;

@@ -21,7 +21,13 @@
     "daily_status_copied": "Imagem baixada e pronta para compartilhar!",
     "daily_status_mode_community": "Corrente de Oração",
     "daily_status_cta_line1": "🕯️ ACENDA SEU CÍRIO OU REZE O TERÇO EM ÁUDIO",
-    "daily_status_cta_line2": "Grátis, sem contas e sem anúncios em:"
+    "daily_status_cta_line2": "Grátis, sem contas e sem anúncios em:",
+    "post_lighting_circle_invite": "Você está rezando por alguém de sua família ou comunidade? Converta esta intenção em uma Capela Familiar e compartilhe-a para que acendam a vela junto à sua.",
+    "post_lighting_circle_btn": "🕯️ Criar Capela Familiar",
+    "design_monastic": "Clássico Monástico",
+    "design_modern": "Editorial Jovem / Luz",
+    "mode_jaculatory": "Jaculatórias em Latim",
+    "mode_vigil": "Minha Vigília Ativa"
   },
   "Nav": {
     "altar": "Altar",
@@ -82,7 +88,11 @@
     "testimony_btn": "Testemunho",
     "invite_to_pray_btn": "Convidar a orar",
     "declare_grace_btn": "Declarar Graça",
-    "grace_granted_badge": "✓ Graça Concedida"
+    "grace_granted_badge": "✓ Graça Concedida",
+    "relay_share_msg": "Já acendi minha vela em nossa capela familiar: «{title}». Una-se em oração e acenda a sua em {url}",
+    "grace_declared_msg": "✨ Graça Alcançada! Damos graças a Deus por atender nossa oração na capela: «{title}». Testemunho em {url}",
+    "declare_grace_action": "✨ Declarar Graça Alcançada / Ação de Graças",
+    "candle_lit_by": "Vela acesa por"
   },
   "Categories": {
     "church_mission": "Pela Igreja, os sacerdotes e bispos",
@@ -138,7 +148,15 @@
     "prefix_blessed_f": "Beata",
     "search_by_name": "Buscar santo, santa ou invocação...",
     "saint_not_found": "Santo, santa ou invocação não encontrada",
-    "empty_state_desc": "Ainda não temos este santo, santa ou invocação mariana em nossa lista, mas continuamos trabalhando para incluir mais. Por favor, verifique se o nome está correto ou tente outro critério de busca."
+    "empty_state_desc": "Ainda não temos este santo, santa ou invocação mariana em nossa lista, mas continuamos trabalhando para incluir mais. Por favor, verifique se o nome está correto ou tente outro critério de busca.",
+    "filter_all": "Todos",
+    "filter_health": "Saúde e Enfermos",
+    "filter_family": "Família e Lar",
+    "filter_work": "Trabalho e Sustento",
+    "filter_studies": "Estudos e Serenidade",
+    "filter_causes": "Causas Impossíveis",
+    "continue_reading": "Continuar de onde parou",
+    "report_saint_fix": "Notou algum detalhe a corrigir ou falta o padroeiro de sua comunidade? Avise-nos aqui"
   },
   "Custody": {
     "title": "Custódia & Sustento",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Solicitar Informações ou Candidatar Mecenato ]",
     "pastoral_kit_title": "Kit Pastoral Exclusivo para Sacerdotes e Paróquias",
     "pastoral_kit_desc": "Gera um link para grupos de WhatsApp e um cartaz imprimível com QR Code para o mural do templo.",
-    "pastoral_kit_btn": "Ver Cartaz Imprimível"
+    "pastoral_kit_btn": "Ver Cartaz Imprimível",
+    "voluntary_support_btn": "🕯️ Desejo apoiar voluntariamente este Santuário",
+    "beta_foundational_notice": "LumenPax é um santuário livre, sem anúncios e 100% privado sustentado por uma comunidade de custódios em oração. Estamos atualmente na Versão Beta Fundacional, portanto todas as ferramentas e recursos espirituais são 100% livres e abertos a todos. A recepção de contribuições voluntárias e a confirmação de custódios serão ativadas em breve dentro do aplicativo sem intermediários ou passarelas invasivas. Se desejar enviar sugestões ou relatar problemas, escreva para buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Reproduzir Rosário em Áudio Coral",

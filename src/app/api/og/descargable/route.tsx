@@ -19,7 +19,6 @@ import { SUPPORTED_LOCALES } from '@/i18n';
  *     - Estado / Fondo de Altar (9:16 — 1080×1920px)
  *  2. EXCLUSIVO DE CUSTODIOS Y PORTADORES DE LLAVES:
  *     - Fondo Móvil Alta Definición (1080×2400px) con 300px superiores despejados para Lockscreen iOS/Android
- *     - Esfera Minimalista para Smartwatch AMOLED (800×800px) sobre fondo #000000 absoluto con trazo fino #D4AF37
  */
 
 export const dynamic = 'force-dynamic';
@@ -47,7 +46,6 @@ interface FormatConfig {
   isMinimal: boolean;
   paddingBottom: number;
   isLockscreenHd?: boolean;
-  isSmartwatch?: boolean;
   isCustodianExclusive?: boolean;
 }
 
@@ -206,68 +204,6 @@ const FORMAT_CONFIGS: Record<string, FormatConfig> = {
     isMinimal: false,
     paddingBottom: 160,
     isLockscreenHd: true,
-    isCustodianExclusive: true,
-  },
-
-  // 2. NIVEL EXCLUSIVO CUSTODIOS: Esfera Minimalista Smartwatch AMOLED (800x800px)
-  smartwatch: {
-    width: 800,
-    height: 800,
-    maxChars: 220,
-    titleSize: 42,
-    dateSize: 20,
-    bodySize: 22,
-    crossWidth: 48,
-    crossHeight: 74,
-    isStory: false,
-    isMinimal: true,
-    paddingBottom: 50,
-    isSmartwatch: true,
-    isCustodianExclusive: true,
-  },
-  watch: {
-    width: 800,
-    height: 800,
-    maxChars: 220,
-    titleSize: 42,
-    dateSize: 20,
-    bodySize: 22,
-    crossWidth: 48,
-    crossHeight: 74,
-    isStory: false,
-    isMinimal: true,
-    paddingBottom: 50,
-    isSmartwatch: true,
-    isCustodianExclusive: true,
-  },
-  reloj: {
-    width: 800,
-    height: 800,
-    maxChars: 220,
-    titleSize: 42,
-    dateSize: 20,
-    bodySize: 22,
-    crossWidth: 48,
-    crossHeight: 74,
-    isStory: false,
-    isMinimal: true,
-    paddingBottom: 50,
-    isSmartwatch: true,
-    isCustodianExclusive: true,
-  },
-  esfera: {
-    width: 800,
-    height: 800,
-    maxChars: 220,
-    titleSize: 42,
-    dateSize: 20,
-    bodySize: 22,
-    crossWidth: 48,
-    crossHeight: 74,
-    isStory: false,
-    isMinimal: true,
-    paddingBottom: 50,
-    isSmartwatch: true,
     isCustodianExclusive: true,
   },
 
@@ -501,140 +437,8 @@ function buildDescargableElement({
   activeTitle,
 }: DescargableElementProps) {
   const dateLabel = saint.formattedDate || saint.feast_date;
-  const isSmartwatch = Boolean(fmt.isSmartwatch);
   const isLockscreenHd = Boolean(fmt.isLockscreenHd);
 
-  // --------------------------------------------------------------------------
-  // CASO A: ESFERA MINIMALISTA PARA SMARTWATCH AMOLED (800x800px)
-  // Fondo #000000 absoluto, cruz o monograma mariano en trazo fino #D4AF37
-  // --------------------------------------------------------------------------
-  if (isSmartwatch) {
-    return (
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          position: 'relative',
-          backgroundColor: '#000000',
-          fontFamily: 'Cormorant Garamond, Cinzel, serif',
-          overflow: 'hidden',
-          padding: 40,
-        }}
-      >
-        {/* Doble filete perimetral circular concéntrico en bronce #D4AF37 */}
-        <div
-          style={{
-            position: 'absolute',
-            top: 24,
-            left: 24,
-            right: 24,
-            bottom: 24,
-            borderRadius: '50%',
-            border: '1px solid rgba(212,175,55,0.7)',
-            display: 'flex',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            top: 36,
-            left: 36,
-            right: 36,
-            bottom: 36,
-            borderRadius: '50%',
-            border: '1px solid rgba(212,175,55,0.3)',
-            display: 'flex',
-          }}
-        />
-
-        {/* Emblema sacro central: Monograma Mariano o Cruz del Altar en trazo fino */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: 20,
-          }}
-        >
-          {isMarian ? (
-            <MarianMonogram width={150} height={150} />
-          ) : (
-            <AltarCross width={92} height={146} />
-          )}
-        </div>
-
-        {/* Nombre sagrado de la devoción */}
-        <div
-          style={{
-            display: 'flex',
-            color: '#F4F4F5',
-            fontSize: 38,
-            fontWeight: 600,
-            lineHeight: 1.15,
-            textAlign: 'center',
-            maxWidth: 620,
-            marginBottom: 8,
-            letterSpacing: 1,
-          }}
-        >
-          {activeTitle}
-        </div>
-
-        {/* Festividad / Fecha litúrgica en bronce */}
-        <div
-          style={{
-            display: 'flex',
-            color: '#D4AF37',
-            fontSize: 20,
-            letterSpacing: 4,
-            textTransform: 'uppercase',
-            fontWeight: 600,
-            marginBottom: 16,
-          }}
-        >
-          {dateLabel}
-        </div>
-
-        {/* Invocación concisa */}
-        <div
-          style={{
-            display: 'flex',
-            color: '#D4AF37',
-            fontSize: 22,
-            fontStyle: 'italic',
-            letterSpacing: 2,
-            opacity: 0.9,
-          }}
-        >
-          {invocation}
-        </div>
-
-        {/* Pie editorial discreto */}
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 46,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-          }}
-        >
-          <span style={{ color: 'rgba(212,175,55,0.75)', fontSize: 13, letterSpacing: 3, textTransform: 'uppercase' }}>
-            LumenPax.com • Altar Digital Católico
-          </span>
-        </div>
-      </div>
-    );
-  }
-
-  // --------------------------------------------------------------------------
-  // CASO B: FONDO MÓVIL ALTA DEFINICIÓN (1080x2400px - LOCKSCREEN DESPEJADO 300px)
-  // O ESTAMPA DEVOCIONAL (1200x1800px) / ESTADO DE ALTAR (1080x1920px)
-  // --------------------------------------------------------------------------
   return (
     <div
       style={{
@@ -989,7 +793,7 @@ export async function GET(request: Request) {
         {
           ok: false,
           error:
-            'Este formato (Fondo Móvil HD 1080x2400 o Esfera AMOLED Smartwatch) está reservado exclusivamente para Custodios y Portadores de Llaves de LumenPax.',
+            'Este formato (Fondo Móvil HD 1080x2400) está reservado exclusivamente para Custodios y Portadores de Llaves de LumenPax.',
         },
         { status: 403, headers: { 'Cache-Control': 'no-store' } }
       );
@@ -1075,9 +879,7 @@ export async function GET(request: Request) {
 
     // 4. Cargar imagen y fuentes
     const rawImageUrl = searchParams.get('image_url') || saint.image_url || '';
-    // En el modo Smartwatch AMOLED se prioriza el fondo negro absoluto y vector sin foto
-    const bgDataUrl =
-      !fmt.isSmartwatch && rawImageUrl ? await toDataUrl(rawImageUrl) : null;
+    const bgDataUrl = rawImageUrl ? await toDataUrl(rawImageUrl) : null;
     const fonts = await fontsPromise;
 
     const element = buildDescargableElement({

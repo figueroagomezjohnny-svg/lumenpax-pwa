@@ -21,7 +21,13 @@
     "daily_status_copied": "Picha imepakuliwa na iko tayari kushirikiwa!",
     "daily_status_mode_community": "Mnyororo wa Sala",
     "daily_status_cta_line1": "🕯️ WASHA MSHUMAA WAKO AU SALI ROZARI KWA SAUTI",
-    "daily_status_cta_line2": "Bure, bila akaunti na bila matangazo katika:"
+    "daily_status_cta_line2": "Bure, bila akaunti na bila matangazo katika:",
+    "post_lighting_circle_invite": "Je, unamwombea mtu katika familia au jumuiya yako? Geuza nia hii kuwa Chumba cha Sala cha Familia na ushiriki ili wawashe mshumaa wao kando ya wako.",
+    "post_lighting_circle_btn": "🕯️ Unda Chumba cha Sala cha Familia",
+    "design_monastic": "Kisasa cha Kitawa",
+    "design_modern": "Kijana / Mwanga",
+    "mode_jaculatory": "Sala Fupi za Kilatini",
+    "mode_vigil": "Mkesha Wangu wa Sala"
   },
   "Nav": {
     "altar": "Madhabahu",
@@ -82,7 +88,11 @@
     "testimony_btn": "Ushuhuda",
     "invite_to_pray_btn": "Alika kusali",
     "declare_grace_btn": "Tangaza Neema Iliyopokelewa",
-    "grace_granted_badge": "✓ Neema Imepokelewa"
+    "grace_granted_badge": "✓ Neema Imepokelewa",
+    "relay_share_msg": "Nimewasha mshumaa wangu katika chumba chetu cha sala: «{title}». Ungana nasi katika sala na uwashe wako katika {url}",
+    "grace_declared_msg": "✨ Neema Imetolewa! Tunamshukuru Mungu kwa kusikia maombi yetu katika chumba cha sala: «{title}». Ushuhuda katika {url}",
+    "declare_grace_action": "✨ Tangaza Neema Iliyopatikana / Shukrani",
+    "candle_lit_by": "Mshumaa umewashwa na"
   },
   "Categories": {
     "church_mission": "Kwa ajili ya Kanisa, Mapadre na Maaskofu",
@@ -138,7 +148,15 @@
     "prefix_our_lady": "Bikira Maria wa",
     "prefix_virgin": "Bikira",
     "prefix_blessed_m": "Mwenye Heri",
-    "prefix_blessed_f": "Mwenye Heri"
+    "prefix_blessed_f": "Mwenye Heri",
+    "filter_all": "Zote",
+    "filter_health": "Afya na Wagonjwa",
+    "filter_family": "Familia na Nyumbani",
+    "filter_work": "Kazi na Riziki",
+    "filter_studies": "Masomo na Amani ya Moyo",
+    "filter_causes": "Mambo Yasiyowezekana",
+    "continue_reading": "Endelea pale ulipoachia",
+    "report_saint_fix": "Je, umeona jambo la kurekebisha au mtakatifu msimamizi wa jumuiya yako hayupo? Tujulishe hapa"
   },
   "Custody": {
     "title": "Ulinzi & Uategemezi wa Patakatifu",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Omba Taarifa au Jiandikishe Kufadhili ]",
     "pastoral_kit_title": "Kifaa cha Kichungaji kwa Mapadre na Parokia",
     "pastoral_kit_desc": "Tengeneza mara moja kiungo cha vikundi vya WhatsApp vya parokia na bango takatifu linaloweza kuchapishwa lenye QR Code kwa ajili ya ubao wa matangazo wa kanisa.",
-    "pastoral_kit_btn": "Tazama Bango la Kuchapisha"
+    "pastoral_kit_btn": "Tazama Bango la Kuchapisha",
+    "voluntary_support_btn": "🕯️ Ninapenda kusaidia Patakatifu hapa kwa hiari",
+    "beta_foundational_notice": "LumenPax ni patakatifu pasipo malipo, bila matangazo na faragha 100% panapodumishwa na jumuiya ya walinzi katika sala. Hivi sasa tuko kwenye Toleo la Awali la Beta, kwa hivyo nyenzo zote za kiroho ni bure 100% kwa wote. Michango ya hiari itawashwa hivi karibuni ndani ya programu. Maoni yatumwe kwa buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Cheza Rozari kwa Sauti ya Kwaya",

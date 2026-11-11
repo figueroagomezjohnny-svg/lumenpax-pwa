@@ -21,7 +21,13 @@
     "daily_status_copied": "Immagine scaricata e pronta da condividere!",
     "daily_status_mode_community": "Catena di Preghiera",
     "daily_status_cta_line1": "🕯️ ACCENDI IL TUO CERO O RECITA IL ROSARIO IN AUDIO",
-    "daily_status_cta_line2": "Gratis, senza account e senza pubblicità su:"
+    "daily_status_cta_line2": "Gratis, senza account e senza pubblicità su:",
+    "post_lighting_circle_invite": "Preghi per qualcuno della tua famiglia o comunità? Trasforma questa intenzione in una Cappella Familiare e condividila affinché accendano la loro candela accanto alla tua.",
+    "post_lighting_circle_btn": "🕯️ Crea Cappella Familiare",
+    "design_monastic": "Classico Monastico",
+    "design_modern": "Editoriale Giovane / Luce",
+    "mode_jaculatory": "Giaculatorie in Latino",
+    "mode_vigil": "La Mia Vigilia Attiva"
   },
   "Nav": {
     "altar": "Altare",
@@ -82,7 +88,11 @@
     "testimony_btn": "Testimonianza",
     "invite_to_pray_btn": "Invita a pregare",
     "declare_grace_btn": "Dichiara Grazia",
-    "grace_granted_badge": "✓ Grazia Concessa"
+    "grace_granted_badge": "✓ Grazia Concessa",
+    "relay_share_msg": "Ho già acceso la mia candela nella nostra cappella privata: «{title}». Unisciti alla preghiera e accendi la tua su {url}",
+    "grace_declared_msg": "✨ Grazia Ricevuta! Rendiamo grazie a Dio per aver ascoltato la nostra preghiera nella cappella: «{title}». Testimonianza su {url}",
+    "declare_grace_action": "✨ Dichiara Grazia Ricevuta / Ringraziamento",
+    "candle_lit_by": "Candela accesa da"
   },
   "Categories": {
     "church_mission": "Per la Chiesa, i sacerdoti e i vescovi",
@@ -138,7 +148,15 @@
     "prefix_blessed_f": "Beata",
     "search_by_name": "Cerca santo, santa o titolo mariano...",
     "saint_not_found": "Santo, santa o titolo mariano non trovato",
-    "empty_state_desc": "Non abbiamo ancora questo santo, santa o titolo mariano nella nostra lista, ma continuiamo a lavorare per includerne altri. Per favore, controlla che il nome sia corretto o prova con un altro criterio di ricerca."
+    "empty_state_desc": "Non abbiamo ancora questo santo, santa o titolo mariano nella nostra lista, ma continuiamo a lavorare per includerne altri. Per favore, controlla che il nome sia corretto o prova con un altro criterio di ricerca.",
+    "filter_all": "Tutti",
+    "filter_health": "Salute e Malati",
+    "filter_family": "Famiglia e Casa",
+    "filter_work": "Lavoro e Sostentamento",
+    "filter_studies": "Studi e Serenità",
+    "filter_causes": "Cause Impossibili",
+    "continue_reading": "Riprendi da dove eri rimasto",
+    "report_saint_fix": "Noti un dettaglio da correggere o manca il patrono della tua comunità? Segnalacelo qui"
   },
   "Custody": {
     "title": "Custodia & Sostegno",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Richiedi Informazioni o Candita Mecenatismo ]",
     "pastoral_kit_title": "Kit Pastorale per Sacerdoti, Parrocchie e Diocesi",
     "pastoral_kit_desc": "Genera un link per i gruppi WhatsApp della parrocchia e una locandina stampabile con codice QR.",
-    "pastoral_kit_btn": "Visualizza Locandina Stampabile"
+    "pastoral_kit_btn": "Visualizza Locandina Stampabile",
+    "voluntary_support_btn": "🕯️ Desidero sostenere volontariamente questo Santuario",
+    "beta_foundational_notice": "LumenPax è un santuario libero, senza pubblicità e al 100% privato sostenuto da una comunità di custodi in preghiera. Attualmente ci troviamo nella Versione Beta Fondazionale, quindi tutti gli strumenti e le risorse spirituali sono liberi al 100% e aperti a tutti. La ricezione di contributi volontari e la conferma dei custodi saranno abilitate prossimamente all'interno dell'app senza intermediari o gateway invasivi. Se desideri inviare un suggerimento, scrivi direttamente a buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Riproduci Rosario in Audio Corale",

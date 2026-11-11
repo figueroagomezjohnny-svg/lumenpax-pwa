@@ -21,7 +21,13 @@
     "daily_status_copied": "Na-download na ang larawan at handa nang ibahagi!",
     "daily_status_mode_community": "Kadena ng Panalangin",
     "daily_status_cta_line1": "🕯️ MAGSINDI NG KANDILA O MAGDASAL NG ROSARYO SA AUDIO",
-    "daily_status_cta_line2": "Libre, walang accounts at walang mga ad sa:"
+    "daily_status_cta_line2": "Libre, walang accounts at walang mga ad sa:",
+    "post_lighting_circle_invite": "Ipinagdarasal mo ba ang iyong pamilya o pamayanan? Gawing Pribadong Kapilya ang intensyong ito at ibahagi upang magsindi sila ng kandila kasabay mo.",
+    "post_lighting_circle_btn": "🕯️ Lumikha ng Pribadong Kapilya",
+    "design_monastic": "Klasikong Monastiko",
+    "design_modern": "Makabagong Editoryal / Liwanag",
+    "mode_jaculatory": "Maikling Panalangin sa Latin",
+    "mode_vigil": "Aking Aktibong Vigilia"
   },
   "Nav": {
     "altar": "Dambana",
@@ -82,7 +88,11 @@
     "testimony_btn": "Patotoo",
     "invite_to_pray_btn": "Mag-anyaya na manalangin",
     "declare_grace_btn": "Ipahayag ang Biyaya",
-    "grace_granted_badge": "✓ Ipinagkaloob na Biyaya"
+    "grace_granted_badge": "✓ Ipinagkaloob na Biyaya",
+    "relay_share_msg": "Nagsindi na ako ng kandila sa ating pribadong kapilya: \"{title}\". Samahan kami sa panalangin at sindihan ang sa iyo sa {url}",
+    "grace_declared_msg": "✨ Biyayang Ipinagkaloob! Nagpapasalamat kami sa Diyos sa pagdinig sa ating panalangin sa kapilya: \"{title}\". Patotoo sa {url}",
+    "declare_grace_action": "✨ Ipahayag ang Biyayang Ipinagkaloob / Pasasalamat",
+    "candle_lit_by": "Kandila na sinindihan ni"
   },
   "Categories": {
     "church_mission": "Para sa Simbahan, mga pari at obispo",
@@ -138,7 +148,15 @@
     "prefix_our_lady": "Mahal na Birhen",
     "prefix_virgin": "Birheng",
     "prefix_blessed_m": "Pinagpalang",
-    "prefix_blessed_f": "Pinagpalang"
+    "prefix_blessed_f": "Pinagpalang",
+    "filter_all": "Lahat",
+    "filter_health": "Kalusugan at May Sakit",
+    "filter_family": "Pamilya at Tahanan",
+    "filter_work": "Trabaho at Kabuhayan",
+    "filter_studies": "Pag-aaral at Kapayapaan",
+    "filter_causes": "Imposibleng Kahilingan",
+    "continue_reading": "Ipagpatuloy kung saan natigil",
+    "report_saint_fix": "May napansing dapat itama o kulang ang patron ng inyong pamayanan? Sabihin sa amin dito"
   },
   "Custody": {
     "title": "Pangangalaga at Pagpapanatili",
@@ -233,7 +251,9 @@
     "mecenazgo_btn": "[ Humiling ng Impormasyon ukol sa Pagtangkilik ]",
     "pastoral_kit_title": "Kagamitang Pastoral para sa mga Pari at Parokya",
     "pastoral_kit_desc": "Lumikha ng link para sa WhatsApp at maiimprintang poster na may QR Code para sa pisara ng simbahan.",
-    "pastoral_kit_btn": "Tingnan ang Maiimprintang Poster"
+    "pastoral_kit_btn": "Tingnan ang Maiimprintang Poster",
+    "voluntary_support_btn": "🕯️ Nais kong kusang sumuporta sa Santuwaryong ito",
+    "beta_foundational_notice": "Ang LumenPax ay isang libre, walang patalastas at 100% pribadong santuwaryo na sinusuportahan ng pamayanan ng mga tagapangalaga sa panalangin. Kasalukuyan tayong nasa Foundational Beta Version, kaya ang lahat ng kagamitan sa panalangin ay 100% bukas at libre para sa lahat. Ang kusang-loob na ambag ay bubuksan sa loob ng app sa lalong madaling panahon. Magpadala ng mungkahi sa buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "I-play ang Rosaryo na may Kasaliw na Koro",
