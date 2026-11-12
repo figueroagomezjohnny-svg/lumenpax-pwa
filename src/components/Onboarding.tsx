@@ -10,7 +10,8 @@ import {
   Check, 
   BookOpen,
   Sun,
-  Moon
+  Moon,
+  Users
 } from "lucide-react";
 import RosaryIcon from "@/components/RosaryIcon";
 import { countryDevotionMap, type SaintRecord } from "@/lib/saints";
@@ -102,6 +103,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Un ciclo de perseverancia de nueve días, originado en el Cenáculo (Hch 1:14).",
     devotional_title: "El Devocionario del Alba y del Ocaso",
     devotional_desc: "Tus oraciones de cabecera para consagrar la mañana al despertar y dar gracias en la noche antes de dormir, con lectura cómoda de letra amplia.",
+    chapel_title: "La Capilla Íntima",
+    chapel_desc: "Círculo cerrado de intercesión para orar con tus seres queridos ante una causa común, 100% privado y sin registro de datos.",
     step3_btn: "Continuar al Devocionario",
     devocionario_title: "Devocionario Personal",
     devocionario_subtitle: "Selecciona tus oraciones del Alba y del Ocaso, o configúralas más tarde en tu Altar.",
@@ -152,6 +155,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "A nine-day cycle of perseverance, rooted in the Upper Room (Acts 1:14).",
     devotional_title: "The Dawn & Dusk Devotional",
     devotional_desc: "Your bedside prayers to consecrate the morning upon waking and give thanks at night before sleeping, with comfortable large-print reading.",
+    chapel_title: "The Intimate Chapel",
+    chapel_desc: "A private intercession circle to pray with loved ones for a common cause, 100% confidential and account-free.",
     step3_btn: "Continue to Devotional",
     devocionario_title: "Personal Devotional",
     devocionario_subtitle: "Select your Dawn and Dusk prayers now, or configure them later at your Altar.",
@@ -202,6 +207,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Um ciclo de perseverança de nove dias, originado no Cenáculo (At 1:14).",
     devotional_title: "O Devocionário do Alvorecer e do Crepúsculo",
     devotional_desc: "Suas orações de cabeceira para consagrar a manhã ao acordar e render graças à noite antes de dormir, com leitura confortável em letras amplas.",
+    chapel_title: "A Capela Íntima",
+    chapel_desc: "Círculo fechado de intercessão para rezar com seus entes queridos por uma causa comum, 100% privado e sem registo de dados.",
     step3_btn: "Continuar para o Devocionário",
     devocionario_title: "Devocionário Pessoal",
     devocionario_subtitle: "Selecione suas orações da Manhã e da Noite, ou configure-as mais tarde no seu Altar.",
@@ -252,6 +259,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Un ciclo di perseveranza di nove giorni, nato nel Cenacolo (At 1,14).",
     devotional_title: "Il Devozionale dell'Alba e del Tramonto",
     devotional_desc: "Le tue preghiere da comodino per consacrare il mattino al risveglio e ringraziare la sera prima di dormire, con una comoda lettura a caratteri grandi.",
+    chapel_title: "La Cappella Intima",
+    chapel_desc: "Cerchia riservata di intercessione per pregare con i propri cari per una causa comune, 100% privata e senza registrazione dati.",
     step3_btn: "Continua al Devozionale",
     devocionario_title: "Devozionale Personale",
     devocionario_subtitle: "Seleziona le tue preghiere del Mattino e della Notte, o configuralle più tardi nel tuo Altare.",
@@ -302,6 +311,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Un cycle de persévérance de neuf jours, né au Cénacle (Ac 1:14).",
     devotional_title: "Le Dévotionnaire de l'Aube et du Crépuscule",
     devotional_desc: "Vos prières de chevet pour consacrer le matin au réveil et rendre grâce le soir avant de dormir, avec une lecture confortable en grands caractères.",
+    chapel_title: "La Chapelle Intime",
+    chapel_desc: "Cercle privé d'intercession pour prier avec vos proches pour une cause commune, 100% confidentiel sans inscription.",
     step3_btn: "Continuer vers le Dévotionnaire",
     devocionario_title: "Dévotionnaire Personnel",
     devocionario_subtitle: "Sélectionnez vos prières de l'Aube et du Soir, ou configurez-les plus tard sur votre Autel.",
@@ -352,6 +363,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Dziewięciodniowy cykl wytrwałości, zrodzony w Wieczerniku (Dz 1, 14).",
     devotional_title: "Modlitewnik Świtu i Zmierzchu",
     devotional_desc: "Twoje codzienne modlitwy przy łóżku, by poświęcić poranek po przebudzeniu i dziękować nocą przed snem, z wygodnym czytaniem dużym drukiem.",
+    chapel_title: "Kaplica Kameralna",
+    chapel_desc: "Zamknięty krąg wstawienniczy do modlitwy z bliskimi we wspólnej sprawie, w 100% prywatny i bez rejestracji danych.",
     step3_btn: "Przejdź do Modlitewnika",
     devocionario_title: "Modlitewnik Osobisty",
     devocionario_subtitle: "Wybierz modlitwy Świtu i Zmierzchu teraz, lub skonfiguruj je później przy Ołtarzu.",
@@ -402,6 +415,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Neuntägiger Zyklus des beharrlichen Gebets aus dem Abendmahlssaal (Apg 1,14).",
     devotional_title: "Morgen- & Abendandachtsbuch",
     devotional_desc: "Deine täglichen Gebete am Morgen und vor dem Schlafengehen in angenehmer großer Schrift.",
+    chapel_title: "Die Stille Kapelle",
+    chapel_desc: "Ein vertraulicher Fürbittekreis zum gemeinsamen Gebet mit Angehörigen, 100% privat ohne Datenerfassung.",
     step3_btn: "Weiter zum Andachtsbuch",
     devocionario_title: "Persönliches Andachtsbuch",
     devocionario_subtitle: "Wähle jetzt deine Morgen- und Abendgebete oder richte sie später am Altar ein.",
@@ -452,6 +467,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Siyam na araw ng matiyagang panalangin na nagmula sa Senakulo (Gawa 1:14).",
     devotional_title: "Aklat-Dasalan sa Umaga at Gabi",
     devotional_desc: "Ang iyong pang-araw-araw na panalangin sa paggising at bago matulog na may malinaw at malaking titik.",
+    chapel_title: "Ang Munting Kapilya",
+    chapel_desc: "Pribadong pangkat ng pamamagitan upang manalangin kasama ang mga mahal sa buhay, 100% kumpidensyal at walang rehistro.",
     step3_btn: "Magpatuloy sa Aklat-Dasalan",
     devocionario_title: "Personal na Aklat-Dasalan",
     devocionario_subtitle: "Piliin ang iyong mga panalangin sa Umaga at Gabi ngayon, o ayusin ito mamaya sa Dambana.",
@@ -502,6 +519,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "다락방에서 시작된 9일간의 항구한 기도 여정 (사도 1,14).",
     devotional_title: "아침·저녁 기도서",
     devotional_desc: "기상 후 아침을 봉헌하고 취침 전 감사드리는 큰 글씨 매일 기도서.",
+    chapel_title: "작은 기도방",
+    chapel_desc: "공동의 지향을 위해 소중한 이들과 함께 기도하는 비공개 모임으로, 회원가입 없이 100% 안전하게 보호됩니다.",
     step3_btn: "기도서 설정으로 이동",
     devocionario_title: "개인 매일 기도서",
     devocionario_subtitle: "지금 아침·저녁 기도문을 선택하거나 나중에 제단에서 설정할 수 있습니다.",
@@ -552,6 +571,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Hành trình 9 ngày kiên trì cầu nguyện khởi nguồn từ Nhà Tiệc Ly (Cv 1,14).",
     devotional_title: "Sổ Tay Kinh Sáng & Kinh Tối",
     devotional_desc: "Các kinh nguyện hằng ngày để thánh hiến buổi sáng khi thức dậy và tạ ơn trước khi ngủ với cỡ chữ lớn dễ đọc.",
+    chapel_title: "Nguyện Đường Thân Mật",
+    chapel_desc: "Vòng tròn cầu thay riêng tư để hiệp lời cầu nguyện cùng người thân, bảo mật 100% không cần đăng ký dữ liệu.",
     step3_btn: "Tiếp Tục Đến Sổ Tay Kinh Nguyện",
     devocionario_title: "Sổ Tay Kinh Nguyện Cá Nhân",
     devocionario_subtitle: "Chọn các kinh Sáng và Tối ngay bây giờ, hoặc thiết lập sau tại Bàn Thờ.",
@@ -602,6 +623,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "സെഹിയോൻ മാളികയിൽ ആരംഭിച്ച ഒമ്പത് ദിവസത്തെ തീക്ഷ്ണമായ പ്രാർത്ഥന (നടപടി 1:14).",
     devotional_title: "പ്രഭാത & സന്ധ്യാ പ്രാർത്ഥനാഗ്രന്ഥം",
     devotional_desc: "ഉണരുമ്പോൾ പ്രഭാതം സമർപ്പിക്കാനും ഉറങ്ങും മുമ്പ് നന്ദി പറയാനുമുള്ള നിങ്ങളുടെ ദൈനംദിന പ്രാർത്ഥനകൾ.",
+    chapel_title: "സന്ധ്യാ നമസ്കാരം കൂട്ടായ്മ",
+    chapel_desc: "ഒരു പൊതു നിയോഗത്തിനായി പ്രിയപ്പെട്ടവരോടൊപ്പം പ്രാർത്ഥിക്കാനുള്ള രഹസ്യ കൂട്ടായ്മ, രജിസ്ട്രേഷൻ ഇല്ലാതെ 100% സ്വകാര്യം.",
     step3_btn: "പ്രാർത്ഥനാഗ്രന്ഥത്തിലേക്ക് തുടരുക",
     devocionario_title: "വ്യക്തിഗത പ്രാർത്ഥനാഗ്രന്ഥം",
     devocionario_subtitle: "പ്രഭാത, രാത്രി പ്രാർത്ഥനകൾ ഇപ്പോൾ തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ പിന്നീട് ക്രമീകരിക്കുക.",
@@ -652,6 +675,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Siklus sembilan hari ketekunan doa yang lahir di Ruang Atas (Kis 1:14).",
     devotional_title: "Buku Doa Pagi & Malam",
     devotional_desc: "Doa harian Anda untuk menguduskan pagi saat bangun tidur dan bersyukur di malam hari sebelum istirahat.",
+    chapel_title: "Kapel Hening",
+    chapel_desc: "Lingkaran syafaat tertutup untuk berdoa bersama orang terkasih bagi intensi bersama, 100% pribadi tanpa pendataan akun.",
     step3_btn: "Lanjut ke Buku Doa",
     devocionario_title: "Buku Doa Pribadi",
     devocionario_subtitle: "Pilih doa Pagi dan Malam Anda sekarang, atau atur nanti di Altar.",
@@ -702,6 +727,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Mzunguko wa siku tisa wa kudumu katika sala uliozaliwa katika Chumba cha Juu (Mdo 1:14).",
     devotional_title: "Kitabu cha Sala za Asubuhi na Jioni",
     devotional_desc: "Sala zako za kila siku za kuweka wakfu asubuhi unapoamka na kushukuru usiku kabla ya kulala.",
+    chapel_title: "Jumuiya ya Sala",
+    chapel_desc: "Mzunguko wa faragha wa maombezi kusali na wapendwa wako kwa nia moja, faragha ya 100% bila kujiandikisha.",
     step3_btn: "Endelea kwenye Kitabu cha Sala",
     devocionario_title: "Kitabu Binafsi cha Sala",
     devocionario_subtitle: "Chagua sala zako za Asubuhi na Usiku sasa, au uzisanidi baadaye kwenye Altare.",
@@ -752,6 +779,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Devetodnevni ciklus ustrajnosti rođen u Dvorani Posljednje večere (Dj 1, 14).",
     devotional_title: "Jutarnji i Večernji Molitvenik",
     devotional_desc: "Vaše svakodnevne molitve za posvetu jutra pri buđenju i zahvalu navečer prije počinka.",
+    chapel_title: "Uža Molitvena Kapela",
+    chapel_desc: "Zatvoreni krug zagovora za molitvu s bližnjima za zajedničku nakanu, 100% privatno i bez prikupljanja podataka.",
     step3_btn: "Nastavi na Molitvenik",
     devocionario_title: "Osobni Molitvenik",
     devocionario_subtitle: "Odaberite jutarnje i večernje molitve sada ili ih postavite kasnije na Oltaru.",
@@ -802,6 +831,8 @@ const ONBOARDING_I18N: Record<string, Record<string, string>> = {
     novena_desc: "Sik nèf jou pèseverans ki fèt nan Senak la (Travay 1, 14).",
     devotional_title: "Devosyonè Maten ak Aswè",
     devotional_desc: "Priyè chak jou ou yo pou konsakre maten an lè w leve epi remèsye Bondye aswè anvan w dòmi.",
+    chapel_title: "Chapèl Entim",
+    chapel_desc: "Yon sèk lapriyè fèmen pou priye ak moun ou renmen yo pou yon entansyon komen, 100% prive san okenn enskripsyon.",
     step3_btn: "Kontinye nan Devosyonè a",
     devocionario_title: "Devosyonè Pèsonèl",
     devocionario_subtitle: "Chwazi priyè Maten ak Aswè ou yo kounye a, oswa konfigire yo pita sou Lotèl la.",
@@ -1334,6 +1365,21 @@ export default function Onboarding({
                 </h4>
                 <p className="text-xs font-serif text-zinc-300 leading-snug mt-0.5">
                   {texts.devotional_desc}
+                </p>
+              </div>
+            </div>
+
+            {/* Tarjeta 5: Capilla Íntima */}
+            <div className="bg-[#27272A] border border-[#D4AF37]/30 rounded-2xl p-3 flex items-start gap-3 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+                <Users size={18} />
+              </div>
+              <div className="text-left min-w-0">
+                <h4 className="text-sm font-serif font-bold text-[#D4AF37] leading-tight">
+                  {texts.chapel_title}
+                </h4>
+                <p className="text-xs font-serif text-zinc-300 leading-snug mt-0.5">
+                  {texts.chapel_desc}
                 </p>
               </div>
             </div>

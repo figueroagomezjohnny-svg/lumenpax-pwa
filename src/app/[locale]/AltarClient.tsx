@@ -2524,7 +2524,7 @@ export default function AltarClient({
                         </div>
                       )}
                       <p className="text-xs sm:text-[13px] font-serif leading-relaxed text-[#78540B] dark:text-[#E5C158]">
-                        {dict.Altar?.post_lighting_circle_invite || "¿Oras por alguien de tu familia o comunidad? Convierte esta intención en una Capilla Familiar y compártela para que enciendan su cirio junto al tuyo."}
+                        {dict.Altar?.post_lighting_circle_invite || "¿Oras por un ser querido o tu comunidad? Convierte esta intención en una Capilla Íntima y compártela para que enciendan su cirio junto al tuyo."}
                       </p>
                       <button
                         type="button"
@@ -2534,23 +2534,22 @@ export default function AltarClient({
                         className="w-full py-2.5 px-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-bold text-xs sm:text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-95 shadow-sm"
                       >
                         <Flame size={15} className="text-zinc-950 fill-zinc-950 shrink-0" />
-                        <span>{dict.Altar?.post_lighting_circle_btn || "🕯️ Crear Capilla Familiar"}</span>
+                        <span>{dict.Altar?.post_lighting_circle_btn || "🕯️ Crear Capilla Íntima"}</span>
                       </button>
                     </div>
                   )}
 
-                  {/* Acceso sobrio con el Cirio Apagado para iniciar directamente una Capilla Familiar */}
+                  {/* Acceso sobrio con el Cirio Apagado para iniciar directamente una Capilla Íntima */}
                   {!candleLitVisual && !candleEmber && (
                     <button
                       type="button"
                       onClick={() => {
-                        setPendingCapillaCreation(true);
-                        openIntentions('cirio');
+                        setCapillaModalOpen(true);
                       }}
                       className="w-full mt-2 py-2 px-3 rounded-xl bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#E5C158] font-semibold text-xs sm:text-[13px] flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-all shadow-2xs"
                     >
                       <Flame size={14} className="text-amber-500 fill-amber-500 shrink-0" />
-                      <span>{dict.Altar?.capilla_unlit_action || "🕯️ Iniciar Capilla Familiar"}</span>
+                      <span>{dict.Altar?.capilla_unlit_action || "⛪ Crear Capilla Íntima"}</span>
                     </button>
                   )}
                 </div>
@@ -2823,8 +2822,8 @@ export default function AltarClient({
                 </button>
               </div>
               
-              {/* Acceso a Mis Peticiones Personales y Capilla Familiar */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
+              {/* Acceso a Mis Peticiones Personales */}
+              <div className="w-full">
                 <button 
                   type="button"
                   onClick={() => setPersonalIntentionsSheetOpen(true)} 
@@ -2833,23 +2832,6 @@ export default function AltarClient({
                 >
                   <ListTodo size={15} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
                   <span className="truncate">{t('my_petitions')} ({personalIntentions.length})</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (candleLitVisual) {
-                      setCapillaModalOpen(true);
-                    } else {
-                      setPendingCapillaCreation(true);
-                      openIntentions('cirio');
-                    }
-                  }}
-                  className="w-full py-2.5 px-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#E5C158] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 transition-colors flex items-center justify-center gap-2 rounded-xl cursor-pointer min-h-[44px] shadow-xs active:scale-95 text-center truncate"
-                  title={dict.Altar?.capilla_unlit_action || "Iniciar Capilla Familiar"}
-                >
-                  <Flame size={15} className="text-amber-500 fill-amber-500 shrink-0" />
-                  <span className="truncate">{dict.Altar?.post_lighting_circle_btn || "Capilla Familiar"}</span>
                 </button>
               </div>
 
@@ -3359,7 +3341,7 @@ export default function AltarClient({
                           }}
                           className="w-full py-2.5 px-3 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#E5C158] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer transition-all"
                         >
-                          <span>+ {dict.Altar?.post_lighting_circle_btn || 'Crear Capilla Familiar'}</span>
+                          <span>+ {dict.Altar?.post_lighting_circle_btn || 'Crear Capilla Íntima'}</span>
                         </button>
                       </div>
                     </div>

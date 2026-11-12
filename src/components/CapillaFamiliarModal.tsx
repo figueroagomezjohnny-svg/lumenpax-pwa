@@ -26,15 +26,21 @@ export default function CapillaFamiliarModal({
   const [svgContent, setSvgContent] = useState<string>("");
   const [copied, setCopied] = useState<boolean>(false);
   const [shareUrl, setShareUrl] = useState<string>("");
+  const [customIntention, setCustomIntention] = useState<string>("");
   const copyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const cleanIntention = intentionText.trim();
+  useEffect(() => {
+    setCustomIntention(intentionText || "");
+  }, [intentionText, isOpen]);
+
+  const cleanIntention = (customIntention || intentionText || "").trim();
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const origin = window.location.origin;
     const url = new URL(`/${locale}/intercesion`, origin);
     url.searchParams.set("create", "circle");
+    url.searchParams.set("urgent", "1");
     if (cleanIntention) {
       url.searchParams.set("title", cleanIntention);
     }
@@ -54,7 +60,7 @@ export default function CapillaFamiliarModal({
         if (active) setSvgContent(svg);
       })
       .catch((err) => {
-        console.error("[CapillaFamiliarModal] Error generando QR:", err);
+        console.error("[CapillaIntimaModal] Error generando QR:", err);
       });
 
     return () => {
@@ -72,10 +78,10 @@ export default function CapillaFamiliarModal({
 
   const titleTemplate =
     dict?.capilla_share_message_template ||
-    "Te invito a nuestra Capilla Familiar de oración en LumenPax: «{title}». Enciende tu cirio y oremos juntos aquí: {url}";
+    "Te invito a nuestra Capilla Íntima de oración en LumenPax: «{title}». Enciende tu cirio y oremos juntos aquí: {url}";
 
   const shareMessage = titleTemplate
-    .replace("{title}", cleanIntention || (altarName ? `Familia ${altarName}` : "Nuestra Familia"))
+    .replace("{title}", cleanIntention || (altarName ? `${altarName}` : "Nuestra Intención"))
     .replace("{url}", shareUrl);
 
   const handleCopyLink = () => {
@@ -94,7 +100,7 @@ export default function CapillaFamiliarModal({
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({
-          title: `LumenPax · ${dict?.capilla_modal_title || "Capilla Familiar de Oración"}`,
+          title: `LumenPax · ${dict?.capilla_modal_title || "Capilla Íntima de Oración"}`,
           text: shareMessage,
           url: shareUrl,
         });
@@ -128,10 +134,10 @@ export default function CapillaFamiliarModal({
             </div>
             <div>
               <span className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#E5C158] block">
-                LumenPax • Capilla
+                LumenPax • Capilla Íntima
               </span>
               <h2 className="font-serif text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
-                {dict?.capilla_modal_title || "Capilla Familiar de Oración"}
+                {dict?.capilla_modal_title || "Capilla Íntima de Oración"}
               </h2>
             </div>
           </div>
@@ -145,22 +151,36 @@ export default function CapillaFamiliarModal({
           </button>
         </div>
 
-        {/* Intención Activa Vinculada */}
-        {cleanIntention && (
+        {/* Intención Activa Vinculada o Campo para escribirla */}
+        {cleanIntention && !(!intentionText && customIntention) ? (
           <div className="p-3.5 sm:p-4 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-left">
             <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-[#78540B] dark:text-[#E5C158] mb-1">
               <Flame size={14} className="text-amber-500 fill-amber-500 shrink-0" />
-              <span>Intención de Oración del Cirio</span>
+              <span>Intención de Oración</span>
             </div>
             <p className="font-serif text-sm sm:text-base italic text-[#1C1917] dark:text-[#F4F4F5] leading-relaxed">
               &ldquo;{cleanIntention}&rdquo;
             </p>
           </div>
+        ) : (
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-left flex flex-col gap-2">
+            <label className="flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-[#78540B] dark:text-[#E5C158]">
+              <Flame size={14} className="text-amber-500 fill-amber-500 shrink-0" />
+              <span>Causa o Urgencia de Intercesión</span>
+            </label>
+            <input
+              type="text"
+              value={customIntention}
+              onChange={(e) => setCustomIntention(e.target.value)}
+              placeholder="Ej. Salud de mi madre, Paz en mi familia..."
+              className="w-full px-3 py-2 text-sm rounded-xl bg-white dark:bg-[#18181B] border border-[#D4AF37]/40 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+            />
+          </div>
         )}
 
         <p className="text-xs sm:text-sm font-serif text-zinc-700 dark:text-zinc-300 leading-relaxed text-left">
           {dict?.capilla_modal_subtitle ||
-            "Invita a tu familia y hermanos a encender su cirio y unirse en oración continua por esta intención."}
+            "Invita a tus seres queridos y comunidad a encender su cirio y unirse en oración continua en un círculo privado sin registro."}
         </p>
 
         {/* Código QR Dinámico + Tarjeta de Compartir en Escritorio */}
@@ -181,7 +201,7 @@ export default function CapillaFamiliarModal({
             </div>
             <span className="text-[11px] font-sans text-zinc-500 dark:text-zinc-400 leading-tight">
               {dict?.capilla_scan_qr_desc ||
-                "Escanea este código con tu móvil para llevarte la Capilla o enviarla a tus grupos."}
+                "Escanea este código con tu teléfono para llevarte la Capilla Íntima o enviarla a tus grupos."}
             </span>
           </div>
 

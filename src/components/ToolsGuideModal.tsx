@@ -77,6 +77,11 @@ const GUIDE_TEXTS: Record<string, {
         category: "Sostenimiento Sagrado",
         title: "Custodia & Fondo Fraterno",
         description: "Compromiso de sostenimiento anónimo que prescinde de cuentas y correos, compartiendo llaves con familiares y sosteniendo de forma gratuita el altar de comunidades en zonas de guerra y crisis humanitaria."
+      },
+      {
+        category: "Comunión Fraterna",
+        title: "Capilla Íntima de Oración",
+        description: "Círculo cerrado y confidencial de intercesión donde congregar a tus seres queridos o comunidad ante una necesidad urgente. Permite encender cirios conjuntos y acompañarse en oración continua de forma 100% privada, sin cuentas ni registro de datos."
       }
     ]
   },
@@ -123,6 +128,11 @@ const GUIDE_TEXTS: Record<string, {
         category: "Sacred Stewardship",
         title: "Custody & Fraternal Fund",
         description: "An anonymous stewardship model free from emails and accounts, sharing keys with family and freely sustaining the altars of communities in war and humanitarian crisis zones."
+      },
+      {
+        category: "Fraternal Communion",
+        title: "Intimate Prayer Chapel",
+        description: "A private, confidential intercession circle to gather loved ones or community for an urgent cause. Light candles together and unite in continuous prayer 100% privately, without accounts or data registration."
       }
     ]
   },
@@ -169,6 +179,11 @@ const GUIDE_TEXTS: Record<string, {
         category: "Sustentação Sagrada",
         title: "Custódia & Fundo Fraterno",
         description: "Sustentação anônima sem cadastros que compartilha chaves familiares e mantém altares em zonas de guerra e crise humanitária."
+      },
+      {
+        category: "Comunhão Fraterna",
+        title: "Capela Íntima de Oração",
+        description: "Círculo fechado e confidencial de intercessão para reunir entes queridos ou sua comunidade diante de uma necessidade urgente. Permite acender velas conjuntas e permanecer em oração contínua 100% privada, sem contas nem registo de dados."
       }
     ]
   },
@@ -215,6 +230,11 @@ const GUIDE_TEXTS: Record<string, {
         category: "Sostegno Sacro",
         title: "Custodia & Fondo Fraterno",
         description: "Sostegno anonimo senza registrazione che condivide chiavi e sostiene altari in zone di guerra e crisi umanitaria."
+      },
+      {
+        category: "Comunione Fraterna",
+        title: "Cappella Intima di Preghiera",
+        description: "Cerchia privata e confidenziale di intercessione per riunire i propri cari o la comunità per un'intenzione urgente. Permette di accendere candele insieme e pregare continuamente in modo 100% riservato, senza account né registrazione dati."
       }
     ]
   },
@@ -261,6 +281,11 @@ const GUIDE_TEXTS: Record<string, {
         category: "Soutien Sacré",
         title: "Custodie & Fonds Fraternel",
         description: "Soutien anonyme sans compte ni courriel pour partager des clés et soutenir des autels en zones de crise."
+      },
+      {
+        category: "Communion Fraternelle",
+        title: "Chapelle Intime de Prière",
+        description: "Cercle privé et confidentiel d'intercession pour réunir proches et communauté autour d'une intention urgente. Permet d'allumer des cierges conjoints et de prier sans interruption, 100% privé sans compte ni collecte de données."
       }
     ]
   },
@@ -306,6 +331,11 @@ const GUIDE_TEXTS: Record<string, {
         category: "Święte Podtrzymanie",
         title: "Kustodia & Fundusz Braterski",
         description: "Anonimowe wsparcie bez e-maili i kont, dzielące się kluczami i podtrzymujące ołtarze w strefach wojen."
+      },
+      {
+        category: "Wspólnota Braterska",
+        title: "Kameralna Kaplica Modlitwy",
+        description: "Zamknięty, poufny krąg wstawienniczy gromadzący bliskich lub wspólnotę wokół pilnej intencji. Umożliwia wspólne zapalanie świec i trwanie w modlitwie w 100% prywatnie, bez kont i rejestracji danych."
       }
     ]
   },
@@ -351,6 +381,11 @@ const GUIDE_TEXTS: Record<string, {
         category: "Heilige Fürsorge",
         title: "Kustodie & Brüderlicher Hilfsfonds",
         description: "Anonyme Unterstützung ohne Registrierung, die Altäre in Krisen- und Kriegsgebieten weltweit aufrechterhält."
+      },
+      {
+        category: "Brüderliche Gemeinschaft",
+        title: "Stille Gebetskapelle",
+        description: "Ein vertraulicher, privater Fürbittekreis, um Angehörige und Freunde für ein dringendes Anliegen zu versammeln. Ermöglicht das gemeinsame Entzünden von Kerzen und anhaltendes Gebet – 100% privat, ohne Konten und ohne Datenregistrierung."
       }
     ]
   },
@@ -396,6 +431,11 @@ const GUIDE_TEXTS: Record<string, {
         category: "Banal na Pagkalinga",
         title: "Kustodiya at Kapatirang Pondo",
         description: "Hindi nagpapakilalang tulong na walang account o email na nagpapanatili ng mga dambana sa mga lugar ng krisis at digmaan."
+      },
+      {
+        category: "Kapatirang Pakikipag-isa",
+        title: "Munting Kapilya ng Panalangin",
+        description: "Isang pribado at kumpidensyal na pangkat ng pamamagitan upang tipunin ang mga mahal sa buhay o pamayanan para sa isang agarang pangangailangan. Magsindi ng magkakasamang kandila nang 100% pribado, walang rehistrasyon o account."
       }
     ]
    },
@@ -413,7 +453,12 @@ const GUIDE_TEXTS: Record<string, {
       { category: 'കൃപയുടെ സമയം', title: 'മധ്യസ്ഥ നൊവേന', description: 'ആരോഗ്യം, കുടുംബം അല്ലെങ്കിൽ അത്യാവശ്യ കാര്യങ്ങൾക്കായി ഒൻപത് ദിവസത്തെ തുടർച്ചയായ പ്രാർത്ഥന.' },
       { category: 'പ്രതിദിന പ്രാർത്ഥന', title: 'വ്യക്തിഗത ഭക്തിപുസ്തകം (പ്രഭാതവും സന്ധ്യയും)', description: 'കത്തോലിക്കാ മതബോധനത്തിന്റെ 12 അടിസ്ഥാന പ്രാർത്ഥനകൾ ഉൾക്കൊള്ളുന്ന വായന.' },
       { category: 'ജീവിക്കുന്ന സ്നേഹം', title: 'സഹോദര കൂട്ടായ്മാ മതിൽ', description: 'പ്രാർത്ഥനാ നിയോഗങ്ങൾ സമർപ്പിക്കാനും മറ്റുള്ളവരുമായി ഐക്യപ്പെടാനുമുള്ള സ്ഥലം.' },
-      { category: 'വിശുദ്ധ സംരക്ഷണം', title: 'സഹോദര സംരക്ഷണവും ഫണ്ടും', description: 'യുദ്ധത്തിലും പ്രതിസന്ധിയിലുമുള്ള സഹോദരങ്ങളെ പ്രാർത്ഥനയിലൂടെ താങ്ങിനിർത്തുന്ന കൂട്ടായ്മ.' }
+      { category: 'വിശുദ്ധ സംരക്ഷണം', title: 'സഹോദര സംരക്ഷണവും ഫണ്ടും', description: 'യുദ്ധത്തിലും പ്രതിസന്ധിയിലുമുള്ള സഹോദരങ്ങളെ പ്രാർത്ഥനയിലൂടെ താങ്ങിനിർത്തുന്ന കൂട്ടായ്മ.' },
+      {
+        category: "സാഹോദര്യ കൂട്ടായ്മ",
+        title: "സന്ധ്യാ നമസ്കാരം പ്രാർത്ഥനാ കൂട്ടായ്മ",
+        description: "അടിയന്തിര നിയോഗങ്ങൾക്കായി പ്രിയപ്പെട്ടവരെയും സമൂഹത്തെയും ഒരുമിച്ച് കൂട്ടുന്ന രഹസ്യ പ്രാർത്ഥനാ കൂട്ടായ്മ. അക്കൗണ്ടോ വിവര ശേഖരണമോ ഇല്ലാതെ 100% സ്വകാര്യമായി തിരി തെളിയിച്ച് തുടർച്ചയായി പ്രാർത്ഥിക്കാം."
+      }
     ]
   },
   id: {
@@ -430,7 +475,12 @@ const GUIDE_TEXTS: Record<string, {
       { category: 'Waktu Rahmat', title: 'Novena Permohonan', description: 'Sembilan hari doa bertekun bagi keluarga, kesehatan, atau intensi mendesak.' },
       { category: 'Doa Harian', title: 'Buku Doa Pribadi (Fajar & Senja)', description: 'Mode membaca huruf besar dengan 12 Doa Pokok Katekismus Gereja Katolik.' },
       { category: 'Kasih yang Hidup', title: 'Tembok Komunitas dan Syafaat', description: 'Ruang persaudaraan untuk menitipkan permohonan dan bersatu dalam rantai doa.' },
-      { category: 'Pemeliharaan Suci', title: 'Kustodi & Dana Persaudaraan', description: 'Dukungan tanpa pamrih yang menopang altar di daerah krisis dan perang.' }
+      { category: 'Pemeliharaan Suci', title: 'Kustodi & Dana Persaudaraan', description: 'Dukungan tanpa pamrih yang menopang altar di daerah krisis dan perang.' },
+      {
+        category: "Persekutuan Persaudaraan",
+        title: "Kapel Hening Doa",
+        description: "Lingkaran syafaat tertutup dan rahasia untuk mengumpulkan orang-orang terkasih atau komunitas demi ujud mendesak. Menyalakan lilin bersama dalam doa berkelanjutan secara 100% pribadi, tanpa akun maupun pendataan."
+      }
     ]
   },
   vi: {
@@ -447,7 +497,12 @@ const GUIDE_TEXTS: Record<string, {
       { category: 'Mùa Hồng Ân', title: 'Tuần Cửu Nhật Cầu Bầu', description: 'Chín ngày cầu nguyện kiên trì cho gia đình, sức khỏe và các nhu cầu khẩn cấp.' },
       { category: 'Kinh Nguyện Hằng Ngày', title: 'Sách Kinh Cá Nhân (Bình Minh & Hoàng Hôn)', description: 'Chữ lớn trang trọng với 12 Kinh Cốt Lõi của Giáo Lý Hội Thánh Công Giáo.' },
       { category: 'Bác Ái Sống Động', title: 'Bức Tường Hiệp Lời Cầu Nguyện', description: 'Nơi huynh đệ phó thác nguyện ước và liên kết với nhau trong một lời cầu.' },
-      { category: 'Canh Giữ Thánh Thiện', title: 'Quỹ Canh Giữ & Huynh Đệ', description: 'Sự chia sẻ nâng đỡ các bàn thờ tại những vùng chiến sự và thử thách gian nan.' }
+      { category: 'Canh Giữ Thánh Thiện', title: 'Quỹ Canh Giữ & Huynh Đệ', description: 'Sự chia sẻ nâng đỡ các bàn thờ tại những vùng chiến sự và thử thách gian nan.' },
+      {
+        category: "Hiệp Thông Huynh Đệ",
+        title: "Nguyện Đường Thân Mật Cầu Nguyện",
+        description: "Vòng tròn cầu thay riêng tư và bảo mật để quy tụ người thân hoặc cộng đoàn trước một ý chỉ khẩn cấp. Cùng thắp nến hiệp lời cầu nguyện liên lỉ hoàn toàn riêng tư 100%, không cần tài khoản hay đăng ký dữ liệu."
+      }
     ]
   },
   ko: {
@@ -464,7 +519,12 @@ const GUIDE_TEXTS: Record<string, {
       { category: '은총의 때', title: '전구의 9일 기도', description: '가족과 건강, 절박한 지향을 위하여 9일 동안 꾸준히 바치는 항구한 기도.' },
       { category: '매일의 기도', title: '개인 기도서 (아침과 저녁)', description: '가톨릭교회 교리서의 12대 기본 기도문이 담긴 큰 글씨 묵상 기도.' },
       { category: '살아있는 사랑', title: '공동체 지향과 중보의 벽', description: '기도 지향을 봉헌하고 전 세계 교우들과 함께 손 모으는 은총의 나눔터.' },
-      { category: '거룩한 수호', title: '수호자와 형제애 기금', description: '분쟁과 고난 속에 있는 박해받는 교회의 제대를 후원하는 익명의 자선.' }
+      { category: '거룩한 수호', title: '수호자와 형제애 기금', description: '분쟁과 고난 속에 있는 박해받는 교회의 제대를 후원하는 익명의 자선.' },
+      {
+        category: "형제적 친교",
+        title: "작은 기도방",
+        description: "긴급한 지향을 위해 사랑하는 이들이나 공동체가 함께 모이는 비공개 기도 모임입니다. 회원 가입이나 개인정보 등록 없이 100% 프라이빗하게 함께 촛불을 밝히고 지속적인 기도로 연대할 수 있습니다."
+      }
     ]
   },
   sw: {
@@ -481,7 +541,12 @@ const GUIDE_TEXTS: Record<string, {
       { category: 'Wakati wa Neema', title: 'Novena ya Maombezi', description: 'Siku tisa mfululizo za sala ya udumifu kwa afya, familia na mahitaji mbalimbali.' },
       { category: 'Sala ya Kila Siku', title: 'Kitabu cha Sala Binafsi (Asubuhi na Jioni)', description: 'Sala 12 za Msingi za Katekisimu ya Kanisa Katoliki kwa maandishi makubwa.' },
       { category: 'Upendo Hai', title: 'Ukuta wa Jumuiya na Maombezi', description: 'Nafasi ya kidugu ya kukabidhi nia na kuungana na sala za wengine.' },
-      { category: 'Ulinzi Mtakatifu', title: 'Walinzi na Mfuko wa Kidugu', description: 'Msaada wa hisani unaotegemeza madhabahu katika maeneo ya vita na dhiki.' }
+      { category: 'Ulinzi Mtakatifu', title: 'Walinzi na Mfuko wa Kidugu', description: 'Msaada wa hisani unaotegemeza madhabahu katika maeneo ya vita na dhiki.' },
+      {
+        category: "Ushirika wa Kidugu",
+        title: "Jumuiya ya Sala",
+        description: "Mzunguko wa faragha wa maombezi wa kukusanya wapendwa au jumuiya kwa ajili ya nia ya dharura. Washa mishumaa pamoja na kusali daima bila akaunti wala usajili wa taarifa, kwa faragha ya 100%."
+      }
     ]
   },
   hr: {
@@ -498,7 +563,12 @@ const GUIDE_TEXTS: Record<string, {
       { category: 'Vrijeme Milosti', title: 'Devetnica Zagovora', description: 'Devet dana ustrajne molitve za obitelj, zdravlje ili posebne potrebe.' },
       { category: 'Svakodnevna Molitva', title: 'Osobni Molitvenik (Zora i Sumrak)', description: 'Pregledan krupni tekst s 12 Temeljnih Molitava Katekizma Katoličke Crkve.' },
       { category: 'Živa Ljubav', title: 'Zid Zajednice i Zagovora', description: 'Bratski prostor za povjeravanje nakana i povezivanje u lancu molitve.' },
-      { category: 'Sveta Skrb', title: 'Kustodija i Bratski Fond', description: 'Anonimna potpora koja održava oltare u kriznim i ratom pogođenim područjima.' }
+      { category: 'Sveta Skrb', title: 'Kustodija i Bratski Fond', description: 'Anonimna potpora koja održava oltare u kriznim i ratom pogođenim područjima.' },
+      {
+        category: "Bratsko Zajedništvo",
+        title: "Uža Molitvena Kapela",
+        description: "Privatni i povjerljivi krug zagovora za okupljanje bližnjih ili zajednice oko hitne nakane. Omogućuje zajedničko paljenje svijeća i trajnu molitvu, 100% privatno, bez računa i prikupljanja podataka."
+      }
     ]
   },
   ht: {
@@ -515,7 +585,12 @@ const GUIDE_TEXTS: Record<string, {
       { category: 'Tan Gras', title: 'Nevenn Entèsesyon', description: 'Nèf jou lapriyè san rete pou fanmi, lasante oswa bezwen ijan.' },
       { category: 'Lapriyè Chak Jou', title: 'Liv Priyè Pèsonèl (Maten ak Aswè)', description: 'Gwo lèt klè avèk 12 Priyè Fondamantal Katechis Legliz Katolik la.' },
       { category: 'Karite Vivan', title: 'Mi Kominote ak Entèsesyon', description: 'Espas fratènèl pou depoze entansyon ou epi lapriyè ansanm ak frè ak sè yo.' },
-      { category: 'Pwoteksyon Sakre', title: 'Koustòd ak Fon Fratènèl', description: 'Soutyen san non ki kenbe limen lotèl frè ak sè nou yo nan zòn lagè ak kriz.' }
+      { category: 'Pwoteksyon Sakre', title: 'Koustòd ak Fon Fratènèl', description: 'Soutyen san non ki kenbe limen lotèl frè ak sè nou yo nan zòn lagè ak kriz.' },
+      {
+        category: "Kominyon Fratènèl",
+        title: "Chapèl Entim Lapriyè",
+        description: "Yon sèk lapriyè prive e konfidansyèl pou rasanble moun ou renmen yo oswa kominote a pou yon bezwen ijan. Limen balèn ansanm nan lapriyè san rete, 100% prive san kont ak san anrejistreman done."
+      }
     ]
   }
 };

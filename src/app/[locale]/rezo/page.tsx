@@ -1857,7 +1857,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               </div>
             )}
 
-            {/* Puente Inmediato: Invitación cálida de un solo toque para convertir la intención en Capilla Familiar / Círculo Privado */}
+            {/* Puente Inmediato: Invitación cálida de un solo toque para convertir la intención en Capilla Íntima / Círculo Privado */}
             <div className="w-full mb-6 p-4 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex flex-col gap-2.5 text-center shadow-sm animate-in fade-in duration-300">
               <p className="text-xs sm:text-sm font-serif leading-relaxed text-[#78540B] dark:text-[#E5C158]">
                 {ui(params.locale, 'post_lighting_circle_invite')}

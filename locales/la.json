@@ -13,22 +13,22 @@
     "pray": "Oratio"
   },
   "Altar": {
-    "post_lighting_circle_invite": "Pro familia vel communitate tua oras? Hanc intentionem in Sacellum Familiare converte et communica ut cereum iuxta tuum accendant.",
-    "post_lighting_circle_btn": "🕯️ Crea Sacellum Familiare",
+    "post_lighting_circle_invite": "Pro caris aut communitate oras? Hanc intentionem in Sacellum Intimum converte atque communica ut cereum suum iuxta tuum accendant.",
+    "post_lighting_circle_btn": "🕯️ Sacellum Intimum Creare",
     "design_monastic": "Classicum Monasticum",
     "design_modern": "Modernum / Lux",
     "mode_jaculatory": "Iaculatoriae Latine",
     "mode_vigil": "Vigilia Mea Activa",
-    "capilla_unlit_action": "🕯️ Sacellum Familiare Inchoare",
-    "capilla_modal_title": "Sacellum Familiare Precum",
-    "capilla_modal_subtitle": "Invita familiam et amicos ad cereum accendendum et in oratione continua pro hac intentione coniungendum.",
+    "capilla_unlit_action": "⛪ Sacellum Intimum Inchoare",
+    "capilla_modal_title": "Sacellum Intimum Orationis",
+    "capilla_modal_subtitle": "Invita caros tuos et communitatem ad cereum accendendum et in oratione continua se iungendum sine ratione.",
     "capilla_copy_link": "Exempla Vinculum Invitationis",
     "capilla_link_copied": "Vinculum ad receptaculum exemplatum!",
     "capilla_share_whatsapp": "Mitte per WhatsApp",
     "capilla_share_telegram": "Mitte per Telegram",
     "capilla_share_system": "Mitte per Instrumentum",
-    "capilla_scan_qr_desc": "Hoc signum cum telephono inspice ut Sacellum Familiare tecum feras vel cum coetibus communices.",
-    "capilla_share_message_template": "Ad Sacellum Familiare precum in LumenPax te invito: «{title}». Cereum tuum accende et una oremus: {url}"
+    "capilla_scan_qr_desc": "Hoc signum QR cum telephono inspice ut Sacellum Intimum tecum feras vel cum coetibus communices.",
+    "capilla_share_message_template": "Ad Sacellum Intimum precum in LumenPax te invito: «{title}». Cereum tuum accende et una oremus: {url}"
   },
   "Community": {
     "relay_share_msg": "Cereum meum in sacello nostro accendi: «{title}». Adiunge te in oratione et tuum accende in {url}",

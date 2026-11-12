@@ -2117,13 +2117,16 @@ export default function IntercesionClient({
         }
       } catch { }
 
-      // Si viene viralId en la URL, agregarlo automáticamente a lumenpax_joined_circles
-      if (viralId) {
-        getIntentionByIdAction(viralId, locale).then((res) => {
+      const urlParams = new URLSearchParams(window.location.search);
+
+      // Si viene viralId o ?circle= en la URL, agregarlo automáticamente a lumenpax_joined_circles y abrir compromiso
+      const targetCircleId = viralId || urlParams.get('circle') || urlParams.get('id');
+      if (targetCircleId) {
+        getIntentionByIdAction(targetCircleId, locale).then((res) => {
           if (res) {
             if (!res.is_global_cause) {
-              if (!circleIds.includes(viralId)) {
-                const updated = [viralId, ...circleIds].slice(0, 50);
+              if (!circleIds.includes(targetCircleId)) {
+                const updated = [targetCircleId, ...circleIds].slice(0, 50);
                 safeSetItem('lumenpax_joined_circles', JSON.stringify(updated));
                 setJoinedCircleIds(updated);
               }
@@ -2149,7 +2152,6 @@ export default function IntercesionClient({
       }
 
       // Si viene solicitud de creación de círculo (?create=circle o initialCreateCircle)
-      const urlParams = new URLSearchParams(window.location.search);
       const shouldCreate = initialCreateCircle || urlParams.get('create') === 'circle';
       const urlTitle = initialCircleTitle || urlParams.get('title') || '';
 
@@ -2372,7 +2374,7 @@ export default function IntercesionClient({
           await copyToClipboard(shareText);
           setQrModalData({
             isOpen: true,
-            title: title || 'Capilla Familiar',
+            title: title || (locale === 'es' ? 'Capilla Íntima' : 'Intimate Chapel'),
             subtitle: locale === 'es' ? 'Escanea con tu teléfono o comparte en WhatsApp/Telegram.' : 'Scan with your phone or share via WhatsApp/Telegram.',
             url: shareUrl,
           });
@@ -2382,7 +2384,7 @@ export default function IntercesionClient({
       await copyToClipboard(shareText);
       setQrModalData({
         isOpen: true,
-        title: title || 'Capilla Familiar',
+        title: title || (locale === 'es' ? 'Capilla Íntima' : 'Intimate Chapel'),
         subtitle: locale === 'es' ? 'Escanea con tu teléfono o comparte en WhatsApp/Telegram.' : 'Scan with your phone or share via WhatsApp/Telegram.',
         url: shareUrl,
       });
@@ -2574,8 +2576,15 @@ export default function IntercesionClient({
       setNewModalOpen(false);
       setActiveTab('personal');
 
-      // Compartir de inmediato el enlace del círculo usando relay_share_msg nativo
-      handleShareById(newId, title, false, true);
+      // Redirigir a la vista privada de la nueva Capilla Íntima con el Bottom Sheet de compromiso abierto
+      setSelectedTarget({
+        id: newId,
+        title,
+        category: circleCat,
+        description: desc || title,
+        isCircle: true,
+      });
+      setCommitmentSheetOpen(true);
     } catch (err: unknown) {
       setCircleError(err instanceof Error ? err.message : 'Error inesperado.');
     } finally {
