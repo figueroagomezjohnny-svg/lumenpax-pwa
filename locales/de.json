@@ -369,12 +369,12 @@
     "fullscreen": "Klausurmodus (Vollbild)",
     "exit_fullscreen": "Vollbild beenden",
     "browser_sanctuary_title": "Browser-Heiligtum",
-    "sync_phone_btn": "Auf mein Telefon übertragen",
+    "sync_phone_btn": "Auf mein Handy",
     "sync_modal_title": "Meinen Altar aufs Handy übertragen",
     "sync_modal_subtitle": "Scannen Sie diesen Code mit der Handykamera, um Ihren Altar sofort ohne Konto oder Passwort zu übertragen.",
     "sync_modal_badge": "LumenPax • Synchronisation Ohne Konto",
     "retreat_mode_title": "Klausurmodus & Lokale Zuflucht",
-    "retreat_fullscreen_btn": "Vollbild / Klausurmodus",
+    "retreat_fullscreen_btn": "Klausurmodus",
     "retreat_fullscreen_exit": "Klausurmodus Beenden"
   }
 }

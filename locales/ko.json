@@ -374,7 +374,7 @@
     "sync_modal_subtitle": "휴대폰 카메라로 이 코드를 스캔하여 계정 생성이나 비밀번호 없이 즉시 제대를 전송하세요.",
     "sync_modal_badge": "LumenPax • 계정 없는 동기화",
     "retreat_mode_title": "피정 모드 및 로컬 성소",
-    "retreat_fullscreen_btn": "전체 화면 / 피정 모드",
+    "retreat_fullscreen_btn": "피정 모드",
     "retreat_fullscreen_exit": "피정 모드 종료"
   }
 }

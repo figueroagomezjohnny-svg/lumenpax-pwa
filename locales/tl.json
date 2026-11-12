@@ -369,12 +369,12 @@
     "fullscreen": "Mode ng Pag-urong (Fullscreen)",
     "exit_fullscreen": "Lumabas sa Fullscreen",
     "browser_sanctuary_title": "Santuwaryo sa Browser",
-    "sync_phone_btn": "Ilipat sa aking Telepono",
+    "sync_phone_btn": "Ilipat sa Telepono",
     "sync_modal_title": "Ilipat ang Aking Altar sa Telepono",
     "sync_modal_subtitle": "I-scan ang code na ito gamit ang camera ng iyong telepono upang mailipat agad ang iyong Altar nang walang account o password.",
     "sync_modal_badge": "LumenPax • Pag-sync Nang Walang Account",
     "retreat_mode_title": "Mode ng Pag-urong at Lokal na Santuwaryo",
-    "retreat_fullscreen_btn": "Buong Screen / Mode ng Pag-urong",
+    "retreat_fullscreen_btn": "Mode ng Pag-urong",
     "retreat_fullscreen_exit": "Lumabas sa Pag-urong"
   }
 }

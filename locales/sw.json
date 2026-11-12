@@ -369,12 +369,12 @@
     "fullscreen": "Hali ya Mafungo (Skrini Kamili)",
     "exit_fullscreen": "Toka kwenye Skrini Kamili",
     "browser_sanctuary_title": "Patakatifu Kwenye Kivinjari",
-    "sync_phone_btn": "Peleka Kwenye Simu Yangu",
+    "sync_phone_btn": "Peleka Kwenye Simu",
     "sync_modal_title": "Peleka Madhabahu Yangu Kwenye Simu",
     "sync_modal_subtitle": "Changanua msimbo huu kwa kamera ya simu yako kuhamisha Madhabahu yako papo hapo bila akaunti wala nenosiri.",
     "sync_modal_badge": "LumenPax • Ulandanishi Bila Akaunti",
     "retreat_mode_title": "Hali ya Mafungo na Hifadhi ya Ndani",
-    "retreat_fullscreen_btn": "Skrini Kamili / Hali ya Mafungo",
+    "retreat_fullscreen_btn": "Hali ya Mafungo",
     "retreat_fullscreen_exit": "Ondoka Hali ya Mafungo"
   }
 }

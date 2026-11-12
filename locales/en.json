@@ -369,12 +369,12 @@
     "fullscreen": "Retreat Mode (Fullscreen)",
     "exit_fullscreen": "Exit Fullscreen",
     "browser_sanctuary_title": "Browser Sanctuary",
-    "sync_phone_btn": "Transfer to Mobile",
+    "sync_phone_btn": "Send to Mobile",
     "sync_modal_title": "Transfer My Altar to Mobile",
     "sync_modal_subtitle": "Scan this QR code with your mobile camera to transfer your Altar instantly without accounts or passwords.",
     "sync_modal_badge": "LumenPax • Account-Free Sync",
     "retreat_mode_title": "Retreat Mode & Local Sanctuary",
-    "retreat_fullscreen_btn": "Fullscreen / Retreat Mode",
+    "retreat_fullscreen_btn": "Retreat Mode",
     "retreat_fullscreen_exit": "Exit Retreat Mode"
   }
 }

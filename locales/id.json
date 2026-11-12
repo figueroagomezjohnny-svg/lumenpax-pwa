@@ -369,12 +369,12 @@
     "fullscreen": "Mode Retret (Layar Penuh)",
     "exit_fullscreen": "Keluar dari Layar Penuh",
     "browser_sanctuary_title": "Tempat Suci di Peramban",
-    "sync_phone_btn": "Bawa ke Ponselku",
+    "sync_phone_btn": "Bawa ke Ponsel",
     "sync_modal_title": "Bawa Altarku ke Ponsel",
     "sync_modal_subtitle": "Pindai kode ini dengan kamera ponsel Anda untuk mentransfer Altar Anda seketika tanpa membuat akun atau sandi.",
     "sync_modal_badge": "LumenPax • Sinkronisasi Tanpa Akun",
     "retreat_mode_title": "Mode Retret & Perlindungan Lokal",
-    "retreat_fullscreen_btn": "Layar Penuh / Mode Retret",
+    "retreat_fullscreen_btn": "Mode Retret",
     "retreat_fullscreen_exit": "Keluar Mode Retret"
   }
 }

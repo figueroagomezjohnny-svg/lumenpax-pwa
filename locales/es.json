@@ -369,12 +369,12 @@
     "fullscreen": "Modo Retiro (Pantalla Completa)",
     "exit_fullscreen": "Salir de Pantalla Completa",
     "browser_sanctuary_title": "Santuario en Navegador",
-    "sync_phone_btn": "Llevar a mi Teléfono",
+    "sync_phone_btn": "Llevar a mi Móvil",
     "sync_modal_title": "Llevar mi Altar a mi Teléfono",
     "sync_modal_subtitle": "Escanea este código con la cámara de tu móvil para transferir tu Altar al instante sin crear cuentas ni usar contraseñas.",
     "sync_modal_badge": "LumenPax • Sincronización Sin Cuentas",
     "retreat_mode_title": "Modo Retiro & Resguardo Local",
-    "retreat_fullscreen_btn": "Pantalla Completa / Modo Retiro",
+    "retreat_fullscreen_btn": "Modo Retiro",
     "retreat_fullscreen_exit": "Salir de Modo Retiro"
   }
 }

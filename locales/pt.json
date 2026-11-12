@@ -369,12 +369,12 @@
     "fullscreen": "Modo Retiro (Tela Cheia)",
     "exit_fullscreen": "Sair da Tela Cheia",
     "browser_sanctuary_title": "Santuário no Navegador",
-    "sync_phone_btn": "Levar para meu Celular",
+    "sync_phone_btn": "Levar para o Celular",
     "sync_modal_title": "Levar meu Altar para o Celular",
     "sync_modal_subtitle": "Escaneie este código com a câmera do celular para transferir seu Altar instantaneamente sem contas ou senhas.",
     "sync_modal_badge": "LumenPax • Sincronização Sem Contas",
     "retreat_mode_title": "Modo Retiro & Resguardo Local",
-    "retreat_fullscreen_btn": "Tela Cheia / Modo Retiro",
+    "retreat_fullscreen_btn": "Modo Retiro",
     "retreat_fullscreen_exit": "Sair do Modo Retiro"
   }
 }

@@ -369,12 +369,12 @@
     "fullscreen": "Mode Retraite (Plein Écran)",
     "exit_fullscreen": "Quitter le Plein Écran",
     "browser_sanctuary_title": "Sanctuaire sur Navigateur",
-    "sync_phone_btn": "Transférer sur mon Téléphone",
+    "sync_phone_btn": "Transférer sur Mobile",
     "sync_modal_title": "Transférer mon Autel sur mon Téléphone",
     "sync_modal_subtitle": "Scannez ce code avec l'appareil photo de votre téléphone pour transférer votre Autel instantanément sans compte ni mot de passe.",
     "sync_modal_badge": "LumenPax • Synchronisation Sans Compte",
     "retreat_mode_title": "Mode Retraite & Sanctuaire Local",
-    "retreat_fullscreen_btn": "Plein Écran / Mode Retraite",
+    "retreat_fullscreen_btn": "Mode Retraite",
     "retreat_fullscreen_exit": "Quitter le Mode Retraite"
   }
 }
