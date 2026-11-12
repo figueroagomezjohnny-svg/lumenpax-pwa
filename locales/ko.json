@@ -370,8 +370,11 @@
     "exit_fullscreen": "전체 화면 종료",
     "browser_sanctuary_title": "브라우저 성소",
     "sync_phone_btn": "내 휴대폰으로 가져오기",
-    "sync_modal_title": "내 제대를 휴대폰으로 옮기기",
-    "sync_modal_subtitle": "계정 생성이나 비밀번호 없이 휴대폰 카메라로 이 QR 코드를 스캔하여 제대를 즉시 전송하세요.",
-    "sync_modal_badge": "LumenPax • 무계정 동기화"
+    "sync_modal_title": "내 제대를 휴대폰으로 가져오기",
+    "sync_modal_subtitle": "휴대폰 카메라로 이 코드를 스캔하여 계정 생성이나 비밀번호 없이 즉시 제대를 전송하세요.",
+    "sync_modal_badge": "LumenPax • 계정 없는 동기화",
+    "retreat_mode_title": "피정 모드 및 로컬 성소",
+    "retreat_fullscreen_btn": "전체 화면 / 피정 모드",
+    "retreat_fullscreen_exit": "피정 모드 종료"
   }
 }

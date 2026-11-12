@@ -1,0 +1,279 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Church, Users, BookOpen, Shield, Smartphone, QrCode, Maximize, Minimize } from "lucide-react";
+import { isSupportedLocale, type SupportedLocale } from "@/i18n";
+import LiturgicalQrModal from "@/components/LiturgicalQrModal";
+
+const LITURGICAL_ALTAR_LABELS: Record<string, string> = {
+  es: "Altar Litúrgico",
+  en: "Liturgical Altar",
+  pt: "Altar Litúrgico",
+  it: "Altare Liturgico",
+  fr: "Autel Liturgique",
+  pl: "Ołtarz Liturgiczny",
+  de: "Liturgischer Altar",
+  tl: "Altar na Liturhikal",
+  ml: "ആരാധനാക്രമ ബലിപീഠം",
+  id: "Altar Liturgis",
+  vi: "Bàn Thờ Phụng Vụ",
+  ko: "전례 제대",
+  sw: "Madhabahu ya Liturujia",
+  hr: "Liturgijski Oltar",
+  ht: "Lotèl Litijik",
+  la: "Altare Liturgicum",
+};
+
+const INTERCESSION_FALLBACKS: Record<SupportedLocale, string> = {
+  en: "Intercession",
+  pt: "Intercessão",
+  it: "Intercessione",
+  fr: "Intercession",
+  pl: "Wstawiennictwo",
+  de: "Fürbitte",
+  tl: "Pamamagitan",
+  es: "Intercesión",
+  ml: "മധ്യസ്ഥത",
+  id: "Doa Syafaat",
+  vi: "Cầu thay",
+  ko: "전구 기도",
+  sw: "Maombezi",
+  hr: "Zagovor",
+  ht: "Lapriyè Entècesyon",
+};
+
+export interface SideNavProps {
+  locale: string;
+  dict: Record<string, string>;
+  settingsDict?: Record<string, string>;
+}
+
+export default function SideNav({ locale, dict, settingsDict }: SideNavProps) {
+  const pathname = usePathname();
+  const [syncModalOpen, setSyncModalOpen] = useState(false);
+  const [syncUrl, setSyncUrl] = useState("");
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onFsChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener("fullscreenchange", onFsChange);
+    return () => document.removeEventListener("fullscreenchange", onFsChange);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (typeof document === "undefined") return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  };
+
+  const handleOpenSyncModal = async () => {
+    if (typeof window === "undefined") return;
+    const origin = window.location.origin;
+    const url = new URL(`/${locale}`, origin);
+
+    let name = "";
+    let key = "";
+    let userToken = "";
+    try {
+      name = localStorage.getItem("lumenpax_user_name") || "";
+      if (name) url.searchParams.set("altarName", name);
+
+      const patronRaw = localStorage.getItem("lumenpax_patron_devotion") || localStorage.getItem("patron_saint");
+      if (patronRaw) {
+        try {
+          const p = JSON.parse(patronRaw);
+          if (p.id) url.searchParams.set("patron", p.id);
+          else if (p.title) url.searchParams.set("patron", p.title);
+        } catch {
+          url.searchParams.set("patron", patronRaw);
+        }
+      }
+
+      const marianRaw = localStorage.getItem("lumenpax_marian_devotion") || localStorage.getItem("marian_devotion");
+      if (marianRaw) {
+        try {
+          const m = JSON.parse(marianRaw);
+          if (m.id) url.searchParams.set("marian", m.id);
+          else if (m.title) url.searchParams.set("marian", m.title);
+        } catch {
+          url.searchParams.set("marian", marianRaw);
+        }
+      }
+
+      key = localStorage.getItem("lumenpax_custodio_key") || localStorage.getItem("lumenpax_restoration_key") || "";
+      userToken = localStorage.getItem("lumenpax_user_token") || "";
+    } catch {}
+
+    // Magic Link Efímero (15 min) para transferencia segura sin exponer tokens persistentes en URL
+    if (key || userToken) {
+      try {
+        const res = await fetch("/api/keys/restore", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "create_magic",
+            key,
+            user_token: userToken,
+            altar_name: name,
+          }),
+        });
+        const magicData = await res.json();
+        if (magicData.ok && magicData.temp_code) {
+          url.searchParams.set("magic", magicData.temp_code);
+        }
+      } catch (err) {
+        console.error("[SideNav] Error generando enlace de transferencia:", err);
+      }
+    }
+
+    setSyncUrl(url.toString());
+    setSyncModalOpen(true);
+  };
+
+  const isAltar = pathname === `/${locale}` || pathname === "/";
+  const isIntercesion = pathname.startsWith(`/${locale}/intercesion`) || pathname.startsWith(`/${locale}/comunidad`);
+  const isSantoral = pathname.startsWith(`/${locale}/santoral`);
+  const isCustodios = pathname.startsWith(`/${locale}/ajustes`);
+
+  const intercessionLabel =
+    dict?.intercession ||
+    (isSupportedLocale(locale) ? INTERCESSION_FALLBACKS[locale] : INTERCESSION_FALLBACKS.es);
+  const custodiansLabel = dict?.custodians || dict?.settings || "Custodios";
+  const altarLabel = dict?.altar || "Altar";
+  const santoralLabel = dict?.saints || dict?.santoral || "Santoral";
+
+  const navItems = [
+    { href: `/${locale}`, label: altarLabel, icon: Church, isActive: isAltar },
+    { href: `/${locale}/intercesion`, label: intercessionLabel, icon: Users, isActive: isIntercesion },
+    { href: `/${locale}/santoral`, label: santoralLabel, icon: BookOpen, isActive: isSantoral },
+    { href: `/${locale}/ajustes`, label: custodiansLabel, icon: Shield, isActive: isCustodios },
+  ];
+
+  return (
+    <>
+      <aside
+        className="hidden md:flex fixed top-0 left-0 h-screen w-56 lg:w-64 flex-col justify-between z-50 bg-[#F3EFE6]/95 dark:bg-[#18181B]/95 backdrop-blur-md border-r border-[#E5DFD3] dark:border-[#27272A] shadow-xs select-none transition-colors"
+        aria-label="Navegación de Santuario de Escritorio"
+      >
+        <div className="flex flex-col">
+          {/* Cabecera Tectónica: Logotipo y Cruz de LumenPax */}
+          <Link
+            href={`/${locale}`}
+            className="p-5 border-b border-[#E5DFD3] dark:border-[#27272A] flex items-center gap-3 group transition-opacity hover:opacity-90"
+          >
+            <div className="w-10 h-10 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+              <Church size={22} className="text-[#D4AF37]" />
+            </div>
+            <div className="flex flex-col min-w-0">
+              <span className="font-serif font-bold text-xl tracking-wider text-zinc-900 dark:text-[#F4F4F5] leading-none truncate">
+                LumenPax
+              </span>
+              <span className="text-xs uppercase tracking-widest font-sans font-bold text-[#78540B] dark:text-[#D4AF37] mt-1.5 leading-none truncate">
+                {LITURGICAL_ALTAR_LABELS[locale] || LITURGICAL_ALTAR_LABELS.es}
+              </span>
+            </div>
+          </Link>
+
+          {/* Módulos alineados verticalmente */}
+          <nav className="px-3 py-4 flex flex-col gap-1.5" aria-label="Módulos del Santuario">
+            {navItems.map((item) => {
+              const active = item.isActive;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center gap-3.5 px-3.5 py-3 rounded-xl transition-all text-xs lg:text-sm font-medium ${
+                    active
+                      ? "bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] font-bold border border-[#D4AF37]/35 shadow-xs"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-black/5 dark:hover:bg-white/5 border border-transparent"
+                  }`}
+                >
+                  <item.icon
+                    size={20}
+                    className={
+                      active
+                        ? "text-[#78540B] dark:text-[#D4AF37] shrink-0"
+                        : "text-zinc-500 group-hover:text-[#D4AF37] shrink-0 transition-colors"
+                    }
+                  />
+                  <span className="truncate">{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Consola de Santuario Inferior Izquierda: Modo Retiro & Resguardo Local */}
+        <div className="p-3 m-3 rounded-xl bg-[#F3EFE6]/70 dark:bg-[#27272A]/60 border border-[#D4AF37]/30 flex flex-col gap-2 shadow-xs transition-colors">
+          <div className="flex items-center justify-between">
+            <span className="text-xs uppercase tracking-widest font-bold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
+              <span>{settingsDict?.retreat_mode_title || "Modo Retiro & Resguardo Local"}</span>
+            </span>
+            <span className="text-xs font-mono text-[#3F3F46] dark:text-[#E4E4E7] font-semibold bg-black/5 dark:bg-white/5 px-1.5 py-0.5 rounded border border-black/5 dark:border-white/5">
+              ⛶
+            </span>
+          </div>
+
+          <div className="flex flex-col gap-1.5 pt-0.5">
+            {/* Botón A: [ ⛶ Pantalla Completa / Modo Retiro ] */}
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              className="w-full flex items-center justify-between px-2.5 py-2 min-h-[40px] rounded-lg bg-white/70 dark:bg-black/30 hover:bg-[#D4AF37]/15 border border-[#E5DFD3] dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-all cursor-pointer text-left active:scale-98 shadow-2xs"
+              title={isFullscreen ? (settingsDict?.retreat_fullscreen_exit || "Salir de Modo Retiro") : (settingsDict?.retreat_fullscreen_btn || "Pantalla Completa / Modo Retiro")}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                {isFullscreen ? (
+                  <Minimize size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
+                ) : (
+                  <Maximize size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
+                )}
+                <span className="truncate text-xs font-sans font-semibold">
+                  {isFullscreen
+                    ? (settingsDict?.retreat_fullscreen_exit || "Salir de Modo Retiro")
+                    : (settingsDict?.retreat_fullscreen_btn || "Pantalla Completa / Modo Retiro")}
+                </span>
+              </div>
+              <span className="text-xs font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2 py-0.5 rounded">
+                ⛶
+              </span>
+            </button>
+
+            {/* Botón B: [ 📱 Llevar a mi Teléfono ] */}
+            <button
+              type="button"
+              onClick={handleOpenSyncModal}
+              className="w-full flex items-center justify-between px-2.5 py-2 min-h-[40px] rounded-lg bg-white/70 dark:bg-black/30 hover:bg-[#D4AF37]/15 border border-[#E5DFD3] dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-all cursor-pointer text-left active:scale-98 shadow-2xs"
+              title={settingsDict?.sync_modal_subtitle || "Escanea un código QR desde tu teléfono para transferir tu Altar al instante sin registrarte"}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <Smartphone size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
+                <span className="truncate text-xs font-sans font-semibold">
+                  {settingsDict?.sync_phone_btn || "Llevar a mi Teléfono"}
+                </span>
+              </div>
+              <QrCode size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      {/* Modal Litúrgico de Código QR para Sincronizar con el Móvil */}
+      <LiturgicalQrModal
+        isOpen={syncModalOpen}
+        onClose={() => setSyncModalOpen(false)}
+        url={syncUrl}
+        title={settingsDict?.sync_modal_title || "Llevar mi Altar a mi Teléfono"}
+        subtitle={settingsDict?.sync_modal_subtitle || "Escanea este código con la cámara de tu móvil para transferir tu Altar al instante sin crear cuentas ni usar contraseñas."}
+        badge={settingsDict?.sync_modal_badge || "LumenPax • Sincronización Sin Cuentas"}
+      />
+    </>
+  );
+}

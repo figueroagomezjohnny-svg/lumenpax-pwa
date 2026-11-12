@@ -19,6 +19,40 @@ const baseHeaders = [
   },
 ];
 
+const swHeaders = [
+  {
+    key: "Cache-Control",
+    value: "no-cache, no-store, must-revalidate",
+  },
+  {
+    key: "Pragma",
+    value: "no-cache",
+  },
+  {
+    key: "Expires",
+    value: "0",
+  },
+  {
+    key: "Service-Worker-Allowed",
+    value: "/",
+  },
+];
+
+const htmlNoCacheHeaders = [
+  {
+    key: "Cache-Control",
+    value: "no-cache, no-store, must-revalidate",
+  },
+  {
+    key: "Pragma",
+    value: "no-cache",
+  },
+  {
+    key: "Expires",
+    value: "0",
+  },
+];
+
 const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: false,
@@ -28,6 +62,18 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: baseHeaders,
+      },
+      {
+        source: "/sw.js",
+        headers: swHeaders,
+      },
+      {
+        source: "/(es|en|pt|it|fr|de|pl|hr|tl|id|vi|ko|ml|sw|ht|la)",
+        headers: htmlNoCacheHeaders,
+      },
+      {
+        source: "/(es|en|pt|it|fr|de|pl|hr|tl|id|vi|ko|ml|sw|ht|la)/:path*",
+        headers: htmlNoCacheHeaders,
       },
       {
         source: "/:locale/embed/:path*",

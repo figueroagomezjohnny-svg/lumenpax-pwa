@@ -369,9 +369,12 @@
     "fullscreen": "Način Duhovne Obnove (Cijeli Zaslon)",
     "exit_fullscreen": "Izađi iz Cijelog Zaslona",
     "browser_sanctuary_title": "Svetište u Pregledniku",
-    "sync_phone_btn": "Prenesi na moj Mobitel",
+    "sync_phone_btn": "Prenesi na Mobitel",
     "sync_modal_title": "Prenesi moj Oltar na Mobitel",
-    "sync_modal_subtitle": "Skeniraj ovaj kod kamerom svog mobitela kako bi odmah prenio/la svoj Oltar bez izrade računa ili korištenja lozinki.",
-    "sync_modal_badge": "LumenPax • Sinkronizacija Bez Računa"
+    "sync_modal_subtitle": "Skenirajte ovaj kod kamerom mobitela kako biste odmah prenijeli svoj Oltar bez otvaranja računa i lozinki.",
+    "sync_modal_badge": "LumenPax • Sinkronizacija Bez Računa",
+    "retreat_mode_title": "Način Duhovne Obnove i Lokalno Utočište",
+    "retreat_fullscreen_btn": "Cijeli Zaslon / Duhovna Obnova",
+    "retreat_fullscreen_exit": "Izađi iz Duhovne Obnove"
   }
 }

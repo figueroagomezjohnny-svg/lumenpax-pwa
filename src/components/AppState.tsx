@@ -26,6 +26,14 @@ export default function AppState() {
 
     // Registrar Service Worker para soporte offline y forzar verificación de versión nueva
     if ("serviceWorker" in navigator) {
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!refreshing) {
+          refreshing = true;
+          window.location.reload();
+        }
+      });
+
       const registerAndRefreshSw = () => {
         navigator.serviceWorker
           .register("/sw.js", { updateViaCache: "none" })

@@ -165,6 +165,9 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 import { getDailyLiturgy } from "@/lib/liturgy";
 
 export default async function RootLayout({
@@ -186,7 +189,11 @@ export default async function RootLayout({
       suppressHydrationWarning
       className={`${inter.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <head />
+      <head>
+        <meta httpEquiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+        <meta httpEquiv="Pragma" content="no-cache" />
+        <meta httpEquiv="Expires" content="0" />
+      </head>
       <body className="min-h-full flex flex-col font-sans bg-background text-text-main transition-colors duration-300 pt-[env(safe-area-inset-top)]">
         <ThemeProvider
           attribute="class"

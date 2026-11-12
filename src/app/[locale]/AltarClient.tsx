@@ -1962,13 +1962,13 @@ export default function AltarClient({
           </div>
         )}
 
-        {/* SANTUARIO PANORÁMICO DE 2 PANELES EN PANTALLAS GRANDES */}
-        <div className="w-full flex flex-col items-center gap-6 lg:grid lg:grid-cols-12 lg:gap-8 lg:items-start lg:max-w-6xl xl:max-w-7xl mx-auto">
+        {/* SANTUARIO PANORÁMICO DE 2 PANELES EN TABLET Y ESCRITORIO */}
+        <div className="w-full flex flex-col items-center gap-6 md:grid md:grid-cols-12 md:gap-6 lg:gap-8 md:items-start md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto">
           {/* ══════════════════════════════════════════════════════════════════
-              COLUMNA CENTRAL-IZQUIERDA (LG:COL-SPAN-7)
+              COLUMNA CENTRAL-IZQUIERDA (MD:COL-SPAN-7)
               Tríptico Sacro + 3 Botones Principales de Oración
              ══════════════════════════════════════════════════════════════════ */}
-          <div className="w-full lg:col-span-7 flex flex-col items-center gap-5 sm:gap-6">
+          <div className="w-full md:col-span-7 flex flex-col items-center gap-5 sm:gap-6">
             {/* Cápsula sutil de la Hora del Ángelus (12:00/18:00) o Divina Misericordia (15:00) */}
             {sacredHour && (
               <div className="relative z-20 w-full max-w-sm sm:max-w-md lg:max-w-lg mx-auto px-1 shrink-0 animate-in fade-in slide-in-from-top-2 duration-300">
@@ -2655,10 +2655,10 @@ export default function AltarClient({
           </div>
 
           {/* ══════════════════════════════════════════════════════════════════
-              COLUMNA DERECHA (LG:COL-SPAN-5)
+              COLUMNA DERECHA (MD:COL-SPAN-5)
               Panel Lateral Elegante: Devocionario, Cita Litúrgica e Invitación Sacramental
              ══════════════════════════════════════════════════════════════════ */}
-          <div className="w-full max-w-sm sm:max-w-md lg:max-w-none lg:col-span-5 flex flex-col gap-4 z-10">
+          <div className="w-full max-w-sm sm:max-w-md md:max-w-none md:col-span-5 flex flex-col gap-4 z-10">
             <div className="bg-[#F3EFE6]/60 dark:bg-[#27272A]/50 border border-[#D4AF37]/20 rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col gap-4 backdrop-blur-xs">
               {/* Encabezado Solemne del Panel */}
               <div className="flex flex-wrap sm:flex-nowrap items-center justify-between border-b border-[#E5DFD3] dark:border-[#27272A] pb-3 gap-2">

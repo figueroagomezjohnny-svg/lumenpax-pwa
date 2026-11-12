@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumenpax-v3.1-open-beta';
+const CACHE_NAME = 'lumenpax-v3.1.1-force-update';
 const SACRED_ART_CACHE = 'lumenpax-sacred-art-cache';
 
 const STATIC_PRECACHE = [

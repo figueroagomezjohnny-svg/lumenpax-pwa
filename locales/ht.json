@@ -370,8 +370,11 @@
     "exit_fullscreen": "Soti nan Ekran Konplè",
     "browser_sanctuary_title": "Sanktyè sou Navigatè",
     "sync_phone_btn": "Mete sou Telefòn Mwen",
-    "sync_modal_title": "Transfere Lotèl Mwen sou Telefòn Mwen",
-    "sync_modal_subtitle": "Eskane kòd sa a ak kamera telefòn ou pou transfere Lotèl ou touswit san kreye kont ni itilize modpas.",
-    "sync_modal_badge": "LumenPax • Senkwonizasyon San Kont"
+    "sync_modal_title": "Mete Lotèl Mwen sou Telefòn",
+    "sync_modal_subtitle": "Eskane kòd sa a ak kamera telefòn ou pou transfere Lotèl ou touswit san kreye kont ni modpas.",
+    "sync_modal_badge": "LumenPax • Senkronizasyon San Kont",
+    "retreat_mode_title": "Mòd Retrèt & Refij Lokal",
+    "retreat_fullscreen_btn": "Tout Ekran / Mòd Retrèt",
+    "retreat_fullscreen_exit": "Soti nan Mòd Retrèt"
   }
 }

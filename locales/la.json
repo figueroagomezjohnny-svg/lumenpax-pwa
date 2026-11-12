@@ -41,5 +41,14 @@
     "beta_foundational_notice": "LumenPax est sanctuarium 100% liberum, gratuitum, sine praeconiis et omnino privatum. Nunc in Editione Beta 3.1 versamur, singula sanctuarii expolientes. Conlationes voluntariae mox intra applicationem aperientur sine mediatoribus aut privilegiis exclusivis. Si consilium mittere vel errorem indicare velis, scribe ad buzon@lumenpax.org.",
     "custody_desc": "In LumenPax omnia subsidia orationis cunctis patent sine distinctione et sine clavibus accessus. Cum ad huius sanctuarii sustentationem voluntarie confers, tua liberalitas fit actus vivus caritatis christianae qui structuram nostram sustinet et sinit ut hoc opus libere et tuto ad fratres in universo orbe perveniat.",
     "dialog_custody_desc": "In LumenPax omnia subsidia orationis cunctis patent sine distinctione et sine clavibus accessus. Cum ad huius sanctuarii sustentationem voluntarie confers, tua liberalitas fit actus vivus caritatis christianae qui structuram nostram sustinet et sinit ut hoc opus libere et tuto ad fratres in universo orbe perveniat."
+  },
+  "Settings": {
+    "retreat_mode_title": "Modus Recessus & Sanctuarium Locale",
+    "retreat_fullscreen_btn": "Totum Scrinium / Modus Recessus",
+    "retreat_fullscreen_exit": "Exire de Modo Recessus",
+    "sync_phone_btn": "Transferre ad Telephonum",
+    "sync_modal_title": "Transferre Altare meum ad Telephonum",
+    "sync_modal_subtitle": "Hoc signum cum camera telephoni inspice ut Altare tuum statim transferas sine ratione aut tesseris.",
+    "sync_modal_badge": "LumenPax • Synchronizatio Sine Ratione"
   }
 }
