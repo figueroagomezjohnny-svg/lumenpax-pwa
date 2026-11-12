@@ -38,6 +38,8 @@
   },
   "Custody": {
     "voluntary_support_btn": "🕯️ Hoc Sanctuarium sponte sustentare cupio",
-    "beta_foundational_notice": "LumenPax est sanctuarium liberum, sine praeconiis et omnino privatum, a fidelium communitate in oratione sustentatum. Nunc in Editione Fundamentali Beta versamur, ideo omnia subsidia spiritalia 100% libera sunt omnibus. Conlationes voluntariae mox intra applicationem aperientur. Scriptiones ad buzon@lumenpax.org mittantur."
+    "beta_foundational_notice": "LumenPax est sanctuarium 100% liberum, gratuitum, sine praeconiis et omnino privatum. Nunc in Editione Beta 3.1 versamur, singula sanctuarii expolientes. Conlationes voluntariae mox intra applicationem aperientur sine mediatoribus aut privilegiis exclusivis. Si consilium mittere vel errorem indicare velis, scribe ad buzon@lumenpax.org.",
+    "custody_desc": "In LumenPax omnia subsidia orationis cunctis patent sine distinctione et sine clavibus accessus. Cum ad huius sanctuarii sustentationem voluntarie confers, tua liberalitas fit actus vivus caritatis christianae qui structuram nostram sustinet et sinit ut hoc opus libere et tuto ad fratres in universo orbe perveniat.",
+    "dialog_custody_desc": "In LumenPax omnia subsidia orationis cunctis patent sine distinctione et sine clavibus accessus. Cum ad huius sanctuarii sustentationem voluntarie confers, tua liberalitas fit actus vivus caritatis christianae qui structuram nostram sustinet et sinit ut hoc opus libere et tuto ad fratres in universo orbe perveniat."
   }
 }

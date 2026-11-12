@@ -68,101 +68,101 @@ const HOW_IT_WORKS_LABELS: Record<string, string> = {
 
 const RENEWAL_ALERT_LABELS: Record<string, { message: string; button: string }> = {
   es: {
-    message: "🕯️ El ciclo mensual de tu Custodia está próximo a renovarse. Renueva tu compromiso para mantener encendidas tus 15 llaves familiares y tu lámpara continua.",
-    button: "Renovar Custodia",
+    message: "🕯️ Gracias por acompañar y sostener con tu caridad este santuario libre y gratuito para todos los hermanos del mundo.",
+    button: "Colaborar con el Santuario",
   },
   en: {
-    message: "🕯️ Your monthly Custody cycle is approaching renewal. Renew your commitment to keep your 15 family keys and perpetual lamp burning.",
-    button: "Renew Custody",
+    message: "🕯️ Thank you for accompanying and sustaining with your charity this sanctuary, freely open to brothers and sisters worldwide.",
+    button: "Support the Sanctuary",
   },
   pt: {
-    message: "🕯️ O ciclo mensal da sua Custódia está próximo da renovação. Renove seu compromisso para manter acesas suas 15 chaves familiares e sua lâmpada contínua.",
-    button: "Renovar Custódia",
+    message: "🕯️ Obrigado por acompanhar e sustentar com sua caridade este santuário livre e gratuito para todos os irmãos do mundo.",
+    button: "Apoiar o Santuário",
   },
   it: {
-    message: "🕯️ Il ciclo mensile della tua Custodia è prossimo al rinnovo. Rinnova il tuo impegno per mantenere accese le tue 15 chiavi familiari e la lampada continua.",
-    button: "Rinnova Custodia",
+    message: "🕯️ Grazie per accompagnare e sostenere con la tua carità questo santuario libero e gratuito per tutti i fratelli del mondo.",
+    button: "Sostieni il Santuario",
   },
   fr: {
-    message: "🕯️ Le cycle mensuel de votre Garde est proche du renouvellement. Renouvelez votre engagement pour garder allumées vos 15 clés familiales et votre lampe perpétuelle.",
-    button: "Renouveler la Garde",
+    message: "🕯️ Merci d'accompagner et de soutenir par votre charité ce sanctuaire libre et gratuit pour tous nos frères dans le monde.",
+    button: "Soutenir le Sanctuaire",
   },
   pl: {
-    message: "🕯️ Miesięczny cykl Twojej Opieki zbliża się do odnowienia. Odnów swoje zobowiązanie, aby zachować zapalone 15 kluczy rodzinnych i wieczną lampkę.",
-    button: "Odnów Opiekę",
+    message: "🕯️ Dziękujemy za towarzyszenie i wspieranie z miłością tego wolnego i bezpłatnego sanktuarium dla wszystkich braci na świecie.",
+    button: "Wesprzyj Sanktuarium",
   },
   de: {
-    message: "🕯️ Der monatliche Zyklus deiner Kustodie steht kurz vor der Erneuerung. Erneuere dein Gelübde, um deine 15 Familienschlüssel und die ewige Lampe brennend zu halten.",
-    button: "Kustodie erneuern",
+    message: "🕯️ Danke, dass Sie dieses freie und offene Heiligtum für alle Brüder und Schwestern weltweit mit Ihrer Nächstenliebe tragen.",
+    button: "Heiligtum unterstützen",
   },
   tl: {
-    message: "🕯️ Ang buwanang ikot ng iyong Pag-iingat ay malapit nang mag-renew. I-renew ang iyong pangako upang mapanatiling nakasindi ang iyong 15 susi ng pamilya at ang iyong patuloy na ilawan.",
-    button: "I-renew ang Pag-iingat",
+    message: "🕯️ Salamat sa pagsama at pagtaguyod nang may kawanggawa sa santuwaryong ito na bukas at libre para sa lahat.",
+    button: "Suportahan ang Santuwaryo",
   },
   ko: {
-    message: "🕯️ 수호자 월간 주기가 곧 갱신됩니다. 15개의 가족 열쇠와 끊임없는 등불을 계속 밝히기 위해 서약을 갱신해 주세요.",
-    button: "수호자 갱신",
+    message: "🕯️ 전 세계 모든 형제자매들을 위해 완전히 열려 있는 이 무료 성소를 사랑으로 함께 지탱해 주셔서 감사드립니다.",
+    button: "성소 후원하기",
   },
   vi: {
-    message: "🕯️ Chu kỳ Bảo trợ hằng tháng của bạn sắp đến hạn gia hạn. Hãy gia hạn cam kết để giữ cho 15 chìa khóa gia đình và ngọn đèn chầu luôn cháy sáng.",
-    button: "Gia hạn Bảo trợ",
+    message: "🕯️ Cảm ơn bạn đã đồng hành và nâng đỡ nguyện đường tự do, mở cửa miễn phí cho tất cả mọi người trên thế giới.",
+    button: "Ủng hộ Nguyện Đường",
   },
   ml: {
-    message: "🕯️ നിങ്ങളുടെ പ്രതിമാസ കസ്റ്റഡി കാലയളവ് പുതുക്കാറായി. നിങ്ങളുടെ 15 കുടുംബ താക്കോലുകളും കെടാവിളക്കും സജീവമായി നിലനിർത്താൻ പ്രതിജ്ഞ പുതുക്കുക.",
-    button: "കസ്റ്റഡി പുതുക്കുക",
+    message: "🕯️ ലോകമെമ്പാടുമുള്ള സഹോദരങ്ങൾക്കായി തുറന്നിരിക്കുന്ന ഈ പുണ്യസങ്കേതത്തെ സ്നേഹത്തോടെ പിന്തുണയ്ക്കുന്നതിന് നന്ദി.",
+    button: "സങ്കേതത്തെ പിന്തുണയ്ക്കുക",
   },
   id: {
-    message: "🕯️ Siklus bulanan Penjagaan Anda hampir berakhir. Perbarui komitmen Anda agar 15 kunci keluarga dan pelita abadi Anda tetap menyala.",
-    button: "Perbarui Penjagaan",
+    message: "🕯️ Terima kasih telah mendampingi dan menopang tempat suci yang terbuka gratis bagi semua saudara di dunia ini.",
+    button: "Dukung Tempat Suci",
   },
   sw: {
-    message: "🕯️ Mzunguko wa kila mwezi wa Ulinzi wako unakaribia kuhuishwa. Huisha ahadi yako ili kuweka funguo zako 15 za familia na taa yako ya kudumu ikiwaka.",
-    button: "Huisha Ulinzi",
+    message: "🕯️ Asante kwa kuandamana na kutegemeza patakatifu hapa pasipo malipo kwa ajili ya ndugu wote ulimwenguni.",
+    button: "Tegemeza Patakatifu",
   },
   hr: {
-    message: "🕯️ Mjesečni ciklus vašeg Čuvanja uskoro se obnavlja. Obnovite svoju predanost kako biste održali aktivnima svojih 15 obiteljskih ključeva i vječnu svjetiljku.",
-    button: "Obnovi Čuvanje",
+    message: "🕯️ Hvala vam što svojom kršćanskom ljubavlju podržavate ovo besplatno svetište otvoreno za sve ljude svijeta.",
+    button: "Podrži Svetište",
   },
   ht: {
-    message: "🕯️ Sik mansyèl Gadyen ou an prèske rive nan dat renouvèlman. Renouvle angajman w pou kenbe 15 kle fanmi w yo ak lanp pèpetyèl ou a limen.",
-    button: "Renouvle Gadyen",
+    message: "🕯️ Mèsi dèske w akonpaye epi soutni ak charite sanktyè gratis sa a ki louvri pou tout frè ak sè nan lemonn.",
+    button: "Soutni Sanktyè a",
   },
 };
 
 const BETA_BANNER_TITLE: Record<string, string> = {
-  es: "AVISO DE VERSIÓN BETA ABIERTA",
-  en: "OPEN BETA VERSION NOTICE",
-  pt: "AVISO DE VERSÃO BETA ABERTA",
-  it: "AVVISO DI VERSIONE BETA APERTA",
-  fr: "AVIS DE VERSION BÊTA OUVERTE",
-  pl: "OGŁOSZENIE O OTWARTEJ WERSJI BETA",
-  de: "HINWEIS ZUR OFFENEN BETA-VERSION",
-  tl: "PAUNAWA UKOL SA BERSYONG OPEN BETA",
-  ko: "오픈 베타 버전 안내",
-  vi: "THÔNG BÁO PHIÊN BẢN BETA MỞ",
-  ml: "ഓപ്പൺ ബീറ്റാ പതിപ്പ് അറിയിപ്പ്",
-  id: "PEMBERITAHUAN VERSI BETA TERBUKA",
-  sw: "ILANI YA TOLEO LA MAJARIBIO YA WAZI (OPEN BETA)",
+  es: "AVISO DE VERSIÓN BETA 3.1",
+  en: "BETA 3.1 VERSION NOTICE",
+  pt: "AVISO DE VERSÃO BETA 3.1",
+  it: "AVVISO DI VERSIONE BETA 3.1",
+  fr: "AVIS DE VERSION BÊTA 3.1",
+  pl: "OGŁOSZENIE O WERSJI BETA 3.1",
+  de: "HINWEIS ZUR BETA-VERSION 3.1",
+  tl: "PAUNAWA UKOL SA BERSYONG BETA 3.1",
+  ko: "베타 3.1 버전 안내",
+  vi: "THÔNG BÁO PHIÊN BẢN BETA 3.1",
+  ml: "ബീറ്റാ 3.1 പതിപ്പ് അറിയിപ്പ്",
+  id: "PEMBERITAHUAN VERSI BETA 3.1",
+  sw: "ILANI YA TOLEO LA BETA 3.1",
   hr: "OBAVIJEST O OTVORENOJ BETA VERZIJI",
   ht: "AVI SOU VÈSYON BETA LOUVRI",
 };
 
 const BETA_BANNER_MESSAGE: Record<string, string> = {
-  es: "LumenPax se encuentra en Versión Beta Abierta. Todas las funciones espirituales del santuario están abiertas gratuitamente para todo el mundo. Al tratarse de una versión en evolución, podemos presentar algunos errores que iremos subsanando progresivamente; agradecemos de corazón tu reporte de errores y tus sugerencias en nuestro correo oficial.",
-  en: "LumenPax is currently in Open Beta. All spiritual functions of the sanctuary are freely open to everyone in the world. As this is an evolving version, some errors may occur which we will progressively fix; we sincerely appreciate your bug reports and suggestions sent to our official email.",
-  pt: "O LumenPax encontra-se em Versão Beta Aberta. Todas as funções espirituais do santuário estão abertas gratuitamente para todo o mundo. Por se tratar de uma versão em evolução, podem surgir alguns erros que corrigiremos progressivamente; agradecemos de coração o envio de relatos de erros e sugestões ao nosso e-mail oficial.",
-  it: "LumenPax si trova in Versione Beta Aperta. Tutte le funzioni spirituali del santuario sono aperte gratuitamente per tutto il mondo. Trattandosi di una versione in continua evoluzione, potrebbero presentarsi alcuni errori che correggeremo progressivamente; vi ringraziamo di cuore per la segnalazione di errori e per i vostri suggerimenti alla nostra email ufficiale.",
-  fr: "LumenPax est actuellement en Version Bêta Ouverte. Toutes les fonctions spirituelles du sanctuaire sont ouvertes gratuitement à tous dans le monde entier. S'agissant d'une version en pleine évolution, quelques erreurs peuvent survenir et nous les corrigerons progressivement ; nous vous remercions de tout cœur pour vos signalements d'erreurs et vos suggestions à notre adresse officielle.",
-  pl: "LumenPax znajduje się obecnie w Otwartej Wersji Beta. Wszystkie funkcje duchowe sanktuarium są otwarte bezpłatnie dla wszystkich na całym świecie. Ponieważ jest to wersja rozwijająca się, mogą pojawić się pewne błędy, które będziemy stopniowo naprawiać; serdecznie dziękujemy za zgłaszanie błędów oraz sugestii na nasz oficjalny adres e-mail.",
-  de: "LumenPax befindet sich in der Offenen Beta-Version. Alle spirituellen Funktionen des Heiligtums stehen allen Menschen weltweit kostenlos offen. Da es sich um eine weiterentwickelte Version handelt, können vereinzelt Fehler auftreten, die wir schrittweise beheben; wir danken Ihnen von Herzen für Fehlerberichte und Anregungen an unsere offizielle E-Mail-Adresse.",
-  tl: "Ang LumenPax ay kasalukuyang nasa Open Beta Version. Ang lahat ng espirituwal na gawaing-santuwaryo ay bukas nang libre para sa lahat sa buong daigdig. Dahil ito ay patuloy pang pinapaunlad, maaaring may ilang kakulangan na aming unti-unting aayusin; taos-puso kaming nagpapasalamat sa inyong pag-uulat ng mga aberya at mungkahi sa aming opisyal na email.",
-  ko: "LumenPax는 현재 오픈 베타 버전으로 운영 중입니다. 성지의 모든 영적 기능은 전 세계 모든 이에게 무료로 열려 있습니다. 지속적으로 발전하는 과정에 있어 일부 오류가 발생할 수 있으며 순차적으로 수정해 나갈 예정입니다. 공식 이메일로 보내주시는 오류 제보와 소중한 제안에 진심으로 감사드립니다.",
-  vi: "LumenPax hiện đang trong Phiên bản Beta Mở. Tất cả các tính năng linh đạo của thánh địa đều được mở miễn phí cho mọi người trên toàn thế giới. Do đây là phiên bản đang trong quá trình hoàn thiện, có thể xuất hiện một số lỗi mà chúng tôi sẽ dần khắc phục; chúng tôi chân thành cảm ơn các báo cáo lỗi và góp ý của quý vị gửi về email chính thức.",
-  ml: "LumenPax ഇപ്പോൾ ഓപ്പൺ ബീറ്റാ പതിപ്പിലാണ്. തിരുസങ്കേതത്തിലെ എല്ലാ ആത്മീയ ശുശ്രൂഷകളും ലോകമെമ്പാടുമുള്ള എല്ലാവർക്കും സൗജന്യമായി ലഭ്യമാണ്. ഇതൊരു പരിവർത്തന ഘട്ടത്തിലുള്ള പതിപ്പായതിനാൽ ചില പിഴവുകൾ ഉണ്ടായേക്കാം, അവ ഞങ്ങൾ ഘട്ടംഘട്ടമായി പരിഹരിക്കും; ഔദ്യോഗിക ഇമെയിൽ വഴി നിങ്ങൾ നൽകുന്ന പിഴവ് റിപ്പോർട്ടുകൾക്കും നിർദ്ദേശങ്ങൾക്കും ഹൃദയം നിറഞ്ഞ നന്ദി അറിയിക്കുന്നു.",
-  id: "LumenPax saat ini berada dalam Versi Beta Terbuka. Semua sarana rohani tempat suci ini terbuka gratis untuk semua orang di dunia. Mengingat ini adalah versi yang sedang terus disempurnakan, mungkin terdapat beberapa kendala yang akan kami perbaiki secara bertahap; kami dengan tulus berterima kasih atas laporan kendala dan saran Anda ke email resmi kami.",
-  sw: "LumenPax sasa ipo katika Toleo la Majaribio ya Wazi (Open Beta). Kazi zote za kiroho za patakatifu zipo wazi bila malipo kwa kila mtu ulimwenguni kote. Kwa kuwa toleo hili linazidi kuboreshwa, makosa madogo yanaweza kujitokeza ambayo tutayarekebisha hatua kwa hatua; tunashukuru kwa dhati ripoti zako za hitilafu na mapendekezo yako kwenye barua pepe yetu rasmi.",
-  hr: "LumenPax se trenutno nalazi u Otvorenoj Beta Verziji. Sve duhovne funkcije svetišta besplatno su otvorene za sve ljude diljem svijeta. Budući da se radi o verziji u razvoju, mogu se pojaviti određene pogreške koje ćemo postupno otklanjati; od srca zahvaljujemo na vašim prijavama pogrešaka i prijedlozima na našu službenu e-poštu.",
-  ht: "LumenPax trouve l kounye a nan Vèsyon Beta Louvri. Tout fonksyon espirityèl sanktiyè a louvri gratis pou tout moun nan lemonn antye. Piske se yon vèsyon k ap evolye, ka gen kèk erè n ap korije piti piti; nou di w mèsi ak tout kè nou pou rapò erè ak sijesyon w voye nan imèl ofisyèl nou an.",
+  es: "LumenPax se encuentra en Versión Beta 3.1. Todas las funciones espirituales del santuario están abiertas gratuitamente para todo el mundo. Al tratarse de una versión en evolución, podemos presentar algunos errores que iremos subsanando progresivamente; agradecemos de corazón tu reporte de errores y tus sugerencias en nuestro correo oficial.",
+  en: "LumenPax is currently in Beta 3.1 Version. All spiritual functions of the sanctuary are freely open to everyone in the world. As this is an evolving version, some errors may occur which we will progressively fix; we sincerely appreciate your bug reports and suggestions sent to our official email.",
+  pt: "O LumenPax encontra-se em Versão Beta 3.1. Todas as funções espirituais do santuário estão abertas gratuitamente para todo o mundo. Por se tratar de uma versão em evolução, podem surgir alguns erros que corrigiremos progressivamente; agradecemos de coração o envio de relatos de erros e sugestões ao nosso e-mail oficial.",
+  it: "LumenPax si trova in Versione Beta 3.1. Tutte le funzioni spirituali del santuario sono aperte gratuitamente per tutto il mondo. Trattandosi di una versione in continua evoluzione, potrebbero presentarsi alcuni errori che correggeremo progressivamente; vi ringraziamo di cuore per la segnalazione di errori e per i vostri suggerimenti alla nostra email ufficiale.",
+  fr: "LumenPax est actuellement en Version Bêta 3.1. Toutes les fonctions spirituelles du sanctuaire sont ouvertes gratuitement à tous dans le monde entier. S'agissant d'une version en pleine évolution, quelques erreurs peuvent survenir et nous les corrigerons progressivement ; nous vous remercions de tout cœur pour vos signalements d'erreurs et vos suggestions à notre adresse officielle.",
+  pl: "LumenPax znajduje się obecnie w Wersji Beta 3.1. Wszystkie funkcje duchowe sanktuarium są otwarte bezpłatnie dla wszystkich na całym świecie. Ponieważ jest to wersja rozwijająca się, mogą pojawić się pewne błędy, które będziemy stopniowo naprawiać; serdecznie dziękujemy za zgłaszanie błędów oraz sugestii na nasz oficjalny adres e-mail.",
+  de: "LumenPax befindet sich in der Beta-Version 3.1. Alle spirituellen Funktionen des Heiligtums stehen allen Menschen weltweit kostenlos offen. Da es sich um eine weiterentwickelte Version handelt, können vereinzelt Fehler auftreten, die wir schrittweise beheben; wir danken Ihnen von Herzen für Fehlerberichte und Anregungen an unsere offizielle E-Mail-Adresse.",
+  tl: "Ang LumenPax ay kasalukuyang nasa Bersyon Beta 3.1. Ang lahat ng espirituwal na gawaing-santuwaryo ay bukas nang libre para sa lahat sa buong daigdig. Dahil ito ay patuloy pang pinapaunlad, maaaring may ilang kakulangan na aming unti-unting aayusin; taos-puso kaming nagpapasalamat sa inyong pag-uulat ng mga aberya at mungkahi sa aming opisyal na email.",
+  ko: "LumenPax는 현재 베타 3.1 버전으로 운영 중입니다. 성지의 모든 영적 기능은 전 세계 모든 이에게 무료로 열려 있습니다. 지속적으로 발전하는 과정에 있어 일부 오류가 발생할 수 있으며 순차적으로 수정해 나갈 예정입니다. 공식 이메일로 보내주시는 오류 제보와 소중한 제안에 진심으로 감사드립니다.",
+  vi: "LumenPax hiện đang trong Phiên bản Beta 3.1. Tất cả các tính năng linh đạo của thánh địa đều được mở miễn phí cho mọi người trên toàn thế giới. Do đây là phiên bản đang trong quá trình hoàn thiện, có thể xuất hiện một số lỗi mà chúng tôi sẽ dần khắc phục; chúng tôi chân thành cảm ơn các báo cáo lỗi và góp ý của quý vị gửi về email chính thức.",
+  ml: "LumenPax ഇപ്പോൾ ബീറ്റാ 3.1 പതിപ്പിലാണ്. തിരുസങ്കേതത്തിലെ എല്ലാ ആത്മീയ ശുശ്രൂഷകളും ലോകമെമ്പാടുമുള്ള എല്ലാവർക്കും സൗജന്യമായി ലഭ്യമാണ്. ഇതൊരു പരിവർത്തന ഘട്ടത്തിലുള്ള പതിപ്പായതിനാൽ ചില പിഴവുകൾ ഉണ്ടായേക്കാം, അവ ഞങ്ങൾ ഘട്ടംഘട്ടമായി പരിഹരിക്കും; ഔദ്യോഗിക ഇമെയിൽ വഴി നിങ്ങൾ നൽകുന്ന പിഴവ് റിപ്പോർട്ടുകൾക്കും നിർദ്ദേശങ്ങൾക്കും ഹൃദയം നിറഞ്ഞ നന്ദി അറിയിക്കുന്നു.",
+  id: "LumenPax saat ini berada dalam Versi Beta 3.1. Semua sarana rohani tempat suci ini terbuka gratis untuk semua orang di dunia. Mengingat ini adalah versi yang sedang terus disempurnakan, mungkin terdapat beberapa kendala yang akan kami perbaiki secara bertahap; kami dengan tulus berterima kasih atas laporan kendala dan saran Anda ke email resmi kami.",
+  sw: "LumenPax sasa ipo katika Toleo la Beta 3.1. Kazi zote za kiroho za patakatifu zipo wazi bila malipo kwa kila mtu ulimwenguni kote. Kwa kuwa toleo hili linazidi kuboreshwa, makosa madogo yanaweza kujitokeza ambayo tutayarekebisha hatua kwa hatua; tunashukuru kwa dhati ripoti zako za hitilafu na mapendekezo yako kwenye barua pepe yetu rasmi.",
+  hr: "LumenPax se trenutno nalazi u Beta Verziji 3.1. Sve duhovne funkcije svetišta besplatno su otvorene za sve ljude diljem svijeta. Budući da se radi o verziji u razvoju, mogu se pojaviti određene pogreške koje ćemo postupno otklanjati; od srca zahvaljujemo na vašim prijavama pogrešaka i prijedlozima na našu službenu e-poštu.",
+  ht: "LumenPax trouve l kounye a nan Vèsyon Beta 3.1. Tout fonksyon espirityèl sanktiyè a louvri gratis pou tout moun nan lemonn antye. Piske se yon vèsyon k ap evolye, ka gen kèk erè n ap korije piti piti; nou di w mèsi ak tout kè nou pou rapò erè ak sijesyon w voye nan imèl ofisyèl nou an.",
 };
 
 const SUGGESTION_BOX_LABELS: Record<string, {
@@ -717,7 +717,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 applyKeyData(data);
                 setDialogType("custodio");
                 setDialogOpen(true);
-                setStatusMessage("✓ Pago confirmado. Tu compromiso de Custodio con 15 llaves ha sido activado automáticamente.");
+                setStatusMessage("✓ Donación registrada. Gracias por colaborar voluntariamente con el sostenimiento de este santuario.");
               }
             })
             .catch(() => {});
@@ -851,12 +851,12 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
       setKeyValidationStatus("success");
       setStatusMessage(
         data.restored_as_titular
-          ? (cDict.restore_success_titular || "✓ Altar y privilegios del titular restaurados con éxito a través del vínculo familiar.")
+          ? (cDict.restore_success_titular || "✓ Altar restaurado con éxito a través del vínculo familiar.")
           : (data.role === "parish" || data.role === "pastoral")
-          ? "✓ Llave Parroquial validada. Tu ministerio pastoral dispone de invitaciones eclesiales ilimitadas para acompañar a tu comunidad."
+          ? "✓ Enlace Parroquial validado. Tu comunidad dispone de invitaciones eclesiales ilimitadas para orar unidos."
           : data.role === "invitado"
-          ? "✓ Llave de Acompañamiento restaurada con éxito. Los privilegios de custodia están activos en este altar."
-          : "✓ Llave de Custodio validada con éxito. Los privilegios anónimos y tus oraciones han sido restaurados."
+          ? "✓ Invitación fraterna validada con éxito. Todas las herramientas de oración están activas en tu altar."
+          : "✓ Respaldo de Altar validado con éxito. Tus oraciones y altar han sido restaurados de forma anónima."
       );
       setKeyInput("");
       setRestoreAsParent(false);
@@ -1114,7 +1114,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               </div>
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-mono text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 shadow-xs">
-              Beta 3.0 • Open
+              Beta 3.1 • Open
             </span>
           </div>
 
@@ -1435,16 +1435,16 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 <div className="pt-1">
                   <LiturgicalQrCode
                     value={activeCustodioKey || ""}
-                    label={cDict.scan_qr_desc || "Escanea desde otro dispositivo para restaurar tus privilegios anónimos"}
+                    label={cDict.scan_qr_desc || "Escanea desde otro dispositivo para sincronizar tu altar de forma anónima"}
                   />
                 </div>
               )}
 
-              {/* Privilegios Silenciosos Confirmados */}
+              {/* Herramientas de Oración Activas en tu Altar */}
               <div className="rounded-xl bg-[#EAE4D7]/70 dark:bg-black/30 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3">
                 <h4 className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
                   <CheckCircle2 size={14} />
-                  <span>{cDict.active_privileges_header || "Privilegios Activos en tu Altar:"}</span>
+                  <span>{cDict.active_privileges_header || "Herramientas Activas en tu Altar:"}</span>
                 </h4>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
                   <li className="flex items-center gap-2">
@@ -2045,7 +2045,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
             {dialogType === "custodio" && (
               <div className="space-y-4">
                 <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                  {cDict.dialog_unique_key_intro || "Se ha generado y vinculado tu Llave de Custodio Única. Guárdala en un lugar seguro para restaurar tus privilegios en cualquier dispositivo de forma 100% anónima:"}
+                  {cDict.dialog_unique_key_intro || "Se ha generado tu Llave Anónima de Respaldo. Guárdala en un lugar seguro para respaldar o sincronizar tu altar en cualquier dispositivo de forma 100% privada:"}
                 </p>
 
                 <div className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D4AF37]/40 flex items-center justify-between gap-3">
@@ -2076,12 +2076,12 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 <div className="p-3.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 space-y-1.5">
                   <p className="font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
                     <CheckCircle2 size={14} />
-                    <span>{cDict.dialog_privileges_active || "Privilegios Silenciosos activados en este altar:"}</span>
+                    <span>{cDict.dialog_privileges_active || "Herramientas de Oración activas en este altar:"}</span>
                   </p>
                   <ul className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] list-disc list-inside space-y-0.5 pl-1">
                     <li>{cDict.privilege_candle || "Cirio encendido continuo sin caducidad de 7 días"}</li>
                     <li>{cDict.privilege_intentions || "Hasta 3 intenciones activas en oración simultánea"}</li>
-                    <li>{cDict.benefit_family_keys || "15 Llaves de acompañamiento para familiares"}</li>
+                    <li>{cDict.benefit_family_keys || "Invitaciones fraternas ilimitadas para compartir con familiares y comunidad"}</li>
                     <li>{cDict.privilege_downloads || "Material descargable diario para estados"}</li>
                     <li>{cDict.privilege_heritage || "Acervo sacro en alta resolución"}</li>
                     <li>{cDict.privilege_monastic || "Modo Monástico nocturno"}</li>

@@ -848,7 +848,7 @@ export default function SantoralClient({
                     <span className="text-[11px] uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] font-bold">
                       {sDict.continue_reading || "Continuar donde lo dejé"}
                     </span>
-                    <span className="font-serif text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                    <span className="font-serif text-sm font-bold text-zinc-900 dark:text-zinc-100">
                       {lastViewedSaint.title}
                     </span>
                   </div>
@@ -1115,7 +1115,7 @@ export default function SantoralClient({
                 >
                   <div className="flex flex-col gap-1.5 flex-1 min-w-0 pr-2">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className={`font-serif text-base transition-colors line-clamp-2 leading-snug ${isLocal ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37]'}`}>
+                      <h3 className={`font-serif text-base transition-colors leading-snug ${isLocal ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-zinc-900 dark:text-zinc-100 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37]'}`}>
                         <SearchHighlight text={title} query={search} />
                       </h3>
                       <span className="text-xs sm:text-sm font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] shrink-0 bg-[#D4AF37]/10 px-2.5 py-1 rounded-full border border-[#D4AF37]/20 mt-0.5 inline-flex items-center justify-center text-center leading-none">

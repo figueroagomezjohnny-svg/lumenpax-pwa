@@ -1,5 +1,5 @@
 // Catálogo Litúrgico Canónico Perpetuo - Cobertura Total 366 Días (Offline-First)
-// Datos puros de las 557 devociones canónicas universales sin dependencias circulares
+// Datos puros de las devociones canónicas universales sin dependencias circulares (Versión Curada Beta 3.1)
 
 export interface CanonicalSaintDef {
   id: string
@@ -64,9 +64,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Basilio Magno y San Gregorio Nacianceno",
       "ht": "Sen Basilio Magno y San Gregorio Nacianceno"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-01-02-san-macario-de-alejandr-a",
@@ -91,9 +91,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Macario de Alejandría",
       "ht": "Sen Macario de Alejandría"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-01-03",
@@ -118,9 +118,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Santísimo Nombre de Jesús",
       "ht": "Santísimo Nombre de Jesús"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-01-03-santa-genoveva-de-par-s",
@@ -145,9 +145,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Genoveva de París",
       "ht": "Sent Genoveva de París"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-01-04",
@@ -172,9 +172,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Isabel Ana Seton",
       "ht": "Sent Isabel Ana Seton"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-01-05",
@@ -199,9 +199,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Neumann",
       "ht": "Sen Juan Neumann"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-01-06",
@@ -210,8 +210,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Andrés Bessette",
-      "en": "Saint André Bessette",
+      "es": "San Andrés Bessette (Hermano Andrés)",
+      "en": "Saint André Bessette (Brother André)",
       "pt": "Santo André Bessette",
       "it": "Sant'Andrea Bessette",
       "fr": "Saint André Bessette",
@@ -226,8 +226,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Andrés Bessette",
       "ht": "Sen Andrés Bessette"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Humilde hermano lego de la Congregación de Santa Cruz en Montreal. Con sencillez como portero, acogió a incontables enfermos y afligidos, alcanzando para ellos milagros de sanación por intercesión de San José.",
+    "es_patronage": "Patrono de los enfermos, cuidadores y del Oratorio de San José de Montreal.",
     "es_prayer": null
   },
   {
@@ -280,9 +280,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Raimundo de Peñafort",
       "ht": "Sen Raimundo de Peñafort"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-01-08",
@@ -291,8 +291,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Severino de Nórico",
-      "en": "Saint Severinus of Noricum",
+      "es": "San Severino de Nórico, Monje y Evangelizador",
+      "en": "Saint Severinus of Noricum, Monk and Apostle",
       "pt": "São Severino do Nórico",
       "it": "San Severino del Norico",
       "fr": "Saint Séverin du Norique",
@@ -307,8 +307,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Severino de Nórico",
       "ht": "Sen Severino de Nórico"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje y evangelizador del siglo V en las riberas del Danubio. Con caridad heroica protegió a las poblaciones indefensas durante las invasiones bárbaras, fundando monasterios y socorriendo a los prisioneros.",
+    "es_patronage": "Patrono de Austria, de Baviera y protector de los refugiados y cautivos.",
     "es_prayer": null
   },
   {
@@ -334,9 +334,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Adriano de Canterbury",
       "ht": "Sen Adriano de Canterbury"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-01-10",
@@ -361,8 +361,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Blaženi Gregorio X, Papa",
       "ht": "Byenere Gregorio X, Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Pontífice pacificador del siglo XIII elegido en Viterbo. Convocó el Concilio de Lyon II para promover la unión con los cristianos orientales, socorrer la Tierra Santa y regular canónicamente el cónclave papal.",
+    "es_patronage": "Patrono de la diócesis de Arezzo y promotor de la concordia eclesial.",
     "es_prayer": null
   },
   {
@@ -372,8 +372,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Paulino de Aquilea",
-      "en": "Saint Paulinus of Aquileia",
+      "es": "San Paulino de Aquilea, Patriarca",
+      "en": "Saint Paulinus of Aquileia, Patriarch",
       "pt": "São Paulino de Aquileia",
       "it": "San Paolino d'Aquileia",
       "fr": "Saint Paulin d'Aquilée",
@@ -388,8 +388,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Paulino de Aquilea",
       "ht": "Sen Paulino de Aquilea"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Patriarca de Aquilea en la época carolingia. Destacó como teólogo eminente, poeta sagrado y consejero sabio, defendiendo la ortodoxia católica contra el adopcionismo y evangelizando a los pueblos eslavos.",
+    "es_patronage": "Patrono de los educadores, liturgistas y poetas sacros.",
     "es_prayer": null
   },
   {
@@ -399,8 +399,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Antonio María Pucci",
-      "en": "Saint Anthony Mary Pucci",
+      "es": "San Antonio María Pucci, Sacerdote",
+      "en": "Saint Anthony Mary Pucci, Priest",
       "pt": "Santo Antônio Maria Pucci",
       "it": "Sant'Antonio Maria Pucci",
       "fr": "Saint Antoine-Marie Pucci",
@@ -415,13 +415,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Antonio María Pucci",
       "ht": "Sen Antonio María Pucci"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Religioso de la Orden de los Siervos de María en el siglo XIX. Durante casi medio siglo fue párroco en Viareggio, apodado el Curita por su entrega heroica a los apestados, a los pescadores y a los niños huérfanos.",
+    "es_patronage": "Patrono de los párrocos abnegados y de los servidores de enfermos.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-01-13",
-    "canonical_name": "Hilarius Pictaviensis",
+    "id": "saint-01-13-san-hilario-de-poitiers",
+    "canonical_name": "San Hilario de Poitiers",
     "feast_date": "01-13",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -442,36 +442,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Hilario de Poitiers",
       "ht": "Sen Hilario de Poitiers"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-01-13-san-hilario-de-poitiers",
-    "canonical_name": "San Hilario de Poitiers",
-    "feast_date": "01-13",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Hilario de Poitiers",
-      "en": "Saint Hilario de Poitiers",
-      "pt": "Santo Hilario de Poitiers",
-      "it": "San Hilario de Poitiers",
-      "fr": "Saint Hilario de Poitiers",
-      "pl": "Święty Hilario de Poitiers",
-      "de": "Heiliger Hilario de Poitiers",
-      "tl": "San Hilario de Poitiers",
-      "ko": "성 Hilario de Poitiers",
-      "vi": "Thánh Hilario de Poitiers",
-      "ml": "വിശുദ്ധ Hilario de Poitiers",
-      "id": "Santo Hilario de Poitiers",
-      "sw": "Mtakatifu Hilario de Poitiers",
-      "hr": "Sveti Hilario de Poitiers",
-      "ht": "Sen Hilario de Poitiers"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-01-14-pedro-donders",
@@ -523,9 +496,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Félix de Nola",
       "ht": "Sen Félix de Nola"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-01-15",
@@ -550,13 +523,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pablo, primer ermitaño",
       "ht": "Sen Pablo, primer ermitaño"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-01-16",
-    "canonical_name": "Marcellus I, Papa",
+    "id": "saint-01-16-san-marcelo-i-papa",
+    "canonical_name": "San Marcelo I, Papa",
     "feast_date": "01-16",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -577,40 +550,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Marcelo I, Papa y Mártir",
       "ht": "Sen Marcelo I, Papa y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "saint-01-16-san-marcelo-i-papa",
-    "canonical_name": "San Marcelo I, Papa",
-    "feast_date": "01-16",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Marcelo I, Papa",
-      "en": "Saint Marcelo I, Papa",
-      "pt": "São Marcelo I, Papa",
-      "it": "San Marcelo I, Papa",
-      "fr": "Saint Marcelo I, Papa",
-      "pl": "Święty Marcelo I, Papa",
-      "de": "Heiliger Marcelo I, Papa",
-      "tl": "San Marcelo I, Papa",
-      "ko": "성 Marcelo I, Papa",
-      "vi": "Thánh Marcelo I, Papa",
-      "ml": "വിശുദ്ധ Marcelo I, Papa",
-      "id": "Santo Marcelo I, Papa",
-      "sw": "Mtakatifu Marcelo I, Papa",
-      "hr": "Sveti Marcelo I, Papa",
-      "ht": "Sen Marcelo I, Papa"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-01-17",
-    "canonical_name": "Antonius Abbas",
+    "id": "saint-01-17-antonio-abad",
+    "canonical_name": "San Antonio Abad",
     "feast_date": "01-17",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -630,33 +576,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu Antonio Abad",
       "hr": "Sveti Antonio Abad",
       "ht": "Sen Antonio Abad"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-01-17-antonio-abad",
-    "canonical_name": "San Antonio Abad",
-    "feast_date": "01-17",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Antonio Abad, Padre del Monacato",
-      "en": "Saint Antonio Abad, Padre del Monacato",
-      "pt": "Santo Antonio Abad, Padre del Monacato",
-      "it": "San Antonio Abad, Padre del Monacato",
-      "fr": "Saint Antonio Abad, Padre del Monacato",
-      "pl": "Święty Antonio Abad, Padre del Monacato",
-      "de": "Heiliger Antonio Abad, Padre del Monacato",
-      "tl": "San Antonio Abad, Padre del Monacato",
-      "ko": "성 Antonio Abad, Padre del Monacato",
-      "vi": "Thánh Antonio Abad, Padre del Monacato",
-      "ml": "വിശുദ്ധ Antonio Abad, Padre del Monacato",
-      "id": "Santo Antonio Abad, Padre del Monacato",
-      "sw": "Mtakatifu Antonio Abad, Padre del Monacato",
-      "hr": "Sveti Antonio Abad, Padre del Monacato",
-      "ht": "Sen Antonio Abad, Padre del Monacato"
     },
     "es_bio": "Padre del desierto egipcio y maestro insigne de la oración contemplativa y victoria contra las tentaciones.",
     "es_patronage": "Patrono de los agricultores, monjes y protectores de los animales",
@@ -685,9 +604,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Margarita de Hungría",
       "ht": "Sent Margarita de Hungría"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-01-19",
@@ -712,13 +631,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Germánico de Esmirna",
       "ht": "Sen Germánico de Esmirna"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-01-20",
-    "canonical_name": "Fabianus et Sebastianus",
+    "id": "saint-01-20-san-sebasti-n-m-rtir",
+    "canonical_name": "San Sebastián, Mártir",
     "feast_date": "01-20",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -739,40 +658,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Fabián y San Sebastián",
       "ht": "Sen Fabián y San Sebastián"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "saint-01-20-san-sebasti-n-m-rtir",
-    "canonical_name": "San Sebastián, Mártir",
-    "feast_date": "01-20",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Sebastián, Mártir",
-      "en": "Saint Sebastián, Mártir",
-      "pt": "São Sebastián, Mártir",
-      "it": "San Sebastián, Mártir",
-      "fr": "Saint Sebastián, Mártir",
-      "pl": "Święty Sebastián, Mártir",
-      "de": "Heiliger Sebastián, Mártir",
-      "tl": "San Sebastián, Mártir",
-      "ko": "성 Sebastián, Mártir",
-      "vi": "Thánh Sebastián, Mártir",
-      "ml": "വിശുദ്ധ Sebastián, Mártir",
-      "id": "Santo Sebastián, Mártir",
-      "sw": "Mtakatifu Sebastián, Mártir",
-      "hr": "Sveti Sebastián, Mártir",
-      "ht": "Sen Sebastián, Mártir"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-01-21",
-    "canonical_name": "Agnes Romana",
+    "id": "saint-01-21-santa-ines",
+    "canonical_name": "Santa Inés, Virgen y Mártir",
     "feast_date": "01-21",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -792,33 +684,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu Inés, Virgen y Mártir",
       "hr": "Sveta Inés, Virgen y Mártir",
       "ht": "Sent Inés, Virgen y Mártir"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-01-21-santa-ines",
-    "canonical_name": "Santa Inés, Virgen y Mártir",
-    "feast_date": "01-21",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Inés, Virgen y Mártir Romana",
-      "en": "Saint Inés, Virgen y Mártir Romana",
-      "pt": "Santa Inés, Virgen y Mártir Romana",
-      "it": "Santa Inés, Virgen y Mártir Romana",
-      "fr": "Sainte Inés, Virgen y Mártir Romana",
-      "pl": "Święta Inés, Virgen y Mártir Romana",
-      "de": "Heilige Inés, Virgen y Mártir Romana",
-      "tl": "Santa Inés, Virgen y Mártir Romana",
-      "ko": "성녀 Inés, Virgen y Mártir Romana",
-      "vi": "Thánh Inés, Virgen y Mártir Romana",
-      "ml": "വിശുദ്ധ Inés, Virgen y Mártir Romana",
-      "id": "Santa Inés, Virgen y Mártir Romana",
-      "sw": "Mtakatifu Inés, Virgen y Mártir Romana",
-      "hr": "Sveta Inés, Virgen y Mártir Romana",
-      "ht": "Sent Inés, Virgen y Mártir Romana"
     },
     "es_bio": "Joven virgen romana martirizada por defender su castidad y su consagración absoluta a Cristo Esposo.",
     "es_patronage": "Patrona de la pureza juvenil, de las jóvenes cristianas y prometidas",
@@ -847,36 +712,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Vicente Pallotti",
       "ht": "Sen Vicente Pallotti"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-01-22",
-    "canonical_name": "Vincentius Caesaraugustanus",
-    "feast_date": "01-22",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Vicente, Diácono y Mártir",
-      "en": "Saint Vincent, Deacon and Martyr",
-      "pt": "São Vicente, Diácono e Mártir",
-      "it": "San Vincenzo, Diacono e Martire",
-      "fr": "Saint Vincent, Diacre et Martyr",
-      "pl": "Święty Wincenty, Diakon i Męczennik",
-      "de": "Hl. Vinzenz von Saragossa, Diakon",
-      "tl": "San Vicente, Diyakono at Martir",
-      "ko": "성 Vicente, Diácono y Mártir",
-      "vi": "Thánh Vicente, Diácono y Mártir",
-      "ml": "വിശുദ്ധ Vicente, Diácono y Mártir",
-      "id": "Santo Vicente, Diácono y Mártir",
-      "sw": "Mtakatifu Vicente, Diácono y Mártir",
-      "hr": "Sveti Vicente, Diácono y Mártir",
-      "ht": "Sen Vicente, Diácono y Mártir"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-01-23",
@@ -901,13 +739,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Ildefonso de Toledo",
       "ht": "Sen Ildefonso de Toledo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
-    "id": "martyrology-01-24",
-    "canonical_name": "Franciscus Salesius",
+    "id": "saint-01-24-francisco-de-sales",
+    "canonical_name": "San Francisco de Sales",
     "feast_date": "01-24",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -928,40 +766,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Francisco de Sales",
       "ht": "Sen Francisco de Sales"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-01-24-francisco-de-sales",
-    "canonical_name": "San Francisco de Sales",
-    "feast_date": "01-24",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Francisco de Sales, Doctor de la Iglesia",
-      "en": "Saint Francisco de Sales, Doctor de la Iglesia",
-      "pt": "São Francisco de Sales, Doctor de la Iglesia",
-      "it": "San Francisco de Sales, Doctor de la Iglesia",
-      "fr": "Saint Francisco de Sales, Doctor de la Iglesia",
-      "pl": "Święty Francisco de Sales, Doctor de la Iglesia",
-      "de": "Heiliger Francisco de Sales, Doctor de la Iglesia",
-      "tl": "San Francisco de Sales, Doctor de la Iglesia",
-      "ko": "성 Francisco de Sales, Doctor de la Iglesia",
-      "vi": "Thánh Francisco de Sales, Doctor de la Iglesia",
-      "ml": "വിശുദ്ധ Francisco de Sales, Doctor de la Iglesia",
-      "id": "Santo Francisco de Sales, Doctor de la Iglesia",
-      "sw": "Mtakatifu Francisco de Sales, Doctor de la Iglesia",
-      "hr": "Sveti Francisco de Sales, Doctor de la Iglesia",
-      "ht": "Sen Francisco de Sales, Doctor de la Iglesia"
-    },
     "es_bio": "Obispo de Ginebra, maestro de la dulzura evangélica y autor de la Introducción a la Vida Devota.",
     "es_patronage": "Patrono de los periodistas, escritores y comunicadores católicos",
     "es_prayer": "San Francisco de Sales, enséñanos a comunicar la verdad con caridad y paciencia fraterna. Amén."
   },
   {
-    "id": "martyrology-01-25",
-    "canonical_name": "Conversio Sancti Pauli",
+    "id": "saint-01-25-conversion-san-pablo",
+    "canonical_name": "La Conversión de San Pablo Apóstol",
     "feast_date": "01-25",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -981,33 +792,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Conversión de San Pablo, Apóstol",
       "hr": "Conversión de San Pablo, Apóstol",
       "ht": "Conversión de San Pablo, Apóstol"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-01-25-conversion-san-pablo",
-    "canonical_name": "La Conversión de San Pablo Apóstol",
-    "feast_date": "01-25",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "La Conversión de San Pablo Apóstol",
-      "en": "La Conversión de San Pablo Apóstol",
-      "pt": "La Conversión de San Pablo Apóstol",
-      "it": "La Conversión de San Pablo Apóstol",
-      "fr": "La Conversión de San Pablo Apóstol",
-      "pl": "La Conversión de San Pablo Apóstol",
-      "de": "La Conversión de San Pablo Apóstol",
-      "tl": "La Conversión de San Pablo Apóstol",
-      "ko": "La Conversión de San Pablo Apóstol",
-      "vi": "La Conversión de San Pablo Apóstol",
-      "ml": "La Conversión de San Pablo Apóstol",
-      "id": "La Conversión de San Pablo Apóstol",
-      "sw": "La Conversión de San Pablo Apóstol",
-      "hr": "La Conversión de San Pablo Apóstol",
-      "ht": "La Conversión de San Pablo Apóstol"
     },
     "es_bio": "Milagroso encuentro en el camino de Damasco donde Saulo de Tarso es derribado por la luz de Cristo y transformado en el Apóstol de los Gentiles.",
     "es_patronage": "Patrono de las misiones, de la unidad de los cristianos y de las conversiones",
@@ -1063,13 +847,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Timoteo y San Tito, Obispos",
       "ht": "Sen Timoteo y San Tito, Obispos"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
-    "id": "martyrology-01-27",
-    "canonical_name": "Angela Merici",
+    "id": "saint-01-27-santa-ngela-de-m-rici",
+    "canonical_name": "Santa Ángela de Mérici",
     "feast_date": "01-27",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -1090,36 +874,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Ángela Mérici",
       "ht": "Sent Ángela Mérici"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-01-27-santa-ngela-de-m-rici",
-    "canonical_name": "Santa Ángela de Mérici",
-    "feast_date": "01-27",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Ángela de Mérici",
-      "en": "Saint Ángela de Mérici",
-      "pt": "Santa Ángela de Mérici",
-      "it": "Santa Ángela de Mérici",
-      "fr": "Sainte Ángela de Mérici",
-      "pl": "Święta Ángela de Mérici",
-      "de": "Heilige Ángela de Mérici",
-      "tl": "Santa Ángela de Mérici",
-      "ko": "성녀 Ángela de Mérici",
-      "vi": "Thánh Ángela de Mérici",
-      "ml": "വിശുദ്ധ Ángela de Mérici",
-      "id": "Santa Ángela de Mérici",
-      "sw": "Mtakatifu Ángela de Mérici",
-      "hr": "Sveta Ángela de Mérici",
-      "ht": "Sent Ángela de Mérici"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-01-28-tomas-de-aquino",
@@ -1149,41 +906,14 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "Santo Tomás de Aquino, concédenos claridad de espíritu, amor a la Eucaristía y fidelidad a la doctrina. Amén."
   },
   {
-    "id": "martyrology-01-28",
-    "canonical_name": "Thomas Aquinas",
-    "feast_date": "01-28",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santo Tomás de Aquino",
-      "en": "Saint Thomas Aquinas",
-      "pt": "Santo Tomás de Aquino",
-      "it": "San Tommaso d'Aquino",
-      "fr": "Saint Thomas d'Aquin",
-      "pl": "Święty Tomasz z Akwinu",
-      "de": "Hl. Thomas von Aquin",
-      "tl": "Santo Tomas de Aquino",
-      "ko": "성 Tomás de Aquino",
-      "vi": "Thánh Tomás de Aquino",
-      "ml": "വിശുദ്ധ Tomás de Aquino",
-      "id": "Santo Tomás de Aquino",
-      "sw": "Mtakatifu Tomás de Aquino",
-      "hr": "Sveti Tomás de Aquino",
-      "ht": "Sen Tomás de Aquino"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
     "id": "martyrology-01-29",
     "canonical_name": "Valerius Caesaraugustanus",
     "feast_date": "01-29",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Valero, Obispo",
-      "en": "Saint Valerius of Saragossa",
+      "es": "San Valero de Zaragoza, Obispo",
+      "en": "Saint Valerius of Saragossa, Bishop",
       "pt": "São Valério de Saragoça",
       "it": "San Valerio di Saragozza",
       "fr": "Saint Valère de Saragosse",
@@ -1198,8 +928,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Valero, Obispo",
       "ht": "Sen Valero, Obispo"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Obispo de Zaragoza en el siglo IV. Padeciendo un impedimento en el habla, encomendó a su diácono San Vicente la predicación pública de la fe y sobrellevó con fortaleza el destierro durante la persecución de Diocleciano.",
+    "es_patronage": "Patrono principal de la ciudad y de la archidiócesis de Zaragoza.",
     "es_prayer": null
   },
   {
@@ -1209,8 +939,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Martina, Virgen y Mártir",
-      "en": "Saint Martina, Virgin and Martyr",
+      "es": "Santa Martina de Roma, Virgen y Mártir",
+      "en": "Saint Martina of Rome, Virgin and Martyr",
       "pt": "Santa Martina, Virgem e Mártir",
       "it": "Santa Martina, Vergine e Martire",
       "fr": "Sainte Martine, Vierge et Martyre",
@@ -1225,13 +955,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Martina, Virgen y Mártir",
       "ht": "Sent Martina, Virgen y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Virgen noble y mártir romana del siglo III. Consagró su pureza a Cristo y distribuyó sus cuantiosos bienes entre los desamparados, sufriendo valerosamente el martirio por negarse a adorar a los ídolos paganos.",
+    "es_patronage": "Patrona secundaria de Roma y protectora de las madres solteras y lactantes.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-01-31",
-    "canonical_name": "Ioannes Bosco",
+    "id": "saint-01-31-juan-bosco",
+    "canonical_name": "San Juan Bosco",
     "feast_date": "01-31",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -1251,33 +981,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu Juan Bosco",
       "hr": "Sveti Juan Bosco",
       "ht": "Sen Juan Bosco"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-01-31-juan-bosco",
-    "canonical_name": "San Juan Bosco",
-    "feast_date": "01-31",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Juan Bosco, Padre y Maestro de la Juventud",
-      "en": "Saint Juan Bosco, Padre y Maestro de la Juventud",
-      "pt": "São Juan Bosco, Padre y Maestro de la Juventud",
-      "it": "San Juan Bosco, Padre y Maestro de la Juventud",
-      "fr": "Saint Juan Bosco, Padre y Maestro de la Juventud",
-      "pl": "Święty Juan Bosco, Padre y Maestro de la Juventud",
-      "de": "Heiliger Juan Bosco, Padre y Maestro de la Juventud",
-      "tl": "San Juan Bosco, Padre y Maestro de la Juventud",
-      "ko": "성 Juan Bosco, Padre y Maestro de la Juventud",
-      "vi": "Thánh Juan Bosco, Padre y Maestro de la Juventud",
-      "ml": "വിശുദ്ധ Juan Bosco, Padre y Maestro de la Juventud",
-      "id": "Santo Juan Bosco, Padre y Maestro de la Juventud",
-      "sw": "Mtakatifu Juan Bosco, Padre y Maestro de la Juventud",
-      "hr": "Sveti Juan Bosco, Padre y Maestro de la Juventud",
-      "ht": "Sen Juan Bosco, Padre y Maestro de la Juventud"
     },
     "es_bio": "Fundador de la congregación salesiana en Turín, educador santo que rescató a miles de jóvenes mediante la razón, la religión y el amor.",
     "es_patronage": "Patrono de la juventud, de los educadores, aprendices y magos",
@@ -1306,9 +1009,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Brígida de Kildare",
       "ht": "Sent Brígida de Kildare"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "marian-02-02-candelaria",
@@ -1360,13 +1063,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Presentación del Señor (La Candelaria)",
       "ht": "Presentación del Señor (La Candelaria)"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-02-03",
-    "canonical_name": "Blasius et Ansgarius",
+    "id": "saint-02-03-san-blas",
+    "canonical_name": "San Blas de Sebaste",
     "feast_date": "02-03",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -1386,33 +1089,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu Blas y San Óscar",
       "hr": "Sveti Blas y San Óscar",
       "ht": "Sen Blas y San Óscar"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-02-03-san-blas",
-    "canonical_name": "San Blas de Sebaste",
-    "feast_date": "02-03",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Blas, Obispo y Mártir",
-      "en": "Saint Blas, Obispo y Mártir",
-      "pt": "São Blas, Obispo y Mártir",
-      "it": "San Blas, Obispo y Mártir",
-      "fr": "Saint Blas, Obispo y Mártir",
-      "pl": "Święty Blas, Obispo y Mártir",
-      "de": "Heiliger Blas, Obispo y Mártir",
-      "tl": "San Blas, Obispo y Mártir",
-      "ko": "성 Blas, Obispo y Mártir",
-      "vi": "Thánh Blas, Obispo y Mártir",
-      "ml": "വിശുദ്ധ Blas, Obispo y Mártir",
-      "id": "Santo Blas, Obispo y Mártir",
-      "sw": "Mtakatifu Blas, Obispo y Mártir",
-      "hr": "Sveti Blas, Obispo y Mártir",
-      "ht": "Sen Blas, Obispo y Mártir"
     },
     "es_bio": "Obispo armenio y médico de las almas y los cuerpos, célebre por su intercesión milagrosa en las afecciones de la garganta.",
     "es_patronage": "Patrono de los enfermos de garganta, médicos y veterinarios",
@@ -1441,9 +1117,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Juana de Valois",
       "ht": "Sent Juana de Valois"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-02-05",
@@ -1468,9 +1144,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Águeda, Virgen y Mártir",
       "ht": "Sent Águeda, Virgen y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-02-06",
@@ -1495,9 +1171,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pablo Miki y compañeros mártires",
       "ht": "Sen Pablo Miki y compañeros mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-02-06-san-pablo-miki-y-m-rtires-de-jap-n",
@@ -1522,9 +1198,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pablo Miki y Mártires de Japón",
       "ht": "Sen Pablo Miki y Mártires de Japón"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-02-07",
@@ -1549,13 +1225,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Coleta de Corbie",
       "ht": "Sent Coleta de Corbie"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-02-08",
-    "canonical_name": "Hieronymus Aemiliani et Iosephina Bakhita",
+    "id": "saint-02-08-josefina-bakhita",
+    "canonical_name": "Santa Josefina Bakhita",
     "feast_date": "02-08",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -1575,33 +1251,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu Jerónimo Emiliani y Santa Josefina Bakhita",
       "hr": "Sveti Jerónimo Emiliani y Santa Josefina Bakhita",
       "ht": "Sen Jerónimo Emiliani y Santa Josefina Bakhita"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-02-08-josefina-bakhita",
-    "canonical_name": "Santa Josefina Bakhita",
-    "feast_date": "02-08",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Josefina Bakhita",
-      "en": "Saint Josefina Bakhita",
-      "pt": "Santa Josefina Bakhita",
-      "it": "Santa Josefina Bakhita",
-      "fr": "Sainte Josefina Bakhita",
-      "pl": "Święta Josefina Bakhita",
-      "de": "Heilige Josefina Bakhita",
-      "tl": "Santa Josefina Bakhita",
-      "ko": "성녀 Josefina Bakhita",
-      "vi": "Thánh Josefina Bakhita",
-      "ml": "വിശുദ്ധ Josefina Bakhita",
-      "id": "Santa Josefina Bakhita",
-      "sw": "Mtakatifu Josefina Bakhita",
-      "hr": "Sveta Josefina Bakhita",
-      "ht": "Sent Josefina Bakhita"
     },
     "es_bio": "Religiosa canosiana nacida en Sudán. Esclava liberada que perdonó a sus captores y encontró en Cristo a su único Señor.",
     "es_patronage": "Patrona de las víctimas de trata humana, de Sudán y de la libertad cristiana",
@@ -1630,9 +1279,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Apolonia de Alejandría",
       "ht": "Sent Apolonia de Alejandría"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-02-10-alojzije-stepinac",
@@ -1684,13 +1333,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Escolástica, Virgen",
       "ht": "Sent Escolástica, Virgen"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
-    "id": "martyrology-02-11",
-    "canonical_name": "Beata Maria Virgo de Lourdes",
+    "id": "marian-02-11-lourdes",
+    "canonical_name": "Nuestra Señora de Lourdes",
     "feast_date": "02-11",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -1711,40 +1360,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Gospa Lurdska",
       "ht": "Nòtre-Dam de Loud"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "marian-02-11-lourdes",
-    "canonical_name": "Nuestra Señora de Lourdes",
-    "feast_date": "02-11",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "Nuestra Señora de Lourdes (Jornada Mundial del Enfermo)",
-      "en": "Our Lady of Lourdes (Jornada Mundial del Enfermo)",
-      "pt": "Nossa Senhora de Lourdes (Jornada Mundial del Enfermo)",
-      "it": "Nostra Signora di Lourdes (Jornada Mundial del Enfermo)",
-      "fr": "Notre-Dame de Lourdes (Jornada Mundial del Enfermo)",
-      "pl": "Matka Boża z Lourdes (Jornada Mundial del Enfermo)",
-      "de": "Unsere Liebe Frau von Lourdes (Jornada Mundial del Enfermo)",
-      "tl": "Mahal na Birhen ng Lourdes (Jornada Mundial del Enfermo)",
-      "ko": "성모 Lourdes (Jornada Mundial del Enfermo)",
-      "vi": "Đức Mẹ Lourdes (Jornada Mundial del Enfermo)",
-      "ml": "പരിശുദ്ധ മറിയം Lourdes (Jornada Mundial del Enfermo)",
-      "id": "Bunda Maria dari Lourdes (Jornada Mundial del Enfermo)",
-      "sw": "Bikira Maria wa Lourdes (Jornada Mundial del Enfermo)",
-      "hr": "Gospa od Lourdes (Jornada Mundial del Enfermo)",
-      "ht": "Nòtredam de Lourdes (Jornada Mundial del Enfermo)"
-    },
     "es_bio": "Aparición en la gruta de Massabielle a Santa Bernardita en 1858, revelándose como la Inmaculada Concepción y manantial de sanación.",
     "es_patronage": "Patrona de los enfermos, de los hospitales y de los cuidadores de salud",
     "es_prayer": "Nuestra Señora de Lourdes, consuelo de los afligidos, derrama tu alivio sobre los enfermos del cuerpo y del espíritu. Amén."
   },
   {
-    "id": "martyrology-02-12",
-    "canonical_name": "Eulalia Barcinonensis",
+    "id": "saint-02-12-santa-eulalia-de-barcelona",
+    "canonical_name": "Santa Eulalia de Barcelona",
     "feast_date": "02-12",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -1765,36 +1387,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Eulalia de Barcelona",
       "ht": "Sent Eulalia de Barcelona"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-02-12-santa-eulalia-de-barcelona",
-    "canonical_name": "Santa Eulalia de Barcelona",
-    "feast_date": "02-12",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Eulalia de Barcelona",
-      "en": "Saint Eulalia de Barcelona",
-      "pt": "Santa Eulalia de Barcelona",
-      "it": "Santa Eulalia de Barcelona",
-      "fr": "Sainte Eulalia de Barcelona",
-      "pl": "Święta Eulalia de Barcelona",
-      "de": "Heilige Eulalia de Barcelona",
-      "tl": "Santa Eulalia de Barcelona",
-      "ko": "성녀 Eulalia de Barcelona",
-      "vi": "Thánh Eulalia de Barcelona",
-      "ml": "വിശുദ്ധ Eulalia de Barcelona",
-      "id": "Santa Eulalia de Barcelona",
-      "sw": "Mtakatifu Eulalia de Barcelona",
-      "hr": "Sveta Eulalia de Barcelona",
-      "ht": "Sent Eulalia de Barcelona"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-02-13",
@@ -1819,9 +1414,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Catalina de Ricci",
       "ht": "Sent Catalina de Ricci"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-02-14",
@@ -1846,9 +1441,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cirilo y San Metodio, Patronos de Europa",
       "ht": "Sen Cirilo y San Metodio, Patronos de Europa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "saint-02-14-cirilo-metodio",
@@ -1884,8 +1479,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Claudio de la Colombière",
-      "en": "Saint Claude de la Colombière",
+      "es": "San Claudio de la Colombière, Sacerdote",
+      "en": "Saint Claude de la Colombière, Priest",
       "pt": "São Cláudio de la Colombière",
       "it": "San Claudio de la Colombière",
       "fr": "Saint Claude La Colombière",
@@ -1900,8 +1495,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Claudio de la Colombière",
       "ht": "Sen Claudio de la Colombière"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Sacerdote jesuita y director espiritual de Santa Margarita María de Alacoque. Consagró su vida a extender la devoción al Sagrado Corazón de Jesús, propagando con fidelidad su amor misericordioso.",
+    "es_patronage": "Apóstol y patrono de la devoción al Sagrado Corazón de Jesús.",
     "es_prayer": null
   },
   {
@@ -1927,9 +1522,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Juliana de Nicomedia",
       "ht": "Sent Juliana de Nicomedia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-02-17",
@@ -1954,9 +1549,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Los Siete Santos Fundadores de los Siervos de María",
       "ht": "Los Siete Santos Fundadores de los Siervos de María"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-02-18",
@@ -1981,9 +1576,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Flaviano de Constantinopla",
       "ht": "Sen Flaviano de Constantinopla"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-02-19",
@@ -2008,9 +1603,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Conrado de Piacenza",
       "ht": "Sen Conrado de Piacenza"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-02-20",
@@ -2035,9 +1630,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Francisco y Jacinta Marto (Fátima)",
       "ht": "Sen Francisco y Jacinta Marto (Fátima)"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-02-21",
@@ -2062,9 +1657,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pedro Damián, Doctor de la Iglesia",
       "ht": "Sen Pedro Damián, Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-02-22",
@@ -2074,7 +1669,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "image_url": "/images/saint_default.jpg",
     "titles": {
       "es": "Cátedra de San Pedro, Apóstol",
-      "en": "Chair of Saint Peter, Apostle",
+      "en": "The Chair of Saint Peter, Apostle",
       "pt": "Cátedra de São Pedro, Apóstolo",
       "it": "Cattedra di San Pietro, Apostolo",
       "fr": "Chaire de Saint Pierre, Apôtre",
@@ -2089,13 +1684,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Cátedra de San Pedro, Apóstol",
       "ht": "Cátedra de San Pedro, Apóstol"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Festividad litúrgica que celebra la misión pastoral encomendada por Jesucristo a San Pedro y a sus legítimos sucesores. Signo perpetuo de comunión doctrinal, amor fraterno y firmeza de fe para la Iglesia universal.",
+    "es_patronage": "Fundamento de unidad apostólica y custodia del Magisterio de la Iglesia.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-02-23",
-    "canonical_name": "Polycarpus Smyrnaeus",
+    "id": "saint-02-23-san-policarpo-de-esmirna",
+    "canonical_name": "San Policarpo de Esmirna",
     "feast_date": "02-23",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -2116,36 +1711,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Policarpo de Esmirna, Obispo y Mártir",
       "ht": "Sen Policarpo de Esmirna, Obispo y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-02-23-san-policarpo-de-esmirna",
-    "canonical_name": "San Policarpo de Esmirna",
-    "feast_date": "02-23",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Policarpo de Esmirna",
-      "en": "Saint Policarpo de Esmirna",
-      "pt": "São Policarpo de Esmirna",
-      "it": "San Policarpo de Esmirna",
-      "fr": "Saint Policarpo de Esmirna",
-      "pl": "Święty Policarpo de Esmirna",
-      "de": "Heiliger Policarpo de Esmirna",
-      "tl": "San Policarpo de Esmirna",
-      "ko": "성 Policarpo de Esmirna",
-      "vi": "Thánh Policarpo de Esmirna",
-      "ml": "വിശുദ്ധ Policarpo de Esmirna",
-      "id": "Santo Policarpo de Esmirna",
-      "sw": "Mtakatifu Policarpo de Esmirna",
-      "hr": "Sveti Policarpo de Esmirna",
-      "ht": "Sen Policarpo de Esmirna"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-02-24",
@@ -2170,8 +1738,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Matías, Apóstol",
       "ht": "Sen Matías, Apóstol"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Apóstol elegido por la primera comunidad de Jerusalén para completar el colegio de los Doce tras la defección de Judas. Fue testigo presencial de la Resurrección de Jesucristo y misionero fiel hasta el martirio.",
+    "es_patronage": "Patrono de los misioneros, alcohólicos en recuperación y sastres.",
     "es_prayer": null
   },
   {
@@ -2197,9 +1765,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cesáreo de Nacianzo",
       "ht": "Sen Cesáreo de Nacianzo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-02-26",
@@ -2208,8 +1776,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Alejandro de Alejandría",
-      "en": "Saint Alexander of Alexandria",
+      "es": "San Alejandro de Alejandría, Patriarca",
+      "en": "Saint Alexander of Alexandria, Patriarch",
       "pt": "São Alexandre de Alexandria",
       "it": "San Alessandro di Alessandria",
       "fr": "Saint Alexandre d'Alexandrie",
@@ -2224,13 +1792,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Alejandro de Alejandría",
       "ht": "Sen Alejandro de Alejandría"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Patriarca de Alejandría en el siglo IV. Con firmeza evangélica convocó el Concilio de Nicea para defender la divinidad eterna de Cristo frente al arrianismo, nombrando como fiel archidiácono y sucesor a San Atanasio.",
+    "es_patronage": "Defensor de la ortodoxia nicena y protector de los maestros teólogos.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-02-27",
-    "canonical_name": "Gabriel a Virgine Perdolente",
+    "id": "saint-02-27-san-gabriel-de-la-dolorosa",
+    "canonical_name": "San Gabriel de la Dolorosa",
     "feast_date": "02-27",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -2251,36 +1819,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Gabriel de la Dolorosa",
       "ht": "Sen Gabriel de la Dolorosa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-02-27-san-gabriel-de-la-dolorosa",
-    "canonical_name": "San Gabriel de la Dolorosa",
-    "feast_date": "02-27",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Gabriel de la Dolorosa",
-      "en": "Saint Gabriel de la Dolorosa",
-      "pt": "São Gabriel de la Dolorosa",
-      "it": "San Gabriel de la Dolorosa",
-      "fr": "Saint Gabriel de la Dolorosa",
-      "pl": "Święty Gabriel de la Dolorosa",
-      "de": "Heiliger Gabriel de la Dolorosa",
-      "tl": "San Gabriel de la Dolorosa",
-      "ko": "성 Gabriel de la Dolorosa",
-      "vi": "Thánh Gabriel de la Dolorosa",
-      "ml": "വിശുദ്ധ Gabriel de la Dolorosa",
-      "id": "Santo Gabriel de la Dolorosa",
-      "sw": "Mtakatifu Gabriel de la Dolorosa",
-      "hr": "Sveti Gabriel de la Dolorosa",
-      "ht": "Sen Gabriel de la Dolorosa"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-02-28",
@@ -2305,9 +1846,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Román de Condat",
       "ht": "Sen Román de Condat"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-02-29",
@@ -2332,9 +1873,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Oswaldo de Worcester",
       "ht": "Sen Oswaldo de Worcester"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-02-29-dositeo-de-gaza",
@@ -2370,8 +1911,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San David de Gales",
-      "en": "Saint David of Wales",
+      "es": "San David de Gales, Obispo",
+      "en": "Saint David of Wales, Bishop",
       "pt": "São Davi de Gales",
       "it": "San Davide del Galles",
       "fr": "Saint David du Pays de Galles",
@@ -2386,8 +1927,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti David de Gales",
       "ht": "Sen David de Gales"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Obispo y monje del siglo VI, apóstol de Gales. Fundó numerosos monasterios bajo una rigurosa regla de oración y trabajo manual, exhortando a sus hermanos a ser alegres y fieles en las cosas pequeñas de la fe.",
+    "es_patronage": "Patrono principal de Gales y de los poetas galeses.",
     "es_prayer": null
   },
   {
@@ -2397,8 +1938,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Ceada de Lichfield",
-      "en": "Saint Chad of Lichfield",
+      "es": "San Ceada de Lichfield (Chad), Obispo",
+      "en": "Saint Chad of Lichfield, Bishop",
       "pt": "São Chade de Lichfield",
       "it": "San Chad di Lichfield",
       "fr": "Saint Chad de Lichfield",
@@ -2413,13 +1954,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Ceada de Lichfield",
       "ht": "Sen Ceada de Lichfield"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje anglosajón del siglo VII educado en Irlanda y obispo de los mercianos. Con notable sencillez evangélica recorría a pie su diócesis para predicar en las aldeas más remotas, destacando por su caridad y oración constante.",
+    "es_patronage": "Patrono de la diócesis de Lichfield y protector de los caminantes y misioneros.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-03-03",
-    "canonical_name": "Catharina Drexel",
+    "id": "saint-03-03-santa-catalina-drexel",
+    "canonical_name": "Santa Catalina Drexel",
     "feast_date": "03-03",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -2440,40 +1981,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Catalina Drexel",
       "ht": "Sent Catalina Drexel"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "saint-03-03-santa-catalina-drexel",
-    "canonical_name": "Santa Catalina Drexel",
-    "feast_date": "03-03",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Catalina Drexel",
-      "en": "Saint Catalina Drexel",
-      "pt": "Santa Catalina Drexel",
-      "it": "Santa Catalina Drexel",
-      "fr": "Sainte Catalina Drexel",
-      "pl": "Święta Catalina Drexel",
-      "de": "Heilige Catalina Drexel",
-      "tl": "Santa Catalina Drexel",
-      "ko": "성녀 Catalina Drexel",
-      "vi": "Thánh Catalina Drexel",
-      "ml": "വിശുദ്ധ Catalina Drexel",
-      "id": "Santa Catalina Drexel",
-      "sw": "Mtakatifu Catalina Drexel",
-      "hr": "Sveta Catalina Drexel",
-      "ht": "Sent Catalina Drexel"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-03-04",
-    "canonical_name": "Casimirus Polonicus",
+    "id": "saint-03-04-san-casimiro-de-polonia",
+    "canonical_name": "San Casimiro de Polonia",
     "feast_date": "03-04",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -2494,36 +2008,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Casimiro",
       "ht": "Sen Casimiro"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-03-04-san-casimiro-de-polonia",
-    "canonical_name": "San Casimiro de Polonia",
-    "feast_date": "03-04",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Casimiro de Polonia",
-      "en": "Saint Casimiro de Polonia",
-      "pt": "São Casimiro de Polonia",
-      "it": "San Casimiro de Polonia",
-      "fr": "Saint Casimiro de Polonia",
-      "pl": "Święty Casimiro de Polonia",
-      "de": "Heiliger Casimiro de Polonia",
-      "tl": "San Casimiro de Polonia",
-      "ko": "성 Casimiro de Polonia",
-      "vi": "Thánh Casimiro de Polonia",
-      "ml": "വിശുദ്ധ Casimiro de Polonia",
-      "id": "Santo Casimiro de Polonia",
-      "sw": "Mtakatifu Casimiro de Polonia",
-      "hr": "Sveti Casimiro de Polonia",
-      "ht": "Sen Casimiro de Polonia"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-03-05",
@@ -2548,9 +2035,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan José de la Cruz",
       "ht": "Sen Juan José de la Cruz"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-03-06",
@@ -2559,8 +2046,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Rosa de Viterbo",
-      "en": "Saint Rose of Viterbo",
+      "es": "Santa Rosa de Viterbo, Virgen",
+      "en": "Saint Rose of Viterbo, Virgin",
       "pt": "Santa Rosa de Viterbo",
       "it": "Santa Rosa da Viterbo",
       "fr": "Sainte Rose de Viterbe",
@@ -2575,8 +2062,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Rosa de Viterbo",
       "ht": "Sent Rosa de Viterbo"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Joven terciaria franciscana del siglo XIII que con ardiente celo profético y crucifijo en mano predicó la penitencia y la lealtad al Romano Pontífice en las calles de Viterbo, consolando a los pobres con su ternura.",
+    "es_patronage": "Patrona de la Juventud Franciscana y de la ciudad de Viterbo.",
     "es_prayer": null
   },
   {
@@ -2602,9 +2089,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Perpetua y Felicidad, Mártires",
       "ht": "Sent Perpetua y Felicidad, Mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-03-08",
@@ -2629,9 +2116,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan de Dios",
       "ht": "Sen Juan de Dios"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-03-09",
@@ -2656,9 +2143,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Francisca Romana",
       "ht": "Sent Francisca Romana"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-03-10",
@@ -2667,8 +2154,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Juan Ogilvie, Mártir",
-      "en": "Saint John Ogilvie, Martyr",
+      "es": "San Juan Ogilvie, Sacerdote y Mártir",
+      "en": "Saint John Ogilvie, Priest and Martyr",
       "pt": "São João Ogilvie, Mártir",
       "it": "San Giovanni Ogilvie, Martire",
       "fr": "Saint Jean Ogilvie, Martyr",
@@ -2683,8 +2170,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Ogilvie, Mártir",
       "ht": "Sen Juan Ogilvie, Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Sacerdote jesuita escocés del siglo XVII. En medio de la proscripción anticatólica ministró clandestinamente a los fieles perseguidos, afrontando torturas indecibles antes de ser ahorcado por defender la fe romana en Glasgow.",
+    "es_patronage": "Patrono de Escocia y protector de los perseguidos por su fidelidad al Papa.",
     "es_prayer": null
   },
   {
@@ -2694,8 +2181,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Eulogio de Córdoba, Mártir",
-      "en": "Saint Eulogius of Cordoba, Martyr",
+      "es": "San Eulogio de Córdoba, Sacerdote y Mártir",
+      "en": "Saint Eulogius of Córdoba, Priest and Martyr",
       "pt": "Santo Eulógio de Córdova, Mártir",
       "it": "Sant'Eulogio di Cordova, Martire",
       "fr": "Saint Euloge de Cordoue, Martyr",
@@ -2710,8 +2197,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Eulogio de Córdoba, Mártir",
       "ht": "Sen Eulogio de Córdoba, Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Presbítero mozárabe del siglo IX en Córdoba. Conmovido por el celo de la fe, alentó a los cristianos perseguidos bajo el dominio musulmán y rubricó su amor incondicional a Cristo entregando su vida en el martirio.",
+    "es_patronage": "Patrono de los escritores mozárabes y de la diócesis de Córdoba.",
     "es_prayer": null
   },
   {
@@ -2737,8 +2224,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Inocencio I, Papa",
       "ht": "Sen Inocencio I, Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Pontífice romano del siglo V que custodió a la Iglesia durante el trágico saqueo de Roma por los visigodos. Defendió con firmeza la primacía de la Sede Apostólica y respaldó a San Agustín frente al pelagianismo.",
+    "es_patronage": "Protector en tiempos de tribulación pública y defensor de la fe ortodoxa.",
     "es_prayer": null
   },
   {
@@ -2749,7 +2236,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "image_url": "/images/saint_default.jpg",
     "titles": {
       "es": "San Rodrigo de Córdoba, Mártir",
-      "en": "Saint Roderick of Cordoba, Martyr",
+      "en": "Saint Roderick of Córdoba, Martyr",
       "pt": "São Rodrigo de Córdova, Mártir",
       "it": "San Rodrigo di Cordova, Martire",
       "fr": "Saint Rodrigue de Cordoue, Martyr",
@@ -2764,8 +2251,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Rodrigo de Córdoba, Mártir",
       "ht": "Sen Rodrigo de Córdoba, Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Presbítero de Cabra y mártir mozárabe del siglo IX. Pese a las acusaciones familiares y las presiones islámicas, permaneció inquebrantable en su fe en Jesucristo hasta ser decapitado junto al mártir Salomón.",
+    "es_patronage": "Patrono de la ciudad de Cabra y protector de quienes sufren hostilidad familiar por su fe.",
     "es_prayer": null
   },
   {
@@ -2791,9 +2278,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Matilde, Reina",
       "ht": "Sent Matilde, Reina"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-03-15",
@@ -2818,9 +2305,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Clemente María Hofbauer",
       "ht": "Sen Clemente María Hofbauer"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-03-16",
@@ -2845,13 +2332,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Heriberto de Colonia",
       "ht": "Sen Heriberto de Colonia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-03-17",
-    "canonical_name": "Patricius Hiberniae",
+    "id": "saint-03-17-patricio",
+    "canonical_name": "San Patricio de Irlanda",
     "feast_date": "03-17",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -2872,40 +2359,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Patricio, Apóstol de Irlanda",
       "ht": "Sen Patricio, Apóstol de Irlanda"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-03-17-patricio",
-    "canonical_name": "San Patricio de Irlanda",
-    "feast_date": "03-17",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Patricio, Obispo (Apóstol de Irlanda)",
-      "en": "Saint Patricio, Obispo (Apóstol de Irlanda)",
-      "pt": "São Patricio, Obispo (Apóstol de Irlanda)",
-      "it": "San Patricio, Obispo (Apóstol de Irlanda)",
-      "fr": "Saint Patricio, Obispo (Apóstol de Irlanda)",
-      "pl": "Święty Patricio, Obispo (Apóstol de Irlanda)",
-      "de": "Heiliger Patricio, Obispo (Apóstol de Irlanda)",
-      "tl": "San Patricio, Obispo (Apóstol de Irlanda)",
-      "ko": "성 Patricio, Obispo (Apóstol de Irlanda)",
-      "vi": "Thánh Patricio, Obispo (Apóstol de Irlanda)",
-      "ml": "വിശുദ്ധ Patricio, Obispo (Apóstol de Irlanda)",
-      "id": "Santo Patricio, Obispo (Apóstol de Irlanda)",
-      "sw": "Mtakatifu Patricio, Obispo (Apóstol de Irlanda)",
-      "hr": "Sveti Patricio, Obispo (Apóstol de Irlanda)",
-      "ht": "Sen Patricio, Obispo (Apóstol de Irlanda)"
-    },
     "es_bio": "Evangelizador audaz de Irlanda que usó el trébol para explicar el misterio de la Santísima Trinidad.",
     "es_patronage": "Patrono principal de Irlanda y de los emigrantes irlandeses en el mundo",
     "es_prayer": "Cristo conmigo, Cristo delante de mí, Cristo en mi corazón por intercesión de San Patricio. Amén."
   },
   {
-    "id": "martyrology-03-18",
-    "canonical_name": "Cyrillus Hierosolymitanus",
+    "id": "saint-03-18-san-cirilo-de-jerusal-n",
+    "canonical_name": "San Cirilo de Jerusalén",
     "feast_date": "03-18",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -2926,36 +2386,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cirilo de Jerusalén, Doctor de la Iglesia",
       "ht": "Sen Cirilo de Jerusalén, Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-03-18-san-cirilo-de-jerusal-n",
-    "canonical_name": "San Cirilo de Jerusalén",
-    "feast_date": "03-18",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Cirilo de Jerusalén",
-      "en": "Saint Cirilo de Jerusalén",
-      "pt": "São Cirilo de Jerusalén",
-      "it": "San Cirilo de Jerusalén",
-      "fr": "Saint Cirilo de Jerusalén",
-      "pl": "Święty Cirilo de Jerusalén",
-      "de": "Heiliger Cirilo de Jerusalén",
-      "tl": "San Cirilo de Jerusalén",
-      "ko": "성 Cirilo de Jerusalén",
-      "vi": "Thánh Cirilo de Jerusalén",
-      "ml": "വിശുദ്ധ Cirilo de Jerusalén",
-      "id": "Santo Cirilo de Jerusalén",
-      "sw": "Mtakatifu Cirilo de Jerusalén",
-      "hr": "Sveti Cirilo de Jerusalén",
-      "ht": "Sen Cirilo de Jerusalén"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-03-19",
@@ -2980,9 +2413,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti José, Esposo de la Santísima Virgen María",
       "ht": "Sen José, Esposo de la Santísima Virgen María"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-03-19-san-jose",
@@ -3018,8 +2451,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Martín de Braga",
-      "en": "Saint Martin of Braga",
+      "es": "San Martín de Braga (Dumio), Obispo",
+      "en": "Saint Martin of Braga, Bishop",
       "pt": "São Martinho de Dume (Braga)",
       "it": "San Martino di Braga",
       "fr": "Saint Martin de Braga",
@@ -3034,8 +2467,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Martín de Braga",
       "ht": "Sen Martín de Braga"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Obispo de Braga y Dumio en el siglo VI. Llamado el apóstol de los suevos, promovió la conversión de su reino a la fe católica, reformó la liturgia hispana y enriqueció la vida eclesial con sus sabios tratados morales.",
+    "es_patronage": "Patrono de la archidiócesis de Braga y de la cultura cristiana en Portugal.",
     "es_prayer": null
   },
   {
@@ -3061,9 +2494,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Nicolás de Flüe (Hermano Klaus)",
       "ht": "Sen Nicolás de Flüe (Hermano Klaus)"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-03-22",
@@ -3088,9 +2521,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Lea de Roma",
       "ht": "Sent Lea de Roma"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-03-23-san-toribio-de-mogrovejo",
@@ -3115,36 +2548,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Toribio de Mogrovejo",
       "ht": "Sen Toribio de Mogrovejo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-03-23",
-    "canonical_name": "Turibius de Mongrovejo",
-    "feast_date": "03-23",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santo Toribio de Mogrovejo",
-      "en": "Saint Turibius of Mogrovejo",
-      "pt": "São Toríbio de Mogrovejo",
-      "it": "San Turibio de Mogrovejo",
-      "fr": "Saint Alphonse Turibe de Mogrovejo",
-      "pl": "Święty Turybiusz z Mogrovejo",
-      "de": "Hl. Toribio von Mogrovejo",
-      "tl": "Santo Toribio ng Mogrovejo",
-      "ko": "성 Toribio de Mogrovejo",
-      "vi": "Thánh Toribio de Mogrovejo",
-      "ml": "വിശുദ്ധ Toribio de Mogrovejo",
-      "id": "Santo Toribio de Mogrovejo",
-      "sw": "Mtakatifu Toribio de Mogrovejo",
-      "hr": "Sveti Toribio de Mogrovejo",
-      "ht": "Sen Toribio de Mogrovejo"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "martyrology-03-24",
@@ -3169,9 +2575,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Catalina de Suecia",
       "ht": "Sent Catalina de Suecia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-03-24-oscar-romero",
@@ -3201,8 +2607,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "San Óscar Romero, pastor fiel que diste la vida en el altar, enséñanos a defender la paz y la justicia del Evangelio. Amén."
   },
   {
-    "id": "martyrology-03-25",
-    "canonical_name": "Annuntiatio Domini",
+    "id": "marian-03-25-anunciacion",
+    "canonical_name": "La Anunciación del Señor",
     "feast_date": "03-25",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -3222,33 +2628,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "La Anunciación del Señor (Encarnación)",
       "hr": "La Anunciación del Señor (Encarnación)",
       "ht": "La Anunciación del Señor (Encarnación)"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "marian-03-25-anunciacion",
-    "canonical_name": "La Anunciación del Señor",
-    "feast_date": "03-25",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "La Anunciación del Señor y Encarnación del Verbo",
-      "en": "La Anunciación del Señor y Encarnación del Verbo",
-      "pt": "La Anunciación del Señor y Encarnación del Verbo",
-      "it": "La Anunciación del Señor y Encarnación del Verbo",
-      "fr": "La Anunciación del Señor y Encarnación del Verbo",
-      "pl": "La Anunciación del Señor y Encarnación del Verbo",
-      "de": "La Anunciación del Señor y Encarnación del Verbo",
-      "tl": "La Anunciación del Señor y Encarnación del Verbo",
-      "ko": "La Anunciación del Señor y Encarnación del Verbo",
-      "vi": "La Anunciación del Señor y Encarnación del Verbo",
-      "ml": "La Anunciación del Señor y Encarnación del Verbo",
-      "id": "La Anunciación del Señor y Encarnación del Verbo",
-      "sw": "La Anunciación del Señor y Encarnación del Verbo",
-      "hr": "La Anunciación del Señor y Encarnación del Verbo",
-      "ht": "La Anunciación del Señor y Encarnación del Verbo"
     },
     "es_bio": "El arcángel Gabriel anuncia a la Virgen María que concebirá por obra del Espíritu Santo, y Ella responde con su FIAT salvador.",
     "es_patronage": "Patrona del sí generoso a Dios, de los misioneros y del inicio de la redención",
@@ -3277,9 +2656,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cástulo, Mártir",
       "ht": "Sen Cástulo, Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-03-27",
@@ -3304,9 +2683,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Ruperto de Salzburgo",
       "ht": "Sen Ruperto de Salzburgo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-03-28",
@@ -3331,8 +2710,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Gontrán, Rey",
       "ht": "Sen Gontrán, Rey"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Rey franco de Borgoña en el siglo VI. Tras una juventud turbulenta se convirtió a una penitencia profunda, gobernando con caridad cristiana ejemplar, fundando monasterios y socorriendo generosamente a las víctimas de la peste.",
+    "es_patronage": "Patrono de los gobernantes justos y protector ante la angustia familiar.",
     "es_prayer": null
   },
   {
@@ -3358,8 +2737,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Segundo de Asti, Mártir",
       "ht": "Sen Segundo de Asti, Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Oficial romano del siglo II convertido a la fe cristiana tras presenciar la serenidad de los mártires. Fue decapitado en Asti por confesar intrépidamente a Jesucristo como único Señor y Salvador.",
+    "es_patronage": "Patrono principal de la ciudad y diócesis de Asti en Italia.",
     "es_prayer": null
   },
   {
@@ -3385,9 +2764,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Clímaco",
       "ht": "Sen Juan Clímaco"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-03-31",
@@ -3412,9 +2791,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Benjamín, Diácono y Mártir",
       "ht": "Sen Benjamín, Diácono y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-04-01",
@@ -3439,9 +2818,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Hugo de Grenoble",
       "ht": "Sen Hugo de Grenoble"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-04-02",
@@ -3466,9 +2845,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Francisco de Paula",
       "ht": "Sen Francisco de Paula"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-04-03",
@@ -3493,9 +2872,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Ricardo de Chichester",
       "ht": "Sen Ricardo de Chichester"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-04-04",
@@ -3520,9 +2899,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Isidoro de Sevilla, Doctor de la Iglesia",
       "ht": "Sen Isidoro de Sevilla, Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-04-05-san-vicente-ferrer",
@@ -3547,36 +2926,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Vicente Ferrer",
       "ht": "Sen Vicente Ferrer"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-04-05",
-    "canonical_name": "Vincentius Ferrer",
-    "feast_date": "04-05",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Vicente Ferrer",
-      "en": "Saint Vincent Ferrer",
-      "pt": "São Vicente Férrer",
-      "it": "San Vincenzo Ferrer",
-      "fr": "Saint Vincent Ferrier",
-      "pl": "Święty Wincenty Ferriusz",
-      "de": "Hl. Vinzenz Ferrer",
-      "tl": "San Vicente Ferrer",
-      "ko": "성 Vicente Ferrer",
-      "vi": "Thánh Vicente Ferrer",
-      "ml": "വിശുദ്ധ Vicente Ferrer",
-      "id": "Santo Vicente Ferrer",
-      "sw": "Mtakatifu Vicente Ferrer",
-      "hr": "Sveti Vicente Ferrer",
-      "ht": "Sen Vicente Ferrer"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-04-06",
@@ -3601,13 +2953,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pedro de Verona, Mártir",
       "ht": "Sen Pedro de Verona, Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-04-07",
-    "canonical_name": "Ioannes Baptista de La Salle",
+    "id": "saint-04-07-san-juan-bautista-de-la-salle",
+    "canonical_name": "San Juan Bautista de La Salle",
     "feast_date": "04-07",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -3628,36 +2980,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Bautista de La Salle",
       "ht": "Sen Juan Bautista de La Salle"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-04-07-san-juan-bautista-de-la-salle",
-    "canonical_name": "San Juan Bautista de La Salle",
-    "feast_date": "04-07",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Juan Bautista de La Salle",
-      "en": "Saint Juan Bautista de La Salle",
-      "pt": "São Juan Bautista de La Salle",
-      "it": "San Juan Bautista de La Salle",
-      "fr": "Saint Juan Bautista de La Salle",
-      "pl": "Święty Juan Bautista de La Salle",
-      "de": "Heiliger Juan Bautista de La Salle",
-      "tl": "San Juan Bautista de La Salle",
-      "ko": "성 Juan Bautista de La Salle",
-      "vi": "Thánh Juan Bautista de La Salle",
-      "ml": "വിശുദ്ധ Juan Bautista de La Salle",
-      "id": "Santo Juan Bautista de La Salle",
-      "sw": "Mtakatifu Juan Bautista de La Salle",
-      "hr": "Sveti Juan Bautista de La Salle",
-      "ht": "Sen Juan Bautista de La Salle"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-04-08",
@@ -3682,9 +3007,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Julia Billiart",
       "ht": "Sent Julia Billiart"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-04-09",
@@ -3693,8 +3018,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Casilda de Toledo",
-      "en": "Saint Casilda of Toledo",
+      "es": "Santa Casilda de Toledo, Virgen",
+      "en": "Saint Casilda of Toledo, Virgin",
       "pt": "Santa Casilda de Toledo",
       "it": "Santa Casilda di Toledo",
       "fr": "Sainte Casilde de Tolède",
@@ -3709,8 +3034,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Casilda de Toledo",
       "ht": "Sent Casilda de Toledo"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Hija de un emir musulmán de Toledo en el siglo XI. Llevaba alimentos a los prisioneros cristianos a escondidas, convirtiéndose sus panes en rosas. Tras recibir el bautismo vivió en oración solitaria cerca del santuario de Briviesca.",
+    "es_patronage": "Patrona de Briviesca y protectora de las mujeres con hemorragias y esterilidad.",
     "es_prayer": null
   },
   {
@@ -3720,8 +3045,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Magdalena de Canossa",
-      "en": "Saint Magdalene of Canossa",
+      "es": "Santa Magdalena de Canossa, Virgen",
+      "en": "Saint Magdalene of Canossa, Virgin",
       "pt": "Santa Madalena de Canossa",
       "it": "Santa Maddalena di Canossa",
       "fr": "Sainte Madeleine de Canossa",
@@ -3736,8 +3061,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Magdalena de Canossa",
       "ht": "Sent Magdalena de Canossa"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Religiosa italiana de noble cuna que renunció a las riquezas de su linaje para entregarse a los desamparados. Fundó las Hijas de la Caridad Canossianas para la educación de los huérfanos y el consuelo de los enfermos.",
+    "es_patronage": "Patrona de las escuelas de caridad y de los educadores canossianos.",
     "es_prayer": null
   },
   {
@@ -3763,9 +3088,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Gema Galgani",
       "ht": "Sent Gema Galgani"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-04-11",
@@ -3790,9 +3115,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Estanislao, Obispo y Mártir, Patrono de Polonia",
       "ht": "Sen Estanislao, Obispo y Mártir, Patrono de Polonia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-04-12",
@@ -3817,9 +3142,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Julio I, Papa",
       "ht": "Sen Julio I, Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-04-13",
@@ -3844,8 +3169,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Martín I, Papa y Mártir",
       "ht": "Sen Martín I, Papa y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Sumo Pontífice del siglo VII que convocó el Concilio de Letrán para condenar el monotelismo. Fue apresado por orden del emperador bizantino, desterrado a Crimea y martirizado por hambre y privaciones en defensa de la verdad.",
+    "es_patronage": "Patrono de los exiliados, de los prisioneros de conciencia y de los teólogos fieles.",
     "es_prayer": null
   },
   {
@@ -3871,9 +3196,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Lidwina de Schiedam",
       "ht": "Sent Lidwina de Schiedam"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-04-15",
@@ -3898,13 +3223,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Damián de Molokai",
       "ht": "Sen Damián de Molokai"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-04-16",
-    "canonical_name": "Bernadetta Soubirous",
+    "id": "saint-04-16-bernardita",
+    "canonical_name": "Santa Bernardita Soubirous",
     "feast_date": "04-16",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -3924,33 +3249,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu Bernardita Soubirous (Lourdes)",
       "hr": "Sveta Bernardita Soubirous (Lourdes)",
       "ht": "Sent Bernardita Soubirous (Lourdes)"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-04-16-bernardita",
-    "canonical_name": "Santa Bernardita Soubirous",
-    "feast_date": "04-16",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Bernardita Soubirous",
-      "en": "Saint Bernardita Soubirous",
-      "pt": "Santa Bernardita Soubirous",
-      "it": "Santa Bernardita Soubirous",
-      "fr": "Sainte Bernardita Soubirous",
-      "pl": "Święta Bernardita Soubirous",
-      "de": "Heilige Bernardita Soubirous",
-      "tl": "Santa Bernardita Soubirous",
-      "ko": "성녀 Bernardita Soubirous",
-      "vi": "Thánh Bernardita Soubirous",
-      "ml": "വിശുദ്ധ Bernardita Soubirous",
-      "id": "Santa Bernardita Soubirous",
-      "sw": "Mtakatifu Bernardita Soubirous",
-      "hr": "Sveta Bernardita Soubirous",
-      "ht": "Sent Bernardita Soubirous"
     },
     "es_bio": "Vidente humilde de Nuestra Señora de Lourdes en 1858 y religiosa de las Hermanas de la Caridad de Nevers.",
     "es_patronage": "Patrona de los enfermos, de los pobres y de los pastores humildes",
@@ -3979,9 +3277,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Kateri Tekakwitha",
       "ht": "Sent Kateri Tekakwitha"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-04-18",
@@ -4006,9 +3304,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Galdino de Milán",
       "ht": "Sen Galdino de Milán"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-04-19",
@@ -4033,9 +3331,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti León IX, Papa",
       "ht": "Sen León IX, Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-04-20",
@@ -4060,13 +3358,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Inés de Montepulciano",
       "ht": "Sent Inés de Montepulciano"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-04-21",
-    "canonical_name": "Anselmus Cantuariensis",
+    "id": "saint-04-21-san-anselmo-de-canterbury",
+    "canonical_name": "San Anselmo de Canterbury",
     "feast_date": "04-21",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -4087,36 +3385,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Anselmo de Canterbury, Doctor de la Iglesia",
       "ht": "Sen Anselmo de Canterbury, Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-04-21-san-anselmo-de-canterbury",
-    "canonical_name": "San Anselmo de Canterbury",
-    "feast_date": "04-21",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Anselmo de Canterbury",
-      "en": "Saint Anselmo de Canterbury",
-      "pt": "Santo Anselmo de Canterbury",
-      "it": "San Anselmo de Canterbury",
-      "fr": "Saint Anselmo de Canterbury",
-      "pl": "Święty Anselmo de Canterbury",
-      "de": "Heiliger Anselmo de Canterbury",
-      "tl": "San Anselmo de Canterbury",
-      "ko": "성 Anselmo de Canterbury",
-      "vi": "Thánh Anselmo de Canterbury",
-      "ml": "വിശുദ്ധ Anselmo de Canterbury",
-      "id": "Santo Anselmo de Canterbury",
-      "sw": "Mtakatifu Anselmo de Canterbury",
-      "hr": "Sveti Anselmo de Canterbury",
-      "ht": "Sen Anselmo de Canterbury"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-04-22",
@@ -4141,9 +3412,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Sotero y Cayo, Papas y Mártires",
       "ht": "Sen Sotero y Cayo, Papas y Mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-04-23",
@@ -4168,9 +3439,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Jorge y San Adalberto, Mártires",
       "ht": "Sen Jorge y San Adalberto, Mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-04-23-san-jorge",
@@ -4200,8 +3471,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "San Jorge bendito, protégenos con tu espada de la fe contra el dragón del odio y la injusticia. Amén."
   },
   {
-    "id": "martyrology-04-24",
-    "canonical_name": "Fidelis de Sigmaringen",
+    "id": "saint-04-24-san-fidel-de-sigmaringa",
+    "canonical_name": "San Fidel de Sigmaringa",
     "feast_date": "04-24",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -4222,40 +3493,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Fidel de Sigmaringa, Mártir",
       "ht": "Sen Fidel de Sigmaringa, Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "saint-04-24-san-fidel-de-sigmaringa",
-    "canonical_name": "San Fidel de Sigmaringa",
-    "feast_date": "04-24",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Fidel de Sigmaringa",
-      "en": "Saint Fidel de Sigmaringa",
-      "pt": "São Fidel de Sigmaringa",
-      "it": "San Fidel de Sigmaringa",
-      "fr": "Saint Fidel de Sigmaringa",
-      "pl": "Święty Fidel de Sigmaringa",
-      "de": "Heiliger Fidel de Sigmaringa",
-      "tl": "San Fidel de Sigmaringa",
-      "ko": "성 Fidel de Sigmaringa",
-      "vi": "Thánh Fidel de Sigmaringa",
-      "ml": "വിശുദ്ധ Fidel de Sigmaringa",
-      "id": "Santo Fidel de Sigmaringa",
-      "sw": "Mtakatifu Fidel de Sigmaringa",
-      "hr": "Sveti Fidel de Sigmaringa",
-      "ht": "Sen Fidel de Sigmaringa"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-04-25",
-    "canonical_name": "Marcus Evangelista",
+    "id": "saint-04-25-san-marcos",
+    "canonical_name": "San Marcos Evangelista",
     "feast_date": "04-25",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -4275,33 +3519,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu Marcos, Evangelista",
       "hr": "Sveti Marcos, Evangelista",
       "ht": "Sen Marcos, Evangelista"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-04-25-san-marcos",
-    "canonical_name": "San Marcos Evangelista",
-    "feast_date": "04-25",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Marcos Evangelista",
-      "en": "Saint Marcos Evangelista",
-      "pt": "São Marcos Evangelista",
-      "it": "San Marcos Evangelista",
-      "fr": "Saint Marcos Evangelista",
-      "pl": "Święty Marcos Evangelista",
-      "de": "Heiliger Marcos Evangelista",
-      "tl": "San Marcos Evangelista",
-      "ko": "성 Marcos Evangelista",
-      "vi": "Thánh Marcos Evangelista",
-      "ml": "വിശുദ്ധ Marcos Evangelista",
-      "id": "Santo Marcos Evangelista",
-      "sw": "Mtakatifu Marcos Evangelista",
-      "hr": "Sveti Marcos Evangelista",
-      "ht": "Sen Marcos Evangelista"
     },
     "es_bio": "Discípulo de San Pedro y redactor del Evangelio más antiguo, fundador de la Iglesia de Alejandría.",
     "es_patronage": "Patrono de Venecia, de los notarios y de los evangelizadores",
@@ -4330,9 +3547,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Isidoro de Sevilla y San Cleto, Papa",
       "ht": "Sen Isidoro de Sevilla y San Cleto, Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-04-27",
@@ -4357,13 +3574,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pedro Canisio / Santa Zita",
       "ht": "Sen Pedro Canisio / Santa Zita"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
-    "id": "martyrology-04-28",
-    "canonical_name": "Petrus Chanel et Ludovicus Grignion",
+    "id": "saint-04-28-san-luis-mar-a-grignion-de-montfort",
+    "canonical_name": "San Luis María Grignion de Montfort",
     "feast_date": "04-28",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -4384,36 +3601,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pedro Chanel y San Luis María Grignion de Montfort",
       "ht": "Sen Pedro Chanel y San Luis María Grignion de Montfort"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-04-28-san-luis-mar-a-grignion-de-montfort",
-    "canonical_name": "San Luis María Grignion de Montfort",
-    "feast_date": "04-28",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Luis María Grignion de Montfort",
-      "en": "Saint Luis María Grignion de Montfort",
-      "pt": "São Luis María Grignion de Montfort",
-      "it": "San Luis María Grignion de Montfort",
-      "fr": "Saint Luis María Grignion de Montfort",
-      "pl": "Święty Luis María Grignion de Montfort",
-      "de": "Heiliger Luis María Grignion de Montfort",
-      "tl": "San Luis María Grignion de Montfort",
-      "ko": "성 Luis María Grignion de Montfort",
-      "vi": "Thánh Luis María Grignion de Montfort",
-      "ml": "വിശുദ്ധ Luis María Grignion de Montfort",
-      "id": "Santo Luis María Grignion de Montfort",
-      "sw": "Mtakatifu Luis María Grignion de Montfort",
-      "hr": "Sveti Luis María Grignion de Montfort",
-      "ht": "Sen Luis María Grignion de Montfort"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-04-29",
@@ -4438,9 +3628,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Catalina de Siena, Virgen y Doctora de la Iglesia, Patrona de Europa",
       "ht": "Sent Catalina de Siena, Virgen y Doctora de la Iglesia, Patrona de Europa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-04-29-catalina-de-siena",
@@ -4492,13 +3682,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pío V, Papa",
       "ht": "Sen Pío V, Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Fraile dominico y Sumo Pontífice en el siglo XVI. Aplicó con fidelidad los decretos del Concilio de Trento, unificó el Misal Romano y encomendó a la Virgen del Rosario la victoria de Lepanto en defensa de la cristiandad.",
+    "es_patronage": "Patrono de la pureza litúrgica y protector ante los peligros contra la fe.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-05-01",
-    "canonical_name": "Ioseph Opifex",
+    "id": "saint-05-01-jose-obrero",
+    "canonical_name": "San José Obrero",
     "feast_date": "05-01",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -4518,33 +3708,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu José Obrero",
       "hr": "Sveti José Obrero",
       "ht": "Sen José Obrero"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-05-01-jose-obrero",
-    "canonical_name": "San José Obrero",
-    "feast_date": "05-01",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San José Obrero (Día Mundial del Trabajo)",
-      "en": "Saint José Obrero (Día Mundial del Trabajo)",
-      "pt": "São José Obrero (Día Mundial del Trabajo)",
-      "it": "San José Obrero (Día Mundial del Trabajo)",
-      "fr": "Saint José Obrero (Día Mundial del Trabajo)",
-      "pl": "Święty José Obrero (Día Mundial del Trabajo)",
-      "de": "Heiliger José Obrero (Día Mundial del Trabajo)",
-      "tl": "San José Obrero (Día Mundial del Trabajo)",
-      "ko": "성 José Obrero (Día Mundial del Trabajo)",
-      "vi": "Thánh José Obrero (Día Mundial del Trabajo)",
-      "ml": "വിശുദ്ധ José Obrero (Día Mundial del Trabajo)",
-      "id": "Santo José Obrero (Día Mundial del Trabajo)",
-      "sw": "Mtakatifu José Obrero (Día Mundial del Trabajo)",
-      "hr": "Sveti José Obrero (Día Mundial del Trabajo)",
-      "ht": "Sen José Obrero (Día Mundial del Trabajo)"
     },
     "es_bio": "Instituida por Pío XII para santificar el trabajo humano y honrar al carpintero de Nazaret que educó al Hijo de Dios.",
     "es_patronage": "Patrono de los trabajadores, artesanos y de la dignidad laboral",
@@ -4573,9 +3736,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Atanasio, Obispo y Doctor de la Iglesia",
       "ht": "Sen Atanasio, Obispo y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-05-03",
@@ -4600,9 +3763,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Felipe y Santiago, Apóstoles",
       "ht": "Sen Felipe y Santiago, Apóstoles"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "saint-05-03-santos-felipe-y-santiago-el-menor",
@@ -4627,9 +3790,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Felipe y Santiago el Menor",
       "ht": "Sen Felipe y Santiago el Menor"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "martyrology-05-04",
@@ -4638,8 +3801,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Columba",
-      "en": "Saint Columba",
+      "es": "San Columba de Iona (Colum Cille), Abad",
+      "en": "Saint Columba of Iona, Abbot",
       "pt": "São Columba",
       "it": "San Colomba",
       "fr": "Saint Colomba",
@@ -4654,8 +3817,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Columba",
       "ht": "Sen Columba"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje misionero irlandés del siglo VI que fundó la célebre abadía de Iona en Escocia. Desde allí irradió el Evangelio a los pictos y escotos, convirtiéndose en pilar de la civilización y la fe celta.",
+    "es_patronage": "Patrono de Escocia, de Irlanda y protector contra las inundaciones.",
     "es_prayer": null
   },
   {
@@ -4665,8 +3828,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Perpetua",
-      "en": "Saint Perpetua",
+      "es": "Santas Perpetua y Felicidad, Mártires",
+      "en": "Saints Perpetua and Felicity, Martyrs",
       "pt": "Santa Perpétua",
       "it": "Santa Perpetua",
       "fr": "Sainte Perpétue",
@@ -4681,8 +3844,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Perpetua",
       "ht": "Sent Perpetua"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Jóvenes madres cristianas martirizadas en Cartago en el siglo III bajo el emperador Septimio Severo. Con indómita valentía y caridad fraterna se abrazaron antes de derramar su sangre en la arena por amor a Cristo.",
+    "es_patronage": "Patronas de las madres lactantes, de las embarazadas y de las víctimas de persecución.",
     "es_prayer": null
   },
   {
@@ -4692,8 +3855,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Cirilo",
-      "en": "Saint Cyril",
+      "es": "San Cirilo de Alejandría, Obispo y Doctor de la Iglesia",
+      "en": "Saint Cyril of Alexandria, Bishop and Doctor of the Church",
       "pt": "São Cirilo",
       "it": "San Cirillo",
       "fr": "Saint Cyrille",
@@ -4708,8 +3871,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cirilo",
       "ht": "Sen Cirilo"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Patriarca de Alejandría en el siglo V y firme defensor de la maternidad divina de María (Theotokos) en el Concilio de Éfeso. Su magisterio luminoso proclamó la unión hipostática del Verbo eterno hecho carne.",
+    "es_patronage": "Patrono de los teólogos marianos y doctor de la Encarnación.",
     "es_prayer": null
   },
   {
@@ -4719,8 +3882,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Gregorio Magno",
-      "en": "Saint Gregory the Great",
+      "es": "San Gregorio de Narek, Monje y Doctor de la Iglesia",
+      "en": "Saint Gregory of Narek, Monk and Doctor of the Church",
       "pt": "São Gregório Magno",
       "it": "San Gregorio Magno",
       "fr": "Saint Grégoire le Grand",
@@ -4735,8 +3898,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Gregorio Magno",
       "ht": "Sen Gregorio Magno"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje y poeta místico armenio del siglo X. En su insigne Libro de las Lamentaciones derramó su corazón en oración contrita, convirtiéndose en cumbre de la espiritualidad armenia y heraldo de la gracia divina.",
+    "es_patronage": "Patrono de la paz espiritual y de la Iglesia apostólica y católica armenia.",
     "es_prayer": null
   },
   {
@@ -4773,8 +3936,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Beda el Venerable",
-      "en": "Saint Bede the Venerable",
+      "es": "San Beda el Venerable, Sacerdote y Doctor de la Iglesia",
+      "en": "Saint Bede the Venerable, Priest and Doctor of the Church",
       "pt": "São Beda, o Venerável",
       "it": "San Beda il Venerabile",
       "fr": "Saint Bède le Vénérable",
@@ -4789,8 +3952,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Beda el Venerable",
       "ht": "Sen Beda el Venerable"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje benedictino anglosajón del siglo VIII en el monasterio de Jarrow. Padre de la historia inglesa y eminente comentarista de la Sagrada Escritura, dedicó su existencia a aprender, enseñar y orar en paz monástica.",
+    "es_patronage": "Patrono de los historiadores de la Iglesia, escritores y eruditos católicos.",
     "es_prayer": null
   },
   {
@@ -4800,8 +3963,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santo Tomás Moro",
-      "en": "Saint Thomas More",
+      "es": "Santo Tomás Moro, Mártir",
+      "en": "Saint Thomas More, Martyr",
       "pt": "São Tomás More",
       "it": "San Tommaso Moro",
       "fr": "Saint Thomas More",
@@ -4816,8 +3979,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Tomás Moro",
       "ht": "Sen Tomás Moro"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Canciller de Inglaterra, humanista cristiano y padre de familia ejemplar. Prefirió entregar su cabeza en el cadalso antes que traicionar la supremacía del Papa y la sagrada voz de su conciencia cristiana.",
+    "es_patronage": "Patrono de los gobernantes, juristas y políticos católicos.",
     "es_prayer": null
   },
   {
@@ -4843,9 +4006,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan de Ávila",
       "ht": "Sen Juan de Ávila"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-05-10",
@@ -4870,9 +4033,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Fisher",
       "ht": "Sen Juan Fisher"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-05-11",
@@ -4881,8 +4044,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa María Goretti",
-      "en": "Saint Maria Goretti",
+      "es": "Santa María Goretti, Virgen y Mártir",
+      "en": "Saint Maria Goretti, Virgin and Martyr",
       "pt": "Santa Maria Goretti",
       "it": "Santa Maria Goretti",
       "fr": "Sainte Maria Goretti",
@@ -4897,8 +4060,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta María Goretti",
       "ht": "Sent María Goretti"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Joven campesina italiana de once años que prefirió sufrir la muerte antes que consentir en mancillar su pureza bautismal. En su agonía perdonó de corazón a su agresor Alessandro Serenelli, alcanzando su conversión sincera.",
+    "es_patronage": "Patrona de las juventudes cristianas, de las adolescentes y de las víctimas de abuso.",
     "es_prayer": null
   },
   {
@@ -4924,9 +4087,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Leopoldo Mandic",
       "ht": "Sen Leopoldo Mandic"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-05-12",
@@ -4951,13 +4114,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Camilo de Lelis",
       "ht": "Sen Camilo de Lelis"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-05-13",
-    "canonical_name": "Beata Maria Virgo de Fatima",
+    "id": "marian-05-13-fatima",
+    "canonical_name": "Nuestra Señora de Fátima",
     "feast_date": "05-13",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -4978,40 +4141,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Gospa Fatimska",
       "ht": "Nòtre-Dam de Fatima"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "marian-05-13-fatima",
-    "canonical_name": "Nuestra Señora de Fátima",
-    "feast_date": "05-13",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "Nuestra Señora de Fátima",
-      "en": "Our Lady of Fátima",
-      "pt": "Nossa Senhora de Fátima",
-      "it": "Nostra Signora di Fatima",
-      "fr": "Notre-Dame de Fátima",
-      "pl": "Matka Boża z Fatimy",
-      "de": "Unsere Liebe Frau von Fatima",
-      "tl": "Mahal na Birhen ng Fatima",
-      "ko": "파티마의 성모 마리아",
-      "vi": "Đức Mẹ Fatima",
-      "ml": "ഫാത്തിമ മാതാവ്",
-      "id": "Bunda Maria dari Fatima",
-      "sw": "Bikira Maria wa Fatima",
-      "hr": "Gospa Fatimska",
-      "ht": "Nòtre-Dam de Fatima"
-    },
     "es_bio": "Apariciones en Cova da Iria a los tres pastorcitos en 1917, pidiendo oración por la conversión del mundo, penitencia y el rezo diario del Rosario.",
     "es_patronage": "Patrona de la paz mundial, del Inmaculado Corazón y de Portugal",
     "es_prayer": "Nuestra Señora de Fátima, Reina del Santísimo Rosario, concede al mundo la paz y la conversión de los pecadores. Amén."
   },
   {
-    "id": "martyrology-05-14",
-    "canonical_name": "Matthias Apostolus (festum)",
+    "id": "saint-05-14-san-mat-as-ap-stol",
+    "canonical_name": "San Matías Apóstol",
     "feast_date": "05-14",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -5032,36 +4168,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Matías, Apóstol",
       "ht": "Sen Matías, Apóstol"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-05-14-san-mat-as-ap-stol",
-    "canonical_name": "San Matías Apóstol",
-    "feast_date": "05-14",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Matías Apóstol",
-      "en": "Saint Matías Apóstol",
-      "pt": "São Matías Apóstol",
-      "it": "San Matías Apóstol",
-      "fr": "Saint Matías Apóstol",
-      "pl": "Święty Matías Apóstol",
-      "de": "Heiliger Matías Apóstol",
-      "tl": "San Matías Apóstol",
-      "ko": "성 Matías Apóstol",
-      "vi": "Thánh Matías Apóstol",
-      "ml": "വിശുദ്ധ Matías Apóstol",
-      "id": "Santo Matías Apóstol",
-      "sw": "Mtakatifu Matías Apóstol",
-      "hr": "Sveti Matías Apóstol",
-      "ht": "Sen Matías Apóstol"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "saint-05-15-isidro-labrador",
@@ -5097,8 +4206,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Buenaventura, Obispo y Doctor",
-      "en": "Saint Bonaventure, Bishop and Doctor",
+      "es": "San Buenaventura, Obispo y Doctor Seráfico",
+      "en": "Saint Bonaventure, Bishop and Seraphic Doctor",
       "pt": "São Boaventura, Bispo e Doutor",
       "it": "San Bonaventura, Dottore",
       "fr": "Saint Bonaventure, Docteur",
@@ -5113,8 +4222,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Buenaventura, Obispo y Doctor",
       "ht": "Sen Buenaventura, Obispo y Doctor"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Cardenal franciscano y pensador insigne del siglo XIII. Concilió admirablemente la suprema sabiduría teológica con el místico amor al Crucificado, guiando la Orden de San Francisco con prudencia y profunda paz interior.",
+    "es_patronage": "Patrono de la Orden Franciscana y protector contra los dolores de entrañas.",
     "es_prayer": null
   },
   {
@@ -5140,9 +4249,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Apolinar de Rávena",
       "ht": "Sen Apolinar de Rávena"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-05-17",
@@ -5167,9 +4276,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Lorenzo de Brindisi",
       "ht": "Sen Lorenzo de Brindisi"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-05-18",
@@ -5178,8 +4287,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Cristina",
-      "en": "Saint Christina",
+      "es": "Santa Cristiana (Nino) de Georgia",
+      "en": "Saint Nino (Christiana) of Georgia",
       "pt": "Santa Cristina",
       "it": "Santa Cristina",
       "fr": "Sainte Christine",
@@ -5194,8 +4303,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Cristina",
       "ht": "Sent Cristina"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Joven cautiva cristiana del siglo IV que con su piedad profunda, curaciones milagrosas y la santa cruz de sarmientos convirtió al rey Mirian III y a la nación georgiana al Evangelio de Cristo.",
+    "es_patronage": "Patrona e iluminadora de Georgia y de las vocaciones misioneras femeninas.",
     "es_prayer": null
   },
   {
@@ -5206,7 +4315,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "image_url": "/images/saint_default.jpg",
     "titles": {
       "es": "San Juan María Vianney (Santo Cura de Ars)",
-      "en": "Saint John Vianney (Cure of Ars)",
+      "en": "Saint John Vianney (The Curé of Ars)",
       "pt": "São João Maria Vianney (Cura d'Ars)",
       "it": "San Giovanni Maria Vianney (Curato d'Ars)",
       "fr": "Saint Jean-Marie Vianney (Curé d'Ars)",
@@ -5221,8 +4330,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan María Vianney (Santo Cura de Ars)",
       "ht": "Sen Juan María Vianney (Santo Cura de Ars)"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Párroco ejemplar de la aldea de Ars en Francia. Con inmensa humildad, profunda penitencia y jornadas interminables en el confesionario, reconcilió a miles de almas con la infinita misericordia del Corazón de Jesús.",
+    "es_patronage": "Patrono universal de los párrocos y de los sacerdotes católicos.",
     "es_prayer": null
   },
   {
@@ -5248,9 +4357,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Bernardino de Siena",
       "ht": "Sen Bernardino de Siena"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-05-20",
@@ -5275,9 +4384,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Sixto II, Papa, y compañeros mártires",
       "ht": "Sen Sixto II, Papa, y compañeros mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-05-21-san-crist-bal-magallanes-y-m-rtires-de-m-xico",
@@ -5302,9 +4411,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cristóbal Magallanes y Mártires de México",
       "ht": "Sen Cristóbal Magallanes y Mártires de México"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-05-21",
@@ -5329,9 +4438,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cayetano de Thiene",
       "ht": "Sen Cayetano de Thiene"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-05-22",
@@ -5356,9 +4465,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa",
       "ht": "Sent Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-05-22-rita-de-casia",
@@ -5410,9 +4519,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Ponciano, Papa, y San Hipólito, Presbítero",
       "ht": "Sen Ponciano, Papa, y San Hipólito, Presbítero"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "marian-05-24-maria-auxiliadora",
@@ -5442,41 +4551,14 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "María Auxilio de los Cristianos, ruega por nosotros y ampáranos en toda adversidad. Amén."
   },
   {
-    "id": "martyrology-05-24",
-    "canonical_name": "Maria Auxilium Christianorum",
-    "feast_date": "05-24",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "María Auxiliadora de los Cristianos",
-      "en": "Mary Help of Christians",
-      "pt": "Nossa Senhora Auxiliadora",
-      "it": "Maria Ausiliatrice",
-      "fr": "Marie Auxiliatrice",
-      "pl": "Wspomożycielki Wiernych",
-      "de": "Maria, Hilfe der Christen",
-      "tl": "Maria Mapag-ampon sa mga Kristiyano",
-      "ko": "María Auxiliadora de los Cristianos",
-      "vi": "María Auxiliadora de los Cristianos",
-      "ml": "María Auxiliadora de los Cristianos",
-      "id": "María Auxiliadora de los Cristianos",
-      "sw": "María Auxiliadora de los Cristianos",
-      "hr": "María Auxiliadora de los Cristianos",
-      "ht": "María Auxiliadora de los Cristianos"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
     "id": "saint-05-25-san-beda-el-venerable",
     "canonical_name": "San Beda el Venerable",
     "feast_date": "05-25",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Beda el Venerable",
-      "en": "Saint Beda el Venerable",
+      "es": "San Beda el Venerable, Doctor de la Iglesia",
+      "en": "Saint Bede the Venerable, Doctor of the Church",
       "pt": "São Beda el Venerable",
       "it": "San Beda el Venerable",
       "fr": "Saint Beda el Venerable",
@@ -5491,8 +4573,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Beda el Venerable",
       "ht": "Sen Beda el Venerable"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Sabio monje anglosajón del siglo VIII en Northumbria. Con mente límpida y piedad orante compuso la Historia Eclesiástica del Pueblo Inglés, transmitiendo la herencia de los Padres de la Iglesia con fidelidad indeleble.",
+    "es_patronage": "Patrono de los historiadores de la Iglesia y de los académicos católicos.",
     "es_prayer": null
   },
   {
@@ -5502,7 +4584,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Esteban de Hungría, Rey",
+      "es": "San Esteban I de Hungría, Rey",
       "en": "Saint Stephen of Hungary, King",
       "pt": "Santo Estêvão da Hungria, Rei",
       "it": "Santo Stefano d'Ungheria, Re",
@@ -5518,8 +4600,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Esteban de Hungría, Rey",
       "ht": "Sen Esteban de Hungría, Rey"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Primer rey de Hungría y apóstol de su nación en el siglo XI. Consagró su corona y su pueblo a la Santísima Virgen María, instaurando la jerarquía eclesial y gobernando con sabia justicia y caridad hacia los pobres.",
+    "es_patronage": "Patrono principal de Hungría, de los reyes y de los gobernantes católicos.",
     "es_prayer": null
   },
   {
@@ -5545,9 +4627,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Felipe Neri",
       "ht": "Sen Felipe Neri"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-05-26-santa-mariana-de-jes-s-de-paredes",
@@ -5572,9 +4654,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Mariana de Jesús de Paredes",
       "ht": "Sent Mariana de Jesús de Paredes"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-05-27-san-agust-n-de-canterbury",
@@ -5599,9 +4681,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Agustín de Canterbury",
       "ht": "Sen Agustín de Canterbury"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "martyrology-05-27",
@@ -5626,9 +4708,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Eudes",
       "ht": "Sen Juan Eudes"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-05-28",
@@ -5653,9 +4735,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Josip Kalasancijski",
       "ht": "Sen Jozèf Kalasans"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-05-29",
@@ -5665,7 +4747,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "image_url": "/images/saint_default.jpg",
     "titles": {
       "es": "San Gregorio Magno, Papa y Doctor de la Iglesia",
-      "en": "Saint Gregory the Great, Pope and Doctor",
+      "en": "Saint Gregory the Great, Pope and Doctor of the Church",
       "pt": "São Gregório Magno, Papa e Doutor",
       "it": "San Gregorio Magno, Papa e Dottore",
       "fr": "Saint Grégoire le Grand, Pape et Docteur",
@@ -5680,8 +4762,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Gregorio Magno, Papa y Doctor de la Iglesia",
       "ht": "Sen Gregorio Magno, Papa y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje benedictino y Papa en el siglo VI. Se autodenominó siervo de los siervos de Dios, reformó la liturgia romana, impulsó el canto litúrgico y envió a San Agustín de Canterbury a evangelizar las islas británicas.",
+    "es_patronage": "Patrono de los cantores, músicos, liturgistas y maestros de escuela.",
     "es_prayer": null
   },
   {
@@ -5707,9 +4789,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Crisóstomo, Obispo y Doctor de la Iglesia",
       "ht": "Sen Juan Crisóstomo, Obispo y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-05-31",
@@ -5734,9 +4816,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "La Visitación de la Santísima Virgen María",
       "ht": "La Visitación de la Santísima Virgen María"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-06-01",
@@ -5761,9 +4843,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Justino, Mártir",
       "ht": "Sen Justino, Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-06-02",
@@ -5788,9 +4870,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Roberto Belarmino, Obispo y Doctor de la Iglesia",
       "ht": "Sen Roberto Belarmino, Obispo y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-06-02-santos-marcelino-y-pedro",
@@ -5815,13 +4897,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Marcelino y Pedro",
       "ht": "Sen Marcelino y Pedro"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-06-03",
-    "canonical_name": "Carolus Lwanga et socii",
+    "id": "saint-06-03-carlos-lwanga",
+    "canonical_name": "San Carlos Lwanga y Mártires de Uganda",
     "feast_date": "06-03",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -5841,33 +4923,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu Carlos Lwanga y compañeros mártires de Uganda",
       "hr": "Sveti Carlos Lwanga y compañeros mártires de Uganda",
       "ht": "Sen Carlos Lwanga y compañeros mártires de Uganda"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-06-03-carlos-lwanga",
-    "canonical_name": "San Carlos Lwanga y Mártires de Uganda",
-    "feast_date": "06-03",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Carlos Lwanga y Compañeros Mártires de Uganda",
-      "en": "Saint Carlos Lwanga y Compañeros Mártires de Uganda",
-      "pt": "São Carlos Lwanga y Compañeros Mártires de Uganda",
-      "it": "San Carlos Lwanga y Compañeros Mártires de Uganda",
-      "fr": "Saint Carlos Lwanga y Compañeros Mártires de Uganda",
-      "pl": "Święty Carlos Lwanga y Compañeros Mártires de Uganda",
-      "de": "Heiliger Carlos Lwanga y Compañeros Mártires de Uganda",
-      "tl": "San Carlos Lwanga y Compañeros Mártires de Uganda",
-      "ko": "성 Carlos Lwanga y Compañeros Mártires de Uganda",
-      "vi": "Thánh Carlos Lwanga y Compañeros Mártires de Uganda",
-      "ml": "വിശുദ്ധ Carlos Lwanga y Compañeros Mártires de Uganda",
-      "id": "Santo Carlos Lwanga y Compañeros Mártires de Uganda",
-      "sw": "Mtakatifu Carlos Lwanga y Compañeros Mártires de Uganda",
-      "hr": "Sveti Carlos Lwanga y Compañeros Mártires de Uganda",
-      "ht": "Sen Carlos Lwanga y Compañeros Mártires de Uganda"
     },
     "es_bio": "Jóvenes catequistas y cortesanos quemados vivos en Namugongo (1886) por su fidelidad a la castidad y a la fe cristiana.",
     "es_patronage": "Patronos de África, de la juventud africana y de la Acción Católica",
@@ -5896,9 +4951,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Jenaro de Nápoles, Obispo y Mártir",
       "ht": "Sen Jenaro de Nápoles, Obispo y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-06-05",
@@ -5923,9 +4978,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Bonifacio, Obispo y Mártir, Apóstol de Alemania",
       "ht": "Sen Bonifacio, Obispo y Mártir, Apóstol de Alemania"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "saint-06-06-san-marcelino-champagnat",
@@ -5950,9 +5005,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Marcelino Champagnat",
       "ht": "Sen Marcelino Champagnat"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-06-06",
@@ -5977,9 +5032,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Andrés Kim Taegŏn y compañeros mártires de Corea",
       "ht": "Sen Andrés Kim Taegŏn y compañeros mártires de Corea"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-06-07",
@@ -6004,9 +5059,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cosme y San Damián, Mártires",
       "ht": "Sen Cosme y San Damián, Mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-06-08",
@@ -6031,9 +5086,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Wenceslao, Mártir, Patrono de Bohemia",
       "ht": "Sen Wenceslao, Mártir, Patrono de Bohemia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-06-09-san-efr-n-de-siria",
@@ -6058,9 +5113,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Efrén de Siria",
       "ht": "Sen Efrén de Siria"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-06-09",
@@ -6085,9 +5140,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Bruno, Fundador de los Cartujos",
       "ht": "Sen Bruno, Fundador de los Cartujos"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-06-10",
@@ -6112,13 +5167,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Dionisio de París, Obispo y Mártir",
       "ht": "Sen Dionisio de París, Obispo y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Primer obispo de París y protomártir de Francia en el siglo III. Anunció con celo ardiente el Evangelio en las Galias y selló su fidelidad a Cristo con su sangre en la colina de Montmartre.",
+    "es_patronage": "Patrono de París, de Francia y protector contra los dolores de cabeza.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-06-11",
-    "canonical_name": "Barnabas Apostolus",
+    "id": "saint-06-11-san-bernab-ap-stol",
+    "canonical_name": "San Bernabé Apóstol",
     "feast_date": "06-11",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -6139,36 +5194,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Bernabé, Apóstol",
       "ht": "Sen Bernabé, Apóstol"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-06-11-san-bernab-ap-stol",
-    "canonical_name": "San Bernabé Apóstol",
-    "feast_date": "06-11",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Bernabé Apóstol",
-      "en": "Saint Bernabé Apóstol",
-      "pt": "São Bernabé Apóstol",
-      "it": "San Bernabé Apóstol",
-      "fr": "Saint Bernabé Apóstol",
-      "pl": "Święty Bernabé Apóstol",
-      "de": "Heiliger Bernabé Apóstol",
-      "tl": "San Bernabé Apóstol",
-      "ko": "성 Bernabé Apóstol",
-      "vi": "Thánh Bernabé Apóstol",
-      "ml": "വിശുദ്ധ Bernabé Apóstol",
-      "id": "Santo Bernabé Apóstol",
-      "sw": "Mtakatifu Bernabé Apóstol",
-      "hr": "Sveti Bernabé Apóstol",
-      "ht": "Sen Bernabé Apóstol"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "martyrology-06-12",
@@ -6193,9 +5221,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Calixto I, Papa y Mártir",
       "ht": "Sen Calixto I, Papa y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-06-13",
@@ -6220,9 +5248,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Antonio de Padua, Doctor de la Iglesia",
       "ht": "Sen Antonio de Padua, Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-06-13-antonio-de-padua",
@@ -6274,9 +5302,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pablo de la Cruz, Fundador de los Pasionistas",
       "ht": "Sen Pablo de la Cruz, Fundador de los Pasionistas"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-06-15",
@@ -6301,9 +5329,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Antonio María Claret, Obispo",
       "ht": "Sen Antonio María Claret, Obispo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-06-16",
@@ -6328,9 +5356,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Isabel de Portugal, Reina",
       "ht": "Sent Isabel de Portugal, Reina"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-06-17",
@@ -6339,8 +5367,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Columba",
-      "en": "Saint Columba",
+      "es": "San Columba de Iona (Colum Cille), Abad",
+      "en": "Saint Columba of Iona, Abbot",
       "pt": "São Columba",
       "it": "San Colomba",
       "fr": "Saint Colomba",
@@ -6355,8 +5383,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Columba",
       "ht": "Sen Columba"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje misionero irlandés del siglo VI que fundó la célebre abadía de Iona en Escocia. Desde allí irradió el Evangelio a los pictos y escotos, convirtiéndose en pilar de la civilización y la fe celta.",
+    "es_patronage": "Patrono de Escocia, de Irlanda y protector contra las inundaciones.",
     "es_prayer": null
   },
   {
@@ -6382,19 +5410,19 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Gregorio Barbarigo",
       "ht": "San Gregorio Barbarigo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-06-19-san-romualdo-abad",
     "canonical_name": "San Romualdo, Abad",
     "feast_date": "06-19",
-    "category": "doctor",
+    "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
       "es": "San Romualdo, Abad",
-      "en": "Saint Romualdo, Abad",
+      "en": "Saint Romuald, Abbot",
       "pt": "São Romualdo, Abad",
       "it": "San Romualdo, Abad",
       "fr": "Saint Romualdo, Abad",
@@ -6409,8 +5437,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Romualdo, Abad",
       "ht": "Sen Romualdo, Abad"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Noble italiano del siglo XI que abrazó la vida eremítica y fundó la Orden de los Camaldulenses. Convocó a los monjes al recogimiento solitario en Dios, uniendo la austeridad cenobítica con la contemplación mística continua.",
+    "es_patronage": "Patrono de los ermitaños, contemplativos y de la Orden Camaldulense.",
     "es_prayer": null
   },
   {
@@ -6420,8 +5448,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Cirilo",
-      "en": "Saint Cyril",
+      "es": "San Cirilo de Alejandría, Obispo y Doctor de la Iglesia",
+      "en": "Saint Cyril of Alexandria, Bishop and Doctor of the Church",
       "pt": "São Cirilo",
       "it": "San Cirillo",
       "fr": "Saint Cyrille",
@@ -6436,8 +5464,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cirilo",
       "ht": "Sen Cirilo"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Patriarca de Alejandría en el siglo V y firme defensor de la maternidad divina de María (Theotokos) en el Concilio de Éfeso. Su magisterio luminoso proclamó la unión hipostática del Verbo eterno hecho carne.",
+    "es_patronage": "Patrono de los teólogos marianos y doctor de la Encarnación.",
     "es_prayer": null
   },
   {
@@ -6447,8 +5475,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Gregorio Magno",
-      "en": "Saint Gregory the Great",
+      "es": "San Gregorio de Narek, Monje y Doctor de la Iglesia",
+      "en": "Saint Gregory of Narek, Monk and Doctor of the Church",
       "pt": "São Gregório Magno",
       "it": "San Gregorio Magno",
       "fr": "Saint Grégoire le Grand",
@@ -6463,13 +5491,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Gregorio Magno",
       "ht": "Sen Gregorio Magno"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje y poeta místico armenio del siglo X. En su insigne Libro de las Lamentaciones derramó su corazón en oración contrita, convirtiéndose en cumbre de la espiritualidad armenia y heraldo de la gracia divina.",
+    "es_patronage": "Patrono de la paz espiritual y de la Iglesia apostólica y católica armenia.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-06-21",
-    "canonical_name": "Aloisius Gonzaga",
+    "id": "saint-06-21-san-luis-gonzaga",
+    "canonical_name": "San Luis Gonzaga",
     "feast_date": "06-21",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -6490,36 +5518,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Luis Gonzaga",
       "ht": "Sen Luis Gonzaga"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-06-21-san-luis-gonzaga",
-    "canonical_name": "San Luis Gonzaga",
-    "feast_date": "06-21",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Luis Gonzaga",
-      "en": "Saint Luis Gonzaga",
-      "pt": "São Luis Gonzaga",
-      "it": "San Luis Gonzaga",
-      "fr": "Saint Luis Gonzaga",
-      "pl": "Święty Luis Gonzaga",
-      "de": "Heiliger Luis Gonzaga",
-      "tl": "San Luis Gonzaga",
-      "ko": "성 Luis Gonzaga",
-      "vi": "Thánh Luis Gonzaga",
-      "ml": "വിശുദ്ധ Luis Gonzaga",
-      "id": "Santo Luis Gonzaga",
-      "sw": "Mtakatifu Luis Gonzaga",
-      "hr": "Sveti Luis Gonzaga",
-      "ht": "Sen Luis Gonzaga"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-06-22",
@@ -6528,8 +5529,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Beda el Venerable",
-      "en": "Saint Bede the Venerable",
+      "es": "San Beda el Venerable, Sacerdote y Doctor de la Iglesia",
+      "en": "Saint Bede the Venerable, Priest and Doctor of the Church",
       "pt": "São Beda, o Venerável",
       "it": "San Beda il Venerabile",
       "fr": "Saint Bède le Vénérable",
@@ -6544,8 +5545,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Beda el Venerable",
       "ht": "Sen Beda el Venerable"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje benedictino anglosajón del siglo VIII en el monasterio de Jarrow. Padre de la historia inglesa y eminente comentarista de la Sagrada Escritura, dedicó su existencia a aprender, enseñar y orar en paz monástica.",
+    "es_patronage": "Patrono de los historiadores de la Iglesia, escritores y eruditos católicos.",
     "es_prayer": null
   },
   {
@@ -6571,9 +5572,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Tomás Moro y San Juan Fisher",
       "ht": "Sen Tomás Moro y San Juan Fisher"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-06-23",
@@ -6582,8 +5583,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santo Tomás Moro",
-      "en": "Saint Thomas More",
+      "es": "Santo Tomás Moro, Mártir",
+      "en": "Saint Thomas More, Martyr",
       "pt": "São Tomás More",
       "it": "San Tommaso Moro",
       "fr": "Saint Thomas More",
@@ -6598,8 +5599,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Tomás Moro",
       "ht": "Sen Tomás Moro"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Canciller de Inglaterra, humanista cristiano y padre de familia ejemplar. Prefirió entregar su cabeza en el cadalso antes que traicionar la supremacía del Papa y la sagrada voz de su conciencia cristiana.",
+    "es_patronage": "Patrono de los gobernantes, juristas y políticos católicos.",
     "es_prayer": null
   },
   {
@@ -6630,33 +5631,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "San Juan Bautista, voz que clama en el desierto, allana los caminos del Señor en nuestros corazones. Amén."
   },
   {
-    "id": "martyrology-06-24",
-    "canonical_name": "Nativitas Sancti Ioannis Baptistae",
-    "feast_date": "06-24",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Natividad de San Juan Bautista",
-      "en": "Nativity of Saint John the Baptist",
-      "pt": "Natividade de São João Batista",
-      "it": "Natività di San Giovanni Battista",
-      "fr": "Nativité de Saint Jean-Baptiste",
-      "pl": "Narodzenie Świętego Jana Chrzciciela",
-      "de": "Geburt des Hl. Johannes des Täufers",
-      "tl": "Kapanganakan ni San Juan Bautista",
-      "ko": "Natividad de San Juan Bautista",
-      "vi": "Natividad de San Juan Bautista",
-      "ml": "Natividad de San Juan Bautista",
-      "id": "Natividad de San Juan Bautista",
-      "sw": "Natividad de San Juan Bautista",
-      "hr": "Natividad de San Juan Bautista",
-      "ht": "Natividad de San Juan Bautista"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
     "id": "martyrology-06-25",
     "canonical_name": "Sanctus Ioannes Fisher",
     "feast_date": "06-25",
@@ -6679,9 +5653,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Fisher",
       "ht": "Sen Juan Fisher"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-06-26",
@@ -6706,13 +5680,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Josemaría Escrivá",
       "ht": "San Josemaría Escrivá"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
-    "id": "martyrology-06-27",
-    "canonical_name": "Beata Maria Virgo de Perpetuo Succursu",
+    "id": "marian-06-27-perpetuo-socorro",
+    "canonical_name": "Nuestra Señora del Perpetuo Socorro",
     "feast_date": "06-27",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -6733,40 +5707,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Majka Božja od Neprestane Pomoći",
       "ht": "Nòtredam de Sekou"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "marian-06-27-perpetuo-socorro",
-    "canonical_name": "Nuestra Señora del Perpetuo Socorro",
-    "feast_date": "06-27",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "Nuestra Señora del Perpetuo Socorro",
-      "en": "Our Lady of Perpetual Help",
-      "pt": "Nossa Senhora do Perpétuo Socorro",
-      "it": "Nostra Signora del Perpetuo Soccorso",
-      "fr": "Notre-Dame du Perpétuel Secours",
-      "pl": "Matka Boża Nieustającej Pomocy",
-      "de": "Unsere Liebe Frau von der Immerwährenden Hilfe",
-      "tl": "Ina ng Laging Saklolo",
-      "ko": "도움의 성모",
-      "vi": "Đức Mẹ Hằng Cứu Giúp",
-      "ml": "നിത്യസഹായ മാതാവ്",
-      "id": "Bunda Maria Penolong Abadi",
-      "sw": "Bikira Maria wa Msaada",
-      "hr": "Majka Božja od Neprestane Pomoći",
-      "ht": "Nòtredam de Sekou"
-    },
     "es_bio": "Célebre icono bizantino custodiado por los redentoristas en Roma, donde el Niño Jesús contempla los instrumentos de la Pasión en brazos de su Madre.",
     "es_patronage": "Patrona de Haití, de los misioneros redentoristas y auxilio en las tribulaciones",
     "es_prayer": "Madre del Perpetuo Socorro, acude en nuestro auxilio en toda necesidad del alma y del cuerpo. Amén."
   },
   {
-    "id": "martyrology-06-28",
-    "canonical_name": "Irenaeus Lugdunensis",
+    "id": "saint-06-28-san-ireneo-de-lyon",
+    "canonical_name": "San Ireneo de Lyon",
     "feast_date": "06-28",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -6787,40 +5734,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Ireneo de Lyon, Obispo, Mártir y Doctor de la Iglesia",
       "ht": "Sen Ireneo de Lyon, Obispo, Mártir y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
-    "id": "saint-06-28-san-ireneo-de-lyon",
-    "canonical_name": "San Ireneo de Lyon",
-    "feast_date": "06-28",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Ireneo de Lyon",
-      "en": "Saint Ireneo de Lyon",
-      "pt": "Santo Ireneo de Lyon",
-      "it": "San Ireneo de Lyon",
-      "fr": "Saint Ireneo de Lyon",
-      "pl": "Święty Ireneo de Lyon",
-      "de": "Heiliger Ireneo de Lyon",
-      "tl": "San Ireneo de Lyon",
-      "ko": "성 Ireneo de Lyon",
-      "vi": "Thánh Ireneo de Lyon",
-      "ml": "വിശുദ്ധ Ireneo de Lyon",
-      "id": "Santo Ireneo de Lyon",
-      "sw": "Mtakatifu Ireneo de Lyon",
-      "hr": "Sveti Ireneo de Lyon",
-      "ht": "Sen Ireneo de Lyon"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-06-29",
-    "canonical_name": "Petrus et Paulus, Apostoli",
+    "id": "saint-06-29-pedro-y-pablo",
+    "canonical_name": "Santos Pedro y Pablo, Apóstoles",
     "feast_date": "06-29",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -6840,33 +5760,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Solemnidad de San Pedro y San Pablo, Apóstoles",
       "hr": "Solemnidad de San Pedro y San Pablo, Apóstoles",
       "ht": "Solemnidad de San Pedro y San Pablo, Apóstoles"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-06-29-pedro-y-pablo",
-    "canonical_name": "Santos Pedro y Pablo, Apóstoles",
-    "feast_date": "06-29",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santos Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "en": "Saints Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "pt": "Santos Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "it": "Santi Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "fr": "Saints Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "pl": "Święci Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "de": "Heilige Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "tl": "Mga Banal na Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "ko": "성 Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "vi": "Các Thánh Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "ml": "വിശുദ്ധർ Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "id": "Para Kudus Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "sw": "Watakatifu Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "hr": "Sveti Pedro y Pablo, Apóstoles (Solemnidad del Papa)",
-      "ht": "Sen Pedro y Pablo, Apóstoles (Solemnidad del Papa)"
     },
     "es_bio": "Columnas de la Iglesia que regaron con su sangre el suelo de Roma: Pedro la Roca de la fe y Pablo el Apóstol de las naciones.",
     "es_patronage": "Patronos de Roma, de la Sede Apostólica y de la unidad eclesial",
@@ -6895,9 +5788,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Camilo de Lelis",
       "ht": "Sen Camilo de Lelis"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-07-01",
@@ -6906,8 +5799,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Buenaventura, Obispo y Doctor",
-      "en": "Saint Bonaventure, Bishop and Doctor",
+      "es": "San Buenaventura, Obispo y Doctor Seráfico",
+      "en": "Saint Bonaventure, Bishop and Seraphic Doctor",
       "pt": "São Boaventura, Bispo e Doutor",
       "it": "San Bonaventura, Dottore",
       "fr": "Saint Bonaventure, Docteur",
@@ -6922,8 +5815,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Buenaventura, Obispo y Doctor",
       "ht": "Sen Buenaventura, Obispo y Doctor"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Cardenal franciscano y pensador insigne del siglo XIII. Concilió admirablemente la suprema sabiduría teológica con el místico amor al Crucificado, guiando la Orden de San Francisco con prudencia y profunda paz interior.",
+    "es_patronage": "Patrono de la Orden Franciscana y protector contra los dolores de entrañas.",
     "es_prayer": null
   },
   {
@@ -6949,9 +5842,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Apolinar de Rávena",
       "ht": "Sen Apolinar de Rávena"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-07-03-tomas-apostol",
@@ -6981,33 +5874,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "Santo Tomás Apóstol, alcánzanos proclamar con profunda fe: ¡Señor mío y Dios mío! Amén."
   },
   {
-    "id": "martyrology-07-03",
-    "canonical_name": "Thomas Apostolus",
-    "feast_date": "07-03",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santo Tomás, Apóstol",
-      "en": "Saint Thomas, Apostle",
-      "pt": "São Tomé, Apóstolo",
-      "it": "San Tommaso, Apostolo",
-      "fr": "Saint Thomas, Apôtre",
-      "pl": "Święty Tomasz Apostoł",
-      "de": "Hl. Thomas, Apostel",
-      "tl": "Santo Tomas, Apostol",
-      "ko": "성 Tomás, Apóstol",
-      "vi": "Thánh Tomás, Apóstol",
-      "ml": "വിശുദ്ധ Tomás, Apóstol",
-      "id": "Santo Tomás, Apóstol",
-      "sw": "Mtakatifu Tomás, Apóstol",
-      "hr": "Sveti Tomás, Apóstol",
-      "ht": "Sen Tomás, Apóstol"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
     "id": "martyrology-07-04",
     "canonical_name": "Sanctus Laurentius de Brundusio",
     "feast_date": "07-04",
@@ -7030,9 +5896,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Lorenzo de Brindisi",
       "ht": "Sen Lorenzo de Brindisi"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-07-04-santa-isabel-de-portugal",
@@ -7057,9 +5923,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Isabel de Portugal",
       "ht": "Sent Isabel de Portugal"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-07-05-san-antonio-mar-a-zaccaria",
@@ -7084,9 +5950,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Antonio María Zaccaria",
       "ht": "Sen Antonio María Zaccaria"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-07-05",
@@ -7095,8 +5961,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Cristina",
-      "en": "Saint Christina",
+      "es": "Santa Cristiana (Nino) de Georgia",
+      "en": "Saint Nino (Christiana) of Georgia",
       "pt": "Santa Cristina",
       "it": "Santa Cristina",
       "fr": "Sainte Christine",
@@ -7111,8 +5977,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Cristina",
       "ht": "Sent Cristina"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Joven cautiva cristiana del siglo IV que con su piedad profunda, curaciones milagrosas y la santa cruz de sarmientos convirtió al rey Mirian III y a la nación georgiana al Evangelio de Cristo.",
+    "es_patronage": "Patrona e iluminadora de Georgia y de las vocaciones misioneras femeninas.",
     "es_prayer": null
   },
   {
@@ -7123,7 +5989,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "image_url": "/images/saint_default.jpg",
     "titles": {
       "es": "San Juan María Vianney (Santo Cura de Ars)",
-      "en": "Saint John Vianney (Cure of Ars)",
+      "en": "Saint John Vianney (The Curé of Ars)",
       "pt": "São João Maria Vianney (Cura d'Ars)",
       "it": "San Giovanni Maria Vianney (Curato d'Ars)",
       "fr": "Saint Jean-Marie Vianney (Curé d'Ars)",
@@ -7138,8 +6004,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan María Vianney (Santo Cura de Ars)",
       "ht": "Sen Juan María Vianney (Santo Cura de Ars)"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Párroco ejemplar de la aldea de Ars en Francia. Con inmensa humildad, profunda penitencia y jornadas interminables en el confesionario, reconcilió a miles de almas con la infinita misericordia del Corazón de Jesús.",
+    "es_patronage": "Patrono universal de los párrocos y de los sacerdotes católicos.",
     "es_prayer": null
   },
   {
@@ -7149,8 +6015,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa María Goretti",
-      "en": "Saint María Goretti",
+      "es": "Santa María Goretti, Virgen y Mártir",
+      "en": "Saint Maria Goretti, Virgin and Martyr",
       "pt": "Santa María Goretti",
       "it": "Santa María Goretti",
       "fr": "Sainte María Goretti",
@@ -7165,8 +6031,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta María Goretti",
       "ht": "Sent María Goretti"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Joven campesina italiana de once años que prefirió sufrir la muerte antes que consentir en mancillar su pureza bautismal. En su agonía perdonó de corazón a su agresor Alessandro Serenelli, alcanzando su conversión sincera.",
+    "es_patronage": "Patrona de las juventudes cristianas, de las adolescentes y de las víctimas de abuso.",
     "es_prayer": null
   },
   {
@@ -7192,9 +6058,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Sixto II, Papa, y compañeros mártires",
       "ht": "Sen Sixto II, Papa, y compañeros mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-07-08",
@@ -7219,9 +6085,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cayetano de Thiene",
       "ht": "Sen Cayetano de Thiene"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "marian-07-09-chiquinquira",
@@ -7273,9 +6139,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa",
       "ht": "Sent Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-07-10",
@@ -7300,13 +6166,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Ponciano, Papa, y San Hipólito, Presbítero",
       "ht": "Sen Ponciano, Papa, y San Hipólito, Presbítero"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-07-11",
-    "canonical_name": "Benedictus Nursinus",
+    "id": "saint-07-11-benito-de-nursia",
+    "canonical_name": "San Benito de Nursia",
     "feast_date": "07-11",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -7327,33 +6193,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Benito de Nursia, Abad, Patrono Principal de Europa",
       "ht": "Sen Benito de Nursia, Abad, Patrono Principal de Europa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-07-11-benito-de-nursia",
-    "canonical_name": "San Benito de Nursia",
-    "feast_date": "07-11",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Benito de Nursia, Abad (Patrono de Europa)",
-      "en": "Saint Benito de Nursia, Abad (Patrono de Europa)",
-      "pt": "São Benito de Nursia, Abad (Patrono de Europa)",
-      "it": "San Benito de Nursia, Abad (Patrono de Europa)",
-      "fr": "Saint Benito de Nursia, Abad (Patrono de Europa)",
-      "pl": "Święty Benito de Nursia, Abad (Patrono de Europa)",
-      "de": "Heiliger Benito de Nursia, Abad (Patrono de Europa)",
-      "tl": "San Benito de Nursia, Abad (Patrono de Europa)",
-      "ko": "성 Benito de Nursia, Abad (Patrono de Europa)",
-      "vi": "Thánh Benito de Nursia, Abad (Patrono de Europa)",
-      "ml": "വിശുദ്ധ Benito de Nursia, Abad (Patrono de Europa)",
-      "id": "Santo Benito de Nursia, Abad (Patrono de Europa)",
-      "sw": "Mtakatifu Benito de Nursia, Abad (Patrono de Europa)",
-      "hr": "Sveti Benito de Nursia, Abad (Patrono de Europa)",
-      "ht": "Sen Benito de Nursia, Abad (Patrono de Europa)"
-    },
     "es_bio": "Padre del monacato occidental, fundador de Montecassino y creador de la regla Ora et Labora (Ora y Trabaja).",
     "es_patronage": "Patrono principal de Europa, de los exorcistas y protector contra el maligno",
     "es_prayer": "Crux Sacra Sit Mihi Lux. San Benito bendito, aleja de nosotros todo mal y guíanos en el amor a Cristo. Amén."
@@ -7365,7 +6204,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Esteban de Hungría, Rey",
+      "es": "San Esteban I de Hungría, Rey",
       "en": "Saint Stephen of Hungary, King",
       "pt": "Santo Estêvão da Hungria, Rei",
       "it": "Santo Stefano d'Ungheria, Re",
@@ -7381,8 +6220,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Esteban de Hungría, Rey",
       "ht": "Sen Esteban de Hungría, Rey"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Primer rey de Hungría y apóstol de su nación en el siglo XI. Consagró su corona y su pueblo a la Santísima Virgen María, instaurando la jerarquía eclesial y gobernando con sabia justicia y caridad hacia los pobres.",
+    "es_patronage": "Patrono principal de Hungría, de los reyes y de los gobernantes católicos.",
     "es_prayer": null
   },
   {
@@ -7408,9 +6247,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Eudes",
       "ht": "Sen Juan Eudes"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-07-13-santa-teresa-de-los-andes",
@@ -7435,9 +6274,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Teresa de los Andes",
       "ht": "Sent Teresa de los Andes"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-07-14-san-camilo-de-lelis",
@@ -7462,9 +6301,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Camilo de Lelis",
       "ht": "Sen Camilo de Lelis"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-07-14",
@@ -7489,9 +6328,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Josip Kalasancijski",
       "ht": "Sen Jozèf Kalasans"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-07-15-san-buenaventura",
@@ -7516,9 +6355,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Buenaventura",
       "ht": "Sen Buenaventura"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-07-15",
@@ -7528,7 +6367,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "image_url": "/images/saint_default.jpg",
     "titles": {
       "es": "San Gregorio Magno, Papa y Doctor de la Iglesia",
-      "en": "Saint Gregory the Great, Pope and Doctor",
+      "en": "Saint Gregory the Great, Pope and Doctor of the Church",
       "pt": "São Gregório Magno, Papa e Doutor",
       "it": "San Gregorio Magno, Papa e Dottore",
       "fr": "Saint Grégoire le Grand, Pape et Docteur",
@@ -7543,8 +6382,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Gregorio Magno, Papa y Doctor de la Iglesia",
       "ht": "Sen Gregorio Magno, Papa y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje benedictino y Papa en el siglo VI. Se autodenominó siervo de los siervos de Dios, reformó la liturgia romana, impulsó el canto litúrgico y envió a San Agustín de Canterbury a evangelizar las islas británicas.",
+    "es_patronage": "Patrono de los cantores, músicos, liturgistas y maestros de escuela.",
     "es_prayer": null
   },
   {
@@ -7570,9 +6409,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Gospa od Monte Carmelo (Virgen del Carmen)",
       "ht": "Nòtredam de Monte Carmelo (Virgen del Carmen)"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "marian-07-16-carmen",
@@ -7624,9 +6463,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Crisóstomo, Obispo y Doctor de la Iglesia",
       "ht": "Sen Juan Crisóstomo, Obispo y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-07-18",
@@ -7651,9 +6490,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Federico de Utrecht",
       "ht": "San Federico de Utrecht"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-07-19",
@@ -7678,19 +6517,19 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Arsenio el Grande",
       "ht": "San Arsenio el Grande"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-07-20-san-el-as-profeta",
     "canonical_name": "San Elías Profeta",
     "feast_date": "07-20",
-    "category": "doctor",
+    "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Elías Profeta",
-      "en": "Saint Elías Profeta",
+      "es": "San Elías, Profeta",
+      "en": "Saint Elijah, Prophet",
       "pt": "Santo Elías Profeta",
       "it": "San Elías Profeta",
       "fr": "Saint Elías Profeta",
@@ -7705,8 +6544,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Elías Profeta",
       "ht": "Sen Elías Profeta"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Gran profeta del Antiguo Testamento que defendió el culto al único Dios vivo en el monte Carmelo frente a los ídolos de Baal. Con espíritu de fuego y oración contemplativa es padre espiritual de la Orden del Carmen.",
+    "es_patronage": "Patrono del Carmelo y protector en tiempos de sequía y tormentas.",
     "es_prayer": null
   },
   {
@@ -7732,9 +6571,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Andrés Kim Taegŏn y compañeros mártires de Corea",
       "ht": "Sen Andrés Kim Taegŏn y compañeros mártires de Corea"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-07-21-san-lorenzo-de-brindisi",
@@ -7759,9 +6598,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Lorenzo de Brindisi",
       "ht": "Sen Lorenzo de Brindisi"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-07-21",
@@ -7786,13 +6625,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cosme y San Damián, Mártires",
       "ht": "Sen Cosme y San Damián, Mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-07-22",
-    "canonical_name": "Maria Magdalena",
+    "id": "saint-07-22-maria-magdalena",
+    "canonical_name": "Santa María Magdalena",
     "feast_date": "07-22",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -7812,33 +6651,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu María Magdalena, Apóstol de los Apóstoles",
       "hr": "Sveta María Magdalena, Apóstol de los Apóstoles",
       "ht": "Sent María Magdalena, Apóstol de los Apóstoles"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-07-22-maria-magdalena",
-    "canonical_name": "Santa María Magdalena",
-    "feast_date": "07-22",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa María Magdalena (Apóstol de los Apóstoles)",
-      "en": "Saint María Magdalena (Apóstol de los Apóstoles)",
-      "pt": "Santa María Magdalena (Apóstol de los Apóstoles)",
-      "it": "Santa María Magdalena (Apóstol de los Apóstoles)",
-      "fr": "Sainte María Magdalena (Apóstol de los Apóstoles)",
-      "pl": "Święta María Magdalena (Apóstol de los Apóstoles)",
-      "de": "Heilige María Magdalena (Apóstol de los Apóstoles)",
-      "tl": "Santa María Magdalena (Apóstol de los Apóstoles)",
-      "ko": "성녀 María Magdalena (Apóstol de los Apóstoles)",
-      "vi": "Thánh María Magdalena (Apóstol de los Apóstoles)",
-      "ml": "വിശുദ്ധ María Magdalena (Apóstol de los Apóstoles)",
-      "id": "Santa María Magdalena (Apóstol de los Apóstoles)",
-      "sw": "Mtakatifu María Magdalena (Apóstol de los Apóstoles)",
-      "hr": "Sveta María Magdalena (Apóstol de los Apóstoles)",
-      "ht": "Sent María Magdalena (Apóstol de los Apóstoles)"
     },
     "es_bio": "Primera testigo presencial de la Resurrección del Señor, enviada por Cristo a proclamar a los apóstoles: ¡He visto al Señor!",
     "es_patronage": "Patrona de los penitentes, de las mujeres cristianas y de los contemplativos",
@@ -7867,19 +6679,19 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Wenceslao, Mártir, Patrono de Bohemia",
       "ht": "Sen Wenceslao, Mártir, Patrono de Bohemia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-07-23-santa-br-gida-de-suecia",
     "canonical_name": "Santa Brígida de Suecia",
     "feast_date": "07-23",
-    "category": "doctor",
+    "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Brígida de Suecia",
-      "en": "Saint Brígida de Suecia",
+      "es": "Santa Brígida de Suecia, Religiosa y Copatrona de Europa",
+      "en": "Saint Bridget of Sweden, Religious and Co-Patroness of Europe",
       "pt": "Santa Brígida de Suecia",
       "it": "Santa Brígida de Suecia",
       "fr": "Sainte Brígida de Suecia",
@@ -7894,8 +6706,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Brígida de Suecia",
       "ht": "Sent Brígida de Suecia"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Madre de familia virtuosa y mística fundadora de la Orden del Santísimo Salvador. Guiada por conmovedoras revelaciones de la Pasión de Cristo, peregrinó a Roma e intercedió por la paz y el regreso del Papa a la Urbe.",
+    "es_patronage": "Copatrona de Europa, patrona de Suecia y de las viudas cristianas.",
     "es_prayer": null
   },
   {
@@ -7921,13 +6733,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Bruno, Fundador de los Cartujos",
       "ht": "Sen Bruno, Fundador de los Cartujos"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-07-25",
-    "canonical_name": "Iacobus Maior, Apostolus",
+    "id": "saint-07-25-santiago-apostol",
+    "canonical_name": "Santiago el Mayor, Apóstol",
     "feast_date": "07-25",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -7948,40 +6760,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Santiago Apóstol, El Mayor, Patrono de España",
       "ht": "Santiago Apóstol, El Mayor, Patrono de España"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-07-25-santiago-apostol",
-    "canonical_name": "Santiago el Mayor, Apóstol",
-    "feast_date": "07-25",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "en": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "pt": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "it": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "fr": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "pl": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "de": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "tl": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "ko": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "vi": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "ml": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "id": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "sw": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "hr": "Santiago el Mayor, Apóstol (El Hijo del Trueno)",
-      "ht": "Santiago el Mayor, Apóstol (El Hijo del Trueno)"
-    },
     "es_bio": "Uno de los tres apóstoles íntimos de Jesús, primer apóstol mártir y heraldo de la fe en la península ibérica.",
     "es_patronage": "Patrono de España, de Galicia, de los peregrinos del Camino de Santiago y de los jinetes",
     "es_prayer": "Santo Apóstol Santiago, acompaña a los peregrinos de la fe y custodia a nuestros pueblos. Amén."
   },
   {
-    "id": "martyrology-07-26",
-    "canonical_name": "Ioachim et Anna",
+    "id": "saint-07-26-san-joaqu-n-y-santa-ana",
+    "canonical_name": "San Joaquín y Santa Ana",
     "feast_date": "07-26",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -8002,36 +6787,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Joaquín y Ana, Padres de la Santísima Virgen María",
       "ht": "Sen Joaquín y Ana, Padres de la Santísima Virgen María"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-07-26-san-joaqu-n-y-santa-ana",
-    "canonical_name": "San Joaquín y Santa Ana",
-    "feast_date": "07-26",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Joaquín y Santa Ana",
-      "en": "Saint Joaquín y Santa Ana",
-      "pt": "São Joaquín y Santa Ana",
-      "it": "San Joaquín y Santa Ana",
-      "fr": "Saint Joaquín y Santa Ana",
-      "pl": "Święty Joaquín y Santa Ana",
-      "de": "Heiliger Joaquín y Santa Ana",
-      "tl": "San Joaquín y Santa Ana",
-      "ko": "성 Joaquín y Santa Ana",
-      "vi": "Thánh Joaquín y Santa Ana",
-      "ml": "വിശുദ്ധ Joaquín y Santa Ana",
-      "id": "Santo Joaquín y Santa Ana",
-      "sw": "Mtakatifu Joaquín y Santa Ana",
-      "hr": "Sveti Joaquín y Santa Ana",
-      "ht": "Sen Joaquín y Santa Ana"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-07-27",
@@ -8056,9 +6814,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Pantaleón Mártir y Médico",
       "ht": "San Pantaleón Mártir y Médico"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-07-28",
@@ -8083,9 +6841,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Calixto I, Papa y Mártir",
       "ht": "Sen Calixto I, Papa y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-07-28-santa-alfonsa-de-la-inmaculada-concepci-n",
@@ -8110,13 +6868,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Alfonsa de la Inmaculada Concepción",
       "ht": "Sent Alfonsa de la Inmaculada Concepción"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
-    "id": "martyrology-07-29",
-    "canonical_name": "Martha, Maria et Lazarus",
+    "id": "saint-07-29-santa-marta-mar-a-y-l-zaro",
+    "canonical_name": "Santa Marta, María y Lázaro",
     "feast_date": "07-29",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -8137,36 +6895,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Marta, María y Lázaro de Betania",
       "ht": "Sen Marta, María y Lázaro de Betania"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-07-29-santa-marta-mar-a-y-l-zaro",
-    "canonical_name": "Santa Marta, María y Lázaro",
-    "feast_date": "07-29",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Marta, María y Lázaro",
-      "en": "Saint Marta, María y Lázaro",
-      "pt": "Santa Marta, María y Lázaro",
-      "it": "Santa Marta, María y Lázaro",
-      "fr": "Sainte Marta, María y Lázaro",
-      "pl": "Święta Marta, María y Lázaro",
-      "de": "Heilige Marta, María y Lázaro",
-      "tl": "Santa Marta, María y Lázaro",
-      "ko": "성녀 Marta, María y Lázaro",
-      "vi": "Thánh Marta, María y Lázaro",
-      "ml": "വിശുദ്ധ Marta, María y Lázaro",
-      "id": "Santa Marta, María y Lázaro",
-      "sw": "Mtakatifu Marta, María y Lázaro",
-      "hr": "Sveta Marta, María y Lázaro",
-      "ht": "Sent Marta, María y Lázaro"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-07-30-san-pedro-cris-logo",
@@ -8175,8 +6906,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Pedro Crisólogo",
-      "en": "Saint Pedro Crisólogo",
+      "es": "San Pedro Crisólogo, Obispo y Doctor de la Iglesia",
+      "en": "Saint Peter Chrysologus, Bishop and Doctor of the Church",
       "pt": "São Pedro Crisólogo",
       "it": "San Pedro Crisólogo",
       "fr": "Saint Pedro Crisólogo",
@@ -8191,8 +6922,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pedro Crisólogo",
       "ht": "Sen Pedro Crisólogo"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Arzobispo de Rávena en el siglo V, llamado Crisólogo por la sublime elocuencia dorada de su predicación. Defendió con celo la encarnación divina de Cristo y exhortó al pueblo cristiano a la comunión viva con Dios.",
+    "es_patronage": "Patrono de los predicadores y oradores sagrados.",
     "es_prayer": null
   },
   {
@@ -8218,13 +6949,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pablo de la Cruz, Fundador de los Pasionistas",
       "ht": "Sen Pablo de la Cruz, Fundador de los Pasionistas"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-07-31",
-    "canonical_name": "Ignatius de Loyola",
+    "id": "saint-07-31-ignacio-de-loyola",
+    "canonical_name": "San Ignacio de Loyola",
     "feast_date": "07-31",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -8244,33 +6975,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu Ignacio de Loyola",
       "hr": "Sveti Ignacio de Loyola",
       "ht": "Sen Ignacio de Loyola"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-07-31-ignacio-de-loyola",
-    "canonical_name": "San Ignacio de Loyola",
-    "feast_date": "07-31",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "en": "Saint Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "pt": "Santo Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "it": "San Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "fr": "Saint Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "pl": "Święty Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "de": "Heiliger Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "tl": "San Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "ko": "성 Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "vi": "Thánh Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "ml": "വിശുദ്ധ Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "id": "Santo Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "sw": "Mtakatifu Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "hr": "Sveti Ignacio de Loyola, Fundador de la Compañía de Jesús",
-      "ht": "Sen Ignacio de Loyola, Fundador de la Compañía de Jesús"
     },
     "es_bio": "Místico soldado de Cristo, autor de los Ejercicios Espirituales y campeón de la mayor gloria de Dios (Ad Maiorem Dei Gloriam).",
     "es_patronage": "Patrono de los ejercicios espirituales, de los retiros y de los soldados",
@@ -8299,9 +7003,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Alfonso María de Ligorio",
       "ht": "Sen Alfonso María de Ligorio"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-08-01",
@@ -8326,9 +7030,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Antonio María Claret, Obispo",
       "ht": "Sen Antonio María Claret, Obispo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-08-02-san-pedro-juli-n-eymard",
@@ -8353,9 +7057,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pedro Julián Eymard",
       "ht": "Sen Pedro Julián Eymard"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-08-02",
@@ -8380,9 +7084,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Isabel de Portugal, Reina",
       "ht": "Sent Isabel de Portugal, Reina"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-08-03",
@@ -8407,9 +7111,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Pedro Julián Eymard",
       "ht": "San Pedro Julián Eymard"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-08-04-san-juan-mar-a-vianney-cura-de-ars-",
@@ -8418,8 +7122,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Juan María Vianney (Cura de Ars)",
-      "en": "Saint Juan María Vianney (Cura de Ars)",
+      "es": "San Juan María Vianney (Santo Cura de Ars)",
+      "en": "Saint John Vianney (The Curé of Ars)",
       "pt": "São Juan María Vianney (Cura de Ars)",
       "it": "San Juan María Vianney (Cura de Ars)",
       "fr": "Saint Juan María Vianney (Cura de Ars)",
@@ -8434,8 +7138,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan María Vianney (Cura de Ars)",
       "ht": "Sen Juan María Vianney (Cura de Ars)"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Párroco ejemplar de la aldea de Ars en Francia. Con inmensa humildad, profunda penitencia y jornadas interminables en el confesionario, reconcilió a miles de almas con la infinita misericordia del Corazón de Jesús.",
+    "es_patronage": "Patrono universal de los párrocos y de los sacerdotes católicos.",
     "es_prayer": null
   },
   {
@@ -8445,8 +7149,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Perpetua",
-      "en": "Saint Perpetua",
+      "es": "Santas Perpetua y Felicidad, Mártires",
+      "en": "Saints Perpetua and Felicity, Martyrs",
       "pt": "Santa Perpétua",
       "it": "Santa Perpetua",
       "fr": "Sainte Perpétue",
@@ -8461,8 +7165,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Perpetua",
       "ht": "Sent Perpetua"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Jóvenes madres cristianas martirizadas en Cartago en el siglo III bajo el emperador Septimio Severo. Con indómita valentía y caridad fraterna se abrazaron antes de derramar su sangre en la arena por amor a Cristo.",
+    "es_patronage": "Patronas de las madres lactantes, de las embarazadas y de las víctimas de persecución.",
     "es_prayer": null
   },
   {
@@ -8488,9 +7192,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Gospa od Nieves",
       "ht": "Nòtredam de Nieves"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-08-05",
@@ -8499,8 +7203,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Cirilo",
-      "en": "Saint Cyril",
+      "es": "San Cirilo de Alejandría, Obispo y Doctor de la Iglesia",
+      "en": "Saint Cyril of Alexandria, Bishop and Doctor of the Church",
       "pt": "São Cirilo",
       "it": "San Cirillo",
       "fr": "Saint Cyrille",
@@ -8515,8 +7219,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cirilo",
       "ht": "Sen Cirilo"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Patriarca de Alejandría en el siglo V y firme defensor de la maternidad divina de María (Theotokos) en el Concilio de Éfeso. Su magisterio luminoso proclamó la unión hipostática del Verbo eterno hecho carne.",
+    "es_patronage": "Patrono de los teólogos marianos y doctor de la Encarnación.",
     "es_prayer": null
   },
   {
@@ -8542,36 +7246,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "La Transfiguración del Señor",
       "ht": "La Transfiguración del Señor"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-08-06",
-    "canonical_name": "Transfiguratio Domini",
-    "feast_date": "08-06",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "La Transfiguración del Señor",
-      "en": "The Transfiguration of the Lord",
-      "pt": "A Transfiguração do Senhor",
-      "it": "Trasfigurazione del Signore",
-      "fr": "Transfiguration du Seigneur",
-      "pl": "Przemienienie Pańskie",
-      "de": "Verklärung des Herrn",
-      "tl": "Ang Pagbabagong-anyo ng Panginoon",
-      "ko": "La Transfiguración del Señor",
-      "vi": "La Transfiguración del Señor",
-      "ml": "La Transfiguración del Señor",
-      "id": "La Transfiguración del Señor",
-      "sw": "La Transfiguración del Señor",
-      "hr": "La Transfiguración del Señor",
-      "ht": "La Transfiguración del Señor"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-08-07",
@@ -8580,8 +7257,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Gregorio Magno",
-      "en": "Saint Gregory the Great",
+      "es": "San Gregorio de Narek, Monje y Doctor de la Iglesia",
+      "en": "Saint Gregory of Narek, Monk and Doctor of the Church",
       "pt": "São Gregório Magno",
       "it": "San Gregorio Magno",
       "fr": "Saint Grégoire le Grand",
@@ -8596,13 +7273,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Gregorio Magno",
       "ht": "Sen Gregorio Magno"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje y poeta místico armenio del siglo X. En su insigne Libro de las Lamentaciones derramó su corazón en oración contrita, convirtiéndose en cumbre de la espiritualidad armenia y heraldo de la gracia divina.",
+    "es_patronage": "Patrono de la paz espiritual y de la Iglesia apostólica y católica armenia.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-08-08",
-    "canonical_name": "Dominicus de Guzman",
+    "id": "saint-08-08-domingo-de-guzman",
+    "canonical_name": "Santo Domingo de Guzmán",
     "feast_date": "08-08",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -8623,33 +7300,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Domingo de Guzmán",
       "ht": "Sen Domingo de Guzmán"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-08-08-domingo-de-guzman",
-    "canonical_name": "Santo Domingo de Guzmán",
-    "feast_date": "08-08",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santo Domingo de Guzmán, Fundador de los Dominicos",
-      "en": "Saint Domingo de Guzmán, Fundador de los Dominicos",
-      "pt": "Santo Domingo de Guzmán, Fundador de los Dominicos",
-      "it": "Santo Domingo de Guzmán, Fundador de los Dominicos",
-      "fr": "Saint Domingo de Guzmán, Fundador de los Dominicos",
-      "pl": "Święty Domingo de Guzmán, Fundador de los Dominicos",
-      "de": "Heiliger Domingo de Guzmán, Fundador de los Dominicos",
-      "tl": "Santo Domingo de Guzmán, Fundador de los Dominicos",
-      "ko": "성 Domingo de Guzmán, Fundador de los Dominicos",
-      "vi": "Thánh Domingo de Guzmán, Fundador de los Dominicos",
-      "ml": "വിശുദ്ധ Domingo de Guzmán, Fundador de los Dominicos",
-      "id": "Santo Domingo de Guzmán, Fundador de los Dominicos",
-      "sw": "Mtakatifu Domingo de Guzmán, Fundador de los Dominicos",
-      "hr": "Sveti Domingo de Guzmán, Fundador de los Dominicos",
-      "ht": "Sen Domingo de Guzmán, Fundador de los Dominicos"
-    },
     "es_bio": "Predicador insigne de la verdad y propagador fervoroso del Santo Rosario entregado por la Virgen María.",
     "es_patronage": "Patrono de los astrónomos, predicadores y devotos del Santo Rosario",
     "es_prayer": "Santo Domingo de Guzmán, enciende en nosotros celo ardiente por la verdad y por el rezo del Rosario. Amén."
@@ -8661,8 +7311,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Beda el Venerable",
-      "en": "Saint Bede the Venerable",
+      "es": "San Beda el Venerable, Sacerdote y Doctor de la Iglesia",
+      "en": "Saint Bede the Venerable, Priest and Doctor of the Church",
       "pt": "São Beda, o Venerável",
       "it": "San Beda il Venerabile",
       "fr": "Saint Bède le Vénérable",
@@ -8677,8 +7327,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Beda el Venerable",
       "ht": "Sen Beda el Venerable"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje benedictino anglosajón del siglo VIII en el monasterio de Jarrow. Padre de la historia inglesa y eminente comentarista de la Sagrada Escritura, dedicó su existencia a aprender, enseñar y orar en paz monástica.",
+    "es_patronage": "Patrono de los historiadores de la Iglesia, escritores y eruditos católicos.",
     "es_prayer": null
   },
   {
@@ -8704,13 +7354,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Teresa Benedicta de la Cruz (Edith Stein)",
       "ht": "Sent Teresa Benedicta de la Cruz (Edith Stein)"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-08-10",
-    "canonical_name": "Laurentius Diaconus",
+    "id": "saint-08-10-san-lorenzo-di-cono-y-m-rtir",
+    "canonical_name": "San Lorenzo, Diácono y Mártir",
     "feast_date": "08-10",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -8731,40 +7381,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Lorenzo, Diácono y Mártir",
       "ht": "Sen Lorenzo, Diácono y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "saint-08-10-san-lorenzo-di-cono-y-m-rtir",
-    "canonical_name": "San Lorenzo, Diácono y Mártir",
-    "feast_date": "08-10",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Lorenzo, Diácono y Mártir",
-      "en": "Saint Lorenzo, Diácono y Mártir",
-      "pt": "São Lorenzo, Diácono y Mártir",
-      "it": "San Lorenzo, Diácono y Mártir",
-      "fr": "Saint Lorenzo, Diácono y Mártir",
-      "pl": "Święty Lorenzo, Diácono y Mártir",
-      "de": "Heiliger Lorenzo, Diácono y Mártir",
-      "tl": "San Lorenzo, Diácono y Mártir",
-      "ko": "성 Lorenzo, Diácono y Mártir",
-      "vi": "Thánh Lorenzo, Diácono y Mártir",
-      "ml": "വിശുദ്ധ Lorenzo, Diácono y Mártir",
-      "id": "Santo Lorenzo, Diácono y Mártir",
-      "sw": "Mtakatifu Lorenzo, Diácono y Mártir",
-      "hr": "Sveti Lorenzo, Diácono y Mártir",
-      "ht": "Sen Lorenzo, Diácono y Mártir"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-08-11",
-    "canonical_name": "Clara Assisiensis",
+    "id": "saint-08-11-clara-de-asis",
+    "canonical_name": "Santa Clara de Asís",
     "feast_date": "08-11",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -8785,33 +7408,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Clara de Asís, Virgen",
       "ht": "Sent Clara de Asís, Virgen"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-08-11-clara-de-asis",
-    "canonical_name": "Santa Clara de Asís",
-    "feast_date": "08-11",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Clara de Asís",
-      "en": "Saint Clara de Asís",
-      "pt": "Santa Clara de Asís",
-      "it": "Santa Clara de Asís",
-      "fr": "Sainte Clara de Asís",
-      "pl": "Święta Clara de Asís",
-      "de": "Heilige Clara de Asís",
-      "tl": "Santa Clara de Asís",
-      "ko": "성녀 Clara de Asís",
-      "vi": "Thánh Clara de Asís",
-      "ml": "വിശുദ്ധ Clara de Asís",
-      "id": "Santa Clara de Asís",
-      "sw": "Mtakatifu Clara de Asís",
-      "hr": "Sveta Clara de Asís",
-      "ht": "Sent Clara de Asís"
-    },
     "es_bio": "Fundadora de las Hermanas Clarisas junto a San Francisco, que repelió a los invasores sarracenos alzando la Santa Custodia con el Santísimo Sacramento.",
     "es_patronage": "Patrona de la televisión, de las telecomunicaciones y de las religiosas de clausura",
     "es_prayer": "Santa Clara de Asís, concédenos amor infinito a Jesús Sacramentado y alegría en la sencillez. Amén."
@@ -8823,8 +7419,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santo Tomás Moro",
-      "en": "Saint Thomas More",
+      "es": "Santo Tomás Moro, Mártir",
+      "en": "Saint Thomas More, Martyr",
       "pt": "São Tomás More",
       "it": "San Tommaso Moro",
       "fr": "Saint Thomas More",
@@ -8839,8 +7435,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Tomás Moro",
       "ht": "Sen Tomás Moro"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Canciller de Inglaterra, humanista cristiano y padre de familia ejemplar. Prefirió entregar su cabeza en el cadalso antes que traicionar la supremacía del Papa y la sagrada voz de su conciencia cristiana.",
+    "es_patronage": "Patrono de los gobernantes, juristas y políticos católicos.",
     "es_prayer": null
   },
   {
@@ -8866,9 +7462,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Juana Francisca de Chantal",
       "ht": "Sent Juana Francisca de Chantal"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-08-13",
@@ -8893,9 +7489,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Fisher",
       "ht": "Sen Juan Fisher"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-08-14",
@@ -8920,9 +7516,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Maximiliano María Kolbe, Mártir de la Caridad",
       "ht": "Sen Maximiliano María Kolbe, Mártir de la Caridad"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-08-14-maximiliano-kolbe",
@@ -8974,9 +7570,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Solemnidad de la Asunción de la Santísima Virgen María",
       "ht": "Solemnidad de la Asunción de la Santísima Virgen María"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "marian-08-15-asuncion",
@@ -9028,9 +7624,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Roque, Peregrino",
       "ht": "Sen Roque, Peregrino"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-08-16",
@@ -9039,8 +7635,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa María Goretti",
-      "en": "Saint Maria Goretti",
+      "es": "Santa María Goretti, Virgen y Mártir",
+      "en": "Saint Maria Goretti, Virgin and Martyr",
       "pt": "Santa Maria Goretti",
       "it": "Santa Maria Goretti",
       "fr": "Sainte Maria Goretti",
@@ -9055,8 +7651,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta María Goretti",
       "ht": "Sent María Goretti"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Joven campesina italiana de once años que prefirió sufrir la muerte antes que consentir en mancillar su pureza bautismal. En su agonía perdonó de corazón a su agresor Alessandro Serenelli, alcanzando su conversión sincera.",
+    "es_patronage": "Patrona de las juventudes cristianas, de las adolescentes y de las víctimas de abuso.",
     "es_prayer": null
   },
   {
@@ -9082,9 +7678,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Jacinto de Polonia",
       "ht": "San Jacinto de Polonia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-08-18",
@@ -9093,8 +7689,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Buenaventura, Obispo y Doctor",
-      "en": "Saint Bonaventure, Bishop and Doctor",
+      "es": "San Buenaventura, Obispo y Doctor Seráfico",
+      "en": "Saint Bonaventure, Bishop and Seraphic Doctor",
       "pt": "São Boaventura, Bispo e Doutor",
       "it": "San Bonaventura, Dottore",
       "fr": "Saint Bonaventure, Docteur",
@@ -9109,8 +7705,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Buenaventura, Obispo y Doctor",
       "ht": "Sen Buenaventura, Obispo y Doctor"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Cardenal franciscano y pensador insigne del siglo XIII. Concilió admirablemente la suprema sabiduría teológica con el místico amor al Crucificado, guiando la Orden de San Francisco con prudencia y profunda paz interior.",
+    "es_patronage": "Patrono de la Orden Franciscana y protector contra los dolores de entrañas.",
     "es_prayer": null
   },
   {
@@ -9136,9 +7732,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Eudes",
       "ht": "Sen Juan Eudes"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-08-19",
@@ -9163,13 +7759,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Apolinar de Rávena",
       "ht": "Sen Apolinar de Rávena"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-08-20",
-    "canonical_name": "Bernardus Claraevallensis",
+    "id": "saint-08-20-san-bernardo-de-claraval",
+    "canonical_name": "San Bernardo de Claraval",
     "feast_date": "08-20",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -9190,40 +7786,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Bernardo de Claraval, Abad y Doctor de la Iglesia",
       "ht": "Sen Bernardo de Claraval, Abad y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
-    "id": "saint-08-20-san-bernardo-de-claraval",
-    "canonical_name": "San Bernardo de Claraval",
-    "feast_date": "08-20",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Bernardo de Claraval",
-      "en": "Saint Bernardo de Claraval",
-      "pt": "São Bernardo de Claraval",
-      "it": "San Bernardo de Claraval",
-      "fr": "Saint Bernardo de Claraval",
-      "pl": "Święty Bernardo de Claraval",
-      "de": "Heiliger Bernardo de Claraval",
-      "tl": "San Bernardo de Claraval",
-      "ko": "성 Bernardo de Claraval",
-      "vi": "Thánh Bernardo de Claraval",
-      "ml": "വിശുദ്ധ Bernardo de Claraval",
-      "id": "Santo Bernardo de Claraval",
-      "sw": "Mtakatifu Bernardo de Claraval",
-      "hr": "Sveti Bernardo de Claraval",
-      "ht": "Sen Bernardo de Claraval"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-08-21",
-    "canonical_name": "Pius X, Papa",
+    "id": "saint-08-21-san-p-o-x-papa",
+    "canonical_name": "San Pío X, Papa",
     "feast_date": "08-21",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -9244,40 +7813,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pío X, Papa",
       "ht": "Sen Pío X, Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "saint-08-21-san-p-o-x-papa",
-    "canonical_name": "San Pío X, Papa",
-    "feast_date": "08-21",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Pío X, Papa",
-      "en": "Saint Pío X, Papa",
-      "pt": "São Pío X, Papa",
-      "it": "San Pío X, Papa",
-      "fr": "Saint Pío X, Papa",
-      "pl": "Święty Pío X, Papa",
-      "de": "Heiliger Pío X, Papa",
-      "tl": "San Pío X, Papa",
-      "ko": "성 Pío X, Papa",
-      "vi": "Thánh Pío X, Papa",
-      "ml": "വിശുദ്ധ Pío X, Papa",
-      "id": "Santo Pío X, Papa",
-      "sw": "Mtakatifu Pío X, Papa",
-      "hr": "Sveti Pío X, Papa",
-      "ht": "Sen Pío X, Papa"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-08-22",
-    "canonical_name": "Beata Maria Virgo Regina",
+    "id": "saint-08-22-santa-mar-a-reina",
+    "canonical_name": "Santa María Reina",
     "feast_date": "08-22",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -9298,40 +7840,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta María Virgen, Reina",
       "ht": "Sent María Virgen, Reina"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
-    "id": "saint-08-22-santa-mar-a-reina",
-    "canonical_name": "Santa María Reina",
-    "feast_date": "08-22",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "Santa María Reina",
-      "en": "Saint María Reina",
-      "pt": "Santa María Reina",
-      "it": "Santa María Reina",
-      "fr": "Sainte María Reina",
-      "pl": "Święta María Reina",
-      "de": "Heilige María Reina",
-      "tl": "Santa María Reina",
-      "ko": "성녀 María Reina",
-      "vi": "Thánh María Reina",
-      "ml": "വിശുദ്ധ María Reina",
-      "id": "Santa María Reina",
-      "sw": "Mtakatifu María Reina",
-      "hr": "Sveta María Reina",
-      "ht": "Sent María Reina"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-08-23",
-    "canonical_name": "Rosa Limana",
+    "id": "saint-08-23-rosa-de-lima",
+    "canonical_name": "Santa Rosa de Lima",
     "feast_date": "08-23",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -9352,40 +7867,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Rosa de Lima, Primera Santa de América",
       "ht": "Sent Rosa de Lima, Primera Santa de América"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-08-23-rosa-de-lima",
-    "canonical_name": "Santa Rosa de Lima",
-    "feast_date": "08-23",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Rosa de Lima, Primera Flor de Santidad de América",
-      "en": "Saint Rosa de Lima, Primera Flor de Santidad de América",
-      "pt": "Santa Rosa de Lima, Primera Flor de Santidad de América",
-      "it": "Santa Rosa de Lima, Primera Flor de Santidad de América",
-      "fr": "Sainte Rosa de Lima, Primera Flor de Santidad de América",
-      "pl": "Święta Rosa de Lima, Primera Flor de Santidad de América",
-      "de": "Heilige Rosa de Lima, Primera Flor de Santidad de América",
-      "tl": "Santa Rosa de Lima, Primera Flor de Santidad de América",
-      "ko": "성녀 Rosa de Lima, Primera Flor de Santidad de América",
-      "vi": "Thánh Rosa de Lima, Primera Flor de Santidad de América",
-      "ml": "വിശുദ്ധ Rosa de Lima, Primera Flor de Santidad de América",
-      "id": "Santa Rosa de Lima, Primera Flor de Santidad de América",
-      "sw": "Mtakatifu Rosa de Lima, Primera Flor de Santidad de América",
-      "hr": "Sveta Rosa de Lima, Primera Flor de Santidad de América",
-      "ht": "Sent Rosa de Lima, Primera Flor de Santidad de América"
-    },
     "es_bio": "Terciaria dominica limeña, consagrada a la penitencia, a la oración continua y al socorro compasivo de los enfermos e indígenas.",
     "es_patronage": "Patrona de América, de las Filipinas, de Perú y de la Policía Nacional",
     "es_prayer": "Santa Rosa de Lima, primera santa del Nuevo Mundo, embalsama con el perfume de tu caridad nuestros hogares. Amén."
   },
   {
-    "id": "martyrology-08-24",
-    "canonical_name": "Bartholomaeus Apostolus",
+    "id": "saint-08-24-san-bartolom-ap-stol",
+    "canonical_name": "San Bartolomé Apóstol",
     "feast_date": "08-24",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -9406,36 +7894,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Bartolomé, Apóstol",
       "ht": "Sen Bartolomé, Apóstol"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-08-24-san-bartolom-ap-stol",
-    "canonical_name": "San Bartolomé Apóstol",
-    "feast_date": "08-24",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Bartolomé Apóstol",
-      "en": "Saint Bartolomé Apóstol",
-      "pt": "São Bartolomé Apóstol",
-      "it": "San Bartolomé Apóstol",
-      "fr": "Saint Bartolomé Apóstol",
-      "pl": "Święty Bartolomé Apóstol",
-      "de": "Heiliger Bartolomé Apóstol",
-      "tl": "San Bartolomé Apóstol",
-      "ko": "성 Bartolomé Apóstol",
-      "vi": "Thánh Bartolomé Apóstol",
-      "ml": "വിശുദ്ധ Bartolomé Apóstol",
-      "id": "Santo Bartolomé Apóstol",
-      "sw": "Mtakatifu Bartolomé Apóstol",
-      "hr": "Sveti Bartolomé Apóstol",
-      "ht": "Sen Bartolomé Apóstol"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "saint-08-25-san-jos-de-calasanz",
@@ -9460,9 +7921,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Josip Kalasancijski",
       "ht": "Sen Jozèf Kalasans"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-08-25",
@@ -9487,9 +7948,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Lorenzo de Brindisi",
       "ht": "Sen Lorenzo de Brindisi"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "marian-08-26-czestochowa",
@@ -9525,8 +7986,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Cristina",
-      "en": "Saint Christina",
+      "es": "Santa Cristiana (Nino) de Georgia",
+      "en": "Saint Nino (Christiana) of Georgia",
       "pt": "Santa Cristina",
       "it": "Santa Cristina",
       "fr": "Sainte Christine",
@@ -9541,13 +8002,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Cristina",
       "ht": "Sent Cristina"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Joven cautiva cristiana del siglo IV que con su piedad profunda, curaciones milagrosas y la santa cruz de sarmientos convirtió al rey Mirian III y a la nación georgiana al Evangelio de Cristo.",
+    "es_patronage": "Patrona e iluminadora de Georgia y de las vocaciones misioneras femeninas.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-08-27",
-    "canonical_name": "Monica Tagastensis",
+    "id": "saint-08-27-santa-monica",
+    "canonical_name": "Santa Mónica",
     "feast_date": "08-27",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -9560,33 +8021,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "pl": "Święta Monika",
       "de": "Hl. Monika, Mutter des Augustinus",
       "tl": "Santa Monica",
-      "ko": "성녀 Mónica, Madre de San Agustín",
-      "vi": "Thánh Mónica, Madre de San Agustín",
-      "ml": "വിശുദ്ധ Mónica, Madre de San Agustín",
-      "id": "Santa Mónica, Madre de San Agustín",
-      "sw": "Mtakatifu Mónica, Madre de San Agustín",
-      "hr": "Sveta Mónica, Madre de San Agustín",
-      "ht": "Sent Mónica, Madre de San Agustín"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-08-27-santa-monica",
-    "canonical_name": "Santa Mónica",
-    "feast_date": "08-27",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Mónica, Madre de San Agustín",
-      "en": "Saint Mónica, Madre de San Agustín",
-      "pt": "Santa Mónica, Madre de San Agustín",
-      "it": "Santa Mónica, Madre de San Agustín",
-      "fr": "Sainte Mónica, Madre de San Agustín",
-      "pl": "Święta Mónica, Madre de San Agustín",
-      "de": "Heilige Mónica, Madre de San Agustín",
-      "tl": "Santa Mónica, Madre de San Agustín",
       "ko": "성녀 Mónica, Madre de San Agustín",
       "vi": "Thánh Mónica, Madre de San Agustín",
       "ml": "വിശുദ്ധ Mónica, Madre de San Agustín",
@@ -9622,9 +8056,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Agustín de Hipona, Obispo y Doctor de la Iglesia",
       "ht": "Sen Agustín de Hipona, Obispo y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-08-28-san-agustin",
@@ -9661,7 +8095,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "image_url": "/images/saint_default.jpg",
     "titles": {
       "es": "Martirio de San Juan Bautista",
-      "en": "Martirio de San Juan Bautista",
+      "en": "The Martyrdom of Saint John the Baptist",
       "pt": "Martirio de San Juan Bautista",
       "it": "Martirio de San Juan Bautista",
       "fr": "Martirio de San Juan Bautista",
@@ -9676,35 +8110,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Martirio de San Juan Bautista",
       "ht": "Martirio de San Juan Bautista"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-08-29",
-    "canonical_name": "Passio Sancti Ioannis Baptistae",
-    "feast_date": "08-29",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Martirio de San Juan Bautista",
-      "en": "The Passion of Saint John the Baptist",
-      "pt": "Martírio de São João Batista",
-      "it": "Martirio di San Giovanni Battista",
-      "fr": "Martyre de Saint Jean-Baptiste",
-      "pl": "Męczeństwo Świętego Jana Chrzciciela",
-      "de": "Enthauptung des Hl. Johannes des Täufers",
-      "tl": "Pagpapakasakit ni San Juan Bautista",
-      "ko": "Martirio de San Juan Bautista",
-      "vi": "Martirio de San Juan Bautista",
-      "ml": "Martirio de San Juan Bautista",
-      "id": "Martirio de San Juan Bautista",
-      "sw": "Martirio de San Juan Bautista",
-      "hr": "Martirio de San Juan Bautista",
-      "ht": "Martirio de San Juan Bautista"
-    },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Memoria litúrgica del supremo testimonio del Precursor del Mesías. Valiente heraldo de la verdad que denunció con libertad profética el pecado de Herodes Antipas, coronando su misión bautismal con el martirio de la degollación.",
+    "es_patronage": "Defensor de la santidad del matrimonio y de la verdad moral sin compromisos.",
     "es_prayer": null
   },
   {
@@ -9714,8 +8121,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Fiacro de Meaux",
-      "en": "San Fiacro de Meaux",
+      "es": "San Fiacro de Meaux, Ermitaño",
+      "en": "Saint Fiacre of Meaux, Hermit",
       "pt": "San Fiacro de Meaux",
       "it": "San Fiacro de Meaux",
       "fr": "San Fiacro de Meaux",
@@ -9730,8 +8137,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Fiacro de Meaux",
       "ht": "San Fiacro de Meaux"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje irlandés del siglo VII que estableció un hospicio y huerto medicinal en Francia. Dedicó su vida a la contemplación silenciosa, curando a enfermos y alimentando a los necesitados con los frutos de la tierra.",
+    "es_patronage": "Patrono de los hortelanos, jardineros y de quienes padecen afecciones corporales.",
     "es_prayer": null
   },
   {
@@ -9757,9 +8164,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Sixto II, Papa, y compañeros mártires",
       "ht": "Sen Sixto II, Papa, y compañeros mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-09-01",
@@ -9768,8 +8175,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Gil Abad (Egidio)",
-      "en": "San Gil Abad (Egidio)",
+      "es": "San Gil Abad (San Egidio)",
+      "en": "Saint Giles, Abbot",
       "pt": "San Gil Abad (Egidio)",
       "it": "San Gil Abad (Egidio)",
       "fr": "San Gil Abad (Egidio)",
@@ -9784,8 +8191,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Gil Abad (Egidio)",
       "ht": "San Gil Abad (Egidio)"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Ermitaño del siglo VII en los bosques del sur de Francia. Viviendo en santidad solitaria alimentado por la leche de una cierva herida, fundó un monasterio que se convirtió en refugio de peregrinos y tullidos.",
+    "es_patronage": "Uno de los Catorce Santos Auxiliadores; patrono de los lisiados, mendigos y lactantes.",
     "es_prayer": null
   },
   {
@@ -9811,9 +8218,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa",
       "ht": "Sent Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-09-03-san-gregorio-magno",
@@ -9838,9 +8245,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Gregorio Magno",
       "ht": "Sen Gregorio Magno"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-09-03",
@@ -9865,9 +8272,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Ponciano, Papa, y San Hipólito, Presbítero",
       "ht": "Sen Ponciano, Papa, y San Hipólito, Presbítero"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-09-04",
@@ -9876,7 +8283,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Esteban de Hungría, Rey",
+      "es": "San Esteban I de Hungría, Rey",
       "en": "Saint Stephen of Hungary, King",
       "pt": "Santo Estêvão da Hungria, Rei",
       "it": "Santo Stefano d'Ungheria, Re",
@@ -9892,8 +8299,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Esteban de Hungría, Rey",
       "ht": "Sen Esteban de Hungría, Rey"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Primer rey de Hungría y apóstol de su nación en el siglo XI. Consagró su corona y su pueblo a la Santísima Virgen María, instaurando la jerarquía eclesial y gobernando con sabia justicia y caridad hacia los pobres.",
+    "es_patronage": "Patrono principal de Hungría, de los reyes y de los gobernantes católicos.",
     "es_prayer": null
   },
   {
@@ -9919,9 +8326,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Eudes",
       "ht": "Sen Juan Eudes"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-09-05-teresa-de-calcuta",
@@ -9957,8 +8364,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Zacarías Profeta",
-      "en": "San Zacarías Profeta",
+      "es": "San Zacarías, Profeta",
+      "en": "Saint Zechariah, Prophet",
       "pt": "San Zacarías Profeta",
       "it": "San Zacarías Profeta",
       "fr": "San Zacarías Profeta",
@@ -9973,8 +8380,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Zacarías Profeta",
       "ht": "San Zacarías Profeta"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Sacerdote del Antiguo Testamento y padre de San Juan Bautista. En el Templo recibió el anuncio del ángel Gabriel y proclamó con júbilo profético el himno del Benedictus al nacer el Precursor del Mesías.",
+    "es_patronage": "Patrono de los sacerdotes orantes y de los padres piadosos.",
     "es_prayer": null
   },
   {
@@ -9984,8 +8391,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Regina Mártir",
-      "en": "Santa Regina Mártir",
+      "es": "Santa Regina de Autun, Virgen y Mártir",
+      "en": "Saint Regina of Autun, Virgin and Martyr",
       "pt": "Santa Regina Mártir",
       "it": "Santa Regina Mártir",
       "fr": "Santa Regina Mártir",
@@ -10000,8 +8407,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Santa Regina Mártir",
       "ht": "Santa Regina Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Joven doncella gala del siglo III en Autun. Habiendo consagrado su corazón a Jesucristo como pastora piadosa, rechazó casarse con el prefecto pagano Olibrio y aceptó con dulce paz el martirio por amor a su Señor.",
+    "es_patronage": "Patrona de los pastores, de las víctimas de tortura y protectora contra la sarna.",
     "es_prayer": null
   },
   {
@@ -10054,9 +8461,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Natividad de la Santísima Virgen María",
       "ht": "Natividad de la Santísima Virgen María"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-09-09-san-pedro-claver",
@@ -10081,9 +8488,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pedro Claver",
       "ht": "Sen Pedro Claver"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-09-09",
@@ -10108,9 +8515,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Crisóstomo, Obispo y Doctor de la Iglesia",
       "ht": "Sen Juan Crisóstomo, Obispo y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-09-10",
@@ -10135,9 +8542,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Nicolás de Tolentino",
       "ht": "San Nicolás de Tolentino"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "marian-09-11-coromoto",
@@ -10189,9 +8596,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Jenaro de Nápoles, Obispo y Mártir",
       "ht": "Sen Jenaro de Nápoles, Obispo y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-09-12-el-dulce-nombre-de-mar-a",
@@ -10201,7 +8608,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "image_url": "/images/marian_default.jpg",
     "titles": {
       "es": "El Dulce Nombre de María",
-      "en": "El Dulce Nombre de María",
+      "en": "The Most Holy Name of Mary",
       "pt": "El Dulce Nombre de María",
       "it": "El Dulce Nombre de María",
       "fr": "El Dulce Nombre de María",
@@ -10216,8 +8623,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "El Dulce Nombre de María",
       "ht": "El Dulce Nombre de María"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Festividad litúrgica instituida en honor del nombre bendito de la Madre de Dios. La Iglesia invoca este nombre sagrado como auxilio celestial, escudo protector y fuente inagotable de consuelo y paz para las almas.",
+    "es_patronage": "Amparo celestial de los fieles y fortaleza en los momentos de tentación y peligro.",
     "es_prayer": null
   },
   {
@@ -10243,9 +8650,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Santísimo Nombre de María",
       "ht": "Santísimo Nombre de María"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-09-13-san-juan-cris-stomo",
@@ -10270,9 +8677,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Crisóstomo",
       "ht": "Sen Juan Crisóstomo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-09-13",
@@ -10297,13 +8704,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Andrés Kim Taegŏn y compañeros mártires de Corea",
       "ht": "Sen Andrés Kim Taegŏn y compañeros mártires de Corea"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-09-14",
-    "canonical_name": "Exaltatio Sanctae Crucis",
+    "id": "saint-09-14-la-exaltaci-n-de-la-santa-cruz",
+    "canonical_name": "La Exaltación de la Santa Cruz",
     "feast_date": "09-14",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -10324,40 +8731,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "La Exaltación de la Santa Cruz",
       "ht": "La Exaltación de la Santa Cruz"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "saint-09-14-la-exaltaci-n-de-la-santa-cruz",
-    "canonical_name": "La Exaltación de la Santa Cruz",
-    "feast_date": "09-14",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "La Exaltación de la Santa Cruz",
-      "en": "La Exaltación de la Santa Cruz",
-      "pt": "La Exaltación de la Santa Cruz",
-      "it": "La Exaltación de la Santa Cruz",
-      "fr": "La Exaltación de la Santa Cruz",
-      "pl": "La Exaltación de la Santa Cruz",
-      "de": "La Exaltación de la Santa Cruz",
-      "tl": "La Exaltación de la Santa Cruz",
-      "ko": "La Exaltación de la Santa Cruz",
-      "vi": "La Exaltación de la Santa Cruz",
-      "ml": "La Exaltación de la Santa Cruz",
-      "id": "La Exaltación de la Santa Cruz",
-      "sw": "La Exaltación de la Santa Cruz",
-      "hr": "La Exaltación de la Santa Cruz",
-      "ht": "La Exaltación de la Santa Cruz"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-09-15",
-    "canonical_name": "Beata Maria Virgo Perdolens",
+    "id": "marian-09-15-dolores",
+    "canonical_name": "Nuestra Señora de los Dolores",
     "feast_date": "09-15",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -10377,33 +8757,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Bikira Maria wa Dolores (La Virgen Dolorosa)",
       "hr": "Gospa od Dolores (La Virgen Dolorosa)",
       "ht": "Nòtredam de Dolores (La Virgen Dolorosa)"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "marian-09-15-dolores",
-    "canonical_name": "Nuestra Señora de los Dolores",
-    "feast_date": "09-15",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "Nuestra Señora de los Dolores (La Piedad / Mater Dolorosa)",
-      "en": "Our Lady of the Dolores (La Piedad / Mater Dolorosa)",
-      "pt": "Nossa Senhora dos Dolores (La Piedad / Mater Dolorosa)",
-      "it": "Nostra Signora dei Dolores (La Piedad / Mater Dolorosa)",
-      "fr": "Notre-Dame des Dolores (La Piedad / Mater Dolorosa)",
-      "pl": "Matka Boża z Dolores (La Piedad / Mater Dolorosa)",
-      "de": "Unsere Liebe Frau von Dolores (La Piedad / Mater Dolorosa)",
-      "tl": "Mahal na Birhen ng Dolores (La Piedad / Mater Dolorosa)",
-      "ko": "성모 Dolores (La Piedad / Mater Dolorosa)",
-      "vi": "Đức Mẹ Dolores (La Piedad / Mater Dolorosa)",
-      "ml": "പരിശുദ്ധ മറിയം Dolores (La Piedad / Mater Dolorosa)",
-      "id": "Bunda Maria dari Dolores (La Piedad / Mater Dolorosa)",
-      "sw": "Bikira Maria wa Dolores (La Piedad / Mater Dolorosa)",
-      "hr": "Gospa od Dolores (La Piedad / Mater Dolorosa)",
-      "ht": "Nòtredam de Dolores (La Piedad / Mater Dolorosa)"
     },
     "es_bio": "Memoria de la compasión íntima de la Virgen María al pie de la Cruz de Jesús, unida al sacrificio redentor de su Hijo.",
     "es_patronage": "Patrona de los afligidos, de las madres en duelo y consuelo en las pruebas",
@@ -10432,9 +8785,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cosme y San Damián, Mártires",
       "ht": "Sen Cosme y San Damián, Mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-09-16-santos-cornelio-y-cipriano",
@@ -10459,9 +8812,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cornelio y Cipriano",
       "ht": "Sen Cornelio y Cipriano"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-09-17",
@@ -10486,9 +8839,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Wenceslao, Mártir, Patrono de Bohemia",
       "ht": "Sen Wenceslao, Mártir, Patrono de Bohemia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-09-17-santa-hildegarda-de-bingen",
@@ -10513,9 +8866,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Hildegarda de Bingen",
       "ht": "Sent Hildegarda de Bingen"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-09-18",
@@ -10540,9 +8893,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Bruno, Fundador de los Cartujos",
       "ht": "Sen Bruno, Fundador de los Cartujos"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-09-19-san-jenaro-de-n-poles",
@@ -10567,9 +8920,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Jenaro de Nápoles",
       "ht": "Sen Jenaro de Nápoles"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-09-19",
@@ -10594,8 +8947,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Dionisio de París, Obispo y Mártir",
       "ht": "Sen Dionisio de París, Obispo y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Primer obispo de París y protomártir de Francia en el siglo III. Anunció con celo ardiente el Evangelio en las Galias y selló su fidelidad a Cristo con su sangre en la colina de Montmartre.",
+    "es_patronage": "Patrono de París, de Francia y protector contra los dolores de cabeza.",
     "es_prayer": null
   },
   {
@@ -10621,9 +8974,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Calixto I, Papa y Mártir",
       "ht": "Sen Calixto I, Papa y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-09-20-santos-andr-s-kim-y-m-rtires-de-corea",
@@ -10648,13 +9001,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Andrés Kim y Mártires de Corea",
       "ht": "Sen Andrés Kim y Mártires de Corea"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-09-21",
-    "canonical_name": "Matthaeus Apostolus et Evangelista",
+    "id": "saint-09-21-san-mateo-ap-stol-y-evangelista",
+    "canonical_name": "San Mateo Apóstol y Evangelista",
     "feast_date": "09-21",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -10675,36 +9028,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Mateo, Apóstol y Evangelista",
       "ht": "Sen Mateo, Apóstol y Evangelista"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-09-21-san-mateo-ap-stol-y-evangelista",
-    "canonical_name": "San Mateo Apóstol y Evangelista",
-    "feast_date": "09-21",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Mateo Apóstol y Evangelista",
-      "en": "Saint Mateo Apóstol y Evangelista",
-      "pt": "São Mateo Apóstol y Evangelista",
-      "it": "San Mateo Apóstol y Evangelista",
-      "fr": "Saint Mateo Apóstol y Evangelista",
-      "pl": "Święty Mateo Apóstol y Evangelista",
-      "de": "Heiliger Mateo Apóstol y Evangelista",
-      "tl": "San Mateo Apóstol y Evangelista",
-      "ko": "성 Mateo Apóstol y Evangelista",
-      "vi": "Thánh Mateo Apóstol y Evangelista",
-      "ml": "വിശുദ്ധ Mateo Apóstol y Evangelista",
-      "id": "Santo Mateo Apóstol y Evangelista",
-      "sw": "Mtakatifu Mateo Apóstol y Evangelista",
-      "hr": "Sveti Mateo Apóstol y Evangelista",
-      "ht": "Sen Mateo Apóstol y Evangelista"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "martyrology-09-22",
@@ -10713,8 +9039,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Mauricio y Compañeros Mártires",
-      "en": "San Mauricio y Compañeros Mártires",
+      "es": "San Mauricio y los Compañeros Mártires de la Legión Tebana",
+      "en": "Saint Maurice and the Theban Legion, Martyrs",
       "pt": "San Mauricio y Compañeros Mártires",
       "it": "San Mauricio y Compañeros Mártires",
       "fr": "San Mauricio y Compañeros Mártires",
@@ -10729,13 +9055,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Mauricio y Compañeros Mártires",
       "ht": "San Mauricio y Compañeros Mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Oficial cristiano al mando de la legión tebana en el siglo III en Agauno (Suiza). Sus soldados se negaron unánimemente a inmolar sacrificios paganos y a perseguir a hermanos en la fe, entregando sus vidas por Cristo.",
+    "es_patronage": "Patrono de los soldados, de la Guardia Suiza Pontificia y de los tintoreros.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-09-23",
-    "canonical_name": "Pius de Pietrelcina",
+    "id": "saint-09-23-padre-pio",
+    "canonical_name": "San Pío de Pietrelcina",
     "feast_date": "09-23",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -10748,33 +9074,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "pl": "Święty Ojciec Pio z Pietrelciny",
       "de": "Hl. Pater Pio von Pietrelcina",
       "tl": "San Pio ng Pietrelcina (Padre Pio)",
-      "ko": "성 Pío de Pietrelcina (Padre Pío)",
-      "vi": "Thánh Pío de Pietrelcina (Padre Pío)",
-      "ml": "വിശുദ്ധ Pío de Pietrelcina (Padre Pío)",
-      "id": "Santo Pío de Pietrelcina (Padre Pío)",
-      "sw": "Mtakatifu Pío de Pietrelcina (Padre Pío)",
-      "hr": "Sveti Pío de Pietrelcina (Padre Pío)",
-      "ht": "Sen Pío de Pietrelcina (Padre Pío)"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-09-23-padre-pio",
-    "canonical_name": "San Pío de Pietrelcina",
-    "feast_date": "09-23",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Pío de Pietrelcina (Padre Pío)",
-      "en": "Saint Pío de Pietrelcina (Padre Pío)",
-      "pt": "São Pío de Pietrelcina (Padre Pío)",
-      "it": "San Pío de Pietrelcina (Padre Pío)",
-      "fr": "Saint Pío de Pietrelcina (Padre Pío)",
-      "pl": "Święty Pío de Pietrelcina (Padre Pío)",
-      "de": "Heiliger Pío de Pietrelcina (Padre Pío)",
-      "tl": "San Pío de Pietrelcina (Padre Pío)",
       "ko": "성 Pío de Pietrelcina (Padre Pío)",
       "vi": "Thánh Pío de Pietrelcina (Padre Pío)",
       "ml": "വിശുദ്ധ Pío de Pietrelcina (Padre Pío)",
@@ -10810,9 +9109,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Antonio María Claret, Obispo",
       "ht": "Sen Antonio María Claret, Obispo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-09-25-san-nicol-s-de-fl-e",
@@ -10837,9 +9136,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Nicolás de Flüe",
       "ht": "Sen Nicolás de Flüe"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-09-25",
@@ -10864,9 +9163,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Isabel de Portugal, Reina",
       "ht": "Sent Isabel de Portugal, Reina"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-09-26",
@@ -10875,8 +9174,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Columba",
-      "en": "Saint Columba",
+      "es": "San Columba de Iona (Colum Cille), Abad",
+      "en": "Saint Columba of Iona, Abbot",
       "pt": "São Columba",
       "it": "San Colomba",
       "fr": "Saint Colomba",
@@ -10891,8 +9190,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Columba",
       "ht": "Sen Columba"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje misionero irlandés del siglo VI que fundó la célebre abadía de Iona en Escocia. Desde allí irradió el Evangelio a los pictos y escotos, convirtiéndose en pilar de la civilización y la fe celta.",
+    "es_patronage": "Patrono de Escocia, de Irlanda y protector contra las inundaciones.",
     "es_prayer": null
   },
   {
@@ -10918,40 +9217,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Vicente de Paúl",
       "ht": "Sen Vicente de Paúl"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-09-27",
-    "canonical_name": "Vincentius a Paulo",
-    "feast_date": "09-27",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Vicente de Paúl",
-      "en": "Saint Vincent de Paul",
-      "pt": "São Vicente de Paulo",
-      "it": "San Vincenzo de' Paoli",
-      "fr": "Saint Vincent de Paul",
-      "pl": "Święty Wincenty a Paulo",
-      "de": "Hl. Vinzenz von Paul",
-      "tl": "San Vicente de Paul",
-      "ko": "성 Vicente de Paúl",
-      "vi": "Thánh Vicente de Paúl",
-      "ml": "വിശുദ്ധ Vicente de Paúl",
-      "id": "Santo Vicente de Paúl",
-      "sw": "Mtakatifu Vicente de Paúl",
-      "hr": "Sveti Vicente de Paúl",
-      "ht": "Sen Vicente de Paúl"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-09-28",
-    "canonical_name": "Laurentius Ruiz de Manila",
+    "id": "saint-09-28-san-lorenzo-ruiz-de-manila",
+    "canonical_name": "San Lorenzo Ruiz de Manila",
     "feast_date": "09-28",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -10972,40 +9244,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Lorenzo Ruiz de Manila y compañeros mártires",
       "ht": "Sen Lorenzo Ruiz de Manila y compañeros mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "saint-09-28-san-lorenzo-ruiz-de-manila",
-    "canonical_name": "San Lorenzo Ruiz de Manila",
-    "feast_date": "09-28",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Lorenzo Ruiz de Manila",
-      "en": "Saint Lorenzo Ruiz de Manila",
-      "pt": "São Lorenzo Ruiz de Manila",
-      "it": "San Lorenzo Ruiz de Manila",
-      "fr": "Saint Lorenzo Ruiz de Manila",
-      "pl": "Święty Lorenzo Ruiz de Manila",
-      "de": "Heiliger Lorenzo Ruiz de Manila",
-      "tl": "San Lorenzo Ruiz de Manila",
-      "ko": "성 Lorenzo Ruiz de Manila",
-      "vi": "Thánh Lorenzo Ruiz de Manila",
-      "ml": "വിശുദ്ധ Lorenzo Ruiz de Manila",
-      "id": "Santo Lorenzo Ruiz de Manila",
-      "sw": "Mtakatifu Lorenzo Ruiz de Manila",
-      "hr": "Sveti Lorenzo Ruiz de Manila",
-      "ht": "Sen Lorenzo Ruiz de Manila"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-09-29",
-    "canonical_name": "Michael, Gabriel et Raphael Archangeli",
+    "id": "saint-09-29-arcangeles",
+    "canonical_name": "Santos Arcángeles Miguel, Gabriel y Rafael",
     "feast_date": "09-29",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -11026,40 +9271,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Arcángeles Miguel, Gabriel y Rafael",
       "ht": "Sen Arcángeles Miguel, Gabriel y Rafael"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-09-29-arcangeles",
-    "canonical_name": "Santos Arcángeles Miguel, Gabriel y Rafael",
-    "feast_date": "09-29",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santos Arcángeles Miguel, Gabriel y Rafael",
-      "en": "Saints Arcángeles Miguel, Gabriel y Rafael",
-      "pt": "Santos Arcángeles Miguel, Gabriel y Rafael",
-      "it": "Santi Arcángeles Miguel, Gabriel y Rafael",
-      "fr": "Saints Arcángeles Miguel, Gabriel y Rafael",
-      "pl": "Święci Arcángeles Miguel, Gabriel y Rafael",
-      "de": "Heilige Arcángeles Miguel, Gabriel y Rafael",
-      "tl": "Mga Banal na Arcángeles Miguel, Gabriel y Rafael",
-      "ko": "성 Arcángeles Miguel, Gabriel y Rafael",
-      "vi": "Các Thánh Arcángeles Miguel, Gabriel y Rafael",
-      "ml": "വിശുദ്ധർ Arcángeles Miguel, Gabriel y Rafael",
-      "id": "Para Kudus Arcángeles Miguel, Gabriel y Rafael",
-      "sw": "Watakatifu Arcángeles Miguel, Gabriel y Rafael",
-      "hr": "Sveti Arcángeles Miguel, Gabriel y Rafael",
-      "ht": "Sen Arcángeles Miguel, Gabriel y Rafael"
-    },
     "es_bio": "Príncipes celestiales que contemplan el rostro de Dios: Miguel el vencedor de Satanás, Gabriel el heraldo de la Encarnación y Rafael el médico de Dios.",
     "es_patronage": "Protectores contra el demonio, sanadores de enfermos y mensajeros celestiales",
     "es_prayer": "San Miguel Arcángel, defiéndenos en la batalla. Sé nuestro amparo contra la perversidad y acechanzas del demonio. Amén."
   },
   {
-    "id": "martyrology-09-30",
-    "canonical_name": "Hieronymus Stridonensis",
+    "id": "saint-09-30-san-jeronimo",
+    "canonical_name": "San Jerónimo de Estridón",
     "feast_date": "09-30",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -11072,33 +9290,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "pl": "Święty Hieronim, Kapłan i Doktor Kościoła",
       "de": "Hl. Hieronymus, Kirchenlehrer",
       "tl": "San Jeronimo, Pari at Pantas ng Simbahan",
-      "ko": "성 Jerónimo, Presbítero y Doctor de la Iglesia",
-      "vi": "Thánh Jerónimo, Presbítero y Doctor de la Iglesia",
-      "ml": "വിശുദ്ധ Jerónimo, Presbítero y Doctor de la Iglesia",
-      "id": "Santo Jerónimo, Presbítero y Doctor de la Iglesia",
-      "sw": "Mtakatifu Jerónimo, Presbítero y Doctor de la Iglesia",
-      "hr": "Sveti Jerónimo, Presbítero y Doctor de la Iglesia",
-      "ht": "Sen Jerónimo, Presbítero y Doctor de la Iglesia"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-09-30-san-jeronimo",
-    "canonical_name": "San Jerónimo de Estridón",
-    "feast_date": "09-30",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Jerónimo, Presbítero y Doctor de la Iglesia",
-      "en": "Saint Jerónimo, Presbítero y Doctor de la Iglesia",
-      "pt": "São Jerónimo, Presbítero y Doctor de la Iglesia",
-      "it": "San Jerónimo, Presbítero y Doctor de la Iglesia",
-      "fr": "Saint Jerónimo, Presbítero y Doctor de la Iglesia",
-      "pl": "Święty Jerónimo, Presbítero y Doctor de la Iglesia",
-      "de": "Heiliger Jerónimo, Presbítero y Doctor de la Iglesia",
-      "tl": "San Jerónimo, Presbítero y Doctor de la Iglesia",
       "ko": "성 Jerónimo, Presbítero y Doctor de la Iglesia",
       "vi": "Thánh Jerónimo, Presbítero y Doctor de la Iglesia",
       "ml": "വിശുദ്ധ Jerónimo, Presbítero y Doctor de la Iglesia",
@@ -11161,9 +9352,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Teresa del Niño Jesús (Teresita de Lisieux), Doctora de la Iglesia",
       "ht": "Sent Teresa del Niño Jesús (Teresita de Lisieux), Doctora de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-10-02-angeles-custodios",
@@ -11193,41 +9384,14 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "Ángel de mi guarda, dulce compañía, no me desampares ni de noche ni de día. Amén."
   },
   {
-    "id": "martyrology-10-02",
-    "canonical_name": "Sancti Angeli Custodes",
-    "feast_date": "10-02",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Los Santos Ángeles Custodios",
-      "en": "The Holy Guardian Angels",
-      "pt": "Os Santos Anjos da Guarda",
-      "it": "Santi Angeli Custodi",
-      "fr": "Les Saints Anges Gardiens",
-      "pl": "Świętych Aniołów Stróżów",
-      "de": "Hll. Schutzengel",
-      "tl": "Mga Banal na Anghel na Tagapagtanod",
-      "ko": "Los Santos Ángeles Custodios",
-      "vi": "Los Santos Ángeles Custodios",
-      "ml": "Los Santos Ángeles Custodios",
-      "id": "Los Santos Ángeles Custodios",
-      "sw": "Los Santos Ángeles Custodios",
-      "hr": "Los Santos Ángeles Custodios",
-      "ht": "Los Santos Ángeles Custodios"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
     "id": "martyrology-10-03",
     "canonical_name": "San Francisco de Borja",
     "feast_date": "10-03",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Francisco de Borja",
-      "en": "San Francisco de Borja",
+      "es": "San Francisco de Borja, Sacerdote",
+      "en": "Saint Francis Borgia, Priest",
       "pt": "San Francisco de Borja",
       "it": "San Francisco de Borja",
       "fr": "San Francisco de Borja",
@@ -11242,13 +9406,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Francisco de Borja",
       "ht": "San Francisco de Borja"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Noble español, duque de Gandía y virrey de Cataluña. Tras contemplar la caducidad terrenal ante el féretro de la emperatriz Isabel, ingresó en la Compañía de Jesús, llegando a ser su tercer Prepósito General con admirable humildad.",
+    "es_patronage": "Patrono de la nobleza cristiana, protector contra los terremotos y patrono de Gandía.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-10-04",
-    "canonical_name": "Franciscus Assisiensis",
+    "id": "saint-10-04-francisco-de-asis",
+    "canonical_name": "San Francisco de Asís",
     "feast_date": "10-04",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -11269,40 +9433,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Francisco de Asís, Fundador de los Franciscanos",
       "ht": "Sen Francisco de Asís, Fundador de los Franciscanos"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-10-04-francisco-de-asis",
-    "canonical_name": "San Francisco de Asís",
-    "feast_date": "10-04",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Francisco de Asís (El Pobrecillo de Asís)",
-      "en": "Saint Francisco de Asís (El Pobrecillo de Asís)",
-      "pt": "São Francisco de Asís (El Pobrecillo de Asís)",
-      "it": "San Francisco de Asís (El Pobrecillo de Asís)",
-      "fr": "Saint Francisco de Asís (El Pobrecillo de Asís)",
-      "pl": "Święty Francisco de Asís (El Pobrecillo de Asís)",
-      "de": "Heiliger Francisco de Asís (El Pobrecillo de Asís)",
-      "tl": "San Francisco de Asís (El Pobrecillo de Asís)",
-      "ko": "성 Francisco de Asís (El Pobrecillo de Asís)",
-      "vi": "Thánh Francisco de Asís (El Pobrecillo de Asís)",
-      "ml": "വിശുദ്ധ Francisco de Asís (El Pobrecillo de Asís)",
-      "id": "Santo Francisco de Asís (El Pobrecillo de Asís)",
-      "sw": "Mtakatifu Francisco de Asís (El Pobrecillo de Asís)",
-      "hr": "Sveti Francisco de Asís (El Pobrecillo de Asís)",
-      "ht": "Sen Francisco de Asís (El Pobrecillo de Asís)"
-    },
     "es_bio": "Fundador de los franciscanos, abrazó a la Dama Pobreza, recibió los estigmas de Cristo en el monte Alvernia y cantó al Hermano Sol.",
     "es_patronage": "Patrono de Italia, de la paz, de la ecología y de los animales",
     "es_prayer": "Señor, haz de mí un instrumento de tu paz: donde haya odio, que yo ponga amor. San Francisco, ruega por nosotros. Amén."
   },
   {
-    "id": "martyrology-10-05",
-    "canonical_name": "Faustina Kowalska",
+    "id": "saint-10-05-faustina-kowalska",
+    "canonical_name": "Santa Faustina Kowalska",
     "feast_date": "10-05",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -11323,33 +9460,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Faustina Kowalska (Apóstol de la Divina Misericordia)",
       "ht": "Sent Faustina Kowalska (Apóstol de la Divina Misericordia)"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-10-05-faustina-kowalska",
-    "canonical_name": "Santa Faustina Kowalska",
-    "feast_date": "10-05",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "en": "Saint Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "pt": "Santa Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "it": "Santa Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "fr": "Sainte Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "pl": "Święta Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "de": "Heilige Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "tl": "Santa Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "ko": "성녀 Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "vi": "Thánh Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "ml": "വിശുദ്ധ Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "id": "Santa Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "sw": "Mtakatifu Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "hr": "Sveta Faustina Kowalska, Apóstol de la Divina Misericordia",
-      "ht": "Sent Faustina Kowalska, Apóstol de la Divina Misericordia"
-    },
     "es_bio": "Religiosa polaca que recibió las revelaciones de Jesús de la Divina Misericordia y propagó la Coronilla: Jesús, en Ti confío.",
     "es_patronage": "Patrona de la Divina Misericordia y de las almas que buscan el perdón",
     "es_prayer": "Jesús, en Ti confío. Santa Faustina, intercede para que la misericordia de Dios cubra al mundo entero. Amén."
@@ -11361,8 +9471,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Cirilo",
-      "en": "Saint Cyril",
+      "es": "San Cirilo de Alejandría, Obispo y Doctor de la Iglesia",
+      "en": "Saint Cyril of Alexandria, Bishop and Doctor of the Church",
       "pt": "São Cirilo",
       "it": "San Cirillo",
       "fr": "Saint Cyrille",
@@ -11377,13 +9487,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cirilo",
       "ht": "Sen Cirilo"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Patriarca de Alejandría en el siglo V y firme defensor de la maternidad divina de María (Theotokos) en el Concilio de Éfeso. Su magisterio luminoso proclamó la unión hipostática del Verbo eterno hecho carne.",
+    "es_patronage": "Patrono de los teólogos marianos y doctor de la Encarnación.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-10-07",
-    "canonical_name": "Beata Maria Virgo a Rosario",
+    "id": "marian-10-07-rosario",
+    "canonical_name": "Nuestra Señora del Rosario",
     "feast_date": "10-07",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -11404,33 +9514,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Gospa od Krunice",
       "ht": "Nòtre-Dam di Wozè"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "marian-10-07-rosario",
-    "canonical_name": "Nuestra Señora del Rosario",
-    "feast_date": "10-07",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "Nuestra Señora del Rosario (Nuestra Señora de las Victorias)",
-      "en": "Our Lady of Rosario (Nuestra Señora de las Victorias)",
-      "pt": "Nossa Senhora do Rosario (Nuestra Señora de las Victorias)",
-      "it": "Nostra Signora del Rosario (Nuestra Señora de las Victorias)",
-      "fr": "Notre-Dame du Rosario (Nuestra Señora de las Victorias)",
-      "pl": "Matka Boża z Rosario (Nuestra Señora de las Victorias)",
-      "de": "Unsere Liebe Frau vom Rosario (Nuestra Señora de las Victorias)",
-      "tl": "Mahal na Birhen ng Rosario (Nuestra Señora de las Victorias)",
-      "ko": "성모 Rosario (Nuestra Señora de las Victorias)",
-      "vi": "Đức Mẹ Rosario (Nuestra Señora de las Victorias)",
-      "ml": "പരിശുദ്ധ മറിയം Rosario (Nuestra Señora de las Victorias)",
-      "id": "Bunda Maria dari Rosario (Nuestra Señora de las Victorias)",
-      "sw": "Bikira Maria wa Rosario (Nuestra Señora de las Victorias)",
-      "hr": "Gospa od Rosario (Nuestra Señora de las Victorias)",
-      "ht": "Nòtredam de Rosario (Nuestra Señora de las Victorias)"
-    },
     "es_bio": "Celebración instituida por San Pío V tras la victoria de Lepanto en 1571 alcanzada mediante el rezo ferviente del Santo Rosario.",
     "es_patronage": "Patrona de los rosaristas, de las victorias cristianas y de la paz",
     "es_prayer": "Reina del Santísimo Rosario, que en cada Ave María contemplamos los misterios de tu Hijo, ruega por nosotros. Amén."
@@ -11442,8 +9525,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Gregorio Magno",
-      "en": "Saint Gregory the Great",
+      "es": "San Gregorio de Narek, Monje y Doctor de la Iglesia",
+      "en": "Saint Gregory of Narek, Monk and Doctor of the Church",
       "pt": "São Gregório Magno",
       "it": "San Gregorio Magno",
       "fr": "Saint Grégoire le Grand",
@@ -11458,8 +9541,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Gregorio Magno",
       "ht": "Sen Gregorio Magno"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje y poeta místico armenio del siglo X. En su insigne Libro de las Lamentaciones derramó su corazón en oración contrita, convirtiéndose en cumbre de la espiritualidad armenia y heraldo de la gracia divina.",
+    "es_patronage": "Patrono de la paz espiritual y de la Iglesia apostólica y católica armenia.",
     "es_prayer": null
   },
   {
@@ -11469,8 +9552,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Juan Enrique Newman",
-      "en": "Saint Juan Enrique Newman",
+      "es": "San Juan Enrique Newman, Cardenal y Doctor de la Iglesia",
+      "en": "Saint John Henry Newman, Cardinal and Doctor of the Church",
       "pt": "São Juan Enrique Newman",
       "it": "San Juan Enrique Newman",
       "fr": "Saint Juan Enrique Newman",
@@ -11485,8 +9568,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Enrique Newman",
       "ht": "Sen Juan Enrique Newman"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Cardenal y teólogo inglés del siglo XIX. Su sincera búsqueda de la verdad lo guió de la comunión anglicana a la plenitud de la fe en la Iglesia Católica, iluminando la doctrina sobre el desarrollo cristiano y la primacía de la conciencia.",
+    "es_patronage": "Patrono de los conversos a la fe católica y de los centros universitarios.",
     "es_prayer": null
   },
   {
@@ -11496,8 +9579,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Beda el Venerable",
-      "en": "Saint Bede the Venerable",
+      "es": "San Beda el Venerable, Sacerdote y Doctor de la Iglesia",
+      "en": "Saint Bede the Venerable, Priest and Doctor of the Church",
       "pt": "São Beda, o Venerável",
       "it": "San Beda il Venerabile",
       "fr": "Saint Bède le Vénérable",
@@ -11512,8 +9595,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Beda el Venerable",
       "ht": "Sen Beda el Venerable"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje benedictino anglosajón del siglo VIII en el monasterio de Jarrow. Padre de la historia inglesa y eminente comentarista de la Sagrada Escritura, dedicó su existencia a aprender, enseñar y orar en paz monástica.",
+    "es_patronage": "Patrono de los historiadores de la Iglesia, escritores y eruditos católicos.",
     "es_prayer": null
   },
   {
@@ -11539,13 +9622,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Santo Tomás de Villanueva",
       "ht": "Santo Tomás de Villanueva"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-10-11",
-    "canonical_name": "Ioannes XXIII, Papa",
+    "id": "saint-10-11-san-juan-xxiii-papa",
+    "canonical_name": "San Juan XXIII, Papa",
     "feast_date": "10-11",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -11566,40 +9649,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan XXIII, Papa",
       "ht": "Sen Juan XXIII, Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Conocido con cariño como el Papa Bueno, guió a la Iglesia con bondad pastoral e inspiró al mundo convocando el Concilio Vaticano II. Su vida irradió la paz de Cristo y el diálogo evangélico con toda la humanidad.",
+    "es_patronage": "Patrono de los concilios pontificios y de la paz universal entre los pueblos.",
     "es_prayer": null
   },
   {
-    "id": "saint-10-11-san-juan-xxiii-papa",
-    "canonical_name": "San Juan XXIII, Papa",
-    "feast_date": "10-11",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Juan XXIII, Papa",
-      "en": "Saint Juan XXIII, Papa",
-      "pt": "São Juan XXIII, Papa",
-      "it": "San Juan XXIII, Papa",
-      "fr": "Saint Juan XXIII, Papa",
-      "pl": "Święty Juan XXIII, Papa",
-      "de": "Heiliger Juan XXIII, Papa",
-      "tl": "San Juan XXIII, Papa",
-      "ko": "성 Juan XXIII, Papa",
-      "vi": "Thánh Juan XXIII, Papa",
-      "ml": "വിശുദ്ധ Juan XXIII, Papa",
-      "id": "Santo Juan XXIII, Papa",
-      "sw": "Mtakatifu Juan XXIII, Papa",
-      "hr": "Sveti Juan XXIII, Papa",
-      "ht": "Sen Juan XXIII, Papa"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-10-12",
-    "canonical_name": "Beata Maria Virgo de Columna (Pilar)",
+    "id": "marian-10-12-pilar-aparecida",
+    "canonical_name": "Nuestra Señora del Pilar y Nuestra Señora Aparecida",
     "feast_date": "10-12",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -11619,33 +9675,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Bikira Maria wa Pilar / Nuestra Señora de Aparecida",
       "hr": "Gospa od Pilar / Nuestra Señora de Aparecida",
       "ht": "Nòtredam de Pilar / Nuestra Señora de Aparecida"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "marian-10-12-pilar-aparecida",
-    "canonical_name": "Nuestra Señora del Pilar y Nuestra Señora Aparecida",
-    "feast_date": "10-12",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "Nuestra Señora del Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "en": "Our Lady of Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "pt": "Nossa Senhora do Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "it": "Nostra Signora del Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "fr": "Notre-Dame du Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "pl": "Matka Boża z Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "de": "Unsere Liebe Frau vom Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "tl": "Mahal na Birhen ng Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "ko": "성모 Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "vi": "Đức Mẹ Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "ml": "പരിശുദ്ധ മറിയം Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "id": "Bunda Maria dari Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "sw": "Bikira Maria wa Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "hr": "Gospa od Pilar (España) y Nuestra Señora Aparecida (Brasil)",
-      "ht": "Nòtredam de Pilar (España) y Nuestra Señora Aparecida (Brasil)"
     },
     "es_bio": "Día solemne que une la venida en carne mortal de la Virgen al Apóstol Santiago en Zaragoza (el Pilar) y el hallazgo en el río Paraíba de la Madre Morena de Brasil.",
     "es_patronage": "Patrona de la Hispanidad, de España, de Brasil y de la evangelización",
@@ -11674,9 +9703,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Eduardo el Confesor",
       "ht": "San Eduardo el Confesor"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-10-14",
@@ -11685,8 +9714,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Calixto I Papa y Mártir",
-      "en": "San Calixto I Papa y Mártir",
+      "es": "San Calixto I, Papa y Mártir",
+      "en": "Saint Callistus I, Pope and Martyr",
       "pt": "San Calixto I Papa y Mártir",
       "it": "San Calixto I Papa y Mártir",
       "fr": "San Calixto I Papa y Mártir",
@@ -11701,8 +9730,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Calixto I Papa y Mártir",
       "ht": "San Calixto I Papa y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Diácono y Pontífice romano en el siglo III. Administró con bondad el camposanto de la Vía Apia que hoy lleva su nombre y defendió con ternura maternal la acogida penitencial de los pecadores arrepentidos en la Iglesia.",
+    "es_patronage": "Patrono de los enterradores y de los administradores de cementerios.",
     "es_prayer": null
   },
   {
@@ -11733,33 +9762,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "Nada te turbe, nada te espante, todo se pasa, Dios no se muda. La paciencia todo lo alcanza. Quien a Dios tiene nada le falta. Solo Dios basta. Amén."
   },
   {
-    "id": "martyrology-10-15",
-    "canonical_name": "Theresia de Avila",
-    "feast_date": "10-15",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Teresa de Jesús (de Ávila), Virgen y Doctora de la Iglesia",
-      "en": "Saint Teresa of Jesus (of Avila), Doctor",
-      "pt": "Santa Teresa de Jesus (de Ávila), Doutora",
-      "it": "Santa Teresa di Gesù (d'Avila), Dottore",
-      "fr": "Sainte Thérèse de Jésus (d'Avila), Docteur",
-      "pl": "Święta Teresa od Jezusa (z Ávili), Dziewica i Doktor Kościoła",
-      "de": "Hl. Teresa von Avila, Jungfrau und Kirchenlehrerin",
-      "tl": "Santa Teresa ng Avila, Pantas ng Simbahan",
-      "ko": "성녀 Teresa de Jesús (de Ávila), Virgen y Doctora de la Iglesia",
-      "vi": "Thánh Teresa de Jesús (de Ávila), Virgen y Doctora de la Iglesia",
-      "ml": "വിശുദ്ധ Teresa de Jesús (de Ávila), Virgen y Doctora de la Iglesia",
-      "id": "Santa Teresa de Jesús (de Ávila), Virgen y Doctora de la Iglesia",
-      "sw": "Mtakatifu Teresa de Jesús (de Ávila), Virgen y Doctora de la Iglesia",
-      "hr": "Sveta Teresa de Jesús (de Ávila), Virgen y Doctora de la Iglesia",
-      "ht": "Sent Teresa de Jesús (de Ávila), Virgen y Doctora de la Iglesia"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
     "id": "martyrology-10-16",
     "canonical_name": "Hedwigis et Margarita Maria Alacoque",
     "feast_date": "10-16",
@@ -11782,9 +9784,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Eduvigis y Santa Margarita María Alacoque (Sagrado Corazón)",
       "ht": "Sent Eduvigis y Santa Margarita María Alacoque (Sagrado Corazón)"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-10-16-san-gerardo-mayela",
@@ -11809,13 +9811,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Gerardo Mayela",
       "ht": "Sen Gerardo Mayela"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-10-17",
-    "canonical_name": "Ignatius Antiochenus",
+    "id": "saint-10-17-san-ignacio-de-antioqu-a",
+    "canonical_name": "San Ignacio de Antioquía",
     "feast_date": "10-17",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -11836,40 +9838,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Ignacio de Antioquía, Obispo y Mártir",
       "ht": "Sen Ignacio de Antioquía, Obispo y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "saint-10-17-san-ignacio-de-antioqu-a",
-    "canonical_name": "San Ignacio de Antioquía",
-    "feast_date": "10-17",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Ignacio de Antioquía",
-      "en": "Saint Ignacio de Antioquía",
-      "pt": "Santo Ignacio de Antioquía",
-      "it": "San Ignacio de Antioquía",
-      "fr": "Saint Ignacio de Antioquía",
-      "pl": "Święty Ignacio de Antioquía",
-      "de": "Heiliger Ignacio de Antioquía",
-      "tl": "San Ignacio de Antioquía",
-      "ko": "성 Ignacio de Antioquía",
-      "vi": "Thánh Ignacio de Antioquía",
-      "ml": "വിശുദ്ധ Ignacio de Antioquía",
-      "id": "Santo Ignacio de Antioquía",
-      "sw": "Mtakatifu Ignacio de Antioquía",
-      "hr": "Sveti Ignacio de Antioquía",
-      "ht": "Sen Ignacio de Antioquía"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-10-18",
-    "canonical_name": "Lucas Evangelista",
+    "id": "saint-10-18-san-lucas-evangelista",
+    "canonical_name": "San Lucas Evangelista",
     "feast_date": "10-18",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -11890,36 +9865,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Lucas, Evangelista",
       "ht": "Sen Lucas, Evangelista"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-10-18-san-lucas-evangelista",
-    "canonical_name": "San Lucas Evangelista",
-    "feast_date": "10-18",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Lucas Evangelista",
-      "en": "Saint Luke the Evangelist",
-      "pt": "São Lucas Evangelista",
-      "it": "San Luca Evangelista",
-      "fr": "Saint Luc l'Évangéliste",
-      "pl": "Święty Łukasz Ewangelista",
-      "de": "Heiliger Evangelist Lukas",
-      "tl": "San Lucas Ebanghelista",
-      "ko": "성 루카 복음사가",
-      "vi": "Thánh Luca Thánh Sử",
-      "ml": "വിശുദ്ധ ലൂക്കാ സുവിശേഷകൻ",
-      "id": "Santo Lukas Penginjil",
-      "sw": "Mtakatifu Luka Mwinjili",
-      "hr": "Sveti Luka Evanđelist",
-      "ht": "Sen Lik Evanjelis"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "saint-10-19-san-pablo-de-la-cruz",
@@ -11944,9 +9892,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pablo de la Cruz",
       "ht": "Sen Pablo de la Cruz"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-10-19",
@@ -11971,9 +9919,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Camilo de Lelis",
       "ht": "Sen Camilo de Lelis"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-10-20",
@@ -11982,8 +9930,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Buenaventura, Obispo y Doctor",
-      "en": "Saint Bonaventure, Bishop and Doctor",
+      "es": "San Buenaventura, Obispo y Doctor Seráfico",
+      "en": "Saint Bonaventure, Bishop and Seraphic Doctor",
       "pt": "São Boaventura, Bispo e Doutor",
       "it": "San Bonaventura, Dottore",
       "fr": "Saint Bonaventure, Docteur",
@@ -11998,8 +9946,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Buenaventura, Obispo y Doctor",
       "ht": "Sen Buenaventura, Obispo y Doctor"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Cardenal franciscano y pensador insigne del siglo XIII. Concilió admirablemente la suprema sabiduría teológica con el místico amor al Crucificado, guiando la Orden de San Francisco con prudencia y profunda paz interior.",
+    "es_patronage": "Patrono de la Orden Franciscana y protector contra los dolores de entrañas.",
     "es_prayer": null
   },
   {
@@ -12025,13 +9973,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Apolinar de Rávena",
       "ht": "Sen Apolinar de Rávena"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-10-22",
-    "canonical_name": "Ioannes Paulus II, Papa",
+    "id": "saint-10-22-juan-pablo-ii",
+    "canonical_name": "San Juan Pablo II",
     "feast_date": "10-22",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -12052,33 +10000,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Pablo II, Papa",
       "ht": "Sen Juan Pablo II, Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-10-22-juan-pablo-ii",
-    "canonical_name": "San Juan Pablo II",
-    "feast_date": "10-22",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Juan Pablo II, El Papa Magno",
-      "en": "Saint Juan Pablo II, El Papa Magno",
-      "pt": "São Juan Pablo II, El Papa Magno",
-      "it": "San Juan Pablo II, El Papa Magno",
-      "fr": "Saint Juan Pablo II, El Papa Magno",
-      "pl": "Święty Juan Pablo II, El Papa Magno",
-      "de": "Heiliger Juan Pablo II, El Papa Magno",
-      "tl": "San Juan Pablo II, El Papa Magno",
-      "ko": "성 Juan Pablo II, El Papa Magno",
-      "vi": "Thánh Juan Pablo II, El Papa Magno",
-      "ml": "വിശുദ്ധ Juan Pablo II, El Papa Magno",
-      "id": "Santo Juan Pablo II, El Papa Magno",
-      "sw": "Mtakatifu Juan Pablo II, El Papa Magno",
-      "hr": "Sveti Juan Pablo II, El Papa Magno",
-      "ht": "Sen Juan Pablo II, El Papa Magno"
-    },
     "es_bio": "Pastor supremo de la Iglesia durante 26 años. Con su lema Totus Tuus y su grito: ¡No tengáis miedo!, abrió las puertas a Cristo en todo el mundo.",
     "es_patronage": "Patrono de las familias, de la juventud y de las Jornadas Mundiales de la Juventud",
     "es_prayer": "San Juan Pablo II, desde la ventana del cielo derrama tu bendición sobre nuestras familias y danos valentía para seguir a Cristo. Amén."
@@ -12090,8 +10011,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Juan de Capistrano",
-      "en": "San Juan de Capistrano",
+      "es": "San Juan de Capistrano, Sacerdote",
+      "en": "Saint John of Capistrano, Priest",
       "pt": "San Juan de Capistrano",
       "it": "San Juan de Capistrano",
       "fr": "San Juan de Capistrano",
@@ -12106,8 +10027,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Juan de Capistrano",
       "ht": "San Juan de Capistrano"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Fraile franciscano y jurista italiano del siglo XV. Con su predicación fervorosa renovó la fe en Europa y alentó con valor heroico a los defensores de Belgrado frente al avance invasor, alzando la bandera de la Santa Cruz.",
+    "es_patronage": "Patrono de los capellanes militares y de los juristas.",
     "es_prayer": null
   },
   {
@@ -12133,9 +10054,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Antonio María Claret",
       "ht": "Sen Antonio María Claret"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-10-24",
@@ -12144,8 +10065,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Cristina",
-      "en": "Saint Christina",
+      "es": "Santa Cristiana (Nino) de Georgia",
+      "en": "Saint Nino (Christiana) of Georgia",
       "pt": "Santa Cristina",
       "it": "Santa Cristina",
       "fr": "Sainte Christine",
@@ -12160,8 +10081,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Cristina",
       "ht": "Sent Cristina"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Joven cautiva cristiana del siglo IV que con su piedad profunda, curaciones milagrosas y la santa cruz de sarmientos convirtió al rey Mirian III y a la nación georgiana al Evangelio de Cristo.",
+    "es_patronage": "Patrona e iluminadora de Georgia y de las vocaciones misioneras femeninas.",
     "es_prayer": null
   },
   {
@@ -12187,36 +10108,36 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Santos Crispín y Crispiniano",
       "ht": "Santos Crispín y Crispiniano"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-10-26-jose-gregorio-hernandez",
-    "canonical_name": "Beato José Gregorio Hernández",
+    "canonical_name": "San José Gregorio Hernández",
     "feast_date": "10-26",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Beato José Gregorio Hernández (El Médico de los Pobres)",
-      "en": "Blessed José Gregorio Hernández (El Médico de los Pobres)",
-      "pt": "Beato José Gregorio Hernández (El Médico de los Pobres)",
-      "it": "Beato José Gregorio Hernández (El Médico de los Pobres)",
-      "fr": "Bienheureux José Gregorio Hernández (El Médico de los Pobres)",
-      "pl": "Błogosławiony José Gregorio Hernández (El Médico de los Pobres)",
-      "de": "Seliger José Gregorio Hernández (El Médico de los Pobres)",
-      "tl": "Beato José Gregorio Hernández (El Médico de los Pobres)",
-      "ko": "복자 José Gregorio Hernández (El Médico de los Pobres)",
-      "vi": "Chân phước José Gregorio Hernández (El Médico de los Pobres)",
-      "ml": "വാഴ്ത്തപ്പെട്ട José Gregorio Hernández (El Médico de los Pobres)",
-      "id": "Beato José Gregorio Hernández (El Médico de los Pobres)",
-      "sw": "Mwenyeheri José Gregorio Hernández (El Médico de los Pobres)",
-      "hr": "Blaženi José Gregorio Hernández (El Médico de los Pobres)",
-      "ht": "Byenere José Gregorio Hernández (El Médico de los Pobres)"
+      "es": "San José Gregorio Hernández (El Médico de los Pobres)",
+      "en": "Saint José Gregorio Hernández (Doctor of the Poor)",
+      "pt": "São José Gregorio Hernández (O Médico dos Pobres)",
+      "it": "San José Gregorio Hernández (Il Medico dei Poveri)",
+      "fr": "Saint José Gregorio Hernández (Le Médecin des Pauvres)",
+      "pl": "Święty José Gregorio Hernández (Lekarz Ubogich)",
+      "de": "Heiliger José Gregorio Hernández (Arzt der Armen)",
+      "tl": "San José Gregorio Hernández (Doktor ng mga Mahihirap)",
+      "ko": "성 호세 그레고리오 에르난데스",
+      "vi": "Thánh José Gregorio Hernández",
+      "ml": "വിശുദ്ധ ജോസ് ഗ്രിഗോറിയോ ഹെർണാണ്ടസ്",
+      "id": "Santo José Gregorio Hernández",
+      "sw": "Mtakatifu José Gregorio Hernández",
+      "hr": "Sveti José Gregorio Hernández",
+      "ht": "Sen José Gregorio Hernández"
     },
     "es_bio": "Científico venezolano, médico de profunda piedad eucarística que dedicó su vida y ciencia a curar gratuitamente a los enfermos más desamparados.",
-    "es_patronage": "Patrono de la medicina venezolana, de los enfermos y de la caridad en el servicio médico",
-    "es_prayer": "Beato José Gregorio Hernández, médico de los pobres y servidor de Cristo, intercede por la salud de nuestros enfermos. Amén."
+    "es_patronage": "Patrono de los médicos católicos, de la ciencia al servicio de la fe y protector de los enfermos.",
+    "es_prayer": "San José Gregorio Hernández, médico santo de los pobres, intercede ante el Padre Celestial por la salud de nuestras familias. Amén."
   },
   {
     "id": "martyrology-10-26",
@@ -12241,9 +10162,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Sixto II, Papa, y compañeros mártires",
       "ht": "Sen Sixto II, Papa, y compañeros mártires"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-10-27",
@@ -12268,9 +10189,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Frumencio, Apóstol de Etiopía",
       "ht": "San Frumencio, Apóstol de Etiopía"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "saint-10-28-simon-y-judas-tadeo",
@@ -12298,33 +10219,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_bio": "Apóstoles del Señor que sellaron su testimonio con el martirio en Persia. San Judas Tadeo es venerado en el mundo entero como abogado en las causas desesperadas.",
     "es_patronage": "San Judas Tadeo: Patrono de las causas difíciles y desesperadas, y de los casos imposibles",
     "es_prayer": "San Judas Tadeo, apóstol fiel y amigo de Jesús, acude en mi auxilio en esta tribulación y alcánzame la gracia que imploro. Amén."
-  },
-  {
-    "id": "martyrology-10-28",
-    "canonical_name": "Simon et Iudas, Apostoli",
-    "feast_date": "10-28",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santos Simón y Judas Tadeo, Apóstoles",
-      "en": "Saints Simon and Jude, Apostles",
-      "pt": "São Simão e São Judas Tadeu, Apóstolos",
-      "it": "Santi Simone e Giuda, Apostoli",
-      "fr": "Saints Simon et Jude, Apôtres",
-      "pl": "Świętych Szymona i Judy Tadeusza, Apostołów",
-      "de": "Hll. Simon und Judas Thaddäus, Apostel",
-      "tl": "San Simon at San Judas Tadeo, mga Apostol",
-      "ko": "성 Simón y Judas Tadeo, Apóstoles",
-      "vi": "Các Thánh Simón y Judas Tadeo, Apóstoles",
-      "ml": "വിശുദ്ധർ Simón y Judas Tadeo, Apóstoles",
-      "id": "Para Kudus Simón y Judas Tadeo, Apóstoles",
-      "sw": "Watakatifu Simón y Judas Tadeo, Apóstoles",
-      "hr": "Sveti Simón y Judas Tadeo, Apóstoles",
-      "ht": "Sen Simón y Judas Tadeo, Apóstoles"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
   },
   {
     "id": "saint-10-29-chiara-badano",
@@ -12376,9 +10270,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa",
       "ht": "Sent Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-10-30",
@@ -12403,9 +10297,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Marcelo Centurión y Mártir",
       "ht": "San Marcelo Centurión y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-10-31",
@@ -12414,7 +10308,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Esteban de Hungría, Rey",
+      "es": "San Esteban I de Hungría, Rey",
       "en": "Saint Stephen of Hungary, King",
       "pt": "Santo Estêvão da Hungria, Rei",
       "it": "Santo Stefano d'Ungheria, Re",
@@ -12430,8 +10324,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Esteban de Hungría, Rey",
       "ht": "Sen Esteban de Hungría, Rey"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Primer rey de Hungría y apóstol de su nación en el siglo XI. Consagró su corona y su pueblo a la Santísima Virgen María, instaurando la jerarquía eclesial y gobernando con sabia justicia y caridad hacia los pobres.",
+    "es_patronage": "Patrono principal de Hungría, de los reyes y de los gobernantes católicos.",
     "es_prayer": null
   },
   {
@@ -12462,35 +10356,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "Santos todos de Dios, que gozáis de la corona eterna, interceded por la Iglesia peregrina en la tierra. Amén."
   },
   {
-    "id": "martyrology-11-01",
-    "canonical_name": "Sollemnitas Omnium Sanctorum",
-    "feast_date": "11-01",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Solemnidad de Todos los Santos",
-      "en": "Solemnity of All Saints",
-      "pt": "Solenidade de Todos os Santos",
-      "it": "Solennità di Tutti i Santi",
-      "fr": "Solennité de Tous les Saints",
-      "pl": "Uroczystość Wszystkich Świętych",
-      "de": "Hochfest Allerheiligen",
-      "tl": "Dakilang Kapistahan ng Lahat ng mga Banal",
-      "ko": "Solemnidad de Todos los Santos",
-      "vi": "Solemnidad de Todos los Santos",
-      "ml": "Solemnidad de Todos los Santos",
-      "id": "Solemnidad de Todos los Santos",
-      "sw": "Solemnidad de Todos los Santos",
-      "hr": "Solemnidad de Todos los Santos",
-      "ht": "Solemnidad de Todos los Santos"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-11-02",
-    "canonical_name": "Commemoratio Omnium Fidelium Defunctorum",
+    "id": "saint-11-02-fieles-difuntos",
+    "canonical_name": "Conmemoración de Todos los Fieles Difuntos",
     "feast_date": "11-02",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -12511,40 +10378,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Conmemoración de Todos los Fieles Difuntos",
       "ht": "Conmemoración de Todos los Fieles Difuntos"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-11-02-fieles-difuntos",
-    "canonical_name": "Conmemoración de Todos los Fieles Difuntos",
-    "feast_date": "11-02",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Conmemoración de Todos los Fieles Difuntos",
-      "en": "Conmemoración de Todos los Fieles Difuntos",
-      "pt": "Conmemoración de Todos los Fieles Difuntos",
-      "it": "Conmemoración de Todos los Fieles Difuntos",
-      "fr": "Conmemoración de Todos los Fieles Difuntos",
-      "pl": "Conmemoración de Todos los Fieles Difuntos",
-      "de": "Conmemoración de Todos los Fieles Difuntos",
-      "tl": "Conmemoración de Todos los Fieles Difuntos",
-      "ko": "Conmemoración de Todos los Fieles Difuntos",
-      "vi": "Conmemoración de Todos los Fieles Difuntos",
-      "ml": "Conmemoración de Todos los Fieles Difuntos",
-      "id": "Conmemoración de Todos los Fieles Difuntos",
-      "sw": "Conmemoración de Todos los Fieles Difuntos",
-      "hr": "Conmemoración de Todos los Fieles Difuntos",
-      "ht": "Conmemoración de Todos los Fieles Difuntos"
-    },
     "es_bio": "Día sagrado de sufragio y oración por las almas de todos los bautizados que esperan en el Purgatorio la purificación para entrar en la luz eterna.",
     "es_patronage": "Patrona de las ánimas del Purgatorio y de la esperanza de la resurrección",
     "es_prayer": "Dales, Señor, el descanso eterno, y brille para ellos la luz perpetua. Que las almas de los fieles difuntos descansen en paz. Amén."
   },
   {
-    "id": "martyrology-11-03",
-    "canonical_name": "Martinus de Porres",
+    "id": "saint-11-03-martin-de-porres",
+    "canonical_name": "San Martín de Porres",
     "feast_date": "11-03",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -12565,40 +10405,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Martín de Porres",
       "ht": "Sen Martín de Porres"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-11-03-martin-de-porres",
-    "canonical_name": "San Martín de Porres",
-    "feast_date": "11-03",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Martín de Porres (Fray Escoba)",
-      "en": "Saint Martín de Porres (Fray Escoba)",
-      "pt": "São Martín de Porres (Fray Escoba)",
-      "it": "San Martín de Porres (Fray Escoba)",
-      "fr": "Saint Martín de Porres (Fray Escoba)",
-      "pl": "Święty Martín de Porres (Fray Escoba)",
-      "de": "Heiliger Martín de Porres (Fray Escoba)",
-      "tl": "San Martín de Porres (Fray Escoba)",
-      "ko": "성 Martín de Porres (Fray Escoba)",
-      "vi": "Thánh Martín de Porres (Fray Escoba)",
-      "ml": "വിശുദ്ധ Martín de Porres (Fray Escoba)",
-      "id": "Santo Martín de Porres (Fray Escoba)",
-      "sw": "Mtakatifu Martín de Porres (Fray Escoba)",
-      "hr": "Sveti Martín de Porres (Fray Escoba)",
-      "ht": "Sen Martín de Porres (Fray Escoba)"
-    },
     "es_bio": "Hermano lego dominico en Lima, modelo sublime de humildad y caridad que alimentó a los pobres, curó enfermos y unió en un solo plato a perro, gato y ratón.",
     "es_patronage": "Patrono de la justicia social, de los barberos, de los pobres y de la armonía racial",
     "es_prayer": "San Martín de Porres, hermano de los humildes y padre de los necesitados, enséñanos a servir a Cristo en el prójimo. Amén."
   },
   {
-    "id": "martyrology-11-04",
-    "canonical_name": "Carolus Borromeo",
+    "id": "saint-11-04-san-carlos-borromeo",
+    "canonical_name": "San Carlos Borromeo",
     "feast_date": "11-04",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -12619,36 +10432,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Carlos Borromeo, Obispo",
       "ht": "Sen Carlos Borromeo, Obispo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-11-04-san-carlos-borromeo",
-    "canonical_name": "San Carlos Borromeo",
-    "feast_date": "11-04",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Carlos Borromeo",
-      "en": "Saint Carlos Borromeo",
-      "pt": "São Carlos Borromeo",
-      "it": "San Carlos Borromeo",
-      "fr": "Saint Carlos Borromeo",
-      "pl": "Święty Carlos Borromeo",
-      "de": "Heiliger Carlos Borromeo",
-      "tl": "San Carlos Borromeo",
-      "ko": "성 Carlos Borromeo",
-      "vi": "Thánh Carlos Borromeo",
-      "ml": "വിശുദ്ധ Carlos Borromeo",
-      "id": "Santo Carlos Borromeo",
-      "sw": "Mtakatifu Carlos Borromeo",
-      "hr": "Sveti Carlos Borromeo",
-      "ht": "Sen Carlos Borromeo"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-11-05",
@@ -12673,9 +10459,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Eudes",
       "ht": "Sen Juan Eudes"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-11-06",
@@ -12700,9 +10486,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Leonardo de Noblac",
       "ht": "San Leonardo de Noblac"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-11-07",
@@ -12712,7 +10498,7 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "image_url": "/images/saint_default.jpg",
     "titles": {
       "es": "San Gregorio Magno, Papa y Doctor de la Iglesia",
-      "en": "Saint Gregory the Great, Pope and Doctor",
+      "en": "Saint Gregory the Great, Pope and Doctor of the Church",
       "pt": "São Gregório Magno, Papa e Doutor",
       "it": "San Gregorio Magno, Papa e Dottore",
       "fr": "Saint Grégoire le Grand, Pape et Docteur",
@@ -12727,8 +10513,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Gregorio Magno, Papa y Doctor de la Iglesia",
       "ht": "Sen Gregorio Magno, Papa y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje benedictino y Papa en el siglo VI. Se autodenominó siervo de los siervos de Dios, reformó la liturgia romana, impulsó el canto litúrgico y envió a San Agustín de Canterbury a evangelizar las islas británicas.",
+    "es_patronage": "Patrono de los cantores, músicos, liturgistas y maestros de escuela.",
     "es_prayer": null
   },
   {
@@ -12754,19 +10540,19 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Crisóstomo, Obispo y Doctor de la Iglesia",
       "ht": "Sen Juan Crisóstomo, Obispo y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-11-09-dedicaci-n-de-la-bas-lica-de-letr-n",
     "canonical_name": "Dedicación de la Basílica de Letrán",
     "feast_date": "11-09",
-    "category": "doctor",
+    "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Dedicación de la Basílica de Letrán",
-      "en": "Dedicación de la Basílica de Letrán",
+      "es": "Dedicación de la Basílica de San Juan de Letrán",
+      "en": "Dedication of the Lateran Basilica",
       "pt": "Dedicación de la Basílica de Letrán",
       "it": "Dedicación de la Basílica de Letrán",
       "fr": "Dedicación de la Basílica de Letrán",
@@ -12781,40 +10567,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Dedicación de la Basílica de Letrán",
       "ht": "Dedicación de la Basílica de Letrán"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Fiesta litúrgica que conmemora la consagración de la catedral de Roma, madre y cabeza de todas las iglesias de la Urbe y del orbe. Signo visible de la unidad de la Iglesia universal en comunión con la Cátedra de San Pedro.",
+    "es_patronage": "Símbolo de unidad, comunión y concordia de la Iglesia Católica universal.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-11-09",
-    "canonical_name": "Dedicatio Basilicae Lateranensis",
-    "feast_date": "11-09",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Dedicación de la Basílica de Letrán",
-      "en": "Dedication of the Lateran Basilica",
-      "pt": "Dedicação da Basílica de Latrão",
-      "it": "Dedicazione della Basilica Lateranense",
-      "fr": "Dédicace de la Basilique du Latran",
-      "pl": "Rocznica Poświęcenia Bazyliki Laterańskiej",
-      "de": "Weihetag der Lateranbasilika",
-      "tl": "Pagtatalaga ng Basilika ng Laterano",
-      "ko": "Dedicación de la Basílica de Letrán",
-      "vi": "Dedicación de la Basílica de Letrán",
-      "ml": "Dedicación de la Basílica de Letrán",
-      "id": "Dedicación de la Basílica de Letrán",
-      "sw": "Dedicación de la Basílica de Letrán",
-      "hr": "Dedicación de la Basílica de Letrán",
-      "ht": "Dedicación de la Basílica de Letrán"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-11-10",
-    "canonical_name": "Leo Magnus, Papa et Doctor",
+    "id": "saint-11-10-san-le-n-magno",
+    "canonical_name": "San León Magno",
     "feast_date": "11-10",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -12835,40 +10594,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti León Magno, Papa y Doctor de la Iglesia",
       "ht": "Sen León Magno, Papa y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
-    "id": "saint-11-10-san-le-n-magno",
-    "canonical_name": "San León Magno",
-    "feast_date": "11-10",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San León Magno",
-      "en": "Saint León Magno",
-      "pt": "São León Magno",
-      "it": "San León Magno",
-      "fr": "Saint León Magno",
-      "pl": "Święty León Magno",
-      "de": "Heiliger León Magno",
-      "tl": "San León Magno",
-      "ko": "성 León Magno",
-      "vi": "Thánh León Magno",
-      "ml": "വിശുദ്ധ León Magno",
-      "id": "Santo León Magno",
-      "sw": "Mtakatifu León Magno",
-      "hr": "Sveti León Magno",
-      "ht": "Sen León Magno"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-11-11",
-    "canonical_name": "Martinus Turonensis",
+    "id": "saint-11-11-san-mart-n-de-tours",
+    "canonical_name": "San Martín de Tours",
     "feast_date": "11-11",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -12889,40 +10621,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Martín de Tours, Obispo",
       "ht": "Sen Martín de Tours, Obispo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "saint-11-11-san-mart-n-de-tours",
-    "canonical_name": "San Martín de Tours",
-    "feast_date": "11-11",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Martín de Tours",
-      "en": "Saint Martín de Tours",
-      "pt": "São Martín de Tours",
-      "it": "San Martín de Tours",
-      "fr": "Saint Martín de Tours",
-      "pl": "Święty Martín de Tours",
-      "de": "Heiliger Martín de Tours",
-      "tl": "San Martín de Tours",
-      "ko": "성 Martín de Tours",
-      "vi": "Thánh Martín de Tours",
-      "ml": "വിശുദ്ധ Martín de Tours",
-      "id": "Santo Martín de Tours",
-      "sw": "Mtakatifu Martín de Tours",
-      "hr": "Sveti Martín de Tours",
-      "ht": "Sen Martín de Tours"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-11-12",
-    "canonical_name": "Iosaphat Kuncewicz",
+    "id": "saint-11-12-san-josafat-kuncewicz",
+    "canonical_name": "San Josafat Kuncewicz",
     "feast_date": "11-12",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -12943,36 +10648,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Josafat Kuncewicz, Obispo y Mártir",
       "ht": "Sen Josafat Kuncewicz, Obispo y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-11-12-san-josafat-kuncewicz",
-    "canonical_name": "San Josafat Kuncewicz",
-    "feast_date": "11-12",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Josafat Kuncewicz",
-      "en": "Saint Josafat Kuncewicz",
-      "pt": "São Josafat Kuncewicz",
-      "it": "San Josafat Kuncewicz",
-      "fr": "Saint Josafat Kuncewicz",
-      "pl": "Święty Josafat Kuncewicz",
-      "de": "Heiliger Josafat Kuncewicz",
-      "tl": "San Josafat Kuncewicz",
-      "ko": "성 Josafat Kuncewicz",
-      "vi": "Thánh Josafat Kuncewicz",
-      "ml": "വിശുദ്ധ Josafat Kuncewicz",
-      "id": "Santo Josafat Kuncewicz",
-      "sw": "Mtakatifu Josafat Kuncewicz",
-      "hr": "Sveti Josafat Kuncewicz",
-      "ht": "Sen Josafat Kuncewicz"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Obispo greco-católico de Pólotsk y mártir de la unidad cristiana en el siglo XVII. Dedicó su vida a restablecer la comunión con la Santa Sede de Roma y entregó su vida con caridad heroica por la reconciliación y la paz de la Iglesia.",
+    "es_patronage": "Patrono de la unidad de los cristianos y de los católicos de rito bizantino.",
+    "es_prayer": "Señor Jesús, que concediste a San Josafat derramar su sangre por la unidad de tu rebaño, concédenos la gracia de una comunión fraterna e inquebrantable en tu Iglesia. Amén."
   },
   {
     "id": "martyrology-11-13",
@@ -12997,9 +10675,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Francisca Javier Cabrini",
       "ht": "Sent Francisca Javier Cabrini"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-11-14",
@@ -13008,8 +10686,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Serapio Mártir",
-      "en": "San Serapio Mártir",
+      "es": "San Serapio, Mártir Mercedario",
+      "en": "Saint Serapion of Algiers, Martyr",
       "pt": "San Serapio Mártir",
       "it": "San Serapio Mártir",
       "fr": "San Serapio Mártir",
@@ -13024,13 +10702,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Serapio Mártir",
       "ht": "San Serapio Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Caballero de origen británico y fraile mercedario en el siglo XIII. Se ofreció voluntariamente como rehén en Argel para liberar a cautivos cristianos en peligro de perder la fe, sufriendo un atroz martirio por su caridad.",
+    "es_patronage": "Patrono de los enfermos en agonía y de los presos injustamente detenidos.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-11-15",
-    "canonical_name": "Albertus Magnus",
+    "id": "saint-11-15-san-alberto-magno",
+    "canonical_name": "San Alberto Magno",
     "feast_date": "11-15",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -13051,36 +10729,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Alberto Magno, Obispo y Doctor de la Iglesia",
       "ht": "Sen Alberto Magno, Obispo y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-11-15-san-alberto-magno",
-    "canonical_name": "San Alberto Magno",
-    "feast_date": "11-15",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Alberto Magno",
-      "en": "Saint Alberto Magno",
-      "pt": "Santo Alberto Magno",
-      "it": "San Alberto Magno",
-      "fr": "Saint Alberto Magno",
-      "pl": "Święty Alberto Magno",
-      "de": "Heiliger Alberto Magno",
-      "tl": "San Alberto Magno",
-      "ko": "성 Alberto Magno",
-      "vi": "Thánh Alberto Magno",
-      "ml": "വിശുദ്ധ Alberto Magno",
-      "id": "Santo Alberto Magno",
-      "sw": "Mtakatifu Alberto Magno",
-      "hr": "Sveti Alberto Magno",
-      "ht": "Sen Alberto Magno"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-11-16",
@@ -13105,9 +10756,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Jenaro de Nápoles, Obispo y Mártir",
       "ht": "Sen Jenaro de Nápoles, Obispo y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-11-16-santa-gertrudis-la-magna",
@@ -13132,19 +10783,19 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Gertrudis la Magna",
       "ht": "Sent Gertrudis la Magna"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
-    "id": "martyrology-11-17",
-    "canonical_name": "Elisabeth Hungariae",
+    "id": "saint-11-17-santa-isabel-de-hungr-a",
+    "canonical_name": "Santa Isabel de Hungría",
     "feast_date": "11-17",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Isabel de Hungría",
-      "en": "Saint Elizabeth of Hungary",
+      "es": "Santa Isabel de Hungría, Religiosa",
+      "en": "Saint Elizabeth of Hungary, Religious",
       "pt": "Santa Isabel da Hungria",
       "it": "Sant'Elisabetta d'Ungheria",
       "fr": "Sainte Élisabeth de Hongrie",
@@ -13159,35 +10810,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Isabel de Hungría",
       "ht": "Sent Isabel de Hungría"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-11-17-santa-isabel-de-hungr-a",
-    "canonical_name": "Santa Isabel de Hungría",
-    "feast_date": "11-17",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Isabel de Hungría",
-      "en": "Saint Isabel de Hungría",
-      "pt": "Santa Isabel de Hungría",
-      "it": "Santa Isabel de Hungría",
-      "fr": "Sainte Isabel de Hungría",
-      "pl": "Święta Isabel de Hungría",
-      "de": "Heilige Isabel de Hungría",
-      "tl": "Santa Isabel de Hungría",
-      "ko": "성녀 Isabel de Hungría",
-      "vi": "Thánh Isabel de Hungría",
-      "ml": "വിശുദ്ധ Isabel de Hungría",
-      "id": "Santa Isabel de Hungría",
-      "sw": "Mtakatifu Isabel de Hungría",
-      "hr": "Sveta Isabel de Hungría",
-      "ht": "Sent Isabel de Hungría"
-    },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Princesa húngara y duquesa de Turingia en el siglo XIII. Siendo viuda muy joven ingresó en la Tercera Orden Franciscana, construyendo un hospital donde lavaba y cuidaba personalmente a los leprosos y desamparados con amor heroico.",
+    "es_patronage": "Patrona de la Tercera Orden Franciscana, de las obras de caridad y de los hospitales.",
     "es_prayer": null
   },
   {
@@ -13240,9 +10864,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Andrés Kim Taegŏn y compañeros mártires de Corea",
       "ht": "Sen Andrés Kim Taegŏn y compañeros mártires de Corea"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-11-19",
@@ -13267,9 +10891,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Santa Matilde de Hackeborn",
       "ht": "Santa Matilde de Hackeborn"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-11-20",
@@ -13294,9 +10918,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Wenceslao, Mártir, Patrono de Bohemia",
       "ht": "Sen Wenceslao, Mártir, Patrono de Bohemia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-11-21-la-presentaci-n-de-mar-a-en-el-templo",
@@ -13321,9 +10945,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "La Presentación de María en el Templo",
       "ht": "La Presentación de María en el Templo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-11-21",
@@ -13348,13 +10972,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Presentación de la Santísima Virgen María",
       "ht": "Presentación de la Santísima Virgen María"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
-    "id": "martyrology-11-22",
-    "canonical_name": "Caecilia Romana",
+    "id": "saint-11-22-santa-cecilia-de-roma",
+    "canonical_name": "Santa Cecilia de Roma",
     "feast_date": "11-22",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -13375,36 +10999,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Cecilia, Virgen y Mártir",
       "ht": "Sent Cecilia, Virgen y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-11-22-santa-cecilia-de-roma",
-    "canonical_name": "Santa Cecilia de Roma",
-    "feast_date": "11-22",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Cecilia de Roma",
-      "en": "Saint Cecilia de Roma",
-      "pt": "Santa Cecilia de Roma",
-      "it": "Santa Cecilia de Roma",
-      "fr": "Sainte Cecilia de Roma",
-      "pl": "Święta Cecilia de Roma",
-      "de": "Heilige Cecilia de Roma",
-      "tl": "Santa Cecilia de Roma",
-      "ko": "성녀 Cecilia de Roma",
-      "vi": "Thánh Cecilia de Roma",
-      "ml": "വിശുദ്ധ Cecilia de Roma",
-      "id": "Santa Cecilia de Roma",
-      "sw": "Mtakatifu Cecilia de Roma",
-      "hr": "Sveta Cecilia de Roma",
-      "ht": "Sent Cecilia de Roma"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-11-23-beato-miguel-agust-n-pro",
@@ -13413,8 +11010,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Beato Miguel Agustín Pro",
-      "en": "Blessed Miguel Agustín Pro",
+      "es": "Beato Miguel Agustín Pro, Sacerdote y Mártir",
+      "en": "Blessed Miguel Agustín Pro, Priest and Martyr",
       "pt": "Beato Miguel Agustín Pro",
       "it": "Beato Miguel Agustín Pro",
       "fr": "Bienheureux Miguel Agustín Pro",
@@ -13429,8 +11026,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Blaženi Miguel Agustín Pro",
       "ht": "Byenere Miguel Agustín Pro"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Sacerdote jesuita mexicano martirizado durante la persecución religiosa de 1927. Con alegría inquebrantable ejerció su ministerio clandestino y murió fusilado perdonando a sus verdugos al grito de ¡Viva Cristo Rey!",
+    "es_patronage": "Patrono de la juventud católica mexicana y mártir de la libertad religiosa.",
     "es_prayer": null
   },
   {
@@ -13456,9 +11053,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Bruno, Fundador de los Cartujos",
       "ht": "Sen Bruno, Fundador de los Cartujos"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-11-24",
@@ -13483,9 +11080,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Andrés Dũng-Lạc y compañeros mártires de Vietnam",
       "ht": "Sen Andrés Dũng-Lạc y compañeros mártires de Vietnam"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "saint-11-24-san-andr-s-dung-lac-y-m-rtires-de-vietnam",
@@ -13510,9 +11107,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Andrés Dung-Lac y Mártires de Vietnam",
       "ht": "Sen Andrés Dung-Lac y Mártires de Vietnam"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-11-25",
@@ -13537,8 +11134,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Catalina de Alejandría, Virgen y Mártir",
       "ht": "Sent Catalina de Alejandría, Virgen y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Virgen sabia y mártir del siglo IV en Alejandría. Con lúcida oratoria confutó a los filósofos paganos ante el emperador Majencio, prefiriendo la rueda de suplicios y la espada antes que renunciar a su divino Esposo.",
+    "es_patronage": "Patrona de los filósofos, teólogos, estudiantes, juristas y solteras.",
     "es_prayer": null
   },
   {
@@ -13564,8 +11161,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Dionisio de París, Obispo y Mártir",
       "ht": "Sen Dionisio de París, Obispo y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Primer obispo de París y protomártir de Francia en el siglo III. Anunció con celo ardiente el Evangelio en las Galias y selló su fidelidad a Cristo con su sangre en la colina de Montmartre.",
+    "es_patronage": "Patrono de París, de Francia y protector contra los dolores de cabeza.",
     "es_prayer": null
   },
   {
@@ -13596,33 +11193,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "¡Oh María, sin pecado concebida, ruega por nosotros que recurrimos a Ti! Amén."
   },
   {
-    "id": "martyrology-11-27",
-    "canonical_name": "Virgo Maria de Numismate Mirabili",
-    "feast_date": "11-27",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "Nuestra Señora de la Medalla Milagrosa",
-      "en": "Our Lady of the Miraculous Medal",
-      "pt": "Nossa Senhora das Graças (Medalha Milagrosa)",
-      "it": "Nostra Signora della Medaglia Miracolosa",
-      "fr": "Notre-Dame de la Médaille Miraculeuse",
-      "pl": "Najświętszej Maryi Panny od Cudownego Medalika",
-      "de": "Unsere Liebe Frau von der Wundertätigen Medaille",
-      "tl": "Mahal na Birhen ng Mapaghimalang Medalya",
-      "ko": "성모 Medalla Milagrosa",
-      "vi": "Đức Mẹ Medalla Milagrosa",
-      "ml": "പരിശുദ്ധ മറിയം Medalla Milagrosa",
-      "id": "Bunda Maria dari Medalla Milagrosa",
-      "sw": "Bikira Maria wa Medalla Milagrosa",
-      "hr": "Gospa od Medalla Milagrosa",
-      "ht": "Nòtredam de Medalla Milagrosa"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
     "id": "martyrology-11-28",
     "canonical_name": "Sanctus Callistus I, Papa et Martyr",
     "feast_date": "11-28",
@@ -13645,9 +11215,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Calixto I, Papa y Mártir",
       "ht": "Sen Calixto I, Papa y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-11-29",
@@ -13672,13 +11242,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Saturnino de Tolosa",
       "ht": "San Saturnino de Tolosa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-11-30",
-    "canonical_name": "Andreas Apostolus",
+    "id": "saint-11-30-san-andr-s-ap-stol",
+    "canonical_name": "San Andrés Apóstol",
     "feast_date": "11-30",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -13699,36 +11269,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Andrés, Apóstol",
       "ht": "Sen Andrés, Apóstol"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-11-30-san-andr-s-ap-stol",
-    "canonical_name": "San Andrés Apóstol",
-    "feast_date": "11-30",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Andrés Apóstol",
-      "en": "Saint Andrés Apóstol",
-      "pt": "Santo Andrés Apóstol",
-      "it": "San Andrés Apóstol",
-      "fr": "Saint Andrés Apóstol",
-      "pl": "Święty Andrés Apóstol",
-      "de": "Heiliger Andrés Apóstol",
-      "tl": "San Andrés Apóstol",
-      "ko": "성 Andrés Apóstol",
-      "vi": "Thánh Andrés Apóstol",
-      "ml": "വിശുദ്ധ Andrés Apóstol",
-      "id": "Santo Andrés Apóstol",
-      "sw": "Mtakatifu Andrés Apóstol",
-      "hr": "Sveti Andrés Apóstol",
-      "ht": "Sen Andrés Apóstol"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "martyrology-12-01",
@@ -13753,9 +11296,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Antonio María Claret, Obispo",
       "ht": "Sen Antonio María Claret, Obispo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-12-02",
@@ -13780,13 +11323,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Santa Bibiana (Viviana) Mártir",
       "ht": "Santa Bibiana (Viviana) Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
-    "id": "martyrology-12-03",
-    "canonical_name": "Franciscus Xaverius",
+    "id": "saint-12-03-san-francisco-javier",
+    "canonical_name": "San Francisco Javier",
     "feast_date": "12-03",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -13807,36 +11350,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Francisco Javier, Patrono de las Misiones",
       "ht": "Sen Francisco Javier, Patrono de las Misiones"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-12-03-san-francisco-javier",
-    "canonical_name": "San Francisco Javier",
-    "feast_date": "12-03",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Francisco Javier",
-      "en": "Saint Francisco Javier",
-      "pt": "São Francisco Javier",
-      "it": "San Francisco Javier",
-      "fr": "Saint Francisco Javier",
-      "pl": "Święty Francisco Javier",
-      "de": "Heiliger Francisco Javier",
-      "tl": "San Francisco Javier",
-      "ko": "성 Francisco Javier",
-      "vi": "Thánh Francisco Javier",
-      "ml": "വിശുദ്ധ Francisco Javier",
-      "id": "Santo Francisco Javier",
-      "sw": "Mtakatifu Francisco Javier",
-      "hr": "Sveti Francisco Javier",
-      "ht": "Sen Francisco Javier"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Apóstol y testigo presencial de la vida, muerte y Resurrección de Nuestro Señor Jesucristo. Con fidelidad inquebrantable anunció el Evangelio y cimentó la Iglesia con su sangre y su doctrina.",
+    "es_patronage": "Patrono de las misiones eclesiales, de la fidelidad a la fe apostólica y de la Iglesia universal.",
+    "es_prayer": "Dios todopoderoso, que edificaste tu Iglesia sobre el fundamento de los apóstoles, concédenos perseverar firmes en la verdad de su doctrina. Amén."
   },
   {
     "id": "martyrology-12-04",
@@ -13861,9 +11377,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan Damasceno, Sacerdote y Doctor de la Iglesia",
       "ht": "Sen Juan Damasceno, Sacerdote y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-12-04-santa-b-rbara-virgen-y-m-rtir",
@@ -13888,9 +11404,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Bárbara, Virgen y Mártir",
       "ht": "Sent Bárbara, Virgen y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "martyrology-12-05",
@@ -13915,13 +11431,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Sabas Abad",
       "ht": "San Sabas Abad"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-12-06",
-    "canonical_name": "Nicolaus Myrensis",
+    "id": "saint-12-06-san-nicolas",
+    "canonical_name": "San Nicolás de Bari",
     "feast_date": "12-06",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -13942,40 +11458,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Nicolás de Bari (de Mira), Obispo",
       "ht": "Sen Nicolás de Bari (de Mira), Obispo"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-12-06-san-nicolas",
-    "canonical_name": "San Nicolás de Bari",
-    "feast_date": "12-06",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Nicolás de Bari (San Nicolás de Mira)",
-      "en": "Saint Nicolás de Bari (San Nicolás de Mira)",
-      "pt": "São Nicolás de Bari (San Nicolás de Mira)",
-      "it": "San Nicolás de Bari (San Nicolás de Mira)",
-      "fr": "Saint Nicolás de Bari (San Nicolás de Mira)",
-      "pl": "Święty Nicolás de Bari (San Nicolás de Mira)",
-      "de": "Heiliger Nicolás de Bari (San Nicolás de Mira)",
-      "tl": "San Nicolás de Bari (San Nicolás de Mira)",
-      "ko": "성 Nicolás de Bari (San Nicolás de Mira)",
-      "vi": "Thánh Nicolás de Bari (San Nicolás de Mira)",
-      "ml": "വിശുദ്ധ Nicolás de Bari (San Nicolás de Mira)",
-      "id": "Santo Nicolás de Bari (San Nicolás de Mira)",
-      "sw": "Mtakatifu Nicolás de Bari (San Nicolás de Mira)",
-      "hr": "Sveti Nicolás de Bari (San Nicolás de Mira)",
-      "ht": "Sen Nicolás de Bari (San Nicolás de Mira)"
-    },
     "es_bio": "Obispo en Asia Menor célebre por su generosidad secreta, rescate de doncellas pobres y defensa enérgica de la fe en el Concilio de Nicea.",
     "es_patronage": "Patrono de los niños, de los navegantes, de los cautivos y de los necesitados",
     "es_prayer": "San Nicolás de Bari, protector de los pequeños y amigo de los necesitados, infunde en el mundo la caridad cristiana. Amén."
   },
   {
-    "id": "martyrology-12-07",
-    "canonical_name": "Ambrosius Mediolanensis",
+    "id": "saint-12-07-san-ambrosio-de-mil-n",
+    "canonical_name": "San Ambrosio de Milán",
     "feast_date": "12-07",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -13996,40 +11485,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Ambrosio de Milán, Obispo y Doctor de la Iglesia",
       "ht": "Sen Ambrosio de Milán, Obispo y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
-    "id": "saint-12-07-san-ambrosio-de-mil-n",
-    "canonical_name": "San Ambrosio de Milán",
-    "feast_date": "12-07",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Ambrosio de Milán",
-      "en": "Saint Ambrosio de Milán",
-      "pt": "Santo Ambrosio de Milán",
-      "it": "San Ambrosio de Milán",
-      "fr": "Saint Ambrosio de Milán",
-      "pl": "Święty Ambrosio de Milán",
-      "de": "Heiliger Ambrosio de Milán",
-      "tl": "San Ambrosio de Milán",
-      "ko": "성 Ambrosio de Milán",
-      "vi": "Thánh Ambrosio de Milán",
-      "ml": "വിശുദ്ധ Ambrosio de Milán",
-      "id": "Santo Ambrosio de Milán",
-      "sw": "Mtakatifu Ambrosio de Milán",
-      "hr": "Sveti Ambrosio de Milán",
-      "ht": "Sen Ambrosio de Milán"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-12-08",
-    "canonical_name": "Immaculata Conceptio Beatae Mariae Virginis",
+    "id": "marian-12-08-inmaculada",
+    "canonical_name": "La Inmaculada Concepción de la Santísima Virgen María",
     "feast_date": "12-08",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -14050,63 +11512,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Solemnidad de la Inmaculada Concepción de la Santísima Virgen María",
       "ht": "Solemnidad de la Inmaculada Concepción de la Santísima Virgen María"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "marian-12-08-inmaculada",
-    "canonical_name": "La Inmaculada Concepción de la Santísima Virgen María",
-    "feast_date": "12-08",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "en": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "pt": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "it": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "fr": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "pl": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "de": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "tl": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "ko": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "vi": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "ml": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "id": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "sw": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "hr": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)",
-      "ht": "La Inmaculada Concepción de la Santísima Virgen María (Solemnidad)"
-    },
     "es_bio": "Dogma proclamado por Pío IX en 1854: María fue preservada inmune de toda mancha de pecado original desde el primer instante de su concepción.",
     "es_patronage": "Patrona de España, de los Estados Unidos, de Corea, de Nicaragua y de la pureza cristiana",
     "es_prayer": "Toda hermosa eres, María, y en Ti no hay mancha original. Ruega por nosotros ante Dios. Amén."
-  },
-  {
-    "id": "martyrology-12-09",
-    "canonical_name": "Ioannes Didacus (Juan Diego)",
-    "feast_date": "12-09",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Juan Diego Cuauhtlatoatzin",
-      "en": "Saint Juan Diego Cuauhtlatoatzin",
-      "pt": "São Juan Diego Cuauhtlatoatzin",
-      "it": "San Juan Diego Cuauhtlatoatzin",
-      "fr": "Saint Juan Diego Cuauhtlatoatzin",
-      "pl": "Święty Jan Diego",
-      "de": "Hl. Juan Diego Cuauhtlatoatzin",
-      "tl": "San Juan Diego Cuauhtlatoatzin",
-      "ko": "성 Juan Diego Cuauhtlatoatzin",
-      "vi": "Thánh Juan Diego Cuauhtlatoatzin",
-      "ml": "വിശുദ്ധ Juan Diego Cuauhtlatoatzin",
-      "id": "Santo Juan Diego Cuauhtlatoatzin",
-      "sw": "Mtakatifu Juan Diego Cuauhtlatoatzin",
-      "hr": "Sveti Juan Diego Cuauhtlatoatzin",
-      "ht": "Sen Juan Diego Cuauhtlatoatzin"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
   },
   {
     "id": "saint-12-09-juan-diego",
@@ -14120,8 +11528,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "pt": "São Juan Diego Cuauhtlatoatzin",
       "it": "San Juan Diego Cuauhtlatoatzin",
       "fr": "Saint Juan Diego Cuauhtlatoatzin",
-      "pl": "Święty Juan Diego Cuauhtlatoatzin",
-      "de": "Heiliger Juan Diego Cuauhtlatoatzin",
+      "pl": "Święty Jan Diego",
+      "de": "Hl. Juan Diego Cuauhtlatoatzin",
       "tl": "San Juan Diego Cuauhtlatoatzin",
       "ko": "성 Juan Diego Cuauhtlatoatzin",
       "vi": "Thánh Juan Diego Cuauhtlatoatzin",
@@ -14158,19 +11566,19 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Gospa od Loreto",
       "ht": "Nòtredam de Loreto"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Madre del Verbo Encarnado y Reina de la Paz. Venerada universalmente por el pueblo cristiano como amparo, consuelo y mediadora maternal de todas las gracias en su peregrinar al Cielo.",
+    "es_patronage": "Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.",
+    "es_prayer": "Santa María, Madre de Dios y Madre nuestra, cúbrenos bajo el manto de tu maternal protección y ruega por la paz en el mundo. Amén."
   },
   {
     "id": "saint-12-11-san-d-maso-i-papa",
     "canonical_name": "San Dámaso I, Papa",
     "feast_date": "12-11",
-    "category": "doctor",
+    "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
       "es": "San Dámaso I, Papa",
-      "en": "Saint Dámaso I, Papa",
+      "en": "Saint Damasus I, Pope",
       "pt": "São Dámaso I, Papa",
       "it": "San Dámaso I, Papa",
       "fr": "Saint Dámaso I, Papa",
@@ -14185,8 +11593,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Dámaso I, Papa",
       "ht": "Sen Dámaso I, Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Papa de origen hispano en el siglo IV. Encargó a San Jerónimo la célebre traducción de la Biblia a la Vulgata latina y honró con devoción las tumbas de los mártires en las catacumbas con hermosos epigramas poéticos.",
+    "es_patronage": "Patrono de los arqueólogos cristianos y protector de los epigrafistas.",
     "es_prayer": null
   },
   {
@@ -14196,8 +11604,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Perpetua",
-      "en": "Saint Perpetua",
+      "es": "Santas Perpetua y Felicidad, Mártires",
+      "en": "Saints Perpetua and Felicity, Martyrs",
       "pt": "Santa Perpétua",
       "it": "Santa Perpetua",
       "fr": "Sainte Perpétue",
@@ -14212,13 +11620,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Perpetua",
       "ht": "Sent Perpetua"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Jóvenes madres cristianas martirizadas en Cartago en el siglo III bajo el emperador Septimio Severo. Con indómita valentía y caridad fraterna se abrazaron antes de derramar su sangre en la arena por amor a Cristo.",
+    "es_patronage": "Patronas de las madres lactantes, de las embarazadas y de las víctimas de persecución.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-12-12",
-    "canonical_name": "Beata Maria Virgo de Guadalupe",
+    "id": "marian-12-12-guadalupe",
+    "canonical_name": "Nuestra Señora de Guadalupe",
     "feast_date": "12-12",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -14239,40 +11647,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Gospa od Guadalupe, Patrona de las Américas y Filipinas",
       "ht": "Nòtredam de Guadalupe, Patrona de las Américas y Filipinas"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "marian-12-12-guadalupe",
-    "canonical_name": "Nuestra Señora de Guadalupe",
-    "feast_date": "12-12",
-    "category": "mariana",
-    "image_url": "/images/marian_default.jpg",
-    "titles": {
-      "es": "Nuestra Señora de Guadalupe (Emperatriz de América)",
-      "en": "Our Lady of Guadalupe (Emperatriz de América)",
-      "pt": "Nossa Senhora de Guadalupe (Emperatriz de América)",
-      "it": "Nostra Signora di Guadalupe (Emperatriz de América)",
-      "fr": "Notre-Dame de Guadalupe (Emperatriz de América)",
-      "pl": "Matka Boża z Guadalupe (Emperatriz de América)",
-      "de": "Unsere Liebe Frau von Guadalupe (Emperatriz de América)",
-      "tl": "Mahal na Birhen ng Guadalupe (Emperatriz de América)",
-      "ko": "성모 Guadalupe (Emperatriz de América)",
-      "vi": "Đức Mẹ Guadalupe (Emperatriz de América)",
-      "ml": "പരിശുദ്ധ മറിയം Guadalupe (Emperatriz de América)",
-      "id": "Bunda Maria dari Guadalupe (Emperatriz de América)",
-      "sw": "Bikira Maria wa Guadalupe (Emperatriz de América)",
-      "hr": "Gospa od Guadalupe (Emperatriz de América)",
-      "ht": "Nòtredam de Guadalupe (Emperatriz de América)"
-    },
     "es_bio": "Se apareció en el cerro del Tepeyac a San Juan Diego en 1531, sellando la fe católica en el continente americano: ¿No estoy yo aquí, que tengo el honor de ser tu Madre?",
     "es_patronage": "Reina de México, Emperatriz de América y Patrona de las Filipinas",
     "es_prayer": "Santa María de Guadalupe, Reina de México y Emperatriz de América, cúbrenos bajo tu manto maternal. Amén."
   },
   {
-    "id": "martyrology-12-13",
-    "canonical_name": "Lucia Syracusana",
+    "id": "saint-12-13-santa-lucia",
+    "canonical_name": "Santa Lucía de Siracusa",
     "feast_date": "12-13",
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
@@ -14292,33 +11673,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu Lucía de Siracusa, Virgen y Mártir",
       "hr": "Sveta Lucía de Siracusa, Virgen y Mártir",
       "ht": "Sent Lucía de Siracusa, Virgen y Mártir"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-12-13-santa-lucia",
-    "canonical_name": "Santa Lucía de Siracusa",
-    "feast_date": "12-13",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santa Lucía, Virgen y Mártir",
-      "en": "Saint Lucía, Virgen y Mártir",
-      "pt": "Santa Lucía, Virgen y Mártir",
-      "it": "Santa Lucía, Virgen y Mártir",
-      "fr": "Sainte Lucía, Virgen y Mártir",
-      "pl": "Święta Lucía, Virgen y Mártir",
-      "de": "Heilige Lucía, Virgen y Mártir",
-      "tl": "Santa Lucía, Virgen y Mártir",
-      "ko": "성녀 Lucía, Virgen y Mártir",
-      "vi": "Thánh Lucía, Virgen y Mártir",
-      "ml": "വിശുദ്ധ Lucía, Virgen y Mártir",
-      "id": "Santa Lucía, Virgen y Mártir",
-      "sw": "Mtakatifu Lucía, Virgen y Mártir",
-      "hr": "Sveta Lucía, Virgen y Mártir",
-      "ht": "Sent Lucía, Virgen y Mártir"
     },
     "es_bio": "Mártir siciliana del siglo IV bajo Diocleciano, cuyo nombre significa Luz y cuya intercesión es invocada para la salud de los ojos.",
     "es_patronage": "Patrona de la vista, de los oftalmólogos, de los ciegos y de Siracusa",
@@ -14347,9 +11701,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan de la Cruz, Presbítero y Doctor de la Iglesia",
       "ht": "Sen Juan de la Cruz, Presbítero y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "saint-12-14-juan-de-la-cruz",
@@ -14385,8 +11739,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Cirilo",
-      "en": "Saint Cyril",
+      "es": "San Cirilo de Alejandría, Obispo y Doctor de la Iglesia",
+      "en": "Saint Cyril of Alexandria, Bishop and Doctor of the Church",
       "pt": "São Cirilo",
       "it": "San Cirillo",
       "fr": "Saint Cyrille",
@@ -14401,8 +11755,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Cirilo",
       "ht": "Sen Cirilo"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Patriarca de Alejandría en el siglo V y firme defensor de la maternidad divina de María (Theotokos) en el Concilio de Éfeso. Su magisterio luminoso proclamó la unión hipostática del Verbo eterno hecho carne.",
+    "es_patronage": "Patrono de los teólogos marianos y doctor de la Encarnación.",
     "es_prayer": null
   },
   {
@@ -14412,8 +11766,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Adelaida Emperatriz",
-      "en": "Santa Adelaida Emperatriz",
+      "es": "Santa Adelaida de Borgoña, Emperatriz",
+      "en": "Saint Adelaide of Burgundy, Empress",
       "pt": "Santa Adelaida Emperatriz",
       "it": "Santa Adelaida Emperatriz",
       "fr": "Santa Adelaida Emperatriz",
@@ -14428,8 +11782,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Santa Adelaida Emperatriz",
       "ht": "Santa Adelaida Emperatriz"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Emperatriz del Sacro Imperio en el siglo X y esposa de Otón el Grande. Tras enviudar ejerció con magnanimidad la regencia, distinguiéndose por su inmensa caridad hacia los pobres y la fundación de célebres abadías.",
+    "es_patronage": "Patrona de las víctimas de abuso, de las viudas y de las familias en dificultad.",
     "es_prayer": null
   },
   {
@@ -14439,8 +11793,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Beda el Venerable",
-      "en": "Saint Bede the Venerable",
+      "es": "San Beda el Venerable, Sacerdote y Doctor de la Iglesia",
+      "en": "Saint Bede the Venerable, Priest and Doctor of the Church",
       "pt": "São Beda, o Venerável",
       "it": "San Beda il Venerabile",
       "fr": "Saint Bède le Vénérable",
@@ -14455,8 +11809,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Beda el Venerable",
       "ht": "Sen Beda el Venerable"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Monje benedictino anglosajón del siglo VIII en el monasterio de Jarrow. Padre de la historia inglesa y eminente comentarista de la Sagrada Escritura, dedicó su existencia a aprender, enseñar y orar en paz monástica.",
+    "es_patronage": "Patrono de los historiadores de la Iglesia, escritores y eruditos católicos.",
     "es_prayer": null
   },
   {
@@ -14466,8 +11820,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santo Tomás Moro",
-      "en": "Saint Thomas More",
+      "es": "Santo Tomás Moro, Mártir",
+      "en": "Saint Thomas More, Martyr",
       "pt": "São Tomás More",
       "it": "San Tommaso Moro",
       "fr": "Saint Thomas More",
@@ -14482,8 +11836,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Tomás Moro",
       "ht": "Sen Tomás Moro"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Canciller de Inglaterra, humanista cristiano y padre de familia ejemplar. Prefirió entregar su cabeza en el cadalso antes que traicionar la supremacía del Papa y la sagrada voz de su conciencia cristiana.",
+    "es_patronage": "Patrono de los gobernantes, juristas y políticos católicos.",
     "es_prayer": null
   },
   {
@@ -14509,9 +11863,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Urbano V Papa",
       "ht": "San Urbano V Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-12-20",
@@ -14536,13 +11890,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Domingo de Silos Abad",
       "ht": "San Domingo de Silos Abad"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
-    "id": "martyrology-12-21",
-    "canonical_name": "Petrus Canisius",
+    "id": "saint-12-21-san-pedro-canisio",
+    "canonical_name": "San Pedro Canisio",
     "feast_date": "12-21",
     "category": "doctor",
     "image_url": "/images/saint_default.jpg",
@@ -14563,36 +11917,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Pedro Canisio, Sacerdote y Doctor de la Iglesia",
       "ht": "Sen Pedro Canisio, Sacerdote y Doctor de la Iglesia"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-12-21-san-pedro-canisio",
-    "canonical_name": "San Pedro Canisio",
-    "feast_date": "12-21",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Pedro Canisio",
-      "en": "Saint Pedro Canisio",
-      "pt": "São Pedro Canisio",
-      "it": "San Pedro Canisio",
-      "fr": "Saint Pedro Canisio",
-      "pl": "Święty Pedro Canisio",
-      "de": "Heiliger Pedro Canisio",
-      "tl": "San Pedro Canisio",
-      "ko": "성 Pedro Canisio",
-      "vi": "Thánh Pedro Canisio",
-      "ml": "വിശുദ്ധ Pedro Canisio",
-      "id": "Santo Pedro Canisio",
-      "sw": "Mtakatifu Pedro Canisio",
-      "hr": "Sveti Pedro Canisio",
-      "ht": "Sen Pedro Canisio"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Insigne maestro de la fe cristiana y lumbrera de la Iglesia. Con profunda sabiduría bíblica y vida de oración contemplativa iluminó el misterio de Dios y defendió la verdad católica con celo pastoral.",
+    "es_patronage": "Patrono de los teólogos, estudiantes, maestros de religión y defensores de la ortodoxia cristiana.",
+    "es_prayer": "Padre celestial, que iluminaste a tu Iglesia con la doctrina de tus santos doctores, derrama sobre nosotros el espíritu de sabiduría y caridad. Amén."
   },
   {
     "id": "martyrology-12-22",
@@ -14601,8 +11928,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santa Flaviana Mártir",
-      "en": "Santa Flaviana Mártir",
+      "es": "Santa Flaviana de Roma, Mártir",
+      "en": "Saint Flaviana of Rome, Martyr",
       "pt": "Santa Flaviana Mártir",
       "it": "Santa Flaviana Mártir",
       "fr": "Santa Flaviana Mártir",
@@ -14617,13 +11944,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Santa Flaviana Mártir",
       "ht": "Santa Flaviana Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Mártir de los primeros siglos en Roma que testimonió su fe en Cristo con serenidad y pureza evangélica durante las persecuciones imperiales, coronando su consagración bautismal con la palma de la victoria eterna.",
+    "es_patronage": "Protectora de las vírgenes consagradas y abogada en aflicciones secretas.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-12-23",
-    "canonical_name": "Ioannes de Kenty",
+    "id": "saint-12-23-san-juan-de-kety",
+    "canonical_name": "San Juan de Kety",
     "feast_date": "12-23",
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
@@ -14644,36 +11971,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Juan de Kety (Cancio)",
       "ht": "Sen Juan de Kety (Cancio)"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-12-23-san-juan-de-kety",
-    "canonical_name": "San Juan de Kety",
-    "feast_date": "12-23",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Juan de Kety",
-      "en": "Saint Juan de Kety",
-      "pt": "São Juan de Kety",
-      "it": "San Juan de Kety",
-      "fr": "Saint Juan de Kety",
-      "pl": "Święty Juan de Kety",
-      "de": "Heiliger Juan de Kety",
-      "tl": "San Juan de Kety",
-      "ko": "성 Juan de Kety",
-      "vi": "Thánh Juan de Kety",
-      "ml": "വിശുദ്ധ Juan de Kety",
-      "id": "Santo Juan de Kety",
-      "sw": "Mtakatifu Juan de Kety",
-      "hr": "Sveti Juan de Kety",
-      "ht": "Sen Juan de Kety"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
+    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
+    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
   },
   {
     "id": "martyrology-12-24",
@@ -14682,8 +11982,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "Santos Patriarcas y Antepasados de Jesús",
-      "en": "Santos Patriarcas y Antepasados de Jesús",
+      "es": "Santos Antepasados de Nuestro Señor Jesucristo",
+      "en": "The Holy Ancestors of Jesus Christ",
       "pt": "Santos Patriarcas y Antepasados de Jesús",
       "it": "Santos Patriarcas y Antepasados de Jesús",
       "fr": "Santos Patriarcas y Antepasados de Jesús",
@@ -14698,13 +11998,13 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Santos Patriarcas y Antepasados de Jesús",
       "ht": "Santos Patriarcas y Antepasados de Jesús"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Conmemoración solemne en la víspera de la Natividad de todos los patriarcas, reyes y justos del Antiguo Testamento que con esperanza santa aguardaron la llegada del Salvador a través del linaje humano de David.",
+    "es_patronage": "Protectores de los árboles genealógicos de fe y de la esperanza mesiánica de las familias.",
     "es_prayer": null
   },
   {
-    "id": "martyrology-12-25",
-    "canonical_name": "Nativitas Domini Nostri Iesu Christi",
+    "id": "saint-12-25-navidad-del-senor",
+    "canonical_name": "La Natividad de Nuestro Señor Jesucristo",
     "feast_date": "12-25",
     "category": "mariana",
     "image_url": "/images/marian_default.jpg",
@@ -14724,33 +12024,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Natividad de Nuestro Señor Jesucristo (Navidad)",
       "hr": "Natividad de Nuestro Señor Jesucristo (Navidad)",
       "ht": "Natividad de Nuestro Señor Jesucristo (Navidad)"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-12-25-navidad-del-senor",
-    "canonical_name": "La Natividad de Nuestro Señor Jesucristo",
-    "feast_date": "12-25",
-    "category": "doctor",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "en": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "pt": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "it": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "fr": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "pl": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "de": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "tl": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "ko": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "vi": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "ml": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "id": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "sw": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "hr": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)",
-      "ht": "La Natividad de Nuestro Señor Jesucristo (¡Feliz Navidad!)"
     },
     "es_bio": "El Verbo se hizo carne y habitó entre nosotros. Dios se hace Niño en Belén de Judá para redimir a la humanidad entera.",
     "es_patronage": "Solemnidad del Salvador del mundo, paz en la tierra a los hombres que ama el Señor",
@@ -14784,35 +12057,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "San Esteban protomártir, alcánzanos la gracia de perdonar de corazón a quienes nos ofenden. Amén."
   },
   {
-    "id": "martyrology-12-26",
-    "canonical_name": "Stephanus Protomartyr",
-    "feast_date": "12-26",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Esteban, Protomártir",
-      "en": "Saint Stephen, The First Martyr",
-      "pt": "Santo Estêvão, Primeiro Mártir",
-      "it": "Santo Stefano, Protomartire",
-      "fr": "Saint Étienne, Premier Martyr",
-      "pl": "Święty Szczepan, Pierwszy Męczennik",
-      "de": "Hl. Stephanus, Erstmärtyrer",
-      "tl": "San Esteban, Unang Martir",
-      "ko": "성 Esteban, Protomártir",
-      "vi": "Thánh Esteban, Protomártir",
-      "ml": "വിശുദ്ധ Esteban, Protomártir",
-      "id": "Santo Esteban, Protomártir",
-      "sw": "Mtakatifu Esteban, Protomártir",
-      "hr": "Sveti Esteban, Protomártir",
-      "ht": "Sen Esteban, Protomártir"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-12-27",
-    "canonical_name": "Ioannes Apostolus et Evangelista",
+    "id": "saint-12-27-juan-evangelista",
+    "canonical_name": "San Juan, Apóstol y Evangelista",
     "feast_date": "12-27",
     "category": "apostol",
     "image_url": "/images/saint_default.jpg",
@@ -14832,33 +12078,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "sw": "Mtakatifu Juan, Apóstol y Evangelista",
       "hr": "Sveti Juan, Apóstol y Evangelista",
       "ht": "Sen Juan, Apóstol y Evangelista"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "saint-12-27-juan-evangelista",
-    "canonical_name": "San Juan, Apóstol y Evangelista",
-    "feast_date": "12-27",
-    "category": "apostol",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "en": "Saint Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "pt": "São Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "it": "San Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "fr": "Saint Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "pl": "Święty Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "de": "Heiliger Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "tl": "San Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "ko": "성 Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "vi": "Thánh Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "ml": "വിശുദ്ധ Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "id": "Santo Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "sw": "Mtakatifu Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "hr": "Sveti Juan, Apóstol y Evangelista (El Discípulo Amado)",
-      "ht": "Sen Juan, Apóstol y Evangelista (El Discípulo Amado)"
     },
     "es_bio": "El apóstol que recostó su cabeza en el pecho de Jesús en la Última Cena, estuvo al pie de la Cruz y recibió a María como Madre.",
     "es_patronage": "Patrono de los teólogos, de la pureza y de la amistad en Cristo",
@@ -14892,33 +12111,6 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "es_prayer": "Santos Inocentes mártires, defended el derecho a la vida de los niños concebidos y proteged a la infancia del mundo. Amén."
   },
   {
-    "id": "martyrology-12-28",
-    "canonical_name": "Sancti Innocentes Martyres",
-    "feast_date": "12-28",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Los Santos Inocentes, Mártires",
-      "en": "The Holy Innocents, Martyrs",
-      "pt": "Os Santos Inocentes, Mártires",
-      "it": "Santi Innocenti, Martiri",
-      "fr": "Les Saints Innocents, Martyrs",
-      "pl": "Świętych Młodzianków, Męczenników",
-      "de": "Hll. Unschuldige Kinder, Märtyrer",
-      "tl": "Mga Banal na Sanggol, mga Martir",
-      "ko": "Los Santos Inocentes, Mártires",
-      "vi": "Los Santos Inocentes, Mártires",
-      "ml": "Los Santos Inocentes, Mártires",
-      "id": "Los Santos Inocentes, Mártires",
-      "sw": "Los Santos Inocentes, Mártires",
-      "hr": "Los Santos Inocentes, Mártires",
-      "ht": "Los Santos Inocentes, Mártires"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
     "id": "saint-12-29-santo-tom-s-becket",
     "canonical_name": "Santo Tomás Becket",
     "feast_date": "12-29",
@@ -14941,36 +12133,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Tomás Becket",
       "ht": "Sen Tomás Becket"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-12-29",
-    "canonical_name": "Thomas Becket",
-    "feast_date": "12-29",
-    "category": "martir",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "Santo Tomás Becket, Obispo y Mártir",
-      "en": "Saint Thomas Becket, Bishop and Martyr",
-      "pt": "São Tomás Becket, Bispo e Mártir",
-      "it": "San Tommaso Becket, Vescovo e Martire",
-      "fr": "Saint Thomas Becket, Évêque et Martyr",
-      "pl": "Święty Tomasz Becket, Biskup i Męczennik",
-      "de": "Hl. Thomas Becket, Bischof und Märtyrer",
-      "tl": "Santo Tomas Becket, Obispo at Martir",
-      "ko": "성 Tomás Becket, Obispo y Mártir",
-      "vi": "Thánh Tomás Becket, Obispo y Mártir",
-      "ml": "വിശുദ്ധ Tomás Becket, Obispo y Mártir",
-      "id": "Santo Tomás Becket, Obispo y Mártir",
-      "sw": "Mtakatifu Tomás Becket, Obispo y Mártir",
-      "hr": "Sveti Tomás Becket, Obispo y Mártir",
-      "ht": "Sen Tomás Becket, Obispo y Mártir"
-    },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
+    "es_bio": "Mártir intrépido que prefirió entregar su vida antes que renegar de su fe en Jesucristo. Su heroico testimonio en las persecuciones permanece como antorcha de esperanza para la comunidad cristiana.",
+    "es_patronage": "Patrono de los perseguidos por la fe, de la fortaleza espiritual y de los defensores de la verdad.",
+    "es_prayer": "Señor, que diste fortaleza a tus santos mártires para vencer el sufrimiento por amor a Cristo, otórganos valentía para confesar tu nombre ante el mundo. Amén."
   },
   {
     "id": "martyrology-12-30",
@@ -14979,8 +12144,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
     "category": "martir",
     "image_url": "/images/saint_default.jpg",
     "titles": {
-      "es": "San Félix I Papa y Mártir",
-      "en": "San Félix I Papa y Mártir",
+      "es": "San Félix I, Papa y Mártir",
+      "en": "Saint Felix I, Pope and Martyr",
       "pt": "San Félix I Papa y Mártir",
       "it": "San Félix I Papa y Mártir",
       "fr": "San Félix I Papa y Mártir",
@@ -14995,19 +12160,19 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "San Félix I Papa y Mártir",
       "ht": "San Félix I Papa y Mártir"
     },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Pontífice romano del siglo III. Defendió con celo la divinidad de Cristo y su consubstancialidad con el Padre frente a las herejías de Pablo de Samosata, promoviendo el santo culto sobre los sepulcros de los mártires.",
+    "es_patronage": "Protector de la pureza de la fe trinitaria y de los perseguidos.",
     "es_prayer": null
   },
   {
     "id": "saint-12-31-san-silvestre-i-papa",
     "canonical_name": "San Silvestre I, Papa",
     "feast_date": "12-31",
-    "category": "doctor",
+    "category": "contemporaneo",
     "image_url": "/images/saint_default.jpg",
     "titles": {
       "es": "San Silvestre I, Papa",
-      "en": "Saint Silvestre I, Papa",
+      "en": "Saint Sylvester I, Pope",
       "pt": "São Silvestre I, Papa",
       "it": "San Silvestre I, Papa",
       "fr": "Saint Silvestre I, Papa",
@@ -15022,35 +12187,8 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveti Silvestre I, Papa",
       "ht": "Sen Silvestre I, Papa"
     },
-    "es_bio": null,
-    "es_patronage": null,
-    "es_prayer": null
-  },
-  {
-    "id": "martyrology-12-31",
-    "canonical_name": "Silvester I, Papa",
-    "feast_date": "12-31",
-    "category": "contemporaneo",
-    "image_url": "/images/saint_default.jpg",
-    "titles": {
-      "es": "San Silvestre I, Papa",
-      "en": "Saint Sylvester I, Pope",
-      "pt": "São Silvestre I, Papa",
-      "it": "San Silvestro I, Papa",
-      "fr": "Saint Sylvestre Ier, Pape",
-      "pl": "Święty Sylwester I, Papież",
-      "de": "Hl. Silvester I., Papst",
-      "tl": "San Silvestre I, Papa",
-      "ko": "성 Silvestre I, Papa",
-      "vi": "Thánh Silvestre I, Papa",
-      "ml": "വിശുദ്ധ Silvestre I, Papa",
-      "id": "Santo Silvestre I, Papa",
-      "sw": "Mtakatifu Silvestre I, Papa",
-      "hr": "Sveti Silvestre I, Papa",
-      "ht": "Sen Silvestre I, Papa"
-    },
-    "es_bio": null,
-    "es_patronage": null,
+    "es_bio": "Pontífice durante el reinado de Constantino el Grande en el siglo IV. Bajo su gobierno la Iglesia floreció en libertad tras siglos de persecución, consagrándose las grandes basílicas romanas de Letrán y San Pedro.",
+    "es_patronage": "Patrono del año nuevo cristiano y protector de los albañiles.",
     "es_prayer": null
   }
 ];

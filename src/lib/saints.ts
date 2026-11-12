@@ -1533,8 +1533,42 @@ export function normalizeCanonicalRoot(name: string): string {
 
   // 5. Eliminar títulos eclesiales sufijos secundarios habituales (ej. ", papa", ", obispo", etc.)
   cleaned = cleaned
-    .replace(/\b(papa|obispo|martir|martires|doctor|presbitero|virgen|religioso|apostol|confesor|evangelista|diacono|rey|reina|patriarca)\b/gi, '')
+    .replace(/\b(papa|obispo|martir|martires|doctor|presbitero|virgen|religioso|apostol|confesor|evangelista|diacono|rey|reina|patriarca|padre|de|del|la|las|los|el|y)\b/gi, ' ')
     .replace(/\s+/g, ' ')
+    .trim()
+
+  // 6. Mapeo fonético y etimológico de variantes latinas / universales a raíz canónica común
+  cleaned = cleaned
+    .replace(/iosaphat/g, 'josafat')
+    .replace(/ioseph/g, 'jose')
+    .replace(/ioannes/g, 'juan')
+    .replace(/stephanus/g, 'esteban')
+    .replace(/thomas/g, 'tomas')
+    .replace(/silvester/g, 'silvestre')
+    .replace(/franciscus/g, 'francisco')
+    .replace(/antonius/g, 'antonio')
+    .replace(/marcellus/g, 'marcelo')
+    .replace(/agnes/g, 'ines')
+    .replace(/vincentius/g, 'vicente')
+    .replace(/petrus/g, 'pedro')
+    .replace(/paulus/g, 'pablo')
+    .replace(/laurentius/g, 'lorenzo')
+    .replace(/hieronymus/g, 'jeronimo')
+    .replace(/ambrosius/g, 'ambrosio')
+    .replace(/augustinus/g, 'agustin')
+    .replace(/martinus/g, 'martin')
+    .replace(/benedictus/g, 'benito')
+    .replace(/gregorius/g, 'gregorio')
+    .replace(/basilius/g, 'basilio')
+    .replace(/nicolaus/g, 'nicolas')
+    .replace(/albertus/g, 'alberto')
+    .replace(/elisabeth/g, 'isabel')
+    .replace(/catharina/g, 'catalina')
+    .replace(/theresia/g, 'teresa')
+    .replace(/polycarpus/g, 'policarpo')
+    .replace(/ignatius/g, 'ignacio')
+    .replace(/cyrillus/g, 'cirilo')
+    .replace(/\s+/g, '')
     .trim()
 
   return cleaned
@@ -2397,22 +2431,146 @@ export function formatSaintPatronage(
   locale: string = 'es'
 ): string {
   const isMarian = /virgen|maria|madonna|our lady|notre-dame|nossa senhora|matka|gospa|bunda|성모|Đức Mẹ|മാതാവ്/i.test(`${idOrName} ${formattedTitle}`);
+  const isApostle = /ap[oó]stol|discipulo|evangelista/i.test(`${idOrName} ${formattedTitle}`);
+  const isMartyr = /m[aá]rtir/i.test(`${idOrName} ${formattedTitle}`);
+  const isDoctor = /doctor|te[oó]logo|obispo|papa/i.test(`${idOrName} ${formattedTitle}`);
+
   const defaultPatronages: Record<string, string> = {
-    es: isMarian ? 'Patrona y amparo maternal de todos los fieles cristianos.' : 'Intercesor ante Dios por las familias y las necesidades de la Iglesia.',
-    en: isMarian ? 'Patroness and maternal protection of all Christian faithful.' : 'Intercessor before God for families and the needs of the Church.',
-    pt: isMarian ? 'Padroeira e amparo maternal de todos os fiéis cristãos.' : 'Intercessor diante de Deus pelas famílias e necessidades da Igreja.',
-    it: isMarian ? 'Patrona e rifugio materno di tutti i fedeli cristiani.' : 'Intercessore presso Dio per le famiglie e le necessità della Chiesa.',
-    fr: isMarian ? 'Patronne et refuge maternel de tous les fidèles chrétiens.' : 'Intercesseur auprès de Dieu pour les familles et les besoins de l’Église.',
-    pl: isMarian ? 'Patronka i macierzyńska opieka wszystkich wiernych chrześcijan.' : 'Orędownik przed Bogiem za rodziny i potrzeby Kościoła.',
-    de: isMarian ? 'Patronin und mütterlicher Schutz aller christlichen Gläubigen.' : 'Fürsprecher vor Gott für die Familien und die Nöte der Kirche.',
-    tl: isMarian ? 'Patrona at inang kanlungan ng lahat ng tapat na Kristiyano.' : 'Tagapamagitan sa harap ng Diyos para sa mga pamilya at pangangailangan ng Simbahan.',
-    ko: isMarian ? '모든 그리스도교 신자들의 수호자이자 모성적 보호자.' : '가정과 교회의 필요를 위해 하느님께 전구하는 성인.',
-    vi: isMarian ? 'Đấng bảo trợ và chở che từ mẫu của mọi tín hữu Kitô giáo.' : 'Đấng chuyển cầu trước tòa Chúa cho các gia đình và nhu cầu của Hội Thánh.',
-    ml: isMarian ? 'എല്ലാ ക്രൈസ്തവ വിശ്വാസികളുടെയും മധ്യസ്ഥയും മാതൃസങ്കേതവും.' : 'കുടുംബങ്ങൾക്കും സഭയുടെ ആവശ്യങ്ങൾക്കും വേണ്ടി ദൈവസന്നിധിയിൽ മധ്യസ്ഥം വഹിക്കുന്ന പുണ്യവാൻ.',
-    id: isMarian ? 'Pelindung dan naungan keibuan bagi seluruh umat beriman Kristiani.' : 'Pendoa syafaat di hadapan Allah bagi keluarga dan kebutuhan Gereja.',
-    sw: isMarian ? 'Msimamizi na kimbilio la kimama la waamini wote Wakristo.' : 'Mwombezi mbele za Mungu kwa ajili ya familia na mahitaji ya Kanisa.',
-    hr: isMarian ? 'Zaštitnica i majčinsko utočište svih kršćanskih vjernika.' : 'Zagovornik pred Bogom za obitelji i potrebe Crkve.',
-    ht: isMarian ? 'Patwòn ak pwoteksyon manman pou tout fidèl kretyen yo.' : 'Entèsezè devan Bondye pou fanmi yo ak bezwen Legliz la.'
+    es: isMarian
+      ? 'Patrona y amparo maternal de todos los fieles cristianos y protectora en la aflicción.'
+      : isApostle
+      ? 'Patrono de las misiones eclesiales, de la evangelización y de la proclamación del Evangelio.'
+      : isMartyr
+      ? 'Patrono de la fortaleza espiritual, de los defensores de la fe y de los cristianos perseguidos.'
+      : isDoctor
+      ? 'Patrono de los teólogos, estudiantes, educadores y defensores de la verdad católica.'
+      : 'Patrono de las vocaciones cristianas, de la caridad evangélica y de las familias orantes.',
+    en: isMarian
+      ? 'Patroness and maternal protection of all Christian faithful and solace in affliction.'
+      : isApostle
+      ? 'Patron of Church missions, evangelization, and the spread of the Gospel.'
+      : isMartyr
+      ? 'Patron of spiritual fortitude, defenders of the faith, and persecuted Christians.'
+      : isDoctor
+      ? 'Patron of theologians, students, educators, and defenders of Catholic truth.'
+      : 'Patron of Christian vocations, evangelical charity, and praying families.',
+    pt: isMarian
+      ? 'Padroeira e amparo maternal de todos os fiéis cristãos e protetora na aflição.'
+      : isApostle
+      ? 'Padroeiro das missões eclesiais, da evangelização e da proclamação do Evangelho.'
+      : isMartyr
+      ? 'Padroeiro da fortaleza espiritual, dos defensores da fé e dos cristãos perseguidos.'
+      : isDoctor
+      ? 'Padroeiro dos teólogos, estudantes, educadores e defensores da verdade católica.'
+      : 'Padroeiro das vocações cristãs, da caridade evangélica e das famílias orantes.',
+    it: isMarian
+      ? 'Patrona e rifugio materno di tutti i fedeli cristiani e protettrice nell\'afflizione.'
+      : isApostle
+      ? 'Patrono delle missioni ecclesiali, dell\'evangelizzazione e della proclamazione del Vangelo.'
+      : isMartyr
+      ? 'Patrono della fortezza spirituale, dei difensori della fede e dei cristiani perseguitati.'
+      : isDoctor
+      ? 'Patrono dei teologi, studenti, educatori e difensori della verità cattolica.'
+      : 'Patrono delle vocazioni cristiane, della carità evangelica e delle famiglie oranti.',
+    fr: isMarian
+      ? 'Patronne et refuge maternel de tous les fidèles chrétiens et protectrice dans l\'affliction.'
+      : isApostle
+      ? 'Patron des missions ecclésiales, de l\'évangélisation et de la proclamation de l\'Évangile.'
+      : isMartyr
+      ? 'Patron de la force spirituelle, des défenseurs de la foi et des chrétiens persécutés.'
+      : isDoctor
+      ? 'Patron des théologiens, étudiants, éducateurs et défenseurs de la vérité catholique.'
+      : 'Patron des vocations chrétiennes, de la charité évangélique et des familles orantes.',
+    pl: isMarian
+      ? 'Patronka i macierzyńska opieka wszystkich wiernych chrześcijan oraz pocieszenie w utrapieniu.'
+      : isApostle
+      ? 'Patron misji kościelnych, ewangelizacji i głoszenia Ewangelii.'
+      : isMartyr
+      ? 'Patron męstwa duchowego, obrońców wiary i prześladowanych chrześcijan.'
+      : isDoctor
+      ? 'Patron teologów, studentów, wychowawców i obrońców prawdy katolickiej.'
+      : 'Patron powołań chrześcijańskich, miłości ewangelicznej i modlących się rodzin.',
+    de: isMarian
+      ? 'Patronin und mütterlicher Schutz aller christlichen Gläubigen und Zuflucht in Bedrängnis.'
+      : isApostle
+      ? 'Schutzpatron der kirchlichen Missionen, der Neuevangelisierung und der Glaubensboten.'
+      : isMartyr
+      ? 'Schutzpatron der geistlichen Standhaftigkeit, der Glaubenszeugen und der verfolgten Christen.'
+      : isDoctor
+      ? 'Schutzpatron der Theologen, Studenten, Erzieher und Verteidiger der katholischen Wahrheit.'
+      : 'Schutzpatron der christlichen Berufungen, der gelebten Nächstenliebe und der betenden Familien.',
+    tl: isMarian
+      ? 'Patrona at inang kanlungan ng lahat ng tapat na Kristiyano at kalasag sa hapis.'
+      : isApostle
+      ? 'Patron ng mga misyon ng Simbahan, pagpapahayag ng Mabuting Balita at mga ebanghelisador.'
+      : isMartyr
+      ? 'Patron ng katatagang espirituwal, mga tagapagtanggol ng pananampalataya at mga inuusig na Kristiyano.'
+      : isDoctor
+      ? 'Patron ng mga teologo, mag-aaral, guro at tagapagtanggol ng katotohanang Katolika.'
+      : 'Patron ng mga bokasyong Kristiyano, kawanggawa ng Ebanghelyo at mga pamilyang nananalangin.',
+    ko: isMarian
+      ? '모든 그리스도교 신자들의 수호자이자 모성적 보호자, 고통 중에 있는 이들의 피난처.'
+      : isApostle
+      ? '교회 선교와 복음화, 기쁜 소식을 전하는 이들의 수호성인.'
+      : isMartyr
+      ? '영적 굳건함과 신앙의 수호자, 박해받는 그리스도인들의 수호성인.'
+      : isDoctor
+      ? '신학자, 학생, 교육자 및 가톨릭 진리의 수호성인.'
+      : '그리스도인 성소, 복음적 사랑, 기도하는 가정의 수호성인.',
+    vi: isMarian
+      ? 'Đấng bảo trợ và chở che từ mẫu của mọi tín hữu Kitô giáo, nơi nương ẩn lúc gian nan.'
+      : isApostle
+      ? 'Bổn mạng các sứ vụ của Hội Thánh, công cuộc loan báo Tin Mừng và các nhà truyền giáo.'
+      : isMartyr
+      ? 'Bổn mạng của sự can đảm đức tin, các đấng bảo vệ chân lý và người Kitô hữu bị bách hại.'
+      : isDoctor
+      ? 'Bổn mạng các nhà thần học, sinh viên, nhà giáo dục và các đấng bảo vệ giáo lý Công Giáo.'
+      : 'Bổn mạng các ơn gọi Kitô hữu, đức bác ái Tin Mừng và các gia đình cầu nguyện.',
+    ml: isMarian
+      ? 'എല്ലാ ക്രൈസ്തവ വിശ്വാസികളുടെയും മധ്യസ്ഥയും മാതൃസങ്കേതവും കഷ്ടതകളിൽ ആശ്വാസവും.'
+      : isApostle
+      ? 'സഭാ ദൗത്യങ്ങളുടെയും സുവിശേഷ പ്രഘോഷണത്തിന്റെയും മധ്യസ്ഥൻ.'
+      : isMartyr
+      ? 'ആത്മീയ ധൈര്യത്തിന്റെയും വിശ്വാസ സംരക്ഷകരുടെയും പീഡിത ക്രൈസ്തവരുടെയും മധ്യസ്ഥൻ.'
+      : isDoctor
+      ? 'ദൈവശാസ്ത്രജ്ഞരുടെയും വിദ്യാർത്ഥികളുടെയും അധ്യാപകരുടെയും മധ്യസ്ഥൻ.'
+      : 'ക്രൈസ്തവ ദൈവവിളികളുടെയും പ്രാർത്ഥിക്കുന്ന കുടുംബങ്ങളുടെയും മധ്യസ്ഥൻ.',
+    id: isMarian
+      ? 'Pelindung dan naungan keibuan bagi seluruh umat beriman Kristiani serta penghibur dalam duka.'
+      : isApostle
+      ? 'Pelindung misi Gereja, pewartaan Injil, dan para penyebar kabar sukacita.'
+      : isMartyr
+      ? 'Pelindung keteguhan rohani, pembela iman, dan orang-orang Kristiani yang teraniaya.'
+      : isDoctor
+      ? 'Pelindung para teolog, pelajar, pendidik, dan pembela kebenaran Katolik.'
+      : 'Pelindung panggilan hidup Kristiani, kasih injili, dan keluarga-keluarga yang berdoa.',
+    sw: isMarian
+      ? 'Msimamizi na kimbilio la kimama la waamini wote Wakristo na faraja katika dhiki.'
+      : isApostle
+      ? 'Msimamizi wa utume wa Kanisa, uinjilishaji na watangazaji wa Habari Njema.'
+      : isMartyr
+      ? 'Msimamizi wa ujasiri wa kiroho, watetezi wa imani na Wakristo wanaoteswa.'
+      : isDoctor
+      ? 'Msimamizi wa wanatheolojia, wanafunzi, waalimu na watetezi wa ukweli wa Kikatoliki.'
+      : 'Msimamizi wa miito ya Kikristo, upendo wa kiinjili na familia zinazosali.',
+    hr: isMarian
+      ? 'Zaštitnica i majčinsko utočište svih kršćanskih vjernika i utjeha u nevolji.'
+      : isApostle
+      ? 'Zaštitnik crkvenih misija, evangelizacije i navjestitelja Radosne vijesti.'
+      : isMartyr
+      ? 'Zaštitnik duhovne jakosti, branitelja vjere i progonjenih kršćana.'
+      : isDoctor
+      ? 'Zaštitnik teologa, studenata, odgojitelja i branitelja katoličke istine.'
+      : 'Zaštitnik kršćanskih zvanja, evanđeoske ljubavi i obitelji koje mole.',
+    ht: isMarian
+      ? 'Patwòn ak pwoteksyon manman pou tout fidèl kretyen yo ak konsolasyon nan lapenn.'
+      : isApostle
+      ? 'Patwon misyon Legliz la, evanjelizasyon ak pwoklamasyon Bon Nouvèl la.'
+      : isMartyr
+      ? 'Patwon fòs espirityèl, defansè lafwa ak kretyen k ap sibi pèsekisyon.'
+      : isDoctor
+      ? 'Patwon teyolojyen, etidyan, edikatè ak defansè verite katolik la.'
+      : 'Patwon vokasyon kretyen, charite levanjil ak fanmi k ap priye yo.'
   };
 
   if (!patronage || !patronage.trim()) {
@@ -3424,6 +3582,69 @@ export function formatSaintBiography(
   const lower = idOrName.toLowerCase();
 
   // 1. Biografías específicas de los grandes patronos
+  if (lower.includes('josafat') || lower.includes('kuncewicz') || lower.includes('iosaphat')) {
+    const bios: Record<string, string> = {
+      es: 'Obispo greco-católico de Pólotsk y mártir de la unidad cristiana en el siglo XVII. Dedicó su vida a restablecer la comunión con la Santa Sede de Roma y entregó su vida con caridad heroica por la reconciliación y la paz de la Iglesia.',
+      en: 'Greek Catholic Archbishop of Polotsk and 17th-century martyr for Christian unity. He labored tirelessly to restore communion with the Holy See in Rome, offering his life in heroic charity for the peace and reconciliation of the Church.',
+      it: 'Arcivescovo greco-cattolico di Polotsk e martire per l\'unità cristiana nel XVII secolo. Ha donato la sua vita con carità eroica per ristabilire la comunione con la Sede di Pietro e la concordia nella Chiesa.',
+      pt: 'Arcebispo greco-católico de Polotsk e mártir da unidade cristã no século XVII. Dedicou sua vida a restabelecer a comunhão com a Sé de Roma e entregou sua vida com heroica caridade pela paz da Igreja.',
+      fr: 'Archevêque gréco-catholique de Polotsk et martyr de l\'unité chrétienne au XVIIe siècle. Il consacra sa vie au rétablissement de la communion avec le Siège apostolique et scella son témoignage par le martyre.',
+      pl: 'Greckokatolicki arcybiskup Połocka i męczennik za jedność chrześcijan w XVII wieku. Poświęcił swe życie przywracaniu jedności ze Stolicą Apostolską, oddając krew z heroiczną miłością.',
+      de: 'Griechisch-katholischer Erzbischof von Polozk und Märtyrer der Einheit im 17. Jahrhundert. Er wirkte unermüdlich für die Einheit mit Rom und besiegelte seinen Glauben mit dem Martyrium.',
+      tl: 'Arsobpong Griyego-Katoliko ng Polotsk at martir ng pagkakaisa noong ika-17 siglo. Buong-puso niyang inialay ang kanyang buhay para sa pakikipagkaisa sa Roma at kapayapaan ng Simbahan.',
+      ko: '17세기 그리스 가톨릭 주교이자 그리스도인 일치를 위한 순교자. 로마 교황청과의 일치를 회복하기 위해 헌신하셨으며 교회의 화해를 위해 목숨을 바치셨습니다.',
+      vi: 'Tổng giám mục Công giáo Đông phương thành Polotsk và vị tử đạo vì sự hiệp nhất Kitô giáo thế kỷ 17. Ngài hiến dâng mạng sống vì sự hiệp thông trọn vẹn với Tòa Thánh Rôma.',
+      ml: '17-ാം നൂറ്റാണ്ടിലെ ഗ്രീക്ക് കത്തോലിക്കാ മെത്രാപ്പോലീത്തയും ക്രൈസ്തവ ഐക്യത്തിനായുള്ള രക്തസാക്ഷിയും. റോമൻ സഭയുമായുള്ള കൂട്ടായ്മയ്ക്കായി തന്റെ ജീവൻ സമർപ്പിച്ചു.',
+      id: 'Uskup Agung Katolik Yunani di Polotsk dan martir kesatuan Kristiani abad ke-17. Ia mempersembahkan hidupnya demi pemulihan persekutuan dengan Takhta Suci Roma.',
+      sw: 'Askofu Mkuu wa Kikatoliki wa Kigiriki wa Polotsk na shahidi wa umoja wa Kikristo katika karne ya 17. Alijitolea maisha yake kurejesha ushirika na Roma.',
+      hr: 'Grkokatolički nadbiskup Polocka i mučenik kršćanskog jedinstva u 17. stoljeću. Svoj je život posvetio obnovi zajedništva s Rimom i pomirenju Crkve.',
+      ht: 'Achevèk grèk-katolik Polotsk ak mati inite kretyen nan 17yèm syèk la. Li te bay lavi l pou retabli kominyon ak Sen Syèj la ak lapè nan Legliz la.'
+    };
+    if (bios[locale]) return bios[locale];
+  }
+
+  if (lower.includes('jose gregorio') || lower.includes('josé gregorio') || lower.includes('gregorio hernandez') || lower.includes('gregorio hernández')) {
+    const bios: Record<string, string> = {
+      es: 'Científico y médico santo venezolano de profunda piedad eucarística. Dedicó su ciencia y su vida a curar gratuitamente a los enfermos más desamparados, testimonio vivo de caridad y santidad en la vida cotidiana.',
+      en: 'Venerated physician and holy scientist from Venezuela known as the Doctor of the Poor. He devoted his life, medical science, and deep Eucharistic faith to serving the sick and destitute free of charge.',
+      it: 'Famoso medico e scienziato venezuelano noto come il Medico dei Poveri. Ha consacrato la sua vita e la professione medica alla cura gratuita dei sofferenti con profonda fede eucaristica.',
+      pt: 'Cientista e médico santo venezuelano conhecido como o Médico dos Pobres. Consagrou sua vida e sua ciência a curar gratuitamente os mais necessitados com viva caridade cristã.',
+      fr: 'Médecin vénéré et homme de foi vénézuélien, surnommé le Médecin des Pauvres. Il consacra sa science et son existence au soin gratuit des indigents dans un amour évangélique ardent.',
+      pl: 'Wenezuelski lekarz i naukowiec znany jako Lekarz Ubogich. Całe swoje życie i wiedzę medyczną poświęcił bezpłatnej opiece nad chorymi i opuszczonymi.',
+      de: 'Heiliger venezolanischer Arzt und Wissenschaftler, bekannt als Arzt der Armen. Mit tiefer eucharistischer Frömmigkeit widmete er sein Leben der unentgeltlichen Heilung der Notleidenden.',
+      tl: 'Banal na manggagamot mula sa Venezuela na kilala bilang Doktor ng mga Mahihirap. Buong-puso niyang inialay ang kanyang kaalaman upang gamutin nang libre ang mga kapuspalad.',
+      ko: '베네수엘라의 성스러운 의사이자 과학자. 가난한 이들의 의사로서 깊은 성체 신심으로 가난하고 소외된 환자들을 무료로 치료하며 복음적 사랑을 실천하셨습니다.',
+      vi: 'Bác sĩ và nhà khoa học thánh thiện người Venezuela được biết đến là Bác Sĩ Của Người Nghèo. Ngài đã cống hiến cuộc đời chữa bệnh miễn phí cho những người khốn cùng.',
+      ml: 'പാവങ്ങളുടെ വൈദ്യൻ എന്നറിയപ്പെടുന്ന വെനസ്വേലൻ ഡോക്ടറും വിശുദ്ധനും. പാവപ്പെട്ട രോഗികളെ സൗജന്യമായി ശുശ്രൂഷിക്കാൻ തന്റെ ജീവിതം ഉഴിഞ്ഞുവെച്ചു.',
+      id: 'Dokter dan ilmuwan suci asal Venezuela yang dikenal sebagai Dokter Kaum Miskin. Ia mendedikasikan ilmu dan hidupnya untuk merawat kaum papa tanpa memungut biaya.',
+      sw: 'Daktari na mwanasayansi mtakatifu wa Venezuela anayejulikana kama Daktari wa Masikini. Alitumia maisha yake kutibu wagonjwa maskini bila malipo.',
+      hr: 'Sveti venecuelanski liječnik poznat kao Liječnik Siromašnih. Svoj je život i znanost posvetio besplatnom liječenju bolesnih i napuštenih u evanđeoskoj ljubavi.',
+      ht: 'Doktè ak syantifik sen nan peyi Venezyela ke yo rekonèt kòm Doktè Pòv Yo. Li te dedye lavi l ak konesans li pou l te trete malad ki pi pòv yo gratis.'
+    };
+    if (bios[locale]) return bios[locale];
+  }
+
+  if (lower.includes('carlo acutis') || lower.includes('acutis')) {
+    const bios: Record<string, string> = {
+      es: 'Joven apóstol de la Eucaristía en la era digital. Vivió con pureza y pasión por el Señor, documentando los milagros eucarísticos en internet bajo el lema: «La Eucaristía es mi autopista hacia el Cielo».',
+      en: 'Young apostle of the Eucharist in the digital age. He lived with joyful purity, documenting Eucharistic miracles on the internet with the motto: "The Eucharist is my highway to Heaven."',
+      it: 'Giovane apostolo dell\'Eucaristia nell\'era digitale. Ha vissuto con limpida purezza, documentando i miracoli eucaristici online con il motto: "L\'Eucaristia è la mia autostrada per il Cielo".',
+      pt: 'Jovem apóstolo da Eucaristia na era digital. Viveu com pureza e ardor, documentando os milagres eucarísticos na internet sob o lema: "A Eucaristia é a minha autoestrada para o Céu".',
+      fr: 'Jeune apôtre de l\'Eucharistie à l\'ère numérique. Il vécut avec pureté et ferveur, documentant les miracles eucharistiques sur internet : « L\'Eucharistie est mon autoroute vers le Ciel ».',
+      pl: 'Młody apostoł Eucharystii w erze cyfrowej. Żył z radosną czystością, dokumentując cuda eucharystyczne w internecie pod hasłem: „Eucharystia to moja autostrada do Nieba”.',
+      de: 'Junger Apostel der Eucharistie im digitalen Zeitalter. Er lebte in heiterer Reinheit und dokumentierte eucharistische Wunder im Internet: „Die Eucharistie ist meine Autobahn in den Himmel.“',
+      tl: 'Kabataang apostol ng Eukaristiya sa makabagong panahon. Namuhay siya nang may dalisay na puso, iniingatan ang mga himala ng Eukaristiya: "Ang Eukaristiya ang aking daan patungong Langit."',
+      ko: '디지털 시대의 성체 성사의 젊은 사도. "성체 성사는 하늘나라로 가는 나의 고속도로"라는 좌우명으로 인터넷에 성체 기적을 기록하며 맑고 거룩한 삶을 살았습니다.',
+      vi: 'Tông đồ trẻ của Bí tích Thánh Thể trong kỷ nguyên số. Ngài sống tinh tuyền và ghi lại các phép lạ Thánh Thể trên internet với châm ngôn: "Thánh Thể là đại lộ dẫn tôi tới Thiên Đàng".',
+      ml: 'ഡിജിറ്റൽ യുഗത്തിലെ വിശുദ്ധ കുർബാനയുടെ യുവ അപ്പസ്തോലൻ. "വിശുദ്ധ കുർബാനയാണ് സ്വർഗ്ഗത്തിലേക്കുള്ള എന്റെ ഹൈവേ" എന്ന വാക്കുകളോടെ ജീവിച്ചു.',
+      id: 'Rasul muda Ekaristi di era digital. Ia hidup dalam kemurnian hati, mendokumentasikan mukjizat-mukjizat Ekaristi di internet: "Ekaristi adalah jalan tolku menuju Surga."',
+      sw: 'Mtume kijana wa Ekaristi katika enzi ya kidijitali. Aliishi kwa usafi wa moyo na kurekodi miujiza ya Ekaristi: "Ekaristi ni barabara yangu kuu ya kuelekea Mbinguni."',
+      hr: 'Mladi apostol Euharistije u digitalnom dobu. Živio je u čistoj radosti pod geslom: „Euharistija je moja autocesta prema Nebu”, šireći ljubav prema Isusu.',
+      ht: 'Jèn apòt Lekaristi nan epòk dijital la. Li te viv ak pite ak lanmou pou Jezi, li te kreye yon sit sou mirak ekaristik: "Lekaristi se gran wout mwen pou ale nan Syèl la".'
+    };
+    if (bios[locale]) return bios[locale];
+  }
+
   if (lower.includes('guadalupe')) {
     const bios: Record<string, string> = {
       es: 'Emperatriz de América y Reina de México. Se apareció a San Juan Diego en el cerro del Tepeyac en 1531, dejando milagrosamente su bendita imagen estampada en su tilma.',
@@ -3571,11 +3792,18 @@ export function formatSaintBiography(
     if (bios[locale]) return bios[locale];
   }
 
-  // 2. Si se suministra biografía en la base de datos y el idioma coincide
-  if (locale === 'es' && biography && biography.trim().length > 20) {
+  // 2. Si se suministra biografía en la base de datos y el idioma coincide (con guarda estricta anti-Wikipedia y longitud <= 380)
+  const isCorrupted = (b: string) =>
+    b.length > 380 ||
+    /[\u0400-\u04FF]|wikipedia|código de los cánones|ecclesia|recensión|sui iuris|\[cita requerida\]/i.test(b) ||
+    b.includes('Martirologio Romano') ||
+    b.endsWith('...') ||
+    b.endsWith('…');
+
+  if (locale === 'es' && biography && biography.trim().length > 20 && !isCorrupted(biography)) {
     return biography.trim();
   }
-  if (locale !== 'es' && biography && biography.trim().length > 20 && !/\b(apareció|nació|murió|doctora de la iglesia|fundó|papa|orden|se celebra|Advocación mariana|sacerdote que dedicó)\b/i.test(biography)) {
+  if (locale !== 'es' && biography && biography.trim().length > 20 && !isCorrupted(biography) && !/\b(apareció|nació|murió|doctora de la iglesia|fundó|papa|orden|se celebra|Advocación mariana|sacerdote que dedicó)\b/i.test(biography)) {
     return biography.trim();
   }
 

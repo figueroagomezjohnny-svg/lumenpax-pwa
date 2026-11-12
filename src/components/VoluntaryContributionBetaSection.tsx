@@ -38,7 +38,7 @@ interface I18nVoluntaryText {
 const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   es: {
     beta_notice_title: "AVISO DE VERSIÓN BETA",
-    beta_notice_desc: "LumenPax se encuentra actualmente en Versión Beta Fundacional. Durante esta etapa de pruebas y consolidación, todas las herramientas del santuario son de acceso 100% libre y el módulo de recepción de donaciones permanece cerrado temporalmente hasta el lanzamiento de nuestra primera versión estable (Versión 1.0).",
+    beta_notice_desc: "LumenPax se encuentra actualmente en Versión Beta 3.1. Durante esta etapa de pruebas y consolidación, todas las herramientas del santuario son de acceso 100% libre y el módulo de recepción de donaciones permanece cerrado temporalmente hasta el lanzamiento de nuestra primera versión estable (Versión 1.0).",
     badge_fraternal: "Sostenimiento Fraterno",
     badge_preview: "Vista Previa • Versión 1.0",
     title: "Sostenimiento y Aportes Voluntarios",
@@ -79,7 +79,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   en: {
     beta_notice_title: "BETA VERSION NOTICE",
-    beta_notice_desc: "LumenPax is currently in Foundational Beta. During this stage of testing and consolidation, all sanctuary tools are 100% free to access, and the donation module remains temporarily closed until the launch of our first stable release (Version 1.0).",
+    beta_notice_desc: "LumenPax is currently in Beta 3.1. During this stage of testing and consolidation, all sanctuary tools are 100% free to access, and the donation module remains temporarily closed until the launch of our first stable release (Version 1.0).",
     badge_fraternal: "Fraternal Sustenance",
     badge_preview: "Preview • Version 1.0",
     title: "Sustenance and Voluntary Contributions",
@@ -120,7 +120,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   pt: {
     beta_notice_title: "AVISO DA VERSÃO BETA",
-    beta_notice_desc: "O LumenPax encontra-se atualmente em Versão Beta Fundacional. Durante esta etapa de testes e consolidação, todas as ferramentas do santuário são 100% gratuitas e o módulo de doações permanece temporariamente fechado até o lançamento da nossa primeira versão estável (Versão 1.0).",
+    beta_notice_desc: "O LumenPax encontra-se atualmente em Versão Beta 3.1. Durante esta etapa de testes e consolidação, todas as ferramentas do santuário são 100% gratuitas e o módulo de doações permanece temporariamente fechado até o lançamento da nossa primeira versão estável (Versão 1.0).",
     badge_fraternal: "Sustento Fraterno",
     badge_preview: "Prévia • Versão 1.0",
     title: "Sustento e Contribuições Voluntárias",
@@ -161,7 +161,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   it: {
     beta_notice_title: "AVVISO VERSIONE BETA",
-    beta_notice_desc: "LumenPax è attualmente in Versione Beta Fondazionale. Durante questa fase di prova e consolidamento, tutti gli strumenti del santuario sono accessibili al 100% gratuitamente e il modulo delle donazioni rimane temporaneamente chiuso fino al rilascio della nostra prima versione stabile (Versione 1.0).",
+    beta_notice_desc: "LumenPax è attualmente in Versione Beta 3.1. Durante questa fase di prova e consolidamento, tutti gli strumenti del santuario sono accessibili al 100% gratuitamente e il modulo delle donazioni rimane temporaneamente chiuso fino al rilascio della nostra prima versione stabile (Versione 1.0).",
     badge_fraternal: "Sostentamento Fraterno",
     badge_preview: "Anteprima • Versione 1.0",
     title: "Sostentamento e Donazioni Volontarie",
@@ -202,7 +202,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   fr: {
     beta_notice_title: "AVIS DE VERSION BÊTA",
-    beta_notice_desc: "LumenPax est actuellement en Version Bêta Fondatrice. Durant cette période d'essais et de consolidation, tous les outils du sanctuaire sont accessibles à 100% gratuitement et le module de dons reste temporairement fermé jusqu'au lancement de notre première version stable (Version 1.0).",
+    beta_notice_desc: "LumenPax est actuellement en Version Bêta 3.1. Durant cette période d'essais et de consolidation, tous les outils du sanctuaire sont accessibles à 100% gratuitement et le module de dons reste temporairement fermé jusqu'au lancement de notre première version stable (Version 1.0).",
     badge_fraternal: "Soutien Fraternel",
     badge_preview: "Aperçu • Version 1.0",
     title: "Soutien et Contributions Volontaires",
@@ -243,7 +243,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   pl: {
     beta_notice_title: "OGŁOSZENIE O WERSJI BETA",
-    beta_notice_desc: "LumenPax znajduje się obecnie w Wersji Beta Fundacyjnej. W tym okresie testów i konsolidacji wszystkie narzędzia sanktuarium są w 100% bezpłatne, a moduł przyjmowania darowizn pozostaje tymczasowo zamknięty aż do wydania naszej pierwszej stabilnej wersji (Wersja 1.0).",
+    beta_notice_desc: "LumenPax znajduje się obecnie w Wersji Beta 3.1. W tym okresie testów i konsolidacji wszystkie narzędzia sanktuarium są w 100% bezpłatne, a moduł przyjmowania darowizn pozostaje tymczasowo zamknięty aż do wydania naszej pierwszej stabilnej wersji (Wersja 1.0).",
     badge_fraternal: "Wsparcie Braterskie",
     badge_preview: "Zapowiedź • Wersja 1.0",
     title: "Utrzymanie i Dobrowolne Ofiary",
@@ -284,7 +284,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   de: {
     beta_notice_title: "HINWEIS ZUR BETA-VERSION",
-    beta_notice_desc: "LumenPax befindet sich derzeit in der grundlegenden Beta-Version. Während dieser Phase der Erprobung und Festigung sind alle Werkzeuge des Heiligtums zu 100 % frei zugänglich, und das Spendenmodul bleibt bis zur Veröffentlichung unserer ersten stabilen Fassung (Version 1.0) vorübergehend geschlossen.",
+    beta_notice_desc: "LumenPax befindet sich derzeit in der Beta-Version 3.1. Während dieser Phase der Erprobung und Festigung sind alle Werkzeuge des Heiligtums zu 100 % frei zugänglich, und das Spendenmodul bleibt bis zur Veröffentlichung unserer ersten stabilen Fassung (Version 1.0) vorübergehend geschlossen.",
     badge_fraternal: "Brüderliche Unterstützung",
     badge_preview: "Vorschau • Version 1.0",
     title: "Unterstützung und Freiwillige Beiträge",
@@ -325,7 +325,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   tl: {
     beta_notice_title: "PAUNAWA UKOL SA BERSYONG BETA",
-    beta_notice_desc: "Kasalukuyang nasa Pundasyong Bersyong Beta ang LumenPax. Sa yugtong ito ng pagsubok at pagpapatatag, ang lahat ng kagamitan sa santuwaryo ay 100% libreng magagamit at ang modyul sa pagtanggap ng donasyon ay pansamantalang nakasara hanggang sa paglulunsad ng aming unang matatag na bersyon (Bersyon 1.0).",
+    beta_notice_desc: "Kasalukuyang nasa Bersyon Beta 3.1 ang LumenPax. Sa yugtong ito ng pagsubok at pagpapatatag, ang lahat ng kagamitan sa santuwaryo ay 100% libreng magagamit at ang modyul sa pagtanggap ng donasyon ay pansamantalang nakasara hanggang sa paglulunsad ng aming unang matatag na bersyon (Bersyon 1.0).",
     badge_fraternal: "Kapatirang Pagtustos",
     badge_preview: "Paunang Tingin • Bersyon 1.0",
     title: "Pagtustos at mga Kusang-loob na Abuloy",
@@ -366,7 +366,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   ko: {
     beta_notice_title: "베타 버전 안내",
-    beta_notice_desc: "LumenPax는 현재 기초 베타 버전으로 운영되고 있습니다. 이 시험 및 안정화 기간 동안 성소의 모든 기능은 100% 무료로 개방되며, 첫 정식 안정 버전(버전 1.0) 출시 전까지 후원금 접수 모듈은 일시적으로 닫혀 있습니다.",
+    beta_notice_desc: "LumenPax는 현재 베타 3.1 버전으로 운영되고 있습니다. 이 시험 및 안정화 기간 동안 성소의 모든 기능은 100% 무료로 개방되며, 첫 정식 안정 버전(버전 1.0) 출시 전까지 후원금 접수 모듈은 일시적으로 닫혀 있습니다.",
     badge_fraternal: "형제적 후원",
     badge_preview: "미리보기 • 버전 1.0",
     title: "후원 및 자발적 봉헌",
@@ -407,7 +407,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   vi: {
     beta_notice_title: "THÔNG BÁO PHIÊN BẢN BETA",
-    beta_notice_desc: "LumenPax hiện đang trong Giai đoạn Thử nghiệm Nền tảng (Beta). Trong giai đoạn kiểm nghiệm và củng cố này, mọi công cụ của thánh đường đều hoàn toàn miễn phí 100% và cổng tiếp nhận đóng góp tạm thời đóng cho đến khi phát hành phiên bản ổn định đầu tiên (Phiên bản 1.0).",
+    beta_notice_desc: "LumenPax hiện đang trong Phiên bản Beta 3.1. Trong giai đoạn kiểm nghiệm và củng cố này, mọi công cụ của thánh đường đều hoàn toàn miễn phí 100% và cổng tiếp nhận đóng góp tạm thời đóng cho đến khi phát hành phiên bản ổn định đầu tiên (Phiên bản 1.0).",
     badge_fraternal: "Nâng đỡ Huynh đệ",
     badge_preview: "Bản xem trước • Phiên bản 1.0",
     title: "Nâng đỡ và Đóng góp Tự nguyện",
@@ -448,7 +448,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   ml: {
     beta_notice_title: "ബീറ്റാ പതിപ്പ് അറിയിപ്പ്",
-    beta_notice_desc: "ലുമെൻപാക്സ് (LumenPax) ഇപ്പോൾ അടിസ്ഥാന ബീറ്റാ പതിപ്പിലാണ്. ഈ പരീക്ഷണ ഘട്ടത്തിൽ സങ്കേതത്തിലെ എല്ലാ ഉപകരണങ്ങളും 100% സൗജന്യമായി ലഭ്യമാണ്; ഞങ്ങളുടെ ആദ്യ സ്ഥിരതയുള്ള പതിപ്പ് (പതിപ്പ് 1.0) പുറത്തിറങ്ങുന്നതുവരെ സംഭാവന സ്വീകരണ ഘടകം താൽക്കാലികമായി അടച്ചിരിക്കും.",
+    beta_notice_desc: "ലുമെൻപാക്സ് (LumenPax) ഇപ്പോൾ ബീറ്റാ 3.1 പതിപ്പിലാണ്. ഈ പരീക്ഷണ ഘട്ടത്തിൽ സങ്കേതത്തിലെ എല്ലാ ഉപകരണങ്ങളും 100% സൗജന്യമായി ലഭ്യമാണ്; ഞങ്ങളുടെ ആദ്യ സ്ഥിരതയുള്ള പതിപ്പ് (പതിപ്പ് 1.0) പുറത്തിറങ്ങുന്നതുവരെ സംഭാവന സ്വീകരണ ഘടകം താൽക്കാലികമായി അടച്ചിരിക്കും.",
     badge_fraternal: "സാഹോദര്യ പിന്തുണ",
     badge_preview: "പ്രിവ്യൂ • പതിപ്പ് 1.0",
     title: "പിന്തുണയും സന്നദ്ധ സംഭാവനകളും",
@@ -489,7 +489,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   id: {
     beta_notice_title: "PEMBERITAHUAN VERSI BETA",
-    beta_notice_desc: "LumenPax saat ini berada dalam Versi Beta Fondasi. Selama tahap pengujian dan konsolidasi ini, semua sarana tempat suci dapat diakses 100% gratis dan modul penerimaan donasi ditutup sementara hingga peluncuran versi stabil pertama kami (Versi 1.0).",
+    beta_notice_desc: "LumenPax saat ini berada dalam Versi Beta 3.1. Selama tahap pengujian dan konsolidasi ini, semua sarana tempat suci dapat diakses 100% gratis dan modul penerimaan donasi ditutup sementara hingga peluncuran versi stabil pertama kami (Versi 1.0).",
     badge_fraternal: "Penyokong Persaudaraan",
     badge_preview: "Pratinjau • Versi 1.0",
     title: "Dukungan dan Persembahan Sukarela",
@@ -530,7 +530,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   sw: {
     beta_notice_title: "ILANI YA TOLEO LA BETA",
-    beta_notice_desc: "LumenPax kwa sasa ipo katika Toleo la Majaribio la Msingi (Beta). Katika kipindi hiki cha majaribio na uimarishaji, zana zote za patakatifu zinapatikana bure 100% na sehemu ya kupokea michango imefungwa kwa muda hadi uzinduzi wa toleo letu la kwanza thabiti (Toleo 1.0).",
+    beta_notice_desc: "LumenPax kwa sasa ipo katika Toleo la Beta 3.1. Katika kipindi hiki cha majaribio na uimarishaji, zana zote za patakatifu zinapatikana bure 100% na sehemu ya kupokea michango imefungwa kwa muda hadi uzinduzi wa toleo letu la kwanza thabiti (Toleo 1.0).",
     badge_fraternal: "Utegemezi wa Kidugu",
     badge_preview: "Hakiki • Toleo 1.0",
     title: "Utegemezi na Michango ya Hiari",
@@ -571,7 +571,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   hr: {
     beta_notice_title: "OBAVIJEST O BETA VERZIJI",
-    beta_notice_desc: "LumenPax se trenutno nalazi u Temeljnoj Beta Verziji. Tijekom ove faze ispitivanja i konsolidacije, svi alati svetišta su 100% besplatno dostupni, a modul za primanje donacija ostaje privremeno zatvoren do objave naše prve stabilne verzije (Verzija 1.0).",
+    beta_notice_desc: "LumenPax se trenutno nalazi u Beta Verziji 3.1. Tijekom ove faze ispitivanja i konsolidacije, svi alati svetišta su 100% besplatno dostupni, a modul za primanje donacija ostaje privremeno zatvoren do objave naše prve stabilne verzije (Verzija 1.0).",
     badge_fraternal: "Bratsko Uzdržavanje",
     badge_preview: "Pretpregled • Verzija 1.0",
     title: "Uzdržavanje i Dobrovoljni Prilozi",
@@ -612,7 +612,7 @@ const I18N_VOLUNTARY: Record<string, I18nVoluntaryText> = {
   },
   ht: {
     beta_notice_title: "AVÈTISMAN VÈSYON BETA",
-    beta_notice_desc: "LumenPax kounye a nan Vèsyon Beta Fondasyon. Pandan peryòd tès ak ranfòsman sa a, tout zouti sanktyè a aksesib 100% gratis epi modil donasyon an rete tanporèman fèmen jiskaske premye vèsyon stab nou an (Vèsyon 1.0) fin soti.",
+    beta_notice_desc: "LumenPax kounye a nan Vèsyon Beta 3.1. Pandan peryòd tès ak ranfòsman sa a, tout zouti sanktyè a aksesib 100% gratis epi modil donasyon an rete tanporèman fèmen jiskaske premye vèsyon stab nou an (Vèsyon 1.0) fin soti.",
     badge_fraternal: "Soutyen Fratènèl",
     badge_preview: "Aperçu • Vèsyon 1.0",
     title: "Soutyen ak Kontribisyon Volontè",

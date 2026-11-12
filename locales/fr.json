@@ -202,13 +202,13 @@
     "legal_privacy_link": "Politique de Confidentialité",
     "legal_stewardship_link": "Mentions Légales & Soutien",
     "dialog_custody_title": "Engagement de Custodie",
-    "dialog_custody_desc": "Votre engagement permet de garder allumée la lumière de ce sanctuaire numérique.",
+    "dialog_custody_desc": "Dans LumenPax, tous les outils de prière sont ouverts à tous sans distinction ni clés d'accès. Lorsque vous collaborez volontairement au soutien de ce sanctuaire, votre générosité devient un acte vivant de charité chrétienne qui maintient allumée notre infrastructure mondiale et permet à cette œuvre d'atteindre gratuitement et en toute sécurité des frères du monde entier, y compris ceux situés dans des territoires en guerre, sous persécution ou en urgence humanitaire.",
     "dialog_unique_key_intro": "Votre Clé Unique de Custode a été générée et associée. Conservez-la en lieu sûr pour restaurer vos privilèges sur tout appareil de manière 100% anonyme :",
     "dialog_anonymous_key_label": "Votre Clé Anonyme",
     "missionary_fund": "Mécénat Missionnaire & Fonds Fraternel",
     "crisis_countries": "Palestine, Ukraine, Soudan, Cuba, Liban, R. D. du Congo, Syrie, Nicaragua, Soudan du Sud, Haïti, Mozambique et Venezuela",
     "commit_custodian": "Engagement de Custode",
-    "custody_desc": "En assumant la custodie de LumenPax, vous ne soutenez pas seulement ce sanctuaire et ne partagez pas seulement des clés avec les vôtres : votre générosité devient un acte vivant de charité chrétienne qui soutient gratuitement l'autel de frères dans des territoires en guerre, sous la persécution et en urgence humanitaire. Grâce à votre engagement, ils accèdent librement à tous les outils de prière.",
+    "custody_desc": "Dans LumenPax, tous les outils de prière sont ouverts à tous sans distinction ni clés d'accès. Lorsque vous collaborez volontairement au soutien de ce sanctuaire, votre générosité devient un acte vivant de charité chrétienne qui maintient allumée notre infrastructure mondiale et permet à cette œuvre d'atteindre gratuitement et en toute sécurité des frères du monde entier, y compris ceux situés dans des territoires en guerre, sous persécution ou en urgence humanitaire.",
     "community_custody": "Engagement de Custode",
     "benefit_missionary": "Mécénat Missionnaire & Fonds Fraternel : Votre soutien garantit un accès 100% libre à la plateforme pour les communautés en zones de conflit (Palestine, Ukraine, Soudan, Cuba, Liban, R. D. du Congo, Syrie, Nicaragua, Soudan du Sud, Haïti, Mozambique et Venezuela).",
     "benefit_family_keys": "Clés d'Accompagnement Familial : 15 clés fraternelles (10 $/mois) d'usage direct pour bénir vos proches et cercles de prière (les bénéficiaires ne génèrent pas de clés dérivées).",
@@ -241,7 +241,7 @@
     "dialog_qr_label": "Scannez pour sauvegarder ou transférer votre clé",
     "dialog_privileges_active": "Privilèges Silencieux activés sur cet autel :",
     "beta_notice_title": "AVIS DE VERSION BÊTA",
-    "beta_notice_desc": "LumenPax est actuellement en Version Bêta Fondationnelle. Tous les outils du sanctuaire sont 100% libres et le module de don reste fermé jusqu'à la Version 1.0.",
+    "beta_notice_desc": "LumenPax est un sanctuaire 100% libre, gratuit, sans publicité et de confidentialité totale. Nous sommes actuellement en Version Bêta 3.1, perfectionnant chaque détail du sanctuaire. La réception des dons et des collaborations volontaires pour soutenir cette œuvre sera bientôt activée dans l'application, sans intermédiaires invasifs ni privilèges exclusifs. Si vous souhaitez envoyer une suggestion ou signaler une erreur, écrivez-nous directement à buzon@lumenpax.org.",
     "voluntary_contribution_title": "Soutien et Dons Volontaires",
     "voluntary_contribution_desc": "Ce sanctuaire est libre et ouvert à tous. Vous pouvez apporter une contribution volontaire selon vos possibilités.",
     "voluntary_contribution_clarification": "Le don n'accorde aucun avantage fonctionnel, uniquement une Reconnaissance Symbolique de Custode.",
@@ -253,7 +253,7 @@
     "pastoral_kit_desc": "Générez un lien pour WhatsApp et une affiche imprimable avec QR Code pour l'église.",
     "pastoral_kit_btn": "Voir l'Affiche Imprimable",
     "voluntary_support_btn": "🕯️ Je souhaite soutenir volontairement ce Sanctuaire",
-    "beta_foundational_notice": "LumenPax est un sanctuaire libre, sans publicité et 100% privé soutenu par une communauté de gardiens en prière. Nous sommes actuellement en Version Bêta Fondatrice : tous les outils et ressources spirituelles sont 100% libres et ouverts à tous. La réception de contributions volontaires et la confirmation des gardiens seront activées prochainement dans l'application sans passerelles invasives. Pour toute suggestion ou signalement, écrivez directement à buzon@lumenpax.org."
+    "beta_foundational_notice": "LumenPax est un sanctuaire 100% libre, gratuit, sans publicité et de confidentialité totale. Nous sommes actuellement en Version Bêta 3.1, perfectionnant chaque détail du sanctuaire. La réception des dons et des collaborations volontaires pour soutenir cette œuvre sera bientôt activée dans l'application, sans intermédiaires invasifs ni privilèges exclusifs. Si vous souhaitez envoyer une suggestion ou signaler une erreur, écrivez-nous directement à buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Écouter le Rosaire en Audio Choral",
