@@ -1,12 +1,18 @@
 import { NextResponse } from 'next/server';
 import { SUPPORTED_LOCALES } from '@/i18n';
+import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
 
 const INDEXNOW_KEY = 'c94e82dfa54746f398715bd529731206';
 const INDEXNOW_HOST = 'www.lumenpax.org';
 const INDEXNOW_KEY_LOCATION = 'https://www.lumenpax.org/lumenpax-indexnow-key.txt';
 
-export async function POST() {
+export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(ip, 'api_indexnow', 5, 60);
+    if (!limit.allowed) {
+      return rateLimitResponse('es', limit.resetSeconds);
+    }
     const mainRoutes = [
       '',
       '/rezo',

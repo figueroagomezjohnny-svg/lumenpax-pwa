@@ -6,7 +6,7 @@ Todo módulo de LumenPax opera bajo la **Línea Sacra Contemporánea**, descarta
 ---
 
 ### Módulos Principales:
-1. **[1.0] El Altar (`/[locale]/page.tsx`)**: Tríptico tectónico puro (Patrono - Crucifijo/Cirio - Advocación Mariana). Integración del Bottom Sheet obligatorio para declarar intenciones antes de orar. Evangelio del Día oficial en 8 idiomas desde `src/lib/dailyGospels.ts`. Botones de devocionario simétricos y planos. Sincronización horaria solar (`x-vercel-ip-timezone` / client timezone).
+1. **[1.0] El Altar (`/[locale]/page.tsx`)**: Tríptico tectónico puro (Patrono - Crucifijo/Cirio - Advocación Mariana). Integración del Bottom Sheet obligatorio para declarar intenciones antes de orar. Evangelio del Día oficial en 15 idiomas desde `src/lib/dailyGospels.ts`. Botones de devocionario simétricos y planos. Sincronización horaria solar (`x-vercel-ip-timezone` / client timezone).
 2. **[2.0] El Rosario (`/[locale]/rezo/page.tsx`)**: Flujo vertical 2D con Auto-Scroll, anillo interactivo, respuesta háptica, reproducción en primer plano asistida por Screen Wake Lock API y conmutador `[ LAT / IDIOMA ACTUAL ]`.
 3. **[3.0] Intercesión (`/[locale]/intercesion/page.tsx`)**: Muro canónico de intercesión comunitaria con dos pestañas sobrias: 'Intenciones del Santo Padre' (Red Mundial de Oración del Papa León XIV y llamados pontificios de urgencia) y 'Mis Intenciones & Círculos' (intenciones personales en localStorage y Círculos Cerrados privados para Custodios). Palanca viral sin BD (?cat=) y círculos cerrados (?id=). Redirección limpia desde la antigua ruta `/[locale]/comunidad`.
 4. **[4.0] Santoral Dinámico (`/[locale]/santoral/page.tsx`)**: Motor de búsqueda masivo con lazy loading. Lee de `saints_catalog` y eleva a la pantalla la festividad del día.

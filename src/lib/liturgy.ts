@@ -629,13 +629,14 @@ function normalizeLiturgyColor(raw?: string): LiturgicalColor {
   return 'green';
 }
 
-function formatLiturgicalDate(date: Date, locale: string): string {
+function formatLiturgicalDate(date: Date, locale: string, timeZone?: string): string {
   try {
     const formatted = new Intl.DateTimeFormat(locale || 'es', {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
-      year: 'numeric'
+      year: 'numeric',
+      ...(timeZone ? { timeZone } : {}),
     }).format(date);
     return formatted.charAt(0).toUpperCase() + formatted.slice(1);
   } catch {
@@ -643,10 +644,10 @@ function formatLiturgicalDate(date: Date, locale: string): string {
   }
 }
 
-function getLiturgicalCycle(date: Date, locale: string = 'es'): string {
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
+function getLiturgicalCycle(date: Date, locale: string = 'es', useUtc: boolean = false): string {
+  const year = useUtc ? date.getUTCFullYear() : date.getFullYear();
+  const month = (useUtc ? date.getUTCMonth() : date.getMonth()) + 1;
+  const day = useUtc ? date.getUTCDate() : date.getDate();
   
   // Nuevo ciclo en Adviento (finales de noviembre)
   let liturgicalYear = year;
@@ -2272,8 +2273,8 @@ async function fetchDailyLiturgyFromSource(
 ): Promise<DailyLiturgy> {
   const parts = dateIso.split('-');
   const today = new Date(Date.UTC(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 12, 0, 0));
-  const formattedDate = formatLiturgicalDate(today, locale);
-  const cycle = getLiturgicalCycle(today, locale);
+  const formattedDate = formatLiturgicalDate(today, locale, 'UTC');
+  const cycle = getLiturgicalCycle(today, locale, true);
 
   try {
     const controller = new AbortController();
@@ -2309,7 +2310,7 @@ async function fetchDailyLiturgyFromSource(
       : undefined;
 
     const weekdayName = data.weekday 
-      ? (new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(today))
+      ? (new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }).format(today))
       : '';
 
     return {
@@ -2339,15 +2340,15 @@ async function fetchDailyLiturgyFromSource(
     };
   } catch {
     // Fallback litúrgico robusto y seguro calculado con el Calendario Romano General (Meeus/Jones/Butcher)
-    const computedSeason = getLiturgicalSeasonColor(today);
+    const computedSeason = getLiturgicalSeasonColor(today, true);
     const fallbackColor: LiturgicalColor = computedSeason.color;
     const fallbackSeason = computedSeason.season;
 
     const colorData = LITURGICAL_COLORS[fallbackColor];
     const seasonName = SEASONS_MAP[fallbackSeason]?.[locale] || SEASONS_MAP[fallbackSeason]?.es || SEASONS_MAP.ordinary.es;
-    const isSunday = today.getDay() === 0;
+    const isSunday = today.getUTCDay() === 0;
     const celebrationRank = translateRank(isSunday ? 'sunday' : 'weekday', locale);
-    const weekdayName = new Intl.DateTimeFormat(locale, { weekday: 'long' }).format(today);
+    const weekdayName = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }).format(today);
     const weekdayCapitalized = weekdayName.charAt(0).toUpperCase() + weekdayName.slice(1);
     const celebrationTitle = isSunday ? seasonName : `${weekdayCapitalized} • ${seasonName}`;
 
@@ -2390,9 +2391,43 @@ const getCachedDailyLiturgy = unstable_cache(
  * Extrae siempre: 1) Tiempo Litúrgico oficial, 2) Color litúrgico (green, purple, red, white, rose), 3) Festividad o Santo del día.
  * Sincroniza con la fecha de la zona horaria local real del dispositivo del usuario.
  */
-export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date, timeZone?: string): Promise<DailyLiturgy> {
-  let today = targetDate;
-  if (!today) {
+export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date | string, timeZone?: string): Promise<DailyLiturgy> {
+  let year: number;
+  let month: string;
+  let day: string;
+
+  const isoMatch = typeof targetDate === 'string' ? /^(\d{4})-(\d{2})-(\d{2})/.exec(targetDate.trim()) : null;
+  if (isoMatch) {
+    year = parseInt(isoMatch[1], 10);
+    month = isoMatch[2];
+    day = isoMatch[3];
+  } else if (targetDate instanceof Date && !isNaN(targetDate.getTime())) {
+    if (timeZone) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone,
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).formatToParts(targetDate);
+        year = parseInt(parts.find(p => p.type === 'year')?.value || String(targetDate.getUTCFullYear()), 10);
+        month = parts.find(p => p.type === 'month')?.value || String(targetDate.getUTCMonth() + 1).padStart(2, '0');
+        day = parts.find(p => p.type === 'day')?.value || String(targetDate.getUTCDate()).padStart(2, '0');
+      } catch {
+        year = targetDate.getUTCFullYear();
+        month = String(targetDate.getUTCMonth() + 1).padStart(2, '0');
+        day = String(targetDate.getUTCDate()).padStart(2, '0');
+      }
+    } else if (targetDate.getUTCHours() === 12 && targetDate.getUTCMinutes() === 0 && targetDate.getUTCSeconds() === 0) {
+      year = targetDate.getUTCFullYear();
+      month = String(targetDate.getUTCMonth() + 1).padStart(2, '0');
+      day = String(targetDate.getUTCDate()).padStart(2, '0');
+    } else {
+      year = targetDate.getFullYear();
+      month = String(targetDate.getMonth() + 1).padStart(2, '0');
+      day = String(targetDate.getDate()).padStart(2, '0');
+    }
+  } else {
     const now = new Date();
     const tz = timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/Mexico_City';
     try {
@@ -2402,17 +2437,16 @@ export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date, 
         month: '2-digit',
         day: '2-digit',
       }).formatToParts(now);
-      const y = parseInt(parts.find(p => p.type === 'year')?.value || String(now.getFullYear()), 10);
-      const m = parseInt(parts.find(p => p.type === 'month')?.value || String(now.getMonth() + 1), 10);
-      const d = parseInt(parts.find(p => p.type === 'day')?.value || String(now.getDate()), 10);
-      today = new Date(y, m - 1, d, 12, 0, 0);
+      year = parseInt(parts.find(p => p.type === 'year')?.value || String(now.getFullYear()), 10);
+      month = parts.find(p => p.type === 'month')?.value || String(now.getMonth() + 1).padStart(2, '0');
+      day = parts.find(p => p.type === 'day')?.value || String(now.getDate()).padStart(2, '0');
     } catch {
-      today = now;
+      year = now.getFullYear();
+      month = String(now.getMonth() + 1).padStart(2, '0');
+      day = String(now.getDate()).padStart(2, '0');
     }
   }
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, '0');
-  const day = String(today.getDate()).padStart(2, '0');
+
   const dateIso = `${year}-${month}-${day}`;
 
   return getCachedDailyLiturgy(locale, dateIso, year, month, day);
@@ -2423,15 +2457,17 @@ export async function getDailyLiturgy(locale: string = 'es', targetDate?: Date, 
  * para proyectar el halo ambiental sutil detrás del Crucifijo
  * (Morado en Adviento/Cuaresma, Dorado #D4AF37 en Navidad/Pascua, Verde esmeralda profundo en Tiempo Ordinario).
  */
-export function getLiturgicalSeasonColor(targetDate: Date = new Date()): {
+export function getLiturgicalSeasonColor(targetDate: Date = new Date(), useUtc: boolean = false): {
   season: 'advent' | 'lent' | 'christmas' | 'easter' | 'ordinary';
   color: LiturgicalColor;
   hex: string;
   name: Record<string, string>;
   seasonName: Record<string, string>;
 } {
-  const date = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate());
-  const year = date.getFullYear();
+  const year = useUtc ? targetDate.getUTCFullYear() : targetDate.getFullYear();
+  const monthIdx = useUtc ? targetDate.getUTCMonth() : targetDate.getMonth();
+  const dayNum = useUtc ? targetDate.getUTCDate() : targetDate.getDate();
+  const date = new Date(year, monthIdx, dayNum);
 
   // Algoritmo Meeus/Jones/Butcher para Domingo de Pascua Gregoriano
   const a = year % 19;

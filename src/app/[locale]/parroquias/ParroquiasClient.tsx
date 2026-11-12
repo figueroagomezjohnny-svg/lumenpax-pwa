@@ -111,7 +111,7 @@ const TEXTS: Record<string, I18nParroquias> = {
     card2Desc: "Generate a consecrated parish poster with a custom QR code in 5 seconds, ready to print in A4/Letter size for church doors and bulletins.",
     labelParish: "Parish or School Name:",
     placeholderParish: "e.g., St. John the Baptist Parish",
-    labelPastor: "Pastor or Ministry Coordinator Name:",
+    labelPastor: "Parish Priest or Ministry Coordinator Name:",
     placeholderPastor: "e.g., Rev. Father John Doe",
     posterTitle: "Digital Liturgical Sanctuary & Altar",
     posterSubtitle: "Parish Prayer Community",
@@ -391,7 +391,7 @@ const TEXTS: Record<string, I18nParroquias> = {
     card2Desc: "Buat poster siap cetak ukuran A4 dengan kode QR khusus untuk pintu masuk gereja dalam 5 detik.",
     labelParish: "Nama Paroki atau Sekolah:",
     placeholderParish: "Misal: Paroki Santo Yohanes Pembaptis",
-    labelPastor: "Nama Pastor Paroki:",
+    labelPastor: "Nama Romo Paroki:",
     placeholderPastor: "Misal: Romo Antonius",
     posterTitle: "Santuari & Altar Liturgis Digital",
     posterSubtitle: "Komunitas Doa Paroki",
@@ -631,26 +631,26 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
       <div className="flex items-center justify-between py-4 border-b border-[#27272A] mb-8 print:hidden">
         <Link
           href={`/${normLocale}`}
-          className="inline-flex items-center gap-2 text-sm text-[#A1A1AA] hover:text-[#D4AF37] transition-colors py-1.5 px-3 rounded-xl hover:bg-[#18181B]"
+          className="inline-flex items-center gap-2 text-sm text-[#E4E4E7] hover:text-[#E5C158] transition-colors py-1.5 px-3 rounded-xl hover:bg-[#18181B]"
         >
           <ArrowLeft size={16} />
           <span>{t.backToAltar}</span>
         </Link>
-        <div className="flex items-center gap-2 text-xs font-mono text-[#D4AF37]">
+        <div className="flex items-center gap-2 text-sm font-mono text-[#E5C158]">
           <span>www.lumenpax.org</span>
         </div>
       </div>
 
       {/* Hero Header */}
       <header className="text-center max-w-3xl mx-auto mb-12 print:hidden">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold uppercase tracking-widest mb-4">
-          <Church size={14} />
+        <div className="inline-flex items-center justify-center text-center gap-2 px-3.5 py-1 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#E5C158] text-sm font-semibold uppercase tracking-widest mb-4">
+          <Church size={14} className="shrink-0" />
           <span>{t.badge}</span>
         </div>
-        <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white mb-4 leading-tight">
+        <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#F4F4F5] mb-4 leading-tight break-words">
           {t.heroTitle}
         </h1>
-        <p className="text-base sm:text-lg text-[#A1A1AA] font-serif leading-relaxed">
+        <p className="text-base sm:text-lg text-[#E4E4E7] font-serif leading-relaxed break-words">
           {t.heroSubtitle}
         </p>
       </header>
@@ -663,19 +663,19 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
           
           <div>
-            <div className="flex items-center gap-2 text-[#D4AF37] mb-3">
-              <Code2 size={20} />
-              <h2 className="font-serif text-xl font-bold text-white">
+            <div className="flex items-center gap-2 text-[#E5C158] mb-3">
+              <Code2 size={20} className="shrink-0" />
+              <h2 className="font-serif text-xl font-bold text-[#F4F4F5] break-words">
                 {t.card1Title}
               </h2>
             </div>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed mb-5">
+            <p className="text-sm sm:text-base text-[#E4E4E7] leading-relaxed mb-5 break-words">
               {t.card1Desc}
             </p>
 
             {/* Vista previa en vivo del Widget */}
             <div className="bg-[#09090B] border border-[#27272A] rounded-2xl p-3 flex flex-col items-center justify-center mb-5">
-              <span className="text-[10px] uppercase tracking-widest text-[#71717A] font-mono mb-2">
+              <span className="text-xs uppercase tracking-widest text-[#E4E4E7] font-mono mb-2 text-center">
                 Vista Previa en Vivo (340 × 196 px)
               </span>
               <iframe
@@ -687,10 +687,10 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
               />
             </div>
 
-            <p className="text-xs text-[#71717A] mb-2 font-mono">
+            <p className="text-sm text-[#E4E4E7] mb-2 font-mono break-words">
               {t.iframeInstructions}
             </p>
-            <div className="bg-[#0A0A0C] border border-[#27272A] rounded-xl p-3 font-mono text-xs text-[#E4E4E7] overflow-x-auto select-all mb-4 break-all">
+            <div className="bg-[#0A0A0C] border border-[#27272A] rounded-xl p-3 font-mono text-xs sm:text-sm text-[#E4E4E7] overflow-x-auto select-all mb-4 break-all">
               {iframeCode}
             </div>
           </div>
@@ -698,13 +698,13 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
           <button
             type="button"
             onClick={handleCopyIframe}
-            className={`w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg ${
+            className={`w-full py-3 px-4 rounded-xl font-bold text-sm uppercase tracking-wider transition-all inline-flex items-center justify-center text-center gap-2 cursor-pointer shadow-lg ${
               copiedIframe
                 ? "bg-emerald-600 text-white"
-                : "bg-[#D4AF37] hover:bg-[#E5C158] text-[#121214]"
+                : "bg-[#D4AF37] hover:bg-[#E5C158] text-[#111113]"
             }`}
           >
-            {copiedIframe ? <Check size={16} /> : <Copy size={16} />}
+            {copiedIframe ? <Check size={16} className="shrink-0" /> : <Copy size={16} className="shrink-0" />}
             <span>{copiedIframe ? t.copiedIframeBtn : t.copyIframeBtn}</span>
           </button>
         </section>
@@ -714,20 +714,20 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
 
           <div>
-            <div className="flex items-center gap-2 text-[#D4AF37] mb-3">
-              <QrCode size={20} />
-              <h2 className="font-serif text-xl font-bold text-white">
+            <div className="flex items-center gap-2 text-[#E5C158] mb-3">
+              <QrCode size={20} className="shrink-0" />
+              <h2 className="font-serif text-xl font-bold text-[#F4F4F5] break-words">
                 {t.card2Title}
               </h2>
             </div>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed mb-5">
+            <p className="text-sm sm:text-base text-[#E4E4E7] leading-relaxed mb-5 break-words">
               {t.card2Desc}
             </p>
 
             {/* Formulario rápido */}
             <div className="space-y-3 mb-5">
               <div>
-                <label className="block text-xs font-semibold text-[#D4AF37] mb-1">
+                <label className="block text-sm font-semibold text-[#E5C158] mb-1">
                   {t.labelParish}
                 </label>
                 <input
@@ -735,11 +735,11 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
                   value={parishName}
                   onChange={(e) => setParishName(e.target.value)}
                   placeholder={t.placeholderParish}
-                  className="w-full bg-[#18181B] border border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3 py-2 text-sm text-white focus:outline-none transition-colors"
+                  className="w-full bg-[#18181B] border border-[#3F3F46] focus:border-[#D4AF37] rounded-xl px-3 py-2 text-sm text-[#F4F4F5] focus:outline-none transition-colors"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-[#D4AF37] mb-1">
+                <label className="block text-sm font-semibold text-[#E5C158] mb-1">
                   {t.labelPastor}
                 </label>
                 <input
@@ -747,27 +747,27 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
                   value={pastorName}
                   onChange={(e) => setPastorName(e.target.value)}
                   placeholder={t.placeholderPastor}
-                  className="w-full bg-[#18181B] border border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3 py-2 text-sm text-white focus:outline-none transition-colors"
+                  className="w-full bg-[#18181B] border border-[#3F3F46] focus:border-[#D4AF37] rounded-xl px-3 py-2 text-sm text-[#F4F4F5] focus:outline-none transition-colors"
                 />
               </div>
             </div>
 
             {/* Mini preview de la cartelera */}
             <div className="bg-[#18181B] border border-[#D4AF37]/30 rounded-2xl p-4 flex flex-col items-center text-center mb-4">
-              <div className="w-8 h-8 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] mb-2">
+              <div className="w-8 h-8 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#E5C158] mb-2">
                 <Church size={16} />
               </div>
-              <h4 className="font-serif font-bold text-sm text-white leading-tight">
+              <h4 className="font-serif font-bold text-base text-[#F4F4F5] leading-tight break-words">
                 {parishName || t.placeholderParish}
               </h4>
-              <p className="text-xs text-[#A1A1AA] italic mb-3">
+              <p className="text-sm text-[#E4E4E7] italic mb-3 break-words">
                 {t.posterWelcome} {pastorName || t.placeholderPastor}
               </p>
               
               <div className="bg-white p-2.5 rounded-xl shadow-md mb-2">
                 <LiturgicalQrCode value={customParishUrl} label="QR Parroquial" />
               </div>
-              <p className="text-[11px] text-[#A1A1AA] leading-snug max-w-xs">
+              <p className="text-sm text-[#E4E4E7] leading-snug max-w-xs break-words">
                 {t.posterCallout}
               </p>
             </div>
@@ -777,17 +777,17 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
             <button
               type="button"
               onClick={handlePrint}
-              className="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#D4AF37] hover:bg-[#E5C158] text-[#121214] transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg"
+              className="w-full py-3 px-4 rounded-xl font-bold text-sm uppercase tracking-wider bg-[#D4AF37] hover:bg-[#E5C158] text-[#111113] transition-all inline-flex items-center justify-center text-center gap-2 cursor-pointer shadow-lg"
             >
-              <Printer size={16} />
+              <Printer size={16} className="shrink-0" />
               <span>{t.printPosterBtn}</span>
             </button>
             <button
               type="button"
               onClick={handleCopyLink}
-              className="w-full py-2 px-3 rounded-xl font-semibold text-xs text-[#A1A1AA] hover:text-white bg-[#18181B] hover:bg-[#27272A] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full py-2.5 px-3 rounded-xl font-semibold text-sm text-[#E4E4E7] hover:text-white bg-[#18181B] hover:bg-[#27272A] transition-colors inline-flex items-center justify-center text-center gap-1.5 cursor-pointer"
             >
-              {copiedLink ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+              {copiedLink ? <Check size={14} className="text-emerald-400 shrink-0" /> : <Copy size={14} className="shrink-0" />}
               <span>{copiedLink ? t.copiedLinkBtn : t.copyLinkBtn}</span>
             </button>
           </div>
@@ -798,44 +798,44 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
 
           <div>
-            <div className="flex items-center gap-2 text-[#D4AF37] mb-3">
-              <FileText size={20} />
-              <h2 className="font-serif text-xl font-bold text-white">
+            <div className="flex items-center gap-2 text-[#E5C158] mb-3">
+              <FileText size={20} className="shrink-0" />
+              <h2 className="font-serif text-xl font-bold text-[#F4F4F5] break-words">
                 {t.card3Title}
               </h2>
             </div>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed mb-5">
+            <p className="text-sm sm:text-base text-[#E4E4E7] leading-relaxed mb-5 break-words">
               {t.card3Desc}
             </p>
 
             {/* Métricas y principios de la obra */}
             <div className="space-y-3 mb-6">
               <div className="p-3.5 rounded-2xl bg-[#18181B] border border-[#27272A]">
-                <div className="flex items-center gap-2 text-[#D4AF37] text-sm font-bold mb-1">
-                  <ShieldCheck size={16} />
+                <div className="flex items-center gap-2 text-[#E5C158] text-sm font-bold mb-1">
+                  <ShieldCheck size={16} className="shrink-0" />
                   <span>{t.statZeroKnowledge}</span>
                 </div>
-                <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                <p className="text-sm text-[#E4E4E7] leading-relaxed break-words">
                   {t.statZeroKnowledgeSub}
                 </p>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-[#18181B] border border-[#27272A]">
                 <div className="flex items-center gap-2 text-emerald-400 text-sm font-bold mb-1">
-                  <Sparkles size={16} />
+                  <Sparkles size={16} className="shrink-0" />
                   <span>{t.statFoundational}</span>
                 </div>
-                <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                <p className="text-sm text-[#E4E4E7] leading-relaxed break-words">
                   {t.statFoundationalSub}
                 </p>
               </div>
 
               <div className="p-3.5 rounded-2xl bg-[#18181B] border border-[#27272A]">
-                <div className="flex items-center gap-2 text-[#D4AF37] text-sm font-bold mb-1">
-                  <Church size={16} />
+                <div className="flex items-center gap-2 text-[#E5C158] text-sm font-bold mb-1">
+                  <Church size={16} className="shrink-0" />
                   <span>{t.statAdFree}</span>
                 </div>
-                <p className="text-xs text-[#A1A1AA] leading-relaxed">
+                <p className="text-sm text-[#E4E4E7] leading-relaxed break-words">
                   {t.statAdFreeSub}
                 </p>
               </div>
@@ -845,26 +845,26 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
           <div className="space-y-2.5">
             <a
               href="mailto:prensa@lumenpax.org?subject=Dossier%20de%20Prensa%20y%20Medios%20Catolicos"
-              className="w-full py-2.5 px-3 rounded-xl font-semibold text-xs bg-[#18181B] hover:bg-[#27272A] text-white border border-[#27272A] hover:border-[#D4AF37]/50 transition-all flex items-center justify-center gap-2 no-underline"
+              className="w-full py-2.5 px-3 rounded-xl font-semibold text-sm bg-[#18181B] hover:bg-[#27272A] text-[#F4F4F5] border border-[#3F3F46] hover:border-[#D4AF37]/50 transition-all inline-flex items-center justify-center text-center gap-2 no-underline break-words"
             >
-              <Mail size={14} className="text-[#D4AF37]" />
-              <span className="truncate">{t.pressBtn}</span>
+              <Mail size={15} className="text-[#D4AF37] shrink-0" />
+              <span>{t.pressBtn}</span>
             </a>
             <a
               href="mailto:alianzas@lumenpax.org?subject=Alianza%20Eclesial%20Parroquial%20o%20Diocesana"
-              className="w-full py-2.5 px-3 rounded-xl font-semibold text-xs bg-[#18181B] hover:bg-[#27272A] text-white border border-[#27272A] hover:border-[#D4AF37]/50 transition-all flex items-center justify-center gap-2 no-underline"
+              className="w-full py-2.5 px-3 rounded-xl font-semibold text-sm bg-[#18181B] hover:bg-[#27272A] text-[#F4F4F5] border border-[#3F3F46] hover:border-[#D4AF37]/50 transition-all inline-flex items-center justify-center text-center gap-2 no-underline break-words"
             >
-              <Church size={14} className="text-[#D4AF37]" />
-              <span className="truncate">{t.alliancesBtn}</span>
+              <Church size={15} className="text-[#D4AF37] shrink-0" />
+              <span>{t.alliancesBtn}</span>
             </a>
             <a
               href="/llms.txt"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-2 px-3 rounded-xl font-mono text-[11px] text-[#A1A1AA] hover:text-[#D4AF37] transition-colors flex items-center justify-center gap-1.5 no-underline"
+              className="w-full py-2 px-3 rounded-xl font-mono text-xs sm:text-sm text-[#E4E4E7] hover:text-[#E5C158] transition-colors inline-flex items-center justify-center text-center gap-1.5 no-underline"
             >
               <span>{t.llmsBtn}</span>
-              <ExternalLink size={12} />
+              <ExternalLink size={13} />
             </a>
           </div>
         </section>
@@ -880,7 +880,7 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
             <h1 className="text-3xl font-bold tracking-tight uppercase">
               LumenPax
             </h1>
-            <h2 className="text-lg uppercase tracking-widest text-zinc-600 font-sans font-medium">
+            <h2 className="text-lg uppercase tracking-widest text-[#3F3F46] font-sans font-medium">
               {t.posterTitle}
             </h2>
             <div className="w-24 h-0.5 bg-black mx-auto my-3" />
@@ -892,7 +892,7 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
               {parishName || "Parroquia Católica"}
             </h3>
             {pastorName && (
-              <p className="text-lg italic text-zinc-700">
+              <p className="text-lg italic text-[#3F3F46]">
                 {t.posterWelcome} {pastorName}
               </p>
             )}
@@ -905,16 +905,16 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
 
           {/* Llamado a la Acción para los Fieles */}
           <div className="space-y-3 max-w-lg font-sans">
-            <p className="text-base font-semibold leading-relaxed text-zinc-900">
+            <p className="text-base font-semibold leading-relaxed text-[#111113]">
               {t.posterCallout}
             </p>
-            <p className="text-xs text-zinc-500 font-mono">
+            <p className="text-sm text-[#3F3F46] font-mono">
               {customParishUrl}
             </p>
           </div>
 
           {/* Pie Canónico */}
-          <div className="pt-6 border-t border-zinc-300 w-full text-xs text-zinc-500 font-sans flex justify-between items-center">
+          <div className="pt-6 border-t border-zinc-300 w-full text-sm text-[#3F3F46] font-sans flex justify-between items-center">
             <span>Santuario Litúrgico Católico Digital</span>
             <span>www.lumenpax.org</span>
             <span>100% Libre de Publicidad</span>

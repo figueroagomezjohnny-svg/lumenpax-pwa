@@ -699,65 +699,65 @@ export default function VoluntaryContributionBetaSection({
   return (
     <div className="space-y-6">
       {/* 1. AVISO PROMINENTE DE VERSIÓN BETA FUNDACIONAL */}
-      <div className="p-5 sm:p-6 rounded-2xl border-2 border-[#D4AF37] bg-[#FDFBF7] dark:bg-[#18181B] shadow-sm space-y-2.5 transition-colors">
-        <div className="flex items-center gap-2.5 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-base sm:text-lg">
-          <Info size={22} className="text-[#D4AF37] shrink-0" />
-          <span className="tracking-wide">{t.beta_notice_title}</span>
+      <div className="p-5 sm:p-6 rounded-2xl border-2 border-[#78530D] dark:border-[#D4AF37] bg-[#FDFBF7] dark:bg-[#18181B] shadow-sm space-y-2.5 transition-colors">
+        <div className="flex items-center gap-2.5 text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-base sm:text-lg">
+          <Info size={22} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+          <span className="tracking-wide break-words">{t.beta_notice_title}</span>
         </div>
-        <p className="text-sm sm:text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed font-serif">
+        <p className="text-sm sm:text-base text-[#111113] dark:text-[#E4E4E7] leading-relaxed font-serif">
           {t.beta_notice_desc}
         </p>
       </div>
 
       {/* 2. PRESENTACIÓN DEL MODELO DE APORTES VOLUNTARIOS (VISTA PREVIA BETA) */}
-      <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden space-y-6 transition-colors">
-        <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-80" />
+      <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#78530D]/50 dark:border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-md relative overflow-hidden space-y-6 transition-colors">
+        <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#78530D] dark:via-[#D4AF37] to-transparent opacity-80" />
 
         <div className="flex items-center justify-between flex-wrap gap-2">
-          <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 inline-flex items-center gap-1.5 leading-none">
-            <HeartHandshake size={14} className="text-[#D4AF37]" />
+          <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/35 dark:border-[#D4AF37]/35 inline-flex items-center gap-1.5 leading-snug break-words">
+            <HeartHandshake size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
             {t.badge_fraternal}
           </span>
-          <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+          <span className="text-xs sm:text-sm font-mono text-[#3F3F46] dark:text-[#E4E4E7]">
             {t.badge_preview}
           </span>
         </div>
 
         <div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-3">
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111113] dark:text-[#F4F4F5] mb-3 break-words">
             {t.title}
           </h2>
-          <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed font-serif">
+          <p className="text-base text-[#111113] dark:text-[#E4E4E7] leading-relaxed font-serif">
             {t.description}
           </p>
         </div>
 
         {/* Aclaración institucional sobre el Reconocimiento Simbólico */}
-        <div className="p-4 sm:p-4.5 rounded-xl bg-white/70 dark:bg-[#202024]/70 border border-[#D4AF37]/30 flex items-start gap-3">
-          <Sparkles size={18} className="text-[#D4AF37] shrink-0 mt-0.5" />
-          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-            <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">{t.no_barriers_title} </strong>
+        <div className="p-4 sm:p-4.5 rounded-xl bg-white/75 dark:bg-[#202024]/75 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-start gap-3">
+          <Sparkles size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0 mt-0.5" />
+          <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
+            <strong className="text-[#111113] dark:text-[#F4F4F5] font-semibold">{t.no_barriers_title} </strong>
             {t.no_barriers_text1}{" "}
-            <span className="text-[#78540B] dark:text-[#D4AF37] font-semibold">{t.custodian_badge}</span>{" "}
+            <span className="text-[#78530D] dark:text-[#E5C158] font-semibold">{t.custodian_badge}</span>{" "}
             {t.no_barriers_text2}
           </p>
         </div>
 
         {/* ESTRUCTURA DEL FORMULARIO EN MODO VISTA PREVIA */}
-        <div className="p-5 sm:p-6 rounded-xl bg-white/60 dark:bg-[#121214]/60 border border-[#D6CFC2] dark:border-[#27272A] space-y-5">
+        <div className="p-5 sm:p-6 rounded-xl bg-white/75 dark:bg-[#121214]/75 border border-[#D6CFC2] dark:border-[#27272A] space-y-5">
           {/* A. Selector de Modalidad */}
           <div className="space-y-2">
-            <label className="text-xs uppercase font-bold tracking-wider text-zinc-600 dark:text-zinc-400 block">
+            <label className="text-sm uppercase font-bold tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] block">
               {t.mode_label}
             </label>
-            <div className="grid grid-cols-2 gap-2 p-1 bg-black/5 dark:bg-black/30 rounded-xl border border-black/5 dark:border-white/5">
+            <div className="grid grid-cols-2 gap-2 p-1 bg-black/5 dark:bg-black/30 rounded-xl border border-black/10 dark:border-white/10">
               <button
                 type="button"
                 onClick={() => setContributionMode("unique")}
-                className={`py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                className={`py-2.5 px-3 rounded-lg text-sm font-semibold transition-all cursor-pointer text-center ${
                   contributionMode === "unique"
-                    ? "bg-[#D4AF37] text-zinc-950 font-bold shadow-sm"
-                    : "text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+                    ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                    : "text-[#111113] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158]"
                 }`}
               >
                 {t.mode_unique}
@@ -765,10 +765,10 @@ export default function VoluntaryContributionBetaSection({
               <button
                 type="button"
                 onClick={() => setContributionMode("recurring")}
-                className={`py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                className={`py-2.5 px-3 rounded-lg text-sm font-semibold transition-all cursor-pointer text-center ${
                   contributionMode === "recurring"
-                    ? "bg-[#D4AF37] text-zinc-950 font-bold shadow-sm"
-                    : "text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white"
+                    ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                    : "text-[#111113] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158]"
                 }`}
               >
                 {t.mode_recurring}
@@ -779,7 +779,7 @@ export default function VoluntaryContributionBetaSection({
           {/* Sub-selector de Frecuencia Recurrente */}
           {contributionMode === "recurring" && (
             <div className="space-y-2 animate-in fade-in slide-in-from-top-1 duration-200">
-              <label className="text-xs uppercase font-bold tracking-wider text-zinc-600 dark:text-zinc-400 block">
+              <label className="text-sm uppercase font-bold tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] block">
                 {t.frequency_label}
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -788,10 +788,10 @@ export default function VoluntaryContributionBetaSection({
                     key={btn.id}
                     type="button"
                     onClick={() => setRecurringFrequency(btn.id)}
-                    className={`py-2 px-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all border cursor-pointer ${
+                    className={`py-2 px-2.5 rounded-lg text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all border cursor-pointer text-center ${
                       recurringFrequency === btn.id
-                        ? "bg-[#D4AF37]/20 border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] font-bold"
-                        : "bg-transparent border-black/10 dark:border-white/10 text-zinc-600 dark:text-zinc-400 hover:border-black/20 dark:hover:border-white/20"
+                        ? "bg-[#D4AF37]/20 border-[#78530D] dark:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158] font-bold"
+                        : "bg-transparent border-black/15 dark:border-white/15 text-[#3F3F46] dark:text-[#E4E4E7] hover:border-black/30 dark:hover:border-white/30"
                     }`}
                   >
                     {btn.label}
@@ -803,14 +803,14 @@ export default function VoluntaryContributionBetaSection({
 
           {/* B. Selector de País y Moneda de Referencia */}
           <div className="space-y-2">
-            <label className="text-xs uppercase font-bold tracking-wider text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
-              <Globe2 size={14} className="text-[#D4AF37]" />
+            <label className="text-sm uppercase font-bold tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] flex items-center gap-1.5">
+              <Globe2 size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
               <span>{t.country_label}</span>
             </label>
             <select
               value={selectedCountryCode}
               onChange={(e) => setSelectedCountryCode(e.target.value)}
-              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#1c1c1f] text-sm text-zinc-900 dark:text-zinc-100 font-sans focus:outline-none focus:border-[#D4AF37] cursor-pointer"
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#1c1c1f] text-sm text-[#111113] dark:text-[#F4F4F5] font-sans focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37] cursor-pointer"
             >
               {COUNTRY_BASE_CONFIG.map((c) => (
                 <option key={c.code} value={c.code}>
@@ -822,11 +822,11 @@ export default function VoluntaryContributionBetaSection({
 
           {/* C. Campo numérico de Monto Libre (Vacío, sin cifras sugeridas) */}
           <div className="space-y-2">
-            <label className="text-xs uppercase font-bold tracking-wider text-zinc-600 dark:text-zinc-400 block">
+            <label className="text-sm uppercase font-bold tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] block">
               {t.amount_label} ({activeCountry.currency})
             </label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-bold text-zinc-500 font-mono">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-bold text-[#3F3F46] dark:text-[#E4E4E7] font-mono">
                 {activeCountry.symbol}
               </span>
               <input
@@ -836,10 +836,10 @@ export default function VoluntaryContributionBetaSection({
                 placeholder={t.amount_placeholder}
                 value={customAmount}
                 onChange={(e) => setCustomAmount(e.target.value)}
-                className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#1c1c1f] text-sm sm:text-base text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-none focus:border-[#D4AF37]"
+                className="w-full pl-8 pr-4 py-2.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#1c1c1f] text-sm sm:text-base text-[#111113] dark:text-[#F4F4F5] placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37]"
               />
             </div>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-sans">
+            <p className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans leading-relaxed">
               {t.amount_subtext}
             </p>
           </div>
@@ -849,9 +849,9 @@ export default function VoluntaryContributionBetaSection({
             <button
               type="button"
               disabled
-              className="w-full py-3.5 px-4 rounded-xl border border-[#D4AF37]/50 bg-[#EAE4D7] dark:bg-[#27272A] text-zinc-500 dark:text-zinc-400 text-xs sm:text-sm font-serif font-bold uppercase tracking-wider cursor-not-allowed opacity-90 shadow-sm flex items-center justify-center gap-2 text-center"
+              className="w-full py-3.5 px-4 rounded-xl border border-[#78530D]/50 dark:border-[#D4AF37]/50 bg-[#EAE4D7] dark:bg-[#27272A] text-[#3F3F46] dark:text-[#E4E4E7] text-sm font-serif font-bold uppercase tracking-wider cursor-not-allowed opacity-90 shadow-sm inline-flex items-center justify-center gap-2 text-center"
             >
-              <ShieldCheck size={16} className="text-zinc-400 dark:text-zinc-500 shrink-0" />
+              <ShieldCheck size={16} className="text-[#3F3F46] dark:text-[#E4E4E7] shrink-0" />
               <span>{t.btn_disabled}</span>
             </button>
           </div>

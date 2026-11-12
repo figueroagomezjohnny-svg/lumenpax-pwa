@@ -146,6 +146,13 @@ export async function deleteIntentionAction({
   user_token: string;
 }): Promise<{ success: boolean; error?: string }> {
   try {
+    const headersList = await headers();
+    const ip = getClientIp(headersList);
+    const limit = checkRateLimit(ip, 'delete_intention', 10, 60);
+    if (!limit.allowed) {
+      return { success: false, error: getRateLimitMessage('es') };
+    }
+
     if (!id || !user_token) {
       return { success: false, error: 'Parámetros insuficientes para retirar la petición.' };
     }
@@ -193,6 +200,13 @@ export async function incrementPrayerCountAction({
 }): Promise<{ success: boolean; newCount?: number; error?: string }> {
   void user_token;
   try {
+    const headersList = await headers();
+    const ip = getClientIp(headersList);
+    const limit = checkRateLimit(ip, 'increment_prayer', 30, 60);
+    if (!limit.allowed) {
+      return { success: false, error: getRateLimitMessage('es') };
+    }
+
     if (!id) {
       return { success: false, error: 'Identificador de intención requerido.' };
     }

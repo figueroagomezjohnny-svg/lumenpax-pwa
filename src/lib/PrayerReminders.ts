@@ -216,7 +216,7 @@ export interface ReminderMessageTemplates {
   patron_feast_day: (name: string) => { title: string; body: string };
 }
 
-// Mensajes solemnes y litúrgicos en los 8 idiomas oficiales
+// Mensajes solemnes y litúrgicos en los 15 idiomas oficiales
 export const REMINDER_MESSAGES: Record<string, ReminderMessageTemplates> = {
   es: {
     novena: (day, total, title) => ({
@@ -456,6 +456,216 @@ export const REMINDER_MESSAGES: Record<string, ReminderMessageTemplates> = {
     patron_feast_day: (name) => ({
       title: 'LumenPax — Araw ng Kapistahan!',
       body: `🎉 Ngayon ay ipinagdiriwang natin si ${name}! Makiisa sa panalangin sa iyong dambana.`
+    })
+  },
+  hr: {
+    novena: (day, total, title) => ({
+      title: 'LumenPax — Devetnica',
+      body: `🕯️ Dan ${day} od ${total}: Tvoj je trenutak mira za molitvu za "${title}".`
+    }),
+    candle: (day, total, title) => ({
+      title: 'LumenPax — Svijeća Molitve',
+      body: `🕯️ Dan ${day} od ${total}: Tvoja svijeća i dalje gori. Trenutak sabranosti za "${title}".`
+    }),
+    rosary: (title) => ({
+      title: 'LumenPax — Sveta Krunica',
+      body: `📿 Vrijeme je za molitvu Svete Krunice (${title}).`
+    }),
+    devotional_morning: () => ({
+      title: 'LumenPax — Molitvenik',
+      body: '☀️ Dobro jutro u Gospodinu. Jutarnja molitva čeka te na Oltaru.'
+    }),
+    devotional_evening: () => ({
+      title: 'LumenPax — Molitvenik',
+      body: '🌙 Prije počinka, predaj svoj dan u miru uz Večernju molitvu.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Blagdan Zaštitnika',
+      body: `🕊️ Još 3 dana do blagdana: ${name}. Pripremi svoje srce u molitvi.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Veliki Blagdan!',
+      body: `🎉 Danas slavimo: ${name}! Pridruži se molitvi na svom oltaru.`
+    })
+  },
+  id: {
+    novena: (day, total, title) => ({
+      title: 'LumenPax — Novena',
+      body: `🕯️ Hari ${day} dari ${total}: Saat damai untuk berdoa bagi "${title}".`
+    }),
+    candle: (day, total, title) => ({
+      title: 'LumenPax — Lilin Doa',
+      body: `🕯️ Hari ${day} dari ${total}: Lilin Anda tetap menyala. Saat hening untuk "${title}".`
+    }),
+    rosary: (title) => ({
+      title: 'LumenPax — Rosario Suci',
+      body: `📿 Waktunya bersatu dalam doa Rosario Suci (${title}).`
+    }),
+    devotional_morning: () => ({
+      title: 'LumenPax — Buku Doa',
+      body: '☀️ Selamat pagi dalam Tuhan. Doa Pagi menanti Anda di Altar.'
+    }),
+    devotional_evening: () => ({
+      title: 'LumenPax — Buku Doa',
+      body: '🌙 Sebelum beristirahat, serahkan hari Anda dengan damai melalui Doa Malam.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Pesta Pelindung',
+      body: `🕊️ 3 hari lagi menuju pesta ${name}. Siapkan hati Anda dalam doa.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Hari Raya Pelindung!',
+      body: `🎉 Hari ini kita merayakan ${name}! Bersatulah dalam doa di altar Anda.`
+    })
+  },
+  vi: {
+    novena: (day, total, title) => ({
+      title: 'LumenPax — Tuần Cửu Nhật',
+      body: `🕯️ Ngày ${day}/${total}: Giờ phút bình an để cầu nguyện cho "${title}".`
+    }),
+    candle: (day, total, title) => ({
+      title: 'LumenPax — Ngọn Nến Cầu Nguyện',
+      body: `🕯️ Ngày ${day}/${total}: Ngọn nến vẫn cháy sáng. Giờ tĩnh tâm cho "${title}".`
+    }),
+    rosary: (title) => ({
+      title: 'LumenPax — Kinh Mân Côi',
+      body: `📿 Đã đến giờ tĩnh tâm lần chuỗi Mân Côi (${title}).`
+    }),
+    devotional_morning: () => ({
+      title: 'LumenPax — Sách Nguyện',
+      body: '☀️ Chào buổi sáng trong Chúa. Kinh Sáng đang chờ bạn tại Bàn Thờ.'
+    }),
+    devotional_evening: () => ({
+      title: 'LumenPax — Sách Nguyện',
+      body: '🌙 Trước khi nghỉ ngơi, hãy dâng ngày sống trong bình an với Kinh Tối.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Lễ Quan Thầy',
+      body: `🕊️ Còn 3 ngày nữa đến lễ ${name}. Hãy chuẩn bị tâm hồn trong lời cầu nguyện.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Ngày Lễ Trọng!',
+      body: `🎉 Hôm nay chúng ta mừng kính ${name}! Hãy hiệp lời cầu nguyện tại bàn thờ.`
+    })
+  },
+  ko: {
+    novena: (day, total, title) => ({
+      title: 'LumenPax — 9일 기도',
+      body: `🕯️ ${total}일 중 ${day}일차: "${title}"을(를) 위해 기도하는 평화의 시간입니다.`
+    }),
+    candle: (day, total, title) => ({
+      title: 'LumenPax — 기도의 촛불',
+      body: `🕯️ ${total}일 중 ${day}일차: 촛불이 계속 타오르고 있습니다. "${title}"을(를) 위한 묵상의 시간입니다.`
+    }),
+    rosary: (title) => ({
+      title: 'LumenPax — 거룩한 묵주기도',
+      body: `📿 거룩한 묵주기도(${title})를 바칠 고요한 시간입니다.`
+    }),
+    devotional_morning: () => ({
+      title: 'LumenPax — 기도서',
+      body: '☀️ 주님 안에서 좋은 아침입니다. 제대에서 아침 기도가 기다리고 있습니다.'
+    }),
+    devotional_evening: () => ({
+      title: 'LumenPax — 기도서',
+      body: '🌙 잠들기 전, 밤 기도로 하루를 평화롭게 봉헌하세요.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — 주보 성인 축일',
+      body: `🕊️ ${name} 축일까지 3일 남았습니다. 기도로 마음을 준비하세요.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — 복된 축일!',
+      body: `🎉 오늘은 ${name}을(를) 기념하는 날입니다! 제대에서 함께 기도하세요.`
+    })
+  },
+  ml: {
+    novena: (day, total, title) => ({
+      title: 'LumenPax — നൊവേന',
+      body: `🕯️ ദിവസം ${day}/${total}: "${title}"-നായി പ്രാർത്ഥിക്കാനുള്ള സമാധാനത്തിന്റെ നിമിഷം.`
+    }),
+    candle: (day, total, title) => ({
+      title: 'LumenPax — പ്രാർത്ഥനാ തിരി',
+      body: `🕯️ ദിവസം ${day}/${total}: നിങ്ങളുടെ തിരി തെളിഞ്ഞുനിൽക്കുന്നു. "${title}"-നായുള്ള ധ്യാനനിമിഷം.`
+    }),
+    rosary: (title) => ({
+      title: 'LumenPax — വിശുദ്ധ ജപമാല',
+      body: `📿 വിശുദ്ധ ജപമാല (${title}) ചൊല്ലാനുള്ള സമയമായി.`
+    }),
+    devotional_morning: () => ({
+      title: 'LumenPax — പ്രാർത്ഥനാ പുസ്തകം',
+      body: '☀️ കർത്താവിൽ സുപ്രഭാതം. ബലിപീഠത്തിൽ പ്രഭാത പ്രാർത്ഥന നിങ്ങളെ കാത്തിരിക്കുന്നു.'
+    }),
+    devotional_evening: () => ({
+      title: 'LumenPax — പ്രാർത്ഥനാ പുസ്തകം',
+      body: '🌙 ഉറങ്ങുന്നതിന് മുമ്പ് രാത്രി പ്രാർത്ഥനയിലൂടെ നിങ്ങളുടെ ദിവസം സമാധാനത്തോടെ സമർപ്പിക്കുക.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — മധ്യസ്ഥ തിരുനാൾ',
+      body: `🕊️ ${name} തിരുനാളിന് ഇനി 3 ദിവസം. പ്രാർത്ഥനയോടെ ഹൃദയം ഒരുക്കുക.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — തിരുനാൾ ആശംസകൾ!',
+      body: `🎉 ഇന്ന് നമ്മൾ ${name}-നെ ആഘോഷിക്കുന്നു! ബലിപീഠത്തിൽ പ്രാർത്ഥനയിൽ പങ്കുചേരൂ.`
+    })
+  },
+  sw: {
+    novena: (day, total, title) => ({
+      title: 'LumenPax — Novena',
+      body: `🕯️ Siku ya ${day} kati ya ${total}: Ni wakati wako wa amani kusali kwa ajili ya "${title}".`
+    }),
+    candle: (day, total, title) => ({
+      title: 'LumenPax — Mshumaa wa Sala',
+      body: `🕯️ Siku ya ${day} kati ya ${total}: Mshumaa wako bado unawaka kwa ajili ya "${title}".`
+    }),
+    rosary: (title) => ({
+      title: 'LumenPax — Rozari Takatifu',
+      body: `📿 Ni wakati wako wa utulivu kusali Rozari Takatifu (${title}).`
+    }),
+    devotional_morning: () => ({
+      title: 'LumenPax — Kitabu cha Sala',
+      body: '☀️ Asubuhi njema katika Bwana. Sala ya Asubuhi inakusubiri Madhabahuni.'
+    }),
+    devotional_evening: () => ({
+      title: 'LumenPax — Kitabu cha Sala',
+      body: '🌙 Kabla ya kupumzika, kabidhi siku yako kwa amani na Sala ya Usiku.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Sikukuu ya Mlinzi',
+      body: `🕊️ Zimebaki siku 3 hadi sikukuu ya ${name}. Andaa moyo wako katika sala.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Sikukuu Kuu!',
+      body: `🎉 Leo tunamwadhimisha ${name}! Ungana katika sala madhabahuni pako.`
+    })
+  },
+  ht: {
+    novena: (day, total, title) => ({
+      title: 'LumenPax — Novèn',
+      body: `🕯️ Jou ${day} sou ${total}: Se moman lapè ou pou priye pou "${title}".`
+    }),
+    candle: (day, total, title) => ({
+      title: 'LumenPax — Balèn Lapriyè',
+      body: `🕯️ Jou ${day} sou ${total}: Balèn ou an toujou limen pou "${title}".`
+    }),
+    rosary: (title) => ({
+      title: 'LumenPax — Sen Chaplè',
+      body: `📿 Se lè pou rekèy ou pou priye Sen Chaplè a (${title}).`
+    }),
+    devotional_morning: () => ({
+      title: 'LumenPax — Liv Lapriyè',
+      body: '☀️ Bonjou nan Granmèt la. Lapriyè Maten ou an ap tann ou devan Lotèl la.'
+    }),
+    devotional_evening: () => ({
+      title: 'LumenPax — Liv Lapriyè',
+      body: '🌙 Anvan w al dòmi, remèt jounen w lan nan lapè ak Lapriyè Aswè a.'
+    }),
+    patron_feast_prior: (name) => ({
+      title: 'LumenPax — Fèt Patwon',
+      body: `🕊️ Rete 3 jou anvan fèt ${name}. Prepare kè w nan lapriyè.`
+    }),
+    patron_feast_day: (name) => ({
+      title: 'LumenPax — Gwo Fèt!',
+      body: `🎉 Jodia n ap selebre ${name}! Vin priye devan lotèl ou a.`
     })
   }
 };

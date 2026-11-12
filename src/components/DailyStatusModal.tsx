@@ -6,19 +6,19 @@ import {
   Download,
   Share2,
   Flame,
-  Church,
   Users,
   Check,
   AlertCircle,
   BookOpen,
   Quote,
-  Sparkles,
   Sun,
   Moon,
 } from "lucide-react";
 import type { DailyLiturgy } from "@/lib/liturgy";
 import { useScrollLock } from "@/lib/scrollLock";
-import { type SupportedLocale, LOCALE_NAMES } from "@/i18n";
+import { type SupportedLocale, LOCALE_NAMES, isSupportedLocale } from "@/i18n";
+import { useLocaleDict } from "@/components/DictionaryProvider";
+import { DAILY_STATUS_TEXTS } from "@/lib/dailyStatusI18n";
 
 export type DailyStatusMode = "evangelio" | "jaculatoria" | "vigilia" | "cirio" | "comunidad";
 export type GospelDesign = "monastico" | "luz";
@@ -355,6 +355,14 @@ function drawFittedHeader(
   ctx.restore();
 }
 
+function getDeviceLocalIsoDate(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
 export default function DailyStatusModal({
   isOpen,
   onClose,
@@ -363,7 +371,8 @@ export default function DailyStatusModal({
   candle: initialCandle,
   dict,
 }: DailyStatusModalProps) {
-  const [liturgy, setLiturgy] = useState<DailyLiturgy | null>(initialLiturgy || null);
+  const [fetchedLiturgy, setFetchedLiturgy] = useState<DailyLiturgy | null>(null);
+  const liturgy = fetchedLiturgy || initialLiturgy || null;
   const [candle, setCandle] = useState<DailyStatusModalProps["candle"]>(initialCandle || null);
 
   // Modos disponibles
@@ -383,32 +392,46 @@ export default function DailyStatusModal({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // Diccionario y textos litúrgicos
-  const d = dict?.Altar || {};
+  const { dict: ctxDict } = useLocaleDict();
+  const resolvedLocale: SupportedLocale = isSupportedLocale(locale) ? locale : "es";
+  const d = dict?.Altar || ctxDict.Altar || {};
+  const aDict = dict?.Accessibility || ctxDict.Accessibility || {};
+  const canvasT = DAILY_STATUS_TEXTS[resolvedLocale] || DAILY_STATUS_TEXTS.es;
   const modalTitle = d.daily_status_title || "Estado del Día (9:16)";
   const modalSubtitle =
     d.daily_status_subtitle || "Historias y Estados para WhatsApp, Instagram y Redes Sociales";
   const labelGospel = d.daily_status_mode_gospel || "Evangelio del Día";
-  const labelJaculatoria = "Jaculatorias";
-  const labelVigil = "Mi Vigilia Activa";
+  const labelJaculatoria = d.mode_jaculatory || "Jaculatorias";
+  const labelVigil = d.mode_vigil || "Mi Vigilia Activa";
+  const labelDesignMonastic = d.design_monastic || "Clásico Monástico";
+  const labelDesignModern = d.design_modern || "Juvenil Editorial / Luz";
   const labelCommunity = d.daily_status_mode_community || "Cadena de Oración";
   const labelDownload = d.daily_status_download || "Descargar para Estado (9:16)";
   const labelShare = d.daily_status_share || "Compartir en Redes";
   const labelCopied = d.daily_status_copied || "¡Imagen descargada y lista para compartir!";
 
   // Llamados a la acción del pie de conversión
-  const ctaLine1 = d.daily_status_cta_line1 || "🕯️ ENCIENDE TU CIRIO O REZA EL ROSARIO EN AUDIO";
+  const ctaLine1 = d.daily_status_cta_line1 || "🕯️ ENCIENDE TU CIRIO Y ORA EL ROSARIO EN AUDIO";
   const ctaLine2 = d.daily_status_cta_line2 || "Gratis, sin cuentas y sin anuncios en:";
 
-  // Cargar datos locales / fallback si no vinieron en props
+  // Cargar datos locales / fallback si no vinieron en props o desfasan con la fecha local del dispositivo
   useEffect(() => {
     if (!isOpen) return;
 
+    const localIso = getDeviceLocalIsoDate();
+    const tz =
+      typeof Intl !== "undefined"
+        ? Intl.DateTimeFormat().resolvedOptions().timeZone || ""
+        : "";
+
     // 1. Liturgia
-    if (!liturgy) {
-      fetch(`/api/liturgy?locale=${encodeURIComponent(locale)}`)
+    if (!liturgy || liturgy.date !== localIso) {
+      const params = new URLSearchParams({ locale, date: localIso });
+      if (tz) params.set("tz", tz);
+      fetch(`/api/liturgy?${params.toString()}`)
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
-          if (data) setLiturgy(data);
+          if (data) setFetchedLiturgy(data);
         })
         .catch(() => {});
     }
@@ -422,15 +445,17 @@ export default function DailyStatusModal({
           let isLit = false;
           if (savedIntentions) {
             const parsed = JSON.parse(savedIntentions);
-            const c = parsed.find(
-              (item: {
-                type: string;
-                title?: string;
-                text?: string;
-                expiresAt?: string;
-                date?: string;
-              }) => item.type === "cirio"
-            );
+            const c = Array.isArray(parsed)
+              ? parsed.find(
+                  (item: {
+                    type: string;
+                    title?: string;
+                    text?: string;
+                    expiresAt?: string;
+                    date?: string;
+                  }) => item.type === "cirio"
+                )
+              : undefined;
             if (c) {
               activeIntention = c.text || c.title || "";
               if (c.expiresAt) {
@@ -504,10 +529,10 @@ export default function DailyStatusModal({
     // CASO 1: EVANGELIO DEL DÍA (Doble opción de diseño: A - Monástico / B - Luz)
     // =========================================================================
     if (effectiveMode === "evangelio") {
-      const rawSeason = liturgy?.seasonName || "TIEMPO ORDINARIO";
+      const rawSeason = liturgy?.seasonName || canvasT.ordinaryTime;
       const cleanSeason = rawSeason.replace(/\s*\([^)]*\)/g, "").trim().toUpperCase();
 
-      const rawColor = liturgy?.colorName?.[locale] || liturgy?.colorName?.es || "VERDE";
+      const rawColor = liturgy?.colorName?.[locale] || liturgy?.colorName?.es || canvasT.greenColor;
       const cleanColor = rawColor.replace(/\s*\([^)]*\)/g, "").trim().toUpperCase();
       const seasonText = cleanSeason;
       const colorText = cleanColor;
@@ -516,7 +541,7 @@ export default function DailyStatusModal({
         liturgy?.spiritualAdvice?.[locale] ||
         liturgy?.theologicalMeaning?.[locale] ||
         liturgy?.celebrationTitle ||
-        "«Yo soy el camino, la verdad y la vida; nadie viene al Padre sino por mí.» (Jn 14, 6)";
+        canvasT.defaultGospelQuote;
 
       // -----------------------------------------------------------------------
       // DISEÑO A — CLÁSICO MONÁSTICO (#121214)
@@ -603,7 +628,7 @@ export default function DailyStatusModal({
         // Cabecera litúrgica con contención estricta al 72% del ancho (14% margen de seguridad por lado)
         drawFittedHeader(
           ctx,
-          `${seasonText} • COLOR ${colorText}`,
+          `${seasonText} • ${colorText}`,
           540,
           490,
           width * 0.72,
@@ -632,7 +657,7 @@ export default function DailyStatusModal({
         ctx.letterSpacing = "5px";
         ctx.fillStyle = "#D4AF37";
         ctx.textAlign = "center";
-        ctx.fillText("PALABRA DE DIOS • PAUSA DE PAZ", 540, 730);
+        ctx.fillText(canvasT.monasticWordHeader, 540, 730);
         ctx.restore();
 
         // Cita del Evangelio con escalado tipográfico multi-alfabeto dinámico
@@ -676,7 +701,7 @@ export default function DailyStatusModal({
         // Invitación espiritual
         drawResponsiveText(
           ctx,
-          "Haz una pausa de recogimiento en tu jornada. Medita la Santa Palabra y únete al santuario digital en oración viva.",
+          canvasT.monasticInvite,
           540,
           endQuoteY + 130,
           820,
@@ -772,7 +797,7 @@ export default function DailyStatusModal({
 
         drawFittedHeader(
           ctx,
-          `EVANGELIO DEL DÍA • ${seasonText}`,
+          `${canvasT.luzHeaderBadge} • ${seasonText}`,
           540,
           badgeY + badgeH / 2,
           badgeW - 48,
@@ -808,7 +833,7 @@ export default function DailyStatusModal({
         ctx.letterSpacing = "6px";
         ctx.fillStyle = "#18181B";
         ctx.textAlign = "center";
-        ctx.fillText("PALABRA Y VIDA HOY", 540, 710);
+        ctx.fillText(canvasT.luzWordToday, 540, 710);
         ctx.restore();
 
         // Cita central del Evangelio: tipografía de alto impacto editorial
@@ -849,7 +874,7 @@ export default function DailyStatusModal({
         // Prompt para historias/estados
         drawResponsiveText(
           ctx,
-          "Guarda esta Palabra en tu corazón. Haz un minuto de pausa y compártela en tus estados para iluminar a otros.",
+          canvasT.luzInvite,
           540,
           endQuoteY + 115,
           820,
@@ -920,7 +945,7 @@ export default function DailyStatusModal({
       // Cabecera de la Jaculatoria con contención estricta al 72% del ancho
       drawFittedHeader(
         ctx,
-        "JACULATORIA LITÚRGICA • INVOCATIO",
+        canvasT.jacHeader,
         540,
         485,
         width * 0.72,
@@ -1048,7 +1073,7 @@ export default function DailyStatusModal({
       // Frase de meditación
       drawResponsiveText(
         ctx,
-        "Repite esta jaculatoria en tu interior hoy: escudo de gracia, paz para tu alma y unión con Dios en cada instante.",
+        canvasT.jacMeditate,
         540,
         endTransY + 45,
         820,
@@ -1059,7 +1084,7 @@ export default function DailyStatusModal({
         MULTI_ALPHABET_SERIF,
         "normal",
         "normal",
-        "#A1A1AA",
+        "#E4E4E7",
         3
       );
     }
@@ -1194,7 +1219,7 @@ export default function DailyStatusModal({
       // Cabecera litúrgica con contención estricta al 72% del ancho
       drawFittedHeader(
         ctx,
-        "MI VIGILIA ACTIVA • LUZ DEL ALTAR",
+        canvasT.vigilHeader,
         540,
         535,
         width * 0.72,
@@ -1225,7 +1250,7 @@ export default function DailyStatusModal({
         ctx.letterSpacing = "5px";
         ctx.fillStyle = "#D4AF37";
         ctx.textAlign = "center";
-        ctx.fillText("EN ORACIÓN CONSTANTE POR:", 540, nextY);
+        ctx.fillText(canvasT.vigilForLabel, 540, nextY);
         ctx.restore();
 
         const endIntentionY = drawResponsiveText(
@@ -1256,7 +1281,7 @@ export default function DailyStatusModal({
 
         drawResponsiveText(
           ctx,
-          "Mantengo encendida esta llama en mi Altar Personal. Acompáñame elevando una plegaria a Dios o encendiendo tu propio cirio en comunión.",
+          canvasT.vigilCandleInvite,
           540,
           endIntentionY + 80,
           820,
@@ -1276,12 +1301,12 @@ export default function DailyStatusModal({
         ctx.letterSpacing = "5px";
         ctx.fillStyle = "#D4AF37";
         ctx.textAlign = "center";
-        ctx.fillText("VIGILIA Y PAZ EN EL HOGAR", 540, nextY);
+        ctx.fillText(canvasT.vigilHomeTitle, 540, nextY);
         ctx.restore();
 
         const endIntentionY = drawResponsiveText(
           ctx,
-          "«En este día mantengo viva la llama de la fe en mi hogar, pidiendo por la salud de los enfermos, la paz de las familias y la fortaleza de quienes sufren.»",
+          canvasT.vigilHomeQuote,
           540,
           nextY + 70,
           840,
@@ -1307,7 +1332,7 @@ export default function DailyStatusModal({
 
         drawResponsiveText(
           ctx,
-          "Únete a esta vigilia encendiendo tu cirio sin costo o rezando el Santo Rosario en comunión espiritual.",
+          canvasT.vigilJoin,
           540,
           endIntentionY + 80,
           820,
@@ -1342,7 +1367,7 @@ export default function DailyStatusModal({
       ctx.letterSpacing = "4px";
       ctx.fillStyle = "#D4AF37";
       ctx.textAlign = "center";
-      ctx.fillText("✦ ACOMPÁÑAME EN ESTA VIGILIA DE FE ✦", 540, vigilBoxY + 45);
+      ctx.fillText(canvasT.vigilAccompany, 540, vigilBoxY + 45);
 
       ctx.font = `bold 42px ${MULTI_ALPHABET_SANS}`;
       ctx.letterSpacing = "2px";
@@ -1351,7 +1376,7 @@ export default function DailyStatusModal({
 
       ctx.font = `22px ${MULTI_ALPHABET_SERIF}`;
       ctx.fillStyle = "#D4D4D8";
-      ctx.fillText("Cirios votivos de 7 días • Santo Rosario en audio continuo", 540, vigilBoxY + 145);
+      ctx.fillText(canvasT.vigilCardSub, 540, vigilBoxY + 145);
       ctx.restore();
     }
 
@@ -1398,7 +1423,7 @@ export default function DailyStatusModal({
       // Cabecera con contención estricta al 72% del ancho
       drawFittedHeader(
         ctx,
-        "CADENA DE ORACIÓN • COMUNIÓN CATÓLICA",
+        canvasT.commHeader,
         540,
         490,
         width * 0.72,
@@ -1426,12 +1451,12 @@ export default function DailyStatusModal({
       ctx.letterSpacing = "5px";
       ctx.fillStyle = "#D4AF37";
       ctx.textAlign = "center";
-      ctx.fillText("NINGUNA PLEGARIA QUEDA EN EL OLVIDO", 540, 730);
+      ctx.fillText(canvasT.commBanner, 540, 730);
       ctx.restore();
 
       const endQuoteY = drawResponsiveText(
         ctx,
-        "«Donde dos o tres se reúnen en mi nombre, allí estoy yo en medio de ellos.» (Mt 18, 20)",
+        canvasT.commQuote,
         540,
         820,
         840,
@@ -1457,7 +1482,7 @@ export default function DailyStatusModal({
 
       drawResponsiveText(
         ctx,
-        "¿Tienes un enfermo o una intención urgente en tu familia? Puedes encender un cirio de 7 días sin costo y unirte a miles de fieles que rezan unos por otros en el santuario digital.",
+        canvasT.commBody,
         540,
         endQuoteY + 95,
         820,
@@ -1519,13 +1544,13 @@ export default function DailyStatusModal({
       // Línea 2
       ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
       ctx.fillStyle = "#52525B";
-      ctx.fillText("Altar Litúrgico Digital · Libre y Universal en:", 540, cardY + 165);
+      ctx.fillText(canvasT.footerLuz, 540, cardY + 165);
 
-      // Línea 3: LUMENPAX.COM
+      // Línea 3: LUMENPAX.ORG
       ctx.font = `bold 56px ${MULTI_ALPHABET_SANS}`;
       ctx.letterSpacing = "8px";
       ctx.fillStyle = "#18181B";
-      ctx.fillText("LUMENPAX.COM", 540, cardY + 245);
+      ctx.fillText("LUMENPAX.ORG", 540, cardY + 245);
 
       // Enlace www.lumenpax.org
       ctx.font = `bold 22px ${MULTI_ALPHABET_SANS}`;
@@ -1537,7 +1562,7 @@ export default function DailyStatusModal({
       ctx.font = `bold 18px ${MULTI_ALPHABET_SANS}`;
       ctx.letterSpacing = "4px";
       ctx.fillStyle = "#71717A";
-      ctx.fillText("✝ ALIANZA CATÓLICA DIGITAL • LUMENPAX", 540, height - 110);
+      ctx.fillText(canvasT.footerLuzEnd, 540, height - 110);
       ctx.restore();
     } else {
       // Tarjeta inferior oscura clásica (#18181B y bronce #D4AF37)
@@ -1570,11 +1595,11 @@ export default function DailyStatusModal({
       ctx.fillStyle = "#F4F4F5";
       ctx.fillText(ctaLine2, 540, cardY + 165);
 
-      // Línea 3: LUMENPAX.COM
+      // Línea 3: LUMENPAX.ORG
       ctx.font = `bold 56px ${MULTI_ALPHABET_SANS}`;
       ctx.letterSpacing = "8px";
       ctx.fillStyle = "#D4AF37";
-      ctx.fillText("LUMENPAX.COM", 540, cardY + 245);
+      ctx.fillText("LUMENPAX.ORG", 540, cardY + 245);
 
       // Enlace web canónico
       ctx.font = `bold 22px ${MULTI_ALPHABET_SANS}`;
@@ -1586,7 +1611,7 @@ export default function DailyStatusModal({
       ctx.font = `bold 18px ${MULTI_ALPHABET_SANS}`;
       ctx.letterSpacing = "4px";
       ctx.fillStyle = "#71717A";
-      ctx.fillText("✝ ALTAR LITÚRGICO DIGITAL DE LA IGLESIA CATÓLICA", 540, height - 110);
+      ctx.fillText(canvasT.footerDarkEnd, 540, height - 110);
       ctx.restore();
     }
   }, [
@@ -1598,6 +1623,7 @@ export default function DailyStatusModal({
     locale,
     ctaLine1,
     ctaLine2,
+    canvasT,
   ]);
 
   // Redibujar al abrir o cambiar cualquier opción
@@ -1614,7 +1640,7 @@ export default function DailyStatusModal({
 
     try {
       const dataUrl = canvas.toDataURL("image/png");
-      const todayISO = new Date().toISOString().slice(0, 10);
+      const todayISO = liturgy?.date || getDeviceLocalIsoDate();
       const link = document.createElement("a");
       link.download = `lumenpax-estado-${mode}-${todayISO}.png`;
       link.href = dataUrl;
@@ -1623,7 +1649,7 @@ export default function DailyStatusModal({
       setFeedback({ type: "success", text: labelCopied });
       setTimeout(() => setFeedback(null), 4000);
     } catch {
-      setFeedback({ type: "error", text: "No se pudo generar la imagen para descargar." });
+      setFeedback({ type: "error", text: canvasT.errorGen });
     }
   };
 
@@ -1639,9 +1665,9 @@ export default function DailyStatusModal({
       const blob = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(resolve, "image/png")
       );
-      if (!blob) throw new Error("Error al convertir imagen.");
+      if (!blob) throw new Error("Error generating image.");
 
-      const todayISO = new Date().toISOString().slice(0, 10);
+      const todayISO = liturgy?.date || getDeviceLocalIsoDate();
       const file = new File([blob], `lumenpax-estado-${mode}-${todayISO}.png`, {
         type: "image/png",
       });
@@ -1649,8 +1675,8 @@ export default function DailyStatusModal({
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: "LumenPax · Altar Digital",
-          text: "Te comparto este momento de oración desde www.lumenpax.org",
+          title: "LumenPax · Digital Altar",
+          text: canvasT.shareText,
         });
         setFeedback({ type: "success", text: labelCopied });
       } else {
@@ -1699,7 +1725,7 @@ export default function DailyStatusModal({
               >
                 {modalTitle}
               </h3>
-              <p className="text-[11px] text-[#A1A1AA]">{modalSubtitle}</p>
+              <p className="text-xs text-[#E4E4E7]">{modalSubtitle}</p>
             </div>
           </div>
 
@@ -1707,7 +1733,7 @@ export default function DailyStatusModal({
             type="button"
             onClick={onClose}
             className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-            aria-label="Cerrar modal"
+            aria-label={aDict.close_dialog || "Cerrar ventana"}
           >
             <X size={18} />
           </button>
@@ -1720,70 +1746,70 @@ export default function DailyStatusModal({
             <button
               type="button"
               onClick={() => setMode("evangelio")}
-              className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all inline-flex items-center justify-center text-center gap-1.5 cursor-pointer ${
                 mode === "evangelio"
                   ? "bg-[#D4AF37] text-[#121214] font-bold shadow-sm"
-                  : "text-zinc-300 hover:text-[#F4F4F5] hover:bg-white/5"
+                  : "text-zinc-200 hover:text-[#F4F4F5] hover:bg-white/5"
               }`}
             >
               <BookOpen
                 size={13}
-                className={mode === "evangelio" ? "text-[#121214]" : "text-[#D4AF37]"}
+                className={mode === "evangelio" ? "text-[#121214] shrink-0" : "text-[#D4AF37] shrink-0"}
               />
-              <span className="truncate">{labelGospel}</span>
+              <span className="break-words leading-tight text-center">{labelGospel}</span>
             </button>
 
             {/* Opción 2: Jaculatorias (Latín + Idioma Local) */}
             <button
               type="button"
               onClick={() => setMode("jaculatoria")}
-              className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all inline-flex items-center justify-center text-center gap-1.5 cursor-pointer ${
                 mode === "jaculatoria"
                   ? "bg-[#D4AF37] text-[#121214] font-bold shadow-sm"
-                  : "text-zinc-300 hover:text-[#F4F4F5] hover:bg-white/5"
+                  : "text-zinc-200 hover:text-[#F4F4F5] hover:bg-white/5"
               }`}
             >
               <Quote
                 size={13}
-                className={mode === "jaculatoria" ? "text-[#121214]" : "text-[#D4AF37]"}
+                className={mode === "jaculatoria" ? "text-[#121214] shrink-0" : "text-[#D4AF37] shrink-0"}
               />
-              <span className="truncate">{labelJaculatoria}</span>
+              <span className="break-words leading-tight text-center">{labelJaculatoria}</span>
             </button>
 
             {/* Opción 3: Mi Vigilia Activa */}
             <button
               type="button"
               onClick={() => setMode("vigilia")}
-              className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all inline-flex items-center justify-center text-center gap-1.5 cursor-pointer ${
                 mode === "vigilia" || mode === "cirio"
                   ? "bg-[#D4AF37] text-[#121214] font-bold shadow-sm"
-                  : "text-zinc-300 hover:text-[#F4F4F5] hover:bg-white/5"
+                  : "text-zinc-200 hover:text-[#F4F4F5] hover:bg-white/5"
               }`}
             >
               <Flame
                 size={13}
                 className={
-                  mode === "vigilia" || mode === "cirio" ? "text-[#121214]" : "text-[#D4AF37]"
+                  mode === "vigilia" || mode === "cirio" ? "text-[#121214] shrink-0" : "text-[#D4AF37] shrink-0"
                 }
               />
-              <span className="truncate">{labelVigil}</span>
+              <span className="break-words leading-tight text-center">{labelVigil}</span>
             </button>
 
             {/* Opción 4: Cadena de Oración */}
             <button
               type="button"
               onClick={() => setMode("comunidad")}
-              className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all inline-flex items-center justify-center text-center gap-1.5 cursor-pointer ${
                 mode === "comunidad"
                   ? "bg-[#D4AF37] text-[#121214] font-bold shadow-sm"
-                  : "text-zinc-300 hover:text-[#F4F4F5] hover:bg-white/5"
+                  : "text-zinc-200 hover:text-[#F4F4F5] hover:bg-white/5"
               }`}
             >
               <Users
                 size={13}
-                className={mode === "comunidad" ? "text-[#121214]" : "text-[#D4AF37]"}
+                className={mode === "comunidad" ? "text-[#121214] shrink-0" : "text-[#D4AF37] shrink-0"}
               />
-              <span className="truncate">{labelCommunity}</span>
+              <span className="break-words leading-tight text-center">{labelCommunity}</span>
             </button>
           </div>
         </div>
@@ -1796,27 +1822,27 @@ export default function DailyStatusModal({
               <button
                 type="button"
                 onClick={() => setGospelDesign("monastico")}
-                className={`flex-1 py-1.5 px-3 rounded-lg text-[11px] font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   gospelDesign === "monastico"
-                    ? "bg-[#121214] text-[#D4AF37] border border-[#D4AF37]/60 shadow-sm"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-[#121214] text-[#E5C158] border border-[#D4AF37]/60 shadow-sm"
+                    : "text-[#E4E4E7] hover:text-white"
                 }`}
               >
                 <Moon size={12} className="text-[#D4AF37]" />
-                <span>Diseño A — Clásico Monástico (#121214)</span>
+                <span>{labelDesignMonastic} (#121214)</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setGospelDesign("luz")}
-                className={`flex-1 py-1.5 px-3 rounded-lg text-[11px] font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                   gospelDesign === "luz"
-                    ? "bg-[#FDFBF7] text-[#18181B] font-bold border border-amber-300 shadow-sm"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-[#FDFBF7] text-[#111113] font-bold border border-amber-300 shadow-sm"
+                    : "text-[#E4E4E7] hover:text-white"
                 }`}
               >
                 <Sun size={12} className="text-amber-500" />
-                <span>Diseño B — Juvenil Editorial / Luz (#FDFBF7)</span>
+                <span>{labelDesignModern} (#FDFBF7)</span>
               </button>
             </div>
           )}
@@ -1827,10 +1853,10 @@ export default function DailyStatusModal({
               <button
                 type="button"
                 onClick={() => setSelectedJaculatoria("nihil_te_turbet")}
-                className={`py-1.5 px-2 rounded-lg text-[11px] font-medium tracking-wide transition-all text-center truncate cursor-pointer ${
+                className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
                   selectedJaculatoria === "nihil_te_turbet"
-                    ? "bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37] font-bold"
-                    : "text-zinc-400 hover:text-white bg-white/5"
+                    ? "bg-[#D4AF37]/25 text-[#E5C158] border border-[#D4AF37] font-bold"
+                    : "text-[#E4E4E7] hover:text-white bg-white/5"
                 }`}
               >
                 «Nihil te turbet»
@@ -1839,10 +1865,10 @@ export default function DailyStatusModal({
               <button
                 type="button"
                 onClick={() => setSelectedJaculatoria("dominus_illuminatio")}
-                className={`py-1.5 px-2 rounded-lg text-[11px] font-medium tracking-wide transition-all text-center truncate cursor-pointer ${
+                className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
                   selectedJaculatoria === "dominus_illuminatio"
-                    ? "bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37] font-bold"
-                    : "text-zinc-400 hover:text-white bg-white/5"
+                    ? "bg-[#D4AF37]/25 text-[#E5C158] border border-[#D4AF37] font-bold"
+                    : "text-[#E4E4E7] hover:text-white bg-white/5"
                 }`}
               >
                 «Dominus illuminatio»
@@ -1851,10 +1877,10 @@ export default function DailyStatusModal({
               <button
                 type="button"
                 onClick={() => setSelectedJaculatoria("verso_l_alto")}
-                className={`py-1.5 px-2 rounded-lg text-[11px] font-medium tracking-wide transition-all text-center truncate cursor-pointer ${
+                className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
                   selectedJaculatoria === "verso_l_alto"
-                    ? "bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37] font-bold"
-                    : "text-zinc-400 hover:text-white bg-white/5"
+                    ? "bg-[#D4AF37]/25 text-[#E5C158] border border-[#D4AF37] font-bold"
+                    : "text-[#E4E4E7] hover:text-white bg-white/5"
                 }`}
               >
                 «Verso l'alto»
@@ -1863,10 +1889,10 @@ export default function DailyStatusModal({
               <button
                 type="button"
                 onClick={() => setSelectedJaculatoria("ad_maiorem_dei_gloriam")}
-                className={`py-1.5 px-2 rounded-lg text-[11px] font-medium tracking-wide transition-all text-center truncate cursor-pointer ${
+                className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
                   selectedJaculatoria === "ad_maiorem_dei_gloriam"
-                    ? "bg-[#D4AF37]/25 text-[#D4AF37] border border-[#D4AF37] font-bold"
-                    : "text-zinc-400 hover:text-white bg-white/5"
+                    ? "bg-[#D4AF37]/25 text-[#E5C158] border border-[#D4AF37] font-bold"
+                    : "text-[#E4E4E7] hover:text-white bg-white/5"
                 }`}
               >
                 «AMDG»
@@ -1877,17 +1903,17 @@ export default function DailyStatusModal({
           {/* Sub-banner para Vigilia Activa: Estado del cirio del usuario */}
           {(mode === "vigilia" || mode === "cirio") && (
             <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
-              <div className="flex items-center gap-2 text-amber-300">
+              <div className="flex items-center gap-2 text-amber-200 min-w-0">
                 <Flame size={14} className="text-amber-400 shrink-0" />
-                <span className="truncate">
+                <span className="break-words">
                   {candle?.isLit
                     ? candle?.intention
-                      ? `Cirio activo por: «${candle.intention}»`
-                      : "Cirio activo en tu Altar"
-                    : "Vigilia Universal de Paz y Comunión"}
+                      ? canvasT.bannerActiveCandleFor.replace("{intention}", candle.intention)
+                      : canvasT.bannerActiveCandle
+                    : canvasT.bannerUniversalVigil}
                 </span>
               </div>
-              <span className="text-[10px] text-amber-300/80 font-mono shrink-0 ml-2">
+              <span className="text-xs text-amber-200 font-mono shrink-0 ml-2">
                 www.lumenpax.org
               </span>
             </div>

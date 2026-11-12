@@ -28,10 +28,10 @@ const INTERCESSION_FALLBACKS: Record<SupportedLocale, string> = {
 
 function getMobileNavItemClassName(isActive: boolean): string {
   const activeStyles =
-    "text-[#78540B] dark:text-[#D4AF37] font-bold bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15";
+    "text-[#78530D] dark:text-[#E5C158] font-bold bg-[#78530D]/15 dark:bg-[#D4AF37]/15";
   const inactiveStyles =
-    "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-zinc-200";
-  return `flex flex-col items-center gap-1 py-1 px-1 w-full min-h-[48px] justify-center rounded-xl transition-all overflow-hidden ${
+    "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]";
+  return `flex flex-col items-center gap-1 py-1.5 px-1 w-full min-h-[48px] justify-center rounded-xl transition-all ${
     isActive ? activeStyles : inactiveStyles
   }`;
 }
@@ -103,7 +103,7 @@ export default function BottomNav({
          ══════════════════════════════════════════════════════════════════ */}
       <nav
         className="fixed bottom-0 w-full pb-[max(0.75rem,env(safe-area-inset-bottom))] z-50 md:hidden bg-[#F3EFE6]/95 dark:bg-[#18181B]/95 backdrop-blur-md border-t border-[#E5DFD3] dark:border-[#27272A] shadow-[0_-5px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-5px_20px_rgba(0,0,0,0.5)] transition-colors duration-300"
-        aria-label="Navegación Móvil"
+        aria-label={dict.mobile_nav_aria || "Navegación Móvil"}
       >
         <div className="grid grid-cols-4 items-center py-2 px-2 max-w-lg mx-auto w-full">
           {navItems.map((item) => {
@@ -123,9 +123,9 @@ export default function BottomNav({
                 <item.icon
                   size={22}
                   strokeWidth={active ? 2.5 : 2}
-                  className={active ? "text-[#78540B] dark:text-[#D4AF37]" : ""}
+                  className={active ? "text-[#78530D] dark:text-[#E5C158]" : ""}
                 />
-                <span className="text-xs font-medium tracking-wide text-center leading-tight max-w-full w-full block px-0.5 truncate">
+                <span className="text-[clamp(11px,2.8vw,13px)] font-medium tracking-wide text-center leading-tight max-w-full w-full block px-0.5 break-words line-clamp-2">
                   {item.label}
                 </span>
               </Link>

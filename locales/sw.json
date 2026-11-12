@@ -37,7 +37,16 @@
     "capilla_share_telegram": "Shiriki kupitia Telegram",
     "capilla_share_system": "Shiriki kwenye Kifaa",
     "capilla_scan_qr_desc": "Changanua msimbo huu wa QR kwa simu yako ili kubeba Jumuiya ya Sala nawe au kuishiriki kwenye vikundi.",
-    "capilla_share_message_template": "Nakualika kwenye Jumuiya yetu ya Sala katika LumenPax: «{title}». Washa mshumaa wako na tuombe pamoja hapa: {url}"
+    "capilla_share_message_template": "Nakualika kwenye Jumuiya yetu ya Sala katika LumenPax: «{title}». Washa mshumaa wako na tuombe pamoja hapa: {url}",
+    "candle_lit_title": "Mshumaa Umewashwa",
+    "go_to_novena": "Nenda kwenye Novena yangu",
+    "gospel_of_day": "Injili ya Leo",
+    "learn_circles": "Jifunze Vikundi vya Sala",
+    "no_closed_circles": "Bado hujiungi na Kikundi chochote cha Siri.",
+    "no_personal_intentions": "Bado haujahifadhi nia za kibinafsi.",
+    "novena_started_title": "Novena Imeanza",
+    "tap_to_light": "Gusa kuwasha",
+    "cirio": "mshumaa"
   },
   "Nav": {
     "altar": "Madhabahu",
@@ -46,7 +55,10 @@
     "intercession": "Maombezi",
     "saints": "Watakatifu",
     "settings": "Walinzi",
-    "custodians": "Walinzi"
+    "custodians": "Walinzi",
+    "desktop_nav_aria": "Urambazaji wa Patakatifu wa Kompyuta",
+    "mobile_nav_aria": "Urambazaji wa Simu",
+    "local_stewardship": "Hifadhi ya Ndani"
   },
   "Community": {
     "holy_father_intentions": "Wito wa Baba Mtakatifu & Kiti Kitakatifu",
@@ -102,7 +114,8 @@
     "relay_share_msg": "Nimewasha mshumaa wangu katika chumba chetu cha sala: «{title}». Ungana nasi katika sala na uwashe wako katika {url}",
     "grace_declared_msg": "✨ Neema Imetolewa! Tunamshukuru Mungu kwa kusikia maombi yetu katika chumba cha sala: «{title}». Ushuhuda katika {url}",
     "declare_grace_action": "✨ Tangaza Neema Iliyopatikana / Shukrani",
-    "candle_lit_by": "Mshumaa umewashwa na"
+    "candle_lit_by": "Mshumaa umewashwa na",
+    "relay_btn": "Zamu ya Sala"
   },
   "Categories": {
     "church_mission": "Kwa ajili ya Kanisa, Mapadre na Maaskofu",
@@ -166,7 +179,9 @@
     "filter_studies": "Masomo na Amani ya Moyo",
     "filter_causes": "Mambo Yasiyowezekana",
     "continue_reading": "Endelea pale ulipoachia",
-    "report_saint_fix": "Je, umeona jambo la kurekebisha au mtakatifu msimamizi wa jumuiya yako hayupo? Tujulishe hapa"
+    "report_saint_fix": "Je, umeona jambo la kurekebisha au mtakatifu msimamizi wa jumuiya yako hayupo? Tujulishe hapa",
+    "faq_section_title": "Maswali Yanayoulizwa Mara kwa Mara",
+    "report_mailto_subject": "LumenPax · Marekebisho ya Kalenda ya Watakatifu"
   },
   "Custody": {
     "title": "Ulinzi & Uategemezi wa Patakatifu",
@@ -269,7 +284,30 @@
     "play_choral": "Cheza Rozari kwa Sauti ya Kwaya",
     "pause_choral": "Simamisha Sauti ya Kwaya",
     "lockscreen_caption": "Usindikizaji mfululizo unafanya kazi: unaweza kufunga simu yako au kuiweka mfukoni; sala na ufuatiliaji wa chembe za rozari utaendelea bila kukatizwa.",
-    "recollection_tip": "Ushauri kwa sala yako: Tunapendekeza kunyamazisha arifa au kuwasha hali ya \"Usisumbue\" kwenye simu yako unaposali Rozari Takatifu ili kulinda utulivu wako wa kiroho."
+    "recollection_tip": "Ushauri kwa sala yako: Tunapendekeza kunyamazisha arifa au kuwasha hali ya \"Usisumbue\" kwenye simu yako unaposali Rozari Takatifu ili kulinda utulivu wako wa kiroho.",
+    "prayer_type": "Aina ya Sala",
+    "prayer_settings": "Mipangilio ya Sala",
+    "hispano": "Kihispania",
+    "romano": "Kirumi",
+    "beads_mode": "Punje",
+    "guided_mode": "Kuongozwa",
+    "decade_of_5": "Fungo la {current} kati ya 5",
+    "rosary_tradition": "Mapokeo ya Rozari",
+    "font_size": "Ukubwa wa maandishi",
+    "resume_prompt": "Una Rozari Takatifu inayoendelea. Je, ungependa kuendelea ulipoishia?",
+    "resume_btn": "Endelea",
+    "restart_btn": "Anza upya",
+    "novena_day_of_9": "Novena kwa {name} · Siku {day} kati ya 9",
+    "bead_count": "Punje {current}/10",
+    "pause_btn": "Simamisha",
+    "audio_btn": "Sauti",
+    "next_btn": "Inayofuata",
+    "mystery_of_5": "Fumbo la {current} kati ya 5",
+    "step_x_of_y": "Hatua {current} / {total}",
+    "continue_novena_btn": "Endelea kwenye Sala ya Novena",
+    "close_guide": "Funga mwongozo",
+    "completion_quote_1": "Rozari ni sala inayoambatana na maisha yangu daima; ni sala ya wanyenyekevu na watakatifu... ni sala ya moyo wangu.",
+    "completion_quote_2": "Nipe jeshi linalosali Rozari nami nitashinda ulimwengu."
   },
   "Calendar": {
     "add_reminder_9days": "🔔 Washa kikumbusho kwenye programu (Siku 9)",
@@ -300,7 +338,30 @@
     "pray_today": "Sali leo →",
     "day_completed": "✓ Siku ya {day} imekamilika kwa amani",
     "permission_granted": "Kikumbusho kimewashwa kwa amani! Tutaandamana nawe kila siku.",
-    "pending_commitment": "Ahadi ya sala inayosubiri leo"
+    "pending_commitment": "Ahadi ya sala inayosubiri leo",
+    "rule_title": "Kanuni Yangu ya Sala",
+    "rule_subtitle": "Sanidi arifa zako za asubuhi, ahadi zilizo hai, na sala ya usiku.",
+    "iphone_notice": "Kwenye iPhone (Safari): kupokea arifa kwenye skrini iliyofungwa, ongeza LumenPax kwenye Skrini ya Kwanza kupitia Shiriki.",
+    "test_sent": "Arifa imetumwa!",
+    "ready_btn": "Tayari",
+    "test_notif_title": "LumenPax — Kanuni Yangu ya Sala",
+    "test_notif_body": "Kanuni yako ya sala iko hai na ina amani. Mungu akubariki!",
+    "morning_card_title": "☀️ Unapoamka (Sala ya Asubuhi)",
+    "morning_card_desc": "Wakfu matunda ya kwanza ya siku yako kwa Bwana kabla ya kuanza kazi zako.",
+    "active_state": "Inafanya kazi",
+    "inactive_state": "Haiwashiwi",
+    "time_label": "Saa:",
+    "export_ics_btn": "Hamisha .ics (Sala ya Asubuhi)",
+    "export_ics_done": "Imehamishwa (.ics)",
+    "commitments_card_title": "🕯️ Ahadi Zangu Hai (Rozari na Novena)",
+    "commitments_card_desc": "Ahadi ya Rozari Takatifu ya kila siku na ufuatiliaji wa Novena zako za siku 9.",
+    "active_novena_progress": "Novena hai: Siku ya {day} kati ya {total} ({title})",
+    "rosary_in_progress": "Rozari Takatifu inaendelea: Fumbo la {mystery} kati ya 5",
+    "alert_time_label": "Muda wa arifa:",
+    "go_to_daily_prayer": "Nenda kwenye sala ya leo",
+    "evening_card_title": "🌙 Kabla ya Kupumzika (Sala ya Usiku)",
+    "evening_card_desc": "Uchunguzi mfupi wa dhamiri, shukrani, na kukabidhi siku kwa amani.",
+    "open_night_prayer": "Fungua Sala ya Usiku →"
   },
   "Devocionario": {
     "morning_title": "Sala ya Asubuhi",
@@ -327,7 +388,21 @@
     "altar_devotions_title": "Ibada za Madhabahu Yangu",
     "altar_devotions_subtitle": "Waombezi wako wawili waliowekwa wakfu kwenye Madhabahu yako binafsi.",
     "patron_saint_label": "Mtakatifu Msimamizi",
-    "marian_devotion_label": "Jina la Bikira Maria"
+    "marian_devotion_label": "Jina la Bikira Maria",
+    "altar_btn": "Madhabahu",
+    "save_routine": "Hifadhi Ratiba",
+    "customize_routine": "Geuza Ratiba ya Sala",
+    "choral_accompanied_mode": "Hali ya Kuongozwa na Kwaya",
+    "know_custody": "Jua kuhusu Ulinzi",
+    "font_size_label": "Ukubwa wa herufi:",
+    "prayer_lang_label": "Lugha ya Sala:",
+    "latin_badge": "KILATINI",
+    "psalms_refuge_title": "Zaburi 5 za Faraja, Kimbilio na Ulinzi",
+    "liturgical_antiphon": "Antifona ya Liturujia",
+    "conclude_psalms": "Malizia Zaburi za Kimbilio",
+    "conclude_liturgy": "Malizia Sala ya Liturujia",
+    "back_to_altar": "Rudi Madhabahuni",
+    "explore_saints_link": "Gundua sala zaidi katika Kalenda ya Watakatifu →"
   },
   "Legal": {
     "title": "Masharti, Faragha & Uategemezi",
@@ -371,7 +446,10 @@
     "stewardship_p3_title": "Masuala ya Kodi na Kanusho:",
     "stewardship_p3_desc": "Kwa kuwa LumenPax ni mradi huru wa kiteknolojia unaojitegemea, michango ya Walinzi haihesabiwi kama michango inayopunguza kodi kisheria chini ya mashirika rasmi yasiyo ya kiserikali.",
     "stewardship_p4_title": "Ufikiaji Bure kwa Wote Ulimwenguni:",
-    "stewardship_p4_desc": "Ufikiaji wa Madhabahu, Rozari Takatifu kamili yenye sauti ya kwaya, Kalenda ya Watakatifu, sala za katekisimu na nia za jumuiya ni bure kwa 100% na utabaki hivyo daima bila vikwazo vya kiuchumi kwa kila mwamini popote pale ulimwenguni."
+    "stewardship_p4_desc": "Ufikiaji wa Madhabahu, Rozari Takatifu kamili yenye sauti ya kwaya, Kalenda ya Watakatifu, sala za katekisimu na nia za jumuiya ni bure kwa 100% na utabaki hivyo daima bila vikwazo vya kiuchumi kwa kila mwamini popote pale ulimwenguni.",
+    "header_subtitle": "LumenPax — Uwazi wa Liturujia",
+    "terms_community_title": "Utunzaji wa Pamoja wa Amani ya Patakatifu:",
+    "terms_community_desc": "Ili kulinda utulivu wa waamini, kila kadi ya umma ina kitufe cha siri cha kuripoti (⚑ Ripoti). Ombi likipokea ripoti 3, hufichwa kwa muda hadi likaguliwe na timu kuu ya usimamizi."
   },
   "Settings": {
     "theme": "Mwanga & Kivuli",
@@ -385,6 +463,89 @@
     "sync_modal_badge": "LumenPax • Ulandanishi Bila Akaunti",
     "retreat_mode_title": "Hali ya Mafungo na Hifadhi ya Ndani",
     "retreat_fullscreen_btn": "Hali ya Mafungo",
-    "retreat_fullscreen_exit": "Ondoka Hali ya Mafungo"
+    "retreat_fullscreen_exit": "Ondoka Hali ya Mafungo",
+    "modal_title": "Lugha na Mazingira ya Madhabahu",
+    "language_subtitle": "Hutafsiri kiolesura cha patakatifu (lugha 15) na kibadilishaji cha Kilatini",
+    "live_15_badge": "Lugha 15 hai",
+    "latin_liturgical_badge": "Kilatini cha Liturujia",
+    "lang_interface_title": "Lugha ya Patakatifu",
+    "lang_interface_subtitle": "Kiolesura na sala katika lugha 15",
+    "lang_interface_notice": "Chagua lugha kwa programu nzima, vitufe, Injili, Rozari na Kitabu cha Sala.",
+    "lang_latin_info": "Kilatini cha Kanisa huwashwa ndani ya Rozari Takatifu na Kitabu cha Sala kupitia kitufe cha LITURUJIA / KILATINI.",
+    "parish_role_badge": "Huduma ya Kipadre • Funguo za Parokia",
+    "custodian_role_badge": "Ulinzi Hai wa Madhabahu",
+    "guest_role_badge": "Madhabahu katika Ushirika wa Parokia",
+    "unlinked_success": "Madhabahu yametenganishwa na ufunguo kwenye kifaa hiki."
+  },
+  "Accessibility": {
+    "close_dialog": "Funga dirisha"
+  },
+  "Search": {
+    "searching": "Inatafuta...",
+    "result_singular": "tokeo",
+    "result_plural": "matokeo",
+    "clear": "Futa",
+    "clear_title": "Futa utafutaji na vichujio"
+  },
+  "Share": {
+    "share_cause": "Shiriki Nia",
+    "default_fallback_message": "Ungana nasi katika sala kwenye LumenPax — Patakatifu pa Kidijitali pa Kikatoliki.",
+    "copied": "Imenakiliwa",
+    "copy": "Nakili",
+    "qr_subtitle_default": "Changanua kwa kamera ya simu yako au chapisha kwa jumuiya ya parokia yako",
+    "qr_badge_default": "LumenPax • Msimbo wa Liturujia",
+    "qr_generating": "Inatengeneza QR...",
+    "qr_copy_title": "Nakili kiungo",
+    "qr_download_svg": "Pakua SVG",
+    "qr_print_poster": "Chapisha Bango"
+  },
+  "Confession": {
+    "badge": "Sakramenti ya Msamaha",
+    "tab_commandments": "Amri 10",
+    "tab_steps": "Hatua 5",
+    "tab_contrition": "Sala ya Majuto",
+    "instruction": "Gusa kila kosa ulilotambua ili kulikumbuka mbele ya padri:",
+    "clear_selection": "Futa chaguo",
+    "pray_contrition_btn": "Sali Sala ya Majuto",
+    "close_aria": "Funga maandalizi ya kitubio"
+  },
+  "Liturgy": {
+    "title": "Kalenda ya Liturujia",
+    "optional_memorial": "Kumbukumbu ya Hiari:",
+    "week_label": "Juma",
+    "liturgical_color": "Rangi ya Liturujia",
+    "live_liturgy_title": "Kuishi Liturujia kwenye LumenPax",
+    "synced_note": "Imesawazishwa na Kalenda ya Kirumi ya Kanisa Katoliki la ulimwengu.",
+    "close_btn": "Amina • Funga"
+  },
+  "DailyStatus": {
+    "word_of_god_pause": "NENO LA MUNGU • TULIZO LA AMANI",
+    "gospel_of_day_header": "INJILI YA LEO",
+    "word_and_life": "NENO NA MAISHA LEO",
+    "jaculatory_header": "SALA FUPI YA LITURUJIA • INVOCATIO",
+    "language_label": "LUGHA",
+    "active_vigil_header": "KESHA LANGU • MWANGA WA MADHABAHU",
+    "constant_prayer_for": "KATIKA SALA YA DAIMA KWA AJILI YA:",
+    "vigil_peace_home": "KESHA NA AMANI NYUMBANI",
+    "prayer_chain_communion": "MLOLONGO WA SALA • USHIRIKA WA KIKATOLIKI",
+    "no_prayer_forgotten": "HAKUNA SALA INAYOSAHAULIKA",
+    "pray_today_btn": "SALI LEO",
+    "share_error": "Haikuweza kushiriki moja kwa moja; jaribu kupakua picha."
+  },
+  "Invitation": {
+    "meta_title": "Mwaliko wa Udugu wa Ulinzi | LumenPax",
+    "meta_description": "Umealikwa kulinda madhabahu yako binafsi ya Kikatoliki kwa ufikiaji kamili bila akaunti.",
+    "badge": "Mwaliko wa Udugu",
+    "hero_title": "Mtu wa karibu anataka kushiriki nawe mwanga wa Madhabahu haya",
+    "hero_subtitle": "Umepokea Ufunguo wa Ulinzi wa kusali kimya kimya, bila matangazo wala vikwazo.",
+    "no_account_note": "Hakuna akaunti wala nywila. Kila kitu kinabaki kwenye kifaa chako.",
+    "benefit_1": "Sauti ya Kwaya endelevu na Kilatini cha liturujia",
+    "benefit_2": "Mshumaa wa Daima na Novena zilizoongozwa",
+    "benefit_3": "Vikanisa vya familia na Kalenda kamili ya Watakatifu",
+    "accept_btn": "Pokea Ufunguo na Uingie Madhabahuni",
+    "invalid_or_expired": "Mwaliko si sahihi au umeisha muda wake. Bado unaweza kuingia Patakatifu kwa uhuru.",
+    "redeeming": "Inawasha ufunguo kwenye Madhabahu haya...",
+    "redeem_success": "Karibu! Madhabahu yako sasa imeunganishwa katika ushirika.",
+    "enter_sanctuary_btn": "Ingia Patakatifu"
   }
 }

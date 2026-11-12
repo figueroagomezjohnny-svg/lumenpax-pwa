@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, type ReactNode, type MouseEvent } from "react";
 import { Share2, Check } from "lucide-react";
+import { useLocaleDict } from "@/components/DictionaryProvider";
 
 export interface ShareButtonProps {
   title: string;
@@ -22,13 +23,19 @@ export default function ShareButton({
   title,
   text,
   url,
-  fallbackMessage = "Enlace copiado al portapapeles para compartir",
+  fallbackMessage,
   className,
   children,
   disabled = false,
   onShareStart,
   onSuccess,
 }: ShareButtonProps) {
+  const { dict } = useLocaleDict();
+  const shareDict = dict.Share || {};
+  const resolvedFallbackMessage =
+    fallbackMessage ||
+    shareDict.default_fallback_message ||
+    "Únete a nuestra oración en LumenPax — El Santuario Digital Católico.";
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const toastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -55,7 +62,7 @@ export default function ShareButton({
   const copyToClipboardFallback = async (finalUrl: string) => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
       await navigator.clipboard.writeText(finalUrl);
-      showToast(fallbackMessage);
+      showToast(resolvedFallbackMessage);
       onSuccess?.();
     }
   };
@@ -127,8 +134,8 @@ export default function ShareButton({
       >
         {children || (
           <>
-            <Share2 size={15} className="text-zinc-400 group-hover:text-[#D4AF37] transition-colors" />
-            <span className="tracking-wide">Compartir Causa</span>
+            <Share2 size={15} className="text-[#3F3F46] dark:text-[#E4E4E7] group-hover:text-[#78530D] dark:group-hover:text-[#D4AF37] transition-colors" />
+            <span className="tracking-wide">{shareDict.share_cause || "Compartir Causa"}</span>
           </>
         )}
       </button>

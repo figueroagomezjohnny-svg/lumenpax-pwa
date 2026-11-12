@@ -37,7 +37,16 @@
     "capilla_share_telegram": "Bagikan via Telegram",
     "capilla_share_system": "Bagikan lewat Perangkat",
     "capilla_scan_qr_desc": "Pindai kode QR ini dengan ponsel Anda untuk membawa Kapel Hening atau membagikannya ke grup Anda.",
-    "capilla_share_message_template": "Saya mengundang Anda ke Kapel Hening doa kami di LumenPax: «{title}». Nyalakan lilin Anda dan mari berdoa bersama di sini: {url}"
+    "capilla_share_message_template": "Saya mengundang Anda ke Kapel Hening doa kami di LumenPax: «{title}». Nyalakan lilin Anda dan mari berdoa bersama di sini: {url}",
+    "candle_lit_title": "Lilin Dinyalakan",
+    "go_to_novena": "Buka Novena Saya",
+    "gospel_of_day": "Injil Hari Ini",
+    "learn_circles": "Kenali Lingkaran Doa",
+    "no_closed_circles": "Anda belum bergabung dengan Lingkaran Tertutup mana pun.",
+    "no_personal_intentions": "Anda belum menyimpan intensi pribadi.",
+    "novena_started_title": "Novena Dimulai",
+    "tap_to_light": "Ketuk untuk menyalakan",
+    "cirio": "lilin"
   },
   "Nav": {
     "altar": "Altar",
@@ -46,7 +55,10 @@
     "intercession": "Syafaat",
     "saints": "Para Kudus",
     "settings": "Penjaga",
-    "custodians": "Penjaga"
+    "custodians": "Penjaga",
+    "desktop_nav_aria": "Navigasi Tempat Suci Desktop",
+    "mobile_nav_aria": "Navigasi Seluler",
+    "local_stewardship": "Cadangan Lokal"
   },
   "Community": {
     "holy_father_intentions": "Seruan Bapa Suci & Takhta Suci",
@@ -102,7 +114,8 @@
     "relay_share_msg": "Saya telah menyalakan lilin di kapel doa pribadi kita: \"{title}\". Bergabunglah dalam doa dan nyalakan lilin Anda di {url}",
     "grace_declared_msg": "✨ Rahmat Dikabulkan! Kami bersyukur kepada Tuhan atas terkabulnya doa kami di kapel: \"{title}\". Kesaksian di {url}",
     "declare_grace_action": "✨ Nyatakan Rahmat Dikabulkan / Ucapan Syukur",
-    "candle_lit_by": "Lilin dinyalakan oleh"
+    "candle_lit_by": "Lilin dinyalakan oleh",
+    "relay_btn": "Estafet"
   },
   "Categories": {
     "church_mission": "Bagi Gereja, para Imam, dan Uskup",
@@ -166,7 +179,9 @@
     "filter_studies": "Studi & Ketenangan",
     "filter_causes": "Perkara Mustahil",
     "continue_reading": "Lanjutkan dari terakhir dibaca",
-    "report_saint_fix": "Ada detail yang perlu diperbaiki atau pelindung komunitas Anda belum ada? Beritahu kami di sini"
+    "report_saint_fix": "Ada detail yang perlu diperbaiki atau pelindung komunitas Anda belum ada? Beritahu kami di sini",
+    "faq_section_title": "Pertanyaan Umum & Jawaban Kanonik",
+    "report_mailto_subject": "LumenPax · Koreksi Kalender Santo"
   },
   "Custody": {
     "title": "Penjagaan & Dukungan Tempat Suci",
@@ -203,7 +218,7 @@
     "silent_custody_active": "Penjagaan Hening Aktif",
     "pastoral_altar_desc": "Altar ini menjalankan pelayanan imamat dan paroki serta dapat membagikan kunci suci kepada umatnya.",
     "pastoral_ministry": "Pelayanan Imamat & Paroki",
-    "pastoral_desc": "Jika Anda seorang imam atau pastor paroki, ajukan 50 Kunci Paroki tanpa biaya untuk mendampingi umat Anda. Kunci ini memberikan akses 100% gratis ke seluruh manfaat tempat suci (Audio Paduan Suara, Lampu Votif Abadi, dan Seni Suci).",
+    "pastoral_desc": "Jika Anda seorang imam atau romo paroki, ajukan 50 Kunci Paroki tanpa biaya untuk mendampingi umat Anda. Kunci ini memberikan akses 100% gratis ke seluruh manfaat tempat suci (Audio Paduan Suara, Lampu Votif Abadi, dan Seni Suci).",
     "pastoral_btn": "Ajukan Kunci Paroki",
     "legal_disclaimer": "LumenPax adalah platform devosional independen. Komitmen penjagaan adalah pendampingan sukarela yang menopang infrastruktur tempat suci digital ini.",
     "legal_notice_prefix": "Dengan menggunakan LumenPax atau mengambil komitmen Penjagaan, Anda menyetujui",
@@ -269,7 +284,30 @@
     "play_choral": "Putar Rosario dengan Audio Paduan Suara",
     "pause_choral": "Jeda Audio Paduan Suara",
     "lockscreen_caption": "Pendampingan berkelanjutan aktif: Anda dapat mengunci ponsel atau menyimpan layar di saku; doa dan perpindahan butir manik akan terus berjalan tanpa henti.",
-    "recollection_tip": "Saran untuk doa Anda: Kami menyarankan untuk membisukan notifikasi atau mengaktifkan mode \"Jangan Ganggu\" pada ponsel Anda selama mendoakan Rosario Suci guna menjaga keheningan batin."
+    "recollection_tip": "Saran untuk doa Anda: Kami menyarankan untuk membisukan notifikasi atau mengaktifkan mode \"Jangan Ganggu\" pada ponsel Anda selama mendoakan Rosario Suci guna menjaga keheningan batin.",
+    "prayer_type": "Jenis Doa",
+    "prayer_settings": "Pengaturan Doa",
+    "hispano": "Hispanik",
+    "romano": "Romawi",
+    "beads_mode": "Manik-manik",
+    "guided_mode": "Terpandu",
+    "decade_of_5": "Dekade {current} dari 5",
+    "rosary_tradition": "Tradisi Rosario",
+    "font_size": "Ukuran huruf",
+    "resume_prompt": "Anda memiliki Rosario Suci yang sedang berlangsung. Ingin melanjutkan dari terakhir kali?",
+    "resume_btn": "Lanjutkan",
+    "restart_btn": "Mulai ulang",
+    "novena_day_of_9": "Novena kepada {name} · Hari {day} dari 9",
+    "bead_count": "Manik {current}/10",
+    "pause_btn": "Jeda",
+    "audio_btn": "Audio",
+    "next_btn": "Berikutnya",
+    "mystery_of_5": "Peristiwa {current} dari 5",
+    "step_x_of_y": "Langkah {current} / {total}",
+    "continue_novena_btn": "Lanjut ke Doa Novena",
+    "close_guide": "Tutup panduan",
+    "completion_quote_1": "Rosario adalah doa yang selalu menyertai hidup saya; doa orang-orang sederhana dan para kudus... inilah doa hati saya.",
+    "completion_quote_2": "Berikan aku pasukan yang mendaraskan Rosario dan aku akan menaklukkan dunia."
   },
   "Calendar": {
     "add_reminder_9days": "🔔 Aktifkan pengingat di aplikasi (9 Hari)",
@@ -300,7 +338,30 @@
     "pray_today": "Berdoa hari ini →",
     "day_completed": "✓ Hari ke-{day} selesai dalam damai",
     "permission_granted": "Pengingat diaktifkan dalam damai! Kami akan menemani Anda setiap hari.",
-    "pending_commitment": "Komitmen doa tertunda untuk hari ini"
+    "pending_commitment": "Komitmen doa tertunda untuk hari ini",
+    "rule_title": "Aturan Doa Saya",
+    "rule_subtitle": "Atur pengingat pagi, komitmen aktif, dan doa malam Anda.",
+    "iphone_notice": "Di iPhone (Safari): untuk menerima pengingat di layar kunci, tambahkan LumenPax ke Layar Utama lewat tombol Bagikan.",
+    "test_sent": "Pengingat terkirim!",
+    "ready_btn": "Selesai",
+    "test_notif_title": "LumenPax — Aturan Doa Saya",
+    "test_notif_body": "Aturan doa Anda aktif dan penuh damai. Tuhan memberkati Anda!",
+    "morning_card_title": "☀️ Saat Bangun (Doa Pagi)",
+    "morning_card_desc": "Persembahkan awal harimu kepada Tuhan sebelum memulai pekerjaanmu.",
+    "active_state": "Aktif",
+    "inactive_state": "Tidak aktif",
+    "time_label": "Waktu:",
+    "export_ics_btn": "Ekspor .ics (Doa Pagi)",
+    "export_ics_done": "Diekspor (.ics)",
+    "commitments_card_title": "🕯️ Komitmen Aktif Saya (Rosario & Novena)",
+    "commitments_card_desc": "Komitmen Rosario Suci harian dan pelacakan otomatis Novena 9 hari Anda.",
+    "active_novena_progress": "Novena aktif: Hari {day} dari {total} ({title})",
+    "rosary_in_progress": "Rosario Suci sedang berlangsung: Peristiwa {mystery} dari 5",
+    "alert_time_label": "Waktu pengingat:",
+    "go_to_daily_prayer": "Buka doa hari ini",
+    "evening_card_title": "🌙 Sebelum Tidur (Doa Malam)",
+    "evening_card_desc": "Pemeriksaan batin singkat, syukur, dan penyerahan hari yang tenang.",
+    "open_night_prayer": "Buka Doa Malam →"
   },
   "Devocionario": {
     "morning_title": "Doa Pagi",
@@ -327,7 +388,21 @@
     "altar_devotions_title": "Devosi Altarku",
     "altar_devotions_subtitle": "Dua pelindung suci yang dihormati pada Triptik Altar pribadi Anda.",
     "patron_saint_label": "Santo Pelindung",
-    "marian_devotion_label": "Gelar Bunda Maria"
+    "marian_devotion_label": "Gelar Bunda Maria",
+    "altar_btn": "Altar",
+    "save_routine": "Simpan Rutinitas",
+    "customize_routine": "Sesuaikan Rutinitas Doa",
+    "choral_accompanied_mode": "Mode Iringan Paduan Suara",
+    "know_custody": "Kenali Penjagaan Altar",
+    "font_size_label": "Ukuran huruf:",
+    "prayer_lang_label": "Bahasa Doa:",
+    "latin_badge": "LATIN",
+    "psalms_refuge_title": "5 Mazmur Penghiburan, Perlindungan & Naungan",
+    "liturgical_antiphon": "Antifon Liturgis",
+    "conclude_psalms": "Akhiri Mazmur Perlindungan",
+    "conclude_liturgy": "Akhiri Doa Liturgis",
+    "back_to_altar": "Kembali ke Altar",
+    "explore_saints_link": "Jelajahi lebih banyak doa di Kalender Santo →"
   },
   "Legal": {
     "title": "Ketentuan, Privasi & Pemeliharaan",
@@ -371,7 +446,10 @@
     "stewardship_p3_title": "Perlakuan Pajak dan Sanggahan:",
     "stewardship_p3_desc": "Karena LumenPax merupakan proyek teknologi mandiri, kontribusi Penjaga tidak termasuk sumbangan yang dapat mengurangi pajak secara hukum di bawah rezim badan amal resmi, kecuali dinyatakan secara eksplisit di yurisdiksi tertentu.",
     "stewardship_p4_title": "Akses Gratis Universal:",
-    "stewardship_p4_desc": "Akses ke Altar, Rosario Suci lengkap dengan audio paduan suara, Kalender Orang Kudus dinamis, doa-doa katekismus, dan intensi komunitas adalah dan akan selalu 100% gratis tanpa hambatan ekonomi bagi setiap umat beriman di seluruh dunia."
+    "stewardship_p4_desc": "Akses ke Altar, Rosario Suci lengkap dengan audio paduan suara, Kalender Orang Kudus dinamis, doa-doa katekismus, dan intensi komunitas adalah dan akan selalu 100% gratis tanpa hambatan ekonomi bagi setiap umat beriman di seluruh dunia.",
+    "header_subtitle": "LumenPax — Transparansi Liturgis",
+    "terms_community_title": "Kepedulian Bersama atas Kedamaian Tempat Suci:",
+    "terms_community_desc": "Untuk menjaga kekhusyukan umat, setiap kartu publik dilengkapi tombol laporan komunitas yang bijaksana (⚑ Laporkan). Jika sebuah permohonan menerima 3 laporan, permohonan itu disembunyikan sementara dari dinding publik hingga ditinjau oleh tim pengelola pusat."
   },
   "Settings": {
     "theme": "Terang & Teduh",
@@ -385,6 +463,89 @@
     "sync_modal_badge": "LumenPax • Sinkronisasi Tanpa Akun",
     "retreat_mode_title": "Mode Retret & Perlindungan Lokal",
     "retreat_fullscreen_btn": "Mode Retret",
-    "retreat_fullscreen_exit": "Keluar Mode Retret"
+    "retreat_fullscreen_exit": "Keluar Mode Retret",
+    "modal_title": "Bahasa & Lingkungan Altar",
+    "language_subtitle": "Menerjemahkan antarmuka tempat suci (15 bahasa) dan tombol liturgi Latin",
+    "live_15_badge": "15 bahasa hidup",
+    "latin_liturgical_badge": "Bahasa Latin Liturgis",
+    "lang_interface_title": "Bahasa Tempat Suci",
+    "lang_interface_subtitle": "Antarmuka dan doa dalam 15 bahasa",
+    "lang_interface_notice": "Pilih bahasa untuk seluruh aplikasi, tombol, Injil, Rosario, dan Devosi.",
+    "lang_latin_info": "Bahasa Latin Gerejawi diaktifkan di dalam Rosario Suci dan Devosi melalui tombol LITURGI / LATIN, menjaga teks suci aslinya.",
+    "parish_role_badge": "Pelayanan Imam • Kunci Paroki",
+    "custodian_role_badge": "Penjaga Altar Aktif",
+    "guest_role_badge": "Altar dalam Persekutuan Paroki",
+    "unlinked_success": "Altar dilepaskan dari kunci di perangkat ini."
+  },
+  "Accessibility": {
+    "close_dialog": "Tutup dialog"
+  },
+  "Search": {
+    "searching": "Mencari...",
+    "result_singular": "hasil",
+    "result_plural": "hasil",
+    "clear": "Bersihkan",
+    "clear_title": "Bersihkan pencarian dan filter"
+  },
+  "Share": {
+    "share_cause": "Bagikan Intensi",
+    "default_fallback_message": "Bergabunglah dalam doa kami di LumenPax — Tempat Suci Digital Katolik.",
+    "copied": "Disalin",
+    "copy": "Salin",
+    "qr_subtitle_default": "Pindai dengan kamera ponsel Anda atau cetak untuk komunitas paroki Anda",
+    "qr_badge_default": "LumenPax • Kode Liturgis",
+    "qr_generating": "Membuat QR...",
+    "qr_copy_title": "Salin tautan",
+    "qr_download_svg": "Unduh SVG",
+    "qr_print_poster": "Cetak Poster"
+  },
+  "Confession": {
+    "badge": "Sakramen Pengampunan",
+    "tab_commandments": "10 Perintah Allah",
+    "tab_steps": "5 Langkah",
+    "tab_contrition": "Doa Tobat",
+    "instruction": "Ketuk setiap poin yang diperiksa untuk mengingatnya di hadapan bapa pengakuan:",
+    "clear_selection": "Hapus pilihan",
+    "pray_contrition_btn": "Doakan Doa Tobat",
+    "close_aria": "Tutup persiapan pengakuan dosa"
+  },
+  "Liturgy": {
+    "title": "Kalender Liturgi",
+    "optional_memorial": "Peringatan Fakultatif:",
+    "week_label": "Pekan",
+    "liturgical_color": "Warna Liturgi",
+    "live_liturgy_title": "Menghidupi Liturgi di LumenPax",
+    "synced_note": "Disinkronkan dengan Kalender Romawi Gereja Katolik universal.",
+    "close_btn": "Amin • Tutup"
+  },
+  "DailyStatus": {
+    "word_of_god_pause": "SABDA ALLAH • JEDA DAMAI",
+    "gospel_of_day_header": "INJIL HARI INI",
+    "word_and_life": "SABDA DAN HIDUP HARI INI",
+    "jaculatory_header": "DOA SINGKAT LITURGIS • INVOCATIO",
+    "language_label": "BAHASA",
+    "active_vigil_header": "JAGA DOA SAYA • CAHAYA ALTAR",
+    "constant_prayer_for": "DALAM DOA TAK HENTI UNTUK:",
+    "vigil_peace_home": "DOA DAN DAMAI DI RUMAH",
+    "prayer_chain_communion": "RANTAI DOA • PERSEKUTUAN KATOLIK",
+    "no_prayer_forgotten": "TAK ADA DOA YANG DILUPAKAN",
+    "pray_today_btn": "BERDOA HARI INI",
+    "share_error": "Tidak dapat membagikan langsung; silakan coba unduh gambar."
+  },
+  "Invitation": {
+    "meta_title": "Undangan Persaudaraan Penjaga Altar | LumenPax",
+    "meta_description": "Anda diundang untuk menjaga altar Katolik pribadi Anda dengan akses penuh dan tanpa akun.",
+    "badge": "Undangan Persaudaraan",
+    "hero_title": "Seseorang yang dekat ingin berbagi cahaya Altar ini dengan Anda",
+    "hero_subtitle": "Anda telah menerima Kunci Penjaga untuk berdoa dalam keheningan, tanpa iklan atau gangguan.",
+    "no_account_note": "Tanpa akun atau kata sandi. Semua tersimpan di perangkat Anda.",
+    "benefit_1": "Audio Paduan Suara berkelanjutan & Latin liturgis",
+    "benefit_2": "Lilin Abadi & Novena Terpandu",
+    "benefit_3": "Kapel keluarga & Kalender Santo lengkap",
+    "accept_btn": "Terima Kunci & Masuk ke Altar",
+    "invalid_or_expired": "Undangan tidak valid atau kedaluwarsa. Anda tetap dapat masuk ke Tempat Suci dengan bebas.",
+    "redeeming": "Mengaktifkan kunci di Altar ini...",
+    "redeem_success": "Selamat datang! Altar Anda kini terhubung dalam persekutuan.",
+    "enter_sanctuary_btn": "Masuk ke Tempat Suci"
   }
 }

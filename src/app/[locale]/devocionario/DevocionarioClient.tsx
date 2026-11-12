@@ -251,6 +251,384 @@ const ROUTINE_SHORT_LABELS: Record<string, { morning: string; night: string; you
   la: { morning: "Mane", night: "Nox", youth: "Iuventus", psalms: "Psalmi" }
 };
 
+type DevocionarioExtraLocale = {
+  pauseChoralAudio: string;
+  prayChoralMode: string;
+  readingSettings: string;
+  reduceFont: string;
+  increaseFont: string;
+  pauseAudio: string;
+  playAudio: string;
+  toggleLatinPrayer: string;
+  toggleLatinPsalm: string;
+  psalmsToast: string;
+  prayerToast: string;
+  psalmsCompletedTitle: string;
+  prayerCompletedTitle: string;
+  psalmsCompletedDesc: string;
+  prayerCompletedDesc: string;
+  customizeMorningTitle: string;
+  customizeNightTitle: string;
+  customizeMorningDesc: string;
+  customizeNightDesc: string;
+  choralModalDesc: string;
+};
+
+const DEVOCIONARIO_UI_EXTRA: Record<string, DevocionarioExtraLocale> = {
+  es: {
+    pauseChoralAudio: "Pausar audio coral",
+    prayChoralMode: "Orar en modo coral acompañado",
+    readingSettings: "Ajustes de lectura y oraciones",
+    reduceFont: "Reducir letra",
+    increaseFont: "Aumentar letra",
+    pauseAudio: "Pausar audio",
+    playAudio: "Reproducir audio litúrgico",
+    toggleLatinPrayer: "Alternar latín para esta oración",
+    toggleLatinPsalm: "Alternar latín para este salmo",
+    psalmsToast: "Salmos de Refugio completados. Bajo el amparo del Altísimo estás seguro.",
+    prayerToast: "Oración consagrada en el Altar. La paz del Señor quede contigo.",
+    psalmsCompletedTitle: "Salmos de Refugio Completados",
+    prayerCompletedTitle: "Oración Consagrada en el Altar",
+    psalmsCompletedDesc: "Bajo sus alas encuentras tu refugio. El Señor es tu amparo y tu fortaleza hoy y siempre.",
+    prayerCompletedDesc: "La paz del Señor quede contigo. Tu día ha sido iluminado con la gracia de la oración.",
+    customizeMorningTitle: "Personalizar Rutina del Alba",
+    customizeNightTitle: "Personalizar Rutina del Ocaso",
+    customizeMorningDesc: "Activa o desactiva las oraciones que deseas incluir en tu devocionario de la mañana:",
+    customizeNightDesc: "Activa o desactiva las oraciones que deseas incluir en tu devocionario de la noche:",
+    choralModalDesc: "La oración coral en latín y lenguas vernáculas acompaña tu oración diaria como en un monasterio. Esta función está reservada para los Custodios de LumenPax.",
+  },
+  en: {
+    pauseChoralAudio: "Pause choral audio",
+    prayChoralMode: "Pray in choral accompanied mode",
+    readingSettings: "Reading and prayer settings",
+    reduceFont: "Decrease text size",
+    increaseFont: "Increase text size",
+    pauseAudio: "Pause audio",
+    playAudio: "Play liturgical audio",
+    toggleLatinPrayer: "Toggle Latin for this prayer",
+    toggleLatinPsalm: "Toggle Latin for this psalm",
+    psalmsToast: "Psalms of Refuge completed. Under the shelter of the Most High you are safe.",
+    prayerToast: "Prayer consecrated at the Altar. May the peace of the Lord remain with you.",
+    psalmsCompletedTitle: "Psalms of Refuge Completed",
+    prayerCompletedTitle: "Prayer Consecrated at the Altar",
+    psalmsCompletedDesc: "Under His wings you find your refuge. The Lord is your shelter and your strength today and always.",
+    prayerCompletedDesc: "May the peace of the Lord remain with you. Your day has been illuminated with the grace of prayer.",
+    customizeMorningTitle: "Customize Dawn Routine",
+    customizeNightTitle: "Customize Dusk Routine",
+    customizeMorningDesc: "Enable or disable the prayers you wish to include in your morning devotional:",
+    customizeNightDesc: "Enable or disable the prayers you wish to include in your night devotional:",
+    choralModalDesc: "Choral prayer in Latin and vernacular languages accompanies your daily prayer as in a monastery. This feature is reserved for LumenPax Custodians.",
+  },
+  pt: {
+    pauseChoralAudio: "Pausar áudio coral",
+    prayChoralMode: "Orar em modo coral acompanhado",
+    readingSettings: "Ajustes de leitura e orações",
+    reduceFont: "Diminuir letra",
+    increaseFont: "Aumentar letra",
+    pauseAudio: "Pausar áudio",
+    playAudio: "Reproduzir áudio litúrgico",
+    toggleLatinPrayer: "Alternar latim para esta oração",
+    toggleLatinPsalm: "Alternar latim para este salmo",
+    psalmsToast: "Salmos de Refúgio concluídos. Sob o amparo do Altíssimo estás seguro.",
+    prayerToast: "Oração consagrada no Altar. A paz do Senhor permaneça contigo.",
+    psalmsCompletedTitle: "Salmos de Refúgio Concluídos",
+    prayerCompletedTitle: "Oração Consagrada no Altar",
+    psalmsCompletedDesc: "Sob as Suas asas encontras refúgio. O Senhor é o teu amparo e a tua fortaleza hoje e sempre.",
+    prayerCompletedDesc: "A paz do Senhor permaneça contigo. O teu dia foi iluminado com a graça da oração.",
+    customizeMorningTitle: "Personalizar Rotina da Alvorada",
+    customizeNightTitle: "Personalizar Rotina do Ocaso",
+    customizeMorningDesc: "Ativa ou desativa as orações que desejas incluir no teu devocionário da manhã:",
+    customizeNightDesc: "Ativa ou desativa as orações que desejas incluir no teu devocionário da noite:",
+    choralModalDesc: "A oração coral em latim e línguas vernáculas acompanha a tua oração diária como num mosteiro. Esta função está reservada aos Custódios da LumenPax.",
+  },
+  it: {
+    pauseChoralAudio: "Metti in pausa audio corale",
+    prayChoralMode: "Prega in modalità corale accompagnata",
+    readingSettings: "Impostazioni di lettura e preghiera",
+    reduceFont: "Riduci carattere",
+    increaseFont: "Aumenta carattere",
+    pauseAudio: "Metti in pausa audio",
+    playAudio: "Riproduci audio liturgico",
+    toggleLatinPrayer: "Attiva/disattiva il latino per questa preghiera",
+    toggleLatinPsalm: "Attiva/disattiva il latino per questo salmo",
+    psalmsToast: "Salmi di Rifugio completati. Sotto il riparo dell'Altissimo sei al sicuro.",
+    prayerToast: "Preghiera consacrata all'Altare. La pace del Signore rimanga con te.",
+    psalmsCompletedTitle: "Salmi di Rifugio Completati",
+    prayerCompletedTitle: "Preghiera Consacrata all'Altare",
+    psalmsCompletedDesc: "Sotto le Sue ali trovi il tuo rifugio. Il Signore è il tuo riparo e la tua forza oggi e sempre.",
+    prayerCompletedDesc: "La pace del Signore rimanga con te. La tua giornata è stata illuminata dalla grazia della preghiera.",
+    customizeMorningTitle: "Personalizza Routine dell'Alba",
+    customizeNightTitle: "Personalizza Routine del Tramonto",
+    customizeMorningDesc: "Attiva o disattiva le preghiere che desideri includere nel tuo devocionario del mattino:",
+    customizeNightDesc: "Attiva o disattiva le preghiere che desideri includere nel tuo devocionario della sera:",
+    choralModalDesc: "La preghiera corale in latino e nelle lingue vernacolari accompagna la tua preghiera quotidiana come in un monastero. Questa funzione è riservata ai Custodi di LumenPax.",
+  },
+  fr: {
+    pauseChoralAudio: "Mettre en pause l'audio choral",
+    prayChoralMode: "Prier en mode choral accompagné",
+    readingSettings: "Paramètres de lecture et de prière",
+    reduceFont: "Réduire la taille",
+    increaseFont: "Augmenter la taille",
+    pauseAudio: "Mettre en pause l'audio",
+    playAudio: "Lire l'audio liturgique",
+    toggleLatinPrayer: "Basculer le latin pour cette prière",
+    toggleLatinPsalm: "Basculer le latin pour ce psaume",
+    psalmsToast: "Psaumes de Refuge achevés. Sous la protection du Très-Haut tu es en sécurité.",
+    prayerToast: "Prière consacrée à l'Autel. Que la paix du Seigneur demeure avec toi.",
+    psalmsCompletedTitle: "Psaumes de Refuge Achevés",
+    prayerCompletedTitle: "Prière Consacrée à l'Autel",
+    psalmsCompletedDesc: "Sous Ses ailes tu trouves ton refuge. Le Seigneur est ton abri et ta force aujourd'hui et toujours.",
+    prayerCompletedDesc: "Que la paix du Seigneur demeure avec toi. Ta journée a été illuminée par la grâce de la prière.",
+    customizeMorningTitle: "Personnaliser la Routine de l'Aube",
+    customizeNightTitle: "Personnaliser la Routine du Soir",
+    customizeMorningDesc: "Active ou désactive les prières que tu souhaites inclure dans ton recueil du matin :",
+    customizeNightDesc: "Active ou désactive les prières que tu souhaites inclure dans ton recueil du soir :",
+    choralModalDesc: "La prière chorale en latin et en langues vernaculaires accompagne votre prière quotidienne comme dans un monastère. Cette fonction est réservée aux Gardiens de LumenPax.",
+  },
+  de: {
+    pauseChoralAudio: "Choraudio pausieren",
+    prayChoralMode: "Im begleiteten Chormodus beten",
+    readingSettings: "Lese- und Gebetseinstellungen",
+    reduceFont: "Schrift verkleinern",
+    increaseFont: "Schrift vergrößern",
+    pauseAudio: "Audio pausieren",
+    playAudio: "Liturgisches Audio abspielen",
+    toggleLatinPrayer: "Latein für dieses Gebet umschalten",
+    toggleLatinPsalm: "Latein für diesen Psalm umschalten",
+    psalmsToast: "Schutzpsalmen vollendet. Unter dem Schirm des Höchsten bist du geborgen.",
+    prayerToast: "Gebet am Altar geweiht. Der Friede des Herrn bleibe mit dir.",
+    psalmsCompletedTitle: "Schutzpsalmen Vollendet",
+    prayerCompletedTitle: "Gebet am Altar Geweiht",
+    psalmsCompletedDesc: "Unter Seinen Flügeln findest du Zuflucht. Der Herr ist dein Schutz und deine Stärke heute und allezeit.",
+    prayerCompletedDesc: "Der Friede des Herrn bleibe mit dir. Dein Tag wurde durch die Gnade des Gebets erleuchtet.",
+    customizeMorningTitle: "Morgenroutine Anpassen",
+    customizeNightTitle: "Abendroutine Anpassen",
+    customizeMorningDesc: "Aktiviere oder deaktiviere die Gebete für dein Morgengebetsbuch:",
+    customizeNightDesc: "Aktiviere oder deaktiviere die Gebete für dein Abendgebetsbuch:",
+    choralModalDesc: "Das Chorgebet auf Latein und in der Landessprache begleitet dein tägliches Gebet wie in einem Kloster. Diese Funktion ist den Hütern von LumenPax vorbehalten.",
+  },
+  pl: {
+    pauseChoralAudio: "Wstrzymaj dźwięk chóralny",
+    prayChoralMode: "Módl się w trybie chóralnym",
+    readingSettings: "Ustawienia czytania i modlitw",
+    reduceFont: "Zmniejsz czcionkę",
+    increaseFont: "Zwiększ czcionkę",
+    pauseAudio: "Wstrzymaj audio",
+    playAudio: "Odtwórz audio liturgiczne",
+    toggleLatinPrayer: "Przełącz łacinę dla tej modlitwy",
+    toggleLatinPsalm: "Przełącz łacinę dla tego psalmu",
+    psalmsToast: "Psalmy Opieki ukończone. Pod opieką Najwyższego jesteś bezpieczny.",
+    prayerToast: "Modlitwa złożona na Ołtarzu. Pokój Pański niech pozostanie z Tobą.",
+    psalmsCompletedTitle: "Psalmy Opieki Ukończone",
+    prayerCompletedTitle: "Modlitwa Złożona na Ołtarzu",
+    psalmsCompletedDesc: "Pod Jego skrzydłami znajdujesz schronienie. Pan jest Twoją ucieczką i mocą dziś i na wieki.",
+    prayerCompletedDesc: "Pokój Pański niech pozostanie z Tobą. Twój dzień został rozjaśniony łaską modlitwy.",
+    customizeMorningTitle: "Dostosuj Modlitwę Poranną",
+    customizeNightTitle: "Dostosuj Modlitwę Wieczorną",
+    customizeMorningDesc: "Włącz lub wyłącz modlitwy w Twoim modlitewniku porannym:",
+    customizeNightDesc: "Włącz lub wyłącz modlitwy w Twoim modlitewniku wieczornym:",
+    choralModalDesc: "Modlitwa chóralna po łacinie i w językach narodowych towarzyszy Twojej codziennej modlitwie jak w klasztorze. Ta funkcja jest zarezerwowana dla Kustoszy LumenPax.",
+  },
+  hr: {
+    pauseChoralAudio: "Pauziraj koralni zvuk",
+    prayChoralMode: "Moli u koralnom praćenom načinu",
+    readingSettings: "Postavke čitanja i molitava",
+    reduceFont: "Smanji slova",
+    increaseFont: "Povećaj slova",
+    pauseAudio: "Pauziraj zvuk",
+    playAudio: "Reproduciraj liturgijski zvuk",
+    toggleLatinPrayer: "Prebaci latinski za ovu molitvu",
+    toggleLatinPsalm: "Prebaci latinski za ovaj psalam",
+    psalmsToast: "Psalmi utočišta završeni. Pod okriljem Svevišnjega siguran si.",
+    prayerToast: "Molitva posvećena na Oltaru. Mir Gospodnji neka ostane s tobom.",
+    psalmsCompletedTitle: "Psalmi Utočišta Završeni",
+    prayerCompletedTitle: "Molitva Posvećena na Oltaru",
+    psalmsCompletedDesc: "Pod Njegovim krilima nalaziš utočište. Gospodin je tvoja zaštita i snaga danas i zauvijek.",
+    prayerCompletedDesc: "Mir Gospodnji neka ostane s tobom. Tvoj je dan obasjan milošću molitve.",
+    customizeMorningTitle: "Prilagodi Jutarnju Rutinu",
+    customizeNightTitle: "Prilagodi Večernju Rutinu",
+    customizeMorningDesc: "Uključi ili isključi molitve u svom jutarnjem molitveniku:",
+    customizeNightDesc: "Uključi ili isključi molitve u svom večernjem molitveniku:",
+    choralModalDesc: "Koralna molitva na latinskom i narodnim jezicima prati tvoju svakodnevnu molitvu kao u samostanu. Ova je značajka rezervirana za Čuvare LumenPaxa.",
+  },
+  tl: {
+    pauseChoralAudio: "I-pause ang koral na audio",
+    prayChoralMode: "Magdasal sa koral na mode",
+    readingSettings: "Mga setting ng pagbasa at panalangin",
+    reduceFont: "Paliitin ang titik",
+    increaseFont: "Palakihin ang titik",
+    pauseAudio: "I-pause ang audio",
+    playAudio: "I-play ang liturhikal na audio",
+    toggleLatinPrayer: "Ilipat sa Latin para sa panalanging ito",
+    toggleLatinPsalm: "Ilipat sa Latin para sa salmong ito",
+    psalmsToast: "Natapos ang mga Salmo ng Kanlungan. Sa lilim ng Kataas-taasan ikaw ay ligtas.",
+    prayerToast: "Panalanging inialay sa Altar. Sumaiyo nawa ang kapayapaan ng Panginoon.",
+    psalmsCompletedTitle: "Natapos ang mga Salmo ng Kanlungan",
+    prayerCompletedTitle: "Panalanging Inialay sa Altar",
+    psalmsCompletedDesc: "Sa ilalim ng Kanyang mga pakpak matatagpuan mo ang iyong kanlungan. Ang Panginoon ang iyong lakas ngayon at kailanman.",
+    prayerCompletedDesc: "Sumaiyo nawa ang kapayapaan ng Panginoon. Naliwanagan ang iyong araw sa biyaya ng panalangin.",
+    customizeMorningTitle: "I-customize ang Panalangin sa Bukang-Liwayway",
+    customizeNightTitle: "I-customize ang Panalangin sa Takipsilim",
+    customizeMorningDesc: "Piliin ang mga panalanging nais mong isama sa iyong debosyonal sa umaga:",
+    customizeNightDesc: "Piliin ang mga panalanging nais mong isama sa iyong debosyonal sa gabi:",
+    choralModalDesc: "Ang koral na panalangin sa Latin at mga katutubong wika ay kasama mo sa araw-araw tulad ng sa monasteryo. Nakalaan ang tampok na ito para sa mga Tagapag-alaga ng LumenPax.",
+  },
+  id: {
+    pauseChoralAudio: "Jeda audio paduan suara",
+    prayChoralMode: "Berdoa dalam mode koral",
+    readingSettings: "Pengaturan bacaan dan doa",
+    reduceFont: "Perkecil huruf",
+    increaseFont: "Perbesar huruf",
+    pauseAudio: "Jeda audio",
+    playAudio: "Putar audio liturgis",
+    toggleLatinPrayer: "Alihkan bahasa Latin untuk doa ini",
+    toggleLatinPsalm: "Alihkan bahasa Latin untuk mazmur ini",
+    psalmsToast: "Mazmur Perlindungan selesai. Dalam lindungan Yang Mahatinggi engkau aman.",
+    prayerToast: "Doa dikuduskan di Altar. Damai Tuhan menyertaimu.",
+    psalmsCompletedTitle: "Mazmur Perlindungan Selesai",
+    prayerCompletedTitle: "Doa Dikuduskan di Altar",
+    psalmsCompletedDesc: "Di bawah naungan sayap-Nya engkau mendapat perlindungan. Tuhan adalah benteng dan kekuatanmu hari ini dan selamanya.",
+    prayerCompletedDesc: "Damai Tuhan menyertaimu. Harimu telah diterangi oleh rahmat doa.",
+    customizeMorningTitle: "Sesuaikan Rutinitas Fajar",
+    customizeNightTitle: "Sesuaikan Rutinitas Senja",
+    customizeMorningDesc: "Aktifkan atau nonaktifkan doa untuk buku devosi pagimu:",
+    customizeNightDesc: "Aktifkan atau nonaktifkan doa untuk buku devosi malammu:",
+    choralModalDesc: "Doa koral dalam bahasa Latin dan bahasa daerah menemani doa harianmu seperti di biara. Fitur ini khusus bagi Para Penjaga LumenPax.",
+  },
+  vi: {
+    pauseChoralAudio: "Tạm dừng âm thanh đồng ca",
+    prayChoralMode: "Cầu nguyện theo chế độ đồng ca",
+    readingSettings: "Cài đặt đọc và kinh nguyện",
+    reduceFont: "Thu nhỏ chữ",
+    increaseFont: "Phóng to chữ",
+    pauseAudio: "Tạm dừng âm thanh",
+    playAudio: "Phát âm thanh phụng vụ",
+    toggleLatinPrayer: "Chuyển tiếng Latinh cho kinh này",
+    toggleLatinPsalm: "Chuyển tiếng Latinh cho thánh vịnh này",
+    psalmsToast: "Hoàn thành Thánh Vịnh Ẩn Náu. Dưới bóng Đấng Tối Cao bạn được bình an.",
+    prayerToast: "Lời nguyện đã được dâng lên Bàn Thờ. Bình an của Chúa ở cùng bạn.",
+    psalmsCompletedTitle: "Hoàn Thành Thánh Vịnh Ẩn Náu",
+    prayerCompletedTitle: "Lời Nguyện Đã Dâng Lên Bàn Thờ",
+    psalmsCompletedDesc: "Dưới cánh Người bạn tìm thấy nơi ẩn náu. Chúa là nơi nương tựa và sức mạnh của bạn hôm nay và mãi mãi.",
+    prayerCompletedDesc: "Bình an của Chúa ở cùng bạn. Ngày của bạn đã được soi sáng bởi ơn cầu nguyện.",
+    customizeMorningTitle: "Tùy Chỉnh Kinh Sáng",
+    customizeNightTitle: "Tùy Chỉnh Kinh Tối",
+    customizeMorningDesc: "Bật hoặc tắt các kinh bạn muốn đưa vào giờ kinh buổi sáng:",
+    customizeNightDesc: "Bật hoặc tắt các kinh bạn muốn đưa vào giờ kinh buổi tối:",
+    choralModalDesc: "Kinh đồng ca bằng tiếng Latinh và tiếng bản ngữ đồng hành cùng giờ cầu nguyện mỗi ngày như tại đan viện. Tính năng này dành riêng cho các Vị Bảo Quản LumenPax.",
+  },
+  ko: {
+    pauseChoralAudio: "합창 오디오 일시정지",
+    prayChoralMode: "합창 동반 모드로 기도하기",
+    readingSettings: "읽기 및 기도 설정",
+    reduceFont: "글자 작게",
+    increaseFont: "글자 크게",
+    pauseAudio: "오디오 일시정지",
+    playAudio: "전례 오디오 재생",
+    toggleLatinPrayer: "이 기도의 라틴어 전환",
+    toggleLatinPsalm: "이 시편의 라틴어 전환",
+    psalmsToast: "피난처의 시편을 마쳤습니다. 지극히 높으신 분의 보호 아래 안전합니다.",
+    prayerToast: "제대에 기도를 봉헌했습니다. 주님의 평화가 함께하시기를 바랍니다.",
+    psalmsCompletedTitle: "피난처의 시편 완료",
+    prayerCompletedTitle: "제대에 봉헌된 기도",
+    psalmsCompletedDesc: "주님의 날개 아래에서 피난처를 찾습니다. 주님은 오늘도 영원히 당신의 보호자요 힘이십니다.",
+    prayerCompletedDesc: "주님의 평화가 함께하시기를. 기도의 은총이 당신의 하루를 비추었습니다.",
+    customizeMorningTitle: "새벽 기도 루틴 설정",
+    customizeNightTitle: "저녁 기도 루틴 설정",
+    customizeMorningDesc: "아침 기도서에 포함할 기도를 선택하세요:",
+    customizeNightDesc: "저녁 기도서에 포함할 기도를 선택하세요:",
+    choralModalDesc: "라틴어와 자국어 합창 기도가 수도원처럼 매일의 기도에 함께합니다. 이 기능은 LumenPax 수호자 전용입니다.",
+  },
+  ml: {
+    pauseChoralAudio: "കോറൽ ഓഡിയോ താൽക്കാലികമായി നിർത്തുക",
+    prayChoralMode: "കോറൽ മോഡിൽ പ്രാർത്ഥിക്കുക",
+    readingSettings: "വായനയും പ്രാർത്ഥനാ ക്രമീകരണങ്ങളും",
+    reduceFont: "അക്ഷരം ചെറുതാക്കുക",
+    increaseFont: "അക്ഷരം വലുതാക്കുക",
+    pauseAudio: "ഓഡിയോ താൽക്കാലികമായി നിർത്തുക",
+    playAudio: "ആരാധനാക്രമ ഓഡിയോ കേൾക്കുക",
+    toggleLatinPrayer: "ഈ പ്രാർത്ഥനയ്ക്ക് ലത്തീൻ മാറ്റുക",
+    toggleLatinPsalm: "ഈ സങ്കീർത്തനത്തിന് ലത്തീൻ മാറ്റുക",
+    psalmsToast: "അഭയ സങ്കീർത്തനങ്ങൾ പൂർത്തിയായി. അത്യുന്നതന്റെ തണലിൽ നിങ്ങൾ സുരക്ഷിതനാണ്.",
+    prayerToast: "ബലിപീഠത്തിൽ പ്രാർത്ഥന സമർപ്പിച്ചു. കർത്താവിന്റെ സമാധാനം നിങ്ങളോടുകൂടെയുണ്ടാകട്ടെ.",
+    psalmsCompletedTitle: "അഭയ സങ്കീർത്തനങ്ങൾ പൂർത്തിയായി",
+    prayerCompletedTitle: "ബലിപീഠത്തിൽ സമർപ്പിച്ച പ്രാർത്ഥന",
+    psalmsCompletedDesc: "അവിടുത്തെ ചിറകുകൾക്കു കീഴിൽ നിങ്ങൾ അഭയം കണ്ടെത്തുന്നു. ഇന്നും എന്നും കർത്താവ് നിങ്ങളുടെ ശരണവും ബലവുമാണ്.",
+    prayerCompletedDesc: "കർത്താവിന്റെ സമാധാനം നിങ്ങളോടുകൂടെയുണ്ടാകട്ടെ. പ്രാർത്ഥനയുടെ കൃപയാൽ നിങ്ങളുടെ ദിനം പ്രകാശിതമായിരിക്കുന്നു.",
+    customizeMorningTitle: "പ്രഭാത പ്രാർത്ഥന ക്രമീകരിക്കുക",
+    customizeNightTitle: "രാത്രി പ്രാർത്ഥന ക്രമീകരിക്കുക",
+    customizeMorningDesc: "നിങ്ങളുടെ പ്രഭാത പ്രാർത്ഥനയിൽ ഉൾപ്പെടുത്തേണ്ട പ്രാർത്ഥനകൾ തിരഞ്ഞെടുക്കുക:",
+    customizeNightDesc: "നിങ്ങളുടെ രാത്രി പ്രാർത്ഥനയിൽ ഉൾപ്പെടുത്തേണ്ട പ്രാർത്ഥനകൾ തിരഞ്ഞെടുക്കുക:",
+    choralModalDesc: "ഒരു ആശ്രമത്തിലെന്നപോലെ ലത്തീനിലും പ്രാദേശിക ഭാഷകളിലുമുള്ള കോറൽ പ്രാർത്ഥന നിങ്ങളുടെ ദൈനംദിന പ്രാർത്ഥനയ്ക്ക് കൂട്ടാകുന്നു. ഈ സൗകര്യം LumenPax സംരക്ഷകർക്കായി നീക്കിവച്ചിരിക്കുന്നു.",
+  },
+  sw: {
+    pauseChoralAudio: "Simamisha sauti ya kwaya",
+    prayChoralMode: "Sali katika hali ya kwaya",
+    readingSettings: "Mipangilio ya kusoma na sala",
+    reduceFont: "Punguza maandishi",
+    increaseFont: "Kuza maandishi",
+    pauseAudio: "Simamisha sauti",
+    playAudio: "Cheza sauti ya liturujia",
+    toggleLatinPrayer: "Badilisha Kilatini kwa sala hii",
+    toggleLatinPsalm: "Badilisha Kilatini kwa zaburi hii",
+    psalmsToast: "Zaburi za Kimbilio zimekamilika. Chini ya ulinzi wa Aliye Juu uko salama.",
+    prayerToast: "Sala imewekwa wakfu kwenye Altare. Amani ya Bwana ibaki nawe.",
+    psalmsCompletedTitle: "Zaburi za Kimbilio Zimekamilika",
+    prayerCompletedTitle: "Sala Imewekwa Wakfu Altareni",
+    psalmsCompletedDesc: "Chini ya mbawa Zake unapata kimbilio lako. Bwana ni msaada wako na nguvu yako leo na daima.",
+    prayerCompletedDesc: "Amani ya Bwana ibaki nawe. Siku yako imeangazwa kwa neema ya sala.",
+    customizeMorningTitle: "Badilisha Ratiba ya Alfajiri",
+    customizeNightTitle: "Badilisha Ratiba ya Jioni",
+    customizeMorningDesc: "Washa au zima sala unazotaka kujumuisha katika kitabu chako cha asubuhi:",
+    customizeNightDesc: "Washa au zima sala unazotaka kujumuisha katika kitabu chako cha usiku:",
+    choralModalDesc: "Sala ya kwaya kwa Kilatini na lugha za kawaida huambatana na sala yako ya kila siku kama katika monasteri. Kipengele hiki kimetengwa kwa Walinzi wa LumenPax.",
+  },
+  ht: {
+    pauseChoralAudio: "Mete odyo koral la sou poz",
+    prayChoralMode: "Priye nan mòd koral akonpaye",
+    readingSettings: "Paramèt lekti ak lapriyè",
+    reduceFont: "Redwi gwosè lèt",
+    increaseFont: "Ogmante gwosè lèt",
+    pauseAudio: "Mete odyo sou poz",
+    playAudio: "Jwe odyo litijik",
+    toggleLatinPrayer: "Chanje laten pou lapriyè sa a",
+    toggleLatinPsalm: "Chanje laten pou sòm sa a",
+    psalmsToast: "Sòm Refij yo fini. Anba pwoteksyon Sila a ki Anwo nèt la ou an sekirite.",
+    prayerToast: "Lapriyè konsakre sou Lotèl la. Lapè Granmèt la rete avèk ou.",
+    psalmsCompletedTitle: "Sòm Refij yo Fini",
+    prayerCompletedTitle: "Lapriyè Konsakre sou Lotèl la",
+    psalmsCompletedDesc: "Anba zèl Li ou jwenn refij ou. Granmèt la se pwoteksyon ou ak fòs ou jodi a ak tout tan.",
+    prayerCompletedDesc: "Lapè Granmèt la rete avèk ou. Jounen ou klere ak gras lapriyè a.",
+    customizeMorningTitle: "Pèsonalize Woutin Maten",
+    customizeNightTitle: "Pèsonalize Woutin Aswè",
+    customizeMorningDesc: "Aktive oswa dezaktive lapriyè ou vle mete nan devosyonèl maten ou:",
+    customizeNightDesc: "Aktive oswa dezaktive lapriyè ou vle mete nan devosyonèl aswè ou:",
+    choralModalDesc: "Lapriyè koral an laten ak nan lang kouran akonpaye lapriyè chak jou ou tankou nan yon monastè. Fonksyon sa a rezève pou Gadyen LumenPax yo.",
+  },
+  la: {
+    pauseChoralAudio: "Intermitte cantum choralem",
+    prayChoralMode: "Ora cum cantu chorali",
+    readingSettings: "Optiones lectionis et orationum",
+    reduceFont: "Minue litteras",
+    increaseFont: "Auge litteras",
+    pauseAudio: "Intermitte sonum",
+    playAudio: "Audi cantum liturgicum",
+    toggleLatinPrayer: "Commuta linguam Latinam huic orationi",
+    toggleLatinPsalm: "Commuta linguam Latinam huic psalmo",
+    psalmsToast: "Psalmi refugii completi sunt. In protectione Altissimi tutus es.",
+    prayerToast: "Oratio in Altari consecrata est. Pax Domini maneat tecum.",
+    psalmsCompletedTitle: "Psalmi Refugii Completi",
+    prayerCompletedTitle: "Oratio in Altari Consecrata",
+    psalmsCompletedDesc: "Sub alis Eius refugium invenis. Dominus est protector et fortitudo tua hodie et semper.",
+    prayerCompletedDesc: "Pax Domini maneat tecum. Dies tuus gratia orationis illuminatus est.",
+    customizeMorningTitle: "Ordina Orationes Matutinas",
+    customizeNightTitle: "Ordina Orationes Vespertinas",
+    customizeMorningDesc: "Elige orationes quas in devocionario matutino includere vis:",
+    customizeNightDesc: "Elige orationes quas in devocionario vespertino includere vis:",
+    choralModalDesc: "Oratio choralis Latine et vernacule orationem tuam cotidianam sicut in monasterio comitatur. Hoc munus Custodibus LumenPax reservatur.",
+  }
+};
+
 interface DevocionarioClientProps {
   locale: string;
   initialMode: DevocionarioRoutine;
@@ -262,7 +640,9 @@ export default function DevocionarioClient({
   initialMode = "morning",
   dict: _dict
 }: DevocionarioClientProps) {
-  void _dict;
+  const dDict = _dict?.Devocionario || {};
+  const aDict = _dict?.Accessibility || {};
+  const extra = DEVOCIONARIO_UI_EXTRA[locale] || DEVOCIONARIO_UI_EXTRA.es;
   const searchParams = useSearchParams();
   const turnoQuery = searchParams.get("turno");
 
@@ -519,6 +899,11 @@ export default function DevocionarioClient({
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
       }
+      if (typeof navigator !== "undefined" && "mediaSession" in navigator) {
+        try {
+          navigator.mediaSession.playbackState = "paused";
+        } catch {}
+      }
       return;
     }
 
@@ -683,6 +1068,33 @@ export default function DevocionarioClient({
     };
   }, [isPlayingAudio, currentAudioIndex, activePrayers, locale, globalLatin, latinOverrides, isMorning, texts, activeRoutine, isPrayerInLatin]);
 
+  // Limpieza total de audio y MediaSession al desmontar el Devocionario
+  useEffect(() => {
+    return () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {}
+      }
+      const audio = audioRef.current;
+      if (audio) {
+        audio.onended = null;
+        audio.onerror = null;
+        audio.pause();
+        audio.removeAttribute("src");
+        audio.src = "";
+      }
+      if (typeof navigator !== "undefined" && "mediaSession" in navigator) {
+        try {
+          navigator.mediaSession.metadata = null;
+          navigator.mediaSession.playbackState = "none";
+          navigator.mediaSession.setActionHandler("play", null);
+          navigator.mediaSession.setActionHandler("pause", null);
+        } catch {}
+      }
+    };
+  }, []);
+
   const handleToggleAccompanied = () => {
     setIsPlayingAudio((prev) => !prev);
   };
@@ -703,8 +1115,8 @@ export default function DevocionarioClient({
     markReminderDayCompleted(reminderId);
     setToastMessage(
       activeRoutine === "psalms"
-        ? "Salmos de Refugio completados. Bajo el amparo del Altísimo estás seguro."
-        : "Oración consagrada en el Altar. La paz del Señor quede contigo."
+        ? extra.psalmsToast
+        : extra.prayerToast
     );
     setTimeout(() => setToastMessage(null), 4000);
   };
@@ -747,16 +1159,16 @@ export default function DevocionarioClient({
           {/* Izquierda: Únicamente botón limpio de regreso */}
           <Link
             href={`/${locale}`}
-            className="flex items-center gap-1.5 text-xs font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] hover:opacity-80 transition-opacity px-2.5 py-1.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 shrink-0"
+            className="inline-flex items-center justify-center text-center gap-1.5 text-sm font-serif font-semibold text-[#78530D] dark:text-[#E5C158] hover:opacity-80 transition-opacity px-3 py-1.5 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/10 border border-[#78530D]/30 dark:border-[#D4AF37]/30 shrink-0"
           >
             <ChevronLeft size={16} />
-            <span>Altar</span>
+            <span>{dDict.altar_btn || "Altar"}</span>
           </Link>
 
           {/* Centro: Indicador numérico mínimo */}
           <div className="flex items-center justify-center">
             {activePrayers.length > 0 && (
-              <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] px-2.5 py-0.5 rounded-full bg-[#D4AF37]/10 border border-[#D4AF37]/25 inline-flex items-center justify-center text-center leading-none">
+              <span className="text-sm font-mono font-bold text-[#78530D] dark:text-[#E5C158] px-3 py-0.5 rounded-full bg-[#78530D]/10 dark:bg-[#D4AF37]/10 border border-[#78530D]/30 dark:border-[#D4AF37]/25 inline-flex items-center justify-center text-center leading-none">
                 {currentAudioIndex + 1} / {activePrayers.length}
               </span>
             )}
@@ -770,11 +1182,11 @@ export default function DevocionarioClient({
               onClick={handleToggleAccompanied}
               className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
                 isPlayingAudio
-                  ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37] animate-pulse shadow-sm"
-                  : "bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-black/10 dark:border-white/10 hover:text-[#D4AF37]"
+                  ? "bg-[#D4AF37] text-[#111113] border-[#D4AF37] animate-pulse shadow-sm"
+                  : "bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] border-black/15 dark:border-white/15 hover:text-[#78530D] dark:hover:text-[#E5C158]"
               }`}
-              title={isPlayingAudio ? "Pausar audio coral" : "Rezar en modo coral acompañado"}
-              aria-label={isPlayingAudio ? "Pausar audio coral" : "Rezar en modo coral acompañado"}
+              title={isPlayingAudio ? extra.pauseChoralAudio : extra.prayChoralMode}
+              aria-label={isPlayingAudio ? extra.pauseChoralAudio : extra.prayChoralMode}
             >
               {isPlayingAudio ? <Pause size={14} /> : <Headphones size={14} />}
             </button>
@@ -785,11 +1197,11 @@ export default function DevocionarioClient({
               onClick={() => setShowControlsDropdown(prev => !prev)}
               className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
                 showControlsDropdown
-                  ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37]"
-                  : "bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-black/10 dark:border-white/10 hover:text-[#D4AF37]"
+                  ? "bg-[#D4AF37] text-[#111113] border-[#D4AF37]"
+                  : "bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] border-black/15 dark:border-white/15 hover:text-[#78530D] dark:hover:text-[#E5C158]"
               }`}
-              title="Ajustes de lectura y oraciones"
-              aria-label="Ajustes de lectura y oraciones"
+              title={extra.readingSettings}
+              aria-label={extra.readingSettings}
               aria-expanded={showControlsDropdown}
             >
               <Settings2 size={14} />
@@ -797,17 +1209,17 @@ export default function DevocionarioClient({
 
             {/* Dropdown flotante */}
             {showControlsDropdown && (
-              <div className="absolute right-0 top-full mt-2 w-56 bg-[#FAF8F5] dark:bg-[#18181B] border border-[#D4AF37]/40 rounded-2xl p-3 shadow-2xl z-50 space-y-3 animate-in fade-in zoom-in-95">
+              <div className="absolute right-0 top-full mt-2 w-60 bg-[#FAF8F5] dark:bg-[#18181B] border border-[#78530D]/35 dark:border-[#D4AF37]/40 rounded-2xl p-3 shadow-2xl z-50 space-y-3 animate-in fade-in zoom-in-95">
                 {/* Tamaño de fuente */}
-                <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10 text-xs font-serif">
-                  <span className="text-zinc-700 dark:text-zinc-300">Tamaño de letra:</span>
+                <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10 text-sm font-serif">
+                  <span className="text-[#111113] dark:text-[#F4F4F5]">{dDict.font_size_label || "Tamaño de letra:"}</span>
                   <div className="flex items-center gap-1 bg-black/5 dark:bg-black/40 rounded-lg p-0.5 border border-black/10 dark:border-white/10">
                     <button
                       type="button"
                       onClick={() => handleFontSizeChange(-1)}
                       disabled={fontSizeLevel === 0}
-                      className="px-2 py-0.5 rounded text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 cursor-pointer"
-                      title="Reducir letra"
+                      className="px-2 py-0.5 rounded text-sm font-bold text-[#111113] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] disabled:opacity-30 cursor-pointer"
+                      title={extra.reduceFont}
                     >
                       A-
                     </button>
@@ -816,8 +1228,8 @@ export default function DevocionarioClient({
                       type="button"
                       onClick={() => handleFontSizeChange(1)}
                       disabled={fontSizeLevel === 3}
-                      className="px-2 py-0.5 rounded text-xs font-bold text-zinc-700 dark:text-zinc-300 hover:text-[#D4AF37] disabled:opacity-30 cursor-pointer"
-                      title="Aumentar letra"
+                      className="px-2 py-0.5 rounded text-sm font-bold text-[#111113] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] disabled:opacity-30 cursor-pointer"
+                      title={extra.increaseFont}
                     >
                       A+
                     </button>
@@ -825,8 +1237,8 @@ export default function DevocionarioClient({
                 </div>
 
                 {/* Alternador de Latín */}
-                <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10 text-xs font-serif">
-                  <span className="text-zinc-700 dark:text-zinc-300">Idioma Oraciones:</span>
+                <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10 text-sm font-serif">
+                  <span className="text-[#111113] dark:text-[#F4F4F5]">{dDict.prayer_lang_label || "Idioma Oraciones:"}</span>
                   <button
                     type="button"
                     onClick={() => {
@@ -835,11 +1247,11 @@ export default function DevocionarioClient({
                     }}
                     className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold tracking-wider transition-all cursor-pointer border ${
                       globalLatin
-                        ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37]"
-                        : "bg-black/5 dark:bg-black/40 border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white"
+                        ? "bg-[#D4AF37] text-[#111113] border-[#D4AF37]"
+                        : "bg-black/5 dark:bg-black/40 border-black/15 dark:border-white/15 text-[#111113] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#F4F4F5]"
                     }`}
                   >
-                    {globalLatin ? "LATÍN" : locale.toUpperCase()}
+                    {globalLatin ? (dDict.latin_badge || "LATÍN") : locale.toUpperCase()}
                   </button>
                 </div>
 
@@ -851,10 +1263,10 @@ export default function DevocionarioClient({
                       setShowConfigModal(true);
                       setShowControlsDropdown(false);
                     }}
-                    className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs font-serif font-bold transition-all cursor-pointer"
+                    className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 hover:bg-[#78530D]/20 dark:hover:bg-[#D4AF37]/25 text-[#78530D] dark:text-[#E5C158] text-sm font-serif font-bold transition-all cursor-pointer"
                   >
                     <span>{texts.configureBtn}</span>
-                    <Settings2 size={13} />
+                    <Settings2 size={14} />
                   </button>
                 )}
 
@@ -865,7 +1277,7 @@ export default function DevocionarioClient({
                     setShowControlsDropdown(false);
                     downloadPrayerCalendarIcs(locale);
                   }}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] text-xs font-serif transition-all cursor-pointer"
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#78530D]/10 dark:hover:bg-[#D4AF37]/15 text-[#111113] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] text-sm font-serif transition-all cursor-pointer"
                 >
                   <span>{CALENDAR_REMINDER_LABELS[locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
                 </button>
@@ -877,16 +1289,16 @@ export default function DevocionarioClient({
 
       {/* Título amplio de la rutina en el cuerpo (sin truncate) */}
       <div className="max-w-3xl lg:max-w-4xl mx-auto w-full px-4 pt-4 pb-1">
-        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight leading-tight">
+        <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#111113] dark:text-[#F4F4F5] tracking-tight leading-tight break-words">
           {activeRoutine === "psalms"
             ? ui(locale, 'refuge_psalms')
             : activeRoutine === "youth"
             ? (YOUTH_ROUTINE_LABELS[locale]?.title || YOUTH_ROUTINE_LABELS.es.title)
             : isMorning ? texts.morningTitle : texts.nightTitle}
         </h1>
-        <p className="text-xs sm:text-sm font-serif text-zinc-600 dark:text-zinc-400 mt-1">
+        <p className="text-sm sm:text-base font-serif text-[#3F3F46] dark:text-[#E4E4E7] mt-1 leading-relaxed">
           {activeRoutine === "psalms"
-            ? (locale === 'la' ? "Psalmi ad tutelam et fiduciam in Deo" : "5 Salmos de Consuelo, Amparo y Protección")
+            ? (locale === 'la' ? "Psalmi ad tutelam et fiduciam in Deo" : (dDict.psalms_refuge_title || "5 Salmos de Consuelo, Amparo y Protección"))
             : activeRoutine === "youth"
             ? (YOUTH_ROUTINE_LABELS[locale]?.subtitle || YOUTH_ROUTINE_LABELS.es.subtitle)
             : isMorning ? texts.morningSubtitle : texts.nightSubtitle}
@@ -901,57 +1313,57 @@ export default function DevocionarioClient({
           <button
             type="button"
             onClick={() => switchRoutine("morning")}
-            className={`py-2 px-1.5 sm:px-3 rounded-xl flex items-center justify-center gap-1 sm:gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:px-3 rounded-xl inline-flex items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug ${
               activeRoutine === "morning"
-                ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm"
-                : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/40 dark:border-[#D4AF37]/50 shadow-sm"
+                : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
             }`}
           >
-            <Sun size={14} className={activeRoutine === "morning" ? "text-amber-500 fill-amber-500/20 shrink-0" : "shrink-0"} />
-            <span className="hidden sm:inline">{texts.morningTitle}</span>
-            <span className="sm:hidden">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).morning}</span>
+            <Sun size={15} className={activeRoutine === "morning" ? "text-amber-600 dark:text-amber-400 fill-amber-500/20 shrink-0" : "shrink-0"} />
+            <span className="hidden sm:inline break-words">{texts.morningTitle}</span>
+            <span className="sm:hidden break-words">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).morning}</span>
           </button>
 
           <button
             type="button"
             onClick={() => switchRoutine("night")}
-            className={`py-2 px-1.5 sm:px-3 rounded-xl flex items-center justify-center gap-1 sm:gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:px-3 rounded-xl inline-flex items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug ${
               activeRoutine === "night"
-                ? "bg-[#FAF8F5] dark:bg-[#27272A] text-indigo-700 dark:text-indigo-300 border border-indigo-400/40 shadow-sm"
-                : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                ? "bg-[#FAF8F5] dark:bg-[#27272A] text-indigo-800 dark:text-indigo-300 border border-indigo-400/40 shadow-sm"
+                : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
             }`}
           >
-            <Moon size={14} className={activeRoutine === "night" ? "text-indigo-400 fill-indigo-400/20 shrink-0" : "shrink-0"} />
-            <span className="hidden sm:inline">{texts.nightTitle}</span>
-            <span className="sm:hidden">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).night}</span>
+            <Moon size={15} className={activeRoutine === "night" ? "text-indigo-600 dark:text-indigo-400 fill-indigo-400/20 shrink-0" : "shrink-0"} />
+            <span className="hidden sm:inline break-words">{texts.nightTitle}</span>
+            <span className="sm:hidden break-words">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).night}</span>
           </button>
 
           <button
             type="button"
             onClick={() => switchRoutine("youth")}
-            className={`py-2 px-1.5 sm:px-3 rounded-xl flex items-center justify-center gap-1 sm:gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:px-3 rounded-xl inline-flex items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug ${
               activeRoutine === "youth"
-                ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm"
-                : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/40 dark:border-[#D4AF37]/50 shadow-sm"
+                : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
             }`}
           >
-            <BookOpen size={14} className={activeRoutine === "youth" ? "text-[#D4AF37] fill-[#D4AF37]/20 shrink-0" : "shrink-0"} />
-            <span className="hidden sm:inline">{YOUTH_ROUTINE_LABELS[locale]?.tab || YOUTH_ROUTINE_LABELS.es.tab}</span>
-            <span className="sm:hidden">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).youth}</span>
+            <BookOpen size={15} className={activeRoutine === "youth" ? "text-[#78530D] dark:text-[#D4AF37] fill-[#D4AF37]/20 shrink-0" : "shrink-0"} />
+            <span className="hidden sm:inline break-words">{YOUTH_ROUTINE_LABELS[locale]?.tab || YOUTH_ROUTINE_LABELS.es.tab}</span>
+            <span className="sm:hidden break-words">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).youth}</span>
           </button>
 
           <button
             type="button"
             onClick={() => switchRoutine("psalms")}
-            className={`py-2 px-1.5 sm:px-3 rounded-xl flex items-center justify-center gap-1 sm:gap-1.5 font-serif font-bold text-xs transition-all cursor-pointer ${
+            className={`py-2.5 px-2 sm:px-3 rounded-xl inline-flex items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug ${
               activeRoutine === "psalms"
-                ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/50 shadow-sm"
-                : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/40 dark:border-[#D4AF37]/50 shadow-sm"
+                : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
             }`}
           >
-            <Shield size={14} className={activeRoutine === "psalms" ? "text-[#D4AF37] fill-[#D4AF37]/20 shrink-0" : "shrink-0"} />
-            <span className="hidden sm:inline">{ui(locale, 'refuge_psalms')}</span>
-            <span className="sm:hidden">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).psalms}</span>
+            <Shield size={15} className={activeRoutine === "psalms" ? "text-[#78530D] dark:text-[#D4AF37] fill-[#D4AF37]/20 shrink-0" : "shrink-0"} />
+            <span className="hidden sm:inline break-words">{ui(locale, 'refuge_psalms')}</span>
+            <span className="sm:hidden break-words">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).psalms}</span>
           </button>
         </div>
       </div>
@@ -961,20 +1373,20 @@ export default function DevocionarioClient({
         <button
           type="button"
           onClick={() => setShowConfessionModal(true)}
-          className="w-full p-3 rounded-2xl bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#D4AF37] transition-all flex items-center justify-between gap-3 shadow-xs cursor-pointer active:scale-98"
+          className="w-full p-3.5 rounded-2xl bg-[#78530D]/10 dark:bg-[#D4AF37]/10 hover:bg-[#78530D]/15 dark:hover:bg-[#D4AF37]/20 border border-[#78530D]/30 dark:border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] transition-all flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 shadow-xs cursor-pointer active:scale-98"
         >
-          <div className="flex items-center gap-2.5 text-left">
+          <div className="flex items-center gap-2.5 text-left min-w-0">
             <span className="text-xl shrink-0">🕊️</span>
-            <div>
-              <h4 className="font-serif font-bold text-xs sm:text-sm text-[#78540B] dark:text-[#D4AF37]">
+            <div className="min-w-0">
+              <h4 className="font-serif font-bold text-sm sm:text-base text-[#78530D] dark:text-[#E5C158] leading-snug">
                 {CONFESSION_BANNER_LABELS[locale]?.title || CONFESSION_BANNER_LABELS.es.title}
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-sans mt-0.5">
+              <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans mt-0.5 leading-relaxed">
                 {CONFESSION_BANNER_LABELS[locale]?.subtitle || CONFESSION_BANNER_LABELS.es.subtitle}
               </p>
             </div>
           </div>
-          <span className="text-xs sm:text-sm font-serif font-semibold text-[#78540B] dark:text-[#D4AF37] shrink-0 border border-[#D4AF37]/40 px-3 py-1 rounded-full bg-[#D4AF37]/15 inline-flex items-center justify-center text-center leading-none">
+          <span className="text-sm font-serif font-semibold text-[#78530D] dark:text-[#E5C158] shrink-0 border border-[#78530D]/35 dark:border-[#D4AF37]/40 px-3.5 py-1.5 rounded-full bg-[#78530D]/10 dark:bg-[#D4AF37]/15 inline-flex items-center justify-center text-center leading-snug">
             {CONFESSION_BANNER_LABELS[locale]?.open || CONFESSION_BANNER_LABELS.es.open}
           </span>
         </button>
@@ -983,7 +1395,7 @@ export default function DevocionarioClient({
       {/* Toast Notification */}
       {toastMessage && (
         <div className="max-w-3xl lg:max-w-4xl mx-auto w-full px-4 pt-3">
-          <div className="p-3 rounded-2xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] text-xs font-serif text-center flex items-center justify-center gap-2 animate-in fade-in">
+          <div className="p-3 rounded-2xl bg-[#78530D]/15 dark:bg-[#D4AF37]/20 border border-[#78530D]/35 dark:border-[#D4AF37]/40 text-[#78530D] dark:text-[#E5C158] text-sm font-serif text-center flex items-center justify-center gap-2 animate-in fade-in">
             <Flame size={14} />
             <span>{toastMessage}</span>
           </div>
@@ -1006,7 +1418,7 @@ export default function DevocionarioClient({
                 className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] dark:bg-[#18181B] border border-black/5 dark:border-white/5 shadow-sm space-y-3"
               >
                 <div className="flex items-center justify-between gap-2 border-b border-black/5 dark:border-white/5 pb-2.5">
-                  <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-sm sm:text-base uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-base uppercase tracking-wider">
                     <span>☩</span>
                     <h2>{prayerData.title}</h2>
                   </div>
@@ -1018,13 +1430,13 @@ export default function DevocionarioClient({
                         onClick={() => handlePlaySinglePrayer(idx)}
                         className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
                           isPlayingAudio && currentAudioIndex === idx
-                            ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-sm animate-pulse"
-                            : "bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-black/10 dark:border-white/10 hover:text-[#D4AF37]"
+                            ? "bg-[#D4AF37] text-[#111113] border-[#D4AF37] shadow-sm animate-pulse"
+                            : "bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] border-black/15 dark:border-white/15 hover:text-[#78530D] dark:hover:text-[#E5C158]"
                         }`}
-                        title={isPlayingAudio && currentAudioIndex === idx ? "Pausar audio" : "Reproducir audio litúrgico"}
-                        aria-label={isPlayingAudio && currentAudioIndex === idx ? "Pausar audio" : "Reproducir audio litúrgico"}
+                        title={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
+                        aria-label={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
                       >
-                        {isPlayingAudio && currentAudioIndex === idx ? <Pause size={12} /> : <Headphones size={12} />}
+                        {isPlayingAudio && currentAudioIndex === idx ? <Pause size={13} /> : <Headphones size={13} />}
                       </button>
                     )}
 
@@ -1033,10 +1445,10 @@ export default function DevocionarioClient({
                       onClick={() => togglePrayerLatin(item.id)}
                       className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold tracking-wider transition-colors cursor-pointer border ${
                         latinActive
-                          ? "bg-[#D4AF37] text-zinc-950 font-bold border-[#D4AF37]"
-                          : "bg-black/5 dark:bg-white/5 text-zinc-500 hover:text-black dark:hover:text-white border-black/10 dark:border-white/10"
+                          ? "bg-[#D4AF37] text-[#111113] font-bold border-[#D4AF37]"
+                          : "bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5] border-black/15 dark:border-white/15"
                       }`}
-                      title="Alternar latín para esta oración"
+                      title={extra.toggleLatinPrayer}
                     >
                       LAT
                     </button>
@@ -1044,12 +1456,12 @@ export default function DevocionarioClient({
                 </div>
 
                 {prayerData.subtitle && (
-                  <p className="text-xs font-serif italic text-zinc-500 dark:text-zinc-400">
+                  <p className="text-sm font-serif italic text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                     {prayerData.subtitle}
                   </p>
                 )}
 
-                <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text whitespace-pre-line ${fontClasses}`}>
+                <p className={`font-serif text-[#111113] dark:text-[#F4F4F5] select-text whitespace-pre-line ${fontClasses}`}>
                   {prayerData.content}
                 </p>
               </article>
@@ -1067,7 +1479,7 @@ export default function DevocionarioClient({
                 className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] dark:bg-[#18181B] border border-black/5 dark:border-white/5 shadow-sm space-y-4"
               >
                 <div className="flex items-center justify-between gap-2 border-b border-black/5 dark:border-white/5 pb-2.5">
-                  <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-sm sm:text-base uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-base uppercase tracking-wider">
                     <span>🛡️</span>
                     <h2>{psalmData.title}</h2>
                   </div>
@@ -1079,13 +1491,13 @@ export default function DevocionarioClient({
                         onClick={() => handlePlaySinglePrayer(idx)}
                         className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
                           isPlayingAudio && currentAudioIndex === idx
-                            ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37] shadow-sm animate-pulse"
-                            : "bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 border-black/10 dark:border-white/10 hover:text-[#D4AF37]"
+                            ? "bg-[#D4AF37] text-[#111113] border-[#D4AF37] shadow-sm animate-pulse"
+                            : "bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] border-black/15 dark:border-white/15 hover:text-[#78530D] dark:hover:text-[#E5C158]"
                         }`}
-                        title={isPlayingAudio && currentAudioIndex === idx ? "Pausar audio" : "Reproducir audio litúrgico"}
-                        aria-label={isPlayingAudio && currentAudioIndex === idx ? "Pausar audio" : "Reproducir audio litúrgico"}
+                        title={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
+                        aria-label={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
                       >
-                        {isPlayingAudio && currentAudioIndex === idx ? <Pause size={12} /> : <Headphones size={12} />}
+                        {isPlayingAudio && currentAudioIndex === idx ? <Pause size={13} /> : <Headphones size={13} />}
                       </button>
                     )}
 
@@ -1094,10 +1506,10 @@ export default function DevocionarioClient({
                       onClick={() => togglePrayerLatin(item.id)}
                       className={`px-2.5 py-1 rounded-md text-xs font-mono font-bold tracking-wider transition-colors cursor-pointer border ${
                         latinActive
-                          ? "bg-[#D4AF37] text-zinc-950 font-bold border-[#D4AF37]"
-                          : "bg-black/5 dark:bg-white/5 text-zinc-500 hover:text-black dark:hover:text-white border-black/10 dark:border-white/10"
+                          ? "bg-[#D4AF37] text-[#111113] font-bold border-[#D4AF37]"
+                          : "bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5] border-black/15 dark:border-white/15"
                       }`}
-                      title="Alternar latín para este salmo"
+                      title={extra.toggleLatinPsalm}
                     >
                       LAT
                     </button>
@@ -1105,22 +1517,22 @@ export default function DevocionarioClient({
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="font-serif italic text-sm text-[#78540B] dark:text-[#D4AF37]">
+                  <h3 className="font-serif italic text-base text-[#78530D] dark:text-[#E5C158]">
                     «{psalmData.latinTitle}»
                   </h3>
                   {psalmData.subtitle && (
-                    <p className="text-xs font-serif text-zinc-500 dark:text-zinc-400">
+                    <p className="text-sm font-serif text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                       {psalmData.subtitle}
                     </p>
                   )}
                 </div>
 
                 {psalmData.antiphon && (
-                  <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/25 rounded-xl p-3 text-left">
-                    <span className="text-xs sm:text-sm uppercase font-bold text-[#78540B] dark:text-[#D4AF37] tracking-wider block mb-0.5">
-                      {latinActive ? "Antiphona" : "Antífona Litúrgica"}
+                  <div className="bg-[#78530D]/10 dark:bg-[#D4AF37]/10 border border-[#78530D]/25 dark:border-[#D4AF37]/25 rounded-xl p-3.5 text-left">
+                    <span className="text-sm uppercase font-bold text-[#78530D] dark:text-[#E5C158] tracking-wider block mb-1">
+                      {latinActive ? "Antiphona" : (dDict.liturgical_antiphon || "Antífona Litúrgica")}
                     </span>
-                    <p className="text-xs sm:text-sm font-serif italic text-zinc-800 dark:text-zinc-200">
+                    <p className="text-sm sm:text-base font-serif italic text-[#111113] dark:text-[#F4F4F5] leading-relaxed">
                       «{psalmData.antiphon}»
                     </p>
                   </div>
@@ -1129,17 +1541,17 @@ export default function DevocionarioClient({
                 <div className="space-y-3 pt-1">
                   {psalmData.verses.map((verse) => (
                     <div key={verse.num} className="flex items-start gap-2.5">
-                      <span className="w-5 h-5 rounded-full bg-black/5 dark:bg-[#27272A] border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-6 h-6 rounded-full bg-black/5 dark:bg-[#27272A] border border-[#78530D]/30 dark:border-[#D4AF37]/30 text-[#78530D] dark:text-[#E5C158] font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                         {verse.num}
                       </span>
-                      <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text leading-relaxed ${fontClasses}`}>
+                      <p className={`font-serif text-[#111113] dark:text-[#F4F4F5] select-text leading-relaxed ${fontClasses}`}>
                         {verse.text}
                       </p>
                     </div>
                   ))}
                 </div>
 
-                <span className="block text-xs font-serif text-[#78540B] dark:text-[#D4AF37] font-bold pt-1">
+                <span className="block text-sm font-serif text-[#78530D] dark:text-[#E5C158] font-bold pt-1">
                   {texts.amen}
                 </span>
               </article>
@@ -1153,14 +1565,14 @@ export default function DevocionarioClient({
                 key={item.id}
                 className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] dark:bg-[#18181B] border border-black/5 dark:border-white/5 shadow-sm space-y-3"
               >
-                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-sm sm:text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
+                <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
                   <span>☩</span>
                   <h2>{texts.morningPrayers.morning_offering.title}</h2>
                 </div>
-                <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text whitespace-pre-line ${fontClasses}`}>
+                <p className={`font-serif text-[#111113] dark:text-[#F4F4F5] select-text whitespace-pre-line ${fontClasses}`}>
                   {texts.morningPrayers.morning_offering.content}
                 </p>
-                <span className="block text-xs font-serif text-[#78540B] dark:text-[#D4AF37] font-bold">
+                <span className="block text-sm font-serif text-[#78530D] dark:text-[#E5C158] font-bold">
                   {texts.amen}
                 </span>
               </article>
@@ -1173,14 +1585,14 @@ export default function DevocionarioClient({
                 key={item.id}
                 className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] dark:bg-[#18181B] border border-black/5 dark:border-white/5 shadow-sm space-y-3"
               >
-                <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 font-serif font-bold text-sm sm:text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
+                <div className="flex items-center gap-2 text-indigo-800 dark:text-indigo-300 font-serif font-bold text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
                   <span>☩</span>
                   <h2>{texts.nightPrayers.examination_conscience.title}</h2>
                 </div>
-                <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text whitespace-pre-line ${fontClasses}`}>
+                <p className={`font-serif text-[#111113] dark:text-[#F4F4F5] select-text whitespace-pre-line ${fontClasses}`}>
                   {texts.nightPrayers.examination_conscience.content}
                 </p>
-                <span className="block text-xs font-serif text-indigo-600 dark:text-indigo-400 font-bold">
+                <span className="block text-sm font-serif text-indigo-700 dark:text-indigo-300 font-bold">
                   {texts.amen}
                 </span>
               </article>
@@ -1193,14 +1605,14 @@ export default function DevocionarioClient({
                 key={item.id}
                 className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] dark:bg-[#18181B] border border-black/5 dark:border-white/5 shadow-sm space-y-3"
               >
-                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-sm sm:text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
+                <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
                   <span>☩</span>
                   <h2>{texts.morningPrayers.patron_saint.titleTemplate.replace("{name}", activePatronTitle)}</h2>
                 </div>
-                <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text whitespace-pre-line ${fontClasses}`}>
+                <p className={`font-serif text-[#111113] dark:text-[#F4F4F5] select-text whitespace-pre-line ${fontClasses}`}>
                   {activePatronPrayer || texts.morningPrayers.patron_saint.defaultContent}
                 </p>
-                <span className="block text-xs font-serif text-[#78540B] dark:text-[#D4AF37] font-bold">
+                <span className="block text-sm font-serif text-[#78530D] dark:text-[#E5C158] font-bold">
                   {texts.amen}
                 </span>
               </article>
@@ -1213,14 +1625,14 @@ export default function DevocionarioClient({
                 key={item.id}
                 className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] dark:bg-[#18181B] border border-black/5 dark:border-white/5 shadow-sm space-y-3"
               >
-                <div className="flex items-center gap-2 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-sm sm:text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
+                <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
                   <span>☩</span>
                   <h2>{texts.nightPrayers.marian_devotion.titleTemplate.replace("{name}", activeMarianTitle)}</h2>
                 </div>
-                <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text whitespace-pre-line ${fontClasses}`}>
+                <p className={`font-serif text-[#111113] dark:text-[#F4F4F5] select-text whitespace-pre-line ${fontClasses}`}>
                   {activeMarianPrayer || texts.nightPrayers.marian_devotion.defaultContent}
                 </p>
-                <span className="block text-xs font-serif text-[#78540B] dark:text-[#D4AF37] font-bold">
+                <span className="block text-sm font-serif text-[#78530D] dark:text-[#E5C158] font-bold">
                   {texts.amen}
                 </span>
               </article>
@@ -1233,14 +1645,14 @@ export default function DevocionarioClient({
                 key={item.id}
                 className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] dark:bg-[#18181B] border border-black/5 dark:border-white/5 shadow-sm space-y-3"
               >
-                <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 font-serif font-bold text-sm sm:text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
+                <div className="flex items-center gap-2 text-indigo-800 dark:text-indigo-300 font-serif font-bold text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
                   <span>☩</span>
                   <h2>{texts.nightPrayers.psalm_91.title}</h2>
                 </div>
-                <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text whitespace-pre-line ${fontClasses}`}>
+                <p className={`font-serif text-[#111113] dark:text-[#F4F4F5] select-text whitespace-pre-line ${fontClasses}`}>
                   {texts.nightPrayers.psalm_91.content}
                 </p>
-                <span className="block text-xs font-serif text-indigo-600 dark:text-indigo-400 font-bold">
+                <span className="block text-sm font-serif text-indigo-700 dark:text-indigo-300 font-bold">
                   {texts.amen}
                 </span>
               </article>
@@ -1253,14 +1665,14 @@ export default function DevocionarioClient({
                 key={item.id}
                 className="p-5 sm:p-6 rounded-2xl bg-[#FAF8F5] dark:bg-[#18181B] border border-black/5 dark:border-white/5 shadow-sm space-y-3"
               >
-                <div className="flex items-center gap-2 text-indigo-700 dark:text-indigo-300 font-serif font-bold text-sm sm:text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
+                <div className="flex items-center gap-2 text-indigo-800 dark:text-indigo-300 font-serif font-bold text-base uppercase tracking-wider border-b border-black/5 dark:border-white/5 pb-2.5">
                   <span>☩</span>
                   <h2>{texts.nightPrayers.night_rest.title}</h2>
                 </div>
-                <p className={`font-serif text-[#1C1917] dark:text-[#F3EFE6] select-text whitespace-pre-line ${fontClasses}`}>
+                <p className={`font-serif text-[#111113] dark:text-[#F4F4F5] select-text whitespace-pre-line ${fontClasses}`}>
                   {texts.nightPrayers.night_rest.content}
                 </p>
-                <span className="block text-xs font-serif text-indigo-600 dark:text-indigo-400 font-bold">
+                <span className="block text-sm font-serif text-indigo-700 dark:text-indigo-300 font-bold">
                   {texts.amen}
                 </span>
               </article>
@@ -1278,28 +1690,28 @@ export default function DevocionarioClient({
             <button
               type="button"
               onClick={handleCompleteDevocionario}
-              className="w-full py-4 px-6 rounded-2xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-sm sm:text-base tracking-wide transition-all active:scale-[0.99] cursor-pointer shadow-md flex items-center justify-center gap-2"
+              className="w-full py-4 px-6 rounded-2xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-serif font-bold text-base tracking-wide transition-all active:scale-[0.99] cursor-pointer shadow-md flex items-center justify-center gap-2"
             >
               <Check size={18} />
-              <span>{activeRoutine === "psalms" ? "Concluir Salmos de Refugio" : "Concluir Oración Litúrgica"}</span>
+              <span>{activeRoutine === "psalms" ? (dDict.conclude_psalms || "Concluir Salmos de Refugio") : (dDict.conclude_liturgy || "Concluir Oración Litúrgica")}</span>
             </button>
           ) : (
-            <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-center font-serif space-y-2 animate-in zoom-in-95">
-              <div className="flex items-center justify-center gap-2 font-bold text-sm sm:text-base">
+            <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-center font-serif space-y-2 animate-in zoom-in-95">
+              <div className="flex items-center justify-center gap-2 font-bold text-base">
                 <Check size={18} />
-                <span>{activeRoutine === "psalms" ? "Salmos de Refugio Completados" : "Oración Consagrada en el Altar"}</span>
+                <span>{activeRoutine === "psalms" ? extra.psalmsCompletedTitle : extra.prayerCompletedTitle}</span>
               </div>
-              <p className="text-xs opacity-90">
+              <p className="text-sm leading-relaxed">
                 {activeRoutine === "psalms"
-                  ? "Bajo sus alas encuentras tu refugio. El Señor es tu amparo y tu fortaleza hoy y siempre."
-                  : "La paz del Señor quede contigo. Tu día ha sido iluminado con la gracia de la oración."}
+                  ? extra.psalmsCompletedDesc
+                  : extra.prayerCompletedDesc}
               </p>
               <div className="pt-2">
                 <Link
                   href={`/${locale}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 transition-colors"
+                  className="inline-flex items-center justify-center text-center gap-1.5 text-sm font-bold px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 transition-colors"
                 >
-                  <span>Volver al Altar</span>
+                  <span>{dDict.back_to_altar || "Volver al Altar"}</span>
                   <ArrowRight size={14} />
                 </Link>
               </div>
@@ -1310,16 +1722,16 @@ export default function DevocionarioClient({
           <div className="text-center pt-2 flex flex-col items-center gap-2">
             <Link
               href={`/${locale}/santoral`}
-              className="inline-flex items-center gap-1.5 text-xs font-serif text-zinc-500 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 text-sm font-serif text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors"
             >
-              <BookOpen size={14} />
-              <span>Explorar más oraciones en el Santoral →</span>
+              <BookOpen size={15} />
+              <span>{dDict.explore_saints_link || "Explorar más oraciones en el Santoral →"}</span>
             </Link>
 
             <button
               type="button"
               onClick={() => downloadPrayerCalendarIcs(locale)}
-              className="inline-flex items-center gap-1.5 text-xs font-serif text-zinc-500 dark:text-zinc-400 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1.5 px-3 rounded-xl border border-black/5 dark:border-white/5 hover:border-[#D4AF37]/40 bg-black/5 dark:bg-white/5 cursor-pointer active:scale-95"
+              className="inline-flex items-center justify-center gap-1.5 text-sm font-serif text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors py-2 px-4 rounded-xl border border-black/10 dark:border-white/10 hover:border-[#78530D]/40 dark:hover:border-[#D4AF37]/40 bg-black/5 dark:bg-white/5 cursor-pointer active:scale-95"
             >
               <span>{CALENDAR_REMINDER_LABELS[locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
             </button>
@@ -1336,34 +1748,34 @@ export default function DevocionarioClient({
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg bg-[#FAF8F5] dark:bg-[#18181B] border border-[#D4AF37]/35 rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in zoom-in-95">
+          <div className="w-full max-w-lg bg-[#FAF8F5] dark:bg-[#18181B] border border-[#78530D]/35 dark:border-[#D4AF37]/35 rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in zoom-in-95">
             <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
-              <div className="flex items-center gap-2 text-zinc-900 dark:text-zinc-100 font-serif font-bold text-base">
-                <Settings2 size={18} className="text-[#D4AF37]" />
-                <span>Personalizar Rutina {isMorning ? "del Alba" : "del Ocaso"}</span>
+              <div className="flex items-center gap-2 text-[#111113] dark:text-[#F4F4F5] font-serif font-bold text-base">
+                <Settings2 size={18} className="text-[#78530D] dark:text-[#D4AF37]" />
+                <span>{isMorning ? extra.customizeMorningTitle : extra.customizeNightTitle}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowConfigModal(false)}
-                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 text-zinc-500 hover:text-black dark:hover:text-white"
+                aria-label={aDict.close_dialog || "Cerrar ventana"}
+                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 font-serif py-3">
-              Activa o desactiva las oraciones que deseas incluir en tu devocionario de{" "}
-              {isMorning ? "la mañana" : "la noche"}:
+            <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-serif py-3 leading-relaxed">
+              {isMorning ? extra.customizeMorningDesc : extra.customizeNightDesc}
             </p>
 
             <div className="flex-1 overflow-y-auto space-y-4 pr-1">
               {/* Sección Destacada: Mis Devociones del Altar */}
-              <div className="bg-[#FAF8F5] dark:bg-[#27272A] border border-[#D4AF37]/40 rounded-2xl p-3.5 space-y-2.5 shadow-sm">
-                <div className="flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] uppercase tracking-wide">
+              <div className="bg-[#FAF8F5] dark:bg-[#27272A] border border-[#78530D]/35 dark:border-[#D4AF37]/40 rounded-2xl p-3.5 space-y-2.5 shadow-sm">
+                <div className="flex items-center gap-1.5 text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158] uppercase tracking-wide">
                   <span>•</span>
                   <span>{texts.altarDevotionsTitle}</span>
                 </div>
-                <p className="text-xs sm:text-sm font-serif text-zinc-600 dark:text-zinc-400 leading-snug">
+                <p className="text-sm font-serif text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                   {texts.altarDevotionsSubtitle}
                 </p>
 
@@ -1378,12 +1790,12 @@ export default function DevocionarioClient({
                         onClick={() => togglePrayerInConfig('patron_saint')}
                         className={`w-full text-left p-2.5 rounded-xl border flex items-center justify-between gap-2 transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-[#D4AF37]/15 border-[#D4AF37]/50 text-zinc-900 dark:text-zinc-100"
-                            : "bg-transparent border-black/10 dark:border-white/10 text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
+                            ? "bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border-[#78530D]/45 dark:border-[#D4AF37]/50 text-[#111113] dark:text-[#F4F4F5]"
+                            : "bg-transparent border-black/15 dark:border-white/15 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
                         }`}
                       >
                         <div className="min-w-0">
-                          <div className="text-xs sm:text-sm font-mono uppercase text-[#78540B] dark:text-[#D4AF37] font-semibold">
+                          <div className="text-xs sm:text-sm font-mono uppercase text-[#78530D] dark:text-[#E5C158] font-semibold">
                             {texts.patronDevotionLabel}
                           </div>
                           <div className="font-serif font-bold text-sm sm:text-base line-clamp-2 leading-snug">
@@ -1392,7 +1804,7 @@ export default function DevocionarioClient({
                         </div>
                         <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
                           isSelected
-                            ? "bg-[#D4AF37] border-[#D4AF37] text-zinc-950"
+                            ? "bg-[#D4AF37] border-[#D4AF37] text-[#111113]"
                             : "border-black/20 dark:border-white/20"
                         }`}>
                           {isSelected && <Check size={12} />}
@@ -1411,12 +1823,12 @@ export default function DevocionarioClient({
                         onClick={() => togglePrayerInConfig('marian_devotion')}
                         className={`w-full text-left p-2.5 rounded-xl border flex items-center justify-between gap-2 transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-[#D4AF37]/15 border-[#D4AF37]/50 text-zinc-900 dark:text-zinc-100"
-                            : "bg-transparent border-black/10 dark:border-white/10 text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
+                            ? "bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border-[#78530D]/45 dark:border-[#D4AF37]/50 text-[#111113] dark:text-[#F4F4F5]"
+                            : "bg-transparent border-black/15 dark:border-white/15 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
                         }`}
                       >
                         <div className="min-w-0">
-                          <div className="text-xs sm:text-sm font-mono uppercase text-[#78540B] dark:text-[#D4AF37] font-semibold">
+                          <div className="text-xs sm:text-sm font-mono uppercase text-[#78530D] dark:text-[#E5C158] font-semibold">
                             {texts.marianDevotionLabel}
                           </div>
                           <div className="font-serif font-bold text-sm sm:text-base line-clamp-2 leading-snug">
@@ -1425,7 +1837,7 @@ export default function DevocionarioClient({
                         </div>
                         <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
                           isSelected
-                            ? "bg-[#D4AF37] border-[#D4AF37] text-zinc-950"
+                            ? "bg-[#D4AF37] border-[#D4AF37] text-[#111113]"
                             : "border-black/20 dark:border-white/20"
                         }`}>
                           {isSelected && <Check size={12} />}
@@ -1438,7 +1850,7 @@ export default function DevocionarioClient({
 
               {/* Oraciones del Catecismo */}
               <div className="space-y-1.5 pt-1">
-                <span className="text-xs sm:text-sm font-serif uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold block px-1">
+                <span className="text-sm font-serif uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] font-semibold block px-1">
                   {texts.catechismTitle}
                 </span>
 
@@ -1454,22 +1866,22 @@ export default function DevocionarioClient({
                       onClick={() => togglePrayerInConfig(p.id)}
                       className={`w-full text-left p-3 rounded-xl border flex items-center justify-between gap-2 transition-all cursor-pointer ${
                         isSelected
-                          ? "bg-[#D4AF37]/10 border-[#D4AF37]/50 text-zinc-900 dark:text-zinc-100"
-                          : "bg-transparent border-black/10 dark:border-white/10 text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300"
+                          ? "bg-[#78530D]/10 dark:bg-[#D4AF37]/10 border-[#78530D]/45 dark:border-[#D4AF37]/50 text-[#111113] dark:text-[#F4F4F5]"
+                          : "bg-transparent border-black/15 dark:border-white/15 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
                       }`}
                     >
                       <div className="min-w-0">
                         <div className="font-serif font-bold text-sm sm:text-base leading-snug">
                           {data?.title || p.canonical_name}
                         </div>
-                        <div className="text-xs font-mono opacity-70">
+                        <div className="text-xs font-mono text-[#3F3F46] dark:text-[#E4E4E7]">
                           {p.latin_name}
                         </div>
                       </div>
 
                       <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border ${
                         isSelected
-                          ? "bg-[#D4AF37] border-[#D4AF37] text-zinc-950"
+                          ? "bg-[#D4AF37] border-[#D4AF37] text-[#111113]"
                           : "border-black/20 dark:border-white/20"
                       }`}>
                         {isSelected && <Check size={12} />}
@@ -1484,9 +1896,9 @@ export default function DevocionarioClient({
               <button
                 type="button"
                 onClick={() => setShowConfigModal(false)}
-                className="px-5 py-2 rounded-xl bg-[#D4AF37] text-zinc-950 font-serif font-bold text-xs uppercase tracking-wider cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#111113] font-serif font-bold text-sm uppercase tracking-wider cursor-pointer"
               >
-                Guardar Rutina
+                {dDict.save_routine || "Guardar Rutina"}
               </button>
             </div>
           </div>
@@ -1507,24 +1919,24 @@ export default function DevocionarioClient({
               <Headphones size={24} />
             </div>
             <h3 className="font-serif font-bold text-lg text-[#F4F4F5]">
-              Modo Acompañado Coral
+              {dDict.choral_accompanied_mode || "Modo Acompañado Coral"}
             </h3>
-            <p className="text-xs text-zinc-400 font-serif leading-relaxed">
-              La oración coral en latín y lenguas vernáculas acompaña tu oración diaria como en un monasterio. Esta función está reservada para los Custodios de LumenPax.
+            <p className="text-sm text-[#E4E4E7] font-serif leading-relaxed">
+              {extra.choralModalDesc}
             </p>
             <div className="flex flex-col gap-2 pt-2">
               <Link
                 href={`/${locale}/ajustes`}
-                className="w-full py-2.5 rounded-xl bg-[#D4AF37] text-zinc-950 font-serif font-bold text-xs uppercase tracking-wider text-center"
+                className="w-full py-2.5 rounded-xl bg-[#D4AF37] text-[#111113] font-serif font-bold text-sm uppercase tracking-wider text-center"
               >
-                Conocer la Custodia
+                {dDict.know_custody || "Conocer la Custodia"}
               </Link>
               <button
                 type="button"
                 onClick={() => setShowAccompaniedModal(false)}
-                className="w-full py-2 rounded-xl text-xs text-zinc-400 hover:text-white"
+                className="w-full py-2 rounded-xl text-sm text-[#E4E4E7] hover:text-white"
               >
-                Cerrar
+                {aDict.close_dialog || "Cerrar"}
               </button>
             </div>
           </div>

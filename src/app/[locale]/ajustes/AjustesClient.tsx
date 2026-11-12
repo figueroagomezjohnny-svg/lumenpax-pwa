@@ -450,7 +450,13 @@ const REPORT_AREAS: { id: string; labels: Record<string, string> }[] = [
   },
 ];
 
-type CustodyRole = "custodio" | "parish" | "pastoral" | "invitado";
+type CustodyRole = "custodio" | "parish" | "invitado";
+
+const normalizeCustodyRole = (role?: string | null): CustodyRole => {
+  if (role === "parish" || role === "pastoral") return "parish";
+  if (role === "invitado") return "invitado";
+  return "custodio";
+};
 
 interface KeyStatusResponse {
   ok: boolean;
@@ -496,24 +502,24 @@ function OfflineSanctuaryRow({ t, locale }: { t: CustodyTexts; locale: string })
   };
 
   return (
-    <div className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#202024]/80 border border-[#D4AF37]/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 shadow-xs transition-colors">
+    <div className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#202024]/80 border border-[#78530D]/40 dark:border-[#D4AF37]/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 shadow-xs transition-colors">
       <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-        <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 flex items-center justify-center shrink-0">
-          <Download size={20} className="text-[#D4AF37]" />
+        <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/35 flex items-center justify-center shrink-0">
+          <Download size={20} className="text-[#78530D] dark:text-[#D4AF37]" />
         </div>
         <div className="min-w-0 space-y-0.5">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-serif font-bold text-sm sm:text-base text-[#1C1917] dark:text-[#F4F4F5]">
+            <span className="font-serif font-bold text-sm sm:text-base text-[#111113] dark:text-[#F4F4F5] break-words">
               {t.offlineSanctuary.title}
             </span>
             {isReady && (
-              <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-sans animate-in fade-in">
-                <Check size={11} strokeWidth={3} />
+              <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-sans animate-in fade-in">
+                <Check size={12} strokeWidth={3} />
                 <span>{t.offlineSanctuary.savedBadge}</span>
               </span>
             )}
           </div>
-          <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed font-sans">
+          <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed font-sans">
             {t.offlineSanctuary.desc}
           </p>
         </div>
@@ -521,23 +527,23 @@ function OfflineSanctuaryRow({ t, locale }: { t: CustodyTexts; locale: string })
 
       <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
         {isSaving ? (
-          <div className="inline-flex items-center gap-2 py-2.5 px-4 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] text-xs font-semibold">
-            <RefreshCw size={14} className="animate-spin text-[#D4AF37]" />
+          <div className="inline-flex items-center gap-2 py-2.5 px-4 rounded-xl border border-[#78530D] dark:border-[#D4AF37] bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] text-xs sm:text-sm font-semibold">
+            <RefreshCw size={14} className="animate-spin text-[#78530D] dark:text-[#D4AF37]" />
             <span>{t.offlineSanctuary.saving} {progress}%</span>
           </div>
         ) : isReady ? (
           <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] text-xs font-bold font-sans">
-              <Check size={14} className="text-[#D4AF37]" strokeWidth={3} />
+            <div className="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-xl border border-[#78530D] dark:border-[#D4AF37] bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] text-xs sm:text-sm font-bold font-sans">
+              <Check size={14} className="text-[#78530D] dark:text-[#D4AF37]" strokeWidth={3} />
               <span>{t.offlineSanctuary.savedBadge}</span>
             </div>
             <button
               type="button"
               onClick={handleSave}
               title={t.offlineSanctuary.updateBtn}
-              className="py-2.5 px-3 rounded-xl border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 text-xs text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-all cursor-pointer font-medium active:scale-95 flex items-center gap-1"
+              className="py-2.5 px-3 rounded-xl border border-black/15 dark:border-white/15 hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50 text-xs sm:text-sm text-[#78530D] dark:text-[#E5C158] hover:bg-[#D4AF37]/10 transition-all cursor-pointer font-medium active:scale-95 flex items-center gap-1"
             >
-              <RefreshCw size={12} />
+              <RefreshCw size={13} />
               <span className="hidden sm:inline">{t.offlineSanctuary.updateBtn}</span>
             </button>
           </div>
@@ -545,9 +551,9 @@ function OfflineSanctuaryRow({ t, locale }: { t: CustodyTexts; locale: string })
           <button
             type="button"
             onClick={handleSave}
-            className="w-full sm:w-auto py-2.5 px-4 rounded-xl border border-[#D4AF37] bg-transparent hover:bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+            className="w-full sm:w-auto py-2.5 px-4 rounded-xl border border-[#78530D] dark:border-[#D4AF37] bg-transparent hover:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 cursor-pointer inline-flex items-center justify-center gap-2 shadow-xs text-center"
           >
-            <Download size={14} className="text-[#D4AF37]" />
+            <Download size={14} className="text-[#78530D] dark:text-[#D4AF37]" />
             <span>{t.offlineSanctuary.btnSave}</span>
           </button>
         )}
@@ -650,8 +656,9 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   });
 
   const applyKeyData = (data: KeyStatusResponse) => {
+    const normalizedRole = normalizeCustodyRole(data.role);
     setActiveCustodioKey(data.key);
-    setCustodyRole(data.role);
+    setCustodyRole(normalizedRole);
     setMaxKeys(data.max_keys);
     setRedeemedKeys(data.redeemed_keys ?? 0);
     if (typeof data.reclaimed_keys_notice === "number") setReclaimedKeysNotice(data.reclaimed_keys_notice);
@@ -662,7 +669,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
     try {
       localStorage.setItem("lumenpax_custodio_key", data.key);
       localStorage.setItem("lumenpax_is_custodio", "true");
-      localStorage.setItem("lumenpax_custody_role", data.role);
+      localStorage.setItem("lumenpax_custody_role", normalizedRole);
       localStorage.setItem("lumenpax_max_keys", String(data.max_keys));
       if (data.valid_until) {
         localStorage.setItem("lumenpax_valid_until", data.valid_until);
@@ -744,7 +751,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           }
           return;
         }
-        const savedRole = localStorage.getItem("lumenpax_custody_role") as CustodyRole | null;
+        const savedRole = localStorage.getItem("lumenpax_custody_role");
         const savedMax = Number(localStorage.getItem("lumenpax_max_keys") || "0");
         const savedValidUntil = localStorage.getItem("lumenpax_valid_until");
         if (savedValidUntil) {
@@ -759,7 +766,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           }
         }
         setActiveCustodioKey(savedKey);
-        if (savedRole) setCustodyRole(savedRole);
+        if (savedRole) setCustodyRole(normalizeCustodyRole(savedRole));
         setMaxKeys(savedMax);
         // Sincronizar cupos reales con el servidor (silencioso si falla)
         fetchKeyStatus(savedKey).then(applyKeyData).catch(() => {});
@@ -852,11 +859,11 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
       setStatusMessage(
         data.restored_as_titular
           ? (cDict.restore_success_titular || "✓ Altar restaurado con éxito a través del vínculo familiar.")
-          : (data.role === "parish" || data.role === "pastoral")
-          ? "✓ Enlace Parroquial validado. Tu comunidad dispone de invitaciones eclesiales ilimitadas para orar unidos."
+          : normalizeCustodyRole(data.role) === "parish"
+          ? (dict?.Settings?.parish_role_badge ? `✓ ${dict.Settings.parish_role_badge}` : t.variantC.badge)
           : data.role === "invitado"
-          ? "✓ Invitación fraterna validada con éxito. Todas las herramientas de oración están activas en tu altar."
-          : "✓ Respaldo de Altar validado con éxito. Tus oraciones y altar han sido restaurados de forma anónima."
+          ? (dict?.Settings?.guest_role_badge ? `✓ ${dict.Settings.guest_role_badge}` : (cDict.altar_sustained || "Altar en Comunión"))
+          : (dict?.Settings?.custodian_role_badge ? `✓ ${dict.Settings.custodian_role_badge}` : (cDict.silent_custody_active || "Custodia Activa"))
       );
       setKeyInput("");
       setRestoreAsParent(false);
@@ -980,7 +987,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
     }
   };
 
-  // Determinar si el usuario actual es un Custodio activo (o Pastor / Invitado)
+  // Determinar si el usuario actual es un Custodio activo (o Parroquia / Invitado)
   const isCustodioActive = Boolean(activeCustodioKey);
   const availableKeys = Math.max(0, maxKeys - redeemedKeys);
   const fixedAvailable = Math.max(0, 5 - (poolUsage.family_fixed || 0));
@@ -989,13 +996,13 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
   return (
     <main className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-background text-text-main pb-32 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 selection:text-text-main overscroll-x-none">
       {/* Barra Superior Litúrgica Adaptativa */}
-      <nav className="sticky top-0 z-30 bg-background/95 dark:bg-[#121214]/95 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-3 sm:px-4 py-2 sm:py-2.5 transition-colors w-full max-w-full overflow-hidden">
-        <div className="max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3 w-full min-w-0">
+      <nav className="sticky top-0 z-30 bg-background/95 dark:bg-[#121214]/95 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-3 sm:px-4 py-2 sm:py-2.5 transition-colors w-full max-w-full overflow-x-hidden">
+        <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3 w-full min-w-0">
           <Link
             href={`/${locale}`}
-            className="flex items-center gap-1 sm:gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-1 px-2 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 active:scale-95 shrink-0"
+            className="flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors py-1 px-2 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 active:scale-95 shrink-0"
           >
-            <ChevronLeft size={18} className="text-[#D4AF37] shrink-0" />
+            <ChevronLeft size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
             <span className="hidden sm:inline">{cDict.back_to_altar || "Volver al Altar"}</span>
             <span className="sm:hidden font-serif">Altar</span>
           </Link>
@@ -1004,14 +1011,14 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
             <button
               type="button"
               onClick={() => setSanctuaryGuideOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-[#A1A1AA] hover:text-[#78540B] dark:hover:text-[#D4AF37] px-2 sm:px-2.5 py-1 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 transition-colors cursor-pointer active:scale-95 shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] px-2 sm:px-2.5 py-1 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 transition-colors cursor-pointer active:scale-95 shrink-0"
               title={HOW_IT_WORKS_LABELS[locale] || HOW_IT_WORKS_LABELS.es}
             >
-              <HelpCircle size={15} className="text-[#D4AF37] shrink-0" />
+              <HelpCircle size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
               <span className="hidden sm:inline">{HOW_IT_WORKS_LABELS[locale] || HOW_IT_WORKS_LABELS.es}</span>
             </button>
-            <span className="hidden md:inline-flex text-xs sm:text-sm uppercase tracking-wider md:tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border border-[#D4AF37]/30 items-center justify-center text-center leading-none shadow-2xs shrink-0 max-w-[200px] truncate">
-              <span className="truncate">{cDict.title || "Custodia & Sostenimiento"}</span>
+            <span className="hidden md:inline-flex text-xs sm:text-sm uppercase tracking-wider font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 items-center justify-center text-center leading-snug shadow-2xs shrink-0 break-words">
+              <span>{cDict.title || "Custodia & Sostenimiento"}</span>
             </span>
           </div>
         </div>
@@ -1020,21 +1027,21 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 flex flex-col gap-8 sm:gap-10">
         {/* TARJETA FANTASMA — CENTRO DE MANDO EQUIPO LUMENPAX */}
         {isTeamDevice && (
-          <div className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37] rounded-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden transition-all animate-in fade-in slide-in-from-top-4">
+          <div className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#78530D] dark:border-[#D4AF37] rounded-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden transition-all animate-in fade-in slide-in-from-top-4">
             <div className="absolute top-0 right-0 w-44 h-44 bg-[#D4AF37]/10 rounded-full blur-2xl pointer-events-none" />
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] text-2xl shrink-0 shadow-inner">
+                <div className="w-12 h-12 rounded-xl bg-[#D4AF37]/20 border border-[#78530D]/40 dark:border-[#D4AF37]/40 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] text-2xl shrink-0 shadow-inner">
                   🛡️
                 </div>
                 <div>
-                  <h2 className="text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
+                  <h2 className="text-base sm:text-lg font-bold text-[#111113] dark:text-[#F4F4F5] flex items-center gap-2 flex-wrap">
                     <span>🛡️ Centro de Mando — Equipo LumenPax</span>
-                    <span className="text-xs font-sans font-bold bg-[#D4AF37] text-black px-2 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center justify-center text-center leading-none">
+                    <span className="text-xs font-sans font-bold bg-[#D4AF37] text-[#111113] px-2.5 py-0.5 rounded-full uppercase tracking-wider inline-flex items-center justify-center text-center leading-snug">
                       Equipo
                     </span>
                   </h2>
-                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] mt-0.5">
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] mt-0.5 leading-relaxed">
                     Acceso búnker verificado: Difusión en 15 idiomas, moderación y telemetría litúrgica.
                   </p>
                 </div>
@@ -1042,7 +1049,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
                 <Link
                   href={`/${locale}/admin`}
-                  className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 shadow-md active:scale-95"
+                  className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all inline-flex items-center justify-center gap-1.5 shadow-md active:scale-95 text-center"
                 >
                   <span>Ir al Centro de Mando</span>
                   <ExternalLink size={14} />
@@ -1050,7 +1057,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 <button
                   type="button"
                   onClick={handleLogoutTeam}
-                  className="bg-[#EAE4D7] dark:bg-zinc-800 hover:bg-[#DDD6C8] dark:hover:bg-zinc-700 text-[#1C1917] dark:text-zinc-300 font-medium px-3.5 py-2.5 rounded-xl text-xs transition-colors cursor-pointer active:scale-95"
+                  className="bg-[#EAE4D7] dark:bg-zinc-800 hover:bg-[#DDD6C8] dark:hover:bg-zinc-700 text-[#111113] dark:text-[#E4E4E7] font-medium px-3.5 py-2.5 rounded-xl text-xs sm:text-sm transition-colors cursor-pointer active:scale-95"
                 >
                   Cerrar sesión de equipo
                 </button>
@@ -1100,12 +1107,12 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
         </section>
 
         {/* b) BUZÓN OFICIAL DE SUGERENCIAS Y REPORTE DE ERRORES (VERSIÓN BETA ABIERTA EN 15 IDIOMAS) */}
-        <section className="rounded-2xl border-2 border-[#D4AF37] bg-[#F3EFE6] dark:bg-[#18181B] p-6 sm:p-8 shadow-xl relative overflow-hidden space-y-6 animate-in fade-in">
-          <div className="flex items-start sm:items-center justify-between gap-3 flex-wrap border-b border-[#D4AF37]/30 pb-4">
+        <section className="rounded-2xl border-2 border-[#78530D] dark:border-[#D4AF37] bg-[#F3EFE6] dark:bg-[#18181B] p-6 sm:p-8 shadow-xl relative overflow-hidden space-y-6 animate-in fade-in">
+          <div className="flex items-start sm:items-center justify-between gap-3 flex-wrap border-b border-[#78530D]/25 dark:border-[#D4AF37]/30 pb-4">
             <div className="flex items-center gap-2.5">
               <span className="text-2xl shrink-0">✨</span>
               <div>
-                <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] block">
+                <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] block">
                   {BETA_BANNER_TITLE[locale] || BETA_BANNER_TITLE.es}
                 </span>
                 <h2 className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5]">
@@ -1113,25 +1120,25 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 </h2>
               </div>
             </div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-mono text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 shadow-xs">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold font-mono text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 border border-[#78530D]/40 dark:border-[#D4AF37]/40 shadow-xs">
               Beta 3.1 • Open
             </span>
           </div>
 
-          <p className="text-sm sm:text-base leading-relaxed text-[#27272A] dark:text-[#E4E4E7] font-serif">
+          <p className="text-sm sm:text-base leading-relaxed text-[#111113] dark:text-[#E4E4E7] font-serif">
             {BETA_BANNER_MESSAGE[locale] || BETA_BANNER_MESSAGE.es}
           </p>
 
-          <div className="rounded-xl bg-white/80 dark:bg-[#202024]/90 border border-[#D4AF37]/40 p-4 sm:p-5 space-y-4 shadow-sm">
+          <div className="rounded-xl bg-white/80 dark:bg-[#202024]/90 border border-[#78530D]/35 dark:border-[#D4AF37]/40 p-4 sm:p-5 space-y-4 shadow-sm">
             {/* Selector de motivo */}
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 type="button"
                 onClick={() => setReportType("bug")}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 active:scale-95 text-center ${
                   reportType === "bug"
-                    ? "bg-[#D4AF37] text-[#121214] shadow-sm font-bold"
-                    : "bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10"
+                    ? "bg-[#D4AF37] text-[#111113] shadow-sm font-bold"
+                    : "bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[#111113] dark:text-[#E4E4E7] border border-black/15 dark:border-white/15"
                 }`}
               >
                 <span>{SUGGESTION_BOX_LABELS[locale]?.bugPill || SUGGESTION_BOX_LABELS.es.bugPill}</span>
@@ -1140,10 +1147,10 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               <button
                 type="button"
                 onClick={() => setReportType("suggestion")}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 active:scale-95 ${
+                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer inline-flex items-center justify-center gap-1.5 active:scale-95 text-center ${
                   reportType === "suggestion"
-                    ? "bg-[#D4AF37] text-[#121214] shadow-sm font-bold"
-                    : "bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10"
+                    ? "bg-[#D4AF37] text-[#111113] shadow-sm font-bold"
+                    : "bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[#111113] dark:text-[#E4E4E7] border border-black/15 dark:border-white/15"
                 }`}
               >
                 <span>{SUGGESTION_BOX_LABELS[locale]?.suggestionPill || SUGGESTION_BOX_LABELS.es.suggestionPill}</span>
@@ -1152,7 +1159,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
             {/* Selector de área */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[#1C1917] dark:text-[#F4F4F5]">
+              <label className="block text-sm font-semibold text-[#111113] dark:text-[#F4F4F5]">
                 {SUGGESTION_BOX_LABELS[locale]?.areaLabel || SUGGESTION_BOX_LABELS.es.areaLabel}
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -1164,10 +1171,10 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       key={area.id}
                       type="button"
                       onClick={() => setReportArea(area.id)}
-                      className={`p-2 rounded-lg text-xs font-medium text-left transition-all border cursor-pointer active:scale-98 ${
+                      className={`p-2.5 rounded-lg text-xs sm:text-sm font-medium text-left transition-all border cursor-pointer active:scale-98 break-words ${
                         isSelected
-                          ? "bg-[#D4AF37]/25 border-[#D4AF37] text-[#78540B] dark:text-[#E5C158] font-bold shadow-xs"
-                          : "bg-white dark:bg-[#18181B] border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/40"
+                          ? "bg-[#D4AF37]/25 border-[#78530D] dark:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158] font-bold shadow-xs"
+                          : "bg-white dark:bg-[#18181B] border-black/15 dark:border-white/15 text-[#111113] dark:text-[#E4E4E7] hover:border-[#78530D]/40 dark:hover:border-[#D4AF37]/40"
                       }`}
                     >
                       {label}
@@ -1184,7 +1191,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 value={reportText}
                 onChange={(e) => setReportText(e.target.value)}
                 placeholder={SUGGESTION_BOX_LABELS[locale]?.placeholder || SUGGESTION_BOX_LABELS.es.placeholder}
-                className="w-full bg-white dark:bg-[#18181B] border border-black/15 dark:border-white/15 rounded-xl p-3 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-[#D4AF37] transition-colors resize-none shadow-inner"
+                className="w-full bg-white dark:bg-[#18181B] border border-black/15 dark:border-white/15 rounded-xl p-3 text-sm text-[#111113] dark:text-[#F4F4F5] placeholder:text-zinc-500 dark:placeholder:text-zinc-400 focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37] transition-colors resize-none shadow-inner"
               />
             </div>
 
@@ -1193,18 +1200,18 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               <button
                 type="button"
                 onClick={handleSendReportEmail}
-                className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-4 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-sm flex items-center justify-center gap-2"
+                className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-sm inline-flex items-center justify-center gap-2 text-center"
               >
-                <Mail size={15} />
+                <Mail size={15} className="shrink-0" />
                 <span>{SUGGESTION_BOX_LABELS[locale]?.sendBtn || SUGGESTION_BOX_LABELS.es.sendBtn}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleCopyOfficialEmail}
-                className="px-4 py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-[#D4AF37]/20 border border-black/10 dark:border-white/10 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+                className="px-4 py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-[#D4AF37]/20 border border-black/15 dark:border-white/15 text-xs sm:text-sm font-semibold text-[#78530D] dark:text-[#E5C158] transition-all inline-flex items-center justify-center gap-2 cursor-pointer active:scale-98 text-center"
               >
-                {isEmailCopied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
+                {isEmailCopied ? <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" /> : <Copy size={14} className="shrink-0" />}
                 <span>{isEmailCopied ? (SUGGESTION_BOX_LABELS[locale]?.copiedToast || "¡Copiado!") : (SUGGESTION_BOX_LABELS[locale]?.copyEmailBtn || "Copiar Correo Oficial")}</span>
               </button>
             </div>
@@ -1217,17 +1224,17 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
             <button
               type="button"
               onClick={() => setShowSupportNotice((prev) => !prev)}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-[#D4AF37]/50 bg-[#F3EFE6] dark:bg-[#18181B] hover:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] font-serif font-bold text-sm sm:text-base tracking-wide transition-all shadow-sm hover:shadow-md cursor-pointer active:scale-98"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl border border-[#78530D]/50 dark:border-[#D4AF37]/50 bg-[#F3EFE6] dark:bg-[#18181B] hover:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37]/10 text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-sm sm:text-base tracking-wide transition-all shadow-sm hover:shadow-md cursor-pointer active:scale-98 text-center"
             >
               <span>{cDict.voluntary_support_btn || "🕯️ Deseo apoyar voluntariamente este Santuario"}</span>
             </button>
           </div>
 
           {showSupportNotice && (
-            <div className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/60 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-4 animate-in fade-in duration-300">
-              <div className="flex items-center justify-between border-b border-[#D4AF37]/30 pb-3.5">
+            <div className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#78530D]/60 dark:border-[#D4AF37]/60 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-4 animate-in fade-in duration-300">
+              <div className="flex items-center justify-between border-b border-[#78530D]/25 dark:border-[#D4AF37]/30 pb-3.5">
                 <div className="flex items-center gap-2.5">
-                  <Flame className="text-[#D4AF37] shrink-0" size={20} />
+                  <Flame className="text-[#78530D] dark:text-[#D4AF37] shrink-0" size={20} />
                   <h3 className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5]">
                     {cDict.community_custody || cDict.dialog_custody_title || "Compromiso de Custodio"}
                   </h3>
@@ -1235,7 +1242,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 <button
                   type="button"
                   onClick={() => setShowSupportNotice(false)}
-                  className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200 p-1 rounded-lg transition-colors cursor-pointer"
+                  className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white p-1 rounded-lg transition-colors cursor-pointer"
                   aria-label={cDict.close || "Cerrar"}
                 >
                   ✕
@@ -1243,18 +1250,18 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               </div>
 
               <div className="space-y-3.5">
-                <p className="text-sm sm:text-base leading-relaxed text-[#27272A] dark:text-[#E4E4E7] font-serif">
+                <p className="text-sm sm:text-base leading-relaxed text-[#111113] dark:text-[#E4E4E7] font-serif">
                   {cDict.beta_foundational_notice}
                 </p>
 
                 {cDict.custody_desc && (
-                  <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] font-sans leading-relaxed pt-2 border-t border-[#D6CFC2]/60 dark:border-[#3F3F46]/60">
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans leading-relaxed pt-2 border-t border-[#D6CFC2]/60 dark:border-[#3F3F46]/60">
                     {cDict.custody_desc}
                   </p>
                 )}
 
-                <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
-                  <span className="inline-flex items-center gap-1.5 font-medium text-[#78540B] dark:text-[#D4AF37]">
+                <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7]">
+                  <span className="inline-flex items-center gap-1.5 font-medium text-[#78530D] dark:text-[#E5C158]">
                     <ShieldCheck size={15} />
                     <span>Santuario 100% Libre • Sin Publicidad • Privacidad Total</span>
                   </span>
@@ -1262,7 +1269,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     href="mailto:buzon@lumenpax.org"
                     className="inline-flex items-center gap-1.5 text-[#78530D] dark:text-[#E5C158] hover:underline font-semibold"
                   >
-                    <Mail size={13} />
+                    <Mail size={14} />
                     <span>buzon@lumenpax.org</span>
                   </a>
                 </div>
@@ -1276,53 +1283,53 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           <div className="space-y-8 animate-in fade-in">
               {/* Aviso Fraterno de Renovación Próxima para Custodios (72h antes o dentro de 3 días de gracia) */}
               {maxKeys === 15 && isRenewalWindow && (
-                <div className="p-4 sm:p-5 rounded-2xl bg-[#D4AF37]/15 border-2 border-[#D4AF37] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md animate-in fade-in">
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#D4AF37]/15 border-2 border-[#78530D] dark:border-[#D4AF37] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md animate-in fade-in">
                   <div className="flex items-start gap-3.5">
                     <span className="text-2xl shrink-0 mt-0.5">🕯️</span>
                     <div className="space-y-1">
-                      <p className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37] leading-relaxed">
+                      <p className="text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158] leading-relaxed">
                         {RENEWAL_ALERT_LABELS[locale]?.message || RENEWAL_ALERT_LABELS.es.message}
                       </p>
                       {validUntil && (
-                        <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] font-mono">
+                        <p className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-mono">
                           {isGracePeriod ? "Período de gracia activo · " : "Vence: "}
                           {new Date(validUntil).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
                         </p>
                       )}
                     </div>
                   </div>
-                  <div className="w-full sm:w-auto shrink-0 bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] font-bold py-2 px-3.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-xs">
-                    <Shield size={14} className="text-[#D4AF37]" />
+                  <div className="w-full sm:w-auto shrink-0 bg-[#D4AF37]/20 border border-[#78530D]/40 dark:border-[#D4AF37]/40 text-[#78530D] dark:text-[#E5C158] font-bold py-2 px-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-xs">
+                    <Shield size={14} className="text-[#78530D] dark:text-[#D4AF37]" />
                     <span>Cobertura Activa · Lanzamiento</span>
                   </div>
                 </div>
               )}
 
             {/* Tarjeta de Llave Activa Vinculada y Privilegios Litúrgicos */}
-            <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
-              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
+            <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#78530D]/50 dark:border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
+              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#78530D] dark:via-[#D4AF37] to-transparent opacity-90" />
 
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 flex items-center gap-1.5">
-                  <Flame size={12} className="text-[#D4AF37]" />
-                  {custodyRole === "parish" || custodyRole === "pastoral"
+                <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/35 dark:border-[#D4AF37]/35 flex items-center gap-1.5">
+                  <Flame size={13} className="text-[#78530D] dark:text-[#D4AF37]" />
+                  {custodyRole === "parish"
                     ? (cDict.pastoral_parish_ministry || "Ministerio Sacerdotal Parroquial")
                     : maxKeys === 0
                     ? (cDict.sustained_altar_fund || "Altar Sostenido · Fondo Fraterno")
                     : (cDict.silent_custody_active || "Custodia Silenciosa Activa")}
                 </span>
 
-                <span className="text-xs text-zinc-500 dark:text-zinc-400 font-serif italic">
+                <span className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-serif italic">
                   {cDict.anonymous_protected || "100% Anónimo & Protegido"}
                 </span>
               </div>
 
               <div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2 flex items-center gap-2.5">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111113] dark:text-[#F4F4F5] mb-2 flex items-center gap-2.5">
                   <span>{cDict.active_altar_title || "Tu Altar está en Comunión Sagrada"}</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                  {custodyRole === "parish" || custodyRole === "pastoral"
+                <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
+                  {custodyRole === "parish"
                     ? (cDict.pastoral_altar_desc || "Este altar ejerce ministerio sacerdotal y parroquial y puede compartir llaves solemnes con sus fieles.")
                     : maxKeys === 0
                     ? (cDict.altar_sustained_desc || "Gozas de la comunión fraterna sostenida por un custodio. Todos los beneficios litúrgicos están encendidos en tu altar.")
@@ -1331,10 +1338,10 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
               </div>
 
               {/* Formulario semántico compatible con iCloud Keychain y Google Password Manager */}
-              <form id="lumenpax-keychain-form" onSubmit={handleSaveKeychain} className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#27272A]/70 border border-[#D4AF37]/40 flex flex-col gap-3">
+              <form id="lumenpax-keychain-form" onSubmit={handleSaveKeychain} className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#27272A]/70 border border-[#78530D]/40 dark:border-[#D4AF37]/40 flex flex-col gap-3">
                 <div className="flex items-center justify-between flex-wrap gap-3">
                   <div className="space-y-1">
-                    <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
+                    <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78530D] dark:text-[#E5C158] block">
                       • {cDict.linked_custodian_key || "Llave de Custodio Vinculada"}
                     </span>
                     <div className="flex items-center gap-2">
@@ -1345,7 +1352,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                         value={activeCustodioKey || ""}
                         readOnly
                         aria-label="Llave de custodio"
-                        className="font-mono text-base sm:text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5] bg-transparent outline-none border-none p-0 cursor-default select-all"
+                        className="font-mono text-base sm:text-lg font-bold text-[#111113] dark:text-[#F4F4F5] bg-transparent outline-none border-none p-0 cursor-default select-all"
                       />
                       <input
                         type="password"
@@ -1364,7 +1371,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     <button
                       type="button"
                       onClick={() => handleCopyText(activeCustodioKey || "")}
-                      className="px-3 py-2 rounded-lg bg-[#EAE4D7] dark:bg-black/40 hover:bg-[#ded6c7] dark:hover:bg-black/60 border border-black/5 dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold active:scale-95"
+                      className="px-3 py-2 rounded-lg bg-[#EAE4D7] dark:bg-black/40 hover:bg-[#ded6c7] dark:hover:bg-black/60 border border-black/10 dark:border-white/15 text-[#78530D] dark:text-[#E5C158] transition-all cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-semibold active:scale-95"
                     >
                       {copiedKey ? <Check size={14} /> : <Copy size={14} />}
                       <span>{copiedKey ? (cDict.copied || "Copiada") : (cDict.copy || "Copiar")}</span>
@@ -1382,7 +1389,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     <button
                       type="button"
                       onClick={handleRemoveKey}
-                      className="px-2.5 py-2 text-xs text-zinc-500 hover:text-red-600 dark:hover:text-red-400 transition-colors underline underline-offset-2 cursor-pointer"
+                      className="px-2.5 py-2 text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] hover:text-red-600 dark:hover:text-red-400 transition-colors underline underline-offset-2 cursor-pointer"
                       title={cDict.unlink_title || "Desvincular esta llave de este dispositivo"}
                     >
                       {cDict.unlink || "Desvincular"}
@@ -1394,14 +1401,14 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 <div className="pt-2 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
                   <button
                     type="submit"
-                    className="w-full sm:w-auto py-2.5 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-serif font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer flex items-center justify-center gap-2 shadow-xs active:scale-98"
+                    className="w-full sm:w-auto py-2.5 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/15 hover:border-[#78530D] dark:hover:border-[#D4AF37]/50 text-xs sm:text-sm font-serif font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-all cursor-pointer inline-flex items-center justify-center gap-2 shadow-xs active:scale-98"
                   >
-                    <Shield size={14} className="text-[#D4AF37]" />
+                    <Shield size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                     <span>{cDict.keychain_save_btn || "Guardar llave en el llavero de mi teléfono"}</span>
                   </button>
 
                   {keychainSavedToast && (
-                    <span className="text-xs font-serif text-emerald-700 dark:text-emerald-400 flex items-center gap-1 animate-in fade-in">
+                    <span className="text-xs sm:text-sm font-serif text-emerald-700 dark:text-emerald-400 flex items-center gap-1 animate-in fade-in">
                       <Check size={13} />
                       <span>{cDict.keychain_saved_toast || "Llave guardada en el llavero seguro de tu dispositivo"}</span>
                     </span>
@@ -1411,12 +1418,12 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
               {/* Código de vínculo familiar de emergencia (para usuarios con llave compartida) */}
               {maxKeys === 0 && (
-                <div className="p-3.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/35 text-xs font-serif text-zinc-800 dark:text-zinc-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in">
+                <div className="p-3.5 rounded-xl bg-[#D4AF37]/10 border border-[#78530D]/35 dark:border-[#D4AF37]/35 text-sm font-serif text-[#111113] dark:text-[#F4F4F5] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 animate-in fade-in">
                   <div className="space-y-0.5 min-w-0">
-                    <span className="font-bold text-[#78540B] dark:text-[#D4AF37] block">
+                    <span className="font-bold text-[#78530D] dark:text-[#E5C158] block">
                       {cDict.family_link_code_label || "Código de vínculo familiar:"} <span className="font-mono text-sm">{activeCustodioKey}</span>
                     </span>
-                    <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 block leading-relaxed">
+                    <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] block leading-relaxed break-words">
                       ({cDict.family_link_code_desc || "Útil si tu familiar custodio necesita recuperar su altar en un teléfono nuevo"})
                     </span>
                   </div>
@@ -1442,49 +1449,49 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
               {/* Herramientas de Oración Activas en tu Altar */}
               <div className="rounded-xl bg-[#EAE4D7]/70 dark:bg-black/30 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3">
-                <h4 className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
-                  <CheckCircle2 size={14} />
+                <h4 className="text-xs sm:text-sm uppercase tracking-widest font-bold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
+                  <CheckCircle2 size={15} />
                   <span>{cDict.active_privileges_header || "Herramientas Activas en tu Altar:"}</span>
                 </h4>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#1C1917] dark:text-[#F4F4F5]">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#111113] dark:text-[#F4F4F5]">
                   <li className="flex items-center gap-2">
-                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <Check size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" strokeWidth={3} />
                     <span>{cDict.privilege_candle || "Lámpara Votiva continua sin caducidad"}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <Check size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" strokeWidth={3} />
                     <span>{cDict.privilege_intentions || "Hasta 3 intenciones activas simultáneas"}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <Check size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" strokeWidth={3} />
                     <span>{cDict.privilege_audio || "Acompañamiento coral del Rosario"}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <Check size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" strokeWidth={3} />
                     <span>{cDict.privilege_downloads || "Descargas litúrgicas diarias para estados"}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <Check size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" strokeWidth={3} />
                     <span>{cDict.privilege_heritage || "Acervo sacro en alta resolución"}</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <Check size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" strokeWidth={3} />
                     <span>{cDict.privilege_monastic || "Modo Monástico de recogimiento nocturno"}</span>
                   </li>
                   <li className="flex items-center gap-2 sm:col-span-2">
-                    <Check size={13} className="text-[#D4AF37] shrink-0" strokeWidth={3} />
-                    <span className="font-medium text-[#78540B] dark:text-[#D4AF37]">{t.offlineSanctuary.benefit}</span>
+                    <Check size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" strokeWidth={3} />
+                    <span className="font-medium text-[#78530D] dark:text-[#E5C158]">{t.offlineSanctuary.benefit}</span>
                   </li>
                 </ul>
 
-                <div className="pt-2 border-t border-black/5 dark:border-white/5">
+                <div className="pt-2 border-t border-black/10 dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => setStatusModalOpen(true)}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-serif text-xs font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#78530D] dark:border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78530D] dark:text-[#E5C158] font-serif text-xs sm:text-sm font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs text-center"
                     title="Crear estados verticales 9:16 para WhatsApp y descargar fondos litúrgicos"
                   >
-                    <Download size={14} className="text-[#D4AF37]" />
+                    <Download size={15} className="text-[#78530D] dark:text-[#D4AF37]" />
                     <span>🎨 Crear Estado Litúrgico y Descargar Fondos</span>
                   </button>
                 </div>
@@ -1495,45 +1502,45 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
             </section>
 
             {/* VARIANTE C: Sacerdote / Ministerio Sacerdotal & Parroquias (role === 'parish') */}
-            {(custodyRole === "parish" || custodyRole === "pastoral") && (
-              <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
+            {custodyRole === "parish" && (
+              <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#78530D]/50 dark:border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
-                      <Church size={16} className="text-[#D4AF37]" />
+                    <div className="w-8 h-8 rounded-lg bg-[#EAE4D7] dark:bg-[#27272A] border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+                      <Church size={16} className="text-[#78530D] dark:text-[#D4AF37]" />
                     </div>
                     <div>
-                      <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                      <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
                         {t.variantC.panelTitle(availableKeys, maxKeys)}
                       </h2>
-                      <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                      <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78530D] dark:text-[#E5C158]">
                         {t.variantC.badge}
                       </span>
                     </div>
                   </div>
 
-                  <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
-                    {maxKeys >= 10000 ? "Invitaciones Ilimitadas" : t.variantC.availableBadge(availableKeys, maxKeys)}
+                  <span className="text-xs sm:text-sm font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30">
+                    {maxKeys >= 10000 ? "∞" : t.variantC.availableBadge(availableKeys, maxKeys)}
                   </span>
                 </div>
 
                 {reclaimedKeysNotice > 0 && (
-                  <div className="p-4 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/50 text-[#78540B] dark:text-[#EAE4D7] text-xs leading-relaxed space-y-1">
-                    <div className="font-bold flex items-center gap-1.5 text-[#1C1917] dark:text-[#F4F4F5]">
-                      <Church size={14} className="text-[#D4AF37]" />
+                  <div className="p-4 rounded-xl bg-[#D4AF37]/15 border border-[#78530D]/50 dark:border-[#D4AF37]/50 text-[#78530D] dark:text-[#E4E4E7] text-sm leading-relaxed space-y-1">
+                    <div className="font-bold flex items-center gap-1.5 text-[#111113] dark:text-[#F4F4F5]">
+                      <Church size={15} className="text-[#78530D] dark:text-[#D4AF37]" />
                       <span>{t.variantC.pastoralRecycleNotice(reclaimedKeysNotice)}</span>
                     </div>
                   </div>
                 )}
 
-                <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3.5">
-                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                <div className="rounded-xl bg-white/75 dark:bg-[#27272A]/60 border border-[#E5DFD3] dark:border-[#3F3F46] p-4.5 space-y-3.5">
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                     {t.variantC.panelClarification}
                   </p>
 
-                  <div className="flex justify-between items-center text-xs font-medium text-[#1C1917] dark:text-[#F4F4F5]">
+                  <div className="flex justify-between items-center text-sm font-medium text-[#111113] dark:text-[#F4F4F5]">
                     <span>{t.variantC.quotaLabel}</span>
-                    <span className="text-zinc-500 font-mono">
+                    <span className="text-[#3F3F46] dark:text-[#E4E4E7] font-mono">
                       {t.variantC.quotaStats(redeemedKeys, maxKeys)}
                     </span>
                   </div>
@@ -1553,9 +1560,9 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       onShareStart={() => handlePrepareShareKey()}
                       fallbackMessage={t.shareFallbackCopied}
                       disabled={isSharing || availableKeys <= 0}
-                      className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-sm"
+                      className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-3.5 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center text-center gap-2 shadow-sm break-words"
                     >
-                      {isSharing ? <RefreshCw size={16} className="animate-spin" /> : <Share2 size={16} />}
+                      {isSharing ? <RefreshCw size={16} className="animate-spin shrink-0" /> : <Share2 size={16} className="shrink-0" />}
                       <span>
                         {availableKeys > 0
                           ? t.variantC.btnShareAvailable
@@ -1569,25 +1576,25 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                         const inviteUrl = `${origin}/${locale}/invitacion?key=${activeCustodioKey || ""}`;
                         setQrModalData({
                           isOpen: true,
-                          title: "Llave Pastoral Parroquial",
-                          subtitle: "Escanea para recibir una llave de sostenimiento comunitario de LumenPax",
+                          title: cDict.pastoral_keys_title || "Llaves Parroquiales",
+                          subtitle: dict?.Share?.qr_subtitle_default || cDict.pastoral_desc,
                           url: inviteUrl,
                         });
                       }}
                       disabled={availableKeys <= 0}
-                      title="Código QR"
-                      className="px-3.5 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shrink-0 cursor-pointer"
+                      title={cDict.dialog_qr_label || "QR"}
+                      className="px-3.5 rounded-xl border border-[#78530D]/40 dark:border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78530D] dark:text-[#E5C158] font-bold text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center text-center gap-1.5 shrink-0 cursor-pointer"
                     >
-                      <QrCode size={18} className="text-[#D4AF37]" />
+                      <QrCode size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                       <span className="hidden sm:inline">QR</span>
                     </button>
                   </div>
 
                   {shareFeedback && (
                     <div
-                      className={`p-3.5 rounded-xl text-xs leading-relaxed ${
+                      className={`p-3.5 rounded-xl text-sm leading-relaxed break-words ${
                         shareFeedback.type === "success"
-                          ? "bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37]"
+                          ? "bg-[#D4AF37]/15 border border-[#78530D]/40 dark:border-[#D4AF37]/40 text-[#78530D] dark:text-[#E5C158]"
                           : "bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300"
                       }`}
                     >
@@ -1597,23 +1604,23 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 </div>
 
                 {/* Nota de reciclaje pastoral fraterno por inactividad */}
-                <div className="rounded-xl bg-[#EAE4D7]/50 dark:bg-[#202024]/70 border border-[#D4AF37]/30 p-4 space-y-2">
-                  <div className="flex items-start gap-2.5 text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
-                    <RefreshCw size={14} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                <div className="rounded-xl bg-[#EAE4D7]/50 dark:bg-[#202024]/70 border border-[#78530D]/30 dark:border-[#D4AF37]/30 p-4 space-y-2">
+                  <div className="flex items-start gap-2.5 text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">
+                    <RefreshCw size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0 mt-0.5" />
                     <span>{t.variantC.pastoralInactivityNote}</span>
                   </div>
                 </div>
 
                 {/* Nota sobria sobre llaves familiares personales */}
-                <div className="rounded-xl bg-[#EAE4D7]/60 dark:bg-[#202024] border border-[#D4AF37]/30 p-5 space-y-4">
-                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                <div className="rounded-xl bg-[#EAE4D7]/60 dark:bg-[#202024] border border-[#78530D]/30 dark:border-[#D4AF37]/30 p-5 space-y-4">
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">
                     {t.variantC.personalNote}
                   </p>
 
                   <div className="pt-1">
-                    <div className="inline-flex items-center gap-2 py-2 px-3.5 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#D4AF37] text-xs font-semibold">
-                      <Flame size={13} className="text-[#D4AF37]" />
-                      <span>Acceso Libre Activo hasta el 31 de Diciembre</span>
+                    <div className="inline-flex items-center justify-center text-center gap-2 py-2 px-3.5 rounded-xl bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] text-sm font-semibold">
+                      <Flame size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+                      <span>{cDict.beta_notice_title || cDict.beta_foundational_notice}</span>
                     </div>
                   </div>
                 </div>
@@ -1621,7 +1628,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
             )}
 
             {/* PANEL DE CUSTODIO DONANTE ACTIVO (role === 'custodio' y max_keys > 0) */}
-            {custodyRole !== "parish" && custodyRole !== "pastoral" && maxKeys > 0 && (
+            {custodyRole !== "parish" && maxKeys > 0 && (
               <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/50 rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
                 <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
 
@@ -1640,16 +1647,16 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     </div>
                   </div>
 
-                  <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30">
-                    {maxKeys >= 10000 ? "Invitaciones Ilimitadas" : t.donorPanel.availableBadge(availableKeys, maxKeys)}
+                  <span className="text-xs sm:text-sm font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30">
+                    {maxKeys >= 10000 ? "∞" : t.donorPanel.availableBadge(availableKeys, maxKeys)}
                   </span>
                 </div>
 
-                <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3.5">
-                  <div className="flex justify-between items-center text-xs font-medium text-[#1C1917] dark:text-[#F4F4F5]">
+                <div className="rounded-xl bg-white/75 dark:bg-[#27272A]/60 border border-[#E5DFD3] dark:border-[#3F3F46] p-4.5 space-y-3.5">
+                  <div className="flex justify-between items-center text-sm font-medium text-[#111113] dark:text-[#F4F4F5]">
                     <span>{t.donorPanel.quotaLabel}</span>
-                    <span className="text-zinc-500 font-mono">
-                      {maxKeys >= 10000 ? `${redeemedKeys} compartidas • Sin límite` : t.donorPanel.quotaStats(redeemedKeys, maxKeys)}
+                    <span className="text-[#3F3F46] dark:text-[#E4E4E7] font-mono">
+                      {maxKeys >= 10000 ? `${redeemedKeys} / ∞` : t.donorPanel.quotaStats(redeemedKeys, maxKeys)}
                     </span>
                   </div>
 
@@ -1660,7 +1667,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                     />
                   </div>
 
-                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                     {t.donorPanel.directUseReminder}
                   </p>
                 </div>
@@ -1668,18 +1675,18 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 {/* Sub-tarjetas de los dos grupos: 5 Fijas Familiares y 10 Rotativas de 45 Días */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Sub-tarjeta 1: 5 Llaves Familiares Fijas */}
-                  <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3.5 flex flex-col justify-between">
+                  <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#3F3F46] p-4.5 space-y-3.5 flex flex-col justify-between">
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
-                          <Users size={14} className="text-[#D4AF37]" />
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-bold uppercase tracking-wider text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5 break-words">
+                          <Users size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                           <span>{t.donorPanel.familyFixedTitle}</span>
                         </span>
-                        <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
+                        <span className="text-sm font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 shrink-0">
                           {fixedAvailable} / 5
                         </span>
                       </div>
-                      <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                      <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">
                         {t.donorPanel.familyFixedDesc}
                       </p>
                       <div className="h-1.5 w-full rounded-full bg-[#E5DFD3] dark:bg-[#121214] overflow-hidden">
@@ -1698,9 +1705,9 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                         onShareStart={() => handlePrepareShareKey("family_fixed")}
                         fallbackMessage={t.shareFallbackCopied}
                         disabled={isSharing || fixedAvailable <= 0}
-                        className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+                        className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-3 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center text-center gap-2 shadow-xs break-words"
                       >
-                        {isSharing ? <RefreshCw size={14} className="animate-spin" /> : <Share2 size={14} />}
+                        {isSharing ? <RefreshCw size={15} className="animate-spin shrink-0" /> : <Share2 size={15} className="shrink-0" />}
                         <span>{t.donorPanel.familyFixedShare}</span>
                       </ShareButton>
                       <button
@@ -1711,32 +1718,32 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                           setQrModalData({
                             isOpen: true,
                             title: t.donorPanel.familyFixedTitle,
-                            subtitle: "Llave de sostenimiento familiar fijo para el hogar",
+                            subtitle: t.donorPanel.familyFixedDesc,
                             url: inviteUrl,
                           });
                         }}
                         disabled={fixedAvailable <= 0}
-                        title="Código QR"
-                        className="px-3 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 shrink-0 cursor-pointer"
+                        title={cDict.dialog_qr_label || "QR"}
+                        className="px-3 rounded-xl border border-[#78530D]/40 dark:border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78530D] dark:text-[#E5C158] font-bold text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1 shrink-0 cursor-pointer"
                       >
-                        <QrCode size={16} className="text-[#D4AF37]" />
+                        <QrCode size={16} className="text-[#78530D] dark:text-[#D4AF37]" />
                       </button>
                     </div>
                   </div>
 
                   {/* Sub-tarjeta 2: 10 Llaves de Acompañamiento 45 Días */}
-                  <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#27272A] p-4.5 space-y-3.5 flex flex-col justify-between">
+                  <div className="rounded-xl bg-white/70 dark:bg-[#27272A]/50 border border-[#E5DFD3] dark:border-[#3F3F46] p-4.5 space-y-3.5 flex flex-col justify-between">
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
-                          <HeartHandshake size={14} className="text-[#D4AF37]" />
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-sm font-bold uppercase tracking-wider text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5 break-words">
+                          <HeartHandshake size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                           <span>{t.donorPanel.provisionalTitle}</span>
                         </span>
-                        <span className="text-xs font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
+                        <span className="text-sm font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 shrink-0">
                           {provisionalAvailable} / 10
                         </span>
                       </div>
-                      <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                      <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">
                         {t.donorPanel.provisionalDesc}
                       </p>
                       <div className="h-1.5 w-full rounded-full bg-[#E5DFD3] dark:bg-[#121214] overflow-hidden">
@@ -1755,9 +1762,9 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                         onShareStart={() => handlePrepareShareKey("provisional_45d")}
                         fallbackMessage={t.shareFallbackCopied}
                         disabled={isSharing || provisionalAvailable <= 0}
-                        className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+                        className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-3 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer inline-flex items-center justify-center text-center gap-2 shadow-xs break-words"
                       >
-                        {isSharing ? <RefreshCw size={14} className="animate-spin" /> : <Share2 size={14} />}
+                        {isSharing ? <RefreshCw size={15} className="animate-spin shrink-0" /> : <Share2 size={15} className="shrink-0" />}
                         <span>{t.donorPanel.provisionalShare}</span>
                       </ShareButton>
                       <button
@@ -1768,15 +1775,15 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                           setQrModalData({
                             isOpen: true,
                             title: t.donorPanel.provisionalTitle,
-                            subtitle: "Llave de acompañamiento fraternal por 45 días",
+                            subtitle: t.donorPanel.provisionalDesc,
                             url: inviteUrl,
                           });
                         }}
                         disabled={provisionalAvailable <= 0}
-                        title="Código QR"
-                        className="px-3 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1 shrink-0 cursor-pointer"
+                        title={cDict.dialog_qr_label || "QR"}
+                        className="px-3 rounded-xl border border-[#78530D]/40 dark:border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78530D] dark:text-[#E5C158] font-bold text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1 shrink-0 cursor-pointer"
                       >
-                        <QrCode size={16} className="text-[#D4AF37]" />
+                        <QrCode size={16} className="text-[#78530D] dark:text-[#D4AF37]" />
                       </button>
                     </div>
                   </div>
@@ -1784,9 +1791,9 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
                 {shareFeedback && (
                   <div
-                    className={`p-3.5 rounded-xl text-xs leading-relaxed ${
+                    className={`p-3.5 rounded-xl text-sm leading-relaxed break-words ${
                       shareFeedback.type === "success"
-                        ? "bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37]"
+                        ? "bg-[#D4AF37]/15 border border-[#78530D]/40 dark:border-[#D4AF37]/40 text-[#78530D] dark:text-[#E5C158]"
                         : "bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300"
                     }`}
                   >
@@ -1795,33 +1802,33 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 )}
 
                 {/* Sub-sección Mecenazgo Misionero & Fondo Fraterno */}
-                <div className="rounded-xl bg-[#EAE4D7]/60 dark:bg-[#202024] border border-[#D4AF37]/40 p-5 sm:p-6 space-y-4">
+                <div className="rounded-xl bg-[#EAE4D7]/60 dark:bg-[#202024] border border-[#78530D]/40 dark:border-[#D4AF37]/40 p-5 sm:p-6 space-y-4">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
-                      <Globe2 size={16} className="text-[#78540B] dark:text-[#D4AF37]" />
+                    <div className="w-8 h-8 rounded-lg bg-[#D4AF37]/20 border border-[#78530D]/40 dark:border-[#D4AF37]/40 flex items-center justify-center shrink-0">
+                      <Globe2 size={16} className="text-[#78530D] dark:text-[#E5C158]" />
                     </div>
                     <div>
-                      <h3 className="font-serif text-lg font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                      <h3 className="font-serif text-lg font-bold text-[#111113] dark:text-[#F4F4F5]">
                         {t.donorPanel.missionaryTitle}
                       </h3>
-                      <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                      <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78530D] dark:text-[#E5C158]">
                         {t.donorPanel.missionarySubtitle}
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                     {t.donorPanel.missionaryDesc}
                   </p>
 
-                  <div className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#18181B]/80 border border-[#E5DFD3] dark:border-[#27272A] space-y-3.5">
+                  <div className="p-4 sm:p-5 rounded-xl bg-white/80 dark:bg-[#18181B]/80 border border-[#E5DFD3] dark:border-[#3F3F46] space-y-3.5">
                     {/* Explicación en el selector numérico de donación de llaves */}
-                    <div className="flex items-start gap-2.5 text-xs text-[#57534E] dark:text-[#EAE4D7] leading-relaxed font-serif italic bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 p-3 rounded-lg border border-[#D4AF37]/30">
-                      <HeartHandshake size={15} className="text-[#D4AF37] shrink-0 mt-0.5" />
+                    <div className="flex items-start gap-2.5 text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed font-serif italic bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 p-3 rounded-lg border border-[#78530D]/30 dark:border-[#D4AF37]/30">
+                      <HeartHandshake size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0 mt-0.5" />
                       <span>{t.donorPanel.missionaryReflection}</span>
                     </div>
 
-                    <label className="block text-xs font-semibold text-[#1C1917] dark:text-[#F4F4F5]">
+                    <label className="block text-sm font-semibold text-[#111113] dark:text-[#F4F4F5]">
                       {t.donorPanel.donateLabel}
                     </label>
 
@@ -1833,9 +1840,9 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                         value={donateKeysCount}
                         onChange={(e) => setDonateKeysCount(Math.max(1, Math.min(availableKeys, parseInt(e.target.value) || 1)))}
                         disabled={availableKeys <= 0 || isDonating}
-                        className="w-24 bg-white dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-lg px-3 py-2 text-sm font-mono text-[#1C1917] dark:text-[#F4F4F5] text-center focus:outline-none focus:border-[#D4AF37] disabled:opacity-50"
+                        className="w-24 bg-white dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#3F3F46] rounded-lg px-3 py-2 text-sm font-mono text-[#111113] dark:text-[#F4F4F5] text-center focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37] disabled:opacity-50"
                       />
-                      <span className="text-xs text-zinc-500 font-sans">
+                      <span className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans">
                         {t.donorPanel.availableOf(availableKeys)}
                       </span>
                     </div>
@@ -1844,7 +1851,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                       type="button"
                       onClick={handleDonateToMissionary}
                       disabled={isDonating || availableKeys <= 0}
-                      className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-4 rounded-lg text-xs uppercase tracking-wider transition-all active:scale-98 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-sm flex items-center justify-center gap-2"
+                      className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-3 px-4 rounded-lg text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-98 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shadow-sm inline-flex items-center justify-center gap-2 text-center"
                     >
                       {isDonating ? <RefreshCw size={14} className="animate-spin" /> : <Flame size={14} />}
                       <span>{isDonating ? t.donorPanel.donating : t.donorPanel.btnDonate}</span>
@@ -1852,9 +1859,9 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
                     {donateFeedback && (
                       <div
-                        className={`p-3 rounded-lg text-xs leading-relaxed ${
+                        className={`p-3 rounded-lg text-sm leading-relaxed ${
                           donateFeedback.type === "success"
-                            ? "bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37]"
+                            ? "bg-[#D4AF37]/15 border border-[#78530D]/40 dark:border-[#D4AF37]/40 text-[#78530D] dark:text-[#E5C158]"
                             : "bg-red-500/15 border border-red-500/40 text-red-700 dark:text-red-300"
                         }`}
                       >
@@ -1870,28 +1877,28 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
         {/* Tarjeta de Respaldo Anónimo para usuario regular */}
         {userRestorationKey && !isCustodioActive && (
-          <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-[#1f1f23] border border-[#D4AF37]/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
+          <div className="p-4 sm:p-5 rounded-2xl bg-white/80 dark:bg-[#1f1f23] border border-[#78530D]/40 dark:border-[#D4AF37]/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 shadow-xs animate-in fade-in">
             <div className="space-y-1">
-              <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] block">
+              <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78530D] dark:text-[#E5C158] block">
                 • {cDict.anonymous_backup_key_label || "Llave de Respaldo Anónimo del Altar"}
               </span>
-              <span className="font-mono text-base font-bold text-zinc-900 dark:text-zinc-100">
+              <span className="font-mono text-base font-bold text-[#111113] dark:text-[#F4F4F5]">
                 {userRestorationKey}
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleSaveKeychain}
-                className="py-2 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-serif font-semibold text-zinc-800 dark:text-zinc-200 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5"
+                className="py-2 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/15 dark:border-white/15 hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50 text-xs sm:text-sm font-serif font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-all cursor-pointer inline-flex items-center gap-1.5"
               >
-                <Shield size={14} className="text-[#D4AF37]" />
+                <Shield size={14} className="text-[#78530D] dark:text-[#D4AF37]" />
                 <span>{cDict.keychain_save_btn || "Guardar en Llavero"}</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleCopyText(userRestorationKey)}
-                className="py-2 px-3 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/10 dark:border-white/10 text-xs font-semibold text-[#78540B] dark:text-[#D4AF37] transition-all flex items-center gap-1.5 cursor-pointer"
+                className="py-2 px-3 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/15 border border-black/15 dark:border-white/15 text-xs sm:text-sm font-semibold text-[#78530D] dark:text-[#E5C158] transition-all inline-flex items-center gap-1.5 cursor-pointer"
               >
                 {copiedKey ? <Check size={14} /> : <Copy size={14} />}
                 <span>{copiedKey ? (cDict.copied || "Copiada") : (cDict.copy || "Copiar")}</span>
@@ -1911,15 +1918,15 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                 <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
                   {dict?.Settings?.language || "Idioma del Santuario"}
                 </h2>
-                <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-sans mt-0.5">
-                  Selecciona la lengua para oraciones, lecturas y toda la interfaz del santuario.
+                <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans mt-0.5 leading-relaxed break-words">
+                  {dict?.Settings?.language_subtitle || "Traduce la interfaz del santuario (15 idiomas) y el conmutador litúrgico en Latín."}
                 </p>
               </div>
             </div>
-            <div className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#78540B] dark:text-[#E5C158] text-xs font-semibold">
-              <span>15 Idiomas Vivos</span>
+            <div className="inline-flex items-center justify-center text-center flex-wrap gap-1.5 self-start sm:self-auto px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 text-[#78530D] dark:text-[#E5C158] text-xs sm:text-sm font-semibold">
+              <span>{dict?.Settings?.live_15_badge || "15 idiomas vivos"}</span>
               <span className="opacity-60">•</span>
-              <span>Latín Litúrgico</span>
+              <span>{dict?.Settings?.latin_liturgical_badge || "Latín Litúrgico"}</span>
             </div>
           </div>
 
@@ -1956,33 +1963,33 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                         {LOCALE_FLAGS[loc]}
                       </span>
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider ${
+                        className={`px-2 py-0.5 rounded text-xs font-mono font-bold uppercase tracking-wider ${
                           isCurrent
-                            ? "bg-[#D4AF37] text-[#121214]"
-                            : "bg-black/5 dark:bg-white/10 text-zinc-600 dark:text-zinc-300"
+                            ? "bg-[#D4AF37] text-[#111113]"
+                            : "bg-black/5 dark:bg-white/10 text-[#3F3F46] dark:text-[#E4E4E7]"
                         }`}
                       >
                         {loc}
                       </span>
                     </div>
                     {isCurrent ? (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#78540B] dark:text-[#E5C158]">
-                        <Check size={13} strokeWidth={3} className="text-[#D4AF37]" />
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-[#78530D] dark:text-[#E5C158]">
+                        <Check size={14} strokeWidth={3} className="text-[#78530D] dark:text-[#D4AF37]" />
                       </span>
                     ) : (
-                      <span className="w-1.5 h-1.5 rounded-full bg-black/10 dark:bg-white/10 group-hover:bg-[#D4AF37]/60 transition-colors" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-black/15 dark:bg-white/20 group-hover:bg-[#78530D]/60 dark:group-hover:bg-[#D4AF37]/60 transition-colors" />
                     )}
                   </div>
 
                   <div className="min-w-0">
                     <span
-                      className={`block font-serif text-sm sm:text-base font-bold leading-tight truncate ${
-                        isCurrent ? "text-[#78540B] dark:text-[#E5C158]" : "text-zinc-900 dark:text-zinc-100"
+                      className={`block font-serif text-sm sm:text-base font-bold leading-snug break-words ${
+                        isCurrent ? "text-[#78530D] dark:text-[#E5C158]" : "text-[#111113] dark:text-[#F4F4F5]"
                       }`}
                     >
                       {LOCALE_NAMES[loc]}
                     </span>
-                    <span className="block text-[11px] font-sans text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">
+                    <span className="block text-xs sm:text-sm font-sans text-[#3F3F46] dark:text-[#E4E4E7] mt-0.5 break-words leading-snug">
                       {LOCALE_SPANISH_NAMES[loc]}
                     </span>
                   </div>
@@ -2025,18 +2032,18 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
 
       {/* Modal Dialog Litúrgico para Custodia Nueva */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-md bg-[#FDFBF7] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] text-[#1C1917] dark:text-[#F4F4F5] p-6 sm:p-7 rounded-2xl shadow-2xl">
+        <DialogContent className="max-w-md bg-[#FDFBF7] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] text-[#111113] dark:text-[#F4F4F5] p-6 sm:p-7 rounded-2xl shadow-2xl">
           <DialogHeader className="text-left space-y-1">
-            <DialogTitle className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
+            <DialogTitle className="font-serif text-2xl font-bold text-[#111113] dark:text-[#F4F4F5] flex items-center gap-2">
               {dialogType === "custodio" && (
                 <>
-                  <Flame className="text-[#D4AF37]" size={22} />
+                  <Flame className="text-[#78530D] dark:text-[#D4AF37]" size={22} />
                   <span>{cDict.dialog_custody_title || "Compromiso de Custodia"}</span>
                 </>
               )}
             </DialogTitle>
 
-            <DialogDescription className="text-xs text-[#57534E] dark:text-[#A1A1AA] font-sans">
+            <DialogDescription className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans leading-relaxed">
               {cDict.dialog_custody_desc || "Tu compromiso permite mantener encendida la luz de este santuario digital."}
             </DialogDescription>
           </DialogHeader>
@@ -2044,16 +2051,16 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
           <div className="py-3 space-y-4 font-sans text-sm">
             {dialogType === "custodio" && (
               <div className="space-y-4">
-                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                   {cDict.dialog_unique_key_intro || "Se ha generado tu Llave Anónima de Respaldo. Guárdala en un lugar seguro para respaldar o sincronizar tu altar en cualquier dispositivo de forma 100% privada:"}
                 </p>
 
-                <div className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D4AF37]/40 flex items-center justify-between gap-3">
+                <div className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#78530D]/40 dark:border-[#D4AF37]/40 flex items-center justify-between gap-3">
                   <div className="space-y-0.5">
-                    <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+                    <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78530D] dark:text-[#E5C158]">
                       {cDict.dialog_anonymous_key_label || "Tu Llave Anónima"}
                     </span>
-                    <span className="font-mono text-base font-bold text-[#1C1917] dark:text-[#F4F4F5] block">
+                    <span className="font-mono text-base font-bold text-[#111113] dark:text-[#F4F4F5] block">
                       {activeCustodioKey || "LUMEN-CUSTODIO"}
                     </span>
                   </div>
@@ -2061,7 +2068,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   <button
                     type="button"
                     onClick={() => handleCopyText(activeCustodioKey || "LUMEN-CUSTODIO")}
-                    className="p-2.5 rounded-lg bg-black/5 dark:bg-black/40 hover:bg-black/10 dark:hover:bg-black/60 border border-black/10 dark:border-white/5 text-[#78540B] dark:text-[#D4AF37] transition-all cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
+                    className="p-2.5 rounded-lg bg-black/5 dark:bg-black/40 hover:bg-black/10 dark:hover:bg-black/60 border border-black/15 dark:border-white/15 text-[#78530D] dark:text-[#E5C158] transition-all cursor-pointer flex items-center gap-1.5 text-xs sm:text-sm font-semibold"
                   >
                     {copiedKey ? <Check size={14} /> : <Copy size={14} />}
                     <span>{copiedKey ? (cDict.copied || "Copiada") : (cDict.copy || "Copiar")}</span>
@@ -2073,12 +2080,12 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
                   label={cDict.dialog_qr_label || "Escanea para respaldar o transferir tu llave"}
                 />
 
-                <div className="p-3.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 space-y-1.5">
-                  <p className="font-semibold text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
-                    <CheckCircle2 size={14} />
+                <div className="p-3.5 rounded-xl bg-[#D4AF37]/10 border border-[#78530D]/30 dark:border-[#D4AF37]/30 text-sm text-[#111113] dark:text-[#F4F4F5] space-y-1.5">
+                  <p className="font-semibold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
+                    <CheckCircle2 size={15} />
                     <span>{cDict.dialog_privileges_active || "Herramientas de Oración activas en este altar:"}</span>
                   </p>
-                  <ul className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] list-disc list-inside space-y-0.5 pl-1">
+                  <ul className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] list-disc list-inside space-y-1 pl-1">
                     <li>{cDict.privilege_candle || "Cirio encendido continuo sin caducidad de 7 días"}</li>
                     <li>{cDict.privilege_intentions || "Hasta 3 intenciones activas en oración simultánea"}</li>
                     <li>{cDict.benefit_family_keys || "Invitaciones fraternas ilimitadas para compartir con familiares y comunidad"}</li>
@@ -2095,7 +2102,7 @@ export default function AjustesClient({ locale, dict, country, isCrisisCountry =
             <button
               type="button"
               onClick={() => setDialogOpen(false)}
-              className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#ded6c7] dark:hover:bg-[#323238] text-zinc-900 dark:text-zinc-200 font-semibold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-colors cursor-pointer"
+              className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#ded6c7] dark:hover:bg-[#323238] text-[#111113] dark:text-[#F4F4F5] font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors cursor-pointer"
             >
               {cDict.close || "Cerrar"}
             </button>

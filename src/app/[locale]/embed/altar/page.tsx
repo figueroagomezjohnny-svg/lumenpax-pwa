@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { headers } from 'next/headers';
+import { headers, cookies } from 'next/headers';
 import { Flame, Sparkles } from 'lucide-react';
-import { getSaintsCatalog, resolveTimezone, getUserLocalDate } from '@/lib/saints';
+import { getSaintsCatalog, resolveTimezone, getUserLocalDate, formatSaintTitle, TIMEZONE_COOKIE } from '@/lib/saints';
 import { getDailyLiturgy } from '@/lib/liturgy';
 import { supabaseAdmin } from '@/lib/supabase/server';
 
@@ -171,13 +171,14 @@ export default async function EmbedAltarPage({
   const normLocale = (locale || 'es').toLowerCase().slice(0, 2);
   const labels = EMBED_TEXTS[normLocale] || EMBED_TEXTS.es;
 
-  const headersList = await headers();
+  const [headersList, cookieStore] = await Promise.all([headers(), cookies()]);
   const country =
     headersList.get('x-vercel-ip-country') ||
     headersList.get('cf-ipcountry') ||
     'ES';
   const tzHeader = headersList.get('x-vercel-ip-timezone');
-  const userTimezone = resolveTimezone(tzHeader, country);
+  const tzCookie = cookieStore.get(TIMEZONE_COOKIE)?.value;
+  const userTimezone = resolveTimezone(tzHeader, country, tzCookie);
   const localDateInfo = getUserLocalDate(userTimezone);
   const mmdd = localDateInfo.mmdd;
 
@@ -188,13 +189,14 @@ export default async function EmbedAltarPage({
   try {
     const [initialSaints, liturgy, candleRes] = await Promise.all([
       getSaintsCatalog(normLocale),
-      getDailyLiturgy(normLocale, localDateInfo.dateObj).catch(() => null),
+      getDailyLiturgy(normLocale, localDateInfo.isoDate, userTimezone).catch(() => null),
       Promise.resolve(supabaseAdmin.from('candles').select('*', { count: 'exact', head: true })).catch(() => null),
     ]);
 
-    const todaySaint = initialSaints?.find((s: { feast_date: string; title?: string }) => s.feast_date === mmdd);
+    const matches = initialSaints?.filter((s: { feast_date: string; category?: string; title?: string }) => s.feast_date === mmdd) || [];
+    const todaySaint = matches.find((s: { category?: string }) => s.category === 'mariana') || matches[0];
     if (todaySaint?.title) {
-      feastTitle = todaySaint.title;
+      feastTitle = formatSaintTitle(todaySaint.title, normLocale);
     } else if (liturgy?.celebrationTitle) {
       feastTitle = liturgy.celebrationTitle;
     }
@@ -217,14 +219,14 @@ export default async function EmbedAltarPage({
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />
 
         {/* 1. Cabecera: LumenPax + Tiempo Litúrgico */}
-        <div className="flex items-center justify-between pt-0.5">
-          <div className="flex items-center gap-1.5">
+        <div className="flex items-center justify-between gap-2 pt-0.5">
+          <div className="flex items-center gap-1.5 shrink-0">
             <span className="text-[#D4AF37] text-xs leading-none">•</span>
-            <span className="text-[10px] uppercase font-bold tracking-[0.2em] text-[#D4AF37]">
+            <span className="text-xs uppercase font-bold tracking-[0.16em] text-[#D4AF37]">
               LUMENPAX
             </span>
           </div>
-          <span className="text-[10px] text-[#A1A1AA] font-serif tracking-wide truncate max-w-[150px]">
+          <span className="text-xs text-[#E4E4E7] font-serif tracking-wide truncate max-w-[155px]">
             {seasonName}
           </span>
         </div>
@@ -234,7 +236,7 @@ export default async function EmbedAltarPage({
           {/* Cirio Animado en Marco Dorado */}
           <div
             className="relative shrink-0 flex items-center justify-center w-11 h-11 rounded-xl bg-[#18181B] border border-[#D4AF37]/50 shadow-[0_0_15px_rgba(212,175,55,0.25)]"
-            title="LumenPax — Cirio Votivo Litúrgico"
+            title={`LumenPax — ${labels.altarSubtitle}`}
           >
             <div className="absolute inset-0 rounded-xl bg-[#D4AF37]/15 animate-pulse pointer-events-none" />
             <Flame
@@ -245,14 +247,14 @@ export default async function EmbedAltarPage({
 
           {/* Información del Santo y Cirios */}
           <div className="min-w-0 flex-1 space-y-0.5">
-            <span className="text-[9px] uppercase tracking-wider font-semibold text-[#D4AF37]/90 block truncate">
+            <span className="text-xs uppercase tracking-wider font-semibold text-[#E5C158] block truncate">
               {labels.todayFeastLabel}
             </span>
-            <h1 className="font-serif font-bold text-sm text-[#F4F4F5] leading-snug line-clamp-2">
+            <h1 className="font-serif font-bold text-sm text-[#F4F4F5] leading-snug line-clamp-2 break-words">
               {feastTitle}
             </h1>
-            <div className="flex items-center gap-1 text-[10px] text-[#D4AF37]/80 pt-0.5">
-              <Sparkles size={11} className="shrink-0 text-[#D4AF37]" />
+            <div className="flex items-center gap-1 text-xs text-[#E4E4E7] pt-0.5">
+              <Sparkles size={12} className="shrink-0 text-[#D4AF37]" />
               <span className="truncate font-mono">
                 {activeCandles} {labels.candlesLabel}
               </span>
@@ -265,10 +267,10 @@ export default async function EmbedAltarPage({
           href={`https://www.lumenpax.org/${normLocale}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full py-2 px-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] active:scale-[0.98] transition-all text-[#121214] font-bold text-[10.5px] uppercase tracking-wider text-center shadow-lg flex items-center justify-center gap-1.5 no-underline group cursor-pointer"
+          className="w-full py-2 px-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] active:scale-[0.98] transition-all text-[#111113] font-bold text-xs uppercase tracking-wider text-center shadow-lg inline-flex items-center justify-center gap-1.5 no-underline group cursor-pointer"
         >
           <span className="truncate">{labels.btnAction}</span>
-          <span className="text-[10px] opacity-75 group-hover:translate-x-0.5 transition-transform font-mono">
+          <span className="text-xs opacity-80 group-hover:translate-x-0.5 transition-transform font-mono shrink-0">
             ↗
           </span>
         </a>

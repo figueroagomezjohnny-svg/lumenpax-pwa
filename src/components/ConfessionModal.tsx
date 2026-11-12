@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { X, Heart, ChevronRight, Flame } from "lucide-react";
 import { getConfessionGuide } from "@/lib/confession";
 import { useScrollLock } from "@/lib/scrollLock";
+import { useLocaleDict } from "@/components/DictionaryProvider";
 
 interface ConfessionModalProps {
   isOpen: boolean;
@@ -13,6 +14,8 @@ interface ConfessionModalProps {
 
 export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionModalProps) {
   useScrollLock(isOpen);
+  const { dict } = useLocaleDict();
+  const cDict = dict.Confession || {};
   const guide = getConfessionGuide(locale);
   const [activeTab, setActiveTab] = useState<"examination" | "steps" | "contrition">("examination");
   const [checkedPoints, setCheckedPoints] = useState<Record<string, boolean>>({});
@@ -56,15 +59,15 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
           <button
             onClick={onClose}
             className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center cursor-pointer transition-colors"
-            aria-label="Cerrar preparación para la confesión"
+            aria-label={cDict.close_aria || "Cerrar preparación para la confesión"}
           >
             <X size={18} />
           </button>
 
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center gap-1 text-center leading-none">
+            <span className="text-xs uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#78530D]/25 dark:border-[#D4AF37]/30 inline-flex items-center justify-center gap-1 text-center leading-tight">
               <span>🕊️</span>
-              <span>Sacramento del Perdón</span>
+              <span>{cDict.badge || "Sacramento del Perdón"}</span>
             </span>
           </div>
 
@@ -80,35 +83,35 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
             <button
               type="button"
               onClick={() => setActiveTab("examination")}
-              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate inline-flex items-center justify-center text-center ${
+              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer break-words leading-tight inline-flex items-center justify-center text-center ${
                 activeTab === "examination"
-                  ? "bg-white dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] shadow-sm"
-                  : "text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white"
+                  ? "bg-white dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] shadow-sm"
+                  : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-black dark:hover:text-white"
               }`}
             >
-              10 Mandamientos
+              {cDict.tab_commandments || "10 Mandamientos"}
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("steps")}
-              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate inline-flex items-center justify-center text-center ${
+              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer break-words leading-tight inline-flex items-center justify-center text-center ${
                 activeTab === "steps"
-                  ? "bg-white dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] shadow-sm"
-                  : "text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white"
+                  ? "bg-white dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] shadow-sm"
+                  : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-black dark:hover:text-white"
               }`}
             >
-              Los 5 Pasos
+              {cDict.tab_steps || "Los 5 Pasos"}
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("contrition")}
-              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer truncate inline-flex items-center justify-center text-center ${
+              className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer break-words leading-tight inline-flex items-center justify-center text-center ${
                 activeTab === "contrition"
-                  ? "bg-white dark:bg-[#27272A] text-[#78540B] dark:text-[#D4AF37] shadow-sm"
-                  : "text-zinc-600 dark:text-zinc-300 hover:text-black dark:hover:text-white"
+                  ? "bg-white dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] shadow-sm"
+                  : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-black dark:hover:text-white"
               }`}
             >
-              Acto de Contrición
+              {cDict.tab_contrition || "Acto de Contrición"}
             </button>
           </div>
         </div>
@@ -118,9 +121,9 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
           {/* TAB 1: EXAMEN SEGÚN LOS 10 MANDAMIENTOS */}
           {activeTab === "examination" && (
             <div className="space-y-4 animate-in fade-in duration-200">
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-[#57534E] dark:text-[#A1A1AA] font-serif italic text-sm">
-                  Toca cada falta identificada para recordarla ante el confesor:
+              <div className="flex items-center justify-between text-xs sm:text-sm">
+                <span className="text-[#3F3F46] dark:text-[#E4E4E7] font-serif italic text-sm">
+                  {cDict.instruction || "Toca cada falta identificada para recordarla ante el confesor:"}
                 </span>
                 {Object.values(checkedPoints).some(Boolean) && (
                   <button
@@ -128,7 +131,7 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
                     onClick={clearChecked}
                     className="text-xs text-[#78540B] dark:text-[#D4AF37] hover:underline cursor-pointer font-bold"
                   >
-                    Limpiar selección
+                    {cDict.clear_selection || "Limpiar selección"}
                   </button>
                 )}
               </div>
@@ -187,7 +190,7 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
                   onClick={() => setActiveTab("contrition")}
                   className="w-full py-3.5 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
-                  <span>Rezar el Acto de Contrición</span>
+                  <span>{cDict.pray_contrition_btn || "Orar el Acto de Contrición"}</span>
                   <ChevronRight size={16} />
                 </button>
               </div>

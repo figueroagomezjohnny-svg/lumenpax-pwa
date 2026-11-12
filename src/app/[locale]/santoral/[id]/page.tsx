@@ -11,6 +11,8 @@ import DevotionAltarAction from './DevotionAltarAction'
 import SantoralResourcesSection from './SantoralResourcesSection'
 import LiturgicalImage from '@/components/LiturgicalImage'
 import { getDictionary } from '../../dictionaries'
+import { buildLocaleAlternates } from '@/i18n'
+import { getSeoPageTexts } from '@/lib/seoPagesI18n'
 
 export async function generateMetadata({
   params
@@ -23,11 +25,13 @@ export async function generateMetadata({
     getDictionary(locale)
   ])
   const sDict = dict.Saints || {}
+  const alternates = buildLocaleAlternates(locale, `/santoral/${id}`)
 
   if (!saint || !saint.saints_translations?.[0]) {
     return {
       title: `${sDict.devotion_card || 'Ficha de Devoción'} | LumenPax`,
-      description: sDict.title || 'Santoral y Oraciones de la Iglesia Católica'
+      description: sDict.title || 'Santoral y Oraciones de la Iglesia Católica',
+      alternates,
     }
   }
 
@@ -41,9 +45,7 @@ export async function generateMetadata({
   return {
     title: `${title} | ${sDict.devotion_card || 'Ficha de Devoción'} | LumenPax`,
     description,
-    alternates: {
-      canonical: `https://www.lumenpax.org/${locale}/santoral/${id}`,
-    },
+    alternates,
   }
 }
 
@@ -74,26 +76,28 @@ export default async function SaintDevotionPage({
   const saintPatronage = activeTranslation.patronage
 
   const catLabel = CATEGORY_LABELS[saint.category]?.[locale] || saint.category
+  const seoTxt = getSeoPageTexts(locale)
 
   // 3 Preguntas Clave para Motores de Búsqueda y Modelos de Lenguaje (GEO / AEO)
   const faqList = [
     {
-      q: `¿Quién es ${saintTitle} y cuándo se celebra su fiesta litúrgica?`,
-      a: `${saintTitle} se celebra en el calendario de la Iglesia Católica el ${saint.formattedDate || saint.feast_date}.${
-        saintBiography ? ` ${saintBiography.slice(0, 240)}...` : ''
-      }`,
+      q: seoTxt.saintFaqQ1.replace('{title}', saintTitle),
+      a: seoTxt.saintFaqA1
+        .replace('{title}', saintTitle)
+        .replace('{date}', saint.formattedDate || saint.feast_date)
+        .replace('{bio}', saintBiography ? ` ${saintBiography.slice(0, 240)}...` : ''),
     },
     {
-      q: `¿De qué es protector o intercesor ${saintTitle}?`,
+      q: seoTxt.saintFaqQ2.replace('{title}', saintTitle),
       a: saintPatronage
-        ? `${saintTitle}: ${saintPatronage}`
-        : `${saintTitle} es intercesor ante Dios y modelo de virtudes cristianas para todos los devotos.`,
+        ? seoTxt.saintFaqA2WithPatronage.replace('{title}', saintTitle).replace('{patronage}', saintPatronage)
+        : seoTxt.saintFaqA2Default.replace('{title}', saintTitle),
     },
     {
-      q: `¿Cómo rezar y pedir la intercesión de ${saintTitle}?`,
+      q: seoTxt.saintFaqQ3.replace('{title}', saintTitle),
       a: saintPrayer
-        ? `Se puede pedir su santa intercesión rezando: "${saintPrayer.slice(0, 240)}..." en el Altar Litúrgico de LumenPax.`
-        : `Los fieles rezan pidiendo la gracia de imitar sus virtudes mediante un Padre Nuestro, Ave María y Gloria en LumenPax.`,
+        ? seoTxt.saintFaqA3WithPrayer.replace('{prayer}', saintPrayer.slice(0, 240))
+        : seoTxt.saintFaqA3Default,
     },
   ];
 
@@ -222,23 +226,23 @@ export default async function SaintDevotionPage({
         </div>
 
         {/* Acordeón Minimalista y Solemne de Preguntas Frecuentes Litúrgicas (GEO / FAQPage) */}
-        <section className="w-full mt-10 pt-8 border-t border-[#D4AF37]/20">
-          <h2 className="text-xs uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-bold mb-4 text-center">
-            {locale === 'en' ? 'Frequently Asked Questions & Liturgical Answers' : 'Preguntas Frecuentes y Respuestas Canónicas'}
+        <section className="w-full mt-10 pt-8 border-t border-[#78530D]/20 dark:border-[#D4AF37]/20">
+          <h2 className="text-sm uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-bold mb-4 text-center">
+            {seoTxt.saintFaqSectionTitle}
           </h2>
           <div className="flex flex-col gap-3 max-w-3xl mx-auto">
             {faqList.map((item, idx) => (
               <details
                 key={idx}
-                className="group bg-[#F4EFE6]/60 dark:bg-[#18181B] border border-[#D4AF37]/30 rounded-2xl p-4 transition-colors hover:border-[#D4AF37]/60"
+                className="group bg-[#F4EFE6]/60 dark:bg-[#18181B] border border-[#78530D]/30 dark:border-[#D4AF37]/30 rounded-2xl p-4 transition-colors hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60"
               >
                 <summary className="cursor-pointer font-serif text-base sm:text-lg font-medium text-[#111113] dark:text-[#F4F4F5] flex items-center justify-between gap-3 list-none">
                   <span>{item.q}</span>
-                  <span className="text-[#D4AF37] text-xs shrink-0 transition-transform group-open:rotate-180">
+                  <span className="text-[#78530D] dark:text-[#E5C158] text-sm shrink-0 transition-transform group-open:rotate-180">
                     ▼
                   </span>
                 </summary>
-                <p className="mt-3 text-sm sm:text-base font-serif text-[#3F3F46] dark:text-[#D4D4D8] leading-relaxed border-t border-[#D4AF37]/15 pt-3">
+                <p className="mt-3 text-sm sm:text-base font-serif text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed border-t border-[#78530D]/15 dark:border-[#D4AF37]/15 pt-3">
                   {item.a}
                 </p>
               </details>
@@ -249,8 +253,8 @@ export default async function SaintDevotionPage({
         {/* Enlace sutil para correcciones o patronos comunitarios */}
         <div className="w-full text-center mt-12 pt-6 border-t border-black/10 dark:border-white/10">
           <a
-            href={`mailto:buzon@lumenpax.org?subject=${encodeURIComponent(`Corrección o Patrono: ${saintTitle}`)}`}
-            className="text-xs text-zinc-500 dark:text-zinc-400 hover:text-[#78530D] dark:hover:text-[#E5C158] underline decoration-dotted transition-colors inline-block"
+            href={`mailto:buzon@lumenpax.org?subject=${encodeURIComponent(seoTxt.saintCorrectionSubject.replace('{title}', saintTitle))}`}
+            className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] underline decoration-dotted transition-colors inline-block"
           >
             {sDict.report_saint_fix || "¿Notas algún detalle por corregir o falta el patrono de tu comunidad? Avísanos aquí"}
           </a>

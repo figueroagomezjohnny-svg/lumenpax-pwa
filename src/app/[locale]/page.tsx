@@ -2,9 +2,10 @@ import { headers, cookies } from 'next/headers';
 import { getDictionary } from './dictionaries';
 import AltarClient from './AltarClient';
 import { getDailyLiturgy } from '@/lib/liturgy';
-import { getSaintsCatalog, resolveTimezone, getUserLocalDate, formatSaintTitle } from '@/lib/saints';
+import { getSaintsCatalog, resolveTimezone, getUserLocalDate, formatSaintTitle, TIMEZONE_COOKIE } from '@/lib/saints';
 import { ALTAR_CACHE_COOKIE, type CachedAltar } from '@/lib/altarCookie';
 import { SUPPORTED_LOCALES } from '@/i18n';
+import { getSeoPageTexts } from '@/lib/seoPagesI18n';
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -19,9 +20,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const country = headersList.get('x-vercel-ip-country') || headersList.get('cf-ipcountry') || 'ES';
   const tzHeader = headersList.get('x-vercel-ip-timezone');
-  const userTimezone = resolveTimezone(tzHeader, country);
+  const tzCookie = cookieStore.get(TIMEZONE_COOKIE)?.value;
+  const userTimezone = resolveTimezone(tzHeader, country, tzCookie);
   const localDateInfo = getUserLocalDate(userTimezone);
-  const liturgy = await getDailyLiturgy(locale, localDateInfo.dateObj);
+  const liturgy = await getDailyLiturgy(locale, localDateInfo.isoDate, userTimezone);
 
   // Independencia de Calapi: Asignar titular canónico de 366 días para la celebración del día
   const matches = initialSaints?.filter(s => s.feast_date === localDateInfo.mmdd) || [];
@@ -43,6 +45,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     } catch {}
   }
 
+  const seoTxt = getSeoPageTexts(locale);
+
   // Schema.org estructurado para motores de IA y búsqueda (GEO / AEO)
   const schemaWebSite = {
     "@context": "https://schema.org",
@@ -50,7 +54,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     "name": "LumenPax",
     "url": "https://www.lumenpax.org",
     "inLanguage": SUPPORTED_LOCALES,
-    "description": "Santuario y altar devocional católico digital de referencia mundial, 100% libre de anuncios y algoritmos."
+    "description": seoTxt.homeWebSiteDesc
   };
 
   const schemaOrganization = {
@@ -65,7 +69,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {
         "@type": "ContactPoint",
         "email": "buzon@lumenpax.org",
-        "contactType": "Pastoral Care"
+        "contactType": "Community Support"
       },
       {
         "@type": "ContactPoint",
@@ -92,7 +96,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "Altar devocional católico digital con Cirio de 7 días, Santo Rosario y Santoral de 366 días sin publicidad."
+    "description": seoTxt.homeSoftwareDesc
   };
 
   return (

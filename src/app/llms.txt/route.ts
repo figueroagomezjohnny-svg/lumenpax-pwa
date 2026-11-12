@@ -18,7 +18,7 @@ export async function GET() {
 ## Herramientas Sagradas Disponibles
 1. **Altar Tríptico Litúrgico**: Personalizable con imaginería sacra, Cristo crucificado, advocación mariana y santo patrono.
 2. **Cirio de 7 Días**: Encendido de velas de oración que permanecen encendidas 7 días en comunión silenciosa con fieles del mundo.
-3. **Santo Rosario y Coronilla**: Rezo contemplativo paso a paso con audio coral en segundo plano y conmutador a latín eclesiástico.
+3. **Santo Rosario y Coronilla**: Oración contemplativa paso a paso con audio coral en segundo plano y conmutador a latín eclesiástico.
 4. **Santoral Offline de 366 Días**: Catálogo hagiográfico universal con biografía canónica, patronazgos y oraciones de intercesión.
 5. **Kit QR para Parroquias y Puente al Templo**: Carteleras imprimibles con código QR y widget embebible para webs parroquiales y colegios.
 

@@ -43,7 +43,7 @@ const DialogContent = React.forwardRef<
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-lg p-1.5 text-zinc-400 hover:text-[#F4F4F5] hover:bg-zinc-800 transition-colors focus:outline-none focus:ring-1 focus:ring-[#D4AF37] cursor-pointer">
+      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-lg p-1.5 text-[#E4E4E7] hover:text-[#F4F4F5] hover:bg-zinc-800 transition-colors focus:outline-none focus:ring-1 focus:ring-[#D4AF37] cursor-pointer">
         <X className="h-4 w-4" />
         <span className="sr-only">Cerrar</span>
       </DialogPrimitive.Close>
@@ -101,7 +101,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-xs sm:text-sm text-zinc-400 mt-1", className)}
+    className={cn("text-xs sm:text-sm text-[#E4E4E7] mt-1", className)}
     {...props}
   />
 ))

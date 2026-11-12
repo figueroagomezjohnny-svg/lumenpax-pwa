@@ -64,12 +64,12 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     badge: "100% Free & Open",
     tagline: "Priestly & Diocesan Ministry",
     title: "Accreditation and Pastoral Kit for Priests & Dioceses",
-    description: "LumenPax offers bishops, priests, and pastors a consecrated Pastoral Kit: high-resolution printable sacred posters with a personalized QR code for church noticeboards, along with fraternal welcome links for parish bulletins and community groups.",
+    description: "LumenPax offers bishops, parish priests, and clergy a consecrated Pastoral Kit: high-resolution printable sacred posters with a personalized QR code for church noticeboards, along with fraternal welcome links for parish bulletins and community groups.",
     notice_title: "Authenticity Verification Process:",
     notice_desc: "To safeguard the sacred dignity of priestly ministry and prevent impersonation, the issuance of official credentials and posters undergoes a brief authenticity review by our pastoral team.",
     label_parish: "Parish or Diocese Name",
     placeholder_parish: "e.g., St. Joseph Parish (Diocese of...)",
-    label_priest: "Priest / Pastor Name",
+    label_priest: "Parish Priest / Clergy Name",
     placeholder_priest: "e.g., Rev. Michael Rodriguez",
     label_contact: "Official Parish Email or Contact Phone",
     placeholder_contact: "e.g., parish.office@diocese.org / +1 (555) 123-4567",
@@ -79,11 +79,11 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     footer_notice: "Direct pastoral validation and care via alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Parish / Diocese Name]",
-      fallback_priest: "[Priest / Pastor Name]",
+      fallback_priest: "[Parish Priest / Clergy Name]",
       fallback_contact: "[Official Parish Email or Phone]",
       subject: (p) => `Pastoral Accreditation & Clergy Kit Request — ${p}`,
       body: ({ priest, parish, contact, lang }) =>
-        `Peace and all good, LumenPax Pastoral Team:\n\nI would like to request official accreditation and the Priestly Pastoral Kit with personalized QR Code for our parish or diocesan community.\n\n• Requesting Priest / Pastor: ${priest}\n• Parish or Diocese: ${parish}\n• Official Verification Contact: ${contact}\n• Language of correspondence: ${lang}\n\nWe look forward to confirmation and receiving our printable sacred poster for the church bulletin board.`,
+        `Peace and all good, LumenPax Pastoral Team:\n\nI would like to request official accreditation and the Priestly Pastoral Kit with personalized QR Code for our parish or diocesan community.\n\n• Requesting Parish Priest / Clergy: ${priest}\n• Parish or Diocese: ${parish}\n• Official Verification Contact: ${contact}\n• Language of correspondence: ${lang}\n\nWe look forward to confirmation and receiving our printable sacred poster for the church bulletin board.`,
     },
   },
   pt: {
@@ -324,12 +324,12 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     badge: "100% Gratis dan Terbuka",
     tagline: "Pelayanan Imamat & Keuskupan",
     title: "Akreditasi dan Paket Pastoral bagi Para Imam & Keuskupan",
-    description: "LumenPax menyediakan bagi para uskup, imam, dan pastor paroki sebuah Paket Pastoral yang dikuduskan: poster rohani resolusi tinggi siap cetak dengan Kode QR khusus untuk papan pengumuman gereja dan tautan sambutan persaudaraan untuk warta paroki.",
+    description: "LumenPax menyediakan bagi para uskup, imam, dan romo paroki sebuah Paket Pastoral yang dikuduskan: poster rohani resolusi tinggi siap cetak dengan Kode QR khusus untuk papan pengumuman gereja dan tautan sambutan persaudaraan untuk warta paroki.",
     notice_title: "Proses Verifikasi Keaslian:",
     notice_desc: "Demi menjaga kekudusan pelayanan imamat dan mencegah peniruan identitas, penerbitan kredensial resmi melalui peninjauan singkat oleh tim sekretariat pastoral kami.",
     label_parish: "Nama Paroki atau Keuskupan",
     placeholder_parish: "Contoh: Paroki Santo Yosef (Keuskupan...)",
-    label_priest: "Nama Imam / Pastor Paroki",
+    label_priest: "Nama Imam / Romo Paroki",
     placeholder_priest: "Contoh: Romo Yohanes Prabowo, Pr",
     label_contact: "Surel Resmi Paroki atau Nomor Telepon Kontak",
     placeholder_contact: "Contoh: sekretariat@paroki.org / +62 21 1234567",
@@ -339,11 +339,11 @@ const I18N_PARISH_KIT: Record<string, I18nParishKitText> = {
     footer_notice: "Layanan dan verifikasi pastoral langsung melalui alianzas@lumenpax.org.",
     email: {
       fallback_parish: "[Nama Paroki / Keuskupan]",
-      fallback_priest: "[Nama Imam / Pastor Paroki]",
+      fallback_priest: "[Nama Imam / Romo Paroki]",
       fallback_contact: "[Surel atau Telepon Resmi Paroki]",
       subject: (p) => `Permohonan Akreditasi Pastoral & Paket Imamat — ${p}`,
       body: ({ priest, parish, contact, lang }) =>
-        `Salam damai dan kebaikan, Tim Pastoral LumenPax:\n\nSaya ingin mengajukan akreditasi resmi dan Paket Pastoral Imam dengan Kode QR khusus untuk komunitas paroki atau keuskupan kami.\n\n• Imam / Pastor pemohon: ${priest}\n• Paroki atau Keuskupan: ${parish}\n• Kontak resmi verifikasi: ${contact}\n• Bahasa korespondensi: ${lang}\n\nKami menantikan konfirmasi dan pengiriman poster rohani siap cetak untuk papan pengumuman gereja kami.`,
+        `Salam damai dan kebaikan, Tim Pastoral LumenPax:\n\nSaya ingin mengajukan akreditasi resmi dan Paket Pastoral Imam dengan Kode QR khusus untuk komunitas paroki atau keuskupan kami.\n\n• Imam / Romo pemohon: ${priest}\n• Paroki atau Keuskupan: ${parish}\n• Kontak resmi verifikasi: ${contact}\n• Bahasa korespondensi: ${lang}\n\nKami menantikan konfirmasi dan pengiriman poster rohani siap cetak untuk papan pengumuman gereja kami.`,
     },
   },
   sw: {
@@ -463,49 +463,49 @@ export default function ParishPastoralKitSection({
   };
 
   return (
-    <section className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37] rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
-      <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
+    <section className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#78530D] dark:border-[#D4AF37] rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
+      <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#78530D] dark:via-[#D4AF37] to-transparent opacity-90" />
 
       {/* Cabecera */}
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
-            <Church size={22} className="text-[#D4AF37]" />
+          <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#78530D]/40 dark:border-[#D4AF37]/40 flex items-center justify-center shrink-0">
+            <Church size={22} className="text-[#78530D] dark:text-[#D4AF37]" />
           </div>
           <div>
-            <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-0.5 rounded-full border border-[#D4AF37]/30 inline-block">
+            <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-0.5 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 inline-block break-words">
               {t.badge}
             </span>
           </div>
         </div>
-        <span className="text-xs font-serif italic text-zinc-500 dark:text-zinc-400">
+        <span className="text-sm font-serif italic text-[#3F3F46] dark:text-[#E4E4E7]">
           {t.tagline}
         </span>
       </div>
 
       <div>
-        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2">
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111113] dark:text-[#F4F4F5] mb-2 break-words">
           {t.title}
         </h2>
-        <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed font-serif">
+        <p className="text-base text-[#111113] dark:text-[#E4E4E7] leading-relaxed font-serif">
           {t.description}
         </p>
       </div>
 
       {/* AVISO DE VALIDACIÓN Y SALVAGUARDA SACERDOTAL */}
-      <div className="p-4 rounded-xl bg-white/70 dark:bg-[#202024]/70 border border-[#D4AF37]/35 flex items-start gap-3">
-        <ShieldCheck size={20} className="text-[#D4AF37] shrink-0 mt-0.5" />
-        <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#D4D4D8] leading-relaxed font-sans">
-          <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">{t.notice_title} </strong>
+      <div className="p-4 rounded-xl bg-white/75 dark:bg-[#202024]/75 border border-[#78530D]/35 dark:border-[#D4AF37]/35 flex items-start gap-3">
+        <ShieldCheck size={20} className="text-[#78530D] dark:text-[#D4AF37] shrink-0 mt-0.5" />
+        <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed font-sans">
+          <strong className="text-[#111113] dark:text-[#F4F4F5] font-semibold">{t.notice_title} </strong>
           {t.notice_desc}
         </p>
       </div>
 
       {/* FORMULARIO DE SOLICITUD DE ACREDITACIÓN */}
-      <div className="p-5 sm:p-6 rounded-xl bg-white/70 dark:bg-[#121214]/70 border border-[#D6CFC2] dark:border-[#27272A] space-y-4">
+      <div className="p-5 sm:p-6 rounded-xl bg-white/75 dark:bg-[#121214]/75 border border-[#D6CFC2] dark:border-[#27272A] space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs uppercase font-bold tracking-wider text-zinc-600 dark:text-zinc-400 block mb-1.5">
+            <label className="text-sm uppercase font-bold tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] block mb-1.5">
               {t.label_parish}
             </label>
             <input
@@ -513,12 +513,12 @@ export default function ParishPastoralKitSection({
               placeholder={t.placeholder_parish}
               value={parishName}
               onChange={(e) => setParishName(e.target.value)}
-              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#1c1c1f] text-sm text-zinc-900 dark:text-zinc-100 font-sans focus:outline-none focus:border-[#D4AF37]"
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#1c1c1f] text-sm text-[#111113] dark:text-[#F4F4F5] font-sans focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37]"
             />
           </div>
 
           <div>
-            <label className="text-xs uppercase font-bold tracking-wider text-zinc-600 dark:text-zinc-400 block mb-1.5">
+            <label className="text-sm uppercase font-bold tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] block mb-1.5">
               {t.label_priest}
             </label>
             <input
@@ -526,13 +526,13 @@ export default function ParishPastoralKitSection({
               placeholder={t.placeholder_priest}
               value={priestName}
               onChange={(e) => setPriestName(e.target.value)}
-              className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#1c1c1f] text-sm text-zinc-900 dark:text-zinc-100 font-sans focus:outline-none focus:border-[#D4AF37]"
+              className="w-full py-2.5 px-3.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#1c1c1f] text-sm text-[#111113] dark:text-[#F4F4F5] font-sans focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37]"
             />
           </div>
         </div>
 
         <div>
-          <label className="text-xs uppercase font-bold tracking-wider text-zinc-600 dark:text-zinc-400 block mb-1.5">
+          <label className="text-sm uppercase font-bold tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] block mb-1.5">
             {t.label_contact}
           </label>
           <input
@@ -540,7 +540,7 @@ export default function ParishPastoralKitSection({
             placeholder={t.placeholder_contact}
             value={contactInfo}
             onChange={(e) => setContactInfo(e.target.value)}
-            className="w-full py-2.5 px-3.5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#1c1c1f] text-sm text-zinc-900 dark:text-zinc-100 font-sans focus:outline-none focus:border-[#D4AF37]"
+            className="w-full py-2.5 px-3.5 rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#1c1c1f] text-sm text-[#111113] dark:text-[#F4F4F5] font-sans focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37]"
           />
         </div>
 
@@ -548,23 +548,23 @@ export default function ParishPastoralKitSection({
         <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <a
             href={mailtoUrl}
-            className="flex-1 py-3.5 px-5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md active:scale-98 flex items-center justify-center gap-2 cursor-pointer text-center"
+            className="flex-1 py-3.5 px-5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold text-sm uppercase tracking-wider transition-all shadow-md active:scale-98 inline-flex items-center justify-center gap-2 cursor-pointer text-center break-words"
           >
-            <Mail size={16} />
+            <Mail size={16} className="shrink-0" />
             <span>{t.btn_submit}</span>
           </a>
 
           <button
             type="button"
             onClick={handleCopyRequest}
-            className="py-3 px-4 rounded-xl border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-all text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+            className="py-3 px-4 rounded-xl border border-black/15 dark:border-white/15 hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50 bg-black/5 dark:bg-white/5 text-[#111113] dark:text-[#F4F4F5] transition-all text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 text-center"
           >
-            {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+            {copied ? <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" /> : <Copy size={14} className="shrink-0" />}
             <span>{copied ? t.btn_copied : t.btn_copy}</span>
           </button>
         </div>
 
-        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-sans text-center">
+        <p className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans text-center leading-relaxed">
           {t.footer_notice}
         </p>
       </div>

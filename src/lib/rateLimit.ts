@@ -9,6 +9,7 @@ import { NextResponse } from 'next/server';
 interface RateLimitRecord {
   timestamps: number[];
   lastAccess: number;
+  windowMs: number;
 }
 
 // Límite máximo estricto de IPs rastreadas simultáneamente en RAM (protección contra OOM)
@@ -20,16 +21,16 @@ let lastCleanup = Date.now();
 
 /**
  * Poda periódica amortizada de entradas expiradas para mantener la memoria limpia.
- * Se ejecuta a intervalos regulares sin degradar la latencia de las peticiones concurrentes.
+ * Cada entrada usa su propia ventana (windowMs) para no purgar ventanas largas (ej. 24h).
  */
-function pruneExpiredEntries(now: number, windowMs: number) {
+function pruneExpiredEntries(now: number) {
   if (now - lastCleanup < CLEANUP_INTERVAL_MS) {
     return;
   }
   lastCleanup = now;
 
   for (const [key, record] of store.entries()) {
-    const validTimestamps = record.timestamps.filter((ts) => now - ts < windowMs);
+    const validTimestamps = record.timestamps.filter((ts) => now - ts < record.windowMs);
     if (validTimestamps.length === 0) {
       store.delete(key);
     } else {
@@ -103,7 +104,7 @@ export function checkRateLimit(
   const windowMs = windowSeconds * 1000;
   const key = `${action}:${identifier}`;
 
-  pruneExpiredEntries(now, windowMs);
+  pruneExpiredEntries(now);
 
   let record = store.get(key);
   if (record) {
@@ -111,10 +112,11 @@ export function checkRateLimit(
     store.delete(key);
     store.set(key, record);
     record.lastAccess = now;
+    record.windowMs = windowMs;
   } else {
     // Expulsar la más antigua si se alcanza el límite máximo
     evictOldestEntriesIfNeeded();
-    record = { timestamps: [], lastAccess: now };
+    record = { timestamps: [], lastAccess: now, windowMs };
     store.set(key, record);
   }
 

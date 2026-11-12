@@ -15,13 +15,14 @@ import {
   getNotificationPermission,
   REMINDERS_CHANGED_EVENT,
 } from "@/lib/PrayerReminders";
+import { useLocaleDict } from "@/components/DictionaryProvider";
 
 interface PrayerRemindersProps {
   locale?: string;
   onNavigate?: () => void;
 }
 
-function exportMorningPrayerIcs(timeHHMM: string = "07:00") {
+function exportMorningPrayerIcs(timeHHMM: string = "07:00", summaryText: string = "LumenPax — Oración de la Mañana") {
   if (typeof window === "undefined") return;
   const [hStr, mStr] = (timeHHMM || "07:00").split(":");
   const hour = parseInt(hStr || "7", 10);
@@ -38,9 +39,9 @@ function exportMorningPrayerIcs(timeHHMM: string = "07:00") {
   const formatIcsTime = (d: Date) =>
     d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 
-  const summary = "LumenPax — Oración de la Mañana";
+  const summary = summaryText;
   const description =
-    "Consagra tu día al Señor en tu Santuario Digital Católico (https://www.lumenpax.org).";
+    "LumenPax — Catholic Digital Sanctuary (https://www.lumenpax.org).";
 
   const icsContent = [
     "BEGIN:VCALENDAR",
@@ -79,6 +80,9 @@ function exportMorningPrayerIcs(timeHHMM: string = "07:00") {
 }
 
 export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRemindersProps) {
+  const { dict } = useLocaleDict();
+  const rDict = dict.Reminders || {};
+  const dDict = dict.Devocionario || {};
   const [reminders, setReminders] = useState<PrayerReminder[]>([]);
   const [rosaryInProgress, setRosaryInProgress] = useState<{
     mysteryIndex: number;
@@ -142,7 +146,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
       addOrUpdateReminder({
         id: "devotional_morning",
         type: "devotional_morning",
-        title: "Oración de la Mañana",
+        title: dDict.morning_title || "Oración de la Mañana",
         time: morningTime,
         startDate: getTodayDateString(),
         totalDays: -1,
@@ -159,7 +163,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
       addOrUpdateReminder({
         id: "devotional_morning",
         type: "devotional_morning",
-        title: "Oración de la Mañana",
+        title: dDict.morning_title || "Oración de la Mañana",
         time: newTime,
         startDate: getTodayDateString(),
         totalDays: -1,
@@ -197,7 +201,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
       addOrUpdateReminder({
         id: "rosary_daily",
         type: "rosary",
-        title: "Santo Rosario Diario",
+        title: dict.Altar?.pray_rosary || "Santo Rosario",
         time: commitmentTime,
         startDate: getTodayDateString(),
         totalDays: -1,
@@ -217,7 +221,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
       addOrUpdateReminder({
         id: "rosary_daily",
         type: "rosary",
-        title: "Santo Rosario Diario",
+        title: dict.Altar?.pray_rosary || "Santo Rosario",
         time: newTime,
         startDate: getTodayDateString(),
         totalDays: -1,
@@ -243,7 +247,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
       addOrUpdateReminder({
         id: "devotional_evening",
         type: "devotional_evening",
-        title: "Oración de la Noche",
+        title: dDict.night_title || "Oración de la Noche",
         time: eveningTime,
         startDate: getTodayDateString(),
         totalDays: -1,
@@ -260,7 +264,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
       addOrUpdateReminder({
         id: "devotional_evening",
         type: "devotional_evening",
-        title: "Oración de la Noche",
+        title: dDict.night_title || "Oración de la Noche",
         time: newTime,
         startDate: getTodayDateString(),
         totalDays: -1,
@@ -287,10 +291,10 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
             </div>
             <div className="min-w-0">
               <h3 className="font-serif text-base sm:text-lg font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                ☀️ Al Despertar (Oración de la Mañana)
+                {rDict.morning_card_title || "☀️ Al Despertar (Oración de la Mañana)"}
               </h3>
               <p className="text-sm text-[#27272A] dark:text-[#D4D4D8] font-serif">
-                Consagra las primicias de tu día al Señor antes de iniciar tus labores.
+                {rDict.morning_card_desc || "Consagra las primicias de tu día al Señor antes de iniciar tus labores."}
               </p>
             </div>
           </div>
@@ -303,7 +307,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
               morningEnabled ? "bg-[#D4AF37]" : "bg-zinc-500 dark:bg-zinc-700"
             }`}
-            title={morningEnabled ? "Activo" : "Inactivo"}
+            title={morningEnabled ? (rDict.active_state || "Activo") : (rDict.inactive_state || "Inactivo")}
           >
             <span
               className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition duration-200 ease-in-out ${
@@ -316,7 +320,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10 dark:border-white/10">
           <label className="flex items-center gap-2 text-sm font-serif text-[#18181B] dark:text-[#F4F4F5]">
             <Clock size={15} className="text-[#D4AF37]" />
-            <span>Hora:</span>
+            <span>{rDict.time_label || "Hora:"}</span>
             <input
               type="time"
               value={morningTime}
@@ -328,7 +332,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
           <button
             type="button"
             onClick={() => {
-              exportMorningPrayerIcs(morningTime);
+              exportMorningPrayerIcs(morningTime, rDict.morning_card_title || "LumenPax");
               setIcsExported(true);
               setTimeout(() => setIcsExported(false), 3000);
             }}
@@ -337,8 +341,8 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
             {icsExported ? <Check size={14} /> : <Calendar size={14} />}
             <span>
               {icsExported
-                ? "Exportado (.ics)"
-                : "Exportar .ics (LumenPax — Oración de la Mañana)"}
+                ? (rDict.export_ics_done || "Exportado (.ics)")
+                : (rDict.export_ics_btn || "Exportar .ics (Oración de la Mañana)")}
             </span>
           </button>
         </div>
@@ -359,19 +363,23 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
             </div>
             <div className="min-w-0 space-y-1">
               <h3 className="font-serif text-base sm:text-lg font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                🕯️ Mis Compromisos Activos (Rosario y Novenas)
+                {rDict.commitments_card_title || "🕯️ Mis Compromisos Activos (Rosario y Novenas)"}
               </h3>
               {activeNovenaOrCandle && novenaProgress ? (
                 <p className="text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37]">
-                  Novena activa: Día {novenaProgress.currentDay} de {novenaProgress.totalDays} ({activeNovenaOrCandle.title})
+                  {(rDict.active_novena_progress || "Novena activa: Día {day} de {total} ({title})")
+                    .replace("{day}", String(novenaProgress.currentDay))
+                    .replace("{total}", String(novenaProgress.totalDays))
+                    .replace("{title}", activeNovenaOrCandle.title)}
                 </p>
               ) : rosaryInProgress ? (
                 <p className="text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37]">
-                  Santo Rosario en curso: Misterio {rosaryInProgress.mysteryIndex + 1} de 5
+                  {(rDict.rosary_in_progress || "Santo Rosario en curso: Misterio {mystery} de 5")
+                    .replace("{mystery}", String(rosaryInProgress.mysteryIndex + 1))}
                 </p>
               ) : (
                 <p className="text-sm text-[#27272A] dark:text-[#D4D4D8] font-serif">
-                  Compromiso de Santo Rosario diario y seguimiento automático de tus Novenas de 9 días.
+                  {rDict.commitments_card_desc || "Compromiso de Santo Rosario diario y seguimiento automático de tus Novenas de 9 días."}
                 </p>
               )}
             </div>
@@ -385,7 +393,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
               commitmentEnabled ? "bg-[#D4AF37]" : "bg-zinc-500 dark:bg-zinc-700"
             }`}
-            title={commitmentEnabled ? "Activo" : "Inactivo"}
+            title={commitmentEnabled ? (rDict.active_state || "Activo") : (rDict.inactive_state || "Inactivo")}
           >
             <span
               className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition duration-200 ease-in-out ${
@@ -398,7 +406,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10 dark:border-white/10">
           <label className="flex items-center gap-2 text-sm font-serif text-[#18181B] dark:text-[#F4F4F5]">
             <Clock size={15} className="text-[#D4AF37]" />
-            <span>Hora de aviso:</span>
+            <span>{rDict.alert_time_label || "Hora de aviso:"}</span>
             <input
               type="time"
               value={commitmentTime}
@@ -416,7 +424,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
             onClick={onNavigate}
             className="px-3.5 py-1.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] text-xs font-serif font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xs"
           >
-            <span>Ir a la oración del día</span>
+            <span>{rDict.go_to_daily_prayer || "Ir a la oración del día"}</span>
             <ArrowRight size={14} />
           </Link>
         </div>
@@ -437,10 +445,10 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
             </div>
             <div className="min-w-0">
               <h3 className="font-serif text-base sm:text-lg font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                🌙 Al Descansar (Oración de la Noche)
+                {rDict.evening_card_title || "🌙 Al Descansar (Oración de la Noche)"}
               </h3>
               <p className="text-sm text-[#27272A] dark:text-[#D4D4D8] font-serif">
-                Examen de conciencia breve, acción de gracias y entrega serena del día.
+                {rDict.evening_card_desc || "Examen de conciencia breve, acción de gracias y entrega serena del día."}
               </p>
             </div>
           </div>
@@ -453,7 +461,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
               eveningEnabled ? "bg-[#D4AF37]" : "bg-zinc-500 dark:bg-zinc-700"
             }`}
-            title={eveningEnabled ? "Activo" : "Inactivo"}
+            title={eveningEnabled ? (rDict.active_state || "Activo") : (rDict.inactive_state || "Inactivo")}
           >
             <span
               className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md transition duration-200 ease-in-out ${
@@ -466,7 +474,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/10 dark:border-white/10">
           <label className="flex items-center gap-2 text-sm font-serif text-[#18181B] dark:text-[#F4F4F5]">
             <Clock size={15} className="text-[#D4AF37]" />
-            <span>Hora:</span>
+            <span>{rDict.time_label || "Hora:"}</span>
             <input
               type="time"
               value={eveningTime}
@@ -480,7 +488,7 @@ export default function PrayerReminders({ locale = "es", onNavigate }: PrayerRem
             onClick={onNavigate}
             className="text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] hover:underline flex items-center gap-1"
           >
-            <span>Abrir Oración de la Noche →</span>
+            <span>{rDict.open_night_prayer || "Abrir Oración de la Noche →"}</span>
           </Link>
         </div>
       </div>

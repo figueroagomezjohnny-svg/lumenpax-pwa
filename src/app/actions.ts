@@ -4,6 +4,7 @@ import { headers } from 'next/headers';
 import { supabaseAdmin } from '@/lib/supabase/server';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 import { isValidUserToken } from '@/lib/security';
+import { resolveTimezone, getUserLocalDate } from '@/lib/saints';
 
 /**
  * Registra eventos de oración anónimos y sin cookies en daily_metrics.
@@ -94,13 +95,19 @@ export async function lightCandleAction({
 async function recordDailyMetric(type: 'prayer_joined' | 'candle_lit', customCountry?: string) {
   try {
     const headersList = await headers();
+    const ip = getClientIp(headersList);
+    const metricLimit = checkRateLimit(ip, `daily_metric_${type}`, 30, 60);
+    if (!metricLimit.allowed) {
+      return { success: false };
+    }
     const rawCountry =
       customCountry ||
       headersList.get('x-vercel-ip-country') ||
       headersList.get('cf-ipcountry') ||
       'ES';
     const country = rawCountry.toUpperCase().trim().slice(0, 5) || 'ES';
-    const today = new Date().toISOString().split('T')[0];
+    const userTimezone = resolveTimezone(headersList.get('x-vercel-ip-timezone'), country);
+    const today = getUserLocalDate(userTimezone).isoDate;
 
     const { data: existing, error: selectErr } = await supabaseAdmin
       .from('daily_metrics')

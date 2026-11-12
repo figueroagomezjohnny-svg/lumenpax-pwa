@@ -1,5 +1,8 @@
+"use client";
+
 import React from 'react';
 import { Sparkles, X, Loader2 } from 'lucide-react';
+import { useLocaleDict } from '@/components/DictionaryProvider';
 
 interface SearchFeedbackBarProps {
   totalResults: number;
@@ -22,10 +25,14 @@ export function SearchFeedbackBar({
   category,
   isPending = false,
   onClear,
-  labelSingular = 'resultado',
-  labelPlural = 'resultados',
+  labelSingular,
+  labelPlural,
   className = '',
 }: SearchFeedbackBarProps) {
+  const { dict } = useLocaleDict();
+  const sDict = dict.Search || {};
+  const resolvedSingular = labelSingular || sDict.result_singular || 'resultado';
+  const resolvedPlural = labelPlural || sDict.result_plural || 'resultados';
   const hasQuery = Boolean(query && query.trim().length > 0);
   const hasCategory = Boolean(category && category !== 'Todos' && category !== 'todos' && category !== 'all');
 
@@ -48,8 +55,8 @@ export function SearchFeedbackBar({
           )}
           <span>
             {isPending
-              ? 'Buscando...'
-              : `${totalResults} ${totalResults === 1 ? labelSingular : labelPlural}`}
+              ? (sDict.searching || 'Buscando...')
+              : `${totalResults} ${totalResults === 1 ? resolvedSingular : resolvedPlural}`}
           </span>
         </div>
 
@@ -71,9 +78,9 @@ export function SearchFeedbackBar({
           type="button"
           onClick={onClear}
           className="text-xs font-sans font-semibold text-[#78530D] dark:text-[#E5C158] hover:text-[#523808] dark:hover:text-[#F0D57A] underline cursor-pointer inline-flex items-center gap-1 shrink-0 px-1 py-0.5 transition-colors"
-          title="Limpiar búsqueda y filtros"
+          title={sDict.clear_title || "Limpiar búsqueda y filtros"}
         >
-          <span>Limpiar</span>
+          <span>{sDict.clear || "Limpiar"}</span>
           <X size={12} />
         </button>
       )}

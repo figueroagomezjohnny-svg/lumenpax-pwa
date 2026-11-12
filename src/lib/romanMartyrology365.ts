@@ -3,7 +3,7 @@
 // =====================================================================
 // Cobertura canónica ininterrumpida de las 366 fechas del año litúrgico
 // (incluyendo año bisiesto 02-29, 11-01 Todos los Santos, 11-02 Fieles Difuntos, etc.)
-// Paridad litúrgica absoluta en 8 idiomas: es, en, pt, it, fr, pl, de, tl.
+// Paridad litúrgica absoluta en 15 idiomas: es, en, pt, it, fr, pl, de, tl, ml, id, vi, ko, sw, hr, ht.
 
 export interface MartyrologyEntry {
   feast_date: string; // 'MM-DD'
@@ -27,7 +27,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Marie, Mère de Dieu",
       "pl": "Święta Boża Rodzicielka Maryja",
       "de": "Hochfest der Gottesmutter Maria",
-      "tl": "Santa Maria, Ina ng Diyos"
+      "tl": "Santa Maria, Ina ng Diyos",
+      "ml": "ദൈവമാതാവായ പരിശുദ്ധ മറിയം",
+      "id": "Santa Maria Bunda Allah",
+      "vi": "Đức Maria, Mẹ Thiên Chúa",
+      "ko": "천주의 성모 마리아 대축일",
+      "sw": "Maria Mtakatifu, Mama wa Mungu",
+      "hr": "Sveta Marija Bogorodica",
+      "ht": "Sent Mari, Manman Bondye"
     }
   },
   {
@@ -43,7 +50,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Basile le Grand et Grégoire de Nazianze",
       "pl": "Świętych Bazylego Wielkiego i Grzegorza z Nazjanzu",
       "de": "Hll. Basilius der Große und Gregor von Nazianz",
-      "tl": "San Basilio Dakila at San Gregorio Nazianzeno"
+      "tl": "San Basilio Dakila at San Gregorio Nazianzeno",
+      "ml": "വിശുദ്ധ ബസേലിയോസ് മഹാനായ & വിശുദ്ധ ഗ്രിഗോറിയോസ് നസിഅന്സെനൊ",
+      "id": "Santo Basilius Agung dan Santo Gregorius Nacianceno",
+      "vi": "Thánh Basiliô Cả và Thánh Grêgôriô Nacianceno",
+      "ko": "성 대 바실리오와 성 그레고리오 나샨세노",
+      "sw": "Mtakatifu Basili Mkuu na Mtakatifu Gregori Nacianceno",
+      "hr": "Sveti Bazilije Veliki i Sveti Grgur Nacianceno",
+      "ht": "Sen Bazil Gran ak Sen Gregwa Nacianceno"
     }
   },
   {
@@ -59,7 +73,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Très Saint Nom de Jésus",
       "pl": "Najświętszego Imienia Jezus",
       "de": "Heiligster Name Jesu",
-      "tl": "Kabanal-banalang Ngalan ni Hesus"
+      "tl": "Kabanal-banalang Ngalan ni Hesus",
+      "ml": "യേശുവിന്റെ തിരുനാമം",
+      "id": "Nama Tersuci Yesus",
+      "vi": "Danh Thánh Chúa Giêsu",
+      "ko": "지극히 거룩하신 예수 성명",
+      "sw": "Jina Takatifu Zaidi la Yesu",
+      "hr": "Presveto Ime Isusovo",
+      "ht": "Non Ki Pi Sen Jezi a"
     }
   },
   {
@@ -75,7 +96,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Elizabeth Ann Seton",
       "pl": "Święta Elżbieta Seton",
       "de": "Hl. Elizabeth Ann Seton",
-      "tl": "Santa Elizabeth Ann Seton"
+      "tl": "Santa Elizabeth Ann Seton",
+      "ml": "വിശുദ്ധ ഏലിശ്വ അന്ന സെതൊന്",
+      "id": "Santa Elisabet Anna Seton",
+      "vi": "Thánh nữ Êlisabét Anna Seton",
+      "ko": "성녀 엘리사벳 안나 세톤",
+      "sw": "Mtakatifu Elizabeti Ana Seton",
+      "hr": "Sveta Elizabeta Ana Seton",
+      "ht": "Sent Elizabèt Àn Seton"
     }
   },
   {
@@ -91,7 +119,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean Neumann",
       "pl": "Święty Jan Neumann",
       "de": "Hl. Johannes Nepomuk Neumann",
-      "tl": "San Juan Neumann"
+      "tl": "San Juan Neumann",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ നെഉമന്",
+      "id": "Santo Yohanes Neumann",
+      "vi": "Thánh Gioan Neumann",
+      "ko": "성 요한 네우만느",
+      "sw": "Mtakatifu Yohane Neumann",
+      "hr": "Sveti Ivan Neumann",
+      "ht": "Sen Jan Neumann"
     }
   },
   {
@@ -107,7 +142,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint André Bessette",
       "pl": "Święty Andrzej Bessette",
       "de": "Hl. André Bessette",
-      "tl": "San Andres Bessette"
+      "tl": "San Andres Bessette",
+      "ml": "വിശുദ്ധ അന്ത്രയോസ് ബെസെതെ",
+      "id": "Santo Andreas Bessette",
+      "vi": "Thánh Anrê Bessette",
+      "ko": "성 안드레아 베세테",
+      "sw": "Mtakatifu Andrea Bessette",
+      "hr": "Sveti Andrija Bessette",
+      "ht": "Sen Andre Bessette"
     }
   },
   {
@@ -123,7 +165,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Raymond de Peñafort",
       "pl": "Święty Rajmund z Penyafort",
       "de": "Hl. Raimund von Peñafort",
-      "tl": "San Raymundo ng Peñafort"
+      "tl": "San Raymundo ng Peñafort",
+      "ml": "വിശുദ്ധ പെനഫൊര്ത് റയ്മുണ്ട്",
+      "id": "Santo Raimundus dari Peñafort",
+      "vi": "Thánh Raimunđô thành Peñafort",
+      "ko": "성 페나폴트의 라이문도",
+      "sw": "Mtakatifu Raimundi wa Peñafort",
+      "hr": "Sveti Rajmund iz Peñafort",
+      "ht": "Sen Remon nan Peñafort"
     }
   },
   {
@@ -139,7 +188,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Séverin du Norique",
       "pl": "Święty Seweryn z Norykum",
       "de": "Hl. Severin von Noricum",
-      "tl": "San Severino ng Noricum"
+      "tl": "San Severino ng Noricum",
+      "ml": "വിശുദ്ധ നൊരികൊ സെവെരിനൊ",
+      "id": "Santo Severino dari Nórico",
+      "vi": "Thánh Severino thành Nórico",
+      "ko": "성 노리코의 세베리노",
+      "sw": "Mtakatifu Severino wa Nórico",
+      "hr": "Sveti Severino iz Nórico",
+      "ht": "Sen Severino nan Nórico"
     }
   },
   {
@@ -155,7 +211,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Adrien de Cantorbéry",
       "pl": "Święty Hadrian z Canterbury",
       "de": "Hl. Hadrian von Canterbury",
-      "tl": "San Adriano ng Canterbury"
+      "tl": "San Adriano ng Canterbury",
+      "ml": "വിശുദ്ധ കാന്റർബറിയിലെ അഡ്രിഅനൊ",
+      "id": "Santo Adriano dari Canterbury",
+      "vi": "Thánh Adriano Canterbury",
+      "ko": "성 캔터베리의 아드랴노",
+      "sw": "Mtakatifu Adriano wa Canterbury",
+      "hr": "Sveti Adriano Canterburyjski",
+      "ht": "Sen Adriano Cantèberi"
     }
   },
   {
@@ -171,7 +234,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Bienheureux Grégoire X, Pape",
       "pl": "Błogosławiony Grzegorz X, Papież",
       "de": "Sel. Gregor X., Papst",
-      "tl": "Pinagpalang Gregorio X, Papa"
+      "tl": "Pinagpalang Gregorio X, Papa",
+      "ml": "വാഴ്ത്തപ്പെട്ട ഗ്രിഗോറിയോസ് പത്താമൻ (മാർപ്പാപ്പ)",
+      "id": "Beato Gregorius X, Paus",
+      "vi": "Chân phước Grêgôriô X, Giáo hoàng",
+      "ko": "복자 그레고리오 10세 (교황)",
+      "sw": "Mwenye Heri Gregori X, Papa",
+      "hr": "Blaženi Grgur X, Papa",
+      "ht": "Byenere Gregwa X, Pap"
     }
   },
   {
@@ -187,7 +257,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Paulin d'Aquilée",
       "pl": "Święty Paulin z Akwilei",
       "de": "Hl. Paulinus von Aquileia",
-      "tl": "San Paulino ng Aquileia"
+      "tl": "San Paulino ng Aquileia",
+      "ml": "വിശുദ്ധ അക്വിലെഅ പൗളിനസ്",
+      "id": "Santo Paulinus dari Aquilea",
+      "vi": "Thánh Paulinô thành Aquilea",
+      "ko": "성 아키레아의 바울리노",
+      "sw": "Mtakatifu Paulino wa Aquilea",
+      "hr": "Sveti Paulin iz Aquilea",
+      "ht": "Sen Polen nan Aquilea"
     }
   },
   {
@@ -203,7 +280,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Antoine-Marie Pucci",
       "pl": "Święty Antoni Maria Pucci",
       "de": "Hl. Antonius Maria Pucci",
-      "tl": "San Antonio Maria Pucci"
+      "tl": "San Antonio Maria Pucci",
+      "ml": "വിശുദ്ധ അന്തോണി മറിയം പുക്സി",
+      "id": "Santo Antonius Maria Pucci",
+      "vi": "Thánh Antôn Maria Pucci",
+      "ko": "성 안토니오 마리아 푸크시",
+      "sw": "Mtakatifu Antoni Maria Pucci",
+      "hr": "Sveti Antun Marija Pucci",
+      "ht": "Sen Antwàn Mari Pucci"
     }
   },
   {
@@ -219,7 +303,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Hilaire de Poitiers",
       "pl": "Święty Hilary z Poitiers",
       "de": "Hl. Hilarius von Poitiers",
-      "tl": "San Hilario ng Poitiers"
+      "tl": "San Hilario ng Poitiers",
+      "ml": "വിശുദ്ധ പൊയ്റ്റിയേഴ്സിലെ ഹിലരി",
+      "id": "Santo Hilarius dari Poitiers",
+      "vi": "Thánh Hilariô Poitiers",
+      "ko": "성 푸아티에의 힐라리오",
+      "sw": "Mtakatifu Hilari wa Poitiers",
+      "hr": "Sveti Hilarije od Poitiersa",
+      "ht": "Sen Ilè Pwatye"
     }
   },
   {
@@ -235,7 +326,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Félix de Nole",
       "pl": "Święty Feliks z Noli",
       "de": "Hl. Felix von Nola",
-      "tl": "San Felix ng Nola"
+      "tl": "San Felix ng Nola",
+      "ml": "വിശുദ്ധ നോളയിലെ ഫെലിക്സ്",
+      "id": "Santo Feliks dari Nola",
+      "vi": "Thánh Phêlix Nola",
+      "ko": "성 놀라의 펠릭스",
+      "sw": "Mtakatifu Felisi wa Nola",
+      "hr": "Sveti Feliks Nolanski",
+      "ht": "Sen Feliks Nola"
     }
   },
   {
@@ -251,7 +349,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Paul, premier ermite",
       "pl": "Święty Paweł Pierwszy Pustelnik",
       "de": "Hl. Paulus von Theben",
-      "tl": "San Pablo Unang Ermitanyo"
+      "tl": "San Pablo Unang Ermitanyo",
+      "ml": "വിശുദ്ധ പൗലോസ് (ആദ്യ തപസ്വി)",
+      "id": "Santo Paulus, pertapa pertama",
+      "vi": "Thánh Phaolô, vị ẩn sĩ tiên khởi",
+      "ko": "성 바오로 (첫 은수자)",
+      "sw": "Mtakatifu Paulo, mkaapweke wa kwanza",
+      "hr": "Sveti Pavao, prvi pustinjak",
+      "ht": "Sen Pòl, premye èmit la"
     }
   },
   {
@@ -267,7 +372,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Marcel Ier, Pape et Martyr",
       "pl": "Święty Marceli I, Papież i Męczennik",
       "de": "Hl. Marcellus I., Papst und Märtyrer",
-      "tl": "San Marcelo I, Papa at Martir"
+      "tl": "San Marcelo I, Papa at Martir",
+      "ml": "വിശുദ്ധ മാർസെല്ലസ് ഒന്നാമൻ (മാർപ്പാപ്പയും രക്തസാക്ഷിയും)",
+      "id": "Santo Marselus I, Paus dan Martir",
+      "vi": "Thánh Máccêlô I, Giáo hoàng và Tử đạo",
+      "ko": "성 마르첼로 1세 (교황이며 순교자)",
+      "sw": "Mtakatifu Marselo I, Papa na Shahidi",
+      "hr": "Sveti Marcel I, Papa i mučenik",
+      "ht": "Sen Masèl I, Pap ak Mati"
     }
   },
   {
@@ -283,7 +395,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Antoine le Grand",
       "pl": "Święty Antoni Wielki",
       "de": "Hl. Antonius der Große",
-      "tl": "San Antonio Abad"
+      "tl": "San Antonio Abad",
+      "ml": "വിശുദ്ധ അന്തോണി ആബട്ട്",
+      "id": "Santo Antonius Abas",
+      "vi": "Thánh Antôn Viện phụ",
+      "ko": "성 안토니오 아빠스",
+      "sw": "Mtakatifu Antoni Abati",
+      "hr": "Sveti Antun Opat",
+      "ht": "Sen Antwàn Abe"
     }
   },
   {
@@ -299,7 +418,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Marguerite de Hongrie",
       "pl": "Święta Małgorzata Węgierska",
       "de": "Hl. Margareta von Ungarn",
-      "tl": "Santa Margarita ng Unggarya"
+      "tl": "Santa Margarita ng Unggarya",
+      "ml": "വിശുദ്ധ ഹംഗറിയിലെ മാർഗരറ്റ്",
+      "id": "Santa Margareta dari Hungaria",
+      "vi": "Thánh nữ Margarita xứ Hunggia",
+      "ko": "성녀 헝가리의 마르가리타",
+      "sw": "Mtakatifu Margareta wa Hungaria",
+      "hr": "Sveta Margareta Ugarski",
+      "ht": "Sent Magrit Ongri"
     }
   },
   {
@@ -315,7 +441,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Germanicus de Smyrne",
       "pl": "Święty Germanik ze Smyrny",
       "de": "Hl. Germanicus von Smyrna",
-      "tl": "San Germanico ng Smyrna"
+      "tl": "San Germanico ng Smyrna",
+      "ml": "വിശുദ്ധ സ്മിർണയിലെ ജെര്മനികൊ",
+      "id": "Santo Germánico dari Smirna",
+      "vi": "Thánh Germánico Smyrna",
+      "ko": "성 스미르나의 젤마니코",
+      "sw": "Mtakatifu Germánico wa Smirna",
+      "hr": "Sveti Germánico Smirnski",
+      "ht": "Sen Germánico Esmirn"
     }
   },
   {
@@ -331,7 +464,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Fabien et Sébastien",
       "pl": "Świętych Fabiana i Sebastiana",
       "de": "Hll. Fabian und Sebastian",
-      "tl": "San Fabian at San Sebastian"
+      "tl": "San Fabian at San Sebastian",
+      "ml": "വിശുദ്ധ ഫാബിയാൻ & വിശുദ്ധ സെബസ്ത്യാനോസ്",
+      "id": "Santo Fabianus dan Santo Sebastianus",
+      "vi": "Thánh Fabianô và Thánh Sêbastianô",
+      "ko": "성 파비아노와 성 세바스티아노",
+      "sw": "Mtakatifu Fabiani na Mtakatifu Sebastiani",
+      "hr": "Sveti Fabijan i Sveti Sebastijan",
+      "ht": "Sen Fabyen ak Sen Sebastyen"
     }
   },
   {
@@ -347,7 +487,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Agnès, Vierge et Martyre",
       "pl": "Święta Agnieszka, Dziewica i Męczennica",
       "de": "Hl. Agnes, Jungfrau und Märtyrin",
-      "tl": "Santa Ines, Birhen at Martir"
+      "tl": "Santa Ines, Birhen at Martir",
+      "ml": "വിശുദ്ധ ആഗ്നസ് (കന്യകയും രക്തസാക്ഷിയും)",
+      "id": "Santa Agnes, Perawan dan Martir",
+      "vi": "Thánh nữ Anê, Trinh nữ và Tử đạo",
+      "ko": "성녀 아녜스 (동정녀이며 순교자)",
+      "sw": "Mtakatifu Agnes, Bikira na Shahidi",
+      "hr": "Sveta Agneza, Djevica i mučenica",
+      "ht": "Sent Anyès, Vyèj ak Mati"
     }
   },
   {
@@ -363,7 +510,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Vincent, Diacre et Martyr",
       "pl": "Święty Wincenty, Diakon i Męczennik",
       "de": "Hl. Vinzenz von Saragossa, Diakon",
-      "tl": "San Vicente, Diyakono at Martir"
+      "tl": "San Vicente, Diyakono at Martir",
+      "ml": "വിശുദ്ധ വിൻസെന്റ് (ഡീക്കനും രക്തസാക്ഷിയും)",
+      "id": "Santo Vinsensius, Diakon dan Martir",
+      "vi": "Thánh Vinh Sơn, Phó tế và Tử đạo",
+      "ko": "성 빈첸시오 (부제이며 순교자)",
+      "sw": "Mtakatifu Visenti, Shemasi na Shahidi",
+      "hr": "Sveti Vinko, Đakon i mučenik",
+      "ht": "Sen Vensan, Dyak ak Mati"
     }
   },
   {
@@ -379,7 +533,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Ildefonse de Tolède",
       "pl": "Święty Ildefons z Toledo",
       "de": "Hl. Ildefons von Toledo",
-      "tl": "San Ildefonso ng Toledo"
+      "tl": "San Ildefonso ng Toledo",
+      "ml": "വിശുദ്ധ ടോളെഡോയിലെ ഇൽദെഫോൺസസ്",
+      "id": "Santo Ildefonsus dari Toledo",
+      "vi": "Thánh Ilđêphôngsô Toledo",
+      "ko": "성 톨레도의 일데폰소",
+      "sw": "Mtakatifu Ildefonsi wa Toledo",
+      "hr": "Sveti Ildefons Toledski",
+      "ht": "Sen Ildefons Toledo"
     }
   },
   {
@@ -395,7 +556,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint François de Sales",
       "pl": "Święty Franciszek Salezy",
       "de": "Hl. Franz von Sales",
-      "tl": "San Francisco de Sales"
+      "tl": "San Francisco de Sales",
+      "ml": "വിശുദ്ധ സാലസിലെ ഫ്രാൻസിസ്",
+      "id": "Santo Fransiskus de Sales",
+      "vi": "Thánh Phanxicô de Sales",
+      "ko": "성 살레시오의 프란치스코",
+      "sw": "Mtakatifu Fransisko de Sales",
+      "hr": "Sveti Franjo Saleški",
+      "ht": "Sen Franswa de Sal"
     }
   },
   {
@@ -411,7 +579,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Conversion de Saint Paul, Apôtre",
       "pl": "Nawrócenie Świętego Pawła Apostoła",
       "de": "Bekehrung des Hl. Paulus",
-      "tl": "Pagbabalik-loob ni San Pablo"
+      "tl": "Pagbabalik-loob ni San Pablo",
+      "ml": "വിശുദ്ധ പൗലോസ് ശ്ലീഹായുടെ മാനസാന്തരം",
+      "id": "Pertobatan Santo Paulus, Rasul",
+      "vi": "Thánh Phaolô Tông đồ trở lại",
+      "ko": "성 바오로 사도의 회심 축일",
+      "sw": "Kuongoka kwa Mtakatifu Paulo, Mtume",
+      "hr": "Obraćenje Svetog Pavla, apostola",
+      "ht": "Konvèsyon Sen Pòl, Apòt"
     }
   },
   {
@@ -427,7 +602,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Timothée et Tite, Évêques",
       "pl": "Świętych Tymoteusza i Tytusa",
       "de": "Hll. Timotheus und Titus",
-      "tl": "San Timoteo at San Tito"
+      "tl": "San Timoteo at San Tito",
+      "ml": "വിശുദ്ധ തിമോത്തി & വിശുദ്ധ തീത്തോസ് (മെത്രാന്മാർ)",
+      "id": "Santo Timotius dan Santo Titus, Para Uskup",
+      "vi": "Thánh Timôthêô và Thánh Titô, Các Giám mục",
+      "ko": "성 티모테오와 성 티토 (주교)",
+      "sw": "Mtakatifu Timotheo na Mtakatifu Tito, Maaskofu",
+      "hr": "Sveti Timotej i Sveti Tit, Biskupi",
+      "ht": "Sen Timote ak Sen Tit, Evèk yo"
     }
   },
   {
@@ -443,7 +625,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Angèle Mérici",
       "pl": "Święta Aniela Merici",
       "de": "Hl. Angela Merici",
-      "tl": "Santa Angela Merici"
+      "tl": "Santa Angela Merici",
+      "ml": "വിശുദ്ധ ഏഞ്ചല മെരിസി",
+      "id": "Santa Angela Mérici",
+      "vi": "Thánh nữ Angêla Mérici",
+      "ko": "성녀 안젤라 메리시",
+      "sw": "Mtakatifu Anjela Mérici",
+      "hr": "Sveta Anđela Mérici",
+      "ht": "Sent Anjela Mérici"
     }
   },
   {
@@ -459,7 +648,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Thomas d'Aquin",
       "pl": "Święty Tomasz z Akwinu",
       "de": "Hl. Thomas von Aquin",
-      "tl": "Santo Tomas de Aquino"
+      "tl": "Santo Tomas de Aquino",
+      "ml": "വിശുദ്ധ അക്വിനാസ് തോമാസ്",
+      "id": "Santo Tomas Aquinas",
+      "vi": "Thánh Tôma Aquinô",
+      "ko": "성 아퀴나스 토마스",
+      "sw": "Mtakatifu Toma wa Akwino",
+      "hr": "Sveti Toma Akvinski",
+      "ht": "Sen Toma Aken"
     }
   },
   {
@@ -475,7 +671,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Valère de Saragosse",
       "pl": "Święty Walery z Saragossy",
       "de": "Hl. Valerius von Saragossa",
-      "tl": "San Valero ng Saragossa"
+      "tl": "San Valero ng Saragossa",
+      "ml": "വിശുദ്ധ വലെരൊ (മെത്രാൻ)",
+      "id": "Santo Valero, Uskup",
+      "vi": "Thánh Valero, Giám mục",
+      "ko": "성 바레로 (주교)",
+      "sw": "Mtakatifu Valero, Askofu",
+      "hr": "Sveti Valero, Biskup",
+      "ht": "Sen Valero, Evèk"
     }
   },
   {
@@ -491,7 +694,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Martine, Vierge et Martyre",
       "pl": "Święta Martyna, Dziewica i Męczennica",
       "de": "Hl. Martina, Märtyrin",
-      "tl": "Santa Martina, Birhen at Martir"
+      "tl": "Santa Martina, Birhen at Martir",
+      "ml": "വിശുദ്ധ മര്തിന (കന്യകയും രക്തസാക്ഷിയും)",
+      "id": "Santa Martina, Perawan dan Martir",
+      "vi": "Thánh nữ Martina, Trinh nữ và Tử đạo",
+      "ko": "성녀 말티나 (동정녀이며 순교자)",
+      "sw": "Mtakatifu Martina, Bikira na Shahidi",
+      "hr": "Sveta Martina, Djevica i mučenica",
+      "ht": "Sent Martina, Vyèj ak Mati"
     }
   },
   {
@@ -507,7 +717,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean Bosco",
       "pl": "Święty Jan Bosko",
       "de": "Hl. Johannes Bosco",
-      "tl": "San Juan Bosco"
+      "tl": "San Juan Bosco",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ ബൊസ്കൊ",
+      "id": "Santo Yohanes Bosco",
+      "vi": "Thánh Gioan Bosco",
+      "ko": "성 요한 보스코",
+      "sw": "Mtakatifu Yohane Bosco",
+      "hr": "Sveti Ivan Bosco",
+      "ht": "Sen Jan Bosco"
     }
   },
   {
@@ -523,7 +740,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Brigitte de Kildare",
       "pl": "Święta Brygida z Kildare",
       "de": "Hl. Brigida von Kildare",
-      "tl": "Santa Brigida ng Kildare"
+      "tl": "Santa Brigida ng Kildare",
+      "ml": "വിശുദ്ധ കില്ഡരെ ബ്രിജിഡ്",
+      "id": "Santa Brigida dari Kildare",
+      "vi": "Thánh nữ Brigitta thành Kildare",
+      "ko": "성녀 킬다레의 비르지타",
+      "sw": "Mtakatifu Brigida wa Kildare",
+      "hr": "Sveta Brigita iz Kildare",
+      "ht": "Sent Brijit nan Kildare"
     }
   },
   {
@@ -539,7 +763,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Présentation du Seigneur (Chandeleur)",
       "pl": "Ofiarowanie Pańskie (Matki Bożej Gromnicznej)",
       "de": "Darstellung des Herrn (Mariä Lichtmess)",
-      "tl": "Paghahain sa Panginoon (Kandelarya)"
+      "tl": "Paghahain sa Panginoon (Kandelarya)",
+      "ml": "കർത്താവിന്റെ സമർപ്പണ തിരുനാൾ",
+      "id": "Pesta Yesus Dipersembahkan di Bait Allah",
+      "vi": "Lễ Dâng Chúa Giêsu trong Đền Thánh",
+      "ko": "주님 봉헌 축일",
+      "sw": "Kutolewa Bwana Hekaluni (Kandelaria)",
+      "hr": "Prikazanje Gospodinovo (Svijećnica)",
+      "ht": "Prezantasyon Granmèt la (Chandlè)"
     }
   },
   {
@@ -555,7 +786,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Blaise et Anschaire",
       "pl": "Świętych Błażeja i Oskara",
       "de": "Hll. Blasius und Ansgar",
-      "tl": "San Blas at San Oscar"
+      "tl": "San Blas at San Oscar",
+      "ml": "വിശുദ്ധ ബ്ലേസ് & വിശുദ്ധ ഓസ്കാർ",
+      "id": "Santo Blasius dan Santo Oskar",
+      "vi": "Thánh Blasiô và Thánh Ôsca",
+      "ko": "성 블라시오와 성 오스카르",
+      "sw": "Mtakatifu Blasi na Mtakatifu Oskari",
+      "hr": "Sveti Blaž i Sveti Oskar",
+      "ht": "Sen Blèz ak Sen Oska"
     }
   },
   {
@@ -571,7 +809,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Jeanne de France",
       "pl": "Święta Joanna de Valois",
       "de": "Hl. Johanna von Valois",
-      "tl": "Santa Juana ng Valois"
+      "tl": "Santa Juana ng Valois",
+      "ml": "വിശുദ്ധ വലൊഇസ് ജോവാൻ",
+      "id": "Santa Yohana dari Valois",
+      "vi": "Thánh nữ Gioanna thành Valois",
+      "ko": "성녀 바로이스의 요안나",
+      "sw": "Mtakatifu Yoana wa Valois",
+      "hr": "Sveta Ivana iz Valois",
+      "ht": "Sent Jàn nan Valois"
     }
   },
   {
@@ -587,7 +832,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Agathe, Vierge et Martyre",
       "pl": "Święta Agata, Dziewica i Męczennica",
       "de": "Hl. Agatha, Märtyrin",
-      "tl": "Santa Agueda, Birhen at Martir"
+      "tl": "Santa Agueda, Birhen at Martir",
+      "ml": "വിശുദ്ധ അഗത (കന്യകയും രക്തസാക്ഷിയും)",
+      "id": "Santa Agata, Perawan dan Martir",
+      "vi": "Thánh nữ Agata, Trinh nữ và Tử đạo",
+      "ko": "성녀 아가타 (동정녀이며 순교자)",
+      "sw": "Mtakatifu Agatha, Bikira na Shahidi",
+      "hr": "Sveta Agata, Djevica i mučenica",
+      "ht": "Sent Agat, Vyèj ak Mati"
     }
   },
   {
@@ -603,7 +855,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Paul Miki et ses compagnons",
       "pl": "Świętych Pawła Miki i Towarzyszy",
       "de": "Hll. Paul Miki und Gefährten",
-      "tl": "San Pablo Miki at mga Kasamahan"
+      "tl": "San Pablo Miki at mga Kasamahan",
+      "ml": "വിശുദ്ധ പൗലോസ് മികിയും സഹരക്തസാക്ഷികളും",
+      "id": "Santo Paulus Miki dan Rekan-rekan Martir",
+      "vi": "Thánh Phaolô Miki và các bạn tử đạo",
+      "ko": "성 바오로 미키와 동료 순교자들",
+      "sw": "Mtakatifu Paulo Miki na Wenzake Mashahidi",
+      "hr": "Sveti Pavao Miki i drugovi mučenici",
+      "ht": "Sen Pòl Miki ak kanmarad mati yo"
     }
   },
   {
@@ -619,7 +878,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Colette de Corbie",
       "pl": "Święta Koleta z Corbie",
       "de": "Hl. Coletta von Corbie",
-      "tl": "Santa Coleta ng Corbie"
+      "tl": "Santa Coleta ng Corbie",
+      "ml": "വിശുദ്ധ കൊര്ബിഎ കൊലെത",
+      "id": "Santa Coleta dari Corbie",
+      "vi": "Thánh nữ Coleta thành Corbie",
+      "ko": "성녀 콜볘의 코레타",
+      "sw": "Mtakatifu Coleta wa Corbie",
+      "hr": "Sveta Coleta iz Corbie",
+      "ht": "Sent Coleta nan Corbie"
     }
   },
   {
@@ -635,7 +901,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Jérôme Émilien et Joséphine Bakhita",
       "pl": "Świętych Hieronima Emilianiego i Józefiny Bakhity",
       "de": "Hll. Hieronymus Ämiliani und Josefine Bakhita",
-      "tl": "San Jeronimo Emiliani at Santa Josefina Bakhita"
+      "tl": "San Jeronimo Emiliani at Santa Josefina Bakhita",
+      "ml": "വിശുദ്ധ ജെറോം എമിലിഅനി & വിശുദ്ധ ഹൊസെഫിന ബക്ഹിത",
+      "id": "Santo Hieronimus Emiliani dan Santa Josefina Bakhita",
+      "vi": "Thánh Giêrônimô Emiliani và Thánh nữ Josefina Bakhita",
+      "ko": "성 예로니모 에미랴니와 성녀 호세피나 바크이타",
+      "sw": "Mtakatifu Yeronimo Emiliani na Mtakatifu Josefina Bakhita",
+      "hr": "Sveti Jeronim Emiliani i Sveta Josefina Bakhita",
+      "ht": "Sen Jeròm Emiliani ak Sent Josefina Bakhita"
     }
   },
   {
@@ -651,7 +924,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Apolline d'Alexandrie",
       "pl": "Święta Apolonia z Aleksandrii",
       "de": "Hl. Apollonia von Alexandrien",
-      "tl": "Santa Apolonia ng Alejandria"
+      "tl": "Santa Apolonia ng Alejandria",
+      "ml": "വിശുദ്ധ അലക്സാണ്ട്രിയയിലെ അപൊലൊനിഅ",
+      "id": "Santa Apolonia dari Aleksandria",
+      "vi": "Thánh nữ Apolonia thành Alexanđria",
+      "ko": "성녀 알렉산드리아의 아포로냐",
+      "sw": "Mtakatifu Apolonia wa Aleksandria",
+      "hr": "Sveta Apolonia Aleksandrijski",
+      "ht": "Sent Apolonia Aleksandri"
     }
   },
   {
@@ -667,7 +947,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Scolastique, Vierge",
       "pl": "Święta Scholastyka, Dziewica",
       "de": "Hl. Scholastika, Jungfrau",
-      "tl": "Santa Escolastica, Birhen"
+      "tl": "Santa Escolastica, Birhen",
+      "ml": "വിശുദ്ധ എസ്കൊലസ്തിക (കന്യക)",
+      "id": "Santa Escolástica, Perawan",
+      "vi": "Thánh nữ Escolástica, Trinh nữ",
+      "ko": "성녀 에스코라스티카 (동정녀)",
+      "sw": "Mtakatifu Escolástica, Bikira",
+      "hr": "Sveta Escolástica, Djevica",
+      "ht": "Sent Escolástica, Vyèj"
     }
   },
   {
@@ -683,7 +970,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Notre-Dame de Lourdes",
       "pl": "Najświętszej Maryi Panny z Lourdes",
       "de": "Unsere Liebe Frau in Lourdes",
-      "tl": "Mahal na Birhen ng Lourdes"
+      "tl": "Mahal na Birhen ng Lourdes",
+      "ml": "ലൂർദ് മാതാവ്",
+      "id": "Santa Perawan Maria dari Lourdes",
+      "vi": "Đức Mẹ Lộ Đức",
+      "ko": "루르드의 복되신 동정 마리아",
+      "sw": "Bikira Maria wa Lourdes",
+      "hr": "Gospa Lurdska",
+      "ht": "Nòtredam Lourde"
     }
   },
   {
@@ -699,7 +993,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Eulalie de Barcelone",
       "pl": "Święta Eulalia z Barcelony",
       "de": "Hl. Eulalia von Barcelona",
-      "tl": "Santa Eulalia ng Barcelona"
+      "tl": "Santa Eulalia ng Barcelona",
+      "ml": "വിശുദ്ധ ബാർസലോണയിലെ എഉലലിഅ",
+      "id": "Santa Eulalia dari Barcelona",
+      "vi": "Thánh nữ Eulalia Barcelona",
+      "ko": "성녀 바르셀로나의 에우라랴",
+      "sw": "Mtakatifu Eulalia wa Barcelona",
+      "hr": "Sveta Eulalia Barcelonski",
+      "ht": "Sent Eulalia Basèlòn"
     }
   },
   {
@@ -715,7 +1016,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Catherine de Ricci",
       "pl": "Święta Katarzyna de Ricci",
       "de": "Hl. Katharina von Ricci",
-      "tl": "Santa Catalina de Ricci"
+      "tl": "Santa Catalina ng Ricci",
+      "ml": "വിശുദ്ധ രിക്സി കത്രീന",
+      "id": "Santa Katarina dari Ricci",
+      "vi": "Thánh nữ Catarina thành Ricci",
+      "ko": "성녀 리크시의 가타리나",
+      "sw": "Mtakatifu Katerina wa Ricci",
+      "hr": "Sveta Katarina iz Ricci",
+      "ht": "Sent Katrin nan Ricci"
     }
   },
   {
@@ -731,7 +1039,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Cyrille et Méthode, Patrons de l'Europe",
       "pl": "Świętych Cyryla i Metodego, Patronów Europy",
       "de": "Hll. Cyrill und Methodius, Patrone Europas",
-      "tl": "San Cirilo at San Metodio, mga Patrono ng Europa"
+      "tl": "San Cirilo at San Metodio, mga Patrono ng Europa",
+      "ml": "വിശുദ്ധ സിറിൾ & വിശുദ്ധ മെതോദിയോസ് (യൂറോപ്പിന്റെ മധ്യസ്ഥർ)",
+      "id": "Santo Sirilus dan Santo Metodius, Pelindung Eropa",
+      "vi": "Thánh Cyrillô và Thánh Mêtôđiô, Bổn mạng Châu Âu",
+      "ko": "성 치릴로와 성 메토디오 (유럽의 주보)",
+      "sw": "Mtakatifu Sirili na Mtakatifu Methodi, Walinzi wa Ulaya",
+      "hr": "Sveti Ćiril i Sveti Metod, Zaštitnici Europe",
+      "ht": "Sen Siril ak Sen Metòd, Patwon Ewòp yo"
     }
   },
   {
@@ -743,11 +1058,18 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "es": "San Claudio de la Colombière",
       "en": "Saint Claude de la Colombière",
       "pt": "São Cláudio de la Colombière",
-      "it": "San Claudio de la Colombière",
+      "it": "San Claudio di Colombière",
       "fr": "Saint Claude La Colombière",
       "pl": "Święty Klaudiusz de la Colombière",
       "de": "Hl. Claude de la Colombière",
-      "tl": "San Claudio de la Colombiere"
+      "tl": "San Claudio de la Colombiere",
+      "ml": "വിശുദ്ധ കൊലൊമ്ബിഎരെ ക്ലഉഡിഒ",
+      "id": "Santo Claudio dari Colombière",
+      "vi": "Thánh Claudio thành Colombière",
+      "ko": "성 코롬볘레의 크라우됴",
+      "sw": "Mtakatifu Claudio wa Colombière",
+      "hr": "Sveti Claudio iz Colombière",
+      "ht": "Sen Claudio nan Colombière"
     }
   },
   {
@@ -763,7 +1085,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Julienne de Nicomédie",
       "pl": "Święta Julianna z Nikomedii",
       "de": "Hl. Juliana von Nikomedien",
-      "tl": "Santa Juliana ng Nicomedia"
+      "tl": "Santa Juliana ng Nicomedia",
+      "ml": "വിശുദ്ധ നിക്കോമീഡിയയിലെ ഹുലിഅന",
+      "id": "Santa Juliana dari Nikomedia",
+      "vi": "Thánh nữ Juliana Nicomedia",
+      "ko": "성녀 니코메디아의 후랴나",
+      "sw": "Mtakatifu Juliana wa Nikomedia",
+      "hr": "Sveta Juliana Nikomedijski",
+      "ht": "Sent Juliana Nikomedi"
     }
   },
   {
@@ -779,7 +1108,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Les Sept Saints Fondateurs des Servites",
       "pl": "Siedmiu Świętych Założycieli Zakonu Serwitów",
       "de": "Sieben heilige Stifter des Servitenordens",
-      "tl": "Pitong Banal na Tagapagtatag ng Servite"
+      "tl": "Pitong Banal na Tagapagtatag ng Servite",
+      "ml": "മറിയത്തിന്റെ ദാസന്മാരുടെ ഏഴു വിശുദ്ധ സ്ഥാപകർ",
+      "id": "Tujuh Pendiri Suci Ordo Hamba Maria",
+      "vi": "Bảy Thánh Sáng lập Dòng Tôi Tớ Đức Mẹ",
+      "ko": "마리아의 종 수도회 일곱 성인 창설자",
+      "sw": "Watakatifu Saba Waanzilishi wa Shirika la Watumishi wa Maria",
+      "hr": "Sedam Svetih Utemeljitelja Reda Slugu Marijinih",
+      "ht": "Sèt Sen Fondatè Sèvit Mari yo"
     }
   },
   {
@@ -795,7 +1131,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Flavien de Constantinople",
       "pl": "Święty Flawian z Konstantynopola",
       "de": "Hl. Flavian von Konstantinopel",
-      "tl": "San Flaviano ng Konstantinopla"
+      "tl": "San Flaviano ng Konstantinopla",
+      "ml": "വിശുദ്ധ കോൺസ്റ്റാന്റിനോപ്പിളിലെ ഫ്ലവിഅനൊ",
+      "id": "Santo Flaviano dari Konstantinopel",
+      "vi": "Thánh Flaviano thành Constantinôp",
+      "ko": "성 콘스탄티노플의 프라뱌노",
+      "sw": "Mtakatifu Flaviano wa Konstantinopoli",
+      "hr": "Sveti Flaviano Carigradski",
+      "ht": "Sen Flaviano Konstantinòp"
     }
   },
   {
@@ -811,7 +1154,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Conrad de Plaisance",
       "pl": "Święty Konrad z Piacenzy",
       "de": "Hl. Konrad von Piacenza",
-      "tl": "San Conrado ng Piacenza"
+      "tl": "San Conrado ng Piacenza",
+      "ml": "വിശുദ്ധ പിഅസെന്സ കൊന്രഡൊ",
+      "id": "Santo Conrado dari Piacenza",
+      "vi": "Thánh Conrado thành Piacenza",
+      "ko": "성 퍄센자의 콘라도",
+      "sw": "Mtakatifu Conrado wa Piacenza",
+      "hr": "Sveti Conrado iz Piacenza",
+      "ht": "Sen Conrado nan Piacenza"
     }
   },
   {
@@ -827,7 +1177,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints François et Jacinthe Marto",
       "pl": "Świętych Franciszka i Hiacynty Marto",
       "de": "Hll. Francisco und Jacinta Marto",
-      "tl": "San Francisco at Santa Jacinta Marto"
+      "tl": "San Francisco at Santa Jacinta Marto",
+      "ml": "വിശുദ്ധ ഫ്രാൻസിസ് & ഹസിന്ത മര്തൊ (ഫാത്തിമ)",
+      "id": "Para Santo Fransiskus dan Jacinta Marto (Fatima)",
+      "vi": "Các Thánh Phanxicô và Jacinta Marto (Fatima)",
+      "ko": "성 프란치스코와 하신타 말토 (파티마)",
+      "sw": "Watakatifu Fransisko na Jacinta Marto (wa Fatima)",
+      "hr": "Sveti Franjo i Jacinta Marto (Fatimski)",
+      "ht": "Sen Franswa ak Jacinta Marto (Fatima)"
     }
   },
   {
@@ -843,7 +1200,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Pierre Damien, Docteur de l'Église",
       "pl": "Święty Piotr Damian, Doktor Kościoła",
       "de": "Hl. Petrus Damiani, Kirchenlehrer",
-      "tl": "San Pedro Damian, Pantas ng Simbahan"
+      "tl": "San Pedro Damian, Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ പത്രോസ് ദാമിയാൻ (സഭാ വേദപാരംഗതൻ)",
+      "id": "Santo Petrus Damianus, Pujangga Gereja",
+      "vi": "Thánh Phêrô Đamianô, Tiến sĩ Hội Thánh",
+      "ko": "성 베드로 다미아노 (교회 학자)",
+      "sw": "Mtakatifu Petro Damiani, Mwalimu wa Kanisa",
+      "hr": "Sveti Petar Damjan, Crkveni naučitelj",
+      "ht": "Sen Pyè Damyen, Doktè Legliz la"
     }
   },
   {
@@ -859,7 +1223,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Chaire de Saint Pierre, Apôtre",
       "pl": "Katedry Świętego Piotra Apostoła",
       "de": "Kathedra Petri",
-      "tl": "Trono ni San Pedro, Apostol"
+      "tl": "Trono ni San Pedro, Apostol",
+      "ml": "വിശുദ്ധ പത്രോസ് ശ്ലീഹായുടെ സിംഹാസന തിരുനാൾ",
+      "id": "Pesta Takhta Santo Petrus, Rasul",
+      "vi": "Lễ Tông Tòa Thánh Phêrô",
+      "ko": "성 베드로 사도좌 축일",
+      "sw": "Kiti cha Mtakatifu Petro, Mtume",
+      "hr": "Katedra Svetog Petra, apostola",
+      "ht": "Chè Sen Pyè, Apòt"
     }
   },
   {
@@ -875,23 +1246,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Polycarpe, Évêque et Martyr",
       "pl": "Święty Polikarp, Biskup i Męczennik",
       "de": "Hl. Polykarp, Bischof und Märtyrer",
-      "tl": "San Policarpo, Obispo at Martir"
+      "tl": "San Policarpo ng Smyrna, Obispo at Martir",
+      "ml": "വിശുദ്ധ സ്മിർണയിലെ പോളികാർപ്പ് (മെത്രാനും രക്തസാക്ഷിയും)",
+      "id": "Santo Polikarpus dari Smirna, Uskup dan Martir",
+      "vi": "Thánh Pôlicáp Smyrna, Giám mục và Tử đạo",
+      "ko": "성 스미르나의 폴리카르포 (주교이며 순교자)",
+      "sw": "Mtakatifu Polikarpo wa Smirna, Askofu na Shahidi",
+      "hr": "Sveti Polikarp Smirnski, Biskup i mučenik",
+      "ht": "Sen Polikap Esmirn, Evèk ak Mati"
     }
   },
   {
     "feast_date": "02-24",
     "id": "martyrology-02-24",
-    "canonical_name": "Matthias Apostolus",
-    "category": "apostol",
+    "canonical_name": "Sanctus Modestus Trevirensis",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Matías, Apóstol",
-      "en": "Saint Matthias, Apostle",
-      "pt": "São Matias, Apóstolo",
-      "it": "San Mattia, Apostolo",
-      "fr": "Saint Matthias, Apôtre",
-      "pl": "Święty Maciej Apostoł",
-      "de": "Hl. Matthias, Apostel",
-      "tl": "San Matias, Apostol"
+      "es": "San Modesto de Tréveris, Obispo",
+      "en": "Saint Modesto of Trier, Bishop",
+      "pt": "São Modesto de Tréveris, Bispo",
+      "it": "San Modesto di Treviri, Vescovo",
+      "fr": "Saint Modesto de Trèves, Évêque",
+      "pl": "Święty Modesto z Trewiru, Biskup",
+      "de": "Hl. Modesto von Trier, Bischof",
+      "tl": "San Modesto ng Trier, Obispo",
+      "ml": "വിശുദ്ധ ട്രീയറിലെ മൊഡെസ്തൊ (മെത്രാൻ)",
+      "id": "Santo Modesto dari Trier, Uskup",
+      "vi": "Thánh Modesto Trier, Giám mục",
+      "ko": "성 트리어의 모데스토 (주교)",
+      "sw": "Mtakatifu Modesto wa Trier, Askofu",
+      "hr": "Sveti Modesto Trijerski, Biskup",
+      "ht": "Sen Modesto Triyè, Evèk"
     }
   },
   {
@@ -907,7 +1292,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Césaire de Nazianze",
       "pl": "Święty Cezary z Nazjanzu",
       "de": "Hl. Caesarius von Nazianz",
-      "tl": "San Cesareo ng Nazianzus"
+      "tl": "San Cesareo ng Nazianzus",
+      "ml": "വിശുദ്ധ നസിഅന്സൊ സെസരെഒ",
+      "id": "Santo Cesáreo dari Nacianzo",
+      "vi": "Thánh Cesáreo thành Nacianzo",
+      "ko": "성 나샨조의 세사레오",
+      "sw": "Mtakatifu Cesáreo wa Nacianzo",
+      "hr": "Sveti Cesáreo iz Nacianzo",
+      "ht": "Sen Cesáreo nan Nacianzo"
     }
   },
   {
@@ -923,7 +1315,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Alexandre d'Alexandrie",
       "pl": "Święty Aleksander z Aleksandrii",
       "de": "Hl. Alexander von Alexandrien",
-      "tl": "San Alejandro ng Alejandria"
+      "tl": "San Alejandro ng Alejandria",
+      "ml": "വിശുദ്ധ അലക്സാണ്ട്രിയയിലെ അലക്സാണ്ടർ",
+      "id": "Santo Aleksander dari Aleksandria",
+      "vi": "Thánh Alêxanđê thành Alexanđria",
+      "ko": "성 알렉산드리아의 알렉산데르",
+      "sw": "Mtakatifu Aleksanda wa Aleksandria",
+      "hr": "Sveti Aleksandar Aleksandrijski",
+      "ht": "Sen Aleksann Aleksandri"
     }
   },
   {
@@ -939,7 +1338,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Gabriel de l'Addolorata",
       "pl": "Święty Gabriel od Matki Bożej Bolesnej",
       "de": "Hl. Gabriel von der schmerzhaften Jungfrau",
-      "tl": "San Gabriel ng Mahal na Birheng Nagdadalamhati"
+      "tl": "San Gabriel ng Mahal na Birheng Nagdadalamhati",
+      "ml": "വിശുദ്ധ ഡൊലൊരൊസ ഗബ്രിയേൽ",
+      "id": "Santo Gabriel dari Dolorosa",
+      "vi": "Thánh Gabriel thành Dolorosa",
+      "ko": "성 도로로사의 가브리엘",
+      "sw": "Mtakatifu Gabrieli wa Dolorosa",
+      "hr": "Sveti Gabrijel iz Dolorosa",
+      "ht": "Sen Gabriyèl nan Dolorosa"
     }
   },
   {
@@ -955,7 +1361,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Romain de Condat",
       "pl": "Święty Roman z Condat",
       "de": "Hl. Romanus von Condat",
-      "tl": "San Roman ng Condat"
+      "tl": "San Roman ng Condat",
+      "ml": "വിശുദ്ധ കൊന്ഡത് രൊമന്",
+      "id": "Santo Román dari Condat",
+      "vi": "Thánh Román thành Condat",
+      "ko": "성 콘다트의 로만",
+      "sw": "Mtakatifu Román wa Condat",
+      "hr": "Sveti Román iz Condat",
+      "ht": "Sen Román nan Condat"
     }
   },
   {
@@ -971,7 +1384,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Oswald de Worcester",
       "pl": "Święty Oswald z Worcester",
       "de": "Hl. Oswald von Worcester",
-      "tl": "San Oswaldo ng Worcester"
+      "tl": "San Oswaldo ng Worcester",
+      "ml": "വിശുദ്ധ വൊര്സെസ്തെര് ഒസ്വല്ഡൊ",
+      "id": "Santo Oswaldo dari Worcester",
+      "vi": "Thánh Oswaldo thành Worcester",
+      "ko": "성 올세스텔의 오스알도",
+      "sw": "Mtakatifu Oswaldo wa Worcester",
+      "hr": "Sveti Oswaldo iz Worcester",
+      "ht": "Sen Oswaldo nan Worcester"
     }
   },
   {
@@ -987,7 +1407,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint David du Pays de Galles",
       "pl": "Święty Dawid z Walii",
       "de": "Hl. David von Wales",
-      "tl": "San David ng Wales"
+      "tl": "San David ng Wales",
+      "ml": "വിശുദ്ധ വെയിൽസിലെ ഡവിഡ്",
+      "id": "Santo David dari Wales",
+      "vi": "Thánh David xứ Wales",
+      "ko": "성 웨일스의 다비드",
+      "sw": "Mtakatifu David wa Wales",
+      "hr": "Sveti David Velški",
+      "ht": "Sen David Gal"
     }
   },
   {
@@ -1003,7 +1430,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Chad de Lichfield",
       "pl": "Święty Chad z Lichfield",
       "de": "Hl. Chad von Lichfield",
-      "tl": "San Chad ng Lichfield"
+      "tl": "San Chad ng Lichfield",
+      "ml": "വിശുദ്ധ ലിച്ഫിഎല്ഡ് സെഅഡ",
+      "id": "Santo Ceada dari Lichfield",
+      "vi": "Thánh Ceada thành Lichfield",
+      "ko": "성 리츠폘드의 세아다",
+      "sw": "Mtakatifu Ceada wa Lichfield",
+      "hr": "Sveti Ceada iz Lichfield",
+      "ht": "Sen Ceada nan Lichfield"
     }
   },
   {
@@ -1019,7 +1453,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Catherine Drexel",
       "pl": "Święta Katarzyna Drexel",
       "de": "Hl. Katharina Drexel",
-      "tl": "Santa Catalina Drexel"
+      "tl": "Santa Catalina Drexel",
+      "ml": "വിശുദ്ധ കത്രീന ഡ്രെക്സെല്",
+      "id": "Santa Katarina Drexel",
+      "vi": "Thánh nữ Catarina Drexel",
+      "ko": "성녀 가타리나 드레켈",
+      "sw": "Mtakatifu Katerina Drexel",
+      "hr": "Sveta Katarina Drexel",
+      "ht": "Sent Katrin Drexel"
     }
   },
   {
@@ -1035,7 +1476,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Casimir",
       "pl": "Święty Kazimierz Królewicz",
       "de": "Hl. Kasimir",
-      "tl": "San Casimiro"
+      "tl": "San Casimiro",
+      "ml": "വിശുദ്ധ കാസിമിർ",
+      "id": "Santo Kasimirus",
+      "vi": "Thánh Casimirô",
+      "ko": "성 카시미로",
+      "sw": "Mtakatifu Kasimiri",
+      "hr": "Sveti Kazimir",
+      "ht": "Sen Kazimi"
     }
   },
   {
@@ -1051,7 +1499,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean-Joseph de la Croix",
       "pl": "Święty Jan Józef od Krzyża",
       "de": "Hl. Johannes Joseph vom Kreuz",
-      "tl": "San Juan Jose ng Krus"
+      "tl": "San Juan Jose ng Krus",
+      "ml": "വിശുദ്ധ കുരിശിന്റെ യോഹന്നാൻ യൗസേപ്പ്",
+      "id": "Santo Yohanes Yosef Salib",
+      "vi": "Thánh Gioan Giuse Thánh Giá",
+      "ko": "성 십자가의 요한 요셉",
+      "sw": "Mtakatifu Yohane Yosefu wa Msalaba",
+      "hr": "Sveti Ivan Josip od Križa",
+      "ht": "Sen Jan Jozèf Lakwa"
     }
   },
   {
@@ -1067,7 +1522,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Rose de Viterbe",
       "pl": "Święta Róża z Viterbo",
       "de": "Hl. Rosa von Viterbo",
-      "tl": "Santa Rosa ng Viterbo"
+      "tl": "Santa Rosa ng Viterbo",
+      "ml": "വിശുദ്ധ വിതെര്ബൊ റോസ്",
+      "id": "Santa Rosa dari Viterbo",
+      "vi": "Thánh nữ Rôsa thành Viterbo",
+      "ko": "성녀 비텔보의 로사",
+      "sw": "Mtakatifu Roza wa Viterbo",
+      "hr": "Sveta Ruža iz Viterbo",
+      "ht": "Sent Woz nan Viterbo"
     }
   },
   {
@@ -1083,7 +1545,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Perpétue et Sainte Félicité",
       "pl": "Świętych Perpetuy i Felicyty, Męczennic",
       "de": "Hll. Perpetua und Felizitas, Märtyrinnen",
-      "tl": "Santa Perpetua at Santa Felicidad, mga Martir"
+      "tl": "Santa Perpetua at Santa Felicidad, mga Martir",
+      "ml": "വിശുദ്ധ പെര്പെതുഅ & ഫെലിസിഡഡ് (രക്തസാക്ഷികൾ)",
+      "id": "Para Santa Perpetua dan Felicidad, Martir",
+      "vi": "Các Thánh nữ Perpetua và Felicidad, Tử đạo",
+      "ko": "성녀 펠페톼와 페리시다드 (순교자)",
+      "sw": "Watakatifu Perpetua na Felicidad, Mashahidi",
+      "hr": "Svete Perpetua i Felicidad, Mučenici",
+      "ht": "Sent Perpetua ak Felicidad, Mati yo"
     }
   },
   {
@@ -1099,7 +1568,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean de Dieu",
       "pl": "Święty Jan Boży",
       "de": "Hl. Johannes von Gott",
-      "tl": "San Juan de Dios"
+      "tl": "San Juan ng Diyos",
+      "ml": "വിശുദ്ധ ദൈവത്തിന്റെ യോഹന്നാൻ",
+      "id": "Santo Yohanes dari Allah",
+      "vi": "Thánh Gioan Thiên Chúa",
+      "ko": "성 하느님의 요한",
+      "sw": "Mtakatifu Yohane wa Mungu",
+      "hr": "Sveti Ivan Božji",
+      "ht": "Sen Jan Bondye"
     }
   },
   {
@@ -1115,7 +1591,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Françoise Romaine",
       "pl": "Święta Franciszka Rzymianka",
       "de": "Hl. Franziska von Rom",
-      "tl": "Santa Francisca Romana"
+      "tl": "Santa Francisca ng Roma",
+      "ml": "വിശുദ്ധ ഫ്രാൻസിസ്ക റോമൻ",
+      "id": "Santa Fransiska dari Roma",
+      "vi": "Thánh nữ Phanxica Rôma",
+      "ko": "성녀 프란치스카 로마의",
+      "sw": "Mtakatifu Fransiska wa Roma",
+      "hr": "Sveta Franjka Rimska",
+      "ht": "Sent Franswaz Wòm"
     }
   },
   {
@@ -1131,7 +1614,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean Ogilvie, Martyr",
       "pl": "Święty Jan Ogilvie, Męczennik",
       "de": "Hl. Johannes Ogilvie, Märtyrer",
-      "tl": "San Juan Ogilvie, Martir"
+      "tl": "San Juan Ogilvie, Martir",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ ഒജില്വിഎ (രക്തസാക്ഷി)",
+      "id": "Santo Yohanes Ogilvie, Martir",
+      "vi": "Thánh Gioan Ogilvie, Tử đạo",
+      "ko": "성 요한 오질볘 (순교자)",
+      "sw": "Mtakatifu Yohane Ogilvie, Shahidi",
+      "hr": "Sveti Ivan Ogilvie, Mučenik",
+      "ht": "Sen Jan Ogilvie, Mati"
     }
   },
   {
@@ -1147,7 +1637,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Euloge de Cordoue, Martyr",
       "pl": "Święty Eulogiusz z Kordoby, Męczennik",
       "de": "Hl. Eulogius von Córdoba, Märtyrer",
-      "tl": "San Eulogio ng Cordoba, Martir"
+      "tl": "San Eulogio ng Cordoba, Martir",
+      "ml": "വിശുദ്ധ കോർദോവയിലെ എഉലൊജിഒ (രക്തസാക്ഷി)",
+      "id": "Santo Eulogio dari Cordoba, Martir",
+      "vi": "Thánh Eulogio Cordoba, Tử đạo",
+      "ko": "성 코르도바의 에우로죠 (순교자)",
+      "sw": "Mtakatifu Eulogio wa Cordoba, Shahidi",
+      "hr": "Sveti Eulogio Kordopski, Mučenik",
+      "ht": "Sen Eulogio Kòdoba, Mati"
     }
   },
   {
@@ -1163,7 +1660,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Innocent Ier, Pape",
       "pl": "Święty Innocenty I, Papież",
       "de": "Hl. Innozenz I., Papst",
-      "tl": "San Inocencio I, Papa"
+      "tl": "San Inocencio I, Papa",
+      "ml": "വിശുദ്ധ ഇന്നസെന്റ് ഒന്നാമൻ (മാർപ്പാപ്പ)",
+      "id": "Santo Inosensius I, Paus",
+      "vi": "Thánh Innôcentê I, Giáo hoàng",
+      "ko": "성 인노첸시오 1세 (교황)",
+      "sw": "Mtakatifu Inosenti I, Papa",
+      "hr": "Sveti Inocent I, Papa",
+      "ht": "Sen Inosan I, Pap"
     }
   },
   {
@@ -1179,7 +1683,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Rodrigue de Cordoue, Martyr",
       "pl": "Święty Roderyk z Kordoby, Męczennik",
       "de": "Hl. Roderich von Córdoba, Märtyrer",
-      "tl": "San Rodrigo ng Cordoba, Martir"
+      "tl": "San Rodrigo ng Cordoba, Martir",
+      "ml": "വിശുദ്ധ കോർദോവയിലെ റോഡറിക് (രക്തസാക്ഷി)",
+      "id": "Santo Roderikus dari Cordoba, Martir",
+      "vi": "Thánh Rôđêricô Cordoba, Tử đạo",
+      "ko": "성 코르도바의 로드리고 (순교자)",
+      "sw": "Mtakatifu Rodrigo wa Cordoba, Shahidi",
+      "hr": "Sveti Roderik Kordopski, Mučenik",
+      "ht": "Sen Wodrig Kòdoba, Mati"
     }
   },
   {
@@ -1195,7 +1706,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Mathilde, Reine",
       "pl": "Święta Matylda, Królowa",
       "de": "Hl. Mathilde, Königin",
-      "tl": "Santa Matilde, Reyna"
+      "tl": "Santa Matilde, Reyna",
+      "ml": "വിശുദ്ധ മതില്ഡെ (രാജ്ഞി)",
+      "id": "Santa Matilde, Ratu",
+      "vi": "Thánh nữ Matilde, Hoàng hậu",
+      "ko": "성녀 마틸데 (여왕)",
+      "sw": "Mtakatifu Matilde, Malkia",
+      "hr": "Sveta Matilde, Kraljica",
+      "ht": "Sent Matilde, Rèn"
     }
   },
   {
@@ -1211,7 +1729,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Clément-Marie Hofbauer",
       "pl": "Święty Klemens Maria Hofbauer",
       "de": "Hl. Klemens Maria Hofbauer",
-      "tl": "San Clemente Maria Hofbauer"
+      "tl": "San Clemente Maria Hofbauer",
+      "ml": "വിശുദ്ധ ക്ലെമന്റ് മറിയം ഹൊഫ്ബഉഎര്",
+      "id": "Santo Klemens Maria Hofbauer",
+      "vi": "Thánh Clêmentê Maria Hofbauer",
+      "ko": "성 클레멘스 마리아 오프바웰",
+      "sw": "Mtakatifu Klementi Maria Hofbauer",
+      "hr": "Sveti Klement Marija Hofbauer",
+      "ht": "Sen Kleman Mari Hofbauer"
     }
   },
   {
@@ -1227,7 +1752,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Héribert de Cologne",
       "pl": "Święty Heribert z Kolonii",
       "de": "Hl. Heribert von Köln",
-      "tl": "San Heriberto ng Cologne"
+      "tl": "San Heriberto ng Cologne",
+      "ml": "വിശുദ്ധ കൊളോണിലെ ഹെരിബെര്തൊ",
+      "id": "Santo Heriberto dari Köln",
+      "vi": "Thánh Heriberto Cologne",
+      "ko": "성 쾰른의 에리벨토",
+      "sw": "Mtakatifu Heriberto wa Cologne",
+      "hr": "Sveti Heriberto Kölnski",
+      "ht": "Sen Heriberto Kolòy"
     }
   },
   {
@@ -1243,7 +1775,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Patrick, Apôtre de l'Irlande",
       "pl": "Święty Patryk, Apostoł Irlandii",
       "de": "Hl. Patrick, Apostel Irlands",
-      "tl": "San Patricio, Apostol ng Ireland"
+      "tl": "San Patricio, Apostol ng Ireland",
+      "ml": "വിശുദ്ധ പാട്രിക് (അയർലൻഡിന്റെ അപ്പസ്തോലൻ)",
+      "id": "Santo Patrisius, Rasul Irlandia",
+      "vi": "Thánh Patríc, Tông đồ Ái Nhĩ Lan",
+      "ko": "성 파트리시오 (아일랜드의 사도)",
+      "sw": "Mtakatifu Patriki, Mtume wa Ayalandi",
+      "hr": "Sveti Patrik, Apostol Irske",
+      "ht": "Sen Patrik, Apòt Ilann"
     }
   },
   {
@@ -1259,7 +1798,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Cyrille de Jérusalem, Docteur de l'Église",
       "pl": "Święty Cyryl Jerozolimski, Doktor Kościoła",
       "de": "Hl. Cyrill von Jerusalem, Kirchenlehrer",
-      "tl": "San Cirilo ng Jerusalem, Pantas ng Simbahan"
+      "tl": "San Cirilo ng Jerusalem, Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ ജറുസലേമിലെ സിറിൾ (സഭാ വേദപാരംഗതൻ)",
+      "id": "Santo Sirilus dari Yerusalem, Pujangga Gereja",
+      "vi": "Thánh Cyrillô thành Giêrusalem, Tiến sĩ Hội Thánh",
+      "ko": "성 예루살렘의 치릴로 (교회 학자)",
+      "sw": "Mtakatifu Sirili wa Yerusalemu, Mwalimu wa Kanisa",
+      "hr": "Sveti Ćiril Jeruzalemski, Crkveni naučitelj",
+      "ht": "Sen Siril Jerizalèm, Doktè Legliz la"
     }
   },
   {
@@ -1275,7 +1821,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Joseph, Époux de la Bienheureuse Vierge Marie",
       "pl": "Święty Józef, Oblubieniec Najświętszej Maryi Panny",
       "de": "Hl. Josef, Bräutigam der Gottesmutter Maria",
-      "tl": "San Jose, Kabiyak ng Mahal na Birheng Maria"
+      "tl": "San Jose, Kabiyak ng Mahal na Birheng Maria",
+      "ml": "വിശുദ്ധ യൗസേപ്പ് (പരിശുദ്ധ കന്യകാമറിയത്തിന്റെ ഭർത്താവ്)",
+      "id": "Santo Yosef, Mempelai Santa Perawan Maria",
+      "vi": "Thánh Giuse, Bạn Trăm Năm Đức Trinh Nữ Maria",
+      "ko": "성 요셉 (복되신 동정 마리아의 배필)",
+      "sw": "Mtakatifu Yosefu, Mume wa Bikira Maria Mbarikiwa",
+      "hr": "Sveti Josip, Zaručnik Blažene Djevice Marije",
+      "ht": "Sen Jozèf, Mari Sen Vyèj Mari"
     }
   },
   {
@@ -1291,7 +1844,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Martin de Braga",
       "pl": "Święty Marcin z Bragi",
       "de": "Hl. Martin von Braga",
-      "tl": "San Martin ng Braga"
+      "tl": "San Martin ng Braga",
+      "ml": "വിശുദ്ധ ബ്രഗ മാർട്ടിൻ",
+      "id": "Santo Martinus dari Braga",
+      "vi": "Thánh Máctinô thành Braga",
+      "ko": "성 브라가의 마르티노",
+      "sw": "Mtakatifu Martini wa Braga",
+      "hr": "Sveti Martin iz Braga",
+      "ht": "Sen Maten nan Braga"
     }
   },
   {
@@ -1307,7 +1867,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Nicolas de Flüe",
       "pl": "Święty Mikołaj z Flüe",
       "de": "Hl. Niklaus von Flüe (Bruder Klaus)",
-      "tl": "San Nicolas ng Flue"
+      "tl": "San Nicolas ng Flue",
+      "ml": "വിശുദ്ധ ഫ്ലുഎ നിക്കോളാസ് (സഹോദരൻ ക്ലൗസ്)",
+      "id": "Santo Nikolaus dari Flüe (Bruder Klaus)",
+      "vi": "Thánh Nicôla thành Flüe (Thầy Klaus)",
+      "ko": "성 프뤠의 니콜라오 (클라우스 형제)",
+      "sw": "Mtakatifu Nikolaus wa Flüe (Ndugu Klaus)",
+      "hr": "Sveti Nikola iz Flüe (Brat Klaus)",
+      "ht": "Sen Nikola nan Flüe (Frè Klaus)"
     }
   },
   {
@@ -1323,7 +1890,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Léa de Rome",
       "pl": "Święta Lea z Rzymu",
       "de": "Hl. Lea von Rom",
-      "tl": "Santa Lea ng Roma"
+      "tl": "Santa Lea ng Roma",
+      "ml": "വിശുദ്ധ റോമിലെ ലെഅ",
+      "id": "Santa Lea dari Roma",
+      "vi": "Thánh nữ Lea thành Rôma",
+      "ko": "성녀 로마의 레아",
+      "sw": "Mtakatifu Lea wa Roma",
+      "hr": "Sveta Lea Rimski",
+      "ht": "Sent Lea Wòm"
     }
   },
   {
@@ -1339,7 +1913,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Alphonse Turibe de Mogrovejo",
       "pl": "Święty Turybiusz z Mogrovejo",
       "de": "Hl. Toribio von Mogrovejo",
-      "tl": "Santo Toribio ng Mogrovejo"
+      "tl": "Santo Toribio ng Mogrovejo",
+      "ml": "വിശുദ്ധ മൊഗ്രൊവെഹൊ തുരിബിയൂസ്",
+      "id": "Santo Turibius dari Mogrovejo",
+      "vi": "Thánh Turibiô thành Mogrovejo",
+      "ko": "성 모그로베호의 투리비오",
+      "sw": "Mtakatifu Turibio wa Mogrovejo",
+      "hr": "Sveti Turibije iz Mogrovejo",
+      "ht": "Sen Toribyo nan Mogrovejo"
     }
   },
   {
@@ -1355,7 +1936,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Catherine de Suède",
       "pl": "Święta Katarzyna Szwedzka",
       "de": "Hl. Katharina von Schweden",
-      "tl": "Santa Catalina ng Sweden"
+      "tl": "Santa Catalina ng Sweden",
+      "ml": "വിശുദ്ധ സ്വീഡനിലെ കത്രീന",
+      "id": "Santa Katarina dari Swedia",
+      "vi": "Thánh nữ Catarina Thụy Điển",
+      "ko": "성녀 스웨덴의 가타리나",
+      "sw": "Mtakatifu Katerina wa Uswidi",
+      "hr": "Sveta Katarina Švedski",
+      "ht": "Sent Katrin Syèd"
     }
   },
   {
@@ -1371,7 +1959,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Annonciation du Seigneur",
       "pl": "Zwiastowanie Pańskie",
       "de": "Verkündigung des Herrn",
-      "tl": "Ang Pagpapahayag sa Panginoon"
+      "tl": "Ang Pagpapahayag sa Panginoon",
+      "ml": "കർത്താവിന്റെ മംഗളവാർത്ത തിരുനാൾ",
+      "id": "Hari Raya Kabar Sukacita",
+      "vi": "Lễ Truyền Tin cho Đức Mẹ",
+      "ko": "주님 탄생 예고 대축일",
+      "sw": "Kupashwa Habari kwa Bikira Maria",
+      "hr": "Navještenje Gospodinovo (Blagovijest)",
+      "ht": "Anonsiyasyon Granmèt la"
     }
   },
   {
@@ -1387,7 +1982,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Castule, Martyr",
       "pl": "Święty Kastulus, Męczennik",
       "de": "Hl. Castulus, Märtyrer",
-      "tl": "San Castulo, Martir"
+      "tl": "San Castulo, Martir",
+      "ml": "വിശുദ്ധ കസ്തുലൊ (രക്തസാക്ഷി)",
+      "id": "Santo Cástulo, Martir",
+      "vi": "Thánh Cástulo, Tử đạo",
+      "ko": "성 카스투로 (순교자)",
+      "sw": "Mtakatifu Cástulo, Shahidi",
+      "hr": "Sveti Cástulo, Mučenik",
+      "ht": "Sen Cástulo, Mati"
     }
   },
   {
@@ -1403,7 +2005,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Rupert de Salzbourg",
       "pl": "Święty Rupert z Salzburga",
       "de": "Hl. Rupert von Salzburg",
-      "tl": "San Ruperto ng Salzburg"
+      "tl": "San Ruperto ng Salzburg",
+      "ml": "വിശുദ്ധ സാൽസ്ബർഗിലെ രുപെര്തൊ",
+      "id": "Santo Ruperto dari Salzburg",
+      "vi": "Thánh Ruperto Salzburg",
+      "ko": "성 잘츠부르크의 루펠토",
+      "sw": "Mtakatifu Ruperto wa Salzburg",
+      "hr": "Sveti Ruperto Salzburški",
+      "ht": "Sen Ruperto Salsbou"
     }
   },
   {
@@ -1419,7 +2028,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Gontran, Roi",
       "pl": "Święty Guntram, Król",
       "de": "Hl. Guntram, König",
-      "tl": "San Gontran, Hari"
+      "tl": "San Gontran, Hari",
+      "ml": "വിശുദ്ധ ഗൊന്ത്രന് (രാജാവ്)",
+      "id": "Santo Gontrán, Raja",
+      "vi": "Thánh Gontrán, Vua",
+      "ko": "성 곤트란 (왕)",
+      "sw": "Mtakatifu Gontrán, Mfalme",
+      "hr": "Sveti Gontrán, Kralj",
+      "ht": "Sen Gontrán, Wa"
     }
   },
   {
@@ -1435,7 +2051,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Second d'Asti, Martyr",
       "pl": "Święty Sekundus z Asti, Męczennik",
       "de": "Hl. Secundus von Asti, Märtyrer",
-      "tl": "San Segundo ng Asti, Martir"
+      "tl": "San Segundo ng Asti, Martir",
+      "ml": "വിശുദ്ധ അസ്തി സെഗുന്ഡൊ (രക്തസാക്ഷി)",
+      "id": "Santo Segundo dari Asti, Martir",
+      "vi": "Thánh Segundo thành Asti, Tử đạo",
+      "ko": "성 아스티의 세군도 (순교자)",
+      "sw": "Mtakatifu Segundo wa Asti, Shahidi",
+      "hr": "Sveti Segundo iz Asti, Mučenik",
+      "ht": "Sen Segundo nan Asti, Mati"
     }
   },
   {
@@ -1451,7 +2074,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean Climaque",
       "pl": "Święty Jan Klimak",
       "de": "Hl. Johannes Klimakos",
-      "tl": "San Juan Climaco"
+      "tl": "San Juan Climaco",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ ക്ലിമകൊ",
+      "id": "Santo Yohanes Clímaco",
+      "vi": "Thánh Gioan Clímaco",
+      "ko": "성 요한 크리마코",
+      "sw": "Mtakatifu Yohane Clímaco",
+      "hr": "Sveti Ivan Clímaco",
+      "ht": "Sen Jan Clímaco"
     }
   },
   {
@@ -1467,7 +2097,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Benjamin, Diacre et Martyr",
       "pl": "Święty Beniamin, Diakon i Męczennik",
       "de": "Hl. Benjamin, Diakon und Märtyrer",
-      "tl": "San Benjamin, Diyakono at Martir"
+      "tl": "San Benjamin, Diyakono at Martir",
+      "ml": "വിശുദ്ധ ബെന്ഹമിന് (ഡീക്കനും രക്തസാക്ഷിയും)",
+      "id": "Santo Benjamín, Diakon dan Martir",
+      "vi": "Thánh Benjamín, Phó tế và Tử đạo",
+      "ko": "성 벤하민 (부제이며 순교자)",
+      "sw": "Mtakatifu Benjamín, Shemasi na Shahidi",
+      "hr": "Sveti Benjamín, Đakon i mučenik",
+      "ht": "Sen Benjamín, Dyak ak Mati"
     }
   },
   {
@@ -1483,7 +2120,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Hugues de Grenoble",
       "pl": "Święty Hugon z Grenoble",
       "de": "Hl. Hugo von Grenoble",
-      "tl": "San Hugo ng Grenoble"
+      "tl": "San Hugo ng Grenoble",
+      "ml": "വിശുദ്ധ ഗ്രെനൊബ്ലെ ഹ്യൂ",
+      "id": "Santo Hugo dari Grenoble",
+      "vi": "Thánh Hugô thành Grenoble",
+      "ko": "성 그레노브레의 우고",
+      "sw": "Mtakatifu Hugo wa Grenoble",
+      "hr": "Sveti Hugo iz Grenoble",
+      "ht": "Sen Igo nan Grenoble"
     }
   },
   {
@@ -1499,7 +2143,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint François de Paule",
       "pl": "Święty Franciszek z Paoli",
       "de": "Hl. Franz von Paola",
-      "tl": "San Francisco ng Paola"
+      "tl": "San Francisco ng Paola",
+      "ml": "വിശുദ്ധ പഉല ഫ്രാൻസിസ്",
+      "id": "Santo Fransiskus dari Paula",
+      "vi": "Thánh Phanxicô thành Paula",
+      "ko": "성 파우라의 프란치스코",
+      "sw": "Mtakatifu Fransisko wa Paula",
+      "hr": "Sveti Franjo iz Paula",
+      "ht": "Sen Franswa nan Paula"
     }
   },
   {
@@ -1515,7 +2166,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Richard de Chichester",
       "pl": "Święty Ryszard z Chichester",
       "de": "Hl. Richard von Chichester",
-      "tl": "San Ricardo ng Chichester"
+      "tl": "San Ricardo ng Chichester",
+      "ml": "വിശുദ്ധ ചിചെസ്തെര് റിച്ചാർഡ്",
+      "id": "Santo Rikardus dari Chichester",
+      "vi": "Thánh Ricácđô thành Chichester",
+      "ko": "성 치체스텔의 리차르도",
+      "sw": "Mtakatifu Richardi wa Chichester",
+      "hr": "Sveti Rikard iz Chichester",
+      "ht": "Sen Richa nan Chichester"
     }
   },
   {
@@ -1531,7 +2189,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Isidore de Séville, Docteur",
       "pl": "Święty Izydor z Sewilli, Doktor Kościoła",
       "de": "Hl. Isidor von Sevilla, Kirchenlehrer",
-      "tl": "San Isidoro ng Seville, Pantas ng Simbahan"
+      "tl": "San Isidoro ng Seville, Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ സെവില്ലയിലെ ഇസിദോർ (സഭാ വേദപാരംഗതൻ)",
+      "id": "Santo Isidorus dari Sevilla, Pujangga Gereja",
+      "vi": "Thánh Isiđôrô Sevilla, Tiến sĩ Hội Thánh",
+      "ko": "성 세비야의 이시도로 (교회 학자)",
+      "sw": "Mtakatifu Isidori wa Sevilla, Mwalimu wa Kanisa",
+      "hr": "Sveti Izidor Seviljski, Crkveni naučitelj",
+      "ht": "Sen Izidò Seviy, Doktè Legliz la"
     }
   },
   {
@@ -1547,7 +2212,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Vincent Ferrier",
       "pl": "Święty Wincenty Ferriusz",
       "de": "Hl. Vinzenz Ferrer",
-      "tl": "San Vicente Ferrer"
+      "tl": "San Vicente Ferrer",
+      "ml": "വിശുദ്ധ വിൻസെന്റ് ഫെരെര്",
+      "id": "Santo Vinsensius Ferrer",
+      "vi": "Thánh Vinh Sơn Ferrer",
+      "ko": "성 빈첸시오 펠렐",
+      "sw": "Mtakatifu Visenti Ferrer",
+      "hr": "Sveti Vinko Ferrer",
+      "ht": "Sen Vensan Ferrer"
     }
   },
   {
@@ -1563,7 +2235,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Pierre de Vérone, Martyr",
       "pl": "Święty Piotr z Werony, Męczennik",
       "de": "Hl. Peter von Verona, Märtyrer",
-      "tl": "San Pedro ng Verona, Martir"
+      "tl": "San Pedro ng Verona, Martir",
+      "ml": "വിശുദ്ധ വെരൊന പത്രോസ് (രക്തസാക്ഷി)",
+      "id": "Santo Petrus dari Verona, Martir",
+      "vi": "Thánh Phêrô thành Verona, Tử đạo",
+      "ko": "성 베로나의 베드로 (순교자)",
+      "sw": "Mtakatifu Petro wa Verona, Shahidi",
+      "hr": "Sveti Petar iz Verona, Mučenik",
+      "ht": "Sen Pyè nan Verona, Mati"
     }
   },
   {
@@ -1579,7 +2258,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean-Baptiste de La Salle",
       "pl": "Święty Jan Chrzciciel de La Salle",
       "de": "Hl. Johannes Baptist de La Salle",
-      "tl": "San Juan Bautista de La Salle"
+      "tl": "San Juan Bautista ng La Salle",
+      "ml": "വിശുദ്ധ ല സയെ യോഹന്നാൻ സ്നാപകൻ",
+      "id": "Santo Yohanes Pembaptis dari La Salle",
+      "vi": "Thánh Gioan La San thành La Salle",
+      "ko": "성 라 살레의 요한 세례자",
+      "sw": "Mtakatifu Yohane Mbatizaji wa La Salle",
+      "hr": "Sveti Ivan Krstitelj iz La Salle",
+      "ht": "Sen Jan Batis nan La Salle"
     }
   },
   {
@@ -1595,7 +2281,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Julie Billiart",
       "pl": "Święta Julia Billiart",
       "de": "Hl. Julie Billiart",
-      "tl": "Santa Julia Billiart"
+      "tl": "Santa Julia Billiart",
+      "ml": "വിശുദ്ധ ഹുലിഅ ബിയിഅര്ത്",
+      "id": "Santa Julia Billiart",
+      "vi": "Thánh nữ Julia Billiart",
+      "ko": "성녀 후랴 빌랼트",
+      "sw": "Mtakatifu Julia Billiart",
+      "hr": "Sveta Julia Billiart",
+      "ht": "Sent Julia Billiart"
     }
   },
   {
@@ -1611,7 +2304,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Casilde de Tolède",
       "pl": "Święta Kasylda z Toledo",
       "de": "Hl. Casilda von Toledo",
-      "tl": "Santa Casilda ng Toledo"
+      "tl": "Santa Casilda ng Toledo",
+      "ml": "വിശുദ്ധ ടോളെഡോയിലെ കസില്ഡ",
+      "id": "Santa Casilda dari Toledo",
+      "vi": "Thánh nữ Casilda Toledo",
+      "ko": "성녀 톨레도의 카실다",
+      "sw": "Mtakatifu Casilda wa Toledo",
+      "hr": "Sveta Casilda Toledski",
+      "ht": "Sent Casilda Toledo"
     }
   },
   {
@@ -1627,7 +2327,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Madeleine de Canossa",
       "pl": "Święta Magdalena z Canossy",
       "de": "Hl. Magdalena von Canossa",
-      "tl": "Santa Magdalena ng Canossa"
+      "tl": "Santa Magdalena ng Canossa",
+      "ml": "വിശുദ്ധ കനൊസ മഗ്ദലന",
+      "id": "Santa Magdalena dari Canossa",
+      "vi": "Thánh nữ Mađalêna thành Canossa",
+      "ko": "성녀 카노사의 막달레나",
+      "sw": "Mtakatifu Magdalena wa Canossa",
+      "hr": "Sveta Magdalena iz Canossa",
+      "ht": "Sent Magdalèn nan Canossa"
     }
   },
   {
@@ -1643,7 +2350,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Stanislas, Évêque et Martyr",
       "pl": "Święty Stanisław ze Szczepanowa, Biskup i Męczennik",
       "de": "Hl. Stanislaus, Bischof und Märtyrer",
-      "tl": "San Estanislao, Obispo at Martir"
+      "tl": "San Estanislao, Obispo at Martir, Patron ng Poland",
+      "ml": "വിശുദ്ധ സ്റ്റാനിസ്ലാവ് (മെത്രാനും രക്തസാക്ഷിയും, പോളണ്ടിന്റെ മധ്യസ്ഥൻ)",
+      "id": "Santo Stanislaus, Uskup dan Martir, Pelindung Polandia",
+      "vi": "Thánh Stanislaô, Giám mục và Tử đạo, Bổn mạng Ba Lan",
+      "ko": "성 스타니슬라오 (주교이며 순교자, 폴란드의 주보)",
+      "sw": "Mtakatifu Stanislai, Askofu na Shahidi, Mlinzi wa Polandi",
+      "hr": "Sveti Stanislav, Biskup i mučenik, zaštitnik Poljske",
+      "ht": "Sen Stanislas, Evèk ak Mati, Patwon Polòy"
     }
   },
   {
@@ -1659,7 +2373,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jules Ier, Pape",
       "pl": "Święty Juliusz I, Papież",
       "de": "Hl. Julius I., Papst",
-      "tl": "San Julio I, Papa"
+      "tl": "San Julio I, Papa",
+      "ml": "വിശുദ്ധ ജൂലിയസ് ഒന്നാമൻ (മാർപ്പാപ്പ)",
+      "id": "Santo Yulius I, Paus",
+      "vi": "Thánh Giuliô I, Giáo hoàng",
+      "ko": "성 율리오 1세 (교황)",
+      "sw": "Mtakatifu Yulio I, Papa",
+      "hr": "Sveti Julije I, Papa",
+      "ht": "Sen Jil I, Pap"
     }
   },
   {
@@ -1675,7 +2396,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Martin Ier, Pape et Martyr",
       "pl": "Święty Marcin I, Papież i Męczennik",
       "de": "Hl. Martin I., Papst und Märtyrer",
-      "tl": "San Martin I, Papa at Martir"
+      "tl": "San Martin I, Papa at Martir",
+      "ml": "വിശുദ്ധ മാർട്ടിൻ ഒന്നാമൻ (മാർപ്പാപ്പയും രക്തസാക്ഷിയും)",
+      "id": "Santo Martinus I, Paus dan Martir",
+      "vi": "Thánh Máctinô I, Giáo hoàng và Tử đạo",
+      "ko": "성 마르티노 1세 (교황이며 순교자)",
+      "sw": "Mtakatifu Martini I, Papa na Shahidi",
+      "hr": "Sveti Martin I, Papa i mučenik",
+      "ht": "Sen Maten I, Pap ak Mati"
     }
   },
   {
@@ -1691,7 +2419,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Lydwine de Schiedam",
       "pl": "Święta Lidwina z Schiedam",
       "de": "Hl. Lydwina von Schiedam",
-      "tl": "Santa Lidwina ng Schiedam"
+      "tl": "Santa Lidwina ng Schiedam",
+      "ml": "വിശുദ്ധ സ്ചിഎഡമ് ലിഡ്വിന",
+      "id": "Santa Lidwina dari Schiedam",
+      "vi": "Thánh nữ Lidwina thành Schiedam",
+      "ko": "성녀 스쳬담의 리드이나",
+      "sw": "Mtakatifu Lidwina wa Schiedam",
+      "hr": "Sveta Lidwina iz Schiedam",
+      "ht": "Sent Lidwina nan Schiedam"
     }
   },
   {
@@ -1707,7 +2442,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Damien de Molokaï",
       "pl": "Święty Damian de Veuster z Molokai",
       "de": "Hl. Damian de Veuster (Molokai)",
-      "tl": "San Damian ng Molokai"
+      "tl": "San Damian ng Molokai",
+      "ml": "വിശുദ്ധ മൊലൊകഇ ദാമിയാൻ",
+      "id": "Santo Damianus dari Molokai",
+      "vi": "Thánh Đamianô thành Molokai",
+      "ko": "성 모로카이의 다미아노",
+      "sw": "Mtakatifu Damiani wa Molokai",
+      "hr": "Sveti Damjan iz Molokai",
+      "ht": "Sen Damyen nan Molokai"
     }
   },
   {
@@ -1723,7 +2465,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Bernadette Soubirous",
       "pl": "Święta Bernadeta Soubirous",
       "de": "Hl. Bernadette Soubirous",
-      "tl": "Santa Bernardita Soubirous"
+      "tl": "Santa Bernardita Soubirous",
+      "ml": "വിശുദ്ധ ബെര്നര്ഡിത സൊഉബിരൊഉസ് (ലൂർദ്)",
+      "id": "Santa Bernardita Soubirous (Lourdes)",
+      "vi": "Thánh nữ Bernardita Soubirous (Lộ Đức)",
+      "ko": "성녀 벨날디타 소우비로우스 (루르드)",
+      "sw": "Mtakatifu Bernardita Soubirous (wa Lourdes)",
+      "hr": "Sveta Bernardita Soubirous (Lurdska)",
+      "ht": "Sent Bernardita Soubirous (Lourde)"
     }
   },
   {
@@ -1739,7 +2488,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Kateri Tekakwitha",
       "pl": "Święta Kateri Tekakwitha",
       "de": "Hl. Kateri Tekakwitha",
-      "tl": "Santa Kateri Tekakwitha"
+      "tl": "Santa Kateri Tekakwitha",
+      "ml": "വിശുദ്ധ കതെരി തെകക്വിത",
+      "id": "Santa Kateri Tekakwitha",
+      "vi": "Thánh nữ Kateri Tekakwitha",
+      "ko": "성녀 카테리 테카크이타",
+      "sw": "Mtakatifu Kateri Tekakwitha",
+      "hr": "Sveta Kateri Tekakwitha",
+      "ht": "Sent Kateri Tekakwitha"
     }
   },
   {
@@ -1755,7 +2511,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Galdin de Milan",
       "pl": "Święty Galdyn z Mediolanu",
       "de": "Hl. Galdinus von Mailand",
-      "tl": "San Galdino ng Milan"
+      "tl": "San Galdino ng Milan",
+      "ml": "വിശുദ്ധ മിലാനിലെ ഗല്ഡിനൊ",
+      "id": "Santo Galdino dari Milan",
+      "vi": "Thánh Galdino thành Milanô",
+      "ko": "성 밀라노의 갈디노",
+      "sw": "Mtakatifu Galdino wa Milano",
+      "hr": "Sveti Galdino Milanski",
+      "ht": "Sen Galdino Milan"
     }
   },
   {
@@ -1771,7 +2534,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Léon IX, Pape",
       "pl": "Święty Leon IX, Papież",
       "de": "Hl. Leo IX., Papst",
-      "tl": "San Leon IX, Papa"
+      "tl": "San Leon IX, Papa",
+      "ml": "വിശുദ്ധ ലിയോ ഒമ്പതാമൻ (മാർപ്പാപ്പ)",
+      "id": "Santo Leo IX, Paus",
+      "vi": "Thánh Lêô IX, Giáo hoàng",
+      "ko": "성 레오 9세 (교황)",
+      "sw": "Mtakatifu Leo IX, Papa",
+      "hr": "Sveti Lav IX, Papa",
+      "ht": "Sen Leyon IX, Pap"
     }
   },
   {
@@ -1787,7 +2557,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Agnès de Montepulciano",
       "pl": "Święta Agnieszka z Montepulciano",
       "de": "Hl. Agnes von Montepulciano",
-      "tl": "Santa Ines ng Montepulciano"
+      "tl": "Santa Ines ng Montepulciano",
+      "ml": "വിശുദ്ധ മൊന്തെപുല്സിഅനൊ ആഗ്നസ്",
+      "id": "Santa Agnes dari Montepulciano",
+      "vi": "Thánh nữ Anê thành Montepulciano",
+      "ko": "성녀 몬테풀샤노의 아녜스",
+      "sw": "Mtakatifu Agnes wa Montepulciano",
+      "hr": "Sveta Agneza iz Montepulciano",
+      "ht": "Sent Anyès nan Montepulciano"
     }
   },
   {
@@ -1803,7 +2580,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Anselme de Cantorbéry, Docteur",
       "pl": "Święty Anzelm z Canterbury, Doktor Kościoła",
       "de": "Hl. Anselm von Canterbury, Kirchenlehrer",
-      "tl": "San Anselmo ng Canterbury, Pantas ng Simbahan"
+      "tl": "San Anselmo ng Canterbury, Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ കാന്റർബറിയിലെ അൻസെം (സഭാ വേദപാരംഗതൻ)",
+      "id": "Santo Anselmus dari Canterbury, Pujangga Gereja",
+      "vi": "Thánh Anselmô Canterbury, Tiến sĩ Hội Thánh",
+      "ko": "성 캔터베리의 안셀모 (교회 학자)",
+      "sw": "Mtakatifu Anselmo wa Canterbury, Mwalimu wa Kanisa",
+      "hr": "Sveti Anselmo Canterburyjski, Crkveni naučitelj",
+      "ht": "Sen Ansèlm Cantèberi, Doktè Legliz la"
     }
   },
   {
@@ -1819,7 +2603,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Sôter et Caïus, Papes et Martyrs",
       "pl": "Świętych Sotera i Kajusa, Papieży",
       "de": "Hll. Soter und Kajus, Päpste und Märtyrer",
-      "tl": "San Sotero at San Cayo, mga Papa at Martir"
+      "tl": "San Sotero at San Cayo, mga Papa at Martir",
+      "ml": "വിശുദ്ധ സൊതെരൊ & കയൊ (മാർപ്പാപ്പമാരും രക്തസാക്ഷികളും)",
+      "id": "Para Santo Sotero dan Cayo, Paus dan Martir",
+      "vi": "Các Thánh Sotero và Cayo, Các Giáo hoàng và Tử đạo",
+      "ko": "성 소테로와 카오 (교황이며 순교자)",
+      "sw": "Watakatifu Sotero na Cayo, Mapapa na Mashahidi",
+      "hr": "Sveti Sotero i Cayo, Pape i mučenici",
+      "ht": "Sen Sotero ak Cayo, Pap ak Mati yo"
     }
   },
   {
@@ -1835,7 +2626,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Georges et Adalbert, Martyrs",
       "pl": "Świętych Jerzego i Wojciecha, Męczenników",
       "de": "Hll. Georg und Adalbert, Märtyrer",
-      "tl": "San Jorge at San Adalberto, mga Martir"
+      "tl": "San Jorge at San Adalberto, mga Martir",
+      "ml": "വിശുദ്ധ ഗീവർഗീസ് & വിശുദ്ധ അഡല്ബെര്തൊ (രക്തസാക്ഷികൾ)",
+      "id": "Santo Georgius dan Santo Adalberto, Martir",
+      "vi": "Thánh Giêorgiô và Thánh Adalberto, Tử đạo",
+      "ko": "성 제오르지오와 성 아달벨토 (순교자)",
+      "sw": "Mtakatifu Jorji na Mtakatifu Adalberto, Mashahidi",
+      "hr": "Sveti Juraj i Sveti Adalberto, Mučenici",
+      "ht": "Sen Jòj ak Sen Adalberto, Mati yo"
     }
   },
   {
@@ -1851,7 +2649,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Fidèle de Sigmaringen, Martyr",
       "pl": "Święty Fidelis z Sigmaringen, Męczennik",
       "de": "Hl. Fidelis von Sigmaringen, Märtyrer",
-      "tl": "San Fidel ng Sigmaringen, Martir"
+      "tl": "San Fidel ng Sigmaringen, Martir",
+      "ml": "വിശുദ്ധ സിഗ്മരിന്ഗ ഫിദേലിസ് (രക്തസാക്ഷി)",
+      "id": "Santo Fidelis dari Sigmaringa, Martir",
+      "vi": "Thánh Fiđêli thành Sigmaringa, Tử đạo",
+      "ko": "성 시그마린가의 피델리스 (순교자)",
+      "sw": "Mtakatifu Fideli wa Sigmaringa, Shahidi",
+      "hr": "Sveti Fidelis iz Sigmaringa, Mučenik",
+      "ht": "Sen Fidèl nan Sigmaringa, Mati"
     }
   },
   {
@@ -1867,7 +2672,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Marc, Évangéliste",
       "pl": "Święty Marek Ewangelista",
       "de": "Hl. Markus, Evangelist",
-      "tl": "San Marcos, Ebanghelista"
+      "tl": "San Marcos, Ebanghelista",
+      "ml": "വിശുദ്ധ മർക്കോസ് (സുവിശേഷകൻ)",
+      "id": "Santo Markus, Penginjil",
+      "vi": "Thánh Máccô, Thánh sử",
+      "ko": "성 마르코 (복음사가)",
+      "sw": "Mtakatifu Marko, Mwinjili",
+      "hr": "Sveti Marko, Evanđelist",
+      "ht": "Sen Mak, Evanjelis"
     }
   },
   {
@@ -1883,23 +2695,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Isidore et Saint Clet, Pape",
       "pl": "Świętych Izydora i Kleta, Papieża",
       "de": "Hll. Isidor und Kletus, Papst",
-      "tl": "San Isidoro at San Cleto, Papa"
+      "tl": "San Isidoro at San Cleto, Papa",
+      "ml": "വിശുദ്ധ സെവില്ലയിലെ ഇസിദോർ & വിശുദ്ധ ക്ലെതൊ (മാർപ്പാപ്പ)",
+      "id": "Santo Isidorus dari Sevilla dan Santo Cleto, Paus",
+      "vi": "Thánh Isiđôrô Sevilla và Thánh Cleto, Giáo hoàng",
+      "ko": "성 세비야의 이시도로와 성 크레토 (교황)",
+      "sw": "Mtakatifu Isidori wa Sevilla na Mtakatifu Cleto, Papa",
+      "hr": "Sveti Izidor Seviljski i Sveti Cleto, Papa",
+      "ht": "Sen Izidò Seviy ak Sen Cleto, Pap"
     }
   },
   {
     "feast_date": "04-27",
     "id": "martyrology-04-27",
-    "canonical_name": "Petrus Canisius (Transl.)",
-    "category": "doctor",
+    "canonical_name": "Sancta Zita Lucensis",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Pedro Canisio / Santa Zita",
-      "en": "Saint Peter Canisius / Saint Zita",
-      "pt": "São Pedro Canísio / Santa Zita",
-      "it": "San Pietro Canisio / Santa Zita",
-      "fr": "Saint Pierre Canisius / Sainte Zita",
-      "pl": "Świętych Piotra Kanizjusza i Zyty",
-      "de": "Hll. Petrus Canisius und Zita",
-      "tl": "San Pedro Canisio / Santa Zita"
+      "es": "Santa Zita de Lucca, Virgen",
+      "en": "Saint Zita of Lucca, Virgin",
+      "pt": "Santa Zita de Lucca, Virgem",
+      "it": "Santa Zita di Lucca, Vergine",
+      "fr": "Sainte Zita de Lucca, Vierge",
+      "pl": "Święta Zita z Lucca, Dziewica",
+      "de": "Hl. Zita von Lucca, Jungfrau",
+      "tl": "Santa Zita ng Lucca, Birhen",
+      "ml": "വിശുദ്ധ ലുക്ക സിത (കന്യക)",
+      "id": "Santa Zita dari Lucca, Perawan",
+      "vi": "Thánh nữ Zita thành Lucca, Trinh nữ",
+      "ko": "성녀 루크카의 지타 (동정녀)",
+      "sw": "Mtakatifu Zita wa Lucca, Bikira",
+      "hr": "Sveta Zita iz Lucca, Djevica",
+      "ht": "Sent Zita nan Lucca, Vyèj"
     }
   },
   {
@@ -1915,7 +2741,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Pierre Chanel et Louis-Marie Grignion de Montfort",
       "pl": "Świętych Piotra Chanela i Ludwika Marii Grignion de Montfort",
       "de": "Hll. Peter Chanel und Ludwig Maria Grignion von Montfort",
-      "tl": "San Pedro Chanel at San Luis Maria de Montfort"
+      "tl": "San Pedro Chanel at San Luis Maria de Montfort",
+      "ml": "വിശുദ്ധ പത്രോസ് ചനെല് & വിശുദ്ധ മൊന്ത്ഫൊര്ത് ലൂയിസ് മറിയം ഗ്രിഗ്നിഒന്",
+      "id": "Santo Petrus Chanel dan Santo Lodewijk Maria Grignion dari Montfort",
+      "vi": "Thánh Phêrô Chanel và Thánh Luy Maria Grignion thành Montfort",
+      "ko": "성 베드로 차넬와 성 몬트폴트의 루도비코 마리아 그리그뇬",
+      "sw": "Mtakatifu Petro Chanel na Mtakatifu Luwis Maria Grignion wa Montfort",
+      "hr": "Sveti Petar Chanel i Sveti Ljudevit Marija Grignion iz Montfort",
+      "ht": "Sen Pyè Chanel ak Sen Lwi Mari Grignion nan Montfort"
     }
   },
   {
@@ -1931,7 +2764,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Catherine de Sienne, Docteur de l'Église, Patronne de l'Europe",
       "pl": "Święta Katarzyna ze Sieny, Dziewica i Doktor Kościoła, Patronka Europy",
       "de": "Hl. Katharina von Siena, Kirchenlehrerin, Patronin Europas",
-      "tl": "Santa Catalina ng Siena, Pantas ng Simbahan, Patrona ng Europa"
+      "tl": "Santa Catalina ng Siena, Pantas ng Simbahan, Patrona ng Europa",
+      "ml": "വിശുദ്ധ സിയേനയിലെ കത്രീന (കന്യകയും വേദപാരംഗതയും, യൂറോപ്പിന്റെ മധ്യസ്ഥ)",
+      "id": "Santa Katarina dari Siena, Perawan dan Pujangga Gereja, Pelindung Eropa",
+      "vi": "Thánh nữ Catarina thành Siêna, Trinh nữ và Tiến sĩ Hội Thánh, Bổn mạng Châu Âu",
+      "ko": "성녀 시에나의 가타리나 (동정녀이며 교회 학자, 유럽의 주보)",
+      "sw": "Mtakatifu Katerina wa Siena, Bikira na Mwalimu wa Kanisa, Mlinzi wa Ulaya",
+      "hr": "Sveta Katarina Sijenski, Djevica i crkvena naučiteljica, zaštitnica Europe",
+      "ht": "Sent Katrin Syèn, Vyèj ak Doktè Legliz la, Patwòn Ewòp"
     }
   },
   {
@@ -1947,7 +2787,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Pie V, Pape",
       "pl": "Święty Pius V, Papież",
       "de": "Hl. Pius V., Papst",
-      "tl": "San Pio V, Papa"
+      "tl": "San Pio V, Papa",
+      "ml": "വിശുദ്ധ പീയൂസ് അഞ്ചാമൻ (മാർപ്പാപ്പ)",
+      "id": "Santo Pius V, Paus",
+      "vi": "Thánh Piô V, Giáo hoàng",
+      "ko": "성 비오 5세 (교황)",
+      "sw": "Mtakatifu Pio V, Papa",
+      "hr": "Sveti Pio V, Papa",
+      "ht": "Sen Piyo V, Pap"
     }
   },
   {
@@ -1963,7 +2810,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Joseph Artisan",
       "pl": "Święty Józef Robotnik",
       "de": "Hl. Josef der Arbeiter",
-      "tl": "San Jose Manggagawa"
+      "tl": "San Jose Manggagawa",
+      "ml": "വിശുദ്ധ യൗസേപ്പ് തൊഴിലാളി",
+      "id": "Santo Yosef Pekerja",
+      "vi": "Thánh Giuse Thợ",
+      "ko": "성 요셉 노동자",
+      "sw": "Mtakatifu Yosefu Mfanyakazi",
+      "hr": "Sveti Josip Radnik",
+      "ht": "Sen Jozèf Travayè"
     }
   },
   {
@@ -1979,7 +2833,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Athanase, Évêque et Docteur",
       "pl": "Święty Atanazy, Biskup i Doktor Kościoła",
       "de": "Hl. Athanasius, Bischof und Kirchenlehrer",
-      "tl": "San Atanasio, Obispo at Pantas"
+      "tl": "San Atanasio, Obispo at Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ അത്തനാസിയോസ് (മെത്രാനും സഭാ വേദപാരംഗതനും)",
+      "id": "Santo Atanasius, Uskup dan Pujangga Gereja",
+      "vi": "Thánh Athanasiô, Giám mục và Tiến sĩ Hội Thánh",
+      "ko": "성 아타나시오 (주교이며 교회 학자)",
+      "sw": "Mtakatifu Atanasi, Askofu na Mwalimu wa Kanisa",
+      "hr": "Sveti Atanazije, Biskup i crkveni naučitelj",
+      "ht": "Sen Atanaz, Evèk ak Doktè Legliz la"
     }
   },
   {
@@ -1995,151 +2856,221 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Philippe et Jacques, Apôtres",
       "pl": "Świętych Filipa i Jakuba, Apostołów",
       "de": "Hll. Philippus und Jakobus, Apostel",
-      "tl": "San Felipe at San Santiago, mga Apostol"
+      "tl": "San Felipe at San Santiago, mga Apostol",
+      "ml": "വിശുദ്ധ ഫിലിപ്പോസ് & സന്തിഅഗൊ (അപ്പസ്തോലന്മാർ)",
+      "id": "Para Santo Filipus dan Santiago, Para Rasul",
+      "vi": "Các Thánh Philipphê và Santiago, Các Tông đồ",
+      "ko": "성 필립보와 산탸고 (사도)",
+      "sw": "Watakatifu Filipo na Santiago, Mitume",
+      "hr": "Sveti Filip i Santiago, Apostoli",
+      "ht": "Sen Filip ak Santiago, Apòt yo"
     }
   },
   {
     "feast_date": "05-04",
     "id": "martyrology-05-04",
-    "canonical_name": "Sanctus Columba",
-    "category": "contemporaneo",
+    "canonical_name": "Sanctus Florianus Laureacensis",
+    "category": "martir",
     "titles": {
-      "es": "San Columba",
-      "en": "Saint Columba",
-      "pt": "São Columba",
-      "it": "San Colomba",
-      "fr": "Saint Colomba",
-      "pl": "Święty Kolumba",
-      "de": "Hl. Columban",
-      "tl": "San Columba"
+      "es": "San Florián de Lorch, Mártir",
+      "en": "Saint Florian of Lorch, Martyr",
+      "pt": "São Floriano de Lorch, Mártir",
+      "it": "San Floriano di Lorch, Martire",
+      "fr": "Saint Florien de Lorch, Martyr",
+      "pl": "Święty Florian z Lorch, Męczennik",
+      "de": "Hl. Florian von Lorch, Märtyrer",
+      "tl": "San Florian ng Lorch, Martir",
+      "ml": "വിശുദ്ധ ലൊര്ച് ഫ്ലോറിയൻ (രക്തസാക്ഷി)",
+      "id": "Santo Florianus dari Lorch, Martir",
+      "vi": "Thánh Flôrianô thành Lorch, Tử đạo",
+      "ko": "성 롤츠의 플로리아노 (순교자)",
+      "sw": "Mtakatifu Floriani wa Lorch, Shahidi",
+      "hr": "Sveti Florijan iz Lorch, Mučenik",
+      "ht": "Sen Floryen nan Lorch, Mati"
     }
   },
   {
     "feast_date": "05-05",
     "id": "martyrology-05-05",
-    "canonical_name": "Sancta Perpetua",
-    "category": "martir",
+    "canonical_name": "Sanctus Hilarius Arelatensis",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santa Perpetua",
-      "en": "Saint Perpetua",
-      "pt": "Santa Perpétua",
-      "it": "Santa Perpetua",
-      "fr": "Sainte Perpétue",
-      "pl": "Święta Perpetua",
-      "de": "Hl. Perpetua",
-      "tl": "Santa Perpetua"
+      "es": "San Hilario de Arlés, Obispo",
+      "en": "Saint Hilary of Arlés, Bishop",
+      "pt": "São Hilário de Arlés, Bispo",
+      "it": "San Ilario di Arlés, Vescovo",
+      "fr": "Saint Hilaire de Arlés, Évêque",
+      "pl": "Święty Hilary z Arlés, Biskup",
+      "de": "Hl. Hilarius von Arlés, Bischof",
+      "tl": "San Hilario ng Arlés, Obispo",
+      "ml": "വിശുദ്ധ അര്ലെസ് ഹിലരി (മെത്രാൻ)",
+      "id": "Santo Hilarius dari Arlés, Uskup",
+      "vi": "Thánh Hilariô thành Arlés, Giám mục",
+      "ko": "성 알레스의 힐라리오 (주교)",
+      "sw": "Mtakatifu Hilari wa Arlés, Askofu",
+      "hr": "Sveti Hilarije iz Arlés, Biskup",
+      "ht": "Sen Ilè nan Arlés, Evèk"
     }
   },
   {
     "feast_date": "05-06",
     "id": "martyrology-05-06",
-    "canonical_name": "Sanctus Cyrillus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Dominicus Savio",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Cirilo",
-      "en": "Saint Cyril",
-      "pt": "São Cirilo",
-      "it": "San Cirillo",
-      "fr": "Saint Cyrille",
-      "pl": "Święty Cyryl",
-      "de": "Hl. Cyrill",
-      "tl": "San Cirilo"
+      "es": "San Domingo Savio, Confesor",
+      "en": "Saint Dominic Savio, Confessor",
+      "pt": "São Domingos Savio, Confessor",
+      "it": "San Domenico Savio, Confessore",
+      "fr": "Saint Dominique Savio, Confesseur",
+      "pl": "Święty Dominik Savio, Wyznawca",
+      "de": "Hl. Dominikus Savio, Bekenner",
+      "tl": "San Domingo Savio, Kompesor",
+      "ml": "വിശുദ്ധ ഡൊമിനിക് സവിഒ (വിശ്വാസപ്രഖ്യാപകൻ)",
+      "id": "Santo Dominikus Savio, Pengaku Iman",
+      "vi": "Thánh Đaminh Savio, Hiển tu",
+      "ko": "성 도미니코 사뵤 (증거자)",
+      "sw": "Mtakatifu Dominiko Savio, Mungama Imani",
+      "hr": "Sveti Dominik Savio, Ispovjedalac",
+      "ht": "Sen Dominik Savio, Konfesè"
     }
   },
   {
     "feast_date": "05-07",
     "id": "martyrology-05-07",
-    "canonical_name": "Sanctus Gregorius",
-    "category": "doctor",
+    "canonical_name": "Sancta Flavia Domitilla",
+    "category": "martir",
     "titles": {
-      "es": "San Gregorio Magno",
-      "en": "Saint Gregory the Great",
-      "pt": "São Gregório Magno",
-      "it": "San Gregorio Magno",
-      "fr": "Saint Grégoire le Grand",
-      "pl": "Święty Grzegorz Wielki",
-      "de": "Hl. Gregor der Große",
-      "tl": "San Gregorio Dakila"
+      "es": "Santa Flavia Domitila, Mártir",
+      "en": "Saint Flavia Domitila, Martyr",
+      "pt": "Santa Flavia Domitila, Mártir",
+      "it": "Santa Flavia Domitila, Martire",
+      "fr": "Sainte Flavia Domitila, Martyr",
+      "pl": "Święta Flavia Domitila, Męczennik",
+      "de": "Hl. Flavia Domitila, Märtyrer",
+      "tl": "Santa Flavia Domitila, Martir",
+      "ml": "വിശുദ്ധ ഫ്ലവിഅ ഡൊമിതില (രക്തസാക്ഷി)",
+      "id": "Santa Flavia Domitila, Martir",
+      "vi": "Thánh nữ Flavia Domitila, Tử đạo",
+      "ko": "성녀 프라뱌 도미티라 (순교자)",
+      "sw": "Mtakatifu Flavia Domitila, Shahidi",
+      "hr": "Sveta Flavia Domitila, Mučenik",
+      "ht": "Sent Flavia Domitila, Mati"
     }
   },
   {
     "feast_date": "05-08",
     "id": "martyrology-05-08",
-    "canonical_name": "Sanctus Beda Venerabilis",
-    "category": "doctor",
+    "canonical_name": "Sanctus Victor Mediolanensis",
+    "category": "martir",
     "titles": {
-      "es": "San Beda el Venerable",
-      "en": "Saint Bede the Venerable",
-      "pt": "São Beda, o Venerável",
-      "it": "San Beda il Venerabile",
-      "fr": "Saint Bède le Vénérable",
-      "pl": "Święty Beda Czcigodny",
-      "de": "Hl. Beda der Ehrwürdige",
-      "tl": "San Beda ang Kagalang-galang"
+      "es": "San Víctor de Milán, Mártir",
+      "en": "Saint Victor of Milan, Martyr",
+      "pt": "São Vítor de Milão, Mártir",
+      "it": "San Vittore di Milano, Martire",
+      "fr": "Saint Victor de Milan, Martyr",
+      "pl": "Święty Wiktor z Mediolanu, Męczennik",
+      "de": "Hl. Viktor von Mailand, Märtyrer",
+      "tl": "San Victor ng Milan, Martir",
+      "ml": "വിശുദ്ധ മിലാനിലെ വിക്ടർ (രക്തസാക്ഷി)",
+      "id": "Santo Viktor dari Milan, Martir",
+      "vi": "Thánh Víctô thành Milanô, Tử đạo",
+      "ko": "성 밀라노의 빅토르 (순교자)",
+      "sw": "Mtakatifu Viktor wa Milano, Shahidi",
+      "hr": "Sveti Viktor Milanski, Mučenik",
+      "ht": "Sen Viktò Milan, Mati"
     }
   },
   {
     "feast_date": "05-09",
     "id": "martyrology-05-09",
-    "canonical_name": "Sanctus Thomas Morus",
-    "category": "martir",
+    "canonical_name": "Sanctus Pachomius Abbas",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santo Tomás Moro",
-      "en": "Saint Thomas More",
-      "pt": "São Tomás More",
-      "it": "San Tommaso Moro",
-      "fr": "Saint Thomas More",
-      "pl": "Święty Tomasz More",
-      "de": "Hl. Thomas Morus",
-      "tl": "Santo Tomas More"
+      "es": "San Pacomio el Grande, Abad",
+      "en": "Saint Pacomio the Great, Abbot",
+      "pt": "São Pacomio o Grande, Abade",
+      "it": "San Pacomio il Grande, Abate",
+      "fr": "Saint Pacomio le Grand, Abbé",
+      "pl": "Święty Pacomio Wielki, Opat",
+      "de": "Hl. Pacomio der Große, Abt",
+      "tl": "San Pacomio Dakila, Abad",
+      "ml": "വിശുദ്ധ പകൊമിഒ മഹാനായ (ആബട്ട്)",
+      "id": "Santo Pacomio Agung, Abas",
+      "vi": "Thánh Pacomio Cả, Viện phụ",
+      "ko": "성 대 파코묘 (아빠스)",
+      "sw": "Mtakatifu Pacomio Mkuu, Abati",
+      "hr": "Sveti Pacomio Veliki, Opat",
+      "ht": "Sen Pacomio Gran, Abe"
     }
   },
   {
     "feast_date": "05-10",
     "id": "martyrology-05-10",
-    "canonical_name": "Sanctus Ioannes Fisher",
-    "category": "martir",
+    "canonical_name": "Sanctus Antoninus Florentinus",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Juan Fisher",
-      "en": "Saint John Fisher",
-      "pt": "São João Fisher",
-      "it": "San Giovanni Fisher",
-      "fr": "Saint Jean Fisher",
-      "pl": "Święty Jan Fisher",
-      "de": "Hl. Johannes Fisher",
-      "tl": "San Juan Fisher"
+      "es": "San Antonino de Florencia, Obispo",
+      "en": "Saint Antonino of Florence, Bishop",
+      "pt": "São Antonino de Florença, Bispo",
+      "it": "San Antonino di Firenze, Vescovo",
+      "fr": "Saint Antonino de Florence, Évêque",
+      "pl": "Święty Antonino z Florencji, Biskup",
+      "de": "Hl. Antonino von Florenz, Bischof",
+      "tl": "San Antonino ng Florence, Obispo",
+      "ml": "വിശുദ്ധ ഫ്ലോറൻസിലെ അന്തൊനിനൊ (മെത്രാൻ)",
+      "id": "Santo Antonino dari Firenze, Uskup",
+      "vi": "Thánh Antonino Firenze, Giám mục",
+      "ko": "성 피렌체의 안토니노 (주교)",
+      "sw": "Mtakatifu Antonino wa Firenze, Askofu",
+      "hr": "Sveti Antonino Firentinski, Biskup",
+      "ht": "Sen Antonino Florans, Evèk"
     }
   },
   {
     "feast_date": "05-11",
     "id": "martyrology-05-11",
-    "canonical_name": "Sancta Maria Goretti",
-    "category": "martir",
+    "canonical_name": "Sanctus Ignatius a Laconi",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santa María Goretti",
-      "en": "Saint Maria Goretti",
-      "pt": "Santa Maria Goretti",
-      "it": "Santa Maria Goretti",
-      "fr": "Sainte Maria Goretti",
-      "pl": "Święta Maria Goretti",
-      "de": "Hl. Maria Goretti",
-      "tl": "Santa Maria Goretti"
+      "es": "San Ignacio de Láconi, Religioso",
+      "en": "Saint Ignatius of Láconi, Religious",
+      "pt": "São Inácio de Láconi, Religioso",
+      "it": "San Ignazio di Láconi, Religioso",
+      "fr": "Saint Ignace de Láconi, Religieux",
+      "pl": "Święty Ignacy z Láconi, Zakonnik",
+      "de": "Hl. Ignatius von Láconi, Ordensmann",
+      "tl": "San Ignacio ng Láconi, Relihiyoso",
+      "ml": "വിശുദ്ധ ലകൊനി ഇഗ്നേഷ്യസ് (സന്യാസി)",
+      "id": "Santo Ignatius dari Láconi, Biarawan",
+      "vi": "Thánh Inhaxiô thành Láconi, Tu sĩ",
+      "ko": "성 라코니의 이냐시오 (수도자)",
+      "sw": "Mtakatifu Inyasi wa Láconi, Mtawa",
+      "hr": "Sveti Ignacije iz Láconi, Redovnik",
+      "ht": "Sen Inyas nan Láconi, Relijye"
     }
   },
   {
     "feast_date": "05-12",
     "id": "martyrology-05-12",
-    "canonical_name": "Sanctus Camillus de Lellis",
-    "category": "contemporaneo",
+    "canonical_name": "Sancti Nereus, Achilleus et Pancratius",
+    "category": "martir",
     "titles": {
-      "es": "San Camilo de Lelis",
-      "en": "Saint Camillus de Lellis",
-      "pt": "São Camilo de Léllis",
-      "it": "San Camillo de Lellis",
-      "fr": "Saint Camille de Lellis",
-      "pl": "Święty Kamil de Lellis",
-      "de": "Hl. Kamillus von Lellis",
-      "tl": "San Camilo de Lellis"
+      "es": "Santos Nereo, Aquileo y Pancracio, Mártires",
+      "en": "Saints Nereo, Achilleus and Pancras, Martyrs",
+      "pt": "Santos Nereo, Aquileu e Pancrácio, Mártires",
+      "it": "Santi Nereo, Achilleo e Pancrazio, Martiri",
+      "fr": "Saints Nereo, Achillée et Pancrace, Martyrs",
+      "pl": "Święci Nereo, Achilleusz i Pankracy, Męczennicy",
+      "de": "Hll. Nereo, Achilleus und Pankratius, Märtyrer",
+      "tl": "Mga Banal na Nereo, Aquileo at Pancracio, mga Martir",
+      "ml": "വിശുദ്ധ നെരെഒ, അക്കിലിയൂസും പാൻക്രാസും, രക്തസാക്ഷികൾ",
+      "id": "Para Santo Nereo, Akileus dan Pankrasius, Martir",
+      "vi": "Các Thánh Nereo, Achillêô và Pancrasiô, Tử đạo",
+      "ko": "성 네레오, 아킬레오와 판크라시오 순교자",
+      "sw": "Watakatifu Nereo, Akileo na Pankrasi, Mashahidi",
+      "hr": "Sveti Nereo, Ahilej i Pankracije, mučenici",
+      "ht": "Sen Nereo, Akile ak Pankras, Mati"
     }
   },
   {
@@ -2155,7 +3086,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Notre-Dame de Fatima",
       "pl": "Najświętszej Maryi Panny z Fatimy",
       "de": "Unsere Liebe Frau in Fatima",
-      "tl": "Mahal na Birhen ng Fatima"
+      "tl": "Mahal na Birhen ng Fatima",
+      "ml": "ഫാത്തിമ മാതാവ്",
+      "id": "Santa Perawan Maria dari Fatima",
+      "vi": "Đức Mẹ Fatima",
+      "ko": "파티마의 복되신 동정 마리아",
+      "sw": "Bikira Maria wa Fatima",
+      "hr": "Gospa Fatimska",
+      "ht": "Nòtredam Fatima"
     }
   },
   {
@@ -2171,151 +3109,221 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Matthias, Apôtre",
       "pl": "Święty Maciej Apostoł",
       "de": "Hl. Matthias, Apostel",
-      "tl": "San Matias, Apostol"
+      "tl": "San Matias, Apostol",
+      "ml": "വിശുദ്ധ മത്തിയാസ് (അപ്പസ്തോലൻ)",
+      "id": "Santo Matias, Rasul",
+      "vi": "Thánh Mátthia, Tông đồ",
+      "ko": "성 마티아 (사도)",
+      "sw": "Mtakatifu Mathia, Mtume",
+      "hr": "Sveti Matija, Apostol",
+      "ht": "Sen Matyas, Apòt"
     }
   },
   {
     "feast_date": "05-15",
     "id": "martyrology-05-15",
-    "canonical_name": "Sanctus Bonaventura",
-    "category": "doctor",
+    "canonical_name": "Sancta Ioanna de Lestonnac",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Buenaventura, Obispo y Doctor",
-      "en": "Saint Bonaventure, Bishop and Doctor",
-      "pt": "São Boaventura, Bispo e Doutor",
-      "it": "San Bonaventura, Dottore",
-      "fr": "Saint Bonaventure, Docteur",
-      "pl": "Święty Bonawentura, Doktor Kościoła",
-      "de": "Hl. Bonaventura, Kirchenlehrer",
-      "tl": "San Buenaventura, Pantas ng Simbahan"
+      "es": "Santa Juana de Lestonnac, Religiosa",
+      "en": "Saint Joan of Lestonnac, Religious",
+      "pt": "Santa Joana de Lestonnac, Religiosa",
+      "it": "Santa Giovanna di Lestonnac, Religiosa",
+      "fr": "Sainte Jeanne de Lestonnac, Religieuse",
+      "pl": "Święta Joanna z Lestonnac, Zakonnica",
+      "de": "Hl. Johanna von Lestonnac, Ordensfrau",
+      "tl": "Santa Juana ng Lestonnac, Relihiyosa",
+      "ml": "വിശുദ്ധ ലെസ്തൊനക് ജോവാൻ (സന്യാസിനി)",
+      "id": "Santa Yohana dari Lestonnac, Biarawati",
+      "vi": "Thánh nữ Gioanna thành Lestonnac, Nữ tu",
+      "ko": "성녀 레스톤나크의 요안나 (수도자)",
+      "sw": "Mtakatifu Yoana wa Lestonnac, Mtawa",
+      "hr": "Sveta Ivana iz Lestonnac, Redovnica",
+      "ht": "Sent Jàn nan Lestonnac, Relijyez"
     }
   },
   {
     "feast_date": "05-16",
     "id": "martyrology-05-16",
-    "canonical_name": "Sanctus Apollinaris",
+    "canonical_name": "Sanctus Ioannes Nepomucenus",
     "category": "martir",
     "titles": {
-      "es": "San Apolinar de Rávena",
-      "en": "Saint Apollinaris of Ravenna",
-      "pt": "São Apolinário de Ravena",
-      "it": "Sant'Apollinare di Ravenna",
-      "fr": "Saint Apollinaire de Ravenne",
-      "pl": "Święty Apolinary z Rawenny",
-      "de": "Hl. Apollinaris von Ravenna",
-      "tl": "San Apolinar ng Ravenna"
+      "es": "San Juan Nepomuceno, Presbítero y Mártir",
+      "en": "Saint John Nepomuceno, Priest and Martyr",
+      "pt": "São João Nepomuceno, Presbítero e Mártir",
+      "it": "San Giovanni Nepomuceno, Sacerdote e Martire",
+      "fr": "Saint Jean Nepomuceno, Prêtre et Martyr",
+      "pl": "Święty Jan Nepomuceno, Prezbiter i Męczennik",
+      "de": "Hl. Johannes Nepomuceno, Priester und Märtyrer",
+      "tl": "San Juan Nepomuceno, Pari at Martir",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ നെപൊമുസെനൊ (വൈദികനും രക്തസാക്ഷിയും)",
+      "id": "Santo Yohanes Nepomuceno, Imam dan Martir",
+      "vi": "Thánh Gioan Nepomuceno, Linh mục và Tử đạo",
+      "ko": "성 요한 네포무세노 (사제이며 순교자)",
+      "sw": "Mtakatifu Yohane Nepomuceno, Padri na Shahidi",
+      "hr": "Sveti Ivan Nepomuceno, Prezbiter i mučenik",
+      "ht": "Sen Jan Nepomuceno, Pè ak Mati"
     }
   },
   {
     "feast_date": "05-17",
     "id": "martyrology-05-17",
-    "canonical_name": "Sanctus Laurentius de Brundusio",
-    "category": "doctor",
+    "canonical_name": "Sanctus Paschalis Baylon",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Lorenzo de Brindisi",
-      "en": "Saint Lawrence of Brindisi",
-      "pt": "São Lourenço de Brindisi",
-      "it": "San Lorenzo da Brindisi",
-      "fr": "Saint Laurent de Brindisi",
-      "pl": "Święty Wawrzyniec z Brindisi",
-      "de": "Hl. Laurentius von Brindisi",
-      "tl": "San Lorenzo ng Brindisi"
+      "es": "San Pascual Bailón, Religioso",
+      "en": "Saint Pascual Bailón, Religious",
+      "pt": "São Pascual Bailón, Religioso",
+      "it": "San Pascual Bailón, Religioso",
+      "fr": "Saint Pascual Bailón, Religieux",
+      "pl": "Święty Pascual Bailón, Zakonnik",
+      "de": "Hl. Pascual Bailón, Ordensmann",
+      "tl": "San Pascual Bailón, Relihiyoso",
+      "ml": "വിശുദ്ധ പസ്കുഅല് ബഇലൊന് (സന്യാസി)",
+      "id": "Santo Pascual Bailón, Biarawan",
+      "vi": "Thánh Pascual Bailón, Tu sĩ",
+      "ko": "성 파스콸 바이론 (수도자)",
+      "sw": "Mtakatifu Pascual Bailón, Mtawa",
+      "hr": "Sveti Pascual Bailón, Redovnik",
+      "ht": "Sen Pascual Bailón, Relijye"
     }
   },
   {
     "feast_date": "05-18",
     "id": "martyrology-05-18",
-    "canonical_name": "Sancta Christiana",
-    "category": "contemporaneo",
+    "canonical_name": "Sanctus Ioannes I, Papa",
+    "category": "martir",
     "titles": {
-      "es": "Santa Cristina",
-      "en": "Saint Christina",
-      "pt": "Santa Cristina",
-      "it": "Santa Cristina",
-      "fr": "Sainte Christine",
-      "pl": "Święta Krystyna",
-      "de": "Hl. Christina",
-      "tl": "Santa Cristina"
+      "es": "San Juan I, Papa y Mártir",
+      "en": "Saint John I, Pope and Martyr",
+      "pt": "São João I, Papa e Mártir",
+      "it": "San Giovanni I, Papa e Martire",
+      "fr": "Saint Jean I, Pape et Martyr",
+      "pl": "Święty Jan I, Papież i Męczennik",
+      "de": "Hl. Johannes I, Papst und Märtyrer",
+      "tl": "San Juan I, Papa at Martir",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ ഒന്നാമൻ (മാർപ്പാപ്പയും രക്തസാക്ഷിയും)",
+      "id": "Santo Yohanes I, Paus dan Martir",
+      "vi": "Thánh Gioan I, Giáo hoàng và Tử đạo",
+      "ko": "성 요한 1세 (교황이며 순교자)",
+      "sw": "Mtakatifu Yohane I, Papa na Shahidi",
+      "hr": "Sveti Ivan I, Papa i mučenik",
+      "ht": "Sen Jan I, Pap ak Mati"
     }
   },
   {
     "feast_date": "05-19",
     "id": "martyrology-05-19",
-    "canonical_name": "Sanctus Ioannes Maria Vianney",
+    "canonical_name": "Sanctus Ivo Trecorensis",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Juan María Vianney (Santo Cura de Ars)",
-      "en": "Saint John Vianney (Cure of Ars)",
-      "pt": "São João Maria Vianney (Cura d'Ars)",
-      "it": "San Giovanni Maria Vianney (Curato d'Ars)",
-      "fr": "Saint Jean-Marie Vianney (Curé d'Ars)",
-      "pl": "Święty Jan Maria Vianney (Proboszcz z Ars)",
-      "de": "Hl. Johannes Maria Vianney (Pfarrer von Ars)",
-      "tl": "San Juan Maria Vianney (Kura ng Ars)"
+      "es": "San Ivo de Kermartin, Presbítero",
+      "en": "Saint Ivo of Kermartin, Priest",
+      "pt": "São Ivo de Kermartin, Presbítero",
+      "it": "San Ivo di Kermartin, Sacerdote",
+      "fr": "Saint Ivo de Kermartin, Prêtre",
+      "pl": "Święty Ivo z Kermartin, Prezbiter",
+      "de": "Hl. Ivo von Kermartin, Priester",
+      "tl": "San Ivo ng Kermartin, Pari",
+      "ml": "വിശുദ്ധ കെര്മര്തിന് ഇവൊ (വൈദികൻ)",
+      "id": "Santo Ivo dari Kermartin, Imam",
+      "vi": "Thánh Ivo thành Kermartin, Linh mục",
+      "ko": "성 켈말틴의 이보 (사제)",
+      "sw": "Mtakatifu Ivo wa Kermartin, Padri",
+      "hr": "Sveti Ivo iz Kermartin, Prezbiter",
+      "ht": "Sen Ivo nan Kermartin, Pè"
     }
   },
   {
     "feast_date": "05-20",
     "id": "martyrology-05-20",
-    "canonical_name": "Sanctus Sixtus II et socii",
+    "canonical_name": "Sanctus Baudelius Nemausensis",
     "category": "martir",
     "titles": {
-      "es": "San Sixto II, Papa, y compañeros mártires",
-      "en": "Saint Sixtus II, Pope, and Companions",
-      "pt": "São Sisto II, Papa, e companheiros",
-      "it": "San Sisto II, Papa, e compagni",
-      "fr": "Saint Sixte II, Pape, et ses compagnons",
-      "pl": "Świętych Sykstusa II, Papieża, i Towarzyszy",
-      "de": "Hll. Sixtus II., Papst, und Gefährten",
-      "tl": "San Sixto II, Papa, at mga Kasamahan"
+      "es": "San Baudilio de Nimes, Mártir",
+      "en": "Saint Baudilio of Nimes, Martyr",
+      "pt": "São Baudilio de Nimes, Mártir",
+      "it": "San Baudilio di Nimes, Martire",
+      "fr": "Saint Baudilio de Nimes, Martyr",
+      "pl": "Święty Baudilio z Nimes, Męczennik",
+      "de": "Hl. Baudilio von Nimes, Märtyrer",
+      "tl": "San Baudilio ng Nimes, Martir",
+      "ml": "വിശുദ്ധ നിമെസ് ബഉഡിലിഒ (രക്തസാക്ഷി)",
+      "id": "Santo Baudilio dari Nimes, Martir",
+      "vi": "Thánh Baudilio thành Nimes, Tử đạo",
+      "ko": "성 니메스의 바우디료 (순교자)",
+      "sw": "Mtakatifu Baudilio wa Nimes, Shahidi",
+      "hr": "Sveti Baudilio iz Nimes, Mučenik",
+      "ht": "Sen Baudilio nan Nimes, Mati"
     }
   },
   {
     "feast_date": "05-21",
     "id": "martyrology-05-21",
-    "canonical_name": "Sanctus Cajetanus Thienaeus",
+    "canonical_name": "Sanctus Eugenius de Mazenod",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Cayetano de Thiene",
-      "en": "Saint Cajetan of Thiene",
-      "pt": "São Caetano de Thiene",
-      "it": "San Gaetano da Thiene",
-      "fr": "Saint Gaëtan de Thienne",
-      "pl": "Święty Kajetan z Thiene",
-      "de": "Hl. Kajetan von Thiene",
-      "tl": "San Cayetano ng Thiene"
+      "es": "San Eugenio de Mazenod, Obispo",
+      "en": "Saint Eugenio of Mazenod, Bishop",
+      "pt": "São Eugenio de Mazenod, Bispo",
+      "it": "San Eugenio di Mazenod, Vescovo",
+      "fr": "Saint Eugenio de Mazenod, Évêque",
+      "pl": "Święty Eugenio z Mazenod, Biskup",
+      "de": "Hl. Eugenio von Mazenod, Bischof",
+      "tl": "San Eugenio ng Mazenod, Obispo",
+      "ml": "വിശുദ്ധ മസെനൊഡ് എഉജെനിഒ (മെത്രാൻ)",
+      "id": "Santo Eugenio dari Mazenod, Uskup",
+      "vi": "Thánh Eugenio thành Mazenod, Giám mục",
+      "ko": "성 마제노드의 에우제뇨 (주교)",
+      "sw": "Mtakatifu Eugenio wa Mazenod, Askofu",
+      "hr": "Sveti Eugenio iz Mazenod, Biskup",
+      "ht": "Sen Eugenio nan Mazenod, Evèk"
     }
   },
   {
     "feast_date": "05-22",
     "id": "martyrology-05-22",
-    "canonical_name": "Sancta Teresia Benedicta a Cruce (Edith Stein)",
-    "category": "martir",
+    "canonical_name": "Sancta Ioachina de Vedruna",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santa Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa",
-      "en": "Saint Teresa Benedicta of the Cross (Edith Stein)",
-      "pt": "Santa Teresa Benedita da Cruz (Edith Stein)",
-      "it": "Santa Teresa Benedetta della Croce (Edith Stein)",
-      "fr": "Sainte Thérèse-Bénédicte de la Croix (Edith Stein)",
-      "pl": "Święta Teresa Benedykta od Krzyża (Edyta Stein)",
-      "de": "Hl. Teresia Benedicta vom Kreuz (Edith Stein)",
-      "tl": "Santa Teresa Benedicta ng Krus (Edith Stein)"
+      "es": "Santa Joaquina de Vedruna, Religiosa",
+      "en": "Saint Joaquina of Vedruna, Religious",
+      "pt": "Santa Joaquina de Vedruna, Religiosa",
+      "it": "Santa Gioacchina di Vedruna, Religiosa",
+      "fr": "Sainte Joaquine de Vedruna, Religieuse",
+      "pl": "Święta Joachima z Vedruna, Zakonnica",
+      "de": "Hl. Joaquina von Vedruna, Ordensfrau",
+      "tl": "Santa Joaquina ng Vedruna, Relihiyosa",
+      "ml": "വിശുദ്ധ വെഡ്രുന ജോവാക്കിന (സന്യാസിനി)",
+      "id": "Santa Yoakina dari Vedruna, Biarawati",
+      "vi": "Thánh nữ Gioakina thành Vedruna, Nữ tu",
+      "ko": "성녀 베드루나의 요아키나 (수도자)",
+      "sw": "Mtakatifu Yoakina wa Vedruna, Mtawa",
+      "hr": "Sveta Joakima iz Vedruna, Redovnica",
+      "ht": "Sent Jwakin nan Vedruna, Relijyez"
     }
   },
   {
     "feast_date": "05-23",
     "id": "martyrology-05-23",
-    "canonical_name": "Sanctus Pontianus et Hippolytus",
-    "category": "martir",
+    "canonical_name": "Sanctus Ioannes Baptista de Rossi",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Ponciano, Papa, y San Hipólito, Presbítero",
-      "en": "Saints Pontian and Hippolytus, Martyrs",
-      "pt": "São Ponciano e Santo Hipólito",
-      "it": "Santi Ponziano e Ippolito",
-      "fr": "Saints Pontien et Hippolyte",
-      "pl": "Świętych Poncjana i Hipolita",
-      "de": "Hll. Pontianus und Hippolyt",
-      "tl": "San Ponciano at San Hipolito"
+      "es": "San Juan Bautista de Rossi, Presbítero",
+      "en": "Saint John Baptist of Rossi, Priest",
+      "pt": "São João Batista de Rossi, Presbítero",
+      "it": "San Giovanni Battista di Rossi, Sacerdote",
+      "fr": "Saint Jean-Baptiste de Rossi, Prêtre",
+      "pl": "Święty Jan Chrzciciel z Rossi, Prezbiter",
+      "de": "Hl. Johannes Baptist von Rossi, Priester",
+      "tl": "San Juan Bautista ng Rossi, Pari",
+      "ml": "വിശുദ്ധ രൊസി യോഹന്നാൻ സ്നാപകൻ (വൈദികൻ)",
+      "id": "Santo Yohanes Pembaptis dari Rossi, Imam",
+      "vi": "Thánh Gioan La San thành Rossi, Linh mục",
+      "ko": "성 로시의 요한 세례자 (사제)",
+      "sw": "Mtakatifu Yohane Mbatizaji wa Rossi, Padri",
+      "hr": "Sveti Ivan Krstitelj iz Rossi, Prezbiter",
+      "ht": "Sen Jan Batis nan Rossi, Pè"
     }
   },
   {
@@ -2331,23 +3339,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Marie Auxiliatrice",
       "pl": "Wspomożycielki Wiernych",
       "de": "Maria, Hilfe der Christen",
-      "tl": "Maria Mapag-ampon sa mga Kristiyano"
+      "tl": "Maria Mapag-ampon sa mga Kristiyano",
+      "ml": "ക്രിസ്ത്യാനികളുടെ സഹായമായ മറിയം",
+      "id": "Santa Maria Penolong Umat Kristiani",
+      "vi": "Đức Mẹ Phù Hộ Các Giáo Hữu",
+      "ko": "그리스도인들의 도움이신 마리아",
+      "sw": "Maria Msaada wa Wakristo",
+      "hr": "Marija Pomoćnica Kršćana",
+      "ht": "Mari Sekou Kretyen yo"
     }
   },
   {
     "feast_date": "05-25",
     "id": "martyrology-05-25",
-    "canonical_name": "Sanctus Stephanus Hungariae",
+    "canonical_name": "Sanctus Gregorius VII, Papa",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Esteban de Hungría, Rey",
-      "en": "Saint Stephen of Hungary, King",
-      "pt": "Santo Estêvão da Hungria, Rei",
-      "it": "Santo Stefano d'Ungheria, Re",
-      "fr": "Saint Étienne de Hongrie, Roi",
-      "pl": "Święty Stefan Węgierski, Król",
-      "de": "Hl. Stephan von Ungarn, König",
-      "tl": "San Esteban ng Unggarya, Hari"
+      "es": "San Gregorio VII, Papa",
+      "en": "Saint Gregory VII, Pope",
+      "pt": "São Gregório VII, Papa",
+      "it": "San Gregorio VII, Papa",
+      "fr": "Saint Grégoire VII, Pape",
+      "pl": "Święty Grzegorz VII, Papież",
+      "de": "Hl. Gregor VII, Papst",
+      "tl": "San Gregorio VII, Papa",
+      "ml": "വിശുദ്ധ ഗ്രിഗോറിയോസ് ഏഴാമൻ (മാർപ്പാപ്പ)",
+      "id": "Santo Gregorius VII, Paus",
+      "vi": "Thánh Grêgôriô VII, Giáo hoàng",
+      "ko": "성 그레고리오 7세 (교황)",
+      "sw": "Mtakatifu Gregori VII, Papa",
+      "hr": "Sveti Grgur VII, Papa",
+      "ht": "Sen Gregwa VII, Pap"
     }
   },
   {
@@ -2363,71 +3385,106 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Philippe Néri",
       "pl": "Święty Filip Neri",
       "de": "Hl. Philipp Neri",
-      "tl": "San Felipe Neri"
+      "tl": "San Felipe Neri",
+      "ml": "വിശുദ്ധ ഫിലിപ്പോസ് നെരി",
+      "id": "Santo Filipus Neri",
+      "vi": "Thánh Philipphê Neri",
+      "ko": "성 필립보 네리",
+      "sw": "Mtakatifu Filipo Neri",
+      "hr": "Sveti Filip Neri",
+      "ht": "Sen Filip Neri"
     }
   },
   {
     "feast_date": "05-27",
     "id": "martyrology-05-27",
-    "canonical_name": "Sanctus Ioannes Eudes",
-    "category": "contemporaneo",
+    "canonical_name": "Sanctus Iulius Dorostorensis",
+    "category": "martir",
     "titles": {
-      "es": "San Juan Eudes",
-      "en": "Saint John Eudes",
-      "pt": "São João Eudes",
-      "it": "San Giovanni Eudes",
-      "fr": "Saint Jean Eudes",
-      "pl": "Święty Jan Eudes",
-      "de": "Hl. Johannes Eudes",
-      "tl": "San Juan Eudes"
+      "es": "San Julio de Durostorum, Mártir",
+      "en": "Saint Julius of Durostorum, Martyr",
+      "pt": "São Júlio de Durostorum, Mártir",
+      "it": "San Giulio di Durostorum, Martire",
+      "fr": "Saint Jules de Durostorum, Martyr",
+      "pl": "Święty Juliusz z Durostorum, Męczennik",
+      "de": "Hl. Julius von Durostorum, Märtyrer",
+      "tl": "San Julio ng Durostorum, Martir",
+      "ml": "വിശുദ്ധ ഡുരൊസ്തൊരുമ് ജൂലിയസ് (രക്തസാക്ഷി)",
+      "id": "Santo Yulius dari Durostorum, Martir",
+      "vi": "Thánh Giuliô thành Durostorum, Tử đạo",
+      "ko": "성 두로스토룸의 율리오 (순교자)",
+      "sw": "Mtakatifu Yulio wa Durostorum, Shahidi",
+      "hr": "Sveti Julije iz Durostorum, Mučenik",
+      "ht": "Sen Jil nan Durostorum, Mati"
     }
   },
   {
     "feast_date": "05-28",
     "id": "martyrology-05-28",
-    "canonical_name": "Sanctus Iosephus Calasanctius",
+    "canonical_name": "Sanctus Germanus Parisiensis",
     "category": "contemporaneo",
     "titles": {
-      "es": "San José de Calasanz",
-      "en": "Saint Joseph Calasanz",
-      "pt": "São José de Calasanz",
-      "it": "San Giuseppe Calasanzio",
-      "fr": "Saint Joseph de Calasanz",
-      "pl": "Święty Józef Kalasanty",
-      "de": "Hl. Joseph von Calasanza",
-      "tl": "San Jose de Calasanz"
+      "es": "San Germán de París, Obispo",
+      "en": "Saint Germán of Paris, Bishop",
+      "pt": "São Germán de Paris, Bispo",
+      "it": "San Germán di Parigi, Vescovo",
+      "fr": "Saint Germán de Paris, Évêque",
+      "pl": "Święty Germán z Paryża, Biskup",
+      "de": "Hl. Germán von Paris, Bischof",
+      "tl": "San Germán ng Paris, Obispo",
+      "ml": "വിശുദ്ധ പാരീസിലെ ജെര്മന് (മെത്രാൻ)",
+      "id": "Santo Germán dari Paris, Uskup",
+      "vi": "Thánh Germán thành Paris, Giám mục",
+      "ko": "성 파리의 젤만 (주교)",
+      "sw": "Mtakatifu Germán wa Parisi, Askofu",
+      "hr": "Sveti Germán Pariški, Biskup",
+      "ht": "Sen Germán Pari, Evèk"
     }
   },
   {
     "feast_date": "05-29",
     "id": "martyrology-05-29",
-    "canonical_name": "Sanctus Gregorius Magnus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Paulus VI, Papa",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Gregorio Magno, Papa y Doctor de la Iglesia",
-      "en": "Saint Gregory the Great, Pope and Doctor",
-      "pt": "São Gregório Magno, Papa e Doutor",
-      "it": "San Gregorio Magno, Papa e Dottore",
-      "fr": "Saint Grégoire le Grand, Pape et Docteur",
-      "pl": "Święty Grzegorz Wielki, Papież i Doktor Kościoła",
-      "de": "Hl. Gregor der Große, Papst und Kirchenlehrer",
-      "tl": "San Gregorio Dakila, Papa at Pantas"
+      "es": "San Pablo VI, Papa",
+      "en": "Saint Paul VI, Pope",
+      "pt": "São Paulo VI, Papa",
+      "it": "San Paolo VI, Papa",
+      "fr": "Saint Paul VI, Pape",
+      "pl": "Święty Paweł VI, Papież",
+      "de": "Hl. Paulus VI, Papst",
+      "tl": "San Pablo VI, Papa",
+      "ml": "വിശുദ്ധ പൗലോസ് ആറാമൻ (മാർപ്പാപ്പ)",
+      "id": "Santo Paulus VI, Paus",
+      "vi": "Thánh Phaolô VI, Giáo hoàng",
+      "ko": "성 바오로 6세 (교황)",
+      "sw": "Mtakatifu Paulo VI, Papa",
+      "hr": "Sveti Pavao VI, Papa",
+      "ht": "Sen Pòl VI, Pap"
     }
   },
   {
     "feast_date": "05-30",
     "id": "martyrology-05-30",
-    "canonical_name": "Sanctus Ioannes Chrysostomus",
-    "category": "doctor",
+    "canonical_name": "Sancta Ioanna d'Arc",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Juan Crisóstomo, Obispo y Doctor de la Iglesia",
-      "en": "Saint John Chrysostom, Bishop and Doctor",
-      "pt": "São João Crisóstomo, Bispo e Doutor",
-      "it": "San Giovanni Crisostomo, Vescovo e Dottore",
-      "fr": "Saint Jean Chrysostome, Évêque et Docteur",
-      "pl": "Święty Jan Chryzostom, Biskup i Doktor Kościoła",
-      "de": "Hl. Johannes Chrysostomus, Kirchenlehrer",
-      "tl": "San Juan Crisostomo, Obispo at Pantas"
+      "es": "Santa Juana de Arco, Virgen",
+      "en": "Saint Joan of Arco, Virgin",
+      "pt": "Santa Joana de Arco, Virgem",
+      "it": "Santa Giovanna di Arco, Vergine",
+      "fr": "Sainte Jeanne de Arco, Vierge",
+      "pl": "Święta Joanna z Arco, Dziewica",
+      "de": "Hl. Johanna von Arco, Jungfrau",
+      "tl": "Santa Juana ng Arco, Birhen",
+      "ml": "വിശുദ്ധ അര്കൊ ജോവാൻ (കന്യക)",
+      "id": "Santa Yohana dari Arco, Perawan",
+      "vi": "Thánh nữ Gioanna thành Arco, Trinh nữ",
+      "ko": "성녀 알코의 요안나 (동정녀)",
+      "sw": "Mtakatifu Yoana wa Arco, Bikira",
+      "hr": "Sveta Ivana iz Arco, Djevica",
+      "ht": "Sent Jàn nan Arco, Vyèj"
     }
   },
   {
@@ -2443,7 +3500,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Visitation de la Vierge Marie",
       "pl": "Nawiedzenie Najświętszej Maryi Panny",
       "de": "Mariä Heimsuchung",
-      "tl": "Ang Pagdalaw ng Mahal na Birheng Maria"
+      "tl": "Ang Pagdalaw ng Mahal na Birheng Maria",
+      "ml": "പരിശുദ്ധ കന്യകാമറിയത്തിന്റെ സന്ദർശന തിരുനാൾ",
+      "id": "Pesta Santa Perawan Maria Mengunjungi Elisabet",
+      "vi": "Lễ Đức Mẹ Thăm Viếng Bà Êlisabét",
+      "ko": "복되신 동정 마리아의 방문 축일",
+      "sw": "Ziara ya Bikira Maria",
+      "hr": "Pohod Blažene Djevice Marije",
+      "ht": "Vizitasyon Sen Vyèj Mari"
     }
   },
   {
@@ -2459,23 +3523,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Justin, Martyr",
       "pl": "Święty Justyn, Męczennik",
       "de": "Hl. Justin der Märtyrer",
-      "tl": "San Justino, Martir"
+      "tl": "San Justino, Martir",
+      "ml": "വിശുദ്ധ ജസ്റ്റിൻ (രക്തസാക്ഷി)",
+      "id": "Santo Yustinus, Martir",
+      "vi": "Thánh Giustinô, Tử đạo",
+      "ko": "성 유스티노 (순교자)",
+      "sw": "Mtakatifu Yustino, Shahidi",
+      "hr": "Sveti Justin, Mučenik",
+      "ht": "Sen Jisten, Mati"
     }
   },
   {
     "feast_date": "06-02",
     "id": "martyrology-06-02",
-    "canonical_name": "Sanctus Robertus Bellarminus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Erasmus Formianus",
+    "category": "martir",
     "titles": {
-      "es": "San Roberto Belarmino, Obispo y Doctor de la Iglesia",
-      "en": "Saint Robert Bellarmine, Bishop and Doctor",
-      "pt": "São Roberto Belarmino, Bispo e Doutor",
-      "it": "San Roberto Bellarmino, Vescovo e Dottore",
-      "fr": "Saint Robert Bellarmin, Évêque et Docteur",
-      "pl": "Święty Robert Bellarmin, Biskup i Doktor Kościoła",
-      "de": "Hl. Robert Bellarmin, Kirchenlehrer",
-      "tl": "San Roberto Belarmino, Obispo at Pantas"
+      "es": "San Erasmo de Formia, Obispo y Mártir",
+      "en": "Saint Erasmo of Formia, Bishop and Martyr",
+      "pt": "São Erasmo de Formia, Bispo e Mártir",
+      "it": "San Erasmo di Formia, Vescovo e Martire",
+      "fr": "Saint Erasmo de Formia, Évêque et Martyr",
+      "pl": "Święty Erasmo z Formia, Biskup i Męczennik",
+      "de": "Hl. Erasmo von Formia, Bischof und Märtyrer",
+      "tl": "San Erasmo ng Formia, Obispo at Martir",
+      "ml": "വിശുദ്ധ ഫൊര്മിഅ എരസ്മൊ (മെത്രാനും രക്തസാക്ഷിയും)",
+      "id": "Santo Erasmo dari Formia, Uskup dan Martir",
+      "vi": "Thánh Erasmo thành Formia, Giám mục và Tử đạo",
+      "ko": "성 폴먀의 에라스모 (주교이며 순교자)",
+      "sw": "Mtakatifu Erasmo wa Formia, Askofu na Shahidi",
+      "hr": "Sveti Erasmo iz Formia, Biskup i mučenik",
+      "ht": "Sen Erasmo nan Formia, Evèk ak Mati"
     }
   },
   {
@@ -2491,23 +3569,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Charles Lwanga et ses compagnons",
       "pl": "Świętych Karola Lwangi i Towarzyszy",
       "de": "Hll. Karl Lwanga und Gefährten",
-      "tl": "San Carlos Lwanga at mga Kasamahan"
+      "tl": "San Carlos Lwanga at mga Kasamahan",
+      "ml": "വിശുദ്ധ ഉഗാണ്ടയിലെ ചാൾസ് ല്വന്ഗയും സഹരക്തസാക്ഷികളും",
+      "id": "Santo Karolus Lwanga dan Rekan-rekan Martir (dari Uganda)",
+      "vi": "Thánh Carôlô Lwanga và các bạn tử đạo (Uganda)",
+      "ko": "성 우간다의 가롤로 르안가와 동료 순교자들",
+      "sw": "Mtakatifu Karoli Lwanga na Wenzake Mashahidi (wa Uganda)",
+      "hr": "Sveti Karlo Lwanga i drugovi mučenici (Ugandski)",
+      "ht": "Sen Chal Lwanga ak kanmarad mati yo (Ouganda)"
     }
   },
   {
     "feast_date": "06-04",
     "id": "martyrology-06-04",
-    "canonical_name": "Sanctus Ianuarius Neapolitanus",
-    "category": "martir",
+    "canonical_name": "Sanctus Franciscus Caracciolo",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Jenaro de Nápoles, Obispo y Mártir",
-      "en": "Saint Januarius of Naples, Bishop and Martyr",
-      "pt": "São Januário de Nápoles, Bispo e Mártir",
-      "it": "San Gennaro di Napoli, Vescovo e Martire",
-      "fr": "Saint Janvier de Naples, Évêque et Martyr",
-      "pl": "Święty January z Neapolu, Biskup i Męczennik",
-      "de": "Hl. Januarius von Neapel, Bischof und Märtyrer",
-      "tl": "San Jenaro ng Naples, Obispo at Martir"
+      "es": "San Francisco Caracciolo, Presbítero",
+      "en": "Saint Francis Caracciolo, Priest",
+      "pt": "São Francisco Caracciolo, Presbítero",
+      "it": "San Francesco Caracciolo, Sacerdote",
+      "fr": "Saint François Caracciolo, Prêtre",
+      "pl": "Święty Franciszek Caracciolo, Prezbiter",
+      "de": "Hl. Franz Caracciolo, Priester",
+      "tl": "San Francisco Caracciolo, Pari",
+      "ml": "വിശുദ്ധ ഫ്രാൻസിസ് കരക്സിഒലൊ (വൈദികൻ)",
+      "id": "Santo Fransiskus Caracciolo, Imam",
+      "vi": "Thánh Phanxicô Caracciolo, Linh mục",
+      "ko": "성 프란치스코 카라크쇼로 (사제)",
+      "sw": "Mtakatifu Fransisko Caracciolo, Padri",
+      "hr": "Sveti Franjo Caracciolo, Prezbiter",
+      "ht": "Sen Franswa Caracciolo, Pè"
     }
   },
   {
@@ -2523,87 +3615,129 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Boniface, Évêque et Martyr",
       "pl": "Święty Bonifacy, Biskup i Męczennik",
       "de": "Hl. Bonifatius, Apostel der Deutschen",
-      "tl": "San Bonifacio, Obispo at Martir"
+      "tl": "San Bonifacio, Obispo at Martir, Apostol ng Alemanya",
+      "ml": "വിശുദ്ധ ബോണിഫസ് (മെത്രാനും രക്തസാക്ഷിയും, ജർമ്മനിയുടെ അപ്പസ്തോലൻ)",
+      "id": "Santo Bonifasius, Uskup dan Martir, Rasul Jerman",
+      "vi": "Thánh Bônifaciô, Giám mục và Tử đạo, Tông đồ nước Đức",
+      "ko": "성 보니파시오 (주교이며 순교자, 독일의 사도)",
+      "sw": "Mtakatifu Bonifasi, Askofu na Shahidi, Mtume wa Ujerumani",
+      "hr": "Sveti Bonifacije, Biskup i mučenik, apostol Njemačke",
+      "ht": "Sen Bonifas, Evèk ak Mati, Apòt Almay"
     }
   },
   {
     "feast_date": "06-06",
     "id": "martyrology-06-06",
-    "canonical_name": "Sanctus Andreas Kim Taegon et socii",
-    "category": "martir",
+    "canonical_name": "Sanctus Norbertus Xantensis",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Andrés Kim Taegŏn y compañeros mártires de Corea",
-      "en": "Saint Andrew Kim Taegŏn and Companions, Martyrs",
-      "pt": "Santo André Kim Taegon e companheiros",
-      "it": "Santi Andrea Kim Taegon e compagni",
-      "fr": "Saints André Kim Taegon et ses compagnons",
-      "pl": "Świętych Andrzeja Kim Taegon i Towarzyszy",
-      "de": "Hll. Andreas Kim Taegon und Gefährten",
-      "tl": "San Andres Kim Taegon at mga Kasamahan"
+      "es": "San Norberto de Xanten, Obispo",
+      "en": "Saint Norbert of Xanten, Bishop",
+      "pt": "São Norberto de Xanten, Bispo",
+      "it": "San Norberto di Xanten, Vescovo",
+      "fr": "Saint Norbert de Xanten, Évêque",
+      "pl": "Święty Norbert z Xanten, Biskup",
+      "de": "Hl. Norbert von Xanten, Bischof",
+      "tl": "San Norberto ng Xanten, Obispo",
+      "ml": "വിശുദ്ധ ക്സന്തെന് നോർബർട്ട് (മെത്രാൻ)",
+      "id": "Santo Norbertus dari Xanten, Uskup",
+      "vi": "Thánh Nobéctô thành Xanten, Giám mục",
+      "ko": "성 칸텐의 노르베르토 (주교)",
+      "sw": "Mtakatifu Norberto wa Xanten, Askofu",
+      "hr": "Sveti Norbert iz Xanten, Biskup",
+      "ht": "Sen Nòbè nan Xanten, Evèk"
     }
   },
   {
     "feast_date": "06-07",
     "id": "martyrology-06-07",
-    "canonical_name": "Sanctus Cosmas et Damianus",
-    "category": "martir",
+    "canonical_name": "Sanctus Robertus de Newminster",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Cosme y San Damián, Mártires",
-      "en": "Saints Cosmas and Damian, Martyrs",
-      "pt": "São Cosme e São Damião, Mártires",
-      "it": "Santi Cosma e Damiano, Martiri",
-      "fr": "Saints Côme et Damien, Martyrs",
-      "pl": "Świętych Kosmy i Damiana, Męczenników",
-      "de": "Hll. Kosmas und Damian, Märtyrer",
-      "tl": "San Cosme at San Damian, mga Martir"
+      "es": "San Roberto de Newminster, Abad",
+      "en": "Saint Robert of Newminster, Abbot",
+      "pt": "São Roberto de Newminster, Abade",
+      "it": "San Roberto di Newminster, Abate",
+      "fr": "Saint Robert de Newminster, Abbé",
+      "pl": "Święty Robert z Newminster, Opat",
+      "de": "Hl. Robert von Newminster, Abt",
+      "tl": "San Roberto ng Newminster, Abad",
+      "ml": "വിശുദ്ധ നെവ്മിന്സ്തെര് റോബർട്ട് (ആബട്ട്)",
+      "id": "Santo Robertus dari Newminster, Abas",
+      "vi": "Thánh Rôbéctô thành Newminster, Viện phụ",
+      "ko": "성 네민스텔의 로베르토 (아빠스)",
+      "sw": "Mtakatifu Roberto wa Newminster, Abati",
+      "hr": "Sveti Robert iz Newminster, Opat",
+      "ht": "Sen Robè nan Newminster, Abe"
     }
   },
   {
     "feast_date": "06-08",
     "id": "martyrology-06-08",
-    "canonical_name": "Sanctus Wenceslaus Bohemiae",
-    "category": "martir",
+    "canonical_name": "Sanctus Medardus Noviomensis",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Wenceslao, Mártir, Patrono de Bohemia",
-      "en": "Saint Wenceslaus, Martyr",
-      "pt": "São Venceslau, Mártir",
-      "it": "San Venceslao, Martire",
-      "fr": "Saint Venceslas, Martyr",
-      "pl": "Święty Wacław, Męczennik",
-      "de": "Hl. Wenzel von Böhmen, Märtyrer",
-      "tl": "San Wenceslao, Martir"
+      "es": "San Medardo de Noyon, Obispo",
+      "en": "Saint Medardo of Noyon, Bishop",
+      "pt": "São Medardo de Noyon, Bispo",
+      "it": "San Medardo di Noyon, Vescovo",
+      "fr": "Saint Medardo de Noyon, Évêque",
+      "pl": "Święty Medardo z Noyon, Biskup",
+      "de": "Hl. Medardo von Noyon, Bischof",
+      "tl": "San Medardo ng Noyon, Obispo",
+      "ml": "വിശുദ്ധ നൊയൊന് മെഡര്ഡൊ (മെത്രാൻ)",
+      "id": "Santo Medardo dari Noyon, Uskup",
+      "vi": "Thánh Medardo thành Noyon, Giám mục",
+      "ko": "성 노온의 메달도 (주교)",
+      "sw": "Mtakatifu Medardo wa Noyon, Askofu",
+      "hr": "Sveti Medardo iz Noyon, Biskup",
+      "ht": "Sen Medardo nan Noyon, Evèk"
     }
   },
   {
     "feast_date": "06-09",
     "id": "martyrology-06-09",
-    "canonical_name": "Sanctus Bruno Coloniensis",
+    "canonical_name": "Sanctus Columba de Iona",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Bruno, Fundador de los Cartujos",
-      "en": "Saint Bruno, Founder of the Carthusians",
-      "pt": "São Bruno, Fundador dos Cartuxos",
-      "it": "San Bruno, Fondatore dei Certosini",
-      "fr": "Saint Bruno, Fondateur des Chartreux",
-      "pl": "Święty Bruno z Kolonii, Założyciel Kartuzów",
-      "de": "Hl. Bruno von Köln, Ordensgründer",
-      "tl": "San Bruno, Tagapagtatag ng mga Kartuho"
+      "es": "San Columba de Iona (Colum Cille), Abad",
+      "en": "Saint Columba of Iona (Colum Cille), Abbot",
+      "pt": "São Columba de Iona (Colum Cille), Abade",
+      "it": "San Columba di Iona (Colum Cille), Abate",
+      "fr": "Saint Columba de Iona (Colum Cille), Abbé",
+      "pl": "Święty Columba z Iona (Colum Cille), Opat",
+      "de": "Hl. Columba von Iona (Colum Cille), Abt",
+      "tl": "San Columba ng Iona (Colum Cille), Abad",
+      "ml": "വിശുദ്ധ ഇഒന കൊലുമ്ബ (കൊളം കില്ലെ) (ആബട്ട്)",
+      "id": "Santo Columba dari Iona (Colum Cille), Abas",
+      "vi": "Thánh Columba thành Iona (Colum Cille), Viện phụ",
+      "ko": "성 요나의 코룸바 (콜룸 킬레) (아빠스)",
+      "sw": "Mtakatifu Columba wa Iona (Colum Cille), Abati",
+      "hr": "Sveti Columba iz Iona (Colum Cille), Opat",
+      "ht": "Sen Columba nan Iona (Colum Cille), Abe"
     }
   },
   {
     "feast_date": "06-10",
     "id": "martyrology-06-10",
-    "canonical_name": "Sanctus Dionysius Parisiensis",
-    "category": "martir",
+    "canonical_name": "Beata Diana de Andalo",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Dionisio de París, Obispo y Mártir",
-      "en": "Saint Denis of Paris, Bishop and Martyr",
-      "pt": "São Dionísio de Paris, Bispo e Mártir",
-      "it": "San Dionigi di Parigi, Vescovo e Martire",
-      "fr": "Saint Denis de Paris, Évêque et Martyr",
-      "pl": "Święty Dionizy z Paryża, Biskup i Męczennik",
-      "de": "Hl. Dionysius von Paris, Märtyrer",
-      "tl": "San Dionisio ng Paris, Obispo at Martir"
+      "es": "Beata Diana de Andalò, Virgen",
+      "en": "Blessed Diana of Andalò, Virgin",
+      "pt": "Beata Diana de Andalò, Virgem",
+      "it": "Beata Diana di Andalò, Vergine",
+      "fr": "Bienheureuse Diana de Andalò, Vierge",
+      "pl": "Błogosławiona Diana z Andalò, Dziewica",
+      "de": "Sel. Diana von Andalò, Jungfrau",
+      "tl": "Pinagpalang Diana ng Andalò, Birhen",
+      "ml": "വാഴ്ത്തപ്പെട്ട അന്ഡലൊ ഡിഅന (കന്യക)",
+      "id": "Beata Diana dari Andalò, Perawan",
+      "vi": "Chân phước Diana thành Andalò, Trinh nữ",
+      "ko": "복녀 안다로의 댜나 (동정녀)",
+      "sw": "Mwenye Heri Diana wa Andalò, Bikira",
+      "hr": "Blažena Diana iz Andalò, Djevica",
+      "ht": "Byenere Diana nan Andalò, Vyèj"
     }
   },
   {
@@ -2619,23 +3753,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Barnabé, Apôtre",
       "pl": "Święty Barnaba Apostoł",
       "de": "Hl. Barnabas, Apostel",
-      "tl": "San Bernabe, Apostol"
+      "tl": "San Bernabe, Apostol",
+      "ml": "വിശുദ്ധ ബർണബാസ് (അപ്പസ്തോലൻ)",
+      "id": "Santo Barnabas, Rasul",
+      "vi": "Thánh Banaba, Tông đồ",
+      "ko": "성 바르나바 (사도)",
+      "sw": "Mtakatifu Barnaba, Mtume",
+      "hr": "Sveti Barnaba, Apostol",
+      "ht": "Sen Banabe, Apòt"
     }
   },
   {
     "feast_date": "06-12",
     "id": "martyrology-06-12",
-    "canonical_name": "Sanctus Callistus I, Papa et Martyr",
-    "category": "martir",
+    "canonical_name": "Sanctus Ioannes a Sancto Facundo",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Calixto I, Papa y Mártir",
-      "en": "Saint Callistus I, Pope and Martyr",
-      "pt": "São Calixto I, Papa e Mártir",
-      "it": "San Callisto I, Papa e Martire",
-      "fr": "Saint Calixte Ier, Pape et Martyr",
-      "pl": "Święty Kalikst I, Papież i Męczennik",
-      "de": "Hl. Kallistus I., Papst und Märtyrer",
-      "tl": "San Calixto I, Papa at Martir"
+      "es": "San Juan de Sahagún, Presbítero",
+      "en": "Saint John of Sahagún, Priest",
+      "pt": "São João de Sahagún, Presbítero",
+      "it": "San Giovanni di Sahagún, Sacerdote",
+      "fr": "Saint Jean de Sahagún, Prêtre",
+      "pl": "Święty Jan z Sahagún, Prezbiter",
+      "de": "Hl. Johannes von Sahagún, Priester",
+      "tl": "San Juan ng Sahagún, Pari",
+      "ml": "വിശുദ്ധ സഹഗുന് യോഹന്നാൻ (വൈദികൻ)",
+      "id": "Santo Yohanes dari Sahagún, Imam",
+      "vi": "Thánh Gioan thành Sahagún, Linh mục",
+      "ko": "성 사아군의 요한 (사제)",
+      "sw": "Mtakatifu Yohane wa Sahagún, Padri",
+      "hr": "Sveti Ivan iz Sahagún, Prezbiter",
+      "ht": "Sen Jan nan Sahagún, Pè"
     }
   },
   {
@@ -2651,119 +3799,175 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Antoine de Padoue, Docteur",
       "pl": "Święty Antoni z Padwy, Doktor Kościoła",
       "de": "Hl. Antonius von Padua, Kirchenlehrer",
-      "tl": "San Antonio ng Padua, Pantas ng Simbahan"
+      "tl": "San Antonio ng Padua, Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ പാദുവായിലെ അന്തോണി (സഭാ വേദപാരംഗതൻ)",
+      "id": "Santo Antonius dari Padua, Pujangga Gereja",
+      "vi": "Thánh Antôn thành Pađôva, Tiến sĩ Hội Thánh",
+      "ko": "성 파도바의 안토니오 (교회 학자)",
+      "sw": "Mtakatifu Antoni wa Padua, Mwalimu wa Kanisa",
+      "hr": "Sveti Antun Padovanski, Crkveni naučitelj",
+      "ht": "Sen Antwàn Padou, Doktè Legliz la"
     }
   },
   {
     "feast_date": "06-14",
     "id": "martyrology-06-14",
-    "canonical_name": "Sanctus Paulus a Cruce",
+    "canonical_name": "Sanctus Eliseus, Propheta",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Pablo de la Cruz, Fundador de los Pasionistas",
-      "en": "Saint Paul of the Cross",
-      "pt": "São Paulo da Cruz",
-      "it": "San Paolo della Croce",
-      "fr": "Saint Paul de la Croix",
-      "pl": "Święty Paweł od Krzyża",
-      "de": "Hl. Paul vom Kreuz",
-      "tl": "San Pablo ng Krus"
+      "es": "San Eliseo, Profeta",
+      "en": "Saint Elisha, Prophet",
+      "pt": "São Eliseu, Profeta",
+      "it": "San Eliseo, Profeta",
+      "fr": "Saint Élisée, Prophète",
+      "pl": "Święty Elizeusz, Prorok",
+      "de": "Hl. Elisa, Prophet",
+      "tl": "San Eliseo, Propeta",
+      "ml": "വിശുദ്ധ ഏലീശാ (പ്രവാചകൻ)",
+      "id": "Santo Elisa, Nabi",
+      "vi": "Thánh Êlisêô, Ngôn sứ",
+      "ko": "성 엘리사 (예언자)",
+      "sw": "Mtakatifu Elisha, Nabii",
+      "hr": "Sveti Elizej, Prorok",
+      "ht": "Sen Elize, Pwofèt"
     }
   },
   {
     "feast_date": "06-15",
     "id": "martyrology-06-15",
-    "canonical_name": "Sanctus Antonius Maria Claret",
-    "category": "contemporaneo",
+    "canonical_name": "Sanctus Vitus Martyr",
+    "category": "martir",
     "titles": {
-      "es": "San Antonio María Claret, Obispo",
-      "en": "Saint Anthony Mary Claret, Bishop",
-      "pt": "Santo Antônio Maria Claret, Bispo",
-      "it": "Sant'Antonio Maria Claret, Vescovo",
-      "fr": "Saint Antoine-Marie Claret, Évêque",
-      "pl": "Święty Antoni Maria Claret, Biskup",
-      "de": "Hl. Antonius Maria Claret, Bischof",
-      "tl": "San Antonio Maria Claret, Obispo"
+      "es": "San Vito de Lucania, Mártir",
+      "en": "Saint Vito of Lucania, Martyr",
+      "pt": "São Vito de Lucania, Mártir",
+      "it": "San Vito di Lucania, Martire",
+      "fr": "Saint Vito de Lucania, Martyr",
+      "pl": "Święty Vito z Lucania, Męczennik",
+      "de": "Hl. Vito von Lucania, Märtyrer",
+      "tl": "San Vito ng Lucania, Martir",
+      "ml": "വിശുദ്ധ ലുകനിഅ വിതൊ (രക്തസാക്ഷി)",
+      "id": "Santo Vito dari Lucania, Martir",
+      "vi": "Thánh Vito thành Lucania, Tử đạo",
+      "ko": "성 루카냐의 비토 (순교자)",
+      "sw": "Mtakatifu Vito wa Lucania, Shahidi",
+      "hr": "Sveti Vito iz Lucania, Mučenik",
+      "ht": "Sen Vito nan Lucania, Mati"
     }
   },
   {
     "feast_date": "06-16",
     "id": "martyrology-06-16",
-    "canonical_name": "Sancta Elisabeth Portugalliae",
+    "canonical_name": "Sanctus Ioannes Franciscus Regis",
     "category": "contemporaneo",
     "titles": {
-      "es": "Santa Isabel de Portugal, Reina",
-      "en": "Saint Elizabeth of Portugal, Queen",
-      "pt": "Santa Isabel de Portugal, Rainha",
-      "it": "Sant'Elisabetta del Portogallo, Regina",
-      "fr": "Sainte Élisabeth de Portugal, Reine",
-      "pl": "Święta Elżbieta Portugalska, Królowa",
-      "de": "Hl. Elisabeth von Portugal, Königin",
-      "tl": "Santa Isabel ng Portugal, Reyna"
+      "es": "San Juan Francisco Regis, Presbítero",
+      "en": "Saint John Francis Regis, Priest",
+      "pt": "São João Francisco Regis, Presbítero",
+      "it": "San Giovanni Francesco Regis, Sacerdote",
+      "fr": "Saint Jean François Regis, Prêtre",
+      "pl": "Święty Jan Franciszek Regis, Prezbiter",
+      "de": "Hl. Johannes Franz Regis, Priester",
+      "tl": "San Juan Francisco Regis, Pari",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ ഫ്രാൻസിസ് രെജിസ് (വൈദികൻ)",
+      "id": "Santo Yohanes Fransiskus Regis, Imam",
+      "vi": "Thánh Gioan Phanxicô Regis, Linh mục",
+      "ko": "성 요한 프란치스코 레지스 (사제)",
+      "sw": "Mtakatifu Yohane Fransisko Regis, Padri",
+      "hr": "Sveti Ivan Franjo Regis, Prezbiter",
+      "ht": "Sen Jan Franswa Regis, Pè"
     }
   },
   {
     "feast_date": "06-17",
     "id": "martyrology-06-17",
-    "canonical_name": "Sanctus Columba",
+    "canonical_name": "Sanctus Rainerius Pisanus",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Columba",
-      "en": "Saint Columba",
-      "pt": "São Columba",
-      "it": "San Colomba",
-      "fr": "Saint Colomba",
-      "pl": "Święty Kolumba",
-      "de": "Hl. Columban",
-      "tl": "San Columba"
+      "es": "San Raniero de Pisa, Confesor",
+      "en": "Saint Raniero of Pisa, Confessor",
+      "pt": "São Raniero de Pisa, Confessor",
+      "it": "San Raniero di Pisa, Confessore",
+      "fr": "Saint Raniero de Pisa, Confesseur",
+      "pl": "Święty Raniero z Pisa, Wyznawca",
+      "de": "Hl. Raniero von Pisa, Bekenner",
+      "tl": "San Raniero ng Pisa, Kompesor",
+      "ml": "വിശുദ്ധ പിസ രനിഎരൊ (വിശ്വാസപ്രഖ്യാപകൻ)",
+      "id": "Santo Raniero dari Pisa, Pengaku Iman",
+      "vi": "Thánh Raniero thành Pisa, Hiển tu",
+      "ko": "성 피사의 라녜로 (증거자)",
+      "sw": "Mtakatifu Raniero wa Pisa, Mungama Imani",
+      "hr": "Sveti Raniero iz Pisa, Ispovjedalac",
+      "ht": "Sen Raniero nan Pisa, Konfesè"
     }
   },
   {
     "feast_date": "06-18",
     "id": "martyrology-06-18",
-    "canonical_name": "Sancta Perpetua",
-    "category": "martir",
+    "canonical_name": "Sanctus Gregorius Barbarigo",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santa Perpetua",
-      "en": "Saint Perpetua",
-      "pt": "Santa Perpétua",
-      "it": "Santa Perpetua",
-      "fr": "Sainte Perpétue",
-      "pl": "Święta Perpetua",
-      "de": "Hl. Perpetua",
-      "tl": "Santa Perpetua"
+      "es": "San Gregorio Barbarigo, Obispo",
+      "en": "Saint Gregory Barbarigo, Bishop",
+      "pt": "São Gregório Barbarigo, Bispo",
+      "it": "San Gregorio Barbarigo, Vescovo",
+      "fr": "Saint Grégoire Barbarigo, Évêque",
+      "pl": "Święty Grzegorz Barbarigo, Biskup",
+      "de": "Hl. Gregor Barbarigo, Bischof",
+      "tl": "San Gregorio Barbarigo, Obispo",
+      "ml": "വിശുദ്ധ ഗ്രിഗോറിയോസ് ബര്ബരിഗൊ (മെത്രാൻ)",
+      "id": "Santo Gregorius Barbarigo, Uskup",
+      "vi": "Thánh Grêgôriô Barbarigo, Giám mục",
+      "ko": "성 그레고리오 발바리고 (주교)",
+      "sw": "Mtakatifu Gregori Barbarigo, Askofu",
+      "hr": "Sveti Grgur Barbarigo, Biskup",
+      "ht": "Sen Gregwa Barbarigo, Evèk"
     }
   },
   {
     "feast_date": "06-19",
     "id": "martyrology-06-19",
-    "canonical_name": "Sanctus Cyrillus",
-    "category": "doctor",
+    "canonical_name": "Sancta Iuliana Falconieri",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Cirilo",
-      "en": "Saint Cyril",
-      "pt": "São Cirilo",
-      "it": "San Cirillo",
-      "fr": "Saint Cyrille",
-      "pl": "Święty Cyryl",
-      "de": "Hl. Cyrill",
-      "tl": "San Cirilo"
+      "es": "Santa Juliana Falconieri, Virgen",
+      "en": "Saint Juliana Falconieri, Virgin",
+      "pt": "Santa Juliana Falconieri, Virgem",
+      "it": "Santa Juliana Falconieri, Vergine",
+      "fr": "Sainte Juliana Falconieri, Vierge",
+      "pl": "Święta Juliana Falconieri, Dziewica",
+      "de": "Hl. Juliana Falconieri, Jungfrau",
+      "tl": "Santa Juliana Falconieri, Birhen",
+      "ml": "വിശുദ്ധ ഹുലിഅന ഫല്കൊനിഎരി (കന്യക)",
+      "id": "Santa Juliana Falconieri, Perawan",
+      "vi": "Thánh nữ Juliana Falconieri, Trinh nữ",
+      "ko": "성녀 후랴나 팔코녜리 (동정녀)",
+      "sw": "Mtakatifu Juliana Falconieri, Bikira",
+      "hr": "Sveta Juliana Falconieri, Djevica",
+      "ht": "Sent Juliana Falconieri, Vyèj"
     }
   },
   {
     "feast_date": "06-20",
     "id": "martyrology-06-20",
-    "canonical_name": "Sanctus Gregorius",
-    "category": "doctor",
+    "canonical_name": "Sanctus Silverius, Papa",
+    "category": "martir",
     "titles": {
-      "es": "San Gregorio Magno",
-      "en": "Saint Gregory the Great",
-      "pt": "São Gregório Magno",
-      "it": "San Gregorio Magno",
-      "fr": "Saint Grégoire le Grand",
-      "pl": "Święty Grzegorz Wielki",
-      "de": "Hl. Gregor der Große",
-      "tl": "San Gregorio Dakila"
+      "es": "San Silverio, Papa y Mártir",
+      "en": "Saint Silverio, Pope and Martyr",
+      "pt": "São Silverio, Papa e Mártir",
+      "it": "San Silverio, Papa e Martire",
+      "fr": "Saint Silverio, Pape et Martyr",
+      "pl": "Święty Silverio, Papież i Męczennik",
+      "de": "Hl. Silverio, Papst und Märtyrer",
+      "tl": "San Silverio, Papa at Martir",
+      "ml": "വിശുദ്ധ സില്വെരിഒ (മാർപ്പാപ്പയും രക്തസാക്ഷിയും)",
+      "id": "Santo Silverio, Paus dan Martir",
+      "vi": "Thánh Silverio, Giáo hoàng và Tử đạo",
+      "ko": "성 실베료 (교황이며 순교자)",
+      "sw": "Mtakatifu Silverio, Papa na Shahidi",
+      "hr": "Sveti Silverio, Papa i mučenik",
+      "ht": "Sen Silverio, Pap ak Mati"
     }
   },
   {
@@ -2779,39 +3983,60 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Louis de Gonzague",
       "pl": "Święty Alojzy Gonzaga",
       "de": "Hl. Aloisius von Gonzaga",
-      "tl": "San Luis Gonzaga"
+      "tl": "San Luis Gonzaga",
+      "ml": "വിശുദ്ധ ലൂയിസ് ഗൊന്സഗ",
+      "id": "Santo Lodewijk Gonzaga",
+      "vi": "Thánh Luy Gonzaga",
+      "ko": "성 루도비코 곤자가",
+      "sw": "Mtakatifu Luwis Gonzaga",
+      "hr": "Sveti Ljudevit Gonzaga",
+      "ht": "Sen Lwi Gonzaga"
     }
   },
   {
     "feast_date": "06-22",
     "id": "martyrology-06-22",
-    "canonical_name": "Sanctus Beda Venerabilis",
-    "category": "doctor",
+    "canonical_name": "Sanctus Paulinus Nolanus",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Beda el Venerable",
-      "en": "Saint Bede the Venerable",
-      "pt": "São Beda, o Venerável",
-      "it": "San Beda il Venerabile",
-      "fr": "Saint Bède le Vénérable",
-      "pl": "Święty Beda Czcigodny",
-      "de": "Hl. Beda der Ehrwürdige",
-      "tl": "San Beda ang Kagalang-galang"
+      "es": "San Paulino de Nola, Obispo",
+      "en": "Saint Paulinus of Nola, Bishop",
+      "pt": "São Paulino de Nola, Bispo",
+      "it": "San Paolino di Nola, Vescovo",
+      "fr": "Saint Paulin de Nole, Évêque",
+      "pl": "Święty Paulin z Noli, Biskup",
+      "de": "Hl. Paulinus von Nola, Bischof",
+      "tl": "San Paulino ng Nola, Obispo",
+      "ml": "വിശുദ്ധ നോളയിലെ പൗളിനസ് (മെത്രാൻ)",
+      "id": "Santo Paulinus dari Nola, Uskup",
+      "vi": "Thánh Paulinô Nola, Giám mục",
+      "ko": "성 놀라의 바울리노 (주교)",
+      "sw": "Mtakatifu Paulino wa Nola, Askofu",
+      "hr": "Sveti Paulin Nolanski, Biskup",
+      "ht": "Sen Polen Nola, Evèk"
     }
   },
   {
     "feast_date": "06-23",
     "id": "martyrology-06-23",
-    "canonical_name": "Sanctus Thomas Morus",
-    "category": "martir",
+    "canonical_name": "Sanctus Iosephus Cafasso",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santo Tomás Moro",
-      "en": "Saint Thomas More",
-      "pt": "São Tomás More",
-      "it": "San Tommaso Moro",
-      "fr": "Saint Thomas More",
-      "pl": "Święty Tomasz More",
-      "de": "Hl. Thomas Morus",
-      "tl": "Santo Tomas More"
+      "es": "San José Cafasso, Presbítero",
+      "en": "Saint Joseph Cafasso, Priest",
+      "pt": "São José Cafasso, Presbítero",
+      "it": "San Giuseppe Cafasso, Sacerdote",
+      "fr": "Saint Joseph Cafasso, Prêtre",
+      "pl": "Święty Józef Cafasso, Prezbiter",
+      "de": "Hl. Josef Cafasso, Priester",
+      "tl": "San Jose Cafasso, Pari",
+      "ml": "വിശുദ്ധ യൗസേപ്പ് കഫസൊ (വൈദികൻ)",
+      "id": "Santo Yosef Cafasso, Imam",
+      "vi": "Thánh Giuse Cafasso, Linh mục",
+      "ko": "성 요셉 카파소 (사제)",
+      "sw": "Mtakatifu Yosefu Cafasso, Padri",
+      "hr": "Sveti Josip Cafasso, Prezbiter",
+      "ht": "Sen Jozèf Cafasso, Pè"
     }
   },
   {
@@ -2827,39 +4052,60 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Nativité de Saint Jean-Baptiste",
       "pl": "Narodzenie Świętego Jana Chrzciciela",
       "de": "Geburt des Hl. Johannes des Täufers",
-      "tl": "Kapanganakan ni San Juan Bautista"
+      "tl": "Kapanganakan ni San Juan Bautista",
+      "ml": "വിശുദ്ധ സ്നാപക യോഹന്നാന്റെ ജനന തിരുനാൾ",
+      "id": "Hari Raya Kelahiran Santo Yohanes Pembaptis",
+      "vi": "Lễ Sinh Nhật Thánh Gioan Tẩy Giả",
+      "ko": "성 요한 세례자 탄생 대축일",
+      "sw": "Kuzaliwa kwa Mtakatifu Yohane Mbatizaji",
+      "hr": "Rođenje Svetog Ivana Krstitelja",
+      "ht": "Nesans Sen Jan Batis"
     }
   },
   {
     "feast_date": "06-25",
     "id": "martyrology-06-25",
-    "canonical_name": "Sanctus Ioannes Fisher",
-    "category": "martir",
+    "canonical_name": "Sanctus Gulielmus a Monte Virginis",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Juan Fisher",
-      "en": "Saint John Fisher",
-      "pt": "São João Fisher",
-      "it": "San Giovanni Fisher",
-      "fr": "Saint Jean Fisher",
-      "pl": "Święty Jan Fisher",
-      "de": "Hl. Johannes Fisher",
-      "tl": "San Juan Fisher"
+      "es": "San Guillermo de Vercelli, Abad",
+      "en": "Saint William of Vercelli, Abbot",
+      "pt": "São Guilherme de Vercelli, Abade",
+      "it": "San Guglielmo di Vercelli, Abate",
+      "fr": "Saint Guillaume de Vercelli, Abbé",
+      "pl": "Święty Wilhelm z Vercelli, Opat",
+      "de": "Hl. Wilhelm von Vercelli, Abt",
+      "tl": "San Guillermo ng Vercelli, Abad",
+      "ml": "വിശുദ്ധ വെര്സെയി വില്യം (ആബട്ട്)",
+      "id": "Santo Willem dari Vercelli, Abas",
+      "vi": "Thánh Guilielmô thành Vercelli, Viện phụ",
+      "ko": "성 벨셀리의 굴리엘모 (아빠스)",
+      "sw": "Mtakatifu Wiliamu wa Vercelli, Abati",
+      "hr": "Sveti Vilim iz Vercelli, Opat",
+      "ht": "Sen Giyòm nan Vercelli, Abe"
     }
   },
   {
     "feast_date": "06-26",
     "id": "martyrology-06-26",
-    "canonical_name": "Sancta Maria Goretti",
-    "category": "martir",
+    "canonical_name": "Sanctus Iosephmaria Escriva",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santa María Goretti",
-      "en": "Saint Maria Goretti",
-      "pt": "Santa Maria Goretti",
-      "it": "Santa Maria Goretti",
-      "fr": "Sainte Maria Goretti",
-      "pl": "Święta Maria Goretti",
-      "de": "Hl. Maria Goretti",
-      "tl": "Santa Maria Goretti"
+      "es": "San Josemaría Escrivá de Balaguer, Presbítero",
+      "en": "Saint Josemaría Escrivá of Balaguer, Priest",
+      "pt": "São Josemaría Escrivá de Balaguer, Presbítero",
+      "it": "San Josemaría Escrivá di Balaguer, Sacerdote",
+      "fr": "Saint Josemaría Escrivá de Balaguer, Prêtre",
+      "pl": "Święty Josemaría Escrivá z Balaguer, Prezbiter",
+      "de": "Hl. Josemaría Escrivá von Balaguer, Priester",
+      "tl": "San Josemaría Escrivá ng Balaguer, Pari",
+      "ml": "വിശുദ്ധ ബലഗുഎര് ഹൊസെമരിഅ എസ്ക്രിവ (വൈദികൻ)",
+      "id": "Santo Josemaría Escrivá dari Balaguer, Imam",
+      "vi": "Thánh Josemaría Escrivá thành Balaguer, Linh mục",
+      "ko": "성 바라겔의 호세마랴 에스크리바 (사제)",
+      "sw": "Mtakatifu Josemaría Escrivá wa Balaguer, Padri",
+      "hr": "Sveti Josemaría Escrivá iz Balaguer, Prezbiter",
+      "ht": "Sen Josemaría Escrivá nan Balaguer, Pè"
     }
   },
   {
@@ -2875,7 +4121,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Notre-Dame du Perpétuel Secours",
       "pl": "Matki Bożej Nieustającej Pomocy",
       "de": "Mutter von der immerwährenden Hilfe",
-      "tl": "Mahal na Birhen ng Laging Saklolo"
+      "tl": "Mahal na Birhen ng Laging Saklolo",
+      "ml": "നിത്യസഹായ മാതാവ്",
+      "id": "Santa Perawan Maria Bunda Penolong Abadi",
+      "vi": "Đức Mẹ Hằng Cứu Giúp",
+      "ko": "영원한 도움의 성모",
+      "sw": "Bikira Maria wa Msaada wa Daima",
+      "hr": "Gospa od Neprestane Pomoći",
+      "ht": "Nòtredam Pèpetyèl Sekou"
     }
   },
   {
@@ -2891,7 +4144,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Irénée de Lyon, Évêque et Docteur",
       "pl": "Święty Ireneusz z Lyonu, Biskup i Doktor Kościoła",
       "de": "Hl. Irenäus von Lyon, Bischof und Kirchenlehrer",
-      "tl": "San Ireneo ng Lyon, Obispo at Pantas"
+      "tl": "San Ireneo ng Lyon, Obispo, Martir at Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ ലിയോണിലെ ഇറേനിയോസ് (മെത്രാനും രക്തസാക്ഷിയും വേദപാരംഗതനും)",
+      "id": "Santo Ireneus dari Lyon, Uskup, Martir, dan Pujangga Gereja",
+      "vi": "Thánh Irênê thành Lyon, Giám mục, Tử đạo và Tiến sĩ Hội Thánh",
+      "ko": "성 리옹의 이레네오 (주교이며 순교자, 교회 학자)",
+      "sw": "Mtakatifu Ireneo wa Lyon, Askofu, Shahidi na Mwalimu wa Kanisa",
+      "hr": "Sveti Irenej Lionski, Biskup, mučenik i crkveni naučitelj",
+      "ht": "Sen Irene Lyon, Evèk, Mati ak Doktè Legliz la"
     }
   },
   {
@@ -2907,55 +4167,83 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Solennité des Saints Pierre et Paul, Apôtres",
       "pl": "Uroczystość Świętych Apostołów Piotra i Pawła",
       "de": "Hochfest der Apostel Petrus und Paulus",
-      "tl": "Dakilang Kapistahan nina San Pedro at San Pablo, mga Apostol"
+      "tl": "Dakilang Kapistahan nina San Pedro at San Pablo, mga Apostol",
+      "ml": "വിശുദ്ധ പത്രോസ്, പൗലോസ് ശ്ലീഹന്മാരുടെ തിരുനാൾ",
+      "id": "Hari Raya Santo Petrus dan Paulus, Rasul",
+      "vi": "Lễ Trọng Hai Thánh Tông Đồ Phêrô và Phaolô",
+      "ko": "성 베드로와 성 바오로 사도 대축일",
+      "sw": "Sherehe ya Watakatifu Petro na Paulo, Mitume",
+      "hr": "Svetkovina Svetih Petra i Pavla, apostola",
+      "ht": "Solanite Sen Pyè ak Sen Pòl, Apòt yo"
     }
   },
   {
     "feast_date": "06-30",
     "id": "martyrology-06-30",
-    "canonical_name": "Sanctus Camillus de Lellis",
-    "category": "contemporaneo",
+    "canonical_name": "Sancti Protomartyres Sanctae Romanae Ecclesiae",
+    "category": "martir",
     "titles": {
-      "es": "San Camilo de Lelis",
-      "en": "Saint Camillus de Lellis",
-      "pt": "São Camilo de Léllis",
-      "it": "San Camillo de Lellis",
-      "fr": "Saint Camille de Lellis",
-      "pl": "Święty Kamil de Lellis",
-      "de": "Hl. Kamillus von Lellis",
-      "tl": "San Camilo de Lellis"
+      "es": "Santos Protomártires de la Iglesia Romana",
+      "en": "First Martyrs of the Holy Roman Church",
+      "pt": "Santos Protomártires da Igreja de Roma",
+      "it": "Santi Protomartiri della Chiesa Romana",
+      "fr": "Saints Protomartyrs de l’Église de Rome",
+      "pl": "Święci Pierwsi Męczennicy Kościoła Rzymskiego",
+      "de": "Erste Märtyrer der Kirche von Rom",
+      "tl": "Mga Unang Martir ng Simbahan ng Roma",
+      "ml": "റോമാ സഭയിലെ ആദ്യ രക്തസാക്ഷികൾ",
+      "id": "Para Martir Pertama Gereja Roma",
+      "vi": "Các Thánh Tử Đạo Tiên Khởi Của Giáo Hội Rôma",
+      "ko": "로마 교회의 첫 순교자들",
+      "sw": "Mashahidi wa Kwanza wa Kanisa la Roma",
+      "hr": "Prvomučenici Rimske Crkve",
+      "ht": "Premye Mati Legliz Ròm yo"
     }
   },
   {
     "feast_date": "07-01",
     "id": "martyrology-07-01",
-    "canonical_name": "Sanctus Bonaventura",
-    "category": "doctor",
+    "canonical_name": "Sanctus Iuniperus Serra",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Buenaventura, Obispo y Doctor",
-      "en": "Saint Bonaventure, Bishop and Doctor",
-      "pt": "São Boaventura, Bispo e Doutor",
-      "it": "San Bonaventura, Dottore",
-      "fr": "Saint Bonaventure, Docteur",
-      "pl": "Święty Bonawentura, Doktor Kościoła",
-      "de": "Hl. Bonaventura, Kirchenlehrer",
-      "tl": "San Buenaventura, Pantas ng Simbahan"
+      "es": "San Junípero Serra, Presbítero",
+      "en": "Saint Junípero Serra, Priest",
+      "pt": "São Junípero Serra, Presbítero",
+      "it": "San Junípero Serra, Sacerdote",
+      "fr": "Saint Junípero Serra, Prêtre",
+      "pl": "Święty Junípero Serra, Prezbiter",
+      "de": "Hl. Junípero Serra, Priester",
+      "tl": "San Junípero Serra, Pari",
+      "ml": "വിശുദ്ധ ഹുനിപെരൊ സെര (വൈദികൻ)",
+      "id": "Santo Junípero Serra, Imam",
+      "vi": "Thánh Junípero Serra, Linh mục",
+      "ko": "성 후니페로 셀라 (사제)",
+      "sw": "Mtakatifu Junípero Serra, Padri",
+      "hr": "Sveti Junípero Serra, Prezbiter",
+      "ht": "Sen Junípero Serra, Pè"
     }
   },
   {
     "feast_date": "07-02",
     "id": "martyrology-07-02",
-    "canonical_name": "Sanctus Apollinaris",
-    "category": "martir",
+    "canonical_name": "Sanctus Bernardinus Realino",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Apolinar de Rávena",
-      "en": "Saint Apollinaris of Ravenna",
-      "pt": "São Apolinário de Ravena",
-      "it": "Sant'Apollinare di Ravenna",
-      "fr": "Saint Apollinaire de Ravenne",
-      "pl": "Święty Apolinary z Rawenny",
-      "de": "Hl. Apollinaris von Ravenna",
-      "tl": "San Apolinar ng Ravenna"
+      "es": "San Bernardino Realino, Presbítero",
+      "en": "Saint Bernardine Realino, Priest",
+      "pt": "São Bernardino Realino, Presbítero",
+      "it": "San Bernardino Realino, Sacerdote",
+      "fr": "Saint Bernardin Realino, Prêtre",
+      "pl": "Święty Bernardyn Realino, Prezbiter",
+      "de": "Hl. Bernhardin Realino, Priester",
+      "tl": "San Bernardino Realino, Pari",
+      "ml": "വിശുദ്ധ ബെർണാർഡിനോ രെഅലിനൊ (വൈദികൻ)",
+      "id": "Santo Bernardinus Realino, Imam",
+      "vi": "Thánh Bênađinô Realino, Linh mục",
+      "ko": "성 베르나르디노 레아리노 (사제)",
+      "sw": "Mtakatifu Bernardino Realino, Padri",
+      "hr": "Sveti Bernardin Realino, Prezbiter",
+      "ht": "Sen Bènadino Realino, Pè"
     }
   },
   {
@@ -2971,119 +4259,175 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Thomas, Apôtre",
       "pl": "Święty Tomasz Apostoł",
       "de": "Hl. Thomas, Apostel",
-      "tl": "Santo Tomas, Apostol"
+      "tl": "Santo Tomas, Apostol",
+      "ml": "വിശുദ്ധ തോമാസ് (അപ്പസ്തോലൻ)",
+      "id": "Santo Tomas, Rasul",
+      "vi": "Thánh Tôma, Tông đồ",
+      "ko": "성 토마스 (사도)",
+      "sw": "Mtakatifu Toma, Mtume",
+      "hr": "Sveti Toma, Apostol",
+      "ht": "Sen Toma, Apòt"
     }
   },
   {
     "feast_date": "07-04",
     "id": "martyrology-07-04",
-    "canonical_name": "Sanctus Laurentius de Brundusio",
-    "category": "doctor",
+    "canonical_name": "Sanctus Udalricus Augustanus",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Lorenzo de Brindisi",
-      "en": "Saint Lawrence of Brindisi",
-      "pt": "São Lourenço de Brindisi",
-      "it": "San Lorenzo da Brindisi",
-      "fr": "Saint Laurent de Brindisi",
-      "pl": "Święty Wawrzyniec z Brindisi",
-      "de": "Hl. Laurentius von Brindisi",
-      "tl": "San Lorenzo ng Brindisi"
+      "es": "San Ulrico de Augsburgo, Obispo",
+      "en": "Saint Ulrico of Augsburgo, Bishop",
+      "pt": "São Ulrico de Augsburgo, Bispo",
+      "it": "San Ulrico di Augsburgo, Vescovo",
+      "fr": "Saint Ulrico de Augsburgo, Évêque",
+      "pl": "Święty Ulrico z Augsburgo, Biskup",
+      "de": "Hl. Ulrico von Augsburgo, Bischof",
+      "tl": "San Ulrico ng Augsburgo, Obispo",
+      "ml": "വിശുദ്ധ അഉഗ്സ്ബുര്ഗൊ ഉല്രികൊ (മെത്രാൻ)",
+      "id": "Santo Ulrico dari Augsburgo, Uskup",
+      "vi": "Thánh Ulrico thành Augsburgo, Giám mục",
+      "ko": "성 아우그스불고의 울리코 (주교)",
+      "sw": "Mtakatifu Ulrico wa Augsburgo, Askofu",
+      "hr": "Sveti Ulrico iz Augsburgo, Biskup",
+      "ht": "Sen Ulrico nan Augsburgo, Evèk"
     }
   },
   {
     "feast_date": "07-05",
     "id": "martyrology-07-05",
-    "canonical_name": "Sancta Christiana",
+    "canonical_name": "Sanctus Athanasius Athonita",
     "category": "contemporaneo",
     "titles": {
-      "es": "Santa Cristina",
-      "en": "Saint Christina",
-      "pt": "Santa Cristina",
-      "it": "Santa Cristina",
-      "fr": "Sainte Christine",
-      "pl": "Święta Krystyna",
-      "de": "Hl. Christina",
-      "tl": "Santa Cristina"
+      "es": "San Atanasio de Athos, Abad",
+      "en": "Saint Athanasius of Athos, Abbot",
+      "pt": "São Atanásio de Athos, Abade",
+      "it": "San Atanasio di Athos, Abate",
+      "fr": "Saint Athanase de Athos, Abbé",
+      "pl": "Święty Atanazy z Athos, Opat",
+      "de": "Hl. Athanasius von Athos, Abt",
+      "tl": "San Atanasio ng Athos, Abad",
+      "ml": "വിശുദ്ധ അതൊസ് അത്തനാസിയോസ് (ആബട്ട്)",
+      "id": "Santo Atanasius dari Athos, Abas",
+      "vi": "Thánh Athanasiô thành Athos, Viện phụ",
+      "ko": "성 아토스의 아타나시오 (아빠스)",
+      "sw": "Mtakatifu Atanasi wa Athos, Abati",
+      "hr": "Sveti Atanazije iz Athos, Opat",
+      "ht": "Sen Atanaz nan Athos, Abe"
     }
   },
   {
     "feast_date": "07-06",
     "id": "martyrology-07-06",
-    "canonical_name": "Sanctus Ioannes Maria Vianney",
+    "canonical_name": "Sanctus Sisoes Magnus",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Juan María Vianney (Santo Cura de Ars)",
-      "en": "Saint John Vianney (Cure of Ars)",
-      "pt": "São João Maria Vianney (Cura d'Ars)",
-      "it": "San Giovanni Maria Vianney (Curato d'Ars)",
-      "fr": "Saint Jean-Marie Vianney (Curé d'Ars)",
-      "pl": "Święty Jan Maria Vianney (Proboszcz z Ars)",
-      "de": "Hl. Johannes Maria Vianney (Pfarrer von Ars)",
-      "tl": "San Juan Maria Vianney (Kura ng Ars)"
+      "es": "San Sisóes el Grande, Ermitaño",
+      "en": "Saint Sisóes the Great, Hermit",
+      "pt": "São Sisóes o Grande, Eremita",
+      "it": "San Sisóes il Grande, Eremita",
+      "fr": "Saint Sisóes le Grand, Ermite",
+      "pl": "Święty Sisóes Wielki, Pustelnik",
+      "de": "Hl. Sisóes der Große, Einsiedler",
+      "tl": "San Sisóes Dakila, Ermitanyo",
+      "ml": "വിശുദ്ധ സിസൊഎസ് മഹാനായ (തപസ്വി)",
+      "id": "Santo Sisóes Agung, Pertapa",
+      "vi": "Thánh Sisóes Cả, Ẩn sĩ",
+      "ko": "성 대 시소에스 (은수자)",
+      "sw": "Mtakatifu Sisóes Mkuu, Mkaapweke",
+      "hr": "Sveti Sisóes Veliki, Pustinjak",
+      "ht": "Sen Sisóes Gran, Èmit"
     }
   },
   {
     "feast_date": "07-07",
     "id": "martyrology-07-07",
-    "canonical_name": "Sanctus Sixtus II et socii",
+    "canonical_name": "Beatus Petrus To Rot",
     "category": "martir",
     "titles": {
-      "es": "San Sixto II, Papa, y compañeros mártires",
-      "en": "Saint Sixtus II, Pope, and Companions",
-      "pt": "São Sisto II, Papa, e companheiros",
-      "it": "San Sisto II, Papa, e compagni",
-      "fr": "Saint Sixte II, Pape, et ses compagnons",
-      "pl": "Świętych Sykstusa II, Papieża, i Towarzyszy",
-      "de": "Hll. Sixtus II., Papst, und Gefährten",
-      "tl": "San Sixto II, Papa, at mga Kasamahan"
+      "es": "Beato Pedro To Rot, Mártir",
+      "en": "Blessed Peter To Rot, Martyr",
+      "pt": "Beato Pedro To Rot, Mártir",
+      "it": "Beato Pietro To Rot, Martire",
+      "fr": "Bienheureux Pierre To Rot, Martyr",
+      "pl": "Błogosławiony Piotr To Rot, Męczennik",
+      "de": "Sel. Petrus To Rot, Märtyrer",
+      "tl": "Pinagpalang Pedro To Rot, Martir",
+      "ml": "വാഴ്ത്തപ്പെട്ട പത്രോസ് തൊ രൊത് (രക്തസാക്ഷി)",
+      "id": "Beato Petrus To Rot, Martir",
+      "vi": "Chân phước Phêrô To Rot, Tử đạo",
+      "ko": "복자 베드로 토 로트 (순교자)",
+      "sw": "Mwenye Heri Petro To Rot, Shahidi",
+      "hr": "Blaženi Petar To Rot, Mučenik",
+      "ht": "Byenere Pyè To Rot, Mati"
     }
   },
   {
     "feast_date": "07-08",
     "id": "martyrology-07-08",
-    "canonical_name": "Sanctus Cajetanus Thienaeus",
-    "category": "contemporaneo",
+    "canonical_name": "Sancti Aquila et Priscilla",
+    "category": "apostol",
     "titles": {
-      "es": "San Cayetano de Thiene",
-      "en": "Saint Cajetan of Thiene",
-      "pt": "São Caetano de Thiene",
-      "it": "San Gaetano da Thiene",
-      "fr": "Saint Gaëtan de Thienne",
-      "pl": "Święty Kajetan z Thiene",
-      "de": "Hl. Kajetan von Thiene",
-      "tl": "San Cayetano ng Thiene"
+      "es": "Santos Áquila y Priscila, Esposos",
+      "en": "Saints Áquila and Priscila, Married Couple",
+      "pt": "Santos Áquila e Priscila, Esposos",
+      "it": "Santi Áquila e Priscila, Sposi",
+      "fr": "Saints Áquila et Priscila, Époux",
+      "pl": "Święci Áquila i Priscila, Małżonkowie",
+      "de": "Hll. Áquila und Priscila, Eheleute",
+      "tl": "Mga Banal na Áquila at Priscila, Mag-asawa",
+      "ml": "വിശുദ്ധ അക്വില & പ്രിസ്സില (ദമ്പതികൾ)",
+      "id": "Para Santo Áquila dan Priscila, Pasangan Suami Istri",
+      "vi": "Các Thánh Áquila và Priscila, Đôi bạn hôn nhân",
+      "ko": "성 아키라와 프리스시라 (부부)",
+      "sw": "Watakatifu Áquila na Priscila, Wanandoa",
+      "hr": "Sveti Áquila i Priscila, Supružnici",
+      "ht": "Sen Áquila ak Priscila, Marye yo"
     }
   },
   {
     "feast_date": "07-09",
     "id": "martyrology-07-09",
-    "canonical_name": "Sancta Teresia Benedicta a Cruce (Edith Stein)",
+    "canonical_name": "Sancti Augustinus Zhao Rong et Socii",
     "category": "martir",
     "titles": {
-      "es": "Santa Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa",
-      "en": "Saint Teresa Benedicta of the Cross (Edith Stein)",
-      "pt": "Santa Teresa Benedita da Cruz (Edith Stein)",
-      "it": "Santa Teresa Benedetta della Croce (Edith Stein)",
-      "fr": "Sainte Thérèse-Bénédicte de la Croix (Edith Stein)",
-      "pl": "Święta Teresa Benedykta od Krzyża (Edyta Stein)",
-      "de": "Hl. Teresia Benedicta vom Kreuz (Edith Stein)",
-      "tl": "Santa Teresa Benedicta ng Krus (Edith Stein)"
+      "es": "Santos Agustín Zhao Rong y compañeros mártires de China",
+      "en": "Saints Augustine Zhao Rong and Companions, Martyrs (of China)",
+      "pt": "Santos Agostinho Zhao Rong e companheiros mártires (da China)",
+      "it": "Santi Agostino Zhao Rong e compagni martiri (della Cina)",
+      "fr": "Saints Augustin Zhao Rong et ses compagnons martyrs (de Chine)",
+      "pl": "Święci Augustyn Zhao Rong i Towarzysze, Męczennicy (z Chin)",
+      "de": "Hll. Augustinus Zhao Rong und Gefährten, Märtyrer (aus China)",
+      "tl": "Mga Banal na Agustin Zhao Rong at mga Kasamahang Martir (ng Tsina)",
+      "ml": "വിശുദ്ധ ചൈനയിലെ അഗസ്റ്റിൻ സ്ഹഒ രൊന്ഗ്യും സഹരക്തസാക്ഷികളും",
+      "id": "Para Santo Agustinus Zhao Rong dan Rekan-rekan Martir (dari Tiongkok)",
+      "vi": "Các Thánh Augustinô Zhao Rong và các bạn tử đạo (Trung Hoa)",
+      "ko": "성 중국의 아우구스티노 즈아오 론그와 동료 순교자들",
+      "sw": "Watakatifu Agostino Zhao Rong na Wenzake Mashahidi (wa China)",
+      "hr": "Sveti Augustin Zhao Rong i drugovi mučenici (Kineski)",
+      "ht": "Sen Ogisten Zhao Rong ak kanmarad mati yo (Lachin)"
     }
   },
   {
     "feast_date": "07-10",
     "id": "martyrology-07-10",
-    "canonical_name": "Sanctus Pontianus et Hippolytus",
+    "canonical_name": "Sanctae Rufina et Secunda",
     "category": "martir",
     "titles": {
-      "es": "San Ponciano, Papa, y San Hipólito, Presbítero",
-      "en": "Saints Pontian and Hippolytus, Martyrs",
-      "pt": "São Ponciano e Santo Hipólito",
-      "it": "Santi Ponziano e Ippolito",
-      "fr": "Saints Pontien et Hippolyte",
-      "pl": "Świętych Poncjana i Hipolita",
-      "de": "Hll. Pontianus und Hippolyt",
-      "tl": "San Ponciano at San Hipolito"
+      "es": "Santas Rufina y Segunda, Vírgenes y Mártires",
+      "en": "Saints Rufina and Segunda, Virgins and Martyrs",
+      "pt": "Santas Rufina e Segunda, Virgens e Mártires",
+      "it": "Sante Rufina e Segunda, Vergini e Martiri",
+      "fr": "Saintes Rufina et Segunda, Vierges et Martyres",
+      "pl": "Święte Rufina i Segunda, Dziewice i Męczennice",
+      "de": "Hll. Rufina und Segunda, Jungfrauen und Märtyrerinnen",
+      "tl": "Mga Banal na Rufina at Segunda, mga Birhen at Martir",
+      "ml": "വിശുദ്ധ രുഫിന & സെഗുന്ഡ (കന്യകമാരും രക്തസാക്ഷികളും)",
+      "id": "Para Santa Rufina dan Segunda, Perawan dan Martir",
+      "vi": "Các Thánh nữ Rufina và Segunda, Các Trinh nữ và Tử đạo",
+      "ko": "성녀 루피나와 세군다 (동정녀 순교자들)",
+      "sw": "Watakatifu Rufina na Segunda, Mabikira na Mashahidi",
+      "hr": "Svete Rufina i Segunda, Djevice i mučenice",
+      "ht": "Sent Rufina ak Segunda, Vyèj ak Mati yo"
     }
   },
   {
@@ -3099,71 +4443,106 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Benoît de Nursie, Abbé, Patron de l'Europe",
       "pl": "Święty Benedykt z Nursji, Opat, Patron Europy",
       "de": "Hl. Benedikt von Nursia, Patron Europas",
-      "tl": "San Benito ng Nursia, Abad, Patrono ng Europa"
+      "tl": "San Benito ng Nursia, Abad, Patrono ng Europa",
+      "ml": "വിശുദ്ധ നൂർസിയയിലെ ബെനഡിക്ട് (ആബട്ട്, യൂറോപ്പിന്റെ മുഖ്യ മധ്യസ്ഥൻ)",
+      "id": "Santo Benediktus dari Nursia, Abas, Pelindung Utama Eropa",
+      "vi": "Thánh Biển Đức Nursia, Viện phụ, Bổn mạng Châu Âu",
+      "ko": "성 누르시아의 베네딕토 (아빠스, 유럽의 주보)",
+      "sw": "Mtakatifu Benedikto wa Nursia, Abati, Mlinzi Mkuu wa Ulaya",
+      "hr": "Sveti Benedikt Nursijski, Opat, glavni zaštitnik Europe",
+      "ht": "Sen Beni Nisi, Abe, Prensipal Patwon Ewòp"
     }
   },
   {
     "feast_date": "07-12",
     "id": "martyrology-07-12",
-    "canonical_name": "Sanctus Stephanus Hungariae",
+    "canonical_name": "Sancti Ludovicus et Zelia Martin",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Esteban de Hungría, Rey",
-      "en": "Saint Stephen of Hungary, King",
-      "pt": "Santo Estêvão da Hungria, Rei",
-      "it": "Santo Stefano d'Ungheria, Re",
-      "fr": "Saint Étienne de Hongrie, Roi",
-      "pl": "Święty Stefan Węgierski, Król",
-      "de": "Hl. Stephan von Ungarn, König",
-      "tl": "San Esteban ng Unggarya, Hari"
+      "es": "Santos Luis y Celia Martin, Esposos",
+      "en": "Saints Louis and Celia Martin, Married Couple",
+      "pt": "Santos Luís e Celia Martin, Esposos",
+      "it": "Santi Luigi e Celia Martin, Sposi",
+      "fr": "Saints Louis et Celia Martin, Époux",
+      "pl": "Święci Ludwik i Celia Martin, Małżonkowie",
+      "de": "Hll. Ludwig und Celia Martin, Eheleute",
+      "tl": "Mga Banal na Luis at Celia Martin, Mag-asawa",
+      "ml": "വിശുദ്ധ ലൂയിസ് & സെലിഅ മര്തിന് (ദമ്പതികൾ)",
+      "id": "Para Santo Lodewijk dan Celia Martin, Pasangan Suami Istri",
+      "vi": "Các Thánh Luy và Celia Martin, Đôi bạn hôn nhân",
+      "ko": "성 루도비코와 세랴 말틴 (부부)",
+      "sw": "Watakatifu Luwis na Celia Martin, Wanandoa",
+      "hr": "Sveti Ljudevit i Celia Martin, Supružnici",
+      "ht": "Sen Lwi ak Celia Martin, Marye yo"
     }
   },
   {
     "feast_date": "07-13",
     "id": "martyrology-07-13",
-    "canonical_name": "Sanctus Ioannes Eudes",
+    "canonical_name": "Sanctus Henricus II, Imperator",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Juan Eudes",
-      "en": "Saint John Eudes",
-      "pt": "São João Eudes",
-      "it": "San Giovanni Eudes",
-      "fr": "Saint Jean Eudes",
-      "pl": "Święty Jan Eudes",
-      "de": "Hl. Johannes Eudes",
-      "tl": "San Juan Eudes"
+      "es": "San Enrique II, Emperador",
+      "en": "Saint Henry II, Emperor",
+      "pt": "São Henrique II, Imperador",
+      "it": "San Enrico II, Imperatore",
+      "fr": "Saint Henri II, Empereur",
+      "pl": "Święty Henryk II, Cesarz",
+      "de": "Hl. Heinrich II, Kaiser",
+      "tl": "San Enrique II, Emperador",
+      "ml": "വിശുദ്ധ ഹെൻറി രണ്ടാമൻ (ചക്രവർത്തി)",
+      "id": "Santo Henrikus II, Kaisar",
+      "vi": "Thánh Henricô II, Hoàng đế",
+      "ko": "성 헨리코 2세 (황제)",
+      "sw": "Mtakatifu Henri II, Mfalme Mkuu",
+      "hr": "Sveti Henrik II, Car",
+      "ht": "Sen Anri II, Anperè"
     }
   },
   {
     "feast_date": "07-14",
     "id": "martyrology-07-14",
-    "canonical_name": "Sanctus Iosephus Calasanctius",
+    "canonical_name": "Sanctus Franciscus Solanus",
     "category": "contemporaneo",
     "titles": {
-      "es": "San José de Calasanz",
-      "en": "Saint Joseph Calasanz",
-      "pt": "São José de Calasanz",
-      "it": "San Giuseppe Calasanzio",
-      "fr": "Saint Joseph de Calasanz",
-      "pl": "Święty Józef Kalasanty",
-      "de": "Hl. Joseph von Calasanza",
-      "tl": "San Jose de Calasanz"
+      "es": "San Francisco Solano, Presbítero",
+      "en": "Saint Francis Solano, Priest",
+      "pt": "São Francisco Solano, Presbítero",
+      "it": "San Francesco Solano, Sacerdote",
+      "fr": "Saint François Solano, Prêtre",
+      "pl": "Święty Franciszek Solano, Prezbiter",
+      "de": "Hl. Franz Solano, Priester",
+      "tl": "San Francisco Solano, Pari",
+      "ml": "വിശുദ്ധ ഫ്രാൻസിസ് സൊലനൊ (വൈദികൻ)",
+      "id": "Santo Fransiskus Solano, Imam",
+      "vi": "Thánh Phanxicô Solano, Linh mục",
+      "ko": "성 프란치스코 소라노 (사제)",
+      "sw": "Mtakatifu Fransisko Solano, Padri",
+      "hr": "Sveti Franjo Solano, Prezbiter",
+      "ht": "Sen Franswa Solano, Pè"
     }
   },
   {
     "feast_date": "07-15",
     "id": "martyrology-07-15",
-    "canonical_name": "Sanctus Gregorius Magnus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Vladimirus Kioviensis",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Gregorio Magno, Papa y Doctor de la Iglesia",
-      "en": "Saint Gregory the Great, Pope and Doctor",
-      "pt": "São Gregório Magno, Papa e Doutor",
-      "it": "San Gregorio Magno, Papa e Dottore",
-      "fr": "Saint Grégoire le Grand, Pape et Docteur",
-      "pl": "Święty Grzegorz Wielki, Papież i Doktor Kościoła",
-      "de": "Hl. Gregor der Große, Papst und Kirchenlehrer",
-      "tl": "San Gregorio Dakila, Papa at Pantas"
+      "es": "San Vladimiro de Kiev, Príncipe",
+      "en": "Saint Vladimiro of Kiev, Prince",
+      "pt": "São Vladimiro de Kiev, Príncipe",
+      "it": "San Vladimiro di Kiev, Principe",
+      "fr": "Saint Vladimiro de Kiev, Prince",
+      "pl": "Święty Vladimiro z Kiev, Książę",
+      "de": "Hl. Vladimiro von Kiev, Prinz",
+      "tl": "San Vladimiro ng Kiev, Prinsipe",
+      "ml": "വിശുദ്ധ കിഎവ് വ്ലഡിമിരൊ (രാജകുമാരൻ)",
+      "id": "Santo Vladimiro dari Kiev, Pangeran",
+      "vi": "Thánh Vladimiro thành Kiev, Hoàng tử",
+      "ko": "성 켸브의 브라디미로 (왕자)",
+      "sw": "Mtakatifu Vladimiro wa Kiev, Mwanamfalme",
+      "hr": "Sveti Vladimiro iz Kiev, Knez",
+      "ht": "Sen Vladimiro nan Kiev, Prens"
     }
   },
   {
@@ -3179,87 +4558,129 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Notre-Dame du Mont-Carmel",
       "pl": "Najświętszej Maryi Panny z Góry Karmel",
       "de": "Unsere Liebe Frau auf dem Berge Karmel",
-      "tl": "Mahal na Birhen ng Bundok ng Carmelo"
+      "tl": "Mahal na Birhen ng Bundok ng Carmelo",
+      "ml": "കർമ്മല മാതാവ്",
+      "id": "Santa Perawan Maria dari Gunung Karmel",
+      "vi": "Đức Mẹ Núi Cát Minh",
+      "ko": "카르멜 산의 복되신 동정 마리아",
+      "sw": "Bikira Maria wa Mlima Karmeli",
+      "hr": "Gospa Karmelska",
+      "ht": "Nòtredam Mòn Kamèl"
     }
   },
   {
     "feast_date": "07-17",
     "id": "martyrology-07-17",
-    "canonical_name": "Sanctus Ioannes Chrysostomus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Alexius Romanus",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Juan Crisóstomo, Obispo y Doctor de la Iglesia",
-      "en": "Saint John Chrysostom, Bishop and Doctor",
-      "pt": "São João Crisóstomo, Bispo e Doutor",
-      "it": "San Giovanni Crisostomo, Vescovo e Dottore",
-      "fr": "Saint Jean Chrysostome, Évêque et Docteur",
-      "pl": "Święty Jan Chryzostom, Biskup i Doktor Kościoła",
-      "de": "Hl. Johannes Chrysostomus, Kirchenlehrer",
-      "tl": "San Juan Crisostomo, Obispo at Pantas"
+      "es": "San Alejo de Roma, Confesor",
+      "en": "Saint Alejo of Rome, Confessor",
+      "pt": "São Alejo de Roma, Confessor",
+      "it": "San Alejo di Roma, Confessore",
+      "fr": "Saint Alejo de Rome, Confesseur",
+      "pl": "Święty Alejo z Rzymu, Wyznawca",
+      "de": "Hl. Alejo von Rom, Bekenner",
+      "tl": "San Alejo ng Roma, Kompesor",
+      "ml": "വിശുദ്ധ റോമിലെ അലെഹൊ (വിശ്വാസപ്രഖ്യാപകൻ)",
+      "id": "Santo Alejo dari Roma, Pengaku Iman",
+      "vi": "Thánh Alejo thành Rôma, Hiển tu",
+      "ko": "성 로마의 아레호 (증거자)",
+      "sw": "Mtakatifu Alejo wa Roma, Mungama Imani",
+      "hr": "Sveti Alejo Rimski, Ispovjedalac",
+      "ht": "Sen Alejo Wòm, Konfesè"
     }
   },
   {
     "feast_date": "07-18",
     "id": "martyrology-07-18",
-    "canonical_name": "Sanctus Robertus Bellarminus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Fridericus Traiectensis",
+    "category": "martir",
     "titles": {
-      "es": "San Roberto Belarmino, Obispo y Doctor de la Iglesia",
-      "en": "Saint Robert Bellarmine, Bishop and Doctor",
-      "pt": "São Roberto Belarmino, Bispo e Doutor",
-      "it": "San Roberto Bellarmino, Vescovo e Dottore",
-      "fr": "Saint Robert Bellarmin, Évêque et Docteur",
-      "pl": "Święty Robert Bellarmin, Biskup i Doktor Kościoła",
-      "de": "Hl. Robert Bellarmin, Kirchenlehrer",
-      "tl": "San Roberto Belarmino, Obispo at Pantas"
+      "es": "San Federico de Utrecht, Obispo y Mártir",
+      "en": "Saint Federico of Utrecht, Bishop and Martyr",
+      "pt": "São Federico de Utrecht, Bispo e Mártir",
+      "it": "San Federico di Utrecht, Vescovo e Martire",
+      "fr": "Saint Federico de Utrecht, Évêque et Martyr",
+      "pl": "Święty Federico z Utrecht, Biskup i Męczennik",
+      "de": "Hl. Federico von Utrecht, Bischof und Märtyrer",
+      "tl": "San Federico ng Utrecht, Obispo at Martir",
+      "ml": "വിശുദ്ധ ഉത്രെച്ത് ഫെഡെരികൊ (മെത്രാനും രക്തസാക്ഷിയും)",
+      "id": "Santo Federico dari Utrecht, Uskup dan Martir",
+      "vi": "Thánh Federico thành Utrecht, Giám mục và Tử đạo",
+      "ko": "성 우트레츠트의 페데리코 (주교이며 순교자)",
+      "sw": "Mtakatifu Federico wa Utrecht, Askofu na Shahidi",
+      "hr": "Sveti Federico iz Utrecht, Biskup i mučenik",
+      "ht": "Sen Federico nan Utrecht, Evèk ak Mati"
     }
   },
   {
     "feast_date": "07-19",
     "id": "martyrology-07-19",
-    "canonical_name": "Sanctus Ianuarius Neapolitanus",
-    "category": "martir",
+    "canonical_name": "Sanctus Arsenius Magnus",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Jenaro de Nápoles, Obispo y Mártir",
-      "en": "Saint Januarius of Naples, Bishop and Martyr",
-      "pt": "São Januário de Nápoles, Bispo e Mártir",
-      "it": "San Gennaro di Napoli, Vescovo e Martire",
-      "fr": "Saint Janvier de Naples, Évêque et Martyr",
-      "pl": "Święty January z Neapolu, Biskup i Męczennik",
-      "de": "Hl. Januarius von Neapel, Bischof und Märtyrer",
-      "tl": "San Jenaro ng Naples, Obispo at Martir"
+      "es": "San Arsenio el Grande, Ermitaño",
+      "en": "Saint Arsenio the Great, Hermit",
+      "pt": "São Arsenio o Grande, Eremita",
+      "it": "San Arsenio il Grande, Eremita",
+      "fr": "Saint Arsenio le Grand, Ermite",
+      "pl": "Święty Arsenio Wielki, Pustelnik",
+      "de": "Hl. Arsenio der Große, Einsiedler",
+      "tl": "San Arsenio Dakila, Ermitanyo",
+      "ml": "വിശുദ്ധ അര്സെനിഒ മഹാനായ (തപസ്വി)",
+      "id": "Santo Arsenio Agung, Pertapa",
+      "vi": "Thánh Arsenio Cả, Ẩn sĩ",
+      "ko": "성 대 알세뇨 (은수자)",
+      "sw": "Mtakatifu Arsenio Mkuu, Mkaapweke",
+      "hr": "Sveti Arsenio Veliki, Pustinjak",
+      "ht": "Sen Arsenio Gran, Èmit"
     }
   },
   {
     "feast_date": "07-20",
     "id": "martyrology-07-20",
-    "canonical_name": "Sanctus Andreas Kim Taegon et socii",
+    "canonical_name": "Sancta Margareta Antiochena",
     "category": "martir",
     "titles": {
-      "es": "San Andrés Kim Taegŏn y compañeros mártires de Corea",
-      "en": "Saint Andrew Kim Taegŏn and Companions, Martyrs",
-      "pt": "Santo André Kim Taegon e companheiros",
-      "it": "Santi Andrea Kim Taegon e compagni",
-      "fr": "Saints André Kim Taegon et ses compagnons",
-      "pl": "Świętych Andrzeja Kim Taegon i Towarzyszy",
-      "de": "Hll. Andreas Kim Taegon und Gefährten",
-      "tl": "San Andres Kim Taegon at mga Kasamahan"
+      "es": "Santa Margarita de Antioquía, Virgen y Mártir",
+      "en": "Saint Margaret of Antioch, Virgin and Martyr",
+      "pt": "Santa Margarida de Antioquia, Virgem e Mártir",
+      "it": "Santa Margherita d’Antiochia, Vergine e Martire",
+      "fr": "Sainte Marguerite d’Antioche, Vierge et Martyre",
+      "pl": "Święta Małgorzata z Antiochii, Dziewica i Męczennica",
+      "de": "Hl. Margareta von Antiochien, Jungfrau und Märtyrerin",
+      "tl": "Santa Margarita ng Antioquia, Birhen at Martir",
+      "ml": "വിശുദ്ധ അന്ത്യോഖ്യയിലെ മാർഗരറ്റ് (കന്യകയും രക്തസാക്ഷിയും)",
+      "id": "Santa Margareta dari Antiokhia, Perawan dan Martir",
+      "vi": "Thánh nữ Margarita thành Antiôkia, Trinh nữ và Tử đạo",
+      "ko": "성녀 안티오키아의 마르가리타 (동정녀이며 순교자)",
+      "sw": "Mtakatifu Margareta wa Antiokia, Bikira na Shahidi",
+      "hr": "Sveta Margareta Antiohijski, Djevica i mučenica",
+      "ht": "Sent Magrit Antyòch, Vyèj ak Mati"
     }
   },
   {
     "feast_date": "07-21",
     "id": "martyrology-07-21",
-    "canonical_name": "Sanctus Cosmas et Damianus",
-    "category": "martir",
+    "canonical_name": "Sancta Praxedis Romana",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Cosme y San Damián, Mártires",
-      "en": "Saints Cosmas and Damian, Martyrs",
-      "pt": "São Cosme e São Damião, Mártires",
-      "it": "Santi Cosma e Damiano, Martiri",
-      "fr": "Saints Côme et Damien, Martyrs",
-      "pl": "Świętych Kosmy i Damiana, Męczenników",
-      "de": "Hll. Kosmas und Damian, Märtyrer",
-      "tl": "San Cosme at San Damian, mga Martir"
+      "es": "Santa Práxedes de Roma, Virgen",
+      "en": "Saint Práxedes of Rome, Virgin",
+      "pt": "Santa Práxedes de Roma, Virgem",
+      "it": "Santa Práxedes di Roma, Vergine",
+      "fr": "Sainte Práxedes de Rome, Vierge",
+      "pl": "Święta Práxedes z Rzymu, Dziewica",
+      "de": "Hl. Práxedes von Rom, Jungfrau",
+      "tl": "Santa Práxedes ng Roma, Birhen",
+      "ml": "വിശുദ്ധ റോമിലെ പ്രക്സെഡെസ് (കന്യക)",
+      "id": "Santa Práxedes dari Roma, Perawan",
+      "vi": "Thánh nữ Práxedes thành Rôma, Trinh nữ",
+      "ko": "성녀 로마의 프라케데스 (동정녀)",
+      "sw": "Mtakatifu Práxedes wa Roma, Bikira",
+      "hr": "Sveta Práxedes Rimski, Djevica",
+      "ht": "Sent Práxedes Wòm, Vyèj"
     }
   },
   {
@@ -3275,39 +4696,60 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Marie-Madeleine, Apôtre des Apôtres",
       "pl": "Święta Maria Magdalena, Apostołka Apostołów",
       "de": "Hl. Maria Magdalena, Apostelin der Apostel",
-      "tl": "Santa Maria Magdalena, Apostol sa mga Apostol"
+      "tl": "Santa Maria Magdalena, Apostol sa mga Apostol",
+      "ml": "വിശുദ്ധ മറിയം മഗ്ദലന (അപ്പസ്തോലന്മാരുടെ അപ്പസ്തോല)",
+      "id": "Santa Maria Magdalena, Rasul bagi Para Rasul",
+      "vi": "Thánh nữ Maria Mađalêna, Tông đồ của các Tông đồ",
+      "ko": "성녀 마리아 막달레나 (사도들의 사도)",
+      "sw": "Mtakatifu Maria Magdalena, Mtume wa Mitume",
+      "hr": "Sveta Marija Magdalena, Apostolica Apostolâ",
+      "ht": "Sent Mari Magdalèn, Apòt Apòt yo"
     }
   },
   {
     "feast_date": "07-23",
     "id": "martyrology-07-23",
-    "canonical_name": "Sanctus Wenceslaus Bohemiae",
+    "canonical_name": "Sanctus Apollinaris Ravennas",
     "category": "martir",
     "titles": {
-      "es": "San Wenceslao, Mártir, Patrono de Bohemia",
-      "en": "Saint Wenceslaus, Martyr",
-      "pt": "São Venceslau, Mártir",
-      "it": "San Venceslao, Martire",
-      "fr": "Saint Venceslas, Martyr",
-      "pl": "Święty Wacław, Męczennik",
-      "de": "Hl. Wenzel von Böhmen, Märtyrer",
-      "tl": "San Wenceslao, Martir"
+      "es": "San Apolinar de Rávena, Obispo y Mártir",
+      "en": "Saint Apolinar of Rávena, Bishop and Martyr",
+      "pt": "São Apolinar de Rávena, Bispo e Mártir",
+      "it": "San Apolinar di Rávena, Vescovo e Martire",
+      "fr": "Saint Apolinar de Rávena, Évêque et Martyr",
+      "pl": "Święty Apolinar z Rávena, Biskup i Męczennik",
+      "de": "Hl. Apolinar von Rávena, Bischof und Märtyrer",
+      "tl": "San Apolinar ng Rávena, Obispo at Martir",
+      "ml": "വിശുദ്ധ രവെന അപൊലിനര് (മെത്രാനും രക്തസാക്ഷിയും)",
+      "id": "Santo Apolinar dari Rávena, Uskup dan Martir",
+      "vi": "Thánh Apolinar thành Rávena, Giám mục và Tử đạo",
+      "ko": "성 라베나의 아포리날 (주교이며 순교자)",
+      "sw": "Mtakatifu Apolinar wa Rávena, Askofu na Shahidi",
+      "hr": "Sveti Apolinar iz Rávena, Biskup i mučenik",
+      "ht": "Sen Apolinar nan Rávena, Evèk ak Mati"
     }
   },
   {
     "feast_date": "07-24",
     "id": "martyrology-07-24",
-    "canonical_name": "Sanctus Bruno Coloniensis",
+    "canonical_name": "Sanctus Sarbelius Makhlouf",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Bruno, Fundador de los Cartujos",
-      "en": "Saint Bruno, Founder of the Carthusians",
-      "pt": "São Bruno, Fundador dos Cartuxos",
-      "it": "San Bruno, Fondatore dei Certosini",
-      "fr": "Saint Bruno, Fondateur des Chartreux",
-      "pl": "Święty Bruno z Kolonii, Założyciel Kartuzów",
-      "de": "Hl. Bruno von Köln, Ordensgründer",
-      "tl": "San Bruno, Tagapagtatag ng mga Kartuho"
+      "es": "San Chárbel Makhlouf, Presbítero y Ermitaño",
+      "en": "Saint Chárbel Makhlouf, Priest and Hermit",
+      "pt": "São Chárbel Makhlouf, Presbítero e Eremita",
+      "it": "San Chárbel Makhlouf, Sacerdote ed Eremita",
+      "fr": "Saint Chárbel Makhlouf, Prêtre et Ermite",
+      "pl": "Święty Chárbel Makhlouf, Prezbiter i Pustelnik",
+      "de": "Hl. Chárbel Makhlouf, Priester und Einsiedler",
+      "tl": "San Chárbel Makhlouf, Pari at Ermitanyo",
+      "ml": "വിശുദ്ധ ചര്ബെല് മക്ഹ്ലൊഉഫ് (വൈദികനും തപസ്വിയും)",
+      "id": "Santo Chárbel Makhlouf, Imam dan Pertapa",
+      "vi": "Thánh Chárbel Makhlouf, Linh mục và Ẩn sĩ",
+      "ko": "성 찰벨 마크로우프 (사제이며 은수자)",
+      "sw": "Mtakatifu Chárbel Makhlouf, Padri na Mkaapweke",
+      "hr": "Sveti Chárbel Makhlouf, Prezbiter i pustinjak",
+      "ht": "Sen Chárbel Makhlouf, Pè ak Èmit"
     }
   },
   {
@@ -3323,7 +4765,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jacques le Majeur, Apôtre",
       "pl": "Święty Jakub Większy Apostoł",
       "de": "Hl. Jakobus der Ältere, Apostel",
-      "tl": "San Santiago Apostol"
+      "tl": "San Santiago Apostol",
+      "ml": "വിശുദ്ധ യാക്കോബ് ശ്ലീഹാ (സ്പെയിനിന്റെ മധ്യസ്ഥൻ)",
+      "id": "Santo Yakobus Agung, Rasul, Pelindung Spanyol",
+      "vi": "Thánh Giacôbê Tiền, Tông đồ, Bổn mạng Tây Ban Nha",
+      "ko": "성 야고보 사도 (스페인의 주보)",
+      "sw": "Mtakatifu Yakobo Mkubwa, Mtume, Mlinzi wa Hispania",
+      "hr": "Sveti Jakov Stariji, apostol, zaštitnik Španjolske",
+      "ht": "Sen Jak Gran, Apòt, Patwon Espay"
     }
   },
   {
@@ -3339,39 +4788,60 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Joachim et Anne",
       "pl": "Świętych Joachima i Anny",
       "de": "Hll. Joachim und Anna, Eltern Mariens",
-      "tl": "San Joaquin at Santa Ana"
+      "tl": "San Joaquin at Santa Ana",
+      "ml": "വിശുദ്ധ യോവാക്കീം & അന്ന (പരിശുദ്ധ കന്യകാമറിയത്തിന്റെ മാതാപിതാക്കൾ)",
+      "id": "Para Santo Yoakim dan Anna, Orang Tua Santa Perawan Maria",
+      "vi": "Các Thánh Gioakim và Anna, Song thân Đức Trinh Nữ Maria",
+      "ko": "성 요아킴와 안나 (복되신 동정 마리아의 부모)",
+      "sw": "Watakatifu Yoakimu na Ana, Wazazi wa Bikira Maria",
+      "hr": "Sveti Joakim i Ana, Roditelji Blažene Djevice Marije",
+      "ht": "Sen Jwakim ak Àn, Paran Sen Vyèj Mari yo"
     }
   },
   {
     "feast_date": "07-27",
     "id": "martyrology-07-27",
-    "canonical_name": "Sanctus Dionysius Parisiensis",
+    "canonical_name": "Sanctus Pantaleon Nicomediensis",
     "category": "martir",
     "titles": {
-      "es": "San Dionisio de París, Obispo y Mártir",
-      "en": "Saint Denis of Paris, Bishop and Martyr",
-      "pt": "São Dionísio de Paris, Bispo e Mártir",
-      "it": "San Dionigi di Parigi, Vescovo e Martire",
-      "fr": "Saint Denis de Paris, Évêque et Martyr",
-      "pl": "Święty Dionizy z Paryża, Biskup i Męczennik",
-      "de": "Hl. Dionysius von Paris, Märtyrer",
-      "tl": "San Dionisio ng Paris, Obispo at Martir"
+      "es": "San Pantaleón de Nicomedia, Mártir y Médico",
+      "en": "Saint Pantaleón of Nicomedia, Martyr and Physician",
+      "pt": "São Pantaleón de Nicomédia, Mártir e Médico",
+      "it": "San Pantaleón di Nicomedia, Martire e Medico",
+      "fr": "Saint Pantaleón de Nicomédie, Martyr et Médecin",
+      "pl": "Święty Pantaleón z Nikomedii, Męczennik i Lekarz",
+      "de": "Hl. Pantaleón von Nikomedien, Märtyrer und Arzt",
+      "tl": "San Pantaleón ng Nicomedia, Martir at Manggagamot",
+      "ml": "വിശുദ്ധ നിക്കോമീഡിയയിലെ പന്തലെഒന് (രക്തസാക്ഷിയും വൈദ്യനും)",
+      "id": "Santo Pantaleón dari Nikomedia, Martir dan Tabib",
+      "vi": "Thánh Pantaleón Nicomedia, Tử đạo và Thầy thuốc",
+      "ko": "성 니코메디아의 판타레온 (순교자이며 의사)",
+      "sw": "Mtakatifu Pantaleón wa Nikomedia, Shahidi na Daktari",
+      "hr": "Sveti Pantaleón Nikomedijski, Mučenik i liječnik",
+      "ht": "Sen Pantaleón Nikomedi, Mati ak Doktè"
     }
   },
   {
     "feast_date": "07-28",
     "id": "martyrology-07-28",
-    "canonical_name": "Sanctus Callistus I, Papa et Martyr",
-    "category": "martir",
+    "canonical_name": "Sanctus Victor I, Papa",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Calixto I, Papa y Mártir",
-      "en": "Saint Callistus I, Pope and Martyr",
-      "pt": "São Calixto I, Papa e Mártir",
-      "it": "San Callisto I, Papa e Martire",
-      "fr": "Saint Calixte Ier, Pape et Martyr",
-      "pl": "Święty Kalikst I, Papież i Męczennik",
-      "de": "Hl. Kallistus I., Papst und Märtyrer",
-      "tl": "San Calixto I, Papa at Martir"
+      "es": "San Víctor I, Papa y Mártir",
+      "en": "Saint Victor I, Pope and Martyr",
+      "pt": "São Vítor I, Papa e Mártir",
+      "it": "San Vittore I, Papa e Martire",
+      "fr": "Saint Victor I, Pape et Martyr",
+      "pl": "Święty Wiktor I, Papież i Męczennik",
+      "de": "Hl. Viktor I, Papst und Märtyrer",
+      "tl": "San Victor I, Papa at Martir",
+      "ml": "വിശുദ്ധ വിക്ടർ ഒന്നാമൻ (മാർപ്പാപ്പയും രക്തസാക്ഷിയും)",
+      "id": "Santo Viktor I, Paus dan Martir",
+      "vi": "Thánh Víctô I, Giáo hoàng và Tử đạo",
+      "ko": "성 빅토르 1세 (교황이며 순교자)",
+      "sw": "Mtakatifu Viktor I, Papa na Shahidi",
+      "hr": "Sveti Viktor I, Papa i mučenik",
+      "ht": "Sen Viktò I, Pap ak Mati"
     }
   },
   {
@@ -3387,23 +4857,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Marthe, Marie et Lazare",
       "pl": "Świętych Marty, Marii i Łazarza",
       "de": "Hll. Martha, Maria und Lazarus",
-      "tl": "Santa Marta, Santa Maria at San Lazaro"
+      "tl": "Santa Marta, Santa Maria at San Lazaro",
+      "ml": "വിശുദ്ധ മർത്ത, ബഥാനിയയിലെ മറിയവും ലാസറും",
+      "id": "Para Santo Marta, Maria dan Lazarus dari Betania",
+      "vi": "Các Thánh Mácta, Maria và Ladarô thành Bêtania",
+      "ko": "성 마르타, 베타니아의 마리아와 라자로",
+      "sw": "Watakatifu Marta, Maria na Lazaro wa Bethania",
+      "hr": "Sveti Marta, Marija i Lazar iz Betanije",
+      "ht": "Sen Mat, Mari ak Laza nan Betani"
     }
   },
   {
     "feast_date": "07-30",
     "id": "martyrology-07-30",
-    "canonical_name": "Sanctus Paulus a Cruce",
+    "canonical_name": "Sancta Maria a Iesu Sacramento Venegas",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Pablo de la Cruz, Fundador de los Pasionistas",
-      "en": "Saint Paul of the Cross",
-      "pt": "São Paulo da Cruz",
-      "it": "San Paolo della Croce",
-      "fr": "Saint Paul de la Croix",
-      "pl": "Święty Paweł od Krzyża",
-      "de": "Hl. Paul vom Kreuz",
-      "tl": "San Pablo ng Krus"
+      "es": "Santa María de Jesús Sacramentado Venegas, Virgen",
+      "en": "Saint Mary of Jesús Sacramentado Venegas, Virgin",
+      "pt": "Santa Maria de Jesús Sacramentado Venegas, Virgem",
+      "it": "Santa Maria di Jesús Sacramentado Venegas, Vergine",
+      "fr": "Sainte Marie de Jesús Sacramentado Venegas, Vierge",
+      "pl": "Święta Maria z Jesús Sacramentado Venegas, Dziewica",
+      "de": "Hl. Maria von Jesús Sacramentado Venegas, Jungfrau",
+      "tl": "Santa Maria ng Jesús Sacramentado Venegas, Birhen",
+      "ml": "വിശുദ്ധ ഹെസുസ് സക്രമെന്തഡൊ വെനെഗസ് മറിയം (കന്യക)",
+      "id": "Santa Maria dari Jesús Sacramentado Venegas, Perawan",
+      "vi": "Thánh nữ Maria thành Jesús Sacramentado Venegas, Trinh nữ",
+      "ko": "성녀 헤수스 사크라멘타도 베네가스의 마리아 (동정녀)",
+      "sw": "Mtakatifu Maria wa Jesús Sacramentado Venegas, Bikira",
+      "hr": "Sveta Marija iz Jesús Sacramentado Venegas, Djevica",
+      "ht": "Sent Mari nan Jesús Sacramentado Venegas, Vyèj"
     }
   },
   {
@@ -3419,87 +4903,129 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Ignace de Loyola",
       "pl": "Święty Ignacy Loyola",
       "de": "Hl. Ignatius von Loyola",
-      "tl": "San Ignacio ng Loyola"
+      "tl": "San Ignacio ng Loyola",
+      "ml": "വിശുദ്ധ ലൊയോളയിലെ ഇഗ്നേഷ്യസ്",
+      "id": "Santo Ignatius dari Loyola",
+      "vi": "Thánh Inhaxiô Loyola",
+      "ko": "성 로욜라의 이냐시오",
+      "sw": "Mtakatifu Inyasi wa Loyola",
+      "hr": "Sveti Ignacije Lojolski",
+      "ht": "Sen Inyas Loyola"
     }
   },
   {
     "feast_date": "08-01",
     "id": "martyrology-08-01",
-    "canonical_name": "Sanctus Antonius Maria Claret",
-    "category": "contemporaneo",
+    "canonical_name": "Sancti Septem Fratres Machabaei",
+    "category": "martir",
     "titles": {
-      "es": "San Antonio María Claret, Obispo",
-      "en": "Saint Anthony Mary Claret, Bishop",
-      "pt": "Santo Antônio Maria Claret, Bispo",
-      "it": "Sant'Antonio Maria Claret, Vescovo",
-      "fr": "Saint Antoine-Marie Claret, Évêque",
-      "pl": "Święty Antoni Maria Claret, Biskup",
-      "de": "Hl. Antonius Maria Claret, Bischof",
-      "tl": "San Antonio Maria Claret, Obispo"
+      "es": "Santos Siete Hermanos Macabeos y su Madre, Mártires",
+      "en": "Seven Holy Maccabee Brothers and Their Mother, Martyrs",
+      "pt": "Santos Sete Irmãos Macabeus e sua Mãe, Mártires",
+      "it": "Santi Sette Fratelli Maccabei e la loro Madre, Martiri",
+      "fr": "Saints Sept Frères Macchabées et leur Mère, Martyrs",
+      "pl": "Święci Siedmiu Braci Machabejskich i ich Matka, Męczennicy",
+      "de": "Sieben Heilige Makkabäische Brüder und ihre Mutter, Märtyrer",
+      "tl": "Pitong Banal na Magkakapatid na Macabeo at kanilang Ina, mga Martir",
+      "ml": "ഏഴു വിശുദ്ധ മക്കബായ സഹോദരന്മാരും അവരുടെ മാതാവും",
+      "id": "Tujuh Bersaudara Makabe dan Ibunya, Martir",
+      "vi": "Bảy Anh Em Thánh Macabê và Thân Mẫu, Tử Đạo",
+      "ko": "일곱 마카베오 형제와 어머니 순교자",
+      "sw": "Ndugu Saba Wamakabayo na Mama yao, Mashahidi",
+      "hr": "Sedmorica Svete Braće Makabejaca i njihova Majka, mučenici",
+      "ht": "Sèt Frè Makabe yo ak Manman yo, Mati"
     }
   },
   {
     "feast_date": "08-02",
     "id": "martyrology-08-02",
-    "canonical_name": "Sancta Elisabeth Portugalliae",
+    "canonical_name": "Sanctus Eusebius Vercellensis",
     "category": "contemporaneo",
     "titles": {
-      "es": "Santa Isabel de Portugal, Reina",
-      "en": "Saint Elizabeth of Portugal, Queen",
-      "pt": "Santa Isabel de Portugal, Rainha",
-      "it": "Sant'Elisabetta del Portogallo, Regina",
-      "fr": "Sainte Élisabeth de Portugal, Reine",
-      "pl": "Święta Elżbieta Portugalska, Królowa",
-      "de": "Hl. Elisabeth von Portugal, Königin",
-      "tl": "Santa Isabel ng Portugal, Reyna"
+      "es": "San Eusebio de Vercelli, Obispo",
+      "en": "Saint Eusebio of Vercelli, Bishop",
+      "pt": "São Eusebio de Vercelli, Bispo",
+      "it": "San Eusebio di Vercelli, Vescovo",
+      "fr": "Saint Eusebio de Vercelli, Évêque",
+      "pl": "Święty Eusebio z Vercelli, Biskup",
+      "de": "Hl. Eusebio von Vercelli, Bischof",
+      "tl": "San Eusebio ng Vercelli, Obispo",
+      "ml": "വിശുദ്ധ വെര്സെയി എഉസെബിഒ (മെത്രാൻ)",
+      "id": "Santo Eusebio dari Vercelli, Uskup",
+      "vi": "Thánh Eusebio thành Vercelli, Giám mục",
+      "ko": "성 벨셀리의 에우세뵤 (주교)",
+      "sw": "Mtakatifu Eusebio wa Vercelli, Askofu",
+      "hr": "Sveti Eusebio iz Vercelli, Biskup",
+      "ht": "Sen Eusebio nan Vercelli, Evèk"
     }
   },
   {
     "feast_date": "08-03",
     "id": "martyrology-08-03",
-    "canonical_name": "Sanctus Columba",
-    "category": "contemporaneo",
+    "canonical_name": "Sancta Lydia Thyatirensis",
+    "category": "apostol",
     "titles": {
-      "es": "San Columba",
-      "en": "Saint Columba",
-      "pt": "São Columba",
-      "it": "San Colomba",
-      "fr": "Saint Colomba",
-      "pl": "Święty Kolumba",
-      "de": "Hl. Columban",
-      "tl": "San Columba"
+      "es": "Santa Lidia de Tiatira, Discípula",
+      "en": "Saint Lidia of Tiatira, Disciple",
+      "pt": "Santa Lidia de Tiatira, Discípula",
+      "it": "Santa Lidia di Tiatira, Discepola",
+      "fr": "Sainte Lidia de Tiatira, Disciple",
+      "pl": "Święta Lidia z Tiatira, Uczennica",
+      "de": "Hl. Lidia von Tiatira, Jüngerin",
+      "tl": "Santa Lidia ng Tiatira, Alagad",
+      "ml": "വിശുദ്ധ തിഅതിര ലിഡിഅ (ശിഷ്യ)",
+      "id": "Santa Lidia dari Tiatira, Murid",
+      "vi": "Thánh nữ Lidia thành Tiatira, Môn đệ",
+      "ko": "성녀 탸티라의 리댜 (제자)",
+      "sw": "Mtakatifu Lidia wa Tiatira, Mfuasi",
+      "hr": "Sveta Lidia iz Tiatira, Učenica",
+      "ht": "Sent Lidia nan Tiatira, Disip"
     }
   },
   {
     "feast_date": "08-04",
     "id": "martyrology-08-04",
-    "canonical_name": "Sancta Perpetua",
-    "category": "martir",
+    "canonical_name": "Sanctus Ioannes Maria Vianney",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santa Perpetua",
-      "en": "Saint Perpetua",
-      "pt": "Santa Perpétua",
-      "it": "Santa Perpetua",
-      "fr": "Sainte Perpétue",
-      "pl": "Święta Perpetua",
-      "de": "Hl. Perpetua",
-      "tl": "Santa Perpetua"
+      "es": "San Juan María Vianney (Santo Cura de Ars)",
+      "en": "Saint John Mary Vianney (Curé of Ars)",
+      "pt": "São João Maria Vianney (Santo Cura d’Ars)",
+      "it": "San Giovanni Maria Vianney (Santo Curato d’Ars)",
+      "fr": "Saint Jean-Marie Vianney (Saint Curé d’Ars)",
+      "pl": "Święty Jan Maria Vianney (Święty Proboszcz z Ars)",
+      "de": "Hl. Johannes Maria Vianney (Pfarrer von Ars)",
+      "tl": "San Juan Maria Vianney (Banal na Kura ng Ars)",
+      "ml": "വിശുദ്ധ ജോൺ മരിയ വിഅനെയ് (ആർസിലെ വി. വികാരിയച്ചൻ)",
+      "id": "Santo Yohanes Maria Vianney (Pastor Kudus dari Ars)",
+      "vi": "Thánh Gioan Maria Vianney (Cha Sở Họ Ars)",
+      "ko": "성 요한 마리아 뱐네 (아르스의 본당 신부)",
+      "sw": "Mtakatifu Yohane Maria Vianney (Kasisi Mtakatifu wa Ars)",
+      "hr": "Sveti Ivan Marija Vianney (Sveti Arški Župnik)",
+      "ht": "Sen Jan Mari Vianney (Sen Kire d’Ars)"
     }
   },
   {
     "feast_date": "08-05",
     "id": "martyrology-08-05",
-    "canonical_name": "Sanctus Cyrillus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Oswaldus Northumbriae",
+    "category": "martir",
     "titles": {
-      "es": "San Cirilo",
-      "en": "Saint Cyril",
-      "pt": "São Cirilo",
-      "it": "San Cirillo",
-      "fr": "Saint Cyrille",
-      "pl": "Święty Cyryl",
-      "de": "Hl. Cyrill",
-      "tl": "San Cirilo"
+      "es": "San Osvaldo de Northumbria, Rey y Mártir",
+      "en": "Saint Osvaldo of Northumbria, King and Martyr",
+      "pt": "São Osvaldo de Northumbria, Rei e Mártir",
+      "it": "San Osvaldo di Northumbria, Re e Martire",
+      "fr": "Saint Osvaldo de Northumbria, Roi et Martyr",
+      "pl": "Święty Osvaldo z Northumbria, Król i Męczennik",
+      "de": "Hl. Osvaldo von Northumbria, König und Märtyrer",
+      "tl": "San Osvaldo ng Northumbria, Hari at Martir",
+      "ml": "വിശുദ്ധ നൊര്തുമ്ബ്രിഅ ഒസ്വല്ഡൊ (രാജാവും രക്തസാക്ഷിയും)",
+      "id": "Santo Osvaldo dari Northumbria, Raja dan Martir",
+      "vi": "Thánh Osvaldo thành Northumbria, Vua và Tử đạo",
+      "ko": "성 놀툼브랴의 오스발도 (왕이며 순교자)",
+      "sw": "Mtakatifu Osvaldo wa Northumbria, Mfalme na Shahidi",
+      "hr": "Sveti Osvaldo iz Northumbria, Kralj i mučenik",
+      "ht": "Sen Osvaldo nan Northumbria, Wa ak Mati"
     }
   },
   {
@@ -3515,23 +5041,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Transfiguration du Seigneur",
       "pl": "Przemienienie Pańskie",
       "de": "Verklärung des Herrn",
-      "tl": "Ang Pagbabagong-anyo ng Panginoon"
+      "tl": "Ang Pagbabagong-anyo ng Panginoon",
+      "ml": "കർത്താവിന്റെ രൂപാന്തരീകരണ തിരുനാൾ",
+      "id": "Pesta Yesus Menampakkan Kemuliaan-Nya",
+      "vi": "Lễ Chúa Hiển Dung",
+      "ko": "주님의 거룩한 변모 축일",
+      "sw": "Kugeuka Sura kwa Bwana",
+      "hr": "Preobraženje Gospodinovo",
+      "ht": "Transfigirasyon Granmèt la"
     }
   },
   {
     "feast_date": "08-07",
     "id": "martyrology-08-07",
-    "canonical_name": "Sanctus Gregorius",
-    "category": "doctor",
+    "canonical_name": "Sanctus Caietanus Thienaeus",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Gregorio Magno",
-      "en": "Saint Gregory the Great",
-      "pt": "São Gregório Magno",
-      "it": "San Gregorio Magno",
-      "fr": "Saint Grégoire le Grand",
-      "pl": "Święty Grzegorz Wielki",
-      "de": "Hl. Gregor der Große",
-      "tl": "San Gregorio Dakila"
+      "es": "San Cayetano de Thiene, Presbítero",
+      "en": "Saint Cayetano of Thiene, Priest",
+      "pt": "São Cayetano de Thiene, Presbítero",
+      "it": "San Cayetano di Thiene, Sacerdote",
+      "fr": "Saint Cayetano de Thiene, Prêtre",
+      "pl": "Święty Cayetano z Thiene, Prezbiter",
+      "de": "Hl. Cayetano von Thiene, Priester",
+      "tl": "San Cayetano ng Thiene, Pari",
+      "ml": "വിശുദ്ധ തിഎനെ കയെതനൊ (വൈദികൻ)",
+      "id": "Santo Cayetano dari Thiene, Imam",
+      "vi": "Thánh Cayetano thành Thiene, Linh mục",
+      "ko": "성 톄네의 카에타노 (사제)",
+      "sw": "Mtakatifu Cayetano wa Thiene, Padri",
+      "hr": "Sveti Cayetano iz Thiene, Prezbiter",
+      "ht": "Sen Cayetano nan Thiene, Pè"
     }
   },
   {
@@ -3547,23 +5087,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Dominique de Guzman",
       "pl": "Święty Dominik Guzmán",
       "de": "Hl. Dominikus von Guzman",
-      "tl": "Santo Domingo de Guzman"
+      "tl": "Santo Domingo de Guzman",
+      "ml": "വിശുദ്ധ ഗുസ്മന് ഡൊമിനിക്",
+      "id": "Santo Dominikus dari Guzmán",
+      "vi": "Thánh Đaminh thành Guzmán",
+      "ko": "성 구즈만의 도미니코",
+      "sw": "Mtakatifu Dominiko wa Guzmán",
+      "hr": "Sveti Dominik iz Guzmán",
+      "ht": "Sen Dominik nan Guzmán"
     }
   },
   {
     "feast_date": "08-09",
     "id": "martyrology-08-09",
-    "canonical_name": "Sanctus Beda Venerabilis",
-    "category": "doctor",
+    "canonical_name": "Sancta Teresia Benedicta a Cruce",
+    "category": "martir",
     "titles": {
-      "es": "San Beda el Venerable",
-      "en": "Saint Bede the Venerable",
-      "pt": "São Beda, o Venerável",
-      "it": "San Beda il Venerabile",
-      "fr": "Saint Bède le Vénérable",
-      "pl": "Święty Beda Czcigodny",
-      "de": "Hl. Beda der Ehrwürdige",
-      "tl": "San Beda ang Kagalang-galang"
+      "es": "Santa Teresa Benedicta de la Cruz (Edith Stein), Virgen y Mártir",
+      "en": "Saint Teresa Benedicta of the Cross (Edith Stein), Virgin and Martyr",
+      "pt": "Santa Teresa Benedita da Cruz (Edith Stein), Virgem e Mártir",
+      "it": "Santa Teresa Benedetta della Croce (Edith Stein), Vergine e Martire",
+      "fr": "Sainte Thérèse Bénédicte de la Croix (Edith Stein), Vierge et Martyre",
+      "pl": "Święta Teresa Benedykta od Krzyża (Edyta Stein), Dziewica i Męczennica",
+      "de": "Hl. Theresia Benedikta vom Kreuz (Edith Stein), Jungfrau und Märtyrerin",
+      "tl": "Santa Teresa Benedicta ng Krus (Edith Stein), Birhen at Martir",
+      "ml": "വിശുദ്ധ തെരേസ കുരിശിന്റെ ബെനഡിക്റ്റ (എഡിത്ത് സ്റ്റൈൻ) (കന്യകയും രക്തസാക്ഷിയും)",
+      "id": "Santa Theresia Benedikta dari Salib (Edith Stein), Perawan dan Martir",
+      "vi": "Thánh nữ Têrêsa Bênêđicta Thánh Giá (Edith Stein), Trinh nữ và Tử đạo",
+      "ko": "성녀 데레사 십자가의 베네딕타 (에디트 슈타인) (동정녀이며 순교자)",
+      "sw": "Mtakatifu Teresa Benedikta wa Msalaba (Edith Stein), Bikira na Shahidi",
+      "hr": "Sveta Terezija Benedikta od Križa (Edith Stein), Djevica i mučenica",
+      "ht": "Sent Tereza Benedikt Lakwa (Edith Stein), Vyèj ak Mati"
     }
   },
   {
@@ -3579,7 +5133,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Laurent, Diacre et Martyr",
       "pl": "Święty Wawrzyniec, Diakon i Męczennik",
       "de": "Hl. Laurentius, Diakon und Märtyrer",
-      "tl": "San Lorenzo, Diyakono at Martir"
+      "tl": "San Lorenzo, Diyakono at Martir",
+      "ml": "വിശുദ്ധ ലോറൻസ് (ഡീക്കനും രക്തസാക്ഷിയും)",
+      "id": "Santo Laurensius, Diakon dan Martir",
+      "vi": "Thánh Laurensô, Phó tế và Tử đạo",
+      "ko": "성 라우렌시오 (부제이며 순교자)",
+      "sw": "Mtakatifu Laurenti, Shemasi na Shahidi",
+      "hr": "Sveti Lovro, Đakon i mučenik",
+      "ht": "Sen Loran, Dyak ak Mati"
     }
   },
   {
@@ -3595,39 +5156,60 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Claire d'Assise, Vierge",
       "pl": "Święta Klara z Asyżu, Dziewica",
       "de": "Hl. Klara von Assisi, Jungfrau",
-      "tl": "Santa Clara ng Assisi, Birhen"
+      "tl": "Santa Clara ng Assisi, Birhen",
+      "ml": "വിശുദ്ധ അസ്സീസിയിലെ ക്ലാര (കന്യക)",
+      "id": "Santa Klara dari Asisi, Perawan",
+      "vi": "Thánh nữ Clara thành Assisi, Trinh nữ",
+      "ko": "성녀 아시시의 클라라 (동정녀)",
+      "sw": "Mtakatifu Klara wa Asizi, Bikira",
+      "hr": "Sveta Klara Asiški, Djevica",
+      "ht": "Sent Klè Aziz, Vyèj"
     }
   },
   {
     "feast_date": "08-12",
     "id": "martyrology-08-12",
-    "canonical_name": "Sanctus Thomas Morus",
+    "canonical_name": "Sanctus Euplius Catinensis",
     "category": "martir",
     "titles": {
-      "es": "Santo Tomás Moro",
-      "en": "Saint Thomas More",
-      "pt": "São Tomás More",
-      "it": "San Tommaso Moro",
-      "fr": "Saint Thomas More",
-      "pl": "Święty Tomasz More",
-      "de": "Hl. Thomas Morus",
-      "tl": "Santo Tomas More"
+      "es": "San Euplo de Catania, Diácono y Mártir",
+      "en": "Saint Euplo of Catania, Deacon and Martyr",
+      "pt": "São Euplo de Catania, Diácono e Mártir",
+      "it": "San Euplo di Catania, Diacono e Martire",
+      "fr": "Saint Euplo de Catania, Diacre et Martyr",
+      "pl": "Święty Euplo z Catania, Diakon i Męczennik",
+      "de": "Hl. Euplo von Catania, Diakon und Märtyrer",
+      "tl": "San Euplo ng Catania, Diyakono at Martir",
+      "ml": "വിശുദ്ധ കതനിഅ എഉപ്ലൊ (ഡീക്കനും രക്തസാക്ഷിയും)",
+      "id": "Santo Euplo dari Catania, Diakon dan Martir",
+      "vi": "Thánh Euplo thành Catania, Phó tế và Tử đạo",
+      "ko": "성 카타냐의 에우프로 (부제이며 순교자)",
+      "sw": "Mtakatifu Euplo wa Catania, Shemasi na Shahidi",
+      "hr": "Sveti Euplo iz Catania, Đakon i mučenik",
+      "ht": "Sen Euplo nan Catania, Dyak ak Mati"
     }
   },
   {
     "feast_date": "08-13",
     "id": "martyrology-08-13",
-    "canonical_name": "Sanctus Ioannes Fisher",
+    "canonical_name": "Sancti Pontianus et Hippolytus",
     "category": "martir",
     "titles": {
-      "es": "San Juan Fisher",
-      "en": "Saint John Fisher",
-      "pt": "São João Fisher",
-      "it": "San Giovanni Fisher",
-      "fr": "Saint Jean Fisher",
-      "pl": "Święty Jan Fisher",
-      "de": "Hl. Johannes Fisher",
-      "tl": "San Juan Fisher"
+      "es": "Santos Ponciano, Papa, e Hipólito, Presbítero, Mártires",
+      "en": "Saints Ponciano, Pope, and Hippolytus, Priest, Martyrs",
+      "pt": "Santos Ponciano, Papa, e Hipólito, Presbítero, Mártires",
+      "it": "Santi Ponciano, Papa, e Ippolito, Sacerdote, Martiri",
+      "fr": "Saints Ponciano, Pape, et Hippolyte, Prêtre, Martyrs",
+      "pl": "Święci Ponciano, Papież i Hipolit, Prezbiter, Męczennicy",
+      "de": "Hll. Ponciano, Papst, und Hippolyt, Priester, Märtyrer",
+      "tl": "Mga Banal na Ponciano, Papa, at Hipolito, Pari, mga Martir",
+      "ml": "വിശുദ്ധ പൊന്സിഅനൊ, മാർപ്പാപ്പയും വൈദികനായ ഹിപ്പോളിറ്റസും, രക്തസാക്ഷികൾ",
+      "id": "Para Santo Ponciano, Paus, dan Hipolitus, Imam, Martir",
+      "vi": "Các Thánh Ponciano, Giáo hoàng, và Hipôlitô, Linh mục, Tử đạo",
+      "ko": "성 폰샤노, 교황과 히폴리토 사제 순교자",
+      "sw": "Watakatifu Ponciano, Papa, na Hipolito, Padri, Mashahidi",
+      "hr": "Sveti Ponciano, Papa, i Hipolit, prezbiter, mučenici",
+      "ht": "Sen Ponciano, Pap, ak Ipolit, Pè, Mati"
     }
   },
   {
@@ -3643,7 +5225,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Maximilien-Marie Kolbe, Martyr",
       "pl": "Święty Maksymilian Maria Kolbe, Męczennik",
       "de": "Hl. Maximilian Maria Kolbe, Märtyrer",
-      "tl": "San Maximiliano Maria Kolbe, Martir"
+      "tl": "San Maximiliano Maria Kolbe, Martir",
+      "ml": "വിശുദ്ധ മാക്സിമിലിയൻ മറിയം കൊല്ബെ (സ്നേഹത്തിന്റെ രക്തസാക്ഷി)",
+      "id": "Santo Maksimilianus Maria Kolbe, Martir Cinta Kasih",
+      "vi": "Thánh Maximinianô Maria Kolbe, Tử đạo vì Đức Ái",
+      "ko": "성 막시밀리아노 마리아 콜베 (사랑의 순교자)",
+      "sw": "Mtakatifu Maksimiliano Maria Kolbe, Shahidi wa Upendo",
+      "hr": "Sveti Maksimilijan Marija Kolbe, Mučenik ljubavi",
+      "ht": "Sen Maksimilyen Mari Kolbe, Mati Charite"
     }
   },
   {
@@ -3659,71 +5248,106 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Solennité de l'Assomption de la Vierge Marie",
       "pl": "Uroczystość Wniebowzięcia Najświętszej Maryi Panny",
       "de": "Hochfest Mariä Aufnahme in den Himmel (Mariä Himmelfahrt)",
-      "tl": "Dakilang Kapistahan ng Pag-aakyat sa Langit sa Mahal na Birheng Maria"
+      "tl": "Dakilang Kapistahan ng Pag-aakyat sa Langit sa Mahal na Birheng Maria",
+      "ml": "പരിശുദ്ധ കന്യകാമറിയത്തിന്റെ സ്വർഗ്ഗാരോപണ തിരുനാൾ",
+      "id": "Hari Raya Santa Perawan Maria Diangkat ke Surga",
+      "vi": "Lễ Đức Mẹ Hồn Xác Lên Trời",
+      "ko": "성모 승천 대축일",
+      "sw": "Kupalizwa Mbinguni kwa Bikira Maria",
+      "hr": "Velika Gospa (Uznesenje Blažene Djevice Marije)",
+      "ht": "Solanite Asonpsyon Sen Vyèj Mari"
     }
   },
   {
     "feast_date": "08-16",
     "id": "martyrology-08-16",
-    "canonical_name": "Sancta Maria Goretti",
-    "category": "martir",
+    "canonical_name": "Sanctus Stephanus Hungariae",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santa María Goretti",
-      "en": "Saint Maria Goretti",
-      "pt": "Santa Maria Goretti",
-      "it": "Santa Maria Goretti",
-      "fr": "Sainte Maria Goretti",
-      "pl": "Święta Maria Goretti",
-      "de": "Hl. Maria Goretti",
-      "tl": "Santa Maria Goretti"
+      "es": "San Esteban I de Hungría, Rey",
+      "en": "Saint Stephen I of Hungary, King",
+      "pt": "São Estêvão I da Hungria, Rei",
+      "it": "San Stefano I d’Ungheria, Re",
+      "fr": "Saint Étienne I de Hongrie, Roi",
+      "pl": "Święty Szczepan I z Węgier, Król",
+      "de": "Hl. Stephanus I von Ungarn, König",
+      "tl": "San Esteban I ng Hungary, Hari",
+      "ml": "വിശുദ്ധ ഹംഗറിയിലെ സ്തേഫാനോസ് ഒന്നാമൻ (രാജാവ്)",
+      "id": "Santo Stefanus I dari Hungaria, Raja",
+      "vi": "Thánh Têphanô I xứ Hunggia, Vua",
+      "ko": "성 헝가리의 스테파노 1세 (왕)",
+      "sw": "Mtakatifu Stefano I wa Hungaria, Mfalme",
+      "hr": "Sveti Stjepan I Ugarski, Kralj",
+      "ht": "Sen Etyèn I Ongri, Wa"
     }
   },
   {
     "feast_date": "08-17",
     "id": "martyrology-08-17",
-    "canonical_name": "Sanctus Camillus de Lellis",
+    "canonical_name": "Sanctus Hyacinthus Odrowaz",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Camilo de Lelis",
-      "en": "Saint Camillus de Lellis",
-      "pt": "São Camilo de Léllis",
-      "it": "San Camillo de Lellis",
-      "fr": "Saint Camille de Lellis",
-      "pl": "Święty Kamil de Lellis",
-      "de": "Hl. Kamillus von Lellis",
-      "tl": "San Camilo de Lellis"
+      "es": "San Jacinto de Polonia, Presbítero",
+      "en": "Saint Hyacinth of Poland, Priest",
+      "pt": "São Jacinto da Polônia, Presbítero",
+      "it": "San Giacinto di Polonia, Sacerdote",
+      "fr": "Saint Hyacinthe de Pologne, Prêtre",
+      "pl": "Święty Jacek z Polski, Prezbiter",
+      "de": "Hl. Hyazinth von Polen, Priester",
+      "tl": "San Jacinto ng Poland, Pari",
+      "ml": "വിശുദ്ധ പോളണ്ടിലെ ഹയാസിന്ത് (വൈദികൻ)",
+      "id": "Santo Hiasintus dari Polandia, Imam",
+      "vi": "Thánh Giacintô Ba Lan, Linh mục",
+      "ko": "성 폴란드의 히아친토 (사제)",
+      "sw": "Mtakatifu Yasinto wa Polandi, Padri",
+      "hr": "Sveti Hijacint Poljski, Prezbiter",
+      "ht": "Sen Yasent Polòy, Pè"
     }
   },
   {
     "feast_date": "08-18",
     "id": "martyrology-08-18",
-    "canonical_name": "Sanctus Bonaventura",
-    "category": "doctor",
+    "canonical_name": "Sancta Helena Imperatrix",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Buenaventura, Obispo y Doctor",
-      "en": "Saint Bonaventure, Bishop and Doctor",
-      "pt": "São Boaventura, Bispo e Doutor",
-      "it": "San Bonaventura, Dottore",
-      "fr": "Saint Bonaventure, Docteur",
-      "pl": "Święty Bonawentura, Doktor Kościoła",
-      "de": "Hl. Bonaventura, Kirchenlehrer",
-      "tl": "San Buenaventura, Pantas ng Simbahan"
+      "es": "Santa Elena, Emperatriz",
+      "en": "Saint Helen, Empress",
+      "pt": "Santa Helena, Imperatriz",
+      "it": "Santa Elena, Imperatrice",
+      "fr": "Sainte Hélène, Impératrice",
+      "pl": "Święta Helena, Cesarzowa",
+      "de": "Hl. Helena, Kaiserin",
+      "tl": "Santa Elena, Emperatris",
+      "ml": "വിശുദ്ധ ഹെലൻ (ചക്രവർത്തിനി)",
+      "id": "Santa Helena, Permaisuri",
+      "vi": "Thánh nữ Hêlêna, Hoàng hậu",
+      "ko": "성녀 헬레나 (황후)",
+      "sw": "Mtakatifu Helena, Malkia Mkuu",
+      "hr": "Sveta Jelena, Carica",
+      "ht": "Sent Elèn, Enperatris"
     }
   },
   {
     "feast_date": "08-19",
     "id": "martyrology-08-19",
-    "canonical_name": "Sanctus Apollinaris",
-    "category": "martir",
+    "canonical_name": "Sanctus Ioannes Eudes",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Apolinar de Rávena",
-      "en": "Saint Apollinaris of Ravenna",
-      "pt": "São Apolinário de Ravena",
-      "it": "Sant'Apollinare di Ravenna",
-      "fr": "Saint Apollinaire de Ravenne",
-      "pl": "Święty Apolinary z Rawenny",
-      "de": "Hl. Apollinaris von Ravenna",
-      "tl": "San Apolinar ng Ravenna"
+      "es": "San Juan Eudes, Presbítero",
+      "en": "Saint John Eudes, Priest",
+      "pt": "São João Eudes, Presbítero",
+      "it": "San Giovanni Eudes, Sacerdote",
+      "fr": "Saint Jean Eudes, Prêtre",
+      "pl": "Święty Jan Eudes, Prezbiter",
+      "de": "Hl. Johannes Eudes, Priester",
+      "tl": "San Juan Eudes, Pari",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ എഉഡെസ് (വൈദികൻ)",
+      "id": "Santo Yohanes Eudes, Imam",
+      "vi": "Thánh Gioan Eudes, Linh mục",
+      "ko": "성 요한 에우데스 (사제)",
+      "sw": "Mtakatifu Yohane Eudes, Padri",
+      "hr": "Sveti Ivan Eudes, Prezbiter",
+      "ht": "Sen Jan Eudes, Pè"
     }
   },
   {
@@ -3739,7 +5363,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Bernard de Clairvaux, Docteur",
       "pl": "Święty Bernard z Clairvaux, Doktor Kościoła",
       "de": "Hl. Bernhard von Clairvaux, Kirchenlehrer",
-      "tl": "San Bernardo ng Clairvaux, Pantas ng Simbahan"
+      "tl": "San Bernardo ng Clairvaux, Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ ക്ലെയർവോയിലെ ബെർണാർഡ് (ആബട്ടും വേദപാരംഗതനും)",
+      "id": "Santo Bernardus dari Clairvaux, Abas dan Pujangga Gereja",
+      "vi": "Thánh Bênađô Clairvaux, Viện phụ và Tiến sĩ Hội Thánh",
+      "ko": "성 클레르보의 베르나르도 (아빠스이며 교회 학자)",
+      "sw": "Mtakatifu Bernardo wa Clairvaux, Abati na Mwalimu wa Kanisa",
+      "hr": "Sveti Bernard od Clairvauxa, Opat i crkveni naučitelj",
+      "ht": "Sen Bèna Klèvo, Abe ak Doktè Legliz la"
     }
   },
   {
@@ -3755,7 +5386,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Pie X, Pape",
       "pl": "Święty Pius X, Papież",
       "de": "Hl. Pius X., Papst",
-      "tl": "San Pio X, Papa"
+      "tl": "San Pio X, Papa",
+      "ml": "വിശുദ്ധ പീയൂസ് പത്താമൻ (മാർപ്പാപ്പ)",
+      "id": "Santo Pius X, Paus",
+      "vi": "Thánh Piô X, Giáo hoàng",
+      "ko": "성 비오 10세 (교황)",
+      "sw": "Mtakatifu Pio X, Papa",
+      "hr": "Sveti Pio X, Papa",
+      "ht": "Sen Piyo X, Pap"
     }
   },
   {
@@ -3771,7 +5409,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Vierge Marie, Reine",
       "pl": "Najświętszej Maryi Panny Królowej",
       "de": "Gedenktag Maria Königin",
-      "tl": "Mahal na Birheng Maria, Reyna"
+      "tl": "Mahal na Birheng Maria, Reyna",
+      "ml": "വിശുദ്ധ മറിയം കന്യക (രാജ്ഞി)",
+      "id": "Santa Maria Perawan, Ratu",
+      "vi": "Thánh nữ Maria Trinh Nữ, Hoàng hậu",
+      "ko": "성녀 마리아 동정녀 (여왕)",
+      "sw": "Mtakatifu Maria Bikira, Malkia",
+      "hr": "Sveta Marija Djevica, Kraljica",
+      "ht": "Sent Mari Vyèj, Rèn"
     }
   },
   {
@@ -3787,7 +5432,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Rose de Lima, Première Sainte d'Amérique",
       "pl": "Święta Róża z Limy, Pierwsza Święta Ameryki",
       "de": "Hl. Rosa von Lima, Patronin Amerikas",
-      "tl": "Santa Rosa ng Lima, Unang Santo ng Kaamerikahan"
+      "tl": "Santa Rosa ng Lima, Unang Santo ng Kaamerikahan",
+      "ml": "വിശുദ്ധ ലിമയിലെ റോസ് (അമേരിക്കയിലെ ആദ്യ വിശുദ്ധ)",
+      "id": "Santa Rosa dari Lima, Orang Kudus Pertama dari Amerika",
+      "vi": "Thánh nữ Rôsa Lima, Thánh Nữ Đầu Tiên của Châu Mỹ",
+      "ko": "성녀 리마의 로사 (아메리카 최초의 성녀)",
+      "sw": "Mtakatifu Roza wa Lima, Mtakatifu wa Kwanza wa Amerika",
+      "hr": "Sveta Ruža Limski, Prva Svetica Amerike",
+      "ht": "Sent Woz Lima, Premye Sent Amerik la"
     }
   },
   {
@@ -3803,39 +5455,60 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Barthélemy, Apôtre",
       "pl": "Święty Bartłomiej Apostoł",
       "de": "Hl. Bartholomäus, Apostel",
-      "tl": "San Bartolome, Apostol"
+      "tl": "San Bartolome, Apostol",
+      "ml": "വിശുദ്ധ ബർത്തലോമിയോ (അപ്പസ്തോലൻ)",
+      "id": "Santo Bartolomeus, Rasul",
+      "vi": "Thánh Batôlômêô, Tông đồ",
+      "ko": "성 바르톨로메오 (사도)",
+      "sw": "Mtakatifu Bartolomayo, Mtume",
+      "hr": "Sveti Bartolomej, Apostol",
+      "ht": "Sen Batèlmi, Apòt"
     }
   },
   {
     "feast_date": "08-25",
     "id": "martyrology-08-25",
-    "canonical_name": "Sanctus Laurentius de Brundusio",
-    "category": "doctor",
+    "canonical_name": "Sanctus Ludovicus IX, Rex",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Lorenzo de Brindisi",
-      "en": "Saint Lawrence of Brindisi",
-      "pt": "São Lourenço de Brindisi",
-      "it": "San Lorenzo da Brindisi",
-      "fr": "Saint Laurent de Brindisi",
-      "pl": "Święty Wawrzyniec z Brindisi",
-      "de": "Hl. Laurentius von Brindisi",
-      "tl": "San Lorenzo ng Brindisi"
+      "es": "San Luis IX, Rey de Francia",
+      "en": "Saint Louis IX, King of France",
+      "pt": "São Luís IX, Rei da França",
+      "it": "San Luigi IX, Re di Francia",
+      "fr": "Saint Louis IX, Roi de France",
+      "pl": "Święty Ludwik IX, Król Francji",
+      "de": "Hl. Ludwig IX, König von Frankreich",
+      "tl": "San Luis IX, Hari ng Pransya",
+      "ml": "വിശുദ്ധ ലൂയിസ് ഒമ്പതാമൻ (ഫ്രാൻസിലെ രാജാവ്)",
+      "id": "Santo Lodewijk IX, Raja Prancis",
+      "vi": "Thánh Luy IX, Vua nước Pháp",
+      "ko": "성 루도비코 9세 (프랑스의 왕)",
+      "sw": "Mtakatifu Luwis IX, Mfalme wa Ufaransa",
+      "hr": "Sveti Ljudevit IX, Kralj Francuske",
+      "ht": "Sen Lwi IX, Wa Lafrans"
     }
   },
   {
     "feast_date": "08-26",
     "id": "martyrology-08-26",
-    "canonical_name": "Sancta Christiana",
+    "canonical_name": "Sancta Teresia a Iesu Jornet",
     "category": "contemporaneo",
     "titles": {
-      "es": "Santa Cristina",
-      "en": "Saint Christina",
-      "pt": "Santa Cristina",
-      "it": "Santa Cristina",
-      "fr": "Sainte Christine",
-      "pl": "Święta Krystyna",
-      "de": "Hl. Christina",
-      "tl": "Santa Cristina"
+      "es": "Santa Teresa de Jesús Jornet e Ibars, Virgen",
+      "en": "Saint Teresa of Jesús Jornet and Ibars, Virgin",
+      "pt": "Santa Teresa de Jesús Jornet e Ibars, Virgem",
+      "it": "Santa Teresa di Jesús Jornet e Ibars, Vergine",
+      "fr": "Sainte Thérèse de Jesús Jornet et Ibars, Vierge",
+      "pl": "Święta Teresa z Jesús Jornet i Ibars, Dziewica",
+      "de": "Hl. Theresia von Jesús Jornet und Ibars, Jungfrau",
+      "tl": "Santa Teresa ng Jesús Jornet at Ibars, Birhen",
+      "ml": "വിശുദ്ധ ഹെസുസ് ഹൊര്നെത് തെരേസ & ഇബര്സ് (കന്യക)",
+      "id": "Santa Theresia dari Jesús Jornet dan Ibars, Perawan",
+      "vi": "Thánh nữ Têrêsa thành Jesús Jornet và Ibars, Trinh nữ",
+      "ko": "성녀 헤수스 홀네트의 데레사와 이발스 (동정녀)",
+      "sw": "Mtakatifu Teresa wa Jesús Jornet na Ibars, Bikira",
+      "hr": "Sveta Terezija iz Jesús Jornet i Ibars, Djevica",
+      "ht": "Sent Tereza nan Jesús Jornet ak Ibars, Vyèj"
     }
   },
   {
@@ -3851,7 +5524,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Monique",
       "pl": "Święta Monika",
       "de": "Hl. Monika, Mutter des Augustinus",
-      "tl": "Santa Monica"
+      "tl": "Santa Monica",
+      "ml": "വിശുദ്ധ മോനിക്ക (വി. അഗസ്റ്റിന്റെ മാതാവ്)",
+      "id": "Santa Monika, Ibu Santo Agustinus",
+      "vi": "Thánh nữ Mônica, Thân mẫu Thánh Augustinô",
+      "ko": "성녀 모니카 (성 아우구스티노의 어머니)",
+      "sw": "Mtakatifu Monika, Mama wa Mtakatifu Augustino",
+      "hr": "Sveta Monika, Majka Svetog Augustina",
+      "ht": "Sent Monik, Manman Sen Ogisten"
     }
   },
   {
@@ -3867,7 +5547,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Augustin d'Hippone, Évêque et Docteur",
       "pl": "Święty Augustyn z Hippony, Biskup i Doktor Kościoła",
       "de": "Hl. Augustinus von Hippo, Kirchenlehrer",
-      "tl": "San Agustin ng Hippo, Pantas ng Simbahan"
+      "tl": "San Agustin ng Hippo, Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ ഹിപ്പോയിലെ അഗസ്റ്റിൻ (മെത്രാനും സഭാ വേദപാരംഗതനും)",
+      "id": "Santo Agustinus dari Hippo, Uskup dan Pujangga Gereja",
+      "vi": "Thánh Augustinô thành Hippô, Giám mục và Tiến sĩ Hội Thánh",
+      "ko": "성 히포의 아우구스티노 (주교이며 교회 학자)",
+      "sw": "Mtakatifu Agostino wa Hippo, Askofu na Mwalimu wa Kanisa",
+      "hr": "Sveti Augustin Hiponski, Biskup i crkveni naučitelj",
+      "ht": "Sen Ogisten Ipon, Evèk ak Doktè Legliz la"
     }
   },
   {
@@ -3883,151 +5570,221 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Martyre de Saint Jean-Baptiste",
       "pl": "Męczeństwo Świętego Jana Chrzciciela",
       "de": "Enthauptung des Hl. Johannes des Täufers",
-      "tl": "Pagpapakasakit ni San Juan Bautista"
+      "tl": "Pagpapakasakit ni San Juan Bautista",
+      "ml": "വിശുദ്ധ സ്നാപക യോഹന്നാന്റെ രക്തസാക്ഷിത്വം",
+      "id": "Wafatnya Santo Yohanes Pembaptis",
+      "vi": "Lễ Thánh Gioan Tẩy Giả Chịu Trảm Quyết",
+      "ko": "성 요한 세례자 수난 기념일",
+      "sw": "Kifodini cha Mtakatifu Yohane Mbatizaji",
+      "hr": "Mučeništvo Svetog Ivana Krstitelja",
+      "ht": "Mati Sen Jan Batis"
     }
   },
   {
     "feast_date": "08-30",
     "id": "martyrology-08-30",
-    "canonical_name": "Sanctus Ioannes Maria Vianney",
+    "canonical_name": "Sanctus Fiacrius Meldensis",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Juan María Vianney (Santo Cura de Ars)",
-      "en": "Saint John Vianney (Cure of Ars)",
-      "pt": "São João Maria Vianney (Cura d'Ars)",
-      "it": "San Giovanni Maria Vianney (Curato d'Ars)",
-      "fr": "Saint Jean-Marie Vianney (Curé d'Ars)",
-      "pl": "Święty Jan Maria Vianney (Proboszcz z Ars)",
-      "de": "Hl. Johannes Maria Vianney (Pfarrer von Ars)",
-      "tl": "San Juan Maria Vianney (Kura ng Ars)"
+      "es": "San Fiacro de Meaux, Ermitaño",
+      "en": "Saint Fiacro of Meaux, Hermit",
+      "pt": "São Fiacro de Meaux, Eremita",
+      "it": "San Fiacro di Meaux, Eremita",
+      "fr": "Saint Fiacro de Meaux, Ermite",
+      "pl": "Święty Fiacro z Meaux, Pustelnik",
+      "de": "Hl. Fiacro von Meaux, Einsiedler",
+      "tl": "San Fiacro ng Meaux, Ermitanyo",
+      "ml": "വിശുദ്ധ മെഅഉക്സ് ഫിഅക്രൊ (തപസ്വി)",
+      "id": "Santo Fiacro dari Meaux, Pertapa",
+      "vi": "Thánh Fiacro thành Meaux, Ẩn sĩ",
+      "ko": "성 메아우크의 퍄크로 (은수자)",
+      "sw": "Mtakatifu Fiacro wa Meaux, Mkaapweke",
+      "hr": "Sveti Fiacro iz Meaux, Pustinjak",
+      "ht": "Sen Fiacro nan Meaux, Èmit"
     }
   },
   {
     "feast_date": "08-31",
     "id": "martyrology-08-31",
-    "canonical_name": "Sanctus Sixtus II et socii",
-    "category": "martir",
+    "canonical_name": "Sanctus Raimundus Nonnatus",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Sixto II, Papa, y compañeros mártires",
-      "en": "Saint Sixtus II, Pope, and Companions",
-      "pt": "São Sisto II, Papa, e companheiros",
-      "it": "San Sisto II, Papa, e compagni",
-      "fr": "Saint Sixte II, Pape, et ses compagnons",
-      "pl": "Świętych Sykstusa II, Papieża, i Towarzyszy",
-      "de": "Hll. Sixtus II., Papst, und Gefährten",
-      "tl": "San Sixto II, Papa, at mga Kasamahan"
+      "es": "San Ramón Nonato, Cardenal",
+      "en": "Saint Raymond Nonnatus, Cardinal",
+      "pt": "São Raimundo Nonato, Cardeal",
+      "it": "San Raimondo Nonnato, Cardinale",
+      "fr": "Saint Raymond Nonnat, Cardinal",
+      "pl": "Święty Rajmund Nonnat, Kardynał",
+      "de": "Hl. Raimund Nonnatus, Kardinal",
+      "tl": "San Ramon Nonato, Kardinal",
+      "ml": "വിശുദ്ധ റയ്മുണ്ട് നൊണാത്തൂസ് (കർദ്ദിനാൾ)",
+      "id": "Santo Raimundus Nonatus, Kardinal",
+      "vi": "Thánh Raimunđô Nonnatus, Hồng y",
+      "ko": "성 라이문도 논나토 (추기경)",
+      "sw": "Mtakatifu Raimundi Nonato, Kardinali",
+      "hr": "Sveti Rajmund Nonat, Kardinal",
+      "ht": "Sen Ramon Nonato, Kadinal"
     }
   },
   {
     "feast_date": "09-01",
     "id": "martyrology-09-01",
-    "canonical_name": "Sanctus Cajetanus Thienaeus",
+    "canonical_name": "Sanctus Aegidius Abbas",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Cayetano de Thiene",
-      "en": "Saint Cajetan of Thiene",
-      "pt": "São Caetano de Thiene",
-      "it": "San Gaetano da Thiene",
-      "fr": "Saint Gaëtan de Thienne",
-      "pl": "Święty Kajetan z Thiene",
-      "de": "Hl. Kajetan von Thiene",
-      "tl": "San Cayetano ng Thiene"
+      "es": "San Gil Abad (San Egidio)",
+      "en": "Saint Gil the Abbot (Saint Giles)",
+      "pt": "São Gil Abade (Santo Egídio)",
+      "it": "San Gil Abate (Sant’Egidio)",
+      "fr": "Saint Gil Abbé (Saint Gilles)",
+      "pl": "Święty Gil Opat (Święty Idzi)",
+      "de": "Hl. Gil der Abt (Hl. Ägidius)",
+      "tl": "San Gil Abad (San Egidio)",
+      "ml": "വിശുദ്ധ ജില് ആബട്ട് (വിശുദ്ധ എഗിഡിയോസ്)",
+      "id": "Santo Gil Abas (Santo Egidius)",
+      "vi": "Thánh Gil Viện phụ (Thánh Egidiô)",
+      "ko": "성 질 아빠스 (성 에지디오)",
+      "sw": "Mtakatifu Gil Abati (Mtakatifu Egidio)",
+      "hr": "Sveti Gil Opat (Sveti Egidije)",
+      "ht": "Sen Gil Abe (Sen Ejid)"
     }
   },
   {
     "feast_date": "09-02",
     "id": "martyrology-09-02",
-    "canonical_name": "Sancta Teresia Benedicta a Cruce (Edith Stein)",
+    "canonical_name": "Sanctus Antoninus Apamiensis",
     "category": "martir",
     "titles": {
-      "es": "Santa Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa",
-      "en": "Saint Teresa Benedicta of the Cross (Edith Stein)",
-      "pt": "Santa Teresa Benedita da Cruz (Edith Stein)",
-      "it": "Santa Teresa Benedetta della Croce (Edith Stein)",
-      "fr": "Sainte Thérèse-Bénédicte de la Croix (Edith Stein)",
-      "pl": "Święta Teresa Benedykta od Krzyża (Edyta Stein)",
-      "de": "Hl. Teresia Benedicta vom Kreuz (Edith Stein)",
-      "tl": "Santa Teresa Benedicta ng Krus (Edith Stein)"
+      "es": "San Antolín de Pamiers, Mártir",
+      "en": "Saint Antolín of Pamiers, Martyr",
+      "pt": "São Antolín de Pamiers, Mártir",
+      "it": "San Antolín di Pamiers, Martire",
+      "fr": "Saint Antolín de Pamiers, Martyr",
+      "pl": "Święty Antolín z Pamiers, Męczennik",
+      "de": "Hl. Antolín von Pamiers, Märtyrer",
+      "tl": "San Antolín ng Pamiers, Martir",
+      "ml": "വിശുദ്ധ പമിഎര്സ് അന്തൊലിന് (രക്തസാക്ഷി)",
+      "id": "Santo Antolín dari Pamiers, Martir",
+      "vi": "Thánh Antolín thành Pamiers, Tử đạo",
+      "ko": "성 파몔스의 안토린 (순교자)",
+      "sw": "Mtakatifu Antolín wa Pamiers, Shahidi",
+      "hr": "Sveti Antolín iz Pamiers, Mučenik",
+      "ht": "Sen Antolín nan Pamiers, Mati"
     }
   },
   {
     "feast_date": "09-03",
     "id": "martyrology-09-03",
-    "canonical_name": "Sanctus Pontianus et Hippolytus",
-    "category": "martir",
+    "canonical_name": "Sanctus Gregorius Magnus",
+    "category": "doctor",
     "titles": {
-      "es": "San Ponciano, Papa, y San Hipólito, Presbítero",
-      "en": "Saints Pontian and Hippolytus, Martyrs",
-      "pt": "São Ponciano e Santo Hipólito",
-      "it": "Santi Ponziano e Ippolito",
-      "fr": "Saints Pontien et Hippolyte",
-      "pl": "Świętych Poncjana i Hipolita",
-      "de": "Hll. Pontianus und Hippolyt",
-      "tl": "San Ponciano at San Hipolito"
+      "es": "San Gregorio Magno, Papa y Doctor de la Iglesia",
+      "en": "Saint Gregory the Great, Pope and Doctor of the Church",
+      "pt": "São Gregório Magno, Papa e Doutor da Igreja",
+      "it": "San Gregorio Magno, Papa e Dottore della Chiesa",
+      "fr": "Saint Grégoire le Grand, Pape et Docteur de l’Église",
+      "pl": "Święty Grzegorz Wielki, Papież i Doktor Kościoła",
+      "de": "Hl. Gregor der Große, Papst und Kirchenlehrer",
+      "tl": "San Gregorio Dakila, Papa at Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ ഗ്രിഗോറിയോസ് മഹാനായ (മാർപ്പാപ്പയും വേദപാരംഗതനും)",
+      "id": "Santo Gregorius Agung, Paus dan Pujangga Gereja",
+      "vi": "Thánh Grêgôriô Cả, Giáo hoàng và Tiến sĩ Hội Thánh",
+      "ko": "성 대 그레고리오 (교황이며 교회 학자)",
+      "sw": "Mtakatifu Gregori Mkuu, Papa na Mwalimu wa Kanisa",
+      "hr": "Sveti Grgur Veliki, Papa i crkveni naučitelj",
+      "ht": "Sen Gregwa Gran, Pap ak Doktè Legliz la"
     }
   },
   {
     "feast_date": "09-04",
     "id": "martyrology-09-04",
-    "canonical_name": "Sanctus Stephanus Hungariae",
+    "canonical_name": "Sancta Rosalia Panormitana",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Esteban de Hungría, Rey",
-      "en": "Saint Stephen of Hungary, King",
-      "pt": "Santo Estêvão da Hungria, Rei",
-      "it": "Santo Stefano d'Ungheria, Re",
-      "fr": "Saint Étienne de Hongrie, Roi",
-      "pl": "Święty Stefan Węgierski, Król",
-      "de": "Hl. Stephan von Ungarn, König",
-      "tl": "San Esteban ng Unggarya, Hari"
+      "es": "Santa Rosalía de Palermo, Virgen",
+      "en": "Saint Rosalía of Palermo, Virgin",
+      "pt": "Santa Rosalía de Palermo, Virgem",
+      "it": "Santa Rosalía di Palermo, Vergine",
+      "fr": "Sainte Rosalía de Palermo, Vierge",
+      "pl": "Święta Rosalía z Palermo, Dziewica",
+      "de": "Hl. Rosalía von Palermo, Jungfrau",
+      "tl": "Santa Rosalía ng Palermo, Birhen",
+      "ml": "വിശുദ്ധ പലെര്മൊ രൊസലിഅ (കന്യക)",
+      "id": "Santa Rosalía dari Palermo, Perawan",
+      "vi": "Thánh nữ Rosalía thành Palermo, Trinh nữ",
+      "ko": "성녀 파렐모의 로사랴 (동정녀)",
+      "sw": "Mtakatifu Rosalía wa Palermo, Bikira",
+      "hr": "Sveta Rosalía iz Palermo, Djevica",
+      "ht": "Sent Rosalía nan Palermo, Vyèj"
     }
   },
   {
     "feast_date": "09-05",
     "id": "martyrology-09-05",
-    "canonical_name": "Sanctus Ioannes Eudes",
+    "canonical_name": "Sanctus Laurentius Iustinianus",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Juan Eudes",
-      "en": "Saint John Eudes",
-      "pt": "São João Eudes",
-      "it": "San Giovanni Eudes",
-      "fr": "Saint Jean Eudes",
-      "pl": "Święty Jan Eudes",
-      "de": "Hl. Johannes Eudes",
-      "tl": "San Juan Eudes"
+      "es": "San Lorenzo Justiniano, Obispo",
+      "en": "Saint Lawrence Justiniano, Bishop",
+      "pt": "São Lourenço Justiniano, Bispo",
+      "it": "San Lorenzo Justiniano, Vescovo",
+      "fr": "Saint Laurent Justiniano, Évêque",
+      "pl": "Święty Wawrzyniec Justiniano, Biskup",
+      "de": "Hl. Laurentius Justiniano, Bischof",
+      "tl": "San Lorenzo Justiniano, Obispo",
+      "ml": "വിശുദ്ധ ലോറൻസ് ഹുസ്തിനിഅനൊ (മെത്രാൻ)",
+      "id": "Santo Laurensius Justiniano, Uskup",
+      "vi": "Thánh Laurensô Justiniano, Giám mục",
+      "ko": "성 라우렌시오 후스티냐노 (주교)",
+      "sw": "Mtakatifu Laurenti Justiniano, Askofu",
+      "hr": "Sveti Lovro Justiniano, Biskup",
+      "ht": "Sen Loran Justiniano, Evèk"
     }
   },
   {
     "feast_date": "09-06",
     "id": "martyrology-09-06",
-    "canonical_name": "Sanctus Iosephus Calasanctius",
+    "canonical_name": "Sanctus Zacharias, Propheta",
     "category": "contemporaneo",
     "titles": {
-      "es": "San José de Calasanz",
-      "en": "Saint Joseph Calasanz",
-      "pt": "São José de Calasanz",
-      "it": "San Giuseppe Calasanzio",
-      "fr": "Saint Joseph de Calasanz",
-      "pl": "Święty Józef Kalasanty",
-      "de": "Hl. Joseph von Calasanza",
-      "tl": "San Jose de Calasanz"
+      "es": "San Zacarías, Profeta",
+      "en": "Saint Zechariah, Prophet",
+      "pt": "São Zacarias, Profeta",
+      "it": "San Zaccaria, Profeta",
+      "fr": "Saint Zacharie, Prophète",
+      "pl": "Święty Zachariasz, Prorok",
+      "de": "Hl. Zacharias, Prophet",
+      "tl": "San Zacarias, Propeta",
+      "ml": "വിശുദ്ധ സക്കറിയ (പ്രവാചകൻ)",
+      "id": "Santo Zakharia, Nabi",
+      "vi": "Thánh Dacaria, Ngôn sứ",
+      "ko": "성 즈카르야 (예언자)",
+      "sw": "Mtakatifu Zakaria, Nabii",
+      "hr": "Sveti Zaharija, Prorok",
+      "ht": "Sen Zakari, Pwofèt"
     }
   },
   {
     "feast_date": "09-07",
     "id": "martyrology-09-07",
-    "canonical_name": "Sanctus Gregorius Magnus",
-    "category": "doctor",
+    "canonical_name": "Sancta Regina Augustodunensis",
+    "category": "martir",
     "titles": {
-      "es": "San Gregorio Magno, Papa y Doctor de la Iglesia",
-      "en": "Saint Gregory the Great, Pope and Doctor",
-      "pt": "São Gregório Magno, Papa e Doutor",
-      "it": "San Gregorio Magno, Papa e Dottore",
-      "fr": "Saint Grégoire le Grand, Pape et Docteur",
-      "pl": "Święty Grzegorz Wielki, Papież i Doktor Kościoła",
-      "de": "Hl. Gregor der Große, Papst und Kirchenlehrer",
-      "tl": "San Gregorio Dakila, Papa at Pantas"
+      "es": "Santa Regina de Autun, Virgen y Mártir",
+      "en": "Saint Regina of Autun, Virgin and Martyr",
+      "pt": "Santa Regina de Autun, Virgem e Mártir",
+      "it": "Santa Regina di Autun, Vergine e Martire",
+      "fr": "Sainte Regina de Autun, Vierge et Martyre",
+      "pl": "Święta Regina z Autun, Dziewica i Męczennica",
+      "de": "Hl. Regina von Autun, Jungfrau und Märtyrerin",
+      "tl": "Santa Regina ng Autun, Birhen at Martir",
+      "ml": "വിശുദ്ധ അഉതുന് രെജിന (കന്യകയും രക്തസാക്ഷിയും)",
+      "id": "Santa Regina dari Autun, Perawan dan Martir",
+      "vi": "Thánh nữ Regina thành Autun, Trinh nữ và Tử đạo",
+      "ko": "성녀 아우툰의 레지나 (동정녀이며 순교자)",
+      "sw": "Mtakatifu Regina wa Autun, Bikira na Shahidi",
+      "hr": "Sveta Regina iz Autun, Djevica i mučenica",
+      "ht": "Sent Regina nan Autun, Vyèj ak Mati"
     }
   },
   {
@@ -4043,55 +5800,83 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Nativité de la Vierge Marie",
       "pl": "Narodzenie Najświętszej Maryi Panny",
       "de": "Mariä Geburt",
-      "tl": "Kapanganakan ng Mahal na Birheng Maria"
+      "tl": "Kapanganakan ng Mahal na Birheng Maria",
+      "ml": "പരിശുദ്ധ കന്യകാമറിയത്തിന്റെ ജനന തിരുനാൾ",
+      "id": "Pesta Kelahiran Santa Perawan Maria",
+      "vi": "Lễ Sinh Nhật Đức Trinh Nữ Maria",
+      "ko": "복되신 동정 마리아 탄생 축일",
+      "sw": "Kuzaliwa kwa Bikira Maria",
+      "hr": "Mala Gospa (Rođenje Blažene Djevice Marije)",
+      "ht": "Nesans Sen Vyèj Mari"
     }
   },
   {
     "feast_date": "09-09",
     "id": "martyrology-09-09",
-    "canonical_name": "Sanctus Ioannes Chrysostomus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Ciaranus Cluanensis",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Juan Crisóstomo, Obispo y Doctor de la Iglesia",
-      "en": "Saint John Chrysostom, Bishop and Doctor",
-      "pt": "São João Crisóstomo, Bispo e Doutor",
-      "it": "San Giovanni Crisostomo, Vescovo e Dottore",
-      "fr": "Saint Jean Chrysostome, Évêque et Docteur",
-      "pl": "Święty Jan Chryzostom, Biskup i Doktor Kościoła",
-      "de": "Hl. Johannes Chrysostomus, Kirchenlehrer",
-      "tl": "San Juan Crisostomo, Obispo at Pantas"
+      "es": "San Ciarán de Clonmacnoise, Abad",
+      "en": "Saint Ciarán of Clonmacnoise, Abbot",
+      "pt": "São Ciarán de Clonmacnoise, Abade",
+      "it": "San Ciarán di Clonmacnoise, Abate",
+      "fr": "Saint Ciarán de Clonmacnoise, Abbé",
+      "pl": "Święty Ciarán z Clonmacnoise, Opat",
+      "de": "Hl. Ciarán von Clonmacnoise, Abt",
+      "tl": "San Ciarán ng Clonmacnoise, Abad",
+      "ml": "വിശുദ്ധ ക്ലൊന്മക്നൊഇസെ സിഅരന് (ആബട്ട്)",
+      "id": "Santo Ciarán dari Clonmacnoise, Abas",
+      "vi": "Thánh Ciarán thành Clonmacnoise, Viện phụ",
+      "ko": "성 크론마크노이세의 샤란 (아빠스)",
+      "sw": "Mtakatifu Ciarán wa Clonmacnoise, Abati",
+      "hr": "Sveti Ciarán iz Clonmacnoise, Opat",
+      "ht": "Sen Ciarán nan Clonmacnoise, Abe"
     }
   },
   {
     "feast_date": "09-10",
     "id": "martyrology-09-10",
-    "canonical_name": "Sanctus Robertus Bellarminus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Nicolaus Tolentinas",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Roberto Belarmino, Obispo y Doctor de la Iglesia",
-      "en": "Saint Robert Bellarmine, Bishop and Doctor",
-      "pt": "São Roberto Belarmino, Bispo e Doutor",
-      "it": "San Roberto Bellarmino, Vescovo e Dottore",
-      "fr": "Saint Robert Bellarmin, Évêque et Docteur",
-      "pl": "Święty Robert Bellarmin, Biskup i Doktor Kościoła",
-      "de": "Hl. Robert Bellarmin, Kirchenlehrer",
-      "tl": "San Roberto Belarmino, Obispo at Pantas"
+      "es": "San Nicolás de Tolentino, Presbítero",
+      "en": "Saint Nicholas of Tolentino, Priest",
+      "pt": "São Nicolau de Tolentino, Presbítero",
+      "it": "San Nicola di Tolentino, Sacerdote",
+      "fr": "Saint Nicolas de Tolentino, Prêtre",
+      "pl": "Święty Mikołaj z Tolentino, Prezbiter",
+      "de": "Hl. Nikolaus von Tolentino, Priester",
+      "tl": "San Nicolas ng Tolentino, Pari",
+      "ml": "വിശുദ്ധ തൊലെന്തിനൊ നിക്കോളാസ് (വൈദികൻ)",
+      "id": "Santo Nikolaus dari Tolentino, Imam",
+      "vi": "Thánh Nicôla thành Tolentino, Linh mục",
+      "ko": "성 토렌티노의 니콜라오 (사제)",
+      "sw": "Mtakatifu Nikolaus wa Tolentino, Padri",
+      "hr": "Sveti Nikola iz Tolentino, Prezbiter",
+      "ht": "Sen Nikola nan Tolentino, Pè"
     }
   },
   {
     "feast_date": "09-11",
     "id": "martyrology-09-11",
-    "canonical_name": "Sanctus Ianuarius Neapolitanus",
+    "canonical_name": "Sancti Protus et Hyacinthus",
     "category": "martir",
     "titles": {
-      "es": "San Jenaro de Nápoles, Obispo y Mártir",
-      "en": "Saint Januarius of Naples, Bishop and Martyr",
-      "pt": "São Januário de Nápoles, Bispo e Mártir",
-      "it": "San Gennaro di Napoli, Vescovo e Martire",
-      "fr": "Saint Janvier de Naples, Évêque et Martyr",
-      "pl": "Święty January z Neapolu, Biskup i Męczennik",
-      "de": "Hl. Januarius von Neapel, Bischof und Märtyrer",
-      "tl": "San Jenaro ng Naples, Obispo at Martir"
+      "es": "Santos Proto y Jacinto, Mártires",
+      "en": "Saints Proto and Hyacinth, Martyrs",
+      "pt": "Santos Proto e Jacinto, Mártires",
+      "it": "Santi Proto e Giacinto, Martiri",
+      "fr": "Saints Proto et Hyacinthe, Martyrs",
+      "pl": "Święci Proto i Jacek, Męczennicy",
+      "de": "Hll. Proto und Hyazinth, Märtyrer",
+      "tl": "Mga Banal na Proto at Jacinto, mga Martir",
+      "ml": "വിശുദ്ധ പ്രൊതൊ & ഹയാസിന്ത് (രക്തസാക്ഷികൾ)",
+      "id": "Para Santo Proto dan Hiasintus, Martir",
+      "vi": "Các Thánh Proto và Giacintô, Tử đạo",
+      "ko": "성 프로토와 히아친토 (순교자)",
+      "sw": "Watakatifu Proto na Yasinto, Mashahidi",
+      "hr": "Sveti Proto i Hijacint, Mučenici",
+      "ht": "Sen Proto ak Yasent, Mati yo"
     }
   },
   {
@@ -4107,23 +5892,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Très Saint Nom de Marie",
       "pl": "Najświętszego Imienia Maryi",
       "de": "Mariä Namen",
-      "tl": "Banal na Ngalan ni Maria"
+      "tl": "Banal na Ngalan ni Maria",
+      "ml": "പരിശുദ്ധ മറിയത്തിന്റെ തിരുനാമം",
+      "id": "Nama Tersuci Maria",
+      "vi": "Danh Thánh Đức Maria",
+      "ko": "지극히 거룩하신 마리아의 성명",
+      "sw": "Jina Takatifu la Maria",
+      "hr": "Presveto Ime Marijino",
+      "ht": "Non Ki Pi Sen Mari a"
     }
   },
   {
     "feast_date": "09-13",
     "id": "martyrology-09-13",
-    "canonical_name": "Sanctus Andreas Kim Taegon et socii",
-    "category": "martir",
+    "canonical_name": "Sanctus Ioannes Chrysostomus",
+    "category": "doctor",
     "titles": {
-      "es": "San Andrés Kim Taegŏn y compañeros mártires de Corea",
-      "en": "Saint Andrew Kim Taegŏn and Companions, Martyrs",
-      "pt": "Santo André Kim Taegon e companheiros",
-      "it": "Santi Andrea Kim Taegon e compagni",
-      "fr": "Saints André Kim Taegon et ses compagnons",
-      "pl": "Świętych Andrzeja Kim Taegon i Towarzyszy",
-      "de": "Hll. Andreas Kim Taegon und Gefährten",
-      "tl": "San Andres Kim Taegon at mga Kasamahan"
+      "es": "San Juan Crisóstomo, Obispo y Doctor de la Iglesia",
+      "en": "Saint John Crisóstomo, Bishop and Doctor of the Church",
+      "pt": "São João Crisóstomo, Bispo e Doutor da Igreja",
+      "it": "San Giovanni Crisóstomo, Vescovo e Dottore della Chiesa",
+      "fr": "Saint Jean Crisóstomo, Évêque et Docteur de l’Église",
+      "pl": "Święty Jan Crisóstomo, Biskup i Doktor Kościoła",
+      "de": "Hl. Johannes Crisóstomo, Bischof und Kirchenlehrer",
+      "tl": "San Juan Crisóstomo, Obispo at Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ ക്രിസൊസ്തൊമൊ (മെത്രാനും സഭാ വേദപാരംഗതനും)",
+      "id": "Santo Yohanes Crisóstomo, Uskup dan Pujangga Gereja",
+      "vi": "Thánh Gioan Crisóstomo, Giám mục và Tiến sĩ Hội Thánh",
+      "ko": "성 요한 크리소스토모 (주교이며 교회 학자)",
+      "sw": "Mtakatifu Yohane Crisóstomo, Askofu na Mwalimu wa Kanisa",
+      "hr": "Sveti Ivan Crisóstomo, Biskup i crkveni naučitelj",
+      "ht": "Sen Jan Crisóstomo, Evèk ak Doktè Legliz la"
     }
   },
   {
@@ -4139,7 +5938,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Exaltation de la Sainte Croix",
       "pl": "Podwyższenie Krzyża Świętego",
       "de": "Kreuzerhöhung",
-      "tl": "Ang Pagtatampok sa Banal na Krus"
+      "tl": "Ang Pagtatampok sa Banal na Krus",
+      "ml": "വിശുദ്ധ കുരിശിന്റെ പുകഴ്ച തിരുനാൾ",
+      "id": "Pesta Salib Suci",
+      "vi": "Lễ Suy Tôn Thánh Giá",
+      "ko": "성십자가 현양 축일",
+      "sw": "Kutukuzwa kwa Msalaba Mtakatifu",
+      "hr": "Uzvišenje Svetog Križa",
+      "ht": "Egzaltasyon Sen Kwa a"
     }
   },
   {
@@ -4155,87 +5961,129 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Notre-Dame des Douleurs",
       "pl": "Najświętszej Maryi Panny Bolesnej",
       "de": "Gedächtnis der Schmerzen Mariens",
-      "tl": "Mahal na Birhen ng Hapis"
+      "tl": "Mahal na Birhen ng Hapis",
+      "ml": "വ്യാകുല മാതാവ്",
+      "id": "Santa Perawan Maria Berdukacita",
+      "vi": "Đức Mẹ Sầu Bi",
+      "ko": "고통의 성모 마리아",
+      "sw": "Bikira Maria wa Mateso",
+      "hr": "Gospa Žalosna",
+      "ht": "Nòtredam Sèt Doulè"
     }
   },
   {
     "feast_date": "09-16",
     "id": "martyrology-09-16",
-    "canonical_name": "Sanctus Cosmas et Damianus",
+    "canonical_name": "Sancta Euphemia Chalcedonensis",
     "category": "martir",
     "titles": {
-      "es": "San Cosme y San Damián, Mártires",
-      "en": "Saints Cosmas and Damian, Martyrs",
-      "pt": "São Cosme e São Damião, Mártires",
-      "it": "Santi Cosma e Damiano, Martiri",
-      "fr": "Saints Côme et Damien, Martyrs",
-      "pl": "Świętych Kosmy i Damiana, Męczenników",
-      "de": "Hll. Kosmas und Damian, Märtyrer",
-      "tl": "San Cosme at San Damian, mga Martir"
+      "es": "Santa Eufemia de Calcedonia, Virgen y Mártir",
+      "en": "Saint Eufemia of Calcedonia, Virgin and Martyr",
+      "pt": "Santa Eufemia de Calcedonia, Virgem e Mártir",
+      "it": "Santa Eufemia di Calcedonia, Vergine e Martire",
+      "fr": "Sainte Eufemia de Calcedonia, Vierge et Martyre",
+      "pl": "Święta Eufemia z Calcedonia, Dziewica i Męczennica",
+      "de": "Hl. Eufemia von Calcedonia, Jungfrau und Märtyrerin",
+      "tl": "Santa Eufemia ng Calcedonia, Birhen at Martir",
+      "ml": "വിശുദ്ധ കല്സെഡൊനിഅ എഉഫെമിഅ (കന്യകയും രക്തസാക്ഷിയും)",
+      "id": "Santa Eufemia dari Calcedonia, Perawan dan Martir",
+      "vi": "Thánh nữ Eufemia thành Calcedonia, Trinh nữ và Tử đạo",
+      "ko": "성녀 칼세도냐의 에우페먀 (동정녀이며 순교자)",
+      "sw": "Mtakatifu Eufemia wa Calcedonia, Bikira na Shahidi",
+      "hr": "Sveta Eufemia iz Calcedonia, Djevica i mučenica",
+      "ht": "Sent Eufemia nan Calcedonia, Vyèj ak Mati"
     }
   },
   {
     "feast_date": "09-17",
     "id": "martyrology-09-17",
-    "canonical_name": "Sanctus Wenceslaus Bohemiae",
-    "category": "martir",
+    "canonical_name": "Sanctus Robertus Bellarminus",
+    "category": "doctor",
     "titles": {
-      "es": "San Wenceslao, Mártir, Patrono de Bohemia",
-      "en": "Saint Wenceslaus, Martyr",
-      "pt": "São Venceslau, Mártir",
-      "it": "San Venceslao, Martire",
-      "fr": "Saint Venceslas, Martyr",
-      "pl": "Święty Wacław, Męczennik",
-      "de": "Hl. Wenzel von Böhmen, Märtyrer",
-      "tl": "San Wenceslao, Martir"
+      "es": "San Roberto Belarmino, Obispo y Doctor de la Iglesia",
+      "en": "Saint Robert Belarmino, Bishop and Doctor of the Church",
+      "pt": "São Roberto Belarmino, Bispo e Doutor da Igreja",
+      "it": "San Roberto Belarmino, Vescovo e Dottore della Chiesa",
+      "fr": "Saint Robert Belarmino, Évêque et Docteur de l’Église",
+      "pl": "Święty Robert Belarmino, Biskup i Doktor Kościoła",
+      "de": "Hl. Robert Belarmino, Bischof und Kirchenlehrer",
+      "tl": "San Roberto Belarmino, Obispo at Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ റോബർട്ട് ബെലര്മിനൊ (മെത്രാനും സഭാ വേദപാരംഗതനും)",
+      "id": "Santo Robertus Belarmino, Uskup dan Pujangga Gereja",
+      "vi": "Thánh Rôbéctô Belarmino, Giám mục và Tiến sĩ Hội Thánh",
+      "ko": "성 로베르토 베랄미노 (주교이며 교회 학자)",
+      "sw": "Mtakatifu Roberto Belarmino, Askofu na Mwalimu wa Kanisa",
+      "hr": "Sveti Robert Belarmino, Biskup i crkveni naučitelj",
+      "ht": "Sen Robè Belarmino, Evèk ak Doktè Legliz la"
     }
   },
   {
     "feast_date": "09-18",
     "id": "martyrology-09-18",
-    "canonical_name": "Sanctus Bruno Coloniensis",
+    "canonical_name": "Sanctus Iosephus a Cupertino",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Bruno, Fundador de los Cartujos",
-      "en": "Saint Bruno, Founder of the Carthusians",
-      "pt": "São Bruno, Fundador dos Cartuxos",
-      "it": "San Bruno, Fondatore dei Certosini",
-      "fr": "Saint Bruno, Fondateur des Chartreux",
-      "pl": "Święty Bruno z Kolonii, Założyciel Kartuzów",
-      "de": "Hl. Bruno von Köln, Ordensgründer",
-      "tl": "San Bruno, Tagapagtatag ng mga Kartuho"
+      "es": "San José de Cupertino, Presbítero",
+      "en": "Saint Joseph of Cupertino, Priest",
+      "pt": "São José de Cupertino, Presbítero",
+      "it": "San Giuseppe di Cupertino, Sacerdote",
+      "fr": "Saint Joseph de Cupertino, Prêtre",
+      "pl": "Święty Józef z Cupertino, Prezbiter",
+      "de": "Hl. Josef von Cupertino, Priester",
+      "tl": "San Jose ng Cupertino, Pari",
+      "ml": "വിശുദ്ധ കുപെര്തിനൊ യൗസേപ്പ് (വൈദികൻ)",
+      "id": "Santo Yosef dari Cupertino, Imam",
+      "vi": "Thánh Giuse thành Cupertino, Linh mục",
+      "ko": "성 쿠펠티노의 요셉 (사제)",
+      "sw": "Mtakatifu Yosefu wa Cupertino, Padri",
+      "hr": "Sveti Josip iz Cupertino, Prezbiter",
+      "ht": "Sen Jozèf nan Cupertino, Pè"
     }
   },
   {
     "feast_date": "09-19",
     "id": "martyrology-09-19",
-    "canonical_name": "Sanctus Dionysius Parisiensis",
+    "canonical_name": "Sanctus Ianuarius Neapolitanus",
     "category": "martir",
     "titles": {
-      "es": "San Dionisio de París, Obispo y Mártir",
-      "en": "Saint Denis of Paris, Bishop and Martyr",
-      "pt": "São Dionísio de Paris, Bispo e Mártir",
-      "it": "San Dionigi di Parigi, Vescovo e Martire",
-      "fr": "Saint Denis de Paris, Évêque et Martyr",
-      "pl": "Święty Dionizy z Paryża, Biskup i Męczennik",
-      "de": "Hl. Dionysius von Paris, Märtyrer",
-      "tl": "San Dionisio ng Paris, Obispo at Martir"
+      "es": "San Jenaro de Nápoles, Obispo y Mártir",
+      "en": "Saint Jenaro of Naples, Bishop and Martyr",
+      "pt": "São Jenaro de Nápoles, Bispo e Mártir",
+      "it": "San Jenaro di Napoli, Vescovo e Martire",
+      "fr": "Saint Jenaro de Naples, Évêque et Martyr",
+      "pl": "Święty Jenaro z Neapolu, Biskup i Męczennik",
+      "de": "Hl. Jenaro von Neapel, Bischof und Märtyrer",
+      "tl": "San Jenaro ng Naples, Obispo at Martir",
+      "ml": "വിശുദ്ധ നേപ്പിൾസിലെ ഹെനരൊ (മെത്രാനും രക്തസാക്ഷിയും)",
+      "id": "Santo Jenaro dari Napoli, Uskup dan Martir",
+      "vi": "Thánh Jenaro Naples, Giám mục và Tử đạo",
+      "ko": "성 나폴리의 헤나로 (주교이며 순교자)",
+      "sw": "Mtakatifu Jenaro wa Napoli, Askofu na Shahidi",
+      "hr": "Sveti Jenaro Napuljski, Biskup i mučenik",
+      "ht": "Sen Jenaro Nap, Evèk ak Mati"
     }
   },
   {
     "feast_date": "09-20",
     "id": "martyrology-09-20",
-    "canonical_name": "Sanctus Callistus I, Papa et Martyr",
+    "canonical_name": "Sancti Andreas Kim Taegon et Socii",
     "category": "martir",
     "titles": {
-      "es": "San Calixto I, Papa y Mártir",
-      "en": "Saint Callistus I, Pope and Martyr",
-      "pt": "São Calixto I, Papa e Mártir",
-      "it": "San Callisto I, Papa e Martire",
-      "fr": "Saint Calixte Ier, Pape et Martyr",
-      "pl": "Święty Kalikst I, Papież i Męczennik",
-      "de": "Hl. Kallistus I., Papst und Märtyrer",
-      "tl": "San Calixto I, Papa at Martir"
+      "es": "Santos Andrés Kim Taegŏn, Pablo Chŏng Hasang y compañeros mártires",
+      "en": "Saints Andrew Kim Taegŏn, Paul Chong Hasang and Companions, Martyrs",
+      "pt": "Santos André Kim Taegŏn, Paulo Chong Hasang e companheiros mártires",
+      "it": "Santi Andrea Kim Taegŏn, Paolo Chong Hasang e compagni martiri",
+      "fr": "Saints André Kim Taegŏn, Paul Chong Hasang et ses compagnons martyrs",
+      "pl": "Święci Andrzej Kim Taegŏn, Paweł Chong Hasang i Towarzysze, Męczennicy",
+      "de": "Hll. Andreas Kim Taegŏn, Paul Chong Hasang und Gefährten, Märtyrer",
+      "tl": "Mga Banal na Andres Kim Taegŏn, Pablo Chong Hasang at mga Kasamahang Martir",
+      "ml": "വിശുദ്ധ അന്ത്രയോസ് കിമ് തഎഗ്ന്, പൗലോസ് ചോങ് ഹസാങ്ങും സഹരക്തസാക്ഷികളും",
+      "id": "Para Santo Andreas Kim Taegŏn, Paulus Chong Hasang dan Rekan-rekan Martir",
+      "vi": "Các Thánh Anrê Kim Taegŏn, Phaolô Tống Hạ Tang và các bạn tử đạo",
+      "ko": "성 안드레아 킴 타에그느, 성 정하상 바오로와 동료 순교자들",
+      "sw": "Watakatifu Andrea Kim Taegŏn, Paulo Chong Hasang na Wenzake Mashahidi",
+      "hr": "Sveti Andrija Kim Taegŏn, Pavao Chong Hasang i drugovi mučenici",
+      "ht": "Sen Andre Kim Taegŏn, Pòl Chong Hasang ak kanmarad mati yo"
     }
   },
   {
@@ -4251,23 +6099,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Matthieu, Apôtre et Évangéliste",
       "pl": "Święty Mateusz, Apostoł i Ewangelista",
       "de": "Hl. Matthäus, Apostel und Evangelist",
-      "tl": "San Mateo, Apostol at Ebanghelista"
+      "tl": "San Mateo, Apostol at Ebanghelista",
+      "ml": "വിശുദ്ധ മത്തായി (അപ്പസ്തോലനും സുവിശേഷകനും)",
+      "id": "Santo Matius, Rasul dan Penginjil",
+      "vi": "Thánh Mátthêu, Tông đồ và Thánh sử",
+      "ko": "성 마태오 (사도이며 복음사가)",
+      "sw": "Mtakatifu Mathayo, Mtume na Mwinjili",
+      "hr": "Sveti Matej, Apostol i evanđelist",
+      "ht": "Sen Matye, Apòt ak Evanjelis"
     }
   },
   {
     "feast_date": "09-22",
     "id": "martyrology-09-22",
-    "canonical_name": "Sanctus Paulus a Cruce",
-    "category": "contemporaneo",
+    "canonical_name": "Sanctus Mauritius et Socii Martyres",
+    "category": "martir",
     "titles": {
-      "es": "San Pablo de la Cruz, Fundador de los Pasionistas",
-      "en": "Saint Paul of the Cross",
-      "pt": "São Paulo da Cruz",
-      "it": "San Paolo della Croce",
-      "fr": "Saint Paul de la Croix",
-      "pl": "Święty Paweł od Krzyża",
-      "de": "Hl. Paul vom Kreuz",
-      "tl": "San Pablo ng Krus"
+      "es": "San Mauricio y compañeros mártires de la Legión Tebana",
+      "en": "Saint Maurice and Companions, Martyrs (la Legión Tebana)",
+      "pt": "São Maurício e companheiros mártires (la Legión Tebana)",
+      "it": "San Maurizio e compagni martiri (la Legión Tebana)",
+      "fr": "Saint Maurice et ses compagnons martyrs (la Legión Tebana)",
+      "pl": "Święty Maurycy i Towarzysze, Męczennicy (la Legión Tebana)",
+      "de": "Hl. Mauritius und Gefährten, Märtyrer (la Legión Tebana)",
+      "tl": "San Mauricio at mga Kasamahang Martir (la Legión Tebana)",
+      "ml": "വിശുദ്ധ ല ലെജിഒന് തെബന മൗറീസ്യും സഹരക്തസാക്ഷികളും",
+      "id": "Santo Mauritius dan Rekan-rekan Martir (la Legión Tebana)",
+      "vi": "Thánh Mauriciô và các bạn tử đạo (la Legión Tebana)",
+      "ko": "성 라 레죤 테바나 마우리시오와 동료 순교자들",
+      "sw": "Mtakatifu Maurisi na Wenzake Mashahidi (la Legión Tebana)",
+      "hr": "Sveti Mauricije i drugovi mučenici (la Legión Tebana)",
+      "ht": "Sen Moris ak kanmarad mati yo (la Legión Tebana)"
     }
   },
   {
@@ -4283,55 +6145,83 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Pio de Pietrelcina (Padre Pio)",
       "pl": "Święty Ojciec Pio z Pietrelciny",
       "de": "Hl. Pater Pio von Pietrelcina",
-      "tl": "San Pio ng Pietrelcina (Padre Pio)"
+      "tl": "San Pio ng Pietrelcina (Padre Pio)",
+      "ml": "വിശുദ്ധ പിഎത്രെല്സിന പീയൂസ് (പാദ്രെ പിയോ)",
+      "id": "Santo Pius dari Pietrelcina (Padre Pio)",
+      "vi": "Thánh Piô thành Pietrelcina (Cha Piô)",
+      "ko": "성 폐트렐시나의 비오 (비오 신부)",
+      "sw": "Mtakatifu Pio wa Pietrelcina (Padre Pio)",
+      "hr": "Sveti Pio iz Pietrelcina (Otac Pio)",
+      "ht": "Sen Piyo nan Pietrelcina (Pè Piyo)"
     }
   },
   {
     "feast_date": "09-24",
     "id": "martyrology-09-24",
-    "canonical_name": "Sanctus Antonius Maria Claret",
-    "category": "contemporaneo",
+    "canonical_name": "Beata Maria Virgo a Mercede",
+    "category": "mariana",
     "titles": {
-      "es": "San Antonio María Claret, Obispo",
-      "en": "Saint Anthony Mary Claret, Bishop",
-      "pt": "Santo Antônio Maria Claret, Bispo",
-      "it": "Sant'Antonio Maria Claret, Vescovo",
-      "fr": "Saint Antoine-Marie Claret, Évêque",
-      "pl": "Święty Antoni Maria Claret, Biskup",
-      "de": "Hl. Antonius Maria Claret, Bischof",
-      "tl": "San Antonio Maria Claret, Obispo"
+      "es": "Nuestra Señora de la Merced",
+      "en": "Our Lady of Mercy (Ransom)",
+      "pt": "Nossa Senhora das Mercês",
+      "it": "Beata Vergine Maria della Mercede",
+      "fr": "Notre-Dame de la Merci",
+      "pl": "Matki Bożej Miłosierdzia (de la Merced)",
+      "de": "Unsere Liebe Frau von der Barmherzigkeit (Merced)",
+      "tl": "Mahal na Ina ng Awa (La Merced)",
+      "ml": "കരുണയുടെ മാതാവ് (ല മെർസെദ്)",
+      "id": "Santa Perawan Maria Penebus Tawanan (La Merced)",
+      "vi": "Đức Mẹ Chuộc Kẻ Làm Tôi (Mercy)",
+      "ko": "자비의 성모 (메르세드)",
+      "sw": "Bikira Maria wa Rehema (Merced)",
+      "hr": "Gospa od Milosrđa (Merced)",
+      "ht": "Nòtredam Lamesèd"
     }
   },
   {
     "feast_date": "09-25",
     "id": "martyrology-09-25",
-    "canonical_name": "Sancta Elisabeth Portugalliae",
-    "category": "contemporaneo",
+    "canonical_name": "Sanctus Cleophas Discipulus",
+    "category": "apostol",
     "titles": {
-      "es": "Santa Isabel de Portugal, Reina",
-      "en": "Saint Elizabeth of Portugal, Queen",
-      "pt": "Santa Isabel de Portugal, Rainha",
-      "it": "Sant'Elisabetta del Portogallo, Regina",
-      "fr": "Sainte Élisabeth de Portugal, Reine",
-      "pl": "Święta Elżbieta Portugalska, Królowa",
-      "de": "Hl. Elisabeth von Portugal, Königin",
-      "tl": "Santa Isabel ng Portugal, Reyna"
+      "es": "San Cleofás, Discípulo del Señor",
+      "en": "Saint Cleofás, Disciple of the Lord",
+      "pt": "São Cleofás, Discípulo do Senhor",
+      "it": "San Cleofás, Discepolo del Signore",
+      "fr": "Saint Cleofás, Disciple du Seigneur",
+      "pl": "Święty Cleofás, Uczeń Pański",
+      "de": "Hl. Cleofás, Jünger des Herrn",
+      "tl": "San Cleofás, Alagad ng Panginoon",
+      "ml": "വിശുദ്ധ ക്ലെഒഫസ് (കർത്താവിന്റെ ശിഷ്യൻ)",
+      "id": "Santo Cleofás, Murid Tuhan",
+      "vi": "Thánh Cleofás, Môn đệ của Chúa",
+      "ko": "성 크레오파스 (주님의 제자)",
+      "sw": "Mtakatifu Cleofás, Mfuasi wa Bwana",
+      "hr": "Sveti Cleofás, Učenik Gospodnji",
+      "ht": "Sen Cleofás, Disip Granmèt la"
     }
   },
   {
     "feast_date": "09-26",
     "id": "martyrology-09-26",
-    "canonical_name": "Sanctus Columba",
-    "category": "contemporaneo",
+    "canonical_name": "Sancti Cosmas et Damianus",
+    "category": "martir",
     "titles": {
-      "es": "San Columba",
-      "en": "Saint Columba",
-      "pt": "São Columba",
-      "it": "San Colomba",
-      "fr": "Saint Colomba",
-      "pl": "Święty Kolumba",
-      "de": "Hl. Columban",
-      "tl": "San Columba"
+      "es": "Santos Cosme y Damián, Mártires",
+      "en": "Saints Cosmas and Damian, Martyrs",
+      "pt": "Santos Cosme e Damião, Mártires",
+      "it": "Santi Cosma e Damiano, Martiri",
+      "fr": "Saints Côme et Damien, Martyrs",
+      "pl": "Święci Kosma i Damian, Męczennicy",
+      "de": "Hll. Kosmas und Damian, Märtyrer",
+      "tl": "Mga Banal na Cosme at Damian, mga Martir",
+      "ml": "വിശുദ്ധ കോസ്മാസ് & ദാമിയാൻ (രക്തസാക്ഷികൾ)",
+      "id": "Para Santo Kosmas dan Damianus, Martir",
+      "vi": "Các Thánh Cosma và Đamianô, Tử đạo",
+      "ko": "성 코스마와 다미아노 (순교자)",
+      "sw": "Watakatifu Kosma na Damiani, Mashahidi",
+      "hr": "Sveti Kuzma i Damjan, Mučenici",
+      "ht": "Sen Kòm ak Damyen, Mati yo"
     }
   },
   {
@@ -4347,7 +6237,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Vincent de Paul",
       "pl": "Święty Wincenty a Paulo",
       "de": "Hl. Vinzenz von Paul",
-      "tl": "San Vicente de Paul"
+      "tl": "San Vicente de Paul",
+      "ml": "വിശുദ്ധ പോൾ വിൻസെന്റ്",
+      "id": "Santo Vinsensius de Paul",
+      "vi": "Thánh Vinh Sơn Phaolô",
+      "ko": "성 폴 빈첸시오",
+      "sw": "Mtakatifu Visenti wa Paulo",
+      "hr": "Sveti Vinko Paulski",
+      "ht": "Sen Vensan Pòl"
     }
   },
   {
@@ -4363,7 +6260,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Laurent Ruiz de Manille et ses compagnons",
       "pl": "Święty Wawrzyniec Ruiz z Manili i Towarzysze",
       "de": "Hl. Laurentius Ruiz von Manila und Gefährten",
-      "tl": "San Lorenzo Ruiz de Manila at mga Kasamahang Martir"
+      "tl": "San Lorenzo Ruiz de Manila at mga Kasamahang Martir",
+      "ml": "വിശുദ്ധ മനില ലോറൻസ് രുഇസ്യും സഹരക്തസാക്ഷികളും",
+      "id": "Santo Laurensius Ruiz dari Manila dan Rekan-rekan Martir",
+      "vi": "Thánh Laurensô Ruiz thành Manila và các bạn tử đạo",
+      "ko": "성 마니라의 라우렌시오 뤼즈와 동료 순교자들",
+      "sw": "Mtakatifu Laurenti Ruiz wa Manila na Wenzake Mashahidi",
+      "hr": "Sveti Lovro Ruiz iz Manila i drugovi mučenici",
+      "ht": "Sen Loran Ruiz nan Manila ak kanmarad mati yo"
     }
   },
   {
@@ -4379,7 +6283,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Michel, Gabriel et Raphaël, Archanges",
       "pl": "Świętych Archaniołów Michała, Gabriela i Rafała",
       "de": "Hll. Erzengel Michael, Gabriel und Raphael",
-      "tl": "Mga Banal na Arkanghel Miguel, Gabriel at Rafael"
+      "tl": "Mga Banal na Arkanghel Miguel, Gabriel at Rafael",
+      "ml": "വിശുദ്ധ പ്രധാന ദൂതന്മാരായ മിഖായേൽ, ഗബ്രിയേൽ, റഫായേൽ",
+      "id": "Para Malaikat Agung Mikael, Gabriel, dan Rafael",
+      "vi": "Các Thánh Tổng Lãnh Thiên Thần Micae, Gabriel và Raphael",
+      "ko": "성 미카엘, 성 가브리엘, 성 라파엘 대천사 축일",
+      "sw": "Malaika Wakuu Watakatifu Mikaeli, Gabrieli na Rafaeli",
+      "hr": "Sveti Arkanđeli Mihovil, Gabriel i Rafael",
+      "ht": "Sen Akanj Mikayèl, Gabriyèl ak Rafayèl"
     }
   },
   {
@@ -4395,7 +6306,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jérôme, Prêtre et Docteur",
       "pl": "Święty Hieronim, Kapłan i Doktor Kościoła",
       "de": "Hl. Hieronymus, Kirchenlehrer",
-      "tl": "San Jeronimo, Pari at Pantas ng Simbahan"
+      "tl": "San Jeronimo, Pari at Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ ജെറോം (വൈദികനും വേദപാരംഗതനും)",
+      "id": "Santo Hieronimus, Imam dan Pujangga Gereja",
+      "vi": "Thánh Giêrônimô, Linh mục và Tiến sĩ Hội Thánh",
+      "ko": "성 예로니모 (사제이며 교회 학자)",
+      "sw": "Mtakatifu Yeronimo, Padri na Mwalimu wa Kanisa",
+      "hr": "Sveti Jeronim, Prezbiter i crkveni naučitelj",
+      "ht": "Sen Jeròm, Pè ak Doktè Legliz la"
     }
   },
   {
@@ -4411,7 +6329,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Thérèse de l'Enfant-Jésus, Docteur",
       "pl": "Święta Teresa od Dzieciątka Jezus, Dziewica i Doktor Kościoła",
       "de": "Hl. Theresia vom Kinde Jesus, Kirchenlehrerin",
-      "tl": "Santa Teresita ng Batang Hesus, Pantas ng Simbahan"
+      "tl": "Santa Teresita ng Batang Hesus, Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ ഉണ്ണീശോയുടെ തെരേസ (കൊച്ചുത്രേസ്യ) (സഭാ വേദപാരംഗത)",
+      "id": "Santa Theresia dari Kanak-kanak Yesus (Theresia Kecil dari Lisieux), Pujangga Gereja",
+      "vi": "Thánh nữ Têrêsa Hài Đồng Giêsu (Têrêsa Hài Đồng Giêsu), Tiến sĩ Hội Thánh",
+      "ko": "성녀 아기 예수의 데레사 (아기 예수의 데레사) (교회 학자)",
+      "sw": "Mtakatifu Teresa wa Mtoto Yesu (Teresa Mdogo wa Lisieux), Mwalimu wa Kanisa",
+      "hr": "Sveta Terezija od Djeteta Isusa (Mala Terezija iz Lisieuxa), Crkvena naučiteljica",
+      "ht": "Sent Tereza Ti Jezi a (Ti Tereza Lisye), Doktè Legliz la"
     }
   },
   {
@@ -4427,23 +6352,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Les Saints Anges Gardiens",
       "pl": "Świętych Aniołów Stróżów",
       "de": "Hll. Schutzengel",
-      "tl": "Mga Banal na Anghel na Tagapagtanod"
+      "tl": "Mga Banal na Anghel na Tagapagtanod",
+      "ml": "വിശുദ്ധ കാവൽ മാലാഖമാർ",
+      "id": "Para Malaikat Pelindung Kudus",
+      "vi": "Các Thánh Thiên Thần Bản Mệnh",
+      "ko": "수호천사 기념일",
+      "sw": "Malaika Walinzi Watakatifu",
+      "hr": "Sveti Anđeli Čuvari",
+      "ht": "Sen Zanj Gadyen yo"
     }
   },
   {
     "feast_date": "10-03",
     "id": "martyrology-10-03",
-    "canonical_name": "Sancta Perpetua",
-    "category": "martir",
+    "canonical_name": "Sanctus Franciscus Borgia",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santa Perpetua",
-      "en": "Saint Perpetua",
-      "pt": "Santa Perpétua",
-      "it": "Santa Perpetua",
-      "fr": "Sainte Perpétue",
-      "pl": "Święta Perpetua",
-      "de": "Hl. Perpetua",
-      "tl": "Santa Perpetua"
+      "es": "San Francisco de Borja, Presbítero",
+      "en": "Saint Francis of Borja, Priest",
+      "pt": "São Francisco de Borja, Presbítero",
+      "it": "San Francesco di Borja, Sacerdote",
+      "fr": "Saint François de Borja, Prêtre",
+      "pl": "Święty Franciszek z Borja, Prezbiter",
+      "de": "Hl. Franz von Borja, Priester",
+      "tl": "San Francisco ng Borja, Pari",
+      "ml": "വിശുദ്ധ ബൊര്ഹ ഫ്രാൻസിസ് (വൈദികൻ)",
+      "id": "Santo Fransiskus dari Borja, Imam",
+      "vi": "Thánh Phanxicô thành Borja, Linh mục",
+      "ko": "성 볼하의 프란치스코 (사제)",
+      "sw": "Mtakatifu Fransisko wa Borja, Padri",
+      "hr": "Sveti Franjo iz Borja, Prezbiter",
+      "ht": "Sen Franswa nan Borja, Pè"
     }
   },
   {
@@ -4459,7 +6398,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint François d'Assise, Fondateur",
       "pl": "Święty Franciszek z Asyżu",
       "de": "Hl. Franziskus von Assisi",
-      "tl": "San Francisco ng Assisi"
+      "tl": "San Francisco ng Assisi",
+      "ml": "വിശുദ്ധ അസ്സീസിയിലെ ഫ്രാൻസിസ് (ഫ്രാൻസിസ്കൻ സഭാ സ്ഥാപകൻ)",
+      "id": "Santo Fransiskus dari Asisi, Pendiri Ordo Fransiskan",
+      "vi": "Thánh Phanxicô thành Assisi, Đấng Sáng lập Dòng Phanxicô",
+      "ko": "성 아시시의 프란치스코 (프란치스코회 창설자)",
+      "sw": "Mtakatifu Fransisko wa Asizi, Mwanzilishi wa Wafransiskani",
+      "hr": "Sveti Franjo Asiški, Utemeljitelj franjevaca",
+      "ht": "Sen Franswa Aziz, Fondatè Fransisken yo"
     }
   },
   {
@@ -4475,23 +6421,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Faustine Kowalska",
       "pl": "Święta Faustyna Kowalska, Dziewica",
       "de": "Hl. Faustyna Kowalska",
-      "tl": "Santa Faustina Kowalska"
+      "tl": "Santa Faustina Kowalska",
+      "ml": "വിശുദ്ധ ഫഉസ്തിന കൊവല്സ്ക (ദൈവകരുണയുടെ പ്രേഷിത)",
+      "id": "Santa Faustina Kowalska (Rasul Kerahiman Ilahi)",
+      "vi": "Thánh nữ Faustina Kowalska (Tông đồ Lòng Thương Xót)",
+      "ko": "성녀 파우스티나 코알스카 (하느님 자비의 사도)",
+      "sw": "Mtakatifu Faustina Kowalska (Mtume wa Huruma ya Mungu)",
+      "hr": "Sveta Faustina Kowalska (Apostolica Božjeg Milosrđa)",
+      "ht": "Sent Faustina Kowalska (Apòt Mizerikòd Divin nan)"
     }
   },
   {
     "feast_date": "10-06",
     "id": "martyrology-10-06",
-    "canonical_name": "Sanctus Cyrillus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Bruno Carthusianorum",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Cirilo",
-      "en": "Saint Cyril",
-      "pt": "São Cirilo",
-      "it": "San Cirillo",
-      "fr": "Saint Cyrille",
-      "pl": "Święty Cyryl",
-      "de": "Hl. Cyrill",
-      "tl": "San Cirilo"
+      "es": "San Bruno de Colonia, Fundador de los Cartujos",
+      "en": "Saint Bruno of Cologne, Founder of the Carthusians",
+      "pt": "São Bruno de Colônia, Fundador dos Cartuxos",
+      "it": "San Bruno di Colonia, Fondatore dei Certosini",
+      "fr": "Saint Bruno de Cologne, Fondateur des Chartreux",
+      "pl": "Święty Bruno z Kolonii, Założyciel Kartuzów",
+      "de": "Hl. Bruno von Köln, Gründer des Kartäuserordens",
+      "tl": "San Bruno ng Cologne, Tagapagtatag ng mga Kartusyo",
+      "ml": "വിശുദ്ധ കൊളോണിലെ ബ്രൂണോ (കാർത്തൂസിയൻ സഭാ സ്ഥാപകൻ)",
+      "id": "Santo Bruno dari Köln, Pendiri Ordo Kartusian",
+      "vi": "Thánh Brunô Cologne, Đấng Sáng lập Dòng Xitô Khổ Tu",
+      "ko": "성 쾰른의 브루노 (카르투시오회 창설자)",
+      "sw": "Mtakatifu Bruno wa Cologne, Mwanzilishi wa Wakartusia",
+      "hr": "Sveti Bruno Kölnski, Utemeljitelj kartuzijanaca",
+      "ht": "Sen Brino Kolòy, Fondatè Katizyen yo"
     }
   },
   {
@@ -4507,55 +6467,83 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Notre-Dame du Rosaire",
       "pl": "Najświętszej Maryi Panny Różańcowej",
       "de": "Unsere Liebe Frau vom Rosenkranz",
-      "tl": "Mahal na Birhen ng Santo Rosario"
+      "tl": "Mahal na Birhen ng Santo Rosario",
+      "ml": "ജപമാല മാതാവ്",
+      "id": "Santa Perawan Maria Ratu Rosario",
+      "vi": "Đức Mẹ Mân Côi",
+      "ko": "묵주기도의 복되신 동정 마리아",
+      "sw": "Bikira Maria wa Rozari",
+      "hr": "Kraljica Svete Krunice (Gospa od Ružarija)",
+      "ht": "Nòtredam di Wozè"
     }
   },
   {
     "feast_date": "10-08",
     "id": "martyrology-10-08",
-    "canonical_name": "Sanctus Gregorius",
-    "category": "doctor",
+    "canonical_name": "Sancta Pelagia Antiochena",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Gregorio Magno",
-      "en": "Saint Gregory the Great",
-      "pt": "São Gregório Magno",
-      "it": "San Gregorio Magno",
-      "fr": "Saint Grégoire le Grand",
-      "pl": "Święty Grzegorz Wielki",
-      "de": "Hl. Gregor der Große",
-      "tl": "San Gregorio Dakila"
+      "es": "Santa Pelagia de Antioquía, Penitente",
+      "en": "Saint Pelagia of Antioch, Penitent",
+      "pt": "Santa Pelagia de Antioquia, Penitente",
+      "it": "Santa Pelagia d’Antiochia, Penitente",
+      "fr": "Sainte Pelagia d’Antioche, Pénitent",
+      "pl": "Święta Pelagia z Antiochii, Pokutnik",
+      "de": "Hl. Pelagia von Antiochien, Büßer",
+      "tl": "Santa Pelagia ng Antioquia, Penitente",
+      "ml": "വിശുദ്ധ അന്ത്യോഖ്യയിലെ പെലജിഅ (പ്രായശ്ചിത്തൻ)",
+      "id": "Santa Pelagia dari Antiokhia, Petobat",
+      "vi": "Thánh nữ Pelagia thành Antiôkia, Người sám hối",
+      "ko": "성녀 안티오키아의 페라쟈 (참회자)",
+      "sw": "Mtakatifu Pelagia wa Antiokia, Mtubu",
+      "hr": "Sveta Pelagia Antiohijski, Pokornik",
+      "ht": "Sent Pelagia Antyòch, Penitan"
     }
   },
   {
     "feast_date": "10-09",
     "id": "martyrology-10-09",
-    "canonical_name": "Sanctus Beda Venerabilis",
-    "category": "doctor",
+    "canonical_name": "Sanctus Dionysius Parisiensis",
+    "category": "martir",
     "titles": {
-      "es": "San Beda el Venerable",
-      "en": "Saint Bede the Venerable",
-      "pt": "São Beda, o Venerável",
-      "it": "San Beda il Venerabile",
-      "fr": "Saint Bède le Vénérable",
-      "pl": "Święty Beda Czcigodny",
-      "de": "Hl. Beda der Ehrwürdige",
-      "tl": "San Beda ang Kagalang-galang"
+      "es": "San Dionisio de París, Obispo, y compañeros mártires",
+      "en": "Saint Denis of Paris, Bishop, and Companions, Martyrs",
+      "pt": "São Dionísio de Paris, Bispo e companheiros mártires",
+      "it": "San Dionigi di Parigi, Vescovo e compagni martiri",
+      "fr": "Saint Denis de Paris, Évêque et ses compagnons martyrs",
+      "pl": "Święty Dionizy z Paryża, Biskup i Towarzysze, Męczennicy",
+      "de": "Hl. Dionysius von Paris, Bischof und Gefährten, Märtyrer",
+      "tl": "San Dionisio ng Paris, Obispo at mga Kasamahang Martir",
+      "ml": "വിശുദ്ധ പാരീസിലെ ഡിയോനിഷ്യസ്, മെത്രാനും സഹരക്തസാക്ഷികളും",
+      "id": "Santo Dionisius dari Paris, Uskup dan Rekan-rekan Martir",
+      "vi": "Thánh Điônisiô thành Paris, Giám mục và các bạn tử đạo",
+      "ko": "성 파리의 디오니시오, 주교와 동료 순교자들",
+      "sw": "Mtakatifu Dionisi wa Parisi, Askofu na Wenzake Mashahidi",
+      "hr": "Sveti Dionizije Pariški, Biskup i drugovi mučenici",
+      "ht": "Sen Deni Pari, Evèk ak kanmarad mati li yo"
     }
   },
   {
     "feast_date": "10-10",
     "id": "martyrology-10-10",
-    "canonical_name": "Sanctus Thomas Morus",
-    "category": "martir",
+    "canonical_name": "Sanctus Thomas a Villanova",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santo Tomás Moro",
-      "en": "Saint Thomas More",
-      "pt": "São Tomás More",
-      "it": "San Tommaso Moro",
-      "fr": "Saint Thomas More",
-      "pl": "Święty Tomasz More",
-      "de": "Hl. Thomas Morus",
-      "tl": "Santo Tomas More"
+      "es": "Santo Tomás de Villanueva, Obispo",
+      "en": "Saint Thomas of Villanueva, Bishop",
+      "pt": "Santo Tomás de Villanueva, Bispo",
+      "it": "San Tommaso di Villanueva, Vescovo",
+      "fr": "Saint Thomas de Villanueva, Évêque",
+      "pl": "Święty Tomasz z Villanueva, Biskup",
+      "de": "Hl. Thomas von Villanueva, Bischof",
+      "tl": "Santo Tomas ng Villanueva, Obispo",
+      "ml": "വിശുദ്ധ വിയനുഎവ തോമാസ് (മെത്രാൻ)",
+      "id": "Santo Tomas dari Villanueva, Uskup",
+      "vi": "Thánh Tôma thành Villanueva, Giám mục",
+      "ko": "성 빌라눼바의 토마스 (주교)",
+      "sw": "Mtakatifu Toma wa Villanueva, Askofu",
+      "hr": "Sveti Toma iz Villanueva, Biskup",
+      "ht": "Sen Toma nan Villanueva, Evèk"
     }
   },
   {
@@ -4571,7 +6559,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean XXIII, Pape",
       "pl": "Święty Jan XXIII, Papież",
       "de": "Hl. Johannes XXIII., Papst",
-      "tl": "San Juan XXIII, Papa"
+      "tl": "San Juan XXIII, Papa",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ ഇരുപത്തിമൂന്നാമൻ (മാർപ്പാപ്പ)",
+      "id": "Santo Yohanes XXIII, Paus",
+      "vi": "Thánh Gioan XXIII, Giáo hoàng",
+      "ko": "성 요한 23세 (교황)",
+      "sw": "Mtakatifu Yohane XXIII, Papa",
+      "hr": "Sveti Ivan XXIII, Papa",
+      "ht": "Sen Jan XXIII, Pap"
     }
   },
   {
@@ -4587,39 +6582,60 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Notre-Dame du Pilier / Notre-Dame d'Aparecida",
       "pl": "Najświętszej Maryi Panny z Pilar",
       "de": "Unsere Liebe Frau auf dem Pfeiler",
-      "tl": "Mahal na Birhen ng Pilar"
+      "tl": "Mahal na Birhen ng Pilar",
+      "ml": "പിലാർ / അപരെസിദ മാതാവ്",
+      "id": "Santa Perawan Maria dari Pilar & Aparecida",
+      "vi": "Đức Mẹ Cột Trụ (Pilar) và Đức Mẹ Aparecida",
+      "ko": "필라르의 성모 / 아파레시다의 성모",
+      "sw": "Bikira Maria wa Nguzo / wa Aparecida",
+      "hr": "Gospa od Stupa (Pilar) i Aparecide",
+      "ht": "Nòtredam Pilye / Aparecida"
     }
   },
   {
     "feast_date": "10-13",
     "id": "martyrology-10-13",
-    "canonical_name": "Sanctus Ioannes Fisher",
-    "category": "martir",
+    "canonical_name": "Sanctus Eduardus Confessor",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Juan Fisher",
-      "en": "Saint John Fisher",
-      "pt": "São João Fisher",
-      "it": "San Giovanni Fisher",
-      "fr": "Saint Jean Fisher",
-      "pl": "Święty Jan Fisher",
-      "de": "Hl. Johannes Fisher",
-      "tl": "San Juan Fisher"
+      "es": "San Eduardo el Confesor, Rey",
+      "en": "Saint Edward the Confessor, King",
+      "pt": "São Eduardo o Confessor, Rei",
+      "it": "San Edoardo il Confessore, Re",
+      "fr": "Saint Édouard le Confesseur, Roi",
+      "pl": "Święty Edward Wyznawca, Król",
+      "de": "Hl. Eduard der Bekenner, König",
+      "tl": "San Eduardo Kompesor, Hari",
+      "ml": "വിശുദ്ധ എഡ്വേർഡ് വിശ്വാസപ്രഖ്യാപകൻ (രാജാവ്)",
+      "id": "Santo Eduardus Pengaku Iman, Raja",
+      "vi": "Thánh Êđua Hiển Tu, Vua",
+      "ko": "성 에드워드 증거자 (왕)",
+      "sw": "Mtakatifu Edwardi Mungama Imani, Mfalme",
+      "hr": "Sveti Edvard Ispovjedalac, Kralj",
+      "ht": "Sen Edwa Konfesè a, Wa"
     }
   },
   {
     "feast_date": "10-14",
     "id": "martyrology-10-14",
-    "canonical_name": "Sancta Maria Goretti",
+    "canonical_name": "Sanctus Callistus I, Papa",
     "category": "martir",
     "titles": {
-      "es": "Santa María Goretti",
-      "en": "Saint Maria Goretti",
-      "pt": "Santa Maria Goretti",
-      "it": "Santa Maria Goretti",
-      "fr": "Sainte Maria Goretti",
-      "pl": "Święta Maria Goretti",
-      "de": "Hl. Maria Goretti",
-      "tl": "Santa Maria Goretti"
+      "es": "San Calixto I, Papa y Mártir",
+      "en": "Saint Calixto I, Pope and Martyr",
+      "pt": "São Calixto I, Papa e Mártir",
+      "it": "San Calixto I, Papa e Martire",
+      "fr": "Saint Calixto I, Pape et Martyr",
+      "pl": "Święty Calixto I, Papież i Męczennik",
+      "de": "Hl. Calixto I, Papst und Märtyrer",
+      "tl": "San Calixto I, Papa at Martir",
+      "ml": "വിശുദ്ധ കലിക്സ്തൊ ഒന്നാമൻ (മാർപ്പാപ്പയും രക്തസാക്ഷിയും)",
+      "id": "Santo Calixto I, Paus dan Martir",
+      "vi": "Thánh Calixto I, Giáo hoàng và Tử đạo",
+      "ko": "성 카리크토 1세 (교황이며 순교자)",
+      "sw": "Mtakatifu Calixto I, Papa na Shahidi",
+      "hr": "Sveti Calixto I, Papa i mučenik",
+      "ht": "Sen Calixto I, Pap ak Mati"
     }
   },
   {
@@ -4635,7 +6651,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Thérèse de Jésus (d'Avila), Docteur",
       "pl": "Święta Teresa od Jezusa (z Ávili), Dziewica i Doktor Kościoła",
       "de": "Hl. Teresa von Avila, Jungfrau und Kirchenlehrerin",
-      "tl": "Santa Teresa ng Avila, Pantas ng Simbahan"
+      "tl": "Santa Teresa ng Avila, Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ യേശുവിന്റെ തെരേസ (ആവിലയിലെ) (കന്യകയും വേദപാരംഗതയും)",
+      "id": "Santa Theresia dari Yesus (dari Avila), Perawan dan Pujangga Gereja",
+      "vi": "Thánh nữ Têrêsa Chúa Giêsu (Avila), Trinh nữ và Tiến sĩ Hội Thánh",
+      "ko": "성녀 예수의 데레사 (아빌라) (동정녀이며 교회 학자)",
+      "sw": "Mtakatifu Teresa wa Yesu (wa Avila), Bikira na Mwalimu wa Kanisa",
+      "hr": "Sveta Terezija od Isusa (Avilska), Djevica i crkvena naučiteljica",
+      "ht": "Sent Tereza Jezi (Avila), Vyèj ak Doktè Legliz la"
     }
   },
   {
@@ -4651,7 +6674,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saintes Edwige et Marguerite-Marie Alacoque",
       "pl": "Świętych Jadwigi Śląskiej i Małgorzaty Marii Alacoque",
       "de": "Hll. Hedwig und Margareta Maria Alacoque",
-      "tl": "Santa Eduviges at Santa Margarita Maria Alacoque"
+      "tl": "Santa Eduviges at Santa Margarita Maria Alacoque",
+      "ml": "വിശുദ്ധ എഡുവിജിസ് & വിശുദ്ധ മാർഗരറ്റ് മറിയം അലകൊക്വെ (തിരുഹൃദയം)",
+      "id": "Santa Eduvigis dan Santa Margareta Maria Alacoque (Hati Kudus)",
+      "vi": "Thánh nữ Eduvigis và Thánh nữ Margarita Maria Alacoque (Thánh Tâm)",
+      "ko": "성녀 에두비지스와 성녀 마르가리타 마리아 아라코케 (성심)",
+      "sw": "Mtakatifu Eduvigis na Mtakatifu Margareta Maria Alacoque (Moyo Mtakatifu)",
+      "hr": "Sveta Eduvigis i Sveta Margareta Marija Alacoque (Presveto Srce)",
+      "ht": "Sent Eduvigis ak Sent Magrit Mari Alacoque (Kè Sakre)"
     }
   },
   {
@@ -4667,7 +6697,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Ignace d'Antioche, Évêque et Martyr",
       "pl": "Święty Ignacy Antiocheński, Biskup i Męczennik",
       "de": "Hl. Ignatius von Antiochien, Märtyrer",
-      "tl": "San Ignacio ng Antioquia, Obispo at Martir"
+      "tl": "San Ignacio ng Antioquia, Obispo at Martir",
+      "ml": "വിശുദ്ധ അന്ത്യോഖ്യയിലെ ഇഗ്നേഷ്യസ് (മെത്രാനും രക്തസാക്ഷിയും)",
+      "id": "Santo Ignatius dari Antiokhia, Uskup dan Martir",
+      "vi": "Thánh Inhaxiô thành Antiôkia, Giám mục và Tử đạo",
+      "ko": "성 안티오키아의 이냐시오 (주교이며 순교자)",
+      "sw": "Mtakatifu Inyasi wa Antiokia, Askofu na Shahidi",
+      "hr": "Sveti Ignacije Antiohijski, Biskup i mučenik",
+      "ht": "Sen Inyas Antyòch, Evèk ak Mati"
     }
   },
   {
@@ -4683,55 +6720,83 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Luc, Évangéliste",
       "pl": "Święty Łukasz Ewangelista",
       "de": "Hl. Lukas, Evangelist",
-      "tl": "San Lucas, Ebanghelista"
+      "tl": "San Lucas, Ebanghelista",
+      "ml": "വിശുദ്ധ ലൂക്കാ (സുവിശേഷകൻ)",
+      "id": "Santo Lukas, Penginjil",
+      "vi": "Thánh Luca, Thánh sử",
+      "ko": "성 루카 (복음사가)",
+      "sw": "Mtakatifu Luka, Mwinjili",
+      "hr": "Sveti Luka, Evanđelist",
+      "ht": "Sen Lik, Evanjelis"
     }
   },
   {
     "feast_date": "10-19",
     "id": "martyrology-10-19",
-    "canonical_name": "Sanctus Camillus de Lellis",
+    "canonical_name": "Sanctus Paulus a Cruce",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Camilo de Lelis",
-      "en": "Saint Camillus de Lellis",
-      "pt": "São Camilo de Léllis",
-      "it": "San Camillo de Lellis",
-      "fr": "Saint Camille de Lellis",
-      "pl": "Święty Kamil de Lellis",
-      "de": "Hl. Kamillus von Lellis",
-      "tl": "San Camilo de Lellis"
+      "es": "San Pablo de la Cruz, Presbítero y Fundador de los Pasionistas",
+      "en": "Saint Paul of the Cross, Priest and Founder of the Passionists",
+      "pt": "São Paulo da Cruz, Presbítero e Fundador dos Passionistas",
+      "it": "San Paolo della Croce, Sacerdote e Fondatore dei Passionisti",
+      "fr": "Saint Paul de la Croix, Prêtre et Fondateur des Passionistes",
+      "pl": "Święty Paweł od Krzyża, Prezbiter i Założyciel Pasjonistów",
+      "de": "Hl. Paulus vom Kreuz, Priester und Gründer der Passionisten",
+      "tl": "San Pablo ng Krus, Pari at Tagapagtatag ng mga Pasyonista",
+      "ml": "വിശുദ്ധ കുരിശിന്റെ പൗലോസ് (വൈദികനും പാഷനിസ്റ്റ് സഭാ സ്ഥാപകനും)",
+      "id": "Santo Paulus Salib, Imam dan Pendiri Kongregasi Pasionis",
+      "vi": "Thánh Phaolô Thánh Giá, Linh mục và Đấng Sáng lập Dòng Thương Khó",
+      "ko": "성 십자가의 바오로 (사제이며 예수고난회 창설자)",
+      "sw": "Mtakatifu Paulo wa Msalaba, Padri na Mwanzilishi wa Wapasionisti",
+      "hr": "Sveti Pavao od Križa, Prezbiter i utemeljitelj pasionista",
+      "ht": "Sen Pòl Lakwa, Pè ak Fondatè Pasyonis yo"
     }
   },
   {
     "feast_date": "10-20",
     "id": "martyrology-10-20",
-    "canonical_name": "Sanctus Bonaventura",
-    "category": "doctor",
+    "canonical_name": "Sancta Maria Bertilla Boscardin",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Buenaventura, Obispo y Doctor",
-      "en": "Saint Bonaventure, Bishop and Doctor",
-      "pt": "São Boaventura, Bispo e Doutor",
-      "it": "San Bonaventura, Dottore",
-      "fr": "Saint Bonaventure, Docteur",
-      "pl": "Święty Bonawentura, Doktor Kościoła",
-      "de": "Hl. Bonaventura, Kirchenlehrer",
-      "tl": "San Buenaventura, Pantas ng Simbahan"
+      "es": "Santa María Bertilla Boscardin, Virgen",
+      "en": "Saint Mary Bertilla Boscardin, Virgin",
+      "pt": "Santa Maria Bertilla Boscardin, Virgem",
+      "it": "Santa Maria Bertilla Boscardin, Vergine",
+      "fr": "Sainte Marie Bertilla Boscardin, Vierge",
+      "pl": "Święta Maria Bertilla Boscardin, Dziewica",
+      "de": "Hl. Maria Bertilla Boscardin, Jungfrau",
+      "tl": "Santa Maria Bertilla Boscardin, Birhen",
+      "ml": "വിശുദ്ധ മറിയം ബെര്തിയ ബൊസ്കര്ഡിന് (കന്യക)",
+      "id": "Santa Maria Bertilla Boscardin, Perawan",
+      "vi": "Thánh nữ Maria Bertilla Boscardin, Trinh nữ",
+      "ko": "성녀 마리아 벨틸라 보스칼딘 (동정녀)",
+      "sw": "Mtakatifu Maria Bertilla Boscardin, Bikira",
+      "hr": "Sveta Marija Bertilla Boscardin, Djevica",
+      "ht": "Sent Mari Bertilla Boscardin, Vyèj"
     }
   },
   {
     "feast_date": "10-21",
     "id": "martyrology-10-21",
-    "canonical_name": "Sanctus Apollinaris",
+    "canonical_name": "Sancta Ursula et Sociae",
     "category": "martir",
     "titles": {
-      "es": "San Apolinar de Rávena",
-      "en": "Saint Apollinaris of Ravenna",
-      "pt": "São Apolinário de Ravena",
-      "it": "Sant'Apollinare di Ravenna",
-      "fr": "Saint Apollinaire de Ravenne",
-      "pl": "Święty Apolinary z Rawenny",
-      "de": "Hl. Apollinaris von Ravenna",
-      "tl": "San Apolinar ng Ravenna"
+      "es": "Santa Úrsula y compañeras mártires",
+      "en": "Saint Úrsula and Companions, Martyrs",
+      "pt": "Santa Úrsula e companheiros mártires",
+      "it": "Santa Úrsula e compagni martiri",
+      "fr": "Sainte Úrsula et ses compagnons martyrs",
+      "pl": "Święta Úrsula i Towarzysze, Męczennicy",
+      "de": "Hl. Úrsula und Gefährten, Märtyrer",
+      "tl": "Santa Úrsula at mga Kasamahang Martir",
+      "ml": "വിശുദ്ധ ഉര്സുലയും സഹരക്തസാക്ഷികളും",
+      "id": "Santa Úrsula dan Rekan-rekan Martir",
+      "vi": "Thánh nữ Úrsula và các bạn tử đạo",
+      "ko": "성녀 울수라와 동료 순교자들",
+      "sw": "Mtakatifu Úrsula na Wenzake Mashahidi",
+      "hr": "Sveta Úrsula i drugovi mučenici",
+      "ht": "Sent Úrsula ak kanmarad mati yo"
     }
   },
   {
@@ -4747,87 +6812,129 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean-Paul II, Pape",
       "pl": "Święty Jan Paweł II, Papież",
       "de": "Hl. Johannes Paul II., Papst",
-      "tl": "San Juan Pablo II, Papa"
+      "tl": "San Juan Pablo II, Papa",
+      "ml": "വിശുദ്ധ ജോൺ പോൾ രണ്ടാമൻ (മാർപ്പാപ്പ)",
+      "id": "Santo Yohanes Paulus II, Paus",
+      "vi": "Thánh Gioan Phaolô II, Giáo hoàng",
+      "ko": "성 요한 바오로 2세 (교황)",
+      "sw": "Mtakatifu Yohane Paulo II, Papa",
+      "hr": "Sveti Ivan Pavao II, Papa",
+      "ht": "Sen Jan Pòl II, Pap"
     }
   },
   {
     "feast_date": "10-23",
     "id": "martyrology-10-23",
-    "canonical_name": "Sanctus Laurentius de Brundusio",
-    "category": "doctor",
+    "canonical_name": "Sanctus Ioannes de Capistrano",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Lorenzo de Brindisi",
-      "en": "Saint Lawrence of Brindisi",
-      "pt": "São Lourenço de Brindisi",
-      "it": "San Lorenzo da Brindisi",
-      "fr": "Saint Laurent de Brindisi",
-      "pl": "Święty Wawrzyniec z Brindisi",
-      "de": "Hl. Laurentius von Brindisi",
-      "tl": "San Lorenzo ng Brindisi"
+      "es": "San Juan de Capistrano, Presbítero",
+      "en": "Saint John of Capistrano, Priest",
+      "pt": "São João de Capistrano, Presbítero",
+      "it": "San Giovanni di Capistrano, Sacerdote",
+      "fr": "Saint Jean de Capistrano, Prêtre",
+      "pl": "Święty Jan z Capistrano, Prezbiter",
+      "de": "Hl. Johannes von Capistrano, Priester",
+      "tl": "San Juan ng Capistrano, Pari",
+      "ml": "വിശുദ്ധ കപിസ്ത്രനൊ യോഹന്നാൻ (വൈദികൻ)",
+      "id": "Santo Yohanes dari Capistrano, Imam",
+      "vi": "Thánh Gioan thành Capistrano, Linh mục",
+      "ko": "성 카피스트라노의 요한 (사제)",
+      "sw": "Mtakatifu Yohane wa Capistrano, Padri",
+      "hr": "Sveti Ivan iz Capistrano, Prezbiter",
+      "ht": "Sen Jan nan Capistrano, Pè"
     }
   },
   {
     "feast_date": "10-24",
     "id": "martyrology-10-24",
-    "canonical_name": "Sancta Christiana",
+    "canonical_name": "Sanctus Antonius Maria Claret",
     "category": "contemporaneo",
     "titles": {
-      "es": "Santa Cristina",
-      "en": "Saint Christina",
-      "pt": "Santa Cristina",
-      "it": "Santa Cristina",
-      "fr": "Sainte Christine",
-      "pl": "Święta Krystyna",
-      "de": "Hl. Christina",
-      "tl": "Santa Cristina"
+      "es": "San Antonio María Claret, Obispo",
+      "en": "Saint Anthony Mary Claret, Bishop",
+      "pt": "São Antônio Maria Claret, Bispo",
+      "it": "San Antonio Maria Claret, Vescovo",
+      "fr": "Saint Antoine Marie Claret, Évêque",
+      "pl": "Święty Antoni Maria Claret, Biskup",
+      "de": "Hl. Antonius Maria Claret, Bischof",
+      "tl": "San Antonio Maria Claret, Obispo",
+      "ml": "വിശുദ്ധ അന്തോണി മറിയം ക്ലരെത് (മെത്രാൻ)",
+      "id": "Santo Antonius Maria Claret, Uskup",
+      "vi": "Thánh Antôn Maria Claret, Giám mục",
+      "ko": "성 안토니오 마리아 크라레트 (주교)",
+      "sw": "Mtakatifu Antoni Maria Claret, Askofu",
+      "hr": "Sveti Antun Marija Claret, Biskup",
+      "ht": "Sen Antwàn Mari Claret, Evèk"
     }
   },
   {
     "feast_date": "10-25",
     "id": "martyrology-10-25",
-    "canonical_name": "Sanctus Ioannes Maria Vianney",
-    "category": "contemporaneo",
+    "canonical_name": "Sancti Crispinus et Crispinianus",
+    "category": "martir",
     "titles": {
-      "es": "San Juan María Vianney (Santo Cura de Ars)",
-      "en": "Saint John Vianney (Cure of Ars)",
-      "pt": "São João Maria Vianney (Cura d'Ars)",
-      "it": "San Giovanni Maria Vianney (Curato d'Ars)",
-      "fr": "Saint Jean-Marie Vianney (Curé d'Ars)",
-      "pl": "Święty Jan Maria Vianney (Proboszcz z Ars)",
-      "de": "Hl. Johannes Maria Vianney (Pfarrer von Ars)",
-      "tl": "San Juan Maria Vianney (Kura ng Ars)"
+      "es": "Santos Crispín y Crispiniano, Mártires",
+      "en": "Saints Crispín and Crispiniano, Martyrs",
+      "pt": "Santos Crispín e Crispiniano, Mártires",
+      "it": "Santi Crispín e Crispiniano, Martiri",
+      "fr": "Saints Crispín et Crispiniano, Martyrs",
+      "pl": "Święci Crispín i Crispiniano, Męczennicy",
+      "de": "Hll. Crispín und Crispiniano, Märtyrer",
+      "tl": "Mga Banal na Crispín at Crispiniano, mga Martir",
+      "ml": "വിശുദ്ധ ക്രിസ്പിന് & ക്രിസ്പിനിഅനൊ (രക്തസാക്ഷികൾ)",
+      "id": "Para Santo Crispín dan Crispiniano, Martir",
+      "vi": "Các Thánh Crispín và Crispiniano, Tử đạo",
+      "ko": "성 크리스핀와 크리스피냐노 (순교자)",
+      "sw": "Watakatifu Crispín na Crispiniano, Mashahidi",
+      "hr": "Sveti Crispín i Crispiniano, Mučenici",
+      "ht": "Sen Crispín ak Crispiniano, Mati yo"
     }
   },
   {
     "feast_date": "10-26",
     "id": "martyrology-10-26",
-    "canonical_name": "Sanctus Sixtus II et socii",
+    "canonical_name": "Sanctus Evaristus, Papa",
     "category": "martir",
     "titles": {
-      "es": "San Sixto II, Papa, y compañeros mártires",
-      "en": "Saint Sixtus II, Pope, and Companions",
-      "pt": "São Sisto II, Papa, e companheiros",
-      "it": "San Sisto II, Papa, e compagni",
-      "fr": "Saint Sixte II, Pape, et ses compagnons",
-      "pl": "Świętych Sykstusa II, Papieża, i Towarzyszy",
-      "de": "Hll. Sixtus II., Papst, und Gefährten",
-      "tl": "San Sixto II, Papa, at mga Kasamahan"
+      "es": "San Evaristo, Papa y Mártir",
+      "en": "Saint Evaristo, Pope and Martyr",
+      "pt": "São Evaristo, Papa e Mártir",
+      "it": "San Evaristo, Papa e Martire",
+      "fr": "Saint Evaristo, Pape et Martyr",
+      "pl": "Święty Evaristo, Papież i Męczennik",
+      "de": "Hl. Evaristo, Papst und Märtyrer",
+      "tl": "San Evaristo, Papa at Martir",
+      "ml": "വിശുദ്ധ എവരിസ്തൊ (മാർപ്പാപ്പയും രക്തസാക്ഷിയും)",
+      "id": "Santo Evaristo, Paus dan Martir",
+      "vi": "Thánh Evaristo, Giáo hoàng và Tử đạo",
+      "ko": "성 에바리스토 (교황이며 순교자)",
+      "sw": "Mtakatifu Evaristo, Papa na Shahidi",
+      "hr": "Sveti Evaristo, Papa i mučenik",
+      "ht": "Sen Evaristo, Pap ak Mati"
     }
   },
   {
     "feast_date": "10-27",
     "id": "martyrology-10-27",
-    "canonical_name": "Sanctus Cajetanus Thienaeus",
+    "canonical_name": "Sanctus Frumentius, Apostolus Aethiopiae",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Cayetano de Thiene",
-      "en": "Saint Cajetan of Thiene",
-      "pt": "São Caetano de Thiene",
-      "it": "San Gaetano da Thiene",
-      "fr": "Saint Gaëtan de Thienne",
-      "pl": "Święty Kajetan z Thiene",
-      "de": "Hl. Kajetan von Thiene",
-      "tl": "San Cayetano ng Thiene"
+      "es": "San Frumencio, Apóstol de Etiopía",
+      "en": "Saint Frumencio, Apostle of Ethiopia",
+      "pt": "São Frumencio, Apóstolo da Etiópia",
+      "it": "San Frumencio, Apostolo dell’Etiopia",
+      "fr": "Saint Frumencio, Apôtre de l’Éthiopie",
+      "pl": "Święty Frumencio, Apostoł Etiopii",
+      "de": "Hl. Frumencio, Apostel Äthiopiens",
+      "tl": "San Frumencio, Apostol ng Etiopia",
+      "ml": "വിശുദ്ധ ഫ്രുമെന്സിഒ (എത്യോപ്യയുടെ അപ്പസ്തോലൻ)",
+      "id": "Santo Frumencio, Rasul Etiopia",
+      "vi": "Thánh Frumencio, Tông đồ Êtiôpia",
+      "ko": "성 프루멘쇼 (에티오피아의 사도)",
+      "sw": "Mtakatifu Frumencio, Mtume wa Ethiopia",
+      "hr": "Sveti Frumencio, Apostol Etiopije",
+      "ht": "Sen Frumencio, Apòt Etyopi"
     }
   },
   {
@@ -4843,55 +6950,83 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints Simon et Jude, Apôtres",
       "pl": "Świętych Szymona i Judy Tadeusza, Apostołów",
       "de": "Hll. Simon und Judas Thaddäus, Apostel",
-      "tl": "San Simon at San Judas Tadeo, mga Apostol"
+      "tl": "San Simon at San Judas Tadeo, mga Apostol",
+      "ml": "വിശുദ്ധ ശിമയോൻ & യൂദാ തദേവൂസ് (അപ്പസ്തോലന്മാർ)",
+      "id": "Para Santo Simon dan Yudas Tadeus, Para Rasul",
+      "vi": "Các Thánh Simôn và Giuđa Tađêô, Các Tông đồ",
+      "ko": "성 시몬와 유다 타대오 (사도)",
+      "sw": "Watakatifu Simoni na Yuda Tadeo, Mitume",
+      "hr": "Sveti Šimun i Juda Tadej, Apostoli",
+      "ht": "Sen Simon ak Jid Tade, Apòt yo"
     }
   },
   {
     "feast_date": "10-29",
     "id": "martyrology-10-29",
-    "canonical_name": "Sancta Teresia Benedicta a Cruce (Edith Stein)",
-    "category": "martir",
+    "canonical_name": "Sanctus Narcissus Hierosolymitanus",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santa Teresa Benedicta de la Cruz (Edith Stein), Patrona de Europa",
-      "en": "Saint Teresa Benedicta of the Cross (Edith Stein)",
-      "pt": "Santa Teresa Benedita da Cruz (Edith Stein)",
-      "it": "Santa Teresa Benedetta della Croce (Edith Stein)",
-      "fr": "Sainte Thérèse-Bénédicte de la Croix (Edith Stein)",
-      "pl": "Święta Teresa Benedykta od Krzyża (Edyta Stein)",
-      "de": "Hl. Teresia Benedicta vom Kreuz (Edith Stein)",
-      "tl": "Santa Teresa Benedicta ng Krus (Edith Stein)"
+      "es": "San Narciso de Jerusalén, Obispo",
+      "en": "Saint Narciso of Jerusalem, Bishop",
+      "pt": "São Narciso de Jerusalém, Bispo",
+      "it": "San Narciso di Gerusalemme, Vescovo",
+      "fr": "Saint Narciso de Jérusalem, Évêque",
+      "pl": "Święty Narciso z Jerozolimy, Biskup",
+      "de": "Hl. Narciso von Jerusalem, Bischof",
+      "tl": "San Narciso ng Jerusalem, Obispo",
+      "ml": "വിശുദ്ധ ജറുസലേമിലെ നര്സിസൊ (മെത്രാൻ)",
+      "id": "Santo Narciso dari Yerusalem, Uskup",
+      "vi": "Thánh Narciso thành Giêrusalem, Giám mục",
+      "ko": "성 예루살렘의 날시소 (주교)",
+      "sw": "Mtakatifu Narciso wa Yerusalemu, Askofu",
+      "hr": "Sveti Narciso Jeruzalemski, Biskup",
+      "ht": "Sen Narciso Jerizalèm, Evèk"
     }
   },
   {
     "feast_date": "10-30",
     "id": "martyrology-10-30",
-    "canonical_name": "Sanctus Pontianus et Hippolytus",
+    "canonical_name": "Sanctus Marcellus Centurio",
     "category": "martir",
     "titles": {
-      "es": "San Ponciano, Papa, y San Hipólito, Presbítero",
-      "en": "Saints Pontian and Hippolytus, Martyrs",
-      "pt": "São Ponciano e Santo Hipólito",
-      "it": "Santi Ponziano e Ippolito",
-      "fr": "Saints Pontien et Hippolyte",
-      "pl": "Świętych Poncjana i Hipolita",
-      "de": "Hll. Pontianus und Hippolyt",
-      "tl": "San Ponciano at San Hipolito"
+      "es": "San Marcelo Centurión, Mártir",
+      "en": "Saint Marcellus the Centurion, Martyr",
+      "pt": "São Marcelo Centurião, Mártir",
+      "it": "San Marcello Centurione, Martire",
+      "fr": "Saint Marcel Centurion, Martyr",
+      "pl": "Święty Marceli Setnik, Męczennik",
+      "de": "Hl. Marzellus der Hauptmann, Märtyrer",
+      "tl": "San Marcelo Senturyon, Martir",
+      "ml": "വിശുദ്ധ മാർസെല്ലസ് ശതാധിപൻ (രക്തസാക്ഷി)",
+      "id": "Santo Marselus Perwira, Martir",
+      "vi": "Thánh Máccêlô Đại Đội Trưởng, Tử đạo",
+      "ko": "성 마르첼로 백부장 (순교자)",
+      "sw": "Mtakatifu Marselo Akida, Shahidi",
+      "hr": "Sveti Marcel Satnik, Mučenik",
+      "ht": "Sen Masèl Santiryon, Mati"
     }
   },
   {
     "feast_date": "10-31",
     "id": "martyrology-10-31",
-    "canonical_name": "Sanctus Stephanus Hungariae",
+    "canonical_name": "Sanctus Alphonsus Rodriguez",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Esteban de Hungría, Rey",
-      "en": "Saint Stephen of Hungary, King",
-      "pt": "Santo Estêvão da Hungria, Rei",
-      "it": "Santo Stefano d'Ungheria, Re",
-      "fr": "Saint Étienne de Hongrie, Roi",
-      "pl": "Święty Stefan Węgierski, Król",
-      "de": "Hl. Stephan von Ungarn, König",
-      "tl": "San Esteban ng Unggarya, Hari"
+      "es": "San Alonso Rodríguez, Religioso",
+      "en": "Saint Alonso Rodríguez, Religious",
+      "pt": "São Alonso Rodríguez, Religioso",
+      "it": "San Alonso Rodríguez, Religioso",
+      "fr": "Saint Alonso Rodríguez, Religieux",
+      "pl": "Święty Alonso Rodríguez, Zakonnik",
+      "de": "Hl. Alonso Rodríguez, Ordensmann",
+      "tl": "San Alonso Rodríguez, Relihiyoso",
+      "ml": "വിശുദ്ധ അലൊന്സൊ രൊഡ്രിഗുഎസ് (സന്യാസി)",
+      "id": "Santo Alonso Rodríguez, Biarawan",
+      "vi": "Thánh Alonso Rodríguez, Tu sĩ",
+      "ko": "성 아론소 로드리게즈 (수도자)",
+      "sw": "Mtakatifu Alonso Rodríguez, Mtawa",
+      "hr": "Sveti Alonso Rodríguez, Redovnik",
+      "ht": "Sen Alonso Rodríguez, Relijye"
     }
   },
   {
@@ -4907,7 +7042,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Solennité de Tous les Saints",
       "pl": "Uroczystość Wszystkich Świętych",
       "de": "Hochfest Allerheiligen",
-      "tl": "Dakilang Kapistahan ng Lahat ng mga Banal"
+      "tl": "Dakilang Kapistahan ng Lahat ng mga Banal",
+      "ml": "സകല വിശുദ്ധരുടെയും തിരുനാൾ",
+      "id": "Hari Raya Semua Orang Kudus",
+      "vi": "Lễ Trọng Các Thánh Nam Nữ",
+      "ko": "모든 성인 대축일",
+      "sw": "Sherehe ya Watakatifu Wote",
+      "hr": "Svi Sveti",
+      "ht": "Solanite Tousen yo"
     }
   },
   {
@@ -4923,7 +7065,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Commémoration de Tous les Fidèles Défunts",
       "pl": "Wspomnienie Wszystkich Wiernych Zmarłych (Dzień Zaduszny)",
       "de": "Allerseelen",
-      "tl": "Paggunita sa Lahat ng mga Pumanaw na Kristiyano"
+      "tl": "Paggunita sa Lahat ng mga Pumanaw na Kristiyano",
+      "ml": "സകല മരിച്ചവരുടെയും ഓർമ്മദിനം",
+      "id": "Peringatan Arwah Semua Orang Beriman",
+      "vi": "Lễ Cầu Cho Các Đẳng Linh Hồn",
+      "ko": "위령의 날 (죽은 모든 이들을 기억하는 위령의 날)",
+      "sw": "Kumbukumbu ya Marehemu Wote Waaminifu",
+      "hr": "Dušni Dan (Spomen svih vjernih mrtvih)",
+      "ht": "Komemorasyon Tout Fidèl ki Mouri yo"
     }
   },
   {
@@ -4939,7 +7088,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Martin de Porrès",
       "pl": "Święty Marcin de Porres",
       "de": "Hl. Martin von Porres",
-      "tl": "San Martin de Porres"
+      "tl": "San Martin de Porres",
+      "ml": "വിശുദ്ധ പൊരെസ് മാർട്ടിൻ",
+      "id": "Santo Martinus dari Porres",
+      "vi": "Thánh Máctinô thành Porres",
+      "ko": "성 폴레스의 마르티노",
+      "sw": "Mtakatifu Martini wa Porres",
+      "hr": "Sveti Martin iz Porres",
+      "ht": "Sen Maten nan Porres"
     }
   },
   {
@@ -4955,71 +7111,106 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Charles Borromée, Évêque",
       "pl": "Święty Karol Boromeusz, Biskup",
       "de": "Hl. Karl Borromäus, Bischof",
-      "tl": "San Carlos Borromeo, Obispo"
+      "tl": "San Carlos Borromeo, Obispo",
+      "ml": "വിശുദ്ധ ചാൾസ് ബൊരൊമെഒ (മെത്രാൻ)",
+      "id": "Santo Karolus Borromeo, Uskup",
+      "vi": "Thánh Carôlô Borromeo, Giám mục",
+      "ko": "성 가롤로 볼로메오 (주교)",
+      "sw": "Mtakatifu Karoli Borromeo, Askofu",
+      "hr": "Sveti Karlo Borromeo, Biskup",
+      "ht": "Sen Chal Borromeo, Evèk"
     }
   },
   {
     "feast_date": "11-05",
     "id": "martyrology-11-05",
-    "canonical_name": "Sanctus Ioannes Eudes",
-    "category": "contemporaneo",
+    "canonical_name": "Sancti Zacharias et Elisabeth",
+    "category": "apostol",
     "titles": {
-      "es": "San Juan Eudes",
-      "en": "Saint John Eudes",
-      "pt": "São João Eudes",
-      "it": "San Giovanni Eudes",
-      "fr": "Saint Jean Eudes",
-      "pl": "Święty Jan Eudes",
-      "de": "Hl. Johannes Eudes",
-      "tl": "San Juan Eudes"
+      "es": "Santos Zacarías e Isabel, Padres de San Juan Bautista",
+      "en": "Saints Zechariah and Elizabeth, Parents of Saint John the Baptist",
+      "pt": "Santos Zacarias e Isabel, Pais de São João Batista",
+      "it": "Santi Zaccaria e Elisabetta, Genitori di San Giovanni Battista",
+      "fr": "Saints Zacharie et Élisabeth, Parents de Saint Jean-Baptiste",
+      "pl": "Święci Zachariasz i Elżbieta, Rodzice Świętego Jana Chrzciciela",
+      "de": "Hll. Zacharias und Elisabeth, Eltern des Hl. Johannes des Täufers",
+      "tl": "Mga Banal na Zacarias at Isabel, mga Magulang ni San Juan Bautista",
+      "ml": "വിശുദ്ധ സക്കറിയ & ഏലിശ്വ (വി. സ്നാപക യോഹന്നാന്റെ മാതാപിതാക്കൾ)",
+      "id": "Para Santo Zakharia dan Elisabet, Orang Tua Santo Yohanes Pembaptis",
+      "vi": "Các Thánh Dacaria và Êlisabét, Song thân Thánh Gioan Tẩy Giả",
+      "ko": "성 즈카르야와 엘리사벳 (성 요한 세례자의 부모)",
+      "sw": "Watakatifu Zakaria na Elizabeti, Wazazi wa Mtakatifu Yohane Mbatizaji",
+      "hr": "Sveti Zaharija i Elizabeta, Roditelji Svetog Ivana Krstitelja",
+      "ht": "Sen Zakari ak Elizabèt, Paran Sen Jan Batis yo"
     }
   },
   {
     "feast_date": "11-06",
     "id": "martyrology-11-06",
-    "canonical_name": "Sanctus Iosephus Calasanctius",
+    "canonical_name": "Sanctus Leonardus Nobiliacensis",
     "category": "contemporaneo",
     "titles": {
-      "es": "San José de Calasanz",
-      "en": "Saint Joseph Calasanz",
-      "pt": "São José de Calasanz",
-      "it": "San Giuseppe Calasanzio",
-      "fr": "Saint Joseph de Calasanz",
-      "pl": "Święty Józef Kalasanty",
-      "de": "Hl. Joseph von Calasanza",
-      "tl": "San Jose de Calasanz"
+      "es": "San Leonardo de Noblac, Abad",
+      "en": "Saint Leonard of Noblac, Abbot",
+      "pt": "São Leonardo de Noblac, Abade",
+      "it": "San Leonardo di Noblac, Abate",
+      "fr": "Saint Léonard de Noblac, Abbé",
+      "pl": "Święty Leonard z Noblac, Opat",
+      "de": "Hl. Leonhard von Noblac, Abt",
+      "tl": "San Leonardo ng Noblac, Abad",
+      "ml": "വിശുദ്ധ നൊബ്ലക് ലിയോണാർഡ് (ആബട്ട്)",
+      "id": "Santo Leonardus dari Noblac, Abas",
+      "vi": "Thánh Lêônađô thành Noblac, Viện phụ",
+      "ko": "성 노브라크의 레오나르도 (아빠스)",
+      "sw": "Mtakatifu Leonardo wa Noblac, Abati",
+      "hr": "Sveti Leonard iz Noblac, Opat",
+      "ht": "Sen Leyona nan Noblac, Abe"
     }
   },
   {
     "feast_date": "11-07",
     "id": "martyrology-11-07",
-    "canonical_name": "Sanctus Gregorius Magnus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Willibrordus",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Gregorio Magno, Papa y Doctor de la Iglesia",
-      "en": "Saint Gregory the Great, Pope and Doctor",
-      "pt": "São Gregório Magno, Papa e Doutor",
-      "it": "San Gregorio Magno, Papa e Dottore",
-      "fr": "Saint Grégoire le Grand, Pape et Docteur",
-      "pl": "Święty Grzegorz Wielki, Papież i Doktor Kościoła",
-      "de": "Hl. Gregor der Große, Papst und Kirchenlehrer",
-      "tl": "San Gregorio Dakila, Papa at Pantas"
+      "es": "San Willibrordo, Obispo",
+      "en": "Saint Willibrordo, Bishop",
+      "pt": "São Willibrordo, Bispo",
+      "it": "San Willibrordo, Vescovo",
+      "fr": "Saint Willibrordo, Évêque",
+      "pl": "Święty Willibrordo, Biskup",
+      "de": "Hl. Willibrordo, Bischof",
+      "tl": "San Willibrordo, Obispo",
+      "ml": "വിശുദ്ധ വിയിബ്രൊര്ഡൊ (മെത്രാൻ)",
+      "id": "Santo Willibrordo, Uskup",
+      "vi": "Thánh Willibrordo, Giám mục",
+      "ko": "성 일리브롤도 (주교)",
+      "sw": "Mtakatifu Willibrordo, Askofu",
+      "hr": "Sveti Willibrordo, Biskup",
+      "ht": "Sen Willibrordo, Evèk"
     }
   },
   {
     "feast_date": "11-08",
     "id": "martyrology-11-08",
-    "canonical_name": "Sanctus Ioannes Chrysostomus",
-    "category": "doctor",
+    "canonical_name": "Sancti Quattuor Coronati",
+    "category": "martir",
     "titles": {
-      "es": "San Juan Crisóstomo, Obispo y Doctor de la Iglesia",
-      "en": "Saint John Chrysostom, Bishop and Doctor",
-      "pt": "São João Crisóstomo, Bispo e Doutor",
-      "it": "San Giovanni Crisostomo, Vescovo e Dottore",
-      "fr": "Saint Jean Chrysostome, Évêque et Docteur",
-      "pl": "Święty Jan Chryzostom, Biskup i Doktor Kościoła",
-      "de": "Hl. Johannes Chrysostomus, Kirchenlehrer",
-      "tl": "San Juan Crisostomo, Obispo at Pantas"
+      "es": "Santos Cuatro Coronados, Mártires",
+      "en": "Four Crowned Martyrs",
+      "pt": "Santos Quatro Coroados, Mártires",
+      "it": "Santi Quattro Coronati, Martiri",
+      "fr": "Saints Quatre Couronnés, Martyrs",
+      "pl": "Święci Czterej Koronowani Męczennicy",
+      "de": "Vier Gekrönte Märtyrer",
+      "tl": "Mga Banal na Apat na Pinutungan, mga Martir",
+      "ml": "കിരീടധാരികളായ നാല് വിശുദ്ധ രക്തസാക്ഷികൾ",
+      "id": "Empat Martir Bermahkota",
+      "vi": "Bốn Thánh Tử Đạo Đội Triều Thiên",
+      "ko": "네 명의 면류관 순교 성인",
+      "sw": "Mashahidi Wanne Waliovikwa Taji",
+      "hr": "Četvorica Okrunjenih Mučenika",
+      "ht": "Kat Sen Kouwone, Mati yo"
     }
   },
   {
@@ -5035,7 +7226,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Dédicace de la Basilique du Latran",
       "pl": "Rocznica Poświęcenia Bazyliki Laterańskiej",
       "de": "Weihetag der Lateranbasilika",
-      "tl": "Pagtatalaga ng Basilika ng Laterano"
+      "tl": "Pagtatalaga ng Basilika ng Laterano",
+      "ml": "ലാറ്ററൻ ബസിലിക്കയുടെ പ്രതിഷ്ഠാ തിരുനാൾ",
+      "id": "Pesta Pemberkatan Basilika Agung Lateran",
+      "vi": "Lễ Cung Hiến Thánh Đường Latêranô",
+      "ko": "라테라노 대성전 봉헌 축일",
+      "sw": "Kuwekwa Wakfu kwa Kanisa Kuu la Laterano",
+      "hr": "Posveta Lateranske bazilike",
+      "ht": "Dedikas Bazilik Lateran"
     }
   },
   {
@@ -5051,7 +7249,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Léon le Grand, Pape et Docteur",
       "pl": "Święty Leon Wielki, Papież i Doktor Kościoła",
       "de": "Hl. Leo der Große, Papst und Kirchenlehrer",
-      "tl": "San Leon Dakila, Papa at Pantas"
+      "tl": "San Leon Dakila, Papa at Pantas",
+      "ml": "വിശുദ്ധ ലിയോ മഹാനായ (മാർപ്പാപ്പയും വേദപാരംഗതനും)",
+      "id": "Santo Leo Agung, Paus dan Pujangga Gereja",
+      "vi": "Thánh Lêô Cả, Giáo hoàng và Tiến sĩ Hội Thánh",
+      "ko": "성 대 레오 (교황이며 교회 학자)",
+      "sw": "Mtakatifu Leo Mkuu, Papa na Mwalimu wa Kanisa",
+      "hr": "Sveti Lav Veliki, Papa i crkveni naučitelj",
+      "ht": "Sen Leyon Gran, Pap ak Doktè Legliz la"
     }
   },
   {
@@ -5067,7 +7272,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Martin de Tours, Évêque",
       "pl": "Święty Marcin z Tours, Biskup",
       "de": "Hl. Martin von Tours, Bischof",
-      "tl": "San Martin ng Tours, Obispo"
+      "tl": "San Martin ng Tours, Obispo",
+      "ml": "വിശുദ്ധ ടൂർസിലെ മാർട്ടിൻ (മെത്രാൻ)",
+      "id": "Santo Martinus dari Tours, Uskup",
+      "vi": "Thánh Máctinô thành Tours, Giám mục",
+      "ko": "성 투르의 마르티노 (주교)",
+      "sw": "Mtakatifu Martini wa Tours, Askofu",
+      "hr": "Sveti Martin Tourski, Biskup",
+      "ht": "Sen Maten Tou, Evèk"
     }
   },
   {
@@ -5083,7 +7295,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Josaphat Kuncewicz, Évêque et Martyr",
       "pl": "Święty Jozafat Kuncewicz, Biskup i Męczennik",
       "de": "Hl. Josaphat Kuncewycz, Bischof und Märtyrer",
-      "tl": "San Josafat Kuncewicz, Obispo at Martir"
+      "tl": "San Josafat Kuncewicz, Obispo at Martir",
+      "ml": "വിശുദ്ധ ജോസഫാത്ത് കുന്സെവിക്സ് (മെത്രാനും രക്തസാക്ഷിയും)",
+      "id": "Santo Yosafat Kuncewicz, Uskup dan Martir",
+      "vi": "Thánh Giôsaphát Kuncewicz, Giám mục và Tử đạo",
+      "ko": "성 요사팟 쿤세이크즈 (주교이며 순교자)",
+      "sw": "Mtakatifu Yosafati Kuncewicz, Askofu na Shahidi",
+      "hr": "Sveti Jozafat Kuncewicz, Biskup i mučenik",
+      "ht": "Sen Jozafa Kuncewicz, Evèk ak Mati"
     }
   },
   {
@@ -5099,23 +7318,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Françoise-Xavière Cabrini",
       "pl": "Święta Franciszka Ksawera Cabrini",
       "de": "Hl. Franziska Xaveria Cabrini",
-      "tl": "Santa Francisca Javier Cabrini"
+      "tl": "Santa Francisca Javier Cabrini",
+      "ml": "വിശുദ്ധ ഫ്രാൻസിസ്ക ഹവിഎര് കബ്രിനി",
+      "id": "Santa Fransiska Javier Cabrini",
+      "vi": "Thánh nữ Phanxica Javier Cabrini",
+      "ko": "성녀 프란치스카 하볠 카브리니",
+      "sw": "Mtakatifu Fransiska Javier Cabrini",
+      "hr": "Sveta Franjka Javier Cabrini",
+      "ht": "Sent Franswaz Javier Cabrini"
     }
   },
   {
     "feast_date": "11-14",
     "id": "martyrology-11-14",
-    "canonical_name": "Sanctus Robertus Bellarminus",
-    "category": "doctor",
+    "canonical_name": "Sanctus Serapion Mercedarius",
+    "category": "martir",
     "titles": {
-      "es": "San Roberto Belarmino, Obispo y Doctor de la Iglesia",
-      "en": "Saint Robert Bellarmine, Bishop and Doctor",
-      "pt": "São Roberto Belarmino, Bispo e Doutor",
-      "it": "San Roberto Bellarmino, Vescovo e Dottore",
-      "fr": "Saint Robert Bellarmin, Évêque et Docteur",
-      "pl": "Święty Robert Bellarmin, Biskup i Doktor Kościoła",
-      "de": "Hl. Robert Bellarmin, Kirchenlehrer",
-      "tl": "San Roberto Belarmino, Obispo at Pantas"
+      "es": "San Serapio, Mártir Mercedario",
+      "en": "Saint Serapio, Mercedarian Martyr",
+      "pt": "São Serapio, Mártir Mercedário",
+      "it": "San Serapio, Martire Mercedario",
+      "fr": "Saint Serapio, Martyr Mercédaire",
+      "pl": "Święty Serapio, Męczennik Zakonu Mercedariuszy",
+      "de": "Hl. Serapio, Mercedarier-Märtyrer",
+      "tl": "San Serapio, Martir na Mersedaryo",
+      "ml": "വിശുദ്ധ സെരപിഒ (മെർസെഡേറിയൻ രക്തസാക്ഷി)",
+      "id": "Santo Serapio, Martir Ordo Mercedarian",
+      "vi": "Thánh Serapio, Tử đạo Dòng Chuộc Kẻ Làm Tôi",
+      "ko": "성 세라표 (메르세데스회 순교자)",
+      "sw": "Mtakatifu Serapio, Shahidi wa Shirika la Rehema",
+      "hr": "Sveti Serapio, Mercedarijanski mučenik",
+      "ht": "Sen Serapio, Mati Mèsedè"
     }
   },
   {
@@ -5131,23 +7364,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Albert le Grand, Évêque et Docteur",
       "pl": "Święty Albert Wielki, Biskup i Doktor Kościoła",
       "de": "Hl. Albert der Große, Bischof und Kirchenlehrer",
-      "tl": "San Alberto Dakila, Obispo at Pantas"
+      "tl": "San Alberto Dakila, Obispo at Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ ആൽബർട്ട് മഹാനായ (മെത്രാനും സഭാ വേദപാരംഗതനും)",
+      "id": "Santo Albertus Agung, Uskup dan Pujangga Gereja",
+      "vi": "Thánh Anbêtô Cả, Giám mục và Tiến sĩ Hội Thánh",
+      "ko": "성 대 알베르토 (주교이며 교회 학자)",
+      "sw": "Mtakatifu Alberto Mkuu, Askofu na Mwalimu wa Kanisa",
+      "hr": "Sveti Albert Veliki, Biskup i crkveni naučitelj",
+      "ht": "Sen Albè Gran, Evèk ak Doktè Legliz la"
     }
   },
   {
     "feast_date": "11-16",
     "id": "martyrology-11-16",
-    "canonical_name": "Sanctus Ianuarius Neapolitanus",
-    "category": "martir",
+    "canonical_name": "Sancta Margareta Scotiae",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Jenaro de Nápoles, Obispo y Mártir",
-      "en": "Saint Januarius of Naples, Bishop and Martyr",
-      "pt": "São Januário de Nápoles, Bispo e Mártir",
-      "it": "San Gennaro di Napoli, Vescovo e Martire",
-      "fr": "Saint Janvier de Naples, Évêque et Martyr",
-      "pl": "Święty January z Neapolu, Biskup i Męczennik",
-      "de": "Hl. Januarius von Neapel, Bischof und Märtyrer",
-      "tl": "San Jenaro ng Naples, Obispo at Martir"
+      "es": "Santa Margarita de Escocia, Reina",
+      "en": "Saint Margaret of Scotland, Queen",
+      "pt": "Santa Margarida da Escócia, Rainha",
+      "it": "Santa Margherita di Scozia, Regina",
+      "fr": "Sainte Marguerite d’Écosse, Reine",
+      "pl": "Święta Małgorzata ze Szkocji, Królowa",
+      "de": "Hl. Margareta von Schottland, Königin",
+      "tl": "Santa Margarita ng Scotland, Reyna",
+      "ml": "വിശുദ്ധ സ്കോട്ട്‌ലൻഡിലെ മാർഗരറ്റ് (രാജ്ഞി)",
+      "id": "Santa Margareta dari Skotlandia, Ratu",
+      "vi": "Thánh nữ Margarita Scotland, Hoàng hậu",
+      "ko": "성녀 스코틀랜드의 마르가리타 (여왕)",
+      "sw": "Mtakatifu Margareta wa Uskoti, Malkia",
+      "hr": "Sveta Margareta Škotski, Kraljica",
+      "ht": "Sent Magrit Ekòs, Rèn"
     }
   },
   {
@@ -5163,55 +7410,83 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Élisabeth de Hongrie",
       "pl": "Święta Elżbieta Węgierska",
       "de": "Hl. Elisabeth von Thüringen (Ungarn)",
-      "tl": "Santa Isabel ng Unggarya"
+      "tl": "Santa Isabel ng Unggarya",
+      "ml": "വിശുദ്ധ ഹംഗറിയിലെ ഏലിശ്വ",
+      "id": "Santa Elisabet dari Hungaria",
+      "vi": "Thánh nữ Êlisabét xứ Hunggia",
+      "ko": "성녀 헝가리의 엘리사벳",
+      "sw": "Mtakatifu Elizabeti wa Hungaria",
+      "hr": "Sveta Elizabeta Ugarski",
+      "ht": "Sent Elizabèt Ongri"
     }
   },
   {
     "feast_date": "11-18",
     "id": "martyrology-11-18",
-    "canonical_name": "Sanctus Andreas Kim Taegon et socii",
-    "category": "martir",
+    "canonical_name": "Sanctus Odo Cluniacensis",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Andrés Kim Taegŏn y compañeros mártires de Corea",
-      "en": "Saint Andrew Kim Taegŏn and Companions, Martyrs",
-      "pt": "Santo André Kim Taegon e companheiros",
-      "it": "Santi Andrea Kim Taegon e compagni",
-      "fr": "Saints André Kim Taegon et ses compagnons",
-      "pl": "Świętych Andrzeja Kim Taegon i Towarzyszy",
-      "de": "Hll. Andreas Kim Taegon und Gefährten",
-      "tl": "San Andres Kim Taegon at mga Kasamahan"
+      "es": "San Odón de Cluny, Abad",
+      "en": "Saint Odón of Cluny, Abbot",
+      "pt": "São Odón de Cluny, Abade",
+      "it": "San Odón di Cluny, Abate",
+      "fr": "Saint Odón de Cluny, Abbé",
+      "pl": "Święty Odón z Cluny, Opat",
+      "de": "Hl. Odón von Cluny, Abt",
+      "tl": "San Odón ng Cluny, Abad",
+      "ml": "വിശുദ്ധ ക്ലുനി ഒഡൊന് (ആബട്ട്)",
+      "id": "Santo Odón dari Cluny, Abas",
+      "vi": "Thánh Odón thành Cluny, Viện phụ",
+      "ko": "성 크루니의 오돈 (아빠스)",
+      "sw": "Mtakatifu Odón wa Cluny, Abati",
+      "hr": "Sveti Odón iz Cluny, Opat",
+      "ht": "Sen Odón nan Cluny, Abe"
     }
   },
   {
     "feast_date": "11-19",
     "id": "martyrology-11-19",
-    "canonical_name": "Sanctus Cosmas et Damianus",
-    "category": "martir",
+    "canonical_name": "Sancta Mathildis de Hackeborn",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Cosme y San Damián, Mártires",
-      "en": "Saints Cosmas and Damian, Martyrs",
-      "pt": "São Cosme e São Damião, Mártires",
-      "it": "Santi Cosma e Damiano, Martiri",
-      "fr": "Saints Côme et Damien, Martyrs",
-      "pl": "Świętych Kosmy i Damiana, Męczenników",
-      "de": "Hll. Kosmas und Damian, Märtyrer",
-      "tl": "San Cosme at San Damian, mga Martir"
+      "es": "Santa Matilde de Hackeborn, Virgen",
+      "en": "Saint Matilde of Hackeborn, Virgin",
+      "pt": "Santa Matilde de Hackeborn, Virgem",
+      "it": "Santa Matilde di Hackeborn, Vergine",
+      "fr": "Sainte Matilde de Hackeborn, Vierge",
+      "pl": "Święta Matilde z Hackeborn, Dziewica",
+      "de": "Hl. Matilde von Hackeborn, Jungfrau",
+      "tl": "Santa Matilde ng Hackeborn, Birhen",
+      "ml": "വിശുദ്ധ ഹക്കെബൊര്ന് മതില്ഡെ (കന്യക)",
+      "id": "Santa Matilde dari Hackeborn, Perawan",
+      "vi": "Thánh nữ Matilde thành Hackeborn, Trinh nữ",
+      "ko": "성녀 아크케볼느의 마틸데 (동정녀)",
+      "sw": "Mtakatifu Matilde wa Hackeborn, Bikira",
+      "hr": "Sveta Matilde iz Hackeborn, Djevica",
+      "ht": "Sent Matilde nan Hackeborn, Vyèj"
     }
   },
   {
     "feast_date": "11-20",
     "id": "martyrology-11-20",
-    "canonical_name": "Sanctus Wenceslaus Bohemiae",
-    "category": "martir",
+    "canonical_name": "Sanctus Bernwardus Hildesheimensis",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Wenceslao, Mártir, Patrono de Bohemia",
-      "en": "Saint Wenceslaus, Martyr",
-      "pt": "São Venceslau, Mártir",
-      "it": "San Venceslao, Martire",
-      "fr": "Saint Venceslas, Martyr",
-      "pl": "Święty Wacław, Męczennik",
-      "de": "Hl. Wenzel von Böhmen, Märtyrer",
-      "tl": "San Wenceslao, Martir"
+      "es": "San Bernardo de Hildesheim, Obispo",
+      "en": "Saint Bernard of Hildesheim, Bishop",
+      "pt": "São Bernardo de Hildesheim, Bispo",
+      "it": "San Bernardo di Hildesheim, Vescovo",
+      "fr": "Saint Bernard de Hildesheim, Évêque",
+      "pl": "Święty Bernard z Hildesheim, Biskup",
+      "de": "Hl. Bernhard von Hildesheim, Bischof",
+      "tl": "San Bernardo ng Hildesheim, Obispo",
+      "ml": "വിശുദ്ധ ഹില്ഡെഷെഇമ് ബെർണാർഡ് (മെത്രാൻ)",
+      "id": "Santo Bernardus dari Hildesheim, Uskup",
+      "vi": "Thánh Bênađô thành Hildesheim, Giám mục",
+      "ko": "성 일데세임의 베르나르도 (주교)",
+      "sw": "Mtakatifu Bernardo wa Hildesheim, Askofu",
+      "hr": "Sveti Bernard iz Hildesheim, Biskup",
+      "ht": "Sen Bèna nan Hildesheim, Evèk"
     }
   },
   {
@@ -5227,7 +7502,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Présentation de la Vierge Marie",
       "pl": "Ofiarowanie Najświętszej Maryi Panny",
       "de": "Gedenktag Unserer Lieben Frau in Jerusalem",
-      "tl": "Paghahain sa Mahal na Birheng Maria"
+      "tl": "Paghahain sa Mahal na Birheng Maria",
+      "ml": "പരിശുദ്ധ കന്യകാമറിയത്തിന്റെ സമർപ്പണ തിരുനാൾ",
+      "id": "Peringatan Wajib Santa Perawan Maria Dipersembahkan di Bait Allah",
+      "vi": "Lễ Đức Mẹ Dâng Mình Trong Đền Thánh",
+      "ko": "복되신 동정 마리아의 자헌 기념일",
+      "sw": "Kutolewa kwa Bikira Maria Hekaluni",
+      "hr": "Prikazanje Blažene Djevice Marije (Gospa od Zdravlja)",
+      "ht": "Prezantasyon Sen Vyèj Mari"
     }
   },
   {
@@ -5243,23 +7525,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Cécile, Vierge et Martyre",
       "pl": "Święta Cecylia, Dziewica i Męczennica",
       "de": "Hl. Cäcilia, Jungfrau und Märtyrin",
-      "tl": "Santa Cecilia, Birhen at Martir"
+      "tl": "Santa Cecilia, Birhen at Martir",
+      "ml": "വിശുദ്ധ സിസിലി (കന്യകയും രക്തസാക്ഷിയും)",
+      "id": "Santa Sesilia, Perawan dan Martir",
+      "vi": "Thánh nữ Cêcilia, Trinh nữ và Tử đạo",
+      "ko": "성녀 체칠리아 (동정녀이며 순교자)",
+      "sw": "Mtakatifu Sesilia, Bikira na Shahidi",
+      "hr": "Sveta Cecilija, Djevica i mučenica",
+      "ht": "Sent Sesil, Vyèj ak Mati"
     }
   },
   {
     "feast_date": "11-23",
     "id": "martyrology-11-23",
-    "canonical_name": "Sanctus Bruno Coloniensis",
-    "category": "contemporaneo",
+    "canonical_name": "Sanctus Clemens I, Papa",
+    "category": "martir",
     "titles": {
-      "es": "San Bruno, Fundador de los Cartujos",
-      "en": "Saint Bruno, Founder of the Carthusians",
-      "pt": "São Bruno, Fundador dos Cartuxos",
-      "it": "San Bruno, Fondatore dei Certosini",
-      "fr": "Saint Bruno, Fondateur des Chartreux",
-      "pl": "Święty Bruno z Kolonii, Założyciel Kartuzów",
-      "de": "Hl. Bruno von Köln, Ordensgründer",
-      "tl": "San Bruno, Tagapagtatag ng mga Kartuho"
+      "es": "San Clemente I, Papa y Mártir",
+      "en": "Saint Clement I, Pope and Martyr",
+      "pt": "São Clemente I, Papa e Mártir",
+      "it": "San Clemente I, Papa e Martire",
+      "fr": "Saint Clément I, Pape et Martyr",
+      "pl": "Święty Klemens I, Papież i Męczennik",
+      "de": "Hl. Klemens I, Papst und Märtyrer",
+      "tl": "San Clemente I, Papa at Martir",
+      "ml": "വിശുദ്ധ ക്ലെമന്റ് ഒന്നാമൻ (മാർപ്പാപ്പയും രക്തസാക്ഷിയും)",
+      "id": "Santo Klemens I, Paus dan Martir",
+      "vi": "Thánh Clêmentê I, Giáo hoàng và Tử đạo",
+      "ko": "성 클레멘스 1세 (교황이며 순교자)",
+      "sw": "Mtakatifu Klementi I, Papa na Shahidi",
+      "hr": "Sveti Klement I, Papa i mučenik",
+      "ht": "Sen Kleman I, Pap ak Mati"
     }
   },
   {
@@ -5275,7 +7571,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saints André Dung-Lac et ses compagnons",
       "pl": "Świętych Andrzeja Dung-Lac i Towarzyszy",
       "de": "Hll. Andreas Dung-Lac und Gefährten",
-      "tl": "San Andres Dung-Lac at mga Kasamahan"
+      "tl": "San Andres Dung-Lac at mga Kasamahan",
+      "ml": "വിശുദ്ധ വിയറ്റ്നാമിലെ അന്ത്രയോസ് ഡ്ന്ഗ്ലക്യും സഹരക്തസാക്ഷികളും",
+      "id": "Santo Andreas Dũng-Lạc dan Rekan-rekan Martir (dari Vietnam)",
+      "vi": "Thánh Anrê Dũng-Lạc và các bạn tử đạo (Việt Nam)",
+      "ko": "성 베트남의 안드레아 드느그라크와 동료 순교자들",
+      "sw": "Mtakatifu Andrea Dũng-Lạc na Wenzake Mashahidi (wa Vietnamu)",
+      "hr": "Sveti Andrija Dũng-Lạc i drugovi mučenici (Vijetnamski)",
+      "ht": "Sen Andre Dũng-Lạc ak kanmarad mati yo (Vyetnam)"
     }
   },
   {
@@ -5291,23 +7594,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Catherine d'Alexandrie, Vierge et Martyre",
       "pl": "Święta Katarzyna Aleksandryjska, Dziewica i Męczennica",
       "de": "Hl. Katharina von Alexandrien, Märtyrin",
-      "tl": "Santa Catalina ng Alejandria, Birhen at Martir"
+      "tl": "Santa Catalina ng Alejandria, Birhen at Martir",
+      "ml": "വിശുദ്ധ അലക്സാണ്ട്രിയയിലെ കത്രീന (കന്യകയും രക്തസാക്ഷിയും)",
+      "id": "Santa Katarina dari Aleksandria, Perawan dan Martir",
+      "vi": "Thánh nữ Catarina thành Alexanđria, Trinh nữ và Tử đạo",
+      "ko": "성녀 알렉산드리아의 가타리나 (동정녀이며 순교자)",
+      "sw": "Mtakatifu Katerina wa Aleksandria, Bikira na Shahidi",
+      "hr": "Sveta Katarina Aleksandrijski, Djevica i mučenica",
+      "ht": "Sent Katrin Aleksandri, Vyèj ak Mati"
     }
   },
   {
     "feast_date": "11-26",
     "id": "martyrology-11-26",
-    "canonical_name": "Sanctus Dionysius Parisiensis",
-    "category": "martir",
+    "canonical_name": "Sanctus Leonardus a Portu Mauritio",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Dionisio de París, Obispo y Mártir",
-      "en": "Saint Denis of Paris, Bishop and Martyr",
-      "pt": "São Dionísio de Paris, Bispo e Mártir",
-      "it": "San Dionigi di Parigi, Vescovo e Martire",
-      "fr": "Saint Denis de Paris, Évêque et Martyr",
-      "pl": "Święty Dionizy z Paryża, Biskup i Męczennik",
-      "de": "Hl. Dionysius von Paris, Märtyrer",
-      "tl": "San Dionisio ng Paris, Obispo at Martir"
+      "es": "San Leonardo de Porto Maurizio, Presbítero",
+      "en": "Saint Leonard of Porto Maurizio, Priest",
+      "pt": "São Leonardo de Porto Maurizio, Presbítero",
+      "it": "San Leonardo di Porto Maurizio, Sacerdote",
+      "fr": "Saint Léonard de Porto Maurizio, Prêtre",
+      "pl": "Święty Leonard z Porto Maurizio, Prezbiter",
+      "de": "Hl. Leonhard von Porto Maurizio, Priester",
+      "tl": "San Leonardo ng Porto Maurizio, Pari",
+      "ml": "വിശുദ്ധ പൊര്തൊ മഉരിസിഒ ലിയോണാർഡ് (വൈദികൻ)",
+      "id": "Santo Leonardus dari Porto Maurizio, Imam",
+      "vi": "Thánh Lêônađô thành Porto Maurizio, Linh mục",
+      "ko": "성 폴토 마우리죠의 레오나르도 (사제)",
+      "sw": "Mtakatifu Leonardo wa Porto Maurizio, Padri",
+      "hr": "Sveti Leonard iz Porto Maurizio, Prezbiter",
+      "ht": "Sen Leyona nan Porto Maurizio, Pè"
     }
   },
   {
@@ -5323,39 +7640,60 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Notre-Dame de la Médaille Miraculeuse",
       "pl": "Najświętszej Maryi Panny od Cudownego Medalika",
       "de": "Unsere Liebe Frau von der Wundertätigen Medaille",
-      "tl": "Mahal na Birhen ng Mapaghimalang Medalya"
+      "tl": "Mahal na Birhen ng Mapaghimalang Medalya",
+      "ml": "അത്ഭുത മെഡൽ മാതാവ്",
+      "id": "Santa Perawan Maria dari Medali Wasiat",
+      "vi": "Đức Mẹ Ban Ơn (Ảnh Phép Lạ)",
+      "ko": "기적의 메달 성모",
+      "sw": "Bikira Maria wa Medali ya Miujiza",
+      "hr": "Gospa od Čudotvorne Medaljice",
+      "ht": "Nòtredam Meday Mirakilez"
     }
   },
   {
     "feast_date": "11-28",
     "id": "martyrology-11-28",
-    "canonical_name": "Sanctus Callistus I, Papa et Martyr",
-    "category": "martir",
+    "canonical_name": "Sanctus Iacobus de Marchia",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Calixto I, Papa y Mártir",
-      "en": "Saint Callistus I, Pope and Martyr",
-      "pt": "São Calixto I, Papa e Mártir",
-      "it": "San Callisto I, Papa e Martire",
-      "fr": "Saint Calixte Ier, Pape et Martyr",
-      "pl": "Święty Kalikst I, Papież i Męczennik",
-      "de": "Hl. Kallistus I., Papst und Märtyrer",
-      "tl": "San Calixto I, Papa at Martir"
+      "es": "San Jaime de la Marca, Presbítero",
+      "en": "Saint Jaime of Marca, Priest",
+      "pt": "São Jaime de Marca, Presbítero",
+      "it": "San Jaime di Marca, Sacerdote",
+      "fr": "Saint Jaime de Marca, Prêtre",
+      "pl": "Święty Jaime z Marca, Prezbiter",
+      "de": "Hl. Jaime von Marca, Priester",
+      "tl": "San Jaime ng Marca, Pari",
+      "ml": "വിശുദ്ധ മര്ക ഹഇമെ (വൈദികൻ)",
+      "id": "Santo Jaime dari Marca, Imam",
+      "vi": "Thánh Jaime thành Marca, Linh mục",
+      "ko": "성 말카의 하이메 (사제)",
+      "sw": "Mtakatifu Jaime wa Marca, Padri",
+      "hr": "Sveti Jaime iz Marca, Prezbiter",
+      "ht": "Sen Jaime nan Marca, Pè"
     }
   },
   {
     "feast_date": "11-29",
     "id": "martyrology-11-29",
-    "canonical_name": "Sanctus Paulus a Cruce",
-    "category": "contemporaneo",
+    "canonical_name": "Sanctus Saturninus Tolosanus",
+    "category": "martir",
     "titles": {
-      "es": "San Pablo de la Cruz, Fundador de los Pasionistas",
-      "en": "Saint Paul of the Cross",
-      "pt": "São Paulo da Cruz",
-      "it": "San Paolo della Croce",
-      "fr": "Saint Paul de la Croix",
-      "pl": "Święty Paweł od Krzyża",
-      "de": "Hl. Paul vom Kreuz",
-      "tl": "San Pablo ng Krus"
+      "es": "San Saturnino de Tolosa, Obispo y Mártir",
+      "en": "Saint Saturnino of Tolosa, Bishop and Martyr",
+      "pt": "São Saturnino de Tolosa, Bispo e Mártir",
+      "it": "San Saturnino di Tolosa, Vescovo e Martire",
+      "fr": "Saint Saturnino de Tolosa, Évêque et Martyr",
+      "pl": "Święty Saturnino z Tolosa, Biskup i Męczennik",
+      "de": "Hl. Saturnino von Tolosa, Bischof und Märtyrer",
+      "tl": "San Saturnino ng Tolosa, Obispo at Martir",
+      "ml": "വിശുദ്ധ തൊലൊസ സതുര്നിനൊ (മെത്രാനും രക്തസാക്ഷിയും)",
+      "id": "Santo Saturnino dari Tolosa, Uskup dan Martir",
+      "vi": "Thánh Saturnino thành Tolosa, Giám mục và Tử đạo",
+      "ko": "성 토로사의 사툴니노 (주교이며 순교자)",
+      "sw": "Mtakatifu Saturnino wa Tolosa, Askofu na Shahidi",
+      "hr": "Sveti Saturnino iz Tolosa, Biskup i mučenik",
+      "ht": "Sen Saturnino nan Tolosa, Evèk ak Mati"
     }
   },
   {
@@ -5371,39 +7709,60 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint André, Apôtre",
       "pl": "Święty Andrzej Apostoł",
       "de": "Hl. Andreas, Apostel",
-      "tl": "San Andres, Apostol"
+      "tl": "San Andres, Apostol",
+      "ml": "വിശുദ്ധ അന്ത്രയോസ് (അപ്പസ്തോലൻ)",
+      "id": "Santo Andreas, Rasul",
+      "vi": "Thánh Anrê, Tông đồ",
+      "ko": "성 안드레아 (사도)",
+      "sw": "Mtakatifu Andrea, Mtume",
+      "hr": "Sveti Andrija, Apostol",
+      "ht": "Sen Andre, Apòt"
     }
   },
   {
     "feast_date": "12-01",
     "id": "martyrology-12-01",
-    "canonical_name": "Sanctus Antonius Maria Claret",
+    "canonical_name": "Sanctus Eligius Noviomensis",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Antonio María Claret, Obispo",
-      "en": "Saint Anthony Mary Claret, Bishop",
-      "pt": "Santo Antônio Maria Claret, Bispo",
-      "it": "Sant'Antonio Maria Claret, Vescovo",
-      "fr": "Saint Antoine-Marie Claret, Évêque",
-      "pl": "Święty Antoni Maria Claret, Biskup",
-      "de": "Hl. Antonius Maria Claret, Bischof",
-      "tl": "San Antonio Maria Claret, Obispo"
+      "es": "San Eloy de Noyon, Obispo",
+      "en": "Saint Eloy of Noyon, Bishop",
+      "pt": "São Eloy de Noyon, Bispo",
+      "it": "San Eloy di Noyon, Vescovo",
+      "fr": "Saint Eloy de Noyon, Évêque",
+      "pl": "Święty Eloy z Noyon, Biskup",
+      "de": "Hl. Eloy von Noyon, Bischof",
+      "tl": "San Eloy ng Noyon, Obispo",
+      "ml": "വിശുദ്ധ നൊയൊന് എലൊയ് (മെത്രാൻ)",
+      "id": "Santo Eloy dari Noyon, Uskup",
+      "vi": "Thánh Eloy thành Noyon, Giám mục",
+      "ko": "성 노온의 에로 (주교)",
+      "sw": "Mtakatifu Eloy wa Noyon, Askofu",
+      "hr": "Sveti Eloy iz Noyon, Biskup",
+      "ht": "Sen Eloy nan Noyon, Evèk"
     }
   },
   {
     "feast_date": "12-02",
     "id": "martyrology-12-02",
-    "canonical_name": "Sancta Elisabeth Portugalliae",
-    "category": "contemporaneo",
+    "canonical_name": "Sancta Bibiana Romana",
+    "category": "martir",
     "titles": {
-      "es": "Santa Isabel de Portugal, Reina",
-      "en": "Saint Elizabeth of Portugal, Queen",
-      "pt": "Santa Isabel de Portugal, Rainha",
-      "it": "Sant'Elisabetta del Portogallo, Regina",
-      "fr": "Sainte Élisabeth de Portugal, Reine",
-      "pl": "Święta Elżbieta Portugalska, Królowa",
-      "de": "Hl. Elisabeth von Portugal, Königin",
-      "tl": "Santa Isabel ng Portugal, Reyna"
+      "es": "Santa Bibiana de Roma, Virgen y Mártir",
+      "en": "Saint Bibiana of Rome, Virgin and Martyr",
+      "pt": "Santa Bibiana de Roma, Virgem e Mártir",
+      "it": "Santa Bibiana di Roma, Vergine e Martire",
+      "fr": "Sainte Bibiana de Rome, Vierge et Martyre",
+      "pl": "Święta Bibiana z Rzymu, Dziewica i Męczennica",
+      "de": "Hl. Bibiana von Rom, Jungfrau und Märtyrerin",
+      "tl": "Santa Bibiana ng Roma, Birhen at Martir",
+      "ml": "വിശുദ്ധ റോമിലെ ബിബിഅന (കന്യകയും രക്തസാക്ഷിയും)",
+      "id": "Santa Bibiana dari Roma, Perawan dan Martir",
+      "vi": "Thánh nữ Bibiana thành Rôma, Trinh nữ và Tử đạo",
+      "ko": "성녀 로마의 비뱌나 (동정녀이며 순교자)",
+      "sw": "Mtakatifu Bibiana wa Roma, Bikira na Shahidi",
+      "hr": "Sveta Bibiana Rimski, Djevica i mučenica",
+      "ht": "Sent Bibiana Wòm, Vyèj ak Mati"
     }
   },
   {
@@ -5419,7 +7778,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint François-Xavier, Patron des Missions",
       "pl": "Święty Franciszek Ksawery, Patron Misji",
       "de": "Hl. Franz Xaver, Patron der Missionen",
-      "tl": "San Francisco Javier, Patrono ng mga Misyon"
+      "tl": "San Francisco Javier, Patrono ng mga Misyon",
+      "ml": "വിശുദ്ധ ഫ്രാൻസിസ് ഹവിഎര് (പ്രേഷിതപ്രവർത്തനങ്ങളുടെ മധ്യസ്ഥൻ)",
+      "id": "Santo Fransiskus Javier, Pelindung Karya Misi",
+      "vi": "Thánh Phanxicô Javier, Bổn mạng Các Xứ Truyền Giáo",
+      "ko": "성 프란치스코 하볠 (전교의 주보)",
+      "sw": "Mtakatifu Fransisko Javier, Mlinzi wa Umisionari",
+      "hr": "Sveti Franjo Javier, Zaštitnik misija",
+      "ht": "Sen Franswa Javier, Patwon Misyon yo"
     }
   },
   {
@@ -5435,23 +7801,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean Damascène, Prêtre et Docteur",
       "pl": "Święty Jan Damasceński, Kapłan i Doktor Kościoła",
       "de": "Hl. Johannes von Damaskus, Kirchenlehrer",
-      "tl": "San Juan Damasceno, Pari at Pantas ng Simbahan"
+      "tl": "San Juan Damasceno, Pari at Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ ഡമസ്സെനൊ (പുരോഹിതനും വേദപാരംഗതനും)",
+      "id": "Santo Yohanes Damasceno, Imam dan Pujangga Gereja",
+      "vi": "Thánh Gioan Damasceno, Linh mục và Tiến sĩ Hội Thánh",
+      "ko": "성 요한 다마스세노 (사제이며 교회 학자)",
+      "sw": "Mtakatifu Yohane Damasceno, Padri na Mwalimu wa Kanisa",
+      "hr": "Sveti Ivan Damasceno, Svećenik i crkveni naučitelj",
+      "ht": "Sen Jan Damasceno, Pè ak Doktè Legliz la"
     }
   },
   {
     "feast_date": "12-05",
     "id": "martyrology-12-05",
-    "canonical_name": "Sanctus Columba",
+    "canonical_name": "Sanctus Sabas Abbas",
     "category": "contemporaneo",
     "titles": {
-      "es": "San Columba",
-      "en": "Saint Columba",
-      "pt": "São Columba",
-      "it": "San Colomba",
-      "fr": "Saint Colomba",
-      "pl": "Święty Kolumba",
-      "de": "Hl. Columban",
-      "tl": "San Columba"
+      "es": "San Sabas de Capadocia, Abad",
+      "en": "Saint Sabas of Capadocia, Abbot",
+      "pt": "São Sabas de Capadocia, Abade",
+      "it": "San Sabas di Capadocia, Abate",
+      "fr": "Saint Sabas de Capadocia, Abbé",
+      "pl": "Święty Sabas z Capadocia, Opat",
+      "de": "Hl. Sabas von Capadocia, Abt",
+      "tl": "San Sabas ng Capadocia, Abad",
+      "ml": "വിശുദ്ധ കപഡൊസിഅ സബസ് (ആബട്ട്)",
+      "id": "Santo Sabas dari Capadocia, Abas",
+      "vi": "Thánh Sabas thành Capadocia, Viện phụ",
+      "ko": "성 카파도샤의 사바스 (아빠스)",
+      "sw": "Mtakatifu Sabas wa Capadocia, Abati",
+      "hr": "Sveti Sabas iz Capadocia, Opat",
+      "ht": "Sen Sabas nan Capadocia, Abe"
     }
   },
   {
@@ -5467,7 +7847,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Nicolas de Myre, Évêque",
       "pl": "Święty Mikołaj z Miry (Bari), Biskup",
       "de": "Hl. Nikolaus von Myra, Bischof",
-      "tl": "San Nicolas ng Myra (Bari), Obispo"
+      "tl": "San Nicolas ng Bari (ng Mira), Obispo",
+      "ml": "വിശുദ്ധ ബരി നിക്കോളാസ് (മിറായിലെ) (മെത്രാൻ)",
+      "id": "Santo Nikolaus dari Bari (dari Myra), Uskup",
+      "vi": "Thánh Nicôla thành Bari (thành Myra), Giám mục",
+      "ko": "성 바리의 니콜라오 (미라) (주교)",
+      "sw": "Mtakatifu Nikolaus wa Bari (wa Mira), Askofu",
+      "hr": "Sveti Nikola iz Bari (iz Mire), Biskup",
+      "ht": "Sen Nikola nan Bari (Mira), Evèk"
     }
   },
   {
@@ -5483,7 +7870,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Ambroise de Milan, Évêque et Docteur",
       "pl": "Święty Ambroży z Mediolanu, Biskup i Doktor Kościoła",
       "de": "Hl. Ambrosius von Mailand, Kirchenlehrer",
-      "tl": "San Ambrosio ng Milan, Obispo at Pantas ng Simbahan"
+      "tl": "San Ambrosio ng Milan, Obispo at Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ മിലാനിലെ അംബ്രോസ് (മെത്രാനും സഭാ വേദപാരംഗതനും)",
+      "id": "Santo Ambrosius dari Milan, Uskup dan Pujangga Gereja",
+      "vi": "Thánh Ambrôsiô thành Milanô, Giám mục và Tiến sĩ Hội Thánh",
+      "ko": "성 밀라노의 암브로시오 (주교이며 교회 학자)",
+      "sw": "Mtakatifu Ambrosi wa Milano, Askofu na Mwalimu wa Kanisa",
+      "hr": "Sveti Ambrozije Milanski, Biskup i crkveni naučitelj",
+      "ht": "Sen Anbwaz Milan, Evèk ak Doktè Legliz la"
     }
   },
   {
@@ -5499,7 +7893,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Solennité de l'Immaculée Conception de la Vierge Marie",
       "pl": "Uroczystość Niepokalanego Poczęcia Najświętszej Maryi Panny",
       "de": "Hochfest der ohne Erbsünde empfangenen Jungfrau und Gottesmutter Maria",
-      "tl": "Dakilang Kapistahan ng Kalinis-linisang Paglilihi sa Mahal na Birheng Maria"
+      "tl": "Dakilang Kapistahan ng Kalinis-linisang Paglilihi sa Mahal na Birheng Maria",
+      "ml": "പരിശുദ്ധ കന്യകാമറിയത്തിന്റെ അമലോത്ഭവ തിരുനാൾ",
+      "id": "Hari Raya Santa Perawan Maria Dikandung Tanpa Noda",
+      "vi": "Lễ Trọng Đức Mẹ Vô Nhiễm Nguyên Tội",
+      "ko": "원죄 없이 잉태되신 동정 마리아 대축일",
+      "sw": "Sherehe ya Bikira Maria Mkingiwa Dhambi ya Asili",
+      "hr": "Bezgrešno Začeće Blažene Djevice Marije",
+      "ht": "Solanite Konsepsyon Imakile Sen Vyèj Mari"
     }
   },
   {
@@ -5511,11 +7912,18 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "es": "San Juan Diego Cuauhtlatoatzin",
       "en": "Saint Juan Diego Cuauhtlatoatzin",
       "pt": "São Juan Diego Cuauhtlatoatzin",
-      "it": "San Juan Diego Cuauhtlatoatzin",
+      "it": "San Giovanni Diego Cuauhtlatoatzin",
       "fr": "Saint Juan Diego Cuauhtlatoatzin",
       "pl": "Święty Jan Diego",
       "de": "Hl. Juan Diego Cuauhtlatoatzin",
-      "tl": "San Juan Diego Cuauhtlatoatzin"
+      "tl": "San Juan Diego Cuauhtlatoatzin",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ ഡിഎഗൊ കുഅഉഹ്ത്ലതൊഅത്സിന്",
+      "id": "Santo Yohanes Diego Cuauhtlatoatzin",
+      "vi": "Thánh Gioan Diego Cuauhtlatoatzin",
+      "ko": "성 요한 뎨고 콰우트라토아트진",
+      "sw": "Mtakatifu Yohane Diego Cuauhtlatoatzin",
+      "hr": "Sveti Ivan Diego Cuauhtlatoatzin",
+      "ht": "Sen Jan Diego Cuauhtlatoatzin"
     }
   },
   {
@@ -5531,23 +7939,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Notre-Dame de Lorette",
       "pl": "Najświętszej Maryi Panny Loretańskiej",
       "de": "Unsere Liebe Frau von Loreto",
-      "tl": "Mahal na Birhen ng Loreto"
+      "tl": "Mahal na Birhen ng Loreto",
+      "ml": "ലോറെറ്റോ മാതാവ്",
+      "id": "Santa Perawan Maria dari Loreto",
+      "vi": "Đức Mẹ Loreto",
+      "ko": "로레토의 복되신 동정 마리아",
+      "sw": "Bikira Maria wa Loreto",
+      "hr": "Gospa Loretska",
+      "ht": "Nòtredam Loreto"
     }
   },
   {
     "feast_date": "12-11",
     "id": "martyrology-12-11",
-    "canonical_name": "Sancta Perpetua",
-    "category": "martir",
+    "canonical_name": "Sancta Maria a Mirabilibus Iesu",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santa Perpetua",
-      "en": "Saint Perpetua",
-      "pt": "Santa Perpétua",
-      "it": "Santa Perpetua",
-      "fr": "Sainte Perpétue",
-      "pl": "Święta Perpetua",
-      "de": "Hl. Perpetua",
-      "tl": "Santa Perpetua"
+      "es": "Santa María Maravillas de Jesús, Virgen",
+      "en": "Saint Mary Maravillas of Jesus, Virgin",
+      "pt": "Santa Maria Maravillas de Jesus, Virgem",
+      "it": "Santa Maria Maravillas di Gesù, Vergine",
+      "fr": "Sainte Marie Maravillas de Jésus, Vierge",
+      "pl": "Święta Maria Maravillas od Jezusa, Dziewica",
+      "de": "Hl. Maria Maravillas von Jesus, Jungfrau",
+      "tl": "Santa Maria Maravillas ng Hesus, Birhen",
+      "ml": "വിശുദ്ധ യേശുവിന്റെ മറിയം മരവിയസ് (കന്യക)",
+      "id": "Santa Maria Maravillas dari Yesus, Perawan",
+      "vi": "Thánh nữ Maria Maravillas Chúa Giêsu, Trinh nữ",
+      "ko": "성녀 예수의 마리아 마라빌라스 (동정녀)",
+      "sw": "Mtakatifu Maria Maravillas wa Yesu, Bikira",
+      "hr": "Sveta Marija Maravillas od Isusa, Djevica",
+      "ht": "Sent Mari Maravillas Jezi, Vyèj"
     }
   },
   {
@@ -5563,7 +7985,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Notre-Dame de Guadalupe, Patronne des Amériques",
       "pl": "Najświętszej Maryi Panny z Guadalupe",
       "de": "Unsere Liebe Frau von Guadalupe",
-      "tl": "Mahal na Birhen ng Guadalupe, Patrona ng Kaamerikahan"
+      "tl": "Mahal na Birhen ng Guadalupe, Patrona ng Kaamerikahan",
+      "ml": "ഗ്വാദലൂപ്പെ മാതാവ് (അമേരിക്കയുടെയും ഫിലിപ്പീൻസിന്റെയും മധ്യസ്ഥ)",
+      "id": "Santa Perawan Maria dari Guadalupe, Pelindung Amerika & Filipina",
+      "vi": "Đức Mẹ Guadalupe, Bổn mạng Châu Mỹ và Philippines",
+      "ko": "과달루페의 복되신 동정 마리아 (아메리카·필리핀의 주보)",
+      "sw": "Bikira Maria wa Guadalupe, Mlinzi wa Amerika na Ufilipino",
+      "hr": "Gospa od Guadalupe, zaštitnica Amerika i Filipina",
+      "ht": "Nòtredam Gwadaloup, Patwòn Amerik yo ak Filipin"
     }
   },
   {
@@ -5579,7 +8008,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Sainte Lucie de Syracuse, Vierge et Martyre",
       "pl": "Święta Łucja z Syrakuz, Dziewica i Męczennica",
       "de": "Hl. Lucia von Syrakus, Märtyrin",
-      "tl": "Santa Lucia ng Siracusa, Birhen at Martir"
+      "tl": "Santa Lucia ng Siracusa, Birhen at Martir",
+      "ml": "വിശുദ്ധ സിറാക്കൂസിലെ ലൂസി (കന്യകയും രക്തസാക്ഷിയും)",
+      "id": "Santa Lusia dari Sirakusa, Perawan dan Martir",
+      "vi": "Thánh nữ Luxia Syracuse, Trinh nữ và Tử đạo",
+      "ko": "성녀 시라쿠사의 루치아 (동정녀이며 순교자)",
+      "sw": "Mtakatifu Lusia wa Siracusa, Bikira na Shahidi",
+      "hr": "Sveta Lucija Sirakuški, Djevica i mučenica",
+      "ht": "Sent Lisi Sirakiz, Vyèj ak Mati"
     }
   },
   {
@@ -5595,135 +8031,198 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean de la Croix, Prêtre et Docteur",
       "pl": "Święty Jan od Krzyża, Kapłan i Doktor Kościoła",
       "de": "Hl. Johannes vom Kreuz, Kirchenlehrer",
-      "tl": "San Juan dela Cruz, Pari at Pantas ng Simbahan"
+      "tl": "San Juan dela Cruz, Pari at Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ കുരിശിന്റെ യോഹന്നാൻ (വൈദികനും വേദപാരംഗതനും)",
+      "id": "Santo Yohanes Salib, Imam dan Pujangga Gereja",
+      "vi": "Thánh Gioan Thánh Giá, Linh mục và Tiến sĩ Hội Thánh",
+      "ko": "성 십자가의 요한 (사제이며 교회 학자)",
+      "sw": "Mtakatifu Yohane wa Msalaba, Padri na Mwalimu wa Kanisa",
+      "hr": "Sveti Ivan od Križa, Prezbiter i crkveni naučitelj",
+      "ht": "Sen Jan Lakwa, Pè ak Doktè Legliz la"
     }
   },
   {
     "feast_date": "12-15",
     "id": "martyrology-12-15",
-    "canonical_name": "Sanctus Cyrillus",
-    "category": "doctor",
+    "canonical_name": "Sancta Maria Crucifixa di Rosa",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Cirilo",
-      "en": "Saint Cyril",
-      "pt": "São Cirilo",
-      "it": "San Cirillo",
-      "fr": "Saint Cyrille",
-      "pl": "Święty Cyryl",
-      "de": "Hl. Cyrill",
-      "tl": "San Cirilo"
+      "es": "Santa María Crucificada di Rosa, Virgen",
+      "en": "Saint Mary Crucificada of Rosa, Virgin",
+      "pt": "Santa Maria Crucificada de Rosa, Virgem",
+      "it": "Santa Maria Crucificada di Rosa, Vergine",
+      "fr": "Sainte Marie Crucificada de Rosa, Vierge",
+      "pl": "Święta Maria Crucificada z Rosa, Dziewica",
+      "de": "Hl. Maria Crucificada von Rosa, Jungfrau",
+      "tl": "Santa Maria Crucificada ng Rosa, Birhen",
+      "ml": "വിശുദ്ധ രൊസ മറിയം ക്രുസിഫികഡ (കന്യക)",
+      "id": "Santa Maria Crucificada dari Rosa, Perawan",
+      "vi": "Thánh nữ Maria Crucificada thành Rosa, Trinh nữ",
+      "ko": "성녀 로사의 마리아 크루시피카다 (동정녀)",
+      "sw": "Mtakatifu Maria Crucificada wa Rosa, Bikira",
+      "hr": "Sveta Marija Crucificada iz Rosa, Djevica",
+      "ht": "Sent Mari Crucificada nan Rosa, Vyèj"
     }
   },
   {
     "feast_date": "12-16",
     "id": "martyrology-12-16",
-    "canonical_name": "Sanctus Gregorius",
-    "category": "doctor",
+    "canonical_name": "Sancta Adelaida Imperatrix",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Gregorio Magno",
-      "en": "Saint Gregory the Great",
-      "pt": "São Gregório Magno",
-      "it": "San Gregorio Magno",
-      "fr": "Saint Grégoire le Grand",
-      "pl": "Święty Grzegorz Wielki",
-      "de": "Hl. Gregor der Große",
-      "tl": "San Gregorio Dakila"
+      "es": "Santa Adelaida de Borgoña, Emperatriz",
+      "en": "Saint Adelaida of Borgoña, Empress",
+      "pt": "Santa Adelaida de Borgoña, Imperatriz",
+      "it": "Santa Adelaida di Borgoña, Imperatrice",
+      "fr": "Sainte Adelaida de Borgoña, Impératrice",
+      "pl": "Święta Adelaida z Borgoña, Cesarzowa",
+      "de": "Hl. Adelaida von Borgoña, Kaiserin",
+      "tl": "Santa Adelaida ng Borgoña, Emperatris",
+      "ml": "വിശുദ്ധ ബൊര്ഗൊന അഡെലഇഡ (ചക്രവർത്തിനി)",
+      "id": "Santa Adelaida dari Borgoña, Permaisuri",
+      "vi": "Thánh nữ Adelaida thành Borgoña, Hoàng hậu",
+      "ko": "성녀 볼고나의 아데라이다 (황후)",
+      "sw": "Mtakatifu Adelaida wa Borgoña, Malkia Mkuu",
+      "hr": "Sveta Adelaida iz Borgoña, Carica",
+      "ht": "Sent Adelaida nan Borgoña, Enperatris"
     }
   },
   {
     "feast_date": "12-17",
     "id": "martyrology-12-17",
-    "canonical_name": "Sanctus Beda Venerabilis",
-    "category": "doctor",
+    "canonical_name": "Sancta Olympias Constantinopolitana",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Beda el Venerable",
-      "en": "Saint Bede the Venerable",
-      "pt": "São Beda, o Venerável",
-      "it": "San Beda il Venerabile",
-      "fr": "Saint Bède le Vénérable",
-      "pl": "Święty Beda Czcigodny",
-      "de": "Hl. Beda der Ehrwürdige",
-      "tl": "San Beda ang Kagalang-galang"
+      "es": "Santa Olimpíades de Constantinopla, Diaconisa",
+      "en": "Saint Olimpíades of Constantinople, Deaconess",
+      "pt": "Santa Olimpíades de Constantinopla, Diaconisa",
+      "it": "Santa Olimpíades di Costantinopoli, Diaconessa",
+      "fr": "Sainte Olimpíades de Constantinople, Diaconesse",
+      "pl": "Święta Olimpíades z Konstantynopola, Diakonisa",
+      "de": "Hl. Olimpíades von Konstantinopel, Diakonin",
+      "tl": "Santa Olimpíades ng Constantinople, Diakonesa",
+      "ml": "വിശുദ്ധ കോൺസ്റ്റാന്റിനോപ്പിളിലെ ഒലിമ്പിഅഡെസ് (ഡീക്കനസ്)",
+      "id": "Santa Olimpíades dari Konstantinopel, Diakonis",
+      "vi": "Thánh nữ Olimpíades thành Constantinôp, Nữ phó tế",
+      "ko": "성녀 콘스탄티노플의 오림퍄데스 (여부제)",
+      "sw": "Mtakatifu Olimpíades wa Konstantinopoli, Shemasi wa Kike",
+      "hr": "Sveta Olimpíades Carigradski, Đakonica",
+      "ht": "Sent Olimpíades Konstantinòp, Dyakonès"
     }
   },
   {
     "feast_date": "12-18",
     "id": "martyrology-12-18",
-    "canonical_name": "Sanctus Thomas Morus",
-    "category": "martir",
+    "canonical_name": "Sanctus Ioannes de Matha",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santo Tomás Moro",
-      "en": "Saint Thomas More",
-      "pt": "São Tomás More",
-      "it": "San Tommaso Moro",
-      "fr": "Saint Thomas More",
-      "pl": "Święty Tomasz More",
-      "de": "Hl. Thomas Morus",
-      "tl": "Santo Tomas More"
+      "es": "San Juan de Mata, Presbítero",
+      "en": "Saint John of Mata, Priest",
+      "pt": "São João de Mata, Presbítero",
+      "it": "San Giovanni di Mata, Sacerdote",
+      "fr": "Saint Jean de Mata, Prêtre",
+      "pl": "Święty Jan z Mata, Prezbiter",
+      "de": "Hl. Johannes von Mata, Priester",
+      "tl": "San Juan ng Mata, Pari",
+      "ml": "വിശുദ്ധ മത യോഹന്നാൻ (വൈദികൻ)",
+      "id": "Santo Yohanes dari Mata, Imam",
+      "vi": "Thánh Gioan thành Mata, Linh mục",
+      "ko": "성 마타의 요한 (사제)",
+      "sw": "Mtakatifu Yohane wa Mata, Padri",
+      "hr": "Sveti Ivan iz Mata, Prezbiter",
+      "ht": "Sen Jan nan Mata, Pè"
     }
   },
   {
     "feast_date": "12-19",
     "id": "martyrology-12-19",
-    "canonical_name": "Sanctus Ioannes Fisher",
-    "category": "martir",
+    "canonical_name": "Beatus Urbanus V, Papa",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Juan Fisher",
-      "en": "Saint John Fisher",
-      "pt": "São João Fisher",
-      "it": "San Giovanni Fisher",
-      "fr": "Saint Jean Fisher",
-      "pl": "Święty Jan Fisher",
-      "de": "Hl. Johannes Fisher",
-      "tl": "San Juan Fisher"
+      "es": "Beato Urbano V, Papa",
+      "en": "Blessed Urbano V, Pope",
+      "pt": "Beato Urbano V, Papa",
+      "it": "Beato Urbano V, Papa",
+      "fr": "Bienheureux Urbano V, Pape",
+      "pl": "Błogosławiony Urbano V, Papież",
+      "de": "Sel. Urbano V, Papst",
+      "tl": "Pinagpalang Urbano V, Papa",
+      "ml": "വാഴ്ത്തപ്പെട്ട ഉര്ബനൊ അഞ്ചാമൻ (മാർപ്പാപ്പ)",
+      "id": "Beato Urbano V, Paus",
+      "vi": "Chân phước Urbano V, Giáo hoàng",
+      "ko": "복자 울바노 5세 (교황)",
+      "sw": "Mwenye Heri Urbano V, Papa",
+      "hr": "Blaženi Urbano V, Papa",
+      "ht": "Byenere Urbano V, Pap"
     }
   },
   {
     "feast_date": "12-20",
     "id": "martyrology-12-20",
-    "canonical_name": "Sancta Maria Goretti",
-    "category": "martir",
+    "canonical_name": "Sanctus Dominicus Silensis",
+    "category": "contemporaneo",
     "titles": {
-      "es": "Santa María Goretti",
-      "en": "Saint Maria Goretti",
-      "pt": "Santa Maria Goretti",
-      "it": "Santa Maria Goretti",
-      "fr": "Sainte Maria Goretti",
-      "pl": "Święta Maria Goretti",
-      "de": "Hl. Maria Goretti",
-      "tl": "Santa Maria Goretti"
+      "es": "San Domingo de Silos, Abad",
+      "en": "Saint Dominic of Silos, Abbot",
+      "pt": "São Domingos de Silos, Abade",
+      "it": "San Domenico di Silos, Abate",
+      "fr": "Saint Dominique de Silos, Abbé",
+      "pl": "Święty Dominik z Silos, Opat",
+      "de": "Hl. Dominikus von Silos, Abt",
+      "tl": "San Domingo ng Silos, Abad",
+      "ml": "വിശുദ്ധ സിലൊസ് ഡൊമിനിക് (ആബട്ട്)",
+      "id": "Santo Dominikus dari Silos, Abas",
+      "vi": "Thánh Đaminh thành Silos, Viện phụ",
+      "ko": "성 시로스의 도미니코 (아빠스)",
+      "sw": "Mtakatifu Dominiko wa Silos, Abati",
+      "hr": "Sveti Dominik iz Silos, Opat",
+      "ht": "Sen Dominik nan Silos, Abe"
     }
   },
   {
     "feast_date": "12-21",
     "id": "martyrology-12-21",
-    "canonical_name": "Petrus Canisius",
+    "canonical_name": "Sanctus Petrus Canisius",
     "category": "doctor",
     "titles": {
       "es": "San Pedro Canisio, Sacerdote y Doctor de la Iglesia",
-      "en": "Saint Peter Canisius, Priest and Doctor",
-      "pt": "São Pedro Canísio, Presbítero e Doutor",
-      "it": "San Pietro Canisio, Sacerdote e Dottore",
-      "fr": "Saint Pierre Canisius, Prêtre et Docteur",
+      "en": "Saint Peter Canisius, Priest and Doctor of the Church",
+      "pt": "São Pedro Canísio, Sacerdote e Doutor da Igreja",
+      "it": "San Pietro Canisio, Sacerdote e Dottore della Chiesa",
+      "fr": "Saint Pierre Canisius, Prêtre et Docteur de l’Église",
       "pl": "Święty Piotr Kanizjusz, Kapłan i Doktor Kościoła",
-      "de": "Hl. Petrus Canisius, Kirchenlehrer",
-      "tl": "San Pedro Canisio, Pari at Pantas ng Simbahan"
+      "de": "Hl. Petrus Canisius, Priester und Kirchenlehrer",
+      "tl": "San Pedro Canisio, Pari at Pantas ng Simbahan",
+      "ml": "വിശുദ്ധ പത്രോസ് കനീസിയൂസ് (പുരോഹിതനും വേദപാരംഗതനും)",
+      "id": "Santo Petrus Kanisius, Imam dan Pujangga Gereja",
+      "vi": "Thánh Phêrô Canisiô, Linh mục và Tiến sĩ Hội Thánh",
+      "ko": "성 베드로 카니시오 (사제이며 교회 학자)",
+      "sw": "Mtakatifu Petro Kanisi, Padri na Mwalimu wa Kanisa",
+      "hr": "Sveti Petar Kanizije, Svećenik i crkveni naučitelj",
+      "ht": "Sen Pyè Kanisiyis, Pè ak Doktè Legliz la"
     }
   },
   {
     "feast_date": "12-22",
     "id": "martyrology-12-22",
-    "canonical_name": "Sanctus Camillus de Lellis",
-    "category": "contemporaneo",
+    "canonical_name": "Sancta Flaviana Romana",
+    "category": "martir",
     "titles": {
-      "es": "San Camilo de Lelis",
-      "en": "Saint Camillus de Lellis",
-      "pt": "São Camilo de Léllis",
-      "it": "San Camillo de Lellis",
-      "fr": "Saint Camille de Lellis",
-      "pl": "Święty Kamil de Lellis",
-      "de": "Hl. Kamillus von Lellis",
-      "tl": "San Camilo de Lellis"
+      "es": "Santa Flaviana de Roma, Mártir",
+      "en": "Saint Flaviana of Rome, Martyr",
+      "pt": "Santa Flaviana de Roma, Mártir",
+      "it": "Santa Flaviana di Roma, Martire",
+      "fr": "Sainte Flaviana de Rome, Martyr",
+      "pl": "Święta Flaviana z Rzymu, Męczennik",
+      "de": "Hl. Flaviana von Rom, Märtyrer",
+      "tl": "Santa Flaviana ng Roma, Martir",
+      "ml": "വിശുദ്ധ റോമിലെ ഫ്ലവിഅന (രക്തസാക്ഷി)",
+      "id": "Santa Flaviana dari Roma, Martir",
+      "vi": "Thánh nữ Flaviana thành Rôma, Tử đạo",
+      "ko": "성녀 로마의 프라뱌나 (순교자)",
+      "sw": "Mtakatifu Flaviana wa Roma, Shahidi",
+      "hr": "Sveta Flaviana Rimski, Mučenik",
+      "ht": "Sent Flaviana Wòm, Mati"
     }
   },
   {
@@ -5739,23 +8238,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean de Kenty",
       "pl": "Święty Jan z Kęt (Kantego), Kapłan",
       "de": "Hl. Johannes von Krakau (Kenty)",
-      "tl": "San Juan ng Kanty"
+      "tl": "San Juan ng Kanty",
+      "ml": "വിശുദ്ധ കെതി യോഹന്നാൻ (കാന്റി)",
+      "id": "Santo Yohanes dari Kety (Kanty)",
+      "vi": "Thánh Gioan thành Kety (Kanty)",
+      "ko": "성 케티의 요한 (칸티)",
+      "sw": "Mtakatifu Yohane wa Kety (Kanty)",
+      "hr": "Sveti Ivan iz Kety (Kentski)",
+      "ht": "Sen Jan nan Kety (Kanty)"
     }
   },
   {
     "feast_date": "12-24",
     "id": "martyrology-12-24",
-    "canonical_name": "Sanctus Bonaventura",
-    "category": "doctor",
+    "canonical_name": "Sancti Progenitores Domini Nostri Iesu Christi",
+    "category": "contemporaneo",
     "titles": {
-      "es": "San Buenaventura, Obispo y Doctor",
-      "en": "Saint Bonaventure, Bishop and Doctor",
-      "pt": "São Boaventura, Bispo e Doutor",
-      "it": "San Bonaventura, Dottore",
-      "fr": "Saint Bonaventure, Docteur",
-      "pl": "Święty Bonawentura, Doktor Kościoła",
-      "de": "Hl. Bonaventura, Kirchenlehrer",
-      "tl": "San Buenaventura, Pantas ng Simbahan"
+      "es": "Santos Antepasados de Nuestro Señor Jesucristo",
+      "en": "Holy Forefathers of Our Lord Jesus Christ",
+      "pt": "Santos Antepassados de Nosso Senhor Jesus Cristo",
+      "it": "Santi Antenati di Nostro Signore Gesù Cristo",
+      "fr": "Saints Ancêtres de Notre-Seigneur Jésus-Christ",
+      "pl": "Święci Przodkowie Naszego Pana Jezusa Chrystusa",
+      "de": "Heilige Vorfahren Unseres Herrn Jesus Christus",
+      "tl": "Mga Banal na Ninuno ng Ating Panginoong Hesukristo",
+      "ml": "നമ്മുടെ കർത്താവായ യേശുക്രിസ്തുവിന്റെ വിശുദ്ധ പൂർവ്വികർ",
+      "id": "Para Leluhur Kudus Tuhan Kita Yesus Kristus",
+      "vi": "Các Thánh Tổ Tiên Của Đức Giêsu Kitô",
+      "ko": "우리 주 예수 그리스도의 거룩한 선조들",
+      "sw": "Mababu Watakatifu wa Bwana Wetu Yesu Kristo",
+      "hr": "Sveti Predci Gospodina Našega Isusa Krista",
+      "ht": "Sen Zansèt Granmèt Jezikri yo"
     }
   },
   {
@@ -5771,7 +8284,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Nativité de Notre-Seigneur Jésus-Christ (Noël)",
       "pl": "Boże Narodzenie (Narodzenie Pańskie)",
       "de": "Geburt des Herrn (Weihnachten)",
-      "tl": "Pasko ng Pagsilang ng Ating Panginoong Hesukristo"
+      "tl": "Pasko ng Pagsilang ng Ating Panginoong Hesukristo",
+      "ml": "കർത്താവിന്റെ ജനന തിരുനാൾ (ക്രിസ്മസ്)",
+      "id": "Hari Raya Natal Kelahiran Tuhan Yesus",
+      "vi": "Lễ Giáng Sinh (Chúa Giêsu Ra Đời)",
+      "ko": "주님 성탄 대축일 (크리스마스)",
+      "sw": "Sikukuu ya Kuzaliwa Bwana Yesu (Krismasi)",
+      "hr": "Rođenje Gospodinovo (Božić)",
+      "ht": "Nesans Granmèt Jezikri (Nwèl)"
     }
   },
   {
@@ -5787,7 +8307,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Étienne, Premier Martyr",
       "pl": "Święty Szczepan, Pierwszy Męczennik",
       "de": "Hl. Stephanus, Erstmärtyrer",
-      "tl": "San Esteban, Unang Martir"
+      "tl": "San Esteban, Unang Martir",
+      "ml": "വിശുദ്ധ സ്തേഫാനോസ് (ആദ്യ രക്തസാക്ഷി)",
+      "id": "Santo Stefanus, Martir Pertama",
+      "vi": "Thánh Têphanô, Tử đạo tiên khởi",
+      "ko": "성 스테파노 (첫 순교자)",
+      "sw": "Mtakatifu Stefano, Shahidi wa Kwanza",
+      "hr": "Sveti Stjepan, Prvomučenik",
+      "ht": "Sen Etyèn, Premye Mati"
     }
   },
   {
@@ -5803,7 +8330,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Jean, Apôtre et Évangéliste",
       "pl": "Święty Jan, Apostoł i Ewangelista",
       "de": "Hl. Johannes, Apostel und Evangelist",
-      "tl": "San Juan, Apostol at Ebanghelista"
+      "tl": "San Juan, Apostol at Ebanghelista",
+      "ml": "വിശുദ്ധ യോഹന്നാൻ (അപ്പസ്തോലനും സുവിശേഷകനും)",
+      "id": "Santo Yohanes, Rasul dan Penginjil",
+      "vi": "Thánh Gioan, Tông đồ và Thánh sử",
+      "ko": "성 요한 (사도이며 복음사가)",
+      "sw": "Mtakatifu Yohane, Mtume na Mwinjili",
+      "hr": "Sveti Ivan, Apostol i evanđelist",
+      "ht": "Sen Jan, Apòt ak Evanjelis"
     }
   },
   {
@@ -5819,7 +8353,14 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Les Saints Innocents, Martyrs",
       "pl": "Świętych Młodzianków, Męczenników",
       "de": "Hll. Unschuldige Kinder, Märtyrer",
-      "tl": "Mga Banal na Sanggol, mga Martir"
+      "tl": "Mga Banal na Sanggol, mga Martir",
+      "ml": "വിശുദ്ധ നിഷ്കളങ്ക ശിശുക്കൾ, രക്തസാക്ഷികൾ",
+      "id": "Kanak-kanak Suci, Martir",
+      "vi": "Các Thánh Anh Hài, Tử Đạo",
+      "ko": "죄 없는 아기 순교자들 축일",
+      "sw": "Watoto Mashahidi Wasio na Hatia",
+      "hr": "Nevina Dječica, mučenici",
+      "ht": "Sen Inosan yo, Mati"
     }
   },
   {
@@ -5835,23 +8376,37 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Thomas Becket, Évêque et Martyr",
       "pl": "Święty Tomasz Becket, Biskup i Męczennik",
       "de": "Hl. Thomas Becket, Bischof und Märtyrer",
-      "tl": "Santo Tomas Becket, Obispo at Martir"
+      "tl": "Santo Tomas Becket, Obispo at Martir",
+      "ml": "വിശുദ്ധ തോമാസ് ബെക്കെത് (മെത്രാനും രക്തസാക്ഷിയും)",
+      "id": "Santo Tomas Becket, Uskup dan Martir",
+      "vi": "Thánh Tôma Becket, Giám mục và Tử đạo",
+      "ko": "성 토마스 베크케트 (주교이며 순교자)",
+      "sw": "Mtakatifu Toma Becket, Askofu na Shahidi",
+      "hr": "Sveti Toma Becket, Biskup i mučenik",
+      "ht": "Sen Toma Becket, Evèk ak Mati"
     }
   },
   {
     "feast_date": "12-30",
     "id": "martyrology-12-30",
-    "canonical_name": "Sanctus Apollinaris",
+    "canonical_name": "Sanctus Felix I, Papa",
     "category": "martir",
     "titles": {
-      "es": "San Apolinar de Rávena",
-      "en": "Saint Apollinaris of Ravenna",
-      "pt": "São Apolinário de Ravena",
-      "it": "Sant'Apollinare di Ravenna",
-      "fr": "Saint Apollinaire de Ravenne",
-      "pl": "Święty Apolinary z Rawenny",
-      "de": "Hl. Apollinaris von Ravenna",
-      "tl": "San Apolinar ng Ravenna"
+      "es": "San Félix I, Papa y Mártir",
+      "en": "Saint Felix I, Pope and Martyr",
+      "pt": "São Félix I, Papa e Mártir",
+      "it": "San Felice I, Papa e Martire",
+      "fr": "Saint Félix I, Pape et Martyr",
+      "pl": "Święty Feliks I, Papież i Męczennik",
+      "de": "Hl. Felix I, Papst und Märtyrer",
+      "tl": "San Felix I, Papa at Martir",
+      "ml": "വിശുദ്ധ ഫെലിക്സ് ഒന്നാമൻ (മാർപ്പാപ്പയും രക്തസാക്ഷിയും)",
+      "id": "Santo Feliks I, Paus dan Martir",
+      "vi": "Thánh Phêlix I, Giáo hoàng và Tử đạo",
+      "ko": "성 펠릭스 1세 (교황이며 순교자)",
+      "sw": "Mtakatifu Felisi I, Papa na Shahidi",
+      "hr": "Sveti Feliks I, Papa i mučenik",
+      "ht": "Sen Feliks I, Pap ak Mati"
     }
   },
   {
@@ -5867,24 +8422,18 @@ export const ROMAN_MARTYROLOGY_366: MartyrologyEntry[] = [
       "fr": "Saint Sylvestre Ier, Pape",
       "pl": "Święty Sylwester I, Papież",
       "de": "Hl. Silvester I., Papst",
-      "tl": "San Silvestre I, Papa"
+      "tl": "San Silvestre I, Papa",
+      "ml": "വിശുദ്ധ സിൽവസ്റ്റർ ഒന്നാമൻ (മാർപ്പാപ്പ)",
+      "id": "Santo Silvester I, Paus",
+      "vi": "Thánh Silvestê I, Giáo hoàng",
+      "ko": "성 실베스테르 1세 (교황)",
+      "sw": "Mtakatifu Silvesta I, Papa",
+      "hr": "Sveti Silvestar I, Papa",
+      "ht": "Sen Silvès I, Pap"
     }
   }
 ];
 
-/**
- * Índice de acceso O(1) por fecha 'MM-DD'
- */
-const MARTYROLOGY_BY_DATE: Record<string, MartyrologyEntry> = ROMAN_MARTYROLOGY_366.reduce(
-  (acc, item) => {
-    acc[item.feast_date] = item;
-    return acc;
-  },
-  {} as Record<string, MartyrologyEntry>
-);
-
 export function getMartyrologyEntryByDate(mmdd: string): MartyrologyEntry | undefined {
-  if (!mmdd) return undefined;
-  const clean = mmdd.trim();
-  return MARTYROLOGY_BY_DATE[clean];
+  return ROMAN_MARTYROLOGY_366.find((entry) => entry.feast_date === mmdd);
 }

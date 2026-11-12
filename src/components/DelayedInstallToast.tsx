@@ -142,7 +142,8 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
     let sessions = 0;
     let dismissed = false;
     try {
-      sessions = parseInt(localStorage.getItem("lumenpax_sessions") || "0", 10);
+      const parsedSessions = parseInt(localStorage.getItem("lumenpax_sessions") || "0", 10);
+      sessions = Number.isFinite(parsedSessions) ? parsedSessions : 0;
       dismissed = localStorage.getItem("lumenpax_install_dismissed") === "true";
     } catch {
       // Safari Private Browsing o storage bloqueado
@@ -237,7 +238,7 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
 
           {/* Mensaje sutil */}
           <div className="flex-1 min-w-0">
-            <p className="text-xs sm:text-[13px] font-serif text-[#A1A1AA] leading-snug">
+            <p className="text-xs sm:text-sm font-serif text-[#E4E4E7] leading-relaxed">
               {t.message}
             </p>
           </div>
@@ -247,7 +248,7 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
             <button
               type="button"
               onClick={handleInstallClick}
-              className="text-[#D4AF37] hover:text-[#ebd074] font-serif font-bold text-xs sm:text-sm tracking-wide transition-colors cursor-pointer active:scale-95 whitespace-nowrap"
+              className="text-[#E5C158] hover:text-[#ebd074] font-serif font-bold text-xs sm:text-sm tracking-wide transition-colors cursor-pointer active:scale-95 whitespace-nowrap"
             >
               {t.btn_install}
             </button>
@@ -257,7 +258,7 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
               onClick={handleDismiss}
               title={t.close_label}
               aria-label={t.close_label}
-              className="text-zinc-500 hover:text-zinc-200 p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              className="text-[#E4E4E7] hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
             >
               <X size={15} />
             </button>

@@ -150,16 +150,16 @@ export default function ReminderConsentModal({
             <Bell size={20} className="animate-bounce" />
           </div>
           <div>
-            <h3 className="font-serif text-lg font-bold text-zinc-900 dark:text-zinc-100">
+            <h3 className="font-serif text-lg font-bold text-[#111113] dark:text-[#F4F4F5]">
               {rDict.modal_title || "Recordatorio de Oración"}
             </h3>
-            <p className="text-xs text-[#78540B] dark:text-[#D4AF37] font-medium font-serif">
+            <p className="text-xs sm:text-sm text-[#78530D] dark:text-[#E5C158] font-medium font-serif">
               {title}
             </p>
           </div>
         </div>
 
-        <p className="text-xs text-zinc-600 dark:text-zinc-300 font-serif leading-relaxed mb-4">
+        <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-serif leading-relaxed mb-4">
           {rDict.modal_subtitle || "Elige la hora en que deseas recibir tu llamado diario de recogimiento y oración en la app:"}
         </p>
 
@@ -168,43 +168,43 @@ export default function ReminderConsentModal({
           <button
             type="button"
             onClick={() => setSelectedPreset('morning')}
-            className={`py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
+            className={`py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
               selectedPreset === 'morning'
-                ? 'bg-[#D4AF37] text-black border-[#D4AF37] font-bold shadow-md scale-[1.02]'
-                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/40'
+                ? 'bg-[#D4AF37] text-[#111113] border-[#D4AF37] font-bold shadow-md scale-[1.02]'
+                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-[#111113] dark:text-[#E4E4E7] hover:border-[#D4AF37]/40'
             }`}
           >
             <span className="text-base">☀️</span>
-            <span className="text-[11px] font-serif font-bold">07:30</span>
-            <span className="text-[9px] uppercase tracking-wider opacity-80">{rDict.time_morning || "Mañana"}</span>
+            <span className="text-xs font-serif font-bold">07:30</span>
+            <span className="text-xs uppercase tracking-wider leading-tight break-words">{rDict.time_morning || "Mañana"}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setSelectedPreset('noon')}
-            className={`py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
+            className={`py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
               selectedPreset === 'noon'
-                ? 'bg-[#D4AF37] text-black border-[#D4AF37] font-bold shadow-md scale-[1.02]'
-                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/40'
+                ? 'bg-[#D4AF37] text-[#111113] border-[#D4AF37] font-bold shadow-md scale-[1.02]'
+                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-[#111113] dark:text-[#E4E4E7] hover:border-[#D4AF37]/40'
             }`}
           >
             <span className="text-base">🕊️</span>
-            <span className="text-[11px] font-serif font-bold">12:00</span>
-            <span className="text-[9px] uppercase tracking-wider opacity-80">{rDict.time_noon || "Mediodía"}</span>
+            <span className="text-xs font-serif font-bold">12:00</span>
+            <span className="text-xs uppercase tracking-wider leading-tight break-words">{rDict.time_noon || "Mediodía"}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setSelectedPreset('evening')}
-            className={`py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center gap-1 ${
+            className={`py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
               selectedPreset === 'evening'
-                ? 'bg-[#D4AF37] text-black border-[#D4AF37] font-bold shadow-md scale-[1.02]'
-                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/40'
+                ? 'bg-[#D4AF37] text-[#111113] border-[#D4AF37] font-bold shadow-md scale-[1.02]'
+                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-[#111113] dark:text-[#E4E4E7] hover:border-[#D4AF37]/40'
             }`}
           >
             <span className="text-base">🌙</span>
-            <span className="text-[11px] font-serif font-bold">20:30</span>
-            <span className="text-[9px] uppercase tracking-wider opacity-80">{rDict.time_evening || "Noche"}</span>
+            <span className="text-xs font-serif font-bold">20:30</span>
+            <span className="text-xs uppercase tracking-wider leading-tight break-words">{rDict.time_evening || "Noche"}</span>
           </button>
         </div>
 
@@ -219,8 +219,8 @@ export default function ReminderConsentModal({
             }`}
           >
             <div className="flex items-center gap-2">
-              <Clock size={16} className={selectedPreset === 'custom' ? 'text-[#D4AF37]' : 'text-zinc-500'} />
-              <span className="text-xs font-serif font-semibold">
+              <Clock size={16} className={selectedPreset === 'custom' ? 'text-[#78530D] dark:text-[#D4AF37]' : 'text-[#3F3F46] dark:text-[#E4E4E7]'} />
+              <span className="text-xs sm:text-sm font-serif font-semibold text-[#111113] dark:text-[#F4F4F5]">
                 {rDict.time_custom || "Elegir hora exacta:"}
               </span>
             </div>
@@ -238,8 +238,8 @@ export default function ReminderConsentModal({
 
         {/* Detección Especial para iPhone (iOS Safari en navegador no instalado) */}
         {isIPhoneBrowser && (
-          <div className="mb-4 p-3 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-xs font-serif text-zinc-800 dark:text-zinc-200 leading-relaxed flex items-start gap-2.5">
-            <Smartphone size={16} className="text-[#D4AF37] shrink-0 mt-0.5" />
+          <div className="mb-4 p-3 rounded-2xl bg-[#D4AF37]/10 border border-[#78530D]/25 dark:border-[#D4AF37]/30 text-sm font-serif text-[#111113] dark:text-[#E4E4E7] leading-relaxed flex items-start gap-2.5">
+            <Smartphone size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0 mt-0.5" />
             <p>
               {rDict.ios_notice || "En iPhone (iOS): tu recordatorio estará activo en tu Altar. Si deseas recibir la notificación con la pantalla bloqueada, toca el botón Compartir de Safari y selecciona «Agregar a pantalla de inicio»."}
             </p>
@@ -248,7 +248,7 @@ export default function ReminderConsentModal({
 
         {/* Banner de Éxito al Confirmar */}
         {showSuccessToast && (
-          <div className="mb-4 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 dark:text-emerald-300 text-xs font-serif flex items-center gap-2 animate-in fade-in">
+          <div className="mb-4 p-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-800 dark:text-emerald-300 text-sm font-serif flex items-center gap-2 animate-in fade-in">
             <ShieldCheck size={18} className="text-emerald-500 shrink-0" />
             <span>{rDict.permission_granted || "¡Recordatorio activado en paz! Te acompañaremos cada día."}</span>
           </div>
@@ -259,7 +259,7 @@ export default function ReminderConsentModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-3 px-3 rounded-2xl border border-black/10 dark:border-white/10 text-xs font-semibold text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+            className="flex-1 py-3 px-3 rounded-2xl border border-black/10 dark:border-white/10 text-xs sm:text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] hover:text-black dark:hover:text-white transition-colors cursor-pointer"
           >
             {rDict.cancel_btn || "Ahora no"}
           </button>

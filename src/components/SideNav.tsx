@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Church, Users, BookOpen, Shield, Smartphone, QrCode, Maximize, Minimize } from "lucide-react";
+import { Church, Users, BookOpen, Shield, Smartphone, QrCode } from "lucide-react";
 import { isSupportedLocale, type SupportedLocale } from "@/i18n";
 import LiturgicalQrModal from "@/components/LiturgicalQrModal";
 
@@ -54,24 +54,6 @@ export default function SideNav({ locale, dict, settingsDict }: SideNavProps) {
   const pathname = usePathname();
   const [syncModalOpen, setSyncModalOpen] = useState(false);
   const [syncUrl, setSyncUrl] = useState("");
-  const [isFullscreen, setIsFullscreen] = useState(false);
-
-  useEffect(() => {
-    const onFsChange = () => {
-      setIsFullscreen(Boolean(document.fullscreenElement));
-    };
-    document.addEventListener("fullscreenchange", onFsChange);
-    return () => document.removeEventListener("fullscreenchange", onFsChange);
-  }, []);
-
-  const toggleFullscreen = () => {
-    if (typeof document === "undefined") return;
-    if (document.fullscreenElement) {
-      document.exitFullscreen().catch(() => {});
-    } else {
-      document.documentElement.requestFullscreen().catch(() => {});
-    }
-  };
 
   const handleOpenSyncModal = async () => {
     if (typeof window === "undefined") return;
@@ -121,7 +103,6 @@ export default function SideNav({ locale, dict, settingsDict }: SideNavProps) {
             action: "create_magic",
             key,
             user_token: userToken,
-            altar_name: name,
           }),
         });
         const magicData = await res.json();
@@ -160,7 +141,7 @@ export default function SideNav({ locale, dict, settingsDict }: SideNavProps) {
     <>
       <aside
         className="hidden md:flex fixed top-0 left-0 h-screen w-56 lg:w-64 flex-col justify-between z-50 bg-[#F3EFE6]/95 dark:bg-[#18181B]/95 backdrop-blur-md border-r border-[#E5DFD3] dark:border-[#27272A] shadow-xs select-none transition-colors"
-        aria-label="Navegación de Santuario de Escritorio"
+        aria-label={dict.desktop_nav_aria || "Navegación de Santuario de Escritorio"}
       >
         <div className="flex flex-col">
           {/* Cabecera Tectónica: Logotipo y Cruz de LumenPax */}
@@ -168,98 +149,71 @@ export default function SideNav({ locale, dict, settingsDict }: SideNavProps) {
             href={`/${locale}`}
             className="p-5 border-b border-[#E5DFD3] dark:border-[#27272A] flex items-center gap-3 group transition-opacity hover:opacity-90"
           >
-            <div className="w-10 h-10 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-              <Church size={22} className="text-[#D4AF37]" />
+            <div className="w-10 h-10 rounded-2xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/40 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+              <Church size={22} className="text-[#78530D] dark:text-[#D4AF37]" />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="font-serif font-bold text-xl tracking-wider text-zinc-900 dark:text-[#F4F4F5] leading-none truncate">
+              <span className="font-serif font-bold text-xl tracking-wider text-[#111113] dark:text-[#F4F4F5] leading-none">
                 LumenPax
               </span>
-              <span className="text-xs uppercase tracking-widest font-sans font-bold text-[#78540B] dark:text-[#D4AF37] mt-1.5 leading-none truncate">
+              <span className="text-xs uppercase tracking-widest font-sans font-bold text-[#78530D] dark:text-[#E5C158] mt-1.5 leading-snug break-words">
                 {LITURGICAL_ALTAR_LABELS[locale] || LITURGICAL_ALTAR_LABELS.es}
               </span>
             </div>
           </Link>
 
           {/* Módulos alineados verticalmente */}
-          <nav className="px-3 py-4 flex flex-col gap-1.5" aria-label="Módulos del Santuario">
+          <nav className="px-3 py-4 flex flex-col gap-1.5" aria-label={dict.desktop_nav_aria || "Módulos del Santuario"}>
             {navItems.map((item) => {
               const active = item.isActive;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3.5 px-3.5 py-3 rounded-xl transition-all text-xs lg:text-sm font-medium ${
+                  className={`flex items-center gap-3.5 px-3.5 py-3 rounded-xl transition-all text-sm font-medium ${
                     active
-                      ? "bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] font-bold border border-[#D4AF37]/35 shadow-xs"
-                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-black/5 dark:hover:bg-white/5 border border-transparent"
+                      ? "bg-[#78530D]/12 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] font-bold border border-[#78530D]/35 dark:border-[#D4AF37]/35 shadow-xs"
+                      : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/5 border border-transparent"
                   }`}
                 >
                   <item.icon
                     size={20}
                     className={
                       active
-                        ? "text-[#78540B] dark:text-[#D4AF37] shrink-0"
-                        : "text-zinc-500 group-hover:text-[#D4AF37] shrink-0 transition-colors"
+                        ? "text-[#78530D] dark:text-[#E5C158] shrink-0"
+                        : "text-[#3F3F46] dark:text-[#E4E4E7] group-hover:text-[#78530D] dark:group-hover:text-[#D4AF37] shrink-0 transition-colors"
                     }
                   />
-                  <span className="truncate">{item.label}</span>
+                  <span className="leading-snug break-words">{item.label}</span>
                 </Link>
               );
             })}
           </nav>
         </div>
 
-        {/* Consola de Santuario Inferior Izquierda: Modo Retiro & Resguardo Local */}
-        <div className="p-3 m-3 rounded-xl bg-[#F3EFE6]/70 dark:bg-[#27272A]/60 border border-[#D4AF37]/30 flex flex-col gap-2 shadow-xs transition-colors">
-          <div className="flex items-center justify-between">
-            <span className="text-xs uppercase tracking-widest font-bold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
-              <span>{settingsDict?.retreat_mode_title || "Modo Retiro & Resguardo Local"}</span>
-            </span>
-            <span className="text-xs font-mono text-[#3F3F46] dark:text-[#E4E4E7] font-semibold bg-black/5 dark:bg-white/5 px-1.5 py-0.5 rounded border border-black/5 dark:border-white/5">
-              ⛶
+        {/* Consola de Santuario Inferior Izquierda: Resguardo Local */}
+        <div className="p-3 m-3 rounded-xl bg-[#F3EFE6]/70 dark:bg-[#27272A]/60 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex flex-col gap-2 shadow-xs transition-colors">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs uppercase tracking-widest font-bold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5 leading-snug break-words">
+              <span>{dict.local_stewardship || settingsDict?.sync_phone_btn || "Resguardo Local"}</span>
             </span>
           </div>
 
           <div className="flex flex-col gap-1.5 pt-0.5">
-            {/* Botón A: [ ⛶ Pantalla Completa / Modo Retiro ] */}
-            <button
-              type="button"
-              onClick={toggleFullscreen}
-              className="w-full flex items-center justify-between px-2.5 py-2 min-h-[40px] rounded-lg bg-white/70 dark:bg-black/30 hover:bg-[#D4AF37]/15 border border-[#E5DFD3] dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-all cursor-pointer text-left active:scale-98 shadow-2xs"
-              title={isFullscreen ? (settingsDict?.retreat_fullscreen_exit || "Salir de Modo Retiro") : (settingsDict?.retreat_fullscreen_btn || "Pantalla Completa / Modo Retiro")}
-            >
-              <div className="flex items-center gap-2 min-w-0">
-                {isFullscreen ? (
-                  <Minimize size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
-                ) : (
-                  <Maximize size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
-                )}
-                <span className="truncate text-xs font-sans font-semibold">
-                  {isFullscreen
-                    ? (settingsDict?.retreat_fullscreen_exit || "Salir de Modo Retiro")
-                    : (settingsDict?.retreat_fullscreen_btn || "Pantalla Completa / Modo Retiro")}
-                </span>
-              </div>
-              <span className="text-xs font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2 py-0.5 rounded">
-                ⛶
-              </span>
-            </button>
-
-            {/* Botón B: [ 📱 Llevar a mi Teléfono ] */}
+            {/* Botón: [ 📱 Llevar a mi Teléfono ] */}
             <button
               type="button"
               onClick={handleOpenSyncModal}
-              className="w-full flex items-center justify-between px-2.5 py-2 min-h-[40px] rounded-lg bg-white/70 dark:bg-black/30 hover:bg-[#D4AF37]/15 border border-[#E5DFD3] dark:border-white/10 hover:border-[#D4AF37]/50 text-xs font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-all cursor-pointer text-left active:scale-98 shadow-2xs"
+              className="w-full flex items-center justify-between gap-2 px-2.5 py-2 min-h-[40px] rounded-lg bg-white/70 dark:bg-black/30 hover:bg-[#78530D]/10 dark:hover:bg-[#D4AF37]/15 border border-[#E5DFD3] dark:border-white/10 hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50 text-sm font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-all cursor-pointer text-left active:scale-98 shadow-2xs"
               title={settingsDict?.sync_modal_subtitle || "Escanea un código QR desde tu teléfono para transferir tu Altar al instante sin registrarte"}
             >
               <div className="flex items-center gap-2 min-w-0">
-                <Smartphone size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
-                <span className="truncate text-xs font-sans font-semibold">
+                <Smartphone size={15} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
+                <span className="text-sm font-sans font-semibold leading-snug break-words">
                   {settingsDict?.sync_phone_btn || "Llevar a mi Teléfono"}
                 </span>
               </div>
-              <QrCode size={14} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
+              <QrCode size={15} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
             </button>
           </div>
         </div>

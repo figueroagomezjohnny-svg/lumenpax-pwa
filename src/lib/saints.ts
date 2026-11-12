@@ -1582,7 +1582,7 @@ export function normalizeCanonicalRoot(name: string): string {
  */
 export function deduplicateSaintsStrict(saints: SaintRecord[]): SaintRecord[] {
   const seenIds = new Set<string>()
-  const seenRoots = new Set<string>()
+  const seenDateRoots = new Set<string>()
   const result: SaintRecord[] = []
 
   for (const s of saints) {
@@ -1590,14 +1590,17 @@ export function deduplicateSaintsStrict(saints: SaintRecord[]): SaintRecord[] {
     const id = (s.id || '').trim().toLowerCase()
     const rawName = s.canonical_name || s.title || ''
     const root = normalizeCanonicalRoot(rawName)
+    const feastDate = (s.feast_date || '').trim()
+    const dateRootKey = root ? `${feastDate}::${root}` : ''
 
-    // Si ya existe un registro con el mismo ID o la misma raíz canónica, no se debe agregar un duplicado.
-    if ((id && seenIds.has(id)) || (root && seenRoots.has(root))) {
+    // Deduplicar por ID exacto o por misma raíz canónica dentro de la misma fecha litúrgica
+    // (evita dejar fechas vacías si hay advocaciones o memorias históricas relacionadas en días distintos).
+    if ((id && seenIds.has(id)) || (dateRootKey && seenDateRoots.has(dateRootKey))) {
       continue
     }
 
     if (id) seenIds.add(id)
-    if (root) seenRoots.add(root)
+    if (dateRootKey) seenDateRoots.add(dateRootKey)
     result.push(s)
   }
 
@@ -3852,7 +3855,12 @@ export function formatSaintBiography(
   return saintBios[locale] || saintBios.es;
 }
 
-export function getTodayMMDD(date: Date = new Date()): string {
+export const TIMEZONE_COOKIE = 'lumenpax_tz';
+
+export function getTodayMMDD(date: Date = new Date(), timeZone?: string): string {
+  if (timeZone) {
+    return getUserLocalDate(timeZone, date).mmdd
+  }
   const mm = String(date.getMonth() + 1).padStart(2, '0')
   const dd = String(date.getDate()).padStart(2, '0')
   return `${mm}-${dd}`
@@ -3895,12 +3903,31 @@ export const COUNTRY_TIMEZONE_MAP: Record<string, string> = {
   HT: 'America/Port-au-Prince'
 }
 
+function isValidIanaTimezone(tz?: string | null): tz is string {
+  if (!tz || typeof tz !== 'string') return false
+  const trimmed = tz.trim()
+  if (!trimmed) return false
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: trimmed })
+    return true
+  } catch {
+    return false
+  }
+}
+
 /**
- * Resuelve la zona horaria del usuario a partir del encabezado `x-vercel-ip-timezone`
- * o deduce la zona más representativa según el país `x-vercel-ip-country`.
+ * Resuelve la zona horaria del usuario a partir de la cookie del dispositivo (`lumenpax_tz`),
+ * el encabezado `x-vercel-ip-timezone` o deduce la zona más representativa según `x-vercel-ip-country`.
  */
-export function resolveTimezone(tzHeader?: string | null, countryCode?: string | null): string {
-  if (tzHeader && typeof tzHeader === 'string' && tzHeader.trim().length > 0) {
+export function resolveTimezone(
+  tzHeader?: string | null,
+  countryCode?: string | null,
+  tzCookie?: string | null
+): string {
+  if (isValidIanaTimezone(tzCookie)) {
+    return tzCookie.trim()
+  }
+  if (isValidIanaTimezone(tzHeader)) {
     return tzHeader.trim()
   }
   const code = (countryCode || '').trim().toUpperCase()
@@ -4593,12 +4620,8 @@ export const PLACEHOLDER_FEAST_CORRECTIONS: Record<string, string> = {
  */
 export function getCanonicalSaints366(locale: string = 'es'): SaintRecord[] {
   return CANONICAL_SAINTS_366.map((s) => {
-    let canonicalName = s.canonical_name
-    let rawTitle = s.titles[locale] || s.titles['es'] || formatSaintTitle(s.canonical_name, locale)
-    if (s.id.startsWith('martyrology-') && PLACEHOLDER_FEAST_CORRECTIONS[s.feast_date]) {
-      canonicalName = PLACEHOLDER_FEAST_CORRECTIONS[s.feast_date]
-      rawTitle = formatSaintTitle(canonicalName, locale)
-    }
+    const canonicalName = s.canonical_name
+    const rawTitle = s.titles[locale] || s.titles['es'] || formatSaintTitle(s.canonical_name, locale)
     const title = rawTitle
     const biography = formatSaintBiography(s.id, title, s.es_bio, locale)
     const patronage = formatSaintPatronage(s.id, title, s.es_patronage, locale)

@@ -627,13 +627,13 @@ export default function ToolsGuideModal({
         {/* Cabecera */}
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[#E5DFD3] dark:border-white/10 bg-[#F3EFE6] dark:bg-[#1f1f23]">
           <div className="min-w-0 pr-2">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#78540B]/10 dark:bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#78540B]/25 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-none mb-1">
+            <span className="text-xs uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#78530D]/25 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-tight mb-1">
               {t.badge}
             </span>
             <h2 id="tools-guide-title" className="text-base sm:text-lg font-serif font-bold text-[#1C1917] dark:text-[#F4F4F5] leading-tight">
               {t.title}
             </h2>
-            <p className="text-[11px] font-sans text-zinc-600 dark:text-zinc-400 mt-0.5 leading-snug">
+            <p className="text-xs sm:text-sm font-sans text-[#3F3F46] dark:text-[#E4E4E7] mt-0.5 leading-relaxed">
               {t.subtitle}
             </p>
           </div>
@@ -663,23 +663,23 @@ export default function ToolsGuideModal({
                       <IconComponent size={17} className="text-[#78540B] dark:text-[#D4AF37]" />
                     </div>
                     <div>
-                      <h3 className="font-serif text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100">
+                      <h3 className="font-serif text-sm sm:text-base font-bold text-[#111113] dark:text-[#F4F4F5]">
                         {item.title}
                       </h3>
-                      <span className="text-[10px] font-sans uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] font-semibold">
+                      <span className="text-xs font-sans uppercase tracking-wider text-[#78530D] dark:text-[#E5C158] font-semibold">
                         {item.category}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 font-sans leading-relaxed">
+                <p className="text-sm text-[#111113] dark:text-[#E4E4E7] font-sans leading-relaxed">
                   {item.description}
                 </p>
 
                 {item.hasAudio && (
-                  <div className="inline-flex items-center gap-1.5 mt-1 px-2.5 py-1 rounded-full bg-[#78540B]/10 dark:bg-[#D4AF37]/10 border border-[#78540B]/20 dark:border-[#D4AF37]/25 text-[10px] sm:text-[11px] font-sans font-medium text-[#78540B] dark:text-[#D4AF37]">
-                    <Volume2 size={12} className="text-[#78540B] dark:text-[#D4AF37] shrink-0" />
+                  <div className="inline-flex items-center justify-center text-center gap-1.5 mt-1 px-2.5 py-1 rounded-full bg-[#78530D]/10 dark:bg-[#D4AF37]/10 border border-[#78530D]/20 dark:border-[#D4AF37]/25 text-xs font-sans font-medium text-[#78530D] dark:text-[#E5C158]">
+                    <Volume2 size={12} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
                     <span>{t.audioBadge}</span>
                   </div>
                 )}

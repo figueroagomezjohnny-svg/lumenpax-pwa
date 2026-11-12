@@ -328,22 +328,34 @@ export function getDailyGospel(date: Date | string = new Date(), locale: string 
   let dayOfWeek = 0;
 
   if (typeof date === 'string') {
-    if (date.length === 5 && date.includes('-')) {
-      mmDd = date;
+    const trimmed = date.trim();
+    if (/^\d{2}-\d{2}$/.test(trimmed)) {
+      mmDd = trimmed;
+      dayOfWeek = new Date().getDay();
     } else {
-      const parsed = new Date(date);
-      if (!isNaN(parsed.getTime())) {
-        const mm = String(parsed.getMonth() + 1).padStart(2, '0');
-        const dd = String(parsed.getDate()).padStart(2, '0');
-        mmDd = `${mm}-${dd}`;
-        dayOfWeek = parsed.getDay();
+      const isoMatch = /^(\d{4})-(\d{2})-(\d{2})/.exec(trimmed);
+      if (isoMatch) {
+        const y = parseInt(isoMatch[1], 10);
+        const m = parseInt(isoMatch[2], 10);
+        const d = parseInt(isoMatch[3], 10);
+        mmDd = `${isoMatch[2]}-${isoMatch[3]}`;
+        dayOfWeek = new Date(y, m - 1, d, 12, 0, 0).getDay();
+      } else {
+        const parsed = new Date(trimmed);
+        if (!isNaN(parsed.getTime())) {
+          const mm = String(parsed.getMonth() + 1).padStart(2, '0');
+          const dd = String(parsed.getDate()).padStart(2, '0');
+          mmDd = `${mm}-${dd}`;
+          dayOfWeek = parsed.getDay();
+        }
       }
     }
   } else if (date instanceof Date && !isNaN(date.getTime())) {
-    const mm = String(date.getMonth() + 1).padStart(2, '0');
-    const dd = String(date.getDate()).padStart(2, '0');
+    const useUtc = date.getUTCHours() === 12 && date.getUTCMinutes() === 0 && date.getUTCSeconds() === 0;
+    const mm = String((useUtc ? date.getUTCMonth() : date.getMonth()) + 1).padStart(2, '0');
+    const dd = String(useUtc ? date.getUTCDate() : date.getDate()).padStart(2, '0');
     mmDd = `${mm}-${dd}`;
-    dayOfWeek = date.getDay();
+    dayOfWeek = useUtc ? date.getUTCDay() : date.getDay();
   }
 
   const match = DAILY_GOSPELS_CALENDAR[mmDd] || FALLBACK_WEEKDAY_GOSPELS[dayOfWeek] || FALLBACK_WEEKDAY_GOSPELS[0];

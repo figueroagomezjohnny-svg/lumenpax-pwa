@@ -10,17 +10,12 @@ import {
   Copy,
   Check,
   Building2,
-  GraduationCap,
   Church,
-  Users,
   Eye,
   EyeOff,
   Clock,
   Sparkles,
   Download,
-  Upload,
-  ArrowRight,
-  ShieldCheck,
   SendHorizontal,
   Printer,
   Share2,
@@ -219,7 +214,19 @@ export default function EstacionMecenazgoCrm() {
     }
   };
 
-  const handleShareAdminPastoralWa = () => {
+  const handleShareAdminPastoralWa = async () => {
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: "LumenPax · Invitación Parroquial",
+          text: adminWhatsappMessage,
+          url: adminPastoralInviteUrl,
+        });
+        return;
+      } catch (err: unknown) {
+        if ((err as Error)?.name === "AbortError") return;
+      }
+    }
     const waUrl = `https://wa.me/?text=${encodeURIComponent(adminWhatsappMessage)}`;
     if (typeof window !== "undefined") {
       window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -457,7 +464,7 @@ export default function EstacionMecenazgoCrm() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="block text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">
+            <label className="block text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider mb-1">
               País Objetivo (Código ISO)
             </label>
             <input
@@ -471,7 +478,7 @@ export default function EstacionMecenazgoCrm() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">
+            <label className="block text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider mb-1">
               Idioma de Búsqueda (15 Idiomas)
             </label>
             <select
@@ -488,12 +495,12 @@ export default function EstacionMecenazgoCrm() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">
+            <label className="block text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider mb-1">
               Tipo de Institución
             </label>
             <select
               value={searchType}
-              onChange={(e) => setSearchType(e.target.value as any)}
+              onChange={(e) => setSearchType(e.target.value as InstitutionalCrmRecord["institution_type"])}
               className="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-3 py-2 text-xs text-zinc-100 outline-none focus:border-[#D4AF37]"
             >
               <option value="seminary">Seminarios Mayores (Sacerdocio)</option>
@@ -508,7 +515,7 @@ export default function EstacionMecenazgoCrm() {
         {/* Ecuación de Búsqueda Generada y Botón de Ejecución */}
         <div className="p-3.5 rounded-xl bg-zinc-900/90 border border-zinc-700/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="space-y-0.5 min-w-0">
-            <span className="text-[10px] uppercase font-bold text-[#D4AF37] tracking-wider block">
+            <span className="text-xs uppercase font-bold text-[#E5C158] tracking-wider block">
               Consulta de Prospección Nativa Generada:
             </span>
             <p className="font-mono text-xs text-zinc-200 truncate">
@@ -538,14 +545,14 @@ export default function EstacionMecenazgoCrm() {
               Sub-Módulo B: Pipeline CRM de Instituciones ({leads.length})
             </h3>
           </div>
-          <span className="text-xs text-zinc-400 font-sans">
+          <span className="text-xs text-[#E4E4E7] font-sans">
             Haz clic en una institución para cargar su correspondencia bilingüe
           </span>
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-zinc-800">
           <table className="w-full text-left text-xs">
-            <thead className="bg-zinc-900 text-zinc-400 uppercase tracking-wider font-semibold border-b border-zinc-800">
+            <thead className="bg-zinc-900 text-[#E4E4E7] uppercase tracking-wider font-semibold border-b border-zinc-800">
               <tr>
                 <th className="p-3">Institución & Tipo</th>
                 <th className="p-3">País/Idioma</th>
@@ -559,7 +566,7 @@ export default function EstacionMecenazgoCrm() {
             <tbody className="divide-y divide-zinc-800/80 bg-zinc-950/40">
               {leads.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-zinc-500 font-sans">
+                  <td colSpan={7} className="p-8 text-center text-[#E4E4E7] font-sans">
                     No hay instituciones en el pipeline actualmente. Utiliza &ldquo;+ Registrar Institución&rdquo; para agregar una nueva.
                   </td>
                 </tr>
@@ -583,42 +590,42 @@ export default function EstacionMecenazgoCrm() {
                         <span className="font-serif font-bold text-zinc-100 block">
                           {lead.institution_name}
                         </span>
-                        <span className="text-[10px] text-zinc-500 uppercase tracking-wider">
+                        <span className="text-xs text-[#E4E4E7] uppercase tracking-wider">
                           {lead.institution_type}
                         </span>
                       </td>
 
                       <td className="p-3 whitespace-nowrap">
-                        <span className="font-mono text-zinc-300 font-bold">
+                        <span className="font-mono text-[#F4F4F5] font-bold">
                           {lead.country_code}
                         </span>{" "}
-                        <span className="text-[10px] text-zinc-500 uppercase">
+                        <span className="text-xs text-[#E4E4E7] uppercase">
                           ({lead.language_code})
                         </span>
                       </td>
 
                       <td className="p-3 min-w-[180px]">
-                        <span className="text-zinc-300 block font-medium">
+                        <span className="text-[#F4F4F5] block font-medium">
                           {lead.contact_name || lead.contact_role || "Sin contacto directo"}
                         </span>
                         {lead.contact_email ? (
                           <a
                             href={`mailto:${lead.contact_email}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="text-[#D4AF37] hover:underline text-[11px] truncate block"
+                            className="text-[#E5C158] hover:underline text-xs truncate block"
                           >
                             {lead.contact_email}
                           </a>
                         ) : (
-                          <span className="text-zinc-600 text-[10px]">Sin correo</span>
+                          <span className="text-[#E4E4E7] text-xs">Sin correo</span>
                         )}
                       </td>
 
                       <td className="p-3 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
                         <select
                           value={lead.status}
-                          onChange={(e) => handleStatusChange(lead.id, e.target.value as any)}
-                          className="bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-[11px] text-zinc-200 outline-none focus:border-[#D4AF37]"
+                          onChange={(e) => handleStatusChange(lead.id, e.target.value as InstitutionalCrmRecord["status"])}
+                          className="bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                         >
                           <option value="lead">1. Por Contactar</option>
                           <option value="contacted">2. 1er Correo Enviado</option>
@@ -634,8 +641,8 @@ export default function EstacionMecenazgoCrm() {
                           onClick={() => handleTogglePublic(lead)}
                           className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
                             lead.is_public_for_sponsorship
-                              ? "bg-[#D4AF37]/20 border-[#D4AF37] text-[#D4AF37]"
-                              : "bg-zinc-900 border-zinc-700 text-zinc-500 hover:text-zinc-300"
+                              ? "bg-[#D4AF37]/20 border-[#D4AF37] text-[#E5C158]"
+                              : "bg-zinc-900 border-zinc-700 text-[#E4E4E7] hover:text-white"
                           }`}
                           title={lead.is_public_for_sponsorship ? "Visible en vitrina pública de apadrinamiento" : "Oculto de vitrina pública"}
                         >
@@ -645,11 +652,11 @@ export default function EstacionMecenazgoCrm() {
 
                       <td className="p-3 min-w-[150px]">
                         {lead.sponsor_name ? (
-                          <span className="text-emerald-400 font-semibold block text-[11px]">
+                          <span className="text-emerald-400 font-semibold block text-xs">
                             ✓ {lead.sponsor_name}
                           </span>
                         ) : (
-                          <span className="text-zinc-600 text-[10px]">Sin padrino</span>
+                          <span className="text-[#E4E4E7] text-xs">Sin padrino</span>
                         )}
                       </td>
 
@@ -657,19 +664,19 @@ export default function EstacionMecenazgoCrm() {
                         <button
                           type="button"
                           onClick={() => handleLogContact(lead.id)}
-                          className="py-1 px-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-[11px] font-semibold border border-zinc-700 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                          className="py-1 px-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[#F4F4F5] text-xs font-semibold border border-zinc-700 transition-colors inline-flex items-center gap-1 cursor-pointer"
                           title="Registrar que se envió correo hoy"
                         >
-                          <Clock size={11} className="text-[#D4AF37]" />
+                          <Clock size={12} className="text-[#D4AF37]" />
                           <span>Log Envío</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteLead(lead.id)}
-                          className="py-1 px-2 rounded-lg bg-zinc-800 hover:bg-red-950/40 text-zinc-400 hover:text-red-400 text-[11px] font-semibold border border-zinc-700 hover:border-red-800/60 transition-colors inline-flex items-center gap-1 cursor-pointer"
+                          className="py-1 px-2 rounded-lg bg-zinc-800 hover:bg-red-950/40 text-[#E4E4E7] hover:text-red-300 text-xs font-semibold border border-zinc-700 hover:border-red-800/60 transition-colors inline-flex items-center gap-1 cursor-pointer"
                           title="Eliminar institución"
                         >
-                          <Trash2 size={11} />
+                          <Trash2 size={12} />
                         </button>
                       </td>
                     </tr>
@@ -696,7 +703,7 @@ export default function EstacionMecenazgoCrm() {
                 Sub-Módulo C: Generador y Contestador de Correos Oficiales (15 Idiomas)
               </h3>
             </div>
-            <p className="text-xs text-zinc-400 font-sans">
+            <p className="text-xs sm:text-sm text-[#E4E4E7] font-sans leading-relaxed">
               Redacción con protocolo eclesiástico exacto en cualquiera de los 15 idiomas y vista espejo en español para control administrativo.
             </p>
           </div>
@@ -708,8 +715,8 @@ export default function EstacionMecenazgoCrm() {
               onClick={() => setEmailMode("modo1_prospeccion")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 emailMode === "modo1_prospeccion"
-                  ? "bg-[#D4AF37] text-black shadow-xs"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-[#D4AF37] text-[#111113] shadow-xs"
+                  : "text-[#E4E4E7] hover:text-white"
               }`}
             >
               <SendHorizontal size={13} />
@@ -720,8 +727,8 @@ export default function EstacionMecenazgoCrm() {
               onClick={() => setEmailMode("modo2_contestador")}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                 emailMode === "modo2_contestador"
-                  ? "bg-[#D4AF37] text-black shadow-xs"
-                  : "text-zinc-400 hover:text-zinc-200"
+                  ? "bg-[#D4AF37] text-[#111113] shadow-xs"
+                  : "text-[#E4E4E7] hover:text-white"
               }`}
             >
               <Sparkles size={13} />
@@ -735,7 +742,7 @@ export default function EstacionMecenazgoCrm() {
           {/* Si está en Modo 1: Selector de Plantilla A, B, C, D */}
           {emailMode === "modo1_prospeccion" ? (
             <div className="space-y-1">
-              <label className="text-[11px] uppercase font-bold text-zinc-400">
+              <label className="text-xs uppercase font-bold text-[#E4E4E7]">
                 Plantilla Oficial (Modo 1)
               </label>
               <select
@@ -752,7 +759,7 @@ export default function EstacionMecenazgoCrm() {
           ) : (
             /* Si está en Modo 2: Selector de Respuesta Estratégica */
             <div className="space-y-1">
-              <label className="text-[11px] uppercase font-bold text-zinc-400">
+              <label className="text-xs uppercase font-bold text-[#E4E4E7]">
                 Respuesta Estratégica (Modo 2)
               </label>
               <select
@@ -770,7 +777,7 @@ export default function EstacionMecenazgoCrm() {
 
           {/* Selector de Idioma Destino (15 Idiomas) */}
           <div className="space-y-1">
-            <label className="text-[11px] uppercase font-bold text-zinc-400">
+            <label className="text-xs uppercase font-bold text-[#E4E4E7]">
               Idioma Destino (15 Idiomas Vivos)
             </label>
             <select
@@ -788,7 +795,7 @@ export default function EstacionMecenazgoCrm() {
 
           {/* Toggle de Destinatario (CRM vs Manual) */}
           <div className="space-y-1">
-            <label className="text-[11px] uppercase font-bold text-zinc-400">
+            <label className="text-xs uppercase font-bold text-[#E4E4E7]">
               Destinatario
             </label>
             <div className="flex items-center gap-2">
@@ -806,7 +813,7 @@ export default function EstacionMecenazgoCrm() {
                     ? "Manual: Escribir datos"
                     : selectedLead ? `CRM: ${selectedLead.institution_name}` : "Ninguno en CRM"}
                 </span>
-                <span className="text-[10px] text-[#D4AF37] underline shrink-0 ml-1">
+                <span className="text-xs text-[#E5C158] underline shrink-0 ml-1">
                   {useManualRecipient ? "Usar CRM" : "Editar"}
                 </span>
               </button>
@@ -845,30 +852,30 @@ export default function EstacionMecenazgoCrm() {
         {emailMode === "modo2_contestador" && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 bg-zinc-900/40 p-4 rounded-xl border border-zinc-800">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300 flex items-center justify-between">
+              <label className="text-xs font-semibold text-[#F4F4F5] flex items-center justify-between">
                 <span>Pegar Correo Recibido de la Institución:</span>
-                <span className="text-[10px] text-zinc-500 font-normal">Se citará automáticamente</span>
+                <span className="text-xs text-[#E4E4E7] font-normal">Se citará automáticamente</span>
               </label>
               <textarea
                 rows={3}
                 placeholder="Pega aquí el correo recibido para responder en contexto..."
                 value={incomingEmailText}
                 onChange={(e) => setIncomingEmailText(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl p-2.5 text-xs text-zinc-200 placeholder:text-zinc-600 outline-none focus:border-[#D4AF37] font-sans"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl p-2.5 text-xs text-[#F4F4F5] placeholder:text-zinc-500 outline-none focus:border-[#D4AF37] font-sans"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-zinc-300 flex items-center justify-between">
+              <label className="text-xs font-semibold text-[#F4F4F5] flex items-center justify-between">
                 <span>Nota o Indicación Adicional Personalizada:</span>
-                <span className="text-[10px] text-zinc-500 font-normal">Opcional</span>
+                <span className="text-xs text-[#E4E4E7] font-normal">Opcional</span>
               </label>
               <textarea
                 rows={3}
                 placeholder="Ejemplo: Quedamos a su disposición el martes a las 10:00 AM para la demostración..."
                 value={customNoteText}
                 onChange={(e) => setCustomNoteText(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl p-2.5 text-xs text-zinc-200 placeholder:text-zinc-600 outline-none focus:border-[#D4AF37] font-sans"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-xl p-2.5 text-xs text-[#F4F4F5] placeholder:text-zinc-500 outline-none focus:border-[#D4AF37] font-sans"
               />
             </div>
           </div>
@@ -876,13 +883,13 @@ export default function EstacionMecenazgoCrm() {
 
         {/* Barra de Acciones de Correo */}
         <div className="flex items-center justify-between gap-3 flex-wrap bg-zinc-900/90 p-3.5 rounded-xl border border-zinc-800">
-          <div className="text-xs text-zinc-300 min-w-0 flex items-center gap-2">
-            <span className="text-zinc-500">Destinatario:</span>
-            <span className="font-bold text-zinc-100 truncate">
+          <div className="text-xs text-[#E4E4E7] min-w-0 flex items-center gap-2">
+            <span className="text-[#E4E4E7]">Destinatario:</span>
+            <span className="font-bold text-[#F4F4F5] truncate">
               {activeInstitutionName || "Ninguno especificado"}
             </span>
             {activeContactEmail && (
-              <span className="text-[#D4AF37] font-mono text-[11px]">({activeContactEmail})</span>
+              <span className="text-[#E5C158] font-mono text-xs">({activeContactEmail})</span>
             )}
           </div>
 
@@ -926,25 +933,25 @@ export default function EstacionMecenazgoCrm() {
           {/* Panel Izquierdo: Idioma Destino Seleccionado */}
           <div className="bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 flex flex-col space-y-3">
             <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
-              <span className="text-xs uppercase font-bold text-[#D4AF37] tracking-wider flex items-center gap-1.5">
+              <span className="text-xs uppercase font-bold text-[#E5C158] tracking-wider flex items-center gap-1.5">
                 <span>{LOCALE_FLAGS[emailLang]}</span>
                 <span>Texto Oficial ({LOCALE_NAMES[emailLang]})</span>
               </span>
-              <span className="text-[10px] text-zinc-500 font-mono bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800">
+              <span className="text-xs text-[#E4E4E7] font-mono bg-zinc-900 px-2 py-0.5 rounded border border-zinc-800">
                 Para Enviar
               </span>
             </div>
 
             <div className="space-y-1">
-              <span className="text-[10px] uppercase font-semibold text-zinc-500 block">Asunto:</span>
-              <p className="font-serif font-bold text-sm text-zinc-100">
+              <span className="text-xs uppercase font-semibold text-[#E4E4E7] block">Asunto:</span>
+              <p className="font-serif font-bold text-sm text-[#F4F4F5]">
                 {activeEmailContent.subject}
               </p>
             </div>
 
             <div className="pt-2 border-t border-zinc-800/80">
-              <span className="text-[10px] uppercase font-semibold text-zinc-500 block mb-1">Cuerpo del Correo:</span>
-              <pre className="font-sans text-xs text-zinc-300 whitespace-pre-wrap leading-relaxed max-h-[420px] overflow-y-auto">
+              <span className="text-xs uppercase font-semibold text-[#E4E4E7] block mb-1">Cuerpo del Correo:</span>
+              <pre className="font-sans text-xs sm:text-sm text-[#F4F4F5] whitespace-pre-wrap leading-relaxed max-h-[420px] overflow-y-auto">
                 {activeEmailContent.body}
               </pre>
             </div>
@@ -953,25 +960,25 @@ export default function EstacionMecenazgoCrm() {
           {/* Panel Derecho: Espejo Fiel en Español */}
           <div className="bg-zinc-950/80 border border-zinc-800 rounded-xl p-4 flex flex-col space-y-3">
             <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
-              <span className="text-xs uppercase font-bold text-zinc-300 tracking-wider flex items-center gap-1.5">
+              <span className="text-xs uppercase font-bold text-[#F4F4F5] tracking-wider flex items-center gap-1.5">
                 <span>🇪🇸</span>
                 <span>Vista Espejo en Español</span>
               </span>
-              <span className="text-[10px] text-emerald-400 font-mono bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">
+              <span className="text-xs text-emerald-300 font-mono bg-emerald-950/50 px-2 py-0.5 rounded border border-emerald-800/40">
                 Control Administrativo
               </span>
             </div>
 
             <div className="space-y-1">
-              <span className="text-[10px] uppercase font-semibold text-zinc-500 block">Asunto en Español:</span>
-              <p className="font-serif font-bold text-sm text-zinc-200">
+              <span className="text-xs uppercase font-semibold text-[#E4E4E7] block">Asunto en Español:</span>
+              <p className="font-serif font-bold text-sm text-[#F4F4F5]">
                 {activeEmailContent.subjectEs}
               </p>
             </div>
 
             <div className="pt-2 border-t border-zinc-800/80">
-              <span className="text-[10px] uppercase font-semibold text-zinc-500 block mb-1">Cuerpo Espejo en Español:</span>
-              <pre className="font-sans text-xs text-zinc-400 whitespace-pre-wrap leading-relaxed max-h-[420px] overflow-y-auto">
+              <span className="text-xs uppercase font-semibold text-[#E4E4E7] block mb-1">Cuerpo Espejo en Español:</span>
+              <pre className="font-sans text-xs sm:text-sm text-[#E4E4E7] whitespace-pre-wrap leading-relaxed max-h-[420px] overflow-y-auto">
                 {activeEmailContent.bodyEs}
               </pre>
             </div>
@@ -993,18 +1000,18 @@ export default function EstacionMecenazgoCrm() {
               Sub-Módulo D: Emisión y Generador Oficial de Kit Pastoral Sacerdotal (Con Validación Previa de Autenticidad)
             </h3>
           </div>
-          <span className="text-xs bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30 px-2.5 py-0.5 rounded-full font-mono">
+          <span className="text-xs bg-[#D4AF37]/15 text-[#E5C158] border border-[#D4AF37]/30 px-2.5 py-0.5 rounded-full font-mono">
             Exclusivo Administración
           </span>
         </div>
 
-        <p className="text-xs text-zinc-400 leading-relaxed font-sans">
+        <p className="text-xs sm:text-sm text-[#E4E4E7] leading-relaxed font-sans">
           Herramienta administrativa protegida para emitir afiches imprimibles con Código QR consagrado y enlaces pastorales a párrocos y diócesis acreditados previamente, impidiendo la suplantación pública de identidad sacerdotal.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="text-[11px] uppercase font-bold text-zinc-400 block mb-1">Parroquia o Diócesis Verificada</label>
+            <label className="text-xs uppercase font-bold text-[#E4E4E7] block mb-1">Parroquia o Diócesis Verificada</label>
             <input
               type="text"
               value={pastoralParishName}
@@ -1014,7 +1021,7 @@ export default function EstacionMecenazgoCrm() {
             />
           </div>
           <div>
-            <label className="text-[11px] uppercase font-bold text-zinc-400 block mb-1">Sacerdote / Párroco Acreditado</label>
+            <label className="text-xs uppercase font-bold text-[#E4E4E7] block mb-1">Sacerdote / Párroco Acreditado</label>
             <input
               type="text"
               value={pastoralPriestName}
@@ -1024,7 +1031,7 @@ export default function EstacionMecenazgoCrm() {
             />
           </div>
           <div>
-            <label className="text-[11px] uppercase font-bold text-zinc-400 block mb-1">Idioma del Kit</label>
+            <label className="text-xs uppercase font-bold text-[#E4E4E7] block mb-1">Idioma del Kit</label>
             <select
               value={pastoralLang}
               onChange={(e) => setPastoralLang(e.target.value as SupportedLocale)}
@@ -1039,7 +1046,7 @@ export default function EstacionMecenazgoCrm() {
 
         {/* Enlace y Acciones */}
         <div className="p-3.5 bg-zinc-950/80 border border-zinc-800 rounded-xl space-y-2.5">
-          <span className="text-[10px] uppercase font-bold text-[#D4AF37] block">Enlace Pastoral Consecrado:</span>
+          <span className="text-xs uppercase font-bold text-[#E5C158] block">Enlace Pastoral Consecrado:</span>
           <div className="font-mono text-xs text-zinc-300 truncate select-all bg-zinc-900 p-2 rounded-lg border border-zinc-800">{adminPastoralInviteUrl}</div>
           <div className="flex flex-wrap gap-2 pt-1">
             <button
@@ -1056,7 +1063,7 @@ export default function EstacionMecenazgoCrm() {
               className="py-2 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-xs font-semibold text-white transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <Share2 size={13} />
-              <span>Enviar por WhatsApp</span>
+              <span>Compartir Invitación</span>
             </button>
             <button
               type="button"
@@ -1099,7 +1106,7 @@ export default function EstacionMecenazgoCrm() {
               <LiturgicalQrCode value={adminPastoralInviteUrl} label="Escanear con tu móvil para ingresar al santuario" />
             </div>
 
-            <p className="text-[11px] text-zinc-500 font-sans text-center">
+            <p className="text-xs text-[#3F3F46] font-sans text-center">
               Fija este afiche en la cartelera o entrada del templo parroquial para que los fieles ingresen directamente en comunidad.
             </p>
 
@@ -1138,7 +1145,7 @@ export default function EstacionMecenazgoCrm() {
               <button
                 type="button"
                 onClick={() => setIsRegisterOpen(false)}
-                className="text-zinc-400 hover:text-zinc-100 text-sm font-bold"
+                className="text-[#E4E4E7] hover:text-white text-sm font-bold"
               >
                 ✕
               </button>
@@ -1146,7 +1153,7 @@ export default function EstacionMecenazgoCrm() {
 
             <form onSubmit={handleCreateLead} className="space-y-3 text-xs">
               <div>
-                <label className="block text-zinc-400 font-semibold mb-1">Nombre de la Institución *</label>
+                <label className="block text-[#E4E4E7] font-semibold mb-1">Nombre de la Institución *</label>
                 <input
                   type="text"
                   required
@@ -1159,10 +1166,10 @@ export default function EstacionMecenazgoCrm() {
 
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block text-zinc-400 font-semibold mb-1">Tipo</label>
+                  <label className="block text-[#E4E4E7] font-semibold mb-1">Tipo</label>
                   <select
                     value={formType}
-                    onChange={(e) => setFormType(e.target.value as any)}
+                    onChange={(e) => setFormType(e.target.value as InstitutionalCrmRecord["institution_type"])}
                     className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2 text-zinc-100 outline-none focus:border-[#D4AF37]"
                   >
                     <option value="seminary">Seminario</option>
@@ -1174,7 +1181,7 @@ export default function EstacionMecenazgoCrm() {
                 </div>
 
                 <div>
-                  <label className="block text-zinc-400 font-semibold mb-1">País ISO</label>
+                  <label className="block text-[#E4E4E7] font-semibold mb-1">País ISO</label>
                   <input
                     type="text"
                     required
@@ -1187,7 +1194,7 @@ export default function EstacionMecenazgoCrm() {
                 </div>
 
                 <div>
-                  <label className="block text-zinc-400 font-semibold mb-1">Idioma</label>
+                  <label className="block text-[#E4E4E7] font-semibold mb-1">Idioma</label>
                   <select
                     value={formLang}
                     onChange={(e) => setFormLang(e.target.value as SupportedLocale)}
@@ -1202,7 +1209,7 @@ export default function EstacionMecenazgoCrm() {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-zinc-400 font-semibold mb-1">Rol / Cargo</label>
+                  <label className="block text-[#E4E4E7] font-semibold mb-1">Rol / Cargo</label>
                   <input
                     type="text"
                     value={formContactRole}
@@ -1213,7 +1220,7 @@ export default function EstacionMecenazgoCrm() {
                 </div>
 
                 <div>
-                  <label className="block text-zinc-400 font-semibold mb-1">Nombre Contacto</label>
+                  <label className="block text-[#E4E4E7] font-semibold mb-1">Nombre Contacto</label>
                   <input
                     type="text"
                     value={formContactName}
@@ -1226,7 +1233,7 @@ export default function EstacionMecenazgoCrm() {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-zinc-400 font-semibold mb-1">Correo Electrónico</label>
+                  <label className="block text-[#E4E4E7] font-semibold mb-1">Correo Electrónico</label>
                   <input
                     type="email"
                     value={formContactEmail}
@@ -1237,7 +1244,7 @@ export default function EstacionMecenazgoCrm() {
                 </div>
 
                 <div>
-                  <label className="block text-zinc-400 font-semibold mb-1">Sitio Web</label>
+                  <label className="block text-[#E4E4E7] font-semibold mb-1">Sitio Web</label>
                   <input
                     type="url"
                     value={formWebsite}
@@ -1249,7 +1256,7 @@ export default function EstacionMecenazgoCrm() {
               </div>
 
               <div>
-                <label className="block text-zinc-400 font-semibold mb-1">Notas Pastorales</label>
+                <label className="block text-[#E4E4E7] font-semibold mb-1">Notas Pastorales</label>
                 <textarea
                   rows={2}
                   value={formNotes}

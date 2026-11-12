@@ -3,6 +3,137 @@
 import React, { useState, useEffect, useRef } from "react";
 import QRCode from "qrcode";
 import { X, Flame, Copy, Check, Share2, MessageCircle, Send, ExternalLink } from "lucide-react";
+import { useLocaleDict } from "@/components/DictionaryProvider";
+
+const CAPILLA_I18N: Record<string, {
+  badge: string;
+  intentionLabel: string;
+  causeLabel: string;
+  placeholder: string;
+  viewInCenter: string;
+  defaultIntention: string;
+}> = {
+  es: {
+    badge: "LumenPax • Capilla Íntima",
+    intentionLabel: "Intención de Oración",
+    causeLabel: "Causa o Urgencia de Intercesión",
+    placeholder: "Ej. Salud de mi madre, Paz en mi familia...",
+    viewInCenter: "Ver en el Centro de Intercesión",
+    defaultIntention: "Nuestra Intención",
+  },
+  en: {
+    badge: "LumenPax • Intimate Chapel",
+    intentionLabel: "Prayer Intention",
+    causeLabel: "Intercession Cause or Urgency",
+    placeholder: "E.g. My mother's health, Peace in my family...",
+    viewInCenter: "View in Intercession Center",
+    defaultIntention: "Our Intention",
+  },
+  pt: {
+    badge: "LumenPax • Capela Íntima",
+    intentionLabel: "Intenção de Oração",
+    causeLabel: "Causa ou Urgência de Intercessão",
+    placeholder: "Ex. Saúde da minha mãe, Paz na minha família...",
+    viewInCenter: "Ver no Centro de Intercessão",
+    defaultIntention: "Nossa Intenção",
+  },
+  it: {
+    badge: "LumenPax • Cappella Intima",
+    intentionLabel: "Intenzione di Preghiera",
+    causeLabel: "Causa o Urgenza di Intercessione",
+    placeholder: "Es. Salute di mia madre, Pace in famiglia...",
+    viewInCenter: "Vedi nel Centro di Intercessione",
+    defaultIntention: "La Nostra Intenzione",
+  },
+  fr: {
+    badge: "LumenPax • Chapelle Intime",
+    intentionLabel: "Intention de Prière",
+    causeLabel: "Cause ou Urgence d'Intercession",
+    placeholder: "Ex. Santé de ma mère, Paix dans ma famille...",
+    viewInCenter: "Voir au Centre d'Intercession",
+    defaultIntention: "Notre Intention",
+  },
+  de: {
+    badge: "LumenPax • Hauskapelle",
+    intentionLabel: "Gebetsanliegen",
+    causeLabel: "Fürbittanliegen oder Dringlichkeit",
+    placeholder: "Z. B. Gesundheit meiner Mutter, Frieden in der Familie...",
+    viewInCenter: "Im Fürbittzentrum ansehen",
+    defaultIntention: "Unser Anliegen",
+  },
+  pl: {
+    badge: "LumenPax • Kaplica Domowa",
+    intentionLabel: "Intencja Modlitewna",
+    causeLabel: "Sprawa lub Pilna Prośba o Wstawiennictwo",
+    placeholder: "Np. Zdrowie mojej mamy, Pokój w rodzinie...",
+    viewInCenter: "Zobacz w Centrum Wstawiennictwa",
+    defaultIntention: "Nasza Intencja",
+  },
+  tl: {
+    badge: "LumenPax • Pribadong Kapilya",
+    intentionLabel: "Intensyon sa Panalangin",
+    causeLabel: "Layunin o Agarang Pamamagitan",
+    placeholder: "Hal. Kalusugan ng aking ina, Kapayapaan sa pamilya...",
+    viewInCenter: "Tingnan sa Sentro ng Pamamagitan",
+    defaultIntention: "Aming Intensyon",
+  },
+  hr: {
+    badge: "LumenPax • Obiteljska Kapelica",
+    intentionLabel: "Molitvena Nakana",
+    causeLabel: "Nakana ili Hitna Molitva Zagovora",
+    placeholder: "Npr. Zdravlje moje majke, Mir u obitelji...",
+    viewInCenter: "Pogledaj u Centru Zagovora",
+    defaultIntention: "Naša Nakana",
+  },
+  id: {
+    badge: "LumenPax • Kapel Intim",
+    intentionLabel: "Intensi Doa",
+    causeLabel: "Ujud atau Doa Syafaat Mendesak",
+    placeholder: "Mis. Kesehatan ibu saya, Damai dalam keluarga...",
+    viewInCenter: "Lihat di Pusat Doa Syafaat",
+    defaultIntention: "Intensi Kami",
+  },
+  vi: {
+    badge: "LumenPax • Nhà Nguyện Gia Đình",
+    intentionLabel: "Ý Chỉ Cầu Nguyện",
+    causeLabel: "Ý Nguyện hoặc Lời Cầu Bầu Khẩn Thiết",
+    placeholder: "VD: Sức khỏe của mẹ, Bình an cho gia đình...",
+    viewInCenter: "Xem tại Trung tâm Cầu thay",
+    defaultIntention: "Ý Nguyện Của Chúng Tôi",
+  },
+  ko: {
+    badge: "LumenPax • 가정 소성당",
+    intentionLabel: "기도 지향",
+    causeLabel: "전구 지향 또는 긴급 기도 제목",
+    placeholder: "예: 어머니의 건강, 가정의 평화...",
+    viewInCenter: "전구 기도 센터에서 보기",
+    defaultIntention: "우리의 기도 지향",
+  },
+  ml: {
+    badge: "LumenPax • കുടുംബ ചാപ്പൽ",
+    intentionLabel: "പ്രാർത്ഥനാ നിയോഗം",
+    causeLabel: "മധ്യസ്ഥ പ്രാർത്ഥനാ വിഷയം",
+    placeholder: "ഉദാ. അമ്മയുടെ ആരോഗ്യം, കുടുംബത്തിൽ സമാധാനം...",
+    viewInCenter: "മധ്യസ്ഥ കേന്ദ്രത്തിൽ കാണുക",
+    defaultIntention: "ഞങ്ങളുടെ നിയോഗം",
+  },
+  sw: {
+    badge: "LumenPax • Kikanisa cha Familia",
+    intentionLabel: "Nia ya Sala",
+    causeLabel: "Sababu au Haraka ya Maombezi",
+    placeholder: "Mf. Afya ya mama yangu, Amani katika familia...",
+    viewInCenter: "Tazama katika Kituo cha Maombezi",
+    defaultIntention: "Nia Yetu",
+  },
+  ht: {
+    badge: "LumenPax • Ti Chapèl Entim",
+    intentionLabel: "Entansyon Lapriyè",
+    causeLabel: "Koz oswa Ijans Entèsesyon",
+    placeholder: "Egz. Sante manman mwen, Lapè nan fanmi mwen...",
+    viewInCenter: "Gade nan Sant Entèsesyon an",
+    defaultIntention: "Entansyon Nou an",
+  },
+};
 
 export interface CapillaFamiliarModalProps {
   isOpen: boolean;
@@ -23,6 +154,10 @@ export default function CapillaFamiliarModal({
   dict,
   onOpenCircle,
 }: CapillaFamiliarModalProps) {
+  const { dict: ctxDict } = useLocaleDict();
+  const resolvedDict = dict || ctxDict.Altar || {};
+  const aDict = ctxDict.Accessibility || {};
+  const uiText = CAPILLA_I18N[locale] || CAPILLA_I18N.es;
   const [svgContent, setSvgContent] = useState<string>("");
   const [copied, setCopied] = useState<boolean>(false);
   const [shareUrl, setShareUrl] = useState<string>("");
@@ -77,11 +212,11 @@ export default function CapillaFamiliarModal({
   if (!isOpen) return null;
 
   const titleTemplate =
-    dict?.capilla_share_message_template ||
+    resolvedDict?.capilla_share_message_template ||
     "Te invito a nuestra Capilla Íntima de oración en LumenPax: «{title}». Enciende tu cirio y oremos juntos aquí: {url}";
 
   const shareMessage = titleTemplate
-    .replace("{title}", cleanIntention || (altarName ? `${altarName}` : "Nuestra Intención"))
+    .replace("{title}", cleanIntention || (altarName ? `${altarName}` : uiText.defaultIntention))
     .replace("{url}", shareUrl);
 
   const handleCopyLink = () => {
@@ -100,7 +235,7 @@ export default function CapillaFamiliarModal({
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
         await navigator.share({
-          title: `LumenPax · ${dict?.capilla_modal_title || "Capilla Íntima de Oración"}`,
+          title: `LumenPax · ${resolvedDict?.capilla_modal_title || "Capilla Íntima de Oración"}`,
           text: shareMessage,
           url: shareUrl,
         });
@@ -134,18 +269,18 @@ export default function CapillaFamiliarModal({
             </div>
             <div>
               <span className="text-xs uppercase tracking-widest font-bold text-[#78540B] dark:text-[#E5C158] block">
-                LumenPax • Capilla Íntima
+                {uiText.badge}
               </span>
               <h2 className="font-serif text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-50 leading-snug">
-                {dict?.capilla_modal_title || "Capilla Íntima de Oración"}
+                {resolvedDict?.capilla_modal_title || "Capilla Íntima de Oración"}
               </h2>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-xl text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
-            aria-label="Cerrar modal"
+            className="p-1.5 rounded-xl text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+            aria-label={aDict.close_dialog || "Cerrar ventana"}
           >
             <X size={20} />
           </button>
@@ -153,33 +288,33 @@ export default function CapillaFamiliarModal({
 
         {/* Intención Activa Vinculada o Campo para escribirla */}
         {cleanIntention && !(!intentionText && customIntention) ? (
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-left">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-[#78540B] dark:text-[#E5C158] mb-1">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/35 text-left">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-[#78530D] dark:text-[#E5C158] mb-1">
               <Flame size={14} className="text-amber-500 fill-amber-500 shrink-0" />
-              <span>Intención de Oración</span>
+              <span>{uiText.intentionLabel}</span>
             </div>
             <p className="font-serif text-sm sm:text-base italic text-[#1C1917] dark:text-[#F4F4F5] leading-relaxed">
               &ldquo;{cleanIntention}&rdquo;
             </p>
           </div>
         ) : (
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-left flex flex-col gap-2">
-            <label className="flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-[#78540B] dark:text-[#E5C158]">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/35 text-left flex flex-col gap-2">
+            <label className="flex items-center gap-2 text-xs uppercase tracking-wider font-bold text-[#78530D] dark:text-[#E5C158]">
               <Flame size={14} className="text-amber-500 fill-amber-500 shrink-0" />
-              <span>Causa o Urgencia de Intercesión</span>
+              <span>{uiText.causeLabel}</span>
             </label>
             <input
               type="text"
               value={customIntention}
               onChange={(e) => setCustomIntention(e.target.value)}
-              placeholder="Ej. Salud de mi madre, Paz en mi familia..."
-              className="w-full px-3 py-2 text-sm rounded-xl bg-white dark:bg-[#18181B] border border-[#D4AF37]/40 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
+              placeholder={uiText.placeholder}
+              className="w-full px-3 py-2 text-sm rounded-xl bg-white dark:bg-[#18181B] border border-[#78530D]/35 dark:border-[#D4AF37]/40 text-[#111113] dark:text-[#F4F4F5] placeholder:text-zinc-500 focus:outline-none focus:ring-1 focus:ring-[#D4AF37]"
             />
           </div>
         )}
 
-        <p className="text-xs sm:text-sm font-serif text-zinc-700 dark:text-zinc-300 leading-relaxed text-left">
-          {dict?.capilla_modal_subtitle ||
+        <p className="text-sm font-serif text-[#111113] dark:text-[#E4E4E7] leading-relaxed text-left">
+          {resolvedDict?.capilla_modal_subtitle ||
             "Invita a tus seres queridos y comunidad a encender su cirio y unirse en oración continua en un círculo privado sin registro."}
         </p>
 
@@ -194,13 +329,13 @@ export default function CapillaFamiliarModal({
                   dangerouslySetInnerHTML={{ __html: svgContent }}
                 />
               ) : (
-                <div className="w-28 h-28 flex items-center justify-center text-xs text-zinc-400">
+                <div className="w-28 h-28 flex items-center justify-center text-xs text-[#3F3F46]">
                   ...
                 </div>
               )}
             </div>
-            <span className="text-[11px] font-sans text-zinc-500 dark:text-zinc-400 leading-tight">
-              {dict?.capilla_scan_qr_desc ||
+            <span className="text-xs font-sans text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
+              {resolvedDict?.capilla_scan_qr_desc ||
                 "Escanea este código con tu teléfono para llevarte la Capilla Íntima o enviarla a tus grupos."}
             </span>
           </div>
@@ -220,12 +355,12 @@ export default function CapillaFamiliarModal({
               {copied ? (
                 <>
                   <Check size={16} strokeWidth={2.5} />
-                  <span>{dict?.capilla_link_copied || "¡Enlace copiado al portapapeles!"}</span>
+                  <span>{resolvedDict?.capilla_link_copied || "¡Enlace copiado al portapapeles!"}</span>
                 </>
               ) : (
                 <>
                   <Copy size={16} />
-                  <span>{dict?.capilla_copy_link || "Copiar Enlace de Invitación"}</span>
+                  <span>{resolvedDict?.capilla_copy_link || "Copiar Enlace de Invitación"}</span>
                 </>
               )}
             </button>
@@ -261,7 +396,7 @@ export default function CapillaFamiliarModal({
                 className="w-full py-2 px-3 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-xs font-semibold text-zinc-700 dark:text-zinc-300 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 transition-all"
               >
                 <Share2 size={14} />
-                <span>{dict?.capilla_share_system || "Compartir en el Dispositivo"}</span>
+                <span>{resolvedDict?.capilla_share_system || "Compartir en el Dispositivo"}</span>
               </button>
             )}
           </div>
@@ -275,7 +410,7 @@ export default function CapillaFamiliarModal({
               onClick={onOpenCircle}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#78540B] dark:text-[#E5C158] hover:underline cursor-pointer"
             >
-              <span>Ver en el Centro de Intercesión</span>
+              <span>{uiText.viewInCenter}</span>
               <ExternalLink size={13} />
             </button>
           </div>

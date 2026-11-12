@@ -37,7 +37,16 @@
     "capilla_share_telegram": "Chia sẻ qua Telegram",
     "capilla_share_system": "Chia sẻ qua Thiết Bị",
     "capilla_scan_qr_desc": "Quét mã QR này bằng điện thoại để mang Nguyện Đường Thân Mật theo bạn hoặc chia sẻ tới các nhóm.",
-    "capilla_share_message_template": "Tôi mời bạn vào Nguyện Đường Thân Mật cầu nguyện trên LumenPax: «{title}». Hãy thắp nến và cùng nhau cầu nguyện tại đây: {url}"
+    "capilla_share_message_template": "Tôi mời bạn vào Nguyện Đường Thân Mật cầu nguyện trên LumenPax: «{title}». Hãy thắp nến và cùng nhau cầu nguyện tại đây: {url}",
+    "candle_lit_title": "Đã Thắp Nến",
+    "go_to_novena": "Đến Tuần Cửu Nhật",
+    "gospel_of_day": "Tin Mừng Hôm Nay",
+    "learn_circles": "Tìm hiểu Nhóm Cầu Nguyện",
+    "no_closed_circles": "Bạn chưa tham gia Nhóm Kín nào.",
+    "no_personal_intentions": "Bạn chưa lưu ý chỉ riêng nào.",
+    "novena_started_title": "Đã Bắt Đầu Tuần Cửu Nhật",
+    "tap_to_light": "Chạm để thắp sáng",
+    "cirio": "ngọn nến"
   },
   "Nav": {
     "altar": "Bàn Thờ",
@@ -46,7 +55,10 @@
     "intercession": "Chuyển Cầu",
     "saints": "Các Thánh",
     "settings": "Người Canh Giữ",
-    "custodians": "Người Canh Giữ"
+    "custodians": "Người Canh Giữ",
+    "desktop_nav_aria": "Điều hướng Đền Thờ trên Máy Tính",
+    "mobile_nav_aria": "Điều hướng Di Động",
+    "local_stewardship": "Sao Lưu Cục Bộ"
   },
   "Community": {
     "holy_father_intentions": "Lời Kêu Gọi Của Đức Thánh Cha & Tòa Thánh",
@@ -102,7 +114,8 @@
     "relay_share_msg": "Tôi đã thắp ngọn nến trong nguyện đường riêng của chúng ta: «{title}». Hãy cùng cầu nguyện và thắp nến tại {url}",
     "grace_declared_msg": "✨ Ơn Lành Đã Ban! Chúng con tạ ơn Chúa vì đã lắng nghe lời cầu nguyện nơi nguyện đường: «{title}». Lời chứng tại {url}",
     "declare_grace_action": "✨ Công bố Ơn Lành / Tạ Ơn Thiên Chúa",
-    "candle_lit_by": "Ngọn nến thắp bởi"
+    "candle_lit_by": "Ngọn nến thắp bởi",
+    "relay_btn": "Tiếp Sức"
   },
   "Categories": {
     "church_mission": "Cầu cho Hội Thánh, các Linh mục và Giám mục",
@@ -166,7 +179,9 @@
     "filter_studies": "Học tập & Bình an",
     "filter_causes": "Những Vấn Đề Bất Khả",
     "continue_reading": "Tiếp tục nơi bạn vừa dừng",
-    "report_saint_fix": "Bạn thấy có chi tiết cần sửa đổi hoặc thiếu vị thánh bảo trợ của giáo xứ? Hãy báo cho chúng tôi tại đây"
+    "report_saint_fix": "Bạn thấy có chi tiết cần sửa đổi hoặc thiếu vị thánh bảo trợ của giáo xứ? Hãy báo cho chúng tôi tại đây",
+    "faq_section_title": "Câu Hỏi Thường Gặp & Giải Đáp Giáo Luật",
+    "report_mailto_subject": "LumenPax · Đính Chính Lịch Các Thánh"
   },
   "Custody": {
     "title": "Canh Giữ & Nâng Đỡ Linh Đài",
@@ -269,7 +284,30 @@
     "play_choral": "Phát Kinh Mân Côi Âm Thanh Hợp Xướng",
     "pause_choral": "Tạm Dừng Âm Thanh Hợp Xướng",
     "lockscreen_caption": "Đồng hành liên tục đang bật: bạn có thể khóa màn hình hoặc cất điện thoại vào túi; lời kinh và chuỗi hạt vẫn tiếp tục không gián đoạn.",
-    "recollection_tip": "Lời khuyên cho giờ cầu nguyện: Bạn nên tắt tiếng thông báo hoặc bật chế độ \"Không làm phiền\" trên điện thoại khi lần hạt Mân Côi để giữ tâm hồn sốt sắng."
+    "recollection_tip": "Lời khuyên cho giờ cầu nguyện: Bạn nên tắt tiếng thông báo hoặc bật chế độ \"Không làm phiền\" trên điện thoại khi lần hạt Mân Côi để giữ tâm hồn sốt sắng.",
+    "prayer_type": "Loại Hình Cầu Nguyện",
+    "prayer_settings": "Cài Đặt Cầu Nguyện",
+    "hispano": "Tây Ban Nha",
+    "romano": "Rôma",
+    "beads_mode": "Hạt Chuỗi",
+    "guided_mode": "Hướng Dẫn",
+    "decade_of_5": "Chục {current}/5",
+    "rosary_tradition": "Truyền Thống Mân Côi",
+    "font_size": "Cỡ chữ",
+    "resume_prompt": "Bạn đang có một chuỗi Mân Côi dở dang. Bạn có muốn tiếp tục không?",
+    "resume_btn": "Tiếp tục",
+    "restart_btn": "Bắt đầu lại",
+    "novena_day_of_9": "Tuần Cửu Nhật {name} · Ngày {day}/9",
+    "bead_count": "Hạt {current}/10",
+    "pause_btn": "Tạm dừng",
+    "audio_btn": "Âm thanh",
+    "next_btn": "Tiếp theo",
+    "mystery_of_5": "Mầu nhiệm {current}/5",
+    "step_x_of_y": "Bước {current} / {total}",
+    "continue_novena_btn": "Tiếp tục tới Kinh Tuần Cửu Nhật",
+    "close_guide": "Đóng hướng dẫn",
+    "completion_quote_1": "Kinh Mân Côi là lời cầu nguyện luôn đồng hành cùng cuộc đời tôi; cũng là lời cầu của những tâm hồn đơn sơ và các thánh.",
+    "completion_quote_2": "Hãy cho tôi một đạo quân đọc Kinh Mân Côi, tôi sẽ chinh phục thế giới."
   },
   "Calendar": {
     "add_reminder_9days": "🔔 Bật lời nhắc trong ứng dụng (9 Ngày)",
@@ -300,7 +338,30 @@
     "pray_today": "Cầu nguyện hôm nay →",
     "day_completed": "✓ Đã hoàn thành Ngày {day} trong bình an",
     "permission_granted": "Đã bật lời nhắc trong bình an! Chúng tôi sẽ đồng hành cùng bạn mỗi ngày.",
-    "pending_commitment": "Lời cam kết cầu nguyện đang chờ hôm nay"
+    "pending_commitment": "Lời cam kết cầu nguyện đang chờ hôm nay",
+    "rule_title": "Quy Luật Cầu Nguyện",
+    "rule_subtitle": "Thiết lập lời nhắc buổi sáng, cam kết đang thực hiện và kinh tối.",
+    "iphone_notice": "Trên iPhone (Safari): để nhận thông báo khi khóa màn hình, hãy thêm LumenPax vào Màn hình chính qua nút Chia sẻ.",
+    "test_sent": "Đã gửi lời nhắc!",
+    "ready_btn": "Xong",
+    "test_notif_title": "LumenPax — Quy Luật Cầu Nguyện",
+    "test_notif_body": "Quy luật cầu nguyện của bạn đang hoạt động trong bình an. Xin Chúa chúc lành cho bạn!",
+    "morning_card_title": "☀️ Khi Thức Dậy (Kinh Sáng)",
+    "morning_card_desc": "Dâng những giây phút đầu ngày lên Chúa trước khi bắt đầu công việc.",
+    "active_state": "Đang bật",
+    "inactive_state": "Đang tắt",
+    "time_label": "Giờ:",
+    "export_ics_btn": "Xuất .ics (Kinh Sáng)",
+    "export_ics_done": "Đã xuất (.ics)",
+    "commitments_card_title": "🕯️ Cam Kết Đang Thực Hiện (Mân Côi & Cửu Nhật)",
+    "commitments_card_desc": "Cam kết lần chuỗi Mân Côi mỗi ngày và tự động theo dõi Tuần Cửu Nhật 9 ngày.",
+    "active_novena_progress": "Tuần Cửu Nhật đang thực hiện: Ngày {day}/{total} ({title})",
+    "rosary_in_progress": "Đang đọc Kinh Mân Côi: Mầu nhiệm {mystery}/5",
+    "alert_time_label": "Giờ nhắc:",
+    "go_to_daily_prayer": "Đến kinh nguyện hôm nay",
+    "evening_card_title": "🌙 Trước Khi Nghỉ Ngơi (Kinh Tối)",
+    "evening_card_desc": "Xét mình ngắn gọn, tạ ơn và phó thác bình an cuối ngày.",
+    "open_night_prayer": "Mở Kinh Tối →"
   },
   "Devocionario": {
     "morning_title": "Kinh Sáng",
@@ -327,7 +388,21 @@
     "altar_devotions_title": "Đấng Bảo Trợ Trên Bàn Thờ Của Tôi",
     "altar_devotions_subtitle": "Hai đấng bảo trợ được tôn kính trên Bàn Thờ cá nhân của bạn.",
     "patron_saint_label": "Thánh Bổn Mạng",
-    "marian_devotion_label": "Tước Hiệu Đức Mẹ"
+    "marian_devotion_label": "Tước Hiệu Đức Mẹ",
+    "altar_btn": "Bàn Thờ",
+    "save_routine": "Lưu Lịch Nguyện",
+    "customize_routine": "Tùy Chỉnh Kinh Nguyện",
+    "choral_accompanied_mode": "Chế Độ Hợp Xướng Đồng Hành",
+    "know_custody": "Tìm hiểu Quyền Gìn Giữ",
+    "font_size_label": "Cỡ chữ:",
+    "prayer_lang_label": "Ngôn Ngữ Kinh:",
+    "latin_badge": "LATINH",
+    "psalms_refuge_title": "5 Thánh Vịnh An Ủi, Nương Náu & Che Chở",
+    "liturgical_antiphon": "Điệp Ca Phụng Vụ",
+    "conclude_psalms": "Kết Thúc Thánh Vịnh Nương Náu",
+    "conclude_liturgy": "Kết Thúc Kinh Phụng Vụ",
+    "back_to_altar": "Quay Lại Bàn Thờ",
+    "explore_saints_link": "Khám phá thêm kinh nguyện trong Lịch Các Thánh →"
   },
   "Legal": {
     "title": "Điều Khoản, Bảo Mật & Nâng Đỡ",
@@ -371,7 +446,10 @@
     "stewardship_p3_title": "Xử Lý Thuế và Miễn Trừ Trách Nhiệm:",
     "stewardship_p3_desc": "Vì LumenPax là dự án công nghệ tự quản độc lập, các khoản đóng góp của Người Canh Giữ không cấu thành khoản quyên góp được khấu trừ thuế hợp pháp theo quy chế từ thiện hoặc tổ chức phi lợi nhuận chính thức, trừ khi có quy định rõ ràng tại khu vực pháp lý cụ thể.",
     "stewardship_p4_title": "Truy Cập Hoàn Vũ Miễn Phí:",
-    "stewardship_p4_desc": "Quyền truy cập vào Bàn Thờ, Kinh Mân Côi trọn vẹn với âm thanh hợp xướng, Trang Các Thánh, các kinh giáo lý và ý nguyện cộng đoàn luôn luôn miễn phí 100% và không có rào cản kinh tế cho mọi tín hữu ở bất cứ nơi đâu trên thế giới."
+    "stewardship_p4_desc": "Quyền truy cập vào Bàn Thờ, Kinh Mân Côi trọn vẹn với âm thanh hợp xướng, Trang Các Thánh, các kinh giáo lý và ý nguyện cộng đoàn luôn luôn miễn phí 100% và không có rào cản kinh tế cho mọi tín hữu ở bất cứ nơi đâu trên thế giới.",
+    "header_subtitle": "LumenPax — Minh Bạch Phụng Vụ",
+    "terms_community_title": "Cùng Gìn Giữ Sự Bình An của Đền Thờ:",
+    "terms_community_desc": "Để bảo vệ sự tĩnh lặng của các tín hữu, mỗi thẻ công khai đều có nút báo cáo cộng đồng kín đáo (⚑ Báo cáo). Nếu một ý chỉ nhận 3 lượt báo cáo, nó sẽ được tạm ẩn khỏi bảng công khai cho đến khi được ban quản trị trung ương xem xét."
   },
   "Settings": {
     "theme": "Ánh Sáng & Bóng Tối",
@@ -385,6 +463,89 @@
     "sync_modal_badge": "LumenPax • Đồng Bộ Không Cần Tài Khoản",
     "retreat_mode_title": "Chế Độ Tĩnh Tâm & Nơi Trú Ẩn Cục Bộ",
     "retreat_fullscreen_btn": "Chế Độ Tĩnh Tâm",
-    "retreat_fullscreen_exit": "Thoát Chế Độ Tĩnh Tâm"
+    "retreat_fullscreen_exit": "Thoát Chế Độ Tĩnh Tâm",
+    "modal_title": "Ngôn Ngữ & Môi Trường Bàn Thờ",
+    "language_subtitle": "Dịch giao diện đền thờ (15 ngôn ngữ) và công tắc phụng vụ tiếng Latinh",
+    "live_15_badge": "15 ngôn ngữ sống",
+    "latin_liturgical_badge": "Tiếng Latinh Phụng Vụ",
+    "lang_interface_title": "Ngôn Ngữ Đền Thờ",
+    "lang_interface_subtitle": "Giao diện và kinh nguyện bằng 15 ngôn ngữ",
+    "lang_interface_notice": "Chọn ngôn ngữ cho toàn bộ ứng dụng, nút bấm, Tin Mừng, Kinh Mân Côi và Sách Nguyện.",
+    "lang_latin_info": "Tiếng Latinh Giáo Hội được bật bên trong Kinh Mân Côi và Sách Nguyện qua nút PHỤNG VỤ / LATINH, giữ nguyên văn bản thánh thiêng gốc.",
+    "parish_role_badge": "Thừa Tác Vụ Linh Mục • Chìa Khóa Giáo Xứ",
+    "custodian_role_badge": "Người Gìn Giữ Bàn Thờ Đang Hoạt Động",
+    "guest_role_badge": "Bàn Thờ trong Hiệp Thông Giáo Xứ",
+    "unlinked_success": "Đã hủy liên kết bàn thờ khỏi chìa khóa trên thiết bị này."
+  },
+  "Accessibility": {
+    "close_dialog": "Đóng hộp thoại"
+  },
+  "Search": {
+    "searching": "Đang tìm kiếm...",
+    "result_singular": "kết quả",
+    "result_plural": "kết quả",
+    "clear": "Xóa",
+    "clear_title": "Xóa tìm kiếm và bộ lọc"
+  },
+  "Share": {
+    "share_cause": "Chia Sẻ Ý Chỉ",
+    "default_fallback_message": "Hiệp ý cầu nguyện trên LumenPax — Đền Thờ Kỹ Thuật Số Công Giáo.",
+    "copied": "Đã sao chép",
+    "copy": "Sao chép",
+    "qr_subtitle_default": "Quét bằng camera điện thoại hoặc in ra cho cộng đoàn giáo xứ của bạn",
+    "qr_badge_default": "LumenPax • Mã Phụng Vụ",
+    "qr_generating": "Đang tạo mã QR...",
+    "qr_copy_title": "Sao chép liên kết",
+    "qr_download_svg": "Tải SVG",
+    "qr_print_poster": "In Áp Phích"
+  },
+  "Confession": {
+    "badge": "Bí Tích Giao Hòa",
+    "tab_commandments": "10 Điều Răn",
+    "tab_steps": "5 Bước Xưng Tội",
+    "tab_contrition": "Kinh Ăn Năn Tội",
+    "instruction": "Chạm vào từng điều đã xét để nhớ khi gặp cha giải tội:",
+    "clear_selection": "Xóa lựa chọn",
+    "pray_contrition_btn": "Đọc Kinh Ăn Năn Tội",
+    "close_aria": "Đóng phần chuẩn bị xưng tội"
+  },
+  "Liturgy": {
+    "title": "Lịch Phụng Vụ",
+    "optional_memorial": "Lễ Nhớ Tự Do:",
+    "week_label": "Tuần",
+    "liturgical_color": "Màu Phụng Vụ",
+    "live_liturgy_title": "Sống Phụng Vụ trên LumenPax",
+    "synced_note": "Đồng bộ với Lịch Rôma của Giáo Hội Công Giáo hoàn vũ.",
+    "close_btn": "Amen • Đóng"
+  },
+  "DailyStatus": {
+    "word_of_god_pause": "LỜI CHÚA • PHÚT BÌNH AN",
+    "gospel_of_day_header": "TIN MỪNG HÔM NAY",
+    "word_and_life": "LỜI CHÚA VÀ ĐỜI SỐNG",
+    "jaculatory_header": "LỜI NGUYỆN TẮT PHỤNG VỤ • INVOCATIO",
+    "language_label": "NGÔN NGỮ",
+    "active_vigil_header": "GIỜ CANH THỨC • ÁNH SÁNG BÀN THỜ",
+    "constant_prayer_for": "HIỆP Ý CẦU NGUYỆN KHÔNG NGỪNG CHO:",
+    "vigil_peace_home": "CANH THỨC VÀ BÌNH AN GIA ĐÌNH",
+    "prayer_chain_communion": "CHUỖI CẦU NGUYỆN • HIỆP THÔNG CÔNG GIÁO",
+    "no_prayer_forgotten": "KHÔNG LỜI NGUYỆN NÀO BỊ LÃNG QUÊN",
+    "pray_today_btn": "CẦU NGUYỆN HÔM NAY",
+    "share_error": "Không thể chia sẻ trực tiếp; hãy thử tải ảnh về."
+  },
+  "Invitation": {
+    "meta_title": "Lời Mời Huynh Đệ Gìn Giữ Bàn Thờ | LumenPax",
+    "meta_description": "Bạn được mời gìn giữ bàn thờ Công giáo cá nhân với toàn quyền truy cập và không cần tài khoản.",
+    "badge": "Lời Mời Huynh Đệ",
+    "hero_title": "Một người thân cận muốn chia sẻ ánh sáng của Bàn Thờ này với bạn",
+    "hero_subtitle": "Bạn đã nhận được Chìa Khóa Gìn Giữ để cầu nguyện trong thinh lặng, không quảng cáo.",
+    "no_account_note": "Không cần tài khoản hay mật khẩu. Mọi thứ lưu trên thiết bị của bạn.",
+    "benefit_1": "Âm Thanh Hợp Xướng liên tục & Tiếng Latinh",
+    "benefit_2": "Ngọn Nến Bất Diệt & Tuần Cửu Nhật",
+    "benefit_3": "Nhà nguyện gia đình & Lịch Các Thánh đầy đủ",
+    "accept_btn": "Nhận Chìa Khóa & Vào Bàn Thờ",
+    "invalid_or_expired": "Lời mời không hợp lệ hoặc đã hết hạn. Bạn vẫn có thể tự do vào Đền Thờ.",
+    "redeeming": "Đang kích hoạt chìa khóa trên Bàn Thờ này...",
+    "redeem_success": "Chào mừng! Bàn Thờ của bạn đã được kết nối trong hiệp thông.",
+    "enter_sanctuary_btn": "Vào Đền Thờ"
   }
 }

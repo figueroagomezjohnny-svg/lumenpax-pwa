@@ -81,9 +81,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const meta = CUSTODY_METADATA[locale] || CUSTODY_METADATA.es;
+  const { buildLocaleAlternates } = await import('@/i18n');
   return {
     title: meta.title,
     description: meta.description,
+    alternates: buildLocaleAlternates(locale, '/ajustes'),
   };
 }
 

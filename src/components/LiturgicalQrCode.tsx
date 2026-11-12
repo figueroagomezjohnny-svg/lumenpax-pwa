@@ -74,23 +74,23 @@ export default function LiturgicalQrCode({
             dangerouslySetInnerHTML={{ __html: svgContent }}
           />
         ) : (
-          <div className="w-40 h-40 flex flex-col items-center justify-center text-zinc-400 gap-1.5">
-            <QrIcon size={28} className="text-[#D4AF37] animate-pulse" />
-            <span className="text-[10px] uppercase tracking-wider font-semibold">Generando QR...</span>
+          <div className="w-40 h-40 flex flex-col items-center justify-center text-[#3F3F46] gap-1.5">
+            <QrIcon size={28} className="text-[#78530D] animate-pulse" />
+            <span className="text-xs uppercase tracking-wider font-semibold">Generando QR...</span>
           </div>
         )}
       </div>
 
       <div className="text-center space-y-1">
-        <p className="text-[11px] text-zinc-700 dark:text-zinc-300 font-sans flex items-center justify-center gap-1.5 font-medium">
-          <QrIcon size={13} className="text-[#78540B] dark:text-[#D4AF37]" />
+        <p className="text-xs text-[#111113] dark:text-[#E4E4E7] font-sans flex items-center justify-center gap-1.5 font-medium">
+          <QrIcon size={13} className="text-[#78530D] dark:text-[#E5C158]" />
           <span>{label}</span>
         </p>
 
         <button
           type="button"
           onClick={handleCopyValue}
-          className="text-[11px] font-mono text-[#78540B] dark:text-[#D4AF37] hover:underline flex items-center justify-center gap-1 mx-auto cursor-pointer font-bold"
+          className="text-xs font-mono text-[#78530D] dark:text-[#E5C158] hover:underline flex items-center justify-center gap-1 mx-auto cursor-pointer font-bold"
         >
           {copied ? <Check size={12} /> : <Copy size={12} />}
           <span>{copied ? "Llave copiada" : value}</span>

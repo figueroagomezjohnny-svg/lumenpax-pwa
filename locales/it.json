@@ -37,7 +37,16 @@
     "capilla_share_telegram": "Condividi su Telegram",
     "capilla_share_system": "Condividi sul Dispositivo",
     "capilla_scan_qr_desc": "Scansiona questo codice con il tuo telefono per portare con te la Cappella Intima o condividerla con i tuoi gruppi.",
-    "capilla_share_message_template": "Ti invito alla nostra Cappella Intima di preghiera su LumenPax: «{title}». Accendi la tua candela e preghiamo insieme qui: {url}"
+    "capilla_share_message_template": "Ti invito alla nostra Cappella Intima di preghiera su LumenPax: «{title}». Accendi la tua candela e preghiamo insieme qui: {url}",
+    "candle_lit_title": "Cero Acceso",
+    "go_to_novena": "Vai alla mia Novena",
+    "gospel_of_day": "Vangelo del Giorno",
+    "learn_circles": "Scopri i Cerchi",
+    "no_closed_circles": "Non appartieni ancora a nessun Cerchio Chiuso.",
+    "no_personal_intentions": "Non hai ancora salvato intenzioni personali.",
+    "novena_started_title": "Novena Iniziata",
+    "tap_to_light": "Tocca per accendere",
+    "cirio": "cero"
   },
   "Nav": {
     "altar": "Altare",
@@ -46,7 +55,10 @@
     "intercession": "Intercessione",
     "saints": "Santorale",
     "settings": "Custodi",
-    "custodians": "Custodi"
+    "custodians": "Custodi",
+    "desktop_nav_aria": "Navigazione Santuario Desktop",
+    "mobile_nav_aria": "Navigazione Mobile",
+    "local_stewardship": "Custodia Locale"
   },
   "Community": {
     "holy_father_intentions": "Appelli del Santo Padre & della Santa Sede",
@@ -102,7 +114,8 @@
     "relay_share_msg": "Ho già acceso la mia candela nella nostra cappella privata: «{title}». Unisciti alla preghiera e accendi la tua su {url}",
     "grace_declared_msg": "✨ Grazia Ricevuta! Rendiamo grazie a Dio per aver ascoltato la nostra preghiera nella cappella: «{title}». Testimonianza su {url}",
     "declare_grace_action": "✨ Dichiara Grazia Ricevuta / Ringraziamento",
-    "candle_lit_by": "Candela accesa da"
+    "candle_lit_by": "Candela accesa da",
+    "relay_btn": "Staffetta"
   },
   "Categories": {
     "church_mission": "Per la Chiesa, i sacerdoti e i vescovi",
@@ -166,7 +179,9 @@
     "filter_studies": "Studi e Serenità",
     "filter_causes": "Cause Impossibili",
     "continue_reading": "Riprendi da dove eri rimasto",
-    "report_saint_fix": "Noti un dettaglio da correggere o manca il patrono della tua comunità? Segnalacelo qui"
+    "report_saint_fix": "Noti un dettaglio da correggere o manca il patrono della tua comunità? Segnalacelo qui",
+    "faq_section_title": "Domande Frequenti e Risposte Canoniche",
+    "report_mailto_subject": "LumenPax · Correzione nel Santorale"
   },
   "Custody": {
     "title": "Custodia & Sostegno",
@@ -269,7 +284,30 @@
     "play_choral": "Riproduci Rosario in Audio Corale",
     "pause_choral": "Pausa Audio Corale",
     "lockscreen_caption": "Accompagnamento continuo attivo: puoi bloccare il telefono o tenerlo in tasca; la preghiera e lo scorrimento dei grani continueranno senza interruzione.",
-    "recollection_tip": "Consiglio per la tua preghiera: Ti suggeriamo di silenziare le notifiche o attivare la modalità \"Non Disturbare\" del tuo telefono durante il Santo Rosario, per custodire il tuo raccoglimento."
+    "recollection_tip": "Consiglio per la tua preghiera: Ti suggeriamo di silenziare le notifiche o attivare la modalità \"Non Disturbare\" del tuo telefono durante il Santo Rosario, per custodire il tuo raccoglimento.",
+    "prayer_type": "Tipo di Preghiera",
+    "prayer_settings": "Impostazioni di Preghiera",
+    "hispano": "Ispanico",
+    "romano": "Romano",
+    "beads_mode": "Grani",
+    "guided_mode": "Guidato",
+    "decade_of_5": "Decina {current} di 5",
+    "rosary_tradition": "Tradizione del Rosario",
+    "font_size": "Dimensione carattere",
+    "resume_prompt": "Hai un Santo Rosario in corso. Vuoi riprendere da dove avevi lasciato?",
+    "resume_btn": "Riprendi da dove ho lasciato",
+    "restart_btn": "Ricomincia",
+    "novena_day_of_9": "Novena a {name} · Giorno {day} di 9",
+    "bead_count": "Grano {current}/10",
+    "pause_btn": "Pausa",
+    "audio_btn": "Audio",
+    "next_btn": "Avanti",
+    "mystery_of_5": "Mistero {current} di 5",
+    "step_x_of_y": "Passo {current} / {total}",
+    "continue_novena_btn": "Continua alla Preghiera della Novena",
+    "close_guide": "Chiudi guida",
+    "completion_quote_1": "Il Rosario è la preghiera che accompagna sempre la mia vita; è anche la preghiera dei semplici e dei santi... è la preghiera del mio cuore.",
+    "completion_quote_2": "Datemi un esercito che preghi il Rosario e conquisterò il mondo."
   },
   "Calendar": {
     "add_reminder_9days": "🔔 Attiva promemoria nell'app (9 Giorni)",
@@ -300,7 +338,30 @@
     "pray_today": "Prega oggi →",
     "day_completed": "✓ Giorno {day} completato in pace",
     "permission_granted": "Promemoria attivato in pace! Ti accompagneremo ogni giorno.",
-    "pending_commitment": "Impegno di preghiera in sospeso per oggi"
+    "pending_commitment": "Impegno di preghiera in sospeso per oggi",
+    "rule_title": "La Mia Regola di Preghiera",
+    "rule_subtitle": "Configura i tuoi avvisi del mattino, gli impegni attivi e la preghiera della notte.",
+    "iphone_notice": "Su iPhone (Safari): per ricevere avvisi a schermo bloccato, aggiungi LumenPax alla schermata Home dal pulsante Condividi.",
+    "test_sent": "Avviso inviato!",
+    "ready_btn": "Fatto",
+    "test_notif_title": "LumenPax — La Mia Regola di Preghiera",
+    "test_notif_body": "La tua regola di preghiera è attiva e nella pace. Dio ti benedica!",
+    "morning_card_title": "☀️ Al Risveglio (Preghiera del Mattino)",
+    "morning_card_desc": "Consacra le primizie della tua giornata al Signore prima di iniziare le tue attività.",
+    "active_state": "Attivo",
+    "inactive_state": "Inattivo",
+    "time_label": "Ora:",
+    "export_ics_btn": "Esporta .ics (Preghiera del Mattino)",
+    "export_ics_done": "Esportato (.ics)",
+    "commitments_card_title": "🕯️ I Miei Impegni Attivi (Rosario e Novene)",
+    "commitments_card_desc": "Impegno del Santo Rosario quotidiano e monitoraggio automatico delle tue Novene di 9 giorni.",
+    "active_novena_progress": "Novena attiva: Giorno {day} di {total} ({title})",
+    "rosary_in_progress": "Santo Rosario in corso: Mistero {mystery} di 5",
+    "alert_time_label": "Ora dell'avviso:",
+    "go_to_daily_prayer": "Vai alla preghiera del giorno",
+    "evening_card_title": "🌙 Prima del Riposo (Preghiera della Notte)",
+    "evening_card_desc": "Breve esame di coscienza, ringraziamento e consegna serena della giornata.",
+    "open_night_prayer": "Apri Preghiera della Notte →"
   },
   "Devocionario": {
     "morning_title": "Preghiera del Mattino",
@@ -327,7 +388,21 @@
     "altar_devotions_title": "Le Mie Devozioni dell'Altare",
     "altar_devotions_subtitle": "Le tue due devozioni consacrate nel Trittico personale del tuo Altare.",
     "patron_saint_label": "Il Santo Patrono",
-    "marian_devotion_label": "Devozione Mariana"
+    "marian_devotion_label": "Devozione Mariana",
+    "altar_btn": "Altare",
+    "save_routine": "Salva Routine",
+    "customize_routine": "Personalizza Routine di Preghiera",
+    "choral_accompanied_mode": "Modalità Corale Accompagnata",
+    "know_custody": "Scopri la Custodia",
+    "font_size_label": "Dimensione testo:",
+    "prayer_lang_label": "Lingua Preghiere:",
+    "latin_badge": "LATINO",
+    "psalms_refuge_title": "5 Salmi di Consolazione, Rifugio e Protezione",
+    "liturgical_antiphon": "Antifona Liturgica",
+    "conclude_psalms": "Concludi Salmi di Rifugio",
+    "conclude_liturgy": "Concludi Preghiera Liturgica",
+    "back_to_altar": "Torna all'Altare",
+    "explore_saints_link": "Esplora altre preghiere nel Santorale →"
   },
   "Legal": {
     "title": "Termini, Privacy & Sostegno",
@@ -371,7 +446,10 @@
     "stewardship_p4_title": "Accesso Universale Gratuito:",
     "stewardship_p4_desc": "L'accesso all'Altare, al Santo Rosario completo con audio corale, al Santorale dinamico, alle preghiere del catechismo e alle cause comunitarie è e sarà sempre 100% gratuito e privo di barriere economiche per qualsiasi fedele nel mondo.",
     "terms_p5_title": "Proprietà Intellettuale e Arte Sacra:",
-    "terms_p5_desc": "L'arte sacra, il codice sorgente e le tracce audio corali sono di proprietà del progetto o utilizzate sotto licenze di arte sacra e di pubblico dominio con il dovuto rispetto per la loro dignità."
+    "terms_p5_desc": "L'arte sacra, il codice sorgente e le tracce audio corali sono di proprietà del progetto o utilizzate sotto licenze di arte sacra e di pubblico dominio con il dovuto rispetto per la loro dignità.",
+    "header_subtitle": "LumenPax — Trasparenza Liturgica",
+    "terms_community_title": "Cura Comunitaria della Pace del Santuario:",
+    "terms_community_desc": "Per custodire il raccoglimento dei fedeli, ogni scheda pubblica dispone di un discreto pulsante di segnalazione comunitaria (⚑ Segnala). Se una richiesta accumula 3 segnalazioni, viene nascosta preventivamente dalla bacheca pubblica fino alla revisione esclusiva del team di amministrazione centrale."
   },
   "Settings": {
     "theme": "Luce & Ombra",
@@ -385,6 +463,89 @@
     "sync_modal_badge": "LumenPax • Sincronizzazione Senza Account",
     "retreat_mode_title": "Modalità Ritiro & Custodia Locale",
     "retreat_fullscreen_btn": "Modalità Ritiro",
-    "retreat_fullscreen_exit": "Esci da Modalità Ritiro"
+    "retreat_fullscreen_exit": "Esci da Modalità Ritiro",
+    "modal_title": "Lingua e Ambiente dell'Altare",
+    "language_subtitle": "Traduce l'interfaccia del santuario (15 lingue) e il selettore liturgico in Latino",
+    "live_15_badge": "15 lingue vive",
+    "latin_liturgical_badge": "Latino Liturgico",
+    "lang_interface_title": "Lingua del Santuario",
+    "lang_interface_subtitle": "Interfaccia e preghiere in 15 lingue",
+    "lang_interface_notice": "Seleziona la lingua per l'intera app, pulsanti, Vangelo, Rosario e Devozionario.",
+    "lang_latin_info": "Il Latino Ecclesiastico si attiva nel Santo Rosario e nel Devozionario tramite il pulsante LITURGIA / LATINO, conservando i testi sacri originali.",
+    "parish_role_badge": "Ministero Sacerdotale • Chiavi Parrocchiali",
+    "custodian_role_badge": "Altare in Custodia Attiva",
+    "guest_role_badge": "Altare in Comunione Parrocchiale",
+    "unlinked_success": "Altare scollegato dalla chiave su questo dispositivo."
+  },
+  "Accessibility": {
+    "close_dialog": "Chiudi finestra"
+  },
+  "Search": {
+    "searching": "Ricerca in corso...",
+    "result_singular": "risultato",
+    "result_plural": "risultati",
+    "clear": "Cancella",
+    "clear_title": "Cancella ricerca e filtri"
+  },
+  "Share": {
+    "share_cause": "Condividi Causa",
+    "default_fallback_message": "Unisciti alla nostra preghiera su LumenPax — Il Santuario Digitale Cattolico.",
+    "copied": "Copiato",
+    "copy": "Copia",
+    "qr_subtitle_default": "Scansiona con la fotocamera del telefono o stampa per la tua comunità parrocchiale",
+    "qr_badge_default": "LumenPax • Codice Liturgico",
+    "qr_generating": "Generazione QR...",
+    "qr_copy_title": "Copia link",
+    "qr_download_svg": "Scarica SVG",
+    "qr_print_poster": "Stampa Locandina"
+  },
+  "Confession": {
+    "badge": "Sacramento del Perdono",
+    "tab_commandments": "10 Comandamenti",
+    "tab_steps": "I 5 Passi",
+    "tab_contrition": "Atto di Dolore",
+    "instruction": "Tocca ogni punto esaminato per ricordarlo davanti al confessore:",
+    "clear_selection": "Cancella selezione",
+    "pray_contrition_btn": "Recitare l'Atto di Dolore",
+    "close_aria": "Chiudi preparazione alla confessione"
+  },
+  "Liturgy": {
+    "title": "Calendario Liturgico",
+    "optional_memorial": "Memoria facoltativa:",
+    "week_label": "Settimana",
+    "liturgical_color": "Colore Liturgico",
+    "live_liturgy_title": "Vivere la Liturgia su LumenPax",
+    "synced_note": "Sincronizzato con il Calendario Romano della Chiesa Cattolica universale.",
+    "close_btn": "Amen • Chiudi"
+  },
+  "DailyStatus": {
+    "word_of_god_pause": "PAROLA DI DIO • PAUSA DI PACE",
+    "gospel_of_day_header": "VANGELO DEL GIORNO",
+    "word_and_life": "PAROLA E VITA OGGI",
+    "jaculatory_header": "GIACULATORIA LITURGICA • INVOCATIO",
+    "language_label": "LINGUA",
+    "active_vigil_header": "LA MIA VEGLIA ATTIVA • LUCE DELL'ALTARE",
+    "constant_prayer_for": "IN PREGHIERA COSTANTE PER:",
+    "vigil_peace_home": "VEGLIA E PACE IN CASA",
+    "prayer_chain_communion": "CATENA DI PREGHIERA • COMUNIONE CATTOLICA",
+    "no_prayer_forgotten": "NESSUNA PREGHIERA VIENE DIMENTICATA",
+    "pray_today_btn": "PREGA OGGI",
+    "share_error": "Impossibile condividere direttamente; prova a scaricare l'immagine."
+  },
+  "Invitation": {
+    "meta_title": "Invito Fraterno alla Custodia | LumenPax",
+    "meta_description": "Sei stato invitato a custodire il tuo altare cattolico personale con accesso completo e senza account.",
+    "badge": "Invito Fraterno",
+    "hero_title": "Una persona cara desidera condividere la luce di questo Altare con te",
+    "hero_subtitle": "Hai ricevuto una Chiave di Custodia per pregare in silenzio, senza pubblicità né distrazioni.",
+    "no_account_note": "Nessun account né password. Tutto resta sul tuo dispositivo.",
+    "benefit_1": "Audio Corale continuo e latino liturgico",
+    "benefit_2": "Cero Perpetuo e Novene guidate",
+    "benefit_3": "Cappelle familiari e Santorale completo",
+    "accept_btn": "Accetta Chiave ed Entra nell'Altare",
+    "invalid_or_expired": "Invito non valido o scaduto. Puoi comunque entrare liberamente nel Santuario.",
+    "redeeming": "Attivazione chiave su questo Altare...",
+    "redeem_success": "Benvenuto! Il tuo Altare è ora collegato in comunione.",
+    "enter_sanctuary_btn": "Entra nel Santuario"
   }
 }

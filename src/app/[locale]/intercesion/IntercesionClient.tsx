@@ -29,6 +29,7 @@ import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 import { useScrollLock } from '@/lib/scrollLock';
 import { triggerTactileFeedback } from '@/lib/haptics';
 import { getClientUserToken } from '@/lib/altarSync';
+import { getIntercesionExtra } from '@/lib/intercesionExtraI18n';
 import {
   GlobalCauseItem,
   ClosedCircleItem,
@@ -2011,6 +2012,8 @@ export default function IntercesionClient({
     url: '',
   });
 
+  const extraTxt = useMemo(() => getIntercesionExtra(locale), [locale]);
+
   // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back en Intercesión)
   useModalBackNavigation(newModalOpen, () => setNewModalOpen(false), 'intercesion-new-modal');
   useModalBackNavigation(qrModalData.isOpen, () => setQrModalData((prev) => ({ ...prev, isOpen: false })), 'intercesion-qr-modal');
@@ -2091,7 +2094,10 @@ export default function IntercesionClient({
         }
         const rawReports = localStorage.getItem('lumenpax_intention_reports');
         if (rawReports) {
-          setReportsMap(JSON.parse(rawReports));
+          const parsedR = JSON.parse(rawReports);
+          if (parsedR && typeof parsedR === 'object' && !Array.isArray(parsedR)) {
+            setReportsMap(parsedR);
+          }
         }
       } catch { }
 
@@ -2217,14 +2223,14 @@ export default function IntercesionClient({
     triggerTactileFeedback(60);
     setShareFeedback(
       nextGranted
-        ? (locale === 'es' ? '✨ Acción de Gracias declarada en la Capilla' : '✨ Thanksgiving declared in Chapel')
-        : (locale === 'es' ? 'Intención en súplica activa' : 'Intention active in supplication')
+        ? extraTxt.thanksgivingDeclaredToast
+        : extraTxt.supplicationActiveToast
     );
     setTimeout(() => setShareFeedback(null), 3000);
 
     if (nextGranted) {
       try {
-        await declareGraceGrantedAction(circleId, localUserName);
+        await declareGraceGrantedAction(circleId, getClientUserToken());
       } catch (e) {
         console.error('[Intercesión] Error al declarar gracia en círculo:', e);
       }
@@ -2244,14 +2250,14 @@ export default function IntercesionClient({
       return updated;
     });
 
-    setShareFeedback('Gracias por cuidar la paz del santuario. Los administradores revisarán esta petición');
+    setShareFeedback(extraTxt.reportThanks);
     setTimeout(() => setShareFeedback(null), 4000);
 
     try {
       const userToken = getClientUserToken();
       const res = await reportIntentionAction(id, userToken);
       if (res?.rateLimited) {
-        setShareFeedback(res.error || 'Has alcanzado el límite de 2 reportes comunitarios por día.');
+        setShareFeedback(res.error || extraTxt.reportRateLimit);
         return;
       }
       if (res.reportsCount >= 3 || nextCount >= 3) {
@@ -2327,7 +2333,7 @@ export default function IntercesionClient({
       }
     } else {
       await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
-      setShareFeedback(locale === 'es' ? 'Enlace copiado al portapapeles' : 'Link copied to clipboard');
+      setShareFeedback(extraTxt.linkCopied);
       setTimeout(() => setShareFeedback(null), 3000);
     }
   };
@@ -2336,7 +2342,7 @@ export default function IntercesionClient({
     try {
       if (typeof navigator !== 'undefined' && navigator.clipboard) {
         await navigator.clipboard.writeText(text);
-        setShareFeedback(locale === 'es' ? 'Mensaje y enlace copiados al portapapeles' : 'Message and link copied to clipboard');
+        setShareFeedback(extraTxt.msgLinkCopied);
         setTimeout(() => setShareFeedback(null), 3000);
       }
     } catch { }
@@ -2355,7 +2361,7 @@ export default function IntercesionClient({
       const template = dict?.Community?.relay_share_msg || "Ya encendí mi cirio en nuestra capilla privada: «{title}». Únete en oración y enciende el tuyo en {url}";
       shareText = template.replace('{title}', title).replace('{url}', shareUrl);
     } else {
-      shareText = `LumenPax — Cadena de Oración: "${title}". Acompáñanos a orar por esta causa aquí: ${shareUrl}`;
+      shareText = extraTxt.shareChainTemplate.replace('{title}', title).replace('{url}', shareUrl);
     }
 
     const shareTitle = isGrace
@@ -2374,8 +2380,8 @@ export default function IntercesionClient({
           await copyToClipboard(shareText);
           setQrModalData({
             isOpen: true,
-            title: title || (locale === 'es' ? 'Capilla Íntima' : 'Intimate Chapel'),
-            subtitle: locale === 'es' ? 'Escanea con tu teléfono o comparte en WhatsApp/Telegram.' : 'Scan with your phone or share via WhatsApp/Telegram.',
+            title: title || extraTxt.intimateChapel,
+            subtitle: extraTxt.qrScanSubtitle,
             url: shareUrl,
           });
         }
@@ -2384,8 +2390,8 @@ export default function IntercesionClient({
       await copyToClipboard(shareText);
       setQrModalData({
         isOpen: true,
-        title: title || (locale === 'es' ? 'Capilla Íntima' : 'Intimate Chapel'),
-        subtitle: locale === 'es' ? 'Escanea con tu teléfono o comparte en WhatsApp/Telegram.' : 'Scan with your phone or share via WhatsApp/Telegram.',
+        title: title || extraTxt.intimateChapel,
+        subtitle: extraTxt.qrScanSubtitle,
         url: shareUrl,
       });
     }
@@ -2396,7 +2402,10 @@ export default function IntercesionClient({
     let localList: Array<{ name: string; role?: string }> = [];
     try {
       const raw = localStorage.getItem(`lumenpax_circle_participants_${circle.id}`);
-      if (raw) localList = JSON.parse(raw);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) localList = parsed;
+      }
     } catch { }
 
     const remoteList = circle.participants || (circle.author ? [{ name: circle.author }] : []);
@@ -2418,13 +2427,13 @@ export default function IntercesionClient({
     const chapelTitle = CAPILLA_ILUMINADA_LABELS[locale] || CAPILLA_ILUMINADA_LABELS.es;
 
     return (
-      <div className="my-3 p-3 sm:p-3.5 rounded-xl bg-[#D4AF37]/5 dark:bg-[#D4AF37]/10 border border-[#D4AF37]/30 transition-all">
+      <div className="my-3 p-3 sm:p-3.5 rounded-xl bg-[#D4AF37]/5 dark:bg-[#D4AF37]/10 border border-[#78530D]/30 dark:border-[#D4AF37]/30 transition-all">
         <div className="flex items-center justify-between gap-2 mb-2">
-          <div className="flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#E5C158]">
-            <Flame size={14} className="text-[#D4AF37] fill-[#D4AF37] animate-pulse" />
+          <div className="flex items-center gap-1.5 text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158]">
+            <Flame size={15} className="text-[#78530D] dark:text-[#D4AF37] fill-[#78530D] dark:fill-[#D4AF37] animate-pulse shrink-0" />
             <span>{chapelTitle}</span>
           </div>
-          <span className="text-[11px] font-mono font-semibold text-[#78540B]/80 dark:text-[#E5C158]/80 bg-[#D4AF37]/15 px-2 py-0.5 rounded-full border border-[#D4AF37]/30">
+          <span className="text-xs sm:text-sm font-mono font-semibold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 shrink-0">
             {totalCandles} {totalCandles === 1 ? 'cirio' : 'cirios'}
           </span>
         </div>
@@ -2435,25 +2444,25 @@ export default function IntercesionClient({
               {participants.slice(0, 12).map((p, pIdx) => (
                 <div
                   key={`p-${pIdx}`}
-                  className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-xs font-serif text-[#78540B] dark:text-[#E5C158] shadow-2xs animate-in fade-in"
+                  className="inline-flex items-center gap-1.5 py-1 px-2.5 rounded-lg bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/40 text-xs sm:text-sm font-serif text-[#78530D] dark:text-[#E5C158] shadow-2xs animate-in fade-in"
                   title={`${cirioByLabel} ${p.name}`}
                 >
                   <div className="relative flex items-center justify-center shrink-0">
                     <div className="w-2 h-2 rounded-full bg-[#D4AF37] blur-[2px] animate-ping opacity-75" />
-                    <Flame size={13} className="text-[#D4AF37] fill-[#D4AF37] relative z-10 animate-pulse" />
+                    <Flame size={13} className="text-[#78530D] dark:text-[#D4AF37] fill-[#78530D] dark:fill-[#D4AF37] relative z-10 animate-pulse" />
                   </div>
-                  <span className="font-medium max-w-[140px] truncate" dir="auto">{p.name}</span>
-                  {p.role && <span className="text-[10px] opacity-75 italic">({p.role})</span>}
+                  <span className="font-medium break-words" dir="auto">{p.name}</span>
+                  {p.role && <span className="text-xs opacity-90 italic">({p.role})</span>}
                 </div>
               ))}
               {totalCandles > participants.length && Array.from({ length: Math.min(totalCandles - participants.length, 12 - participants.length) }).map((_, fIdx) => (
                 <div
                   key={`anon-${fIdx}`}
-                  className="inline-flex items-center gap-1 py-1 px-2 rounded-lg bg-[#D4AF37]/10 border border-[#D4AF37]/25 text-xs font-serif text-[#78540B]/90 dark:text-[#E5C158]/90"
-                  title={`${cirioByLabel} Hermano en comunión #${participants.length + fIdx + 1}`}
+                  className="inline-flex items-center gap-1 py-1 px-2 rounded-lg bg-[#D4AF37]/10 border border-[#78530D]/25 dark:border-[#D4AF37]/25 text-xs sm:text-sm font-serif text-[#78530D] dark:text-[#E5C158]"
+                  title={`${cirioByLabel} ${extraTxt.brotherInCommunion} #${participants.length + fIdx + 1}`}
                 >
-                  <Flame size={12} className="text-[#D4AF37] fill-[#D4AF37] animate-pulse" />
-                  <span className="text-[11px] italic opacity-80">{cirioByLabel}</span>
+                  <Flame size={12} className="text-[#78530D] dark:text-[#D4AF37] fill-[#78530D] dark:fill-[#D4AF37] animate-pulse shrink-0" />
+                  <span className="text-xs italic">{cirioByLabel}</span>
                 </div>
               ))}
             </>
@@ -2463,16 +2472,16 @@ export default function IntercesionClient({
                 {Array.from({ length: displayCount }).map((_, idx) => (
                   <div
                     key={`flame-${idx}`}
-                    className="relative flex items-center justify-center p-1.5 rounded-lg bg-[#D4AF37]/15 border border-[#D4AF37]/40 shadow-2xs group cursor-default transition-transform hover:scale-110"
-                    title={`${cirioByLabel} Comunión en oración #${idx + 1}`}
+                    className="relative flex items-center justify-center p-1.5 rounded-lg bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/40 shadow-2xs group cursor-default transition-transform hover:scale-110"
+                    title={`${cirioByLabel} ${extraTxt.communionInPrayer} #${idx + 1}`}
                   >
                     <div className="w-3 h-3 rounded-full bg-[#D4AF37] blur-[3px] animate-ping opacity-60 absolute" />
-                    <Flame size={15} className="text-[#D4AF37] fill-[#D4AF37] relative z-10 animate-pulse" />
+                    <Flame size={15} className="text-[#78530D] dark:text-[#D4AF37] fill-[#78530D] dark:fill-[#D4AF37] relative z-10 animate-pulse" />
                   </div>
                 ))}
               </div>
-              <p className="text-[11px] font-serif italic text-[#78540B]/80 dark:text-[#E5C158]/80 pt-0.5">
-                {cirioByLabel} {totalCandles} {totalCandles === 1 ? 'persona en oración' : 'personas en comunión de oración'}
+              <p className="text-xs sm:text-sm font-serif italic text-[#78530D] dark:text-[#E5C158] pt-0.5">
+                {cirioByLabel} {totalCandles} {totalCandles === 1 ? extraTxt.personSingular : extraTxt.peoplePlural}
               </p>
             </div>
           )}
@@ -2513,7 +2522,7 @@ export default function IntercesionClient({
     const title = circleTitle.trim();
     const desc = circleDesc.trim();
     if (!title || title.length < 3) {
-      setCircleError(locale === 'es' ? 'Ingresa un título de al menos 3 caracteres' : 'Enter a title of at least 3 characters');
+      setCircleError(extraTxt.titleMinChars);
       return;
     }
 
@@ -2521,8 +2530,8 @@ export default function IntercesionClient({
     setCircleError(null);
 
     try {
-      const userToken = localStorage.getItem('lumenpax_user_token') || 'anon_user';
-      const authorName = (circleAuthor || localUserName || '').trim();
+      const userToken = getClientUserToken() || 'anon_user';
+      const authorName = circleAuthor.trim();
       const res = await createClosedCircleAction({
         user_token: userToken,
         category_key: circleCat,
@@ -2533,7 +2542,7 @@ export default function IntercesionClient({
       });
 
       if (!res.success || !res.data) {
-        setCircleError(res.error || 'No se pudo crear el círculo de oración.');
+        setCircleError(res.error || extraTxt.createCircleError);
         return;
       }
 
@@ -2541,16 +2550,14 @@ export default function IntercesionClient({
       // Guardar en localStorage de círculos
       const updatedIds = [newId, ...joinedCircleIds];
       setJoinedCircleIds(updatedIds);
-      localStorage.setItem('lumenpax_joined_circles', JSON.stringify(updatedIds));
+      safeSetItem('lumenpax_joined_circles', JSON.stringify(updatedIds));
 
       const updatedCreated = [newId, ...createdCircleIds];
       setCreatedCircleIds(updatedCreated);
-      localStorage.setItem('lumenpax_created_circles', JSON.stringify(updatedCreated));
+      safeSetItem('lumenpax_created_circles', JSON.stringify(updatedCreated));
 
       if (authorName) {
-        try {
-          localStorage.setItem(`lumenpax_circle_participants_${newId}`, JSON.stringify([{ name: authorName, role: 'fundador' }]));
-        } catch { }
+        safeSetItem(`lumenpax_circle_participants_${newId}`, JSON.stringify([{ name: authorName, role: 'fundador' }]));
       }
 
       // Agregar a lista en pantalla
@@ -2596,12 +2603,12 @@ export default function IntercesionClient({
   const handleCommitPrayer = async (type: 'cirio' | 'rosario' | 'novena') => {
     if (!selectedTarget) return;
 
-    const participantName = (commitParticipantName || localUserName || '').trim();
+    const participantName = commitParticipantName.trim();
     const participantRole = commitParticipantRole.trim() || undefined;
 
     // Incrementar en Supabase si no es causa estática
     try {
-      const userToken = localStorage.getItem('lumenpax_user_token') || undefined;
+      const userToken = safeGetItem('lumenpax_user_token') || undefined;
       await joinPrayerCommitAction({
         id: selectedTarget.id,
         type,
@@ -2618,7 +2625,8 @@ export default function IntercesionClient({
       try {
         const key = `lumenpax_circle_participants_${selectedTarget.id}`;
         const raw = localStorage.getItem(key);
-        const list: Array<{ name: string; role?: string }> = raw ? JSON.parse(raw) : [];
+        const parsed = raw ? JSON.parse(raw) : [];
+        const list: Array<{ name: string; role?: string }> = Array.isArray(parsed) ? parsed : [];
         if (!list.some(p => p.name.toLowerCase() === participantName.toLowerCase())) {
           list.push({ name: participantName, role: participantRole });
           localStorage.setItem(key, JSON.stringify(list));
@@ -2699,7 +2707,7 @@ export default function IntercesionClient({
     <main className="min-h-screen bg-[#FDFBF7] dark:bg-[#121214] text-[#1C1917] dark:text-[#F4F4F5] pb-36 pt-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto selection:bg-[#D4AF37]/30 selection:text-[#1C1917] dark:selection:text-[#F4F4F5] font-sans">
       {/* Toast de compartir */}
       {shareFeedback && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[150] bg-[#D4AF37] text-zinc-950 font-bold px-4 py-2 rounded-full shadow-lg text-xs uppercase tracking-wider animate-in fade-in slide-in-from-top-2">
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[150] bg-[#D4AF37] text-[#111113] font-bold px-4 py-2 rounded-full shadow-lg text-sm uppercase tracking-wider animate-in fade-in slide-in-from-top-2">
           {shareFeedback}
         </div>
       )}
@@ -2707,14 +2715,14 @@ export default function IntercesionClient({
       {/* ENCABEZADO LITÚRGICO */}
       <header className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5DFD3] dark:border-[#27272A] pb-5">
         <div>
-          <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center gap-1.5 mb-2">
-            <Users size={12} className="text-[#D4AF37]" />
+          <span className="text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 inline-flex items-center gap-1.5 mb-2">
+            <Users size={13} className="text-[#78530D] dark:text-[#D4AF37]" />
             <span>{t('page_title', commDict.page_title)}</span>
           </span>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1917] dark:text-[#F4F4F5]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#111113] dark:text-[#F4F4F5]">
             {t('page_title', commDict.page_title)}
           </h1>
-          <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] mt-1 max-w-xl leading-relaxed">
+          <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] mt-1 max-w-xl leading-relaxed break-words">
             {t('page_subtitle', commDict.page_subtitle)}
           </p>
         </div>
@@ -2726,33 +2734,33 @@ export default function IntercesionClient({
             setNewModalStep('choose');
             setNewModalOpen(true);
           }}
-          className="self-start sm:self-auto bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 shadow-md flex items-center gap-2 cursor-pointer shrink-0"
+          className="self-start sm:self-auto bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-2.5 px-4 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-95 shadow-md inline-flex items-center justify-center text-center gap-2 cursor-pointer shrink-0"
         >
-          <Plus size={16} strokeWidth={3} />
+          <Plus size={16} strokeWidth={3} className="shrink-0" />
           <span>{t('new_intention_btn', commDict.new_intention_btn)}</span>
         </button>
       </header>
 
       {/* TARJETA DESTACADA: RECEPCIÓN VIRAL POR CATEGORÍA (?cat=...) */}
       {featuredViralCategory && !viralNoticeDismissed && (
-        <section className="mb-6 bg-[#F3EFE6] dark:bg-[#27272A] border-2 border-[#D4AF37] rounded-2xl p-5 sm:p-6 relative shadow-[0_0_25px_rgba(212,175,55,0.15)] animate-in fade-in duration-300">
+        <section className="mb-6 bg-[#F3EFE6] dark:bg-[#27272A] border-2 border-[#78530D] dark:border-[#D4AF37] rounded-2xl p-5 sm:p-6 relative shadow-[0_0_25px_rgba(212,175,55,0.15)] animate-in fade-in duration-300">
           <button
             type="button"
             onClick={() => setViralNoticeDismissed(true)}
-            className="absolute top-3 right-3 text-[#57534E] hover:text-[#1C1917] dark:text-zinc-400 dark:hover:text-white p-1.5 cursor-pointer"
+            className="absolute top-3 right-3 text-[#3F3F46] hover:text-[#111113] dark:text-[#E4E4E7] dark:hover:text-white p-1.5 cursor-pointer"
           >
             <X size={16} />
           </button>
           <div className="flex items-center gap-2 mb-2">
-            <Flame size={18} className="text-[#D4AF37]" />
-            <span className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#78540B] dark:text-[#D4AF37]">
+            <Flame size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+            <span className="text-sm uppercase tracking-wider font-bold text-[#78530D] dark:text-[#E5C158]">
               {commDict.invite_fraternal_title}
             </span>
           </div>
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-2">
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#111113] dark:text-[#F4F4F5] mb-2 break-words">
             {commDict.candle_lit_for} {categoryLabels[featuredViralCategory] || categoryLabels.health}
           </h2>
-          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] leading-relaxed mb-4">
+          <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed mb-4 break-words">
             {getViralBannerDescription(locale, categoryLabels[featuredViralCategory] || categoryLabels.health)}
           </p>
           <button
@@ -2766,9 +2774,9 @@ export default function IntercesionClient({
               });
               setCommitmentSheetOpen(true);
             }}
-            className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-95 shadow-md flex items-center justify-center gap-2 cursor-pointer w-full sm:w-auto"
+            className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-3 px-5 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-95 shadow-md inline-flex items-center justify-center text-center gap-2 cursor-pointer w-full sm:w-auto"
           >
-            <Flame size={16} />
+            <Flame size={16} className="shrink-0" />
             <span>{commDict.join_in_prayer_btn}</span>
           </button>
         </section>
@@ -2779,14 +2787,14 @@ export default function IntercesionClient({
         <button
           type="button"
           onClick={() => setActiveTab('global')}
-          className={`flex-1 pb-3 text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 border-b-2 transition-all cursor-pointer ${activeTab === 'global'
-              ? 'border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37]'
-              : 'border-transparent text-[#57534E] dark:text-[#A1A1AA] hover:text-[#1C1917] dark:hover:text-[#F4F4F5]'
+          className={`flex-1 pb-3 text-sm uppercase tracking-wider font-bold inline-flex items-center justify-center text-center flex-wrap gap-2 border-b-2 transition-all cursor-pointer ${activeTab === 'global'
+              ? 'border-[#78530D] dark:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158]'
+              : 'border-transparent text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
             }`}
         >
-          <Globe size={16} />
+          <Globe size={16} className="shrink-0" />
           <span>{t('tab_holy_father', commDict.tab_holy_father || commDict.holy_father_intentions)}</span>
-          <span className="text-xs sm:text-sm font-mono px-2 py-0.5 rounded-full bg-[#EAE4D7] dark:bg-[#27272A] text-[#1C1917] dark:text-zinc-300">
+          <span className="text-sm font-mono px-2 py-0.5 rounded-full bg-[#EAE4D7] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5]">
             {globalCauses.length}
           </span>
         </button>
@@ -2794,14 +2802,14 @@ export default function IntercesionClient({
         <button
           type="button"
           onClick={() => setActiveTab('personal')}
-          className={`flex-1 pb-3 text-xs sm:text-sm uppercase tracking-wider font-bold flex items-center justify-center gap-2 border-b-2 transition-all cursor-pointer ${activeTab === 'personal'
-              ? 'border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37]'
-              : 'border-transparent text-[#57534E] dark:text-[#A1A1AA] hover:text-[#1C1917] dark:hover:text-[#F4F4F5]'
+          className={`flex-1 pb-3 text-sm uppercase tracking-wider font-bold inline-flex items-center justify-center text-center flex-wrap gap-2 border-b-2 transition-all cursor-pointer ${activeTab === 'personal'
+              ? 'border-[#78530D] dark:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158]'
+              : 'border-transparent text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
             }`}
         >
-          <Heart size={16} />
+          <Heart size={16} className="shrink-0" />
           <span>{t('tab_my_intentions_and_circles', commDict.tab_my_intentions_and_circles)}</span>
-          <span className="text-xs sm:text-sm font-mono px-2 py-0.5 rounded-full bg-[#EAE4D7] dark:bg-[#27272A] text-[#1C1917] dark:text-zinc-300">
+          <span className="text-sm font-mono px-2 py-0.5 rounded-full bg-[#EAE4D7] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5]">
             {personalIntentions.length + joinedCircles.length}
           </span>
         </button>
@@ -2810,9 +2818,9 @@ export default function IntercesionClient({
       {/* CONTENIDO PESTAÑA 1: LLAMADOS DEL SANTO PADRE & LA SANTA SEDE */}
       {activeTab === 'global' && (
         <div className="space-y-4">
-          <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-xl p-4 flex items-center gap-3 text-base text-[#27272A] dark:text-[#D4D4D8]">
-            <Shield size={18} className="text-[#D4AF37] shrink-0" />
-            <span>
+          <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#3F3F46] rounded-xl p-4 flex items-center gap-3 text-base text-[#3F3F46] dark:text-[#E4E4E7]">
+            <Shield size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+            <span className="leading-relaxed break-words">
               {t('holy_father_desc', dict?.Community?.holy_father_desc)}
             </span>
           </div>
@@ -2820,19 +2828,19 @@ export default function IntercesionClient({
           {/* Barra de Búsqueda y Filtros de Causas Globales */}
           <div className="flex flex-col gap-2.5">
             <div className="relative">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500 pointer-events-none" size={16} />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#3F3F46] dark:text-[#E4E4E7] pointer-events-none" size={16} />
               <input
                 type="text"
                 value={intercessionSearch}
                 onChange={(e) => setIntercessionSearch(e.target.value)}
                 placeholder={SEARCH_PLACEHOLDER[locale] || SEARCH_PLACEHOLDER.es}
-                className="w-full bg-[#EAE4D7] dark:bg-[#1E1E22] text-text-main text-sm border border-black/10 dark:border-white/10 rounded-xl pl-10 pr-10 py-2.5 outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all placeholder:text-zinc-400 dark:placeholder:text-zinc-500 font-sans"
+                className="w-full bg-[#EAE4D7] dark:bg-[#1E1E22] text-text-main text-sm border border-black/15 dark:border-white/15 rounded-xl pl-10 pr-10 py-2.5 outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all placeholder:text-[#52525B] dark:placeholder:text-[#D4D4D8] font-sans"
               />
               {intercessionSearch && (
                 <button
                   type="button"
                   onClick={() => setIntercessionSearch('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 p-1 rounded-md transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white p-1 rounded-md transition-colors cursor-pointer"
                   aria-label={CLEAR_SEARCH_LABEL[locale] || CLEAR_SEARCH_LABEL.es}
                 >
                   <X size={15} />
@@ -2842,14 +2850,14 @@ export default function IntercesionClient({
 
             {/* Chips de categorías */}
             {availableCategories.length > 0 && (
-              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs sm:text-sm">
                 <button
                   type="button"
                   onClick={() => setIntercessionCategory('all')}
-                  className={`px-3 py-1.5 rounded-full font-medium transition-all shrink-0 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full font-medium transition-all shrink-0 cursor-pointer inline-flex items-center justify-center text-center ${
                     intercessionCategory === 'all'
-                      ? 'bg-[#D4AF37] text-black font-semibold shadow-sm'
-                      : 'bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 hover:bg-black/10 dark:hover:bg-white/10'
+                      ? 'bg-[#D4AF37] text-[#111113] font-semibold shadow-sm'
+                      : 'bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] hover:bg-black/10 dark:hover:bg-white/10'
                   }`}
                 >
                   {ALL_CATEGORIES_LABEL[locale] || ALL_CATEGORIES_LABEL.es}
@@ -2862,10 +2870,10 @@ export default function IntercesionClient({
                       key={catKey}
                       type="button"
                       onClick={() => setIntercessionCategory(catKey)}
-                      className={`px-3 py-1.5 rounded-full font-medium transition-all shrink-0 cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-full font-medium transition-all shrink-0 cursor-pointer inline-flex items-center justify-center text-center ${
                         isSelected
-                          ? 'bg-[#D4AF37] text-black font-semibold shadow-sm'
-                          : 'bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-400 hover:bg-black/10 dark:hover:bg-white/10'
+                          ? 'bg-[#D4AF37] text-[#111113] font-semibold shadow-sm'
+                          : 'bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] hover:bg-black/10 dark:hover:bg-white/10'
                       }`}
                     >
                       {label}
@@ -2889,17 +2897,17 @@ export default function IntercesionClient({
           </div>
 
           {filteredGlobalCauses.length === 0 ? (
-            <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-white/5 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm search-result-item">
-              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37]">
-                <Search size={22} className="opacity-80" />
+            <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-white/10 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm search-result-item">
+              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center text-[#78530D] dark:text-[#E5C158]">
+                <Search size={22} className="opacity-85" />
               </div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 font-serif">
+              <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] font-serif leading-relaxed break-words">
                 {(NO_CAUSES_FOUND_MSG[locale] || NO_CAUSES_FOUND_MSG.es)(intercessionSearch)}
               </p>
               <button
                 type="button"
                 onClick={() => { setIntercessionSearch(''); setIntercessionCategory('all'); }}
-                className="px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl text-sm font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[#3F3F46] dark:text-[#E4E4E7] border border-black/10 dark:border-white/15 transition-colors cursor-pointer"
               >
                 {CLEAR_SEARCH_LABEL[locale] || CLEAR_SEARCH_LABEL.es}
               </button>
@@ -2917,37 +2925,37 @@ export default function IntercesionClient({
                   >
                     <div>
                       <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
-                        <span className="text-xs uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/10 px-2.5 py-1 rounded-md border border-[#D4AF37]/20">
+                        <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/10 px-2.5 py-1 rounded-md border border-[#78530D]/25 dark:border-[#D4AF37]/25">
                           {catLabel}
                         </span>
                         <div className="flex items-center gap-2 ml-auto">
-                          <span className="text-sm sm:text-base font-mono text-[#27272A] dark:text-[#D4D4D8] flex items-center gap-1.5">
-                            <Users size={14} className="text-[#D4AF37]" />
+                          <span className="text-sm sm:text-base font-mono text-[#3F3F46] dark:text-[#E4E4E7] flex items-center gap-1.5">
+                            <Users size={14} className="text-[#78530D] dark:text-[#D4AF37]" />
                             <strong>{cause.prayers_count.toLocaleString()}</strong> {t('faithful_united', commDict.faithful_united)}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleReportPublicIntention(cause.id)}
-                            className="px-2 py-1 rounded-lg text-xs sm:text-sm font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1"
+                            className="px-2 py-1 rounded-lg text-xs sm:text-sm font-medium text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1"
                             title={t('report_title', commDict.report_title)}
                           >
-                            <Flag size={11} className="shrink-0" />
+                            <Flag size={12} className="shrink-0" />
                             <span>{t('report_btn', commDict.report_btn)}</span>
                           </button>
                         </div>
                       </div>
 
                       <div className="flex-1 flex-grow mb-4">
-                        <h3 className="font-serif text-xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2 leading-snug">
+                        <h3 className="font-serif text-xl font-bold text-[#111113] dark:text-[#F4F4F5] mb-2 leading-snug break-words">
                           <SearchHighlight text={localized.title} query={intercessionSearch} />
                         </h3>
-                        <p className="text-base sm:text-lg text-[#27272A] dark:text-[#D4D4D8] leading-relaxed">
+                        <p className="text-base sm:text-lg text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">
                           <SearchHighlight text={localized.description} query={intercessionSearch} />
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40 space-y-2">
+                    <div className="mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#3F3F46]/40 space-y-2">
                       <button
                         type="button"
                         onClick={() => {
@@ -2959,9 +2967,9 @@ export default function IntercesionClient({
                           });
                           setCommitmentSheetOpen(true);
                         }}
-                        className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer font-semibold"
+                        className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-2.5 px-3 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-98 shadow-sm inline-flex items-center justify-center text-center gap-2 cursor-pointer"
                       >
-                        <Flame size={15} className="shrink-0 text-[#121214]" />
+                        <Flame size={15} className="shrink-0 text-[#111113]" />
                         <span>{t('join_prayer_btn', commDict.join_prayer_btn || commDict.join_prayer)}</span>
                       </button>
 
@@ -2969,10 +2977,10 @@ export default function IntercesionClient({
                         <button
                           type="button"
                           onClick={() => handleShareById(cause.id, localized.title)}
-                          className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5] font-semibold py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                          className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/15 text-[#111113] dark:text-[#F4F4F5] font-semibold py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
                           title={t('share_btn', commDict.share_btn || commDict.share)}
                         >
-                          <Share2 size={13} className="text-[#D4AF37] shrink-0" />
+                          <Share2 size={13} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                           <span>{t('share_btn', commDict.share_btn || commDict.share)}</span>
                         </button>
 
@@ -2989,9 +2997,9 @@ export default function IntercesionClient({
                             });
                           }}
                           title={t('qr_btn', commDict.qr_btn)}
-                          className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#78540B] dark:text-[#D4AF37] font-semibold py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                          className="bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/15 text-[#78530D] dark:text-[#E5C158] font-semibold py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
                         >
-                          <QrCode size={13} className="text-[#D4AF37] shrink-0" />
+                          <QrCode size={13} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                           <span>{t('qr_btn', commDict.qr_btn)}</span>
                         </button>
                       </div>
@@ -3011,26 +3019,26 @@ export default function IntercesionClient({
           <section className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="font-serif text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
-                  <Flame size={18} className="text-[#D4AF37]" />
+                <h2 className="font-serif text-xl font-bold text-[#111113] dark:text-[#F4F4F5] flex items-center gap-2">
+                  <Flame size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                   <span>{commDict.intentions_in_altar}</span>
                 </h2>
-                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">
+                <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                   {commDict.intentions_in_altar_desc}
                 </p>
               </div>
             </div>
 
             {personalIntentions.length === 0 ? (
-              <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 text-center space-y-2">
-                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">{commDict.no_personal_intentions}</p>
+              <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#3F3F46] rounded-2xl p-6 text-center space-y-2">
+                <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">{commDict.no_personal_intentions}</p>
                 <button
                   type="button"
                   onClick={() => {
                     setNewModalStep('personal_form');
                     setNewModalOpen(true);
                   }}
-                  className="text-xs text-[#78540B] dark:text-[#D4AF37] font-bold uppercase tracking-wider hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="text-sm text-[#78530D] dark:text-[#E5C158] font-bold uppercase tracking-wider hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Plus size={14} />
                   <span>{commDict.add_personal_intention}</span>
@@ -3046,47 +3054,47 @@ export default function IntercesionClient({
                     <div
                       key={intent.id}
                       className={`bg-[#F3EFE6] dark:bg-[#27272A] rounded-xl p-4 transition-all duration-300 flex flex-col justify-between h-full overflow-hidden ${isGrace
-                          ? 'border border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.14)] ring-1 ring-[#D4AF37]/30'
-                          : 'border border-[#E5DFD3] dark:border-[#27272A]'
+                          ? 'border border-[#78530D] dark:border-[#D4AF37] shadow-[0_0_20px_rgba(212,175,55,0.14)] ring-1 ring-[#D4AF37]/30'
+                          : 'border border-[#E5DFD3] dark:border-[#3F3F46]'
                         }`}
                     >
                       <div>
                         {/* Etiqueta superior de Gracia Concedida */}
                         {isGrace && (
-                          <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 border border-[#D4AF37]/40 px-3 py-1 rounded-full animate-in fade-in mb-2">
+                          <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/40 px-3 py-1 rounded-full animate-in fade-in mb-2">
                             <span>{commDict.grace_granted_badge || GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
                           </div>
                         )}
 
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/10 px-2 py-0.5 rounded">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/10 px-2.5 py-0.5 rounded">
                             {catLabel}
                           </span>
-                          <span className="text-xs sm:text-sm text-[#57534E] dark:text-zinc-500">
+                          <span className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7]">
                             {new Date(intent.date).toLocaleDateString()}
                           </span>
                         </div>
                       </div>
 
                       <div className="flex-1 flex-grow my-3">
-                        <p className="text-base italic font-serif text-[#1C1917] dark:text-[#F4F4F5] leading-relaxed">
+                        <p className="text-base italic font-serif text-[#111113] dark:text-[#F4F4F5] leading-relaxed break-words">
                           &quot;{intent.text}&quot;
                         </p>
                       </div>
 
-                      <div className="mt-auto pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40 space-y-2">
+                      <div className="mt-auto pt-3 border-t border-[#E5DFD3] dark:border-[#3F3F46]/40 space-y-2">
                         <div className="grid grid-cols-2 gap-2">
                           {/* Botón discreto con borde dorado para declarar gracia */}
                           <button
                             type="button"
                             onClick={() => handleToggleGracePersonal(intent.id)}
                             className={`py-2 px-2.5 rounded-xl border text-xs sm:text-sm font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 leading-tight ${isGrace
-                                ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37]'
-                                : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
+                                ? 'border-[#78530D] dark:border-[#D4AF37] bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158]'
+                                : 'border-[#78530D]/50 dark:border-[#D4AF37]/50 hover:border-[#78530D] dark:hover:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158] hover:bg-[#D4AF37]/10 bg-transparent'
                               }`}
                             title={isGrace ? (commDict.grace_granted_badge || 'Gracia concedida') : (commDict.declare_grace_btn || 'Testimoniar gracia concedida')}
                           >
-                            <Flame size={13} className="shrink-0 text-[#78540B] dark:text-[#D4AF37]" />
+                            <Flame size={13} className="shrink-0 text-[#78530D] dark:text-[#D4AF37]" />
                             <span>
                               {isGrace
                                 ? (GRACE_BTN_TEXT[locale] || GRACE_BTN_TEXT.es).declared
@@ -3098,18 +3106,18 @@ export default function IntercesionClient({
                             type="button"
                             onClick={() => handleSharePersonalViral(intent)}
                             className={`py-2 px-2.5 rounded-xl border text-xs sm:text-sm font-semibold inline-flex items-center justify-center text-center gap-1.5 transition-colors cursor-pointer leading-tight ${isGrace
-                                ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] border-[#D4AF37] font-bold shadow-sm'
-                                : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]'
+                                ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] border-[#D4AF37] font-bold shadow-sm'
+                                : 'bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border-[#E5DFD3] dark:border-white/15 text-[#111113] dark:text-[#F4F4F5]'
                               }`}
                             title={isGrace ? (commDict.testimony_btn || 'Testimonio') : (commDict.invite_to_pray_btn || 'Invitar a orar')}
                           >
-                            {isGrace ? <span className="shrink-0">🕊️</span> : <Share2 size={13} className="text-[#D4AF37] shrink-0" />}
+                            {isGrace ? <span className="shrink-0">🕊️</span> : <Share2 size={13} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />}
                             <span>{isGrace ? (commDict.testimony_btn || 'Testimonio') : (commDict.invite_to_pray_btn || 'Invitar a orar')}</span>
                           </button>
                         </div>
 
-                        <div className="flex items-center justify-center gap-1.5 text-xs sm:text-sm text-[#57534E] dark:text-zinc-500 pt-0.5">
-                          <Lock size={11} className="text-[#D4AF37] shrink-0" />
+                        <div className="flex items-center justify-center gap-1.5 text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] pt-0.5">
+                          <Lock size={12} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                           <span>{commDict.text_protected_device}</span>
                         </div>
                       </div>
@@ -3124,11 +3132,11 @@ export default function IntercesionClient({
           <section className="space-y-4 pt-2 border-t border-[#E5DFD3] dark:border-[#27272A]">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
-                <h2 className="font-serif text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
-                  <Shield size={18} className="text-[#D4AF37]" />
+                <h2 className="font-serif text-xl font-bold text-[#111113] dark:text-[#F4F4F5] flex items-center gap-2">
+                  <Shield size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                   <span>{commDict.closed_circles}</span>
                 </h2>
-                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">
+                <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                   {commDict.closed_circles_desc}
                 </p>
               </div>
@@ -3140,17 +3148,17 @@ export default function IntercesionClient({
                     setNewModalStep('circle_form');
                     setNewModalOpen(true);
                   }}
-                  className="bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] font-bold text-xs uppercase tracking-wider py-1.5 px-3 rounded-lg flex items-center gap-1.5 cursor-pointer"
+                  className="bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#78530D]/40 dark:border-[#D4AF37]/40 text-[#78530D] dark:text-[#E5C158] font-bold text-sm uppercase tracking-wider py-1.5 px-3 rounded-lg inline-flex items-center justify-center text-center gap-1.5 cursor-pointer"
                 >
-                  <Plus size={14} />
+                  <Plus size={14} className="shrink-0" />
                   <span>{commDict.open_circle_btn}</span>
                 </button>
               )}
             </div>
 
             {joinedCircles.length === 0 ? (
-              <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] rounded-2xl p-6 text-center space-y-3">
-                <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">
+              <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#3F3F46] rounded-2xl p-6 text-center space-y-3">
+                <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                   {commDict.no_circles}
                 </p>
                 {isCustodio ? (
@@ -3160,13 +3168,13 @@ export default function IntercesionClient({
                       setNewModalStep('circle_form');
                       setNewModalOpen(true);
                     }}
-                    className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer inline-flex items-center gap-1.5"
+                    className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-2.5 px-4 rounded-xl text-sm uppercase tracking-wider transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5"
                   >
-                    <Plus size={14} strokeWidth={3} />
+                    <Plus size={14} strokeWidth={3} className="shrink-0" />
                     <span>{commDict.create_first_circle}</span>
                   </button>
                 ) : (
-                  <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA] max-w-md mx-auto">
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] max-w-md mx-auto leading-relaxed">
                     {commDict.closed_circles_desc}
                   </p>
                 )}
@@ -3181,49 +3189,49 @@ export default function IntercesionClient({
                     <div
                       key={circle.id}
                       className={`rounded-2xl p-5 relative shadow-md transition-all duration-300 flex flex-col justify-between h-full overflow-hidden ${isGrace
-                          ? 'border-2 border-[#D4AF37] bg-[#D4AF37]/10 dark:bg-[#D4AF37]/10 shadow-[0_0_30px_rgba(212,175,55,0.25)] ring-1 ring-[#D4AF37]/40'
-                          : 'border-2 border-[#D4AF37]/40 bg-[#F3EFE6] dark:bg-[#27272A]'
+                          ? 'border-2 border-[#78530D] dark:border-[#D4AF37] bg-[#D4AF37]/10 dark:bg-[#D4AF37]/10 shadow-[0_0_30px_rgba(212,175,55,0.25)] ring-1 ring-[#D4AF37]/40'
+                          : 'border-2 border-[#78530D]/35 dark:border-[#D4AF37]/40 bg-[#F3EFE6] dark:bg-[#27272A]'
                         }`}
                     >
                       <div>
                         {/* Etiqueta superior de Gracia Concedida */}
                         {isGrace && (
-                          <div className="inline-flex items-center gap-1.5 text-xs font-serif font-bold text-[#78540B] dark:text-[#E5C158] bg-[#D4AF37]/20 border border-[#D4AF37]/45 px-3 py-1 rounded-full animate-in fade-in mb-2 shadow-2xs">
+                          <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/20 border border-[#78530D]/40 dark:border-[#D4AF37]/45 px-3 py-1 rounded-full animate-in fade-in mb-2 shadow-2xs">
                             <span>✨ {commDict.grace_granted_badge || GRACE_ANSWERED_BADGE[locale] || GRACE_ANSWERED_BADGE.es}</span>
                           </div>
                         )}
 
                         <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
-                          <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded border border-[#D4AF37]/30">
+                          <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded border border-[#78530D]/30 dark:border-[#D4AF37]/30">
                             {catLabel} · {t('closed_circles', commDict.closed_circles)}
                           </span>
                           <div className="flex items-center gap-3 text-sm font-mono ml-auto">
-                            <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
-                              <Flame size={13} className="text-[#D4AF37] fill-[#D4AF37]" />
+                            <span className="flex items-center gap-1 text-[#111113] dark:text-[#E4E4E7]">
+                              <Flame size={13} className="text-[#78530D] dark:text-[#D4AF37] fill-[#78530D] dark:fill-[#D4AF37]" />
                               <strong>{circle.candles_count}</strong> {t('cirios', dict?.Altar?.cirio || 'cirios')}
                             </span>
-                            <span className="flex items-center gap-1 text-[#18181B] dark:text-[#D4D4D8]">
-                              <Users size={13} className="text-[#D4AF37]" />
+                            <span className="flex items-center gap-1 text-[#111113] dark:text-[#E4E4E7]">
+                              <Users size={13} className="text-[#78530D] dark:text-[#D4AF37]" />
                               <strong>{circle.prayers_count}</strong> {t('united', commDict.faithful_united || 'unidos')}
                             </span>
                             <button
                               type="button"
                               onClick={() => handleReportPublicIntention(circle.id)}
-                              className="px-2 py-1 rounded-lg text-xs sm:text-sm font-medium text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1"
+                              className="px-2 py-1 rounded-lg text-xs sm:text-sm font-medium text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] hover:bg-[#D4AF37]/10 transition-colors cursor-pointer shrink-0 inline-flex items-center gap-1"
                               title={t('report_title', commDict.report_title)}
                             >
-                              <Flag size={11} className="shrink-0" />
+                              <Flag size={12} className="shrink-0" />
                               <span>{t('report_btn', commDict.report_btn)}</span>
                             </button>
                           </div>
                         </div>
 
                         <div className="flex-1 flex-grow mb-2">
-                          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#1C1917] dark:text-[#F4F4F5] mb-1">
+                          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5] mb-1 break-words">
                             {circle.title}
                           </h3>
                           {circle.description && (
-                            <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                            <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">
                               {circle.description}
                             </p>
                           )}
@@ -3238,21 +3246,21 @@ export default function IntercesionClient({
                             type="button"
                             onClick={() => handleDeclareGraceCircle(circle.id)}
                             className={`py-1.5 px-3 rounded-lg border text-xs sm:text-sm font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 leading-tight ${isGrace
-                                ? 'border-[#D4AF37] bg-[#D4AF37]/25 text-[#78540B] dark:text-[#E5C158] font-bold shadow-2xs'
-                                : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#78540B] dark:text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
+                                ? 'border-[#78530D] dark:border-[#D4AF37] bg-[#D4AF37]/25 text-[#78530D] dark:text-[#E5C158] font-bold shadow-2xs'
+                                : 'border-[#78530D]/50 dark:border-[#D4AF37]/50 hover:border-[#78530D] dark:hover:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158] hover:bg-[#D4AF37]/10 bg-transparent'
                               }`}
                           >
                             <span>✨</span>
                             <span>
                               {isGrace
-                                ? (commDict.grace_granted_badge || '✨ Gracia Concedida / Acción de Gracias')
-                                : '[ ✨ Declarar Gracia Concedida / Acción de Gracias ]'}
+                                ? (commDict.grace_granted_badge || '✓')
+                                : (commDict.declare_grace_action || commDict.declare_grace_btn || '✨')}
                             </span>
                           </button>
                         </div>
                       </div>
 
-                      <div className="mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40 space-y-2">
+                      <div className="mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#3F3F46]/40 space-y-2">
                         <button
                           type="button"
                           onClick={() => {
@@ -3265,9 +3273,9 @@ export default function IntercesionClient({
                             });
                             setCommitmentSheetOpen(true);
                           }}
-                          className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-98 shadow-sm flex items-center justify-center gap-2 cursor-pointer font-semibold"
+                          className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-2.5 px-3 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-98 shadow-sm inline-flex items-center justify-center text-center gap-2 cursor-pointer"
                         >
-                          <Flame size={15} className="shrink-0 text-[#121214]" />
+                          <Flame size={15} className="shrink-0 text-[#111113]" />
                           <span>{t('join_circle_btn', commDict.join_prayer_btn || 'Unirme al Círculo')}</span>
                         </button>
 
@@ -3275,10 +3283,10 @@ export default function IntercesionClient({
                         <button
                           type="button"
                           onClick={() => handleShareById(circle.id, circle.title, isGrace, true)}
-                          className={`w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all inline-flex items-center justify-center gap-2 cursor-pointer font-bold text-center active:scale-98 shadow-xs ${
+                          className={`w-full py-2.5 px-3 rounded-xl text-sm uppercase tracking-wider transition-all inline-flex items-center justify-center gap-2 cursor-pointer font-bold text-center active:scale-98 shadow-xs ${
                             isGrace
-                              ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-bold border border-[#D4AF37]'
-                              : 'bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 border border-[#D4AF37] text-[#78540B] dark:text-[#E5C158]'
+                              ? 'bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold border border-[#D4AF37]'
+                              : 'bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 border border-[#78530D] dark:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158]'
                           }`}
                         >
                           {isGrace ? (
@@ -3288,7 +3296,7 @@ export default function IntercesionClient({
                             </>
                           ) : (
                             <>
-                              <Flame size={15} className="text-[#D4AF37] fill-[#D4AF37] shrink-0 animate-pulse" />
+                              <Flame size={15} className="text-[#78530D] dark:text-[#D4AF37] fill-[#78530D] dark:fill-[#D4AF37] shrink-0 animate-pulse" />
                               <span>{dict.Community?.relay_btn || '🕯️ Ya encendí mi cirio · Invitar Relevo'}</span>
                             </>
                           )}
@@ -3298,9 +3306,9 @@ export default function IntercesionClient({
                           <button
                             type="button"
                             onClick={() => handleShareById(circle.id, circle.title, isGrace, true)}
-                            className="py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer font-semibold text-center bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/10 text-[#1C1917] dark:text-[#F4F4F5]"
+                            className="py-2 px-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer font-semibold text-center bg-[#EAE4D7] dark:bg-[#18181B] hover:bg-[#DDD6C8] dark:hover:bg-[#202024] border border-[#E5DFD3] dark:border-white/15 text-[#111113] dark:text-[#F4F4F5]"
                           >
-                            <Share2 size={13} className="text-[#D4AF37] shrink-0" />
+                            <Share2 size={13} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                             <span>{t('invite_to_pray_btn', commDict.invite_to_pray_btn || 'Invitar a orar')}</span>
                           </button>
 
@@ -3317,9 +3325,9 @@ export default function IntercesionClient({
                               });
                             }}
                             title={t('qr_btn', commDict.qr_btn)}
-                            className="py-2 px-2.5 rounded-xl border border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78540B] dark:text-[#D4AF37] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
+                            className="py-2 px-2.5 rounded-xl border border-[#78530D]/40 dark:border-[#D4AF37]/50 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78530D] dark:text-[#E5C158] text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer text-center"
                           >
-                            <QrCode size={13} className="text-[#D4AF37] shrink-0" />
+                            <QrCode size={13} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                             <span>{t('qr_btn', commDict.qr_btn || 'Código QR')}</span>
                           </button>
                         </div>
@@ -3350,13 +3358,13 @@ export default function IntercesionClient({
             {newModalStep === 'choose' && (
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
+                  <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158]">
                     {ui.choose_badge}
                   </span>
-                  <h3 className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                  <h3 className="font-serif text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
                     {ui.choose_type_title}
                   </h3>
-                  <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">
                     {ui.choose_type_desc}
                   </p>
                 </div>
@@ -3366,18 +3374,18 @@ export default function IntercesionClient({
                   <button
                     type="button"
                     onClick={() => setNewModalStep('personal_form')}
-                    className="text-left bg-[#F3EFE6] dark:bg-[#202024] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 rounded-xl p-4 transition-all space-y-1.5 cursor-pointer group"
+                    className="text-left bg-[#F3EFE6] dark:bg-[#202024] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#3F3F46] hover:border-[#78530D] dark:hover:border-[#D4AF37]/50 rounded-xl p-4 transition-all space-y-1.5 cursor-pointer group"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-serif font-bold text-base text-[#1C1917] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] flex items-center gap-2">
-                        <Flame size={16} className="text-[#D4AF37]" />
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-serif font-bold text-base text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] flex items-center gap-2">
+                        <Flame size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                         <span>{ui.personal_opt_title}</span>
                       </span>
-                      <span className="text-xs sm:text-sm uppercase font-bold bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] px-2 py-0.5 rounded">
+                      <span className="text-xs sm:text-sm uppercase font-bold bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] px-2 py-0.5 rounded shrink-0">
                         {ui.personal_opt_badge}
                       </span>
                     </div>
-                    <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">
                       {ui.personal_opt_desc}
                     </p>
                   </button>
@@ -3392,18 +3400,18 @@ export default function IntercesionClient({
                         setNewModalStep('non_custodian_notice');
                       }
                     }}
-                    className="text-left bg-[#F3EFE6] dark:bg-[#202024] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border-2 border-[#D4AF37]/50 hover:border-[#D4AF37] rounded-xl p-4 transition-all space-y-1.5 cursor-pointer group relative shadow-sm"
+                    className="text-left bg-[#F3EFE6] dark:bg-[#202024] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border-2 border-[#78530D]/40 dark:border-[#D4AF37]/50 hover:border-[#78530D] dark:hover:border-[#D4AF37] rounded-xl p-4 transition-all space-y-1.5 cursor-pointer group relative shadow-sm"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="font-serif font-bold text-base text-[#1C1917] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] flex items-center gap-2">
-                        <Shield size={16} className="text-[#D4AF37]" />
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-serif font-bold text-base text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] flex items-center gap-2">
+                        <Shield size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                         <span>{ui.circle_opt_title}</span>
                       </span>
-                      <span className="text-xs sm:text-sm uppercase font-bold bg-[#D4AF37] text-zinc-950 px-2 py-0.5 rounded font-mono">
+                      <span className="text-xs sm:text-sm uppercase font-bold bg-[#D4AF37] text-[#111113] px-2 py-0.5 rounded font-mono shrink-0">
                         {ui.circle_opt_badge}
                       </span>
                     </div>
-                    <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                    <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">
                       {ui.circle_opt_desc}
                     </p>
                   </button>
@@ -3418,27 +3426,27 @@ export default function IntercesionClient({
                   <button
                     type="button"
                     onClick={() => setNewModalStep('choose')}
-                    className="text-xs text-[#78540B] dark:text-[#D4AF37] hover:underline mb-1 inline-flex items-center gap-1 cursor-pointer"
+                    className="text-sm text-[#78530D] dark:text-[#E5C158] hover:underline mb-1 inline-flex items-center gap-1 cursor-pointer"
                   >
                     {ui.back_btn}
                   </button>
-                  <h3 className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                  <h3 className="font-serif text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
                     {ui.personal_form_title}
                   </h3>
-                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                     {ui.personal_form_subtitle}
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   <div>
-                    <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
+                    <label className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#3F3F46] dark:text-[#E4E4E7] block mb-1">
                       {ui.category_label}
                     </label>
                     <select
                       value={personalCat}
                       onChange={(e) => setPersonalCat(e.target.value)}
-                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-[#1C1917] dark:text-[#F4F4F5] outline-none"
+                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#3F3F46] focus:border-[#78530D] dark:focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-[#111113] dark:text-[#F4F4F5] outline-none"
                     >
                       {CANONICAL_CATEGORIES.map((catKey) => (
                         <option key={catKey} value={catKey}>
@@ -3449,7 +3457,7 @@ export default function IntercesionClient({
                   </div>
 
                   <div>
-                    <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
+                    <label className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#3F3F46] dark:text-[#E4E4E7] block mb-1">
                       {ui.reason_label}
                     </label>
                     <textarea
@@ -3458,7 +3466,7 @@ export default function IntercesionClient({
                       rows={3}
                       placeholder={ui.personal_placeholder}
                       maxLength={180}
-                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl p-3 text-sm text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-[#57534E]/60 dark:placeholder:text-zinc-600 outline-none resize-none leading-relaxed"
+                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#3F3F46] focus:border-[#78530D] dark:focus:border-[#D4AF37] rounded-xl p-3 text-sm text-[#111113] dark:text-[#F4F4F5] placeholder:text-[#52525B] dark:placeholder:text-[#D4D4D8] outline-none resize-none leading-relaxed"
                     />
                   </div>
 
@@ -3466,9 +3474,9 @@ export default function IntercesionClient({
                     type="button"
                     disabled={!personalText.trim()}
                     onClick={handleSavePersonal}
-                    className="w-full bg-[#D4AF37] hover:bg-[#ebd074] disabled:opacity-40 text-[#121214] font-bold py-3 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full bg-[#D4AF37] hover:bg-[#ebd074] disabled:opacity-40 text-[#111113] font-bold py-3 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-98 shadow-md inline-flex items-center justify-center text-center gap-2 cursor-pointer"
                   >
-                    <Flame size={16} />
+                    <Flame size={16} className="shrink-0" />
                     <span>{ui.save_to_altar_btn}</span>
                   </button>
                 </div>
@@ -3482,34 +3490,34 @@ export default function IntercesionClient({
                   <button
                     type="button"
                     onClick={() => setNewModalStep('choose')}
-                    className="text-xs text-[#78540B] dark:text-[#D4AF37] hover:underline mb-1 inline-flex items-center gap-1 cursor-pointer"
+                    className="text-sm text-[#78530D] dark:text-[#E5C158] hover:underline mb-1 inline-flex items-center gap-1 cursor-pointer"
                   >
                     {ui.back_btn}
                   </button>
-                  <h3 className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5] flex items-center gap-2">
-                    <Shield size={20} className="text-[#D4AF37]" />
+                  <h3 className="font-serif text-2xl font-bold text-[#111113] dark:text-[#F4F4F5] flex items-center gap-2">
+                    <Shield size={20} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                     <span>{ui.circle_form_title}</span>
                   </h3>
-                  <p className="text-xs text-[#57534E] dark:text-[#A1A1AA]">
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                     {ui.circle_form_desc}
                   </p>
                 </div>
 
                 {circleError && (
-                  <div className="p-3 bg-red-950/60 border border-red-500/40 text-red-200 text-xs rounded-xl">
+                  <div className="p-3 bg-red-950/60 border border-red-500/40 text-red-200 text-sm rounded-xl">
                     {circleError}
                   </div>
                 )}
 
                 <div className="space-y-3">
                   <div>
-                    <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
+                    <label className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#3F3F46] dark:text-[#E4E4E7] block mb-1">
                       {ui.category_label}
                     </label>
                     <select
                       value={circleCat}
                       onChange={(e) => setCircleCat(e.target.value)}
-                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-xs text-[#1C1917] dark:text-[#F4F4F5] outline-none"
+                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#3F3F46] focus:border-[#78530D] dark:focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-[#111113] dark:text-[#F4F4F5] outline-none"
                     >
                       {CANONICAL_CATEGORIES.map((catKey) => (
                         <option key={catKey} value={catKey}>
@@ -3520,7 +3528,7 @@ export default function IntercesionClient({
                   </div>
 
                   <div>
-                    <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
+                    <label className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#3F3F46] dark:text-[#E4E4E7] block mb-1">
                       {ui.circle_title_label}
                     </label>
                     <input
@@ -3529,12 +3537,12 @@ export default function IntercesionClient({
                       onChange={(e) => setCircleTitle(e.target.value)}
                       maxLength={100}
                       placeholder={ui.circle_title_placeholder}
-                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-[#57534E]/60 dark:placeholder:text-zinc-600 outline-none"
+                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#3F3F46] focus:border-[#78530D] dark:focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-[#111113] dark:text-[#F4F4F5] placeholder:text-[#52525B] dark:placeholder:text-[#D4D4D8] outline-none"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
+                    <label className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#3F3F46] dark:text-[#E4E4E7] block mb-1">
                       {ui.circle_desc_label}
                     </label>
                     <textarea
@@ -3543,21 +3551,21 @@ export default function IntercesionClient({
                       rows={3}
                       placeholder={ui.circle_desc_placeholder}
                       maxLength={280}
-                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl p-3 text-sm text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-[#57534E]/60 dark:placeholder:text-zinc-600 outline-none resize-none leading-relaxed"
+                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#3F3F46] focus:border-[#78530D] dark:focus:border-[#D4AF37] rounded-xl p-3 text-sm text-[#111113] dark:text-[#F4F4F5] placeholder:text-[#52525B] dark:placeholder:text-[#D4D4D8] outline-none resize-none leading-relaxed"
                     />
                   </div>
 
                   <div>
-                    <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block mb-1">
-                      {locale === 'es' ? 'Tu nombre o rol familiar (opcional)' : 'Your name or family role (optional)'}
+                    <label className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#3F3F46] dark:text-[#E4E4E7] block mb-1">
+                      {extraTxt.optionalAuthorLabel}
                     </label>
                     <input
                       type="text"
                       value={circleAuthor}
                       onChange={(e) => setCircleAuthor(e.target.value)}
                       maxLength={60}
-                      placeholder={locale === 'es' ? 'Ej. Papá, María, 할머니, Hermano Juan' : 'e.g. Dad, Mary, 할머니, Brother John'}
-                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-[#1C1917] dark:text-[#F4F4F5] placeholder:text-[#57534E]/60 dark:placeholder:text-zinc-600 outline-none"
+                      placeholder={extraTxt.optionalAuthorPlaceholder}
+                      className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#3F3F46] focus:border-[#78530D] dark:focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-[#111113] dark:text-[#F4F4F5] placeholder:text-[#52525B] dark:placeholder:text-[#D4D4D8] outline-none"
                     />
                   </div>
 
@@ -3565,9 +3573,9 @@ export default function IntercesionClient({
                     type="button"
                     disabled={circleSaving || !circleTitle.trim()}
                     onClick={handleCreateClosedCircle}
-                    className="w-full bg-[#D4AF37] hover:bg-[#ebd074] disabled:opacity-40 text-[#121214] font-bold py-3.5 rounded-xl text-xs uppercase tracking-wider transition-all active:scale-98 shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full bg-[#D4AF37] hover:bg-[#ebd074] disabled:opacity-40 text-[#111113] font-bold py-3.5 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-98 shadow-md inline-flex items-center justify-center text-center gap-2 cursor-pointer"
                   >
-                    <Shield size={16} />
+                    <Shield size={16} className="shrink-0" />
                     <span>{circleSaving ? ui.circle_opening : ui.circle_create_btn}</span>
                   </button>
                 </div>
@@ -3578,20 +3586,20 @@ export default function IntercesionClient({
             {newModalStep === 'non_custodian_notice' && (
               <div className="space-y-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] shrink-0">
                     <Shield size={20} />
                   </div>
                   <div>
-                    <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37]">
+                    <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158]">
                       {ui.communion_custody}
                     </span>
-                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5]">
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">
                       {ui.circle_opt_title}
                     </h3>
                   </div>
                 </div>
 
-                <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">
                   {ui.custodians_notice_p1}
                 </p>
 
@@ -3599,24 +3607,24 @@ export default function IntercesionClient({
                   <button
                     type="button"
                     onClick={() => setNewModalStep('circle_form')}
-                    className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider text-center transition-all active:scale-98 shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-center transition-all active:scale-98 shadow-md inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <Flame size={15} />
+                    <Flame size={15} className="shrink-0" />
                     <span>{ui.open_circle_free_btn}</span>
                   </button>
 
                   <Link
                     href={`/${locale}/ajustes?action=restore`}
-                    className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-white/10 text-[#18181B] dark:text-[#D4D4D8] hover:text-black dark:hover:text-white font-medium py-3 px-4 rounded-xl text-xs sm:text-sm uppercase tracking-wider text-center transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-white/15 text-[#111113] dark:text-[#F4F4F5] hover:text-black dark:hover:text-white font-medium py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-center transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <KeyRound size={15} className="text-[#D4AF37]" />
+                    <KeyRound size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                     <span>{ui.enter_key_btn}</span>
                   </Link>
 
                   <button
                     type="button"
                     onClick={() => setNewModalStep('personal_form')}
-                    className="text-xs sm:text-sm text-[#57534E] dark:text-zinc-400 hover:text-[#1C1917] dark:hover:text-zinc-200 underline pt-1 text-center cursor-pointer"
+                    className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white underline pt-1 text-center cursor-pointer"
                   >
                     {ui.continue_personal_btn}
                   </button>
@@ -3641,15 +3649,15 @@ export default function IntercesionClient({
             </button>
 
             <div className="space-y-1.5">
-              <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] flex items-center gap-1.5">
-                <Flame size={13} className="text-[#D4AF37]" />
+              <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
+                <Flame size={13} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                 <span>{categoryLabels[selectedTarget.category] || ui.prayer_intention}</span>
               </span>
-              <h3 className="font-serif text-2xl font-bold text-[#1C1917] dark:text-[#F4F4F5] leading-snug">
+              <h3 className="font-serif text-2xl font-bold text-[#111113] dark:text-[#F4F4F5] leading-snug break-words">
                 {selectedTarget.title}
               </h3>
               {selectedTarget.description && (
-                <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA] leading-relaxed italic font-serif">
+                <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed italic font-serif break-words">
                   &quot;{selectedTarget.description}&quot;
                 </p>
               )}
@@ -3661,9 +3669,9 @@ export default function IntercesionClient({
             })()}
 
             {selectedTarget.isCircle && (
-              <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[#D4AF37]/30 space-y-2">
-                <label className="text-xs uppercase tracking-wider font-bold text-[#57534E] dark:text-zinc-300 block">
-                  {locale === 'es' ? 'Tu nombre o rol familiar (opcional para encender cirio)' : 'Your name or family role (optional to light candle)'}
+              <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[#78530D]/30 dark:border-[#D4AF37]/30 space-y-2">
+                <label className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#3F3F46] dark:text-[#E4E4E7] block">
+                  {extraTxt.optionalCommitLabel}
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <input
@@ -3671,22 +3679,22 @@ export default function IntercesionClient({
                     value={commitParticipantName}
                     onChange={(e) => setCommitParticipantName(e.target.value)}
                     maxLength={40}
-                    placeholder={locale === 'es' ? 'Tu nombre (ej. Carlos, Anna, 마리아)' : 'Name (e.g. Anna, John, 마리아)'}
-                    className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-[#1C1917] dark:text-[#F4F4F5] outline-none"
+                    placeholder={extraTxt.commitNamePlaceholder}
+                    className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#3F3F46] focus:border-[#78530D] dark:focus:border-[#D4AF37] rounded-xl px-3 py-2 text-sm text-[#111113] dark:text-[#F4F4F5] outline-none"
                   />
                   <input
                     type="text"
                     value={commitParticipantRole}
                     onChange={(e) => setCommitParticipantRole(e.target.value)}
                     maxLength={30}
-                    placeholder={locale === 'es' ? 'Rol familiar (ej. Mamá, Abuelo, Tía)' : 'Role (e.g. Mom, Grandpa, Aunt)'}
-                    className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#27272A] focus:border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-[#1C1917] dark:text-[#F4F4F5] outline-none"
+                    placeholder={extraTxt.commitRolePlaceholder}
+                    className="w-full bg-[#FAF8F5] dark:bg-[#202024] border border-[#E5DFD3] dark:border-[#3F3F46] focus:border-[#78530D] dark:focus:border-[#D4AF37] rounded-xl px-3 py-2 text-sm text-[#111113] dark:text-[#F4F4F5] outline-none"
                   />
                 </div>
               </div>
             )}
 
-            <p className="text-sm sm:text-base text-[#57534E] dark:text-[#A1A1AA]">
+            <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7]">
               {ui.commitment_title}
             </p>
 
@@ -3695,66 +3703,66 @@ export default function IntercesionClient({
               <button
                 type="button"
                 onClick={() => handleCommitPrayer('cirio')}
-                className="w-full bg-[#F3EFE6] dark:bg-[#202024] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border border-[#D4AF37]/50 hover:border-[#D4AF37] rounded-xl p-3.5 flex items-center justify-between transition-all cursor-pointer group text-left"
+                className="w-full bg-[#F3EFE6] dark:bg-[#202024] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border border-[#78530D]/40 dark:border-[#D4AF37]/50 hover:border-[#78530D] dark:hover:border-[#D4AF37] rounded-xl p-3.5 flex items-center justify-between transition-all cursor-pointer group text-left"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-lg bg-[#D4AF37]/15 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] shrink-0">
                     <Flame size={18} />
                   </div>
-                  <div>
-                    <span className="text-sm sm:text-base font-bold text-[#1C1917] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] block">
+                  <div className="min-w-0">
+                    <span className="text-sm sm:text-base font-bold text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] block break-words">
                       {ui.commit_candle_title}
                     </span>
-                    <span className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA]">
+                    <span className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] break-words">
                       {ui.commit_candle_desc}
                     </span>
                   </div>
                 </div>
-                <ChevronRight size={16} className="text-[#D4AF37]" />
+                <ChevronRight size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
               </button>
 
               {/* Opción 2: Santo Rosario */}
               <button
                 type="button"
                 onClick={() => handleCommitPrayer('rosario')}
-                className="w-full bg-[#F3EFE6] dark:bg-[#202024] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 rounded-xl p-3.5 flex items-center justify-between transition-all cursor-pointer group text-left"
+                className="w-full bg-[#F3EFE6] dark:bg-[#202024] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#3F3F46] hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50 rounded-xl p-3.5 flex items-center justify-between transition-all cursor-pointer group text-left"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-lg bg-[#D4AF37]/15 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] shrink-0">
                     <RosaryIcon size={18} />
                   </div>
-                  <div>
-                    <span className="text-sm sm:text-base font-bold text-[#1C1917] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] block">
+                  <div className="min-w-0">
+                    <span className="text-sm sm:text-base font-bold text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] block break-words">
                       {ui.commit_rosary_title}
                     </span>
-                    <span className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA]">
+                    <span className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] break-words">
                       {ui.commit_rosary_desc}
                     </span>
                   </div>
                 </div>
-                <ChevronRight size={16} className="text-[#57534E] dark:text-zinc-500 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37]" />
+                <ChevronRight size={16} className="text-[#3F3F46] dark:text-[#E4E4E7] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] shrink-0" />
               </button>
 
               {/* Opción 3: Novenario */}
               <button
                 type="button"
                 onClick={() => handleCommitPrayer('novena')}
-                className="w-full bg-[#F3EFE6] dark:bg-[#202024] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#27272A] hover:border-[#D4AF37]/50 rounded-xl p-3.5 flex items-center justify-between transition-all cursor-pointer group text-left"
+                className="w-full bg-[#F3EFE6] dark:bg-[#202024] hover:bg-[#EAE4D7] dark:hover:bg-[#27272A] border border-[#E5DFD3] dark:border-[#3F3F46] hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50 rounded-xl p-3.5 flex items-center justify-between transition-all cursor-pointer group text-left"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-lg bg-[#D4AF37]/15 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] shrink-0">
                     <CalendarClock size={18} />
                   </div>
-                  <div>
-                    <span className="text-sm sm:text-base font-bold text-[#1C1917] dark:text-[#F4F4F5] group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37] block">
+                  <div className="min-w-0">
+                    <span className="text-sm sm:text-base font-bold text-[#111113] dark:text-[#F4F4F5] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] block break-words">
                       {ui.commit_novena_title}
                     </span>
-                    <span className="text-xs sm:text-sm text-[#57534E] dark:text-[#A1A1AA]">
+                    <span className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] break-words">
                       {ui.commit_novena_desc}
                     </span>
                   </div>
                 </div>
-                <ChevronRight size={16} className="text-[#57534E] dark:text-zinc-500 group-hover:text-[#78540B] dark:group-hover:text-[#D4AF37]" />
+                <ChevronRight size={16} className="text-[#3F3F46] dark:text-[#E4E4E7] group-hover:text-[#78530D] dark:group-hover:text-[#E5C158] shrink-0" />
               </button>
             </div>
           </div>

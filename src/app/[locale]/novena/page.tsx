@@ -694,12 +694,14 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         const saved = localStorage.getItem('active_novena');
         if (saved) {
           const data = JSON.parse(saved);
-          if (data.saint && (SAINT_KEYS as readonly string[]).includes(data.saint)) {
-            setSelectedSaint(data.saint as SaintKey);
-          }
-          if (data.mode) setNovenaMode(data.mode);
-          if (typeof data.day === 'number' && data.day >= 1 && data.day <= 9) {
-            setCurrentDay(data.day);
+          if (data && typeof data === 'object') {
+            if (data.saint && (SAINT_KEYS as readonly string[]).includes(data.saint)) {
+              setSelectedSaint(data.saint as SaintKey);
+            }
+            if (data.mode) setNovenaMode(data.mode);
+            if (typeof data.day === 'number' && data.day >= 1 && data.day <= 9) {
+              setCurrentDay(data.day);
+            }
           }
         }
 
@@ -751,23 +753,23 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         <header className="mb-6 pt-2 flex items-center justify-between border-b border-black/10 dark:border-white/5 pb-4">
           <Link 
             href={`/${displayLocale}`}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-[#1a1a1c] hover:bg-black/10 dark:hover:bg-[#27272a] border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-all shadow-sm active:scale-95"
+            className="inline-flex items-center justify-center text-center gap-1.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-[#1a1a1c] hover:bg-black/10 dark:hover:bg-[#27272a] border border-black/10 dark:border-white/10 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white transition-all shadow-sm active:scale-95"
           >
-            <ChevronLeft size={18} className="text-[#D4AF37]" />
-            <span className="text-xs font-semibold">{t.altar}</span>
+            <ChevronLeft size={18} className="text-[#78530D] dark:text-[#D4AF37]" />
+            <span className="text-sm font-semibold">{t.altar}</span>
           </Link>
           <div className="flex flex-col items-center">
-            <h1 className="text-base sm:text-lg font-serif text-[#78540B] dark:text-[#D4AF37] tracking-wider uppercase font-bold text-center">
+            <h1 className="text-base sm:text-lg font-serif text-[#78530D] dark:text-[#E5C158] tracking-wider uppercase font-bold text-center break-words">
               {t.title}
             </h1>
-            <span className="text-xs text-[#27272A] dark:text-[#D4D4D8] font-mono">{t.dayOf9(currentDay)}</span>
+            <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-mono">{t.dayOf9(currentDay)}</span>
           </div>
           <div className="w-10"></div>
         </header>
 
         {activeIntention && (
-          <div className="mb-6 bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] px-4 py-2.5 rounded-2xl text-xs font-medium flex items-center gap-2 shadow-sm">
-            <Flame size={16} className="shrink-0 text-[#D4AF37]" />
+          <div className="mb-6 bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 text-[#78530D] dark:text-[#E5C158] px-4 py-3 rounded-2xl text-sm font-medium flex items-center gap-2 shadow-sm break-words">
+            <Flame size={16} className="shrink-0 text-[#78530D] dark:text-[#D4AF37]" />
             <span>{t.offeredFor} <strong>{activeIntention}</strong></span>
           </div>
         )}
@@ -775,16 +777,16 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         <div className="space-y-6 flex-1">
           {/* Selector de Santo */}
           <div className="space-y-2">
-            <label className="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-bold block">{t.step1Label}</label>
+            <label className="text-sm uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] font-bold block">{t.step1Label}</label>
             <div className="relative group bg-[#F3EFE6] dark:bg-[#1a1a1c] rounded-2xl border border-black/10 dark:border-white/10">
               <select 
                 value={selectedSaint}
                 onChange={(e) => setSelectedSaint(e.target.value as SaintKey)}
-                className="bg-transparent text-[#1C1917] dark:text-white border-none outline-none cursor-pointer appearance-none px-4 py-4 pr-10 text-base font-serif w-full focus:ring-0"
+                className="bg-transparent text-[#111113] dark:text-[#F4F4F5] border-none outline-none cursor-pointer appearance-none px-4 py-4 pr-10 text-base font-serif w-full focus:ring-0"
               >
-                {SAINT_KEYS.map(s => <option key={s} value={s} className="bg-[#FDFBF7] dark:bg-[#121214] text-[#1C1917] dark:text-white">{t.saints[s]}</option>)}
+                {SAINT_KEYS.map(s => <option key={s} value={s} className="bg-[#FDFBF7] dark:bg-[#121214] text-[#111113] dark:text-[#F4F4F5]">{t.saints[s]}</option>)}
               </select>
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#D4AF37]">
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#78530D] dark:text-[#D4AF37]">
                 <svg width="12" height="8" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
@@ -794,28 +796,28 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
 
           {/* Opciones de Oración */}
           <div className="space-y-2">
-            <label className="text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-bold block">{t.step2Label}</label>
+            <label className="text-sm uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] font-bold block">{t.step2Label}</label>
             <div className="grid grid-cols-1 gap-3">
               <div 
                 onClick={() => setNovenaMode('solo')}
-                className={`p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all ${novenaMode === 'solo' ? 'bg-[#D4AF37]/15 border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'bg-[#F3EFE6] dark:bg-[#1a1a1c] border-black/10 dark:border-white/5 hover:border-black/20 dark:hover:border-white/20'}`}
+                className={`p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all ${novenaMode === 'solo' ? 'bg-[#D4AF37]/15 border-[#78530D] dark:border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'bg-[#F3EFE6] dark:bg-[#1a1a1c] border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/25'}`}
               >
-                <div className="flex items-center justify-between mb-1">
-                  <h3 className={`font-serif text-base font-bold ${novenaMode === 'solo' ? 'text-[#78540B] dark:text-[#D4AF37]' : 'text-zinc-900 dark:text-zinc-200'}`}>{t.modeSoloTitle}</h3>
-                  {novenaMode === 'solo' && <div className="w-4 h-4 rounded-full bg-[#D4AF37] flex items-center justify-center"><div className="w-1.5 h-1.5 bg-[#FDFBF7] dark:bg-[#121214] rounded-full"></div></div>}
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <h3 className={`font-serif text-base font-bold break-words ${novenaMode === 'solo' ? 'text-[#78530D] dark:text-[#E5C158]' : 'text-[#111113] dark:text-[#F4F4F5]'}`}>{t.modeSoloTitle}</h3>
+                  {novenaMode === 'solo' && <div className="w-4 h-4 rounded-full bg-[#D4AF37] flex items-center justify-center shrink-0"><div className="w-1.5 h-1.5 bg-[#FDFBF7] dark:bg-[#121214] rounded-full"></div></div>}
                 </div>
-                <p className="text-xs text-[#57534E] dark:text-zinc-400">{t.modeSoloDesc}</p>
+                <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">{t.modeSoloDesc}</p>
               </div>
 
               <div 
                 onClick={() => setNovenaMode('rosario')}
-                className={`p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all ${novenaMode === 'rosario' ? 'bg-[#D4AF37]/15 border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'bg-[#F3EFE6] dark:bg-[#1a1a1c] border-black/10 dark:border-white/5 hover:border-black/20 dark:hover:border-white/20'}`}
+                className={`p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all ${novenaMode === 'rosario' ? 'bg-[#D4AF37]/15 border-[#78530D] dark:border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'bg-[#F3EFE6] dark:bg-[#1a1a1c] border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/25'}`}
               >
-                <div className="flex items-center justify-between mb-1">
-                  <h3 className={`font-serif text-base font-bold ${novenaMode === 'rosario' ? 'text-[#78540B] dark:text-[#D4AF37]' : 'text-zinc-900 dark:text-zinc-200'}`}>{t.modeRosaryTitle}</h3>
-                  {novenaMode === 'rosario' && <div className="w-4 h-4 rounded-full bg-[#D4AF37] flex items-center justify-center"><div className="w-1.5 h-1.5 bg-[#FDFBF7] dark:bg-[#121214] rounded-full"></div></div>}
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <h3 className={`font-serif text-base font-bold break-words ${novenaMode === 'rosario' ? 'text-[#78530D] dark:text-[#E5C158]' : 'text-[#111113] dark:text-[#F4F4F5]'}`}>{t.modeRosaryTitle}</h3>
+                  {novenaMode === 'rosario' && <div className="w-4 h-4 rounded-full bg-[#D4AF37] flex items-center justify-center shrink-0"><div className="w-1.5 h-1.5 bg-[#FDFBF7] dark:bg-[#121214] rounded-full"></div></div>}
                 </div>
-                <p className="text-xs text-[#57534E] dark:text-zinc-400">{t.modeRosaryDesc}</p>
+                <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">{t.modeRosaryDesc}</p>
               </div>
             </div>
           </div>
@@ -825,18 +827,18 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         <button 
           type="button"
           onClick={() => setShowReminderModal(true)}
-          className="mt-6 w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-black/10 dark:border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-white/5 transition-all cursor-pointer active:scale-98 shadow-sm"
+          className="mt-6 w-full inline-flex items-center justify-center text-center gap-2 py-3 px-4 rounded-xl border border-black/15 dark:border-[#3F3F46] hover:border-[#78530D] dark:hover:border-[#D4AF37] text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] bg-black/5 dark:bg-white/5 transition-all cursor-pointer active:scale-98 shadow-sm break-words"
         >
-          <Bell size={16} className="text-[#D4AF37]" />
+          <Bell size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
           <span>{t.reminderBtn}</span>
         </button>
 
         <button 
           onClick={handleStart}
-          className="mt-4 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-4 rounded-2xl font-bold uppercase tracking-wider text-sm active:scale-95 transition-all shadow-[0_0_20px_rgba(212,175,55,0.25)] w-full flex justify-center items-center gap-2 min-h-[52px] cursor-pointer"
+          className="mt-4 bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] px-6 py-4 rounded-2xl font-bold uppercase tracking-wider text-sm active:scale-95 transition-all shadow-[0_0_20px_rgba(212,175,55,0.25)] w-full inline-flex justify-center items-center text-center gap-2 min-h-[52px] cursor-pointer"
         >
           <span>{t.startBtn(currentDay)}</span>
-          <ArrowRight size={18} strokeWidth={2.5} />
+          <ArrowRight size={18} strokeWidth={2.5} className="shrink-0" />
         </button>
 
         {showReminderModal && (
@@ -860,34 +862,34 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
           <div className="flex items-center gap-3">
             <Link 
               href={`/${displayLocale}`}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-[#1a1a1c] hover:bg-black/10 dark:hover:bg-[#27272a] border border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:text-black dark:hover:text-white transition-all shadow-sm active:scale-95"
+              className="inline-flex items-center justify-center text-center gap-1.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-[#1a1a1c] hover:bg-black/10 dark:hover:bg-[#27272a] border border-black/10 dark:border-white/10 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white transition-all shadow-sm active:scale-95 shrink-0"
             >
-              <ChevronLeft size={18} className="text-[#D4AF37]" />
-              <span className="text-xs font-semibold">{t.altar}</span>
+              <ChevronLeft size={18} className="text-[#78530D] dark:text-[#D4AF37]" />
+              <span className="text-sm font-semibold">{t.altar}</span>
             </Link>
-            <div>
-              <span className="text-xs font-bold text-[#27272A] dark:text-[#D4D4D8] tracking-wider uppercase block">{t.dayOf9(currentDay)}</span>
-              <h2 className="text-lg sm:text-xl font-serif text-[#78540B] dark:text-[#D4AF37] font-bold leading-tight">{localizedSaintName}</h2>
+            <div className="min-w-0">
+              <span className="text-sm font-bold text-[#3F3F46] dark:text-[#E4E4E7] tracking-wider uppercase block">{t.dayOf9(currentDay)}</span>
+              <h2 className="text-lg sm:text-xl font-serif text-[#78530D] dark:text-[#E5C158] font-bold leading-tight break-words">{localizedSaintName}</h2>
             </div>
           </div>
         </header>
 
         {activeIntention && (
-          <div className="mb-5 bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] px-4 py-2.5 rounded-2xl text-xs font-medium flex items-center gap-2 shadow-sm">
-            <Flame size={16} className="shrink-0 text-[#D4AF37]" />
+          <div className="mb-5 bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 text-[#78530D] dark:text-[#E5C158] px-4 py-3 rounded-2xl text-sm font-medium flex items-center gap-2 shadow-sm break-words">
+            <Flame size={16} className="shrink-0 text-[#78530D] dark:text-[#D4AF37]" />
             <span>{t.intentionLabel} <strong>{activeIntention}</strong></span>
           </div>
         )}
 
         <div className="flex-1 w-full space-y-4">
-          <div className="prose prose-zinc dark:prose-invert prose-p:font-serif prose-p:text-lg sm:prose-p:text-xl prose-p:leading-relaxed prose-p:text-zinc-800 dark:prose-p:text-zinc-200">
-            <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-[#D4AF37] first-letter:mr-3 first-letter:float-left leading-relaxed">
+          <div className="prose prose-zinc dark:prose-invert prose-p:font-serif prose-p:text-lg sm:prose-p:text-xl prose-p:leading-relaxed prose-p:text-[#111113] dark:prose-p:text-[#F4F4F5]">
+            <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-[#78530D] dark:first-letter:text-[#D4AF37] first-letter:mr-3 first-letter:float-left leading-relaxed">
               {t.prayerBody(localizedSaintName, currentDay)}
             </p>
             <p className="mt-4 leading-relaxed">
               {dayMeditationText}
             </p>
-            <p className="italic text-zinc-500 dark:text-zinc-400 text-center mt-8">
+            <p className="italic text-[#3F3F46] dark:text-[#E4E4E7] text-center mt-8">
               {t.amen}
             </p>
           </div>
@@ -914,10 +916,10 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
               }
               setFlowState('completed');
             }}
-            className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs sm:text-sm active:scale-95 transition-all shadow-[0_0_25px_rgba(212,175,55,0.35)] flex items-center justify-center gap-2 min-h-[52px] cursor-pointer"
+            className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm active:scale-95 transition-all shadow-[0_0_25px_rgba(212,175,55,0.35)] inline-flex items-center justify-center text-center gap-2 min-h-[52px] cursor-pointer"
           >
-            <CheckCircle2 size={18} />
-            {t.markCompletedBtn(currentDay)}
+            <CheckCircle2 size={18} className="shrink-0" />
+            <span>{t.markCompletedBtn(currentDay)}</span>
           </button>
         </div>
       </main>
@@ -929,11 +931,11 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
       <main className="min-h-screen flex flex-col items-center justify-center font-sans bg-background text-text-main p-6 relative transition-colors duration-300">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-[#D4AF37]/10 rounded-full blur-[100px] pointer-events-none"></div>
         <div className="z-10 flex flex-col items-center text-center animate-in zoom-in duration-500 max-w-sm w-full">
-          <div className="w-20 h-20 bg-[#D4AF37]/15 rounded-full flex items-center justify-center mb-6 border border-[#D4AF37]/30">
-            <CheckCircle2 size={38} className="text-[#D4AF37]" />
+          <div className="w-20 h-20 bg-[#D4AF37]/15 rounded-full flex items-center justify-center mb-6 border border-[#78530D]/30 dark:border-[#D4AF37]/30">
+            <CheckCircle2 size={38} className="text-[#78530D] dark:text-[#D4AF37]" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-serif text-[#78540B] dark:text-[#D4AF37] mb-2 font-bold">{t.dayCompletedTitle(currentDay)}</h1>
-          <p className="text-[#27272A] dark:text-[#D4D4D8] font-serif italic text-base sm:text-lg mb-8 leading-relaxed">
+          <h1 className="text-2xl sm:text-3xl font-serif text-[#78530D] dark:text-[#E5C158] mb-2 font-bold break-words">{t.dayCompletedTitle(currentDay)}</h1>
+          <p className="text-[#3F3F46] dark:text-[#E4E4E7] font-serif italic text-base sm:text-lg mb-8 leading-relaxed break-words">
             {currentDay < 9
               ? t.dayCompletedNextDesc(currentDay + 1)
               : t.novenaFinishedDesc}
@@ -942,10 +944,10 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
           <div className="flex flex-col gap-3 w-full">
             <Link 
               href={`/${displayLocale}`}
-              className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg text-center active:scale-95 transition-all flex items-center justify-center gap-2 min-h-[50px]"
+              className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg text-center active:scale-95 transition-all inline-flex items-center justify-center gap-2 min-h-[50px]"
             >
-              <ChevronLeft size={18} />
-              {t.backToAltarBtn}
+              <ChevronLeft size={18} className="shrink-0" />
+              <span>{t.backToAltarBtn}</span>
             </Link>
           </div>
         </div>

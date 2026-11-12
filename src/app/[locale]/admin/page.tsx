@@ -12,7 +12,7 @@ import {
   deleteIntentionAction,
   toggleIntentionPublicAction,
   incrementIntentionPrayersAction,
-  generatePastoralKeyAction,
+  generateParishKeyAction,
   generateCustodianKeyAction,
   getAdminTelemetryAction,
   resetAdminTelemetryAction,
@@ -621,11 +621,11 @@ export default function BunkerAdminPage() {
   // =========================================================================
   // HANDLERS ESTACIÓN 3: EMISOR DE LLAVES
   // =========================================================================
-  const handleGenerateKey = async (type: 'pastor' | 'custodian') => {
+  const handleGenerateKey = async (type: 'parish' | 'custodian') => {
     setIsGeneratingKey(true);
     let res;
-    if (type === 'pastor') {
-      res = await generatePastoralKeyAction();
+    if (type === 'parish') {
+      res = await generateParishKeyAction();
     } else {
       res = await generateCustodianKeyAction();
     }
@@ -1249,9 +1249,9 @@ export default function BunkerAdminPage() {
   if (checkingAuth) {
     return (
       <main className="min-h-screen bg-[#121214] flex items-center justify-center p-4">
-        <div className="flex flex-col items-center gap-3 text-zinc-400">
+        <div className="flex flex-col items-center gap-3 text-[#E4E4E7]">
           <RefreshCw size={24} className="animate-spin text-[#D4AF37]" />
-          <span className="text-xs font-serif tracking-wider">Verificando credenciales del búnker...</span>
+          <span className="text-sm font-serif tracking-wider">Verificando credenciales del búnker...</span>
         </div>
       </main>
     );
@@ -1270,14 +1270,14 @@ export default function BunkerAdminPage() {
             <h1 className="text-xl sm:text-2xl font-serif font-bold text-[#F4F4F5]">
               Búnker Administrativo
             </h1>
-            <p className="text-xs text-zinc-400 max-w-xs">
+            <p className="text-sm text-[#E4E4E7] max-w-xs leading-relaxed">
               Acceso restringido para el equipo de custodia y difusión de LumenPax.
             </p>
           </div>
 
           <form onSubmit={handleUnlock} className="space-y-4">
             <div>
-              <label htmlFor="adminKey" className="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-2">
+              <label htmlFor="adminKey" className="block text-xs sm:text-sm font-semibold text-[#E4E4E7] uppercase tracking-wider mb-2">
                 Llave Maestra de Administración
               </label>
               <div className="relative">
@@ -1291,12 +1291,12 @@ export default function BunkerAdminPage() {
                   autoComplete="off"
                   disabled={isLoggingIn}
                 />
-                <Lock size={16} className="absolute right-3.5 top-3.5 text-zinc-500" />
+                <Lock size={16} className="absolute right-3.5 top-3.5 text-[#E4E4E7]" />
               </div>
             </div>
 
             {accessError && (
-              <div className="p-3 rounded-xl bg-red-950/40 border border-red-800/50 text-red-300 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-red-950/40 border border-red-800/50 text-red-300 text-sm flex items-center gap-2">
                 <AlertCircle size={15} className="shrink-0" />
                 <span>{accessError}</span>
               </div>
@@ -1305,7 +1305,7 @@ export default function BunkerAdminPage() {
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-3 px-4 rounded-xl text-sm uppercase tracking-wider transition-all cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isLoggingIn ? (
                 <>
@@ -1324,9 +1324,9 @@ export default function BunkerAdminPage() {
           <div className="pt-4 border-t border-zinc-800 text-center">
             <Link
               href={`/${locale}`}
-              className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors inline-flex items-center gap-1"
+              className="text-sm text-[#E4E4E7] hover:text-white transition-colors inline-flex items-center gap-1"
             >
-              <ArrowLeft size={12} />
+              <ArrowLeft size={14} />
               <span>Volver al Altar</span>
             </Link>
           </div>
@@ -1386,19 +1386,19 @@ export default function BunkerAdminPage() {
             <div className="flex items-center gap-2 mb-1">
               <Link
                 href={`/${locale}`}
-                className="text-xs text-zinc-400 hover:text-[#D4AF37] flex items-center gap-1 transition-colors"
+                className="text-sm text-[#E4E4E7] hover:text-[#D4AF37] flex items-center gap-1 transition-colors"
               >
                 <ArrowLeft size={14} />
                 <span>Volver al Altar</span>
               </Link>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#F4F4F5] flex items-center gap-2.5">
+            <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#F4F4F5] flex items-center gap-2.5 flex-wrap">
               <span>🛡️ Centro de Mando — LumenPax</span>
-              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-black font-sans uppercase font-bold tracking-wider">
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#D4AF37] text-[#111113] font-sans uppercase font-bold tracking-wider">
                 Búnker
               </span>
             </h1>
-            <p className="text-xs text-zinc-400 mt-1">
+            <p className="text-sm text-[#E4E4E7] mt-1">
               Fábrica multilingüe de difusión, moderación litúrgica, emisor de llaves y telemetría comunitaria.
             </p>
           </div>
@@ -1408,7 +1408,7 @@ export default function BunkerAdminPage() {
               type="button"
               onClick={handleTriggerIndexNow}
               disabled={indexNowLoading}
-              className="px-3.5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50 active:scale-98"
+              className="px-3.5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50 active:scale-98"
               title="Notificar lote de URLs principales de www.lumenpax.org en 15 idiomas a Bing y ChatGPT Search"
             >
               <Zap size={14} className={indexNowLoading ? 'animate-spin' : ''} />
@@ -1418,7 +1418,7 @@ export default function BunkerAdminPage() {
             <button
               type="button"
               onClick={loadAllData}
-              className="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-300 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs sm:text-sm font-semibold text-[#F4F4F5] transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Refrescar datos"
             >
               <RefreshCw size={14} className={intentionsLoading || telemetryLoading ? 'animate-spin' : ''} />
@@ -1428,7 +1428,7 @@ export default function BunkerAdminPage() {
             <button
               type="button"
               onClick={handleLock}
-              className="px-3.5 py-2.5 rounded-xl bg-red-950/40 hover:bg-red-900/50 text-red-300 border border-red-800/40 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2.5 rounded-xl bg-red-950/40 hover:bg-red-900/50 text-red-300 border border-red-800/40 text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
               title="Cerrar sesión de equipo"
             >
               <Lock size={14} />
@@ -1439,12 +1439,12 @@ export default function BunkerAdminPage() {
 
         {/* Notificación Feedback de IndexNow */}
         {indexNowFeedback && (
-          <div className="p-3.5 rounded-xl bg-[#18181B] border border-[#D4AF37]/50 text-xs font-mono text-[#D4AF37] shadow-xl flex items-center justify-between gap-3 animate-in fade-in duration-200">
+          <div className="p-3.5 rounded-xl bg-[#18181B] border border-[#D4AF37]/50 text-sm font-mono text-[#E5C158] shadow-xl flex items-center justify-between gap-3 animate-in fade-in duration-200">
             <span>{indexNowFeedback}</span>
             <button
               type="button"
               onClick={() => setIndexNowFeedback(null)}
-              className="text-zinc-400 hover:text-white p-1"
+              className="text-[#E4E4E7] hover:text-white p-1"
             >
               <X size={14} />
             </button>
@@ -1458,8 +1458,8 @@ export default function BunkerAdminPage() {
             onClick={() => setActiveTab('difusion')}
             className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'difusion'
-                ? 'bg-[#D4AF37] text-black shadow-md font-bold'
-                : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#D4AF37] text-[#111113] shadow-md font-bold'
+                : 'bg-zinc-900 border border-zinc-800 text-[#E4E4E7] hover:text-white'
             }`}
           >
             <Share2 size={16} />
@@ -1471,8 +1471,8 @@ export default function BunkerAdminPage() {
             onClick={() => setActiveTab('moderacion')}
             className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'moderacion'
-                ? 'bg-[#D4AF37] text-black shadow-md font-bold'
-                : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#D4AF37] text-[#111113] shadow-md font-bold'
+                : 'bg-zinc-900 border border-zinc-800 text-[#E4E4E7] hover:text-white'
             }`}
           >
             <MessageSquare size={16} />
@@ -1484,8 +1484,8 @@ export default function BunkerAdminPage() {
             onClick={() => setActiveTab('llaves')}
             className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'llaves'
-                ? 'bg-[#D4AF37] text-black shadow-md font-bold'
-                : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#D4AF37] text-[#111113] shadow-md font-bold'
+                : 'bg-zinc-900 border border-zinc-800 text-[#E4E4E7] hover:text-white'
             }`}
           >
             <Key size={16} />
@@ -1497,8 +1497,8 @@ export default function BunkerAdminPage() {
             onClick={() => setActiveTab('telemetria_santoral')}
             className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'telemetria_santoral'
-                ? 'bg-[#D4AF37] text-black shadow-md font-bold'
-                : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#D4AF37] text-[#111113] shadow-md font-bold'
+                : 'bg-zinc-900 border border-zinc-800 text-[#E4E4E7] hover:text-white'
             }`}
           >
             <BarChart3 size={16} />
@@ -1510,8 +1510,8 @@ export default function BunkerAdminPage() {
             onClick={() => setActiveTab('mecenazgo_crm')}
             className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center gap-2 ${
               activeTab === 'mecenazgo_crm'
-                ? 'bg-[#D4AF37] text-black shadow-md font-bold'
-                : 'bg-zinc-900 border border-zinc-800 text-zinc-400 hover:text-zinc-200'
+                ? 'bg-[#D4AF37] text-[#111113] shadow-md font-bold'
+                : 'bg-zinc-900 border border-zinc-800 text-[#E4E4E7] hover:text-white'
             }`}
           >
             <Handshake size={16} />
@@ -1527,7 +1527,7 @@ export default function BunkerAdminPage() {
             {/* Barra de Herramientas de Causa */}
             <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex-1 max-w-md">
-                <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs sm:text-sm font-semibold text-[#E4E4E7] uppercase tracking-wider mb-1.5">
                   Seleccionar Intención del Santo Padre a Difundir
                 </label>
                 <select
@@ -1536,7 +1536,7 @@ export default function BunkerAdminPage() {
                     const match = intentions.find((i) => i.id === e.target.value);
                     if (match) setSelectedCause(match);
                   }}
-                  className="w-full bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl px-3 py-2.5 text-xs outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl px-3 py-2.5 text-sm outline-none focus:border-[#D4AF37]"
                 >
                   {intentions.map((i) => (
                     <option key={i.id} value={i.id}>
@@ -1545,7 +1545,7 @@ export default function BunkerAdminPage() {
                     </option>
                   ))}
                 </select>
-                <p className="text-[11px] text-zinc-400 mt-1.5 font-serif">
+                <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1.5 font-serif leading-relaxed">
                   Aquí se cargarán exclusivamente las peticiones oficiales de la Red Mundial de Oración del Papa León XIV y sus llamados de urgencia (ej. Ángelus, X/Twitter).
                 </p>
               </div>
@@ -1554,7 +1554,7 @@ export default function BunkerAdminPage() {
                 <button
                   type="button"
                   onClick={() => setIsNewCauseOpen(true)}
-                  className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
+                  className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md"
                 >
                   <Plus size={14} />
                   <span>+ Registrar Intención del Santo Padre</span>
@@ -1577,8 +1577,8 @@ export default function BunkerAdminPage() {
                       <button
                         type="button"
                         onClick={() => setPreviewFormat('post')}
-                        className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
-                          previewFormat === 'post' ? 'bg-[#D4AF37] text-black font-bold' : 'text-zinc-400 hover:text-white'
+                        className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
+                          previewFormat === 'post' ? 'bg-[#D4AF37] text-[#111113] font-bold' : 'text-[#E4E4E7] hover:text-white'
                         }`}
                       >
                         4:5 (X / Feed)
@@ -1586,8 +1586,8 @@ export default function BunkerAdminPage() {
                       <button
                         type="button"
                         onClick={() => setPreviewFormat('story')}
-                        className={`px-2.5 py-1 rounded text-[11px] font-semibold transition-colors ${
-                          previewFormat === 'story' ? 'bg-[#D4AF37] text-black font-bold' : 'text-zinc-400 hover:text-white'
+                        className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
+                          previewFormat === 'story' ? 'bg-[#D4AF37] text-[#111113] font-bold' : 'text-[#E4E4E7] hover:text-white'
                         }`}
                       >
                         9:16 (Stories)
@@ -1654,20 +1654,20 @@ export default function BunkerAdminPage() {
                         onClick={() => setDiffLocale(code)}
                         className={`py-2 px-1 rounded-lg text-xs font-semibold transition-all flex flex-col items-center gap-0.5 cursor-pointer ${
                           diffLocale === code
-                            ? 'bg-[#D4AF37] text-black font-bold shadow-md'
-                            : 'text-zinc-400 hover:text-white hover:bg-zinc-800/60'
+                            ? 'bg-[#D4AF37] text-[#111113] font-bold shadow-md'
+                            : 'text-[#E4E4E7] hover:text-white hover:bg-zinc-800/60'
                         }`}
                         title={label}
                       >
                         <span className="text-base">{flag}</span>
-                        <span className="text-[10px] uppercase">{code}</span>
+                        <span className="text-xs uppercase">{code}</span>
                       </button>
                     ))}
                   </div>
 
                   {/* Detalle de Título en el Idioma Activo */}
                   <div className="p-3 rounded-xl bg-[#121214] border border-zinc-800/80 space-y-1">
-                    <div className="text-[10px] uppercase font-bold text-[#D4AF37] tracking-wider">
+                    <div className="text-xs uppercase font-bold text-[#E5C158] tracking-wider">
                       Título en {diffLocale.toUpperCase()}:
                     </div>
                     <div className="text-sm font-serif text-[#F4F4F5]">«{activeTitle}»</div>
@@ -1675,49 +1675,49 @@ export default function BunkerAdminPage() {
 
                   {/* POST 1: Texto de Oración sin enlace (Optimizado para X) */}
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <label className="text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
                         <span>Post 1 — Oración & Pregunta de Comunión</span>
-                        <span className="text-[10px] text-zinc-500 font-normal">(Cero links / Anti-penalización)</span>
+                        <span className="text-xs text-[#E4E4E7] opacity-80 font-normal">(Cero links / Anti-penalización)</span>
                       </label>
                       <button
                         type="button"
                         onClick={() => copyToClipboard(getPost1Text(activeTitle, diffLocale), 'post1')}
-                        className="text-xs text-[#D4AF37] hover:underline flex items-center gap-1 cursor-pointer font-semibold"
+                        className="text-xs sm:text-sm text-[#E5C158] hover:underline flex items-center gap-1 cursor-pointer font-semibold"
                       >
                         {copiedAction === 'post1' ? <Check size={13} /> : <Copy size={13} />}
                         <span>{copiedAction === 'post1' ? '¡Copiado!' : 'Copiar Post 1'}</span>
                       </button>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-[#121214] border border-zinc-800 text-xs text-zinc-300 font-sans leading-relaxed select-all">
+                    <div className="p-3.5 rounded-xl bg-[#121214] border border-zinc-800 text-xs sm:text-sm text-[#E4E4E7] font-sans leading-relaxed select-all">
                       {getPost1Text(activeTitle, diffLocale)}
                     </div>
                   </div>
 
                   {/* POST 2: Respuesta con Enlace Localizado */}
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <label className="text-xs font-semibold text-zinc-300 uppercase tracking-wider flex items-center gap-1.5">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <label className="text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
                         <span>Post 2 — Primer Comentario con Link</span>
-                        <span className="text-[10px] text-zinc-500 font-normal">(Pegar en el hilo)</span>
+                        <span className="text-xs text-[#E4E4E7] opacity-80 font-normal">(Pegar en el hilo)</span>
                       </label>
                       <button
                         type="button"
                         onClick={() => copyToClipboard(getPost2Text(selectedCause.id, diffLocale), 'post2')}
-                        className="text-xs text-[#D4AF37] hover:underline flex items-center gap-1 cursor-pointer font-semibold"
+                        className="text-xs sm:text-sm text-[#E5C158] hover:underline flex items-center gap-1 cursor-pointer font-semibold"
                       >
                         {copiedAction === 'post2' ? <Check size={13} /> : <Copy size={13} />}
                         <span>{copiedAction === 'post2' ? '¡Copiado!' : 'Copiar Post 2'}</span>
                       </button>
                     </div>
-                    <div className="p-3.5 rounded-xl bg-[#121214] border border-zinc-800 text-xs text-zinc-300 font-sans leading-relaxed select-all">
+                    <div className="p-3.5 rounded-xl bg-[#121214] border border-zinc-800 text-xs sm:text-sm text-[#E4E4E7] font-sans leading-relaxed select-all">
                       {getPost2Text(selectedCause.id, diffLocale)}
                     </div>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-12 text-center text-zinc-400 text-sm">
+              <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-12 text-center text-[#E4E4E7] text-sm">
                 No hay intenciones registradas para difundir.
               </div>
             )}
@@ -1732,19 +1732,19 @@ export default function BunkerAdminPage() {
             <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-3 flex-wrap flex-1">
                 <div className="relative flex-1 min-w-[220px]">
-                  <Search size={15} className="absolute left-3.5 top-3 text-zinc-500" />
+                  <Search size={15} className="absolute left-3.5 top-3 text-[#E4E4E7]" />
                   <input
                     type="text"
                     value={moderationSearch}
                     onChange={(e) => setModerationSearch(e.target.value)}
                     placeholder="Buscar por título, contenido o autor..."
-                    className="w-full bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl pl-9 pr-8 py-2 text-xs outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl pl-9 pr-8 py-2 text-sm outline-none focus:border-[#D4AF37]"
                   />
                   {moderationSearch && (
                     <button
                       type="button"
                       onClick={() => setModerationSearch('')}
-                      className="absolute right-2.5 top-2.5 text-zinc-500 hover:text-white p-0.5 cursor-pointer"
+                      className="absolute right-2.5 top-2.5 text-[#E4E4E7] hover:text-white p-0.5 cursor-pointer"
                       title="Limpiar búsqueda"
                     >
                       <X size={13} />
@@ -1755,7 +1755,7 @@ export default function BunkerAdminPage() {
                 <select
                   value={moderationCatFilter}
                   onChange={(e) => setModerationCatFilter(e.target.value)}
-                  className="bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl px-3 py-2 text-xs outline-none focus:border-[#D4AF37]"
+                  className="bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl px-3 py-2 text-sm outline-none focus:border-[#D4AF37]"
                 >
                   <option value="all">Todas las categorías</option>
                   <option value="flagged">⚠️ En Revisión Humana (Reportadas)</option>
@@ -1767,7 +1767,7 @@ export default function BunkerAdminPage() {
                 </select>
               </div>
 
-              <div className="text-xs text-zinc-400">
+              <div className="text-xs sm:text-sm text-[#E4E4E7]">
                 Mostrando {filteredModerationIntentions.length} de {intentions.length} intenciones
               </div>
             </div>
@@ -1789,15 +1789,15 @@ export default function BunkerAdminPage() {
                   <div className="space-y-1.5 flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
                       {item.is_global_cause && (
-                        <span className="text-[10px] font-bold uppercase tracking-wider bg-[#D4AF37] text-black px-2 py-0.5 rounded-full">
+                        <span className="text-xs font-bold uppercase tracking-wider bg-[#D4AF37] text-[#111113] px-2.5 py-0.5 rounded-full">
                           Causa Oficial
                         </span>
                       )}
-                      <span className="text-[10px] font-semibold uppercase tracking-wider bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full">
+                      <span className="text-xs font-semibold uppercase tracking-wider bg-zinc-800 text-[#F4F4F5] px-2.5 py-0.5 rounded-full">
                         {CATEGORY_LABELS[item.category_key || ''] || item.category_key}
                       </span>
-                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                        item.is_public ? 'bg-emerald-950/60 text-emerald-400 border border-emerald-800/40' : 'bg-zinc-800 text-zinc-500'
+                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                        item.is_public ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-800/40' : 'bg-zinc-800 text-[#E4E4E7]'
                       }`}>
                         {item.is_public ? 'Pública' : 'Oculta'}
                       </span>
@@ -1806,25 +1806,25 @@ export default function BunkerAdminPage() {
                         const isFlagged = tJson?.moderation_status === 'flagged' || Number(tJson?.reports_count) >= 3;
                         if (!isFlagged) return null;
                         return (
-                          <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded-full flex items-center gap-1">
+                          <span className="text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-200 border border-amber-500/40 px-2.5 py-0.5 rounded-full flex items-center gap-1">
                             <span>⚠️ Revisión Humana ({Number(tJson?.reports_count) || 3} rep.)</span>
                           </span>
                         );
                       })()}
-                      <span className="text-xs text-zinc-500">
+                      <span className="text-xs sm:text-sm text-[#E4E4E7]">
                         {new Date(item.created_at).toLocaleDateString()}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-serif font-bold text-[#F4F4F5] truncate">
+                    <h3 className="text-base font-serif font-bold text-[#F4F4F5] break-words">
                       <SearchHighlight text={item.title || ''} query={moderationSearch} />
                     </h3>
 
-                    <p className="text-xs text-zinc-400 line-clamp-2">
+                    <p className="text-sm text-[#E4E4E7] line-clamp-2 leading-relaxed">
                       <SearchHighlight text={item.description || ''} query={moderationSearch} />
                     </p>
 
-                    <div className="flex items-center gap-4 text-xs text-zinc-500 pt-1">
+                    <div className="flex items-center gap-4 text-xs sm:text-sm text-[#E4E4E7] pt-1">
                       <span>🙏 {item.prayers_count || 0} oraciones</span>
                       <span>🕯️ {item.candles_count || 0} cirios</span>
                       {item.author && <span>Por: {item.author}</span>}
@@ -1890,7 +1890,7 @@ export default function BunkerAdminPage() {
                   <Key size={20} className="text-[#D4AF37]" />
                   <span>Emisión Solemne de Llaves de Custodia</span>
                 </h2>
-                <p className="text-xs text-zinc-400 mt-1 max-w-xl">
+                <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1 max-w-xl leading-relaxed">
                   Genera llaves oficiales para sacerdotes de parroquia o bienhechores del santuario para responder formalmente desde buzon@lumenpax.org.
                 </p>
               </div>
@@ -1908,19 +1908,19 @@ export default function BunkerAdminPage() {
                   <button
                     type="button"
                     disabled={isGeneratingKey}
-                    onClick={() => handleGenerateKey('pastor')}
+                    onClick={() => handleGenerateKey('parish')}
                     className="bg-[#121214] hover:bg-black/60 border-2 border-[#D4AF37] rounded-2xl p-6 text-left transition-all cursor-pointer group shadow-xl"
                   >
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-3xl">⛪</span>
-                      <span className="text-xs font-bold uppercase bg-[#D4AF37] text-black px-3 py-1 rounded-full shadow-sm">
+                      <span className="text-xs font-bold uppercase bg-[#D4AF37] text-[#111113] px-3 py-1 rounded-full shadow-sm">
                         50 Llaves Parroquiales
                       </span>
                     </div>
                     <div className="font-serif font-bold text-lg text-[#F4F4F5] group-hover:text-[#D4AF37] transition-colors">
                       + Generar Llave Parroquial (Sacerdote — 50 llaves)
                     </div>
-                    <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#E4E4E7] mt-2 leading-relaxed">
                       Emite una llave oficial `PARROQ-XXXX-XXXX` para párrocos, vicarios o sacerdotes. Concede 50 llaves de acompañamiento para feligreses y enfermos de su comunidad con reciclaje automático por inactividad tras 21 días.
                     </p>
                   </button>
@@ -1931,12 +1931,12 @@ export default function BunkerAdminPage() {
               <div className="space-y-3 pt-6 border-t border-zinc-800">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-zinc-500" />
-                    <h3 className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
+                    <span className="w-2 h-2 rounded-full bg-zinc-400" />
+                    <h3 className="text-xs font-bold text-[#E4E4E7] uppercase tracking-wider">
                       Emisión Manual de Cortesía / Mecenazgo Especial (15 llaves)
                     </h3>
                   </div>
-                  <span className="text-[11px] text-[#D4AF37]/80 font-medium">
+                  <span className="text-xs text-[#E5C158] font-medium">
                     ⚡ Los Custodios regulares se activan automáticamente vía Webhook al confirmarse su pago de $10 USD.
                   </span>
                 </div>
@@ -1950,14 +1950,14 @@ export default function BunkerAdminPage() {
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-2xl">👑</span>
-                      <span className="text-[10px] font-bold uppercase bg-[#D4AF37]/20 text-[#D4AF37] px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+                      <span className="text-xs font-bold uppercase bg-[#D4AF37]/20 text-[#E5C158] px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
                         15 Llaves de Acompañamiento
                       </span>
                     </div>
                     <div className="font-serif font-bold text-base text-[#F4F4F5] group-hover:text-[#D4AF37] transition-colors">
                       + Emitir Llave de Custodio Titular (Cortesía Especial)
                     </div>
-                    <p className="text-xs text-zinc-400 mt-1">
+                    <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1 leading-relaxed">
                       Uso excepcional para bienhechores de cortesía manual o donaciones directas. Emite `LUMEN-XXXX-XXXX` con 15 llaves (Plan Único: 5 familiares fijas + 10 rotativas de 45 días).
                     </p>
                   </button>
@@ -1969,13 +1969,13 @@ export default function BunkerAdminPage() {
                 <div className="bg-[#121214] border-2 border-[#D4AF37] rounded-2xl p-6 space-y-5 animate-in fade-in slide-in-from-top-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-zinc-800 pb-4">
                     <div>
-                      <div className="text-[10px] uppercase font-bold text-[#D4AF37] tracking-wider">
+                      <div className="text-xs uppercase font-bold text-[#E5C158] tracking-wider">
                         Llave Oficial Emitida
                       </div>
                       <div className="font-mono text-2xl font-bold text-[#F4F4F5] mt-1 select-all">
                         {generatedKeyResult.key}
                       </div>
-                      <div className="text-xs text-zinc-400 mt-0.5">
+                      <div className="text-xs text-[#E4E4E7] mt-0.5">
                         Rol: {generatedKeyResult.role} • {generatedKeyResult.max_keys} llaves de acompañamiento
                       </div>
                     </div>
@@ -2002,10 +2002,10 @@ export default function BunkerAdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider mb-2">
                       Plantilla Oficial para buzon@lumenpax.org
                     </label>
-                    <pre className="p-4 rounded-xl bg-black/60 border border-zinc-800 text-xs font-sans text-zinc-300 whitespace-pre-wrap leading-relaxed select-all">
+                    <pre className="p-4 rounded-xl bg-black/60 border border-zinc-800 text-xs font-sans text-[#E4E4E7] whitespace-pre-wrap leading-relaxed select-all">
                       {generatedKeyResult.emailTemplate}
                     </pre>
                   </div>
@@ -2027,8 +2027,8 @@ export default function BunkerAdminPage() {
                 onClick={() => setSubTabStation4('telemetria')}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   subTabStation4 === 'telemetria'
-                    ? 'bg-zinc-800 text-[#D4AF37] font-bold border border-[#D4AF37]/30'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-zinc-800 text-[#E5C158] font-bold border border-[#D4AF37]/30'
+                    : 'text-[#E4E4E7] hover:text-white'
                 }`}
               >
                 Telemetría Anónima & KPIs
@@ -2038,8 +2038,8 @@ export default function BunkerAdminPage() {
                 onClick={() => setSubTabStation4('santoral')}
                 className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   subTabStation4 === 'santoral'
-                    ? 'bg-zinc-800 text-[#D4AF37] font-bold border border-[#D4AF37]/30'
-                    : 'text-zinc-400 hover:text-white'
+                    ? 'bg-zinc-800 text-[#E5C158] font-bold border border-[#D4AF37]/30'
+                    : 'text-[#E4E4E7] hover:text-white'
                 }`}
               >
                 Catálogo del Santoral ({saints.length} Publicadas · {pendingSaints.length} Pendientes)
@@ -2056,7 +2056,7 @@ export default function BunkerAdminPage() {
                       <BarChart3 size={16} className="text-[#D4AF37]" />
                       <span>Telemetría y Métricas en Tiempo Real</span>
                     </h3>
-                    <p className="text-xs text-zinc-400 mt-0.5">
+                    <p className="text-xs text-[#E4E4E7] mt-0.5">
                       Contadores agregados anónimos de oración, cirios y custodios del Altar.
                     </p>
                   </div>
@@ -2091,7 +2091,7 @@ export default function BunkerAdminPage() {
                     <div className="text-2xl font-serif font-bold text-[#F4F4F5]">
                       {telemetry?.activeCandles.toLocaleString() || '0'}
                     </div>
-                    <div className="text-xs text-zinc-400 mt-0.5">Cirios Activos en Altar</div>
+                    <div className="text-xs text-[#E4E4E7] mt-0.5">Cirios Activos en Altar</div>
                   </div>
 
                   <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-5">
@@ -2099,7 +2099,7 @@ export default function BunkerAdminPage() {
                     <div className="text-2xl font-serif font-bold text-[#F4F4F5]">
                       {telemetry?.totalPrayers.toLocaleString() || '0'}
                     </div>
-                    <div className="text-xs text-zinc-400 mt-0.5">Oraciones Elevadas</div>
+                    <div className="text-xs text-[#E4E4E7] mt-0.5">Oraciones Elevadas</div>
                   </div>
 
                   <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-5">
@@ -2107,7 +2107,7 @@ export default function BunkerAdminPage() {
                     <div className="text-2xl font-serif font-bold text-[#F4F4F5]">
                       {telemetry?.activeCustodians.toLocaleString() || '0'}
                     </div>
-                    <div className="text-xs text-zinc-400 mt-0.5">Custodios Activos</div>
+                    <div className="text-xs text-[#E4E4E7] mt-0.5">Custodios Activos</div>
                   </div>
 
                   <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-5">
@@ -2115,7 +2115,7 @@ export default function BunkerAdminPage() {
                     <div className="text-2xl font-serif font-bold text-[#F4F4F5]">
                       {telemetry?.pastoralCustodians.toLocaleString() || '0'}
                     </div>
-                    <div className="text-xs text-zinc-400 mt-0.5">Parroquias / Sacerdotes</div>
+                    <div className="text-xs text-[#E4E4E7] mt-0.5">Parroquias / Sacerdotes</div>
                   </div>
                 </div>
 
@@ -2194,11 +2194,11 @@ export default function BunkerAdminPage() {
                       className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                         curationStationTab === 'pending'
                           ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 font-bold shadow-md'
-                          : 'text-zinc-400 hover:text-white'
+                          : 'text-[#E4E4E7] hover:text-white'
                       }`}
                     >
                       <span>🕵️ Pendientes de Curaduría</span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/30 text-amber-200 font-bold">
+                      <span className="px-2 py-0.5 rounded-full text-xs bg-amber-500/30 text-amber-200 font-bold">
                         {pendingCount}
                       </span>
                     </button>
@@ -2208,12 +2208,12 @@ export default function BunkerAdminPage() {
                       onClick={() => setCurationStationTab('published')}
                       className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                         curationStationTab === 'published'
-                          ? 'bg-[#D4AF37] text-black font-bold shadow-md'
-                          : 'text-zinc-400 hover:text-white'
+                          ? 'bg-[#D4AF37] text-[#111113] font-bold shadow-md'
+                          : 'text-[#E4E4E7] hover:text-white'
                       }`}
                     >
                       <span>✅ Publicados en la PWA</span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-black/30 font-bold">
+                      <span className="px-2 py-0.5 rounded-full text-xs bg-black/30 font-bold">
                         {publishedCount}
                       </span>
                     </button>
@@ -2224,11 +2224,11 @@ export default function BunkerAdminPage() {
                       className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                         curationStationTab === 'integrity'
                           ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 font-bold shadow-md'
-                          : 'text-zinc-400 hover:text-white'
+                          : 'text-[#E4E4E7] hover:text-white'
                       }`}
                     >
                       <span>🛡️ Auditoría de Integridad</span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/30 text-emerald-200 font-bold">
+                      <span className="px-2 py-0.5 rounded-full text-xs bg-emerald-500/30 text-emerald-200 font-bold">
                         {integrityCount}
                       </span>
                     </button>
@@ -2290,7 +2290,7 @@ export default function BunkerAdminPage() {
                       <div className="text-2xl font-serif font-bold text-emerald-300 mt-2">
                         {uniqueDatesCount >= 366 ? '366 / 366 (100%)' : `${uniqueDatesCount} / 366`}
                       </div>
-                      <div className="text-[11px] text-zinc-400 mt-1 flex items-center gap-1">
+                      <div className="text-xs text-[#E4E4E7] mt-1 flex items-center gap-1">
                         <CheckCircle2 size={12} className="text-emerald-400" />
                         <span>{uniqueDatesCount >= 366 ? 'Cobertura litúrgica anual completa' : 'Sincronizar para completar 366 días'}</span>
                       </div>
@@ -2298,24 +2298,24 @@ export default function BunkerAdminPage() {
 
                     <div className="bg-[#18181B] border border-[#D4AF37]/40 rounded-2xl p-4 shadow-sm relative overflow-hidden">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs uppercase tracking-wider text-[#D4AF37] font-bold">Retrato Oficial</span>
+                        <span className="text-xs uppercase tracking-wider text-[#E5C158] font-bold">Retrato Oficial</span>
                         <span className="text-base">🖼️</span>
                       </div>
                       <div className="text-2xl font-serif font-bold text-[#F4F4F5] mt-2">
-                        {saintsWithImageCount} <span className="text-xs text-zinc-500 font-normal">/ {totalSaintsCount}</span>
+                        {saintsWithImageCount} <span className="text-xs text-[#E4E4E7] font-normal">/ {totalSaintsCount}</span>
                       </div>
-                      <div className="text-[11px] text-zinc-400 mt-1">Arte sacro en Storage sacred_art</div>
+                      <div className="text-xs text-[#E4E4E7] mt-1">Arte sacro en Storage sacred_art</div>
                     </div>
 
                     <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-4 shadow-sm relative overflow-hidden">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs uppercase tracking-wider text-zinc-400 font-bold">Placeholder Digno</span>
+                        <span className="text-xs uppercase tracking-wider text-[#E4E4E7] font-bold">Placeholder Digno</span>
                         <span className="text-base">🕯️</span>
                       </div>
-                      <div className="text-2xl font-serif font-bold text-zinc-300 mt-2">
-                        {saintsPlaceholderCount} <span className="text-xs text-zinc-500 font-normal">/ {totalSaintsCount}</span>
+                      <div className="text-2xl font-serif font-bold text-[#F4F4F5] mt-2">
+                        {saintsPlaceholderCount} <span className="text-xs text-[#E4E4E7] font-normal">/ {totalSaintsCount}</span>
                       </div>
-                      <div className="text-[11px] text-zinc-500 mt-1">Iconografía canónica predeterminada</div>
+                      <div className="text-xs text-[#E4E4E7] mt-1">Iconografía canónica predeterminada</div>
                     </div>
 
                     <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-4 shadow-sm relative overflow-hidden">
@@ -2326,7 +2326,7 @@ export default function BunkerAdminPage() {
                       <div className="text-2xl font-serif font-bold text-emerald-400 mt-2">
                         0 Rotos
                       </div>
-                      <div className="text-[11px] text-zinc-400 mt-1 flex items-center gap-1">
+                      <div className="text-xs text-[#E4E4E7] mt-1 flex items-center gap-1">
                         <Check size={12} className="text-emerald-400" />
                         <span>Preflight activo contra 404 y bloqueos</span>
                       </div>
@@ -2339,10 +2339,10 @@ export default function BunkerAdminPage() {
                       <Shield size={16} className="text-[#D4AF37]" />
                     </div>
                     <div>
-                      <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-[#D4AF37]">
+                      <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-[#E5C158]">
                         Política de Curaduría de Arte Sacro
                       </h4>
-                      <p className="text-xs text-zinc-300 font-sans mt-1 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#F4F4F5] font-sans mt-1 leading-relaxed">
                         Subir exclusivamente retratos oficiales de canonización de la Santa Sede, iconos bizantinos históricos o grabados de dominio público de museos (Durero, Doré, Rijksmuseum). Prohibido el uso de ilustraciones sintéticas generadas por IA.
                       </p>
                     </div>
@@ -2352,7 +2352,7 @@ export default function BunkerAdminPage() {
                   <div className="p-4 rounded-2xl bg-[#18181B] border border-zinc-800 space-y-3">
                     <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
                       <div className="relative flex-1 max-w-lg">
-                        <Search size={15} className="absolute left-3.5 top-3 text-zinc-500" />
+                        <Search size={15} className="absolute left-3.5 top-3 text-[#E4E4E7]" />
                         <input
                           type="text"
                           value={saintsSearch}
@@ -2364,7 +2364,7 @@ export default function BunkerAdminPage() {
                           <button
                             type="button"
                             onClick={() => setSaintsSearch('')}
-                            className="absolute right-2.5 top-2.5 text-zinc-500 hover:text-white p-0.5 cursor-pointer"
+                            className="absolute right-2.5 top-2.5 text-[#E4E4E7] hover:text-white p-0.5 cursor-pointer"
                             title="Limpiar búsqueda"
                           >
                             <X size={13} />
@@ -2450,8 +2450,8 @@ export default function BunkerAdminPage() {
                           onClick={() => setSaintFilterStatus('all')}
                           className={`px-3 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                             saintFilterStatus === 'all'
-                              ? 'bg-[#D4AF37] text-black font-bold'
-                              : 'text-zinc-400 hover:text-white'
+                              ? 'bg-[#D4AF37] text-[#111113] font-bold'
+                              : 'text-[#E4E4E7] hover:text-white'
                           }`}
                         >
                           Todos ({totalSaintsCount})
@@ -2462,7 +2462,7 @@ export default function BunkerAdminPage() {
                           className={`px-3 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                             saintFilterStatus === 'missing'
                               ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold'
-                              : 'text-zinc-400 hover:text-white'
+                              : 'text-[#E4E4E7] hover:text-white'
                           }`}
                         >
                           Por Curar ({saintsPlaceholderCount})
@@ -2473,7 +2473,7 @@ export default function BunkerAdminPage() {
                           className={`px-3 py-1 rounded-lg font-medium transition-colors cursor-pointer ${
                             saintFilterStatus === 'withImage'
                               ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold'
-                              : 'text-zinc-400 hover:text-white'
+                              : 'text-[#E4E4E7] hover:text-white'
                           }`}
                         >
                           Con Imagen ({saintsWithImageCount})
@@ -2483,7 +2483,7 @@ export default function BunkerAdminPage() {
                       <select
                         value={saintFilterMonth}
                         onChange={(e) => setSaintFilterMonth(e.target.value)}
-                        className="bg-[#121214] border border-zinc-700 text-zinc-300 rounded-xl px-3 py-1.5 outline-none focus:border-[#D4AF37] cursor-pointer"
+                        className="bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl px-3 py-1.5 outline-none focus:border-[#D4AF37] cursor-pointer"
                       >
                         <option value="all">📅 Todos los Meses</option>
                         <option value="01">Enero (01)</option>
@@ -2503,7 +2503,7 @@ export default function BunkerAdminPage() {
                       <select
                         value={saintFilterCategory}
                         onChange={(e) => setSaintFilterCategory(e.target.value)}
-                        className="bg-[#121214] border border-zinc-700 text-zinc-300 rounded-xl px-3 py-1.5 outline-none focus:border-[#D4AF37] cursor-pointer"
+                        className="bg-[#121214] border border-zinc-700 text-[#F4F4F5] rounded-xl px-3 py-1.5 outline-none focus:border-[#D4AF37] cursor-pointer"
                       >
                         <option value="all">🏷️ Todas las Categorías</option>
                         <option value="mariana">Mariana</option>
@@ -2513,8 +2513,8 @@ export default function BunkerAdminPage() {
                         <option value="contemporaneo">Contemporáneo</option>
                       </select>
 
-                      <div className="ml-auto text-zinc-500 text-[11px]">
-                        Mostrando <span className="text-zinc-300 font-bold">{filteredAdminSaints.length}</span> devociones
+                      <div className="ml-auto text-[#E4E4E7] text-xs">
+                        Mostrando <span className="text-[#F4F4F5] font-bold">{filteredAdminSaints.length}</span> devociones
                       </div>
                     </div>
                   </div>
@@ -2547,7 +2547,7 @@ export default function BunkerAdminPage() {
                                 category={saint.category}
                                 className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
                               />
-                              <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-[10px] text-[#D4AF37] font-bold p-1 text-center">
+                              <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-xs text-[#E5C158] font-bold p-1 text-center">
                                 <Scissors size={14} className="mb-0.5" />
                                 <span>Ajustar</span>
                               </div>
@@ -2555,19 +2555,19 @@ export default function BunkerAdminPage() {
 
                             <div className="min-w-0 flex-1 space-y-1">
                               <div className="flex flex-wrap items-center gap-1.5">
-                                <span className="text-[10px] font-semibold uppercase bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full">
+                                <span className="text-xs font-semibold uppercase bg-zinc-800 text-[#E4E4E7] px-2.5 py-0.5 rounded-full">
                                   {saint.category} • {saint.feast_date}
                                 </span>
                                 {saint.is_published === false ? (
-                                  <span className="text-[9px] font-bold text-amber-300 bg-amber-950/70 border border-amber-600/60 px-1.5 py-0.2 rounded">
+                                  <span className="text-xs font-bold text-amber-300 bg-amber-950/70 border border-amber-600/60 px-2 py-0.5 rounded">
                                     🕵️ Pendiente
                                   </span>
                                 ) : isCustom ? (
-                                  <span className="text-[9px] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.2 rounded">
+                                  <span className="text-xs font-bold text-emerald-300 bg-emerald-950/60 border border-emerald-800/60 px-2 py-0.5 rounded">
                                     ✓ Publicada
                                   </span>
                                 ) : (
-                                  <span className="text-[9px] font-bold text-amber-400 bg-amber-950/60 border border-amber-800/60 px-1.5 py-0.2 rounded">
+                                  <span className="text-xs font-bold text-amber-300 bg-amber-950/60 border border-amber-800/60 px-2 py-0.5 rounded">
                                     Placeholder
                                   </span>
                                 )}
@@ -2580,22 +2580,22 @@ export default function BunkerAdminPage() {
                                         prev.includes(saint.id) ? prev.filter((id) => id !== saint.id) : [...prev, saint.id]
                                       );
                                     }}
-                                    className="ml-auto text-zinc-400 hover:text-white p-0.5 cursor-pointer"
+                                    className="ml-auto text-[#E4E4E7] hover:text-white p-0.5 cursor-pointer"
                                     title="Seleccionar para lote"
                                   >
                                     {selectedPendingBatchIds.includes(saint.id) ? (
                                       <CheckSquare size={16} className="text-[#D4AF37]" />
                                     ) : (
-                                      <Square size={16} className="text-zinc-500" />
+                                      <Square size={16} className="text-[#E4E4E7]" />
                                     )}
                                   </button>
                                 )}
                               </div>
-                              <h4 className="text-sm font-serif font-bold text-[#F4F4F5] truncate mt-1">
+                              <h4 className="text-sm font-serif font-bold text-[#F4F4F5] break-words mt-1">
                                 <SearchHighlight text={saint.title || formatSaintTitle(saint.canonical_name, locale)} query={saintsSearch} />
                               </h4>
                               {saint.patronage && (
-                                <p className="text-[11px] text-zinc-400 italic line-clamp-1 mt-0.5" title={saint.patronage}>
+                                <p className="text-xs text-[#E4E4E7] italic line-clamp-2 mt-0.5 leading-relaxed" title={saint.patronage}>
                                   {saint.patronage}
                                 </p>
                               )}
@@ -2604,7 +2604,7 @@ export default function BunkerAdminPage() {
                               <div className="flex flex-wrap items-center gap-1.5 pt-1">
                                 <label
                                   htmlFor={`upload-saint-${saint.id}`}
-                                  className="text-[11px] px-2.5 py-1 rounded-lg bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 text-[#D4AF37] border border-[#D4AF37]/60 transition-colors flex items-center gap-1 cursor-pointer font-bold shadow-sm"
+                                  className="text-xs px-2.5 py-1 rounded-lg bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 text-[#E5C158] border border-[#D4AF37]/60 transition-colors flex items-center gap-1 cursor-pointer font-bold shadow-sm"
                                   title="Subir archivo desde la memoria de tu computador y abrir el editor de encuadre 3:4"
                                 >
                                   <Upload size={12} />
@@ -2621,26 +2621,26 @@ export default function BunkerAdminPage() {
                                  <button
                                   type="button"
                                   onClick={() => handleSearchWikipedia(saint)}
-                                  className={`text-[11px] px-2.5 py-1 rounded-lg border transition-colors flex items-center gap-1 cursor-pointer font-medium ${
+                                  className={`text-xs px-2.5 py-1 rounded-lg border transition-colors flex items-center gap-1 cursor-pointer font-medium ${
                                     isWikiOpen
-                                      ? 'bg-[#D4AF37] text-black font-bold border-[#D4AF37]'
+                                      ? 'bg-[#D4AF37] text-[#111113] font-bold border-[#D4AF37]'
                                       : wikiItems.length > 0
-                                      ? 'bg-amber-950/50 text-[#D4AF37] border-[#D4AF37]/60 font-semibold'
-                                      : 'bg-[#121214] text-zinc-300 border-zinc-700 hover:border-[#D4AF37]'
+                                      ? 'bg-amber-950/50 text-[#E5C158] border-[#D4AF37]/60 font-semibold'
+                                      : 'bg-[#121214] text-[#F4F4F5] border-zinc-700 hover:border-[#D4AF37]'
                                   }`}
                                   title="Buscar y extraer retratos oficiales y pinturas sagradas en Wikipedia"
                                 >
-                                  <Search size={12} className={isWikiOpen ? 'text-black' : 'text-[#D4AF37]'} />
+                                  <Search size={12} className={isWikiOpen ? 'text-[#111113]' : 'text-[#D4AF37]'} />
                                   <span>{wikiItems.length > 0 ? `🏛️ Wikipedia (${wikiItems.length})` : '🔍 Buscar en Wikipedia'}</span>
                                 </button>
 
                                 <button
                                   type="button"
                                   onClick={() => handleOpenCropperForSaint(saint)}
-                                  className="text-[11px] px-2 py-1 rounded-lg bg-[#121214] text-zinc-300 border border-zinc-700 hover:border-[#D4AF37] transition-colors flex items-center gap-1 cursor-pointer"
+                                  className="text-xs px-2.5 py-1 rounded-lg bg-[#121214] text-[#F4F4F5] border border-zinc-700 hover:border-[#D4AF37] transition-colors flex items-center gap-1 cursor-pointer"
                                   title="Ajustar encuadre litúrgico, zoom y centrar rostro en proporción 3:4"
                                 >
-                                  <Scissors size={11} className="text-[#D4AF37]" />
+                                  <Scissors size={12} className="text-[#D4AF37]" />
                                   <span>✂️ Encuadrar 3:4</span>
                                 </button>
                               </div>
@@ -2650,18 +2650,18 @@ export default function BunkerAdminPage() {
                           {/* Cajón de Revisión de Imágenes Extraídas de Wikipedia */}
                           {isWikiOpen && (
                             <div className="p-3 rounded-xl bg-[#121214] border border-[#D4AF37]/40 space-y-2.5 shadow-inner">
-                              <div className="flex items-center justify-between text-[11px] text-zinc-400">
-                                <span className="font-bold text-[#D4AF37] flex items-center gap-1.5">
+                              <div className="flex items-center justify-between text-xs text-[#E4E4E7]">
+                                <span className="font-bold text-[#E5C158] flex items-center gap-1.5">
                                   <Sparkles size={12} />
                                   <span>Candidatos de Wikipedia para Revisión ({wikiItems.length}):</span>
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => setWikiSearchSaintId(null)}
-                                  className="text-zinc-500 hover:text-white p-0.5 cursor-pointer"
+                                  className="text-[#E4E4E7] hover:text-white p-0.5 cursor-pointer"
                                   title="Cerrar panel de candidatos"
                                 >
-                                  <X size={13} />
+                                  <X size={14} />
                                 </button>
                               </div>
 
@@ -2677,16 +2677,16 @@ export default function BunkerAdminPage() {
                                     if (e.key === 'Enter') handleSearchWikipedia(saint, wikiCustomQueries[saint.id]);
                                   }}
                                   placeholder="Ajustar término en Wikipedia (ej. advocación, apodo)..."
-                                  className="flex-1 bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-xs text-zinc-200 outline-none focus:border-[#D4AF37]"
+                                  className="flex-1 bg-zinc-900 border border-zinc-700 rounded-lg px-2 py-1 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                                 />
                                 <button
                                   type="button"
                                   onClick={() => handleSearchWikipedia(saint, wikiCustomQueries[saint.id])}
                                   disabled={wikiLoadingId === saint.id}
-                                  className="px-2.5 py-1 bg-[#D4AF37] text-black font-bold rounded-lg text-xs hover:bg-[#ebd074] transition-colors cursor-pointer shrink-0 disabled:opacity-50"
+                                  className="px-2.5 py-1 bg-[#D4AF37] text-[#111113] font-bold rounded-lg text-xs hover:bg-[#ebd074] transition-colors cursor-pointer shrink-0 disabled:opacity-50"
                                 >
                                   {wikiLoadingId === saint.id ? (
-                                    <RefreshCw size={11} className="animate-spin" />
+                                    <RefreshCw size={12} className="animate-spin" />
                                   ) : (
                                     'Buscar'
                                   )}
@@ -2694,7 +2694,7 @@ export default function BunkerAdminPage() {
                               </div>
 
                               {wikiLoadingId === saint.id ? (
-                                <div className="py-4 flex items-center justify-center text-zinc-400 text-xs gap-2">
+                                <div className="py-4 flex items-center justify-center text-[#E4E4E7] text-xs gap-2">
                                   <RefreshCw size={13} className="animate-spin text-[#D4AF37]" />
                                   <span>Extrayendo imágenes oficiales de Wikipedia...</span>
                                 </div>
@@ -2713,7 +2713,7 @@ export default function BunkerAdminPage() {
                                           className="w-full h-full object-cover"
                                         />
                                         {item.isLead && (
-                                          <span className="absolute top-1 left-1 bg-[#D4AF37] text-black text-[9px] font-bold px-1.5 py-0.5 rounded shadow">
+                                          <span className="absolute top-1 left-1 bg-[#D4AF37] text-[#111113] text-xs font-bold px-1.5 py-0.5 rounded shadow">
                                             ⭐ Principal
                                           </span>
                                         )}
@@ -2722,23 +2722,23 @@ export default function BunkerAdminPage() {
                                             href={item.articleUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="absolute top-1 right-1 bg-black/70 hover:bg-black text-zinc-300 hover:text-white p-1 rounded transition-colors"
+                                            className="absolute top-1 right-1 bg-black/70 hover:bg-black text-[#E4E4E7] hover:text-white p-1 rounded transition-colors"
                                             title="Ver artículo original en Wikipedia"
                                             onClick={(e) => e.stopPropagation()}
                                           >
-                                            <ExternalLink size={10} />
+                                            <ExternalLink size={12} />
                                           </a>
                                         )}
                                       </div>
 
                                       <div className="min-w-0">
                                         <div
-                                          className="text-[10px] font-semibold text-zinc-300 truncate"
+                                          className="text-xs font-semibold text-[#F4F4F5] truncate"
                                           title={item.title}
                                         >
                                           {item.title}
                                         </div>
-                                        <div className="text-[9px] text-zinc-500 uppercase tracking-wider truncate">
+                                        <div className="text-xs text-[#E4E4E7] uppercase tracking-wider truncate">
                                           {item.source === 'wikipedia_es'
                                             ? 'Wikipedia ES'
                                             : item.source === 'wikipedia_en'
@@ -2753,19 +2753,19 @@ export default function BunkerAdminPage() {
                                           type="button"
                                           onClick={() => handleApproveWikipediaImage(saint, item)}
                                           disabled={savingStatus[saint.id] === 'saving'}
-                                          className="flex-1 py-1 px-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] rounded-lg flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-sm disabled:opacity-50"
+                                          className="flex-1 py-1 px-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-lg flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-sm disabled:opacity-50"
                                           title="Aprobar y guardar directamente en Supabase Storage (recorte 3:4 con IA de rostro)"
                                         >
-                                          <Check size={11} />
+                                          <Check size={12} />
                                           <span>Aprobar</span>
                                         </button>
                                         <button
                                           type="button"
                                           onClick={() => handleOpenCropperForSaint(saint, item.url)}
-                                          className="py-1 px-1.5 bg-zinc-800 hover:bg-zinc-700 text-[#D4AF37] font-semibold text-[10px] rounded-lg border border-zinc-700 flex items-center justify-center gap-0.5 transition-colors cursor-pointer shrink-0"
+                                          className="py-1 px-1.5 bg-zinc-800 hover:bg-zinc-700 text-[#E5C158] font-semibold text-xs rounded-lg border border-zinc-700 flex items-center justify-center gap-0.5 transition-colors cursor-pointer shrink-0"
                                           title="Encuadrar y ajustar zoom manualmente"
                                         >
-                                          <Scissors size={10} />
+                                          <Scissors size={12} />
                                           <span>Encuadrar</span>
                                         </button>
                                       </div>
@@ -2773,7 +2773,7 @@ export default function BunkerAdminPage() {
                                   ))}
                                 </div>
                               ) : (
-                                <div className="text-[11px] text-zinc-500 py-2 text-center">
+                                <div className="text-xs text-[#E4E4E7] py-2 text-center leading-relaxed">
                                   No se hallaron imágenes directas. Prueba escribir otro nombre arriba (ej. nombre popular) o subir un archivo local.
                                 </div>
                               )}
@@ -2881,14 +2881,14 @@ export default function BunkerAdminPage() {
               <Globe size={18} className="text-[#D4AF37]" />
               <span>Registrar Intención del Santo Padre (15 Idiomas)</span>
             </DialogTitle>
-            <DialogDescription className="text-xs text-zinc-400">
+            <DialogDescription className="text-xs sm:text-sm text-[#E4E4E7] leading-relaxed">
               Registra una petición oficial de la Red Mundial de Oración del Papa León XIV o un llamado de urgencia pontificio (ej. Ángelus, X/Twitter), visible en todo el santuario y lista para difusión en 15 idiomas.
             </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleSaveNewGlobalCause} className="space-y-4 pt-2">
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1">
+              <label className="block text-xs font-semibold text-[#F4F4F5] mb-1">
                 Título Oficial (Español base) *
               </label>
               <input
@@ -2902,13 +2902,13 @@ export default function BunkerAdminPage() {
                   }));
                 }}
                 placeholder="Por la paz en las naciones en guerra..."
-                className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1">
+              <label className="block text-xs font-semibold text-[#F4F4F5] mb-1">
                 Descripción Breve (Español)
               </label>
               <textarea
@@ -2922,18 +2922,18 @@ export default function BunkerAdminPage() {
                 }}
                 placeholder="Motivo litúrgico y súplica comunitaria..."
                 rows={2}
-                className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1">
+              <label className="block text-xs font-semibold text-[#F4F4F5] mb-1">
                 Categoría Litúrgica Canónica
               </label>
               <select
                 value={newCauseCat}
                 onChange={(e) => setNewCauseCat(e.target.value)}
-                className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
               >
                 {Object.entries(CATEGORY_LABELS).map(([k, label]) => (
                   <option key={k} value={k}>
@@ -2946,7 +2946,7 @@ export default function BunkerAdminPage() {
             {/* Pestañas de Traducción Rápida */}
             <div className="pt-2 border-t border-zinc-800 space-y-3">
               <div className="flex flex-col gap-2">
-                <span className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">
+                <span className="text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider">
                   Traducciones de la Causa (15 Idiomas):
                 </span>
                 <div className="flex flex-wrap gap-1">
@@ -2956,7 +2956,7 @@ export default function BunkerAdminPage() {
                       type="button"
                       onClick={() => setNewCauseLangTab(code)}
                       className={`px-2 py-0.5 rounded text-xs transition-colors ${
-                        newCauseLangTab === code ? 'bg-[#D4AF37] text-black font-bold' : 'bg-zinc-800 text-zinc-400'
+                        newCauseLangTab === code ? 'bg-[#D4AF37] text-[#111113] font-bold' : 'bg-zinc-800 text-[#E4E4E7]'
                       }`}
                     >
                       {flag} {code.toUpperCase()}
@@ -2979,7 +2979,7 @@ export default function BunkerAdminPage() {
                     }))
                   }
                   placeholder={`Título traducido en ${newCauseLangTab.toUpperCase()}...`}
-                  className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                 />
               </div>
             </div>
@@ -2988,7 +2988,7 @@ export default function BunkerAdminPage() {
               <button
                 type="button"
                 onClick={() => setIsNewCauseOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs text-zinc-400 hover:text-white"
+                className="px-4 py-2 rounded-xl text-xs text-[#E4E4E7] hover:text-white"
               >
                 Cancelar
               </button>
@@ -3014,7 +3014,7 @@ export default function BunkerAdminPage() {
               <BookOpen size={18} className="text-[#D4AF37]" />
               <span>Nueva Devoción en el Catálogo</span>
             </DialogTitle>
-            <DialogDescription className="text-xs text-zinc-400">
+            <DialogDescription className="text-xs sm:text-sm text-[#E4E4E7] leading-relaxed">
               Registra una devoción sagrada en saints_catalog y sus traducciones oficiales.
             </DialogDescription>
           </DialogHeader>
@@ -3022,25 +3022,25 @@ export default function BunkerAdminPage() {
           <form onSubmit={handleSaveDevotion} className="space-y-4 pt-2">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Nombre Canónico *</label>
+                <label className="block text-xs font-semibold text-[#F4F4F5] mb-1">Nombre Canónico *</label>
                 <input
                   type="text"
                   value={devotionForm.canonical_name}
                   onChange={(e) => setDevotionForm((prev) => ({ ...prev, canonical_name: e.target.value }))}
                   placeholder="San Juan Bosco"
-                  className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Fecha Festividad (MM-DD) *</label>
+                <label className="block text-xs font-semibold text-[#F4F4F5] mb-1">Fecha Festividad (MM-DD) *</label>
                 <input
                   type="text"
                   value={devotionForm.feast_date}
                   onChange={(e) => setDevotionForm((prev) => ({ ...prev, feast_date: e.target.value }))}
                   placeholder="01-31"
-                  className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                   required
                 />
               </div>
@@ -3048,11 +3048,11 @@ export default function BunkerAdminPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Categoría</label>
+                <label className="block text-xs font-semibold text-[#F4F4F5] mb-1">Categoría</label>
                 <select
                   value={devotionForm.category}
                   onChange={(e) => setDevotionForm((prev) => ({ ...prev, category: e.target.value }))}
-                  className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                 >
                   <option value="mariana">Advocación Mariana</option>
                   <option value="apostol">Apóstol</option>
@@ -3063,15 +3063,15 @@ export default function BunkerAdminPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">URL de Imagen</label>
+                <label className="block text-xs font-semibold text-[#F4F4F5] mb-1">URL de Imagen</label>
                 <input
                   type="url"
                   value={devotionForm.image_url}
                   onChange={(e) => setDevotionForm((prev) => ({ ...prev, image_url: e.target.value }))}
                   placeholder="https://..."
-                  className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                 />
-                <p className="text-[10px] text-zinc-400 mt-1 italic leading-tight">
+                <p className="text-xs text-[#E4E4E7] mt-1 italic leading-relaxed">
                   Política de Curaduría: Subir exclusivamente retratos oficiales de canonización de la Santa Sede, iconos bizantinos históricos o grabados de dominio público de museos (Durero, Doré, Rijksmuseum). Prohibido el uso de ilustraciones sintéticas generadas por IA.
                 </p>
               </div>
@@ -3080,7 +3080,7 @@ export default function BunkerAdminPage() {
             {/* Pestañas de idioma para la devoción */}
             <div className="pt-2 border-t border-zinc-800 space-y-2">
               <div className="flex flex-col gap-2">
-                <span className="text-xs font-semibold text-zinc-400 uppercase">Textos Litúrgicos (15 Idiomas):</span>
+                <span className="text-xs font-semibold text-[#E4E4E7] uppercase">Textos Litúrgicos (15 Idiomas):</span>
                 <div className="flex flex-wrap gap-1">
                   {SUPPORTED_LOCALES.map(({ code, flag }) => (
                     <button
@@ -3088,7 +3088,7 @@ export default function BunkerAdminPage() {
                       type="button"
                       onClick={() => setDevotionLangTab(code)}
                       className={`px-2 py-0.5 rounded text-xs transition-colors ${
-                        devotionLangTab === code ? 'bg-[#D4AF37] text-black font-bold' : 'bg-zinc-800 text-zinc-400'
+                        devotionLangTab === code ? 'bg-[#D4AF37] text-[#111113] font-bold' : 'bg-zinc-800 text-[#E4E4E7]'
                       }`}
                     >
                       {flag} {code.toUpperCase()}
@@ -3113,7 +3113,7 @@ export default function BunkerAdminPage() {
                   }))
                 }
                 placeholder={`Título devocional en ${devotionLangTab.toUpperCase()}...`}
-                className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3.5 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3.5 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
               />
             </div>
 
@@ -3127,7 +3127,7 @@ export default function BunkerAdminPage() {
               <button
                 type="button"
                 onClick={() => setIsSaintDialogOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs text-zinc-400 hover:text-white"
+                className="px-4 py-2 rounded-xl text-xs text-[#E4E4E7] hover:text-white"
               >
                 Cancelar
               </button>
@@ -3153,7 +3153,7 @@ export default function BunkerAdminPage() {
               <Languages size={18} className="text-[#D4AF37]" />
               <span>Traducción: {selectedSaintForTrans?.canonical_name}</span>
             </DialogTitle>
-            <DialogDescription className="text-xs text-zinc-400">
+            <DialogDescription className="text-xs sm:text-sm text-[#E4E4E7] leading-relaxed">
               Edita el título, patronazgo, biografía y oración oficial en el idioma seleccionado.
             </DialogDescription>
           </DialogHeader>
@@ -3170,7 +3170,7 @@ export default function BunkerAdminPage() {
                     }
                   }}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1 ${
-                    transLang === code ? 'bg-[#D4AF37] text-black font-bold' : 'text-zinc-400 hover:text-white'
+                    transLang === code ? 'bg-[#D4AF37] text-[#111113] font-bold' : 'text-[#E4E4E7] hover:text-white'
                   }`}
                 >
                   <span>{flag}</span>
@@ -3180,50 +3180,50 @@ export default function BunkerAdminPage() {
             </div>
 
             {transLoading ? (
-              <div className="py-8 text-center text-zinc-500 text-xs flex items-center justify-center gap-2">
+              <div className="py-8 text-center text-[#E4E4E7] text-sm flex items-center justify-center gap-2">
                 <RefreshCw size={14} className="animate-spin text-[#D4AF37]" />
                 <span>Cargando traducción...</span>
               </div>
             ) : (
               <>
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-1">Título Traducido *</label>
+                  <label className="block text-xs font-semibold text-[#F4F4F5] mb-1">Título Traducido *</label>
                   <input
                     type="text"
                     value={transTitle}
                     onChange={(e) => setTransTitle(e.target.value)}
-                    className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-1">Patronazgo / Advocación</label>
+                  <label className="block text-xs font-semibold text-[#F4F4F5] mb-1">Patronazgo / Advocación</label>
                   <input
                     type="text"
                     value={transPatronage}
                     onChange={(e) => setTransPatronage(e.target.value)}
-                    className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-1">Biografía / Semblanza</label>
+                  <label className="block text-xs font-semibold text-[#F4F4F5] mb-1">Biografía / Semblanza</label>
                   <textarea
                     value={transBio}
                     onChange={(e) => setTransBio(e.target.value)}
                     rows={3}
-                    className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-zinc-300 mb-1">Oración Litúrgica Oficial</label>
+                  <label className="block text-xs font-semibold text-[#F4F4F5] mb-1">Oración Litúrgica Oficial</label>
                   <textarea
                     value={transPrayer}
                     onChange={(e) => setTransPrayer(e.target.value)}
                     rows={3}
-                    className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#121214] border border-zinc-700 rounded-xl px-3 py-2 text-sm text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                   />
                 </div>
 
@@ -3231,7 +3231,7 @@ export default function BunkerAdminPage() {
                   <button
                     type="button"
                     onClick={() => setTransDialogOpen(false)}
-                    className="px-4 py-2 rounded-xl text-xs text-zinc-400 hover:text-white"
+                    className="px-4 py-2 rounded-xl text-xs text-[#E4E4E7] hover:text-white"
                   >
                     Cerrar
                   </button>

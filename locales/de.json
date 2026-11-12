@@ -37,7 +37,16 @@
     "capilla_share_telegram": "Über Telegram teilen",
     "capilla_share_system": "Auf dem Gerät teilen",
     "capilla_scan_qr_desc": "Scanne diesen QR-Code mit deinem Smartphone, um die Stille Kapelle mitzunehmen oder zu teilen.",
-    "capilla_share_message_template": "Ich lade dich in unsere Stille Gebetskapelle auf LumenPax ein: «{title}». Entzünde deine Kerze und lass uns gemeinsam beten: {url}"
+    "capilla_share_message_template": "Ich lade dich in unsere Stille Gebetskapelle auf LumenPax ein: «{title}». Entzünde deine Kerze und lass uns gemeinsam beten: {url}",
+    "candle_lit_title": "Kerze Entzündet",
+    "go_to_novena": "Zu meiner Novene gehen",
+    "gospel_of_day": "Tagesevangelium",
+    "learn_circles": "Gebetskreise entdecken",
+    "no_closed_circles": "Du gehörst noch keinem geschlossenen Kreis an.",
+    "no_personal_intentions": "Du hast noch keine persönlichen Anliegen gespeichert.",
+    "novena_started_title": "Novene Begonnen",
+    "tap_to_light": "Zum Entzünden tippen",
+    "cirio": "Kerze"
   },
   "Nav": {
     "altar": "Altar",
@@ -46,7 +55,10 @@
     "intercession": "Fürbitte",
     "saints": "Heiligenkalender",
     "settings": "Hüterschaft",
-    "custodians": "Hüterschaft"
+    "custodians": "Hüterschaft",
+    "desktop_nav_aria": "Desktop-Heiligtumsnavigation",
+    "mobile_nav_aria": "Mobile Navigation",
+    "local_stewardship": "Lokale Sicherung"
   },
   "Community": {
     "holy_father_intentions": "Aufrufe des Heiligen Vaters & des Heiligen Stuhls",
@@ -102,7 +114,8 @@
     "relay_share_msg": "Ich habe meine Kerze in unserer Gebetskapelle entzündet: „{title}“. Bete mit und entzünde deine Kerze auf {url}",
     "grace_declared_msg": "✨ Gebetserhörung! Wir danken Gott, dass Er unser Gebet in der Kapelle erhört hat: „{title}“. Zeugnis auf {url}",
     "declare_grace_action": "✨ Gebetserhörung / Danksagung verkünden",
-    "candle_lit_by": "Kerze entzündet von"
+    "candle_lit_by": "Kerze entzündet von",
+    "relay_btn": "Staffel"
   },
   "Categories": {
     "church_mission": "Für die Kirche, Priester und Bischöfe",
@@ -166,7 +179,9 @@
     "filter_studies": "Studium & Seelenfrieden",
     "filter_causes": "Aussichtslose Anliegen",
     "continue_reading": "Dort fortsetzen, wo du aufgehört hast",
-    "report_saint_fix": "Fehlt der Patron deiner Gemeinde oder ist ein Detail zu korrigieren? Teile es uns hier mit"
+    "report_saint_fix": "Fehlt der Patron deiner Gemeinde oder ist ein Detail zu korrigieren? Teile es uns hier mit",
+    "faq_section_title": "Häufige Fragen & Kanonische Antworten",
+    "report_mailto_subject": "LumenPax · Korrektur im Heiligenkalender"
   },
   "Custody": {
     "title": "Hüterschaft & Sostenimiento",
@@ -269,7 +284,30 @@
     "play_choral": "Rosenkranz mit Chor-Audio abspielen",
     "pause_choral": "Chor-Audio anhalten",
     "lockscreen_caption": "Kontinuierliche Begleitung aktiv: Du kannst dein Telefon sperren oder in die Tasche stecken; das Gebet und das Weiterrücken der Perlen werden ohne Unterbrechung fortgesetzt.",
-    "recollection_tip": "Tipp für dein Gebet: Wir empfehlen, Benachrichtigungen stummzuschalten oder den Modus «Nicht stören» deines Telefons zu aktivieren, um deine innere Einkehr zu bewahren."
+    "recollection_tip": "Tipp für dein Gebet: Wir empfehlen, Benachrichtigungen stummzuschalten oder den Modus «Nicht stören» deines Telefons zu aktivieren, um deine innere Einkehr zu bewahren.",
+    "prayer_type": "Gebetsart",
+    "prayer_settings": "Gebetseinstellungen",
+    "hispano": "Hispanisch",
+    "romano": "Römisch",
+    "beads_mode": "Perlen",
+    "guided_mode": "Geführt",
+    "decade_of_5": "Gesätz {current} von 5",
+    "rosary_tradition": "Rosenkranz-Tradition",
+    "font_size": "Schriftgröße",
+    "resume_prompt": "Du hast einen laufenden Rosenkranz. Möchtest du dort fortfahren, wo du aufgehört hast?",
+    "resume_btn": "Dort fortfahren",
+    "restart_btn": "Neu starten",
+    "novena_day_of_9": "Novene zu {name} · Tag {day} von 9",
+    "bead_count": "Perle {current}/10",
+    "pause_btn": "Pause",
+    "audio_btn": "Audio",
+    "next_btn": "Weiter",
+    "mystery_of_5": "Geheimnis {current} von 5",
+    "step_x_of_y": "Schritt {current} / {total}",
+    "continue_novena_btn": "Weiter zum Novenengebet",
+    "close_guide": "Anleitung schließen",
+    "completion_quote_1": "Der Rosenkranz ist das Gebet, das mein Leben stets begleitet; er ist auch das Gebet der Einfachen und der Heiligen... er ist das Gebet meines Herzens.",
+    "completion_quote_2": "Gebt mir eine Armee, die den Rosenkranz betet, und ich werde die Welt erobern."
   },
   "Calendar": {
     "add_reminder_9days": "🔔 App-Erinnerung aktivieren (9 Tage)",
@@ -300,7 +338,30 @@
     "pray_today": "Heute beten →",
     "day_completed": "✓ Tag {day} in Frieden vollendet",
     "permission_granted": "Erinnerung in Frieden aktiviert! Wir begleiten dich jeden Tag.",
-    "pending_commitment": "Ausstehende Gebetsverpflichtung für heute"
+    "pending_commitment": "Ausstehende Gebetsverpflichtung für heute",
+    "rule_title": "Meine Gebetsregel",
+    "rule_subtitle": "Richte deine Morgenerinnerungen, aktive Vorsätze und das Nachtgebet ein.",
+    "iphone_notice": "Auf dem iPhone (Safari): Füge LumenPax über Teilen zum Home-Bildschirm hinzu, um Hinweise auf dem Sperrbildschirm zu erhalten.",
+    "test_sent": "Hinweis gesendet!",
+    "ready_btn": "Fertig",
+    "test_notif_title": "LumenPax — Meine Gebetsregel",
+    "test_notif_body": "Deine Gebetsregel ist aktiv und im Frieden. Gott segne dich!",
+    "morning_card_title": "☀️ Beim Erwachen (Morgengebet)",
+    "morning_card_desc": "Weihe dem Herrn den Beginn deines Tages, bevor du deine Arbeit aufnimmst.",
+    "active_state": "Aktiv",
+    "inactive_state": "Inaktiv",
+    "time_label": "Uhrzeit:",
+    "export_ics_btn": ".ics exportieren (Morgengebet)",
+    "export_ics_done": "Exportiert (.ics)",
+    "commitments_card_title": "🕯️ Aktive Vorsätze (Rosenkranz & Novenen)",
+    "commitments_card_desc": "Täglicher Vorsatz zum Heiligen Rosenkranz und automatische Begleitung deiner 9-Tage-Novenen.",
+    "active_novena_progress": "Aktive Novene: Tag {day} von {total} ({title})",
+    "rosary_in_progress": "Heiliger Rosenkranz im Gange: Geheimnis {mystery} von 5",
+    "alert_time_label": "Erinnerungszeit:",
+    "go_to_daily_prayer": "Zum Tagesgebet gehen",
+    "evening_card_title": "🌙 Zur Nachtruhe (Nachtgebet)",
+    "evening_card_desc": "Kurze Gewissenserforschung, Danksagung und ruhige Hingabe des Tages.",
+    "open_night_prayer": "Nachtgebet öffnen →"
   },
   "Devocionario": {
     "morning_title": "Morgengebet",
@@ -327,7 +388,21 @@
     "altar_devotions_title": "Meine Altar-Andachten",
     "altar_devotions_subtitle": "Deine zwei geweihten Andachten aus dem persönlichen Triptychon deines Altars.",
     "patron_saint_label": "Schutzpatron",
-    "marian_devotion_label": "Marianische Andacht"
+    "marian_devotion_label": "Marianische Andacht",
+    "altar_btn": "Altar",
+    "save_routine": "Routine Speichern",
+    "customize_routine": "Gebetsroutine Anpassen",
+    "choral_accompanied_mode": "Begleiteter Chormodus",
+    "know_custody": "Über die Obhut erfahren",
+    "font_size_label": "Schriftgröße:",
+    "prayer_lang_label": "Gebetssprache:",
+    "latin_badge": "LATEIN",
+    "psalms_refuge_title": "5 Psalmen des Trostes, der Zuflucht & des Schutzes",
+    "liturgical_antiphon": "Liturgische Antiphon",
+    "conclude_psalms": "Zufluchtspsalmen Abschließen",
+    "conclude_liturgy": "Liturgisches Gebet Abschließen",
+    "back_to_altar": "Zurück zum Altar",
+    "explore_saints_link": "Weitere Gebete im Heiligenkalender entdecken →"
   },
   "Legal": {
     "title": "Bedingungen, Datenschutz & Hüterschaft",
@@ -371,7 +446,10 @@
     "stewardship_p4_title": "Universeller freier Zugang:",
     "stewardship_p4_desc": "Der Zugang zum Altar, zum vollständigen Heiligen Rosenkranz mit Chorbegleitung, zum dynamischen Heiligenkalender, zu den Katechismusgebeten und zu den Gemeinschaftsanliegen ist und bleibt für jeden Gläubigen weltweit zu 100% kostenlos und ohne wirtschaftliche Schranken.",
     "terms_p5_title": "Geistiges Eigentum und Sakrale Kunst:",
-    "terms_p5_desc": "Die sakrale Kunst, der Quellcode und die choralen Tonspuren sind Eigentum des Projekts oder werden unter kanonischen Lizenzen sowie Gemeinfreiheit mit gebührendem Respekt vor ihrer Würde verwendet."
+    "terms_p5_desc": "Die sakrale Kunst, der Quellcode und die choralen Tonspuren sind Eigentum des Projekts oder werden unter kanonischen Lizenzen sowie Gemeinfreiheit mit gebührendem Respekt vor ihrer Würde verwendet.",
+    "header_subtitle": "LumenPax — Liturgische Transparenz",
+    "terms_community_title": "Gemeinschaftliche Sorge um den Frieden des Heiligtums:",
+    "terms_community_desc": "Um die Andacht der Gläubigen zu schützen, verfügt jede öffentliche Karte über eine dezente Melde-Schaltfläche (⚑ Melden). Erhält ein Anliegen 3 Meldungen, wird es vorsorglich von der öffentlichen Pinnwand verborgen, bis es vom zentralen Verwaltungsteam geprüft wird."
   },
   "Settings": {
     "theme": "Licht & Schatten",
@@ -385,6 +463,89 @@
     "sync_modal_badge": "LumenPax • Synchronisation Ohne Konto",
     "retreat_mode_title": "Klausurmodus & Lokale Zuflucht",
     "retreat_fullscreen_btn": "Klausurmodus",
-    "retreat_fullscreen_exit": "Klausurmodus Beenden"
+    "retreat_fullscreen_exit": "Klausurmodus Beenden",
+    "modal_title": "Sprache & Altar-Umgebung",
+    "language_subtitle": "Übersetzt die Oberfläche (15 Sprachen) und den liturgischen Latein-Umschalter",
+    "live_15_badge": "15 lebende Sprachen",
+    "latin_liturgical_badge": "Liturgisches Latein",
+    "lang_interface_title": "Sprache des Heiligtums",
+    "lang_interface_subtitle": "Oberfläche und Gebete in 15 Sprachen",
+    "lang_interface_notice": "Wähle die Sprache für die gesamte App, Schaltflächen, Evangelium, Rosenkranz und Gebetbuch.",
+    "lang_latin_info": "Das Kirchenlatein wird im Heiligen Rosenkranz und Gebetbuch über den Schalter LITURGIE / LATEIN aktiviert und bewahrt die heiligen Originaltexte.",
+    "parish_role_badge": "Priesterlicher Dienst • Pfarrschlüssel",
+    "custodian_role_badge": "Altar in Aktiver Obhut",
+    "guest_role_badge": "Altar in Pfarrgemeinschaft",
+    "unlinked_success": "Altar auf diesem Gerät vom Schlüssel getrennt."
+  },
+  "Accessibility": {
+    "close_dialog": "Dialog schließen"
+  },
+  "Search": {
+    "searching": "Suche...",
+    "result_singular": "Ergebnis",
+    "result_plural": "Ergebnisse",
+    "clear": "Löschen",
+    "clear_title": "Suche und Filter löschen"
+  },
+  "Share": {
+    "share_cause": "Anliegen Teilen",
+    "default_fallback_message": "Schließe dich unserem Gebet auf LumenPax an — Dem Katholischen Digitalen Heiligtum.",
+    "copied": "Kopiert",
+    "copy": "Kopieren",
+    "qr_subtitle_default": "Mit der Handykamera scannen oder für deine Pfarrgemeinde ausdrucken",
+    "qr_badge_default": "LumenPax • Liturgischer Code",
+    "qr_generating": "QR wird erstellt...",
+    "qr_copy_title": "Link kopieren",
+    "qr_download_svg": "SVG herunterladen",
+    "qr_print_poster": "Plakat Drucken"
+  },
+  "Confession": {
+    "badge": "Sakrament der Vergebung",
+    "tab_commandments": "10 Gebote",
+    "tab_steps": "Die 5 Schritte",
+    "tab_contrition": "Reuegebet",
+    "instruction": "Tippe jeden erkannten Punkt an, um dich vor dem Beichtvater daran zu erinnern:",
+    "clear_selection": "Auswahl löschen",
+    "pray_contrition_btn": "Das Reuegebet beten",
+    "close_aria": "Beichtvorbereitung schließen"
+  },
+  "Liturgy": {
+    "title": "Liturgischer Kalender",
+    "optional_memorial": "Nichtgebotener Gedenktag:",
+    "week_label": "Woche",
+    "liturgical_color": "Liturgische Farbe",
+    "live_liturgy_title": "Die Liturgie auf LumenPax leben",
+    "synced_note": "Synchronisiert mit dem Römischen Kalender der katholischen Weltkirche.",
+    "close_btn": "Amen • Schließen"
+  },
+  "DailyStatus": {
+    "word_of_god_pause": "WORT GOTTES • PAUSE DES FRIEDENS",
+    "gospel_of_day_header": "TAGESEVANGELIUM",
+    "word_and_life": "WORT UND LEBEN HEUTE",
+    "jaculatory_header": "STOSSGEBET • INVOCATIO",
+    "language_label": "SPRACHE",
+    "active_vigil_header": "MEINE AKTIVE WACHE • ALTARLICHT",
+    "constant_prayer_for": "IM BESTÄNDIGEN GEBET FÜR:",
+    "vigil_peace_home": "WACHE UND FRIEDEN IM HEIM",
+    "prayer_chain_communion": "GEBETSKETTE • KATHOLISCHE GEMEINSCHAFT",
+    "no_prayer_forgotten": "KEIN GEBET GERÄT IN VERGESSENHEIT",
+    "pray_today_btn": "HEUTE BETEN",
+    "share_error": "Direktes Teilen fehlgeschlagen; bitte lade das Bild herunter."
+  },
+  "Invitation": {
+    "meta_title": "Brüderliche Einladung zur Obhut | LumenPax",
+    "meta_description": "Du wurdest eingeladen, deinen persönlichen katholischen Altar ohne Konto vollständig zu nutzen.",
+    "badge": "Brüderliche Einladung",
+    "hero_title": "Ein nahestehender Mensch möchte das Licht dieses Altars mit dir teilen",
+    "hero_subtitle": "Du hast einen Obhutsschlüssel erhalten, um in Stille ohne Werbung und Ablenkung zu beten.",
+    "no_account_note": "Ohne Konten oder Passwörter. Alles bleibt auf deinem Gerät.",
+    "benefit_1": "Durchgehendes Chor-Audio & Kirchenlatein",
+    "benefit_2": "Ewiges Licht & geführte Novenen",
+    "benefit_3": "Hauskapellen & vollständiger Heiligenkalender",
+    "accept_btn": "Schlüssel Annehmen & Altar Betreten",
+    "invalid_or_expired": "Einladung ungültig oder abgelaufen. Du kannst das Heiligtum dennoch frei betreten.",
+    "redeeming": "Schlüssel wird auf diesem Altar aktiviert...",
+    "redeem_success": "Willkommen! Dein Altar ist nun in Gemeinschaft verbunden.",
+    "enter_sanctuary_btn": "Heiligtum Betreten"
   }
 }

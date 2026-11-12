@@ -254,7 +254,7 @@ export default function InstitutionalSignatureGenerator() {
             <Flame className="text-[#D4AF37]" size={20} />
             <span>Firma Institucional HTML ("Sello de Vigilia en Vivo")</span>
           </h3>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-[#E4E4E7] mt-0.5 leading-relaxed">
             Genera y copia la firma con formato enriquecido para tu cliente de correo oficial de @lumenpax.org en 15 idiomas.
           </p>
         </div>
@@ -279,7 +279,7 @@ export default function InstitutionalSignatureGenerator() {
       {/* Controles de Personalización */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">
+          <label className="block text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider mb-1">
             Nombre / Cargo en la Firma:
           </label>
           <input
@@ -287,18 +287,18 @@ export default function InstitutionalSignatureGenerator() {
             value={senderTitle}
             onChange={(e) => setSenderTitle(e.target.value)}
             placeholder={t.title}
-            className="w-full bg-[#121214] border border-zinc-700 focus:border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-zinc-200 outline-none"
+            className="w-full bg-[#121214] border border-zinc-700 focus:border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none"
           />
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">
+          <label className="block text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider mb-1">
             Correo Remitente Oficial (@lumenpax.org):
           </label>
           <select
             value={senderEmail}
             onChange={(e) => setSenderEmail(e.target.value)}
-            className="w-full bg-[#121214] border border-zinc-700 focus:border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-zinc-200 outline-none cursor-pointer"
+            className="w-full bg-[#121214] border border-zinc-700 focus:border-[#D4AF37] rounded-xl px-3 py-2 text-xs text-[#F4F4F5] outline-none cursor-pointer"
           >
             <option value="alianzas@lumenpax.org">alianzas@lumenpax.org (Alianzas Eclesiales)</option>
             <option value="buzon@lumenpax.org">buzon@lumenpax.org (Atención Pastoral)</option>
@@ -309,7 +309,7 @@ export default function InstitutionalSignatureGenerator() {
 
       {/* Vista Previa Enriquecida de la Firma */}
       <div className="space-y-1.5">
-        <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider block">
+        <span className="text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider block">
           Vista Previa de la Firma:
         </span>
         <div className="bg-white p-5 rounded-xl border border-zinc-300 shadow-inner overflow-x-auto text-black">
@@ -319,7 +319,7 @@ export default function InstitutionalSignatureGenerator() {
 
       {/* Botón de Copiado */}
       <div className="flex items-center justify-between gap-3 pt-2">
-        <span className="text-[11px] text-zinc-400 font-serif italic">
+        <span className="text-xs text-[#E4E4E7] font-serif italic leading-relaxed">
           💡 Al pulsar el botón, la firma se copia con formato web listo para pegar directamente en la configuración de firmas de Gmail, Outlook o Apple Mail.
         </span>
 

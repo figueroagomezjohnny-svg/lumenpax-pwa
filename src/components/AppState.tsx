@@ -17,7 +17,8 @@ export default function AppState() {
       const sessionCounted = sessionStorage.getItem("lumenpax_session_counted");
       if (!sessionCounted) {
         sessionStorage.setItem("lumenpax_session_counted", "true");
-        const currentSessions = parseInt(localStorage.getItem("lumenpax_sessions") || "0", 10);
+        const parsedSessions = parseInt(localStorage.getItem("lumenpax_sessions") || "0", 10);
+        const currentSessions = Number.isFinite(parsedSessions) ? parsedSessions : 0;
         localStorage.setItem("lumenpax_sessions", String(currentSessions + 1));
       }
     } catch {

@@ -361,7 +361,7 @@ export default function InstallPrompt({
           <div className="bg-[#27272A] border border-[#D4AF37]/35 rounded-2xl p-4 sm:p-5 shadow-inner">
             <div className="flex items-center gap-2 mb-3">
               <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
-              <span className="text-[11px] font-serif uppercase tracking-wider font-bold text-[#D4AF37]">
+              <span className="text-xs font-serif uppercase tracking-wider font-bold text-[#E5C158]">
                 {t.ios_badge}
               </span>
             </div>
@@ -408,7 +408,7 @@ export default function InstallPrompt({
             <button
               type="button"
               onClick={onContinueInBrowser}
-              className="w-full py-2.5 text-xs text-zinc-400 hover:text-zinc-200 transition-colors underline-offset-4 hover:underline text-center cursor-pointer"
+              className="w-full py-2.5 text-xs sm:text-sm text-[#E4E4E7] hover:text-white transition-colors underline-offset-4 hover:underline text-center cursor-pointer"
             >
               {t.btn_continue}
             </button>
@@ -421,7 +421,7 @@ export default function InstallPrompt({
             <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center mb-1">
               <Smartphone size={22} />
             </div>
-            <p className="text-xs sm:text-sm font-serif text-zinc-300 leading-relaxed max-w-sm">
+            <p className="text-xs sm:text-sm font-serif text-[#E4E4E7] leading-relaxed max-w-sm">
               LumenPax se instalará como una aplicación nativa de pleno derecho: acceso instantáneo desde tu pantalla de inicio, modo offline y sin barras de navegación.
             </p>
           </div>
@@ -432,7 +432,7 @@ export default function InstallPrompt({
               type="button"
               onClick={handleInstallClick}
               disabled={isInstalling || installed}
-              className="w-full bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 font-bold font-serif py-3.5 px-6 rounded-xl transition-all active:scale-95 shadow-[0_4px_24px_rgba(212,175,55,0.4)] text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-70"
+              className="w-full bg-[#D4AF37] hover:bg-[#C59F2D] text-[#111113] font-bold font-serif py-3.5 px-6 rounded-xl transition-all active:scale-95 shadow-[0_4px_24px_rgba(212,175,55,0.4)] text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-70"
             >
               <Download size={18} strokeWidth={2.5} />
               <span>{installed ? t.installed_msg : t.btn_install}</span>
@@ -441,7 +441,7 @@ export default function InstallPrompt({
             <button
               type="button"
               onClick={onContinueInBrowser}
-              className="w-full py-2.5 text-xs text-zinc-400 hover:text-zinc-200 transition-colors underline-offset-4 hover:underline text-center cursor-pointer"
+              className="w-full py-2.5 text-xs sm:text-sm text-[#E4E4E7] hover:text-white transition-colors underline-offset-4 hover:underline text-center cursor-pointer"
             >
               {t.btn_continue}
             </button>
@@ -455,7 +455,7 @@ export default function InstallPrompt({
           <button
             type="button"
             onClick={onBack}
-            className="text-xs text-zinc-400 hover:text-zinc-200 flex items-center gap-1 transition-colors cursor-pointer"
+            className="text-xs sm:text-sm text-[#E4E4E7] hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
           >
             <ChevronLeft size={14} />
             <span>{t.back_btn}</span>

@@ -44,7 +44,7 @@ Paz y bien en Cristo Jesús.
 
 Nos dirigimos con filial respeto a su comunidad desde LumenPax (www.lumenpax.org), santuario litúrgico digital abierto al servicio de la Iglesia Católica Universal, libre de algoritmos, publicidad comercial y muros de pago.
 
-Deseamos poner a disposición de los seminaristas y profesores un programa de Mecenazgo Institucional para implementar de forma 100% gratuita y sostenida nuestras herramientas devocionales: el rezo meditado del Santo Rosario con conmutador litúrgico en Latín, el Devocionario íntegro con las 12 oraciones fundamentales del Catecismo y el Martirologio Romano de los 365 días del año.
+Deseamos poner a disposición de los seminaristas y profesores un programa de Mecenazgo Institucional para implementar de forma 100% gratuita y sostenida nuestras herramientas devocionales: la oración meditada del Santo Rosario con conmutador litúrgico en Latín, el Devocionario íntegro con las 12 oraciones fundamentales del Catecismo y el Martirologio Romano de los 365 días del año.
 
 A través de nuestro fondo de bienhechores católicos, su seminario puede ser apadrinado sin ningún costo operativo ni requerimiento de datos personales.
 
@@ -978,7 +978,7 @@ Desde LumenPax (www.lumenpax.org) ponemos a disposición de sus sacerdotes y par
 Este recurso incluye:
 1. Afiches sagrados de alta resolución con Código QR personalizado para carteleras de templos y capillas.
 2. Enlaces institucionales limpios para difundir en boletines parroquiales y grupos de WhatsApp de la comunidad.
-3. Acceso libre al rezo meditado del Rosario, el Examen de Conciencia guiado para los fieles y el Martirologio Romano.
+3. Acceso libre a la oración meditada del Rosario, el Examen de Conciencia guiado para los fieles y el Martirologio Romano.
 
 No cobramos ninguna tarifa ni recopilamos datos personales de los feligreses.
 
@@ -993,7 +993,7 @@ LumenPax · Santuario Litúrgico Digital`,
       title: "Template D: Free Pastoral QR Kit for Priests and Dioceses",
       subject: "Complimentary Priestly Pastoral Kit — Sacred QR Posters for Parishes — LumenPax",
       subjectEs: "Entrega de Kit Pastoral Sacerdotal Gratuito — Afiches con Código QR Sagrado LumenPax",
-      body: `Most Reverend Bishop / Dear Reverend Pastor:
+      body: `Most Reverend Bishop / Dear Reverend Parish Priest:
 
 In fraternal communion and deep priestly respect in Christ Jesus.
 
@@ -1182,10 +1182,10 @@ LumenPax · ഡിജിറ്റൽ അൾത്താര`,
       bodyEs: `Excelentísimo Señor Obispo / Estimado Párroco: En comunión eclesial... [Kit Pastoral QR en Malayalam]`
     },
     id: {
-      title: "Model D: Kit Pastoral Gratis untuk Pastor Paroki & Keuskupan",
+      title: "Model D: Kit Pastoral Gratis untuk Romo Paroki & Keuskupan",
       subject: "Kit Pastoral Imamat Gratis — Poster QR Code Liturgis bagi Paroki — LumenPax",
       subjectEs: "Entrega de Kit Pastoral Sacerdotal Gratuito — Afiches con Código QR Sagrado LumenPax",
-      body: `Yang Mulia Bapa Uskup / Pastor Paroki yang Terkasih:
+      body: `Yang Mulia Bapa Uskup / Romo Paroki yang Terkasih:
 
 Dalam persaudaraan dan persekutuan imamat di dalam Kristus.
 
@@ -2153,7 +2153,7 @@ Secretaría de Asistencia Parroquial · LumenPax`,
       title: "Response 4: Delivery of Parish QR Kit & Graphics",
       subject: "Re: Official Parish Pastoral Kit & Liturgical QR Materials — LumenPax",
       subjectEs: "Re: Entrega de Material Gráfico y Enlace Pastoral Oficial — LumenPax",
-      body: `Dear Pastor and Parish Ministry Team:
+      body: `Dear Parish Priest and Parish Ministry Team:
 
 Peace and grace in our Lord.
 
@@ -2297,7 +2297,7 @@ Kalihiman ng Paglilingkod sa Parokya · LumenPax`,
       title: "Tanggapan 4: Pengiriman Kit QR Paroki & Poster",
       subject: "Re: Pengiriman Materi Liturgis & Tautan Resmi Paroki — LumenPax",
       subjectEs: "Re: Entrega de Material Gráfico y Enlace Pastoral Oficial — LumenPax",
-      body: `Pastor Paroki dan Dewan Pastoral yang Terhormat:
+      body: `Romo Paroki dan Dewan Pastoral yang Terhormat:
 
 Salam damai dalam Kristus.
 

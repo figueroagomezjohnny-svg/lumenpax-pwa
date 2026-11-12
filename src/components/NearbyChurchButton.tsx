@@ -2,6 +2,7 @@
 
 import React, { useCallback } from 'react';
 import { MapPin } from 'lucide-react';
+import { useLocaleDict } from '@/components/DictionaryProvider';
 
 interface NearbyChurchButtonProps {
   label?: string;
@@ -9,9 +10,11 @@ interface NearbyChurchButtonProps {
 }
 
 export default function NearbyChurchButton({
-  label = "📍 Buscar Iglesia Católica Cercana",
+  label,
   className = "inline-flex items-center justify-center gap-2 text-base font-semibold tracking-wide text-[#27272A] dark:text-[#D4D4D8] hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-colors py-3 px-4 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-center active:scale-98 cursor-pointer"
 }: NearbyChurchButtonProps) {
+  const { dict } = useLocaleDict();
+  const resolvedLabel = label || dict.Altar?.find_church_btn || "Localizar Iglesia Católica más cercana";
   const handleLocate = useCallback(() => {
     const fallbackUrl = 'https://www.google.com/maps/search/?api=1&query=Iglesia+Catolica';
     if (typeof window === 'undefined' || !('geolocation' in navigator)) {
@@ -39,8 +42,8 @@ export default function NearbyChurchButton({
       onClick={handleLocate}
       className={className}
     >
-      <MapPin size={16} className="text-[#D4AF37] shrink-0" />
-      <span>{label}</span>
+      <MapPin size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+      <span>{resolvedLabel}</span>
     </button>
   );
 }

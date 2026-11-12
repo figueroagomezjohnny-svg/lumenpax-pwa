@@ -685,7 +685,7 @@ export const PENDING_RAW_DEVOTIONS: PendingDevotionDef[] = [
       "ht": "Nòtre-Dam de Kibeho (Manman Pawòl la)"
     },
     "patronage_base": "Madre del Verbo, patrona de Ruanda y reconciliadora de los pueblos de África.",
-    "bio_base": "Apariciones reconocidas por la Santa Sede (1981-1989) en Ruanda. La Virgen exhortó a la penitencia sincera, al rezo del Rosario de los Siete Dolores y a la fraternidad.",
+    "bio_base": "Apariciones reconocidas por la Santa Sede (1981-1989) en Ruanda. La Virgen exhortó a la penitencia sincera, a la oración del Rosario de los Siete Dolores y a la fraternidad.",
     "prayer_base": "Nuestra Señora de Kibeho, Madre del Verbo: desarraiga de nuestros corazones el odio y la violencia, y enséñanos a vivir en el amor fraterno de Cristo. Amén."
   },
   {

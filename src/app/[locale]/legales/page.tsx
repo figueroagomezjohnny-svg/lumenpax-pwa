@@ -89,9 +89,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const meta = LEGAL_METADATA_TITLES[locale] || LEGAL_METADATA_TITLES.es;
+  const { buildLocaleAlternates } = await import('@/i18n');
   return {
     title: meta.title,
     description: meta.description,
+    alternates: buildLocaleAlternates(locale, '/legales'),
   };
 }
 
@@ -111,7 +113,7 @@ export default async function LegalesPage({
         <div className="max-w-3xl mx-auto flex items-center justify-between gap-3">
           <Link
             href={`/${locale}/ajustes`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37] hover:text-black dark:hover:text-white py-1.5 px-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-[#78530D] dark:text-[#E5C158] hover:text-[#111113] dark:hover:text-white py-1.5 px-2.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer"
           >
             <ChevronLeft size={18} className="text-[#78530D] dark:text-[#E5C158]" />
             <span>{lDict.back_to_settings || "Volver a Custodia"}</span>
@@ -154,7 +156,7 @@ export default async function LegalesPage({
       <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 pt-8 pb-6 text-center space-y-3">
         <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 px-4 py-1.5 rounded-full border border-[#D4AF37]/30">
           <ShieldCheck size={14} />
-          <span>LumenPax — Transparencia Litúrgica</span>
+          <span>{lDict.header_subtitle || "LumenPax — Transparencia Litúrgica"}</span>
         </div>
 
         <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111113] dark:text-[#F4F4F5] leading-tight">
@@ -300,11 +302,11 @@ export default async function LegalesPage({
                 <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158]">
                   <ShieldAlert size={18} />
                   <h3 className="text-sm sm:text-[15px] font-bold tracking-wide">
-                    Cuidado Comunitario de la Paz del Santuario:
+                    {lDict.terms_community_title || "Cuidado Comunitario de la Paz del Santuario:"}
                   </h3>
                 </div>
                 <p className="text-base text-[#111113] dark:text-[#F4F4F5] leading-relaxed">
-                  Para resguardar el recogimiento de los fieles, cada tarjeta pública cuenta con un botón discreto de reporte comunitario (⚑ Reportar). Si una petición acumula 3 reportes, se oculta preventivamente del muro público hasta ser revisada de forma exclusiva por el equipo de administración central.
+                  {lDict.terms_community_desc || "Para resguardar el recogimiento de los fieles, cada tarjeta pública cuenta con un botón discreto de reporte comunitario (⚑ Reportar). Si una petición acumula 3 reportes, se oculta preventivamente del muro público hasta ser revisada de forma exclusiva por el equipo de administración central."}
                 </p>
               </div>
 

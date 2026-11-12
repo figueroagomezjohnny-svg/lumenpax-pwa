@@ -37,7 +37,16 @@
     "capilla_share_telegram": "Udostępnij przez Telegram",
     "capilla_share_system": "Udostępnij na Urządzeniu",
     "capilla_scan_qr_desc": "Zeskanuj ten kod QR telefonem, aby zabrać Kaplicę Kameralną ze sobą lub udostępnić w grupach.",
-    "capilla_share_message_template": "Zapraszam Cię do naszej Kameralnej Kaplicy modlitwy w LumenPax: «{title}». Zapal swoją świecę i módlmy się razem tutaj: {url}"
+    "capilla_share_message_template": "Zapraszam Cię do naszej Kameralnej Kaplicy modlitwy w LumenPax: «{title}». Zapal swoją świecę i módlmy się razem tutaj: {url}",
+    "candle_lit_title": "Świeca Zapalona",
+    "go_to_novena": "Przejdź do mojej Nowenny",
+    "gospel_of_day": "Ewangelia Dnia",
+    "learn_circles": "Poznaj Kręgi Modlitwy",
+    "no_closed_circles": "Nie należysz jeszcze do żadnego Zamkniętego Kręgu.",
+    "no_personal_intentions": "Nie zapisałeś jeszcze osobistych intencji.",
+    "novena_started_title": "Nowenna Rozpoczęta",
+    "tap_to_light": "Dotknij, aby zapalić",
+    "cirio": "świeca"
   },
   "Nav": {
     "altar": "Ołtarz",
@@ -46,7 +55,10 @@
     "intercession": "Wstawiennictwo",
     "saints": "Święci",
     "settings": "Kustosze",
-    "custodians": "Kustosze"
+    "custodians": "Kustosze",
+    "desktop_nav_aria": "Nawigacja Sanktuarium na Pulpicie",
+    "mobile_nav_aria": "Nawigacja Mobilna",
+    "local_stewardship": "Kopia Lokalna"
   },
   "Community": {
     "holy_father_intentions": "Apele Ojca Świętego & Stolicy Apostolskiej",
@@ -102,7 +114,8 @@
     "relay_share_msg": "Zapaliłem moją świecę w naszej prywatnej kaplicy: „{title}”. Dołącz do modlitwy i zapal swoją na {url}",
     "grace_declared_msg": "✨ Łaska Otrzymana! Dziękujemy Bogu za wysłuchanie naszej modlitwy w kaplicy: „{title}”. Świadectwo na {url}",
     "declare_grace_action": "✨ Zadeklaruj Otrzymaną Łaskę / Dziękczynienie",
-    "candle_lit_by": "Świeca zapalona przez"
+    "candle_lit_by": "Świeca zapalona przez",
+    "relay_btn": "Sztafeta"
   },
   "Categories": {
     "church_mission": "Za Kościół, kapłanów i biskupów",
@@ -166,7 +179,9 @@
     "filter_studies": "Nauka i Pokój Ducha",
     "filter_causes": "Sprawy Niemożliwe",
     "continue_reading": "Kontynuuj tam, gdzie skończyłeś",
-    "report_saint_fix": "Zauważyłeś błąd lub brakuje patrona twojej parafii? Daj nam znać tutaj"
+    "report_saint_fix": "Zauważyłeś błąd lub brakuje patrona twojej parafii? Daj nam znać tutaj",
+    "faq_section_title": "Najczęstsze Pytania i Odpowiedzi Kanoniczne",
+    "report_mailto_subject": "LumenPax · Poprawka w Kalendarzu Świętych"
   },
   "Custody": {
     "title": "Kustodia & Wsparcie",
@@ -269,7 +284,30 @@
     "play_choral": "Odtwórz Różaniec w Audio Chóralnym",
     "pause_choral": "Wstrzymaj Audio Chóralne",
     "lockscreen_caption": "Ciągłe towarzyszenie aktywne: możesz zablokować telefon lub schować go do kieszeni; modlitwa i przesuwanie paciorków będą kontynuowane bez przerw.",
-    "recollection_tip": "Wskazówka modlitewna: Sugerujemy wyciszenie powiadomień lub włączenie trybu „Nie przeszkadzać” w telefonie podczas odmawiania Różańca, aby zachować skupienie."
+    "recollection_tip": "Wskazówka modlitewna: Sugerujemy wyciszenie powiadomień lub włączenie trybu „Nie przeszkadzać” w telefonie podczas odmawiania Różańca, aby zachować skupienie.",
+    "prayer_type": "Rodzaj Modlitwy",
+    "prayer_settings": "Ustawienia Modlitwy",
+    "hispano": "Hiszpański",
+    "romano": "Rzymski",
+    "beads_mode": "Paciorki",
+    "guided_mode": "Prowadzony",
+    "decade_of_5": "Dziesiątka {current} z 5",
+    "rosary_tradition": "Tradycja Różańca",
+    "font_size": "Rozmiar czcionki",
+    "resume_prompt": "Masz rozpoczęty Różaniec Święty. Czy chcesz kontynuować od miejsca, w którym skończyłeś?",
+    "resume_btn": "Wznów modlitwę",
+    "restart_btn": "Zacznij od nowa",
+    "novena_day_of_9": "Nowenna do {name} · Dzień {day} z 9",
+    "bead_count": "Paciorek {current}/10",
+    "pause_btn": "Pauza",
+    "audio_btn": "Audio",
+    "next_btn": "Dalej",
+    "mystery_of_5": "Tajemnica {current} z 5",
+    "step_x_of_y": "Krok {current} / {total}",
+    "continue_novena_btn": "Przejdź do Modlitwy Nowenny",
+    "close_guide": "Zamknij przewodnik",
+    "completion_quote_1": "Różaniec jest modlitwą, która zawsze towarzyszy mojemu życiu; jest także modlitwą prostych i świętych... jest modlitwą mojego serca.",
+    "completion_quote_2": "Dajcie mi armię odmawiającą Różaniec, a zdobędę świat."
   },
   "Calendar": {
     "add_reminder_9days": "🔔 Włącz przypomnienie w aplikacji (9 Dni)",
@@ -300,7 +338,30 @@
     "pray_today": "Módl się dzisiaj →",
     "day_completed": "✓ Dzień {day} ukończony w pokoju",
     "permission_granted": "Przypomnienie włączone w pokoju! Będziemy Ci towarzyszyć każdego dnia.",
-    "pending_commitment": "Zobowiązanie modlitewne oczekujące na dziś"
+    "pending_commitment": "Zobowiązanie modlitewne oczekujące na dziś",
+    "rule_title": "Moja Reguła Modlitwy",
+    "rule_subtitle": "Skonfiguruj poranne przypomnienia, aktywne postanowienia i modlitwę wieczorną.",
+    "iphone_notice": "Na iPhone (Safari): aby otrzymywać powiadomienia na ekranie blokady, dodaj LumenPax do ekranu głównego przez Udostępnij.",
+    "test_sent": "Wysłano powiadomienie!",
+    "ready_btn": "Gotowe",
+    "test_notif_title": "LumenPax — Moja Reguła Modlitwy",
+    "test_notif_body": "Twoja reguła modlitwy jest aktywna i w pokoju. Niech Bóg Cię błogosławi!",
+    "morning_card_title": "☀️ Po Przebudzeniu (Modlitwa Poranna)",
+    "morning_card_desc": "Poświęć Panu początek swojego dnia przed rozpoczęciem obowiązków.",
+    "active_state": "Aktywny",
+    "inactive_state": "Nieaktywny",
+    "time_label": "Godzina:",
+    "export_ics_btn": "Eksportuj .ics (Modlitwa Poranna)",
+    "export_ics_done": "Wyeksportowano (.ics)",
+    "commitments_card_title": "🕯️ Aktywne Zobowiązania (Różaniec i Nowenny)",
+    "commitments_card_desc": "Codzienne postanowienie Różańca Świętego i automatyczne śledzenie 9-dniowych Nowenn.",
+    "active_novena_progress": "Aktywna Nowenna: Dzień {day} z {total} ({title})",
+    "rosary_in_progress": "Różaniec Święty w trakcie: Tajemnica {mystery} z 5",
+    "alert_time_label": "Godzina przypomnienia:",
+    "go_to_daily_prayer": "Przejdź do modlitwy dnia",
+    "evening_card_title": "🌙 Przed Snem (Modlitwa Wieczorna)",
+    "evening_card_desc": "Krótki rachunek sumienia, dziękczynienie i spokojne oddanie dnia.",
+    "open_night_prayer": "Otwórz Modlitwę Wieczorną →"
   },
   "Devocionario": {
     "morning_title": "Modlitwa Poranna",
@@ -327,7 +388,21 @@
     "altar_devotions_title": "Moje Nabożeństwa Ołtarza",
     "altar_devotions_subtitle": "Twoje dwa nabożeństwa konsekrowane w osobistym Tryptyku Ołtarza.",
     "patron_saint_label": "Święty Patron",
-    "marian_devotion_label": "Nabożeństwo Maryjne"
+    "marian_devotion_label": "Nabożeństwo Maryjne",
+    "altar_btn": "Ołtarz",
+    "save_routine": "Zapisz Zestaw",
+    "customize_routine": "Dostosuj Zestaw Modlitw",
+    "choral_accompanied_mode": "Tryb z Akompaniamentem Chóru",
+    "know_custody": "Poznaj Opiekę",
+    "font_size_label": "Rozmiar tekstu:",
+    "prayer_lang_label": "Język Modlitw:",
+    "latin_badge": "ŁACINA",
+    "psalms_refuge_title": "5 Psalmów Pocieszenia, Schronienia i Ochrony",
+    "liturgical_antiphon": "Antyfona Liturgiczna",
+    "conclude_psalms": "Zakończ Psalmy Schronienia",
+    "conclude_liturgy": "Zakończ Modlitwę Liturgiczną",
+    "back_to_altar": "Wróć do Ołtarza",
+    "explore_saints_link": "Odkryj więcej modlitw w Kalendarzu Świętych →"
   },
   "Legal": {
     "title": "Warunki, Prywatność & Wsparcie",
@@ -371,7 +446,10 @@
     "stewardship_p4_title": "Powszechny i Bezpłatny Dostęp:",
     "stewardship_p4_desc": "Dostęp do Ołtarza, pełnego Różańca Świętego z chorałem, dynamicznego Kalendarza Świętych, modlitw katechizmowych i intencji wspólnotowych jest i zawsze pozostanie w 100% bezpłatny i wolny od barier ekonomicznych dla każdego wiernego na świecie.",
     "terms_p5_title": "Własność Intelektualna i Sztuka Sakralna:",
-    "terms_p5_desc": "Sztuka sakralna, kod źródłowy oraz nagrania chorałowe stanowią własność projektu lub są wykorzystywane na licencjach kanonicznych i w domenie publicznej z należnym szacunkiem dla ich godności."
+    "terms_p5_desc": "Sztuka sakralna, kod źródłowy oraz nagrania chorałowe stanowią własność projektu lub są wykorzystywane na licencjach kanonicznych i w domenie publicznej z należnym szacunkiem dla ich godności.",
+    "header_subtitle": "LumenPax — Przejrzystość Liturgiczna",
+    "terms_community_title": "Wspólnotowa Troska o Pokój Sanktuarium:",
+    "terms_community_desc": "Aby chronić skupienie wiernych, każda publiczna karta zawiera dyskretny przycisk zgłoszenia (⚑ Zgłoś). Jeśli intencja otrzyma 3 zgłoszenia, jest prewencyjnie ukrywana ze ściany publicznej do czasu wyłącznej weryfikacji przez zespół administracyjny."
   },
   "Settings": {
     "theme": "Światło i Cień",
@@ -385,6 +463,89 @@
     "sync_modal_badge": "LumenPax • Synchronizacja Bez Konta",
     "retreat_mode_title": "Tryb Rekolekcji i Lokalna Ostoja",
     "retreat_fullscreen_btn": "Tryb Rekolekcji",
-    "retreat_fullscreen_exit": "Opuść Tryb Rekolekcji"
+    "retreat_fullscreen_exit": "Opuść Tryb Rekolekcji",
+    "modal_title": "Język i Środowisko Ołtarza",
+    "language_subtitle": "Tłumaczy interfejs sanktuarium (15 języków) oraz przełącznik łaciny liturgicznej",
+    "live_15_badge": "15 żywych języków",
+    "latin_liturgical_badge": "Łacina Liturgiczna",
+    "lang_interface_title": "Język Sanktuarium",
+    "lang_interface_subtitle": "Interfejs i modlitwy w 15 językach",
+    "lang_interface_notice": "Wybierz język całej aplikacji, przycisków, Ewangelii, Różańca i Modlitewnika.",
+    "lang_latin_info": "Łacina Kościelna jest włączana w Różańcu i Modlitewniku przyciskiem LITURGIA / ŁACINA, zachowując oryginalne święte teksty.",
+    "parish_role_badge": "Posługa Kapłańska • Klucze Parafialne",
+    "custodian_role_badge": "Ołtarz pod Aktywną Opieką",
+    "guest_role_badge": "Ołtarz we Wspólnocie Parafialnej",
+    "unlinked_success": "Ołtarz został odłączony od klucza na tym urządzeniu."
+  },
+  "Accessibility": {
+    "close_dialog": "Zamknij okno"
+  },
+  "Search": {
+    "searching": "Wyszukiwanie...",
+    "result_singular": "wynik",
+    "result_plural": "wyników",
+    "clear": "Wyczyść",
+    "clear_title": "Wyczyść wyszukiwanie i filtry"
+  },
+  "Share": {
+    "share_cause": "Udostępnij Intencję",
+    "default_fallback_message": "Dołącz do naszej modlitwy w LumenPax — Katolickim Sanktuarium Cyfrowym.",
+    "copied": "Skopiowano",
+    "copy": "Kopiuj",
+    "qr_subtitle_default": "Zeskanuj aparatem telefonu lub wydrukuj dla swojej wspólnoty parafialnej",
+    "qr_badge_default": "LumenPax • Kod Liturgiczny",
+    "qr_generating": "Generowanie kodu QR...",
+    "qr_copy_title": "Kopiuj link",
+    "qr_download_svg": "Pobierz SVG",
+    "qr_print_poster": "Drukuj Plakat"
+  },
+  "Confession": {
+    "badge": "Sakrament Przebaczenia",
+    "tab_commandments": "10 Przykazań",
+    "tab_steps": "5 Warunków",
+    "tab_contrition": "Akt Żalu",
+    "instruction": "Dotknij każdy rozpoznany punkt, aby pamiętać o nim podczas spowiedzi:",
+    "clear_selection": "Wyczyść wybór",
+    "pray_contrition_btn": "Odmówić Akt Żalu",
+    "close_aria": "Zamknij przygotowanie do spowiedzi"
+  },
+  "Liturgy": {
+    "title": "Kalendarz Liturgiczny",
+    "optional_memorial": "Wspomnienie dowolne:",
+    "week_label": "Tydzień",
+    "liturgical_color": "Kolor Liturgiczny",
+    "live_liturgy_title": "Żyć Liturgią w LumenPax",
+    "synced_note": "Zsynchronizowano z Kalendarzem Rzymskim powszechnego Kościoła katolickiego.",
+    "close_btn": "Amen • Zamknij"
+  },
+  "DailyStatus": {
+    "word_of_god_pause": "SŁOWO BOŻE • CHWILA POKOJU",
+    "gospel_of_day_header": "EWANGELIA DNIA",
+    "word_and_life": "SŁOWO I ŻYCIE DZIŚ",
+    "jaculatory_header": "AKT STRZELISTY • INVOCATIO",
+    "language_label": "JĘZYK",
+    "active_vigil_header": "MOJE CZUWANIE • ŚWIATŁO OŁTARZA",
+    "constant_prayer_for": "W NIEUSTANNEJ MODLITWIE ZA:",
+    "vigil_peace_home": "CZUWANIE I POKÓJ W DOMU",
+    "prayer_chain_communion": "ŁAŃCUCH MODLITWY • WSPÓLNOTA KATOLICKA",
+    "no_prayer_forgotten": "ŻADNA MODLITWA NIE IDZIE W ZAPOMNIENIE",
+    "pray_today_btn": "MÓDL SIĘ DZIŚ",
+    "share_error": "Nie udało się udostępnić bezpośrednio; spróbuj pobrać obraz."
+  },
+  "Invitation": {
+    "meta_title": "Braterskie Zaproszenie do Opieki | LumenPax",
+    "meta_description": "Zostałeś zaproszony do opieki nad swoim osobistym katolickim ołtarzem z pełnym dostępem bez konta.",
+    "badge": "Braterskie Zaproszenie",
+    "hero_title": "Bliska osoba pragnie podzielić się z Tobą światłem tego Ołtarza",
+    "hero_subtitle": "Otrzymałeś Klucz Opieki, aby modlić się w ciszy, bez reklam i rozproszeń.",
+    "no_account_note": "Bez kont i haseł. Wszystko pozostaje na Twoim urządzeniu.",
+    "benefit_1": "Ciągłe Audio Chóralne i łacina liturgiczna",
+    "benefit_2": "Wieczna Świeca i prowadzone Nowenny",
+    "benefit_3": "Kaplice rodzinne i pełny Kalendarz Świętych",
+    "accept_btn": "Przyjmij Klucz i Wejdź na Ołtarz",
+    "invalid_or_expired": "Zaproszenie nieprawidłowe lub wygasłe. Nadal możesz swobodnie wejść do Sanktuarium.",
+    "redeeming": "Aktywowanie klucza na tym Ołtarzu...",
+    "redeem_success": "Witaj! Twój Ołtarz został połączony we wspólnocie.",
+    "enter_sanctuary_btn": "Wejdź do Sanktuarium"
   }
 }

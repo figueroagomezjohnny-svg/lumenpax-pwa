@@ -914,11 +914,15 @@ export default function ComunidadClient({
         }
         const rawGranted = localStorage.getItem('lumenpax_granted_intentions');
         if (rawGranted) {
-          setGrantedIds(JSON.parse(rawGranted));
+          const parsedGranted = JSON.parse(rawGranted);
+          if (Array.isArray(parsedGranted)) setGrantedIds(parsedGranted);
         }
         const rawReports = localStorage.getItem('lumenpax_intention_reports');
         if (rawReports) {
-          setReportsMap(JSON.parse(rawReports));
+          const parsedReports = JSON.parse(rawReports);
+          if (parsedReports && typeof parsedReports === 'object' && !Array.isArray(parsedReports)) {
+            setReportsMap(parsedReports);
+          }
         }
       } catch {}
 
@@ -1046,7 +1050,6 @@ export default function ComunidadClient({
         title: titleToSend,
         description: descriptionToSend,
         locale: locale,
-        author: userName || undefined,
       });
 
       if (!res.success) {
@@ -1181,19 +1184,19 @@ export default function ComunidadClient({
       {/* Header */}
       <header className="mb-6 flex flex-col gap-2 relative">
         <div className="flex items-center justify-center">
-          <h1 className="text-2xl font-serif text-[#1C1917] dark:text-[#D4AF37] tracking-wider text-center font-bold">
+          <h1 className="text-2xl font-serif text-[#111113] dark:text-[#E5C158] tracking-wider text-center font-bold">
             {dict.Nav?.community || "Comunidad"}
           </h1>
         </div>
-        <p className="text-sm text-zinc-600 dark:text-zinc-400 text-center font-serif">
+        <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] text-center font-serif">
           Unidos en la fe y la comunión de los santos
         </p>
       </header>
 
       {/* Identificación de Usuario */}
       {isEditingName ? (
-        <form onSubmit={saveName} className="mb-6 bg-surface dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-xl p-4 flex flex-col gap-3 max-w-md mx-auto w-full shadow-sm">
-          <label className="text-sm text-zinc-700 dark:text-zinc-300">
+        <form onSubmit={saveName} className="mb-6 bg-surface dark:bg-white/5 border border-black/10 dark:border-white/15 rounded-xl p-4 flex flex-col gap-3 max-w-md mx-auto w-full shadow-sm">
+          <label className="text-sm text-[#3F3F46] dark:text-[#E4E4E7]">
             {dict.Altar?.name_placeholder || "¿Cómo te gustaría que te llamemos en la comunidad?"}
           </label>
           <div className="flex gap-2">
@@ -1202,10 +1205,10 @@ export default function ComunidadClient({
               value={userName}
               onChange={(e) => setUserName(e.target.value)}
               placeholder="Tu nombre (ej. Juan P.)"
-              className="flex-1 bg-black/5 dark:bg-black/50 border border-black/10 dark:border-white/10 rounded-lg px-3 py-2 text-sm text-text-main focus:outline-none focus:border-[#D4AF37]/50"
+              className="flex-1 bg-black/5 dark:bg-black/50 border border-black/10 dark:border-white/15 rounded-lg px-3 py-2 text-sm text-[#111113] dark:text-[#F4F4F5] focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37]/50"
               autoFocus
             />
-            <button type="submit" className="bg-[#D4AF37] text-black px-4 rounded-lg text-sm font-medium hover:bg-[#ebd074] transition-colors cursor-pointer">
+            <button type="submit" className="bg-[#D4AF37] text-[#111113] px-4 rounded-lg text-sm font-semibold hover:bg-[#ebd074] transition-colors cursor-pointer">
               Guardar
             </button>
           </div>
@@ -1215,19 +1218,19 @@ export default function ComunidadClient({
           onClick={() => setIsEditingName(true)}
           className="mb-6 flex justify-center"
         >
-          <div className="bg-surface dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 rounded-full px-4 py-2 flex items-center gap-2.5 cursor-pointer transition-all shadow-sm">
-            <span className="text-xs text-zinc-600 dark:text-zinc-400">Identificado como: <strong className="text-zinc-900 dark:text-zinc-100 font-semibold">{userName || "Invitado"}</strong></span>
-            <span className="text-xs sm:text-sm text-[#78540B] dark:text-[#D4AF37] uppercase font-bold tracking-wider underline">Editar</span>
+          <div className="bg-surface dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/15 rounded-full px-4 py-2 flex items-center gap-2.5 cursor-pointer transition-all shadow-sm">
+            <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7]">Identificado como: <strong className="text-[#111113] dark:text-[#F4F4F5] font-semibold">{userName || "Invitado"}</strong></span>
+            <span className="text-sm text-[#78530D] dark:text-[#E5C158] uppercase font-bold tracking-wider underline">Editar</span>
           </div>
         </div>
       )}
 
       <Tabs defaultValue="muro" className="w-full flex flex-col items-center flex-1">
-        <TabsList className="w-full max-w-md mb-4 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 p-1 rounded-xl">
-          <TabsTrigger value="mis-intenciones" className="flex-1 py-2.5 text-xs font-semibold rounded-lg data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black transition-all">
+        <TabsList className="w-full max-w-md mb-4 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/15 p-1 rounded-xl">
+          <TabsTrigger value="mis-intenciones" className="flex-1 py-2.5 text-sm font-semibold rounded-lg data-[state=active]:bg-[#D4AF37] data-[state=active]:text-[#111113] transition-all">
             {dict.Community?.my_intentions || "Mis Intenciones"} ({myIntentionsList.length})
           </TabsTrigger>
-          <TabsTrigger value="muro" className="flex-1 py-2.5 text-xs font-semibold rounded-lg data-[state=active]:bg-[#D4AF37] data-[state=active]:text-black transition-all">
+          <TabsTrigger value="muro" className="flex-1 py-2.5 text-sm font-semibold rounded-lg data-[state=active]:bg-[#D4AF37] data-[state=active]:text-[#111113] transition-all">
             {dict.Community?.wall || "Muro Comunitario"}
           </TabsTrigger>
         </TabsList>
@@ -1237,9 +1240,9 @@ export default function ComunidadClient({
           <button
             type="button"
             onClick={() => setIsCreating(true)}
-            className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.99] transition-all font-bold uppercase tracking-wider text-xs min-h-[48px] cursor-pointer"
+            className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] py-3.5 px-4 rounded-xl inline-flex items-center justify-center text-center gap-2 shadow-md hover:shadow-lg active:scale-[0.99] transition-all font-bold uppercase tracking-wider text-sm min-h-[48px] cursor-pointer"
           >
-            <Plus size={18} strokeWidth={2.5} />
+            <Plus size={18} strokeWidth={2.5} className="shrink-0" />
             <span>{(dict.Community?.new_petition || "Nueva Petición").replace(/^\+\s*/, '')}</span>
           </button>
         </div>
@@ -1247,19 +1250,19 @@ export default function ComunidadClient({
         {/* Barra de Búsqueda y Filtros de la Comunidad */}
         <div className="w-full max-w-md mb-5 flex flex-col gap-2.5">
           <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500 pointer-events-none" size={16} />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#3F3F46] dark:text-[#E4E4E7] pointer-events-none" size={16} />
             <input
               type="text"
               value={communitySearch}
               onChange={(e) => setCommunitySearch(e.target.value)}
               placeholder={SEARCH_COMMUNITY_PLACEHOLDER[locale] || SEARCH_COMMUNITY_PLACEHOLDER.es}
-              className="w-full bg-[#EAE4D7] dark:bg-[#1E1E22] text-text-main text-sm border border-black/10 dark:border-white/10 rounded-xl pl-9 pr-9 py-2.5 outline-none placeholder:text-zinc-500 focus:border-[#D4AF37] transition-colors"
+              className="w-full bg-[#EAE4D7] dark:bg-[#1E1E22] text-text-main text-sm border border-black/15 dark:border-white/15 rounded-xl pl-9 pr-9 py-2.5 outline-none placeholder:text-[#52525B] dark:placeholder:text-[#D4D4D8] focus:border-[#78530D] dark:focus:border-[#D4AF37] transition-colors"
             />
             {communitySearch && (
               <button
                 type="button"
                 onClick={() => setCommunitySearch('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-black dark:hover:text-white p-1 cursor-pointer transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white p-1 cursor-pointer transition-colors"
                 title={CLEAR_COMMUNITY_SEARCH[locale] || CLEAR_COMMUNITY_SEARCH.es}
               >
                 <X size={14} />
@@ -1272,10 +1275,10 @@ export default function ComunidadClient({
             <button
               type="button"
               onClick={() => setCommunityCatFilter('all')}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer inline-flex items-center justify-center text-center ${
                 communityCatFilter === 'all'
-                  ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-black shadow-xs'
-                  : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]'
+                  ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-[#111113] shadow-xs'
+                  : 'bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] border border-black/15 dark:border-white/15 hover:border-[#78530D] dark:hover:border-[#D4AF37]'
               }`}
             >
               {COMMUNITY_ALL_CATEGORIES[locale] || COMMUNITY_ALL_CATEGORIES.es}
@@ -1285,10 +1288,10 @@ export default function ComunidadClient({
                 key={cat.id}
                 type="button"
                 onClick={() => setCommunityCatFilter(cat.id)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all cursor-pointer inline-flex items-center justify-center text-center ${
                   communityCatFilter === cat.id
-                    ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-black shadow-xs'
-                    : 'bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 hover:border-[#D4AF37]'
+                    ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-[#111113] shadow-xs'
+                    : 'bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] border border-black/15 dark:border-white/15 hover:border-[#78530D] dark:hover:border-[#D4AF37]'
                 }`}
               >
                 {cat.label}
@@ -1312,27 +1315,27 @@ export default function ComunidadClient({
         {/* PESTAÑA: MIS INTENCIONES */}
         <TabsContent value="mis-intenciones" className="w-full max-w-md flex flex-col gap-4">
           {myIntentionsList.length === 0 ? (
-            <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/5 rounded-xl p-8 text-center flex flex-col items-center gap-3">
-              <p className="text-sm text-zinc-600 dark:text-zinc-400">{NO_MY_PETITIONS_YET[locale] || NO_MY_PETITIONS_YET.es}</p>
+            <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/10 rounded-xl p-8 text-center flex flex-col items-center gap-3">
+              <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7]">{NO_MY_PETITIONS_YET[locale] || NO_MY_PETITIONS_YET.es}</p>
               <button
                 onClick={() => setIsCreating(true)}
-                className="text-xs text-[#78540B] dark:text-[#D4AF37] font-semibold uppercase tracking-wider hover:underline cursor-pointer"
+                className="text-sm text-[#78530D] dark:text-[#E5C158] font-semibold uppercase tracking-wider hover:underline cursor-pointer"
               >
                 + {(dict.Community?.new_petition || "Nueva Petición").replace(/^\+\s*/, '')}
               </button>
             </div>
           ) : filteredMyIntentionsList.length === 0 ? (
-            <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/5 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm search-result-item">
-              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37]">
-                <Search size={22} className="opacity-80" />
+            <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/10 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm search-result-item">
+              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center text-[#78530D] dark:text-[#E5C158]">
+                <Search size={22} className="opacity-85" />
               </div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 font-serif">
+              <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] font-serif leading-relaxed break-words">
                 {(NO_MY_MATCH_MSG[locale] || NO_MY_MATCH_MSG.es)(communitySearch)}
               </p>
               <button
                 type="button"
                 onClick={() => { setCommunitySearch(''); setCommunityCatFilter('all'); }}
-                className="px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl text-sm font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[#3F3F46] dark:text-[#E4E4E7] border border-black/10 dark:border-white/15 transition-colors cursor-pointer"
               >
                 {CLEAR_COMMUNITY_SEARCH[locale] || CLEAR_COMMUNITY_SEARCH.es}
               </button>
@@ -1383,29 +1386,29 @@ export default function ComunidadClient({
               <Loader2 className="animate-spin" size={24} />
             </div>
           ) : sortedCommunityList.length === 0 ? (
-            <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/5 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm">
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 font-serif">
+            <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/10 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm">
+              <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] font-serif leading-relaxed">
                 Sé el primero en encomendar una intención al altar de la comunidad.
               </p>
               <button
                 onClick={() => setIsCreating(true)}
-                className="text-xs text-[#78540B] dark:text-[#D4AF37] font-semibold uppercase tracking-wider hover:underline cursor-pointer"
+                className="text-sm text-[#78530D] dark:text-[#E5C158] font-semibold uppercase tracking-wider hover:underline cursor-pointer"
               >
                 + {(dict.Community?.new_petition || "Nueva Petición").replace(/^\+\s*/, '')}
               </button>
             </div>
           ) : filteredCommunityList.length === 0 ? (
-            <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/5 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm search-result-item">
-              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37]">
-                <Search size={22} className="opacity-80" />
+            <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/10 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm search-result-item">
+              <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center text-[#78530D] dark:text-[#E5C158]">
+                <Search size={22} className="opacity-85" />
               </div>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 font-serif">
+              <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] font-serif leading-relaxed break-words">
                 {(NO_COMMUNITY_PETITIONS_FOUND[locale] || NO_COMMUNITY_PETITIONS_FOUND.es)(communitySearch)}
               </p>
               <button
                 type="button"
                 onClick={() => { setCommunitySearch(''); setCommunityCatFilter('all'); }}
-                className="px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-zinc-700 dark:text-zinc-300 border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl text-sm font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[#3F3F46] dark:text-[#E4E4E7] border border-black/10 dark:border-white/15 transition-colors cursor-pointer"
               >
                 {CLEAR_COMMUNITY_SEARCH[locale] || CLEAR_COMMUNITY_SEARCH.es}
               </button>
@@ -1478,21 +1481,21 @@ export default function ComunidadClient({
             {/* Alerta Litúrgica de Moderación (fondo #27272A, texto #F4F4F5, borde #D4AF37) */}
             {moderationAlert && (
               <div className="bg-[#27272A] border border-[#D4AF37] text-[#F4F4F5] rounded-2xl p-4 mb-4 shadow-xl flex items-start gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
-                <div className="p-1.5 rounded-lg bg-[#D4AF37]/15 text-[#D4AF37] shrink-0 mt-0.5">
+                <div className="p-1.5 rounded-lg bg-[#D4AF37]/15 text-[#E5C158] shrink-0 mt-0.5">
                   <ShieldAlert size={18} />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-xs uppercase tracking-wider font-bold text-[#D4AF37] mb-1">
+                  <h4 className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#E5C158] mb-1">
                     Aviso de Caridad Litúrgica
                   </h4>
-                  <p className="text-xs sm:text-sm text-[#F4F4F5] leading-relaxed">
+                  <p className="text-sm text-[#F4F4F5] leading-relaxed break-words">
                     {moderationAlert}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setModerationAlert(null)}
-                  className="text-zinc-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer shrink-0"
+                  className="text-[#E4E4E7] hover:text-white p-1 rounded-lg transition-colors cursor-pointer shrink-0"
                   title="Cerrar aviso"
                 >
                   <X size={16} />
@@ -1500,25 +1503,25 @@ export default function ComunidadClient({
               </div>
             )}
 
-            <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 rounded-2xl p-3 mb-5 flex items-start gap-2.5">
+            <div className="bg-[#D4AF37]/10 border border-[#78530D]/30 dark:border-[#D4AF37]/30 rounded-2xl p-3.5 mb-5 flex items-start gap-2.5">
               <span className="text-base shrink-0 mt-0.5">🌐</span>
-              <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">
                 Esta intención se publicará en el <strong>{dict.Community?.wall || "Muro Comunitario"}</strong> para que otros fieles se unan en oración por ti.
               </p>
             </div>
             
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5 relative">
-                <label className="text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-400 font-bold">1. Categoría</label>
+                <label className="text-xs sm:text-sm uppercase tracking-widest text-[#3F3F46] dark:text-[#E4E4E7] font-bold">1. Categoría</label>
                 <div className="relative">
                   <select 
                     value={newCat} 
                     onChange={e => setNewCat(e.target.value)}
-                    className="bg-[#E5DFD3] dark:bg-black/60 border border-black/10 dark:border-white/10 rounded-xl px-4 py-3.5 text-sm text-[#1C1917] dark:text-white focus:outline-none focus:border-[#D4AF37] w-full appearance-none font-medium"
+                    className="bg-[#E5DFD3] dark:bg-black/60 border border-black/15 dark:border-white/15 rounded-xl px-4 py-3.5 text-sm text-[#111113] dark:text-white focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37] w-full appearance-none font-medium"
                   >
-                    {categories.map(c => <option key={c.id} value={c.id} className="bg-[#F3EFE6] text-[#1C1917] dark:bg-[#18181B] dark:text-white">{c.label}</option>)}
+                    {categories.map(c => <option key={c.id} value={c.id} className="bg-[#F3EFE6] text-[#111113] dark:bg-[#18181B] dark:text-white">{c.label}</option>)}
                   </select>
-                  <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#D4AF37]">
+                  <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#78530D] dark:text-[#D4AF37]">
                     <svg width="12" height="8" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
@@ -1527,29 +1530,29 @@ export default function ComunidadClient({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-400 font-bold">2. Título Breve (Opcional)</label>
+                <label className="text-xs sm:text-sm uppercase tracking-widest text-[#3F3F46] dark:text-[#E4E4E7] font-bold">2. Título Breve (Opcional)</label>
                 <input 
                   type="text" 
                   value={newTitle}
                   onChange={e => setNewTitle(e.target.value)}
                   placeholder="Ej. Por la salud de mi abuela"
                   maxLength={60}
-                  className="bg-[#E5DFD3] dark:bg-black/60 border border-black/10 dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#1C1917] dark:text-white focus:outline-none focus:border-[#D4AF37] w-full"
+                  className="bg-[#E5DFD3] dark:bg-black/60 border border-black/15 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-[#111113] dark:text-white focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37] w-full"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-400 font-bold">3. Escribe tu Petición</label>
+                <label className="text-xs sm:text-sm uppercase tracking-widest text-[#3F3F46] dark:text-[#E4E4E7] font-bold">3. Escribe tu Petición</label>
                 <textarea 
                   value={newText}
                   onChange={e => setNewText(e.target.value)}
                   placeholder="Describe tu intención para que la comunidad interceda por ti..."
-                  className="bg-[#E5DFD3] dark:bg-black/60 border border-black/10 dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#1C1917] dark:text-white focus:outline-none focus:border-[#D4AF37] w-full resize-none h-28 leading-relaxed"
+                  className="bg-[#E5DFD3] dark:bg-black/60 border border-black/15 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-[#111113] dark:text-white focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37] w-full resize-none h-28 leading-relaxed"
                   maxLength={300}
                 />
               </div>
 
-              <label className="flex items-center gap-3 p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 cursor-pointer select-none transition-colors hover:border-[#D4AF37]/50">
+              <label className="flex items-center gap-3 p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/15 dark:border-white/15 cursor-pointer select-none transition-colors hover:border-[#78530D] dark:hover:border-[#D4AF37]/50">
                 <input 
                   type="checkbox"
                   checked={isCommunityNovena}
@@ -1557,10 +1560,10 @@ export default function ComunidadClient({
                   className="w-4 h-4 rounded text-[#D4AF37] focus:ring-[#D4AF37] accent-[#D4AF37]"
                 />
                 <div className="flex flex-col">
-                  <span className="text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200">
+                  <span className="text-sm font-semibold text-[#111113] dark:text-[#F4F4F5]">
                     Proponer para Novenario Comunitario
                   </span>
-                  <span className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+                  <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7]">
                     9 días de intercesión conjunta con los fieles
                   </span>
                 </div>
@@ -1601,19 +1604,19 @@ export default function ComunidadClient({
               <X size={18} />
             </button>
             
-            <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-xl font-bold mb-1">
+            <h3 className="font-serif text-[#78530D] dark:text-[#E5C158] text-xl font-bold mb-1">
               {dict.Community?.join_prayer || "Me uno en oración"}
             </h3>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-4">
+            <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] mb-4 leading-relaxed">
               {dict.Community?.choose_action || "¿Cómo deseas acompañar esta intención?"}
             </p>
 
-            <div className="bg-[#EAE4D7] dark:bg-black/40 border border-black/5 dark:border-white/5 rounded-2xl p-4 mb-5">
-              <p className="text-xs italic text-zinc-700 dark:text-zinc-300 leading-relaxed font-serif">
+            <div className="bg-[#EAE4D7] dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-4 mb-5">
+              <p className="text-sm italic text-[#111113] dark:text-[#F4F4F5] leading-relaxed font-serif break-words">
                 &quot;{activeIntention.description || activeIntention.title}&quot;
               </p>
               {activeIntention.author && (
-                <span className="block text-xs sm:text-sm font-semibold text-zinc-500 dark:text-zinc-400 mt-2">
+                <span className="block text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] mt-2">
                   — {activeIntention.author}
                 </span>
               )}
@@ -1622,23 +1625,23 @@ export default function ComunidadClient({
             {selectedCommitmentType ? (
               <div className="flex flex-col gap-3 animate-in fade-in duration-200">
                 <div className="flex items-center gap-2.5 mb-1">
-                  <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] shrink-0">
                     {selectedCommitmentType === 'cirio' ? <Flame size={20} /> : <CalendarClock size={20} />}
                   </div>
                   <div>
-                    <h4 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-lg font-bold">
+                    <h4 className="font-serif text-[#78530D] dark:text-[#E5C158] text-lg font-bold">
                       {selectedCommitmentType === 'cirio' 
                         ? (dict.Altar?.light_candle || "Oración de Altar (Cirio)") 
                         : (dict.Community?.start_novena || "Compromiso de Novenario")}
                     </h4>
-                    <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+                    <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7]">
                       9 días de oración constante e intercesión litúrgica
                     </span>
                   </div>
                 </div>
 
-                <div className="bg-[#EAE4D7] dark:bg-black/40 border border-black/5 dark:border-white/5 rounded-2xl p-4 my-2">
-                  <p className="text-xs italic text-zinc-800 dark:text-zinc-200 font-serif leading-relaxed">
+                <div className="bg-[#EAE4D7] dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-4 my-2">
+                  <p className="text-sm italic text-[#111113] dark:text-[#F4F4F5] font-serif leading-relaxed break-words">
                     &quot;{activeIntention.title || activeIntention.description}&quot;
                   </p>
                 </div>
@@ -1655,9 +1658,9 @@ export default function ComunidadClient({
                       intention: activeIntention.description || activeIntention.title,
                     });
                   }}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-black/10 dark:border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
+                  className="w-full inline-flex items-center justify-center text-center gap-2 py-3.5 px-4 rounded-xl border border-black/15 dark:border-[#3F3F46] hover:border-[#78530D] dark:hover:border-[#D4AF37] text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] bg-black/5 dark:bg-[#121214] transition-all cursor-pointer active:scale-95 shadow-sm"
                 >
-                  <Bell size={16} className="text-[#D4AF37]" />
+                  <Bell size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                   <span>{dict?.Reminders?.activate_btn ? dict.Reminders.activate_btn.replace(/^\[\s*|\s*\]$/g, '') : "🔔 Activar recordatorio en la app"}</span>
                 </button>
 
@@ -1665,7 +1668,7 @@ export default function ComunidadClient({
                 <button
                   type="button"
                   onClick={() => handlePrayerAction(selectedCommitmentType)}
-                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold text-xs uppercase tracking-wider py-3.5 px-4 rounded-xl transition-transform active:scale-95 shadow-md flex items-center justify-center cursor-pointer"
+                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold text-sm uppercase tracking-wider py-3.5 px-4 rounded-xl transition-transform active:scale-95 shadow-md inline-flex items-center justify-center text-center cursor-pointer"
                 >
                   {selectedCommitmentType === 'cirio' ? "Continuar a mi Altar" : "Comenzar el Novenario"}
                 </button>
@@ -1673,7 +1676,7 @@ export default function ComunidadClient({
                 <button
                   type="button"
                   onClick={() => setSelectedCommitmentType(null)}
-                  className="text-xs text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300 py-1 text-center underline cursor-pointer"
+                  className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white py-1 text-center underline cursor-pointer"
                 >
                   ← Volver a opciones
                 </button>
@@ -1682,40 +1685,40 @@ export default function ComunidadClient({
               <div className="flex flex-col gap-3">
                 <button 
                   onClick={() => setSelectedCommitmentType('cirio')}
-                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 shadow-sm cursor-pointer"
+                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 shadow-sm cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center text-black shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center text-[#111113] shrink-0">
                     <Flame size={20} />
                   </div>
-                  <div className="text-left">
+                  <div className="text-left min-w-0">
                     <div className="font-bold">{dict.Altar?.light_candle || "Encender Cirio"}</div>
-                    <div className="text-xs sm:text-sm opacity-80 font-normal">Ofrece la llama de la fe en tu altar</div>
+                    <div className="text-sm opacity-90 font-normal break-words">Ofrece la llama de la fe en tu altar</div>
                   </div>
                 </button>
 
                 <button 
                   onClick={() => handlePrayerAction('rosario')}
-                  className="w-full bg-surface dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-text-main font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 cursor-pointer"
+                  className="w-full bg-surface dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 border border-black/15 dark:border-white/15 text-text-main font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] shrink-0">
                     <RosaryIcon size={20} />
                   </div>
-                  <div className="text-left">
-                    <div className="font-bold text-[#78540B] dark:text-[#D4AF37]">{dict.Altar?.pray_rosary || "Santo Rosario"}</div>
-                    <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal">Dedica esta oración a esta intención</div>
+                  <div className="text-left min-w-0">
+                    <div className="font-bold text-[#78530D] dark:text-[#E5C158]">{dict.Altar?.pray_rosary || "Santo Rosario"}</div>
+                    <div className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-normal break-words">Dedica esta oración a esta intención</div>
                   </div>
                 </button>
 
                 <button 
                   onClick={() => setSelectedCommitmentType('novenario')}
-                  className="w-full bg-surface dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-text-main font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 cursor-pointer"
+                  className="w-full bg-surface dark:bg-white/5 hover:bg-black/5 dark:hover:bg-white/10 border border-black/15 dark:border-white/15 text-text-main font-semibold text-sm py-3.5 px-4 rounded-xl flex items-center gap-3 transition-colors active:scale-98 cursor-pointer"
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37] shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] shrink-0">
                     <CalendarClock size={20} />
                   </div>
-                  <div className="text-left">
-                    <div className="font-bold text-[#78540B] dark:text-[#D4AF37]">{dict.Community?.start_novena || "Iniciar Novenario"}</div>
-                    <div className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-normal">9 días de oración constante</div>
+                  <div className="text-left min-w-0">
+                    <div className="font-bold text-[#78530D] dark:text-[#E5C158]">{dict.Community?.start_novena || "Iniciar Novenario"}</div>
+                    <div className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-normal break-words">9 días de oración constante</div>
                   </div>
                 </button>
 
@@ -1731,9 +1734,9 @@ export default function ComunidadClient({
                       intention: activeIntention.description || activeIntention.title,
                     });
                   }}
-                  className="w-full flex items-center justify-center gap-2.5 py-3.5 px-4 rounded-xl border border-black/10 dark:border-[#27272A] hover:border-[#D4AF37] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/10 transition-all cursor-pointer active:scale-98 shadow-sm"
+                  className="w-full inline-flex items-center justify-center text-center gap-2.5 py-3.5 px-4 rounded-xl border border-black/15 dark:border-[#3F3F46] hover:border-[#78530D] dark:hover:border-[#D4AF37] text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] bg-black/5 dark:bg-white/5 hover:bg-[#D4AF37]/10 transition-all cursor-pointer active:scale-98 shadow-sm"
                 >
-                  <Bell size={16} className="text-[#D4AF37]" />
+                  <Bell size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                   <span>{dict?.Reminders?.activate_btn ? dict.Reminders.activate_btn.replace(/^\[\s*|\s*\]$/g, '') : "🔔 Activar recordatorio en la app"}</span>
                 </button>
               </div>
@@ -1760,7 +1763,7 @@ export default function ComunidadClient({
         <div 
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#18181B]/95 text-[#F4F4F5] border border-[#D4AF37]/50 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md px-5 py-3 rounded-full flex items-center gap-2.5 text-xs sm:text-sm font-medium animate-in fade-in slide-in-from-bottom-3 duration-300 pointer-events-none"
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-[#18181B]/95 text-[#F4F4F5] border border-[#D4AF37]/50 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-md px-5 py-3 rounded-full flex items-center gap-2.5 text-sm font-medium animate-in fade-in slide-in-from-bottom-3 duration-300 pointer-events-none"
         >
           <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
           <span>{toastMessage}</span>
@@ -1913,10 +1916,10 @@ function IntentionCard({
                 e.stopPropagation();
                 onDeclareGrace();
               }}
-              className={`py-1.5 px-3 rounded-lg border text-xs font-serif font-semibold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+              className={`py-1.5 px-3 rounded-lg border text-xs sm:text-sm font-serif font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center gap-1.5 ${
                 isGrace
-                  ? 'border-[#D4AF37] bg-[#D4AF37]/20 text-[#D4AF37]'
-                  : 'border-[#D4AF37]/50 hover:border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37]/10 bg-transparent'
+                  ? 'border-[#78530D] dark:border-[#D4AF37] bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158]'
+                  : 'border-[#78530D]/50 dark:border-[#D4AF37]/50 hover:border-[#78530D] dark:hover:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158] hover:bg-[#D4AF37]/10 bg-transparent'
               }`}
             >
               <span>{isGrace ? '✓ Gracia Declarada' : 'Testimoniar Gracia'}</span>
@@ -1928,9 +1931,9 @@ function IntentionCard({
       <div className="flex items-center justify-between gap-2 mt-auto pt-3 border-t border-[#E5DFD3] dark:border-[#27272A]/40">
         <button 
           onClick={onPray}
-          className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] transition-all group/btn min-h-[44px] py-2 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 cursor-pointer"
+          className="inline-flex items-center justify-center text-center gap-2 text-xs sm:text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-all group/btn min-h-[44px] py-2 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 cursor-pointer"
         >
-          <Heart size={18} className="transition-transform group-hover/btn:scale-110 text-[#D4AF37] shrink-0" />
+          <Heart size={18} className="transition-transform group-hover/btn:scale-110 text-[#78530D] dark:text-[#D4AF37] shrink-0" />
           <span>{joinPrayerText} ({prayers})</span>
         </button>
         
@@ -1939,12 +1942,12 @@ function IntentionCard({
           text={shareMessage}
           url={shareUrl}
           fallbackMessage={fallbackMessage}
-          className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] border border-black/10 dark:border-zinc-700/60 hover:border-[#D4AF37]/50 px-3 py-1.5 rounded-xl transition-all duration-200 font-medium min-h-[40px] hover:bg-[#D4AF37]/10 active:scale-95 cursor-pointer"
+          className="inline-flex items-center justify-center text-center gap-1.5 text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] border border-black/15 dark:border-[#3F3F46] hover:border-[#78530D] dark:hover:border-[#D4AF37]/50 px-3 py-1.5 rounded-xl transition-all duration-200 font-medium min-h-[40px] hover:bg-[#D4AF37]/10 active:scale-95 cursor-pointer"
         >
           {isGrace ? (
             <span className="text-base mr-1">🕊️</span>
           ) : (
-            <Share2 size={15} className="text-zinc-400 dark:text-zinc-400 group-hover:text-[#D4AF37] transition-colors shrink-0" />
+            <Share2 size={15} className="text-[#3F3F46] dark:text-[#E4E4E7] group-hover:text-[#78530D] dark:group-hover:text-[#D4AF37] transition-colors shrink-0" />
           )}
           <span className="tracking-wide">{shareCauseText || "Compartir Causa"}</span>
         </ShareButton>

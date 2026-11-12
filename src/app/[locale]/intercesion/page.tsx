@@ -228,6 +228,7 @@ export async function generateMetadata({
   return {
     title: pageTitle,
     description: pageDesc,
+    alternates: (await import('@/i18n')).buildLocaleAlternates(locale, '/intercesion'),
     openGraph: {
       title: pageTitle,
       description: pageDesc,

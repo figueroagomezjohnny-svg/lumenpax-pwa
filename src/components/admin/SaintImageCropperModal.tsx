@@ -350,7 +350,7 @@ export default function SaintImageCropperModal({
               <span>Estudio de Encuadre Litúrgico (Proporción 3:4)</span>
             </DialogTitle>
           </div>
-          <p className="text-xs text-zinc-400 text-left mt-1">
+          <p className="text-xs sm:text-sm text-[#E4E4E7] text-left mt-1 leading-relaxed">
             Ajusta el encuadre exacto para <strong className="text-white">{formatSaintTitle(saint.canonical_name, 'es')}</strong> ({saint.feast_date}). Arrastra con el ratón o dedo para centrar el rostro, halo o reliquia sagrada.
           </p>
         </DialogHeader>
@@ -424,13 +424,13 @@ export default function SaintImageCropperModal({
                 ) : (
                   <div
                     onClick={() => fileInputRef.current?.click()}
-                    className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-zinc-400 hover:text-zinc-200 transition-colors bg-[#121214]/80"
+                    className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-[#E4E4E7] hover:text-white transition-colors bg-[#121214]/80"
                   >
                     <Upload size={32} className="text-[#D4AF37] mb-2 animate-bounce" />
                     <span className="text-xs font-bold text-white uppercase tracking-wider">
                       Haz clic para subir imagen
                     </span>
-                    <span className="text-[11px] text-zinc-500 mt-1">
+                    <span className="text-xs text-[#E4E4E7] mt-1">
                       o arrastra un archivo desde tu computador aquí
                     </span>
                   </div>
@@ -440,7 +440,7 @@ export default function SaintImageCropperModal({
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#121214]/90 via-transparent to-transparent" />
 
                 {/* Marca de encuadre en vivo */}
-                <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[10px] text-[#D4AF37] bg-black/60 px-2 py-0.5 rounded-full backdrop-blur-sm pointer-events-none">
+                <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-xs text-[#E5C158] bg-black/75 px-2.5 py-0.5 rounded-full backdrop-blur-sm pointer-events-none">
                   <span className="flex items-center gap-1">
                     <Move size={10} /> Arrastra para mover
                   </span>
@@ -461,7 +461,7 @@ export default function SaintImageCropperModal({
               )}
             </div>
 
-            <span className="text-[11px] text-zinc-400 mt-2 font-mono">
+            <span className="text-xs text-[#E4E4E7] mt-2 font-mono">
               Proporción canónica 3:4 (Salida HD 600x800 WebP)
             </span>
           </div>
@@ -471,11 +471,11 @@ export default function SaintImageCropperModal({
             {/* Control de Zoom */}
             <div className="p-3.5 rounded-xl bg-[#121214] border border-zinc-800 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-zinc-300 flex items-center gap-1.5">
+                <span className="font-bold text-[#F4F4F5] flex items-center gap-1.5">
                   <ZoomIn size={14} className="text-[#D4AF37]" />
                   <span>Zoom / Escala</span>
                 </span>
-                <span className="text-zinc-400 font-mono text-[11px]">{Math.round(scale * 100)}%</span>
+                <span className="text-[#E4E4E7] font-mono text-xs">{Math.round(scale * 100)}%</span>
               </div>
               <div className="flex items-center gap-3">
                 <button
@@ -508,7 +508,7 @@ export default function SaintImageCropperModal({
 
             {/* Botones de Encuadre Rápido */}
             <div className="space-y-1.5">
-              <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold block">
+              <span className="text-xs uppercase tracking-wider text-[#E4E4E7] font-bold block">
                 Encuadres Rápidos
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -559,7 +559,7 @@ export default function SaintImageCropperModal({
 
             {/* Modo de Fondo para imágenes que no llenan 3:4 */}
             <div className="space-y-1.5">
-              <span className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold block">
+              <span className="text-xs uppercase tracking-wider text-[#E4E4E7] font-bold block">
                 Fondo para Obras que no son 3:4 (Aura Sagrada)
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -568,8 +568,8 @@ export default function SaintImageCropperModal({
                   onClick={() => setBgMode('blur')}
                   className={`py-1.5 px-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                     bgMode === 'blur'
-                      ? 'bg-[#D4AF37] text-black font-bold border-[#D4AF37]'
-                      : 'bg-[#121214] text-zinc-400 border-zinc-800 hover:text-white'
+                      ? 'bg-[#D4AF37] text-[#111113] font-bold border-[#D4AF37]'
+                      : 'bg-[#121214] text-[#E4E4E7] border-zinc-800 hover:text-white'
                   }`}
                   title="Fondo difuminado con los mismos colores de la obra"
                 >
@@ -580,8 +580,8 @@ export default function SaintImageCropperModal({
                   onClick={() => setBgMode('dark')}
                   className={`py-1.5 px-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                     bgMode === 'dark'
-                      ? 'bg-[#D4AF37] text-black font-bold border-[#D4AF37]'
-                      : 'bg-[#121214] text-zinc-400 border-zinc-800 hover:text-white'
+                      ? 'bg-[#D4AF37] text-[#111113] font-bold border-[#D4AF37]'
+                      : 'bg-[#121214] text-[#E4E4E7] border-zinc-800 hover:text-white'
                   }`}
                   title="Fondo sobrio negro santuario"
                 >
@@ -592,8 +592,8 @@ export default function SaintImageCropperModal({
                   onClick={() => setBgMode('gold')}
                   className={`py-1.5 px-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                     bgMode === 'gold'
-                      ? 'bg-[#D4AF37] text-black font-bold border-[#D4AF37]'
-                      : 'bg-[#121214] text-zinc-400 border-zinc-800 hover:text-white'
+                      ? 'bg-[#D4AF37] text-[#111113] font-bold border-[#D4AF37]'
+                      : 'bg-[#121214] text-[#E4E4E7] border-zinc-800 hover:text-white'
                   }`}
                   title="Aura litúrgica ámbar"
                 >
@@ -660,7 +660,7 @@ export default function SaintImageCropperModal({
                     <Search size={13} />
                     <span>🏛️ Explorar Imágenes de Wikipedia</span>
                   </span>
-                  <span className="text-[10px] text-zinc-400">
+                  <span className="text-xs text-[#E4E4E7]">
                     {isWikiOpen ? 'Ocultar' : 'Ver Opciones'}
                   </span>
                 </button>
@@ -676,20 +676,20 @@ export default function SaintImageCropperModal({
                           if (e.key === 'Enter') handleFetchWikiImages();
                         }}
                         placeholder="Buscar otro nombre en Wikipedia..."
-                        className="flex-1 bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs text-zinc-200 outline-none focus:border-[#D4AF37]"
+                        className="flex-1 bg-zinc-900 border border-zinc-700 rounded-lg px-2.5 py-1 text-xs text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                       />
                       <button
                         type="button"
                         onClick={() => handleFetchWikiImages()}
                         disabled={isWikiLoading}
-                        className="px-2.5 py-1 bg-[#D4AF37] text-black font-bold rounded-lg text-xs hover:bg-[#ebd074] transition-colors cursor-pointer disabled:opacity-50"
+                        className="px-2.5 py-1 bg-[#D4AF37] text-[#111113] font-bold rounded-lg text-xs hover:bg-[#ebd074] transition-colors cursor-pointer disabled:opacity-50"
                       >
                         {isWikiLoading ? <RefreshCw size={12} className="animate-spin" /> : 'Buscar'}
                       </button>
                     </div>
 
                     {isWikiLoading ? (
-                      <div className="py-4 text-center text-xs text-zinc-400 flex items-center justify-center gap-2">
+                      <div className="py-4 text-center text-xs text-[#E4E4E7] flex items-center justify-center gap-2">
                         <RefreshCw size={13} className="animate-spin text-[#D4AF37]" />
                         <span>Consultando Wikipedia y Wikimedia...</span>
                       </div>
@@ -712,18 +712,18 @@ export default function SaintImageCropperModal({
                               className="w-full h-full object-cover"
                             />
                             {cand.isLead && (
-                              <span className="absolute top-0.5 left-0.5 bg-[#D4AF37] text-black text-[8px] font-bold px-1 rounded">
+                              <span className="absolute top-0.5 left-0.5 bg-[#D4AF37] text-[#111113] text-xs font-bold px-1 rounded">
                                 ⭐
                               </span>
                             )}
-                            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-[9px] text-white font-bold p-1 text-center">
+                            <div className="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-xs text-white font-bold p-1 text-center">
                               Cargar
                             </div>
                           </button>
                         ))}
                       </div>
                     ) : (
-                      <div className="text-[11px] text-zinc-500 text-center py-1.5">
+                      <div className="text-xs text-[#E4E4E7] text-center py-1.5">
                         Sin resultados. Prueba escribir el nombre exacto arriba.
                       </div>
                     )}
@@ -740,7 +740,7 @@ export default function SaintImageCropperModal({
             type="button"
             onClick={onClose}
             disabled={isSaving}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl text-xs font-semibold text-[#E4E4E7] hover:text-white transition-colors cursor-pointer"
           >
             Cancelar
           </button>

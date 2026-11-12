@@ -1039,7 +1039,7 @@ export default function Onboarding({
               LumenPax Sanctum
             </span>
           </div>
-          <span className="text-xs font-mono text-zinc-400 shrink-0">
+          <span className="text-xs font-mono text-[#E4E4E7] shrink-0">
             {texts.step_indicator
               .replace("{current}", String(step))
               .replace("{total}", String(displayTotalSteps))}
@@ -1056,8 +1056,8 @@ export default function Onboarding({
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#D4AF37]">
                 {texts.welcome_title}
               </h2>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 mt-2 rounded-full bg-white/5 border border-white/10 text-[11px] text-zinc-300 font-sans">
-                <Shield size={12} className="text-[#D4AF37]" />
+              <div className="inline-flex items-center justify-center text-center gap-1.5 px-3 py-1 mt-2 rounded-full bg-white/5 border border-white/10 text-xs text-[#E4E4E7] font-sans">
+                <Shield size={12} className="text-[#D4AF37] shrink-0" />
                 <span>{texts.privacy_badge}</span>
               </div>
             </div>
@@ -1168,7 +1168,7 @@ export default function Onboarding({
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#D4AF37]">
                 {texts.devotion_title}
               </h2>
-              <p className="text-xs text-zinc-400 mt-1 font-serif">
+              <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1 font-serif leading-relaxed">
                 {texts.devotion_subtitle}
               </p>
             </div>
@@ -1238,28 +1238,28 @@ export default function Onboarding({
             </div>
 
             {/* Previsualización del Tríptico */}
-            <div className="bg-black/30 border border-white/5 rounded-2xl p-3 flex items-center justify-around text-center mt-1">
-              <div className="flex flex-col items-center">
-                <div className="w-8 h-12 rounded-t-full bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center text-[10px] text-[#D4AF37]">
+            <div className="bg-black/30 border border-white/5 rounded-2xl p-3 flex items-center justify-around text-center mt-1 gap-2">
+              <div className="flex flex-col items-center min-w-0">
+                <div className="w-8 h-12 rounded-t-full bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center text-xs text-[#E5C158]">
                   †
                 </div>
-                <span className="text-[11px] font-serif text-zinc-300 mt-1 line-clamp-2 text-center leading-snug max-w-[110px]">
+                <span className="text-xs font-serif text-[#F4F4F5] mt-1 break-words text-center leading-snug max-w-[120px]">
                   {effectivePatron}
                 </span>
               </div>
 
-              <div className="flex flex-col items-center">
+              <div className="flex flex-col items-center shrink-0">
                 <span className="text-lg text-[#D4AF37] font-serif font-bold">☩</span>
-                <span className="text-[10px] uppercase tracking-wider text-zinc-400 font-serif">
+                <span className="text-xs uppercase tracking-wider text-[#E4E4E7] font-serif">
                   Crucifijo
                 </span>
               </div>
 
-              <div className="flex flex-col items-center">
-                <div className="w-8 h-12 rounded-t-full bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center text-[10px] text-[#D4AF37]">
+              <div className="flex flex-col items-center min-w-0">
+                <div className="w-8 h-12 rounded-t-full bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center text-xs text-[#E5C158]">
                   M
                 </div>
-                <span className="text-[11px] font-serif text-zinc-300 mt-1 line-clamp-2 text-center leading-snug max-w-[110px]">
+                <span className="text-xs font-serif text-[#F4F4F5] mt-1 break-words text-center leading-snug max-w-[120px]">
                   {effectiveMarian}
                 </span>
               </div>
@@ -1270,7 +1270,7 @@ export default function Onboarding({
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="text-xs font-serif text-zinc-400 hover:text-[#D4AF37] underline underline-offset-4 transition-colors cursor-pointer"
+                className="text-xs sm:text-sm font-serif text-[#E4E4E7] hover:text-[#D4AF37] underline underline-offset-4 transition-colors cursor-pointer"
               >
                 {texts.configure_devotions_later}
               </button>
@@ -1304,7 +1304,7 @@ export default function Onboarding({
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#D4AF37]">
                 {texts.formation_title}
               </h2>
-              <p className="text-xs text-zinc-400 mt-1 font-serif">
+              <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1 font-serif leading-relaxed">
                 {texts.formation_subtitle}
               </p>
             </div>
@@ -1412,7 +1412,7 @@ export default function Onboarding({
               <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#D4AF37]">
                 {texts.devocionario_title}
               </h2>
-              <p className="text-xs text-zinc-400 mt-1 font-serif">
+              <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1 font-serif leading-relaxed">
                 {texts.devocionario_subtitle}
               </p>
             </div>
@@ -1606,7 +1606,7 @@ export default function Onboarding({
               <button
                 type="button"
                 onClick={handleSkipDevocionario}
-                className="w-full py-2.5 text-xs font-serif text-zinc-400 hover:text-[#D4AF37] text-center transition-colors cursor-pointer"
+                className="w-full py-2.5 text-xs sm:text-sm font-serif text-[#E4E4E7] hover:text-[#D4AF37] text-center transition-colors cursor-pointer"
               >
                 {texts.step4_skip_btn}
               </button>

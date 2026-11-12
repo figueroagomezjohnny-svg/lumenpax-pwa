@@ -308,9 +308,19 @@ export function useRosaryAudio({
         audio.onerror = null;
         audio.pause();
         audio.removeAttribute('src');
+        audio.src = '';
       }
       audioRef.current = null;
       currentSrcRef.current = '';
+      if (typeof navigator !== 'undefined' && 'mediaSession' in navigator) {
+        try {
+          navigator.mediaSession.metadata = null;
+          navigator.mediaSession.playbackState = 'none';
+          navigator.mediaSession.setActionHandler('play', null);
+          navigator.mediaSession.setActionHandler('pause', null);
+          navigator.mediaSession.setActionHandler('stop', null);
+        } catch {}
+      }
     };
   }, []);
 

@@ -23,7 +23,7 @@ export default function SantoralResourcesSection({
     <section className="pt-2 space-y-4">
       {/* 1. NIVEL PÚBLICO GENERAL */}
       <div>
-        <h3 className="text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-400 font-bold mb-3 text-center">
+        <h3 className="text-sm uppercase tracking-widest text-[#3F3F46] dark:text-[#E4E4E7] font-bold mb-3 text-center">
           {dict?.resources_header || "Recursos y Estampas de Devoción"}
         </h3>
 
@@ -34,12 +34,12 @@ export default function SantoralResourcesSection({
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] bg-transparent hover:bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] rounded-2xl py-3.5 px-4 font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2.5 active:scale-98 shadow-sm cursor-pointer group text-center"
+            className="border-2 border-[#78530D]/55 dark:border-[#D4AF37]/60 hover:border-[#78530D] dark:hover:border-[#D4AF37] bg-transparent hover:bg-[#78530D]/10 dark:hover:bg-[#D4AF37]/10 text-[#78530D] dark:text-[#E5C158] rounded-2xl py-3.5 px-4 font-semibold text-sm tracking-wider uppercase transition-all inline-flex items-center justify-center gap-2.5 active:scale-98 shadow-sm cursor-pointer group text-center leading-snug"
           >
-            <Crown size={16} className="text-[#D4AF37] group-hover:scale-110 transition-transform" />
+            <Crown size={16} className="text-[#78530D] dark:text-[#D4AF37] group-hover:scale-110 transition-transform shrink-0" />
             <div className="flex flex-col items-center">
               <span>{dict?.download_stamp || "↓ Estampa Devocional"}</span>
-              <span className="text-[10px] opacity-75 font-mono normal-case">2:3 • 1200×1800px</span>
+              <span className="text-xs text-[#3F3F46] dark:text-[#E4E4E7] font-mono normal-case">2:3 • 1200×1800px</span>
             </div>
           </a>
 
@@ -49,22 +49,22 @@ export default function SantoralResourcesSection({
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="border-2 border-[#D4AF37]/60 hover:border-[#D4AF37] bg-transparent hover:bg-[#D4AF37]/10 text-[#78540B] dark:text-[#D4AF37] rounded-2xl py-3.5 px-4 font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2.5 active:scale-98 shadow-sm cursor-pointer group text-center"
+            className="border-2 border-[#78530D]/55 dark:border-[#D4AF37]/60 hover:border-[#78530D] dark:hover:border-[#D4AF37] bg-transparent hover:bg-[#78530D]/10 dark:hover:bg-[#D4AF37]/10 text-[#78530D] dark:text-[#E5C158] rounded-2xl py-3.5 px-4 font-semibold text-sm tracking-wider uppercase transition-all inline-flex items-center justify-center gap-2.5 active:scale-98 shadow-sm cursor-pointer group text-center leading-snug"
           >
-            <Smartphone size={16} className="text-[#D4AF37] group-hover:scale-110 transition-transform" />
+            <Smartphone size={16} className="text-[#78530D] dark:text-[#D4AF37] group-hover:scale-110 transition-transform shrink-0" />
             <div className="flex flex-col items-center">
               <span>{dict?.download_wallpaper || "↓ Fondo de Altar"}</span>
-              <span className="text-[10px] opacity-75 font-mono normal-case">9:16 • 1080×1920px</span>
+              <span className="text-xs text-[#3F3F46] dark:text-[#E4E4E7] font-mono normal-case">9:16 • 1080×1920px</span>
             </div>
           </a>
         </div>
       </div>
 
       {/* 2. EDICIÓN ALTA DEFINICIÓN (FONDO HD - 100% LIBRE PARA TODOS) */}
-      <div className="pt-2 border-t border-[#D4AF37]/20">
+      <div className="pt-2 border-t border-[#78530D]/20 dark:border-[#D4AF37]/20">
         <div className="flex items-center justify-center gap-1.5 mb-2.5">
-          <Sparkles size={13} className="text-[#D4AF37]" />
-          <h4 className="text-[11px] uppercase tracking-widest text-[#78540B] dark:text-[#D4AF37] font-serif font-bold">
+          <Sparkles size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+          <h4 className="text-xs uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-center">
             Formatos de Oración y Contemplación Personal
           </h4>
         </div>
@@ -76,12 +76,12 @@ export default function SantoralResourcesSection({
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="border-2 border-[#D4AF37] bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] rounded-2xl py-3 px-4 font-semibold text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 active:scale-98 shadow-md cursor-pointer group text-center"
+            className="border-2 border-[#78530D] dark:border-[#D4AF37] bg-[#78530D]/10 dark:bg-[#D4AF37]/10 hover:bg-[#78530D]/20 dark:hover:bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] rounded-2xl py-3 px-4 font-semibold text-sm tracking-wider uppercase transition-all flex items-center justify-center gap-2 active:scale-98 shadow-md cursor-pointer group text-center leading-snug"
           >
-            <Smartphone size={15} className="text-[#D4AF37] group-hover:scale-110 transition-transform" />
+            <Smartphone size={16} className="text-[#78530D] dark:text-[#D4AF37] group-hover:scale-110 transition-transform shrink-0" />
             <div className="flex flex-col items-center">
               <span>Fondo Lockscreen HD</span>
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400 font-mono normal-case">
+              <span className="text-xs text-[#3F3F46] dark:text-[#E4E4E7] font-mono normal-case">
                 1080×2400px • Reloj despejado
               </span>
             </div>

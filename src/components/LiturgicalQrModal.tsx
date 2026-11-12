@@ -3,6 +3,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import QRCode from "qrcode";
 import { X, QrCode as QrIcon, Check, Copy, Printer, Download } from "lucide-react";
+import { useLocaleDict } from "@/components/DictionaryProvider";
 
 interface LiturgicalQrModalProps {
   isOpen: boolean;
@@ -18,9 +19,17 @@ export default function LiturgicalQrModal({
   onClose,
   url,
   title,
-  subtitle = "Escanea con la cámara de tu móvil o imprime para tu comunidad parroquial",
-  badge = "LumenPax • Código Litúrgico",
+  subtitle,
+  badge,
 }: LiturgicalQrModalProps) {
+  const { dict } = useLocaleDict();
+  const sDict = dict.Share || {};
+  const aDict = dict.Accessibility || {};
+  const resolvedSubtitle =
+    subtitle ||
+    sDict.qr_subtitle_default ||
+    "Escanea con la cámara de tu móvil o imprime para tu comunidad parroquial";
+  const resolvedBadge = badge || sDict.qr_badge_default || "LumenPax • Código Litúrgico";
   const [svgContent, setSvgContent] = useState<string>("");
   const [copied, setCopied] = useState<boolean>(false);
   const copyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -98,16 +107,16 @@ export default function LiturgicalQrModal({
       <div className="relative z-10 w-full max-w-sm sm:max-w-md bg-[#121214] text-[#F4F4F5] border-2 border-[#D4AF37]/50 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5 text-center animate-in zoom-in-95 duration-200">
         {/* Cabecera */}
         <div className="flex items-center justify-between pb-3 border-b border-[#D4AF37]/20">
-          <span className="text-[10px] uppercase font-mono font-bold tracking-widest text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 flex items-center gap-1.5 mx-auto">
-            <QrIcon size={11} />
-            <span>{badge}</span>
+          <span className="text-xs uppercase font-mono font-bold tracking-widest text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center gap-1.5 mx-auto">
+            <QrIcon size={12} />
+            <span>{resolvedBadge}</span>
           </span>
 
           <button
             type="button"
             onClick={onClose}
             className="absolute top-5 right-5 p-1.5 rounded-xl text-zinc-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-            aria-label="Cerrar modal"
+            aria-label={aDict.close_dialog || "Cerrar ventana"}
           >
             <X size={18} />
           </button>
@@ -119,7 +128,7 @@ export default function LiturgicalQrModal({
             {title}
           </h3>
           <p className="text-sm sm:text-base text-zinc-100 dark:text-zinc-100 font-sans font-normal leading-relaxed max-w-sm mx-auto !opacity-100">
-            {subtitle}
+            {resolvedSubtitle}
           </p>
         </div>
 
@@ -132,9 +141,9 @@ export default function LiturgicalQrModal({
                 dangerouslySetInnerHTML={{ __html: svgContent }}
               />
             ) : (
-              <div className="w-48 h-48 sm:w-56 sm:h-56 flex flex-col items-center justify-center text-zinc-400 gap-2">
-                <QrIcon size={36} className="text-[#D4AF37] animate-pulse" />
-                <span className="text-xs font-semibold">Generando QR...</span>
+              <div className="w-48 h-48 sm:w-56 sm:h-56 flex flex-col items-center justify-center text-[#3F3F46] gap-2">
+                <QrIcon size={36} className="text-[#78530D] animate-pulse" />
+                <span className="text-xs font-semibold">{sDict.qr_generating || "Generando QR..."}</span>
               </div>
             )}
           </div>
@@ -142,17 +151,17 @@ export default function LiturgicalQrModal({
 
         {/* Enlace en texto y botón copiar */}
         <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2 text-left">
-          <span className="text-[11px] font-mono text-zinc-300 truncate max-w-[210px] sm:max-w-[260px]">
+          <span className="text-xs font-mono text-[#E4E4E7] truncate max-w-[210px] sm:max-w-[260px]">
             {url}
           </span>
           <button
             type="button"
             onClick={handleCopy}
             className="p-1.5 rounded-lg bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 text-[#D4AF37] text-xs font-semibold flex items-center gap-1 transition-all cursor-pointer shrink-0"
-            title="Copiar enlace"
+            title={sDict.qr_copy_title || "Copiar enlace"}
           >
             {copied ? <Check size={13} /> : <Copy size={13} />}
-            <span>{copied ? "Copiado" : "Copiar"}</span>
+            <span>{copied ? (sDict.copied || "Copiado") : (sDict.copy || "Copiar")}</span>
           </button>
         </div>
 
@@ -164,7 +173,7 @@ export default function LiturgicalQrModal({
             className="py-2.5 px-3 rounded-xl bg-[#27272A] hover:bg-[#323238] border border-white/10 text-xs font-semibold text-zinc-200 transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
           >
             <Download size={14} className="text-[#D4AF37]" />
-            <span>Descargar SVG</span>
+            <span>{sDict.qr_download_svg || "Descargar SVG"}</span>
           </button>
 
           <button
@@ -173,7 +182,7 @@ export default function LiturgicalQrModal({
             className="py-2.5 px-3 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-md active:scale-95"
           >
             <Printer size={14} />
-            <span>Imprimir Cartel</span>
+            <span>{sDict.qr_print_poster || "Imprimir Cartel"}</span>
           </button>
         </div>
       </div>

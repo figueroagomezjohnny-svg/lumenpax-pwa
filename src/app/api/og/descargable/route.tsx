@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { NextResponse } from 'next/server';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { getSaintById, getSaintsCatalog, getTodayMMDD, type SaintRecord } from '@/lib/saints';
+import { getSaintById, getSaintsCatalog, getTodayMMDD, getUserLocalDate, resolveTimezone, type SaintRecord } from '@/lib/saints';
 import { findCustodianByTokenOrKey } from '@/lib/custodyKeys';
 import { SUPPORTED_LOCALES } from '@/i18n';
 
@@ -394,7 +394,8 @@ async function toDataUrl(url: string): Promise<string | null> {
 async function resolveSaint(
   idParam: string | null,
   dateParam: string | null,
-  locale: string
+  locale: string,
+  timeZone?: string
 ): Promise<SaintRecord | null> {
   const cleanId = (idParam || '').trim();
 
@@ -406,7 +407,12 @@ async function resolveSaint(
   const catalog = await getSaintsCatalog(locale);
   if (!catalog || catalog.length === 0) return null;
 
-  const targetDate = dateParam && /^\d{2}-\d{2}$/.test(dateParam) ? dateParam : getTodayMMDD();
+  const targetDate =
+    dateParam && /^\d{2}-\d{2}$/.test(dateParam)
+      ? dateParam
+      : timeZone
+        ? getUserLocalDate(timeZone).mmdd
+        : getTodayMMDD();
 
   const exact = catalog.find((s) => s.feast_date === targetDate);
   if (exact) return exact;
@@ -711,7 +717,7 @@ function buildDescargableElement({
           {invocation}
         </div>
 
-        {/* Pie editorial discreto: LumenPax.com • Altar Digital Católico */}
+        {/* Pie editorial discreto: LumenPax.org • Altar Digital Católico */}
         <div
           style={{
             display: 'flex',
@@ -732,7 +738,7 @@ function buildDescargableElement({
               textShadow: '0 0 12px rgba(212,175,55,0.3)',
             }}
           >
-            LumenPax.com
+            LumenPax.org
           </span>
           <span style={{ color: 'rgba(212,175,55,0.5)', fontSize: 16 }}>•</span>
           <span
@@ -759,6 +765,11 @@ export async function GET(request: Request) {
 
     const idParam = searchParams.get('id');
     const dateParam = searchParams.get('date');
+    const tzParam = searchParams.get('tz');
+    const userTimezone = resolveTimezone(
+      tzParam || request.headers.get('x-vercel-ip-timezone'),
+      request.headers.get('x-vercel-ip-country')
+    );
     const rawLocale = (searchParams.get('locale') || 'es').toLowerCase();
     const locale = (ALL_OG_LOCALES as readonly string[]).includes(rawLocale) ? rawLocale : 'es';
 
@@ -808,13 +819,13 @@ export async function GET(request: Request) {
     const customSubtitle = searchParams.get('subtitle') || searchParams.get('badge');
 
     // 2. Resolver el santo del catálogo o devoción personalizada
-    let saint = await resolveSaint(idParam, dateParam, locale);
+    let saint = await resolveSaint(idParam, dateParam, locale, userTimezone);
     if (!saint && customTitle) {
       saint = {
         id: idParam || 'og-custom',
         canonical_name: customTitle,
         title: customTitle,
-        feast_date: dateParam || '01-01',
+        feast_date: dateParam || getUserLocalDate(userTimezone).mmdd,
         formattedDate: customSubtitle || 'Altar Litúrgico Digital',
         prayer: customText || '',
         biography: customText || '',

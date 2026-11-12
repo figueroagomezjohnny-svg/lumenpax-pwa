@@ -52,6 +52,48 @@ export const CALENDAR_REMINDER_LABELS: Record<string, { btn: string; toast: stri
     toast: "Na-download ang .ics file. Buksan ito upang idagdag sa kalendaryo.",
     title: "LumenPax — Araw-araw na Sandali ng Panalangin",
     desc: "Banal na katahimikan at pananalangin sa iyong Personal na Katolikong Altar (https://www.lumenpax.org)."
+  },
+  hr: {
+    btn: "📅 Dodaj dnevni podsjetnik u moj kalendar",
+    toast: ".ics datoteka preuzeta. Otvorite je za dodavanje u kalendar.",
+    title: "LumenPax — Trenutak Dnevne Molitve",
+    desc: "Sveta stanka tišine, molitve i sabranosti na vašem osobnom katoličkom oltaru (https://www.lumenpax.org)."
+  },
+  id: {
+    btn: "📅 Tambahkan pengingat harian ke kalender saya",
+    toast: "File .ics diunduh. Buka untuk menambahkan ke kalender Anda.",
+    title: "LumenPax — Saat Doa Harian",
+    desc: "Jeda suci keheningan, doa, dan permenungan di Altar Katolik Pribadi Anda (https://www.lumenpax.org)."
+  },
+  vi: {
+    btn: "📅 Thêm lời nhắc hằng ngày vào lịch của tôi",
+    toast: "Đã tải tệp .ics. Mở tệp để thêm vào lịch của bạn.",
+    title: "LumenPax — Giờ Cầu Nguyện Hằng Ngày",
+    desc: "Khoảng lặng thánh thiêng, cầu nguyện và suy niệm tại Bàn Thờ Công Giáo Cá Nhân (https://www.lumenpax.org)."
+  },
+  ko: {
+    btn: "📅 내 캘린더에 매일 기도 알림 추가",
+    toast: ".ics 파일이 다운로드되었습니다. 열어서 캘린더에 추가하세요.",
+    title: "LumenPax — 매일의 기도 시간",
+    desc: "개인 가톨릭 제대에서의 거룩한 침묵과 기도의 시간 (https://www.lumenpax.org)."
+  },
+  ml: {
+    btn: "📅 എന്റെ കലണ്ടറിൽ ദൈനംദിന ഓർമ്മപ്പെടുത്തൽ ചേർക്കുക",
+    toast: ".ics ഫയൽ ഡൗൺലോഡ് ചെയ്തു. കലണ്ടറിൽ ചേർക്കാൻ ഇത് തുറക്കുക.",
+    title: "LumenPax — പ്രതിദിന പ്രാർത്ഥനാ നിമിഷം",
+    desc: "നിങ്ങളുടെ വ്യക്തിഗത കത്തോലിക്കാ ബലിപീഠത്തിൽ നിശബ്ദതയുടെയും പ്രാർത്ഥനയുടെയും നിമിഷം (https://www.lumenpax.org)."
+  },
+  sw: {
+    btn: "📅 Ongeza kikumbusho cha kila siku kwenye kalenda yangu",
+    toast: "Faili la .ics limepakuliwa. Lifungue ili kuliongeza kwenye kalenda yako.",
+    title: "LumenPax — Wakati wa Sala ya Kila Siku",
+    desc: "Kitambo kitakatifu cha ukimya na sala katika Madhabahu yako Binafsi ya Kikatoliki (https://www.lumenpax.org)."
+  },
+  ht: {
+    btn: "📅 Ajoute rapèl chak jou nan kalandriye mwen",
+    toast: "Fichye .ics telechaje. Louvri l pou ajoute l nan kalandriye w la.",
+    title: "LumenPax — Moman Lapriyè Chak Jou",
+    desc: "Yon poz sakre silans ak lapriyè devan Lotèl Katolik Pèsonèl ou a (https://www.lumenpax.org)."
   }
 };
 

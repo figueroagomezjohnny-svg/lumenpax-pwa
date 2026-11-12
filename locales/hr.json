@@ -37,7 +37,16 @@
     "capilla_share_telegram": "Podijeli putem Telegrama",
     "capilla_share_system": "Podijeli na Uređaju",
     "capilla_scan_qr_desc": "Skeniraj ovaj QR kod telefonom kako bi ponio Užu Kapelu sa sobom ili je podijelio s grupama.",
-    "capilla_share_message_template": "Pozivam te u našu Užu Molitvenu Kapelu na LumenPaxu: «{title}». Zapali svoju svijeću i molimo zajedno ovdje: {url}"
+    "capilla_share_message_template": "Pozivam te u našu Užu Molitvenu Kapelu na LumenPaxu: «{title}». Zapali svoju svijeću i molimo zajedno ovdje: {url}",
+    "candle_lit_title": "Svijeća Upaljena",
+    "go_to_novena": "Idi na moju Devetnicu",
+    "gospel_of_day": "Evanđelje dana",
+    "learn_circles": "Upoznaj Molitvene Krugove",
+    "no_closed_circles": "Još ne pripadaš nijednom Zatvorenom Krugu.",
+    "no_personal_intentions": "Još nisi spremio osobne nakane.",
+    "novena_started_title": "Devetnica Započeta",
+    "tap_to_light": "Dodirni za paljenje",
+    "cirio": "svijeća"
   },
   "Nav": {
     "altar": "Oltar",
@@ -46,7 +55,10 @@
     "intercession": "Zagovor",
     "saints": "Svetac Dana",
     "settings": "Čuvari",
-    "custodians": "Čuvari"
+    "custodians": "Čuvari",
+    "desktop_nav_aria": "Navigacija Svetišta za Radnu Površinu",
+    "mobile_nav_aria": "Mobilna Navigacija",
+    "local_stewardship": "Lokalna Pohrana"
   },
   "Community": {
     "holy_father_intentions": "Apeli Svetog Oca i Svete Stolice",
@@ -102,7 +114,8 @@
     "relay_share_msg": "Zapalio sam svoju svijeću u našoj obiteljskoj kapeli: „{title}”. Pridruži se molitvi i zapali svoju na {url}",
     "grace_declared_msg": "✨ Uslišana milost! Zahvaljujemo Bogu na uslišanju naše molitve u kapeli: „{title}”. Svjedočanstvo na {url}",
     "declare_grace_action": "✨ Proglasi uslišanu milost / Zahvala",
-    "candle_lit_by": "Svijeću zapalio/la"
+    "candle_lit_by": "Svijeću zapalio/la",
+    "relay_btn": "Štafeta"
   },
   "Categories": {
     "church_mission": "Za Crkvu, svećenike i biskupe",
@@ -166,7 +179,9 @@
     "filter_studies": "Učenje i Mir Duše",
     "filter_causes": "Nemoguće Nakane",
     "continue_reading": "Nastavi gdje si stao",
-    "report_saint_fix": "Primjećujete detalj za ispravak ili nedostaje zaštitnik vaše zajednice? Javite nam ovdje"
+    "report_saint_fix": "Primjećujete detalj za ispravak ili nedostaje zaštitnik vaše zajednice? Javite nam ovdje",
+    "faq_section_title": "Česta Pitanja i Kanonski Odgovori",
+    "report_mailto_subject": "LumenPax · Ispravak u Kalendaru Svetaca"
   },
   "Custody": {
     "title": "Čuvanje i Uzdržavanje Svetišta",
@@ -269,7 +284,30 @@
     "play_choral": "Pokreni Krunicu uz Zborski Audio",
     "pause_choral": "Zaustavi Zborski Audio",
     "lockscreen_caption": "Neprekidna pratnja aktivna: možeš zaključati mobitel ili ga spremiti u džep; molitva i prijelaz зrna nastavit će se bez prekida.",
-    "recollection_tip": "Savjet za molitvu: Predlažemo da utišaš obavijesti ili uključiš način rada \"Ne uznemiravaj\" dok moliš Svetu Krunicu radi očuvanja sabranosti."
+    "recollection_tip": "Savjet za molitvu: Predlažemo da utišaš obavijesti ili uključiš način rada \"Ne uznemiravaj\" dok moliš Svetu Krunicu radi očuvanja sabranosti.",
+    "prayer_type": "Vrsta Molitve",
+    "prayer_settings": "Postavke Molitve",
+    "hispano": "Španjolski",
+    "romano": "Rimski",
+    "beads_mode": "Zrna",
+    "guided_mode": "Vođeno",
+    "decade_of_5": "Desetica {current} od 5",
+    "rosary_tradition": "Tradicija Krunice",
+    "font_size": "Veličina slova",
+    "resume_prompt": "Imaš započetu Svetu Krunicu. Želiš li nastaviti gdje si stao?",
+    "resume_btn": "Nastavi gdje sam stao",
+    "restart_btn": "Ponovno započni",
+    "novena_day_of_9": "Devetnica: {name} · Dan {day} od 9",
+    "bead_count": "Zrno {current}/10",
+    "pause_btn": "Pauza",
+    "audio_btn": "Audio",
+    "next_btn": "Dalje",
+    "mystery_of_5": "Otajstvo {current} od 5",
+    "step_x_of_y": "Korak {current} / {total}",
+    "continue_novena_btn": "Nastavi na Molitvu Devetnice",
+    "close_guide": "Zatvori vodič",
+    "completion_quote_1": "Krunica je molitva koja uvijek prati moj život; to je i molitva jednostavnih i svetih... to je molitva moga srca.",
+    "completion_quote_2": "Dajte mi vojsku koja moli Krunicu i osvojit ću svijet."
   },
   "Calendar": {
     "add_reminder_9days": "🔔 Aktiviraj podsjetnik u aplikaciji (9 Dana)",
@@ -300,7 +338,30 @@
     "pray_today": "Moli danas →",
     "day_completed": "✓ Dan {day} dovršen u miru",
     "permission_granted": "Podsjetnik je aktiviran u miru! Pratit ćemo te svakoga dana.",
-    "pending_commitment": "Molitvena obveza na čekanju za danas"
+    "pending_commitment": "Molitvena obveza na čekanju za danas",
+    "rule_title": "Moje Molitveno Pravilo",
+    "rule_subtitle": "Postavi jutarnje podsjetnike, aktivne zavjete i večernju molitvu.",
+    "iphone_notice": "Na iPhoneu (Safari): za obavijesti na zaključanom zaslonu dodaj LumenPax na početni zaslon putem gumba Dijeli.",
+    "test_sent": "Podsjetnik poslan!",
+    "ready_btn": "Gotovo",
+    "test_notif_title": "LumenPax — Moje Molitveno Pravilo",
+    "test_notif_body": "Tvoje molitveno pravilo je aktivno i u miru. Bog te blagoslovio!",
+    "morning_card_title": "☀️ Pri Buđenju (Jutarnja Molitva)",
+    "morning_card_desc": "Posveti Gospodinu početak svoga dana prije nego što započneš svoje poslove.",
+    "active_state": "Aktivno",
+    "inactive_state": "Neaktivno",
+    "time_label": "Vrijeme:",
+    "export_ics_btn": "Izvezi .ics (Jutarnja Molitva)",
+    "export_ics_done": "Izvezeno (.ics)",
+    "commitments_card_title": "🕯️ Aktivni Zavjeti (Krunica i Devetnice)",
+    "commitments_card_desc": "Svakodnevni zavjet Svete Krunice i automatsko praćenje tvojih 9-dnevnih Devetnica.",
+    "active_novena_progress": "Aktivna Devetnica: Dan {day} od {total} ({title})",
+    "rosary_in_progress": "Sveta Krunica u tijeku: Otajstvo {mystery} od 5",
+    "alert_time_label": "Vrijeme podsjetnika:",
+    "go_to_daily_prayer": "Idi na molitvu dana",
+    "evening_card_title": "🌙 Prije Počinka (Večernja Molitva)",
+    "evening_card_desc": "Kratki ispit savjesti, zahvala i mirno predanje dana.",
+    "open_night_prayer": "Otvori Večernju Molitvu →"
   },
   "Devocionario": {
     "morning_title": "Jutarnja Molitva",
@@ -327,7 +388,21 @@
     "altar_devotions_title": "Moje Pobožnosti Oltara",
     "altar_devotions_subtitle": "Tvoje dvije posvećene pobožnosti u osobnom Triptihu tvoga Oltara.",
     "patron_saint_label": "Svetac Zaštitnik",
-    "marian_devotion_label": "Marijanska Pobožnost"
+    "marian_devotion_label": "Marijanska Pobožnost",
+    "altar_btn": "Oltar",
+    "save_routine": "Spremi Rutinu",
+    "customize_routine": "Prilagodi Molitvenu Rutinu",
+    "choral_accompanied_mode": "Zborski Praćeni Način",
+    "know_custody": "Upoznaj Skrbništvo",
+    "font_size_label": "Veličina pisma:",
+    "prayer_lang_label": "Jezik Molitvi:",
+    "latin_badge": "LATINSKI",
+    "psalms_refuge_title": "5 Psalama Utjehe, Utočišta i Zaštite",
+    "liturgical_antiphon": "Liturgijska Antifona",
+    "conclude_psalms": "Završi Psalme Utočišta",
+    "conclude_liturgy": "Završi Liturgijsku Molitvu",
+    "back_to_altar": "Povratak na Oltar",
+    "explore_saints_link": "Istraži više molitvi u Kalendaru Svetaca →"
   },
   "Legal": {
     "title": "Uvjeti, Privatnost i Uzdržavanje",
@@ -371,7 +446,10 @@
     "stewardship_p3_title": "Porezni Tretman i Odricanje Odgovornosti:",
     "stewardship_p3_desc": "Budući da je LumenPax samostalni tehnološki projekt, prilozi Čuvara ne predstavljaju zakonski porezno priznate donacije osim ako je izričito propisano u određenim jurisdikcijama.",
     "stewardship_p4_title": "Univerzalni Besplatni Pristup:",
-    "stewardship_p4_desc": "Pristup Oltaru, potpunoj Svetoj Krunici sa zborskim audiom, dinamičkom Kalendaru Svetaca, molitvama katekizma i nakanama zajednice jest i uvijek će biti 100% besplatan bez ekonomskih prepreka za svakog vjernika bilo gdje u svijetu."
+    "stewardship_p4_desc": "Pristup Oltaru, potpunoj Svetoj Krunici sa zborskim audiom, dinamičkom Kalendaru Svetaca, molitvama katekizma i nakanama zajednice jest i uvijek će biti 100% besplatan bez ekonomskih prepreka za svakog vjernika bilo gdje u svijetu.",
+    "header_subtitle": "LumenPax — Liturgijska Transparentnost",
+    "terms_community_title": "Zajednička Briga za Mir Svetišta:",
+    "terms_community_desc": "Kako bi se sačuvala sabranost vjernika, svaka javna kartica ima diskretan gumb za prijavu (⚑ Prijavi). Ako nakana prikupi 3 prijave, preventivno se skriva s javnog zida dok je središnji administratorski tim ne pregleda."
   },
   "Settings": {
     "theme": "Svjetlo i Sjena",
@@ -385,6 +463,89 @@
     "sync_modal_badge": "LumenPax • Sinkronizacija Bez Računa",
     "retreat_mode_title": "Način Duhovne Obnove i Lokalno Utočište",
     "retreat_fullscreen_btn": "Duhovna Obnova",
-    "retreat_fullscreen_exit": "Izađi iz Duhovne Obnove"
+    "retreat_fullscreen_exit": "Izađi iz Duhovne Obnove",
+    "modal_title": "Jezik i Okruženje Oltara",
+    "language_subtitle": "Prevodi sučelje svetišta (15 jezika) i liturgijski prekidač za latinski",
+    "live_15_badge": "15 živih jezika",
+    "latin_liturgical_badge": "Liturgijski Latinski",
+    "lang_interface_title": "Jezik Svetišta",
+    "lang_interface_subtitle": "Sučelje i molitve na 15 jezika",
+    "lang_interface_notice": "Odaberi jezik za cijelu aplikaciju, gumbe, Evanđelje, Krunicu i Molitvenik.",
+    "lang_latin_info": "Crkveni latinski uključuje se unutar Svete Krunice i Molitvenika putem gumba LITURGIJA / LATINSKI, čuvajući izvorne svete tekstove.",
+    "parish_role_badge": "Svećenička Služba • Župni Ključevi",
+    "custodian_role_badge": "Oltar u Aktivnom Skrbništvu",
+    "guest_role_badge": "Oltar u Župnom Zajedništvu",
+    "unlinked_success": "Oltar je odvojen od ključa na ovom uređaju."
+  },
+  "Accessibility": {
+    "close_dialog": "Zatvori prozor"
+  },
+  "Search": {
+    "searching": "Pretraživanje...",
+    "result_singular": "rezultat",
+    "result_plural": "rezultata",
+    "clear": "Očisti",
+    "clear_title": "Očisti pretragu i filtre"
+  },
+  "Share": {
+    "share_cause": "Podijeli Nakanu",
+    "default_fallback_message": "Pridruži se našoj molitvi na LumenPaxu — Katoličkom Digitalnom Svetištu.",
+    "copied": "Kopirano",
+    "copy": "Kopiraj",
+    "qr_subtitle_default": "Skeniraj kamerom mobitela ili ispiši za svoju župnu zajednicu",
+    "qr_badge_default": "LumenPax • Liturgijski Kod",
+    "qr_generating": "Generiranje QR koda...",
+    "qr_copy_title": "Kopiraj poveznicu",
+    "qr_download_svg": "Preuzmi SVG",
+    "qr_print_poster": "Ispiši Plakat"
+  },
+  "Confession": {
+    "badge": "Sakrament Opraštanja",
+    "tab_commandments": "10 Zapovijedi",
+    "tab_steps": "5 Koraka",
+    "tab_contrition": "Čin Kajanja",
+    "instruction": "Dodirni svaku prepoznatu pogrešku kako bi je se sjetio pred ispovjednikom:",
+    "clear_selection": "Očisti odabir",
+    "pray_contrition_btn": "Izmoliti Čin Kajanja",
+    "close_aria": "Zatvori pripremu za ispovijed"
+  },
+  "Liturgy": {
+    "title": "Liturgijski Kalendar",
+    "optional_memorial": "Neobvezni spomendan:",
+    "week_label": "Tjedan",
+    "liturgical_color": "Liturgijska Boja",
+    "live_liturgy_title": "Živjeti Liturgiju na LumenPaxu",
+    "synced_note": "Usklađeno s Rimskim kalendarom opće Katoličke Crkve.",
+    "close_btn": "Amen • Zatvori"
+  },
+  "DailyStatus": {
+    "word_of_god_pause": "BOŽJA RIJEČ • PREDAH MIRA",
+    "gospel_of_day_header": "EVANĐELJE DANA",
+    "word_and_life": "RIJEČ I ŽIVOT DANAS",
+    "jaculatory_header": "STRELICA MOLITVA • INVOCATIO",
+    "language_label": "JEZIK",
+    "active_vigil_header": "MOJE BDJENJE • SVJETLO OLTARA",
+    "constant_prayer_for": "U NEPRESTANOJ MOLITVI ZA:",
+    "vigil_peace_home": "BDJENJE I MIR U DOMU",
+    "prayer_chain_communion": "MOLITVENI LANAC • KATOLIČKO ZAJEDNIŠTVO",
+    "no_prayer_forgotten": "NIJEDNA MOLITVA NE OSTAJE ZABORAVLJENA",
+    "pray_today_btn": "MOLI DANAS",
+    "share_error": "Izravno dijeljenje nije uspjelo; pokušajte preuzeti sliku."
+  },
+  "Invitation": {
+    "meta_title": "Bratski Poziv na Skrbništvo | LumenPax",
+    "meta_description": "Pozvan si čuvati svoj osobni katolički oltar uz potpun pristup i bez korisničkog računa.",
+    "badge": "Bratski Poziv",
+    "hero_title": "Netko blizak želi s tobom podijeliti svjetlo ovoga Oltara",
+    "hero_subtitle": "Primio si Ključ Skrbništva za molitvu u tišini, bez reklama i ometanja.",
+    "no_account_note": "Bez računa i lozinki. Sve ostaje na tvom uređaju.",
+    "benefit_1": "Kontinuirani Zborski Audio i crkveni latinski",
+    "benefit_2": "Vječna Svijeća i vođene Devetnice",
+    "benefit_3": "Obiteljske kapele i potpuni Kalendar svetaca",
+    "accept_btn": "Prihvati Ključ i Uđi na Oltar",
+    "invalid_or_expired": "Pozivnica je nevažeća ili istekla. I dalje možeš slobodno ući u Svetište.",
+    "redeeming": "Aktiviranje ključa na ovom Oltaru...",
+    "redeem_success": "Dobro došao! Tvoj Oltar je sada povezan u zajedništvu.",
+    "enter_sanctuary_btn": "Uđi u Svetište"
   }
 }

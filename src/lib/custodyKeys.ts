@@ -3,7 +3,7 @@ import { supabaseAdmin } from '@/lib/supabase/server';
 
 export type KeyPool = 'invitacion' | 'pastoral' | 'family_fixed' | 'provisional_45d';
 
-export type CustodyKind = 'custodio' | 'parish' | 'pastoral' | 'invitacion' | 'free';
+export type CustodyKind = 'custodio' | 'parish' | 'invitacion' | 'free';
 
 export interface CustodianRow {
   id: string;
@@ -63,10 +63,6 @@ export function generateLumenKey(): string {
 
 export function generateParishKey(): string {
   return generatePrefixedKey('PARROQ');
-}
-
-export function generatePastorKey(): string {
-  return generateParishKey();
 }
 
 /** Busca un custodio por su restoration_key */

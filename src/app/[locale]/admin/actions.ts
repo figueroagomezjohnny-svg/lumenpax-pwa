@@ -102,7 +102,7 @@ export async function getAdminIntentionsAction(options?: {
 
 /**
  * Server Action para crear o actualizar una Causa Oficial del Mundo (is_global_cause = true, is_public = true)
- * con soporte multilingüe en translations_json para los 6 idiomas (es, en, pt, it, fr, pl).
+ * con soporte multilingüe en translations_json para los 15 idiomas oficiales.
  */
 export async function upsertGlobalCauseAction(input: GlobalCauseInput) {
   const isAuthorized = await verifyAdminSession();
@@ -266,7 +266,7 @@ export async function incrementIntentionPrayersAction(id: string, amount: number
 
 export interface GeneratedKeyResult {
   key: string;
-  role: 'parish' | 'pastoral' | 'custodian';
+  role: 'parish' | 'custodian';
   max_keys: number;
   emailTemplate: string;
 }
@@ -275,7 +275,7 @@ export interface GeneratedKeyResult {
  * Server Action para emitir una Llave Parroquial (Sacerdotes - 50 llaves).
  * Formato: PARROQ-XXXX-XXXX, role: 'parish', max_keys: 50.
  */
-export async function generatePastoralKeyAction() {
+export async function generateParishKeyAction() {
   const isAuthorized = await verifyAdminSession();
   if (!isAuthorized) {
     return { success: false, error: 'Acceso no autorizado al búnker administrativo.' };
@@ -323,12 +323,10 @@ buzon@lumenpax.org`;
       emailTemplate,
     };
   } catch (err: unknown) {
-    console.error('[Admin] Excepción en generatePastoralKeyAction:', err);
+    console.error('[Admin] Excepción en generateParishKeyAction:', err);
     return { success: false, error: 'Error inesperado al emitir la llave parroquial' };
   }
 }
-
-export const generateParishKeyAction = generatePastoralKeyAction;
 
 /**
  * Server Action para emitir una Llave de Custodio Titular (Plan Único: 15 llaves de acompañamiento).
@@ -806,9 +804,6 @@ export interface InstitutionalCrmRecord {
   last_contacted_at?: string;
   created_at: string;
 }
-
-// Base vacía para inicio de producción (datos de prueba removidos)
-const SAMPLE_CATHOLIC_LEADS: InstitutionalCrmRecord[] = [];
 
 export async function getInstitutionalCrmAction(): Promise<{
   success: boolean;

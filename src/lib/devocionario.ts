@@ -86,6 +86,9 @@ export function getDevocionarioConfig(): DevocionarioConfig {
     const raw = localStorage.getItem(DEVOCIONARIO_STORAGE_KEY);
     if (!raw) return DEFAULT_DEVOCIONARIO_CONFIG;
     const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return DEFAULT_DEVOCIONARIO_CONFIG;
+    }
     return {
       morning: {
         ...DEFAULT_DEVOCIONARIO_CONFIG.morning,
@@ -673,6 +676,461 @@ export const DEVOCIONARIO_TEXTS: Record<string, DevocionarioLocaleTexts> = {
       marian_devotion: {
         titleTemplate: "Panalangin kay {name}",
         defaultContent: "Sa iyong pagkupkop kami ay lumalapit, Banal na Ina ng Diyos; huwag mong tanggihan ang aming mga kahilingan sa aming mga pangangailangan, bagkus ay iligtas mo kami sa lahat ng panganib, O maluwalhati at pinagpalang Birhen. Ipanalangin mo kami, upang kami ay maging dapat sa mga pangako ni Kristo."
+      }
+    }
+  },
+  hr: {
+    morningTitle: "Jutarnja Molitva",
+    morningSubtitle: "Pri buđenju",
+    nightTitle: "Večernja Molitva",
+    nightSubtitle: "Prije spavanja",
+    configureBtn: "Prilagodi",
+    manageTitle: "Uredi Molitvenik",
+    catechismTitle: "Molitve Katekizma",
+    catechismSubtitle: "12 tradicionalnih molitava Katoličke Crkve",
+    morningRoutine: "Jutarnja Rutina",
+    nightRoutine: "Večernja Rutina",
+    saveBtn: "Spremi Promjene",
+    savedToast: "Molitvenik je uspješno ažuriran",
+    closeBtn: "Zatvori",
+    goToSaintsBtn: "Pregledaj molitve u Kalendaru Svetaca",
+    patronFallbackTitle: "Svetac Zaštitnik",
+    marianFallbackTitle: "Blažena Djevica Marija",
+    amen: "Amen.",
+    latinSwitch: "Latinski",
+    tabReader: "Čitač",
+    tabCatechism: "Katekizam",
+    tabConfigure: "Prilagodi",
+    addMorningBtn: "+ Jutro",
+    removeMorningBtn: "✓ Ujutro",
+    addNightBtn: "+ Večer",
+    removeNightBtn: "✓ Navečer",
+    inMorningBadge: "Ujutro",
+    inNightBadge: "Navečer",
+    altarDevotionsTitle: "Moje Pobožnosti Oltara",
+    altarDevotionsSubtitle: "Tvoje dvije pobožnosti posvećene u osobnom Triptihu Oltara.",
+    patronDevotionLabel: "Svetac Zaštitnik",
+    marianDevotionLabel: "Marijanska Pobožnost",
+    morningPrayers: {
+      morning_offering: {
+        title: "Jutarnje Prikazanje",
+        content: "Gospodine i Bože moj, u tišini ovoga novoga dana dolazim k Tebi moleći mir, mudrost i snagu. Prikazujem Ti svoje misli, riječi, rad, radosti i trpljenja ovoga dana, u jedinstvu s Kristovom žrtvom na svetoj Misi. Daj da živim pod Tvojim svetim pogledom i u ljubavi prema bližnjima."
+      },
+      guardian_angel: {
+        title: "Anđeo Čuvar",
+        content: "Anđele Božji, čuvaru moj, koga mi je Božja dobrota dala za zaštitu: prosvjetljuj me, čuvaj me, vodi me i upravljaj sa mnom u ovom danu. Sačuvaj me od grijeha i prati na putu Gospodnjem."
+      },
+      patron_saint: {
+        titleTemplate: "Molitva: {name}",
+        defaultContent: "Slavni moj zagovorniče, koji uživaš nebesku prisutnost Božju: preporučujem tvojoj zaštiti svoje zvanje, svoju obitelj i svoj rad u ovom danu. Isprosi mi milost da nasljedujem tvoju vjernost, poniznost i pobožnost."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Kratki Ispit Savjesti",
+        content: "Gospodine Isuse, Svjetlo svijeta, na kraju dana dolazim pred Tvoje lice. Zahvaljujem Ti za život, kruh i sve današnje blagoslove. Ponizno Te molim za oproštenje propusta u ljubavi, strpljivosti i vjernosti. Očisti moje srce i obnovi u meni duh postojan."
+      },
+      night_rest: {
+        title: "Molitva za Miran San",
+        content: "U ruke Tvoje, Gospodine, predajem duh svoj; Ti si nas otkupio, Gospodine, Bože vjerni. Čuvaj nas dok bdimo i bdij nad nama dok spavamo, da bdijemo s Kristom i počivamo u Njegovu miru. Daruj nam mirnu noć i sretan završetak."
+      },
+      psalm_91: {
+        title: "Psalam 91 — Pod Zaštitom Svevišnjega",
+        content: "Ti što prebivaš pod zaštitom Višnjega, što počivaš u sjeni Svemogućega, reci Gospodinu: «Zaklone moj, utvrdo moja, Bože moj u koga se uzdam!» Pokrit će te svojim krilima i pod okriljem Njegovim naći ćeš utočište; nećeš se bojati strašila noćnoga."
+      },
+      marian_devotion: {
+        titleTemplate: "Molitva: {name}",
+        defaultContent: "Pod obranu se Tvoju utječemo, sveta Bogorodice; ne odbij nam molbe u potrebama našim, nego nas od svih pogibli uvijek oslobodi, Djevice slavna i blagoslovljena. Moli za nas da dostojni postanemo obećanja Kristovih."
+      }
+    }
+  },
+  id: {
+    morningTitle: "Doa Pagi",
+    morningSubtitle: "Saat bangun tidur",
+    nightTitle: "Doa Malam",
+    nightSubtitle: "Sebelum tidur",
+    configureBtn: "Atur",
+    manageTitle: "Kelola Buku Doa",
+    catechismTitle: "Doa Katekismus",
+    catechismSubtitle: "12 doa tradisional Gereja Katolik",
+    morningRoutine: "Rutinitas Pagi",
+    nightRoutine: "Rutinitas Malam",
+    saveBtn: "Simpan Perubahan",
+    savedToast: "Buku doa berhasil diperbarui",
+    closeBtn: "Tutup",
+    goToSaintsBtn: "Lihat doa di Kalender Santo",
+    patronFallbackTitle: "Santo Pelindung",
+    marianFallbackTitle: "Santa Perawan Maria",
+    amen: "Amin.",
+    latinSwitch: "Latin",
+    tabReader: "Pembaca",
+    tabCatechism: "Katekismus",
+    tabConfigure: "Atur",
+    addMorningBtn: "+ Pagi",
+    removeMorningBtn: "✓ Di Pagi",
+    addNightBtn: "+ Malam",
+    removeNightBtn: "✓ Di Malam",
+    inMorningBadge: "Di Pagi",
+    inNightBadge: "Di Malam",
+    altarDevotionsTitle: "Devosi Altar Saya",
+    altarDevotionsSubtitle: "Dua devosi suci Anda yang terpasang di Triptik Altar pribadi Anda.",
+    patronDevotionLabel: "Santo Pelindung",
+    marianDevotionLabel: "Devosi Maria",
+    morningPrayers: {
+      morning_offering: {
+        title: "Persembahan Pagi",
+        content: "Tuhanku dan Allahku, dalam keheningan hari baru ini, aku datang memohon damai, kebijaksanaan, dan kekuatan. Kupersembahkan kepada-Mu pikiran, perkataan, pekerjaan, sukacita, dan penderitaanku hari ini, bersatu dengan Kurban Kristus dalam Misa Kudus."
+      },
+      guardian_angel: {
+        title: "Malaikat Pelindung",
+        content: "Malaikat Allah, pelindungku yang kudus, karena belas kasih ilahi aku dipercayakan kepadamu: terangilah, jagalah, bimbinglah, dan tuntunlah aku sepanjang hari ini."
+      },
+      patron_saint: {
+        titleTemplate: "Doa kepada {name}",
+        defaultContent: "Pendoa syafaatku yang mulia, yang menikmati hadirat Allah di surga: kuserahkan dalam perlindunganmu panggilan, keluarga, dan pekerjaanku hari ini. Doakanlah agar aku meneladani kesetiaan dan kerendahan hatimu."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Pemeriksaan Batin Singkat",
+        content: "Tuhan Yesus, Terang dunia, saat malam tiba aku hadir di hadapan-Mu. Aku bersyukur atas kehidupan dan segala berkat hari ini. Dengan rendah hati aku memohon ampun atas segala kekuranganku dalam kasih dan kesabaran. Sucikanlah hatiku."
+      },
+      night_rest: {
+        title: "Doa Istirahat Malam",
+        content: "Ke dalam tangan-Mu, ya Tuhan, kuserahkan jiwaku; Engkau telah menebus kami, ya Tuhan, Allah yang setia. Jagalah tidur kami agar kami berjaga bersama Kristus dan beristirahat dalam damai-Nya."
+      },
+      psalm_91: {
+        title: "Mazmur 91 — Dalam Lindungan Yang Mahatinggi",
+        content: "Orang yang duduk dalam lindungan Yang Mahatinggi dan bermalam dalam naungan Yang Mahakuasa akan berkata kepada Tuhan: «Tempat perlindunganku dan kubu pertahananku, Allahku yang kupercayai.» Dengan kepak-Nya Ia akan menudungi engkau."
+      },
+      marian_devotion: {
+        titleTemplate: "Doa kepada {name}",
+        defaultContent: "Kami berlindung di bawah naunganmu, ya Bunda Allah yang kudus; janganlah menolak permohonan kami dalam kesesakan kami, melainkan bebaskanlah kami selalu dari segala bahaya, ya Perawan yang mulia dan terberkati."
+      }
+    }
+  },
+  vi: {
+    morningTitle: "Kinh Sáng",
+    morningSubtitle: "Khi thức dậy",
+    nightTitle: "Kinh Tối",
+    nightSubtitle: "Trước khi ngủ",
+    configureBtn: "Tùy chỉnh",
+    manageTitle: "Quản Lý Sách Nguyện",
+    catechismTitle: "Kinh Giáo Lý",
+    catechismSubtitle: "12 kinh truyền thống của Giáo Hội Công Giáo",
+    morningRoutine: "Giờ Kinh Sáng",
+    nightRoutine: "Giờ Kinh Tối",
+    saveBtn: "Lưu Thay Đổi",
+    savedToast: "Đã cập nhật sách nguyện thành công",
+    closeBtn: "Đóng",
+    goToSaintsBtn: "Xem kinh trong Lịch Các Thánh",
+    patronFallbackTitle: "Thánh Bổn Mạng",
+    marianFallbackTitle: "Đức Trinh Nữ Maria",
+    amen: "Amen.",
+    latinSwitch: "Tiếng Latinh",
+    tabReader: "Đọc Kinh",
+    tabCatechism: "Giáo Lý",
+    tabConfigure: "Tùy Chỉnh",
+    addMorningBtn: "+ Sáng",
+    removeMorningBtn: "✓ Giờ Sáng",
+    addNightBtn: "+ Tối",
+    removeNightBtn: "✓ Giờ Tối",
+    inMorningBadge: "Giờ Sáng",
+    inNightBadge: "Giờ Tối",
+    altarDevotionsTitle: "Lòng Sùng Kính Trên Bàn Thờ",
+    altarDevotionsSubtitle: "Hai tước hiệu kính nhớ trên bộ Tam Thánh Tích bàn thờ cá nhân của bạn.",
+    patronDevotionLabel: "Thánh Bổn Mạng",
+    marianDevotionLabel: "Tước Hiệu Đức Mẹ",
+    morningPrayers: {
+      morning_offering: {
+        title: "Kinh Dâng Ngày Mới",
+        content: "Lạy Chúa, trong sự thinh lặng của ngày mới vừa bắt đầu, con đến xin Chúa ban bình an, khôn ngoan và sức mạnh. Con xin dâng lên Chúa mọi tư tưởng, lời nói, việc làm, niềm vui và nỗi khổ hôm nay, hiệp cùng Hy Tế Thánh Lễ của Đức Kitô."
+      },
+      guardian_angel: {
+        title: "Thiên Thần Bản Mệnh",
+        content: "Lạy Thiên Thần Chúa, là đấng gìn giữ con, vì lòng Chúa thương đã phó thác con cho Ngài: xin soi sáng, giữ gìn, hướng dẫn và cai quản con suốt ngày hôm nay."
+      },
+      patron_saint: {
+        titleTemplate: "Kinh Kính {name}",
+        defaultContent: "Lạy Đấng chuyển cầu vinh hiển đang hưởng nhan thánh Chúa trên trời: con xin phó thác ơn gọi, gia đình và công việc hôm nay dưới sự che chở của Ngài. Xin cầu cho con biết noi gương trung tín và khiêm nhường của Ngài."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Xét Mình Ngắn Cuối Ngày",
+        content: "Lạy Chúa Giêsu, Ánh Sáng trần gian, khi màn đêm buông xuống con đặt mình trước nhan thánh Chúa. Con tạ ơn Chúa vì sự sống và muôn ơn lành hôm nay, và khiêm tốn xin lỗi vì những thiếu sót trong đức ái và lòng kiên nhẫn."
+      },
+      night_rest: {
+        title: "Kinh Phó Thác Ban Đêm",
+        content: "Lạy Chúa, trong tay Chúa con xin phó thác hồn con; lạy Chúa là Thiên Chúa trung tín, Chúa đã cứu chuộc chúng con. Xin gìn giữ giấc ngủ chúng con được an bình trong Đức Kitô."
+      },
+      psalm_91: {
+        title: "Thánh Vịnh 91 — Nơi Nương Náu Đấng Tối Cao",
+        content: "Bạn là người ở dưới sự che chở của Đấng Tối Cao, và lưu trú dưới bóng Đấng Toàn Năng, hãy thưa với Chúa: «Ngài là nơi con trú ẩn, là thành lũy của con, là Thiên Chúa con tin cậy.»"
+      },
+      marian_devotion: {
+        titleTemplate: "Kinh Kính {name}",
+        defaultContent: "Lạy Thánh Mẫu Thiên Chúa, chúng con chạy đến nương nhờ dưới bóng che chở của Mẹ; xin đừng chê bỏ lời khẩn cầu khi chúng con gặp gian truân, nhưng luôn cứu chúng con khỏi mọi hiểm nguy."
+      }
+    }
+  },
+  ko: {
+    morningTitle: "아침 기도",
+    morningSubtitle: "일어나며",
+    nightTitle: "밤 기도",
+    nightSubtitle: "잠들기 전",
+    configureBtn: "설정",
+    manageTitle: "기도서 관리",
+    catechismTitle: "교리 기도문",
+    catechismSubtitle: "가톨릭 교회의 12가지 전통 기도문",
+    morningRoutine: "아침 루틴",
+    nightRoutine: "밤 루틴",
+    saveBtn: "변경 사항 저장",
+    savedToast: "기도서가 성공적으로 업데이트되었습니다",
+    closeBtn: "닫기",
+    goToSaintsBtn: "성인록에서 기도문 보기",
+    patronFallbackTitle: "주보 성인",
+    marianFallbackTitle: "복되신 동정 마리아",
+    amen: "아멘.",
+    latinSwitch: "라틴어",
+    tabReader: "읽기",
+    tabCatechism: "교리 기도",
+    tabConfigure: "설정",
+    addMorningBtn: "+ 아침",
+    removeMorningBtn: "✓ 아침에 포함",
+    addNightBtn: "+ 밤",
+    removeNightBtn: "✓ 밤에 포함",
+    inMorningBadge: "아침",
+    inNightBadge: "밤",
+    altarDevotionsTitle: "제대의 신심",
+    altarDevotionsSubtitle: "개인 제대 삼면화에 봉헌된 두 가지 신심입니다.",
+    patronDevotionLabel: "주보 성인",
+    marianDevotionLabel: "성모 신심",
+    morningPrayers: {
+      morning_offering: {
+        title: "아침 봉헌 기도",
+        content: "저의 주님, 저의 하느님, 새로 밝아오는 이 날의 침묵 속에서 평화와 지혜와 힘을 청합니다. 미사 성제의 그리스도 희생과 일치하여 오늘의 생각과 말과 일과 기쁨과 고통을 모두 주님께 봉헌합니다."
+      },
+      guardian_angel: {
+        title: "수호천사 기도",
+        content: "하느님의 사랑으로 저를 지켜 주시는 수호천사여, 오늘 하루 저를 비추시고 지켜 주시며 이끌어 주시고 다스려 주소서. 죄에서 지켜 주시고 주님의 길로 인도하소서."
+      },
+      patron_saint: {
+        titleTemplate: "{name}께 바치는 기도",
+        defaultContent: "하느님 대전에서 영광을 누리시는 나의 위대한 중재자여, 오늘 저의 소명과 가정과 일을 당신의 보호에 맡겨 드립니다. 당신의 충실함과 겸손을 본받을 은총을 빌어 주소서."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "짧은 양심 성찰",
+        content: "세상의 빛이신 주 예수님, 밤이 내리는 지금 주님 앞에 나아옵니다. 오늘 주신 생명과 모든 은총에 감사드리며, 사랑과 인내에서 부족했던 잘못을 겸손히 용서 청합니다. 제 마음을 깨끗이 씻어 주소서."
+      },
+      night_rest: {
+        title: "평안한 밤을 위한 기도",
+        content: "주님, 제 영혼을 주님 손에 맡기나이다. 진실하신 주 하느님, 주님께서 저희를 구원하셨나이다. 깨어 있을 때나 잠들 때나 저희를 지켜 주시어 그리스도와 함께 평안히 쉬게 하소서."
+      },
+      psalm_91: {
+        title: "시편 91 — 지극히 높으신 분의 보호",
+        content: "지극히 높으신 분의 보호 아래 사는 이, 전능하신 분의 그늘 아래 머무는 이여, 주님께 아뢰어라. «당신은 저의 피난처, 저의 산성, 제가 신뢰하는 하느님.» 주님께서 당신의 깃으로 너를 덮어 주시리라."
+      },
+      marian_devotion: {
+        titleTemplate: "{name}께 바치는 기도",
+        defaultContent: "천주의 성모님, 저희가 어려움 중에 당신의 보호 아래 피신하오니, 저희의 간구를 물리치지 마시고 온갖 위험에서 언제나 저희를 구하소서. 영광스럽고 복되신 동정녀여, 저희를 위하여 빌어 주소서."
+      }
+    }
+  },
+  ml: {
+    morningTitle: "പ്രഭാത പ്രാർത്ഥന",
+    morningSubtitle: "ഉണരുമ്പോൾ",
+    nightTitle: "രാത്രി പ്രാർത്ഥന",
+    nightSubtitle: "ഉറങ്ങുന്നതിന് മുമ്പ്",
+    configureBtn: "ക്രമീകരിക്കുക",
+    manageTitle: "പ്രാർത്ഥനാ പുസ്തകം ക്രമീകരിക്കുക",
+    catechismTitle: "മതബോധന പ്രാർത്ഥനകൾ",
+    catechismSubtitle: "കത്തോലിക്കാ സഭയിലെ 12 പരമ്പരാഗത പ്രാർത്ഥനകൾ",
+    morningRoutine: "പ്രഭാത ക്രമം",
+    nightRoutine: "രാത്രി ക്രമം",
+    saveBtn: "മാറ്റങ്ങൾ സംരക്ഷിക്കുക",
+    savedToast: "പ്രാർത്ഥനാ പുസ്തകം വിജയകരമായി പുതുക്കി",
+    closeBtn: "അടയ്ക്കുക",
+    goToSaintsBtn: "വിശുദ്ധരുടെ പട്ടികയിൽ പ്രാർത്ഥനകൾ കാണുക",
+    patronFallbackTitle: "മധ്യസ്ഥ വിശുദ്ധൻ",
+    marianFallbackTitle: "പരിശുദ്ധ കന്യകാമറിയം",
+    amen: "ആമേൻ.",
+    latinSwitch: "ലത്തീൻ",
+    tabReader: "വായന",
+    tabCatechism: "മതബോധനം",
+    tabConfigure: "ക്രമീകരിക്കുക",
+    addMorningBtn: "+ രാവിലെ",
+    removeMorningBtn: "✓ രാവിലെ ചേർത്തു",
+    addNightBtn: "+ രാത്രി",
+    removeNightBtn: "✓ രാത്രി ചേർത്തു",
+    inMorningBadge: "രാവിലെ",
+    inNightBadge: "രാത്രി",
+    altarDevotionsTitle: "എന്റെ ബലിപീഠ ഭക്തിമാർഗ്ഗങ്ങൾ",
+    altarDevotionsSubtitle: "നിങ്ങളുടെ വ്യക്തിഗത ബലിപീഠത്തിൽ സമർപ്പിച്ച രണ്ട് വിശുദ്ധ ഭക്തികൾ.",
+    patronDevotionLabel: "മധ്യസ്ഥ വിശുദ്ധൻ",
+    marianDevotionLabel: "മരിയൻ ഭക്തി",
+    morningPrayers: {
+      morning_offering: {
+        title: "പ്രഭാത സമർപ്പണം",
+        content: "എന്റെ കർത്താവും എന്റെ ദൈവവുമായവനേ, ഈ പുതിയ ദിവസത്തിന്റെ നിശബ്ദതയിൽ സമാധാനവും ജ്ഞാനവും ശക്തിയും യാചിച്ച് ഞാൻ അങ്ങയുടെ സന്നിധിയിൽ വരുന്നു. ഇന്നത്തെ എന്റെ ചിന്തകളും വാക്കുകളും പ്രവൃത്തികളും ക്രിസ്തുവിന്റെ ബലിയോട് ചേർത്ത് അങ്ങേയ്ക്ക് സമർപ്പിക്കുന്നു."
+      },
+      guardian_angel: {
+        title: "കാവൽ മാലാഖ",
+        content: "എന്റെ കാവൽക്കാരനായ ദൈവത്തിന്റെ മാലാഖേ, ദൈവകരുണയാൽ എന്നെ നിനക്ക് ഭരമേൽപ്പിച്ചിരിക്കുന്നുവല്ലോ; ഈ ദിവസം എന്നെ പ്രകാശിപ്പിക്കുകയും കാക്കുകയും നയിക്കുകയും ചെയ്യേണമേ."
+      },
+      patron_saint: {
+        titleTemplate: "{name}-നോടുള്ള പ്രാർത്ഥന",
+        defaultContent: "ദൈവസന്നിധിയിൽ വസിക്കുന്ന എന്റെ മഹത്തായ മധ്യസ്ഥനേ, ഇന്നത്തെ എന്റെ വിളിയും കുടുംബവും ജോലിയും അങ്ങയുടെ സംരക്ഷണത്തിൽ സമർപ്പിക്കുന്നു. അങ്ങയുടെ വിശ്വസ്തതയും എളിമയും അനുകരിക്കാൻ എനിക്കായി പ്രാർത്ഥിക്കേണമേ."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "ഹ്രസ്വ മനസ്സാക്ഷി പരിശോധന",
+        content: "ലോകത്തിന്റെ പ്രകാശമായ കർത്താവായ യേശുവേ, രാത്രിയാകുമ്പോൾ ഞാൻ അങ്ങയുടെ സന്നിധിയിൽ നിൽക്കുന്നു. ഇന്നത്തെ ജീവനും എല്ലാ അനുഗ്രഹങ്ങൾക്കും നന്ദി പറയുന്നു. സ്നേഹത്തിലും ക്ഷമയിലും വന്ന കുറവുകൾക്ക് മാപ്പപേക്ഷിക്കുന്നു."
+      },
+      night_rest: {
+        title: "ശാന്തമായ ഉറക്കത്തിനായുള്ള പ്രാർത്ഥന",
+        content: "കർത്താവേ, അങ്ങയുടെ കരങ്ങളിൽ എന്റെ ആത്മാവിനെ ഞാൻ സമർപ്പിക്കുന്നു; വിശ്വസ്തനായ ദൈവമേ, അങ്ങ് ഞങ്ങളെ വീണ്ടെടുത്തു. ക്രിസ്തുവിന്റെ സമാധാനത്തിൽ ഞങ്ങൾ വിശ്രമിക്കുമാറാകട്ടെ."
+      },
+      psalm_91: {
+        title: "സങ്കീർത്തനം 91 — അത്യുന്നതന്റെ സംരക്ഷണം",
+        content: "അത്യുന്നതന്റെ മറവിൽ വസിക്കുകയും സർവ്വശക്തന്റെ തണലിൽ വിശ്രമിക്കുകയും ചെയ്യുന്നവനേ, കർത്താവിനോടു പറയുക: «അവിടുന്ന് എന്റെ സങ്കേതവും കോട്ടയും ഞാൻ ആശ്രയിക്കുന്ന എന്റെ ദൈവവുമാണ്.»"
+      },
+      marian_devotion: {
+        titleTemplate: "{name}-നോടുള്ള പ്രാർത്ഥന",
+        defaultContent: "ദൈവത്തിന്റെ പരിശുദ്ധ അമ്മേ, അങ്ങയുടെ സംരക്ഷണത്തിൽ ഞങ്ങൾ അഭയം പ്രാപിക്കുന്നു; ഞങ്ങളുടെ ആവശ്യങ്ങളിൽ അപേക്ഷകൾ തള്ളിക്കളയാതെ സകല ആപത്തുകളിൽ നിന്നും ഞങ്ങളെ കാത്തുകൊള്ളേണമേ."
+      }
+    }
+  },
+  sw: {
+    morningTitle: "Sala ya Asubuhi",
+    morningSubtitle: "Unapoamka",
+    nightTitle: "Sala ya Usiku",
+    nightSubtitle: "Kabla ya kulala",
+    configureBtn: "Sanidi",
+    manageTitle: "Dhibiti Kitabu cha Sala",
+    catechismTitle: "Sala za Katekisimu",
+    catechismSubtitle: "Sala 12 za jadi za Kanisa Katoliki",
+    morningRoutine: "Ratiba ya Asubuhi",
+    nightRoutine: "Ratiba ya Usiku",
+    saveBtn: "Hifadhi Mabadiliko",
+    savedToast: "Kitabu cha sala kimesasishwa kikamilifu",
+    closeBtn: "Funga",
+    goToSaintsBtn: "Tazama sala katika Kalenda ya Watakatifu",
+    patronFallbackTitle: "Mtakatifu Mlinzi",
+    marianFallbackTitle: "Bikira Maria Mbarikiwa",
+    amen: "Amina.",
+    latinSwitch: "Kilatini",
+    tabReader: "Msomaji",
+    tabCatechism: "Katekisimu",
+    tabConfigure: "Sanidi",
+    addMorningBtn: "+ Asubuhi",
+    removeMorningBtn: "✓ Katika Asubuhi",
+    addNightBtn: "+ Usiku",
+    removeNightBtn: "✓ Katika Usiku",
+    inMorningBadge: "Asubuhi",
+    inNightBadge: "Usiku",
+    altarDevotionsTitle: "Ibada Zangu za Madhabahu",
+    altarDevotionsSubtitle: "Ibada zako mbili takatifu zilizowekwa wakfu katika Madhabahu yako.",
+    patronDevotionLabel: "Mtakatifu Mlinzi",
+    marianDevotionLabel: "Ibada ya Maria",
+    morningPrayers: {
+      morning_offering: {
+        title: "Sadaka ya Asubuhi",
+        content: "Bwana wangu na Mungu wangu, katika ukimya wa siku hii mpya, naja kuomba amani, hekima na nguvu. Nakutolea mawazo yangu, maneno, kazi, furaha na mateso ya leo pamoja na Sadaka ya Kristo katika Misa Takatifu."
+      },
+      guardian_angel: {
+        title: "Malaika Mlinzi",
+        content: "Malaika wa Mungu, mlinzi wangu, niliyekabidhiwa kwako kwa huruma ya Mungu: niangaze, unilinde, uniongoze na unitawale siku hii ya leo."
+      },
+      patron_saint: {
+        titleTemplate: "Sala kwa {name}",
+        defaultContent: "Mwombezi wangu mtukufu unayeishi mbele za Mungu mbinguni: nakabidhi ulinzi wako wito wangu, familia yangu na kazi yangu leo. Niombee neema ya kuiga uaminifu na unyenyekevu wako."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Uchunguzi Mfupi wa Dhamiri",
+        content: "Bwana Yesu, Mwanga wa ulimwengu, usiku unapoingia nasimama mbele zako. Nakushukuru kwa uhai na baraka za leo. Naomba msamaha kwa mapungufu yangu katika upendo na uvumilivu."
+      },
+      night_rest: {
+        title: "Sala ya Mapumziko ya Usiku",
+        content: "Mikononi mwako, ee Bwana, naiweka roho yangu; umetukomboa, ee Bwana, Mungu mwaminifu. Tulinde tukikesha na utuangalie tukilala ili tupumzike katika amani ya Kristo."
+      },
+      psalm_91: {
+        title: "Zaburi 91 — Chini ya Ulinzi wa Aliye Juu",
+        content: "Akaye mahali pa siri pake Aliye Juu atakaa katika uvuli wake Mwenyezi. Nitasema: «Bwana ndiye kimbilio langu na ngome yangu, Mungu wangu ninayemtumaini.»"
+      },
+      marian_devotion: {
+        titleTemplate: "Sala kwa {name}",
+        defaultContent: "Chini ya ulinzi wako tunakimbilia, ee Mama Mtakatifu wa Mungu; usizidharau maombi yetu katika shida zetu, bali utuokoe daima na hatari zote, ee Bikira mtukufu na mbarikiwa."
+      }
+    }
+  },
+  ht: {
+    morningTitle: "Lapriyè Maten",
+    morningSubtitle: "Lè w reveye",
+    nightTitle: "Lapriyè Aswè",
+    nightSubtitle: "Anvan w al dòmi",
+    configureBtn: "Konfigire",
+    manageTitle: "Jere Liv Lapriyè mwen",
+    catechismTitle: "Lapriyè Katechis yo",
+    catechismSubtitle: "12 lapriyè tradisyonèl Legliz Katolik la",
+    morningRoutine: "Woutin Maten",
+    nightRoutine: "Woutin Aswè",
+    saveBtn: "Anrejistre Chanjman yo",
+    savedToast: "Liv lapriyè a mete ajou ak siksè",
+    closeBtn: "Fèmen",
+    goToSaintsBtn: "Gade lapriyè nan Kalendriye Sen yo",
+    patronFallbackTitle: "Sen Patwon",
+    marianFallbackTitle: "Sent Vyèj Mari",
+    amen: "Amèn.",
+    latinSwitch: "Laten",
+    tabReader: "Lektè",
+    tabCatechism: "Katechis",
+    tabConfigure: "Konfigire",
+    addMorningBtn: "+ Maten",
+    removeMorningBtn: "✓ Nan Maten",
+    addNightBtn: "+ Aswè",
+    removeNightBtn: "✓ Nan Aswè",
+    inMorningBadge: "Nan Maten",
+    inNightBadge: "Nan Aswè",
+    altarDevotionsTitle: "Devosyon Lotèl Mwen yo",
+    altarDevotionsSubtitle: "De devosyon sakre ou yo ki konsakre nan Triptik Lotèl pèsonèl ou a.",
+    patronDevotionLabel: "Sen Patwon",
+    marianDevotionLabel: "Devosyon Maryal",
+    morningPrayers: {
+      morning_offering: {
+        title: "Ofrann Jounen an",
+        content: "Granmèt mwen ak Bondye mwen, nan silans nouvo jou sa a k ap leve, mwen vin mande w lapè, sajès ak fòs. Mwen ofri w panse m, pawòl mwen, travay mwen, lajwa ak soufrans mwen jodia, ansanm ak Sakrifis Kris la nan Lamès."
+      },
+      guardian_angel: {
+        title: "Zanj Gadyen",
+        content: "Zanj Bondye, ki se gadyen mwen, paske bonte diven an konfye m ba ou: klere m, veye sou mwen, dirije m epi gouvène m jodia."
+      },
+      patron_saint: {
+        titleTemplate: "Lapriyè pou {name}",
+        defaultContent: "Glòrye entèsesè mwen, ou menm k ap jwi prezans Bondye nan syèl la: mwen konfye w vokasyon mwen, fanmi mwen ak travay mwen jodia. Jwenn gras pou mwen pou m imite fidelite ak imilite ou."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Kout Egzamen Konsyans",
+        content: "Granmèt Jezi, Limyè lemonn, lè lannwit rive mwen mete tèt mwen devan prezans ou. Mwen di w mèsi pou lavi a ak benediksyon jodia, epi mwen mande padon ak tout kè m pou mank lanmou ak pasyans mwen."
+      },
+      night_rest: {
+        title: "Lapriyè pou Repo Lannwit",
+        content: "Nan men ou, Granmèt, mwen remèt lespri mwen; ou menm ki delivre nou, Granmèt, Bondye fidèl. Veye dòmi nou pou nou ka repoze nan lapè Kris la."
+      },
+      psalm_91: {
+        title: "Sòm 91 — Anba Pwoteksyon Sila a ki Pi Wo a",
+        content: "Moun ki rete anba pwoteksyon Sila a ki Pi Wo a, ki repoze anba lonbraj Toupisan an, di Granmèt la: «Ou se refij mwen ak fòtrès mwen, Bondye mwen kote mwen mete konfyans mwen.»"
+      },
+      marian_devotion: {
+        titleTemplate: "Lapriyè pou {name}",
+        defaultContent: "Anba pwoteksyon w nou vin kache, Sent Manman Bondye; pa meprize priyè nou yo nan nesesite nou yo, men delivre nou anba tout danje, o Vyèj glòryez ak beni."
       }
     }
   }

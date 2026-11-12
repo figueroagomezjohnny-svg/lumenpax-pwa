@@ -118,3 +118,25 @@ export function isSupportedLocale(locale: unknown): locale is SupportedLocale {
 export function isLiturgicalLocale(locale: unknown): locale is LiturgicalLocale {
   return typeof locale === 'string' && (locale === 'la' || isSupportedLocale(locale));
 }
+
+export const SITE_ORIGIN = 'https://www.lumenpax.org';
+
+/**
+ * Construye canonical y enlaces hreflang (15 idiomas + x-default) sobre www.lumenpax.org.
+ */
+export function buildLocaleAlternates(locale: string, subPath: string = ''): {
+  canonical: string;
+  languages: Record<string, string>;
+} {
+  const safeLocale = isSupportedLocale(locale) ? locale : DEFAULT_LOCALE;
+  const cleanSubPath = subPath && !subPath.startsWith('/') ? `/${subPath}` : subPath;
+  const languages: Record<string, string> = {};
+  for (const loc of SUPPORTED_LOCALES) {
+    languages[loc] = `${SITE_ORIGIN}/${loc}${cleanSubPath}`;
+  }
+  languages['x-default'] = `${SITE_ORIGIN}/${DEFAULT_LOCALE}${cleanSubPath}`;
+  return {
+    canonical: `${SITE_ORIGIN}/${safeLocale}${cleanSubPath}`,
+    languages,
+  };
+}

@@ -27,6 +27,8 @@ import { isSupportedLocale, type SupportedLocale } from '@/i18n';
 import { triggerTactileFeedback } from '@/lib/haptics';
 import { downloadPrayerCalendarIcs, CALENDAR_REMINDER_LABELS } from '@/lib/calendarReminder';
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
+import { useLocaleDict } from '@/components/DictionaryProvider';
+import { getRezoTexts } from '@/lib/rezoI18n';
 
 export type PrayerMode = 'rosary' | 'chaplet';
 export type RosaryViewMode = 'traditional' | 'guided';
@@ -172,6 +174,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const params = use(props.params);
   const activeLocale: SupportedLocale = isSupportedLocale(params.locale) ? (params.locale as SupportedLocale) : 'es';
   const t = (k: UiKey) => ui(params.locale, k);
+  const { dict } = useLocaleDict();
+  const rDict = dict.Rosary || {};
+  const aDict = dict.Accessibility || {};
+  const rezoTxt = getRezoTexts(activeLocale);
 
   const [displayLocale, setDisplayLocale] = useState(params.locale);
   const [prayerMode, setPrayerMode] = useState<PrayerMode>('rosary');
@@ -208,6 +214,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back)
   useModalBackNavigation(showGuideModal, () => setShowGuideModal(false), 'rezo-guide');
   useModalBackNavigation(isCompleted, () => setIsCompleted(false), 'rezo-completed');
+  useModalBackNavigation(showOptionsDropdown, () => setShowOptionsDropdown(false), 'rezo-options');
   const optionsDropdownRef = useRef<HTMLDivElement | null>(null);
 
   // Cerrar dropdown al hacer clic fuera
@@ -281,7 +288,8 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             return;
           }
           if (saintParam) {
-            setActiveIntention(`Novena a ${decodeURIComponent(saintParam)} · Día ${dayParam || '1'}`);
+            const tpl = rDict.novena_day_of_9 || 'Novena to {name} · Day {day}';
+            setActiveIntention(tpl.replace('{name}', decodeURIComponent(saintParam)).replace('{day}', dayParam || '1'));
             return;
           }
         }
@@ -505,32 +513,34 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   // Secuencia de la Coronilla de la Divina Misericordia
   const divineMercySequence = React.useMemo(() => {
     const dm = DIVINE_MERCY_PRAYERS[displayLocale] || DIVINE_MERCY_PRAYERS.es;
+    const dmTxt = getRezoTexts(displayLocale);
     const seq: RosaryItem[] = [];
     const L = params.locale;
     const u = (k: UiKey) => ui(L, k);
 
     seq.push({ name: u('sign_of_cross'), text: dm.signOfCross, audioKey: 'signum_crucis' });
-    seq.push({ name: 'Oración Inicial (Santa Faustina)', text: `${dm.openingPrayer}\n\n${dm.bloodAndWater} (3x)`, audioKey: 'misericordia_opening' });
+    seq.push({ name: dmTxt.chapletOpeningPrayer, text: `${dm.openingPrayer}\n\n${dm.bloodAndWater} (3x)`, audioKey: 'misericordia_opening' });
     seq.push({ name: `${u('our_father')} (${u('initial')})`, text: dm.ourFather, audioKey: 'pater_noster' });
     seq.push({ name: `${u('hail_mary')} (${u('faith')})`, text: dm.hailMary, audioKey: 'ave_maria' });
     seq.push({ name: `${u('creed')} (${u('hope')})`, text: dm.creed, audioKey: 'credo' });
-    seq.push({ name: 'Oh Sangre y Agua (Jaculatoria)', text: dm.bloodAndWater, audioKey: 'misericordia_blood_water' });
-    seq.push({ name: 'Ofrecimiento a la Divina Misericordia', text: dm.eternalFather, audioKey: 'chaplet_eternal_father' });
+    seq.push({ name: dmTxt.chapletOhBloodWater, text: dm.bloodAndWater, audioKey: 'misericordia_blood_water' });
+    seq.push({ name: dmTxt.chapletOffering, text: dm.eternalFather, audioKey: 'chaplet_eternal_father' });
 
     for (let i = 0; i < 5; i++) {
-      const decadeName = dm.decades[i] || `Decena ${i + 1}`;
       const num = i + 1;
+      const decadeStr = `${dmTxt.chapletDecadeWord} ${num}`;
+      const decadeName = dm.decades[i] || decadeStr;
       seq.push({ name: decadeName, text: `${decadeName}\n\n"${dm.jesusITrustInYou}"`, audioKey: 'chaplet_eternal_father', decadeIndex: i, beadInDecade: 1 });
-      seq.push({ name: `Cuenta Grande (Decena ${num}) · Padre Eterno`, text: dm.eternalFather, audioKey: 'chaplet_eternal_father', decadeIndex: i, beadInDecade: 1 });
+      seq.push({ name: dmTxt.chapletLargeBeadFormat.replace('{decade}', decadeStr), text: dm.eternalFather, audioKey: 'chaplet_eternal_father', decadeIndex: i, beadInDecade: 1 });
       for (let a = 1; a <= 10; a++) {
-        seq.push({ name: `Decena ${num} • Dolorosa Pasión (${a}/10)`, text: dm.sorrowfulPassion, audioKey: 'chaplet_sorrowful_passion', decadeIndex: i, beadInDecade: a });
+        seq.push({ name: `${decadeStr} • ${dmTxt.chapletSorrowfulPassionShort} (${a}/10)`, text: dm.sorrowfulPassion, audioKey: 'chaplet_sorrowful_passion', decadeIndex: i, beadInDecade: a });
       }
-      seq.push({ name: `Decena ${num} • ${u('glory_be')}`, text: texts.gloryBe, audioKey: 'gloria', decadeIndex: i, beadInDecade: 10 });
-      seq.push({ name: `Decena ${num} • ${dm.jesusITrustInYou}`, text: `${dm.bloodAndWater}\n\n${dm.jesusITrustInYou}`, audioKey: 'misericordia_blood_water', decadeIndex: i, beadInDecade: 10 });
+      seq.push({ name: `${decadeStr} • ${u('glory_be')}`, text: texts.gloryBe, audioKey: 'gloria', decadeIndex: i, beadInDecade: 10 });
+      seq.push({ name: `${decadeStr} • ${dm.jesusITrustInYou}`, text: `${dm.bloodAndWater}\n\n${dm.jesusITrustInYou}`, audioKey: 'misericordia_blood_water', decadeIndex: i, beadInDecade: 10 });
     }
 
-    seq.push({ name: 'Santo Dios (Trisagio · 3 veces)', text: `${dm.holyGod}\n${dm.holyGod}\n${dm.holyGod}`, audioKey: 'chaplet_holy_god', decadeIndex: 4 });
-    seq.push({ name: 'Oración Conclusiva e Invocación', text: `${dm.closingPrayer}\n\n${dm.jesusITrustInYou} (3x)`, audioKey: 'misericordia_conclusion', decadeIndex: 4 });
+    seq.push({ name: dmTxt.chapletTrisagion, text: `${dm.holyGod}\n${dm.holyGod}\n${dm.holyGod}`, audioKey: 'chaplet_holy_god', decadeIndex: 4 });
+    seq.push({ name: dmTxt.chapletClosing, text: `${dm.closingPrayer}\n\n${dm.jesusITrustInYou} (3x)`, audioKey: 'misericordia_conclusion', decadeIndex: 4 });
 
     return seq;
   }, [displayLocale, params.locale, texts.gloryBe]);
@@ -884,34 +894,14 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const rezoHowToJsonLd = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "Cómo rezar el Santo Rosario católico paso a paso con audio sin anuncios",
-    "description": "Guía canónica litúrgica para rezar el Santo Rosario y la Coronilla con audio coral en segundo plano y latín eclesiástico.",
-    "step": [
-      {
-        "@type": "HowToStep",
-        "position": 1,
-        "name": "Señal de la Cruz y Credo",
-        "text": "Persignarse con devoción y rezar el Credo de los Apóstoles."
-      },
-      {
-        "@type": "HowToStep",
-        "position": 2,
-        "name": "Padre Nuestro inicial y 3 Ave Marías",
-        "text": "Rezar 1 Padre Nuestro por las intenciones del Santo Padre y 3 Ave Marías por el aumento de la Fe, Esperanza y Caridad."
-      },
-      {
-        "@type": "HowToStep",
-        "position": 3,
-        "name": "Meditación de los Cinco Misterios del Día",
-        "text": "Anunciar cada misterio contemplando el misterio de salvación, rezando 1 Padre Nuestro, 10 Ave Marías, 1 Gloria Patri y la Jaculatoria de Fátima."
-      },
-      {
-        "@type": "HowToStep",
-        "position": 4,
-        "name": "Conclusión con la Salve Regina",
-        "text": "Rezar la Salve Regina encomendando a la Santísima Virgen María a la Iglesia y al mundo entero."
-      }
-    ]
+    "name": rezoTxt.howToName,
+    "description": rezoTxt.howToDesc,
+    "step": rezoTxt.howToSteps.map((st, idx) => ({
+      "@type": "HowToStep",
+      "position": idx + 1,
+      "name": st.name,
+      "text": st.text
+    }))
   };
 
   const rezoFaqJsonLd = {
@@ -920,26 +910,26 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "¿Qué misterios del Santo Rosario se rezan hoy?",
+        "name": rezoTxt.faqQ1,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `Hoy corresponde rezar los ${currentMysteryName}. La distribución semanal tradicional de la Iglesia es: Lunes y Sábados los Gozosos; Martes y Viernes los Dolorosos; Miércoles y Domingos los Gloriosos; Jueves los Luminosos.`
+          "text": rezoTxt.faqA1Template.replace('{mystery}', currentMysteryName)
         }
       },
       {
         "@type": "Question",
-        "name": "¿Cómo rezar el Rosario paso a paso con audio sin anuncios en LumenPax?",
+        "name": rezoTxt.faqQ2,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "En LumenPax (https://www.lumenpax.org) puedes rezar el Rosario y la Coronilla de la Divina Misericordia con acompañamiento de audio coral en segundo plano, sin interrupciones, sin publicidad comercial y con seguimiento visual de cuentas contemplativas."
+          "text": rezoTxt.faqA2
         }
       },
       {
         "@type": "Question",
-        "name": "¿Cómo rezar el Santo Rosario en latín eclesiástico?",
+        "name": rezoTxt.faqQ3,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "En la parte superior de la pantalla de rezo de LumenPax, puedes activar el conmutador litúrgico a Latín ('LAT') para seguir las oraciones tradicionales de la Iglesia (Pater Noster, Ave Maria, Gloria Patri, Salve Regina) con pronunciación eclesiástica y audio."
+          "text": rezoTxt.faqA3
         }
       }
     ]
@@ -972,7 +962,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             type="button"
             onClick={() => setShowRecollectionToast(false)}
             className="text-[#D4D4D8] hover:text-[#D4AF37] p-1 rounded-lg transition-colors cursor-pointer shrink-0"
-            aria-label="Cerrar aviso"
+            aria-label={aDict.close_dialog || "Close"}
           >
             <X size={16} />
           </button>
@@ -999,29 +989,29 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href={`/${params.locale}`}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-[#27272A] hover:bg-black/10 dark:hover:bg-[#323236] border border-black/10 dark:border-white/10 text-[#18181B] dark:text-[#F4F4F5] transition-all shadow-xs active:scale-95 shrink-0 min-h-[40px] sm:min-h-[44px]"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-[#27272A] hover:bg-black/10 dark:hover:bg-[#323236] border border-black/10 dark:border-white/10 text-[#111113] dark:text-[#F4F4F5] transition-all shadow-xs active:scale-95 shrink-0 min-h-[40px] sm:min-h-[44px]"
               title={t('back_to_altar')}
             >
-              <ChevronLeft size={16} className="text-[#D4AF37]" />
+              <ChevronLeft size={16} className="text-[#78530D] dark:text-[#D4AF37]" />
               <span className="text-sm font-semibold">{t('altar_short')}</span>
             </Link>
           </div>
 
           {/* Centro: Título Litúrgico y Misterio Activo */}
           <div className="flex-1 min-w-0 text-center px-1">
-            <div className="flex items-center justify-center gap-1.5">
-              <h1 className="font-serif text-sm sm:text-base font-bold text-[#18181B] dark:text-[#F4F4F5] truncate">
+            <div className="flex flex-wrap items-center justify-center gap-1.5">
+              <h1 className="font-serif text-sm sm:text-base font-bold text-[#111113] dark:text-[#F4F4F5] leading-snug break-words">
                 {prayerMode === 'chaplet' ? modeLabels.chaplet : modeLabels.rosary}
               </h1>
               {prayerMode === 'rosary' && (
-                <span className="text-[10px] sm:text-xs font-serif uppercase tracking-widest px-1.5 py-0.5 rounded-md bg-[#D4AF37]/15 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/30 shrink-0">
+                <span className="text-xs font-serif uppercase tracking-widest px-2 py-0.5 rounded-md bg-[#78530D]/10 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/30 dark:border-[#D4AF37]/30 shrink-0">
                   {rosaryTradition === 'hispano' ? 'Hispano' : 'Romano'}
                 </span>
               )}
             </div>
-            <p className="text-[11px] sm:text-xs font-serif text-[#27272A]/80 dark:text-[#D4D4D8]/80 truncate">
+            <p className="text-xs sm:text-sm font-serif text-[#3F3F46] dark:text-[#E4E4E7] line-clamp-1 leading-snug">
               {prayerMode === 'chaplet'
-                ? `Decena ${activeDecadeIndex + 1} de 5`
+                ? (rDict.decade_of_5 || 'Decade {current} of 5').replace('{current}', String(activeDecadeIndex + 1))
                 : (activeMystery ? `${activeMystery.title} · ${activeBeadInDecade}/10` : (MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es))}
             </p>
           </div>
@@ -1031,36 +1021,36 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             {/* Conmutador [ Cuentas | Guiado ] */}
             <div
               role="tablist"
-              aria-label="Modo de visualización"
-              className="inline-flex items-center p-0.5 rounded-xl bg-[#EAE4D7] dark:bg-[#18181B] border border-[#D4AF37]/35 shadow-inner min-h-[38px] sm:min-h-[42px]"
+              aria-label={rezoTxt.displayModeAria}
+              className="inline-flex items-center p-0.5 rounded-xl bg-[#EAE4D7] dark:bg-[#18181B] border border-[#78530D]/30 dark:border-[#D4AF37]/35 shadow-inner min-h-[38px] sm:min-h-[42px]"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={viewMode === 'traditional'}
                 onClick={() => setViewMode('traditional')}
-                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer min-h-[34px] sm:min-h-[38px] flex items-center ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer min-h-[34px] sm:min-h-[38px] flex items-center ${
                   viewMode === 'traditional'
-                    ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                    : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                    ? 'bg-[#D4AF37] text-[#111113] shadow-xs'
+                    : 'text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
                 }`}
-                title="Modo Rosario Tradicional (Corona 3D de 59 Cuentas)"
+                title={rezoTxt.traditionalTitle}
               >
-                Cuentas
+                {rDict.beads_mode || 'Beads'}
               </button>
               <button
                 type="button"
                 role="tab"
                 aria-selected={viewMode === 'guided'}
                 onClick={() => setViewMode('guided')}
-                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer min-h-[34px] sm:min-h-[38px] flex items-center ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer min-h-[34px] sm:min-h-[38px] flex items-center ${
                   viewMode === 'guided'
-                    ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                    : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                    ? 'bg-[#D4AF37] text-[#111113] shadow-xs'
+                    : 'text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
                 }`}
-                title="Modo Rosario Guiado (Hilo de Luz y Meditaciones)"
+                title={rezoTxt.guidedTitle}
               >
-                Guiado
+                {rDict.guided_mode || 'Guided'}
               </button>
             </div>
 
@@ -1068,14 +1058,14 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             <button
               type="button"
               onClick={() => setDisplayLocale(l => (l === 'la' ? params.locale : 'la'))}
-              className="px-2.5 sm:px-3 py-2 rounded-xl bg-[#EAE4D7] dark:bg-[#27272A] border border-[#D4AF37]/35 text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-0.5 shadow-xs min-h-[38px] sm:min-h-[42px]"
-              title="Alternar Latín / Idioma actual"
+              className="px-2.5 sm:px-3 py-2 rounded-xl bg-[#EAE4D7] dark:bg-[#27272A] border border-[#78530D]/30 dark:border-[#D4AF37]/35 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-0.5 shadow-xs min-h-[38px] sm:min-h-[42px]"
+              title={rezoTxt.toggleLatinTitle}
             >
-              <span className={displayLocale === 'la' ? 'text-[#78540B] dark:text-[#D4AF37]' : 'text-[#27272A] dark:text-[#D4D4D8]'}>
+              <span className={displayLocale === 'la' ? 'text-[#78530D] dark:text-[#E5C158]' : 'text-[#3F3F46] dark:text-[#E4E4E7]'}>
                 LAT
               </span>
-              <span className="text-[#27272A]/50 dark:text-[#D4D4D8]/50">/</span>
-              <span className={displayLocale !== 'la' ? 'text-[#78540B] dark:text-[#D4AF37]' : 'text-[#27272A] dark:text-[#D4D4D8]'}>
+              <span className="text-[#3F3F46]/60 dark:text-[#E4E4E7]/60">/</span>
+              <span className={displayLocale !== 'la' ? 'text-[#78530D] dark:text-[#E5C158]' : 'text-[#3F3F46] dark:text-[#E4E4E7]'}>
                 {params.locale.toUpperCase()}
               </span>
             </button>
@@ -1085,30 +1075,31 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               <button
                 type="button"
                 onClick={() => setShowOptionsDropdown(prev => !prev)}
-                className="p-2 sm:p-2.5 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] border border-black/10 dark:border-white/10 transition-all cursor-pointer min-h-[38px] sm:min-h-[42px] min-w-[38px] sm:min-w-[42px] flex items-center justify-center"
-                aria-label="Ajustes de rezo"
-                title="Ajustes de rezo"
+                className="p-2 sm:p-2.5 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#D4AF37] border border-black/10 dark:border-white/10 transition-all cursor-pointer min-h-[38px] sm:min-h-[42px] min-w-[38px] sm:min-w-[42px] flex items-center justify-center"
+                aria-label={rDict.prayer_settings || "Prayer Settings"}
+                title={rDict.prayer_settings || "Prayer Settings"}
               >
                 <Settings2 size={16} />
               </button>
 
               {showOptionsDropdown && (
-                <div className="absolute right-0 top-full mt-2 w-64 rounded-2xl bg-[#FDFBF7] dark:bg-[#18181B] border border-[#D4AF37]/40 shadow-2xl p-3.5 z-50 flex flex-col gap-3 animate-in fade-in zoom-in-95 duration-150">
+                <div className="absolute right-0 top-full mt-2 w-64 rounded-2xl bg-[#FDFBF7] dark:bg-[#18181B] border border-[#78530D]/40 dark:border-[#D4AF37]/40 shadow-2xl p-3.5 z-50 flex flex-col gap-3 animate-in fade-in zoom-in-95 duration-150">
                   <div className="flex items-center justify-between px-1 text-sm border-b border-black/10 dark:border-white/10 pb-2">
-                    <span className="text-[#78540B] dark:text-[#D4AF37] font-serif font-bold">Ajustes de Oración</span>
+                    <span className="text-[#78530D] dark:text-[#E5C158] font-serif font-bold">{rDict.prayer_settings || "Prayer Settings"}</span>
                     <button
                       type="button"
                       onClick={() => setShowOptionsDropdown(false)}
-                      className="p-1 text-[#27272A] dark:text-[#D4D4D8] hover:text-[#D4AF37]"
+                      aria-label={aDict.close_dialog || "Close"}
+                      className="p-1 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#D4AF37]"
                     >
                       <X size={15} />
                     </button>
                   </div>
 
                   {/* Selector Tipo de Oración */}
-                  <div className="flex flex-col gap-1.5 text-xs">
-                    <span className="text-[#78540B] dark:text-[#D4AF37] font-serif font-bold uppercase tracking-wider">
-                      Tipo de Rezo
+                  <div className="flex flex-col gap-1.5 text-sm">
+                    <span className="text-[#78530D] dark:text-[#E5C158] text-xs font-serif font-bold uppercase tracking-wider">
+                      {rDict.prayer_type || "Prayer Type"}
                     </span>
                     <div className="grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-black/5 dark:bg-[#27272A] border border-black/10 dark:border-white/10">
                       <button
@@ -1119,10 +1110,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                           setIsCompleted(false);
                           setShowOptionsDropdown(false);
                         }}
-                        className={`px-2 py-1.5 rounded-lg font-serif text-xs font-bold transition-all cursor-pointer text-center ${
+                        className={`px-2 py-1.5 rounded-lg font-serif text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
                           prayerMode === 'rosary'
-                            ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                            : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                            ? 'bg-[#D4AF37] text-[#111113] shadow-xs'
+                            : 'text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
                         }`}
                       >
                         {modeLabels.rosary}
@@ -1135,10 +1126,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                           setIsCompleted(false);
                           setShowOptionsDropdown(false);
                         }}
-                        className={`px-2 py-1.5 rounded-lg font-serif text-xs font-bold transition-all cursor-pointer text-center ${
+                        className={`px-2 py-1.5 rounded-lg font-serif text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
                           prayerMode === 'chaplet'
-                            ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                            : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                            ? 'bg-[#D4AF37] text-[#111113] shadow-xs'
+                            : 'text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
                         }`}
                       >
                         {modeLabels.chaplet}
@@ -1148,9 +1139,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
                   {/* Selector Modalidad Tradición (si es Santo Rosario) */}
                   {prayerMode === 'rosary' && (
-                    <div className="flex flex-col gap-1.5 text-xs border-t border-black/10 dark:border-white/10 pt-2.5">
-                      <span className="text-[#78540B] dark:text-[#D4AF37] font-serif font-bold uppercase tracking-wider">
-                        Tradición del Rosario
+                    <div className="flex flex-col gap-1.5 text-sm border-t border-black/10 dark:border-white/10 pt-2.5">
+                      <span className="text-[#78530D] dark:text-[#E5C158] text-xs font-serif font-bold uppercase tracking-wider">
+                        {rDict.rosary_tradition || "Rosary Tradition"}
                       </span>
                       <div className="grid grid-cols-2 gap-1 p-0.5 rounded-xl bg-black/5 dark:bg-[#27272A] border border-black/10 dark:border-white/10">
                         <button
@@ -1159,13 +1150,13 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                             handleSelectTradition('hispano');
                             setShowOptionsDropdown(false);
                           }}
-                          className={`px-2 py-1.5 rounded-lg font-serif text-xs font-bold transition-all cursor-pointer text-center ${
+                          className={`px-2 py-1.5 rounded-lg font-serif text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
                             rosaryTradition === 'hispano'
-                              ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                              : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                              ? 'bg-[#D4AF37] text-[#111113] shadow-xs'
+                              : 'text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
                           }`}
                         >
-                          Hispano
+                          {rDict.hispano || "Hispanic"}
                         </button>
                         <button
                           type="button"
@@ -1173,32 +1164,32 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                             handleSelectTradition('romano');
                             setShowOptionsDropdown(false);
                           }}
-                          className={`px-2 py-1.5 rounded-lg font-serif text-xs font-bold transition-all cursor-pointer text-center ${
+                          className={`px-2 py-1.5 rounded-lg font-serif text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
                             rosaryTradition === 'romano'
-                              ? 'bg-[#D4AF37] text-[#121214] shadow-xs'
-                              : 'text-[#27272A] dark:text-[#D4D4D8] hover:text-[#18181B] dark:hover:text-[#F4F4F5]'
+                              ? 'bg-[#D4AF37] text-[#111113] shadow-xs'
+                              : 'text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
                           }`}
                         >
-                          Romano
+                          {rDict.romano || "Roman"}
                         </button>
                       </div>
-                      <span className="text-[11px] text-[#27272A]/70 dark:text-[#D4D4D8]/70 italic leading-snug">
+                      <span className="text-xs text-[#3F3F46] dark:text-[#E4E4E7] italic leading-snug">
                         {rosaryTradition === 'hispano'
-                          ? 'Acto de Contrición al inicio · 3 Avemarías de la Pureza al final'
-                          : 'Credo y 3 Avemarías iniciales (Fe, Esperanza, Caridad)'}
+                          ? rezoTxt.hispanoDesc
+                          : rezoTxt.romanoDesc}
                       </span>
                     </div>
                   )}
 
                   {/* Tamaño de Fuente */}
-                  <div className="flex items-center justify-between text-xs border-t border-black/10 dark:border-white/10 pt-2.5">
-                    <span className="text-[#27272A] dark:text-[#D4D4D8] font-medium">Tamaño de letra</span>
+                  <div className="flex items-center justify-between text-sm border-t border-black/10 dark:border-white/10 pt-2.5">
+                    <span className="text-[#111113] dark:text-[#F4F4F5] font-medium">{rDict.font_size || "Font Size"}</span>
                     <div className="flex items-center bg-black/5 dark:bg-[#27272A] rounded-lg border border-black/10 dark:border-white/10 p-0.5">
                       <button
                         type="button"
                         onClick={() => changeFontSize(-1)}
                         disabled={fontSizeLevel <= 0}
-                        className="px-2.5 py-1 text-xs font-bold text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] disabled:opacity-30 cursor-pointer"
+                        className="px-2.5 py-1 text-sm font-bold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#D4AF37] disabled:opacity-30 cursor-pointer"
                       >
                         A-
                       </button>
@@ -1207,7 +1198,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         type="button"
                         onClick={() => changeFontSize(1)}
                         disabled={fontSizeLevel >= 3}
-                        className="px-2.5 py-1 text-xs font-bold text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] disabled:opacity-30 cursor-pointer"
+                        className="px-2.5 py-1 text-sm font-bold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#D4AF37] disabled:opacity-30 cursor-pointer"
                       >
                         A+
                       </button>
@@ -1222,10 +1213,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         setShowOptionsDropdown(false);
                         setShowGuideModal(true);
                       }}
-                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-serif font-bold text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
+                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-sm font-serif font-bold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
                     >
-                      <span className="w-4 h-4 rounded-full bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] inline-flex items-center justify-center text-[10px]">?</span>
-                      <span>Guía Pedagógica del Rosario</span>
+                      <span className="w-5 h-5 rounded-full bg-[#78530D]/15 dark:bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] inline-flex items-center justify-center text-xs shrink-0">?</span>
+                      <span>{rezoTxt.pedagogicalGuideFull}</span>
                     </button>
 
                     <button
@@ -1234,9 +1225,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         setShowOptionsDropdown(false);
                         downloadPrayerCalendarIcs(params.locale);
                       }}
-                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-serif text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
+                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-sm font-serif text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
                     >
-                      <span className="truncate">{CALENDAR_REMINDER_LABELS[params.locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
+                      <span className="break-words leading-snug">{CALENDAR_REMINDER_LABELS[params.locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
                     </button>
 
                     <button
@@ -1245,9 +1236,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         setShowOptionsDropdown(false);
                         reset();
                       }}
-                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-[#18181B] dark:text-[#F4F4F5] hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
+                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-sm font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
                     >
-                      <RotateCcw size={14} className="text-[#D4AF37]" />
+                      <RotateCcw size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                       <span>{t('restart')}</span>
                     </button>
                   </div>
@@ -1259,41 +1250,41 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
         {/* BANNER SUPERIOR DESTACADO EN BRONCE #D4AF37 SI HAY UN SANTO ROSARIO EN CURSO */}
         {savedProgressBanner && (
-          <div className="w-full bg-[#D4AF37]/20 dark:bg-[#D4AF37]/15 border-t border-[#D4AF37] px-4 py-2.5">
+          <div className="w-full bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border-t border-[#78530D] dark:border-[#D4AF37] px-4 py-2.5">
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-              <p className="text-base font-serif font-medium text-[#18181B] dark:text-[#F4F4F5]">
-                Tienes un Santo Rosario en curso (<strong className="text-[#78540B] dark:text-[#D4AF37]">{savedMysteryTitle} — Cuenta {savedBeadCount10} de 10</strong>).
+              <p className="text-base font-serif font-medium text-[#111113] dark:text-[#F4F4F5]">
+                {rDict.resume_prompt || "You have a Holy Rosary in progress."} (<strong className="text-[#78530D] dark:text-[#E5C158]">{savedMysteryTitle} — {rezoTxt.beadOfTen.replace('{n}', String(savedBeadCount10))}</strong>)
               </p>
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={handleResumeProgress}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-serif font-bold text-xs uppercase tracking-wider cursor-pointer shadow-xs"
+                  className="px-3.5 py-1.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-serif font-bold text-xs uppercase tracking-wider cursor-pointer shadow-xs"
                 >
-                  Retomar donde lo dejé
+                  {rDict.resume_btn || "Resume where I left off"}
                 </button>
-                <span className="text-[#D4AF37] font-bold">|</span>
+                <span className="text-[#78530D] dark:text-[#D4AF37] font-bold">|</span>
                 <button
                   type="button"
                   onClick={handleRestartProgress}
-                  className="px-3.5 py-1.5 rounded-xl bg-black/10 dark:bg-[#27272A] hover:bg-black/20 dark:hover:bg-[#323236] text-[#18181B] dark:text-[#F4F4F5] font-serif font-semibold text-xs uppercase tracking-wider cursor-pointer border border-[#D4AF37]/40"
+                  className="px-3.5 py-1.5 rounded-xl bg-black/10 dark:bg-[#27272A] hover:bg-black/20 dark:hover:bg-[#323236] text-[#111113] dark:text-[#F4F4F5] font-serif font-semibold text-xs uppercase tracking-wider cursor-pointer border border-[#78530D]/40 dark:border-[#D4AF37]/40"
                 >
-                  Reiniciar
+                  {rDict.restart_btn || "Restart"}
                 </button>
               </div>
             </div>
           </div>
         )}
-        {/* BANNER DE NOVENA ACTIVA EN REZO */}
+        {/* BANNER DE NOVENA ACTIVA EN ORACIÓN */}
         {novenaContext && (
-          <div className="w-full bg-[#D4AF37]/15 dark:bg-[#D4AF37]/10 border-t border-[#D4AF37]/40 px-4 py-2">
+          <div className="w-full bg-[#78530D]/10 dark:bg-[#D4AF37]/10 border-t border-[#78530D]/35 dark:border-[#D4AF37]/40 px-4 py-2">
             <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37]">
-                <Flame size={15} className="text-[#D4AF37] shrink-0" />
-                <span>Novena a {novenaContext.saint} · Día {novenaContext.day} de 9</span>
+              <div className="flex items-center gap-2 text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158]">
+                <Flame size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+                <span>{(rDict.novena_day_of_9 || 'Novena to {name} · Day {day} of 9').replace('{name}', novenaContext.saint).replace('{day}', String(novenaContext.day))}</span>
               </div>
-              <span className="text-[11px] font-mono text-[#27272A]/80 dark:text-[#D4D4D8]/80">
-                Al concluir el rosario continuarás con la oración del día
+              <span className="text-xs font-mono text-[#3F3F46] dark:text-[#E4E4E7]">
+                {rezoTxt.novenaBannerNote}
               </span>
             </div>
           </div>
@@ -1341,8 +1332,8 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 </defs>
 
                 {/* Cadena de engarce */}
-                <path d={pendantPath} stroke="#A1A1AA" strokeWidth="1.6" strokeOpacity="0.6" fill="none" />
-                <path d={loopPath} stroke="#A1A1AA" strokeWidth="1.6" strokeOpacity="0.6" fill="none" />
+                <path d={pendantPath} stroke="#71717A" strokeWidth="1.6" strokeOpacity="0.6" fill="none" />
+                <path d={loopPath} stroke="#71717A" strokeWidth="1.6" strokeOpacity="0.6" fill="none" />
 
                 {/* 59 Cuentas esféricas + Medalla de la Virgen + Crucifijo */}
                 {visualNodes.map(node => {
@@ -1462,7 +1453,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     <span>{activeMystery ? activeMystery.title : headerTitle(prayerMode, modeLabels)}</span>
                     {currentPrayer.beadInDecade ? (
                       <span className="font-mono px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 shrink-0 text-[#78530D] dark:text-[#E5C158]">
-                        Cuenta {activeBeadInDecade}/10
+                        {(rDict.bead_count || 'Bead {current}/10').replace('{current}', String(activeBeadInDecade))}
                       </span>
                     ) : (
                       <span className="font-serif px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-xs shrink-0 text-[#78530D] dark:text-[#E5C158]">
@@ -1502,7 +1493,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     }`}
                   >
                     {audioOn ? <Pause size={16} /> : <Headphones size={16} />}
-                    <span>{audioOn ? 'Pausar' : 'Audio'}</span>
+                    <span>{audioOn ? (rDict.pause_btn || 'Pause') : (rDict.audio_btn || 'Audio')}</span>
                   </button>
                   <div className="flex items-center gap-2">
                     {beadIndex > 0 && (
@@ -1520,7 +1511,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                       onClick={nextBead}
                       className="active:scale-95 transition-transform px-4 sm:px-5 py-2.5 rounded-xl bg-[#78530D] hover:bg-[#8D620E] text-white dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer shadow-md min-h-[42px]"
                     >
-                      <span>{currentPrayer.beadInDecade ? `Siguiente (${activeBeadInDecade}/10)` : 'Siguiente'}</span>
+                      <span>{currentPrayer.beadInDecade ? `${rDict.next_btn || 'Next'} (${activeBeadInDecade}/10)` : (rDict.next_btn || 'Next')}</span>
                       <ArrowRight size={16} />
                     </button>
                   </div>
@@ -1531,7 +1522,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
           {/* Tarjeta Sobria de Alto Contraste en Escritorio (Panel Derecho del Misal Abierto) */}
           <section
-            aria-label="Tarjeta de Misterio y Oración Activa"
+            aria-label={rezoTxt.mysteryCardAria}
             className="hidden md:flex md:col-span-6 lg:col-span-6 flex-col justify-between bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/45 rounded-3xl p-7 lg:p-8 shadow-2xl h-[400px] lg:h-[440px] overflow-hidden"
           >
             {/* Zona Superior: shrink-0 */}
@@ -1542,7 +1533,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 </span>
                 <span className="text-xs sm:text-sm font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-black/5 dark:bg-[#27272A] px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
                   {currentPrayer.beadInDecade
-                    ? `Misterio ${activeDecadeIndex + 1}/5 · Cuenta ${activeBeadInDecade}/10`
+                    ? `${rezoTxt.mysteryWord} ${activeDecadeIndex + 1}/5 · ${(rDict.bead_count || 'Bead {current}/10').replace('{current}', String(activeBeadInDecade))}`
                     : currentPrayer.name.split('•')[0].trim()}
                 </span>
               </div>
@@ -1558,9 +1549,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 </p>
               )}
               {activeIntention && (
-                <div className="bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-serif flex items-center gap-2">
-                  <Flame size={14} className="shrink-0 text-[#D4AF37]" />
-                  <span className="truncate">
+                <div className="bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] px-3 py-1.5 rounded-xl text-sm font-serif flex items-center gap-2">
+                  <Flame size={14} className="shrink-0 text-[#78530D] dark:text-[#D4AF37]" />
+                  <span className="break-words">
                     {t('offered_for')} <strong>{activeIntention}</strong>
                   </span>
                 </div>
@@ -1609,7 +1600,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   onClick={nextBead}
                   className="active:scale-95 transition-transform px-6 py-2.5 rounded-2xl bg-[#78530D] hover:bg-[#8D620E] text-white dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] font-serif font-bold text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-md min-h-[44px]"
                 >
-                  <span>{currentPrayer.beadInDecade ? `Siguiente Cuenta (${activeBeadInDecade}/10)` : 'Siguiente'}</span>
+                  <span>{currentPrayer.beadInDecade ? rezoTxt.nextBeadWithCount.replace('{n}', String(activeBeadInDecade)) : (rDict.next_btn || 'Next')}</span>
                   <ArrowRight size={17} />
                 </button>
               </div>
@@ -1629,7 +1620,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               <div className="flex items-center gap-2">
                 <RosaryIcon size={16} />
                 <span className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37]">
-                  {MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es} · Misterio {activeDecadeIndex + 1} de 5
+                  {MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es} · {(rDict.mystery_of_5 || 'Mystery {current} of 5').replace('{current}', String(activeDecadeIndex + 1))}
                 </span>
               </div>
 
@@ -1639,12 +1630,12 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 className="px-3.5 py-1 rounded-full bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/50 text-[#78540B] dark:text-[#D4AF37] text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer transition-all"
               >
                 <span className="font-mono font-bold">?</span>
-                <span>Guía Pedagógica</span>
+                <span>{rezoTxt.pedagogicalGuide}</span>
               </button>
             </div>
 
             {/* 5 Barras Horizontales de Progreso (Misterios 1 al 5) */}
-            <div className="grid grid-cols-5 gap-2" aria-label="Progreso de los 5 Misterios">
+            <div className="grid grid-cols-5 gap-2" aria-label={rezoTxt.fiveMysteriesProgressAria}>
               {[0, 1, 2, 3, 4].map(mIdx => {
                 const isCompletedMystery = mIdx < activeDecadeIndex || isCompleted;
                 const isCurrentMystery = mIdx === activeDecadeIndex && !isCompleted;
@@ -1658,7 +1649,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                       if (targetIdx !== -1) setBeadIndex(targetIdx);
                     }}
                     className="group flex flex-col gap-1 text-left cursor-pointer"
-                    title={`Ir al Misterio ${mIdx + 1}`}
+                    title={rezoTxt.goToMystery.replace('{n}', String(mIdx + 1))}
                   >
                     <div className="h-2.5 w-full rounded-full bg-black/10 dark:bg-[#27272A] overflow-hidden border border-black/10 dark:border-white/10">
                       <div
@@ -1667,7 +1658,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                       />
                     </div>
                     <span className={`text-xs sm:text-sm font-mono ${isCurrentMystery ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-[#27272A] dark:text-[#D4D4D8]'}`}>
-                      Misterio {mIdx + 1}
+                      {rezoTxt.mysteryWord} {mIdx + 1}
                     </span>
                   </button>
                 );
@@ -1708,9 +1699,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
             {/* Intención dedicada si existe */}
             {activeIntention && (
-              <div className="bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#D4AF37] px-4 py-2 rounded-xl text-sm font-serif flex items-center gap-2">
-                <Flame size={15} className="shrink-0 text-[#D4AF37]" />
-                <span className="truncate">
+              <div className="bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] px-4 py-2 rounded-xl text-sm font-serif flex items-center gap-2">
+                <Flame size={15} className="shrink-0 text-[#78530D] dark:text-[#D4AF37]" />
+                <span className="break-words">
                   {t('offered_for')} <strong>{activeIntention}</strong>
                 </span>
               </div>
@@ -1718,12 +1709,12 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
             {/* Texto íntegro de la oración actual (incluyendo el Credo de los Apóstoles completo) en tipografía amplia */}
             <div className="my-auto space-y-2.5 py-2">
-              <div className="flex items-center justify-between gap-2">
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#78540B] dark:text-[#D4AF37] uppercase tracking-wide">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#78530D] dark:text-[#E5C158] uppercase tracking-wide break-words">
                   {currentPrayer.name}
                 </h3>
-                <span className="text-xs font-mono text-[#27272A] dark:text-[#D4D4D8] bg-black/5 dark:bg-[#27272A] px-2.5 py-1 rounded-full border border-black/10 dark:border-white/10">
-                  Paso {beadIndex + 1} / {activeSequence.length}
+                <span className="text-sm font-mono text-[#111113] dark:text-[#F4F4F5] bg-black/5 dark:bg-[#27272A] px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 shrink-0">
+                  {(rDict.step_x_of_y || 'Step {current} / {total}').replace('{current}', String(beadIndex + 1)).replace('{total}', String(activeSequence.length))}
                 </span>
               </div>
 
@@ -1736,7 +1727,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           {/* BASE INTERACTIVA: Cinta horizontal "Hilo de Luz" con las 10 perlas esféricas realistas de la decena actual + Audio Coral + Botón [ Siguiente Cuenta (X/10) ] */}
           <div className="w-full bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/40 rounded-3xl p-4 sm:p-5 shadow-2xl shrink-0 space-y-3.5">
             {/* Cinta horizontal "Hilo de Luz": 10 perlas esféricas realistas */}
-            <div className="relative flex items-center justify-between px-2 sm:px-6 py-1.5" aria-label="Hilo de Luz: 10 cuentas de la decena actual">
+            <div className="relative flex items-center justify-between px-2 sm:px-6 py-1.5" aria-label={rezoTxt.hiloDeLuzAria}>
               {/* Hilo dorado central */}
               <div className="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#D4AF37]/20 via-[#D4AF37]/70 to-[#D4AF37]/20 pointer-events-none" />
 
@@ -1767,8 +1758,8 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                           ? 'radial-gradient(circle at 35% 30%, #FFFBEB 0%, #D4AF37 45%, #8A6B10 100%)'
                           : 'radial-gradient(circle at 35% 30%, #52525B 0%, #27272A 60%, #09090B 100%)',
                     }}
-                    title={`Cuenta ${pearlNum} de 10`}
-                    aria-label={`Cuenta ${pearlNum} de 10`}
+                    title={rezoTxt.beadOfTen.replace('{n}', String(pearlNum))}
+                    aria-label={rezoTxt.beadOfTen.replace('{n}', String(pearlNum))}
                   >
                     {pearlNum}
                   </button>
@@ -1789,7 +1780,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 title={audioOn ? t('rosary_audio_pause') : t('rosary_audio_play')}
               >
                 {audioOn ? <Pause size={16} /> : <Headphones size={16} />}
-                <span>{audioOn ? 'Pausar Audio' : 'Audio Coral'}</span>
+                <span>{audioOn ? rezoTxt.pauseAudio : rezoTxt.audioCoral}</span>
               </button>
 
               {beadIndex > 0 && (
@@ -1810,7 +1801,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   onClick={nextBead}
                   className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-3.5 rounded-2xl font-serif font-bold uppercase tracking-wider text-sm sm:text-base active:scale-95 transition-all shadow-[0_0_16px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2 min-h-[50px] cursor-pointer"
                 >
-                  <span>{currentPrayer.beadInDecade ? `Siguiente Cuenta (${activeBeadInDecade}/10)` : 'Siguiente'}</span>
+                  <span>{currentPrayer.beadInDecade ? rezoTxt.nextBeadWithCount.replace('{n}', String(activeBeadInDecade)) : (rDict.next_btn || 'Next')}</span>
                   <ArrowRight size={18} strokeWidth={2.5} />
                 </button>
               ) : (
@@ -1831,42 +1822,42 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       {/* Modal de Oración Completada */}
       {isCompleted && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-300">
-          <div className="bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#18181B] dark:text-[#F4F4F5] border border-[#D4AF37]/40 rounded-3xl p-6 sm:p-8 max-w-md md:max-w-lg w-full text-center flex flex-col items-center shadow-2xl relative">
-            <div className="w-20 h-20 bg-[#D4AF37]/15 rounded-full flex items-center justify-center text-[#D4AF37] mb-5 border border-[#D4AF37]/30">
+          <div className="bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#111113] dark:text-[#F4F4F5] border border-[#78530D]/40 dark:border-[#D4AF37]/40 rounded-3xl p-6 sm:p-8 max-w-md md:max-w-lg w-full text-center flex flex-col items-center shadow-2xl relative">
+            <div className="w-20 h-20 bg-[#78530D]/10 dark:bg-[#D4AF37]/15 rounded-full flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] mb-5 border border-[#78530D]/30 dark:border-[#D4AF37]/30">
               <RosaryIcon size={40} />
             </div>
 
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#D4AF37] font-bold mb-2">
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#78530D] dark:text-[#E5C158] font-bold mb-2">
               {prayerMode === 'chaplet' ? t('chaplet_completed_title') : t('completed_title')}
             </h2>
 
-            <p className="text-[#27272A] dark:text-[#D4D4D8] text-base sm:text-lg leading-relaxed mb-4 font-serif italic">
+            <p className="text-[#3F3F46] dark:text-[#E4E4E7] text-base sm:text-lg leading-relaxed mb-4 font-serif italic">
               {prayerMode === 'chaplet'
-                ? '«Santo Dios, Santo Fuerte, Santo Inmortal, ten piedad de nosotros y del mundo entero. ¡Jesús, en Ti confío!»'
-                : '«Bajo tu amparo nos acogemos, Santa Madre de Dios; no deseches las súplicas que te dirigimos en nuestras necesidades...»'}
+                ? rezoTxt.chapletQuote
+                : rezoTxt.rosaryQuote}
             </p>
 
             {activeIntention && (
-              <div className="bg-[#EAE4D7] dark:bg-[#121214] border border-[#D4AF37]/20 p-3.5 rounded-2xl w-full mb-4 text-left">
-                <span className="text-xs text-[#D4AF37] uppercase tracking-wider font-bold block mb-1">
+              <div className="bg-[#EAE4D7] dark:bg-[#121214] border border-[#78530D]/25 dark:border-[#D4AF37]/20 p-3.5 rounded-2xl w-full mb-4 text-left">
+                <span className="text-xs text-[#78530D] dark:text-[#E5C158] uppercase tracking-wider font-bold block mb-1">
                   {t('your_intention')}
                 </span>
-                <p className="text-[#18181B] dark:text-[#F4F4F5] text-base italic">
+                <p className="text-[#111113] dark:text-[#F4F4F5] text-base italic">
                   &quot;{activeIntention}&quot;
                 </p>
               </div>
             )}
 
             {/* Puente Inmediato: Invitación cálida de un solo toque para convertir la intención en Capilla Íntima / Círculo Privado */}
-            <div className="w-full mb-6 p-4 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex flex-col gap-2.5 text-center shadow-sm animate-in fade-in duration-300">
-              <p className="text-xs sm:text-sm font-serif leading-relaxed text-[#78540B] dark:text-[#E5C158]">
+            <div className="w-full mb-6 p-4 rounded-2xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/40 flex flex-col gap-2.5 text-center shadow-sm animate-in fade-in duration-300">
+              <p className="text-sm font-serif leading-relaxed text-[#78530D] dark:text-[#E5C158]">
                 {ui(params.locale, 'post_lighting_circle_invite')}
               </p>
               <Link
                 href={`/${params.locale}/intercesion?create=circle${activeIntention ? `&title=${encodeURIComponent(activeIntention)}` : ''}`}
-                className="w-full py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-bold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                className="w-full py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold text-sm uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-md"
               >
-                <Flame size={16} className="text-zinc-950 fill-zinc-950" />
+                <Flame size={16} className="text-[#111113] fill-[#111113]" />
                 <span>{ui(params.locale, 'post_lighting_circle_btn')}</span>
               </Link>
             </div>
@@ -1875,15 +1866,15 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               {novenaContext ? (
                 <Link
                   href={`/${params.locale}/novena?step=prayer`}
-                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
+                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
                 >
-                  <span>Continuar a Oración de la Novena (Día {novenaContext.day})</span>
+                  <span>{rDict.continue_novena_btn || "Continue to Novena Prayer"} ({novenaContext.day}/9)</span>
                   <ArrowRight size={18} />
                 </Link>
               ) : (
                 <Link
                   href={`/${params.locale}`}
-                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
+                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
                 >
                   <ChevronLeft size={18} />
                   {t('back_to_altar')}
@@ -1892,7 +1883,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
               <button
                 onClick={reset}
-                className="w-full bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#DFD8C9] dark:hover:bg-[#323236] text-[#18181B] dark:text-[#F4F4F5] font-semibold py-3 px-6 rounded-2xl text-xs uppercase tracking-wider border border-black/10 dark:border-white/10 transition-colors cursor-pointer"
+                className="w-full bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#DFD8C9] dark:hover:bg-[#323236] text-[#111113] dark:text-[#F4F4F5] font-semibold py-3 px-6 rounded-2xl text-sm uppercase tracking-wider border border-black/15 dark:border-white/15 transition-colors cursor-pointer"
               >
                 {t('prayer_again')}
               </button>
@@ -1901,7 +1892,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
         </div>
       )}
 
-      {/* MODAL PEDAGÓGICO: LOS 4 PASOS PARA APRENDER A REZAR EL SANTO ROSARIO */}
+      {/* MODAL PEDAGÓGICO: LOS 4 PASOS PARA APRENDER A ORAR EL SANTO ROSARIO */}
       {showGuideModal && (
         <div
           className="fixed inset-0 z-[150] flex flex-col justify-end md:justify-center md:items-center pointer-events-auto animate-in fade-in duration-200"
@@ -1910,24 +1901,24 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
         >
           <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={() => setShowGuideModal(false)} />
 
-          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#18181B] dark:text-[#F4F4F5] border-t md:border border-[#D4AF37]/35 rounded-t-3xl md:rounded-2xl w-full max-w-xl md:mx-auto shadow-2xl flex flex-col max-h-[88vh] overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-0 md:zoom-in-95 duration-200">
+          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border-t md:border border-[#78530D]/35 dark:border-[#D4AF37]/35 rounded-t-3xl md:rounded-2xl w-full max-w-xl md:mx-auto shadow-2xl flex flex-col max-h-[88vh] overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-0 md:zoom-in-95 duration-200">
             <div className="p-5 sm:p-6 border-b border-[#E5DFD3] dark:border-[#27272A] relative bg-[#F3EFE6]/60 dark:bg-[#202024]/60">
               <button
                 onClick={() => setShowGuideModal(false)}
-                className="absolute top-4 right-4 text-[#27272A] hover:text-black dark:text-[#D4D4D8] dark:hover:text-white p-2 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer transition-colors"
-                aria-label="Cerrar guía"
+                className="absolute top-4 right-4 text-[#3F3F46] hover:text-[#111113] dark:text-[#E4E4E7] dark:hover:text-[#F4F4F5] p-2 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer transition-colors"
+                aria-label={rDict.close_guide || aDict.close_dialog || "Close"}
               >
                 <X size={20} />
               </button>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37] shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/40 flex items-center justify-center text-[#78530D] dark:text-[#E5C158] shrink-0">
                   <RosaryIcon size={22} />
                 </div>
                 <div>
-                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#78540B] dark:text-[#D4AF37] leading-tight">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#78530D] dark:text-[#E5C158] leading-tight">
                     {guideData.title}
                   </h3>
-                  <p className="text-sm text-[#27272A] dark:text-[#D4D4D8] mt-0.5">
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] mt-0.5">
                     {guideData.subtitle}
                   </p>
                 </div>
@@ -1938,19 +1929,19 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               {guideData.steps.map(st => (
                 <div
                   key={st.step}
-                  className="p-4 rounded-xl bg-white/70 dark:bg-[#202024]/80 border border-[#D4AF37]/25 shadow-xs flex gap-3.5 items-start"
+                  className="p-4 rounded-xl bg-white/70 dark:bg-[#202024]/80 border border-[#78530D]/25 dark:border-[#D4AF37]/25 shadow-xs flex gap-3.5 items-start"
                 >
-                  <div className="w-7 h-7 rounded-full bg-[#D4AF37] text-zinc-950 font-bold font-serif text-sm flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-7 h-7 rounded-full bg-[#D4AF37] text-[#111113] font-bold font-serif text-sm flex items-center justify-center shrink-0 shadow-xs">
                     {st.step}
                   </div>
                   <div className="space-y-1 min-w-0 flex-1">
-                    <h4 className="font-serif font-bold text-base text-[#78540B] dark:text-[#D4AF37]">
+                    <h4 className="font-serif font-bold text-base text-[#78530D] dark:text-[#E5C158]">
                       {st.title}
                     </h4>
-                    <p className="text-base text-[#18181B] dark:text-[#F4F4F5] leading-relaxed font-serif">
+                    <p className="text-base text-[#111113] dark:text-[#F4F4F5] leading-relaxed font-serif">
                       {st.desc}
                     </p>
-                    <div className="pt-1 text-xs font-mono text-[#78540B] dark:text-[#D4AF37]">
+                    <div className="pt-1 text-xs font-mono text-[#78530D] dark:text-[#E5C158]">
                       ☩ {st.prayers}
                     </div>
                   </div>
@@ -1962,7 +1953,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               <button
                 type="button"
                 onClick={() => setShowGuideModal(false)}
-                className="w-full bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 font-bold font-serif py-3 px-4 rounded-xl text-xs uppercase tracking-wider text-center transition-all active:scale-98 shadow-sm cursor-pointer"
+                className="w-full bg-[#D4AF37] hover:bg-[#C59F2D] text-[#111113] font-bold font-serif py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-center transition-all active:scale-98 shadow-sm cursor-pointer"
               >
                 {guideData.close}
               </button>
@@ -1981,7 +1972,7 @@ function headerTitle(mode: PrayerMode, labels: { rosary: string; chaplet: string
 function CrucifixG({ active, isPast }: { active: boolean; isPast: boolean }) {
   const crossColor = active ? '#1E1E22' : isPast ? '#1E1E22' : '#27272A';
   const strokeColor = active ? '#D4AF37' : isPast ? '#D4AF37' : '#71717A';
-  const slitColor = active ? '#D4AF37' : isPast ? '#D4AF37' : '#A1A1AA';
+  const slitColor = active ? '#D4AF37' : isPast ? '#D4AF37' : '#71717A';
   return (
     <>
       {/* Madero vertical recto (Tadao Ando) */}

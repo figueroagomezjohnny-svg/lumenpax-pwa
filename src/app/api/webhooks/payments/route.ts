@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { supabaseAdmin, generateLumenKey, UNLIMITED_KEYS, releaseKeysForConvertedBeneficiary } from '@/lib/custodyKeys';
+import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
 import { isValidUserToken } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
@@ -114,6 +115,12 @@ function extractUserToken(data: Record<string, unknown>): string | null {
 
 export async function POST(request: Request) {
   try {
+    const ip = getClientIp(request);
+    const limit = checkRateLimit(ip, 'webhooks_payments', 30, 60);
+    if (!limit.allowed) {
+      return rateLimitResponse('es', limit.resetSeconds);
+    }
+
     const rawBody = await request.text();
     let data: Record<string, unknown> = {};
     try {
@@ -316,8 +323,6 @@ export async function POST(request: Request) {
     } catch {
       // Registro de telemetría no bloqueante
     }
-
-    console.log(`[Webhooks/Payments] ✓ Custodio activado automáticamente con éxito. Llave: ${finalKey} (Invitaciones Ilimitadas)`);
 
     return NextResponse.json({
       ok: true,

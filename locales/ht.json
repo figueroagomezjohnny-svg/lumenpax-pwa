@@ -37,7 +37,16 @@
     "capilla_share_telegram": "Pataje sou Telegram",
     "capilla_share_system": "Pataje sou Aparèy la",
     "capilla_scan_qr_desc": "Eskane kòd QR sa a ak telefòn ou pou pote Chapèl Entim la avèk ou oswa pataje l nan gwoup ou yo.",
-    "capilla_share_message_template": "Mwen envite w nan Chapèl Entim lapriyè nou sou LumenPax: «{title}». Limen balèn ou epi ann priye ansanm isit la: {url}"
+    "capilla_share_message_template": "Mwen envite w nan Chapèl Entim lapriyè nou sou LumenPax: «{title}». Limen balèn ou epi ann priye ansanm isit la: {url}",
+    "candle_lit_title": "Balèn Limen",
+    "go_to_novena": "Ale nan Novèn mwen",
+    "gospel_of_day": "Levanjil Jounen an",
+    "learn_circles": "Dekouvri Gwoup Lapriyè yo",
+    "no_closed_circles": "Ou poko nan okenn Gwoup Fèmen.",
+    "no_personal_intentions": "Ou poko anrejistre okenn entansyon pèsonèl.",
+    "novena_started_title": "Novèn Kòmanse",
+    "tap_to_light": "Peze pou limen",
+    "cirio": "balèn"
   },
   "Nav": {
     "altar": "Lotèl",
@@ -46,7 +55,10 @@
     "intercession": "Entèsesyon",
     "saints": "Sen yo",
     "settings": "Koustòd",
-    "custodians": "Koustòd"
+    "custodians": "Koustòd",
+    "desktop_nav_aria": "Navigasyon Sanktyè sou Òdinatè",
+    "mobile_nav_aria": "Navigasyon Mobil",
+    "local_stewardship": "Sovgad Lokal"
   },
   "Community": {
     "holy_father_intentions": "Apèl Pap la & Sen Syèj la",
@@ -102,7 +114,8 @@
     "relay_share_msg": "Mwen deja limen balèn mwen nan chapèl prive nou an: «{title}». Vin lapriyè avèk nou epi limen pa w la sou {url}",
     "grace_declared_msg": "✨ Gras Akòde! Nou rann Bondye gras paske Li koute priyè nou nan chapèl la: «{title}». Temwayaj sou {url}",
     "declare_grace_action": "✨ Deklare Gras Akòde / Aksyon de Gras",
-    "candle_lit_by": "Balèn limen pa"
+    "candle_lit_by": "Balèn limen pa",
+    "relay_btn": "Relè"
   },
   "Categories": {
     "church_mission": "Pou Legliz la, pè yo ak evèk yo",
@@ -166,7 +179,9 @@
     "filter_studies": "Etid ak Lapè Lespri",
     "filter_causes": "Kòz Enposib",
     "continue_reading": "Kontinye kote w te rete a",
-    "report_saint_fix": "Èske w remake yon detay pou korije oswa patwon kominote w la manke? Fè nou konnen sa isit la"
+    "report_saint_fix": "Èske w remake yon detay pou korije oswa patwon kominote w la manke? Fè nou konnen sa isit la",
+    "faq_section_title": "Kesyon yo Poze Souvan ak Repons Kanonik",
+    "report_mailto_subject": "LumenPax · Koreksyon nan Kalendriye Sen yo"
   },
   "Custody": {
     "title": "Koustòd & Soutyen Sanktyè a",
@@ -269,7 +284,30 @@
     "play_choral": "Jwe Chaplè a an Odyo Koral",
     "pause_choral": "Mete Odyo Koral sou Pòz",
     "lockscreen_caption": "Akonpayman kontinyèl aktif: ou ka fèmen ekran telefòn ou oswa mete l nan pòch ou; lapriyè a ak grenn chaplè yo ap kontinye san kanpe.",
-    "recollection_tip": "Konsèy pou lapriyè w: Nou sijere w mete notifikasyon yo sou silans oswa aktive mòd \"Pa Deranje\" sou telefòn ou pandan w ap priye Chaplè Sen an."
+    "recollection_tip": "Konsèy pou lapriyè w: Nou sijere w mete notifikasyon yo sou silans oswa aktive mòd \"Pa Deranje\" sou telefòn ou pandan w ap priye Chaplè Sen an.",
+    "prayer_type": "Kalite Lapriyè",
+    "prayer_settings": "Paramèt Lapriyè",
+    "hispano": "Ispanik",
+    "romano": "Women",
+    "beads_mode": "Grenn",
+    "guided_mode": "Gide",
+    "decade_of_5": "Dizèn {current} sou 5",
+    "rosary_tradition": "Tradisyon Chaplè a",
+    "font_size": "Gwosè tèks",
+    "resume_prompt": "Ou gen yon Sen Chaplè ki kòmanse. Èske w vle kontinye kote w te rete a?",
+    "resume_btn": "Kontinye",
+    "restart_btn": "Rekòmanse",
+    "novena_day_of_9": "Novèn pou {name} · Jou {day} sou 9",
+    "bead_count": "Grenn {current}/10",
+    "pause_btn": "Pòz",
+    "audio_btn": "Odyo",
+    "next_btn": "Swivan",
+    "mystery_of_5": "Mistè {current} sou 5",
+    "step_x_of_y": "Etap {current} / {total}",
+    "continue_novena_btn": "Kontinye nan Lapriyè Novèn nan",
+    "close_guide": "Fèmen gid la",
+    "completion_quote_1": "Chaplè a se lapriyè ki toujou akonpaye lavi mwen; se lapriyè moun senp yo ak sen yo tou... se lapriyè kè mwen.",
+    "completion_quote_2": "Ban mwen yon lame k ap priye Chaplè a epi m a konkeri lemonn."
   },
   "Calendar": {
     "add_reminder_9days": "🔔 Aktive rapèl nan aplikasyon an (9 Jou)",
@@ -300,7 +338,30 @@
     "pray_today": "Priye jodi a →",
     "day_completed": "✓ Jou {day} fini nan lapè",
     "permission_granted": "Rapèl la aktive nan lapè! N ap akonpaye w chak jou.",
-    "pending_commitment": "Angajman lapriyè ki an atant pou jodi a"
+    "pending_commitment": "Angajman lapriyè ki an atant pou jodi a",
+    "rule_title": "Règ Lapriyè Mwen",
+    "rule_subtitle": "Konfigire rapèl maten w yo, angajman aktif yo, ak lapriyè aswè a.",
+    "iphone_notice": "Sou iPhone (Safari): pou resevwa alèt lè ekran an fèmen, ajoute LumenPax sou Ekran Akèy ou depi bouton Pataje a.",
+    "test_sent": "Alèt la voye!",
+    "ready_btn": "Fini",
+    "test_notif_title": "LumenPax — Règ Lapriyè Mwen",
+    "test_notif_body": "Règ lapriyè w la aktif e nan lapè. Bondye beni ou!",
+    "morning_card_title": "☀️ Lè w Reveye (Lapriyè Maten)",
+    "morning_card_desc": "Konsakre premye moman jounen w bay Senyè a anvan w kòmanse travay ou.",
+    "active_state": "Aktif",
+    "inactive_state": "Pa aktif",
+    "time_label": "Lè:",
+    "export_ics_btn": "Ekspòte .ics (Lapriyè Maten)",
+    "export_ics_done": "Ekspòte (.ics)",
+    "commitments_card_title": "🕯️ Angajman Aktif Mwen yo (Chaplè ak Novèn)",
+    "commitments_card_desc": "Angajman Sen Chaplè chak jou ak swivi otomatik Novèn 9 jou ou yo.",
+    "active_novena_progress": "Novèn aktif: Jou {day} sou {total} ({title})",
+    "rosary_in_progress": "Sen Chaplè ap kontinye: Mistè {mystery} sou 5",
+    "alert_time_label": "Lè rapèl la:",
+    "go_to_daily_prayer": "Ale nan lapriyè jounen an",
+    "evening_card_title": "🌙 Anvan w Dòmi (Lapriyè Aswè)",
+    "evening_card_desc": "Kout egzamen konsyans, aksyon de gras ak remèt jounen an nan lapè.",
+    "open_night_prayer": "Ouvri Lapriyè Aswè a →"
   },
   "Devocionario": {
     "morning_title": "Lapriyè Maten",
@@ -327,7 +388,21 @@
     "altar_devotions_title": "Devosyon Lotèl Mwen",
     "altar_devotions_subtitle": "De devosyon ki konsakre sou Lotèl pèsonèl ou a.",
     "patron_saint_label": "Sen Patwon",
-    "marian_devotion_label": "Tit Lavyèj Mari"
+    "marian_devotion_label": "Tit Lavyèj Mari",
+    "altar_btn": "Lotèl",
+    "save_routine": "Anrejistre Woutin nan",
+    "customize_routine": "Pèsonalize Woutin Lapriyè a",
+    "choral_accompanied_mode": "Mòd Akonpaye ak Koral",
+    "know_custody": "Dekouvri Sèvis Gadyen an",
+    "font_size_label": "Gwosè tèks:",
+    "prayer_lang_label": "Lang Lapriyè yo:",
+    "latin_badge": "LATEN",
+    "psalms_refuge_title": "5 Sòm Konsolasyon, Refij ak Pwoteksyon",
+    "liturgical_antiphon": "Antifòn Litijik",
+    "conclude_psalms": "Fini Sòm Refij yo",
+    "conclude_liturgy": "Fini Lapriyè Litijik la",
+    "back_to_altar": "Retounen nan Lotèl la",
+    "explore_saints_link": "Dekouvri plis lapriyè nan Kalendriye Sen yo →"
   },
   "Legal": {
     "title": "Kondisyon, Konfidansyalite & Soutyen",
@@ -371,7 +446,10 @@
     "stewardship_p3_title": "Trètman Fiskal:",
     "stewardship_p3_desc": "Paske LumenPax se yon pwojè teknolojik endepandan, kontribisyon Koustòd yo pa konstitye don ki dediktib nan enpo.",
     "stewardship_p4_title": "Aksè Inivèsèl Gratis:",
-    "stewardship_p4_desc": "Aksè nan Lotèl la, Chaplè Sen konplè ak odyo koral, Kalandriye Sen yo, lapriyè katechis yo ak kòz kominotè yo ap toujou 100% gratis san okenn baryè ekonomik pou tout fidèl kèlkeswa kote yo ye nan mond lan."
+    "stewardship_p4_desc": "Aksè nan Lotèl la, Chaplè Sen konplè ak odyo koral, Kalandriye Sen yo, lapriyè katechis yo ak kòz kominotè yo ap toujou 100% gratis san okenn baryè ekonomik pou tout fidèl kèlkeswa kote yo ye nan mond lan.",
+    "header_subtitle": "LumenPax — Transparans Litijik",
+    "terms_community_title": "Swen Kominotè pou Lapè Sanktyè a:",
+    "terms_community_desc": "Pou pwoteje rekèyman fidèl yo, chak kat piblik gen yon bouton diskrè pou siyalman (⚑ Siyale). Si yon demann jwenn 3 siyalman, yo kache li sou mi piblik la jiskaske ekip administrasyon santral la egzamine li."
   },
   "Settings": {
     "theme": "Limyè & Lonbraj",
@@ -385,6 +463,89 @@
     "sync_modal_badge": "LumenPax • Senkronizasyon San Kont",
     "retreat_mode_title": "Mòd Retrèt & Refij Lokal",
     "retreat_fullscreen_btn": "Mòd Retrèt",
-    "retreat_fullscreen_exit": "Soti nan Mòd Retrèt"
+    "retreat_fullscreen_exit": "Soti nan Mòd Retrèt",
+    "modal_title": "Lang ak Anviwònman Lotèl la",
+    "language_subtitle": "Tradui entèfas sanktyè a (15 lang) ak bouton litijik Laten an",
+    "live_15_badge": "15 lang vivan",
+    "latin_liturgical_badge": "Laten Litijik",
+    "lang_interface_title": "Lang Sanktyè a",
+    "lang_interface_subtitle": "Entèfas ak lapriyè nan 15 lang",
+    "lang_interface_notice": "Chwazi lang pou tout aplikasyon an, bouton yo, Levanjil la, Chaplè a ak Liv Lapriyè a.",
+    "lang_latin_info": "Laten Eklezyastik la aktive andedan Sen Chaplè a ak Liv Lapriyè a ak bouton LITIJIK / LATEN an, pou konsève tèks sakre orijinal yo.",
+    "parish_role_badge": "Ministè Prèt • Kle Pawas yo",
+    "custodian_role_badge": "Gadyen Lotèl Aktif",
+    "guest_role_badge": "Lotèl nan Kominyon Pawas",
+    "unlinked_success": "Lotèl la detache ak kle a sou aparèy sa a."
+  },
+  "Accessibility": {
+    "close_dialog": "Fèmen fennèt la"
+  },
+  "Search": {
+    "searching": "Ap chèche...",
+    "result_singular": "rezilta",
+    "result_plural": "rezilta",
+    "clear": "Efase",
+    "clear_title": "Efase rechèch ak filtè yo"
+  },
+  "Share": {
+    "share_cause": "Pataje Entansyon an",
+    "default_fallback_message": "Vin priye avèk nou sou LumenPax — Sanktyè Nimerik Katolik la.",
+    "copied": "Kopye",
+    "copy": "Kopye",
+    "qr_subtitle_default": "Eskane ak kamera telefòn ou oswa enprime pou kominote pawas ou a",
+    "qr_badge_default": "LumenPax • Kòd Litijik",
+    "qr_generating": "Ap jenere QR...",
+    "qr_copy_title": "Kopye lyen an",
+    "qr_download_svg": "Telechaje SVG",
+    "qr_print_poster": "Enprime Afich la"
+  },
+  "Confession": {
+    "badge": "Sakreman Padon",
+    "tab_commandments": "10 Kòmandman yo",
+    "tab_steps": "5 Etap yo",
+    "tab_contrition": "Akt Kontrisyon",
+    "instruction": "Peze sou chak pwen ou rekonèt pou w sonje yo devan konfesè a:",
+    "clear_selection": "Efase chwa a",
+    "pray_contrition_btn": "Priye Akt Kontrisyon an",
+    "close_aria": "Fèmen preparasyon pou konfesyon an"
+  },
+  "Liturgy": {
+    "title": "Kalandriye Litijik",
+    "optional_memorial": "Memwa Opsyonèl:",
+    "week_label": "Semèn",
+    "liturgical_color": "Koulè Litijik",
+    "live_liturgy_title": "Viv Litiji a sou LumenPax",
+    "synced_note": "Senkronize ak Kalandriye Women Legliz Katolik inivèsèl la.",
+    "close_btn": "Amèn • Fèmen"
+  },
+  "DailyStatus": {
+    "word_of_god_pause": "PAWÒL BONDYE • POZ LAPÈ",
+    "gospel_of_day_header": "LEVANJIL JOUNEN AN",
+    "word_and_life": "PAWÒL AK LAVI JODIA",
+    "jaculatory_header": "KOUT LAPRIYÈ LITIJIK • INVOCATIO",
+    "language_label": "LANG",
+    "active_vigil_header": "VEYE AKTIF MWEN • LIMYÈ LOTÈL LA",
+    "constant_prayer_for": "NAN LAPRIYÈ SAN SÈS POU:",
+    "vigil_peace_home": "VEYE AK LAPÈ NAN KAY LA",
+    "prayer_chain_communion": "CHÈN LAPRIYÈ • KOMINYON KATOLIK",
+    "no_prayer_forgotten": "PA GEN OKENN LAPRIYÈ KI BLYE",
+    "pray_today_btn": "PRIYE JODIA",
+    "share_error": "Pa t kapab pataje dirèkteman; eseye telechaje imaj la."
+  },
+  "Invitation": {
+    "meta_title": "Envitasyon Fratènèl pou Gadyen | LumenPax",
+    "meta_description": "Ou envite pou veye sou lotèl katolik pèsonèl ou a ak tout aksè epi san okenn kont.",
+    "badge": "Envitasyon Fratènèl",
+    "hero_title": "Yon moun ki pwòch ou vle pataje limyè Lotèl sa a avèk ou",
+    "hero_subtitle": "Ou resevwa yon Kle Gadyen pou w priye an silans, san piblisite ni distraksyon.",
+    "no_account_note": "San kont ni modpas. Tout bagay rete sou aparèy ou.",
+    "benefit_1": "Odyo Koral kontini ak Laten litijik",
+    "benefit_2": "Balèn Pèpetyèl ak Novèn gide",
+    "benefit_3": "Chapèl fanmi ak Kalendriye Sen konplè",
+    "accept_btn": "Aksepte Kle a epi Antre nan Lotèl la",
+    "invalid_or_expired": "Envitasyon an pa valab oswa li ekspire. Ou ka toujou antre lib nan Sanktyè a.",
+    "redeeming": "Ap aktive kle a sou Lotèl sa a...",
+    "redeem_success": "Byenveni! Lotèl ou a kounye a konekte nan kominyon.",
+    "enter_sanctuary_btn": "Antre nan Sanktyè a"
   }
 }

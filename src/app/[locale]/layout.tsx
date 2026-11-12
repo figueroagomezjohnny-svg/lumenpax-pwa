@@ -5,8 +5,9 @@ import BottomNav from "@/components/BottomNav";
 import AppState from "@/components/AppState";
 import AppleExperienceBanner from "@/components/AppleExperienceBanner";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { DictionaryProvider } from "@/components/DictionaryProvider";
 import { getDictionary } from "./dictionaries";
-import { SUPPORTED_LOCALES } from "@/i18n";
+import { SUPPORTED_LOCALES, buildLocaleAlternates, isSupportedLocale, type SupportedLocale } from "@/i18n";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -89,22 +90,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const meta = METADATA_BY_LOCALE[locale] || METADATA_BY_LOCALE.es;
-
-  const hreflangLanguages: Record<string, string> = {};
-  for (const loc of SUPPORTED_LOCALES) {
-    hreflangLanguages[loc] = `https://www.lumenpax.org/${loc}`;
-  }
-  hreflangLanguages["x-default"] = "https://www.lumenpax.org/es";
+  const alternates = buildLocaleAlternates(locale);
 
   return {
     metadataBase: new URL("https://www.lumenpax.org"),
     title: meta.title,
     description: meta.description,
     manifest: "/manifest.json",
-    alternates: {
-      canonical: `https://www.lumenpax.org/${locale}`,
-      languages: hreflangLanguages,
-    },
+    alternates,
     openGraph: {
       title: meta.title,
       description: meta.description,
@@ -168,7 +161,9 @@ export const viewport: Viewport = {
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
+import { headers, cookies } from "next/headers";
 import { getDailyLiturgy } from "@/lib/liturgy";
+import { resolveTimezone, getUserLocalDate, TIMEZONE_COOKIE } from "@/lib/saints";
 
 export default async function RootLayout({
   children,
@@ -178,10 +173,17 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const [dict, liturgy] = await Promise.all([
+  const [dict, headersList, cookieStore] = await Promise.all([
     getDictionary(locale),
-    getDailyLiturgy(locale).catch(() => null),
+    headers().catch(() => null),
+    cookies().catch(() => null),
   ]);
+  const country = headersList?.get("x-vercel-ip-country") || headersList?.get("cf-ipcountry") || "ES";
+  const tzHeader = headersList?.get("x-vercel-ip-timezone");
+  const tzCookie = cookieStore?.get(TIMEZONE_COOKIE)?.value;
+  const userTimezone = resolveTimezone(tzHeader, country, tzCookie);
+  const localDateInfo = getUserLocalDate(userTimezone);
+  const liturgy = await getDailyLiturgy(locale, localDateInfo.isoDate, userTimezone).catch(() => null);
 
   return (
     <html
@@ -201,11 +203,29 @@ export default async function RootLayout({
           enableSystem={true}
           disableTransitionOnChange={false}
         >
-          <AppState />
-          <AppleExperienceBanner locale={locale} />
-          <BottomNav locale={locale} dict={dict.Nav || dict.nav} settingsDict={dict.Settings} liturgy={liturgy}>
-            {children}
-          </BottomNav>
+          <DictionaryProvider
+            locale={(isSupportedLocale(locale) ? locale : "es") as SupportedLocale}
+            dict={{
+              Accessibility: dict.Accessibility || {},
+              Altar: dict.Altar || {},
+              Community: dict.Community || {},
+              Nav: dict.Nav || dict.nav || {},
+              Settings: dict.Settings || {},
+              Share: dict.Share || {},
+              Confession: dict.Confession || {},
+              Liturgy: dict.Liturgy || {},
+              Search: dict.Search || {},
+              Reminders: dict.Reminders || {},
+              DailyStatus: dict.DailyStatus || {},
+              Rosary: dict.Rosary || {},
+            }}
+          >
+            <AppState />
+            <AppleExperienceBanner locale={locale} />
+            <BottomNav locale={locale} dict={dict.Nav || dict.nav} settingsDict={dict.Settings} liturgy={liturgy}>
+              {children}
+            </BottomNav>
+          </DictionaryProvider>
         </ThemeProvider>
       </body>
     </html>

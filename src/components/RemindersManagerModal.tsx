@@ -11,6 +11,7 @@ import {
   isIOSStandalone,
 } from "@/lib/PrayerReminders";
 import { useScrollLock } from "@/lib/scrollLock";
+import { useLocaleDict } from "@/components/DictionaryProvider";
 
 interface RemindersManagerModalProps {
   isOpen: boolean;
@@ -26,7 +27,9 @@ export default function RemindersManagerModal({
   dict,
 }: RemindersManagerModalProps) {
   useScrollLock(isOpen);
-  const rDict = dict?.Reminders || {};
+  const { dict: ctxDict } = useLocaleDict();
+  const rDict = dict?.Reminders || ctxDict.Reminders || {};
+  const aDict = dict?.Accessibility || ctxDict.Accessibility || {};
   const [testSent, setTestSent] = useState(false);
   const testTimerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -48,8 +51,8 @@ export default function RemindersManagerModal({
       perm = await requestNotificationPermission();
     }
     const success = await triggerNotification(
-      "LumenPax — Mi Regla de Oración",
-      "Tu regla de oración está activa y en paz. ¡Que Dios te bendiga!",
+      rDict.test_notif_title || "LumenPax — Mi Regla de Oración",
+      rDict.test_notif_body || "Tu regla de oración está activa y en paz. ¡Que Dios te bendiga!",
       `/${locale}`
     );
     if (success) {
@@ -76,10 +79,10 @@ export default function RemindersManagerModal({
             </div>
             <div>
               <h2 className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                Mi Regla de Oración
+                {rDict.rule_title || "Mi Regla de Oración"}
               </h2>
               <p className="text-sm text-[#27272A] dark:text-[#D4D4D8] font-serif">
-                Configura tus avisos de la mañana, compromisos activos y oración de la noche.
+                {rDict.rule_subtitle || "Configura tus avisos de la mañana, compromisos activos y oración de la noche."}
               </p>
             </div>
           </div>
@@ -87,7 +90,7 @@ export default function RemindersManagerModal({
             type="button"
             onClick={onClose}
             className="w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
-            aria-label="Cerrar"
+            aria-label={aDict.close_dialog || "Cerrar"}
           >
             <X size={18} />
           </button>
@@ -103,7 +106,7 @@ export default function RemindersManagerModal({
           <div className="p-2.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/25 text-xs font-serif text-[#27272A] dark:text-[#D4D4D8] flex items-start gap-2 mb-3">
             <Smartphone size={14} className="text-[#D4AF37] shrink-0 mt-0.5" />
             <span>
-              En iPhone (Safari): para recibir alertas con pantalla bloqueada, agrega LumenPax a tu pantalla de inicio desde el botón Compartir.
+              {rDict.iphone_notice || "En iPhone (Safari): para recibir alertas con pantalla bloqueada, agrega LumenPax a tu pantalla de inicio desde el botón Compartir."}
             </span>
           </div>
         )}
@@ -116,7 +119,7 @@ export default function RemindersManagerModal({
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-sm font-serif font-medium text-[#18181B] dark:text-[#F4F4F5] transition-colors cursor-pointer"
           >
             <Volume2 size={15} className="text-[#D4AF37]" />
-            <span>{testSent ? "¡Aviso enviado!" : rDict.test_notification || "Probar aviso"}</span>
+            <span>{testSent ? (rDict.test_sent || "¡Aviso enviado!") : (rDict.test_notification || "Probar aviso")}</span>
           </button>
 
           <button
@@ -124,7 +127,7 @@ export default function RemindersManagerModal({
             onClick={onClose}
             className="px-5 py-2 rounded-xl bg-[#D4AF37] text-black font-bold text-xs uppercase tracking-wider transition-transform active:scale-95 cursor-pointer inline-flex items-center justify-center text-center"
           >
-            {dict?.Saints?.back || "Listo"}
+            {rDict.ready_btn || dict?.Saints?.back || "Listo"}
           </button>
         </div>
       </div>

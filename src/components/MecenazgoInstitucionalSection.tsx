@@ -966,38 +966,38 @@ export default function MecenazgoInstitucionalSection({
   };
 
   return (
-    <section className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37] rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
-      <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
+    <section className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#78530D] dark:border-[#D4AF37] rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-6 transition-colors">
+      <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#78530D] dark:via-[#D4AF37] to-transparent opacity-90" />
 
       {/* Cabecera */}
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <span className="text-xs uppercase font-bold tracking-widest text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/35 inline-flex items-center gap-1.5 leading-none">
-          <Handshake size={14} className="text-[#D4AF37]" />
+        <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/35 dark:border-[#D4AF37]/35 inline-flex items-center gap-1.5 leading-snug break-words">
+          <Handshake size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
           {t.badge}
         </span>
-        <span className="text-xs font-serif italic text-zinc-500 dark:text-zinc-400">
+        <span className="text-sm font-serif italic text-[#3F3F46] dark:text-[#E4E4E7]">
           {t.tagline}
         </span>
       </div>
 
       <div>
-        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#18181B] dark:text-[#F4F4F5] mb-2 flex items-center gap-2">
+        <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111113] dark:text-[#F4F4F5] mb-2 flex items-center gap-2 break-words">
           <span>{t.title}</span>
         </h2>
-        <p className="text-base text-[#27272A] dark:text-[#D4D4D8] leading-relaxed font-serif">
+        <p className="text-base text-[#111113] dark:text-[#E4E4E7] leading-relaxed font-serif">
           {t.description}
         </p>
       </div>
 
       {/* SELECTOR PÚBLICO: ELEGIR INSTITUCIÓN A APADRINAR */}
-      <div className="p-5 sm:p-6 rounded-xl bg-white/70 dark:bg-[#121214]/70 border border-[#D6CFC2] dark:border-[#27272A] space-y-5">
+      <div className="p-5 sm:p-6 rounded-xl bg-white/75 dark:bg-[#121214]/75 border border-[#D6CFC2] dark:border-[#27272A] space-y-5">
         <div className="space-y-2">
-          <div className="flex items-center justify-between flex-wrap gap-1">
-            <label className="text-xs uppercase font-bold tracking-wider text-zinc-700 dark:text-zinc-300 flex items-center gap-1.5">
-              <HeartHandshake size={14} className="text-[#D4AF37]" />
+          <div className="flex items-center justify-between flex-wrap gap-1.5">
+            <label className="text-sm uppercase font-bold tracking-wider text-[#111113] dark:text-[#F4F4F5] flex items-center gap-1.5">
+              <HeartHandshake size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
               {t.select_label}
             </label>
-            <span className="text-[11px] text-[#78540B] dark:text-[#D4AF37] font-medium">
+            <span className="text-xs sm:text-sm text-[#78530D] dark:text-[#E5C158] font-medium">
               {t.showcase_count(publicInstitutions.length)}
             </span>
           </div>
@@ -1005,7 +1005,7 @@ export default function MecenazgoInstitucionalSection({
           <select
             value={selectedInstitutionId}
             onChange={(e) => setSelectedInstitutionId(e.target.value)}
-            className="w-full bg-white dark:bg-[#18181B] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 font-medium outline-none focus:ring-1 focus:ring-[#D4AF37] focus:border-[#D4AF37] transition-all cursor-pointer shadow-xs"
+            className="w-full bg-white dark:bg-[#18181B] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl px-3.5 py-2.5 text-sm text-[#111113] dark:text-[#F4F4F5] font-medium outline-none focus:ring-1 focus:ring-[#78530D] dark:focus:ring-[#D4AF37] focus:border-[#78530D] dark:focus:border-[#D4AF37] transition-all cursor-pointer shadow-xs"
           >
             <option value="general">
               {t.option_general}
@@ -1020,31 +1020,31 @@ export default function MecenazgoInstitucionalSection({
 
         {/* Tarjeta de Detalle si se selecciona una institución específica */}
         {isSpecificInstitution && selectedInstObj && (
-          <div className="p-4 rounded-xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/5 border border-[#D4AF37]/35 space-y-2 animate-in fade-in duration-200">
+          <div className="p-4 rounded-xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/5 border border-[#78530D]/35 dark:border-[#D4AF37]/35 space-y-2 animate-in fade-in duration-200">
             <div className="flex items-center justify-between flex-wrap gap-2">
-              <div className="flex items-center gap-2">
-                <span className="text-lg">{getFlagEmoji(selectedInstObj.country_code)}</span>
-                <span className="font-serif font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="text-lg shrink-0">{getFlagEmoji(selectedInstObj.country_code)}</span>
+                <span className="font-serif font-bold text-sm sm:text-base text-[#111113] dark:text-[#F4F4F5] break-words">
                   {selectedInstObj.institution_name}
                 </span>
               </div>
-              <span className="text-[11px] font-mono font-semibold bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+              <span className="text-xs sm:text-sm font-mono font-semibold bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] px-2.5 py-0.5 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 shrink-0">
                 {getInstitutionTypeLabel(selectedInstObj.institution_type)}
               </span>
             </div>
 
             {selectedInstObj.notes && (
-              <p className="text-xs text-zinc-700 dark:text-zinc-300 font-sans leading-relaxed">
-                <strong className="text-zinc-900 dark:text-zinc-100">{t.detail_purpose} </strong>
+              <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans leading-relaxed break-words">
+                <strong className="text-[#111113] dark:text-[#F4F4F5]">{t.detail_purpose} </strong>
                 {selectedInstObj.notes}
               </p>
             )}
 
-            <div className="flex items-center gap-4 text-[11px] text-zinc-500 dark:text-zinc-400 font-sans pt-1">
-              <span>{t.detail_country} <strong className="text-zinc-700 dark:text-zinc-300">{selectedInstObj.country_code}</strong></span>
-              <span>{t.detail_lang} <strong className="text-zinc-700 dark:text-zinc-300 uppercase">{selectedInstObj.language_code}</strong></span>
+            <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans pt-1">
+              <span>{t.detail_country} <strong className="text-[#111113] dark:text-[#F4F4F5]">{selectedInstObj.country_code}</strong></span>
+              <span>{t.detail_lang} <strong className="text-[#111113] dark:text-[#F4F4F5] uppercase">{selectedInstObj.language_code}</strong></span>
               {selectedInstObj.contact_role && (
-                <span>{t.detail_contact} <strong className="text-zinc-700 dark:text-zinc-300">{selectedInstObj.contact_role}</strong></span>
+                <span>{t.detail_contact} <strong className="text-[#111113] dark:text-[#F4F4F5]">{selectedInstObj.contact_role}</strong></span>
               )}
             </div>
           </div>
@@ -1053,7 +1053,7 @@ export default function MecenazgoInstitucionalSection({
         {/* Selector de Categoría (si está en modalidad general) */}
         {!isSpecificInstitution && (
           <div className="space-y-2 pt-1">
-            <label className="text-xs uppercase font-bold tracking-wider text-zinc-600 dark:text-zinc-400 block">
+            <label className="text-sm uppercase font-bold tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] block">
               {t.modality_label}
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1067,21 +1067,21 @@ export default function MecenazgoInstitucionalSection({
                     onClick={() => setSelectedCategory(cat.id)}
                     className={`p-3.5 rounded-xl border text-left flex items-start gap-3 transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-[#D4AF37]/20 border-[#D4AF37] text-zinc-950 dark:text-zinc-50 shadow-xs"
-                        : "bg-white/50 dark:bg-[#18181B]/50 border-black/10 dark:border-white/10 text-zinc-700 dark:text-zinc-300 hover:border-[#D4AF37]/50"
+                        ? "bg-[#D4AF37]/20 border-[#78530D] dark:border-[#D4AF37] text-[#111113] dark:text-[#F4F4F5] shadow-xs"
+                        : "bg-white/60 dark:bg-[#18181B]/60 border-black/15 dark:border-white/15 text-[#111113] dark:text-[#F4F4F5] hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50"
                     }`}
                   >
                     <Icon
                       size={20}
                       className={`shrink-0 mt-0.5 ${
-                        isSelected ? "text-[#78540B] dark:text-[#D4AF37]" : "text-zinc-400"
+                        isSelected ? "text-[#78530D] dark:text-[#E5C158]" : "text-[#3F3F46] dark:text-[#E4E4E7]"
                       }`}
                     />
-                    <div className="space-y-1">
-                      <span className="text-xs sm:text-sm font-semibold leading-snug block">
+                    <div className="space-y-1 min-w-0">
+                      <span className="text-sm font-semibold leading-snug block break-words">
                         {cat.label}
                       </span>
-                      <span className="text-[11px] sm:text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed block font-sans">
+                      <span className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed block font-sans break-words">
                         {cat.description}
                       </span>
                     </div>
@@ -1096,9 +1096,9 @@ export default function MecenazgoInstitucionalSection({
         <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <a
             href={mailtoUrl}
-            className="flex-1 py-3.5 px-5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md active:scale-98 flex items-center justify-center gap-2 cursor-pointer text-center"
+            className="flex-1 py-3.5 px-5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold text-sm uppercase tracking-wider transition-all shadow-md active:scale-98 inline-flex items-center justify-center gap-2 cursor-pointer text-center break-words"
           >
-            <Mail size={16} />
+            <Mail size={16} className="shrink-0" />
             <span>
               {isSpecificInstitution
                 ? t.btn_sponsor_specific(selectedInstObj?.institution_name || "")
@@ -1109,14 +1109,14 @@ export default function MecenazgoInstitucionalSection({
           <button
             type="button"
             onClick={handleCopyRequest}
-            className="py-3 px-4 rounded-xl border border-black/10 dark:border-white/10 hover:border-[#D4AF37]/50 bg-black/5 dark:bg-white/5 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-all text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+            className="py-3 px-4 rounded-xl border border-black/15 dark:border-white/15 hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50 bg-black/5 dark:bg-white/5 text-[#111113] dark:text-[#F4F4F5] transition-all text-sm font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 text-center"
           >
-            {copied ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+            {copied ? <Check size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0" /> : <Copy size={14} className="shrink-0" />}
             <span>{copied ? t.btn_copied : t.btn_copy}</span>
           </button>
         </div>
 
-        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-sans text-center">
+        <p className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans text-center leading-relaxed">
           {t.footer_notice}
         </p>
       </div>

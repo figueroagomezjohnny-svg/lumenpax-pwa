@@ -1041,7 +1041,7 @@ export default function SanctuaryGuideModal({
                 {content.title}
               </h2>
             </div>
-            <p className="text-xs text-zinc-600 dark:text-zinc-400 font-sans">
+            <p className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans leading-relaxed">
               {content.subtitle}
             </p>
           </div>
@@ -1061,10 +1061,10 @@ export default function SanctuaryGuideModal({
           <button
             type="button"
             onClick={() => setActiveTab("altar")}
-            className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center ${
               activeTab === "altar"
-                ? "bg-[#D4AF37] text-zinc-950 font-bold shadow-sm"
-                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white"
             }`}
           >
             {content.tabs.altar}
@@ -1072,10 +1072,10 @@ export default function SanctuaryGuideModal({
           <button
             type="button"
             onClick={() => setActiveTab("free")}
-            className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center ${
               activeTab === "free"
-                ? "bg-[#D4AF37] text-zinc-950 font-bold shadow-sm"
-                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white"
             }`}
           >
             {content.tabs.free}
@@ -1083,10 +1083,10 @@ export default function SanctuaryGuideModal({
           <button
             type="button"
             onClick={() => setActiveTab("custody")}
-            className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+            className={`py-2 px-2 rounded-xl text-xs font-semibold transition-all cursor-pointer inline-flex items-center justify-center text-center ${
               activeTab === "custody"
-                ? "bg-[#D4AF37] text-zinc-950 font-bold shadow-sm"
-                : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+                ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white"
             }`}
           >
             {content.tabs.custody}
@@ -1094,11 +1094,11 @@ export default function SanctuaryGuideModal({
         </div>
 
         {/* Contenido scrolleable del Bloque Activo */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1 text-left text-xs sm:text-sm">
+        <div className="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1 text-left text-sm">
           {/* BLOQUE 1: CÓMO HABITAR TU ALTAR */}
           {activeTab === "altar" && (
             <div className="space-y-3.5 animate-in fade-in duration-150">
-              <h3 className="font-serif font-bold text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37] flex items-center gap-2">
+              <h3 className="font-serif font-bold text-sm sm:text-base text-[#78530D] dark:text-[#E5C158] flex items-center gap-2">
                 <span>🕊️</span>
                 <span>{content.block1.title}</span>
               </h3>
@@ -1107,15 +1107,15 @@ export default function SanctuaryGuideModal({
                 {content.block1.items.map((item, i) => (
                   <div
                     key={i}
-                    className="p-3.5 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A]/70 border border-[#D4AF37]/25 space-y-1.5 shadow-xs"
+                    className="p-3.5 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A]/70 border border-[#78530D]/25 dark:border-[#D4AF37]/25 space-y-1.5 shadow-xs"
                   >
                     <div className="flex items-center gap-2 text-base">
                       <span>{item.icon}</span>
-                      <h4 className="font-serif font-bold text-xs sm:text-sm text-[#78540B] dark:text-[#D4AF37]">
+                      <h4 className="font-serif font-bold text-sm text-[#78530D] dark:text-[#E5C158]">
                         {item.title}
                       </h4>
                     </div>
-                    <p className="text-xs text-zinc-700 dark:text-zinc-300 font-sans leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#111113] dark:text-[#E4E4E7] font-sans leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -1128,31 +1128,31 @@ export default function SanctuaryGuideModal({
           {activeTab === "free" && (
             <div className="space-y-4 animate-in fade-in duration-150">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <h3 className="font-serif font-bold text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37] flex items-center gap-2">
-                  <Flame size={16} className="text-[#D4AF37] shrink-0" />
+                <h3 className="font-serif font-bold text-sm sm:text-base text-[#78530D] dark:text-[#E5C158] flex items-center gap-2">
+                  <Flame size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                   <span>{content.block2.title}</span>
                 </h3>
-                <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-none">
+                <span className="text-xs uppercase font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-tight">
                   {content.block2.tag}
                 </span>
               </div>
 
-              <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed font-sans">
+              <p className="text-sm text-[#111113] dark:text-[#E4E4E7] leading-relaxed font-sans">
                 {content.block2.desc}
               </p>
 
-              <div className="p-4 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A]/70 border border-[#D4AF37]/25 space-y-2.5 shadow-xs">
+              <div className="p-4 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A]/70 border border-[#78530D]/25 dark:border-[#D4AF37]/25 space-y-2.5 shadow-xs">
                 {content.block2.features.map((feat, i) => (
-                  <div key={i} className="flex items-start gap-2.5 text-xs text-zinc-800 dark:text-zinc-200">
-                    <div className="w-4 h-4 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center shrink-0 mt-0.5">
-                      <Check size={10} className="text-[#78540B] dark:text-[#D4AF37]" strokeWidth={3} />
+                  <div key={i} className="flex items-start gap-2.5 text-sm text-[#111113] dark:text-[#F4F4F5]">
+                    <div className="w-4 h-4 rounded-full bg-[#D4AF37]/20 border border-[#78530D]/40 dark:border-[#D4AF37]/40 flex items-center justify-center shrink-0 mt-1">
+                      <Check size={10} className="text-[#78530D] dark:text-[#E5C158]" strokeWidth={3} />
                     </div>
-                    <span className="leading-snug">{feat}</span>
+                    <span className="leading-relaxed">{feat}</span>
                   </div>
                 ))}
               </div>
 
-              <p className="text-xs text-zinc-500 dark:text-zinc-400 italic text-center font-serif">
+              <p className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] italic text-center font-serif leading-relaxed">
                 {content.block2.note}
               </p>
             </div>
@@ -1162,32 +1162,32 @@ export default function SanctuaryGuideModal({
           {activeTab === "custody" && (
             <div className="space-y-4 animate-in fade-in duration-150">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <h3 className="font-serif font-bold text-sm sm:text-base text-[#78540B] dark:text-[#D4AF37] flex items-center gap-2">
-                  <Shield size={16} className="text-[#D4AF37]" />
+                <h3 className="font-serif font-bold text-sm sm:text-base text-[#78530D] dark:text-[#E5C158] flex items-center gap-2">
+                  <Shield size={16} className="text-[#78530D] dark:text-[#D4AF37]" />
                   <span>{content.block3.title}</span>
                 </h3>
-                <span className="text-[10px] uppercase font-mono font-bold text-[#78540B] dark:text-[#D4AF37] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-none">
+                <span className="text-xs uppercase font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-tight">
                   {content.block3.tag}
                 </span>
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A]/70 border border-[#D4AF37]/25 space-y-2.5 shadow-xs">
+              <div className="p-4 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A]/70 border border-[#78530D]/25 dark:border-[#D4AF37]/25 space-y-2.5 shadow-xs">
                 {content.block3.features.map((feat, i) => (
-                  <div key={i} className="flex items-start gap-2.5 text-xs text-zinc-800 dark:text-zinc-200">
-                    <div className="w-4 h-4 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center shrink-0 mt-0.5">
-                      <Crown size={10} className="text-[#78540B] dark:text-[#D4AF37]" />
+                  <div key={i} className="flex items-start gap-2.5 text-sm text-[#111113] dark:text-[#F4F4F5]">
+                    <div className="w-4 h-4 rounded-full bg-[#D4AF37]/20 border border-[#78530D]/40 dark:border-[#D4AF37]/40 flex items-center justify-center shrink-0 mt-1">
+                      <Crown size={10} className="text-[#78530D] dark:text-[#E5C158]" />
                     </div>
-                    <span className="leading-snug">{feat}</span>
+                    <span className="leading-relaxed">{feat}</span>
                   </div>
                 ))}
               </div>
 
               {/* Aclaratoria Clave Canónica */}
-              <div className="p-4 rounded-2xl bg-[#D4AF37]/10 border-2 border-[#D4AF37]/40 space-y-1.5 shadow-sm">
-                <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-[#78540B] dark:text-[#D4AF37]">
+              <div className="p-4 rounded-2xl bg-[#D4AF37]/10 border-2 border-[#78530D]/35 dark:border-[#D4AF37]/40 space-y-1.5 shadow-sm">
+                <h4 className="font-serif font-bold text-xs uppercase tracking-wider text-[#78530D] dark:text-[#E5C158]">
                   {content.block3.clarificationTitle}
                 </h4>
-                <p className="text-xs text-zinc-700 dark:text-zinc-300 font-sans leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#111113] dark:text-[#E4E4E7] font-sans leading-relaxed">
                   {content.block3.clarificationText}
                 </p>
               </div>

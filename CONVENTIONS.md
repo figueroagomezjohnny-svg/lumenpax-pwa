@@ -3,7 +3,7 @@
 ## 1. Stack y Enrutamiento
 - Framework: Next.js (App Router) + Tailwind CSS + shadcn/ui.
 - Internacionalización (i18n): Paridad absoluta. Todo el frontend vive bajo el ruteo `src/app/[locale]/...`.
-- Idiomas de Interfaz Soportados (8 en paridad absoluta): `SUPPORTED_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'de', 'tl'] as const`. Fallback automático a `en`.
+- Idiomas de Interfaz Soportados (15 en paridad absoluta): `SUPPORTED_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'de', 'pl', 'hr', 'tl', 'id', 'vi', 'ko', 'ml', 'sw', 'ht'] as const` (fuente única de verdad en `src/i18n/index.ts`). Fallback automático a `es` o `en` según resolución del middleware.
 - Navegación Principal (`BottomNav` / `SideNav`): Altar (`/`), Intercesión (`/intercesion`), Santoral (`/santoral`) y Custodios (`/ajustes`).
 - Idioma Litúrgico: El Latín (`la`) solo se usa como "toggle" en textos de oraciones (Rosario/Novenas), nunca en botones de interfaz.
 

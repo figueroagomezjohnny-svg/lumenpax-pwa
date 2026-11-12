@@ -37,7 +37,16 @@
     "capilla_share_telegram": "Ibahagi sa Telegram",
     "capilla_share_system": "Ibahagi sa Device",
     "capilla_scan_qr_desc": "I-scan ang QR code na ito gamit ang iyong telepono upang dalhin ang Munting Kapilya o ibahagi sa iyong mga grupo.",
-    "capilla_share_message_template": "Inaanyayahan kita sa aming Munting Kapilya ng panalangin sa LumenPax: «{title}». Magsindi ng iyong kandila at sama-sama tayong manalangin dito: {url}"
+    "capilla_share_message_template": "Inaanyayahan kita sa aming Munting Kapilya ng panalangin sa LumenPax: «{title}». Magsindi ng iyong kandila at sama-sama tayong manalangin dito: {url}",
+    "candle_lit_title": "Kandila ay Nakasindi",
+    "go_to_novena": "Pumunta sa aking Nobena",
+    "gospel_of_day": "Ebanghelyo ng Araw",
+    "learn_circles": "Tuklasin ang mga Grupo",
+    "no_closed_circles": "Hindi ka pa kabilang sa anumang Saradong Grupo.",
+    "no_personal_intentions": "Wala ka pang naitalang personal na intensiyon.",
+    "novena_started_title": "Sinimulan ang Nobena",
+    "tap_to_light": "Pindutin upang sindihan",
+    "cirio": "kandila"
   },
   "Nav": {
     "altar": "Dambana",
@@ -46,7 +55,10 @@
     "intercession": "Pamamagitan",
     "saints": "Mga Santo",
     "settings": "Tagapangalaga",
-    "custodians": "Tagapangalaga"
+    "custodians": "Tagapangalaga",
+    "desktop_nav_aria": "Nabigasyon ng Santuwaryo sa Desktop",
+    "mobile_nav_aria": "Nabigasyon sa Mobile",
+    "local_stewardship": "Lokal na Pangangalaga"
   },
   "Community": {
     "holy_father_intentions": "Mga Panawagan ng Santo Papa at ng Banal na Luklukan",
@@ -102,7 +114,8 @@
     "relay_share_msg": "Nagsindi na ako ng kandila sa ating pribadong kapilya: \"{title}\". Samahan kami sa panalangin at sindihan ang sa iyo sa {url}",
     "grace_declared_msg": "✨ Biyayang Ipinagkaloob! Nagpapasalamat kami sa Diyos sa pagdinig sa ating panalangin sa kapilya: \"{title}\". Patotoo sa {url}",
     "declare_grace_action": "✨ Ipahayag ang Biyayang Ipinagkaloob / Pasasalamat",
-    "candle_lit_by": "Kandila na sinindihan ni"
+    "candle_lit_by": "Kandila na sinindihan ni",
+    "relay_btn": "Halili"
   },
   "Categories": {
     "church_mission": "Para sa Simbahan, mga pari at obispo",
@@ -166,7 +179,9 @@
     "filter_studies": "Pag-aaral at Kapayapaan",
     "filter_causes": "Imposibleng Kahilingan",
     "continue_reading": "Ipagpatuloy kung saan natigil",
-    "report_saint_fix": "May napansing dapat itama o kulang ang patron ng inyong pamayanan? Sabihin sa amin dito"
+    "report_saint_fix": "May napansing dapat itama o kulang ang patron ng inyong pamayanan? Sabihin sa amin dito",
+    "faq_section_title": "Mga Madalas Itanong at Kanonikal na Sagot",
+    "report_mailto_subject": "LumenPax · Pagwawasto sa Santoral"
   },
   "Custody": {
     "title": "Pangangalaga at Pagpapanatili",
@@ -269,7 +284,30 @@
     "play_choral": "I-play ang Rosaryo na may Kasaliw na Koro",
     "pause_choral": "I-pause ang Koro",
     "lockscreen_caption": "Aktibo ang patuloy na pagsama: maaari mong ikandado ang telepono o ilagay sa bulsa; magpapatuloy ang panalangin at pagsulong ng mga butil nang walang abala.",
-    "recollection_tip": "Payo sa iyong panalangin: Iminumungkahi naming i-mute ang mga abiso o paganahin ang \"Huwag Gambalain\" sa iyong telepono habang nagdarasal ng Banal na Rosaryo, upang mapangalagaan ang iyong katahimikan."
+    "recollection_tip": "Payo sa iyong panalangin: Iminumungkahi naming i-mute ang mga abiso o paganahin ang \"Huwag Gambalain\" sa iyong telepono habang nagdarasal ng Banal na Rosaryo, upang mapangalagaan ang iyong katahimikan.",
+    "prayer_type": "Uri ng Panalangin",
+    "prayer_settings": "Mga Setting ng Panalangin",
+    "hispano": "Hispano",
+    "romano": "Romano",
+    "beads_mode": "Mga Butil",
+    "guided_mode": "May Gabay",
+    "decade_of_5": "Dekada {current} ng 5",
+    "rosary_tradition": "Tradisyon ng Rosaryo",
+    "font_size": "Laki ng teksto",
+    "resume_prompt": "Mayroon kang kasalukuyang Banal na Rosaryo. Nais mo bang ipagpatuloy kung saan ka huminto?",
+    "resume_btn": "Ipagpatuloy",
+    "restart_btn": "Magsimula muli",
+    "novena_day_of_9": "Nobena kay {name} · Araw {day} ng 9",
+    "bead_count": "Butil {current}/10",
+    "pause_btn": "I-pause",
+    "audio_btn": "Audio",
+    "next_btn": "Susunod",
+    "mystery_of_5": "Misteryo {current} ng 5",
+    "step_x_of_y": "Hakbang {current} / {total}",
+    "continue_novena_btn": "Magpatuloy sa Panalangin ng Nobena",
+    "close_guide": "Isara ang gabay",
+    "completion_quote_1": "Ang Rosaryo ay ang panalanging palaging kasama sa aking buhay; ito rin ang panalangin ng mga mapagpakumbaba at ng mga santo... ito ang panalangin ng aking puso.",
+    "completion_quote_2": "Bigyan ninyo ako ng hukbong nagdarasal ng Rosaryo at sasakupin ko ang mundo."
   },
   "Calendar": {
     "add_reminder_9days": "🔔 Paganahin ang paalala sa app (9 na Araw)",
@@ -300,7 +338,30 @@
     "pray_today": "Manalangin ngayon →",
     "day_completed": "✓ Araw {day} natapos nang mapayapa",
     "permission_granted": "Mapayapang napagana ang paalala! Sasamahan ka namin araw-araw.",
-    "pending_commitment": "Nakabinbing panata sa panalangin para sa araw na ito"
+    "pending_commitment": "Nakabinbing panata sa panalangin para sa araw na ito",
+    "rule_title": "Aking Tuntunin sa Panalangin",
+    "rule_subtitle": "I-configure ang iyong paalala sa umaga, aktibong pangako, at panalangin sa gabi.",
+    "iphone_notice": "Sa iPhone (Safari): upang makatanggap ng alerto kahit naka-lock ang screen, idagdag ang LumenPax sa Home Screen gamit ang Share.",
+    "test_sent": "Naipadala ang paalala!",
+    "ready_btn": "Tapos na",
+    "test_notif_title": "LumenPax — Aking Tuntunin sa Panalangin",
+    "test_notif_body": "Aktibo at payapa ang iyong tuntunin sa panalangin. Pagpalain ka ng Diyos!",
+    "morning_card_title": "☀️ Paggising (Panalangin sa Umaga)",
+    "morning_card_desc": "Ialay ang simula ng iyong araw sa Panginoon bago simulan ang iyong mga gawain.",
+    "active_state": "Aktibo",
+    "inactive_state": "Hindi aktibo",
+    "time_label": "Oras:",
+    "export_ics_btn": "I-export ang .ics (Panalangin sa Umaga)",
+    "export_ics_done": "Na-export (.ics)",
+    "commitments_card_title": "🕯️ Mga Aktibong Pangako (Rosaryo at Nobena)",
+    "commitments_card_desc": "Araw-araw na pangako ng Banal na Rosaryo at awtomatikong pagsubaybay sa iyong 9-araw na Nobena.",
+    "active_novena_progress": "Aktibong Nobena: Araw {day} ng {total} ({title})",
+    "rosary_in_progress": "Kasalukuyang Banal na Rosaryo: Misteryo {mystery} ng 5",
+    "alert_time_label": "Oras ng paalala:",
+    "go_to_daily_prayer": "Pumunta sa panalangin ng araw",
+    "evening_card_title": "🌙 Bago Matulog (Panalangin sa Gabi)",
+    "evening_card_desc": "Maikling pagsusuri ng budhi, pasasalamat, at mapayapang pag-aalay ng araw.",
+    "open_night_prayer": "Buksan ang Panalangin sa Gabi →"
   },
   "Devocionario": {
     "morning_title": "Panalangin sa Umaga",
@@ -327,7 +388,21 @@
     "altar_devotions_title": "Aking mga Debosyon sa Dambana",
     "altar_devotions_subtitle": "Ang iyong dalawang banal na debosyon mula sa Triptiko ng iyong Dambana.",
     "patron_saint_label": "Santong Patron",
-    "marian_devotion_label": "Marianong Debosyon"
+    "marian_devotion_label": "Marianong Debosyon",
+    "altar_btn": "Altar",
+    "save_routine": "I-save ang Rutina",
+    "customize_routine": "I-customize ang Rutina ng Panalangin",
+    "choral_accompanied_mode": "Mode na may Saluwit ng Koro",
+    "know_custody": "Alamin ang Pag-iingat",
+    "font_size_label": "Laki ng letra:",
+    "prayer_lang_label": "Wika ng Panalangin:",
+    "latin_badge": "LATIN",
+    "psalms_refuge_title": "5 Salmo ng Kaaliwan, Kanlungan at Proteksyon",
+    "liturgical_antiphon": "Liturhikal na Antipona",
+    "conclude_psalms": "Tapusin ang mga Salmo ng Kanlungan",
+    "conclude_liturgy": "Tapusin ang Liturhikal na Panalangin",
+    "back_to_altar": "Bumalik sa Altar",
+    "explore_saints_link": "Maghanap pa ng mga panalangin sa Santoral →"
   },
   "Legal": {
     "title": "Mga Tuntunin, Pagkapribado at Pagpapanatili",
@@ -371,7 +446,10 @@
     "stewardship_p4_title": "Pangkalahatang Libreng Paggamit:",
     "stewardship_p4_desc": "Ang paggamit sa Dambana, sa buong Banal na Rosaryo na may koro, sa Talaan ng mga Santo, sa mga panalangin ng katekismo, at sa mga kahilingan ng pamayanan ay 100% libre at walang anumang balakid sa salapi para sa lahat ng mananampalataya sa buong daigdig.",
     "terms_p5_title": "Intelektwal na Ari-arian at Sagradong Sining:",
-    "terms_p5_desc": "Ang sagradong sining, source code, at choral audio tracks ay pag-aari ng proyekto o ginagamit sa ilalim ng kanonikal at pampublikong lisensya na may kaukulang paggalang sa kanilang dignidad."
+    "terms_p5_desc": "Ang sagradong sining, source code, at choral audio tracks ay pag-aari ng proyekto o ginagamit sa ilalim ng kanonikal at pampublikong lisensya na may kaukulang paggalang sa kanilang dignidad.",
+    "header_subtitle": "LumenPax — Liturhikal na Kalinawan",
+    "terms_community_title": "Pangangalaga ng Komunidad sa Kapayapaan ng Santuwaryo:",
+    "terms_community_desc": "Upang mapangalagaan ang katahimikan ng mga mananampalataya, ang bawat pampublikong card ay may maingat na button ng pag-ulat (⚑ I-ulat). Kung makakakuha ng 3 ulat ang isang kahilingan, pansamantala itong itinatago hanggang masuri ng pangkat ng pamamahala."
   },
   "Settings": {
     "theme": "Liwanag at Dilim",
@@ -385,6 +463,89 @@
     "sync_modal_badge": "LumenPax • Pag-sync Nang Walang Account",
     "retreat_mode_title": "Mode ng Pag-urong at Lokal na Santuwaryo",
     "retreat_fullscreen_btn": "Mode ng Pag-urong",
-    "retreat_fullscreen_exit": "Lumabas sa Pag-urong"
+    "retreat_fullscreen_exit": "Lumabas sa Pag-urong",
+    "modal_title": "Wika at Kapaligiran ng Altar",
+    "language_subtitle": "Isinasalin ang interface ng santuwaryo (15 wika) at ang Latin liturgical switch",
+    "live_15_badge": "15 buhay na wika",
+    "latin_liturgical_badge": "Liturhikal na Latin",
+    "lang_interface_title": "Wika ng Santuwaryo",
+    "lang_interface_subtitle": "Interface at mga panalangin sa 15 wika",
+    "lang_interface_notice": "Piliin ang wika para sa buong app, mga pindutan, Ebanghelyo, Rosaryo, at Debosyonal.",
+    "lang_latin_info": "Ang Eklesyastikal na Latin ay maaaring buksan sa loob ng Banal na Rosaryo at Debosyonal gamit ang button na LITURGY / LATIN, na pinananatili ang mga orihinal na banal na teksto.",
+    "parish_role_badge": "Ministeryong Pari • Mga Susi ng Parokya",
+    "custodian_role_badge": "Aktibong Katiwala ng Altar",
+    "guest_role_badge": "Altar sa Pakikipag-isa sa Parokya",
+    "unlinked_success": "Naalis ang pagkakabit ng altar sa susi sa device na ito."
+  },
+  "Accessibility": {
+    "close_dialog": "Isara ang dialog"
+  },
+  "Search": {
+    "searching": "Naghahanap...",
+    "result_singular": "resulta",
+    "result_plural": "mga resulta",
+    "clear": "Burahin",
+    "clear_title": "Burahin ang paghahanap at mga filter"
+  },
+  "Share": {
+    "share_cause": "Ibahagi ang Intensiyon",
+    "default_fallback_message": "Makiisa sa aming panalangin sa LumenPax — Ang Katolikong Digital na Santuwaryo.",
+    "copied": "Nakopya",
+    "copy": "Kopyahin",
+    "qr_subtitle_default": "I-scan gamit ang camera ng telepono o i-print para sa iyong parokya",
+    "qr_badge_default": "LumenPax • Liturhikal na Code",
+    "qr_generating": "Ginagawa ang QR...",
+    "qr_copy_title": "Kopyahin ang link",
+    "qr_download_svg": "I-download ang SVG",
+    "qr_print_poster": "I-print ang Poster"
+  },
+  "Confession": {
+    "badge": "Sakramento ng Kapatawaran",
+    "tab_commandments": "10 Utos",
+    "tab_steps": "Ang 5 Hakbang",
+    "tab_contrition": "Pagsisisi",
+    "instruction": "Pindutin ang bawat nasuri upang maalala ito sa harap ng pari:",
+    "clear_selection": "Burahin ang pinili",
+    "pray_contrition_btn": "Dasalin ang Pagsisisi",
+    "close_aria": "Isara ang paghahanda sa kumpisal"
+  },
+  "Liturgy": {
+    "title": "Liturhikal na Kalendaryo",
+    "optional_memorial": "Opsyonal na Paggunita:",
+    "week_label": "Linggo",
+    "liturgical_color": "Kulay ng Liturhiya",
+    "live_liturgy_title": "Isabuhay ang Liturhiya sa LumenPax",
+    "synced_note": "Nakaayon sa Kalendaryong Romano ng unibersal na Simbahang Katoliko.",
+    "close_btn": "Amen • Isara"
+  },
+  "DailyStatus": {
+    "word_of_god_pause": "SALITA NG DIYOS • SANDALI NG KAPAYAPAAN",
+    "gospel_of_day_header": "EBANGHELYO NG ARAW",
+    "word_and_life": "SALITA AT BUHAY NGAYON",
+    "jaculatory_header": "MAIKLING PANALANGIN • INVOCATIO",
+    "language_label": "WIKA",
+    "active_vigil_header": "AKING PAGBABANTAY • LIWANAG NG ALTAR",
+    "constant_prayer_for": "SA PATULOY NA PANALANGIN PARA SA:",
+    "vigil_peace_home": "PAGBABANTAY AT KAPAYAPAAN SA TAHANAN",
+    "prayer_chain_communion": "TANIKALA NG PANALANGIN • KOMUNYONG KATOLIKO",
+    "no_prayer_forgotten": "WALANG PANALANGING NALILIMUTAN",
+    "pray_today_btn": "MAGDASAL NGAYON",
+    "share_error": "Hindi direktang maibahagi; subukang i-download ang larawan."
+  },
+  "Invitation": {
+    "meta_title": "Kapatid na Paanyaya sa Pag-iingat | LumenPax",
+    "meta_description": "Inaanyayahan kang pangalagaan ang iyong personal na altar na Katoliko nang may buong access at walang account.",
+    "badge": "Kapatid na Paanyaya",
+    "hero_title": "May malapit sa iyo na nais ibahagi ang liwanag ng Altar na ito sa iyo",
+    "hero_subtitle": "Nakatanggap ka ng Susi ng Katiwala upang manalangin nang tahimik, walang ad o abala.",
+    "no_account_note": "Walang account o password. Lahat ay nananatili sa iyong device.",
+    "benefit_1": "Tuluy-tuloy na Choral Audio at Liturhikal na Latin",
+    "benefit_2": "Walang-patid na Kandila at Gabay na Nobena",
+    "benefit_3": "Pampamilyang Kapilya at Kumpletong Santoral",
+    "accept_btn": "Tanggapin ang Susi at Pumasok sa Altar",
+    "invalid_or_expired": "Hindi wasto o paso na ang imbitasyon. Maaari ka pa ring pumasok nang malaya sa Santuwaryo.",
+    "redeeming": "Ina-activate ang susi sa Altar na ito...",
+    "redeem_success": "Maligayang pagdating! Nakaugnay na ang iyong Altar sa pakikipag-isa.",
+    "enter_sanctuary_btn": "Pumasok sa Santuwaryo"
   }
 }

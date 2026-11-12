@@ -21,6 +21,13 @@ export const GUIDE_BUTTON_LABELS: Record<string, string> = {
   pl: "Przewodnik",
   de: "Anleitung",
   tl: "Gabay",
+  hr: "Vodič",
+  id: "Panduan",
+  vi: "Hướng dẫn",
+  ko: "안내",
+  ml: "വഴികാട്ടി",
+  sw: "Mwongozo",
+  ht: "Gid",
 };
 
 export const ROSARY_ANATOMY_GUIDE: Record<string, RosaryGuideData> = {
@@ -271,6 +278,223 @@ export const ROSARY_ANATOMY_GUIDE: Record<string, RosaryGuideData> = {
         prayers: "Aba Po Santa Mariang Reyna + Litanya + Tanda ng Krus"
       }
     ]
+  },
+  hr: {
+    title: "Struktura Svete Krunice",
+    subtitle: "Vodič korak po korak za kontemplativnu molitvu",
+    close: "Razumijem, započni molitvu",
+    steps: [
+      {
+        step: 1,
+        title: "Početak na Raspelu",
+        desc: "Prekriži se i izmoli Vjerovanje držeći Raspelo. Zatim na prvom velikom zrnu izmoli Oče naš, na sljedeća tri mala zrna tri Zdravo Marije (za Vjeru, Ufanje i Ljubav) te Slava Ocu.",
+        prayers: "Znak križa + Vjerovanje + 1 Oče naš + 3 Zdravo Marije + Slava Ocu"
+      },
+      {
+        step: 2,
+        title: "Najava Otajstva",
+        desc: "Prije svake od 5 desetica najavi Otajstvo dana (Radosna, Žalosna, Slavna ili Otajstva Svjetla) i kratko razmatraj biblijski prizor.",
+        prayers: "Kratko razmatranje i tiha nakana"
+      },
+      {
+        step: 3,
+        title: "Desetica Razmatranja",
+        desc: "Na velikom zrnu izmoli jedan Oče naš, a na deset malih zrna deset Zdravo Marija razmatrajući otajstvo. Završi sa Slava Ocu i Fatimskom molitvom.",
+        prayers: "1 Oče naš + 10 Zdravo Marija + Slava Ocu + Fatimska molitva"
+      },
+      {
+        step: 4,
+        title: "Završetak i Zdravo Kraljice",
+        desc: "Nakon 5 desetica (50 Zdravo Marija) završi krunicu molitvom Zdravo Kraljice i Litanijama, predajući sebe Marijinoj majčinskoj zaštiti.",
+        prayers: "Zdravo Kraljice + Litanije + Znak križa"
+      }
+    ]
+  },
+  id: {
+    title: "Struktur Rosario Suci",
+    subtitle: "Panduan langkah demi langkah untuk doa kontemplatif",
+    close: "Mengerti, mulai berdoa",
+    steps: [
+      {
+        step: 1,
+        title: "Pembukaan pada Salib",
+        desc: "Buat Tanda Salib dan daraskan Aku Percaya sambil memegang Salib. Kemudian pada manik besar pertama, doakan Bapa Kami; pada tiga manik kecil berikutnya, tiga Salam Maria (untuk Iman, Harapan, dan Kasih), lalu Kemuliaan.",
+        prayers: "Tanda Salib + Aku Percaya + 1 Bapa Kami + 3 Salam Maria + Kemuliaan"
+      },
+      {
+        step: 2,
+        title: "Pengumuman Peristiwa",
+        desc: "Sebelum masing-masing dari 5 dekade, sebutkan Peristiwa hari itu (Gembira, Sedih, Mulia, atau Terang) dan renungkan sejenak kutipan Kitab Suci.",
+        prayers: "Renungan singkat dan intensi dalam hati"
+      },
+      {
+        step: 3,
+        title: "Dekade Perenungan",
+        desc: "Pada manik besar doakan satu Bapa Kami, lalu pada sepuluh manik kecil doakan sepuluh Salam Maria sambil merenungkan peristiwa. Tutup dengan Kemuliaan dan Doa Fatima.",
+        prayers: "1 Bapa Kami + 10 Salam Maria + Kemuliaan + Doa Fatima"
+      },
+      {
+        step: 4,
+        title: "Penutup dan Salam ya Ratu",
+        desc: "Setelah 5 dekade (50 Salam Maria), tutup Rosario dengan doa Salam ya Ratu dan Litani, menyerahkan diri ke dalam perlindungan keibuan Maria.",
+        prayers: "Salam ya Ratu + Litani + Tanda Salib"
+      }
+    ]
+  },
+  vi: {
+    title: "Cấu trúc Chuỗi Mân Côi",
+    subtitle: "Hướng dẫn từng bước để cầu nguyện chiêm niệm",
+    close: "Đã hiểu, bắt đầu cầu nguyện",
+    steps: [
+      {
+        step: 1,
+        title: "Khởi đầu nơi Thánh Giá",
+        desc: "Làm Dấu Thánh Giá và đọc Kinh Tin Kính khi cầm Thánh Giá. Sau đó đọc 1 Kinh Lạy Cha ở hạt lớn đầu tiên, 3 Kinh Kính Mừng ở ba hạt nhỏ tiếp theo (cầu Đức Tin, Đức Cậy, Đức Mến) và Kinh Sáng Danh.",
+        prayers: "Dấu Thánh Giá + Kinh Tin Kính + 1 Lạy Cha + 3 Kính Mừng + Sáng Danh"
+      },
+      {
+        step: 2,
+        title: "Công bố Mầu nhiệm",
+        desc: "Trước mỗi trong 5 chục, hãy xướng Mầu nhiệm trong ngày (Vui, Thương, Mừng hay Sáng) và suy niệm ngắn gọn biến cố Tin Mừng.",
+        prayers: "Suy niệm ngắn và ý nguyện thầm lặng"
+      },
+      {
+        step: 3,
+        title: "Một Chục Suy niệm",
+        desc: "Nơi hạt lớn đọc 1 Kinh Lạy Cha; nơi mười hạt nhỏ đọc 10 Kinh Kính Mừng trong khi suy niệm mầu nhiệm. Kết thúc với Kinh Sáng Danh và Kinh Fatima.",
+        prayers: "1 Lạy Cha + 10 Kính Mừng + Sáng Danh + Kinh Fatima"
+      },
+      {
+        step: 4,
+        title: "Kết thúc và Kinh Lạy Nữ Vương",
+        desc: "Sau 5 chục (50 Kinh Kính Mừng), kết thúc bằng Kinh Lạy Nữ Vương và Kinh Cầu Đức Bà, phó thác bản thân trong vòng tay từ mẫu của Mẹ Maria.",
+        prayers: "Kinh Lạy Nữ Vương + Kinh Cầu + Dấu Thánh Giá"
+      }
+    ]
+  },
+  ko: {
+    title: "거룩한 묵주기도의 구조",
+    subtitle: "관상 기도를 위한 단계별 안내",
+    close: "이해했습니다, 기도 시작하기",
+    steps: [
+      {
+        step: 1,
+        title: "십자가에서 시작",
+        desc: "성호경을 긋고 십자가를 잡은 채 사도신경을 바칩니다. 이어 첫 큰 알에서 주님의 기도를, 다음 세 작은 알에서 성모송 세 번(믿음·희망·사랑)을 바치고 영광송을 바칩니다.",
+        prayers: "성호경 + 사도신경 + 주님의 기도 1번 + 성모송 3번 + 영광송"
+      },
+      {
+        step: 2,
+        title: "신비 묵상 선언",
+        desc: "다섯 단 각각을 시작하기 전에 오늘의 신비(환희·고통·영광·빛)를 선언하고 복음 장면을 잠시 묵상합니다.",
+        prayers: "짧은 묵상과 마음속 지향"
+      },
+      {
+        step: 3,
+        title: "묵상의 한 단",
+        desc: "큰 알에서 주님의 기도를 바치고, 열 개의 작은 알에서 신비를 묵상하며 성모송 열 번을 바칩니다. 영광송과 구원의 기도(파티마 기도)로 마칩니다.",
+        prayers: "주님의 기도 1번 + 성모송 10번 + 영광송 + 구원의 기도"
+      },
+      {
+        step: 4,
+        title: "마침과 성모 찬송(Salve Regina)",
+        desc: "다섯 단(성모송 50번)을 마친 뒤 성모 찬송과 성모 호칭 기도로 기도를 맺으며 마리아의 어머니 같은 보호 아래 자신을 봉헌합니다.",
+        prayers: "성모 찬송 + 성모 호칭 기도 + 성호경"
+      }
+    ]
+  },
+  ml: {
+    title: "പരിശുദ്ധ ജപമാലയുടെ ഘടന",
+    subtitle: "ധ്യാനപ്രാർത്ഥനയ്ക്കുള്ള ഘട്ടം ഘട്ടമായുള്ള വഴികാട്ടി",
+    close: "മനസ്സിലായി, പ്രാർത്ഥന ആരംഭിക്കുക",
+    steps: [
+      {
+        step: 1,
+        title: "കുരിശിൽ നിന്നുള്ള ആരംഭം",
+        desc: "കുരിശുവരച്ച് കുരിശുരൂപം പിടിച്ചുകൊണ്ട് വിശ്വാസപ്രമാണം ചൊല്ലുക. തുടർന്ന് ആദ്യത്തെ വലിയ മണിയിൽ സ്വർഗ്ഗസ്ഥനായ പിതാവേ എന്ന പ്രാർത്ഥനയും അടുത്ത മൂന്ന് ചെറിയ മണികളിൽ വിശ്വാസ-ശരണ-സ്നേഹങ്ങൾക്കായി മൂന്ന് നന്മ നിറഞ്ഞ മറിയവും പിന്നെ ത്രിത്വസ്തുതിയും ചൊല്ലുക.",
+        prayers: "കുരിശടയാളം + വിശ്വാസപ്രമാണം + 1 സ്വർഗ്ഗസ്ഥനായ + 3 നന്മ നിറഞ്ഞ + ത്രിത്വസ്തുതി"
+      },
+      {
+        step: 2,
+        title: "രഹസ്യത്തിന്റെ പ്രഖ്യാപനം",
+        desc: "5 ദശകങ്ങളിൽ ഓരോന്നിനും മുൻപായി അന്നത്തെ രഹസ്യം (സന്തോഷം, ദുഃഖം, മഹിമ അല്ലെങ്കിൽ പ്രകാശം) പ്രഖ്യാപിച്ച് സുവിശേഷഭാഗം ധ്യാനിക്കുക.",
+        prayers: "ഹ്രസ്വമായ ധ്യാനവും നിശബ്ദ നിയോഗവും"
+      },
+      {
+        step: 3,
+        title: "ധ്യാനത്തിന്റെ ഒരു ദശകം",
+        desc: "വലിയ മണിയിൽ ഒരു സ്വർഗ്ഗസ്ഥനായ പിതാവേ എന്ന പ്രാർത്ഥനയും പത്ത് ചെറിയ മണികളിൽ രഹസ്യം ധ്യാനിച്ചുകൊണ്ട് പത്ത് നന്മ നിറഞ്ഞ മറിയവും ചൊല്ലുക. ത്രിത്വസ്തുതിയും ഫാത്തിമ പ്രാർത്ഥനയും ചൊല്ലി അവസാനിപ്പിക്കുക.",
+        prayers: "1 സ്വർഗ്ഗസ്ഥനായ + 10 നന്മ നിറഞ്ഞ + ത്രിത്വസ്തുതി + ഫാത്തിമ പ്രാർത്ഥന"
+      },
+      {
+        step: 4,
+        title: "സമാപനവും പരിശുദ്ധ രാജ്ഞിയും",
+        desc: "5 ദശകങ്ങൾ (50 നന്മ നിറഞ്ഞ മറിയം) പൂർത്തിയായ ശേഷം പരിശുദ്ധ രാജ്ഞി എന്ന പ്രാർത്ഥനയും ലുത്തിനിയയും ചൊല്ലി മറിയത്തിന്റെ മാതൃസംരക്ഷണത്തിൽ സ്വയം സമർപ്പിക്കുക.",
+        prayers: "പരിശുദ്ധ രാജ്ഞി + ലുത്തിനിയ + കുരിശടയാളം"
+      }
+    ]
+  },
+  sw: {
+    title: "Muundo wa Rozari Takatifu",
+    subtitle: "Mwongozo wa hatua kwa hatua kwa sala ya kutafakari",
+    close: "Nimeelewa, anza kusali",
+    steps: [
+      {
+        step: 1,
+        title: "Mwanzo kwenye Msalaba",
+        desc: "Fanya Ishara ya Msalaba na usali Nasadiki kwa Mungu ukiwa umeshika Msalaba. Kisha kwenye punje kubwa ya kwanza sali Baba Yetu, kwenye punje tatu ndogo zinazofuata Salamu Maria tatu (kwa Imani, Matumaini, na Mapendo), na Atukuzwe Baba.",
+        prayers: "Ishara ya Msalaba + Nasadiki + 1 Baba Yetu + 3 Salamu Maria + Atukuzwe"
+      },
+      {
+        step: 2,
+        title: "Tangazo la Fumbo",
+        desc: "Kabla ya kila fungu kati ya matano, taja Fumbo la siku (Furaha, Uchungu, Utukufu au Mwanga) na utafakari kwa ufupi tukio la Injili.",
+        prayers: "Tafakari fupi na nia ya moyoni"
+      },
+      {
+        step: 3,
+        title: "Fungu la Tafakari",
+        desc: "Kwenye punje kubwa sali Baba Yetu moja; kwenye punje kumi ndogo sali Salamu Maria kumi ukitafakari fumbo. Malizia kwa Atukuzwe Baba na Sala ya Fatima.",
+        prayers: "1 Baba Yetu + 10 Salamu Maria + Atukuzwe + Sala ya Fatima"
+      },
+      {
+        step: 4,
+        title: "Mwisho na Salamu Malkia",
+        desc: "Baada ya mafungu 5 (Salamu Maria 50), malizia kwa Salamu Malkia na Litania, ukijikabidhi chini ya ulinzi wa kimama wa Maria.",
+        prayers: "Salamu Malkia + Litania + Ishara ya Msalaba"
+      }
+    ]
+  },
+  ht: {
+    title: "Estrikti Chaplè Sen an",
+    subtitle: "Gid etap pa etap pou lapriyè kontanplatif",
+    close: "Mwen konprann, kòmanse priye",
+    steps: [
+      {
+        step: 1,
+        title: "Kòmansman sou Krisifi a",
+        desc: "Fè Siy Lakwa epi resite Mwen Kwè nan Bondye pandan w kenbe Krisifi a. Apre sa sou premye gwo grenn nan di Papa Nou, sou twa ti grenn ki vin apre yo di twa Bonjou Mari (pou Lafwa, Esperans ak Charite), epi Glwa pou Papa a.",
+        prayers: "Siy Lakwa + Mwen Kwè + 1 Papa Nou + 3 Bonjou Mari + Glwa pou Papa a"
+      },
+      {
+        step: 2,
+        title: "Anons Mistè a",
+        desc: "Anvan chak nan 5 dizèn yo, anonse Mistè jounen an (Lajwa, Doulè, Glwa oswa Limyè) epi medite yon ti moman sou sèn Levanjil la.",
+        prayers: "Ti meditasyon ak entansyon an silans"
+      },
+      {
+        step: 3,
+        title: "Dizèn Meditasyon an",
+        desc: "Sou gwo grenn nan di yon Papa Nou; sou dis ti grenn yo di dis Bonjou Mari pandan w ap medite mistè a. Fini ak Glwa pou Papa a ak Lapriyè Fatima a.",
+        prayers: "1 Papa Nou + 10 Bonjou Mari + Glwa pou Papa a + Lapriyè Fatima"
+      },
+      {
+        step: 4,
+        title: "Konklizyon ak Salye Rèn nan",
+        desc: "Apre 5 dizèn (50 Bonjou Mari), fini ak lapriyè Salye Rèn nan ak Litani yo, pandan w ap konfye tèt ou nan pwoteksyon matènèl Mari.",
+        prayers: "Salye Rèn nan + Litani + Siy Lakwa"
+      }
+    ]
   }
 };
 
@@ -284,7 +508,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Lc 1, 38 : «Voici la servante du Seigneur ; qu'il me soit fait selon ta parole». Marie s'abandonne avec foi à la volonté du Père.",
       pl: "Łk 1, 38: «Oto ja służebnica Pańska, niech mi się stanie według słowa twego». Maryja przyjmuje wolę Bożą w pokorze.",
       de: "Lk 1, 38: «Siehe, ich bin die Magd des Herrn; mir geschehe nach deinem Wort». Maria nimmt Gottes Willen in Demut an.",
-      tl: "Lc 1:38: «Narito ang alipin ng Panginoon; mangyari nawa sa akin ayon sa iyong salita». Buong kababaang-loob na tinanggap ni Maria ang kalooban ng Ama."
+      tl: "Lc 1:38: «Narito ang alipin ng Panginoon; mangyari nawa sa akin ayon sa iyong salita». Buong kababaang-loob na tinanggap ni Maria ang kalooban ng Ama.",
+      hr: "Lk 1, 38: «Evo službenice Gospodnje, neka mi bude po tvojoj riječi!» Marija u poniznoj tišini prihvaća Očevu volju.",
+      id: "Luk 1:38: «Sesungguhnya aku ini adalah hamba Tuhan; jadilah padaku menurut perkataanmu itu». Maria menerima kehendak Bapa dalam kerendahan hati.",
+      vi: "Lc 1, 38: «Vâng, tôi đây là nữ tỳ của Chúa, xin Chúa cứ làm cho tôi như lời sứ thần nói». Đức Maria khiêm tốn vâng phục thánh ý Chúa Cha.",
+      ko: "루카 1,38: «보십시오, 저는 주님의 종입니다. 말씀하신 대로 저에게 이루어지기를 바랍니다». 마리아는 침묵과 겸손으로 아버지의 뜻을 받아들입니다.",
+      ml: "ലൂക്കാ 1:38: «ഇതാ കർത്താവിന്റെ ദാസി; നിന്റെ വാക്ക് എന്നിൽ നിറവേറട്ടെ». മറിയം എളിമയോടെ ദൈവഹിതം സ്വീകരിക്കുന്നു.",
+      sw: "Lk 1:38: «Tazama, mimi ni mjakazi wa Bwana; na iwe kwangu kama ulivyosema». Maria anapokea mapenzi ya Baba kwa unyenyekevu.",
+      ht: "Lik 1:38: «Men sèvant Granmèt la; se pou sa fèt pou mwen jan ou di a». Mari aksepte volonte Papa a ak imilite."
     },
     {
       es: "Lc 1, 41: «Al oír Isabel el saludo de María, la criatura saltó en su vientre». La caridad fraterna sale con prontitud al encuentro del prójimo.",
@@ -294,7 +525,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Lc 1, 41 : «Dès qu'Élisabeth entendit la salutation de Marie, l'enfant tressaillit en elle». La charité fraternelle court servir le prochain.",
       pl: "Łk 1, 41: «Gdy Elżbieta usłyszała pozdrowienie Maryi, poruszyło się dzieciątko w jej łonie». Miłość spieszy z pomocą bliźniemu.",
       de: "Lk 1, 41: «Als Elisabet den Gruß Marias hörte, hüpfte das Kind in ihrem Leib». Wahre Nächstenliebe eilt herbei, um zu dienen.",
-      tl: "Lc 1:41: «Nang marinig ni Elisabet ang bati ni Maria, lumundag ang sanggol sa kanyang sinapupunan». Ang pag-ibig sa kapwa ay nagmamadaling maglingkod."
+      tl: "Lc 1:41: «Nang marinig ni Elisabet ang bati ni Maria, lumundag ang sanggol sa kanyang sinapupunan». Ang pag-ibig sa kapwa ay nagmamadaling maglingkod.",
+      hr: "Lk 1, 41: «Čim Elizabeta začu Marijin pozdrav, zaigra joj čedo u utrobi». Bratska ljubav spremno hita u susret bližnjemu.",
+      id: "Luk 1:41: «Ketika Elisabet mendengar salam Maria, melonjaklah anak yang di dalam rahimnya». Kasih persaudaraan bergegas melayani sesama.",
+      vi: "Lc 1, 41: «Bà Êlisabét vừa nghe tiếng bà Maria chào, thì đứa con trong bụng nhảy lên». Đức ái huynh đệ vội vã lên đường phục vụ tha nhân.",
+      ko: "루카 1,41: «엘리사벳이 마리아의 인사말을 들었을 때 그 태아 안에서 아기가 뛰놀았다». 사랑은 서둘러 이웃을 섬기러 갑니다.",
+      ml: "ലൂക്കാ 1:41: «മറിയത്തിന്റെ അഭിവാദനം കേട്ടപ്പോൾ എലിസബത്തിന്റെ ഉദരത്തിലെ ശിശു കുതിച്ചുചാടി». പരസ്നേഹം ശുശ്രൂഷയ്ക്കായി വേഗത്തിൽ പുറപ്പെടുന്നു.",
+      sw: "Lk 1:41: «Elisabeti aliposikia salamu ya Maria, mtoto aliruka tumboni mwake». Upendo wa kindugu unaharakisha kumhudumia jirani.",
+      ht: "Lik 1:41: «Lè Elizabèt tande Mari salye l, ti bebe a sote nan vant li». Charite frè ak sè kouri al ede moun ki nan bezwen."
     },
     {
       es: "Lc 2, 7: «Lo envolvió en pañales y lo acostó en un pesebre». Dios se despoja de su gloria terrenal para nacer en la pobreza de nuestro corazón.",
@@ -304,7 +542,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Lc 2, 7 : «Elle l'emmaillota et le coucha dans une crèche». Dieu se fait humble et pauvre pour combler nos cœurs.",
       pl: "Łk 2, 7: «Owinęła Go w pieluszki i położyła w żłobie». Bóg staje się ubogi, aby nas ubogacić swą łaską.",
       de: "Lk 2, 7: «Sie wickelte ihn in Windeln und legte ihn in eine Krippe». Gott wird arm, um unsere Herzen mit Seiner Gnade zu erfüllen.",
-      tl: "Lc 2:7: «Binalot niya ito ng lampin at inihiga sa sabsaban». Naging dukha ang Diyos upang tayo ay mapuspos ng Kanyang biyaya."
+      tl: "Lc 2:7: «Binalot niya ito ng lampin at inihiga sa sabsaban». Naging dukha ang Diyos upang tayo ay mapuspos ng Kanyang biyaya.",
+      hr: "Lk 2, 7: «Povi ga i položi u jasle». Bog se odriče zemaljske slave da se rodi u siromaštvu našega srca.",
+      id: "Luk 2:7: «Ia membungkusnya dengan lampin dan membaringkannya di dalam palungan». Allah menjadi miskin agar hati kita kaya oleh rahmat-Nya.",
+      vi: "Lc 2, 7: «Bà lấy tã bọc con, rồi đặt nằm trong máng cỏ». Thiên Chúa trở nên nghèo khó để sinh ra trong tâm hồn chúng ta.",
+      ko: "루카 2,7: «아기를 포대기에 싸서 구유에 뉘었다». 하느님께서는 우리 마음에 은총을 채우시려고 가난을 택하십니다.",
+      ml: "ലൂക്കാ 2:7: «അവൾ ശിശുവിനെ പിള്ളത്തുണിയിൽ പൊതിഞ്ഞ് പുൽത്തൊട്ടിയിൽ കിടത്തി». നമ്മെ കൃപയാൽ സമ്പന്നരാക്കാൻ ദൈവം ദാരിദ്ര്യം തിരഞ്ഞെടുക്കുന്നു.",
+      sw: "Lk 2:7: «Akamvika nguo za kitoto, akamlaza horini». Mungu anashiriki umaskini ili atutajirishe kwa neema yake.",
+      ht: "Lik 2:7: «Li vlope l nan twal, li mete l kouche nan yon manjwa». Bondye vin pòv pou l ka ranpli kè nou ak gras li."
     },
     {
       es: "Lc 2, 22: «Llevaron a Jesús a Jerusalén para presentarlo al Señor». Consagración, obediencia filial y pureza de vida ofrecida al Padre.",
@@ -314,7 +559,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Lc 2, 22 : «Ils amenèrent Jésus à Jérusalem pour le présenter au Seigneur». Offrande totale et fidélité à la volonté divine.",
       pl: "Łk 2, 22: «Przynieśli Dzieciątko do Jerozolimy, aby Je przedstawić Panu». Ofiarowanie i posłuszeństwo woli Bożej.",
       de: "Lk 2, 22: «Sie brachten Jesus nach Jerusalem hinauf, um ihn dem Herrn darzustellen». Weihe des Lebens und kindlicher Gehorsam.",
-      tl: "Lc 2:22: «Dinala nila si Jesus sa Jerusalem upang iharap sa Panginoon». Buong pusong pag-aalay, pagsunod, at kadalisayan ng buhay."
+      tl: "Lc 2:22: «Dinala nila si Jesus sa Jerusalem upang iharap sa Panginoon». Buong pusong pag-aalay, pagsunod, at kadalisayan ng buhay.",
+      hr: "Lk 2, 22: «Doniješe ga u Jeruzalem da ga prikažu Gospodinu». Posvećenje, sinovska poslušnost i čistoća srca pred Ocem.",
+      id: "Luk 2:22: «Mereka membawa Yesus ke Yerusalem untuk menyerahkan-Nya kepada Tuhan». Penyerahan diri, ketaatan bakti, dan kemurnian hati.",
+      vi: "Lc 2, 22: «Ông bà đem Con lên Giêrusalem để tiến dâng cho Chúa». Sự hiến dâng trọn vẹn, vâng phục thảo hiếu và lòng thanh khiết.",
+      ko: "루카 2,22: «예수님을 주님께 바치려고 예루살렘으로 데리고 올라갔다». 온전한 봉헌과 자녀다운 순명, 마음의 순결을 바칩니다.",
+      ml: "ലൂക്കാ 2:22: «കർത്താവിന് സമർപ്പിക്കാനായി അവർ യേശുവിനെ ജറുസലേമിലേക്ക് കൊണ്ടുപോയി». പൂർണ്ണ സമർപ്പണവും അനുസരണയും ഹൃദയശുദ്ധിയും.",
+      sw: "Lk 2:22: «Wakamleta Yesu Yerusalemu ili wamweke wakfu kwa Bwana». Kujitoa kikamilifu, utii wa mwana, na usafi wa moyo.",
+      ht: "Lik 2:22: «Yo mennen Jezi Jerizalèm pou prezante l bay Granmèt la». Konsakrasyon total, obeyisans ak kè pwòp pou Bondye."
     },
     {
       es: "Lc 2, 49: «¿No sabíais que debo ocuparme de las cosas de mi Padre?». Buscar la comunión con Cristo por encima de cualquier afán temporal.",
@@ -324,7 +576,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Lc 2, 49 : «Ne saviez-vous pas qu'il me faut être aux affaires de mon Père ?». Chercher Jésus par-dessus tout souci éphémère.",
       pl: "Łk 2, 49: «Czy nie wiedzieliście, że powinienem być w tym, co należy do mego Ojca?». Szukanie Chrystusa ponad wszystko inne.",
       de: "Lk 2, 49: «Wusstet ihr nicht, dass ich in dem sein muss, was meinem Vater gehört?». Christus über alle weltlichen Sorgen hinaus suchen.",
-      tl: "Lc 2:49: «Hindi ba ninyo nalalaman na dapat akong nasa bahay ng aking Ama?». Paghahanap kay Kristo nang higit sa anumang alalahanin sa mundo."
+      tl: "Lc 2:49: «Hindi ba ninyo nalalaman na dapat akong nasa bahay ng aking Ama?». Paghahanap kay Kristo nang higit sa anumang alalahanin sa mundo.",
+      hr: "Lk 2, 49: «Zar niste znali da mi je biti u onome što je Oca mojega?». Tražiti Krista iznad svake prolazne brige.",
+      id: "Luk 2:49: «Tidakkah kamu tahu, bahwa Aku harus berada di dalam rumah Bapa-Ku?». Mencari Kristus di atas segala kekhawatiran duniawi.",
+      vi: "Lc 2, 49: «Cha mẹ không biết là con có bổn phận ở nhà của Cha con sao?». Tìm kiếm Chúa Kitô trên mọi âu lo trần thế.",
+      ko: "루카 2,49: «저는 제 아버지의 집에 있어야 하는 줄을 모르셨습니까?». 세상의 모든 염려보다 그리스도를 먼저 찾습니다.",
+      ml: "ലൂക്കാ 2:49: «ഞാൻ എന്റെ പിതാവിന്റെ കാര്യങ്ങളിൽ വ്യാപൃതനായിരിക്കേണ്ടതാണെന്ന് നിങ്ങൾ അറിഞ്ഞില്ലേ?». എല്ലാ ലൗകിക ചിന്തകൾക്കും ഉപരിയായി ക്രിസ്തുവിനെ തേടുക.",
+      sw: "Lk 2:49: «Hamkujua ya kuwa imenipasa kuwamo katika nyumba ya Baba yangu?». Kumtafuta Kristo kuliko mahangaiko yote ya dunia.",
+      ht: "Lik 2:49: «Èske nou pa t konnen mwen dwe okipe zafè Papa mwen?». Chèche Jezi anvan tout sousi ki nan lemonn."
     }
   ],
   sorrowful: [
@@ -336,7 +595,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Lc 22, 42 : «Père, si tu le veux, éloigne de moi cette coupe ; cependant, que ma volonté ne se fasse pas, mais la tienne». Contrition et confiance.",
       pl: "Łk 22, 42: «Ojcze, jeśli chcesz, zabierz ode Mnie ten kielich! Wszakże nie moja wola, lecz Twoja niech się stanie!». Żal za grzechy i ufność.",
       de: "Lk 22, 42: «Vater, wenn du willst, nimm diesen Kelch von mir! Aber nicht mein, sondern dein Wille geschehe». Reue und vertrauensvolle Hingabe.",
-      tl: "Lc 22:42: «Ama, kung nais mo, ilayo mo sa akin ang kopang ito; gayunman, huwag ang kalooban ko, kundi ang iyo ang masunod». Taos-pusong pagsisisi."
+      tl: "Lc 22:42: «Ama, kung nais mo, ilayo mo sa akin ang kopang ito; gayunman, huwag ang kalooban ko, kundi ang iyo ang masunod». Taos-pusong pagsisisi.",
+      hr: "Lk 22, 42: «Oče, ako hoćeš, otkloni ovu čašu od mene! Ali ne moja volja, nego tvoja neka bude!» Iskreno kajanje i predanje u kušnji.",
+      id: "Luk 22:42: «Ya Bapa-Ku, jikalau Engkau berkenan, ambillah cawan ini daripada-Ku; tetapi bukanlah kehendak-Ku, melainkan kehendak-Mulah yang terjadi». Penyesalan tulus dan berserah.",
+      vi: "Lc 22, 42: «Lạy Cha, nếu Cha muốn, xin cất chén này xa con. Tuy vậy, xin đừng theo ý con, mà xin theo ý Cha». Lòng ăn năn và phó thác trong thử thách.",
+      ko: "루카 22,42: «아버지, 원하시면 이 잔을 저에게서 거두어 주십시오. 그러나 제 뜻이 아니라 아버지의 뜻이 이루어지게 하십시오». 진심 어린 통회와 의탁.",
+      ml: "ലൂക്കാ 22:42: «പിതാവേ, അങ്ങേയ്ക്ക് ഇഷ്ടമാണെങ്കിൽ ഈ പാനപാത്രം എന്നിൽ നിന്ന് അകറ്റണമേ; എങ്കിലും എന്റെ ഇഷ്ടമല്ല, അങ്ങയുടെ ഇഷ്ടം നിറവേറട്ടെ». ആത്മാർത്ഥമായ അനുതാപം.",
+      sw: "Lk 22:42: «Baba, ikiwa ni mapenzi yako, uniondolee kikombe hiki; walakini si mapenzi yangu, bali yako yatendeke». Toba ya kweli na kumtumaini Mungu.",
+      ht: "Lik 22:42: «Papa, si ou vle, wete kalis sa a lwen mwen; men se pa volonte pa m pou ki fèt, se pa w la». Repantans sensè ak konfyans."
     },
     {
       es: "Jn 19, 1: «Pilato tomó entonces a Jesús y mandó azotarlo». Mortificación interior, pureza y fortaleza ante los dolores del cuerpo.",
@@ -346,7 +612,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Jn 19, 1 : «Alors Pilate fit saisir Jésus pour le faire flageller». Pureté, pénitence et patience dans la souffrance.",
       pl: "J 19, 1: «Wówczas Piłat wziął Jezusa i kazał Go ubiczować». Czystość, opanowanie zmysłów i męstwo w cierpieniu.",
       de: "Joh 19, 1: «Daraufhin ließ Pilatus Jesus geißeln». Reinheit des Herzens und Geduld in körperlichen Leiden.",
-      tl: "Jn 19:1: «Kinuha ni Pilato si Jesus at ipinagapos upang hagupitin». Kadalisayan, pagtitimpi, at katatagan sa pagtitiis."
+      tl: "Jn 19:1: «Kinuha ni Pilato si Jesus at ipinagapos upang hagupitin». Kadalisayan, pagtitimpi, at katatagan sa pagtitiis.",
+      hr: "Iv 19, 1: «Tada Pilat uze i izbičeva Isusa». Unutarnje mrtvljenje, čistoća i jakost u tjelesnim bolima.",
+      id: "Yoh 19:1: «Lalu Pilatus mengambil Yesus dan menyuruh menyesah Dia». Mati raga batin, kemurnian, dan ketabahan dalam derita.",
+      vi: "Ga 19, 1: «Bấy giờ ông Philatô truyền đem Đức Giêsu đi đánh đòn». Sự hãm mình, đức trong sạch và lòng kiên nhẫn khi đau khổ.",
+      ko: "요한 19,1: «그때 빌라도는 예수님을 데려다가 채찍질을 하게 하였다». 마음의 극기와 정결, 육체의 고통을 견디는 인내.",
+      ml: "യോഹ 19:1: «പീലാത്തോസ് യേശുവിനെ പിടിച്ച് ചമ്മട്ടികൊണ്ട് അടിപ്പിച്ചു». ആത്മസംയമനവും വിശുദ്ധിയും സഹനത്തിലെ ക്ഷമയും.",
+      sw: "Yn 19:1: «Ndipo Pilato akamtwaa Yesu, akampiga mijeledi». Kujikana nafsini, usafi wa moyo, na uvumilivu katika mateso.",
+      ht: "Jan 19:1: «Lè sa a Pilat pran Jezi, li fè bat li ak fwèt». Mortifikasyon, pite kè ak pasyans nan soufrans."
     },
     {
       es: "Mt 27, 29: «Trenzaron una corona de espinas y se la pusieron en la cabeza». Humildad de pensamiento frente a las burlas y el orgullo humano.",
@@ -356,7 +629,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Mt 27, 29 : «Tressant une couronne d'épines, ils la posèrent sur sa tête». Humilité de l'esprit et victoire sur l'orgueil.",
       pl: "Mt 27, 29: «Uplótłszy wieniec z ciernia włożyli Mu na głowę». Pokora umysłu i odwaga moralna wobec ludzkiej pychy.",
       de: "Mt 27, 29: «Sie flochten eine Krone aus Dornen und setzten sie ihm auf das Haupt». Demut des Geistes gegenüber weltlichem Spott.",
-      tl: "Mt 27:29: «Kumuha sila ng mga tinik, ginawang korona, at ipinutong sa kanyang ulo». Pagpapakumbaba ng isip laban sa kapalaluan."
+      tl: "Mt 27:29: «Kumuha sila ng mga tinik, ginawang korona, at ipinutong sa kanyang ulo». Pagpapakumbaba ng isip laban sa kapalaluan.",
+      hr: "Mt 27, 29: «Spletoše vijenac od trnja i staviše mu na glavu». Poniznost misli naspram poruga i ljudske oholosti.",
+      id: "Mat 27:29: «Mereka menganyam sebuah mahkota duri dan menaruhnya di atas kepala-Nya». Kerendahan hati menghadapi ejekan dan kesombongan.",
+      vi: "Mt 27, 29: «Họ kết một vòng gai làm vương miện đặt lên đầu Người». Sự khiêm nhường trong tư tưởng trước mọi nhạo báng và kiêu ngạo.",
+      ko: "마태 27,29: «가시나무로 관을 엮어 그분 머리에 씌웠다». 세상의 조롱과 교만 앞에서의 겸손과 영적 용기.",
+      ml: "മത്താ 27:29: «അവർ മുൾക്കിരീടം മെടഞ്ഞ് അവിടുത്തെ ശിരസ്സിൽ വച്ചു». അഹങ്കാരത്തിനും പരിഹാസത്തിനും എതിരെയുള്ള വിനയം.",
+      sw: "Mt 27:29: «Wakasokota taji ya miiba, wakaiweka juu ya kichwa chake». Unyenyekevu wa akili mbele ya dhihaka na kiburi.",
+      ht: "Mat 27:29: «Yo trese yon kouwòn pikan, yo mete l sou tèt li». Imilite lespri devan mokri ak ògèy lèzòm."
     },
     {
       es: "Jn 19, 17: «Cargando con su cruz, salió hacia el Calvario». Paciencia cotidiana para abrazar nuestras fatigas y sufrimientos con Cristo.",
@@ -366,7 +646,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Jn 19, 17 : «Portant lui-même sa croix, il sortit vers le Calvaire». Patience pour porter nos épreuves de chaque jour avec le Christ.",
       pl: "J 19, 17: «A On sam dźwigając krzyż wyszedł na miejsce zwane Golgotą». Cierpliwe niesienie codziennych trudów z Jezusem.",
       de: "Joh 19, 17: «Er trug sein Kreuz und ging hinaus nach Golgota». Geduldiges Tragen der alltäglichen Kreuze in Gemeinschaft mit Christus.",
-      tl: "Jn 19:17: «Pinasan niya ang kanyang krus patungo sa Kalbaryo». Matiyagang pagyakap sa ating pang-araw-araw na krus kasama si Kristo."
+      tl: "Jn 19:17: «Pinasan niya ang kanyang krus patungo sa Kalbaryo». Matiyagang pagyakap sa ating pang-araw-araw na krus kasama si Kristo.",
+      hr: "Iv 19, 17: «Noseći svoj križ, iziđe na mjesto zvano Lubanjsko». Svakodnevna strpljivost u prihvaćanju križa s Kristom.",
+      id: "Yoh 19:17: «Sambil memikul salib-Nya Ia pergi ke luar ke tempat yang bernama Kalvari». Kesabaran harian memeluk salib bersama Yesus.",
+      vi: "Ga 19, 17: «Chính Người vác lấy thập giá đi ra đến nơi gọi là Đồi Sọ». Lòng kiên trì mỗi ngày đón nhận thập giá cùng Chúa Kitô.",
+      ko: "요한 19,17: «예수님께서는 몸소 십자가를 지시고 골고타로 나가셨다». 그리스도와 함께 매일의 십자가를 지는 인내.",
+      ml: "യോഹ 19:17: «തന്റെ കുരിശും ചുമന്നുകൊണ്ട് അവിടുന്ന് കാൽവരിയിലേക്ക് പുറപ്പെട്ടു». ക്രിസ്തുവിനോട് ചേർന്ന് അനുദിന കുരിശുകൾ വഹിക്കാനുള്ള ക്ഷമ.",
+      sw: "Yn 19:17: «Akatoka hali akijichukulia msalaba wake mpaka Kalvari». Uvumilivu wa kila siku wa kubeba msalaba pamoja na Kristo.",
+      ht: "Jan 19:17: «Li pran kwa l, li soti pou l ale nan Kalvè». Pasyans chak jou pou pote kwa nou yo ansanm ak Jezi."
     },
     {
       es: "Lc 23, 46: «Padre, en tus manos encomiendo mi espíritu». Amor sacrificial extremo, perdón a los enemigos y perseverancia final.",
@@ -376,7 +663,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Lc 23, 46 : «Père, entre tes mains je remets mon esprit». Amour jusqu'à l'extrême, pardon des ennemis et persévérance finale.",
       pl: "Łk 23, 46: «Ojcze, w Twoje ręce powierzam ducha mojego». Przebaczenie winowajcom, miłość ofiarna i wytrwanie do końca.",
       de: "Lk 23, 46: «Vater, in deine Hände lege ich meinen Geist». Höchste opferbereite Liebe, Vergebung und beharrliche Treue.",
-      tl: "Lc 23:46: «Ama, sa iyong mga kamay ay ipinagkakatiwala ko ang aking espiritu». Wagas na pag-ibig, pagpapatawad, at pananatili hanggang wakas."
+      tl: "Lc 23:46: «Ama, sa iyong mga kamay ay ipinagkakatiwala ko ang aking espiritu». Wagas na pag-ibig, pagpapatawad, at pananatili hanggang wakas.",
+      hr: "Lk 23, 46: «Oče, u ruke tvoje predajem duh svoj!» Požrtvovna ljubav, oproštenje neprijateljima i konačna ustrajnost.",
+      id: "Luk 23:46: «Ya Bapa, ke dalam tangan-Mu Kuserahkan nyawa-Ku». Kasih pengorbanan tertinggi, pengampunan, dan ketekunan akhir.",
+      vi: "Lc 23, 46: «Lạy Cha, con xin phó thác hồn con trong tay Cha». Tình yêu hiến tế tột cùng, tha thứ kẻ thù và bền đỗ đến cùng.",
+      ko: "루카 23,46: «아버지, 제 영을 아버지 손에 맡깁니다». 끝없는 희생적 사랑과 용서, 마침내의 인내.",
+      ml: "ലൂക്കാ 23:46: «പിതാവേ, അങ്ങയുടെ കരങ്ങളിൽ എന്റെ ആത്മാവിനെ ഞാൻ സമർപ്പിക്കുന്നു». ത്യാഗപൂർണ്ണമായ സ്നേഹവും ക്ഷമയും അന്ത്യം വരെയുള്ള വിശ്വസ്തതയും.",
+      sw: "Lk 23:46: «Baba, mikononi mwako naiweka roho yangu». Upendo wa kujitoa mhanga, msamaha kwa maadui, na kudumu hadi mwisho.",
+      ht: "Lik 23:46: «Papa, mwen renmèt lespri m nan men ou». Lanmou sakrifis ki pi wo a, padon pou lènmi yo ak pèseverans jis nan fen."
     }
   ],
   glorious: [
@@ -388,7 +682,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Mt 28, 6 : «Il n'est pas ici ; car il est ressuscité, comme il l'avait dit». Foi inébranlable en la victoire éternelle de la Vie.",
       pl: "Mt 28, 6: «Nie ma Go tutaj; zmartwychwstał, jak powiedział». Niezłomna wiara i radość ze zwycięstwa Życia nad śmiercią.",
       de: "Mt 28, 6: «Er ist nicht hier; denn er ist auferstanden, wie er gesagt hat». Fester Glaube und Osterfreude über den Sieg des Lebens.",
-      tl: "Mt 28:6: «Wala siya rito, sapagkat siya ay muling nabuhay ayon sa kanyang sinabi». Matibay na pananampalataya sa tagumpay ng Buhay laban sa kamatayan."
+      tl: "Mt 28:6: «Wala siya rito, sapagkat siya ay muling nabuhay ayon sa kanyang sinabi». Matibay na pananampalataya sa tagumpay ng Buhay laban sa kamatayan.",
+      hr: "Mt 28, 6: «Nije ovdje! Uskrsnu kako reče». Čvrsta vjera i radost u pobjedi Života nad smrću.",
+      id: "Mat 28:6: «Ia tidak ada di sini, sebab Ia telah bangkit, sama seperti yang telah dikatakan-Nya». Iman yang teguh atas kemenangan Kehidupan.",
+      vi: "Mt 28, 6: «Người không có ở đây, vì Người đã trỗi dậy như Người đã nói». Đức tin vững mạnh và niềm vui Phục Sinh.",
+      ko: "마태 28,6: «그분께서는 여기에 계시지 않는다. 말씀하신 대로 되살아나셨다». 죽음을 이긴 생명의 승리에 대한 굳건한 믿음.",
+      ml: "മത്താ 28:6: «അവിടുന്ന് ഇവിടെയില്ല; അവിടുന്ന് പറഞ്ഞതുപോലെ ഉയിർത്തെഴുന്നേറ്റു». മരണത്തിന്മേൽ ജീവന്റെ വിജയത്തിലുള്ള ഉറച്ച വിശ്വാസം.",
+      sw: "Mt 28:6: «Hayupo hapa; kwani amefufuka kama alivyosema». Imani thabiti na furaha katika ushindi wa Uzima.",
+      ht: "Mat 28:6: «Li pa isit la; li leve vivan ankò jan li te di a». Lafwa fèm ak lajwa nan viktwa Lavi a sou lanmò."
     },
     {
       es: "Mc 16, 19: «Fue elevado al cielo y se sentó a la diestra de Dios». Esperanza anclada en nuestra patria celestial prometida.",
@@ -398,7 +699,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Mc 16, 19 : «Il fut enlevé au ciel et s'assit à la droite de Dieu». Espérance ardente en notre patrie céleste.",
       pl: "Mk 16, 19: «Został wzięty do nieba i zasiadł po prawicy Boga». Żywa nadzieja nieba i życia wiecznego.",
       de: "Mk 16, 19: «Er wurde in den Himmel aufgenommen und setzte sich zur Rechten Gottes». Feste Hoffnung auf die ewige Heimat.",
-      tl: "Mc 16:19: «Dinala siya sa langit at naupo sa kanan ng Diyos». Matatag na pag-asa sa ating makalangit na tahanan."
+      tl: "Mc 16:19: «Dinala siya sa langit at naupo sa kanan ng Diyos». Matatag na pag-asa sa ating makalangit na tahanan.",
+      hr: "Mk 16, 19: «Uznesen bi na nebo i sjede zdesna Bogu». Nada čvrsto usidrena u našoj nebeskoj domovini.",
+      id: "Mrk 16:19: «Ia terangkat ke surga, lalu duduk di sebelah kanan Allah». Harapan teguh pada tanah air surgawi yang dijanjikan.",
+      vi: "Mc 16, 19: «Người được rước lên trời và ngự bên hữu Thiên Chúa». Niềm hy vọng vững vàng hướng về quê trời vĩnh cửu.",
+      ko: "마르 16,19: «주님께서는 승천하시어 하느님 오른쪽에 앉으셨다». 약속된 하늘 본향에 닻을 내린 희망.",
+      ml: "മർക്കോ 16:19: «അവിടുന്ന് സ്വർഗ്ഗത്തിലേക്ക് എടുക്കപ്പെടുകയും ദൈവത്തിന്റെ വലതുഭാഗത്ത് ഉപവിഷ്ടനാകുകയും ചെയ്തു». സ്വർഗ്ഗീയ ഭവനത്തിലുള്ള അചഞ്ചലമായ പ്രത്യാശ.",
+      sw: "Mk 16:19: «Alichukuliwa juu mbinguni, akaketi mkono wa kuume wa Mungu». Tumaini thabiti katika makao yetu ya mbinguni.",
+      ht: "Mak 16:19: «Li monte nan syèl la, li chita adwat Bondye». Esperans fèm nan peyi syèl la ki pwomèt nou an."
     },
     {
       es: "Hch 2, 4: «Se llenaron todos de Espíritu Santo». Fuego de la caridad divina, celo apostólico y docilidad a la gracia.",
@@ -408,7 +716,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Ac 2, 4 : «Tous furent remplis d'Esprit Saint». Amour embrasé de Dieu, zèle apostolique et docilité à la grâce.",
       pl: "Dz 2, 4: «I wszyscy zostali napełnieni Duchem Świętym». Ogień Bożej miłości, zapał apostolski i uległość łasce.",
       de: "Apg 2, 4: «Alle wurden mit dem Heiligen Geist erfüllt». Feuer der göttlichen Liebe und mutiges Zeugnis im Alltag.",
-      tl: "Gawa 2:4: «Silang lahat ay napuspos ng Espiritu Santo». Apoy ng banal na pag-ibig, katapangan sa pagsaksi, at pagtalima sa biyaya."
+      tl: "Gawa 2:4: «Silang lahat ay napuspos ng Espiritu Santo». Apoy ng banal na pag-ibig, katapangan sa pagsaksi, at pagtalima sa biyaya.",
+      hr: "Dj 2, 4: «Svi se napuniše Duha Svetoga». Oganj božanske ljubavi, apostolski žar i poslušnost milosti.",
+      id: "Kis 2:4: «Maka penuhlah mereka dengan Roh Kudus». Api kasih ilahi, semangat kerasulan, dan kepekaan pada rahmat.",
+      vi: "Cv 2, 4: «Ai nấy đều được tràn đầy ơn Chúa Thánh Thần». Ngọn lửa mến Chúa, nhiệt huyết tông đồ và sự vâng phục ơn thánh.",
+      ko: "사도 2,4: «그들은 모두 성령으로 가득 찼다». 하느님 사랑의 불길과 사도적 열정, 은총에 대한 유순함.",
+      ml: "അപ്പ 2:4: «അവരെല്ലാവരും പരിശുദ്ധാത്മാവിനാൽ നിറഞ്ഞു». ദൈവസ്നേഹത്തിന്റെ അഗ്നിയും പ്രേഷിത തീക്ഷ്ണതയും കൃപയോടുള്ള വിധേയത്വവും.",
+      sw: "Mdo 2:4: «Wote wakajazwa Roho Mtakatifu». Moto wa upendo wa kimungu, bidii ya kitume, na utii kwa neema.",
+      ht: "Trav 2:4: «Yo tout te vin plen ak Sentespri». Dife lanmou Bondye, zèl apot ak dokilite devan gras li."
     },
     {
       es: "Ap 12, 1: «Una mujer vestida del sol, con la luna bajo sus pies». Deseo de santidad y gracia de una santa y confiada muerte.",
@@ -418,7 +733,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Ap 12, 1 : «Une femme vêtue de soleil, la lune sous les pieds». Désir de sainteté et grâce d'une sainte et douce mort.",
       pl: "Ap 12, 1: «Niewiasta obleczona w słońce i księżyc pod jej stopami». Pragnienie świętości i łaska szczęśliwej śmierci.",
       de: "Offb 12, 1: «Eine Frau, mit der Sonne bekleidet; der Mond war unter ihren Füßen». Sehnsucht nach Heiligkeit und Gnade eines seligen Sterbens.",
-      tl: "Pah 12:1: «Isang babaing nadaramtan ng araw, at ang buwan ay nasa ilalim ng kanyang mga paa». Pagnanais sa kabanalan at mapayapang kamatayan."
+      tl: "Pah 12:1: «Isang babaing nadaramtan ng araw, at ang buwan ay nasa ilalim ng kanyang mga paa». Pagnanais sa kabanalan at mapayapang kamatayan.",
+      hr: "Otk 12, 1: «Žena odjevena suncem, mjesec joj pod nogama». Čežnja za svetošću i milost blažene smrti.",
+      id: "Why 12:1: «Seorang perempuan berselubungkan matahari, dengan bulan di bawah kakinya». Kerinduan akan kekudusan dan kematian yang bahagia.",
+      vi: "Kh 12, 1: «Một người phụ nữ mình khoác mặt trời, chân đạp mặt trăng». Lòng khao khát sự thánh thiện và ơn chết lành.",
+      ko: "묵시 12,1: «태양을 입고 발 밑에 달을 둔 여인». 성덕에 대한 갈망과 거룩하고 평화로운 선종의 은총.",
+      ml: "വെളി 12:1: «സൂര്യനെ ഉടയാടയാക്കിയ ഒരു സ്ത്രീ, അവളുടെ പാദങ്ങൾക്ക് കീഴിൽ ചന്ദ്രൻ». വിശുദ്ധിക്കുള്ള ആഗ്രഹവും സമാധാനപരമായ മരണത്തിന്റെ കൃപയും.",
+      sw: "Ufu 12:1: «Mwanamke aliyevikwa jua, na mwezi chini ya miguu yake». Shauku ya utakatifu na neema ya kifo chema.",
+      ht: "Rev 12:1: «Yon fanm ki abiye ak solèy la, epi lalin nan anba pye l». Anvi pou sentete ak gras yon lanmò ki sen e ki nan lapè."
     },
     {
       es: "Sal 45, 10: «De pie a tu derecha está la reina». Confianza filial inquebrantable en la intercesión de María como Madre de la Iglesia.",
@@ -428,7 +750,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Ps 45, 10 : «À ta droite se tient la reine». Confiance filiale en l'intercession maternelle de Marie.",
       pl: "Ps 45, 10: «Po twojej prawicy królowa». Niezłomna ufność w orędownictwo Maryi, Matki Kościoła.",
       de: "Ps 45, 10: «Zu deiner Rechten steht die Königin». Kindliches Vertrauen auf die Fürsprache Mariens, der Mutter der Kirche.",
-      tl: "Awit 45:9: «Nasa iyong kanang kamay ang reyna». Matibay na pagtitiwala sa maka-inang panalangin ni Maria para sa atin."
+      tl: "Awit 45:9: «Nasa iyong kanang kamay ang reyna». Matibay na pagtitiwala sa maka-inang panalangin ni Maria para sa atin.",
+      hr: "Ps 45, 10: «Zdesna ti je kraljica». Nepokolebljivo sinovsko pouzdanje u Marijin majčinski zagovor.",
+      id: "Mzm 45:10: «Di sebelah kananmu berdiri permaisuri». Kepercayaan bakti yang teguh pada perantaraan keibuan Maria.",
+      vi: "Tv 45, 10: «Bên hữu ngài, hoàng hậu sánh vai». Lòng tín thác vững chắc vào lời chuyển cầu từ mẫu của Đức Maria.",
+      ko: "시편 45,10: «오른편에 왕비가 서 있나이다». 교회의 어머니이신 마리아의 전구에 대한 흔들림 없는 신뢰.",
+      ml: "സങ്കീ 45:9: «നിന്റെ വലതുഭാഗത്ത് രാജ്ഞി നിൽക്കുന്നു». സഭയുടെ അമ്മയായ മറിയത്തിന്റെ മധ്യസ്ഥതയിലുള്ള അചഞ്ചലമായ വിശ്വാസം.",
+      sw: "Zab 45:9: «Mkono wako wa kuume amesimama malkia». Tumaini imara katika maombezi ya kimama ya Bikira Maria.",
+      ht: "Sòm 45:9: «Adwat ou a se larenn nan ki kanpe». Konfyans solid nan lapriyè Mari antanke Manman Legliz la."
     }
   ],
   luminous: [
@@ -440,7 +769,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Mt 3, 17 : «Celui-ci est mon Fils bien-aimé». Fidélité aux promesses baptismales et ouverture à l'Esprit Saint.",
       pl: "Mt 3, 17: «Ten jest mój Syn umiłowany». Wierność przyrzeczeniom chrztu świętego i otwartość na Ducha Świętego.",
       de: "Mt 3, 17: «Dieser ist mein geliebter Sohn, an dem ich Gefallen gefunden habe». Treue zum Taufversprechen und Offenheit für den Heiligen Geist.",
-      tl: "Mt 3:17: «Ito ang minamahal kong Anak, na lubos kong kinalulugdan». Katapatan sa ating pangakong binyag at pagiging bukas sa Espiritu Santo."
+      tl: "Mt 3:17: «Ito ang minamahal kong Anak, na lubos kong kinalulugdan». Katapatan sa ating pangakong binyag at pagiging bukas sa Espiritu Santo.",
+      hr: "Mt 3, 17: «Ovo je Sin moj, Ljubljeni!». Vjernost krsnim obećanjima i otvorenost Duhu Svetomu.",
+      id: "Mat 3:17: «Inilah Anak-Ku yang Kukasihi, kepada-Nyalah Aku berkenan». Kesetiaan pada janji baptis dan keterbukaan terhadap Roh Kudus.",
+      vi: "Mt 3, 17: «Đây là Con yêu dấu của Ta, Ta hài lòng về Người». Trung thành với lời hứa rửa tội và mở lòng đón Chúa Thánh Thần.",
+      ko: "마태 3,17: «이는 내가 사랑하는 아들, 내 마음에 드는 아들이다». 세례 서약에 대한 충실함과 성령께 대한 열린 마음.",
+      ml: "മത്താ 3:17: «ഇവൻ എന്റെ പ്രിയപുത്രൻ; ഇവനിൽ ഞാൻ പ്രസാദിച്ചിരിക്കുന്നു». മാമ്മോദീസ വ്രതങ്ങളോടുള്ള വിശ്വസ്തതയും പരിശുദ്ധാത്മാവിനോടുള്ള വിധേയത്വവും.",
+      sw: "Mt 3:17: «Huyu ni Mwanangu, mpendwa wangu, ninayependezwa naye». Uaminifu kwa ahadi za ubatizo na utayari kwa Roho Mtakatifu.",
+      ht: "Mat 3:17: «Men Pitit gason mwen renmen anpil la, li fè kè m kontan». Fidelite ak pwomès batèm nou ak disponiblite pou Sentespri."
     },
     {
       es: "Jn 2, 5: «Haced lo que él os diga». Ir a Jesús por medio de María con confianza y obediencia incondicional.",
@@ -450,7 +786,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Jn 2, 5 : «Faites tout ce qu'il vous dira». Aller à Jésus par Marie avec une obéissance confiante.",
       pl: "J 2, 5: «Zróbcie wszystko, cokolwiek wam powie». Pójście do Jezusa przez Maryję z ufnością i posłuszeństwem.",
       de: "Joh 2, 5: «Was er euch sagt, das tut!». Zu Jesus durch Maria mit kindlichem Vertrauen und Gehorsam.",
-      tl: "Jn 2:5: «Gawin ninyo ang anumang sabihin niya sa inyo». Lumapit kay Jesus sa pamamagitan ni Maria nang may buong pagsunod."
+      tl: "Jn 2:5: «Gawin ninyo ang anumang sabihin niya sa inyo». Lumapit kay Jesus sa pamamagitan ni Maria nang may buong pagsunod.",
+      hr: "Iv 2, 5: «Što god vam rekne, učinite!». Ići k Isusu po Mariji s povjerenjem i bezuvjetnom poslušnošću.",
+      id: "Yoh 2:5: «Apa yang dikatakan kepadamu, buatlah itu!». Datang kepada Yesus melalui Maria dengan iman dan ketaatan.",
+      vi: "Ga 2, 5: «Người bảo gì, các anh cứ việc làm theo». Đến với Chúa Giêsu qua Mẹ Maria với lòng tín thác và vâng phục.",
+      ko: "요한 2,5: «무엇이든지 그가 시키는 대로 하여라». 신뢰와 순명으로 마리아를 통하여 예수님께 나아갑니다.",
+      ml: "യോഹ 2:5: «അവൻ നിങ്ങളോട് പറയുന്നത് ചെയ്യുവിൻ». വിശ്വാസത്തോടും അനുസരണയോടും കൂടി മറിയം വഴി യേശുവിലേക്ക് പോകുക.",
+      sw: "Yn 2:5: «Lo lote atakalowaambia, fanyeni». Kumwendea Yesu kupitia Maria kwa imani na utii kamili.",
+      ht: "Jan 2:5: «Fè tou sa li di nou fè». Ale jwenn Jezi pa mwayen Mari ak konfyans epi obeyisans total."
     },
     {
       es: "Mc 1, 15: «El Reino de Dios está cerca; convertíos y creed en el Evangelio». Deseo sincero de conversión continua del corazón.",
@@ -460,7 +803,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Mc 1, 15 : «Le règne de Dieu est tout proche : convertissez-vous et croyez à l'Évangile». Appel vibrant à la conversion intérieure.",
       pl: "Mk 1, 15: «Bliskie jest królestwo Boże. Nawracajcie się i wierzcie w Ewangelię!». Szczere pragnienie codziennego nawrócenia.",
       de: "Mk 1, 15: «Das Reich Gottes ist nahe. Kehrt um und glaubt an das Evangelium!». Herzensumkehr und Vertrauen auf das Wort Gottes.",
-      tl: "Mc 1:15: «Malapit na ang kaharian ng Diyos; magsisi kayo at maniwala sa Ebanghelyo». Taos-pusong pagnanais ng patuloy na pagbabalik-loob."
+      tl: "Mc 1:15: «Malapit na ang kaharian ng Diyos; magsisi kayo at maniwala sa Ebanghelyo». Taos-pusong pagnanais ng patuloy na pagbabalik-loob.",
+      hr: "Mk 1, 15: «Približilo se kraljevstvo Božje! Obratite se i vjerujte evanđelju!». Iskrena želja za trajnim obraćenjem srca.",
+      id: "Mrk 1:15: «Kerajaan Allah sudah dekat. Bertobatlah dan percayalah kepada Injil!». Kerinduan tulus akan pertobatan hati setiap hari.",
+      vi: "Mc 1, 15: «Triều Đại Thiên Chúa đã đến gần. Anh em hãy sám hối và tin vào Tin Mừng». Lòng khao khát hoán cải tâm hồn mỗi ngày.",
+      ko: "마르 1,15: «하느님의 나라가 가까이 왔다. 회개하고 복음을 믿어라». 날마다 마음을 돌이키고자 하는 진실한 갈망.",
+      ml: "മർക്കോ 1:15: «ദൈവരാജ്യം സമീപിച്ചിരിക്കുന്നു; അനുതപിച്ച് സുവിശേഷത്തിൽ വിശ്വസിക്കുവിൻ». അനുദിന മാനസാന്തരത്തിനായുള്ള ആത്മാർത്ഥമായ ആഗ്രഹം.",
+      sw: "Mk 1:15: «Ufalme wa Mungu umekaribia; tubuni na kuiamini Injili». Nia ya kweli ya uongofu wa moyo kila siku.",
+      ht: "Mak 1:15: «Wayòm Bondye a toupre; tounen vin jwenn Bondye epi kwè nan Bòn Nouvèl la». Dezi sensè pou konvèsyon kè chak jou."
     },
     {
       es: "Mt 17, 2: «Su rostro resplandeció como el sol y sus vestiduras se volvieron blancas como la luz». Anhelo profundo de santidad y contemplación.",
@@ -470,7 +820,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Mt 17, 2 : «Son visage resplendit comme le soleil, et ses vêtements devinrent blancs comme la lumière». Désir profond de sainteté.",
       pl: "Mt 17, 2: «Twarz Jego zajaśniała jak słońce, odzienie zaś stało się białe jak światło». Głębokie pragnienie świętości i kontemplacji.",
       de: "Mt 17, 2: «Sein Gesicht leuchtete wie die Sonne und seine Kleider wurden weiß wie das Licht». Sehnsucht nach Heiligkeit und Gebet.",
-      tl: "Mt 17:2: «Nagliwanag ang kanyang mukha tulad ng araw, at naging kasingputi ng liwanag ang kanyang kasuotan». Malalim na pagnanais sa kabanalan."
+      tl: "Mt 17:2: «Nagliwanag ang kanyang mukha tulad ng araw, at naging kasingputi ng liwanag ang kanyang kasuotan». Malalim na pagnanais sa kabanalan.",
+      hr: "Mt 17, 2: «Lice mu zasja kao sunce, a haljine mu postadoše bijele kao svjetlost». Duboka čežnja za svetošću i kontemplacijom.",
+      id: "Mat 17:2: «Wajah-Nya bercahaya seperti matahari dan pakaian-Nya menjadi putih bersinar seperti terang». Kerinduan mendalam akan kekudusan.",
+      vi: "Mt 17, 2: «Dung nhan Người chói lọi như mặt trời, và y phục Người trở nên trắng tinh như ánh sáng». Niềm khao khát sâu xa sự thánh thiện và chiêm niệm.",
+      ko: "마태 17,2: «그분의 얼굴은 해처럼 빛나고 그분의 겉옷은 빛처럼 하얘졌다». 거룩함과 관상 기도를 향한 깊은 열망.",
+      ml: "മത്താ 17:2: «അവിടുത്തെ മുഖം സൂര്യനെപ്പോലെ പ്രകാശിച്ചു; വസ്ത്രങ്ങൾ പ്രകാശം പോലെ വെളുത്തു». വിശുദ്ധിക്കും ധ്യാനപ്രാർത്ഥനയ്ക്കുമുള്ള ആഴമായ ദാഹം.",
+      sw: "Mt 17:2: «Uso wake ukang'aa kama jua, mavazi yake yakawa meupe kama nuru». Shauku kubwa ya utakatifu na sala ya kutafakari.",
+      ht: "Mat 17:2: «Figi l klere tankou solèy la, rad li vin blan tankou limyè». Dezi pwofon pou sentete ak lapriyè kontanplatif."
     },
     {
       es: "Lc 22, 19: «Esto es mi cuerpo, que por vosotros es dado; haced esto en memoria mía». Adoración reverente y gratitud por la Sagrada Eucaristía.",
@@ -480,7 +837,14 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       fr: "Lc 22, 19 : «Ceci est mon corps, donné pour vous ; faites cela en mémoire de moi». Adoration fervente de la Sainte Eucharistie.",
       pl: "Łk 22, 19: «To jest Ciało moje, które za was będzie wydane; to czyńcie na moją pamiątkę!». Pełna czci adoracja Najświętszego Sakramentu.",
       de: "Lk 22, 19: «Das ist mein Leib, der für euch hingegeben wird; tut dies zu meinem Gedächtnis!». Ehrfürchtige Anbetung des heiligsten Sakraments.",
-      tl: "Lc 22:19: «Ito ang aking katawan na ibinibigay para sa inyo; gawin ninyo ito bilang pag-alaala sa akin». Magalang na pagsamba sa Banal na Eukaristiya."
+      tl: "Lc 22:19: «Ito ang aking katawan na ibinibigay para sa inyo; gawin ninyo ito bilang pag-alaala sa akin». Magalang na pagsamba sa Banal na Eukaristiya.",
+      hr: "Lk 22, 19: «Ovo je tijelo moje koje se za vas predaje. Ovo činite meni na spomen». Pobožno klanjanje i zahvalnost za Presvetu Euharistiju.",
+      id: "Luk 22:19: «Inilah tubuh-Ku yang diserahkan bagi kamu; perbuatlah ini menjadi peringatan akan Aku». Sembah sujud penuh syukur atas Ekaristi Kudus.",
+      vi: "Lc 22, 19: «Đây là mình Thầy, hiến tế vì anh em. Anh em hãy làm việc này, mà tưởng nhớ đến Thầy». Lòng tôn thờ và tạ ơn Bí tích Thánh Thể.",
+      ko: "루카 22,19: «이는 너희를 위하여 내어 주는 내 몸이다. 너희는 나를 기억하여 이를 행하여라». 지극히 거룩한 성체성사에 대한 경건한 흠숭과 감사.",
+      ml: "ലൂക്കാ 22:19: «ഇത് നിങ്ങൾക്കുവേണ്ടി നൽകപ്പെടുന്ന എന്റെ ശരീരമാണ്; എന്റെ ഓർമ്മയ്ക്കായി ഇതു ചെയ്യുവിൻ». പരിശുദ്ധ കുർബാനയോടുള്ള ഭക്തിപൂർണ്ണമായ ആരാധനയും നന്ദിയും.",
+      sw: "Lk 22:19: «Huu ndio mwili wangu unaotolewa kwa ajili yenu; fanyeni hivi kwa ukumbusho wangu». Kuabudu na kushukuru kwa ajili ya Ekaristi Takatifu.",
+      ht: "Lik 22:19: «Sa a se kò mwen ki bay pou nou an; fè sa pou nou chonje m». Adorasyon ak rekonesans pou Sen Ekaristi a."
     }
   ]
 };

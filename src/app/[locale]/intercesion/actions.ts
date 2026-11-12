@@ -4,11 +4,12 @@ import { headers } from 'next/headers';
 import { supabaseAdmin } from '@/lib/supabase/server';
 import { 
   validateIntention, 
+  normalizeAndCheck,
   checkServerSemanticModeration,
   LOCALIZED_MODERATION_WARNINGS 
 } from '@/lib/moderation';
 import { checkRateLimit, getClientIp, getRateLimitMessage } from '@/lib/rateLimit';
-import { validateIntentionInput } from '@/lib/security';
+import { sanitizeText, validateIntentionInput } from '@/lib/security';
 
 export interface GlobalCauseItem {
   id: string;
@@ -697,13 +698,13 @@ export async function createClosedCircleAction(input: {
   const { cleanTitle, cleanDescription, cleanCategory, cleanUserToken } = schemaValidation;
 
   // Moderación estricta NLP
-  const modTitle = validateIntention(cleanTitle, locale);
-  if (!modTitle.isValid) {
-    return { success: false, error: warningMessage };
+  const modResult = validateIntention(cleanTitle, cleanDescription, locale);
+  if (!modResult.isValid) {
+    return { success: false, error: modResult.localizedMessage || warningMessage };
   }
 
-  const modDesc = validateIntention(cleanDescription, locale);
-  if (!modDesc.isValid) {
+  const rawAuthor = input.author ? sanitizeText(input.author, 60) : '';
+  if (rawAuthor && !normalizeAndCheck(rawAuthor, locale).isValid) {
     return { success: false, error: warningMessage };
   }
 
@@ -715,7 +716,7 @@ export async function createClosedCircleAction(input: {
   }
 
   try {
-    const authorName = input.author && input.author.trim() ? input.author.trim() : null;
+    const authorName = rawAuthor || null;
     const transJson: Record<string, unknown> = {};
     if (authorName) {
       transJson.participants = [{ name: authorName, role: 'fundador', at: new Date().toISOString() }];
@@ -766,6 +767,17 @@ export async function joinPrayerCommitAction(input: {
   const { id, type } = input;
   if (!id) return { success: false, error: 'ID requerido' };
 
+  try {
+    const headersList = await headers();
+    const ip = getClientIp(headersList);
+    const limit = checkRateLimit(ip, 'join_prayer_commit', 30, 60);
+    if (!limit.allowed) {
+      return { success: false, error: getRateLimitMessage('es') };
+    }
+  } catch {
+    // Si falla lectura de headers, continuar de forma segura
+  }
+
   if (id.startsWith('global-cause-')) {
     // Para los fallbacks estáticos, responder con éxito local simulado
     return { success: true, newPrayersCount: 2855, newCandlesCount: 1741 };
@@ -791,16 +803,22 @@ export async function joinPrayerCommitAction(input: {
     };
 
     if (input.participant_name && input.participant_name.trim()) {
-      const pName = input.participant_name.trim();
-      const pRole = input.participant_role ? input.participant_role.trim() : undefined;
-      const existingTrans = (current.translations_json && typeof current.translations_json === 'object')
-        ? { ...(current.translations_json as Record<string, unknown>) }
-        : {};
-      const currentParticipants = Array.isArray(existingTrans.participants)
-        ? [...existingTrans.participants]
-        : [];
-      currentParticipants.push({ name: pName, role: pRole, at: new Date().toISOString() });
-      updates.translations_json = { ...existingTrans, participants: currentParticipants };
+      const pName = sanitizeText(input.participant_name, 60);
+      const pRole = input.participant_role ? sanitizeText(input.participant_role, 40) : undefined;
+      if (
+        pName &&
+        normalizeAndCheck(pName, 'es').isValid &&
+        (!pRole || normalizeAndCheck(pRole, 'es').isValid)
+      ) {
+        const existingTrans = (current.translations_json && typeof current.translations_json === 'object')
+          ? { ...(current.translations_json as Record<string, unknown>) }
+          : {};
+        const currentParticipants = Array.isArray(existingTrans.participants)
+          ? [...existingTrans.participants]
+          : [];
+        currentParticipants.push({ name: pName, role: pRole, at: new Date().toISOString() });
+        updates.translations_json = { ...existingTrans, participants: currentParticipants };
+      }
     }
 
     const { error: updateError } = await supabaseAdmin
@@ -858,6 +876,13 @@ export async function declareGraceGrantedAction(
   }
 
   try {
+    const headersList = await headers();
+    const ip = getClientIp(headersList);
+    const limit = checkRateLimit(ip, 'declare_grace', 10, 60);
+    if (!limit.allowed) {
+      return { success: false, error: getRateLimitMessage('es') };
+    }
+
     const { data: current, error: getError } = await supabaseAdmin
       .from('intentions')
       .select('id, translations_json, category_key, user_token')
