@@ -21,6 +21,8 @@ export interface SaintRecord {
   feast_date: string // Formato 'MM-DD'
   category: SaintCategory | string
   image_url?: string | null
+  is_published?: boolean
+  curation_status?: 'published' | 'pending_review' | 'needs_correction'
   // Relación con traducciones estrictamente filtrada
   saints_translations: SaintTranslationRecord[]
   // Campos traducidos para el idioma activo (compatibilidad)
@@ -321,14 +323,24 @@ const KNOWN_SAINT_NAMES: Record<string, Record<string, string>> = {
     id: 'Padre Pio', sw: 'Padre Pio', hr: 'Otac Pio', ht: 'Pè Pyo'
   },
   'Nuestra Señora del Socorro': {
-    en: 'Our Lady of Perpetual Help', pt: 'Nossa Senhora do Perpétuo Socorro', it: 'Nostra Signora del Perpetuo Soccorso', fr: 'Notre-Dame du Perpétuel Secours', pl: 'Matka Boża Nieustającej Pomocy',
-    de: 'Unsere Liebe Frau von der Immerwährenden Hilfe', tl: 'Ina ng Laging Saklolo', ko: '도움의 성모', vi: 'Đức Mẹ Hằng Cứu Giúp', ml: 'നിത്യസഹായ മാതാവ്',
-    id: 'Bunda Maria Penolong Abadi', sw: 'Bikira Maria wa Msaada', hr: 'Majka Božja od Neprestane Pomoći', ht: 'Nòtredam de Sekou'
+    en: 'Our Lady of Socorro', pt: 'Nossa Senhora do Socorro', it: 'Nostra Signora del Soccorso', fr: 'Notre-Dame du Secours', pl: 'Matka Boża z Socorro',
+    de: 'Unsere Liebe Frau vom Socorro', tl: 'Mahal na Birhen ng Socorro', ko: '도움의 성모 마리아 (소코로)', vi: 'Đức Mẹ Phù Hộ (Socorro)', ml: 'സഹായ മാതാവ് (സൊക്കോറോ)',
+    id: 'Bunda Maria Penolong (Socorro)', sw: 'Bikira Maria wa Msaada (Socorro)', hr: 'Gospa od Pomoći (Socorro)', ht: 'Nòtre-Dam de Sekou (Socorro)'
   },
   'Virgen del Socorro': {
-    en: 'Our Lady of Perpetual Help', pt: 'Nossa Senhora do Perpétuo Socorro', it: 'Nostra Signora del Perpetuo Soccorso', fr: 'Notre-Dame du Perpétuel Secours', pl: 'Matka Boża Nieustającej Pomocy',
-    de: 'Unsere Liebe Frau von der Immerwährenden Hilfe', tl: 'Ina ng Laging Saklolo', ko: '도움의 성모', vi: 'Đức Mẹ Hằng Cứu Giúp', ml: 'നിത്യസഹായ മാതാവ്',
-    id: 'Bunda Maria Penolong Abadi', sw: 'Bikira Maria wa Msaada', hr: 'Gospa od Neprestane Pomoći', ht: 'Nòtredam de Sekou'
+    en: 'Our Lady of Socorro', pt: 'Nossa Senhora do Socorro', it: 'Nostra Signora del Soccorso', fr: 'Notre-Dame du Secours', pl: 'Matka Boża z Socorro',
+    de: 'Unsere Liebe Frau vom Socorro', tl: 'Mahal na Birhen ng Socorro', ko: '도움의 성모 마리아 (소코로)', vi: 'Đức Mẹ Phù Hộ (Socorro)', ml: 'സഹായ മാതാവ് (സൊക്കോറോ)',
+    id: 'Bunda Maria Penolong (Socorro)', sw: 'Bikira Maria wa Msaada (Socorro)', hr: 'Gospa od Pomoći (Socorro)', ht: 'Nòtre-Dam de Sekou (Socorro)'
+  },
+  'Santa Francisca Javier Cabrini': {
+    en: 'Saint Frances Xavier Cabrini', pt: 'Santa Francisca Xavier Cabrini', it: 'Santa Francesca Saverio Cabrini', fr: 'Sainte Françoise-Xavière Cabrini', pl: 'Święta Franciszka Ksawera Cabrini',
+    de: 'Hl. Franziska Xaveria Cabrini', tl: 'Santa Francisca Javier Cabrini', ko: '성녀 프란치스카 하비에르 카브리니', vi: 'Thánh Francisca Xavier Cabrini', ml: 'വിശുദ്ധ ഫ്രാൻസിസ്ക സേവ്യർ കബ്രിനി',
+    id: 'Santa Fransiska Xaveria Cabrini', sw: 'Mtakatifu Fransiska Ksaveri Cabrini', hr: 'Sveta Franciska Ksavera Cabrini', ht: 'Sent Fransiska Zavye Kabrini'
+  },
+  'Santa Francisca Javiera Cabrini': {
+    en: 'Saint Frances Xavier Cabrini', pt: 'Santa Francisca Xavier Cabrini', it: 'Santa Francesca Saverio Cabrini', fr: 'Sainte Françoise-Xavière Cabrini', pl: 'Święta Franciszka Ksawera Cabrini',
+    de: 'Hl. Franziska Xaveria Cabrini', tl: 'Santa Francisca Javier Cabrini', ko: '성녀 프란치스카 하비에르 카브리니', vi: 'Thánh Francisca Xavier Cabrini', ml: 'വിശുദ്ധ ഫ്രാൻസിസ്ക സേവ്യർ കബ്രിനി',
+    id: 'Santa Fransiska Xaveria Cabrini', sw: 'Mtakatifu Fransiska Ksaveri Cabrini', hr: 'Sveta Franciska Ksavera Cabrini', ht: 'Sent Fransiska Zavye Kabrini'
   },
   'Nuestra Señora del Perpetuo Socorro': {
     en: 'Our Lady of Perpetual Help', pt: 'Nossa Senhora do Perpétuo Socorro', it: 'Nostra Signora del Perpetuo Soccorso', fr: 'Notre-Dame du Perpétuel Secours', pl: 'Matka Boża Nieustającej Pomocy',
@@ -900,9 +912,11 @@ ayúdanos a orar sin desmayar, a confiar plenamente en Dios y a encontrar la paz
     feast_date: '11-13',
     category: 'mariana',
     image_url: '/images/marian_default.jpg',
+    is_published: true,
+    curation_status: 'published',
     title: 'Nuestra Señora del Socorro',
-    biography: 'Advocación mariana multisecular que invoca a la Santísima Virgen María como auxilio incesante y socorro maternal en las tribulaciones corporales y espirituales de los fieles.',
-    patronage: 'Patrona del amparo celestial en la angustia, alivio de las aflicciones y socorro perpetuo de los cristianos.',
+    biography: 'Advocación mariana multisecular que invoca a la Santísima Virgen María como auxilio incesante y socorro maternal en las tribulaciones corporales y espirituales de los fieles. Patrona de Valencia y Venezuela.',
+    patronage: 'Patrona de Valencia (Venezuela) y del amparo celestial en la angustia, alivio de las aflicciones y socorro perpetuo de los cristianos.',
     prayer: `Virgen del Socorro, Madre bondadosa y consuelo inagotable:
 Bajo tu amparo maternal nos acogemos en nuestras tribulaciones y necesidades cotidianas.
 No desoigas las súplicas que te dirigimos con fe humilde,
@@ -913,13 +927,231 @@ Madre del Socorro, extiende tus manos protectoras sobre nosotros hoy y en la hor
       {
         language_code: 'es',
         title: 'Nuestra Señora del Socorro',
-        biography: 'Advocación mariana multisecular que invoca a la Santísima Virgen María como auxilio incesante y socorro maternal en las tribulaciones corporales y espirituales de los fieles.',
-        patronage: 'Patrona del amparo celestial en la angustia, alivio de las aflicciones y socorro perpetuo de los cristianos.',
-        prayer: `Virgen del Socorro, Madre bondadosa y consuelo inagotable:
-Bajo tu amparo maternal nos acogemos en nuestras tribulaciones y necesidades cotidianas.
-No desoigas las súplicas que te dirigimos con fe humilde,
-antes bien, líbranos de todo peligro del alma y del cuerpo.
-Madre del Socorro, extiende tus manos protectoras sobre nosotros hoy y en la hora de nuestra muerte. Amén.`
+        biography: 'Advocación mariana multisecular que invoca a la Santísima Virgen María como auxilio incesante y socorro maternal en las tribulaciones corporales y espirituales de los fieles. Patrona de Valencia y Venezuela.',
+        patronage: 'Patrona de Valencia (Venezuela) y del amparo celestial en la angustia, alivio de las aflicciones.',
+        prayer: `Virgen del Socorro, Madre bondadosa y consuelo inagotable: bajo tu amparo maternal nos acogemos en nuestras tribulaciones. Amén.`
+      },
+      {
+        language_code: 'en',
+        title: 'Our Lady of Socorro',
+        biography: 'Ancient Marian devotion invoking the Blessed Virgin Mary as perpetual help and maternal solace in spiritual and physical trials. Patroness of Valencia (Venezuela).',
+        patronage: 'Patroness of Valencia (Venezuela) and celestial refuge in distress.',
+        prayer: `Virgin of Socorro, gentle Mother and inexhaustible solace: beneath your maternal protection we seek refuge. Amen.`
+      },
+      {
+        language_code: 'pt',
+        title: 'Nossa Senhora do Socorro',
+        biography: 'Devoção mariana multissecular invocando a Virgem Maria como auxílio constante e amparo maternal nas tribulações. Padroeira de Valência (Venezuela).',
+        patronage: 'Padroeira de Valência (Venezuela) e refúgio nas aflições.',
+        prayer: `Virgem do Socorro, Mãe compassiva e inesgotável consolo: sob a vossa proteção maternal nos acolhemos. Amém.`
+      },
+      {
+        language_code: 'it',
+        title: 'Nostra Signora del Soccorso',
+        biography: 'Antica devozione mariana che invoca la Beata Vergine Maria come sollievo materno nelle tribolazioni. Patrona di Valencia (Venezuela).',
+        patronage: 'Patrona di Valencia (Venezuela) e conforto nelle prove della vita.',
+        prayer: `Vergine del Soccorso, Madre pietosa e conforto inesauribile: sotto la tua protezione materna cerchiamo rifugio. Amen.`
+      },
+      {
+        language_code: 'fr',
+        title: 'Notre-Dame du Secours',
+        biography: 'Dévotion mariale vénérée au Venezuela (Patronne de Valence) et dans toute l’Église comme secours maternel incessant dans les peines.',
+        patronage: 'Patronne de Valence (Venezuela) et protectrice dans les épreuves.',
+        prayer: `Vierge du Secours, Mère bienveillante et consolation inépuisable: sous ta protection maternelle, nous cherchons refuge. Amen.`
+      },
+      {
+        language_code: 'pl',
+        title: 'Matka Boża z Socorro',
+        biography: 'Głęboka maryjna tradycja wzywająca Maryję jako ucieczkę i nieustanną pomoc w utrapieniach. Patronka Walencji (Wenezuela).',
+        patronage: 'Patronka Walencji (Wenezuela) oraz orędowniczka w utrapieniach.',
+        prayer: `Dziewico z Socorro, łaskawa Matko i niewyczerpana pociecho: pod Twoją matczyną opiekę uciekamy się. Amen.`
+      },
+      {
+        language_code: 'de',
+        title: 'Unsere Liebe Frau vom Socorro',
+        biography: 'Jahrhundertealte marianische Andacht, Zuflucht und Trost der Bedrängten. Patronin von Valencia (Venezuela).',
+        patronage: 'Patronin von Valencia (Venezuela) und Trösterin der Betrübten.',
+        prayer: `Jungfrau vom Socorro, gütige Mutter und unerschöpflicher Trost: unter deinen Schutz flüchten wir. Amen.`
+      },
+      {
+        language_code: 'tl',
+        title: 'Mahal na Birhen ng Socorro',
+        biography: 'Debosyong mariano na tumatawag sa Mahal na Birheng Maria bilang laging saklolo sa mga pagsubok. Patrona ng Valencia (Venezuela).',
+        patronage: 'Patrona ng Valencia (Venezuela) at tagapagtanggol sa mga kapighatian.',
+        prayer: `Birhen ng Saklolo, Maawaing Ina: sa ilalim ng iyong inang pagkalinga kami ay nagpapakupkop. Amen.`
+      },
+      {
+        language_code: 'ko',
+        title: '도움의 성모 마리아 (소코로)',
+        biography: '베네수엘라 발렌시아의 수호성인이자 고난 중에 끊임없이 도움을 주시는 어머니로 공경받는 성모 마리아.',
+        patronage: '베네수엘라 발렌시아의 수호성인, 고통 속의 보호자.',
+        prayer: `소코로의 성모 마리아님, 자애로우신 어머니이시며 마르지 않는 위로이시여: 저희를 돌보아 주소서. 아멘.`
+      },
+      {
+        language_code: 'vi',
+        title: 'Đức Mẹ Phù Hộ (Socorro)',
+        biography: 'Tước hiệu tôn kính Đức Mẹ tại Venezuela (Bổn mạng Valencia) như nguồn ơn phù giúp không ngừng trong mọi gian nan.',
+        patronage: 'Quan thầy thành Valencia (Venezuela) và Đấng phù trợ trong gian truân.',
+        prayer: `Lạy Đức Mẹ Phù Hộ Socorro, Mẹ nhân ái và niềm an ủi khôn cùng: xin chở che chúng con. Amen.`
+      },
+      {
+        language_code: 'ml',
+        title: 'സഹായ മാതാവ് (സൊക്കോറോ)',
+        biography: 'വെനസ്വേലയിലെ വലൻസിയയുടെ മധ്യസ്ഥയും ആഗോള സഭയിൽ സകല സങ്കടങ്ങളിലും ആശ്രയവുമായ മാതാവ്.',
+        patronage: 'വലൻസിയയുടെ മധ്യസ്ഥ, ക്ലേശങ്ങളിലെ സംരക്ഷക.',
+        prayer: `സഹായ മാതാവേ, കാരുണ്യമുള്ള അമ്മേ, അങ്ങയുടെ മാതൃസംരക്ഷണയിൽ ഞങ്ങൾ അഭയം തേടുന്നു. ആമേൻ.`
+      },
+      {
+        language_code: 'id',
+        title: 'Bunda Maria Penolong (Socorro)',
+        biography: 'Devosi Maria di Venezuela (Pelindung Valencia) sebagai penolong abadi dalam segala pencobaan hidup.',
+        patronage: 'Pelindung Valencia (Venezuela) dan penolong saat duka nestapa.',
+        prayer: `Bunda Maria Penolong Socorro, Bunda yang berbelas kasih: lindungilah kami selalu. Amin.`
+      },
+      {
+        language_code: 'sw',
+        title: 'Bikira Maria wa Msaada (Socorro)',
+        biography: 'Ibada ya Bikira Maria Venezuela (Msimamizi wa Valencia) kama kimbilio la daima katika mateso na dhiki.',
+        patronage: 'Msimamizi wa Valencia (Venezuela) na mlinzi wa wanyonge.',
+        prayer: `Bikira Maria wa Msaada, Mama mwema na faraja: chini ya ulinzi wako tunakimbilia. Amina.`
+      },
+      {
+        language_code: 'hr',
+        title: 'Gospa od Pomoći (Socorro)',
+        biography: 'Marijansko štovanje u Venezueli (Zaštitnica Valencije) kao majčinska pomoć u svim nevoljama.',
+        patronage: 'Zaštitnica Valencije (Venezuela) i zagovornica u tjeskobama.',
+        prayer: `Djevice od Pomoći, premila Majko: pod tvoju majčinsku zaštitu utječemo se. Amen.`
+      },
+      {
+        language_code: 'ht',
+        title: 'Nòtre-Dam de Sekou (Socorro)',
+        biography: 'Devosyon pou Manman Mari nan Venezyela (Patwòn Valencia) kòm sekou san rete nan tout tribilasyon.',
+        patronage: 'Patwòn Valencia (Venezyela) ak pwotektè devan tout traka.',
+        prayer: `Vyèj Sekou, Manman plen bonte: anba pwoteksyon ou nou jwenn refij. Amèn.`
+      }
+    ]
+  },
+  {
+    id: 's-cabrini',
+    canonical_name: 'Santa Francisca Javier Cabrini',
+    feast_date: '11-13',
+    category: 'contemporaneo',
+    image_url: '/images/saint_default.jpg',
+    is_published: true,
+    curation_status: 'published',
+    title: 'Santa Francisca Javier Cabrini',
+    biography: 'Primera ciudadana estadounidense canonizada. Fundadora de las Misioneras del Sagrado Corazón de Jesús, cruzó los mares para edificar hospitales, escuelas y asilos protegiendo a millones de inmigrantes.',
+    patronage: 'Patrona universal de los inmigrantes, refugiados y administradores hospitalarios.',
+    prayer: `Santa Francisca Javier Cabrini, corazón misionero sin fronteras:
+tú que cruzaste océanos para abrazar a los desamparados y consolar a los migrantes lejos de su patria,
+infunde en nuestras comunidades el don de la acogida fraterna y el celo del Sagrado Corazón de Jesús.
+Protege a las familias que caminan buscando un futuro digno y alcánzanos la perseverancia en la caridad. Por Jesucristo Nuestro Señor. Amén.`,
+    language_code: 'es',
+    saints_translations: [
+      {
+        language_code: 'es',
+        title: 'Santa Francisca Javier Cabrini',
+        biography: 'Primera ciudadana estadounidense canonizada. Fundadora de las Misioneras del Sagrado Corazón de Jesús, cruzó los mares para edificar hospitales, escuelas y asilos protegiendo a millones de inmigrantes.',
+        patronage: 'Patrona universal de los inmigrantes, refugiados y administradores hospitalarios.',
+        prayer: `Santa Francisca Javier Cabrini, corazón misionero sin fronteras: protege a las familias migrantes y alcánzanos perseverancia en la caridad. Amén.`
+      },
+      {
+        language_code: 'en',
+        title: 'Saint Frances Xavier Cabrini',
+        biography: 'First naturalized American citizen to be canonized. Foundress of the Missionary Sisters of the Sacred Heart of Jesus, establishing schools and hospitals for impoverished immigrants.',
+        patronage: 'Universal patroness of immigrants, refugees, and hospital administrators.',
+        prayer: `Saint Frances Xavier Cabrini, missionary heart without borders: protect migrant families and grant us perseverance in Christian charity. Amen.`
+      },
+      {
+        language_code: 'pt',
+        title: 'Santa Francisca Xavier Cabrini',
+        biography: 'Primeira cidadã dos Estados Unidos canonizada. Fundadora das Missionárias do Sagrado Coração de Jesus, dedicou sua vida aos imigrantes desamparados.',
+        patronage: 'Padroeira universal dos imigrantes, refugiados e administradores de hospitais.',
+        prayer: `Santa Francisca Xavier Cabrini: acolhei os migrantes e infundi em nossas famílias o amor do Sagrado Coração de Jesus. Amém.`
+      },
+      {
+        language_code: 'it',
+        title: 'Santa Francesca Saverio Cabrini',
+        biography: 'Madre dei migranti e prima cittadina statunitense canonizzata. Fondatrice delle Missionarie del Sacro Cuore di Gesù, edificò scuole e ospedali per i lavoratori poveri.',
+        patronage: 'Patrona universale degli emigranti e dei rifugiati.',
+        prayer: `O Santa Francesca Saverio Cabrini: guida i nostri passi sulla via dell'accoglienza e proteggi i migranti. Amen.`
+      },
+      {
+        language_code: 'fr',
+        title: 'Sainte Françoise-Xavière Cabrini',
+        biography: 'Première sainte citoyenne américaine. Fondatrice des Missionnaires du Sacré-Cœur de Jésus, bâtissant des institutions d’accueil pour les immigrés.',
+        patronage: 'Patronne universelle des immigrés, réfugiés et administrateurs d’hôpitaux.',
+        prayer: `Sainte Françoise-Xavière Cabrini: veille sur les familles exilées et répands la charité du Christ. Amen.`
+      },
+      {
+        language_code: 'pl',
+        title: 'Święta Franciszka Ksawera Cabrini',
+        biography: 'Pierwsza kanonizowana obywatelka USA. Założycielka Misjonarek Najświętszego Serca Jezusowego, niosąca ocalenie milionom ubogich imigrantów.',
+        patronage: 'Patronka imigrantów, uchodźców i pracowników służby zdrowia.',
+        prayer: `Święta Franciszko Ksawero Cabrini: uproś nam serca otwarte na potrzebujących i ufające Najświętszemu Sercu Jezusa. Amen.`
+      },
+      {
+        language_code: 'de',
+        title: 'Hl. Franziska Xaveria Cabrini',
+        biography: 'Erste heiliggesprochene US-Bürgerin. Gründerin der Herz-Jesu-Missionarinnen, unermüdliche Fürsorgerin der heimatlosen Einwanderer.',
+        patronage: 'Universalpatronin der Auswanderer, Flüchtlinge und Krankenhausleiter.',
+        prayer: `Heilige Franziska Xaveria Cabrini: erflehe uns die Gnade christlicher Nächstenliebe und Zuflucht im Heiligsten Herzen Jesu. Amen.`
+      },
+      {
+        language_code: 'tl',
+        title: 'Santa Francisca Javier Cabrini',
+        biography: 'Unang mamamayang Amerikano na nakanonisa. Tagapagtatag ng mga Misyonera ng Banal na Puso ni Hesus, naglingkod nang tapat sa mga migrante.',
+        patronage: 'Pandaigdigang patrona ng mga migrante, refugee at ospital.',
+        prayer: `Santa Francisca Javier Cabrini: ipanalangin mo ang mga pamilyang nangingibang-bayan para sa kapayapaan at pag-asa. Amen.`
+      },
+      {
+        language_code: 'ko',
+        title: '성녀 프란치스카 하비에르 카브리니',
+        biography: '미국 시민권자 최초의 시성인. 예수 성심 전교 수녀회 창설자로서 이민자들과 가난한 이들을 위해 헌신함.',
+        patronage: '이민자, 난민, 병원 행정가의 보편적 수호성인.',
+        prayer: `성녀 프란치스카 하비에르 카브리니: 소외된 이웃들에게 자비를 베풀게 하소서. 아멘.`
+      },
+      {
+        language_code: 'vi',
+        title: 'Thánh Francisca Xavier Cabrini',
+        biography: 'Công dân Hoa Kỳ đầu tiên được tuyên thánh. Đấng sáng lập Dòng Nữ Tu Thừa Sai Thánh Tâm Chúa Giêsu, phục vụ người di cư.',
+        patronage: 'Quan thầy người di cư, người tị nạn và các nhà quản lý y tế.',
+        prayer: `Lạy Thánh Francisca Xavier Cabrini: xin nâng đỡ những người đang tha hương cầu thực trong bình an của Chúa. Amen.`
+      },
+      {
+        language_code: 'ml',
+        title: 'വിശുദ്ധ ഫ്രാൻസിസ്ക സേവ്യർ കബ്രിനി',
+        biography: 'വിശുദ്ധ പദവിയിലെത്തിയ ആദ്യത്തെ അമേരിക്കൻ പൗര. ഈശോയുടെ തിരുഹൃദയ മിഷനറിമാരുടെ സ്ഥാപകയും കുടിയേറ്റക്കാരുടെ അമ്മയും.',
+        patronage: 'കുടിയേറ്റക്കാരുടെയും അഭയാർത്ഥികളുടെയും മധ്യസ്ഥ.',
+        prayer: `വിശുദ്ധ ഫ്രാൻസിസ്ക കബ്രിനി: നാടുവിട്ടുപോകുന്ന പ്രവാസികളെ കാത്തുകൊള്ളണമേ. ആമേൻ.`
+      },
+      {
+        language_code: 'id',
+        title: 'Santa Fransiska Xaveria Cabrini',
+        biography: 'Warga negara AS pertama yang dikanonisasi. Pendiri Misionaris Hati Kudus Yesus, pelindung dan penolong kaum migran.',
+        patronage: 'Pelindung para migran, pengungsi, dan pengelola rumah sakit.',
+        prayer: `Santa Fransiska Xaveria Cabrini: doakanlah mereka yang merantau demi penghidupan yang bermartabat. Amin.`
+      },
+      {
+        language_code: 'sw',
+        title: 'Mtakatifu Fransiska Ksaveri Cabrini',
+        biography: 'Mwananchi wa kwanza wa Marekani kutangazwa mtakatifu. Mwanzilishi wa Masista Wamisionari wa Moyo Mtakatifu wa Yesu.',
+        patronage: 'Msimamizi wa wahamiaji, wakimbizi na hospitali.',
+        prayer: `Mtakatifu Fransiska Ksaveri Cabrini: wasaidie wote wanaosafiri kutafuta maisha mazuri. Amina.`
+      },
+      {
+        language_code: 'hr',
+        title: 'Sveta Franciska Ksavera Cabrini',
+        biography: 'Prva kanonizirana građanka SAD-a. Utemeljiteljica Misionarki Presvetoga Srca Isusova, majka stotinama tisuća siromašnih iseljenika.',
+        patronage: 'Opća zaštitnica iseljenika, izbjeglica i bolničkih djelatnika.',
+        prayer: `Sveta Franciska Ksavero Cabrini: izmoli nam milost bratskoga prihvata u Presvetom Srcu Isusovu. Amen.`
+      },
+      {
+        language_code: 'ht',
+        title: 'Sent Fransiska Zavye Kabrini',
+        biography: 'Premye sitwayen ameriken ki kanonize. Li te fonde Misyonè Sakre Kè Jezi pou ede tout imigran ki nan bezwen.',
+        patronage: 'Patwòn inivèsèl tout imigran, refijye ak administratè lopital.',
+        prayer: `Sent Fransiska Zavye Kabrini: pwoteje tout fanmi k ap vwayaje chèche lavi miyò nan Sakre Kè Jezi. Amèn.`
       }
     ]
   },
@@ -1310,26 +1542,27 @@ export function normalizeCanonicalRoot(name: string): string {
 
 /**
  * Deduplicación estricta y canónica de registros del Santoral.
- * Unifica por feast_date ('MM-DD') y por raíz canónica normalizada del nombre.
- * Si ya existe un registro para esa fecha o con la misma raíz canónica, no se agrega un duplicado.
+ * Unifica por ID único y por raíz canónica normalizada del nombre.
+ * PROHIBICIÓN ESTRICTA: Jamás fusionar ni descartar devociones por feast_date ('MM-DD').
+ * Múltiples santos y advocaciones marianas conviven auténticamente en el mismo día del Martirologio Romano.
  */
 export function deduplicateSaintsStrict(saints: SaintRecord[]): SaintRecord[] {
-  const seenDates = new Set<string>()
+  const seenIds = new Set<string>()
   const seenRoots = new Set<string>()
   const result: SaintRecord[] = []
 
   for (const s of saints) {
     if (!s) continue
-    const date = (s.feast_date || '').trim()
+    const id = (s.id || '').trim().toLowerCase()
     const rawName = s.canonical_name || s.title || ''
     const root = normalizeCanonicalRoot(rawName)
 
-    // Si ya existe un registro para esa fecha o con la misma raíz canónica, no se debe agregar un duplicado.
-    if ((date && seenDates.has(date)) || (root && seenRoots.has(root))) {
+    // Si ya existe un registro con el mismo ID o la misma raíz canónica, no se debe agregar un duplicado.
+    if ((id && seenIds.has(id)) || (root && seenRoots.has(root))) {
       continue
     }
 
-    if (date) seenDates.add(date)
+    if (id) seenIds.add(id)
     if (root) seenRoots.add(root)
     result.push(s)
   }
@@ -2981,6 +3214,111 @@ nan men w nou remèt kay nou, travay nou ak repo nou.
 Ou menm ki te koute vwa Bondye an silans epi ki te pwoteje Jezi ak Mari ak yon lanmou dous,
 jwenn pou nou yon kè ki jis, ki renmen travay e ki gen lapè, epi ede fanmi nou yo nan tout bezwen yo.
 Pa Jezikri Seyè nou an. Amèn.`
+  },
+  's-socorro': {
+    es: `Virgen del Socorro, Madre bondadosa y consuelo inagotable:
+Bajo tu amparo maternal nos acogemos en nuestras tribulaciones y necesidades cotidianas.
+No desoigas las súplicas que te dirigimos con fe humilde,
+antes bien, líbranos de todo peligro del alma y del cuerpo.
+Madre del Socorro, extiende tus manos protectoras sobre nosotros hoy y en la hora de nuestra muerte. Amén.`,
+    en: `Virgin of Socorro, gentle Mother and inexhaustible solace:
+Beneath your maternal protection we seek refuge in all our trials and daily needs.
+Do not despise our humble petitions, but deliver us from every danger of soul and body.
+Mother of Help, extend your protective hands over us today and at the hour of our death. Amen.`,
+    pt: `Virgem do Socorro, Mãe compassiva e inesgotável consolo:
+Sob a vossa proteção maternal nos acolhemos em nossas tribulações e necessidades diárias.
+Não desprezeis as humildes súplicas que vos dirigimos, mas livrai-nos de todo perigo da alma e do corpo.
+Mãe do Socorro, estendei vossas mãos protetoras sobre nós hoje e na hora de nossa morte. Amém.`,
+    it: `Vergine del Soccorso, Madre pietosa e conforto inesauribile:
+Sotto la tua protezione materna cerchiamo rifugio in tutte le nostre prove quotidiane.
+Non respingere le nostre umili suppliche, ma liberaci da ogni pericolo dell'anima e del corpo.
+Madre del Soccorso, stendi le tue mani protettrici su di noi oggi e nell'ora della nostra morte. Amen.`,
+    fr: `Vierge du Secours, Mère bienveillante et consolation inépuisable :
+Sous ta protection maternelle, nous cherchons refuge dans nos tribulations et nécessités quotidiennes.
+Ne repousse pas nos humbles prières, mais délivre-nous de tout danger de l'âme et du corps.
+Mère du Secours, étends tes mains protectrices sur nous aujourd'hui et à l'heure de notre mort. Amen.`,
+    pl: `Dziewico z Socorro, łaskawa Matko i niewyczerpana pociecho:
+Pod Twoją matczyną opiekę uciekamy się w naszych codziennych potrzebach i troskach.
+Nie odrzucaj naszych pokornych próśb, lecz wybaw nas od wszelkiego niebezpieczeństwa duszy i ciała.
+Matko Ratunku, wyciągnij nad nami swe opiekuńcze dłonie dziś i w godzinę naszej śmierci. Amen.`,
+    de: `Jungfrau vom Socorro, gütige Mutter und unerschöpflicher Trost:
+Unter deinen mütterlichen Schutz flüchten wir in all unseren Nöten und Sorgen.
+Verschmähe nicht unser demütiges Gebet, sondern erlöse uns von aller Gefahr für Leib und Seele.
+Mutter der Hilfe, breite deine schützenden Hände über uns aus heute und in der Stunde unseres Todes. Amen.`,
+    tl: `Birhen ng Saklolo, Maawaing Ina at walang-sawang kaaliwan:
+Sa ilalim ng iyong inang pagkalinga kami ay nagpapakupkop sa aming mga pagsubok.
+Huwag mong ipagwalang-bahala ang aming mga samo, kundi iligtas mo kami sa lahat ng panganib sa kaluluwa at katawan.
+Ina ng Saklolo, iabot mo ang iyong mapagpalang kamay sa amin ngayon at sa oras ng aming kamatayan. Amen.`,
+    ko: `소코로의 성모 마리아님, 자애로우신 어머니이시며 마르지 않는 위로이시여:
+저희는 온갖 시련과 일상의 궁핍 속에서 어머니의 모성적 보호 아래 피신하나이다.
+비천한 저희의 기도를 외면치 마시고 영육의 모든 위험에서 구하소서.
+도움의 어머니, 오늘과 저희 죽을 때에 보호의 손길을 펴주소서. 아멘.`,
+    vi: `Lạy Đức Mẹ Phù Hộ Socorro, Mẹ nhân ái và niềm an ủi khôn cùng:
+Dưới bóng từ mẫu của Mẹ, chúng con tìm nơi nương náu trong mọi cơn thử thách gian nan.
+Xin đừng chê chối lời chúng con tha thiết nài xin, nhưng cứu chúng con khỏi mọi nguy khốn hồn xác.
+Lạy Mẹ Phù Hộ, xin giang rộng bàn tay chở che chúng con hôm nay và trong giờ lâm tử. Amen.`,
+    ml: `സഹായ മാതാവേ, കാരുണ്യമുള്ള അമ്മേ, വറ്റാത്ത ആശ്വാസമേ:
+ഞങ്ങളുടെ സകല ക്ലേശങ്ങളിലും അങ്ങയുടെ മാതൃസംരക്ഷണയിൽ ഞങ്ങൾ അഭയം തേടുന്നു.
+ഞങ്ങളുടെ എളിയ യാചനകളെ ഉപേക്ഷിക്കാതെ ആത്മശരീരങ്ങളുടെ സകല വിപത്തുകളിൽ നിന്നും ഞങ്ങളെ കാത്തുകൊള്ളണമേ. ആമേൻ.`,
+    id: `Bunda Maria Penolong Socorro, Bunda yang berbelas kasih dan penghiburan tiada henti:
+Di bawah perlindungan keibuan-Mu kami berlindung dalam segala cobaan dan kebutuhan harian kami.
+Janganlah mengabaikan doa-doa kami yang rendah hati, melainkan bebaskanlah kami dari segala bahaya jiwa dan raga.
+Bunda Penolong, ulurkanlah tangan kasih-Mu bagi kami sekarang dan pada waktu ajal kami. Amin.`,
+    sw: `Bikira Maria wa Msaada, Mama mwema na faraja isiyo na kikomo:
+Chini ya ulinzi wako wa kimama tunakimbilia katika dhiki zetu za kila siku.
+Usitupilie mbali maombi yetu duni, bali utuokoe na kila hatari ya roho na mwili.
+Mama wa Msaada, unyooshe mikono yako ya ulinzi juu yetu leo na saa ya kufa kwetu. Amina.`,
+    hr: `Djevice od Pomoći, premila Majko i neiscrpna utjeho:
+Pod tvoju majčinsku zaštitu utječemo se u svim našim svakodnevnim nevoljama i tjeskobama.
+Nemoj odbiti naše ponizne molitve, već nas oslobodi od svake pogibli duše i tijela.
+Majko Pomoći, pruži svoje zaštitničke ruke nad nas danas i na času smrti naše. Amen.`,
+    ht: `Vyèj Sekou, Manman plen bonte ak konsolasyon san limit:
+Anba pwoteksyon manman ou nou jwenn refij nan tout tribilasyon ak bezwen nou chak jou.
+Pa vire do bay lapriyè nou fè ak imilite, men delivre nou anba tout danje nan kò ak nan nanm.
+Manman Sekou, lonje men pwoteksyon ou sou nou jodi a ak nan lè lanmò nou. Amèn.`,
+    la: `Sanctissima Virgo Maria de Succursu, Mater misericordiae et consolatio indeficiens: sub tuum praesidium confugimus in tribulationibus nostris. Libera nos ab omnibus periculis animae et corporis. Per Christum Dominum nostrum. Amen.`
+  },
+  's-cabrini': {
+    es: `Santa Francisca Javier Cabrini, corazón misionero sin fronteras:
+tú que cruzaste océanos para abrazar a los desamparados y consolar a los migrantes lejos de su patria,
+infunde en nuestras comunidades el don de la acogida fraterna y el celo del Sagrado Corazón de Jesús.
+Protege a las familias que caminan buscando un futuro digno y alcánzanos la perseverancia en la caridad. Por Jesucristo Nuestro Señor. Amén.`,
+    en: `Saint Frances Xavier Cabrini, missionary heart without borders:
+you crossed oceans to embrace the destitute and comfort immigrants far from their homeland,
+instill in our communities the grace of fraternal welcome and the burning love of the Sacred Heart of Jesus.
+Protect migrant families seeking dignity and peace, and grant us perseverance in Christian charity. Through Jesus Christ our Lord. Amen.`,
+    pt: `Santa Francisca Xavier Cabrini, coração missionário sem fronteiras:
+vós que cruzastes os mares para acolher os necessitados e consolar os migrantes longe de sua pátria,
+infundi em nossas famílias o espírito de acolhimento fraterno e o amor ardente do Sagrado Coração de Jesus. Amém.`,
+    it: `O Santa Francesca Saverio Cabrini, cuore ardente di carità evangelica:
+tu che hai attraversato gli oceani per soccorrere gli emarginati e confortare i migranti,
+guida i nostri passi sulla via dell'accoglienza e proteggi tutti coloro che sono costretti a lasciare la propria terra. Per Cristo nostro Signore. Amen.`,
+    fr: `Sainte Françoise-Xavière Cabrini, cœur apostolique sans frontières :
+toi qui as traversé les mers pour relever les opprimés et consoler les exilés,
+fais grandir en nous la bienveillance fraternelle et la confiance dans le Cœur Sacré de Jésus. Amen.`,
+    pl: `Święta Franciszko Ksawero Cabrini, niestrudzona apostołko miłości:
+ty, która przebyłaś oceany, by chronić ubogich i wspierać tułaczy z dala od ojczyzny,
+uproś nam serca otwarte na potrzebujących i ufające Najświętszemu Sercu Jezusa. Amen.`,
+    de: `Heilige Franziska Xaveria Cabrini, missionarisches Herz voller Erbarmen:
+Du hast die Meere überquert, um den Schutzlosen beizustehen und Einwanderer zu trösten.
+Erflehe uns die Gnade christlicher Nächstenliebe und Zuflucht im Heiligsten Herzen Jesu. Amen.`,
+    tl: `Santa Francisca Javier Cabrini, pusong misyonero para sa kapwa:
+ipanalangin mo ang mga pamilyang nangingibang-bayan upang magkaroon sila ng ligtas na tahanan at pag-asa sa Banal na Puso ni Hesus. Amen.`,
+    ko: `성녀 프란치스카 하비에르 카브리니, 국경 없는 선교의 어머니시여:
+고향을 떠나 방황하는 이민자들을 품어 안으셨듯, 소외된 이웃들에게 자비를 베풀게 하시고 예수 성심 안에 희망을 찾게 하소서. 아멘.`,
+    vi: `Lạy Thánh Francisca Xavier Cabrini, trái tim thừa sai không biên giới:
+xin nâng đỡ những người đang tha hương cầu thực, gìn giữ gia đình họ trong bình an và sưởi ấm tâm hồn họ bằng Tình Yêu Thánh Tâm Chúa Giêsu. Amen.`,
+    ml: `വിശുദ്ധ ഫ്രാൻസിസ്ക കബ്രിനി, തിരുഹൃദയസ്നേഹത്തിൽ ജ്വലിച്ച അമ്മേ:
+നാടുവിട്ടുപോകുന്ന പ്രവാസികളെയും അഭയാർത്ഥികളെയും കാത്തുകൊള്ളുകയും ഞങ്ങളിൽ സാഹോദര്യസ്നേഹം നിറയ്ക്കുകയും ചെയ്യണമേ. ആമേൻ.`,
+    id: `Santa Fransiska Xaveria Cabrini, teladan kasih tanpa batas:
+doakanlah mereka yang terpaksa meninggalkan tanah air demi penghidupan, dan kuatkanlah hati kami untuk selalu menyambut sesama dalam kasih Hati Kudus Yesus. Amin.`,
+    sw: `Mtakatifu Fransiska Ksaveri Cabrini, moyo wa kimisionari:
+wasaidie wale wote wanaosafiri kutafuta maisha mazuri, ulinde familia zao na uwajaze amani ya Moyo Mtakatifu wa Yesu. Amina.`,
+    hr: `Sveta Franciska Ksavera Cabrini, misionarsko srce bez granica:
+ti koja si tješila prognane i gradila skloništa za siromašne, izmoli nam milost bratskoga prihvata i postojanosti u Presvetom Srcu Isusovu. Amen.`,
+    ht: `Sent Fransiska Zavye Kabrini, kè misyonè san limit:
+pwoteje tout fanmi k ap vwayaje chèche lavi miyò, epi mete nan kè nou lanmou pou nou akeyi lòt moun nan Sakre Kè Jezi. Amèn.`,
+    la: `Sancta Francisca Xaveria Cabrini, virgo Christi et mater immigrantium: intercede pro nobis et pro omnibus advenis et peregrinis ad Cor Iesu. Per Dominum nostrum Iesum Christum. Amen.`
   }
 };
 
@@ -3016,6 +3354,12 @@ export function formatSaintPrayer(
   }
   if ((lower.includes('jose') || lower.includes('joseph') || lower.includes('giuseppe')) && KNOWN_PRAYERS['s-jose']?.[locale]) {
     return KNOWN_PRAYERS['s-jose'][locale];
+  }
+  if ((lower.includes('socorro') || idOrName === 's-socorro') && (KNOWN_PRAYERS['s-socorro']?.[locale] || KNOWN_PRAYERS['s-socorro']?.['es'])) {
+    return KNOWN_PRAYERS['s-socorro'][locale] || KNOWN_PRAYERS['s-socorro']['es'];
+  }
+  if ((lower.includes('cabrini') || idOrName === 's-cabrini') && (KNOWN_PRAYERS['s-cabrini']?.[locale] || KNOWN_PRAYERS['s-cabrini']?.['es'])) {
+    return KNOWN_PRAYERS['s-cabrini'][locale] || KNOWN_PRAYERS['s-cabrini']['es'];
   }
 
   // Si se provee una oración nativa válida y el idioma coincide con la fuente
@@ -3533,11 +3877,17 @@ async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRec
       }
     })
 
-    // Enriquecimiento perpetuo: Cobertura total de los 366 días deduplicando estrictamente
+    // Enriquecimiento perpetuo: Cobertura total de los 366 días deduplicando estrictamente por ID y raíz canónica
     const canonical = getCanonicalSaints366(locale)
     const combined = deduplicateSaintsStrict([...records, ...canonical])
 
-    return sortSaintsChronologically(combined, getTodayMMDD())
+    // Filtro estricto inquebrantable de Curaduría para la PWA pública:
+    // NINGÚN registro no publicado o pendiente de revisión puede ser visible al usuario final
+    const publishedOnly = combined.filter(
+      (s) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction'
+    )
+
+    return sortSaintsChronologically(publishedOnly, getTodayMMDD())
   } catch (err) {
     console.warn('[LumenPax] Error cargando santos desde Supabase, usando catálogo base:', err)
     return getLocalizedFallback(locale)
@@ -3552,9 +3902,10 @@ export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintReco
       { revalidate: 3600, tags: ['saints', `saints_${locale}`] }
     )
     const records = await cachedFn()
-    const canonical = getCanonicalSaints366(locale)
-    const combined = deduplicateSaintsStrict([...records, ...canonical])
-    return sortSaintsChronologically(combined, getTodayMMDD())
+    const publishedOnly = records.filter(
+      (s) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction'
+    )
+    return sortSaintsChronologically(publishedOnly, getTodayMMDD())
   } catch {
     return deduplicateSaintsStrict(getLocalizedFallback(locale))
   }
@@ -4097,9 +4448,12 @@ export function getLocalizedFallback(locale: string): SaintRecord[] {
     }
   })
 
-  // Deduplicación estricta definitiva para unificar por feast_date y raíz canónica normalizada
+  // Deduplicación estricta definitiva para unificar por ID y raíz canónica normalizada
   const combined = deduplicateSaintsStrict([...base, ...canonical])
-  return sortSaintsChronologically(combined, getTodayMMDD())
+  const publishedOnly = combined.filter(
+    (s) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction'
+  )
+  return sortSaintsChronologically(publishedOnly, getTodayMMDD())
 }
 
 /**

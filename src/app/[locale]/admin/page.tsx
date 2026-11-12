@@ -66,10 +66,14 @@ import {
   Scissors,
   ExternalLink,
   Sparkles,
+  Pause,
+  CheckSquare,
+  Square,
 } from 'lucide-react';
 import EstacionMecenazgoCrm from '@/components/admin/EstacionMecenazgoCrm';
 import SaintImageCropperModal from '@/components/admin/SaintImageCropperModal';
 import type { WikipediaCandidateImage } from '@/lib/wikipediaExtractor';
+import { PENDING_RAW_DEVOTIONS } from '@/lib/pendingCurationSaints';
 
 interface SaintAdminItem {
   id: string;
@@ -77,6 +81,12 @@ interface SaintAdminItem {
   category: string;
   feast_date: string;
   image_url: string | null;
+  is_published?: boolean;
+  curation_status?: 'published' | 'pending_review' | 'needs_correction';
+  patronage?: string;
+  biography?: string;
+  prayer?: string;
+  title?: string;
 }
 
 export interface TranslationFormData {
@@ -192,6 +202,10 @@ export default function BunkerAdminPage() {
 
   // Santoral Sub-state
   const [saints, setSaints] = useState<SaintAdminItem[]>([]);
+  const [pendingSaints, setPendingSaints] = useState<SaintAdminItem[]>([]);
+  const [curationStationTab, setCurationStationTab] = useState<'pending' | 'published' | 'integrity'>('pending');
+  const [selectedPendingBatchIds, setSelectedPendingBatchIds] = useState<string[]>([]);
+  const [isBatchApproving, setIsBatchApproving] = useState(false);
   const [, setSaintsLoading] = useState(false);
   const [saintsSearch, setSaintsSearch] = useState('');
   const [inputUrls, setInputUrls] = useState<Record<string, string>>({});
@@ -318,18 +332,55 @@ export default function BunkerAdminPage() {
   const loadSaints = useCallback(async () => {
     setSaintsLoading(true);
     try {
+      const res = await fetch('/api/admin/saints/curation');
+      if (res.ok) {
+        const json = await res.json();
+        if (json.success) {
+          setSaints(json.published || []);
+          setPendingSaints(json.pending || []);
+          const map: Record<string, string> = {};
+          [...(json.published || []), ...(json.pending || [])].forEach((s: SaintAdminItem) => {
+            map[s.id] = s.image_url || '';
+          });
+          setInputUrls((prev) => ({ ...prev, ...map }));
+          setSaintsLoading(false);
+          return;
+        }
+      }
+
+      // Fallback
       const { data } = await supabase
         .from('saints_catalog')
         .select('id, canonical_name, category, feast_date, image_url')
         .order('canonical_name', { ascending: true });
       if (data) {
-        setSaints(data);
+        setSaints(data.map((s) => ({ ...s, is_published: true, curation_status: 'published' as const })));
         const map: Record<string, string> = {};
         data.forEach((s) => {
           map[s.id] = s.image_url || '';
         });
-        setInputUrls(map);
+        setInputUrls((prev) => ({ ...prev, ...map }));
+
+        const dbCanonical = new Set(data.map((s) => s.canonical_name.trim().toLowerCase()));
+        const rawPending = PENDING_RAW_DEVOTIONS
+          .filter((p) => !dbCanonical.has(p.canonical_name.trim().toLowerCase()))
+          .map((p) => ({
+            id: p.id,
+            canonical_name: p.canonical_name,
+            category: p.category,
+            feast_date: p.feast_date,
+            image_url: p.image_url,
+            is_published: false,
+            curation_status: 'pending_review' as const,
+            patronage: p.patronage_base,
+            biography: p.bio_base,
+            prayer: p.prayer_base,
+            title: p.titles['es'] || p.canonical_name,
+          }));
+        setPendingSaints(rawPending);
       }
+    } catch {
+      // Fallback silencioso
     } finally {
       setSaintsLoading(false);
     }
@@ -1002,12 +1053,87 @@ export default function BunkerAdminPage() {
     }
   };
 
+  const handleApproveSaint = async (saint: SaintAdminItem) => {
+    try {
+      const res = await fetch('/api/admin/saints/curation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'approve', saintId: saint.id }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setToast({ type: 'success', message: `✓ ${saint.canonical_name} aprobada y publicada en la PWA.` });
+        await loadSaints();
+      } else {
+        setToast({ type: 'error', message: data.error || 'Error al aprobar devoción.' });
+      }
+    } catch {
+      setToast({ type: 'error', message: 'Error de conexión al aprobar devoción.' });
+    }
+  };
+
+  const handleBatchApprovePending = async () => {
+    if (selectedPendingBatchIds.length === 0) return;
+    setIsBatchApproving(true);
+    try {
+      const res = await fetch('/api/admin/saints/curation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'batch_approve', saintIds: selectedPendingBatchIds }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setToast({
+          type: 'success',
+          message: `✓ ${data.approvedCount || selectedPendingBatchIds.length} devociones aprobadas y publicadas en lote.`,
+        });
+        setSelectedPendingBatchIds([]);
+        await loadSaints();
+      } else {
+        setToast({ type: 'error', message: data.error || 'Error en aprobación por lote.' });
+      }
+    } catch {
+      setToast({ type: 'error', message: 'Error de red en aprobación por lote.' });
+    } finally {
+      setIsBatchApproving(false);
+    }
+  };
+
+  const handleUnpublishSaint = async (saint: SaintAdminItem) => {
+    try {
+      const res = await fetch('/api/admin/saints/curation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'unpublish', saintId: saint.id }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setToast({ type: 'success', message: `⏸️ ${saint.canonical_name} retirada a borrador / revisión.` });
+        await loadSaints();
+      } else {
+        setToast({ type: 'error', message: data.error || 'Error al retirar devoción.' });
+      }
+    } catch {
+      setToast({ type: 'error', message: 'Error de conexión al retirar devoción.' });
+    }
+  };
+
   const handleOpenTranslationDialog = async (saint: SaintAdminItem, targetLang = 'es') => {
     setSelectedSaintForTrans(saint);
     setTransLang(targetLang);
     setTransDialogOpen(true);
     setTransLoading(true);
     try {
+      const pendingMatch = PENDING_RAW_DEVOTIONS.find((p) => p.id === saint.id);
+      if (pendingMatch) {
+        setTransTitle(pendingMatch.titles[targetLang] || pendingMatch.titles['es'] || pendingMatch.canonical_name);
+        setTransBio(pendingMatch.bio_base || '');
+        setTransPatronage(pendingMatch.patronage_base || '');
+        setTransPrayer(pendingMatch.prayer_base || '');
+        setTransLoading(false);
+        return;
+      }
+
       const { data } = await supabase
         .from('saints_translations')
         .select('title, biography, patronage, prayer')
@@ -1035,6 +1161,19 @@ export default function BunkerAdminPage() {
     e.preventDefault();
     if (!selectedSaintForTrans || !transTitle.trim()) return;
     setTransSaving(true);
+
+    const pendingMatch = PENDING_RAW_DEVOTIONS.find((p) => p.id === selectedSaintForTrans.id);
+    if (pendingMatch) {
+      pendingMatch.titles[transLang] = transTitle.trim();
+      pendingMatch.patronage_base = transPatronage.trim();
+      pendingMatch.bio_base = transBio.trim();
+      pendingMatch.prayer_base = transPrayer.trim();
+      setToast({ type: 'success', message: `✓ Traducción (${transLang.toUpperCase()}) actualizada en borrador.` });
+      setTransSaving(false);
+      setTransDialogOpen(false);
+      return;
+    }
+
     const res = await upsertSaintTranslationAction({
       saint_id: selectedSaintForTrans.id,
       language_code: transLang,
@@ -1903,7 +2042,7 @@ export default function BunkerAdminPage() {
                     : 'text-zinc-400 hover:text-white'
                 }`}
               >
-                Catálogo del Santoral ({saints.length} Devociones · {new Set(saints.map((s) => s.feast_date)).size}/366 Días)
+                Catálogo del Santoral ({saints.length} Publicadas · {pendingSaints.length} Pendientes)
               </button>
             </div>
 
@@ -2001,14 +2140,27 @@ export default function BunkerAdminPage() {
 
             {/* Sub-pestaña B: Curaduría del Santoral */}
             {subTabStation4 === 'santoral' && (() => {
-              const totalSaintsCount = saints.length;
+              const pendingCount = pendingSaints.length;
+              const publishedCount = saints.length;
+              const integrityCandidates = saints.filter(
+                (s) => !s.image_url || s.image_url.includes('_default.jpg') || s.image_url.trim().length === 0
+              );
+              const integrityCount = integrityCandidates.length;
+
+              const activeList = curationStationTab === 'pending'
+                ? pendingSaints
+                : curationStationTab === 'integrity'
+                ? integrityCandidates
+                : saints;
+
+              const totalSaintsCount = activeList.length;
               const uniqueDatesCount = new Set(saints.map((s) => s.feast_date)).size;
               const saintsWithImageCount = saints.filter(
                 (s) => s.image_url && !s.image_url.includes('_default.jpg') && s.image_url.trim().length > 0
               ).length;
-              const saintsPlaceholderCount = totalSaintsCount - saintsWithImageCount;
+              const saintsPlaceholderCount = saints.length - saintsWithImageCount;
 
-              const filteredAdminSaints = saints.filter((saint) => {
+              const filteredAdminSaints = activeList.filter((saint) => {
                 if (saintsSearch.trim()) {
                   const q = saintsSearch.toLowerCase();
                   const matchName = saint.canonical_name.toLowerCase().includes(q);
@@ -2034,6 +2186,100 @@ export default function BunkerAdminPage() {
 
               return (
                 <div className="space-y-6">
+                  {/* Pestañas de Estado Editorial en Vivo */}
+                  <div className="flex flex-wrap items-center gap-2 p-1.5 bg-[#18181B] rounded-2xl border border-zinc-800 shadow-sm">
+                    <button
+                      type="button"
+                      onClick={() => setCurationStationTab('pending')}
+                      className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+                        curationStationTab === 'pending'
+                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 font-bold shadow-md'
+                          : 'text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      <span>🕵️ Pendientes de Curaduría</span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-500/30 text-amber-200 font-bold">
+                        {pendingCount}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setCurationStationTab('published')}
+                      className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+                        curationStationTab === 'published'
+                          ? 'bg-[#D4AF37] text-black font-bold shadow-md'
+                          : 'text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      <span>✅ Publicados en la PWA</span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-black/30 font-bold">
+                        {publishedCount}
+                      </span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setCurationStationTab('integrity')}
+                      className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+                        curationStationTab === 'integrity'
+                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 font-bold shadow-md'
+                          : 'text-zinc-400 hover:text-white'
+                      }`}
+                    >
+                      <span>🛡️ Auditoría de Integridad</span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/30 text-emerald-200 font-bold">
+                        {integrityCount}
+                      </span>
+                    </button>
+                  </div>
+
+                  {/* Barra de Aprobación por Lote en Cola de Pendientes */}
+                  {curationStationTab === 'pending' && (
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-2xl bg-amber-950/20 border border-amber-500/40 shadow-sm">
+                      <div className="flex items-center gap-2 text-xs text-amber-300">
+                        <Sparkles size={16} className="text-[#D4AF37] shrink-0" />
+                        <span>
+                          <strong>Cola Editorial Pre-Publicación:</strong> {pendingCount} devociones canónicas esperando revisión. Invisibles en la PWA pública hasta aprobación.
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (selectedPendingBatchIds.length === filteredAdminSaints.length && filteredAdminSaints.length > 0) {
+                              setSelectedPendingBatchIds([]);
+                            } else {
+                              setSelectedPendingBatchIds(filteredAdminSaints.map((s) => s.id));
+                            }
+                          }}
+                          className="px-3.5 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700 text-xs rounded-xl flex items-center gap-1.5 cursor-pointer font-medium"
+                        >
+                          {selectedPendingBatchIds.length === filteredAdminSaints.length && filteredAdminSaints.length > 0 ? (
+                            <CheckSquare size={13} className="text-[#D4AF37]" />
+                          ) : (
+                            <Square size={13} />
+                          )}
+                          <span>
+                            {selectedPendingBatchIds.length === filteredAdminSaints.length && filteredAdminSaints.length > 0
+                              ? 'Deseleccionar Todos'
+                              : 'Seleccionar Visibles'}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={selectedPendingBatchIds.length === 0 || isBatchApproving}
+                          onClick={handleBatchApprovePending}
+                          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-40"
+                        >
+                          <Zap size={13} />
+                          <span>{isBatchApproving ? 'Publicando...' : `Aprobar y Publicar (${selectedPendingBatchIds.length})`}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Panel de 4 Indicadores Diagnósticos de Cobertura */}
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                     <div className="bg-[#18181B] border border-emerald-500/40 rounded-2xl p-4 shadow-sm relative overflow-hidden">
@@ -2312,19 +2558,47 @@ export default function BunkerAdminPage() {
                                 <span className="text-[10px] font-semibold uppercase bg-zinc-800 text-zinc-300 px-2 py-0.5 rounded-full">
                                   {saint.category} • {saint.feast_date}
                                 </span>
-                                {isCustom ? (
+                                {saint.is_published === false ? (
+                                  <span className="text-[9px] font-bold text-amber-300 bg-amber-950/70 border border-amber-600/60 px-1.5 py-0.2 rounded">
+                                    🕵️ Pendiente
+                                  </span>
+                                ) : isCustom ? (
                                   <span className="text-[9px] font-bold text-emerald-400 bg-emerald-950/60 border border-emerald-800/60 px-1.5 py-0.2 rounded">
-                                    ✓ Curada
+                                    ✓ Publicada
                                   </span>
                                 ) : (
                                   <span className="text-[9px] font-bold text-amber-400 bg-amber-950/60 border border-amber-800/60 px-1.5 py-0.2 rounded">
                                     Placeholder
                                   </span>
                                 )}
+                                {saint.is_published === false && (
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setSelectedPendingBatchIds((prev) =>
+                                        prev.includes(saint.id) ? prev.filter((id) => id !== saint.id) : [...prev, saint.id]
+                                      );
+                                    }}
+                                    className="ml-auto text-zinc-400 hover:text-white p-0.5 cursor-pointer"
+                                    title="Seleccionar para lote"
+                                  >
+                                    {selectedPendingBatchIds.includes(saint.id) ? (
+                                      <CheckSquare size={16} className="text-[#D4AF37]" />
+                                    ) : (
+                                      <Square size={16} className="text-zinc-500" />
+                                    )}
+                                  </button>
+                                )}
                               </div>
                               <h4 className="text-sm font-serif font-bold text-[#F4F4F5] truncate mt-1">
-                                <SearchHighlight text={formatSaintTitle(saint.canonical_name, locale)} query={saintsSearch} />
+                                <SearchHighlight text={saint.title || formatSaintTitle(saint.canonical_name, locale)} query={saintsSearch} />
                               </h4>
+                              {saint.patronage && (
+                                <p className="text-[11px] text-zinc-400 italic line-clamp-1 mt-0.5" title={saint.patronage}>
+                                  {saint.patronage}
+                                </p>
+                              )}
 
                               {/* Herramientas Rápidas de Curaduría de Imágenes */}
                               <div className="flex flex-wrap items-center gap-1.5 pt-1">
@@ -2546,14 +2820,38 @@ export default function BunkerAdminPage() {
                               </button>
                             </div>
 
-                            <button
-                              type="button"
-                              onClick={() => handleOpenTranslationDialog(saint, 'es')}
-                              className="w-full py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                            >
-                              <Languages size={13} className="text-[#D4AF37]" />
-                              <span>Gestionar Traducciones (15 Idiomas)</span>
-                            </button>
+                            <div className="flex items-center gap-1.5 pt-1">
+                              <button
+                                type="button"
+                                onClick={() => handleOpenTranslationDialog(saint, 'es')}
+                                className="flex-1 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                              >
+                                <Languages size={13} className="text-[#D4AF37]" />
+                                <span>Traducciones (15 Idiomas)</span>
+                              </button>
+
+                              {saint.is_published === false ? (
+                                <button
+                                  type="button"
+                                  onClick={() => handleApproveSaint(saint)}
+                                  className="py-1.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer shadow-md"
+                                  title="Aprobar e inyectar en la PWA en producción"
+                                >
+                                  <Check size={13} />
+                                  <span>Aprobar</span>
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => handleUnpublishSaint(saint)}
+                                  className="py-1.5 px-2.5 rounded-lg bg-zinc-800 hover:bg-amber-950/40 text-amber-400 border border-zinc-700 text-xs font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer"
+                                  title="Retirar temporalmente de la PWA a revisión"
+                                >
+                                  <Pause size={12} />
+                                  <span>Borrador</span>
+                                </button>
+                              )}
+                            </div>
                           </div>
                         </div>
                       );

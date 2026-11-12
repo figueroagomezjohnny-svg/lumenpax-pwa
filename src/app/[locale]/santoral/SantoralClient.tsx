@@ -524,7 +524,9 @@ export default function SantoralClient({
       : (offlineSaints.length > 0 ? offlineSaints : getLocalizedFallback(locale));
 
     const fallback366 = getLocalizedFallback(locale);
-    const consolidated = deduplicateSaintsStrict([...baseList, ...fallback366]);
+    const consolidated = deduplicateSaintsStrict([...baseList, ...fallback366]).filter(
+      (s) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction'
+    );
 
     return sortSaintsChronologically(consolidated, todayMMDD || getTodayMMDD());
   }, [initialSaints, offlineSaints, locale, todayMMDD]);

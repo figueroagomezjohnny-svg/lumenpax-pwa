@@ -3,7 +3,7 @@ import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
 import { triggerTactileFeedback } from '@/lib/haptics';
 import { LONG_PRESS_DURATION, bindCandleToIntention, getEmberState, isNovenaBoundIntention } from '@/lib/candleRitual';
 import { getCandleRitualTexts } from '@/lib/candleRitualTexts';
-import React, { useState, useEffect, useCallback, useTransition, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useTransition, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import LanguageSelector from '@/components/LanguageSelector';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -744,17 +744,23 @@ export default function AltarClient({
   const [marianImageUrl, setMarianImageUrl] = useState<string | null>(cachedAltar?.marianImageUrl || null);
   const [marianId, setMarianId] = useState<string | null>(cachedAltar?.marianId || null);
 
+  const safeSaints: SaintRecord[] = useMemo(() => {
+    return (initialSaints || []).filter(
+      (s: SaintRecord) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction'
+    );
+  }, [initialSaints]);
+
   const matchSaint = useCallback((target: string, idHint?: string | null) => {
-    if (!initialSaints || initialSaints.length === 0) return null;
+    if (!safeSaints || safeSaints.length === 0) return null;
     if (idHint) {
-      const byId = initialSaints.find(s => s.id === idHint);
+      const byId = safeSaints.find(s => s.id === idHint);
       if (byId) return byId;
     }
     const tNorm = (target || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
     if (!tNorm) return null;
 
     // 1. Coincidencia exacta estricta normalizada por canonical_name o title
-    const exact = initialSaints.find(s => {
+    const exact = safeSaints.find(s => {
       const titleNorm = s.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
       const canonNorm = s.canonical_name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
       return titleNorm === tNorm || canonNorm === tNorm;
@@ -769,7 +775,7 @@ export default function AltarClient({
         .trim();
     const tStripped = stripPrefix(tNorm);
     if (tStripped.length >= 4) {
-      const prefixMatch = initialSaints.find(s => {
+      const prefixMatch = safeSaints.find(s => {
         const sCanon = stripPrefix(s.canonical_name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
         const sTitle = stripPrefix(s.title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
         return sCanon === tStripped || sTitle === tStripped;
@@ -778,7 +784,7 @@ export default function AltarClient({
     }
 
     return null;
-  }, [initialSaints]);
+  }, [safeSaints]);
 
   const handleGoToFicha = (type: 'patron' | 'marian') => {
     const id = type === 'patron' ? patronId : marianId;
@@ -1008,7 +1014,7 @@ export default function AltarClient({
       .then(res => (res.ok ? res.json() : null))
       .then((data: DailyLiturgy | null) => {
         if (data) {
-          const catalogMatch = initialSaints?.find(s => s.feast_date === localMmdd);
+          const catalogMatch = safeSaints.find(s => s.feast_date === localMmdd);
           if (catalogMatch) {
             setLiveLiturgy({
               ...data,
@@ -2915,9 +2921,9 @@ export default function AltarClient({
               >
                 {(() => {
                   const query = saintSearchQuery.trim();
-                  const rawDbList = initialSaints?.filter(s => 
+                  const rawDbList = safeSaints.filter(s => 
                     saintPickerType === 'patron' ? s.category !== 'mariana' : s.category === 'mariana'
-                  ) || [];
+                  );
                   const popularList = saintPickerType === 'patron' ? POPULAR_PATRONS : POPULAR_MARIAN;
 
                   if (rawDbList.length > 0) {
