@@ -27,7 +27,17 @@
     "design_monastic": "Clássico Monástico",
     "design_modern": "Editorial Jovem / Luz",
     "mode_jaculatory": "Jaculatórias em Latim",
-    "mode_vigil": "Minha Vigília Ativa"
+    "mode_vigil": "Minha Vigília Ativa",
+    "capilla_unlit_action": "🕯️ Iniciar Capela Familiar",
+    "capilla_modal_title": "Capela Familiar de Oração",
+    "capilla_modal_subtitle": "Convide sua família e irmãos para acender a vela e unir-se em oração contínua por esta intenção.",
+    "capilla_copy_link": "Copiar Link de Convite",
+    "capilla_link_copied": "Link copiado para a área de transferência!",
+    "capilla_share_whatsapp": "Compartilhar no WhatsApp",
+    "capilla_share_telegram": "Compartilhar no Telegram",
+    "capilla_share_system": "Compartilhar no Dispositivo",
+    "capilla_scan_qr_desc": "Escaneie este código com o celular para levar a Capela Familiar ou compartilhá-la em grupos.",
+    "capilla_share_message_template": "Convido você para nossa Capela Familiar de oração no LumenPax: «{title}». Acenda sua vela e oremos juntos: {url}"
   },
   "Nav": {
     "altar": "Altar",

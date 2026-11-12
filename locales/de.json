@@ -27,7 +27,17 @@
     "design_monastic": "Monastisch Klassisch",
     "design_modern": "Zeitgenössisch Licht / Editorial",
     "mode_jaculatory": "Lateinische Stoßgebete",
-    "mode_vigil": "Meine Aktive Gebetswache"
+    "mode_vigil": "Meine Aktive Gebetswache",
+    "capilla_unlit_action": "🕯️ Familienkapelle Gründen",
+    "capilla_modal_title": "Familien-Gebetskapelle",
+    "capilla_modal_subtitle": "Laden Sie Ihre Familie und Nächsten ein, ihre Kerze anzuzünden und sich im beständigen Gebet zu vereinen.",
+    "capilla_copy_link": "Einladungslink Kopieren",
+    "capilla_link_copied": "Link in die Zwischenablage kopiert!",
+    "capilla_share_whatsapp": "Über WhatsApp Teilen",
+    "capilla_share_telegram": "Über Telegram Teilen",
+    "capilla_share_system": "Über das Gerät Teilen",
+    "capilla_scan_qr_desc": "Scannen Sie diesen Code mit dem Handy, um die Familienkapelle mitzunehmen oder zu teilen.",
+    "capilla_share_message_template": "Ich lade Sie in unsere Familien-Gebetskapelle auf LumenPax ein: „{title}“. Zünden Sie Ihre Kerze an und beten wir gemeinsam: {url}"
   },
   "Nav": {
     "altar": "Altar",

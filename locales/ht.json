@@ -27,7 +27,17 @@
     "design_monastic": "Klasik Monastik",
     "design_modern": "Editoryal Jèn / Limyè",
     "mode_jaculatory": "Jakilatwa an Laten",
-    "mode_vigil": "Veye Lapriyè Mwen"
+    "mode_vigil": "Veye Lapriyè Mwen",
+    "capilla_unlit_action": "🕯️ Kòmanse Chapèl Fanmi",
+    "capilla_modal_title": "Chapèl Lapriyè Fanmi",
+    "capilla_modal_subtitle": "Envite fanmi w ak pwòch ou yo limen balèn yo epi mete tèt yo ansanm nan lapriyè kontinyèl pou entansyon sa a.",
+    "capilla_copy_link": "Kopye Lyen Envitasyon an",
+    "capilla_link_copied": "Lyen an kopye nan papye!",
+    "capilla_share_whatsapp": "Pataje sou WhatsApp",
+    "capilla_share_telegram": "Pataje sou Telegram",
+    "capilla_share_system": "Pataje sou Aparèy la",
+    "capilla_scan_qr_desc": "Eskane kòd sa a ak telefòn ou pou w pote Chapèl Fanmi an avè w oswa pataje l nan gwoup.",
+    "capilla_share_message_template": "Mwen envite w nan Chapèl Lapriyè Fanmi nou sou LumenPax: «{title}». Limen balèn ou epi ann priye ansanm: {url}"
   },
   "Nav": {
     "altar": "Lotèl",

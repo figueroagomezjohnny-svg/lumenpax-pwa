@@ -27,7 +27,17 @@
     "design_monastic": "Classico Monastico",
     "design_modern": "Editoriale Giovane / Luce",
     "mode_jaculatory": "Giaculatorie in Latino",
-    "mode_vigil": "La Mia Vigilia Attiva"
+    "mode_vigil": "La Mia Vigilia Attiva",
+    "capilla_unlit_action": "🕯️ Avvia Cappella Familiare",
+    "capilla_modal_title": "Cappella Familiare di Preghiera",
+    "capilla_modal_subtitle": "Invita la tua famiglia e i tuoi cari ad accendere il cero e unirsi in preghiera continua per questa intenzione.",
+    "capilla_copy_link": "Copia Link di Invito",
+    "capilla_link_copied": "Link copiato negli appunti!",
+    "capilla_share_whatsapp": "Condividi su WhatsApp",
+    "capilla_share_telegram": "Condividi su Telegram",
+    "capilla_share_system": "Condividi sul Dispositivo",
+    "capilla_scan_qr_desc": "Scansiona questo codice con il cellulare per portare la Cappella Familiare con te o condividerla.",
+    "capilla_share_message_template": "Ti invito alla nostra Cappella Familiare di preghiera su LumenPax: «{title}». Accendi il tuo cero e preghiamo insieme: {url}"
   },
   "Nav": {
     "altar": "Altare",

@@ -27,7 +27,17 @@
     "design_monastic": "Classique Monastique",
     "design_modern": "Éditorial Jeune / Lumière",
     "mode_jaculatory": "Jaculatoires en Latin",
-    "mode_vigil": "Ma Veillée Active"
+    "mode_vigil": "Ma Veillée Active",
+    "capilla_unlit_action": "🕯️ Créer une Chapelle Familiale",
+    "capilla_modal_title": "Chapelle Familiale de Prière",
+    "capilla_modal_subtitle": "Invitez votre famille et vos proches à allumer leur cierge et à s'unir dans la prière continue pour cette intention.",
+    "capilla_copy_link": "Copier le Lien d'Invitation",
+    "capilla_link_copied": "Lien copié dans le presse-papiers !",
+    "capilla_share_whatsapp": "Partager sur WhatsApp",
+    "capilla_share_telegram": "Partager sur Telegram",
+    "capilla_share_system": "Partager via l'Appareil",
+    "capilla_scan_qr_desc": "Scannez ce code avec votre téléphone pour emporter la Chapelle Familiale ou la partager.",
+    "capilla_share_message_template": "Je vous invite dans notre Chapelle Familiale de prière sur LumenPax : «{title}». Allumez votre cierge et prions ensemble : {url}"
   },
   "Nav": {
     "altar": "Autel",

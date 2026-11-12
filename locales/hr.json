@@ -27,7 +27,17 @@
     "design_monastic": "Samostanski Klasični",
     "design_modern": "Suvremeni / Svjetlo",
     "mode_jaculatory": "Latinski Zazivi",
-    "mode_vigil": "Moje Aktivno Bdijenje"
+    "mode_vigil": "Moje Aktivno Bdijenje",
+    "capilla_unlit_action": "🕯️ Pokreni Obiteljsku Kapelu",
+    "capilla_modal_title": "Obiteljska Molitvena Kapela",
+    "capilla_modal_subtitle": "Pozovite obitelj i bližnje da upale svijeću i sjedine se u trajnoj molitvi za ovu nakanu.",
+    "capilla_copy_link": "Kopiraj Poveznicu Pozivnice",
+    "capilla_link_copied": "Poveznica kopirana u međuspremnik!",
+    "capilla_share_whatsapp": "Podijeli putem WhatsAppa",
+    "capilla_share_telegram": "Podijeli putem Telegrama",
+    "capilla_share_system": "Podijeli putem Uređaja",
+    "capilla_scan_qr_desc": "Skenirajte ovaj kod mobitelom kako biste ponijeli Obiteljsku Kapelu sa sobom ili podijelili u grupama.",
+    "capilla_share_message_template": "Pozivam te u našu Obiteljsku Kapelu molitve na LumenPaxu: «{title}». Upali svoju svijeću i molimo zajedno: {url}"
   },
   "Nav": {
     "altar": "Oltar",

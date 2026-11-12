@@ -2370,10 +2370,22 @@ export default function IntercesionClient({
       } catch (err: unknown) {
         if ((err as Error)?.name !== 'AbortError') {
           await copyToClipboard(shareText);
+          setQrModalData({
+            isOpen: true,
+            title: title || 'Capilla Familiar',
+            subtitle: locale === 'es' ? 'Escanea con tu teléfono o comparte en WhatsApp/Telegram.' : 'Scan with your phone or share via WhatsApp/Telegram.',
+            url: shareUrl,
+          });
         }
       }
     } else {
       await copyToClipboard(shareText);
+      setQrModalData({
+        isOpen: true,
+        title: title || 'Capilla Familiar',
+        subtitle: locale === 'es' ? 'Escanea con tu teléfono o comparte en WhatsApp/Telegram.' : 'Scan with your phone or share via WhatsApp/Telegram.',
+        url: shareUrl,
+      });
     }
   };
 

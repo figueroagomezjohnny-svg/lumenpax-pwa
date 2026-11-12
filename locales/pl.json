@@ -27,7 +27,17 @@
     "design_monastic": "Klasyczny Monastyczny",
     "design_modern": "Współczesny / Światło",
     "mode_jaculatory": "Aspiracje Łacińskie",
-    "mode_vigil": "Moje Aktywne Czuwanie"
+    "mode_vigil": "Moje Aktywne Czuwanie",
+    "capilla_unlit_action": "🕯️ Załóż Kaplicę Rodzinną",
+    "capilla_modal_title": "Rodzinna Kaplica Modlitewna",
+    "capilla_modal_subtitle": "Zaproś rodzinę i bliskich, aby zapalili swoją świecę i zjednoczyli się w nieustannej modlitwie w tej intencji.",
+    "capilla_copy_link": "Kopiuj Link do Zaproszenia",
+    "capilla_link_copied": "Link skopiowany do schowka!",
+    "capilla_share_whatsapp": "Udostępnij na WhatsApp",
+    "capilla_share_telegram": "Udostępnij na Telegram",
+    "capilla_share_system": "Udostępnij przez Urządzenie",
+    "capilla_scan_qr_desc": "Zeskanuj ten kod telefonem, aby zabrać Kaplicę Rodzinną ze sobą lub udostępnić w grupach.",
+    "capilla_share_message_template": "Zapraszam do naszej Rodzinnej Kaplicy modlitewnej na LumenPax: «{title}». Zapal swoją świecę i módlmy się razem: {url}"
   },
   "Nav": {
     "altar": "Ołtarz",

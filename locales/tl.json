@@ -27,7 +27,17 @@
     "design_monastic": "Klasikong Monastiko",
     "design_modern": "Makabagong Editoryal / Liwanag",
     "mode_jaculatory": "Maikling Panalangin sa Latin",
-    "mode_vigil": "Aking Aktibong Vigilia"
+    "mode_vigil": "Aking Aktibong Vigilia",
+    "capilla_unlit_action": "🕯️ Simulan ang Kapilya ng Pamilya",
+    "capilla_modal_title": "Kapilya ng Panalangin ng Pamilya",
+    "capilla_modal_subtitle": "Anyayahan ang iyong pamilya na magtirik ng kandila at magkaisa sa patuloy na pananalangin para sa layuning ito.",
+    "capilla_copy_link": "Kopyahin ang Link ng Imbitasyon",
+    "capilla_link_copied": "Nakopya ang link sa clipboard!",
+    "capilla_share_whatsapp": "Ibahagi sa WhatsApp",
+    "capilla_share_telegram": "Ibahagi sa Telegram",
+    "capilla_share_system": "Ibahagi sa Device",
+    "capilla_scan_qr_desc": "I-scan ang code na ito gamit ang telepono upang madala ang Kapilya o maibahagi sa mga grupo.",
+    "capilla_share_message_template": "Inaanyayahan kita sa aming Kapilya ng Panalangin sa LumenPax: «{title}». Magtirik ng kandila at manalangin tayo nang sama-sama: {url}"
   },
   "Nav": {
     "altar": "Dambana",

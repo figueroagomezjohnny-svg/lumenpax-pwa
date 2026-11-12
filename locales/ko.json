@@ -27,7 +27,17 @@
     "design_monastic": "수도원 클래식",
     "design_modern": "현대적 감성 / 빛",
     "mode_jaculatory": "라틴어 화살기도",
-    "mode_vigil": "나의 활성 철야 기도"
+    "mode_vigil": "나의 활성 철야 기도",
+    "capilla_unlit_action": "🕯️ 가정 기도방 시작하기",
+    "capilla_modal_title": "가정 기도 성소",
+    "capilla_modal_subtitle": "가족과 친지들을 초대하여 촛불을 밝히고 이 지향을 위해 끊임없이 기도하세요.",
+    "capilla_copy_link": "초대 링크 복사",
+    "capilla_link_copied": "초대 링크가 복사되었습니다!",
+    "capilla_share_whatsapp": "WhatsApp으로 공유",
+    "capilla_share_telegram": "Telegram으로 공유",
+    "capilla_share_system": "기기 앱으로 공유",
+    "capilla_scan_qr_desc": "휴대폰으로 이 코드를 스캔하여 가정 기도방을 열거나 그룹에 공유하세요.",
+    "capilla_share_message_template": "LumenPax 가정 기도 성소로 초대합니다: '{title}'. 촛불을 켜고 함께 기도해요: {url}"
   },
   "Nav": {
     "altar": "제대",

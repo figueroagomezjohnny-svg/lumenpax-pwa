@@ -32,6 +32,7 @@ import ToolsGuideModal from '@/components/ToolsGuideModal';
 import DailyStatusModal from '@/components/DailyStatusModal';
 import ReminderConsentModal from '@/components/ReminderConsentModal';
 import RemindersManagerModal from '@/components/RemindersManagerModal';
+import CapillaFamiliarModal from '@/components/CapillaFamiliarModal';
 import { 
   getReminders, 
   calculateReminderProgress, 
@@ -905,11 +906,16 @@ export default function AltarClient({
   const [remindersModalOpen, setRemindersModalOpen] = useState(false);
   const [settingsMenuOpen, setSettingsMenuOpen] = useState(false);
   const [sanctuaryGuideOpen, setSanctuaryGuideOpen] = useState(false);
+  const [capillaModalOpen, setCapillaModalOpen] = useState(false);
+  const [pendingCapillaCreation, setPendingCapillaCreation] = useState(false);
   const [sacredHour, setSacredHour] = useState<'angelus' | 'mercy' | null>(null);
   const [sacredHourDismissed, setSacredHourDismissed] = useState<string | null>(null);
 
   // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back en Modales del Altar)
   // Preservan estrictamente la posición de scroll del usuario sin saltos forzados a la cabecera
+  useModalBackNavigation(capillaModalOpen, () => {
+    setCapillaModalOpen(false);
+  }, 'altar-capilla-modal');
   useModalBackNavigation(intentionsSheetOpen, () => {
     setIntentionsSheetOpen(false);
   }, 'altar-intentions-sheet');
@@ -1701,6 +1707,11 @@ export default function AltarClient({
          title: dict?.Altar?.candle_lit_title || "🔥 Cirio Encendido en tu Altar",
          description: text,
        });
+
+       if (pendingCapillaCreation) {
+         setPendingCapillaCreation(false);
+         setCapillaModalOpen(true);
+       }
        return;
      }
 
@@ -2518,8 +2529,7 @@ export default function AltarClient({
                       <button
                         type="button"
                         onClick={() => {
-                          const targetTitle = activeCandleText || '';
-                          router.push(`/${locale}/intercesion?create=circle${targetTitle ? `&title=${encodeURIComponent(targetTitle)}` : ''}`);
+                          setCapillaModalOpen(true);
                         }}
                         className="w-full py-2.5 px-3.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-bold text-xs sm:text-sm transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-95 shadow-sm"
                       >
@@ -2527,6 +2537,21 @@ export default function AltarClient({
                         <span>{dict.Altar?.post_lighting_circle_btn || "🕯️ Crear Capilla Familiar"}</span>
                       </button>
                     </div>
+                  )}
+
+                  {/* Acceso sobrio con el Cirio Apagado para iniciar directamente una Capilla Familiar */}
+                  {!candleLitVisual && !candleEmber && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPendingCapillaCreation(true);
+                        openIntentions('cirio');
+                      }}
+                      className="w-full mt-2 py-2 px-3 rounded-xl bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 border border-[#D4AF37]/35 text-[#78540B] dark:text-[#E5C158] font-semibold text-xs sm:text-[13px] flex items-center justify-center gap-2 cursor-pointer active:scale-95 transition-all shadow-2xs"
+                    >
+                      <Flame size={14} className="text-amber-500 fill-amber-500 shrink-0" />
+                      <span>{dict.Altar?.capilla_unlit_action || "🕯️ Iniciar Capilla Familiar"}</span>
+                    </button>
                   )}
                 </div>
                 )}
@@ -2798,15 +2823,35 @@ export default function AltarClient({
                 </button>
               </div>
               
-              {/* Acceso a Mis Peticiones Personales */}
-              <button 
-                onClick={() => setPersonalIntentionsSheetOpen(true)} 
-                className="w-full py-2.5 px-3 text-sm font-semibold uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors flex items-center justify-center gap-2 rounded-xl bg-white/60 dark:bg-[#18181b] border border-black/10 dark:border-white/10 hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 cursor-pointer min-h-[44px] shadow-xs active:scale-95"
-                title={t('my_petitions')}
-              >
-                <ListTodo size={16} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
-                <span>{t('my_petitions')} ({personalIntentions.length})</span>
-              </button>
+              {/* Acceso a Mis Peticiones Personales y Capilla Familiar */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
+                <button 
+                  type="button"
+                  onClick={() => setPersonalIntentionsSheetOpen(true)} 
+                  className="w-full py-2.5 px-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors flex items-center justify-center gap-2 rounded-xl bg-white/60 dark:bg-[#18181b] border border-black/10 dark:border-white/10 hover:border-[#78530D]/60 dark:hover:border-[#D4AF37]/60 cursor-pointer min-h-[44px] shadow-xs active:scale-95 text-center truncate"
+                  title={t('my_petitions')}
+                >
+                  <ListTodo size={15} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
+                  <span className="truncate">{t('my_petitions')} ({personalIntentions.length})</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (candleLitVisual) {
+                      setCapillaModalOpen(true);
+                    } else {
+                      setPendingCapillaCreation(true);
+                      openIntentions('cirio');
+                    }
+                  }}
+                  className="w-full py-2.5 px-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-[#78540B] dark:text-[#E5C158] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 transition-colors flex items-center justify-center gap-2 rounded-xl cursor-pointer min-h-[44px] shadow-xs active:scale-95 text-center truncate"
+                  title={dict.Altar?.capilla_unlit_action || "Iniciar Capilla Familiar"}
+                >
+                  <Flame size={15} className="text-amber-500 fill-amber-500 shrink-0" />
+                  <span className="truncate">{dict.Altar?.post_lighting_circle_btn || "Capilla Familiar"}</span>
+                </button>
+              </div>
 
               {/* Invitación Sacramental Solemne */}
               <div className="w-full text-center p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] dark:bg-white/5 border border-[#D6CFC2] dark:border-[#D4AF37]/25 shadow-xs">
@@ -3809,6 +3854,20 @@ export default function AltarClient({
           setSanctuaryGuideOpen(false);
         }}
         locale={locale}
+      />
+
+      {/* MODAL LITÚRGICO: CAPILLA FAMILIAR Y COMPARTIR ESCRITORIO */}
+      <CapillaFamiliarModal
+        isOpen={capillaModalOpen}
+        onClose={() => setCapillaModalOpen(false)}
+        locale={locale}
+        intentionText={activeCandleText}
+        altarName={userName}
+        dict={dict.Altar}
+        onOpenCircle={() => {
+          setCapillaModalOpen(false);
+          router.push(`/${locale}/intercesion?create=circle${activeCandleText ? `&title=${encodeURIComponent(activeCandleText)}` : ''}`);
+        }}
       />
 
       {/* MENÚ DE AJUSTES Y PREFERENCIAS DEL ALTAR (SUPERFICIE 100% SÓLIDA Y OPACA) */}

@@ -27,7 +27,17 @@
     "design_monastic": "Kisasa cha Kitawa",
     "design_modern": "Kijana / Mwanga",
     "mode_jaculatory": "Sala Fupi za Kilatini",
-    "mode_vigil": "Mkesha Wangu wa Sala"
+    "mode_vigil": "Mkesha Wangu wa Sala",
+    "capilla_unlit_action": "🕯️ Anzisha Kikanisa cha Familia",
+    "capilla_modal_title": "Kikanisa cha Sala cha Familia",
+    "capilla_modal_subtitle": "Alika familia na ndugu zako kuwasha mshumaa na kuungana katika sala endelevu kwa nia hii.",
+    "capilla_copy_link": "Nakili Kiungo cha Mwaliko",
+    "capilla_link_copied": "Kiungo kimenakiliwa kwenye ubao wa kunakili!",
+    "capilla_share_whatsapp": "Shiriki kupitia WhatsApp",
+    "capilla_share_telegram": "Shiriki kupitia Telegram",
+    "capilla_share_system": "Shiriki kupitia Kifaa",
+    "capilla_scan_qr_desc": "Changanua msimbo huu kwa simu yako ili uwe na Kikanisa cha Familia au ushiriki na vikundi.",
+    "capilla_share_message_template": "Ninakualika kwenye Kikanisa chetu cha Sala cha Familia katika LumenPax: «{title}». Washa mshumaa wako na tuombe pamoja: {url}"
   },
   "Nav": {
     "altar": "Madhabahu",

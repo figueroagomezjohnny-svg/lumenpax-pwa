@@ -27,7 +27,17 @@
     "design_monastic": "Cổ Điển Tu Viện",
     "design_modern": "Bản Tin Trẻ / Ánh Sáng",
     "mode_jaculatory": "Lời Nguyện Ngắn Latinh",
-    "mode_vigil": "Giờ Canh Thức Của Tôi"
+    "mode_vigil": "Giờ Canh Thức Của Tôi",
+    "capilla_unlit_action": "🕯️ Khởi Đầu Nhà Nguyện Gia Đình",
+    "capilla_modal_title": "Nhà Nguyện Cầu Nguyện Gia Đình",
+    "capilla_modal_subtitle": "Mời gia đình và người thân thắp nến và hiệp nhất trong lời cầu nguyện liên lỉ cho ý nguyện này.",
+    "capilla_copy_link": "Sao Chép Liên Kết Lời Mời",
+    "capilla_link_copied": "Đã sao chép liên kết vào khay nhớ tạm!",
+    "capilla_share_whatsapp": "Chia Sẻ Qua WhatsApp",
+    "capilla_share_telegram": "Chia Sẻ Qua Telegram",
+    "capilla_share_system": "Chia Sẻ Qua Thiết Bị",
+    "capilla_scan_qr_desc": "Quét mã này bằng điện thoại để mang Nhà Nguyện Gia Đình theo bạn hoặc chia sẻ vào nhóm.",
+    "capilla_share_message_template": "Tôi mời bạn đến Nhà Nguyện Cầu Nguyện Gia Đình trên LumenPax: «{title}». Hãy thắp nến và cùng nhau cầu nguyện: {url}"
   },
   "Nav": {
     "altar": "Bàn Thờ",
