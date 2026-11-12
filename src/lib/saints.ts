@@ -4685,12 +4685,46 @@ export function getLocalizedFallback(locale: string): SaintRecord[] {
 }
 
 /**
+ * Mapa canónico de slugs y alias conocidos que resuelven directamente al UUID o ID inmutable de la devoción.
+ * Evita búsquedas fallidas y colisiones de fecha en rutas /santoral/[id].
+ */
+export const KNOWN_DEVOTION_SLUGS: Record<string, string> = {
+  's-socorro': '597baf1f-c872-4c79-8cd2-43dc31180ee2',
+  'socorro-valencia': '597baf1f-c872-4c79-8cd2-43dc31180ee2',
+  'nuestra-senora-del-socorro': '597baf1f-c872-4c79-8cd2-43dc31180ee2',
+  'nuestra-senora-del-socorro-valencia': '597baf1f-c872-4c79-8cd2-43dc31180ee2',
+  'our-lady-of-socorro': '597baf1f-c872-4c79-8cd2-43dc31180ee2',
+  's-cabrini': 'a09e77cb-72ab-4bec-ab1d-e8f386b8c8bf',
+  'santa-francisca-javier-cabrini': 'a09e77cb-72ab-4bec-ab1d-e8f386b8c8bf',
+  'francisca-javier-cabrini': 'a09e77cb-72ab-4bec-ab1d-e8f386b8c8bf',
+  'saint-frances-xavier-cabrini': 'a09e77cb-72ab-4bec-ab1d-e8f386b8c8bf',
+};
+
+function buildWildcardPattern(term: string): string {
+  return term
+    .toLowerCase()
+    .replace(/[áàäâ]/g, '_')
+    .replace(/[éèëê]/g, '_')
+    .replace(/[íìïî]/g, '_')
+    .replace(/[óòöô]/g, '_')
+    .replace(/[úùüû]/g, '_')
+    .replace(/[ñ]/g, '_');
+}
+
+/**
  * Consulta un santo por ID en Supabase uniendo saints_catalog y saints_translations!inner,
  * filtrando estrictamente por el idioma solicitado (locale).
+ * PROHIBICIÓN ESTRICTA: Jamás resolver o asociar un santo por feast_date ('MM-DD').
  */
 async function fetchSaintByIdFromDb(id: string, locale: string = 'es'): Promise<SaintRecord | null> {
   try {
-    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
+    const cleanId = (id || '').trim();
+    const lowerId = cleanId.toLowerCase();
+    const targetId = KNOWN_DEVOTION_SLUGS[lowerId] || cleanId;
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(targetId);
+
+    const rawSearch = decodeURIComponent(targetId).replace(/-/g, ' ').trim();
+    const wildcard = buildWildcardPattern(rawSearch);
 
     let query = supabase
       .from('saints_catalog')
@@ -4708,15 +4742,15 @@ async function fetchSaintByIdFromDb(id: string, locale: string = 'es'): Promise<
           prayer
         )
       `)
-      .eq('saints_translations.language_code', locale)
+      .eq('saints_translations.language_code', locale);
 
     if (isUuid) {
-      query = query.eq('id', id)
+      query = query.eq('id', targetId);
     } else {
-      query = query.ilike('canonical_name', `%${decodeURIComponent(id).replace(/-/g, ' ')}%`)
+      query = query.or(`id.eq.${targetId},canonical_name.ilike.%${rawSearch}%,canonical_name.ilike.%${wildcard}%`);
     }
 
-    let { data } = await query.maybeSingle()
+    let { data } = await query.maybeSingle();
 
     if (!data && locale !== 'en') {
       let fbEnQuery = supabase
@@ -4736,8 +4770,8 @@ async function fetchSaintByIdFromDb(id: string, locale: string = 'es'): Promise<
           )
         `)
         .eq('saints_translations.language_code', 'en');
-      if (isUuid) fbEnQuery = fbEnQuery.eq('id', id);
-      else fbEnQuery = fbEnQuery.ilike('canonical_name', `%${decodeURIComponent(id).replace(/-/g, ' ')}%`);
+      if (isUuid) fbEnQuery = fbEnQuery.eq('id', targetId);
+      else fbEnQuery = fbEnQuery.or(`id.eq.${targetId},canonical_name.ilike.%${rawSearch}%,canonical_name.ilike.%${wildcard}%`);
       const { data: fbEn } = await fbEnQuery.maybeSingle();
       if (fbEn) data = fbEn;
     }
@@ -4760,19 +4794,27 @@ async function fetchSaintByIdFromDb(id: string, locale: string = 'es'): Promise<
           )
         `)
         .eq('saints_translations.language_code', 'es');
-      if (isUuid) fbEsQuery = fbEsQuery.eq('id', id);
-      else fbEsQuery = fbEsQuery.ilike('canonical_name', `%${decodeURIComponent(id).replace(/-/g, ' ')}%`);
+      if (isUuid) fbEsQuery = fbEsQuery.eq('id', targetId);
+      else fbEsQuery = fbEsQuery.or(`id.eq.${targetId},canonical_name.ilike.%${rawSearch}%,canonical_name.ilike.%${wildcard}%`);
       const { data: fbEs } = await fbEsQuery.maybeSingle();
       if (fbEs) data = fbEs;
     }
 
     if (!data) {
-      const cleanId = id.trim();
-      const dateFromId = cleanId.startsWith('martyrology-')
-        ? cleanId.replace('martyrology-', '')
-        : (cleanId.length === 5 && cleanId.includes('-') ? cleanId : null);
-      const martEntry = (dateFromId ? getMartyrologyEntryByDate(dateFromId) : null) ||
-        ROMAN_MARTYROLOGY_366.find(m => m.id === cleanId || m.canonical_name.toLowerCase().includes(decodeURIComponent(cleanId).toLowerCase()));
+      // Búsqueda estricta en catálogos canónicos locales SIN cruces de fecha (CERO feast_date como clave)
+      const localSaints = getLocalizedFallback(locale);
+      const exactMatch = localSaints.find(
+        (s) => s.id.toLowerCase() === lowerId || s.id.toLowerCase() === targetId.toLowerCase()
+      );
+      if (exactMatch) return exactMatch;
+
+      const normTarget = normalizeCanonicalRoot(rawSearch);
+      const rootMatch = localSaints.find((s) => normalizeCanonicalRoot(s.canonical_name) === normTarget);
+      if (rootMatch) return rootMatch;
+
+      const martEntry = ROMAN_MARTYROLOGY_366.find(
+        (m) => m.id.toLowerCase() === targetId.toLowerCase() || normalizeCanonicalRoot(m.canonical_name) === normTarget
+      );
 
       if (martEntry) {
         const title = martEntry.titles[locale] || martEntry.titles['en'] || martEntry.titles['es'] || martEntry.canonical_name;
@@ -4805,8 +4847,7 @@ async function fetchSaintByIdFromDb(id: string, locale: string = 'es'): Promise<
         };
       }
 
-      const fallbackList = getLocalizedFallback(locale)
-      return fallbackList.find(s => s.id === id || s.canonical_name.toLowerCase().includes(id.toLowerCase())) || null
+      return null;
     }
 
     const row = data as unknown as RawCatalogRow

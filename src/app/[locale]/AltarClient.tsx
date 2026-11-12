@@ -1020,13 +1020,19 @@ export default function AltarClient({
       .then(res => (res.ok ? res.json() : null))
       .then((data: DailyLiturgy | null) => {
         if (data) {
-          const catalogMatch = safeSaints.find(s => s.feast_date === localMmdd);
-          if (catalogMatch) {
+          const matches = safeSaints.filter(s => s.feast_date === localMmdd);
+          if (matches.length > 0) {
+            const marian = matches.find(s => s.category === 'mariana');
+            const primaryMatch = marian || matches[0];
+            const secondaryMatch = matches.find(s => s.id !== primaryMatch.id);
+
             setLiveLiturgy({
               ...data,
               // Independencia canónica absoluta: el santo titular proviene de nuestro catálogo sagrado de 366 días
-              celebrationTitle: formatSaintTitle(catalogMatch.title, locale),
-              optionalCelebrationTitle: data.celebrationTitle !== data.seasonName ? data.celebrationTitle : undefined
+              celebrationTitle: formatSaintTitle(primaryMatch.title, locale),
+              optionalCelebrationTitle: secondaryMatch
+                ? formatSaintTitle(secondaryMatch.title, locale)
+                : (data.celebrationTitle !== data.seasonName ? data.celebrationTitle : undefined)
             });
           } else {
             setLiveLiturgy(data);

@@ -24,9 +24,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const liturgy = await getDailyLiturgy(locale, localDateInfo.dateObj);
 
   // Independencia de Calapi: Asignar titular canónico de 366 días para la celebración del día
-  const catalogMatch = initialSaints?.find(s => s.feast_date === localDateInfo.mmdd);
+  const matches = initialSaints?.filter(s => s.feast_date === localDateInfo.mmdd) || [];
+  const marian = matches.find(s => s.category === 'mariana');
+  const catalogMatch = marian || matches[0];
   if (catalogMatch) {
     liturgy.celebrationTitle = formatSaintTitle(catalogMatch.title, locale);
+    const secondary = matches.find(s => s.id !== catalogMatch.id);
+    if (secondary) {
+      liturgy.optionalCelebrationTitle = formatSaintTitle(secondary.title, locale);
+    }
   }
 
   let cachedAltar: CachedAltar | null = null;

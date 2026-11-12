@@ -10675,9 +10675,9 @@ export const CANONICAL_SAINTS_366: CanonicalSaintDef[] = [
       "hr": "Sveta Francisca Javier Cabrini",
       "ht": "Sent Francisca Javier Cabrini"
     },
-    "es_bio": "Fiel testigo del Evangelio y modelo admirable de santidad cristiana. Consagró sus días a la oración, la caridad hacia los pobres y la edificación de la comunidad eclesial en el amor a Cristo.",
-    "es_patronage": "Patrono de las vocaciones cristianas, de la caridad fraterna y de las familias orantes.",
-    "es_prayer": "Señor Jesucristo, que nos llamas a la santidad en medio de nuestro caminar diario, guíanos por el ejemplo de tus santos a vivir en plenitud tu Evangelio. Amén."
+    "es_bio": "Primera ciudadana estadounidense canonizada. Fundadora de las Misioneras del Sagrado Corazón de Jesús, cruzó los mares para edificar hospitales, escuelas y asilos protegiendo a millones de inmigrantes.",
+    "es_patronage": "Patrona universal de los inmigrantes y fundadora de las Misioneras del Sagrado Corazón.",
+    "es_prayer": "Santa Francisca Javier Cabrini, corazón misionero sin fronteras: protege a las familias migrantes y alcánzanos perseverancia en la caridad cristiana. Amén."
   },
   {
     "id": "martyrology-11-14",

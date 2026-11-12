@@ -311,6 +311,50 @@ function drawResponsiveText(
   return startY + result.totalHeight;
 }
 
+/**
+ * Dibuja un encabezado litúrgico centrado garantizando que JAMÁS desborde el ancho máximo (maxWidth).
+ * Escala dinámicamente el tamaño de fuente y, en caso extremo, divide en 2 líneas.
+ */
+function drawFittedHeader(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  centerX: number,
+  centerY: number,
+  maxWidth: number,
+  initialFontSize: number,
+  minFontSize: number,
+  fontStack: string,
+  letterSpacing: string,
+  fillStyle: string
+) {
+  ctx.save();
+  ctx.letterSpacing = letterSpacing;
+  ctx.fillStyle = fillStyle;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  let fontSize = initialFontSize;
+  ctx.font = `bold ${fontSize}px ${fontStack}`;
+  let measured = ctx.measureText(text).width;
+
+  while (measured > maxWidth && fontSize > minFontSize) {
+    fontSize -= 1;
+    ctx.font = `bold ${fontSize}px ${fontStack}`;
+    measured = ctx.measureText(text).width;
+  }
+
+  if (measured > maxWidth && text.includes(" • ")) {
+    const parts = text.split(" • ");
+    const line1 = parts[0];
+    const line2 = parts.slice(1).join(" • ");
+    ctx.fillText(line1, centerX, centerY - (fontSize * 0.7));
+    ctx.fillText(line2, centerX, centerY + (fontSize * 0.7));
+  } else {
+    ctx.fillText(text, centerX, centerY);
+  }
+  ctx.restore();
+}
+
 export default function DailyStatusModal({
   isOpen,
   onClose,
@@ -460,12 +504,13 @@ export default function DailyStatusModal({
     // CASO 1: EVANGELIO DEL DÍA (Doble opción de diseño: A - Monástico / B - Luz)
     // =========================================================================
     if (effectiveMode === "evangelio") {
-      const seasonText = (liturgy?.seasonName || "TIEMPO ORDINARIO").toUpperCase();
-      const colorText = (
-        liturgy?.colorName?.[locale] ||
-        liturgy?.colorName?.es ||
-        "VERDE"
-      ).toUpperCase();
+      const rawSeason = liturgy?.seasonName || "TIEMPO ORDINARIO";
+      const cleanSeason = rawSeason.replace(/\s*\([^)]*\)/g, "").trim().toUpperCase();
+
+      const rawColor = liturgy?.colorName?.[locale] || liturgy?.colorName?.es || "VERDE";
+      const cleanColor = rawColor.replace(/\s*\([^)]*\)/g, "").trim().toUpperCase();
+      const seasonText = cleanSeason;
+      const colorText = cleanColor;
 
       const quoteText =
         liturgy?.spiritualAdvice?.[locale] ||
@@ -555,13 +600,19 @@ export default function DailyStatusModal({
         ctx.stroke();
         ctx.restore();
 
-        // Cabecera litúrgica
-        ctx.save();
-        ctx.font = `bold 24px ${MULTI_ALPHABET_SANS}`;
-        ctx.letterSpacing = "6px";
-        ctx.fillStyle = "#D4AF37";
-        ctx.textAlign = "center";
-        ctx.fillText(`${seasonText} • COLOR ${colorText}`, 540, 490);
+        // Cabecera litúrgica con contención estricta al 72% del ancho (14% margen de seguridad por lado)
+        drawFittedHeader(
+          ctx,
+          `${seasonText} • COLOR ${colorText}`,
+          540,
+          490,
+          width * 0.72,
+          22,
+          15,
+          MULTI_ALPHABET_SANS,
+          "4px",
+          "#D4AF37"
+        );
 
         ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
         ctx.fillStyle = "#D4D4D8";
@@ -704,12 +755,12 @@ export default function DailyStatusModal({
         ctx.fill();
         ctx.restore();
 
-        // Badge litúrgico superior redondeado
-        ctx.save();
-        const badgeW = 620;
+        // Badge litúrgico superior redondeado con contención estricta
+        const badgeW = Math.min(760, width * 0.72);
         const badgeH = 46;
         const badgeX = 540 - badgeW / 2;
         const badgeY = 465;
+        ctx.save();
         ctx.fillStyle = `${colorHex}18`;
         ctx.strokeStyle = `${colorHex}55`;
         ctx.lineWidth = 1.5;
@@ -717,14 +768,20 @@ export default function DailyStatusModal({
         ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 23);
         ctx.fill();
         ctx.stroke();
-
-        ctx.font = `bold 22px ${MULTI_ALPHABET_SANS}`;
-        ctx.letterSpacing = "4px";
-        ctx.fillStyle = colorHex;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(`EVANGELIO DEL DÍA • ${seasonText}`, 540, badgeY + badgeH / 2);
         ctx.restore();
+
+        drawFittedHeader(
+          ctx,
+          `EVANGELIO DEL DÍA • ${seasonText}`,
+          540,
+          badgeY + badgeH / 2,
+          badgeW - 48,
+          20,
+          14,
+          MULTI_ALPHABET_SANS,
+          "3px",
+          colorHex
+        );
 
         // Fecha litúrgica en grafito
         ctx.save();
@@ -860,13 +917,19 @@ export default function DailyStatusModal({
       ctx.stroke();
       ctx.restore();
 
-      // Cabecera de la Jaculatoria
-      ctx.save();
-      ctx.font = `bold 24px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "6px";
-      ctx.fillStyle = "#D4AF37";
-      ctx.textAlign = "center";
-      ctx.fillText("JACULATORIA LITÚRGICA • INVOCATIO", 540, 485);
+      // Cabecera de la Jaculatoria con contención estricta al 72% del ancho
+      drawFittedHeader(
+        ctx,
+        "JACULATORIA LITÚRGICA • INVOCATIO",
+        540,
+        485,
+        width * 0.72,
+        22,
+        15,
+        MULTI_ALPHABET_SANS,
+        "4px",
+        "#D4AF37"
+      );
 
       ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
       ctx.fillStyle = "#D4D4D8";
@@ -1128,13 +1191,19 @@ export default function DailyStatusModal({
       ctx.fill();
       ctx.restore();
 
-      // Cabecera litúrgica
-      ctx.save();
-      ctx.font = `bold 24px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "6px";
-      ctx.fillStyle = "#D4AF37";
-      ctx.textAlign = "center";
-      ctx.fillText("MI VIGILIA ACTIVA • LUZ DEL ALTAR", 540, 535);
+      // Cabecera litúrgica con contención estricta al 72% del ancho
+      drawFittedHeader(
+        ctx,
+        "MI VIGILIA ACTIVA • LUZ DEL ALTAR",
+        540,
+        535,
+        width * 0.72,
+        22,
+        15,
+        MULTI_ALPHABET_SANS,
+        "4px",
+        "#D4AF37"
+      );
 
       ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
       ctx.fillStyle = "#D4D4D8";
@@ -1326,13 +1395,19 @@ export default function DailyStatusModal({
       ctx.stroke();
       ctx.restore();
 
-      // Cabecera
-      ctx.save();
-      ctx.font = `bold 24px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "6px";
-      ctx.fillStyle = "#D4AF37";
-      ctx.textAlign = "center";
-      ctx.fillText("CADENA DE ORACIÓN • COMUNIÓN CATÓLICA", 540, 490);
+      // Cabecera con contención estricta al 72% del ancho
+      drawFittedHeader(
+        ctx,
+        "CADENA DE ORACIÓN • COMUNIÓN CATÓLICA",
+        540,
+        490,
+        width * 0.72,
+        22,
+        15,
+        MULTI_ALPHABET_SANS,
+        "4px",
+        "#D4AF37"
+      );
 
       ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
       ctx.fillStyle = "#D4D4D8";
@@ -1825,7 +1900,7 @@ export default function DailyStatusModal({
             ref={canvasRef}
             width={1080}
             height={2400}
-            className="w-auto max-h-[44vh] sm:max-h-[48vh] aspect-[9/20] rounded-xl shadow-2xl border border-[#D4AF37]/35 bg-[#121214] mx-auto object-contain block transition-all"
+            className="w-auto max-h-[44vh] sm:max-h-[48vh] max-w-[86%] aspect-[9/20] rounded-xl shadow-2xl border border-[#D4AF37]/35 bg-[#121214] mx-auto object-contain block transition-all"
           />
         </div>
 

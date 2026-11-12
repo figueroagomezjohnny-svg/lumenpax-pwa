@@ -53,7 +53,9 @@ export default async function SantoralPage({ params }: { params?: Promise<{ loca
   const liturgy = await getDailyLiturgy(locale, localDateInfo.dateObj);
 
   // Motor Litúrgico 100% Offline-First: Prioridad canónica absoluta al catálogo sagrado de 366 días
-  const localMatch = rawSaints.find(s => s.feast_date === localDateInfo.mmdd);
+  const localMatches = rawSaints.filter(s => s.feast_date === localDateInfo.mmdd);
+  const marianMatch = localMatches.find(s => s.category === 'mariana');
+  const localMatch = marianMatch || localMatches[0] || null;
   const hybridFeast = !localMatch ? await getHybridFeastOfDay(locale, localDateInfo.dateObj, rawSaints) : null;
   const todaySaint = localMatch || hybridFeast?.saint || rawSaints[0];
 

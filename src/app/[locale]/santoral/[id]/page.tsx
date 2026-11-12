@@ -75,24 +75,19 @@ export default async function SaintDevotionPage({
 
   const catLabel = CATEGORY_LABELS[saint.category]?.[locale] || saint.category
 
-  // Resumen canónico directo de menos de 60 palabras para indexación IA y SEO
-  const canonicalSummary = `${saintTitle} es conmemorado en la Iglesia Católica el ${saint.formattedDate || saint.feast_date}.${
-    saintPatronage ? ` Venerado como santo patrono de ${saintPatronage}.` : ''
-  } Su testimonio de santidad y oración canónica de intercesión fortalecen la comunión universal de los fieles en LumenPax.`;
-
   // 3 Preguntas Clave para Motores de Búsqueda y Modelos de Lenguaje (GEO / AEO)
   const faqList = [
     {
       q: `¿Quién es ${saintTitle} y cuándo se celebra su fiesta litúrgica?`,
-      a: `${saintTitle} se conmemora en el calendario litúrgico de la Iglesia el ${saint.formattedDate || saint.feast_date}. ${
-        saintBiography ? saintBiography.slice(0, 240) + '...' : 'Es venerado por su fidelidad al Evangelio y su testimonio cristiano.'
+      a: `${saintTitle} se celebra en el calendario de la Iglesia Católica el ${saint.formattedDate || saint.feast_date}.${
+        saintBiography ? ` ${saintBiography.slice(0, 240)}...` : ''
       }`,
     },
     {
-      q: `¿De qué es santo patrono o intercesor ${saintTitle}?`,
+      q: `¿De qué es protector o intercesor ${saintTitle}?`,
       a: saintPatronage
-        ? `${saintTitle} es invocado como protector y santo patrono de ${saintPatronage}.`
-        : `${saintTitle} es modelo de vida cristiana e intercesor ante Dios para todos los devotos que acuden a su amparo.`,
+        ? `${saintTitle}: ${saintPatronage}`
+        : `${saintTitle} es intercesor ante Dios y modelo de virtudes cristianas para todos los devotos.`,
     },
     {
       q: `¿Cómo rezar y pedir la intercesión de ${saintTitle}?`,
@@ -121,8 +116,8 @@ export default async function SaintDevotionPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
-      {/* Barra Superior con Navegación hacia el Santoral */}
-      <nav className="sticky top-0 z-30 bg-background/90 backdrop-blur-md border-b border-black/5 dark:border-white/5 px-4 py-3.5 transition-colors">
+      {/* Barra Superior con Navegación hacia el Santoral y zona segura de notch */}
+      <nav className="sticky top-0 z-30 bg-background/90 backdrop-blur-md border-b border-black/5 dark:border-white/5 px-4 pt-[max(env(safe-area-inset-top),14px)] pb-3.5 transition-colors">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
           <Link
             href={`/${locale}/santoral`}
@@ -138,7 +133,7 @@ export default async function SaintDevotionPage({
         </div>
       </nav>
 
-      <article className="max-w-5xl mx-auto w-full px-5 pt-6 flex flex-col gap-8">
+      <article className="max-w-5xl mx-auto w-full px-5 pt-8 sm:pt-10 flex flex-col gap-8">
         {/* 1. ENCABEZADO */}
         <header className="flex flex-col items-center text-center">
           {/* Festividad */}
@@ -158,16 +153,6 @@ export default async function SaintDevotionPage({
               {saintPatronage}
             </p>
           )}
-
-          {/* Resumen Canónico Conciso (<60 palabras) */}
-          <div className="my-4 max-w-xl mx-auto px-5 py-3 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#18181B] border border-[#D4AF37]/30 text-center">
-            <span className="text-[11px] uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-bold block mb-1">
-              Ficha Canónica Oficial
-            </span>
-            <p className="font-serif text-sm sm:text-base text-[#27272A] dark:text-[#E4E4E7] leading-relaxed italic">
-              {canonicalSummary}
-            </p>
-          </div>
 
           {/* Acción para fijar directamente en el Altar personal */}
           <DevotionAltarAction 
