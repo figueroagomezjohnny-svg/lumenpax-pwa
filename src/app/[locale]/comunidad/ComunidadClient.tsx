@@ -16,6 +16,7 @@ import { useScrollLock } from '@/lib/scrollLock'
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation'
 import SearchFeedbackBar from '@/components/SearchFeedbackBar'
 import SearchHighlight from '@/components/SearchHighlight'
+import { CatholicScriptureBanner } from '@/components/CatholicScriptureBanner'
 
 interface Intention {
   id: string;
@@ -1314,6 +1315,7 @@ export default function ComunidadClient({
 
         {/* PESTAÑA: MIS INTENCIONES */}
         <TabsContent value="mis-intenciones" className="w-full max-w-md flex flex-col gap-4">
+          <CatholicScriptureBanner verseId="mt18_20" locale={locale} />
           {myIntentionsList.length === 0 ? (
             <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/10 rounded-xl p-8 text-center flex flex-col items-center gap-3">
               <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7]">{NO_MY_PETITIONS_YET[locale] || NO_MY_PETITIONS_YET.es}</p>
@@ -1381,6 +1383,7 @@ export default function ComunidadClient({
 
         {/* PESTAÑA: MURO COMUNITARIO */}
         <TabsContent value="muro" className="w-full max-w-md flex flex-col gap-4">
+          <CatholicScriptureBanner verseId="mt7_7" locale={locale} />
           {isLoading && intentions.length === 0 ? (
             <div className="flex justify-center items-center py-12 text-[#D4AF37]">
               <Loader2 className="animate-spin" size={24} />

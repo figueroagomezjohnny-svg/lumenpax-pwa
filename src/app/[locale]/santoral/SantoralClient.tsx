@@ -33,10 +33,10 @@ import {
   searchSaintsByName,
   countryDevotionMap,
   selectFeastOfDaySaint,
-  getLocalizedFallback,
   deduplicateSaintsStrict
 } from '@/lib/saints'
 import { schedulePatronFeastReminders } from '@/lib/PrayerReminders'
+import { CatholicScriptureBanner } from '@/components/CatholicScriptureBanner'
 import { CATECHISM_PRAYERS, YOUTH_PASTORAL_PRAYERS, getCatechismPrayerData, type CatechismPrayer } from '@/lib/catechismPrayers'
 import { REFUGE_PSALMS, type RefugePsalm } from '@/lib/prayers'
 import { getDevocionarioConfig, saveDevocionarioConfig, type DevocionarioConfig } from '@/lib/devocionario'
@@ -487,11 +487,11 @@ export default function SantoralClient({
   // Devociones del país del usuario (importadas directamente desde el módulo central)
   const localDevotions = useMemo(() => countryDevotionMap(country), [country]);
 
-  // Offline-First: Catálogo local reactivo respaldado en localStorage para zonas sin conexión
+  // Offline-First: Catálogo limpio proveniente exclusivamente de Supabase respaldado en localStorage
   const [offlineSaints, setOfflineSaints] = useState<SaintRecord[]>(() => {
     if (typeof window !== 'undefined' && (!initialSaints || initialSaints.length === 0)) {
       try {
-        const cached = localStorage.getItem(`lumenpax_offline_saints_v1_${locale}`);
+        const cached = localStorage.getItem(`lumenpax_santoral_supabase_single_v1_${locale}`);
         if (cached) {
           const parsed = JSON.parse(cached);
           if (Array.isArray(parsed)) return parsed;
@@ -501,14 +501,20 @@ export default function SantoralClient({
     return [];
   });
 
-  // Guardar en localStorage cuando initialSaints esté disponible
+  // Guardar en localStorage bajo la clave única limpia e invalidar cualquier caché anterior mixta
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('lumenpax_offline_saints_v1_')) {
+          localStorage.removeItem(k);
+        }
+      }
       if (initialSaints && initialSaints.length > 0) {
-        localStorage.setItem(`lumenpax_offline_saints_v1_${locale}`, JSON.stringify(initialSaints));
+        localStorage.setItem(`lumenpax_santoral_supabase_single_v1_${locale}`, JSON.stringify(initialSaints));
       } else if (offlineSaints.length === 0) {
-        const cached = localStorage.getItem(`lumenpax_offline_saints_v1_${locale}`);
+        const cached = localStorage.getItem(`lumenpax_santoral_supabase_single_v1_${locale}`);
         if (cached) {
           const parsed = JSON.parse(cached);
           if (Array.isArray(parsed)) setOfflineSaints(parsed);
@@ -517,52 +523,21 @@ export default function SantoralClient({
     } catch {}
   }, [initialSaints, locale, offlineSaints.length]);
 
-  // Lista unificada: datos de Supabase + respaldo canónico offline de 366 fechas desde hoy
-  // con deduplicación canónica estricta para garantizar que jamás se rendericen dos tarjetas
-  // del mismo santo o advocación mariana ni festividades repetidas para la misma fecha.
+  // Fuente Única de Verdad: Exclusivamente los registros publicados provenientes de Supabase
   const allSaints = useMemo(() => {
     const baseList = (initialSaints && initialSaints.length > 0)
       ? initialSaints
-      : (offlineSaints.length > 0 ? offlineSaints : getLocalizedFallback(locale));
+      : offlineSaints;
 
-    const fallback366 = getLocalizedFallback(locale);
-    const consolidated = deduplicateSaintsStrict([...baseList, ...fallback366]).filter(
+    const consolidated = deduplicateSaintsStrict(baseList).filter(
       (s) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction'
     );
 
     return sortSaintsChronologically(consolidated, deviceTodayMMDD || todayMMDD || getTodayMMDD());
-  }, [initialSaints, offlineSaints, locale, deviceTodayMMDD, todayMMDD]);
+  }, [initialSaints, offlineSaints, deviceTodayMMDD, todayMMDD]);
 
-  // Filtrado de Santos con soporte para categoría oficial y píldoras de necesidad espiritual
-  const filteredSaints = useMemo(() => {
-    const categorySaints = category === "Todos"
-      ? allSaints
-      : allSaints.filter(s => s.category === category);
-
-    let base = categorySaints;
-    if (spiritualFilter !== 'all') {
-      base = base.filter(s => matchesSpiritualNeed(s, spiritualFilter));
-    }
-
-    const q = search.trim();
-
-    // 1. Cuando el buscador está vacío: orden estrictamente cronológico circular desde hoy
-    if (!q) {
-      if (category === 'mariana') {
-        return applyPinnedSaintsOrder(base, category);
-      }
-      return base;
-    }
-
-    // 2. Búsqueda limitada estrictamente al nombre de los santos de la lista
-    return searchSaintsByName(base, q, locale);
-  }, [allSaints, search, category, spiritualFilter, locale]);
-
-  // Festividad de Hoy con Motor Litúrgico Híbrido (365 días):
-  // PASO A: Búsqueda Local en allSaints por deviceTodayMMDD (prioriza 'mariana' o azar)
-  // PASO B: Salvavidas API Externa si no hay santo local para deviceTodayMMDD
+  // Festividad de Hoy (proveniente exclusivamente de Supabase o liturgia externa si el día estuviera vacío)
   const { todaySaint, isExactToday, isPatronFallback, isExternal } = useMemo(() => {
-    // 1. Buscar en catálogo local por la fecha del dispositivo
     const localMatches = allSaints.filter(s => s.feast_date === deviceTodayMMDD);
     if (localMatches.length > 0) {
       const marian = localMatches.find(s => s.category === 'mariana');
@@ -570,7 +545,6 @@ export default function SantoralClient({
       return { todaySaint: picked, isExactToday: true, isPatronFallback: false, isExternal: false };
     }
 
-    // 2. Si la fecha coincide con la del servidor y vino el santo híbrido (API externa)
     if (initialTodaySaint && (deviceTodayMMDD === todayMMDD || isInitialExternal)) {
       return {
         todaySaint: initialTodaySaint,
@@ -580,7 +554,6 @@ export default function SantoralClient({
       };
     }
 
-    // 3. Si la liturgia del día tiene celebración oficial
     const currentLit = liveLiturgy || liturgy;
     if (currentLit?.celebrationTitle) {
       const extRecord: SaintRecord = {
@@ -605,12 +578,12 @@ export default function SantoralClient({
       };
     }
 
-    // 4. Fallback al patrono del altar o resguardo
     const fallbackRes = selectFeastOfDaySaint(allSaints, deviceTodayMMDD, {
       userPatronId: userPatron?.id,
       userPatronTitle: userPatron?.title,
       externalCelebrationTitle: currentLit?.celebrationTitle,
-      celebrationRank: currentLit?.celebrationRank
+      celebrationRank: currentLit?.celebrationRank,
+      locale
     });
     return {
       todaySaint: fallbackRes.todaySaint,
@@ -619,6 +592,33 @@ export default function SantoralClient({
       isExternal: fallbackRes.isExternal
     };
   }, [allSaints, deviceTodayMMDD, todayMMDD, initialTodaySaint, isInitialExternal, liveLiturgy, liturgy, locale, userPatron]);
+
+  // Filtrado de Santos con exclusión por ID del Santo destacado arriba ("Festividad de Hoy") para cero doble renderizado
+  const filteredSaints = useMemo(() => {
+    const categorySaints = category === "Todos"
+      ? allSaints
+      : allSaints.filter(s => s.category === category);
+
+    let base = categorySaints;
+    if (spiritualFilter !== 'all') {
+      base = base.filter(s => matchesSpiritualNeed(s, spiritualFilter));
+    }
+
+    const q = search.trim();
+
+    if (!q) {
+      // Excluir el santo que ya se muestra arriba destacado como "Festividad de Hoy"
+      if (category === 'Todos' && todaySaint?.id && !isExternal) {
+        base = base.filter(s => s.id !== todaySaint.id);
+      }
+      if (category === 'mariana') {
+        return applyPinnedSaintsOrder(base, category);
+      }
+      return base;
+    }
+
+    return searchSaintsByName(base, q, locale);
+  }, [allSaints, search, category, spiritualFilter, locale, todaySaint?.id, isExternal]);
 
   const loaderRef = useRef<HTMLDivElement>(null);
 
@@ -715,6 +715,8 @@ export default function SantoralClient({
           {sDict.subtitle || "Intercesores, doctores y modelos de santidad de la Iglesia Católica."}
         </p>
       </header>
+
+      <CatholicScriptureBanner verseId="heb12_1" locale={locale} className="mb-4" />
 
       {/* Pestañas de Navegación Independiente con Blindaje de Historial PWA */}
       <nav aria-label="Secciones de devoción" className="grid grid-cols-2 p-1 bg-[#EAE4D7] dark:bg-[#1c1c1f] rounded-2xl mb-4 border border-black/5 dark:border-white/5">

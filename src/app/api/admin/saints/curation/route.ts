@@ -2,12 +2,19 @@ import { NextResponse } from 'next/server';
 import { revalidatePath, revalidateTag } from 'next/cache';
 import { verifyAdminSession } from '@/lib/adminAuth';
 import { getSupabaseAdminClient } from '@/lib/saintImageProcessor';
-import { PENDING_RAW_DEVOTIONS, type PendingDevotionDef } from '@/lib/pendingCurationSaints';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 const ALL_LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'de', 'tl', 'ko', 'vi', 'ml', 'id', 'sw', 'hr', 'ht'];
+
+interface DbTranslationRow {
+  language_code: string;
+  title?: string | null;
+  biography?: string | null;
+  patronage?: string | null;
+  prayer?: string | null;
+}
 
 interface DbSaintRecord {
   id: string;
@@ -15,6 +22,21 @@ interface DbSaintRecord {
   category: string;
   feast_date: string;
   image_url: string | null;
+  is_published?: boolean | null;
+  curation_status?: 'published' | 'pending_review' | 'needs_correction' | null;
+  saints_translations?: DbTranslationRow[];
+}
+
+function isMissingEditorialColumnError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const e = err as { code?: string; message?: string; details?: string };
+  const msg = `${e.message || ''} ${e.details || ''}`.toLowerCase();
+  return (
+    e.code === '42703' ||
+    msg.includes('is_published') ||
+    msg.includes('curation_status') ||
+    msg.includes('does not exist')
+  );
 }
 
 export async function GET() {
@@ -25,47 +47,83 @@ export async function GET() {
     }
 
     const supabase = getSupabaseAdminClient();
-    
-    // 1. Obtener todos los santos de la base de datos
-    const { data: dbSaints, error: dbError } = await supabase
+    let migrationRequired = false;
+
+    let res = await supabase
       .from('saints_catalog')
-      .select('id, canonical_name, category, feast_date, image_url')
+      .select(`
+        id,
+        canonical_name,
+        category,
+        feast_date,
+        image_url,
+        is_published,
+        curation_status,
+        saints_translations (
+          language_code,
+          title,
+          biography,
+          patronage,
+          prayer
+        )
+      `)
       .order('canonical_name', { ascending: true });
 
-    if (dbError) {
-      console.error('[Curation API] Error fetching saints_catalog:', dbError);
+    if (res.error && isMissingEditorialColumnError(res.error)) {
+      migrationRequired = true;
+      res = await supabase
+        .from('saints_catalog')
+        .select(`
+          id,
+          canonical_name,
+          category,
+          feast_date,
+          image_url,
+          saints_translations (
+            language_code,
+            title,
+            biography,
+            patronage,
+            prayer
+          )
+        `)
+        .order('canonical_name', { ascending: true }) as unknown as typeof res;
     }
 
-    const rawList: DbSaintRecord[] = (dbSaints as unknown as DbSaintRecord[]) || [];
-    const publishedSaints = rawList.map((s: DbSaintRecord) => ({
-      ...s,
-      is_published: true,
-      curation_status: 'published' as const,
-    }));
+    if (res.error) {
+      console.error('[Curation API] Error fetching saints_catalog:', res.error);
+      return NextResponse.json({ success: false, error: res.error.message }, { status: 500 });
+    }
 
-    // Conjunto de nombres canónicos ya existentes en la BD para no duplicar pendientes aprobados
-    const dbCanonicalSet = new Set(
-      publishedSaints.map((s) => s.canonical_name.trim().toLowerCase())
-    );
+    const rawList: DbSaintRecord[] = (res.data as unknown as DbSaintRecord[]) || [];
 
-    // 2. Filtrar las devociones pendientes que aún no están en la BD
-    const pendingSaints = PENDING_RAW_DEVOTIONS
-      .filter((p) => !dbCanonicalSet.has(p.canonical_name.trim().toLowerCase()))
-      .map((p) => ({
-        id: p.id,
-        canonical_name: p.canonical_name,
-        category: p.category,
-        feast_date: p.feast_date,
-        image_url: p.image_url,
-        is_published: false,
-        curation_status: 'pending_review' as const,
-        patronage: p.patronage_base,
-        biography: p.bio_base,
-        prayer: p.prayer_base,
-        title: p.titles['es'] || p.canonical_name,
-      }));
+    const enrich = (s: DbSaintRecord) => {
+      const esTrans = s.saints_translations?.find((t) => t.language_code === 'es') || s.saints_translations?.[0];
+      return {
+        id: s.id,
+        canonical_name: s.canonical_name,
+        category: s.category,
+        feast_date: s.feast_date,
+        image_url: s.image_url,
+        is_published: s.is_published ?? true,
+        curation_status: (s.curation_status ?? 'published') as 'published' | 'pending_review' | 'needs_correction',
+        title: esTrans?.title || s.canonical_name,
+        patronage: esTrans?.patronage || '',
+        biography: esTrans?.biography || '',
+        prayer: esTrans?.prayer || '',
+      };
+    };
 
-    // 3. Auditoría de integridad (faltan imágenes oficiales o usan placeholder)
+    const publishedSaints = rawList
+      .filter((s) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction')
+      .map(enrich);
+
+    const pendingSaints = migrationRequired
+      ? []
+      : rawList
+          .filter((s) => s.is_published === false || s.curation_status === 'pending_review' || s.curation_status === 'needs_correction')
+          .map(enrich);
+
     const integrityAudit = publishedSaints.filter((s) => {
       const img = (s.image_url || '').trim();
       return !img || img.includes('_default.jpg') || img.length === 0;
@@ -73,6 +131,7 @@ export async function GET() {
 
     return NextResponse.json({
       success: true,
+      migrationRequired,
       counts: {
         pendingCount: pendingSaints.length,
         publishedCount: publishedSaints.length,
@@ -106,6 +165,20 @@ interface CurationRequestBody {
   };
 }
 
+function revalidateSaintCaches() {
+  try {
+    revalidateTag('saints', { expire: 0 });
+    for (const loc of ALL_LOCALES) {
+      revalidateTag(`saints_${loc}`, { expire: 0 });
+      revalidatePath(`/${loc}`);
+      revalidatePath(`/${loc}/santoral`);
+      revalidatePath(`/${loc}/admin`);
+    }
+  } catch (e) {
+    console.warn('[Curation API] Warning revalidating tags:', e);
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const isAuthorized = await verifyAdminSession();
@@ -116,35 +189,20 @@ export async function POST(request: Request) {
     const body: CurationRequestBody = await request.json().catch(() => ({} as CurationRequestBody));
     const supabase = getSupabaseAdminClient();
 
-    // -------------------------------------------------------------------------
-    // ACCIÓN: OBTENER TRADUCCIONES DE UN SANTO (15 IDIOMAS)
-    // -------------------------------------------------------------------------
     if (body.action === 'get_translations') {
       const saintId = body.saintId;
       if (!saintId) {
         return NextResponse.json({ success: false, error: 'saintId requerido' }, { status: 400 });
       }
 
-      // Si es una devoción pendiente en memoria
-      const pendingMatch = PENDING_RAW_DEVOTIONS.find((p) => p.id === saintId);
-      if (pendingMatch) {
-        const transRecord: Record<string, { title: string; patronage: string; biography: string; prayer: string }> = {};
-        for (const loc of ALL_LOCALES) {
-          transRecord[loc] = {
-            title: pendingMatch.titles[loc] || pendingMatch.titles['es'] || pendingMatch.canonical_name,
-            patronage: pendingMatch.patronage_base,
-            biography: pendingMatch.bio_base,
-            prayer: pendingMatch.prayer_base,
-          };
-        }
-        return NextResponse.json({ success: true, translations: transRecord });
-      }
-
-      // Si es un santo de la base de datos
-      const { data: dbTrans } = await supabase
+      const { data: dbTrans, error: transErr } = await supabase
         .from('saints_translations')
         .select('language_code, title, patronage, biography, prayer')
         .eq('saint_id', saintId);
+
+      if (transErr) {
+        return NextResponse.json({ success: false, error: transErr.message }, { status: 500 });
+      }
 
       const transRecord: Record<string, { title: string; patronage: string; biography: string; prayer: string }> = {};
       for (const t of dbTrans || []) {
@@ -159,79 +217,25 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, translations: transRecord });
     }
 
-    // -------------------------------------------------------------------------
-    // ACCIÓN: APROBAR DEVOCIÓN INDIVIDUAL (O EN LOTE)
-    // -------------------------------------------------------------------------
     if (body.action === 'approve' || body.action === 'batch_approve') {
       const idsToApprove = body.action === 'batch_approve' ? (body.saintIds || []) : [body.saintId!].filter(Boolean);
       if (idsToApprove.length === 0) {
         return NextResponse.json({ success: false, error: 'No se indicaron IDs para aprobar' }, { status: 400 });
       }
 
-      let approvedCount = 0;
-      for (const id of idsToApprove) {
-        const pendingDef = PENDING_RAW_DEVOTIONS.find((p) => p.id === id);
+      const { data: updated, error: updateErr } = await supabase
+        .from('saints_catalog')
+        .update({ is_published: true, curation_status: 'published' })
+        .in('id', idsToApprove)
+        .select('id');
 
-        if (pendingDef) {
-          // 1. Insertar en saints_catalog
-          const catalogInsert: Record<string, unknown> = {
-            canonical_name: pendingDef.canonical_name,
-            feast_date: pendingDef.feast_date,
-            category: pendingDef.category,
-            image_url: pendingDef.image_url,
-          };
-
-          const { data: insertedSaint, error: insertErr } = await supabase
-            .from('saints_catalog')
-            .upsert(catalogInsert, { onConflict: 'canonical_name' })
-            .select('id')
-            .single();
-
-          if (insertErr || !insertedSaint) {
-            console.error(`[Curation API] Error insertando santo ${pendingDef.canonical_name}:`, insertErr);
-            continue;
-          }
-
-          const realSaintId = insertedSaint.id;
-
-          // 2. Insertar traducciones en los 15 idiomas
-          const transInserts = ALL_LOCALES.map((lang) => ({
-            saint_id: realSaintId,
-            language_code: lang,
-            title: pendingDef.titles[lang] || pendingDef.titles['es'] || pendingDef.canonical_name,
-            patronage: pendingDef.patronage_base,
-            biography: pendingDef.bio_base,
-            prayer: pendingDef.prayer_base,
-          }));
-
-          const { error: transErr } = await supabase
-            .from('saints_translations')
-            .upsert(transInserts, { onConflict: 'saint_id,language_code' });
-
-          if (transErr) {
-            console.error(`[Curation API] Error insertando traducciones para ${realSaintId}:`, transErr);
-          }
-
-          approvedCount++;
-        } else {
-          // Es un santo ya existente en BD que se encontraba en borrador: se aprueba
-          approvedCount++;
-        }
+      if (updateErr) {
+        return NextResponse.json({ success: false, error: updateErr.message }, { status: 500 });
       }
 
-      // Revalidar cachés de Next.js
-      try {
-        revalidateTag('saints', { expire: 0 });
-        for (const loc of ALL_LOCALES) {
-          revalidateTag(`saints_${loc}`, { expire: 0 });
-          revalidatePath(`/${loc}`);
-          revalidatePath(`/${loc}/santoral`);
-          revalidatePath(`/${loc}/admin`);
-        }
-      } catch (e) {
-        console.warn('[Curation API] Warning revalidating tags:', e);
-      }
+      revalidateSaintCaches();
 
+      const approvedCount = updated?.length || 0;
       return NextResponse.json({
         success: true,
         approvedCount,
@@ -239,26 +243,22 @@ export async function POST(request: Request) {
       });
     }
 
-    // -------------------------------------------------------------------------
-    // ACCIÓN: RETIRAR A BORRADOR (UNPUBLISH)
-    // -------------------------------------------------------------------------
     if (body.action === 'unpublish') {
       const saintId = body.saintId;
       if (!saintId) {
         return NextResponse.json({ success: false, error: 'saintId requerido' }, { status: 400 });
       }
 
-      // Revalidar cachés
-      try {
-        revalidateTag('saints', { expire: 0 });
-        for (const loc of ALL_LOCALES) {
-          revalidateTag(`saints_${loc}`, { expire: 0 });
-          revalidatePath(`/${loc}`);
-          revalidatePath(`/${loc}/santoral`);
-        }
-      } catch (e) {
-        console.warn('[Curation API] Warning revalidating tags:', e);
+      const { error: updateErr } = await supabase
+        .from('saints_catalog')
+        .update({ is_published: false, curation_status: 'needs_correction' })
+        .eq('id', saintId);
+
+      if (updateErr) {
+        return NextResponse.json({ success: false, error: updateErr.message }, { status: 500 });
       }
+
+      revalidateSaintCaches();
 
       return NextResponse.json({
         success: true,
@@ -266,9 +266,6 @@ export async function POST(request: Request) {
       });
     }
 
-    // -------------------------------------------------------------------------
-    // ACCIÓN: ACTUALIZAR DETALLES EDITORIALES Y TRADUCCIONES
-    // -------------------------------------------------------------------------
     if (body.action === 'update_details') {
       const saintId = body.saintId;
       const data = body.data;
@@ -302,7 +299,7 @@ export async function POST(request: Request) {
         }
       }
 
-      revalidateTag('saints', { expire: 0 });
+      revalidateSaintCaches();
 
       return NextResponse.json({
         success: true,

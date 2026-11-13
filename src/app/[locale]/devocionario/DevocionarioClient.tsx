@@ -35,6 +35,7 @@ import { formatSaintTitle } from "@/lib/saints";
 import { REFUGE_PSALMS, type RefugePsalm } from "@/lib/prayers";
 import { ui } from "@/lib/ui";
 import ConfessionModal from "@/components/ConfessionModal";
+import { CatholicScriptureBanner } from "@/components/CatholicScriptureBanner";
 import { downloadPrayerCalendarIcs, CALENDAR_REMINDER_LABELS } from "@/lib/calendarReminder";
 import { useModalBackNavigation } from "@/hooks/useModalBackNavigation";
 import { 
@@ -1303,6 +1304,7 @@ export default function DevocionarioClient({
             ? (YOUTH_ROUTINE_LABELS[locale]?.subtitle || YOUTH_ROUTINE_LABELS.es.subtitle)
             : isMorning ? texts.morningSubtitle : texts.nightSubtitle}
         </p>
+        <CatholicScriptureBanner verseId="1ts5_17_18" locale={locale} className="mt-3" />
       </div>
 
       {/* ══════════════════════════════════════════════════════════════════

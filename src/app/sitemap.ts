@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { SUPPORTED_LOCALES } from '@/i18n';
-import { CANONICAL_SAINTS_366 } from '@/lib/canonicalSaints366';
+import { getSaintsCatalog } from '@/lib/saints';
 
 export const revalidate = 86400;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.lumenpax.org';
 
   const routes = [
@@ -35,9 +35,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // 2. Fichas canónicas del Santoral (366 días de cobertura litúrgica) en los 15 idiomas
+  // 2. Fichas publicadas del Santoral provenientes exclusivamente de Supabase en los 15 idiomas
+  const saints = await getSaintsCatalog('es');
   const seenIds = new Set<string>();
-  for (const saint of CANONICAL_SAINTS_366) {
+  for (const saint of saints) {
     if (!saint.id || seenIds.has(saint.id)) continue;
     seenIds.add(saint.id);
 

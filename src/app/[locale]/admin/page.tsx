@@ -73,7 +73,6 @@ import {
 import EstacionMecenazgoCrm from '@/components/admin/EstacionMecenazgoCrm';
 import SaintImageCropperModal from '@/components/admin/SaintImageCropperModal';
 import type { WikipediaCandidateImage } from '@/lib/wikipediaExtractor';
-import { PENDING_RAW_DEVOTIONS } from '@/lib/pendingCurationSaints';
 
 interface SaintAdminItem {
   id: string;
@@ -354,30 +353,29 @@ export default function BunkerAdminPage() {
         .select('id, canonical_name, category, feast_date, image_url')
         .order('canonical_name', { ascending: true });
       if (data) {
+        const res = await fetch('/api/admin/saints/curation', { cache: 'no-store' });
+        if (res.ok) {
+          const json = await res.json();
+          if (json.success) {
+            const pub = (json.published || []) as SaintAdminItem[];
+            const pend = (json.pending || []) as SaintAdminItem[];
+            setSaints(pub);
+            setPendingSaints(pend);
+            const map: Record<string, string> = {};
+            [...pub, ...pend].forEach((s) => {
+              map[s.id] = s.image_url || '';
+            });
+            setInputUrls((prev) => ({ ...prev, ...map }));
+            return;
+          }
+        }
         setSaints(data.map((s) => ({ ...s, is_published: true, curation_status: 'published' as const })));
         const map: Record<string, string> = {};
         data.forEach((s) => {
           map[s.id] = s.image_url || '';
         });
         setInputUrls((prev) => ({ ...prev, ...map }));
-
-        const dbCanonical = new Set(data.map((s) => s.canonical_name.trim().toLowerCase()));
-        const rawPending = PENDING_RAW_DEVOTIONS
-          .filter((p) => !dbCanonical.has(p.canonical_name.trim().toLowerCase()))
-          .map((p) => ({
-            id: p.id,
-            canonical_name: p.canonical_name,
-            category: p.category,
-            feast_date: p.feast_date,
-            image_url: p.image_url,
-            is_published: false,
-            curation_status: 'pending_review' as const,
-            patronage: p.patronage_base,
-            biography: p.bio_base,
-            prayer: p.prayer_base,
-            title: p.titles['es'] || p.canonical_name,
-          }));
-        setPendingSaints(rawPending);
+        setPendingSaints([]);
       }
     } catch {
       // Fallback silencioso
@@ -1124,16 +1122,6 @@ export default function BunkerAdminPage() {
     setTransDialogOpen(true);
     setTransLoading(true);
     try {
-      const pendingMatch = PENDING_RAW_DEVOTIONS.find((p) => p.id === saint.id);
-      if (pendingMatch) {
-        setTransTitle(pendingMatch.titles[targetLang] || pendingMatch.titles['es'] || pendingMatch.canonical_name);
-        setTransBio(pendingMatch.bio_base || '');
-        setTransPatronage(pendingMatch.patronage_base || '');
-        setTransPrayer(pendingMatch.prayer_base || '');
-        setTransLoading(false);
-        return;
-      }
-
       const { data } = await supabase
         .from('saints_translations')
         .select('title, biography, patronage, prayer')
@@ -1161,18 +1149,6 @@ export default function BunkerAdminPage() {
     e.preventDefault();
     if (!selectedSaintForTrans || !transTitle.trim()) return;
     setTransSaving(true);
-
-    const pendingMatch = PENDING_RAW_DEVOTIONS.find((p) => p.id === selectedSaintForTrans.id);
-    if (pendingMatch) {
-      pendingMatch.titles[transLang] = transTitle.trim();
-      pendingMatch.patronage_base = transPatronage.trim();
-      pendingMatch.bio_base = transBio.trim();
-      pendingMatch.prayer_base = transPrayer.trim();
-      setToast({ type: 'success', message: `✓ Traducción (${transLang.toUpperCase()}) actualizada en borrador.` });
-      setTransSaving(false);
-      setTransDialogOpen(false);
-      return;
-    }
 
     const res = await upsertSaintTranslationAction({
       saint_id: selectedSaintForTrans.id,

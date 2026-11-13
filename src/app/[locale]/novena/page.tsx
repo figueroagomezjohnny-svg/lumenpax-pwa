@@ -10,6 +10,7 @@ import { trackNovenaStart } from '@/app/actions';
 import ReminderConsentModal from '@/components/ReminderConsentModal';
 import { getReminders, markReminderDayCompleted } from '@/lib/PrayerReminders';
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
+import { CatholicScriptureBanner } from '@/components/CatholicScriptureBanner';
 
 const SAINT_KEYS = [
   "Virgen del Carmen",
@@ -767,6 +768,8 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
           <div className="w-10"></div>
         </header>
 
+        <CatholicScriptureBanner verseId="hch1_14" locale={displayLocale} className="mb-5" />
+
         {activeIntention && (
           <div className="mb-6 bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 text-[#78530D] dark:text-[#E5C158] px-4 py-3 rounded-2xl text-sm font-medium flex items-center gap-2 shadow-sm break-words">
             <Flame size={16} className="shrink-0 text-[#78530D] dark:text-[#D4AF37]" />
@@ -873,6 +876,8 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
             </div>
           </div>
         </header>
+
+        <CatholicScriptureBanner verseId="hch1_14" locale={displayLocale} className="mb-5" />
 
         {activeIntention && (
           <div className="mb-5 bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 text-[#78530D] dark:text-[#E5C158] px-4 py-3 rounded-2xl text-sm font-medium flex items-center gap-2 shadow-sm break-words">

@@ -28,6 +28,7 @@ import { triggerTactileFeedback } from '@/lib/haptics';
 import { downloadPrayerCalendarIcs, CALENDAR_REMINDER_LABELS } from '@/lib/calendarReminder';
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 import { useLocaleDict } from '@/components/DictionaryProvider';
+import { CatholicScriptureBanner } from '@/components/CatholicScriptureBanner';
 import { getRezoTexts } from '@/lib/rezoI18n';
 
 export type PrayerMode = 'rosary' | 'chaplet';
@@ -1290,6 +1291,13 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           </div>
         )}
       </header>
+
+      <div className="w-full max-w-3xl mx-auto px-4 pt-3">
+        <CatholicScriptureBanner
+          verseId={prayerMode === 'chaplet' ? 'mt5_7' : 'lc1_28'}
+          locale={activeLocale}
+        />
+      </div>
 
       {/* Alerta si el audio no está disponible */}
       {audioError && (

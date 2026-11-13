@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { getCanonicalSaints366 } from '../src/lib/saints';
+import { getSaintsCatalog, type SaintRecord } from '../src/lib/saints';
 
 const LOCALES = ['es', 'en', 'pt', 'it', 'fr', 'pl', 'de', 'tl', 'ko', 'vi', 'ml', 'id', 'sw', 'hr', 'ht'];
 
@@ -27,7 +27,7 @@ async function verify() {
   console.log(`Días litúrgicos requeridos (incluye año bisiesto 02-29): ${expectedDays.length}`);
 
   const sampleLocale = 'es';
-  const catalog = getCanonicalSaints366(sampleLocale);
+  const catalog: SaintRecord[] = await getSaintsCatalog(sampleLocale);
   console.log(`Devociones canónicas unificadas en memoria: ${catalog.length}`);
 
   // 1. Verificar cobertura de los 366 días
@@ -70,7 +70,7 @@ async function verify() {
   let failedChecks = 0;
 
   for (const loc of LOCALES) {
-    const locCatalog = getCanonicalSaints366(loc);
+    const locCatalog = await getSaintsCatalog(loc);
     let emptyTitles = 0;
     let emptyBios = 0;
     let emptyPrayers = 0;

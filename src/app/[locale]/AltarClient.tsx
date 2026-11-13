@@ -23,6 +23,7 @@ import { supabase } from '@/lib/supabase/client';
 import { saveAltarCookie, type CachedAltar } from '@/lib/altarCookie';
 import LiturgyModal from '@/components/LiturgyModal';
 import LiturgicalImage from '@/components/LiturgicalImage';
+import { CatholicScriptureBanner } from '@/components/CatholicScriptureBanner';
 import SearchFeedbackBar from '@/components/SearchFeedbackBar';
 import SearchHighlight from '@/components/SearchHighlight';
 import { getCustodyTexts } from '@/lib/custody-i18n';
@@ -1047,12 +1048,18 @@ export default function AltarClient({
       .catch(() => {});
   }, [locale, initialSaints]);
 
-  // Offline-First: Respaldo y disponibilidad del santoral para zonas de conflicto o desconexión
+  // Offline-First: Respaldo limpio del santoral proveniente de Supabase e invalidación de cachés anteriores
   useEffect(() => {
     if (typeof window === 'undefined') return;
     try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('lumenpax_offline_saints_v1_')) {
+          localStorage.removeItem(k);
+        }
+      }
       if (initialSaints && initialSaints.length > 0) {
-        localStorage.setItem(`lumenpax_offline_saints_v1_${locale}`, JSON.stringify(initialSaints));
+        localStorage.setItem(`lumenpax_santoral_supabase_single_v1_${locale}`, JSON.stringify(initialSaints));
       }
     } catch {}
   }, [locale, initialSaints]);
@@ -2821,6 +2828,7 @@ export default function AltarClient({
                     <span>{dict.Altar?.daily_status_btn || "📱 Estado del Día (9:16)"}</span>
                   </button>
                 </div>
+                <CatholicScriptureBanner verseId="jn8_12" locale={locale} className="mt-3" />
               </div>
 
               {/* Botón formativo discreto para conocer el santuario y sus recursos de oración */}

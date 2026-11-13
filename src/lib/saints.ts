@@ -2,8 +2,6 @@ import { supabase } from './supabase'
 import { unstable_cache } from 'next/cache'
 import Fuse from 'fuse.js'
 import { translateCelebrationTitle, translateRank, getDailyLiturgy } from './liturgy'
-import { ROMAN_MARTYROLOGY_366, getMartyrologyEntryByDate } from './romanMartyrology365'
-import { CANONICAL_SAINTS_366, type CanonicalSaintDef } from './canonicalSaints366'
 
 export type SaintCategory = 'mariana' | 'apostol' | 'martir' | 'doctor' | 'contemporaneo'
 
@@ -413,37 +411,6 @@ function getReverseSaintMap(): Map<string, Record<string, string>> {
       }
     }
 
-    // Indexar exhaustivamente el catálogo canónico perpetuo de los 366 días (15 idiomas con prefijos oficiales)
-    for (const item of CANONICAL_SAINTS_366) {
-      const full: Record<string, string> = { es: item.titles?.es || item.canonical_name, ...item.titles };
-      
-      // Indexar por canonical_name latino/oficial
-      REVERSE_SAINT_MAP.set(item.canonical_name.toLowerCase(), full);
-
-      // Indexar variantes sin Sanctus/Sancta o con Sanctus/Sancta
-      const normLatin = item.canonical_name
-        .replace(/^(Sanctus|Sancta|Sancti|Sanctae|Beatus|Beata|Beati)\s+/i, '')
-        .trim().toLowerCase();
-      if (normLatin && !REVERSE_SAINT_MAP.has(normLatin)) {
-        REVERSE_SAINT_MAP.set(normLatin, full);
-      }
-
-      // Indexar por cada traducción en los 15 idiomas
-      if (item.titles) {
-        for (const title of Object.values(item.titles)) {
-          if (title && typeof title === 'string') {
-            REVERSE_SAINT_MAP.set(title.toLowerCase(), full);
-            const strippedTitle = title
-              .replace(/^(San |Santa |Santo |Santos |Santas |Beato |Beata |Beatos |Saint |Sainte |Saints |São |Święty |Święta |Hl\.)\s+/i, '')
-              .trim().toLowerCase();
-            if (strippedTitle && !REVERSE_SAINT_MAP.has(strippedTitle)) {
-              REVERSE_SAINT_MAP.set(strippedTitle, full);
-            }
-          }
-        }
-      }
-    }
-
     const socorroEntry = KNOWN_SAINT_NAMES['Nuestra Señora del Socorro'];
     if (socorroEntry) {
       const full = { es: 'Nuestra Señora del Socorro', ...socorroEntry };
@@ -724,676 +691,6 @@ export function formatSaintTitle(title?: string | null, locale: string = 'es'): 
 
   return trimmed
 }
-
-// Catálogo base de respaldo garantizado (offline / fallback instantáneo)
-export const BASE_SAINTS_FALLBACK: SaintRecord[] = [
-  {
-    id: 's-guadalupe',
-    canonical_name: 'Nuestra Señora de Guadalupe',
-    feast_date: '12-12',
-    category: 'mariana',
-    image_url: '/images/marian_default.jpg',
-    title: 'Nuestra Señora de Guadalupe',
-    biography: 'Emperatriz de América. Se apareció a San Juan Diego en el cerro del Tepeyac en 1531, dejando su imagen milagrosamente plasmada en su tilma.',
-    patronage: 'Patrona de América y México, protectora de los no nacidos.',
-    prayer: `Virgen Santísima de Guadalupe, Madre del verdadero Dios por quien se vive.
-En estos momentos, como hijos tuyos, nos postramos con devoción ante tu sagrada imagen.
-Guarda a nuestras familias en la paz y la concordia cristiana,
-protege el don divino de la vida desde su concepción,
-consuela a los enfermos, a los afligidos y a los más necesitados,
-y cobíjanos siempre bajo el manto bendito de tu protección maternal.
-Santa María de Guadalupe, Reina de México y Emperatriz de América, ruega por nosotros. Amén.`,
-    language_code: 'es',
-    saints_translations: [
-      {
-        language_code: 'es',
-        title: 'Nuestra Señora de Guadalupe',
-        biography: 'Emperatriz de América. Se apareció a San Juan Diego en el cerro del Tepeyac en 1531, dejando su imagen milagrosamente plasmada en su tilma.',
-        patronage: 'Patrona de América y México, protectora de los no nacidos.',
-        prayer: `Virgen Santísima de Guadalupe, Madre del verdadero Dios por quien se vive.
-En estos momentos, como hijos tuyos, nos postramos con devoción ante tu sagrada imagen.
-Guarda a nuestras familias en la paz y la concordia cristiana,
-protege el don divino de la vida desde su concepción,
-consuela a los enfermos, a los afligidos y a los más necesitados,
-y cobíjanos siempre bajo el manto bendito de tu protección maternal.
-Santa María de Guadalupe, Reina de México y Emperatriz de América, ruega por nosotros. Amén.`
-      }
-    ]
-  },
-  {
-    id: 's-jp2',
-    canonical_name: 'San Juan Pablo II',
-    feast_date: '10-22',
-    category: 'contemporaneo',
-    image_url: '/images/saint_default.jpg',
-    title: 'San Juan Pablo II',
-    biography: 'El Papa peregrino. Dirigió la Iglesia Católica durante 26 años, llevando el mensaje de la Divina Misericordia y la esperanza a todos los rincones del mundo.',
-    patronage: 'Patrono de las familias y de la Jornada Mundial de la Juventud.',
-    prayer: `¡Oh San Juan Pablo II, vicario de Cristo y pastor incansable de la Iglesia!
-Desde la ventana del cielo derrama tu bendición sobre nuestras familias, nuestros pueblos y la juventud del mundo.
-Tú que proclamaste con valentía: "¡No tengáis miedo, abrid de par en par las puertas a Cristo!",
-infunde en nuestros corazones el coraje de anunciar el Evangelio sin titubeos.
-Intercede ante la Virgen María, a quien te consagraste con tu "Totus Tuus",
-para que crezcamos en la fe, la esperanza y el amor fraternal. Amén.`,
-    language_code: 'es',
-    saints_translations: [
-      {
-        language_code: 'es',
-        title: 'San Juan Pablo II',
-        biography: 'El Papa peregrino. Dirigió la Iglesia Católica durante 26 años, llevando el mensaje de la Divina Misericordia y la esperanza a todos los rincones del mundo.',
-        patronage: 'Patrono de las familias y de la Jornada Mundial de la Juventud.',
-        prayer: `¡Oh San Juan Pablo II, vicario de Cristo y pastor incansable de la Iglesia!
-Desde la ventana del cielo derrama tu bendición sobre nuestras familias, nuestros pueblos y la juventud del mundo.
-Tú que proclamaste con valentía: "¡No tengáis miedo, abrid de par en par las puertas a Cristo!",
-infunde en nuestros corazones el coraje de anunciar el Evangelio sin titubeos.
-Intercede ante la Virgen María, a quien te consagraste con tu "Totus Tuus",
-para que crezcamos en la fe, la esperanza y el amor fraternal. Amén.`
-      }
-    ]
-  },
-  {
-    id: 's-francisco',
-    canonical_name: 'San Francisco de Asís',
-    feast_date: '10-04',
-    category: 'doctor',
-    image_url: '/images/saint_default.jpg',
-    title: 'San Francisco de Asís',
-    biography: 'El pobrecillo de Asís. Renunció a sus riquezas para abrazar la pobreza evangélica, fundando la orden franciscana y promoviendo la paz y el cuidado de la creación.',
-    patronage: 'Patrono de la ecología, los animales y la paz.',
-    prayer: `Señor, haz de mí un instrumento de tu paz:
-donde haya odio, siembre yo amor;
-donde haya ofensa, perdón;
-donde haya discordia, unión;
-donde haya error, verdad;
-donde haya duda, fe;
-donde haya desesperación, esperanza;
-donde haya tinieblas, luz;
-donde haya tristeza, alegría.
-¡Oh Maestro!, que no busque yo tanto ser consolado, como consolar;
-ser comprendido, como comprender;
-ser amado, como amar.
-Porque dando, es como se recibe;
-olvidándose de sí, es como se encuentra;
-perdonando, es como se es perdonado;
-y muriendo, es como se resucita a la vida eterna. Amén.`,
-    language_code: 'es',
-    saints_translations: [
-      {
-        language_code: 'es',
-        title: 'San Francisco de Asís',
-        biography: 'El pobrecillo de Asís. Renunció a sus riquezas para abrazar la pobreza evangélica, fundando la orden franciscana y promoviendo la paz y el cuidado de la creación.',
-        patronage: 'Patrono de la ecología, los animales y la paz.',
-        prayer: `Señor, haz de mí un instrumento de tu paz:
-donde haya odio, siembre yo amor;
-donde haya ofensa, perdón;
-donde haya discordia, unión;
-donde haya error, verdad;
-donde haya duda, fe;
-donde haya desesperación, esperanza;
-donde haya tinieblas, luz;
-donde haya tristeza, alegría.
-¡Oh Maestro!, que no busque yo tanto ser consolado, como consolar;
-ser comprendido, como comprender;
-ser amado, como amar.
-Porque dando, es como se recibe;
-olvidándose de sí, es como se encuentra;
-perdonando, es como se es perdonado;
-y muriendo, es como se resucita a la vida eterna. Amén.`
-      }
-    ]
-  },
-  {
-    id: 's-teresita',
-    canonical_name: 'Santa Teresa de Lisieux',
-    feast_date: '10-01',
-    category: 'doctor',
-    image_url: '/images/saint_default.jpg',
-    title: 'Santa Teresita del Niño Jesús',
-    biography: 'Doctora de la Iglesia. Su "caminito" espiritual se basa en hacer pequeñas cosas con gran amor y confianza absoluta en Dios.',
-    patronage: 'Patrona de las misiones y de los floristas.',
-    prayer: `Santa Teresita del Niño Jesús y de la Santa Faz,
-Doctora de la Iglesia y patrona de las misiones:
-Tú que prometiste pasar tu cielo haciendo el bien en la tierra
-y derramando una incesante lluvia de rosas sobre las almas,
-alcánzame del Señor la gracia de amar con la sencillez, abandono y confianza de un niño pequeño.
-Guíame por tu caminito de santidad cotidiana
-para que toda mi vida sea una ofrenda agradable al amor misericordioso de Jesús. Amén.`,
-    language_code: 'es',
-    saints_translations: [
-      {
-        language_code: 'es',
-        title: 'Santa Teresita del Niño Jesús',
-        biography: 'Doctora de la Iglesia. Su "caminito" espiritual se basa en hacer pequeñas cosas con gran amor y confianza absoluta en Dios.',
-        patronage: 'Patrona de las misiones y de los floristas.',
-        prayer: `Santa Teresita del Niño Jesús y de la Santa Faz,
-Doctora de la Iglesia y patrona de las misiones:
-Tú que prometiste pasar tu cielo haciendo el bien en la tierra
-y derramando una incesante lluvia de rosas sobre las almas,
-alcánzame del Señor la gracia de amar con la sencillez, abandono y confianza de un niño pequeño.
-Guíame por tu caminito de santidad cotidiana
-para que toda mi vida sea una ofrenda agradable al amor misericordioso de Jesús. Amén.`
-      }
-    ]
-  },
-  {
-    id: 's-padre-pio',
-    canonical_name: 'San Pío de Pietrelcina',
-    feast_date: '09-23',
-    category: 'contemporaneo',
-    image_url: '/images/saint_default.jpg',
-    title: 'San Pío de Pietrelcina',
-    biography: 'El santo de los estigmas de San Giovanni Rotondo. Religioso capuchino y sacerdote que dedicó su vida a la oración incesante, la dirección espiritual y el sacramento de la reconciliación.',
-    patronage: 'Patrono de los enfermos, los confesores, el alivio del sufrimiento y los grupos de oración.',
-    prayer: `Quédate conmigo, Señor, porque es necesario tenerte presente para no olvidarte.
-Tú sabes con qué facilidad desfallezco y te abandono.
-Quédate conmigo, Señor, porque soy débil y necesito tu fortaleza para no caer en la tentación.
-Quédate conmigo, Señor, porque tú eres mi vida, mi luz y mi salvación.
-San Pío de Pietrelcina, que llevaste en tu carne las señales sagradas de la Cruz,
-ayúdanos a orar sin desmayar, a confiar plenamente en Dios y a encontrar la paz en su perdón. Amén.`,
-    language_code: 'es',
-    saints_translations: [
-      {
-        language_code: 'es',
-        title: 'San Pío de Pietrelcina',
-        biography: 'El santo de los estigmas de San Giovanni Rotondo. Religioso capuchino y sacerdote que dedicó su vida a la oración incesante, la dirección espiritual y el sacramento de la reconciliación.',
-        patronage: 'Patrono de los enfermos, los confesores, el alivio del sufrimiento y los grupos de oración.',
-        prayer: `Quédate conmigo, Señor, porque es necesario tenerte presente para no olvidarte.
-Tú sabes con qué facilidad desfallezco y te abandono.
-Quédate conmigo, Señor, porque soy débil y necesito tu fortaleza para no caer en la tentación.
-Quédate conmigo, Señor, porque tú eres mi vida, mi luz y mi salvación.
-San Pío de Pietrelcina, que llevaste en tu carne las señales sagradas de la Cruz,
-ayúdanos a orar sin desmayar, a confiar plenamente en Dios y a encontrar la paz en su perdón. Amén.`
-      }
-    ]
-  },
-  {
-    id: 's-socorro',
-    canonical_name: 'Nuestra Señora del Socorro',
-    feast_date: '11-13',
-    category: 'mariana',
-    image_url: '/images/marian_default.jpg',
-    is_published: true,
-    curation_status: 'published',
-    title: 'Nuestra Señora del Socorro',
-    biography: 'Advocación mariana multisecular que invoca a la Santísima Virgen María como auxilio incesante y socorro maternal en las tribulaciones corporales y espirituales de los fieles. Patrona de Valencia y Venezuela.',
-    patronage: 'Patrona de Valencia (Venezuela) y del amparo celestial en la angustia, alivio de las aflicciones y socorro perpetuo de los cristianos.',
-    prayer: `Virgen del Socorro, Madre bondadosa y consuelo inagotable:
-Bajo tu amparo maternal nos acogemos en nuestras tribulaciones y necesidades cotidianas.
-No desoigas las súplicas que te dirigimos con fe humilde,
-antes bien, líbranos de todo peligro del alma y del cuerpo.
-Madre del Socorro, extiende tus manos protectoras sobre nosotros hoy y en la hora de nuestra muerte. Amén.`,
-    language_code: 'es',
-    saints_translations: [
-      {
-        language_code: 'es',
-        title: 'Nuestra Señora del Socorro',
-        biography: 'Advocación mariana multisecular que invoca a la Santísima Virgen María como auxilio incesante y socorro maternal en las tribulaciones corporales y espirituales de los fieles. Patrona de Valencia y Venezuela.',
-        patronage: 'Patrona de Valencia (Venezuela) y del amparo celestial en la angustia, alivio de las aflicciones.',
-        prayer: `Virgen del Socorro, Madre bondadosa y consuelo inagotable: bajo tu amparo maternal nos acogemos en nuestras tribulaciones. Amén.`
-      },
-      {
-        language_code: 'en',
-        title: 'Our Lady of Socorro',
-        biography: 'Ancient Marian devotion invoking the Blessed Virgin Mary as perpetual help and maternal solace in spiritual and physical trials. Patroness of Valencia (Venezuela).',
-        patronage: 'Patroness of Valencia (Venezuela) and celestial refuge in distress.',
-        prayer: `Virgin of Socorro, gentle Mother and inexhaustible solace: beneath your maternal protection we seek refuge. Amen.`
-      },
-      {
-        language_code: 'pt',
-        title: 'Nossa Senhora do Socorro',
-        biography: 'Devoção mariana multissecular invocando a Virgem Maria como auxílio constante e amparo maternal nas tribulações. Padroeira de Valência (Venezuela).',
-        patronage: 'Padroeira de Valência (Venezuela) e refúgio nas aflições.',
-        prayer: `Virgem do Socorro, Mãe compassiva e inesgotável consolo: sob a vossa proteção maternal nos acolhemos. Amém.`
-      },
-      {
-        language_code: 'it',
-        title: 'Nostra Signora del Soccorso',
-        biography: 'Antica devozione mariana che invoca la Beata Vergine Maria come sollievo materno nelle tribolazioni. Patrona di Valencia (Venezuela).',
-        patronage: 'Patrona di Valencia (Venezuela) e conforto nelle prove della vita.',
-        prayer: `Vergine del Soccorso, Madre pietosa e conforto inesauribile: sotto la tua protezione materna cerchiamo rifugio. Amen.`
-      },
-      {
-        language_code: 'fr',
-        title: 'Notre-Dame du Secours',
-        biography: 'Dévotion mariale vénérée au Venezuela (Patronne de Valence) et dans toute l’Église comme secours maternel incessant dans les peines.',
-        patronage: 'Patronne de Valence (Venezuela) et protectrice dans les épreuves.',
-        prayer: `Vierge du Secours, Mère bienveillante et consolation inépuisable: sous ta protection maternelle, nous cherchons refuge. Amen.`
-      },
-      {
-        language_code: 'pl',
-        title: 'Matka Boża z Socorro',
-        biography: 'Głęboka maryjna tradycja wzywająca Maryję jako ucieczkę i nieustanną pomoc w utrapieniach. Patronka Walencji (Wenezuela).',
-        patronage: 'Patronka Walencji (Wenezuela) oraz orędowniczka w utrapieniach.',
-        prayer: `Dziewico z Socorro, łaskawa Matko i niewyczerpana pociecho: pod Twoją matczyną opiekę uciekamy się. Amen.`
-      },
-      {
-        language_code: 'de',
-        title: 'Unsere Liebe Frau vom Socorro',
-        biography: 'Jahrhundertealte marianische Andacht, Zuflucht und Trost der Bedrängten. Patronin von Valencia (Venezuela).',
-        patronage: 'Patronin von Valencia (Venezuela) und Trösterin der Betrübten.',
-        prayer: `Jungfrau vom Socorro, gütige Mutter und unerschöpflicher Trost: unter deinen Schutz flüchten wir. Amen.`
-      },
-      {
-        language_code: 'tl',
-        title: 'Mahal na Birhen ng Socorro',
-        biography: 'Debosyong mariano na tumatawag sa Mahal na Birheng Maria bilang laging saklolo sa mga pagsubok. Patrona ng Valencia (Venezuela).',
-        patronage: 'Patrona ng Valencia (Venezuela) at tagapagtanggol sa mga kapighatian.',
-        prayer: `Birhen ng Saklolo, Maawaing Ina: sa ilalim ng iyong inang pagkalinga kami ay nagpapakupkop. Amen.`
-      },
-      {
-        language_code: 'ko',
-        title: '도움의 성모 마리아 (소코로)',
-        biography: '베네수엘라 발렌시아의 수호성인이자 고난 중에 끊임없이 도움을 주시는 어머니로 공경받는 성모 마리아.',
-        patronage: '베네수엘라 발렌시아의 수호성인, 고통 속의 보호자.',
-        prayer: `소코로의 성모 마리아님, 자애로우신 어머니이시며 마르지 않는 위로이시여: 저희를 돌보아 주소서. 아멘.`
-      },
-      {
-        language_code: 'vi',
-        title: 'Đức Mẹ Phù Hộ (Socorro)',
-        biography: 'Tước hiệu tôn kính Đức Mẹ tại Venezuela (Bổn mạng Valencia) như nguồn ơn phù giúp không ngừng trong mọi gian nan.',
-        patronage: 'Quan thầy thành Valencia (Venezuela) và Đấng phù trợ trong gian truân.',
-        prayer: `Lạy Đức Mẹ Phù Hộ Socorro, Mẹ nhân ái và niềm an ủi khôn cùng: xin chở che chúng con. Amen.`
-      },
-      {
-        language_code: 'ml',
-        title: 'സഹായ മാതാവ് (സൊക്കോറോ)',
-        biography: 'വെനസ്വേലയിലെ വലൻസിയയുടെ മധ്യസ്ഥയും ആഗോള സഭയിൽ സകല സങ്കടങ്ങളിലും ആശ്രയവുമായ മാതാവ്.',
-        patronage: 'വലൻസിയയുടെ മധ്യസ്ഥ, ക്ലേശങ്ങളിലെ സംരക്ഷക.',
-        prayer: `സഹായ മാതാവേ, കാരുണ്യമുള്ള അമ്മേ, അങ്ങയുടെ മാതൃസംരക്ഷണയിൽ ഞങ്ങൾ അഭയം തേടുന്നു. ആമേൻ.`
-      },
-      {
-        language_code: 'id',
-        title: 'Bunda Maria Penolong (Socorro)',
-        biography: 'Devosi Maria di Venezuela (Pelindung Valencia) sebagai penolong abadi dalam segala pencobaan hidup.',
-        patronage: 'Pelindung Valencia (Venezuela) dan penolong saat duka nestapa.',
-        prayer: `Bunda Maria Penolong Socorro, Bunda yang berbelas kasih: lindungilah kami selalu. Amin.`
-      },
-      {
-        language_code: 'sw',
-        title: 'Bikira Maria wa Msaada (Socorro)',
-        biography: 'Ibada ya Bikira Maria Venezuela (Msimamizi wa Valencia) kama kimbilio la daima katika mateso na dhiki.',
-        patronage: 'Msimamizi wa Valencia (Venezuela) na mlinzi wa wanyonge.',
-        prayer: `Bikira Maria wa Msaada, Mama mwema na faraja: chini ya ulinzi wako tunakimbilia. Amina.`
-      },
-      {
-        language_code: 'hr',
-        title: 'Gospa od Pomoći (Socorro)',
-        biography: 'Marijansko štovanje u Venezueli (Zaštitnica Valencije) kao majčinska pomoć u svim nevoljama.',
-        patronage: 'Zaštitnica Valencije (Venezuela) i zagovornica u tjeskobama.',
-        prayer: `Djevice od Pomoći, premila Majko: pod tvoju majčinsku zaštitu utječemo se. Amen.`
-      },
-      {
-        language_code: 'ht',
-        title: 'Nòtre-Dam de Sekou (Socorro)',
-        biography: 'Devosyon pou Manman Mari nan Venezyela (Patwòn Valencia) kòm sekou san rete nan tout tribilasyon.',
-        patronage: 'Patwòn Valencia (Venezyela) ak pwotektè devan tout traka.',
-        prayer: `Vyèj Sekou, Manman plen bonte: anba pwoteksyon ou nou jwenn refij. Amèn.`
-      }
-    ]
-  },
-  {
-    id: 's-cabrini',
-    canonical_name: 'Santa Francisca Javier Cabrini',
-    feast_date: '11-13',
-    category: 'contemporaneo',
-    image_url: '/images/saint_default.jpg',
-    is_published: true,
-    curation_status: 'published',
-    title: 'Santa Francisca Javier Cabrini',
-    biography: 'Primera ciudadana estadounidense canonizada. Fundadora de las Misioneras del Sagrado Corazón de Jesús, cruzó los mares para edificar hospitales, escuelas y asilos protegiendo a millones de inmigrantes.',
-    patronage: 'Patrona universal de los inmigrantes, refugiados y administradores hospitalarios.',
-    prayer: `Santa Francisca Javier Cabrini, corazón misionero sin fronteras:
-tú que cruzaste océanos para abrazar a los desamparados y consolar a los migrantes lejos de su patria,
-infunde en nuestras comunidades el don de la acogida fraterna y el celo del Sagrado Corazón de Jesús.
-Protege a las familias que caminan buscando un futuro digno y alcánzanos la perseverancia en la caridad. Por Jesucristo Nuestro Señor. Amén.`,
-    language_code: 'es',
-    saints_translations: [
-      {
-        language_code: 'es',
-        title: 'Santa Francisca Javier Cabrini',
-        biography: 'Primera ciudadana estadounidense canonizada. Fundadora de las Misioneras del Sagrado Corazón de Jesús, cruzó los mares para edificar hospitales, escuelas y asilos protegiendo a millones de inmigrantes.',
-        patronage: 'Patrona universal de los inmigrantes, refugiados y administradores hospitalarios.',
-        prayer: `Santa Francisca Javier Cabrini, corazón misionero sin fronteras: protege a las familias migrantes y alcánzanos perseverancia en la caridad. Amén.`
-      },
-      {
-        language_code: 'en',
-        title: 'Saint Frances Xavier Cabrini',
-        biography: 'First naturalized American citizen to be canonized. Foundress of the Missionary Sisters of the Sacred Heart of Jesus, establishing schools and hospitals for impoverished immigrants.',
-        patronage: 'Universal patroness of immigrants, refugees, and hospital administrators.',
-        prayer: `Saint Frances Xavier Cabrini, missionary heart without borders: protect migrant families and grant us perseverance in Christian charity. Amen.`
-      },
-      {
-        language_code: 'pt',
-        title: 'Santa Francisca Xavier Cabrini',
-        biography: 'Primeira cidadã dos Estados Unidos canonizada. Fundadora das Missionárias do Sagrado Coração de Jesus, dedicou sua vida aos imigrantes desamparados.',
-        patronage: 'Padroeira universal dos imigrantes, refugiados e administradores de hospitais.',
-        prayer: `Santa Francisca Xavier Cabrini: acolhei os migrantes e infundi em nossas famílias o amor do Sagrado Coração de Jesus. Amém.`
-      },
-      {
-        language_code: 'it',
-        title: 'Santa Francesca Saverio Cabrini',
-        biography: 'Madre dei migranti e prima cittadina statunitense canonizzata. Fondatrice delle Missionarie del Sacro Cuore di Gesù, edificò scuole e ospedali per i lavoratori poveri.',
-        patronage: 'Patrona universale degli emigranti e dei rifugiati.',
-        prayer: `O Santa Francesca Saverio Cabrini: guida i nostri passi sulla via dell'accoglienza e proteggi i migranti. Amen.`
-      },
-      {
-        language_code: 'fr',
-        title: 'Sainte Françoise-Xavière Cabrini',
-        biography: 'Première sainte citoyenne américaine. Fondatrice des Missionnaires du Sacré-Cœur de Jésus, bâtissant des institutions d’accueil pour les immigrés.',
-        patronage: 'Patronne universelle des immigrés, réfugiés et administrateurs d’hôpitaux.',
-        prayer: `Sainte Françoise-Xavière Cabrini: veille sur les familles exilées et répands la charité du Christ. Amen.`
-      },
-      {
-        language_code: 'pl',
-        title: 'Święta Franciszka Ksawera Cabrini',
-        biography: 'Pierwsza kanonizowana obywatelka USA. Założycielka Misjonarek Najświętszego Serca Jezusowego, niosąca ocalenie milionom ubogich imigrantów.',
-        patronage: 'Patronka imigrantów, uchodźców i pracowników służby zdrowia.',
-        prayer: `Święta Franciszko Ksawero Cabrini: uproś nam serca otwarte na potrzebujących i ufające Najświętszemu Sercu Jezusa. Amen.`
-      },
-      {
-        language_code: 'de',
-        title: 'Hl. Franziska Xaveria Cabrini',
-        biography: 'Erste heiliggesprochene US-Bürgerin. Gründerin der Herz-Jesu-Missionarinnen, unermüdliche Fürsorgerin der heimatlosen Einwanderer.',
-        patronage: 'Universalpatronin der Auswanderer, Flüchtlinge und Krankenhausleiter.',
-        prayer: `Heilige Franziska Xaveria Cabrini: erflehe uns die Gnade christlicher Nächstenliebe und Zuflucht im Heiligsten Herzen Jesu. Amen.`
-      },
-      {
-        language_code: 'tl',
-        title: 'Santa Francisca Javier Cabrini',
-        biography: 'Unang mamamayang Amerikano na nakanonisa. Tagapagtatag ng mga Misyonera ng Banal na Puso ni Hesus, naglingkod nang tapat sa mga migrante.',
-        patronage: 'Pandaigdigang patrona ng mga migrante, refugee at ospital.',
-        prayer: `Santa Francisca Javier Cabrini: ipanalangin mo ang mga pamilyang nangingibang-bayan para sa kapayapaan at pag-asa. Amen.`
-      },
-      {
-        language_code: 'ko',
-        title: '성녀 프란치스카 하비에르 카브리니',
-        biography: '미국 시민권자 최초의 시성인. 예수 성심 전교 수녀회 창설자로서 이민자들과 가난한 이들을 위해 헌신함.',
-        patronage: '이민자, 난민, 병원 행정가의 보편적 수호성인.',
-        prayer: `성녀 프란치스카 하비에르 카브리니: 소외된 이웃들에게 자비를 베풀게 하소서. 아멘.`
-      },
-      {
-        language_code: 'vi',
-        title: 'Thánh Francisca Xavier Cabrini',
-        biography: 'Công dân Hoa Kỳ đầu tiên được tuyên thánh. Đấng sáng lập Dòng Nữ Tu Thừa Sai Thánh Tâm Chúa Giêsu, phục vụ người di cư.',
-        patronage: 'Quan thầy người di cư, người tị nạn và các nhà quản lý y tế.',
-        prayer: `Lạy Thánh Francisca Xavier Cabrini: xin nâng đỡ những người đang tha hương cầu thực trong bình an của Chúa. Amen.`
-      },
-      {
-        language_code: 'ml',
-        title: 'വിശുദ്ധ ഫ്രാൻസിസ്ക സേവ്യർ കബ്രിനി',
-        biography: 'വിശുദ്ധ പദവിയിലെത്തിയ ആദ്യത്തെ അമേരിക്കൻ പൗര. ഈശോയുടെ തിരുഹൃദയ മിഷനറിമാരുടെ സ്ഥാപകയും കുടിയേറ്റക്കാരുടെ അമ്മയും.',
-        patronage: 'കുടിയേറ്റക്കാരുടെയും അഭയാർത്ഥികളുടെയും മധ്യസ്ഥ.',
-        prayer: `വിശുദ്ധ ഫ്രാൻസിസ്ക കബ്രിനി: നാടുവിട്ടുപോകുന്ന പ്രവാസികളെ കാത്തുകൊള്ളണമേ. ആമേൻ.`
-      },
-      {
-        language_code: 'id',
-        title: 'Santa Fransiska Xaveria Cabrini',
-        biography: 'Warga negara AS pertama yang dikanonisasi. Pendiri Misionaris Hati Kudus Yesus, pelindung dan penolong kaum migran.',
-        patronage: 'Pelindung para migran, pengungsi, dan pengelola rumah sakit.',
-        prayer: `Santa Fransiska Xaveria Cabrini: doakanlah mereka yang merantau demi penghidupan yang bermartabat. Amin.`
-      },
-      {
-        language_code: 'sw',
-        title: 'Mtakatifu Fransiska Ksaveri Cabrini',
-        biography: 'Mwananchi wa kwanza wa Marekani kutangazwa mtakatifu. Mwanzilishi wa Masista Wamisionari wa Moyo Mtakatifu wa Yesu.',
-        patronage: 'Msimamizi wa wahamiaji, wakimbizi na hospitali.',
-        prayer: `Mtakatifu Fransiska Ksaveri Cabrini: wasaidie wote wanaosafiri kutafuta maisha mazuri. Amina.`
-      },
-      {
-        language_code: 'hr',
-        title: 'Sveta Franciska Ksavera Cabrini',
-        biography: 'Prva kanonizirana građanka SAD-a. Utemeljiteljica Misionarki Presvetoga Srca Isusova, majka stotinama tisuća siromašnih iseljenika.',
-        patronage: 'Opća zaštitnica iseljenika, izbjeglica i bolničkih djelatnika.',
-        prayer: `Sveta Franciska Ksavero Cabrini: izmoli nam milost bratskoga prihvata u Presvetom Srcu Isusovu. Amen.`
-      },
-      {
-        language_code: 'ht',
-        title: 'Sent Fransiska Zavye Kabrini',
-        biography: 'Premye sitwayen ameriken ki kanonize. Li te fonde Misyonè Sakre Kè Jezi pou ede tout imigran ki nan bezwen.',
-        patronage: 'Patwòn inivèsèl tout imigran, refijye ak administratè lopital.',
-        prayer: `Sent Fransiska Zavye Kabrini: pwoteje tout fanmi k ap vwayaje chèche lavi miyò nan Sakre Kè Jezi. Amèn.`
-      }
-    ]
-  },
-  {
-    id: 'martyrology-11-01',
-    canonical_name: 'Sollemnitas Omnium Sanctorum',
-    feast_date: '11-01',
-    category: 'contemporaneo',
-    image_url: '/images/saint_default.jpg',
-    title: 'Solemnidad de Todos los Santos',
-    biography: 'Fiesta solemne instituida por la Iglesia para honrar a todos los bienaventurados que ya contemplan a Dios cara a cara en el Cielo, canonizados o no.',
-    patronage: 'Intercesores de la Iglesia triunfante ante el Trono del Altísimo.',
-    prayer: 'Dios todopoderoso y eterno, que nos concedes celebrar en una sola fiesta los méritos de todos tus santos, concédenos, por esta multitud de intercesores, la abundancia deseada de tu gracia y misericordia. Por Jesucristo nuestro Señor. Amén.',
-    language_code: 'es',
-    saints_translations: [
-      {
-        language_code: 'es',
-        title: 'Solemnidad de Todos los Santos',
-        biography: 'Fiesta solemne instituida por la Iglesia para honrar a todos los bienaventurados que ya contemplan a Dios cara a cara en el Cielo, canonizados o no.',
-        patronage: 'Intercesores de la Iglesia triunfante ante el Trono del Altísimo.',
-        prayer: 'Dios todopoderoso y eterno, que nos concedes celebrar en una sola fiesta los méritos de todos tus santos, concédenos, por esta multitud de intercesores, la abundancia deseada de tu gracia y misericordia. Por Jesucristo nuestro Señor. Amén.'
-      },
-      {
-        language_code: 'en',
-        title: 'Solemnity of All Saints',
-        biography: 'Solemn celebration honoring all the saints in heaven, canonized or uncanonized, who behold the face of God.',
-        patronage: 'Intercessors of the triumphant Church before the Throne of the Almighty.',
-        prayer: 'Almighty ever-living God, by whose gift we venerate in one celebration the merits of all the Saints, bestow on us, we pray, through the prayers of so many intercessors, an abundance of your grace. Through our Lord Jesus Christ. Amen.'
-      },
-      {
-        language_code: 'pt',
-        title: 'Solenidade de Todos os Santos',
-        biography: 'Festa solene instituída pela Igreja para honrar todos os santos conhecidos e desconhecidos no Céu.',
-        patronage: 'Intercessores da Igreja triunfante diante de Deus.',
-        prayer: 'Deus eterno e todo-poderoso, que nos dais celebrar numa única solenidade os méritos de todos os vossos Santos, concedei-nos, por intercessão de tão numerosos patronos, a desejada plenitude da vossa misericórdia. Por nosso Senhor Jesus Cristo. Amém.'
-      },
-      {
-        language_code: 'it',
-        title: 'Solennità di Tutti i Santi',
-        biography: 'Solennità che celebra la gloria e l’onore di tutti i santi in cielo, canonizzati e non.',
-        patronage: 'Intercessori della Chiesa trionfante dinanzi a Dio.',
-        prayer: 'Dio onnipotente ed eterno, che ci doni di celebrare in un’unica festa i meriti di tutti i Santi, concedici, per le preghiere di così tanti intercessori, la desiderata pienezza della tua misericordia. Per Cristo nostro Signore. Amen.'
-      },
-      {
-        language_code: 'fr',
-        title: 'Solennité de Tous les Saints',
-        biography: 'Fête solennelle qui honore tous les saints, connus et inconnus, qui contemplent Dieu dans sa gloire.',
-        patronage: 'Intercesseurs de l’Église triomphante devant Dieu.',
-        prayer: 'Dieu éternel et tout-puissant, tu nous donnes de célébrer dans une même fête les mérites de tous les saints ; accorde-nous, par tant d’intercesseurs, la plénitude de ta miséricorde. Par Jésus Christ, notre Seigneur. Amen.'
-      },
-      {
-        language_code: 'pl',
-        title: 'Uroczystość Wszystkich Świętych',
-        biography: 'Uroczystość ku czci wszystkich chrześcijan, którzy osiągnęli stan zbawienia i przebywają w niebie.',
-        patronage: 'Orędownicy Kościoła triumfującego przed tronem Boga.',
-        prayer: 'Wszechmogący, wieczny Boże, Ty pozwalasz nam w jednej uroczystości czcić zasługi Wszystkich Świętych, prosimy Cię, abyś nam przez wstawiennictwo tak wielu orędowników hojnie udzielił upragnionego zmiłowania. Przez Chrystusa, Pana naszego. Amen.'
-      },
-      {
-        language_code: 'de',
-        title: 'Hochfest Allerheiligen',
-        biography: 'Fest aller Heiligen, Märtyrer und Vollendeten, die Gott von Angesicht zu Angesicht schauen.',
-        patronage: 'Fürsprecher der triumphierenden Kirche vor Gottes Thron.',
-        prayer: 'Allmächtiger, ewiger Gott, du schenkst uns die Freude, am heutigen Fest die Verdienste aller deiner Heiligen zu feiern. Schenke uns auf die Fürsprache dieser großen Schar deine reiche Gnade. Durch Jesus Christus, unsern Herrn. Amen.'
-      },
-      {
-        language_code: 'tl',
-        title: 'Dakilang Kapistahan ng Lahat ng mga Banal',
-        biography: 'Dakilang kapistahan bilang pagpaparangal sa lahat ng mga banal sa langit, kilala man o hindi.',
-        patronage: 'Mga tagapamagitan sa harap ng Panginoon.',
-        prayer: 'Makapangyarihang Diyos, pinagkakaloob Mo sa amin ang pagdiriwang ng mga merito ng Lahat ng mga Banal; pagkalooban Mo kami sa pamamagitan ng kanilang panalangin ng Iyong masaganang awa. Sa pamamagitan ni Kristong aming Panginoon. Amen.'
-      }      ,
-      {
-        language_code: 'ko',
-        title: '모든 성인 대축일',
-        biography: '하늘에서 하느님을 직접 뵈옵는 모든 성인들의 공로를 기리는 교회의 대축일입니다.',
-        patronage: '전능하신 하느님 어좌 앞에서 승리한 교회의 전구자들.',
-        prayer: '전능하시고 영원하신 하느님, 오늘 모든 성인의 공로를 한자리에서 기리게 하셨으니, 수많은 전구자들의 기도를 들으시어 저희에게 풍성한 자비를 내려주소서. 우리 주 그리스도를 통하여 비나이다. 아멘.'
-      },
-      {
-        language_code: 'vi',
-        title: 'Lễ Các Thánh Nam Nữ',
-        biography: 'Đại lễ trọng thể được Hội Thánh thiết lập để tôn kính tất cả các thánh trên Thiên Đàng.',
-        patronage: 'Các đấng chuyển cầu của Hội Thánh khải hoàn trước ngai tòa Thiên Chúa.',
-        prayer: 'Lạy Thiên Chúa toàn năng hằng hữu, Chúa cho chúng con được mừng kính công phúc của toàn thể các thánh trong cùng một ngày đại lễ; xin nhờ lời chuyển cầu của muôn vàn đấng bảo trợ mà ban cho chúng con dồi dào ân sủng Chúa. Amen.'
-      },
-      {
-        language_code: 'ml',
-        title: 'സകല വിശുദ്ധരുടെയും തിരുനാൾ',
-        biography: 'സ്വർഗ്ഗത്തിൽ ദൈവത്തെ മുഖാമുഖം ദർശിക്കുന്ന എല്ലാ വിശുദ്ധരെയും ആദരിക്കുന്നതിനായി സഭ സ്ഥാപിച്ച മഹാതിരുനാൾ.',
-        patronage: 'സർവ്വശക്തന്റെ സിംഹാസനത്തിന് മുമ്പാകെ വിജയം വരിച്ച സഭയുടെ മധ്യസ്ഥർ.',
-        prayer: 'സർവ്വശക്തനും നിത്യനുമായ ദൈവമേ, എല്ലാ വിശുദ്ധരുടെയും പുണ്യയോഗ്യതകളെ ഒരേ തിരുനാളിൽ ആഘോഷിക്കാൻ ഞങ്ങൾക്ക് വരം നൽകിയല്ലോ; ഇത്രയധികം മധ്യസ്ഥരുടെ പ്രാർത്ഥനകളാൽ അങ്ങയുടെ കാരുണ്യത്തിന്റെ സമൃദ്ധി ഞങ്ങൾക്ക് നൽകണമേ. ആമേൻ.'
-      },
-      {
-        language_code: 'id',
-        title: 'Hari Raya Semua Orang Kudus',
-        biography: 'Perayaan agung Gereja untuk menghormati semua orang kudus di surga yang memandang wajah Allah.',
-        patronage: 'Para pendoa syafaat Gereja yang jaya di hadapan Takhta Yang Mahakuasa.',
-        prayer: 'Allah yang Mahakuasa dan Kekal, Engkau memperkenankan kami merayakan jasa semua orang kudus-Mu dalam satu perayaan; limpahkanlah kiranya rahmat belas kasih-Mu berkat doa begitu banyak pendoa syafaat. Demi Kristus Tuhan kami. Amin.'
-      },
-      {
-        language_code: 'sw',
-        title: 'Sherehe ya Watakatifu Wote',
-        biography: 'Sherehe kuu iliyoanzishwa na Kanisa ili kuwaheshimu watakatifu wote walioko mbinguni.',
-        patronage: 'Waombezi wa Kanisa linaloshinda mbele ya Kiti cha Enzi cha Mwenyezi.',
-        prayer: 'Ee Mungu Mwenyezi wa milele, unayetujalia kuadhimisha katika sherehe moja mastahili ya Watakatifu wako wote, utujalie wingi wa huruma yako kwa maombezi ya waombezi wengi namna hii. Kwa njia ya Kristo Bwana wetu. Amina.'
-      },
-      {
-        language_code: 'hr',
-        title: 'Svetkovina Svih svetih',
-        biography: 'Svečani blagdan kojim Crkva časti sve svete i blažene koji u nebu gledaju Boga licem u lice.',
-        patronage: 'Zagovornici proslavljene Crkve pred prijestoljem Svevišnjega.',
-        prayer: 'Svemogući vječni Bože, ti nam daješ da u jednoj svetkovini slavimo zasluge svih tvojih svetih: udijeli nam, molimo, po zagovoru tolikih zagovornika željeno obilje svoga milosrđa. Po Kristu Gospodinu našemu. Amen.'
-      },
-      {
-        language_code: 'ht',
-        title: 'Solanite Tout Sen yo (Latousen)',
-        biography: 'Gwo fèt Legliz la mete sou pye pou onore tout sen yo ki nan Syèl la ap kontanple Bondye fas a fas.',
-        patronage: 'Entèsezè Legliz ki genyen batay la devan Twòn Toupisan an.',
-        prayer: 'Bondye ki gen tout pouvwa e ki la pou tout tan, ou menm ki pèmèt nou selebre nan yon sèl fèt merit tout sen ou yo, akòde nou, grasa lapriyè tout entèsezè sa yo, abondans mizèrikòd ou nou tant bezwen an. Pa Jezikri Seyè nou an. Amèn.'
-      }
-    ]
-  },
-  {
-    id: 'martyrology-11-02',
-    canonical_name: 'Commemoratio Omnium Fidelium Defunctorum',
-    feast_date: '11-02',
-    category: 'contemporaneo',
-    image_url: '/images/saint_default.jpg',
-    title: 'Conmemoración de Todos los Fieles Difuntos',
-    biography: 'Jornada solemne en que la Iglesia ora y ofrece el Santo Sacrificio de la Misa por las benditas almas del Purgatorio para que alcancen la visión beatífica.',
-    patronage: 'Sufragio y plegaria universal por todas las almas de los difuntos.',
-    prayer: 'Dales, Señor, el descanso eterno, y brille para ellos la luz perpetua. Que las almas de todos los fieles difuntos, por la misericordia de Dios, descansen en paz. Amén.',
-    language_code: 'es',
-    saints_translations: [
-      {
-        language_code: 'es',
-        title: 'Conmemoración de Todos los Fieles Difuntos',
-        biography: 'Jornada solemne en que la Iglesia ora y ofrece el Santo Sacrificio de la Misa por las benditas almas del Purgatorio.',
-        patronage: 'Sufragio y plegaria universal por todas las almas de los difuntos.',
-        prayer: 'Dales, Señor, el descanso eterno, y brille para ellos la luz perpetua. Que las almas de todos los fieles difuntos, por la misericordia de Dios, descansen en paz. Amén.'
-      },
-      {
-        language_code: 'en',
-        title: 'The Commemoration of All the Faithful Departed (All Souls)',
-        biography: 'Solemn day of prayer and holy masses offered for the souls in purgatory so they may enter the eternal joy of heaven.',
-        patronage: 'Universal intercession and suffrage for all departed souls.',
-        prayer: 'Eternal rest grant unto them, O Lord, and let perpetual light shine upon them. May the souls of all the faithful departed, through the mercy of God, rest in peace. Amen.'
-      },
-      {
-        language_code: 'pt',
-        title: 'Comemoração de Todos os Fiéis Defuntos',
-        biography: 'Dia de oração e sufrágio universal de toda a Igreja pelas almas do Purgatório.',
-        patronage: 'Sufrágio pelas almas de todos os fiéis falecidos.',
-        prayer: 'Dai-lhes, Senhor, o repouso eterno, e brilhe para eles a vossa luz perpétua. Descansem em paz. Amém.'
-      },
-      {
-        language_code: 'it',
-        title: 'Commemorazione di Tutti i Fedeli Defunti',
-        biography: 'Giorno solenne in cui la Chiesa universale prega per le anime del Purgatorio.',
-        patronage: 'Suffragio universale per tutti i defunti.',
-        prayer: 'L’eterno riposo dona loro, o Signore, e splenda ad essi la luce perpetua. Riposino in pace. Amen.'
-      },
-      {
-        language_code: 'fr',
-        title: 'Commémoration de Tous les Fidèles Défunts',
-        biography: 'Journée consacrée à la prière et aux messes pour toutes les âmes du Purgatoire.',
-        patronage: 'Prière universelle pour le repos de tous les défunts.',
-        prayer: 'Donne-leur, Seigneur, le repos éternel, et que brille sur eux la lumière sans déclin. Qu’ils reposent en paix. Amen.'
-      },
-      {
-        language_code: 'pl',
-        title: 'Wspomnienie Wszystkich Wiernych Zmarłych (Dzień Zaduszny)',
-        biography: 'Dzień modlitwy całego Kościoła za dusze czyśćcowe oczekujące zbawienia.',
-        patronage: 'Modlitwa wstawiennicza za wszystkich wiernych zmarłych.',
-        prayer: 'Wieczny odpoczynek racz im dać, Panie, a światłość wiekuista niechaj im świeci. Niech odpoczywają w pokoju wiecznym. Amen.'
-      },
-      {
-        language_code: 'de',
-        title: 'Allerseelen',
-        biography: 'Gedenktag aller verstorbenen Gläubigen mit Fürbitten und Messopfern für die Seelen im Fegefeuer.',
-        patronage: 'Fürbitte für alle verstorbenen Gläubigen.',
-        prayer: 'Herr, gib ihnen die ewige Ruhe, und das ewige Licht leuchte ihnen. Lass sie ruhen in Frieden. Amen.'
-      },
-      {
-        language_code: 'tl',
-        title: 'Paggunita sa Lahat ng mga Pumanaw na Kristiyano',
-        biography: 'Araw ng panalangin ng buong Simbahan para sa mga kaluluwa sa purgatoryo.',
-        patronage: 'Panalangin para sa lahat ng mga yumao.',
-        prayer: 'Kapayapaang walang hanggan ang igawad Mo sa kanila, Panginoon, at magningning sa kanila ang liwanag na walang katapusan. Mamahinga nawa sila sa kapayapaan. Amen.'
-      }      ,
-      {
-        language_code: 'ko',
-        title: '위령의 날 (모든 죽은 신자들을 기억하는 날)',
-        biography: '연옥 영혼들이 하늘의 영원한 기쁨에 들어가도록 온 교회가 미사와 기도를 바치는 거룩한 날입니다.',
-        patronage: '세상을 떠난 모든 영혼을 위한 보편적 전구와 기도.',
-        prayer: '주님, 그들에게 영원한 안식을 주소서. 영원한 빛을 그들에게 비추소서. 세상을 떠난 모든 이가 하느님의 자비로 평화의 안식을 얻게 하소서. 아멘.'
-      },
-      {
-        language_code: 'vi',
-        title: 'Lễ Cầu Cho Các Tín Hữu Đã Qua Đời',
-        biography: 'Ngày trọng thể mà toàn thể Hội Thánh cầu nguyện và dâng Thánh Lễ cầu cho các linh hồn nơi Luyện Ngục.',
-        patronage: 'Lời cầu bầu phổ quát cho tất cả các linh hồn đã qua đời.',
-        prayer: 'Lạy Chúa, xin ban cho các linh hồn được nghỉ ngơi đời đời, và cho ánh sáng ngàn thu chiếu soi trên các linh hồn ấy. Nguyện xin các linh hồn tín hữu đã qua đời, nhờ lòng thương xót của Chúa, được nghỉ yên muôn đời. Amen.'
-      },
-      {
-        language_code: 'ml',
-        title: 'സകല മരിച്ചവരുടെയും ഓർമ്മദിനം',
-        biography: 'ശുദ്ധീകരണസ്ഥലത്തിലെ ആത്മാക്കൾക്ക് നിത്യശാന്തി ലഭിക്കുന്നതിനായി സഭ മുഴുവൻ പ്രാർത്ഥിക്കുകയും ദിവ്യബലി അർപ്പിക്കുകയും ചെയ്യുന്ന ദിനം.',
-        patronage: 'മരിച്ചുപോയ എല്ലാ വിശ്വാസികളുടെയും ആത്മാക്കൾക്കുവേണ്ടിയുള്ള പ്രാർത്ഥന.',
-        prayer: 'കർത്താവേ, അവർക്ക് നിത്യശാന്തി നൽകണമേ, നിത്യപ്രകാശം അവരുടെമേൽ പ്രകാശിക്കട്ടെ. മരിച്ചുപോയ എല്ലാ വിശ്വാസികളുടെയും ആത്മാക്കൾ ദൈവകരുണയാൽ സമാധാനത്തിൽ വിശ്രമിക്കട്ടെ. ആമേൻ.'
-      },
-      {
-        language_code: 'id',
-        title: 'Pengenangan Arwah Semua Orang Beriman',
-        biography: 'Hari suci di mana seluruh Gereja berdoa dan mempersembahkan Misa Kudus bagi jiwa-jiwa di api penyucian.',
-        patronage: 'Doa syafaat semesta bagi seluruh jiwa orang beriman yang telah meninggal.',
-        prayer: 'Berikanlah استراحت kekal kepada mereka, ya Tuhan, dan biarlah terang abadi베rsinar atas mereka. Semoga jiwa-jiwa semua orang beriman yang telah meninggal beristirahat dalam damai berkat kerahiman Allah. Amin.'.replace('استراحت', 'istirahat').replace('베', 'be')
-      },
-      {
-        language_code: 'sw',
-        title: 'Ukumbusho wa Marehemu Wote Waamini',
-        biography: 'Siku maalum ambapo Kanisa lote linasali na kutoa Sadaka ya Misa kwa ajili ya roho za toharani.',
-        patronage: 'Maombezi na sala kwa ajili ya roho za marehemu wote.',
-        prayer: 'Raha ya milele uwape, ee Bwana, na mwanga wa milele uwaangazie. Roho za marehemu wote waamini, kwa huruma ya Mungu, zipumzike kwa amani. Amina.'
-      },
-      {
-        language_code: 'hr',
-        title: 'Spomen svih vjernih mrtvih (Dušni dan)',
-        biography: 'Dan u koji Crkva moli i prikazuje svetu misnu žrtvu za duše u čistilištu kako bi postigle vječnu radost neba.',
-        patronage: 'Sveopća molitva i zagovor za duše svih pokojnika.',
-        prayer: 'Pokoj vječni daruj im, Gospodine, i svjetlost vječna svijetlila njima. Počivali u miru Božjem. Amen.'
-      },
-      {
-        language_code: 'ht',
-        title: 'Komemorasyon Tout Fidèl Defen yo (Fèt Mò)',
-        biography: 'Jounen solanèl kote tout Legliz la priye epi ofri Lamès pou nanm ki nan Pigatwa yo.',
-        patronage: 'Lapriyè inivèsèl pou repo tout nanm defen yo.',
-        prayer: 'Ban yo repo etènèl la, Seyè, epi fè limyè ki pa janm tenyen an klere sou yo. Ke nanm tout fidèl defen yo repoze an pè pa mizèrikòd Bondye. Amèn.'
-      }
-    ]
-  }
-]
 
 const MONTH_NAMES: Record<string, string[]> = {
   es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
@@ -3998,14 +3295,23 @@ interface RawCatalogRow {
   feast_date: string;
   category: string;
   image_url?: string | null;
+  is_published?: boolean | null;
+  curation_status?: 'published' | 'pending_review' | 'needs_correction' | null;
   saints_translations: RawTranslation[];
 }
 
-/**
- * Fallback limpio con early return para traducciones de santos:
- * Garantiza que ningún santo devuelva datos vacíos seleccionando
- * en orden de prioridad: translation[locale] ?? translation['en'] ?? translation['es']
- */
+function isMissingEditorialColumnError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const e = err as { code?: string; message?: string; details?: string };
+  const msg = `${e.message || ''} ${e.details || ''}`.toLowerCase();
+  return (
+    e.code === '42703' ||
+    msg.includes('is_published') ||
+    msg.includes('curation_status') ||
+    msg.includes('does not exist')
+  );
+}
+
 function resolveSaintTranslation(
   translations: RawTranslation[] | undefined,
   locale: string
@@ -4020,15 +3326,68 @@ function resolveSaintTranslation(
   return translation[locale] ?? translation['en'] ?? translation['es'] ?? translations[0];
 }
 
+function mapDbRowToSaintRecord(item: RawCatalogRow, locale: string): SaintRecord {
+  const translation = resolveSaintTranslation(item.saints_translations, locale);
+  const rawTitle = translation?.title?.trim() || '';
+  const title = rawTitle || formatSaintTitle(item.canonical_name, locale);
+  const rawPrayer = translation?.prayer?.trim() || '';
+  const prayer = rawPrayer || formatSaintPrayer(item.id, title, null, locale);
+  const rawBio = translation?.biography?.trim() || '';
+  const biography = rawBio || formatSaintBiography(item.id, title, null, locale);
+  const rawPat = translation?.patronage?.trim() || '';
+  const patronage = rawPat || formatSaintPatronage(item.id, title, null, locale);
+
+  const translationRecord: SaintTranslationRecord = {
+    language_code: translation?.language_code || locale,
+    title,
+    biography,
+    patronage,
+    prayer,
+  };
+
+  return {
+    id: item.id,
+    canonical_name: item.canonical_name,
+    feast_date: item.feast_date,
+    category: item.category,
+    image_url: item.image_url,
+    is_published: item.is_published ?? true,
+    curation_status: item.curation_status ?? 'published',
+    saints_translations: [translationRecord],
+    title,
+    biography,
+    patronage,
+    prayer,
+    language_code: translation?.language_code || locale,
+    formattedDate: formatFeastDate(item.feast_date, locale),
+  };
+}
+
 /**
  * Consulta el catálogo de santos en Supabase uniendo saints_catalog y saints_translations,
  * con fallback limpio de traducción (locale -> en -> es).
+ * FUENTE ÚNICA DE VERDAD: Exclusivamente Supabase (sin listas estáticas locales).
  */
 async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRecord[]> {
-  try {
-    const resInitial = await supabase
-      .from('saints_catalog')
-      .select(`
+  const queryByLang = async (lang: string, withPublishedFilter: boolean) => {
+    const selectCols = withPublishedFilter
+      ? `
+        id,
+        canonical_name,
+        feast_date,
+        category,
+        image_url,
+        is_published,
+        curation_status,
+        saints_translations!inner (
+          language_code,
+          title,
+          biography,
+          patronage,
+          prayer
+        )
+      `
+      : `
         id,
         canonical_name,
         feast_date,
@@ -4041,111 +3400,63 @@ async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRec
           patronage,
           prayer
         )
-      `)
-      .eq('saints_translations.language_code', locale)
-      .order('feast_date', { ascending: true })
+      `;
+    let q = supabase
+      .from('saints_catalog')
+      .select(selectCols)
+      .eq('saints_translations.language_code', lang)
+      .order('feast_date', { ascending: true });
+    if (withPublishedFilter) {
+      q = q.eq('is_published', true);
+    }
+    return q;
+  };
 
-    let data = resInitial.data
-    const error = resInitial.error
+  const runWithGracefulFallback = async (lang: string) => {
+    const res = await queryByLang(lang, true);
+    if (res.error && isMissingEditorialColumnError(res.error)) {
+      return queryByLang(lang, false);
+    }
+    return res;
+  };
+
+  try {
+    const resInitial = await runWithGracefulFallback(locale);
+    let data = resInitial.data;
+    const error = resInitial.error;
 
     if ((error || !data || data.length === 0) && locale !== 'en') {
-      const resEn = await supabase
-        .from('saints_catalog')
-        .select(`
-          id,
-          canonical_name,
-          feast_date,
-          category,
-          image_url,
-          saints_translations!inner (
-            language_code,
-            title,
-            biography,
-            patronage,
-            prayer
-          )
-        `)
-        .eq('saints_translations.language_code', 'en')
-        .order('feast_date', { ascending: true })
+      const resEn = await runWithGracefulFallback('en');
       if (!resEn.error && resEn.data && resEn.data.length > 0) {
-        data = resEn.data
+        data = resEn.data;
       }
     }
 
     if ((!data || data.length === 0) && locale !== 'es') {
-      const resEs = await supabase
-        .from('saints_catalog')
-        .select(`
-          id,
-          canonical_name,
-          feast_date,
-          category,
-          image_url,
-          saints_translations!inner (
-            language_code,
-            title,
-            biography,
-            patronage,
-            prayer
-          )
-        `)
-        .eq('saints_translations.language_code', 'es')
-        .order('feast_date', { ascending: true })
+      const resEs = await runWithGracefulFallback('es');
       if (!resEs.error && resEs.data && resEs.data.length > 0) {
-        data = resEs.data
+        data = resEs.data;
       }
     }
 
     if (!data || data.length === 0) {
-      return getLocalizedFallback(locale)
+      return [];
     }
 
-    const rows = data as unknown as RawCatalogRow[]
-    const records: SaintRecord[] = rows.map((item) => {
-      const translation = resolveSaintTranslation(item.saints_translations, locale)
-      const formattedTitle = formatSaintTitle(translation?.title || item.canonical_name, locale)
-      const prayer = formatSaintPrayer(item.id, formattedTitle, translation?.prayer, locale)
-      const biography = formatSaintBiography(item.id, formattedTitle, translation?.biography, locale)
-      const patronage = formatSaintPatronage(item.id, formattedTitle, translation?.patronage, locale)
-
-      const translationRecord: SaintTranslationRecord = {
-        language_code: translation?.language_code || locale,
-        title: formattedTitle,
-        biography,
-        patronage,
-        prayer
-      }
-
-      return {
-        id: item.id,
-        canonical_name: item.canonical_name,
-        feast_date: item.feast_date,
-        category: item.category,
-        image_url: item.image_url,
-        saints_translations: [translationRecord],
-        title: formattedTitle,
-        biography,
-        patronage,
-        prayer,
-        language_code: translation?.language_code || locale,
-        formattedDate: formatFeastDate(item.feast_date, locale)
-      }
-    })
-
-    // Enriquecimiento perpetuo: Cobertura total de los 366 días deduplicando estrictamente por ID y raíz canónica
-    const canonical = getCanonicalSaints366(locale)
-    const combined = deduplicateSaintsStrict([...records, ...canonical])
+    const rows = data as unknown as RawCatalogRow[];
+    const records = rows.map((item) => mapDbRowToSaintRecord(item, locale));
+    const deduplicated = deduplicateSaintsStrict(records);
 
     // Filtro estricto inquebrantable de Curaduría para la PWA pública:
     // NINGÚN registro no publicado o pendiente de revisión puede ser visible al usuario final
-    const publishedOnly = combined.filter(
+    const publishedOnly = deduplicated.filter(
       (s) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction'
-    )
+    );
 
-    return sortSaintsChronologically(publishedOnly, getTodayMMDD())
+    return sortSaintsChronologically(publishedOnly, getTodayMMDD());
   } catch (err) {
-    console.warn('[LumenPax] Error cargando santos desde Supabase, usando catálogo base:', err)
-    return getLocalizedFallback(locale)
+    console.warn('[LumenPax] Error cargando santos desde Supabase:', err);
+    return [];
   }
 }
 
@@ -4153,16 +3464,16 @@ export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintReco
   try {
     const cachedFn = unstable_cache(
       async () => fetchSaintsCatalogFromDb(locale),
-      ['saints_catalog_perpetual_v4', locale],
+      ['saints_catalog_single_source_v1', locale],
       { revalidate: 3600, tags: ['saints', `saints_${locale}`] }
-    )
-    const records = await cachedFn()
+    );
+    const records = await cachedFn();
     const publishedOnly = records.filter(
       (s) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction'
-    )
-    return sortSaintsChronologically(publishedOnly, getTodayMMDD())
+    );
+    return sortSaintsChronologically(publishedOnly, getTodayMMDD());
   } catch {
-    return deduplicateSaintsStrict(getLocalizedFallback(locale))
+    return [];
   }
 }
 
@@ -4185,116 +3496,65 @@ export async function getFeastOfDayFromDb(
 ): Promise<{ saint: SaintRecord | null; count: number }> {
   try {
     const cleanMMDD = (dateMMDD || getTodayMMDD()).trim();
-    const { data, error } = await supabase
-      .from('saints_catalog')
-      .select(`
-        id,
-        canonical_name,
-        feast_date,
-        category,
-        image_url,
-        saints_translations (
-          language_code,
-          title,
-          biography,
-          patronage,
-          prayer
-        )
-      `)
-      .eq('feast_date', cleanMMDD);
-
-    if (error || !data || data.length === 0) {
-      // Cobertura Perpetua: Si la BD no contiene festividad para hoy, resuelve desde el Martirologio Romano (366 días)
-      const martEntry = getMartyrologyEntryByDate(cleanMMDD);
-      if (martEntry) {
-        const title = martEntry.titles[locale] || martEntry.titles['en'] || martEntry.titles['es'] || martEntry.canonical_name;
-        const formattedTitle = formatSaintTitle(title, locale);
-        const prayer = formatSaintPrayer(martEntry.id, formattedTitle, null, locale);
-        const biography = formatSaintBiography(martEntry.id, formattedTitle, null, locale);
-        const patronage = formatSaintPatronage(martEntry.id, formattedTitle, null, locale);
-
-        const record: SaintRecord = {
-          id: martEntry.id,
-          canonical_name: martEntry.canonical_name,
-          feast_date: martEntry.feast_date,
-          category: martEntry.category,
-          image_url: null,
-          saints_translations: [{
-            language_code: locale,
-            title: formattedTitle,
+    const runQuery = async (withPublishedFilter: boolean) => {
+      const selectCols = withPublishedFilter
+        ? `
+          id,
+          canonical_name,
+          feast_date,
+          category,
+          image_url,
+          is_published,
+          curation_status,
+          saints_translations (
+            language_code,
+            title,
             biography,
             patronage,
             prayer
-          }],
-          title: formattedTitle,
-          biography,
-          patronage,
-          prayer,
-          language_code: locale,
-          formattedDate: formatFeastDate(martEntry.feast_date, locale),
-        };
-        return { saint: record, count: 1 };
+          )
+        `
+        : `
+          id,
+          canonical_name,
+          feast_date,
+          category,
+          image_url,
+          saints_translations (
+            language_code,
+            title,
+            biography,
+            patronage,
+            prayer
+          )
+        `;
+      let q = supabase
+        .from('saints_catalog')
+        .select(selectCols)
+        .eq('feast_date', cleanMMDD);
+      if (withPublishedFilter) {
+        q = q.eq('is_published', true);
       }
+      return q;
+    };
+
+    let res = await runQuery(true);
+    if (res.error && isMissingEditorialColumnError(res.error)) {
+      res = await runQuery(false);
+    }
+    const { data, error } = res;
+
+    if (error || !data || data.length === 0) {
       return { saint: null, count: 0 };
     }
 
     const rows = data as unknown as RawCatalogRow[];
-    // Priorizar categoría mariana ('mariana') si existen múltiples festividades el mismo día
     const marian = rows.find(r => r.category === 'mariana');
     const selected = marian || rows[Math.floor(Math.random() * rows.length)];
 
-    const translation = resolveSaintTranslation(selected.saints_translations, locale);
-    const formattedTitle = formatSaintTitle(translation?.title || selected.canonical_name, locale);
-    const prayer = formatSaintPrayer(selected.id, formattedTitle, translation?.prayer, locale);
-    const biography = formatSaintBiography(selected.id, formattedTitle, translation?.biography, locale);
-    const patronage = formatSaintPatronage(selected.id, formattedTitle, translation?.patronage, locale);
-
-    const record: SaintRecord = {
-      id: selected.id,
-      canonical_name: selected.canonical_name,
-      feast_date: selected.feast_date,
-      category: selected.category,
-      image_url: selected.image_url,
-      saints_translations: (selected.saints_translations as unknown as SaintTranslationRecord[]) || [],
-      title: formattedTitle,
-      biography,
-      patronage,
-      prayer,
-      language_code: translation?.language_code || locale,
-      formattedDate: formatFeastDate(selected.feast_date, locale),
-    };
-
-    return { saint: record, count: rows.length };
+    return { saint: mapDbRowToSaintRecord(selected, locale), count: rows.length };
   } catch (err) {
     console.warn('[LumenPax] Error consultando festividad del día en BD:', err);
-    const martEntry = getMartyrologyEntryByDate((dateMMDD || getTodayMMDD()).trim());
-    if (martEntry) {
-      const title = martEntry.titles[locale] || martEntry.titles['en'] || martEntry.titles['es'] || martEntry.canonical_name;
-      const formattedTitle = formatSaintTitle(title, locale);
-      return {
-        saint: {
-          id: martEntry.id,
-          canonical_name: martEntry.canonical_name,
-          feast_date: martEntry.feast_date,
-          category: martEntry.category,
-          image_url: null,
-          saints_translations: [{
-            language_code: locale,
-            title: formattedTitle,
-            biography: formatSaintBiography(martEntry.id, formattedTitle, null, locale),
-            patronage: formatSaintPatronage(martEntry.id, formattedTitle, null, locale),
-            prayer: formatSaintPrayer(martEntry.id, formattedTitle, null, locale),
-          }],
-          title: formattedTitle,
-          biography: formatSaintBiography(martEntry.id, formattedTitle, null, locale),
-          patronage: formatSaintPatronage(martEntry.id, formattedTitle, null, locale),
-          prayer: formatSaintPrayer(martEntry.id, formattedTitle, null, locale),
-          language_code: locale,
-          formattedDate: formatFeastDate(martEntry.feast_date, locale),
-        },
-        count: 1
-      };
-    }
     return { saint: null, count: 0 };
   }
 }
@@ -4459,22 +3719,35 @@ export async function getHybridFeastOfDay(
     };
   } catch (err) {
     console.error('[saints/hybrid] Excepción en salvavidas litúrgico:', err);
-    const fallback = rawSaints?.[0] || BASE_SAINTS_FALLBACK[0];
+    const fallback: SaintRecord = rawSaints?.[0] || {
+      id: `liturgy-${mmdd}`,
+      canonical_name: '',
+      feast_date: mmdd,
+      category: 'liturgia',
+      image_url: null,
+      saints_translations: [],
+      title: '',
+      biography: '',
+      patronage: '',
+      prayer: '',
+      language_code: locale,
+      formattedDate: formatFeastDate(mmdd, locale)
+    };
     return {
       saint: fallback,
-      isExternal: false,
-      source: 'database'
+      isExternal: !rawSaints?.[0],
+      source: rawSaints?.[0] ? 'database' : 'liturgy_engine'
     };
   }
 }
 
 /**
  * Selecciona el santo destacado para la Festividad del Día de forma sincrónica / reactiva:
- * 1. Busca en allSaints los que coinciden con targetMMDD ('MM-DD').
- * 2. Si hay múltiples, prioriza categoría 'mariana'; si no, elige uno al azar de los candidatos.
- * 3. Si no hay coincidencia local:
+ * 1. Busca en allSaints (proveniente exclusivamente de Supabase) los que coinciden con targetMMDD ('MM-DD').
+ * 2. Si hay múltiples, prioriza categoría 'mariana'; si no, elige el primero/aleatorio de los candidatos.
+ * 3. Si no hay coincidencia:
  *    - Si se provee externalCelebrationTitle (de la API Calapi), genera la celebración externa digna.
- *    - Si no, busca el Santo Patrono del Altar o la Virgen de Guadalupe.
+ *    - Si no, busca el Santo Patrono del Altar o la Virgen de Guadalupe dentro de allSaints.
  */
 export function selectFeastOfDaySaint(
   allSaints: SaintRecord[],
@@ -4490,40 +3763,11 @@ export function selectFeastOfDaySaint(
   const cleanMMDD = (targetMMDD || getTodayMMDD()).trim();
   const candidates = allSaints.filter(s => s.feast_date === cleanMMDD);
 
-  // 1. Coincidencia en la base de datos local
+  // 1. Coincidencia en la base de datos de Supabase
   if (candidates.length > 0) {
     const marian = candidates.find(s => s.category === 'mariana');
-    const picked = marian || candidates[Math.floor(Math.random() * candidates.length)] || candidates[0];
+    const picked = marian || candidates[0];
     return { todaySaint: picked, isExactToday: true, isPatronFallback: false, isExternal: false };
-  }
-
-  // 1b. Cobertura Perpetua: Martirologio Romano (366 días canónicos)
-  const martEntry = getMartyrologyEntryByDate(cleanMMDD);
-  if (martEntry) {
-    const activeLocale = options?.locale || 'es';
-    const title = martEntry.titles[activeLocale] || martEntry.titles['en'] || martEntry.titles['es'] || martEntry.canonical_name;
-    const formattedTitle = formatSaintTitle(title, activeLocale);
-    const martRecord: SaintRecord = {
-      id: martEntry.id,
-      canonical_name: martEntry.canonical_name,
-      feast_date: martEntry.feast_date,
-      category: martEntry.category,
-      image_url: null,
-      saints_translations: [{
-        language_code: activeLocale,
-        title: formattedTitle,
-        biography: formatSaintBiography(martEntry.id, formattedTitle, null, activeLocale),
-        patronage: formatSaintPatronage(martEntry.id, formattedTitle, null, activeLocale),
-        prayer: formatSaintPrayer(martEntry.id, formattedTitle, null, activeLocale),
-      }],
-      title: formattedTitle,
-      biography: formatSaintBiography(martEntry.id, formattedTitle, null, activeLocale),
-      patronage: formatSaintPatronage(martEntry.id, formattedTitle, null, activeLocale),
-      prayer: formatSaintPrayer(martEntry.id, formattedTitle, null, activeLocale),
-      language_code: activeLocale,
-      formattedDate: formatFeastDate(martEntry.feast_date, activeLocale),
-    };
-    return { todaySaint: martRecord, isExactToday: true, isPatronFallback: false, isExternal: false };
   }
 
   // 2. Celebración litúrgica externa obtenida de Calapi
@@ -4539,12 +3783,12 @@ export function selectFeastOfDaySaint(
       biography: '',
       patronage: options.celebrationRank || 'Calendario Litúrgico Oficial',
       prayer: '',
-      language_code: 'es',
+      language_code: options.locale || 'es',
     };
     return { todaySaint: extRecord, isExactToday: true, isPatronFallback: false, isExternal: true };
   }
 
-  // 3. Fallback al patrono del altar
+  // 3. Fallback al patrono del altar dentro de allSaints
   if (options?.userPatronId || options?.userPatronTitle) {
     const patronId = options.userPatronId?.trim();
     const patronTitle = options.userPatronTitle?.trim().toLowerCase();
@@ -4564,18 +3808,32 @@ export function selectFeastOfDaySaint(
     }
   }
 
-  // 4. Fallback a Virgen de Guadalupe
-  const guadalupe = allSaints.find(s => 
-    s.id === 's-guadalupe' || 
-    s.canonical_name.toLowerCase().includes('guadalupe') || 
+  // 4. Fallback a Virgen de Guadalupe dentro de allSaints
+  const guadalupe = allSaints.find(s =>
+    s.id === 's-guadalupe' ||
+    s.canonical_name.toLowerCase().includes('guadalupe') ||
     s.title.toLowerCase().includes('guadalupe')
   );
   if (guadalupe) {
     return { todaySaint: guadalupe, isExactToday: false, isPatronFallback: false, isExternal: false };
   }
 
-  // 5. Fallback de resguardo
-  return { todaySaint: allSaints[0] || BASE_SAINTS_FALLBACK[0], isExactToday: false, isPatronFallback: false, isExternal: false };
+  // 5. Fallback de resguardo (solo desde allSaints o vacío seguro)
+  const emptyRecord: SaintRecord = {
+    id: `empty-${cleanMMDD}`,
+    canonical_name: '',
+    feast_date: cleanMMDD,
+    category: 'liturgia',
+    image_url: null,
+    saints_translations: [],
+    title: '',
+    biography: '',
+    patronage: '',
+    prayer: '',
+    language_code: options?.locale || 'es',
+    formattedDate: formatFeastDate(cleanMMDD, options?.locale || 'es'),
+  };
+  return { todaySaint: allSaints[0] || emptyRecord, isExactToday: false, isPatronFallback: false, isExternal: !allSaints[0] };
 }
 
 
@@ -4618,99 +3876,6 @@ export const PLACEHOLDER_FEAST_CORRECTIONS: Record<string, string> = {
  * Convierte el catálogo canónico perpetuo de 366 días (557 devociones) al formato SaintRecord[]
  * totalmente localizado para el idioma activo (15 idiomas).
  */
-export function getCanonicalSaints366(locale: string = 'es'): SaintRecord[] {
-  return CANONICAL_SAINTS_366.map((s) => {
-    const canonicalName = s.canonical_name
-    const rawTitle = s.titles[locale] || s.titles['es'] || formatSaintTitle(s.canonical_name, locale)
-    const title = rawTitle
-    const biography = formatSaintBiography(s.id, title, s.es_bio, locale)
-    const patronage = formatSaintPatronage(s.id, title, s.es_patronage, locale)
-    const prayer = formatSaintPrayer(s.id, title, s.es_prayer, locale)
-
-    const translation: SaintTranslationRecord = {
-      language_code: locale,
-      title,
-      biography,
-      patronage,
-      prayer
-    }
-
-    return {
-      id: s.id,
-      canonical_name: canonicalName,
-      feast_date: s.feast_date,
-      category: s.category,
-      image_url: s.image_url,
-      saints_translations: [translation],
-      title,
-      biography,
-      patronage,
-      prayer,
-      language_code: locale,
-      formattedDate: formatFeastDate(s.feast_date, locale)
-    }
-  })
-}
-
-/**
- * Busca devociones canónicas por fecha ('MM-DD')
- */
-export function getCanonicalSaintsByDate(mmdd: string, locale: string = 'es'): SaintRecord[] {
-  const all = getCanonicalSaints366(locale)
-  return all.filter((s) => s.feast_date === mmdd)
-}
-
-/**
- * Busca una devoción canónica por ID o canonical_name
- */
-export function getCanonicalSaintById(idOrName: string, locale: string = 'es'): SaintRecord | undefined {
-  const all = getCanonicalSaints366(locale)
-  const query = idOrName.toLowerCase().trim()
-  return all.find((s) => s.id.toLowerCase() === query || s.canonical_name.toLowerCase() === query)
-}
-
-export function getLocalizedFallback(locale: string): SaintRecord[] {
-  const canonical = getCanonicalSaints366(locale)
-
-  const base: SaintRecord[] = BASE_SAINTS_FALLBACK.map(s => {
-    const exactTrans = s.saints_translations?.find(t => t.language_code === locale)
-    const title = exactTrans?.title || formatSaintTitle(s.title, locale)
-    const biography = exactTrans?.biography || formatSaintBiography(s.id, title, s.biography, locale)
-    const patronage = exactTrans?.patronage || formatSaintPatronage(s.id, title, s.patronage, locale)
-    const prayer = exactTrans?.prayer || formatSaintPrayer(s.id, title, s.prayer, locale)
-
-    const translationRecord: SaintTranslationRecord = {
-      language_code: locale,
-      title,
-      biography,
-      patronage,
-      prayer
-    }
-
-    return {
-      ...s,
-      saints_translations: [translationRecord],
-      title,
-      biography,
-      patronage,
-      prayer,
-      language_code: locale,
-      formattedDate: formatFeastDate(s.feast_date, locale)
-    }
-  })
-
-  // Deduplicación estricta definitiva para unificar por ID y raíz canónica normalizada
-  const combined = deduplicateSaintsStrict([...base, ...canonical])
-  const publishedOnly = combined.filter(
-    (s) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction'
-  )
-  return sortSaintsChronologically(publishedOnly, getTodayMMDD())
-}
-
-/**
- * Mapa canónico de slugs y alias conocidos que resuelven directamente al UUID o ID inmutable de la devoción.
- * Evita búsquedas fallidas y colisiones de fecha en rutas /santoral/[id].
- */
 export const KNOWN_DEVOTION_SLUGS: Record<string, string> = {
   's-socorro': '597baf1f-c872-4c79-8cd2-43dc31180ee2',
   'socorro-valencia': '597baf1f-c872-4c79-8cd2-43dc31180ee2',
@@ -4749,36 +3914,25 @@ async function fetchSaintByIdFromDb(id: string, locale: string = 'es'): Promise<
     const rawSearch = decodeURIComponent(targetId).replace(/-/g, ' ').trim();
     const wildcard = buildWildcardPattern(rawSearch);
 
-    let query = supabase
-      .from('saints_catalog')
-      .select(`
-        id,
-        canonical_name,
-        feast_date,
-        category,
-        image_url,
-        saints_translations!inner (
-          language_code,
-          title,
-          biography,
-          patronage,
-          prayer
-        )
-      `)
-      .eq('saints_translations.language_code', locale);
-
-    if (isUuid) {
-      query = query.eq('id', targetId);
-    } else {
-      query = query.or(`id.eq.${targetId},canonical_name.ilike.%${rawSearch}%,canonical_name.ilike.%${wildcard}%`);
-    }
-
-    let { data } = await query.maybeSingle();
-
-    if (!data && locale !== 'en') {
-      let fbEnQuery = supabase
-        .from('saints_catalog')
-        .select(`
+    const queryByLang = async (lang: string, withPublishedFilter: boolean) => {
+      const selectCols = withPublishedFilter
+        ? `
+          id,
+          canonical_name,
+          feast_date,
+          category,
+          image_url,
+          is_published,
+          curation_status,
+          saints_translations!inner (
+            language_code,
+            title,
+            biography,
+            patronage,
+            prayer
+          )
+        `
+        : `
           id,
           canonical_name,
           feast_date,
@@ -4791,127 +3945,58 @@ async function fetchSaintByIdFromDb(id: string, locale: string = 'es'): Promise<
             patronage,
             prayer
           )
-        `)
-        .eq('saints_translations.language_code', 'en');
-      if (isUuid) fbEnQuery = fbEnQuery.eq('id', targetId);
-      else fbEnQuery = fbEnQuery.or(`id.eq.${targetId},canonical_name.ilike.%${rawSearch}%,canonical_name.ilike.%${wildcard}%`);
-      const { data: fbEn } = await fbEnQuery.maybeSingle();
+        `;
+      let q = supabase
+        .from('saints_catalog')
+        .select(selectCols)
+        .eq('saints_translations.language_code', lang);
+      if (withPublishedFilter) {
+        q = q.eq('is_published', true);
+      }
+      if (isUuid) {
+        q = q.eq('id', targetId);
+      } else {
+        q = q.or(`id.eq.${targetId},canonical_name.ilike.%${rawSearch}%,canonical_name.ilike.%${wildcard}%`);
+      }
+      return q.maybeSingle();
+    };
+
+    const runWithGracefulFallback = async (lang: string) => {
+      const res = await queryByLang(lang, true);
+      if (res.error && isMissingEditorialColumnError(res.error)) {
+        return queryByLang(lang, false);
+      }
+      return res;
+    };
+
+    let { data } = await runWithGracefulFallback(locale);
+
+    if (!data && locale !== 'en') {
+      const { data: fbEn } = await runWithGracefulFallback('en');
       if (fbEn) data = fbEn;
     }
 
     if (!data && locale !== 'es') {
-      let fbEsQuery = supabase
-        .from('saints_catalog')
-        .select(`
-          id,
-          canonical_name,
-          feast_date,
-          category,
-          image_url,
-          saints_translations!inner (
-            language_code,
-            title,
-            biography,
-            patronage,
-            prayer
-          )
-        `)
-        .eq('saints_translations.language_code', 'es');
-      if (isUuid) fbEsQuery = fbEsQuery.eq('id', targetId);
-      else fbEsQuery = fbEsQuery.or(`id.eq.${targetId},canonical_name.ilike.%${rawSearch}%,canonical_name.ilike.%${wildcard}%`);
-      const { data: fbEs } = await fbEsQuery.maybeSingle();
+      const { data: fbEs } = await runWithGracefulFallback('es');
       if (fbEs) data = fbEs;
     }
 
     if (!data) {
-      // Búsqueda estricta en catálogos canónicos locales SIN cruces de fecha (CERO feast_date como clave)
-      const localSaints = getLocalizedFallback(locale);
-      const exactMatch = localSaints.find(
-        (s) => s.id.toLowerCase() === lowerId || s.id.toLowerCase() === targetId.toLowerCase()
-      );
-      if (exactMatch) return exactMatch;
-
-      const normTarget = normalizeCanonicalRoot(rawSearch);
-      const rootMatch = localSaints.find((s) => normalizeCanonicalRoot(s.canonical_name) === normTarget);
-      if (rootMatch) return rootMatch;
-
-      const martEntry = ROMAN_MARTYROLOGY_366.find(
-        (m) => m.id.toLowerCase() === targetId.toLowerCase() || normalizeCanonicalRoot(m.canonical_name) === normTarget
-      );
-
-      if (martEntry) {
-        const title = martEntry.titles[locale] || martEntry.titles['en'] || martEntry.titles['es'] || martEntry.canonical_name;
-        const formattedTitle = formatSaintTitle(title, locale);
-        const prayer = formatSaintPrayer(martEntry.id, formattedTitle, null, locale);
-        const biography = formatSaintBiography(martEntry.id, formattedTitle, null, locale);
-        const patronage = formatSaintPatronage(martEntry.id, formattedTitle, null, locale);
-
-        const translationRecord: SaintTranslationRecord = {
-          language_code: locale,
-          title: formattedTitle,
-          biography,
-          patronage,
-          prayer
-        };
-
-        return {
-          id: martEntry.id,
-          canonical_name: martEntry.canonical_name,
-          feast_date: martEntry.feast_date,
-          category: martEntry.category,
-          image_url: null,
-          saints_translations: [translationRecord],
-          title: formattedTitle,
-          biography,
-          patronage,
-          prayer,
-          language_code: locale,
-          formattedDate: formatFeastDate(martEntry.feast_date, locale),
-        };
-      }
-
       return null;
     }
 
-    const row = data as unknown as RawCatalogRow
-    const translation = resolveSaintTranslation(row.saints_translations, locale)
-    const formattedTitle = formatSaintTitle(translation?.title || row.canonical_name, locale)
-    const prayer = formatSaintPrayer(row.id, formattedTitle, translation?.prayer, locale)
-    const biography = formatSaintBiography(row.id, formattedTitle, translation?.biography, locale)
-    const patronage = formatSaintPatronage(row.id, formattedTitle, translation?.patronage, locale)
-
-    const translationRecord: SaintTranslationRecord = {
-      language_code: translation?.language_code || locale,
-      title: formattedTitle,
-      biography,
-      patronage,
-      prayer
-    }
-
-    return {
-      id: row.id,
-      canonical_name: row.canonical_name,
-      feast_date: row.feast_date,
-      category: row.category,
-      image_url: row.image_url,
-      saints_translations: [translationRecord],
-      title: formattedTitle,
-      biography,
-      patronage,
-      prayer,
-      language_code: translation?.language_code || locale,
-      formattedDate: formatFeastDate(row.feast_date, locale)
-    }
+    const row = data as unknown as RawCatalogRow;
+    return mapDbRowToSaintRecord(row, locale);
   } catch (err) {
-    console.error('[LumenPax] Error obteniendo santo por ID:', err)
-    return null
+    console.error('[LumenPax] Error obteniendo santo por ID:', err);
+    return null;
   }
 }
 
 export const getSaintById = unstable_cache(
   async (id: string, locale: string = 'es'): Promise<SaintRecord | null> => {
-    return fetchSaintByIdFromDb(id, locale)
+    return fetchSaintByIdFromDb(id, locale);
   },
-  ['saint_by_id_cache'],
+  ['saint_by_id_single_source_v1'],
   { revalidate: 86400, tags: ['saints', 'saint_detail'] }
-)
+);

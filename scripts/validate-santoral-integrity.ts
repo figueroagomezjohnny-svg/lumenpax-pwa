@@ -22,7 +22,7 @@ const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 // Now safely load canonicalSaints366 & saints
 import { CANONICAL_SAINTS_366 } from '../src/lib/canonicalSaints366';
-import { deduplicateSaintsStrict, getCanonicalSaints366 } from '../src/lib/saints';
+import { deduplicateSaintsStrict, getSaintsCatalog } from '../src/lib/saints';
 
 console.log('================================================================');
 console.log('🔍 INICIANDO AUDITORÍA AUTOMATIZADA DE INTEGRIDAD SANTORAL & CUSTODIOS');
@@ -112,7 +112,7 @@ console.log(`- Errores de canonización ("Beato"): ${beatoErrors}`);
 
 // 3. AUDITORÍA DE DEDUPLICACIÓN
 console.log('\n3️⃣ Verificando deduplicación canónica...');
-const allRecords = getCanonicalSaints366('es');
+const allRecords = await getSaintsCatalog('es');
 const deduplicated = deduplicateSaintsStrict(allRecords);
 console.log(`- Total registros base: ${allRecords.length}`);
 console.log(`- Total registros deduplicados: ${deduplicated.length}`);
