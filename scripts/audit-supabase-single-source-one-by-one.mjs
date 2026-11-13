@@ -83,7 +83,9 @@ function countRuntimeStaticSources() {
 
 async function main() {
   const staticHits = countRuntimeStaticSources();
-  const catalog = await fetchAll('saints_catalog', '*');
+  const allCatalog = await fetchAll('saints_catalog', '*');
+  const catalog = allCatalog.filter((c) => c.is_published !== false);
+  const pendingInDb = allCatalog.filter((c) => c.is_published === false);
   const translations = await fetchAll('saints_translations', '*');
   const trBySaint = new Map();
   for (const t of translations) {
@@ -170,7 +172,7 @@ async function main() {
   console.log(`Campos vacíos (title/biography/patronage/prayer): ${emptyFieldCount}`);
   console.log(`Santos sin prefijo canónico (San/Santa/Beato/Nuestra Señora) en los 15 idiomas: ${missingPrefixList.length}`);
   console.log(`San Pío de Pietrelcina canónico en 15 idiomas: ${sanPioOk ? 'OK' : 'FALLO'}`);
-  console.log(`Lote en cola de Curaduría (/admin): ${pendingUnique.length} registros limpios y únicos (duplicados vs publicados: ${pendingDup})`);
+  console.log(`Lote en cola de Curaduría (/admin): ${pendingUnique.length} registros limpios y únicos en definición, ${pendingInDb.length} en Supabase pending_review (duplicados vs publicados: ${pendingDup})`);
   console.log('================================================================================');
 
   if (dupPairs.length > 0) console.log('Duplicados:', dupPairs);
