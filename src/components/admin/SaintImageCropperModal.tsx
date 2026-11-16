@@ -21,7 +21,6 @@ import {
   X,
   Sparkles,
   Search,
-  ExternalLink,
 } from 'lucide-react';
 import { formatSaintTitle } from '@/lib/saints';
 import type { WikipediaCandidateImage } from '@/lib/wikipediaExtractor';
@@ -342,16 +341,24 @@ export default function SaintImageCropperModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-3xl bg-[#18181B] border border-[#D4AF37]/50 text-[#F4F4F5] p-5 sm:p-7 max-h-[92vh] overflow-y-auto">
-        <DialogHeader>
-          <div className="flex items-center justify-between">
-            <DialogTitle className="font-serif text-lg sm:text-xl font-bold flex items-center gap-2 text-[#F4F4F5]">
-              <Sparkles size={18} className="text-[#D4AF37]" />
+      <DialogContent className="max-w-3xl bg-[#FDFBF7] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#D4AF37]/50 text-[#111113] dark:text-[#F4F4F5] p-5 sm:p-7 max-h-[92vh] overflow-y-auto [&>button.absolute]:hidden">
+        <DialogHeader className="border-[#E5DFD3] dark:border-zinc-800">
+          <div className="flex items-center justify-between gap-3 w-full mb-4">
+            <DialogTitle className="font-serif text-lg sm:text-xl font-bold flex items-center gap-2 text-[#111113] dark:text-[#F4F4F5]">
+              <Sparkles size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
               <span>Estudio de Encuadre Litúrgico (Proporción 3:4)</span>
             </DialogTitle>
+            <button
+              type="button"
+              onClick={onClose}
+              className="shrink-0 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#111113] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+              aria-label="Cerrar"
+            >
+              <X size={18} />
+            </button>
           </div>
-          <p className="text-xs sm:text-sm text-[#E4E4E7] text-left mt-1 leading-relaxed">
-            Ajusta el encuadre exacto para <strong className="text-white">{formatSaintTitle(saint.canonical_name, 'es')}</strong> ({saint.feast_date}). Arrastra con el ratón o dedo para centrar el rostro, halo o reliquia sagrada.
+          <p className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] text-left mt-1 leading-relaxed">
+            Ajusta el encuadre exacto para <strong className="text-[#111113] dark:text-white">{formatSaintTitle(saint.canonical_name, 'es')}</strong> ({saint.feast_date}). Arrastra con el ratón o dedo para centrar el rostro, halo o reliquia sagrada.
           </p>
         </DialogHeader>
 
@@ -461,7 +468,7 @@ export default function SaintImageCropperModal({
               )}
             </div>
 
-            <span className="text-xs text-[#E4E4E7] mt-2 font-mono">
+            <span className="text-xs text-[#3F3F46] dark:text-[#E4E4E7] mt-2 font-mono">
               Proporción canónica 3:4 (Salida HD 600x800 WebP)
             </span>
           </div>
@@ -469,13 +476,13 @@ export default function SaintImageCropperModal({
           {/* Columna Derecha: Controles de Ajuste, Zoom, Fondo y Fuentes */}
           <div className="md:col-span-6 space-y-4 text-left">
             {/* Control de Zoom */}
-            <div className="p-3.5 rounded-xl bg-[#121214] border border-zinc-800 space-y-2">
+            <div className="p-3.5 rounded-xl bg-[#F3EFE6] dark:bg-[#121214] border border-[#E5DFD3] dark:border-zinc-800 space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#F4F4F5] flex items-center gap-1.5">
-                  <ZoomIn size={14} className="text-[#D4AF37]" />
+                <span className="font-bold text-[#111113] dark:text-[#F4F4F5] flex items-center gap-1.5">
+                  <ZoomIn size={14} className="text-[#78530D] dark:text-[#D4AF37]" />
                   <span>Zoom / Escala</span>
                 </span>
-                <span className="text-[#E4E4E7] font-mono text-xs">{Math.round(scale * 100)}%</span>
+                <span className="text-[#3F3F46] dark:text-[#E4E4E7] font-mono text-xs">{Math.round(scale * 100)}%</span>
               </div>
               <div className="flex items-center gap-3">
                 <button
@@ -735,12 +742,12 @@ export default function SaintImageCropperModal({
         </div>
 
         {/* Barra de Acciones Final */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-zinc-800 mt-4">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E5DFD3] dark:border-zinc-800 mt-4">
           <button
             type="button"
             onClick={onClose}
             disabled={isSaving}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-[#E4E4E7] hover:text-white transition-colors cursor-pointer"
+            className="px-4 py-2 rounded-xl text-xs font-semibold text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white transition-colors cursor-pointer"
           >
             Cancelar
           </button>

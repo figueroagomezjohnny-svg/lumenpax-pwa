@@ -19,6 +19,7 @@ import { useScrollLock } from "@/lib/scrollLock";
 import { type SupportedLocale, LOCALE_NAMES, isSupportedLocale } from "@/i18n";
 import { useLocaleDict } from "@/components/DictionaryProvider";
 import { DAILY_STATUS_TEXTS } from "@/lib/dailyStatusI18n";
+import { safeGetItem } from "@/lib/safeStorage";
 
 export type DailyStatusMode = "evangelio" | "jaculatoria" | "vigilia" | "cirio" | "comunidad";
 export type GospelDesign = "monastico" | "luz";
@@ -55,6 +56,25 @@ const MULTI_ALPHABET_SERIF =
 const MULTI_ALPHABET_SANS =
   '-apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Noto Sans KR", "Noto Sans Malayalam", "Apple SD Gothic Neo", "Malgun Gothic", "Kartika", Roboto, "Helvetica Neue", Arial, sans-serif';
 
+function stripEmoji(text?: string): string {
+  if (!text) return "";
+  return text
+    .replace(/[\p{Extended_Pictographic}\uFE0F\u200D\u20E3]/gu, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
+function getEditorialAccent(hex: string): string {
+  const clean = hex.replace("#", "").trim();
+  if (clean.length !== 6) return "#78530D";
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  // Relative luminance check: ensure high contrast on #FDFBF7 parchment
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.62 ? "#78530D" : hex;
+}
+
 interface JaculatoriaData {
   key: JaculatoriaKey;
   latinTitle: string;
@@ -85,6 +105,7 @@ const JACULATORIAS: Record<JaculatoriaKey, JaculatoriaData> = {
       sw: "Usifadhaike na chochote, usiogope chochote; yote yanapita, Mungu habadiliki. Subira hushinda yote; aliye na Mungu hapungukiwi na kitu: Mungu pekee anatosha.",
       hr: "Neka te ništa ne zbuni, neka te ništa ne plaši; sve prolazi, Bog se ne mijenja. Strpljivost sve postiže; tko ima Boga, ništa mu ne manjka: samo Bog je dostatan.",
       ht: "Pa kite anyen boulvèse w, pa pè anyen; tout bagay pase, Bondye pa janm chanje. Pasyans reyalize tout bagay; moun ki gen Bondye pa manke anyen: Bondye sèl sifi.",
+      la: "Nihil te turbet, nihil te terreat; omnia transeunt, Deus non mutatur. Patientia omnia vincit; qui Deum habet, nihil illi deest: solus Deus sufficit.",
     },
   },
   dominus_illuminatio: {
@@ -108,6 +129,7 @@ const JACULATORIAS: Record<JaculatoriaKey, JaculatoriaData> = {
       sw: "Bwana ni nuru yangu na wokovu wangu: nimwogope nani? Bwana ni ngome ya uzima wangu: nimtetemekee nani?",
       hr: "Gospodin mi je svjetlost i spasenje: koga da se bojim? Gospodin je štit života moga: pred kim da trepetam?",
       ht: "Senyè a se limyè mwen ak delivrans mwen: poukisa pou m ta pè? Senyè a se fòtrès lavi mwen: devan kilès pou m ta tranble?",
+      la: "Dominus illuminatio mea et salus mea: quem timebo? Dominus protector vitae meae: a quo trepidabo?",
     },
   },
   verso_l_alto: {
@@ -131,6 +153,7 @@ const JACULATORIAS: Record<JaculatoriaKey, JaculatoriaData> = {
       sw: "Kuelekea juu: maisha ya kikristo ni kupaa daima kuelekea kwa Mungu katika upendo na matumaini.",
       hr: "Prema visinama: kršćanski život je neprestano uzdizanje k Bogu u ljubavi i nadi.",
       ht: "Anwo nèt: lavi kretyen an se yon monte kontinyèl pou jwenn Bondye nan renmen ak esperans.",
+      la: "Verso l'alto: vita christiana est constans ascensus ad Deum in caritate et spe.",
     },
   },
   ad_maiorem_dei_gloriam: {
@@ -154,6 +177,7 @@ const JACULATORIAS: Record<JaculatoriaKey, JaculatoriaData> = {
       sw: "Kwa Utukufu Mkubwa wa Mungu (AMDG): katika kila tendo, neno na wazo letu.",
       hr: "Na Veću Slavu Božju (AMDG): u svakom našem djelu, riječi i misli.",
       ht: "Pou Pi Gwo Glwa Bondye (AMDG): nan chak aksyon, pawòl ak panse nou.",
+      la: "Omnia ad Maiorem Dei Gloriam (AMDG): in omnibus operibus, sermonibus et cogitationibus.",
     },
   },
 };
@@ -325,7 +349,8 @@ function drawFittedHeader(
   minFontSize: number,
   fontStack: string,
   letterSpacing: string,
-  fillStyle: string
+  fillStyle: string,
+  fontWeight = "bold"
 ) {
   ctx.save();
   ctx.letterSpacing = letterSpacing;
@@ -334,12 +359,12 @@ function drawFittedHeader(
   ctx.textBaseline = "middle";
 
   let fontSize = initialFontSize;
-  ctx.font = `bold ${fontSize}px ${fontStack}`;
+  ctx.font = `${fontWeight} ${fontSize}px ${fontStack}`.trim();
   let measured = ctx.measureText(text).width;
 
   while (measured > maxWidth && fontSize > minFontSize) {
     fontSize -= 1;
-    ctx.font = `bold ${fontSize}px ${fontStack}`;
+    ctx.font = `${fontWeight} ${fontSize}px ${fontStack}`.trim();
     measured = ctx.measureText(text).width;
   }
 
@@ -352,6 +377,341 @@ function drawFittedHeader(
   } else {
     ctx.fillText(text, centerX, centerY);
   }
+  ctx.restore();
+}
+
+function drawMonasticBackdrop(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  haloCenterY: number,
+  haloColorStops: Array<[number, string]>,
+  withCornerCrosses = false
+) {
+  ctx.fillStyle = "#121214";
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.save();
+  const vignette = ctx.createRadialGradient(
+    width / 2,
+    height / 2,
+    400,
+    width / 2,
+    height / 2,
+    1300
+  );
+  vignette.addColorStop(0, "rgba(0, 0, 0, 0)");
+  vignette.addColorStop(1, "rgba(0, 0, 0, 0.62)");
+  ctx.fillStyle = vignette;
+  ctx.fillRect(0, 0, width, height);
+  ctx.restore();
+
+  ctx.save();
+  const haloGrad = ctx.createRadialGradient(540, haloCenterY, 30, 540, haloCenterY, 680);
+  for (const [offset, stopColor] of haloColorStops) {
+    haloGrad.addColorStop(offset, stopColor);
+  }
+  ctx.fillStyle = haloGrad;
+  ctx.fillRect(48, 48, width - 96, 1200);
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = "#D4AF37";
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(48, 48, width - 96, height - 96);
+
+  ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(62, 62, width - 124, height - 124);
+
+  if (withCornerCrosses) {
+    const drawCornerCross = (cx: number, cy: number) => {
+      ctx.save();
+      ctx.strokeStyle = "#D4AF37";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - 10, cy);
+      ctx.lineTo(cx + 10, cy);
+      ctx.moveTo(cx, cy - 10);
+      ctx.lineTo(cx, cy + 10);
+      ctx.stroke();
+      ctx.restore();
+    };
+    drawCornerCross(86, 86);
+    drawCornerCross(width - 86, 86);
+    drawCornerCross(86, height - 86);
+    drawCornerCross(width - 86, height - 86);
+  }
+  ctx.restore();
+}
+
+function drawEditorialBackdrop(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  accentColor: string,
+  haloCenterY = 480
+) {
+  ctx.fillStyle = "#FDFBF7";
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.save();
+  const paperGrad = ctx.createRadialGradient(
+    width / 2,
+    height / 2,
+    300,
+    width / 2,
+    height / 2,
+    1250
+  );
+  paperGrad.addColorStop(0, "rgba(255, 255, 255, 0.9)");
+  paperGrad.addColorStop(1, "rgba(238, 230, 218, 0.72)");
+  ctx.fillStyle = paperGrad;
+  ctx.fillRect(0, 0, width, height);
+  ctx.restore();
+
+  ctx.save();
+  const softHalo = ctx.createRadialGradient(540, haloCenterY, 20, 540, haloCenterY, 620);
+  softHalo.addColorStop(0, `${accentColor}16`);
+  softHalo.addColorStop(0.55, "rgba(243, 239, 230, 0.35)");
+  softHalo.addColorStop(1, "rgba(253, 251, 247, 0)");
+  ctx.fillStyle = softHalo;
+  ctx.fillRect(48, 48, width - 96, 1100);
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = "#1C1917";
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(48, 48, width - 96, height - 96);
+
+  ctx.strokeStyle = "#D6CFC2";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(60, 60, width - 120, height - 120);
+
+  const drawModernCorner = (cx: number, cy: number) => {
+    ctx.save();
+    ctx.fillStyle = "#78530D";
+    ctx.fillRect(cx - 5, cy - 5, 10, 10);
+    ctx.restore();
+  };
+  drawModernCorner(76, 76);
+  drawModernCorner(width - 76, 76);
+  drawModernCorner(76, height - 76);
+  drawModernCorner(width - 76, height - 76);
+  ctx.restore();
+}
+
+function drawCrossEmblem(
+  ctx: CanvasRenderingContext2D,
+  strokeColor: string,
+  withRing: boolean,
+  ringColor?: string
+) {
+  ctx.save();
+  ctx.strokeStyle = strokeColor;
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "square";
+  ctx.beginPath();
+  ctx.moveTo(540, 340);
+  ctx.lineTo(540, 438);
+  ctx.moveTo(504, 372);
+  ctx.lineTo(576, 372);
+  ctx.stroke();
+
+  if (withRing) {
+    ctx.strokeStyle = ringColor || strokeColor;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(540, 372, 19, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawVotiveCandle(ctx: CanvasRenderingContext2D, isLight: boolean) {
+  ctx.save();
+  const candleCenterX = 540;
+  const flameCenterY = 380;
+
+  const flameAura = ctx.createRadialGradient(
+    candleCenterX,
+    flameCenterY,
+    4,
+    candleCenterX,
+    flameCenterY,
+    58
+  );
+  flameAura.addColorStop(0, isLight ? "rgba(245, 158, 11, 0.55)" : "rgba(253, 224, 71, 0.85)");
+  flameAura.addColorStop(0.45, isLight ? "rgba(217, 119, 6, 0.25)" : "rgba(245, 158, 11, 0.55)");
+  flameAura.addColorStop(1, "rgba(245, 158, 11, 0)");
+  ctx.fillStyle = flameAura;
+  ctx.beginPath();
+  ctx.arc(candleCenterX, flameCenterY, 58, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = isLight ? "#D97706" : "#F59E0B";
+  ctx.beginPath();
+  ctx.moveTo(candleCenterX, flameCenterY - 26);
+  ctx.bezierCurveTo(
+    candleCenterX + 16,
+    flameCenterY - 6,
+    candleCenterX + 16,
+    flameCenterY + 16,
+    candleCenterX,
+    flameCenterY + 18
+  );
+  ctx.bezierCurveTo(
+    candleCenterX - 16,
+    flameCenterY + 16,
+    candleCenterX - 16,
+    flameCenterY - 6,
+    candleCenterX,
+    flameCenterY - 26
+  );
+  ctx.fill();
+
+  ctx.fillStyle = "#FFFBEB";
+  ctx.beginPath();
+  ctx.moveTo(candleCenterX, flameCenterY - 14);
+  ctx.bezierCurveTo(
+    candleCenterX + 8,
+    flameCenterY - 2,
+    candleCenterX + 8,
+    flameCenterY + 12,
+    candleCenterX,
+    flameCenterY + 14
+  );
+  ctx.bezierCurveTo(
+    candleCenterX - 8,
+    flameCenterY + 12,
+    candleCenterX - 8,
+    flameCenterY - 2,
+    candleCenterX,
+    flameCenterY - 14
+  );
+  ctx.fill();
+
+  ctx.strokeStyle = "#3F3F46";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(candleCenterX, flameCenterY + 16);
+  ctx.lineTo(candleCenterX, flameCenterY + 26);
+  ctx.stroke();
+
+  const candleW = 46;
+  const candleH = 68;
+  const candleX = candleCenterX - candleW / 2;
+  const candleY = flameCenterY + 26;
+
+  ctx.fillStyle = isLight ? "#EFE8DA" : "#FAF7F2";
+  ctx.fillRect(candleX, candleY, candleW, candleH);
+  if (isLight) {
+    ctx.strokeStyle = "#D6CFC2";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(candleX, candleY, candleW, candleH);
+  }
+
+  ctx.fillStyle = isLight ? "rgba(120, 83, 13, 0.16)" : "rgba(0, 0, 0, 0.22)";
+  ctx.fillRect(candleX + candleW - 10, candleY, 10, candleH);
+
+  ctx.fillStyle = isLight ? "#78530D" : "#D4AF37";
+  ctx.beginPath();
+  ctx.ellipse(candleCenterX, candleY + candleH, 34, 9, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawConversionFooter(
+  ctx: CanvasRenderingContext2D,
+  height: number,
+  isLight: boolean,
+  ctaLine1: string,
+  ctaLine2: string,
+  footerEndText: string
+) {
+  const cardX = 90;
+  const cardY = 1860;
+  const cardW = 900;
+  const cardH = 340;
+  const cardR = 28;
+
+  ctx.save();
+  ctx.fillStyle = isLight ? "#F3EFE6" : "#18181B";
+  ctx.strokeStyle = isLight ? "#1C1917" : "#D4AF37";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.roundRect(cardX, cardY, cardW, cardH, cardR);
+  ctx.fill();
+  ctx.stroke();
+
+  if (isLight) {
+    ctx.strokeStyle = "#D6CFC2";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(cardX + 8, cardY + 8, cardW - 16, cardH - 16, cardR - 4);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Línea 1: Llamado a la acción (auto-ajustado para evitar desbordes)
+  drawFittedHeader(
+    ctx,
+    ctaLine1,
+    540,
+    cardY + 75,
+    cardW - 64,
+    24,
+    14,
+    MULTI_ALPHABET_SANS,
+    "2px",
+    isLight ? "#78530D" : "#D4AF37",
+    "bold"
+  );
+
+  // Separador fino interior
+  ctx.save();
+  ctx.strokeStyle = isLight ? "rgba(28, 25, 23, 0.16)" : "rgba(212, 175, 55, 0.35)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(320, cardY + 115);
+  ctx.lineTo(760, cardY + 115);
+  ctx.stroke();
+  ctx.restore();
+
+  // Línea 2: Santuario Abierto sin cuentas ni anuncios en:
+  drawFittedHeader(
+    ctx,
+    ctaLine2,
+    540,
+    cardY + 165,
+    cardW - 64,
+    26,
+    15,
+    MULTI_ALPHABET_SERIF,
+    "0px",
+    isLight ? "#1C1917" : "#F4F4F5",
+    "normal"
+  );
+
+  // Línea 3: LUMENPAX.ORG
+  ctx.save();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `bold 56px ${MULTI_ALPHABET_SANS}`;
+  ctx.letterSpacing = "8px";
+  ctx.fillStyle = isLight ? "#1C1917" : "#D4AF37";
+  ctx.fillText("LUMENPAX.ORG", 540, cardY + 240);
+
+  ctx.font = `bold 22px ${MULTI_ALPHABET_SANS}`;
+  ctx.letterSpacing = "3px";
+  ctx.fillStyle = isLight ? "#78530D" : "rgba(212, 175, 55, 0.85)";
+  ctx.fillText("www.lumenpax.org", 540, cardY + 292);
+
+  // Leyenda de cierre al pie
+  ctx.font = `bold 18px ${MULTI_ALPHABET_SANS}`;
+  ctx.letterSpacing = "4px";
+  ctx.fillStyle = isLight ? "#52525B" : "#71717A";
+  ctx.fillText(footerEndText, 540, height - 110);
   ctx.restore();
 }
 
@@ -393,26 +753,30 @@ export default function DailyStatusModal({
 
   // Diccionario y textos litúrgicos
   const { dict: ctxDict } = useLocaleDict();
-  const resolvedLocale: SupportedLocale = isSupportedLocale(locale) ? locale : "es";
+  const resolvedLocale =
+    locale in DAILY_STATUS_TEXTS ? locale : isSupportedLocale(locale) ? locale : "es";
   const d = dict?.Altar || ctxDict.Altar || {};
   const aDict = dict?.Accessibility || ctxDict.Accessibility || {};
   const canvasT = DAILY_STATUS_TEXTS[resolvedLocale] || DAILY_STATUS_TEXTS.es;
-  const modalTitle = d.daily_status_title || "Estado del Día (9:16)";
-  const modalSubtitle =
-    d.daily_status_subtitle || "Historias y Estados para WhatsApp, Instagram y Redes Sociales";
-  const labelGospel = d.daily_status_mode_gospel || "Evangelio del Día";
-  const labelJaculatoria = d.mode_jaculatory || "Jaculatorias";
-  const labelVigil = d.mode_vigil || "Mi Vigilia Activa";
-  const labelDesignMonastic = d.design_monastic || "Clásico Monástico";
-  const labelDesignModern = d.design_modern || "Juvenil Editorial / Luz";
-  const labelCommunity = d.daily_status_mode_community || "Cadena de Oración";
-  const labelDownload = d.daily_status_download || "Descargar para Estado (9:16)";
-  const labelShare = d.daily_status_share || "Compartir en Redes";
-  const labelCopied = d.daily_status_copied || "¡Imagen descargada y lista para compartir!";
+  const modalTitle = stripEmoji(d.daily_status_title) || canvasT.modalTitle;
+  const modalSubtitle = stripEmoji(d.daily_status_subtitle) || canvasT.modalSubtitle;
+  const labelGospel = stripEmoji(d.daily_status_mode_gospel) || canvasT.labelGospel;
+  const labelJaculatoria = stripEmoji(d.mode_jaculatory) || canvasT.labelJaculatoria;
+  const labelVigil = stripEmoji(d.mode_vigil) || canvasT.labelVigil;
+  const labelDesignMonastic =
+    stripEmoji(d.design_monastic).replace(/\s*\(#121214\)/gi, "").trim() ||
+    canvasT.labelDesignMonastic;
+  const labelDesignModern =
+    stripEmoji(d.design_modern).replace(/\s*\(#FDFBF7\)/gi, "").trim() ||
+    canvasT.labelDesignModern;
+  const labelCommunity = stripEmoji(d.daily_status_mode_community) || canvasT.labelCommunity;
+  const labelDownload = stripEmoji(d.daily_status_download) || canvasT.labelDownload;
+  const labelShare = stripEmoji(d.daily_status_share) || canvasT.labelShare;
+  const labelCopied = stripEmoji(d.daily_status_copied) || canvasT.labelCopied;
 
-  // Llamados a la acción del pie de conversión
-  const ctaLine1 = d.daily_status_cta_line1 || "🕯️ ENCIENDE TU CIRIO Y ORA EL ROSARIO EN AUDIO";
-  const ctaLine2 = d.daily_status_cta_line2 || "Gratis, sin cuentas y sin anuncios en:";
+  // Llamados a la acción del pie de conversión (Santuario Abierto)
+  const ctaLine1 = canvasT.ctaLine1;
+  const ctaLine2 = canvasT.ctaLine2;
 
   // Cargar datos locales / fallback si no vinieron en props o desfasan con la fecha local del dispositivo
   useEffect(() => {
@@ -440,7 +804,7 @@ export default function DailyStatusModal({
     if (!candle && typeof window !== "undefined") {
       queueMicrotask(() => {
         try {
-          const savedIntentions = localStorage.getItem("lumenpax_intentions");
+          const savedIntentions = safeGetItem("lumenpax_intentions");
           let activeIntention = "";
           let isLit = false;
           if (savedIntentions) {
@@ -516,9 +880,11 @@ export default function DailyStatusModal({
     }
 
     const colorHex = liturgy?.hex || "#10B981";
+    const lightAccent = getEditorialAccent(colorHex);
+    const isLight = gospelDesign === "luz";
     const dateStr =
       liturgy?.formattedDate ||
-      new Date().toLocaleDateString(locale, { dateStyle: "full" });
+      new Date().toLocaleDateString(locale === "la" ? "la" : locale, { dateStyle: "full" });
     const isSpecialScript = locale === "vi" || locale === "ml";
     const baseLineHeightMultiplier = isSpecialScript ? 1.52 : 1.42;
 
@@ -526,7 +892,7 @@ export default function DailyStatusModal({
     const effectiveMode = mode === "cirio" ? "vigilia" : mode;
 
     // =========================================================================
-    // CASO 1: EVANGELIO DEL DÍA (Doble opción de diseño: A - Monástico / B - Luz)
+    // CASO 1: PALABRA Y PAUSA / EVANGELIO DEL DÍA (Monástico / Juvenil Editorial)
     // =========================================================================
     if (effectiveMode === "evangelio") {
       const rawSeason = liturgy?.seasonName || canvasT.ordinaryTime;
@@ -543,89 +909,22 @@ export default function DailyStatusModal({
         liturgy?.celebrationTitle ||
         canvasT.defaultGospelQuote;
 
-      // -----------------------------------------------------------------------
-      // DISEÑO A — CLÁSICO MONÁSTICO (#121214)
-      // Fondo negro pizarra profundo, halo litúrgico sutil, marco en bronce #D4AF37
-      // -----------------------------------------------------------------------
-      if (gospelDesign === "monastico") {
-        ctx.fillStyle = "#121214";
-        ctx.fillRect(0, 0, width, height);
-
-        // Viñeta oscura
-        ctx.save();
-        const vignette = ctx.createRadialGradient(
-          width / 2,
-          height / 2,
-          400,
-          width / 2,
-          height / 2,
-          1300
+      if (!isLight) {
+        drawMonasticBackdrop(
+          ctx,
+          width,
+          height,
+          430,
+          [
+            [0, `${colorHex}42`],
+            [0.55, `${colorHex}14`],
+            [1, "rgba(18, 18, 20, 0)"],
+          ],
+          true
         );
-        vignette.addColorStop(0, "rgba(0, 0, 0, 0)");
-        vignette.addColorStop(1, "rgba(0, 0, 0, 0.62)");
-        ctx.fillStyle = vignette;
-        ctx.fillRect(0, 0, width, height);
-        ctx.restore();
 
-        // Halo litúrgico sutil oficial
-        ctx.save();
-        const haloGrad = ctx.createRadialGradient(540, 430, 30, 540, 430, 680);
-        haloGrad.addColorStop(0, `${colorHex}42`);
-        haloGrad.addColorStop(0.55, `${colorHex}14`);
-        haloGrad.addColorStop(1, "rgba(18, 18, 20, 0)");
-        ctx.fillStyle = haloGrad;
-        ctx.fillRect(48, 48, width - 96, 1100);
-        ctx.restore();
+        drawCrossEmblem(ctx, "#D4AF37", true, "rgba(212, 175, 55, 0.45)");
 
-        // Doble marco perimetral en bronce litúrgico (#D4AF37)
-        ctx.save();
-        ctx.strokeStyle = "#D4AF37";
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(48, 48, width - 96, height - 96);
-
-        ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
-        ctx.lineWidth = 1;
-        ctx.strokeRect(62, 62, width - 124, height - 124);
-
-        // Cruces de esquina
-        const drawCornerCross = (cx: number, cy: number) => {
-          ctx.save();
-          ctx.strokeStyle = "#D4AF37";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(cx - 10, cy);
-          ctx.lineTo(cx + 10, cy);
-          ctx.moveTo(cx, cy - 10);
-          ctx.lineTo(cx, cy + 10);
-          ctx.stroke();
-          ctx.restore();
-        };
-        drawCornerCross(86, 86);
-        drawCornerCross(width - 86, 86);
-        drawCornerCross(86, height - 86);
-        drawCornerCross(width - 86, height - 86);
-        ctx.restore();
-
-        // Cruz del altar en bronce
-        ctx.save();
-        ctx.strokeStyle = "#D4AF37";
-        ctx.lineWidth = 2.5;
-        ctx.lineCap = "square";
-        ctx.beginPath();
-        ctx.moveTo(540, 340);
-        ctx.lineTo(540, 440);
-        ctx.moveTo(502, 372);
-        ctx.lineTo(578, 372);
-        ctx.stroke();
-
-        ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(540, 372, 20, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-
-        // Cabecera litúrgica con contención estricta al 72% del ancho (14% margen de seguridad por lado)
         drawFittedHeader(
           ctx,
           `${seasonText} • ${colorText}`,
@@ -639,8 +938,10 @@ export default function DailyStatusModal({
           "#D4AF37"
         );
 
+        ctx.save();
         ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
         ctx.fillStyle = "#D4D4D8";
+        ctx.textAlign = "center";
         ctx.fillText(dateStr, 540, 535);
 
         ctx.strokeStyle = "#D4AF37";
@@ -651,16 +952,19 @@ export default function DailyStatusModal({
         ctx.stroke();
         ctx.restore();
 
-        // Título del Evangelio
-        ctx.save();
-        ctx.font = `bold 32px ${MULTI_ALPHABET_SANS}`;
-        ctx.letterSpacing = "5px";
-        ctx.fillStyle = "#D4AF37";
-        ctx.textAlign = "center";
-        ctx.fillText(canvasT.monasticWordHeader, 540, 730);
-        ctx.restore();
+        drawFittedHeader(
+          ctx,
+          canvasT.monasticWordHeader,
+          540,
+          730,
+          width * 0.82,
+          32,
+          18,
+          MULTI_ALPHABET_SANS,
+          "5px",
+          "#D4AF37"
+        );
 
-        // Cita del Evangelio con escalado tipográfico multi-alfabeto dinámico
         const endQuoteY = drawResponsiveText(
           ctx,
           `«${quoteText}»`,
@@ -678,7 +982,6 @@ export default function DailyStatusModal({
           7
         );
 
-        // Memoria litúrgica si existe
         if (liturgy?.celebrationTitle) {
           ctx.save();
           ctx.font = `bold 28px ${MULTI_ALPHABET_SERIF}`;
@@ -688,7 +991,6 @@ export default function DailyStatusModal({
           ctx.restore();
         }
 
-        // Separador fino
         ctx.save();
         ctx.strokeStyle = "rgba(212, 175, 55, 0.4)";
         ctx.lineWidth = 1;
@@ -698,7 +1000,6 @@ export default function DailyStatusModal({
         ctx.stroke();
         ctx.restore();
 
-        // Invitación espiritual
         drawResponsiveText(
           ctx,
           canvasT.monasticInvite,
@@ -716,55 +1017,10 @@ export default function DailyStatusModal({
           3
         );
       } else {
-        // ---------------------------------------------------------------------
-        // DISEÑO B — JUVENIL EDITORIAL / LUZ (#FDFBF7)
-        // Cartel tipográfico contemporáneo de alto contraste sobre pergamino cálido
-        // ---------------------------------------------------------------------
-        ctx.fillStyle = "#FDFBF7";
-        ctx.fillRect(0, 0, width, height);
+        drawEditorialBackdrop(ctx, width, height, lightAccent, 430);
 
-        // Degradado radial sutil de papel cálido a los bordes
         ctx.save();
-        const paperGrad = ctx.createRadialGradient(
-          width / 2,
-          height / 2,
-          300,
-          width / 2,
-          height / 2,
-          1250
-        );
-        paperGrad.addColorStop(0, "rgba(255, 255, 255, 0.9)");
-        paperGrad.addColorStop(1, "rgba(238, 230, 218, 0.7)");
-        ctx.fillStyle = paperGrad;
-        ctx.fillRect(0, 0, width, height);
-        ctx.restore();
-
-        // Marco editorial contemporáneo en grafito (#18181B) y acento litúrgico
-        ctx.save();
-        ctx.strokeStyle = "#18181B";
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(48, 48, width - 96, height - 96);
-
-        ctx.strokeStyle = `${colorHex}66`;
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(60, 60, width - 120, height - 120);
-
-        // Acentos geométricos de esquina contemporáneos
-        const drawModernCorner = (cx: number, cy: number) => {
-          ctx.save();
-          ctx.fillStyle = "#18181B";
-          ctx.fillRect(cx - 5, cy - 5, 10, 10);
-          ctx.restore();
-        };
-        drawModernCorner(76, 76);
-        drawModernCorner(width - 76, 76);
-        drawModernCorner(76, height - 76);
-        drawModernCorner(width - 76, height - 76);
-        ctx.restore();
-
-        // Emblema sagrado minimalista en el color litúrgico oficial
-        ctx.save();
-        ctx.strokeStyle = colorHex;
+        ctx.strokeStyle = lightAccent;
         ctx.lineWidth = 3;
         ctx.lineCap = "round";
         ctx.beginPath();
@@ -774,20 +1030,19 @@ export default function DailyStatusModal({
         ctx.lineTo(572, 380);
         ctx.stroke();
 
-        ctx.fillStyle = colorHex;
+        ctx.fillStyle = lightAccent;
         ctx.beginPath();
         ctx.arc(540, 380, 5, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
-        // Badge litúrgico superior redondeado con contención estricta
         const badgeW = Math.min(760, width * 0.72);
         const badgeH = 46;
         const badgeX = 540 - badgeW / 2;
         const badgeY = 465;
         ctx.save();
-        ctx.fillStyle = `${colorHex}18`;
-        ctx.strokeStyle = `${colorHex}55`;
+        ctx.fillStyle = "#F3EFE6";
+        ctx.strokeStyle = "#D6CFC2";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 23);
@@ -805,38 +1060,39 @@ export default function DailyStatusModal({
           14,
           MULTI_ALPHABET_SANS,
           "3px",
-          colorHex
+          lightAccent
         );
 
-        // Fecha litúrgica en grafito
         ctx.save();
         ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
-        ctx.fillStyle = "#27272A";
+        ctx.fillStyle = "#3F3F46";
         ctx.textAlign = "center";
         ctx.fillText(dateStr, 540, 550);
 
-        // Regla fina con acento litúrgico
-        ctx.strokeStyle = "#18181B";
+        ctx.strokeStyle = "#1C1917";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(380, 585);
         ctx.lineTo(700, 585);
         ctx.stroke();
 
-        ctx.fillStyle = colorHex;
+        ctx.fillStyle = lightAccent;
         ctx.fillRect(534, 581, 12, 8);
         ctx.restore();
 
-        // Gran titular de cartel editorial
-        ctx.save();
-        ctx.font = `bold 32px ${MULTI_ALPHABET_SANS}`;
-        ctx.letterSpacing = "6px";
-        ctx.fillStyle = "#18181B";
-        ctx.textAlign = "center";
-        ctx.fillText(canvasT.luzWordToday, 540, 710);
-        ctx.restore();
+        drawFittedHeader(
+          ctx,
+          canvasT.luzWordToday,
+          540,
+          710,
+          width * 0.82,
+          32,
+          18,
+          MULTI_ALPHABET_SANS,
+          "6px",
+          "#1C1917"
+        );
 
-        // Cita central del Evangelio: tipografía de alto impacto editorial
         const endQuoteY = drawResponsiveText(
           ctx,
           `“${quoteText}”`,
@@ -850,28 +1106,25 @@ export default function DailyStatusModal({
           MULTI_ALPHABET_SERIF,
           "600",
           "normal",
-          "#18181B",
+          "#1C1917",
           7
         );
 
-        // Barra de acento litúrgico
         ctx.save();
-        ctx.fillStyle = colorHex;
+        ctx.fillStyle = lightAccent;
         ctx.fillRect(540 - 45, endQuoteY + 35, 90, 4);
         ctx.restore();
 
-        // Celebración litúrgica si existe
         if (liturgy?.celebrationTitle) {
           ctx.save();
           ctx.font = `bold 26px ${MULTI_ALPHABET_SANS}`;
           ctx.letterSpacing = "2px";
-          ctx.fillStyle = colorHex;
+          ctx.fillStyle = lightAccent;
           ctx.textAlign = "center";
           ctx.fillText(liturgy.celebrationTitle.toUpperCase(), 540, endQuoteY + 75);
           ctx.restore();
         }
 
-        // Prompt para historias/estados
         drawResponsiveText(
           ctx,
           canvasT.luzInvite,
@@ -893,56 +1146,36 @@ export default function DailyStatusModal({
 
     // =========================================================================
     // CASO 2: JACULATORIAS EN LATÍN + IDIOMA LOCAL
-    // Frases breves con latín sagrado grande y traducción local dinámicamente escalada
     // =========================================================================
     if (effectiveMode === "jaculatoria") {
       const jac = JACULATORIAS[selectedJaculatoria] || JACULATORIAS.nihil_te_turbet;
       const localTranslation = jac.translations[locale] || jac.translations.es;
-      const localeDisplayName = LOCALE_NAMES[locale as SupportedLocale] || locale.toUpperCase();
+      const localeDisplayName =
+        locale === "la"
+          ? "Latina"
+          : LOCALE_NAMES[locale as SupportedLocale] || locale.toUpperCase();
 
-      // Fondo pizarra litúrgico profundo (#121214)
-      ctx.fillStyle = "#121214";
-      ctx.fillRect(0, 0, width, height);
+      const accentColor = isLight ? "#78530D" : "#D4AF37";
+      const mainTextColor = isLight ? "#1C1917" : "#FFFFFF";
+      const bodyTextColor = isLight ? "#1C1917" : "#F4F4F5";
+      const mutedTextColor = isLight ? "#3F3F46" : "#E4E4E7";
 
-      // Resplandor áureo central
-      ctx.save();
-      const goldGlow = ctx.createRadialGradient(540, 780, 40, 540, 780, 650);
-      goldGlow.addColorStop(0, "rgba(212, 175, 55, 0.24)");
-      goldGlow.addColorStop(1, "rgba(18, 18, 20, 0)");
-      ctx.fillStyle = goldGlow;
-      ctx.fillRect(48, 48, width - 96, 1200);
-      ctx.restore();
+      if (!isLight) {
+        drawMonasticBackdrop(ctx, width, height, 780, [
+          [0, "rgba(212, 175, 55, 0.24)"],
+          [1, "rgba(18, 18, 20, 0)"],
+        ]);
+      } else {
+        drawEditorialBackdrop(ctx, width, height, "#78530D", 780);
+      }
 
-      // Doble marco perimetral en bronce litúrgico
-      ctx.save();
-      ctx.strokeStyle = "#D4AF37";
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(48, 48, width - 96, height - 96);
+      drawCrossEmblem(
+        ctx,
+        accentColor,
+        true,
+        isLight ? "rgba(120, 83, 13, 0.35)" : "rgba(212, 175, 55, 0.5)"
+      );
 
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(62, 62, width - 124, height - 124);
-      ctx.restore();
-
-      // Cruz / Emblema sacro superior
-      ctx.save();
-      ctx.strokeStyle = "#D4AF37";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(540, 340);
-      ctx.lineTo(540, 435);
-      ctx.moveTo(505, 370);
-      ctx.lineTo(575, 370);
-      ctx.stroke();
-
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.5)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(540, 370, 18, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      // Cabecera de la Jaculatoria con contención estricta al 72% del ancho
       drawFittedHeader(
         ctx,
         canvasT.jacHeader,
@@ -953,14 +1186,16 @@ export default function DailyStatusModal({
         15,
         MULTI_ALPHABET_SANS,
         "4px",
-        "#D4AF37"
+        accentColor
       );
 
+      ctx.save();
       ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
-      ctx.fillStyle = "#D4D4D8";
+      ctx.fillStyle = isLight ? "#3F3F46" : "#D4D4D8";
+      ctx.textAlign = "center";
       ctx.fillText(dateStr, 540, 530);
 
-      ctx.strokeStyle = "#D4AF37";
+      ctx.strokeStyle = isLight ? "#1C1917" : "#D4AF37";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(380, 570);
@@ -970,10 +1205,10 @@ export default function DailyStatusModal({
 
       // Badge: Latín Litúrgico
       ctx.save();
-      const badgeW = 320;
+      const badgeW = 340;
       const badgeH = 40;
-      ctx.fillStyle = "rgba(212, 175, 55, 0.12)";
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.5)";
+      ctx.fillStyle = isLight ? "#F3EFE6" : "rgba(212, 175, 55, 0.12)";
+      ctx.strokeStyle = isLight ? "#D6CFC2" : "rgba(212, 175, 55, 0.5)";
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.roundRect(540 - badgeW / 2, 670, badgeW, badgeH, 20);
@@ -982,7 +1217,7 @@ export default function DailyStatusModal({
 
       ctx.font = `bold 20px ${MULTI_ALPHABET_SANS}`;
       ctx.letterSpacing = "4px";
-      ctx.fillStyle = "#D4AF37";
+      ctx.fillStyle = accentColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("LATINUM LITURGICUM", 540, 670 + badgeH / 2);
@@ -1002,21 +1237,21 @@ export default function DailyStatusModal({
         MULTI_ALPHABET_SERIF,
         "bold",
         "normal",
-        "#FFFFFF",
+        mainTextColor,
         3
       );
 
       // Autor / Cita canónica en latín
       ctx.save();
       ctx.font = `italic 28px ${MULTI_ALPHABET_SERIF}`;
-      ctx.fillStyle = "#D4AF37";
+      ctx.fillStyle = accentColor;
       ctx.textAlign = "center";
       ctx.fillText(`— ${jac.author} —`, 540, endLatinY + 35);
       ctx.restore();
 
       // Separador central ornamental
       ctx.save();
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.4)";
+      ctx.strokeStyle = isLight ? "rgba(120, 83, 13, 0.35)" : "rgba(212, 175, 55, 0.4)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(360, endLatinY + 80);
@@ -1026,7 +1261,7 @@ export default function DailyStatusModal({
       ctx.stroke();
 
       ctx.font = `20px ${MULTI_ALPHABET_SERIF}`;
-      ctx.fillStyle = "#D4AF37";
+      ctx.fillStyle = accentColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText("✦", 540, endLatinY + 80);
@@ -1034,23 +1269,29 @@ export default function DailyStatusModal({
 
       // Badge: Idioma Local del Usuario
       ctx.save();
-      const transBadgeW = 380;
+      const transBadgeW = 400;
       const transBadgeH = 38;
-      ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.fillStyle = isLight ? "#F3EFE6" : "rgba(255, 255, 255, 0.06)";
+      ctx.strokeStyle = isLight ? "#D6CFC2" : "rgba(255, 255, 255, 0.25)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.roundRect(540 - transBadgeW / 2, endLatinY + 115, transBadgeW, transBadgeH, 19);
       ctx.fill();
       ctx.stroke();
-
-      ctx.font = `bold 18px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "3px";
-      ctx.fillStyle = "#E4E4E7";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(`LENGUA: ${localeDisplayName.toUpperCase()}`, 540, endLatinY + 115 + transBadgeH / 2);
       ctx.restore();
+
+      drawFittedHeader(
+        ctx,
+        `${canvasT.langPrefix}: ${localeDisplayName.toUpperCase()}`,
+        540,
+        endLatinY + 115 + transBadgeH / 2,
+        transBadgeW - 36,
+        18,
+        13,
+        MULTI_ALPHABET_SANS,
+        "3px",
+        mutedTextColor
+      );
 
       // Traducción en el idioma activo del usuario con escalado dinámico
       const endTransY = drawResponsiveText(
@@ -1066,7 +1307,7 @@ export default function DailyStatusModal({
         MULTI_ALPHABET_SERIF,
         "normal",
         "italic",
-        "#F4F4F5",
+        bodyTextColor,
         6
       );
 
@@ -1084,139 +1325,33 @@ export default function DailyStatusModal({
         MULTI_ALPHABET_SERIF,
         "normal",
         "normal",
-        "#E4E4E7",
+        mutedTextColor,
         3
       );
     }
 
     // =========================================================================
     // CASO 3: ESTADO «MI VIGILIA ACTIVA»
-    // Tarjeta vertical 9:16 con el cirio encendido, la intención e invitando a orar en www.lumenpax.org
     // =========================================================================
     if (effectiveMode === "vigilia") {
       const isLit = candle?.isLit;
       const intention = candle?.intention;
+      const accentColor = isLight ? "#78530D" : "#D4AF37";
+      const mainTextColor = isLight ? "#1C1917" : "#FFFFFF";
+      const mutedTextColor = isLight ? "#3F3F46" : "#D4D4D8";
 
-      // Fondo pizarra (#121214)
-      ctx.fillStyle = "#121214";
-      ctx.fillRect(0, 0, width, height);
+      if (!isLight) {
+        drawMonasticBackdrop(ctx, width, height, 560, [
+          [0, "rgba(245, 158, 11, 0.32)"],
+          [0.5, "rgba(212, 175, 55, 0.16)"],
+          [1, "rgba(18, 18, 20, 0)"],
+        ]);
+      } else {
+        drawEditorialBackdrop(ctx, width, height, "#B45309", 560);
+      }
 
-      // Cálido resplandor del cirio encendido
-      ctx.save();
-      const candleGlow = ctx.createRadialGradient(540, 560, 30, 540, 560, 680);
-      candleGlow.addColorStop(0, "rgba(245, 158, 11, 0.32)");
-      candleGlow.addColorStop(0.5, "rgba(212, 175, 55, 0.16)");
-      candleGlow.addColorStop(1, "rgba(18, 18, 20, 0)");
-      ctx.fillStyle = candleGlow;
-      ctx.fillRect(48, 48, width - 96, 1200);
-      ctx.restore();
+      drawVotiveCandle(ctx, isLight);
 
-      // Doble marco perimetral en bronce litúrgico
-      ctx.save();
-      ctx.strokeStyle = "#D4AF37";
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(48, 48, width - 96, height - 96);
-
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(62, 62, width - 124, height - 124);
-      ctx.restore();
-
-      // Dibujo vectorial del Cirio Encendido de LumenPax
-      ctx.save();
-      const candleCenterX = 540;
-      const flameCenterY = 380;
-
-      // Halo exterior brillante de la llama
-      const flameAura = ctx.createRadialGradient(
-        candleCenterX,
-        flameCenterY,
-        4,
-        candleCenterX,
-        flameCenterY,
-        55
-      );
-      flameAura.addColorStop(0, "rgba(253, 224, 71, 0.85)");
-      flameAura.addColorStop(0.4, "rgba(245, 158, 11, 0.55)");
-      flameAura.addColorStop(1, "rgba(245, 158, 11, 0)");
-      ctx.fillStyle = flameAura;
-      ctx.beginPath();
-      ctx.arc(candleCenterX, flameCenterY, 55, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Núcleo de la llama (gota)
-      ctx.fillStyle = "#F59E0B";
-      ctx.beginPath();
-      ctx.moveTo(candleCenterX, flameCenterY - 26);
-      ctx.bezierCurveTo(
-        candleCenterX + 16,
-        flameCenterY - 6,
-        candleCenterX + 16,
-        flameCenterY + 16,
-        candleCenterX,
-        flameCenterY + 18
-      );
-      ctx.bezierCurveTo(
-        candleCenterX - 16,
-        flameCenterY + 16,
-        candleCenterX - 16,
-        flameCenterY - 6,
-        candleCenterX,
-        flameCenterY - 26
-      );
-      ctx.fill();
-
-      // Corazón blanco/marfil de la llama
-      ctx.fillStyle = "#FFFBEB";
-      ctx.beginPath();
-      ctx.moveTo(candleCenterX, flameCenterY - 14);
-      ctx.bezierCurveTo(
-        candleCenterX + 8,
-        flameCenterY - 2,
-        candleCenterX + 8,
-        flameCenterY + 12,
-        candleCenterX,
-        flameCenterY + 14
-      );
-      ctx.bezierCurveTo(
-        candleCenterX - 8,
-        flameCenterY + 12,
-        candleCenterX - 8,
-        flameCenterY - 2,
-        candleCenterX,
-        flameCenterY - 14
-      );
-      ctx.fill();
-
-      // Mecha del cirio
-      ctx.strokeStyle = "#3F3F46";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(candleCenterX, flameCenterY + 16);
-      ctx.lineTo(candleCenterX, flameCenterY + 26);
-      ctx.stroke();
-
-      // Cuerpo del cirio de cera marfil
-      const candleW = 46;
-      const candleH = 68;
-      const candleX = candleCenterX - candleW / 2;
-      const candleY = flameCenterY + 26;
-
-      ctx.fillStyle = "#FAF7F2";
-      ctx.fillRect(candleX, candleY, candleW, candleH);
-
-      // Sombra lateral del cirio
-      ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
-      ctx.fillRect(candleX + candleW - 10, candleY, 10, candleH);
-
-      // Palmatoria / Soporte de bronce
-      ctx.fillStyle = "#D4AF37";
-      ctx.beginPath();
-      ctx.ellipse(candleCenterX, candleY + candleH, 34, 9, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      // Cabecera litúrgica con contención estricta al 72% del ancho
       drawFittedHeader(
         ctx,
         canvasT.vigilHeader,
@@ -1227,14 +1362,16 @@ export default function DailyStatusModal({
         15,
         MULTI_ALPHABET_SANS,
         "4px",
-        "#D4AF37"
+        accentColor
       );
 
+      ctx.save();
       ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
-      ctx.fillStyle = "#D4D4D8";
+      ctx.fillStyle = mutedTextColor;
+      ctx.textAlign = "center";
       ctx.fillText(dateStr, 540, 580);
 
-      ctx.strokeStyle = "#D4AF37";
+      ctx.strokeStyle = isLight ? "#1C1917" : "#D4AF37";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(380, 620);
@@ -1242,111 +1379,66 @@ export default function DailyStatusModal({
       ctx.stroke();
       ctx.restore();
 
-      // Sección de la Intención
-      let nextY = 720;
-      if (isLit && intention) {
-        ctx.save();
-        ctx.font = `bold 32px ${MULTI_ALPHABET_SANS}`;
-        ctx.letterSpacing = "5px";
-        ctx.fillStyle = "#D4AF37";
-        ctx.textAlign = "center";
-        ctx.fillText(canvasT.vigilForLabel, 540, nextY);
-        ctx.restore();
+      const nextY = 720;
+      const headingLabel = isLit && intention ? canvasT.vigilForLabel : canvasT.vigilHomeTitle;
+      const mainQuote = isLit && intention ? `«${intention}»` : canvasT.vigilHomeQuote;
+      const inviteLabel = isLit && intention ? canvasT.vigilCandleInvite : canvasT.vigilJoin;
 
-        const endIntentionY = drawResponsiveText(
-          ctx,
-          `«${intention}»`,
-          540,
-          nextY + 70,
-          840,
-          480,
-          52,
-          26,
-          baseLineHeightMultiplier,
-          MULTI_ALPHABET_SERIF,
-          "normal",
-          "italic",
-          "#FFFFFF",
-          6
-        );
+      drawFittedHeader(
+        ctx,
+        headingLabel,
+        540,
+        nextY,
+        width * 0.82,
+        32,
+        18,
+        MULTI_ALPHABET_SANS,
+        "5px",
+        accentColor
+      );
 
-        ctx.save();
-        ctx.strokeStyle = "rgba(212, 175, 55, 0.4)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(420, endIntentionY + 40);
-        ctx.lineTo(660, endIntentionY + 40);
-        ctx.stroke();
-        ctx.restore();
+      const endIntentionY = drawResponsiveText(
+        ctx,
+        mainQuote,
+        540,
+        nextY + 70,
+        840,
+        480,
+        isLit && intention ? 52 : 48,
+        26,
+        baseLineHeightMultiplier,
+        MULTI_ALPHABET_SERIF,
+        "normal",
+        "italic",
+        mainTextColor,
+        6
+      );
 
-        drawResponsiveText(
-          ctx,
-          canvasT.vigilCandleInvite,
-          540,
-          endIntentionY + 80,
-          820,
-          160,
-          32,
-          22,
-          baseLineHeightMultiplier,
-          MULTI_ALPHABET_SERIF,
-          "normal",
-          "normal",
-          "#D4D4D8",
-          3
-        );
-      } else {
-        ctx.save();
-        ctx.font = `bold 32px ${MULTI_ALPHABET_SANS}`;
-        ctx.letterSpacing = "5px";
-        ctx.fillStyle = "#D4AF37";
-        ctx.textAlign = "center";
-        ctx.fillText(canvasT.vigilHomeTitle, 540, nextY);
-        ctx.restore();
+      ctx.save();
+      ctx.strokeStyle = isLight ? "rgba(120, 83, 13, 0.35)" : "rgba(212, 175, 55, 0.4)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(420, endIntentionY + 40);
+      ctx.lineTo(660, endIntentionY + 40);
+      ctx.stroke();
+      ctx.restore();
 
-        const endIntentionY = drawResponsiveText(
-          ctx,
-          canvasT.vigilHomeQuote,
-          540,
-          nextY + 70,
-          840,
-          480,
-          48,
-          26,
-          baseLineHeightMultiplier,
-          MULTI_ALPHABET_SERIF,
-          "normal",
-          "italic",
-          "#FFFFFF",
-          6
-        );
-
-        ctx.save();
-        ctx.strokeStyle = "rgba(212, 175, 55, 0.4)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(420, endIntentionY + 40);
-        ctx.lineTo(660, endIntentionY + 40);
-        ctx.stroke();
-        ctx.restore();
-
-        drawResponsiveText(
-          ctx,
-          canvasT.vigilJoin,
-          540,
-          endIntentionY + 80,
-          820,
-          160,
-          32,
-          22,
-          baseLineHeightMultiplier,
-          MULTI_ALPHABET_SERIF,
-          "normal",
-          "normal",
-          "#D4D4D8",
-          3
-        );
-      }
+      drawResponsiveText(
+        ctx,
+        inviteLabel,
+        540,
+        endIntentionY + 80,
+        820,
+        160,
+        32,
+        22,
+        baseLineHeightMultiplier,
+        MULTI_ALPHABET_SERIF,
+        "normal",
+        "normal",
+        mutedTextColor,
+        3
+      );
 
       // Tarjeta destacada invitando a orar en www.lumenpax.org
       ctx.save();
@@ -1355,27 +1447,38 @@ export default function DailyStatusModal({
       const vigilBoxX = 540 - vigilBoxW / 2;
       const vigilBoxY = 1540;
 
-      ctx.fillStyle = "rgba(212, 175, 55, 0.08)";
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.38)";
+      ctx.fillStyle = isLight ? "#F3EFE6" : "rgba(212, 175, 55, 0.08)";
+      ctx.strokeStyle = isLight ? "#D6CFC2" : "rgba(212, 175, 55, 0.38)";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       ctx.roundRect(vigilBoxX, vigilBoxY, vigilBoxW, vigilBoxH, 20);
       ctx.fill();
       ctx.stroke();
+      ctx.restore();
 
-      ctx.font = `bold 22px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "4px";
-      ctx.fillStyle = "#D4AF37";
+      drawFittedHeader(
+        ctx,
+        canvasT.vigilAccompany,
+        540,
+        vigilBoxY + 45,
+        vigilBoxW - 64,
+        22,
+        14,
+        MULTI_ALPHABET_SANS,
+        "4px",
+        accentColor
+      );
+
+      ctx.save();
       ctx.textAlign = "center";
-      ctx.fillText(canvasT.vigilAccompany, 540, vigilBoxY + 45);
-
+      ctx.textBaseline = "middle";
       ctx.font = `bold 42px ${MULTI_ALPHABET_SANS}`;
       ctx.letterSpacing = "2px";
-      ctx.fillStyle = "#FFFFFF";
+      ctx.fillStyle = mainTextColor;
       ctx.fillText("www.lumenpax.org", 540, vigilBoxY + 100);
 
       ctx.font = `22px ${MULTI_ALPHABET_SERIF}`;
-      ctx.fillStyle = "#D4D4D8";
+      ctx.fillStyle = mutedTextColor;
       ctx.fillText(canvasT.vigilCardSub, 540, vigilBoxY + 145);
       ctx.restore();
     }
@@ -1384,43 +1487,22 @@ export default function DailyStatusModal({
     // CASO 4: CADENA DE ORACIÓN (Comunidad)
     // =========================================================================
     if (effectiveMode === "comunidad") {
-      ctx.fillStyle = "#121214";
-      ctx.fillRect(0, 0, width, height);
+      const accentColor = isLight ? "#78530D" : "#D4AF37";
+      const mainTextColor = isLight ? "#1C1917" : "#F4F4F5";
+      const mutedTextColor = isLight ? "#3F3F46" : "#D4D4D8";
 
-      // Resplandor azulado/oro
-      ctx.save();
-      const blueGlow = ctx.createRadialGradient(540, 480, 40, 540, 480, 650);
-      blueGlow.addColorStop(0, "rgba(59, 130, 246, 0.22)");
-      blueGlow.addColorStop(0.5, "rgba(212, 175, 55, 0.12)");
-      blueGlow.addColorStop(1, "rgba(18, 18, 20, 0)");
-      ctx.fillStyle = blueGlow;
-      ctx.fillRect(48, 48, width - 96, 1100);
-      ctx.restore();
+      if (!isLight) {
+        drawMonasticBackdrop(ctx, width, height, 480, [
+          [0, "rgba(59, 130, 246, 0.22)"],
+          [0.5, "rgba(212, 175, 55, 0.12)"],
+          [1, "rgba(18, 18, 20, 0)"],
+        ]);
+      } else {
+        drawEditorialBackdrop(ctx, width, height, "#78530D", 480);
+      }
 
-      // Doble marco perimetral
-      ctx.save();
-      ctx.strokeStyle = "#D4AF37";
-      ctx.lineWidth = 2.5;
-      ctx.strokeRect(48, 48, width - 96, height - 96);
+      drawCrossEmblem(ctx, accentColor, false);
 
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(62, 62, width - 124, height - 124);
-      ctx.restore();
-
-      // Cruz
-      ctx.save();
-      ctx.strokeStyle = "#D4AF37";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(540, 340);
-      ctx.lineTo(540, 435);
-      ctx.moveTo(505, 370);
-      ctx.lineTo(575, 370);
-      ctx.stroke();
-      ctx.restore();
-
-      // Cabecera con contención estricta al 72% del ancho
       drawFittedHeader(
         ctx,
         canvasT.commHeader,
@@ -1431,14 +1513,16 @@ export default function DailyStatusModal({
         15,
         MULTI_ALPHABET_SANS,
         "4px",
-        "#D4AF37"
+        accentColor
       );
 
+      ctx.save();
       ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
-      ctx.fillStyle = "#D4D4D8";
+      ctx.fillStyle = mutedTextColor;
+      ctx.textAlign = "center";
       ctx.fillText(dateStr, 540, 535);
 
-      ctx.strokeStyle = "#D4AF37";
+      ctx.strokeStyle = isLight ? "#1C1917" : "#D4AF37";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(380, 575);
@@ -1446,13 +1530,18 @@ export default function DailyStatusModal({
       ctx.stroke();
       ctx.restore();
 
-      ctx.save();
-      ctx.font = `bold 32px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "5px";
-      ctx.fillStyle = "#D4AF37";
-      ctx.textAlign = "center";
-      ctx.fillText(canvasT.commBanner, 540, 730);
-      ctx.restore();
+      drawFittedHeader(
+        ctx,
+        canvasT.commBanner,
+        540,
+        730,
+        width * 0.82,
+        32,
+        18,
+        MULTI_ALPHABET_SANS,
+        "5px",
+        accentColor
+      );
 
       const endQuoteY = drawResponsiveText(
         ctx,
@@ -1467,12 +1556,12 @@ export default function DailyStatusModal({
         MULTI_ALPHABET_SERIF,
         "normal",
         "italic",
-        "#F4F4F5",
+        mainTextColor,
         5
       );
 
       ctx.save();
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.4)";
+      ctx.strokeStyle = isLight ? "rgba(120, 83, 13, 0.35)" : "rgba(212, 175, 55, 0.4)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(420, endQuoteY + 45);
@@ -1493,127 +1582,22 @@ export default function DailyStatusModal({
         MULTI_ALPHABET_SERIF,
         "normal",
         "normal",
-        "#D4D4D8",
+        mutedTextColor,
         5
       );
     }
 
     // =========================================================================
-    // PIE DE CONVERSIÓN ("PUENTE PARA NUEVOS CATÓLICOS")
-    // Adaptado al diseño oscuro (Monástico / Jaculatorias / Vigilia / Comunidad)
-    // o al diseño claro (Juvenil Editorial / Luz)
+    // PIE DE CONVERSIÓN ("SANTUARIO ABIERTO") PARA LOS 4 MODOS
     // =========================================================================
-    const cardX = 90;
-    const cardY = 1860;
-    const cardW = 900;
-    const cardH = 340;
-    const cardR = 28;
-
-    if (effectiveMode === "evangelio" && gospelDesign === "luz") {
-      // Tarjeta inferior clara para diseño Juvenil Editorial / Luz
-      ctx.save();
-      ctx.fillStyle = "#FFFFFF";
-      ctx.strokeStyle = "#18181B";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.roundRect(cardX, cardY, cardW, cardH, cardR);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.strokeStyle = `${colorHex}45`;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(cardX + 8, cardY + 8, cardW - 16, cardH - 16, cardR - 4);
-      ctx.stroke();
-
-      // Línea 1 (en color litúrgico oficial)
-      ctx.font = `bold 26px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "2px";
-      ctx.fillStyle = colorHex;
-      ctx.textAlign = "center";
-      ctx.fillText(ctaLine1, 540, cardY + 75);
-
-      // Separador fino
-      ctx.strokeStyle = "rgba(24, 24, 27, 0.15)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(320, cardY + 115);
-      ctx.lineTo(760, cardY + 115);
-      ctx.stroke();
-
-      // Línea 2
-      ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
-      ctx.fillStyle = "#52525B";
-      ctx.fillText(canvasT.footerLuz, 540, cardY + 165);
-
-      // Línea 3: LUMENPAX.ORG
-      ctx.font = `bold 56px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "8px";
-      ctx.fillStyle = "#18181B";
-      ctx.fillText("LUMENPAX.ORG", 540, cardY + 245);
-
-      // Enlace www.lumenpax.org
-      ctx.font = `bold 22px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "3px";
-      ctx.fillStyle = colorHex;
-      ctx.fillText("www.lumenpax.org", 540, cardY + 295);
-
-      // Cierre al pie
-      ctx.font = `bold 18px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "4px";
-      ctx.fillStyle = "#71717A";
-      ctx.fillText(canvasT.footerLuzEnd, 540, height - 110);
-      ctx.restore();
-    } else {
-      // Tarjeta inferior oscura clásica (#18181B y bronce #D4AF37)
-      ctx.save();
-      ctx.fillStyle = "#18181B";
-      ctx.strokeStyle = "#D4AF37";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.roundRect(cardX, cardY, cardW, cardH, cardR);
-      ctx.fill();
-      ctx.stroke();
-
-      // Línea 1 en oro litúrgico
-      ctx.font = `bold 26px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "2px";
-      ctx.fillStyle = "#D4AF37";
-      ctx.textAlign = "center";
-      ctx.fillText(ctaLine1, 540, cardY + 75);
-
-      // Separador fino interior
-      ctx.strokeStyle = "rgba(212, 175, 55, 0.35)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(320, cardY + 115);
-      ctx.lineTo(760, cardY + 115);
-      ctx.stroke();
-
-      // Línea 2
-      ctx.font = `28px ${MULTI_ALPHABET_SERIF}`;
-      ctx.fillStyle = "#F4F4F5";
-      ctx.fillText(ctaLine2, 540, cardY + 165);
-
-      // Línea 3: LUMENPAX.ORG
-      ctx.font = `bold 56px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "8px";
-      ctx.fillStyle = "#D4AF37";
-      ctx.fillText("LUMENPAX.ORG", 540, cardY + 245);
-
-      // Enlace web canónico
-      ctx.font = `bold 22px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "3px";
-      ctx.fillStyle = "rgba(212, 175, 55, 0.85)";
-      ctx.fillText("www.lumenpax.org", 540, cardY + 295);
-
-      // Leyenda de cierre al pie
-      ctx.font = `bold 18px ${MULTI_ALPHABET_SANS}`;
-      ctx.letterSpacing = "4px";
-      ctx.fillStyle = "#71717A";
-      ctx.fillText(canvasT.footerDarkEnd, 540, height - 110);
-      ctx.restore();
-    }
+    drawConversionFooter(
+      ctx,
+      height,
+      isLight,
+      ctaLine1,
+      ctaLine2,
+      isLight ? canvasT.footerLuzEnd : canvasT.footerDarkEnd
+    );
   }, [
     mode,
     gospelDesign,
@@ -1696,65 +1680,66 @@ export default function DailyStatusModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="daily-status-modal-title"
     >
       <div
-        className="relative w-full max-w-xl max-h-[94vh] flex flex-col rounded-2xl sm:rounded-3xl bg-[#18181B] text-[#F4F4F5] border border-[#D4AF37]/45 shadow-2xl overflow-hidden transition-all"
+        className="relative w-full max-w-xl max-h-[94vh] flex flex-col rounded-2xl sm:rounded-3xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl overflow-hidden transition-all"
         onClick={(e) => e.stopPropagation()}
-        style={{
-          boxShadow: "0 25px 60px rgba(0,0,0,0.7), 0 0 35px rgba(212,175,55,0.22)",
-        }}
       >
         {/* Barra superior en oro litúrgico */}
-        <div className="h-1.5 w-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent opacity-90" />
+        <div className="h-1.5 w-full bg-gradient-to-r from-transparent via-[#78530D] dark:via-[#D4AF37] to-transparent opacity-90 shrink-0" />
 
         {/* Encabezado del modal */}
-        <div className="p-4 sm:p-5 pb-3 border-b border-white/10 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
-              <Flame size={18} className="text-[#D4AF37]" />
+        <div className="p-4 sm:p-5 pb-3 border-b border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/70 dark:bg-[#18181B] flex items-center justify-between gap-3 w-full shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/20 border border-[#78530D]/30 dark:border-[#D4AF37]/40 flex items-center justify-center shrink-0">
+              <Flame size={18} className="text-[#78530D] dark:text-[#D4AF37]" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h3
                 id="daily-status-modal-title"
-                className="font-serif text-lg sm:text-xl font-bold text-[#F4F4F5] leading-tight"
+                className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5] leading-tight lining-nums tabular-nums"
               >
                 {modalTitle}
               </h3>
-              <p className="text-xs text-[#E4E4E7]">{modalSubtitle}</p>
+              <p className="text-xs text-[#4A463F] dark:text-[#D4D4D8]">{modalSubtitle}</p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/15 text-zinc-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
-            aria-label={aDict.close_dialog || "Cerrar ventana"}
+            className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
+            aria-label={stripEmoji(aDict.close_dialog) || "Cerrar ventana"}
           >
             <X size={18} />
           </button>
         </div>
 
         {/* Selector principal de los 4 modos litúrgicos */}
-        <div className="px-4 sm:px-5 pt-3 pb-1">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-black/45 border border-white/10">
-            {/* Opción 1: Evangelio del Día */}
+        <div className="px-4 sm:px-5 pt-3 pb-1 shrink-0">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
+            {/* Opción 1: Palabra y Pausa (Evangelio) */}
             <button
               type="button"
               onClick={() => setMode("evangelio")}
               className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all inline-flex items-center justify-center text-center gap-1.5 cursor-pointer ${
                 mode === "evangelio"
-                  ? "bg-[#D4AF37] text-[#121214] font-bold shadow-sm"
-                  : "text-zinc-200 hover:text-[#F4F4F5] hover:bg-white/5"
+                  ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                  : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/5"
               }`}
             >
               <BookOpen
                 size={13}
-                className={mode === "evangelio" ? "text-[#121214] shrink-0" : "text-[#D4AF37] shrink-0"}
+                className={
+                  mode === "evangelio"
+                    ? "text-[#111113] shrink-0"
+                    : "text-[#78530D] dark:text-[#D4AF37] shrink-0"
+                }
               />
               <span className="break-words leading-tight text-center">{labelGospel}</span>
             </button>
@@ -1765,13 +1750,17 @@ export default function DailyStatusModal({
               onClick={() => setMode("jaculatoria")}
               className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all inline-flex items-center justify-center text-center gap-1.5 cursor-pointer ${
                 mode === "jaculatoria"
-                  ? "bg-[#D4AF37] text-[#121214] font-bold shadow-sm"
-                  : "text-zinc-200 hover:text-[#F4F4F5] hover:bg-white/5"
+                  ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                  : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/5"
               }`}
             >
               <Quote
                 size={13}
-                className={mode === "jaculatoria" ? "text-[#121214] shrink-0" : "text-[#D4AF37] shrink-0"}
+                className={
+                  mode === "jaculatoria"
+                    ? "text-[#111113] shrink-0"
+                    : "text-[#78530D] dark:text-[#D4AF37] shrink-0"
+                }
               />
               <span className="break-words leading-tight text-center">{labelJaculatoria}</span>
             </button>
@@ -1782,14 +1771,16 @@ export default function DailyStatusModal({
               onClick={() => setMode("vigilia")}
               className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all inline-flex items-center justify-center text-center gap-1.5 cursor-pointer ${
                 mode === "vigilia" || mode === "cirio"
-                  ? "bg-[#D4AF37] text-[#121214] font-bold shadow-sm"
-                  : "text-zinc-200 hover:text-[#F4F4F5] hover:bg-white/5"
+                  ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                  : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/5"
               }`}
             >
               <Flame
                 size={13}
                 className={
-                  mode === "vigilia" || mode === "cirio" ? "text-[#121214] shrink-0" : "text-[#D4AF37] shrink-0"
+                  mode === "vigilia" || mode === "cirio"
+                    ? "text-[#111113] shrink-0"
+                    : "text-[#78530D] dark:text-[#D4AF37] shrink-0"
                 }
               />
               <span className="break-words leading-tight text-center">{labelVigil}</span>
@@ -1801,62 +1792,64 @@ export default function DailyStatusModal({
               onClick={() => setMode("comunidad")}
               className={`py-2 px-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all inline-flex items-center justify-center text-center gap-1.5 cursor-pointer ${
                 mode === "comunidad"
-                  ? "bg-[#D4AF37] text-[#121214] font-bold shadow-sm"
-                  : "text-zinc-200 hover:text-[#F4F4F5] hover:bg-white/5"
+                  ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                  : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/5"
               }`}
             >
               <Users
                 size={13}
-                className={mode === "comunidad" ? "text-[#121214] shrink-0" : "text-[#D4AF37] shrink-0"}
+                className={
+                  mode === "comunidad"
+                    ? "text-[#111113] shrink-0"
+                    : "text-[#78530D] dark:text-[#D4AF37] shrink-0"
+                }
               />
               <span className="break-words leading-tight text-center">{labelCommunity}</span>
             </button>
           </div>
         </div>
 
-        {/* Sub-selectores según el modo activo */}
-        <div className="px-4 sm:px-5 py-1.5">
-          {/* Sub-selector para Evangelio: Diseño A (Monástico) vs Diseño B (Luz) */}
-          {mode === "evangelio" && (
-            <div className="flex items-center justify-center gap-2 p-1 rounded-xl bg-black/30 border border-white/10">
-              <button
-                type="button"
-                onClick={() => setGospelDesign("monastico")}
-                className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                  gospelDesign === "monastico"
-                    ? "bg-[#121214] text-[#E5C158] border border-[#D4AF37]/60 shadow-sm"
-                    : "text-[#E4E4E7] hover:text-white"
-                }`}
-              >
-                <Moon size={12} className="text-[#D4AF37]" />
-                <span>{labelDesignMonastic} (#121214)</span>
-              </button>
+        {/* Sub-selectores: Estilo Editorial (siempre activo para los 4 modos) + opciones de modo */}
+        <div className="px-4 sm:px-5 py-1.5 space-y-1.5 shrink-0">
+          {/* Selector de Estilo: Clásico Monástico vs Juvenil Editorial */}
+          <div className="flex items-center justify-center gap-2 p-1 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
+            <button
+              type="button"
+              onClick={() => setGospelDesign("monastico")}
+              className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                gospelDesign === "monastico"
+                  ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                  : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white"
+              }`}
+            >
+              <Moon size={13} className={gospelDesign === "monastico" ? "text-[#111113]" : "text-[#78530D] dark:text-[#D4AF37]"} />
+              <span>{labelDesignMonastic}</span>
+            </button>
 
-              <button
-                type="button"
-                onClick={() => setGospelDesign("luz")}
-                className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                  gospelDesign === "luz"
-                    ? "bg-[#FDFBF7] text-[#111113] font-bold border border-amber-300 shadow-sm"
-                    : "text-[#E4E4E7] hover:text-white"
-                }`}
-              >
-                <Sun size={12} className="text-amber-500" />
-                <span>{labelDesignModern} (#FDFBF7)</span>
-              </button>
-            </div>
-          )}
+            <button
+              type="button"
+              onClick={() => setGospelDesign("luz")}
+              className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                gospelDesign === "luz"
+                  ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                  : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white"
+              }`}
+            >
+              <Sun size={13} className={gospelDesign === "luz" ? "text-[#111113]" : "text-[#78530D] dark:text-amber-400"} />
+              <span>{labelDesignModern}</span>
+            </button>
+          </div>
 
           {/* Sub-selector para Jaculatorias: 4 frases canónicas */}
           {mode === "jaculatoria" && (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-black/30 border border-white/10">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
               <button
                 type="button"
                 onClick={() => setSelectedJaculatoria("nihil_te_turbet")}
                 className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
                   selectedJaculatoria === "nihil_te_turbet"
-                    ? "bg-[#D4AF37]/25 text-[#E5C158] border border-[#D4AF37] font-bold"
-                    : "text-[#E4E4E7] hover:text-white bg-white/5"
+                    ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
+                    : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
                 }`}
               >
                 «Nihil te turbet»
@@ -1867,8 +1860,8 @@ export default function DailyStatusModal({
                 onClick={() => setSelectedJaculatoria("dominus_illuminatio")}
                 className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
                   selectedJaculatoria === "dominus_illuminatio"
-                    ? "bg-[#D4AF37]/25 text-[#E5C158] border border-[#D4AF37] font-bold"
-                    : "text-[#E4E4E7] hover:text-white bg-white/5"
+                    ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
+                    : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
                 }`}
               >
                 «Dominus illuminatio»
@@ -1879,11 +1872,11 @@ export default function DailyStatusModal({
                 onClick={() => setSelectedJaculatoria("verso_l_alto")}
                 className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
                   selectedJaculatoria === "verso_l_alto"
-                    ? "bg-[#D4AF37]/25 text-[#E5C158] border border-[#D4AF37] font-bold"
-                    : "text-[#E4E4E7] hover:text-white bg-white/5"
+                    ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
+                    : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
                 }`}
               >
-                «Verso l'alto»
+                «Verso l&apos;alto»
               </button>
 
               <button
@@ -1891,8 +1884,8 @@ export default function DailyStatusModal({
                 onClick={() => setSelectedJaculatoria("ad_maiorem_dei_gloriam")}
                 className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
                   selectedJaculatoria === "ad_maiorem_dei_gloriam"
-                    ? "bg-[#D4AF37]/25 text-[#E5C158] border border-[#D4AF37] font-bold"
-                    : "text-[#E4E4E7] hover:text-white bg-white/5"
+                    ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
+                    : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
                 }`}
               >
                 «AMDG»
@@ -1902,9 +1895,9 @@ export default function DailyStatusModal({
 
           {/* Sub-banner para Vigilia Activa: Estado del cirio del usuario */}
           {(mode === "vigilia" || mode === "cirio") && (
-            <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
-              <div className="flex items-center gap-2 text-amber-200 min-w-0">
-                <Flame size={14} className="text-amber-400 shrink-0" />
+            <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 text-xs">
+              <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158] min-w-0">
+                <Flame size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                 <span className="break-words">
                   {candle?.isLit
                     ? candle?.intention
@@ -1913,7 +1906,7 @@ export default function DailyStatusModal({
                     : canvasT.bannerUniversalVigil}
                 </span>
               </div>
-              <span className="text-xs text-amber-200 font-mono shrink-0 ml-2">
+              <span className="text-xs text-[#78530D] dark:text-[#E5C158] font-mono shrink-0 ml-2">
                 www.lumenpax.org
               </span>
             </div>
@@ -1921,22 +1914,24 @@ export default function DailyStatusModal({
         </div>
 
         {/* Previsualización en pantalla del Canvas (1080x2400) */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-2 flex flex-col items-center justify-center min-h-[280px]">
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 pt-2 pb-24 sm:pb-4 flex flex-col items-center min-h-[260px]">
           <canvas
             ref={canvasRef}
             width={1080}
             height={2400}
-            className="w-auto max-h-[44vh] sm:max-h-[48vh] max-w-[86%] aspect-[9/20] rounded-xl shadow-2xl border border-[#D4AF37]/35 bg-[#121214] mx-auto object-contain block transition-all"
+            className={`w-auto max-h-[44vh] sm:max-h-[48vh] max-w-[86%] aspect-[9/20] rounded-xl shadow-2xl border border-[#D6CFC2] dark:border-[#D4AF37]/35 mx-auto my-auto object-contain block transition-all ${
+              gospelDesign === "luz" ? "bg-[#FDFBF7]" : "bg-[#121214]"
+            }`}
           />
         </div>
 
         {/* Mensaje de feedback / confirmación */}
         {feedback && (
           <div
-            className={`mx-4 sm:mx-6 my-1 p-2.5 rounded-xl text-xs flex items-center gap-2 ${
+            className={`mx-4 sm:mx-6 my-1 p-2.5 rounded-xl text-xs flex items-center gap-2 shrink-0 ${
               feedback.type === "success"
-                ? "bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37]"
-                : "bg-red-500/15 border border-red-500/40 text-red-300"
+                ? "bg-[#F3EFE6] dark:bg-[#D4AF37]/15 border border-[#78530D]/40 dark:border-[#D4AF37]/40 text-[#78530D] dark:text-[#E5C158]"
+                : "bg-red-50 dark:bg-red-500/15 border border-red-300 dark:border-red-500/40 text-red-700 dark:text-red-300"
             }`}
           >
             {feedback.type === "success" ? <Check size={14} /> : <AlertCircle size={14} />}
@@ -1945,13 +1940,13 @@ export default function DailyStatusModal({
         )}
 
         {/* Botones inferiores de acción centrados */}
-        <div className="p-4 sm:p-5 pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-center gap-2.5">
+        <div className="p-4 sm:p-5 pt-3 border-t border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/70 dark:bg-[#18181B] flex flex-col sm:flex-row items-center justify-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={handleDownload}
-            className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-[#F4F4F5] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+            className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 font-semibold text-xs uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-xs lining-nums tabular-nums"
           >
-            <Download size={16} className="text-[#D4AF37]" />
+            <Download size={16} className="shrink-0" />
             <span>{labelDownload}</span>
           </button>
 
@@ -1959,9 +1954,9 @@ export default function DailyStatusModal({
             type="button"
             onClick={handleShare}
             disabled={isGenerating}
-            className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] font-bold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+            className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
           >
-            <Share2 size={16} />
+            <Share2 size={16} className="shrink-0" />
             <span>{labelShare}</span>
           </button>
         </div>

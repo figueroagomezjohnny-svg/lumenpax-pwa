@@ -12,6 +12,7 @@ import { declareGraceGrantedAction } from '../intercesion/actions'
 import ShareButton from '@/components/ShareButton'
 import ReminderConsentModal from '@/components/ReminderConsentModal'
 import { getClientUserToken } from '@/lib/altarSync'
+import { safeGetItem, safeSetItem } from '@/lib/safeStorage'
 import { useScrollLock } from '@/lib/scrollLock'
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation'
 import SearchFeedbackBar from '@/components/SearchFeedbackBar'
@@ -856,9 +857,7 @@ export default function ComunidadClient({
   const handleDeclareGrace = async (id: string) => {
     setGrantedIds((prev) => {
       const next = prev.includes(id) ? prev : [...prev, id];
-      try {
-        localStorage.setItem('lumenpax_granted_intentions', JSON.stringify(next));
-      } catch {}
+      safeSetItem('lumenpax_granted_intentions', JSON.stringify(next));
       return next;
     });
 
@@ -909,16 +908,16 @@ export default function ComunidadClient({
   useEffect(() => {
     queueMicrotask(() => {
       try {
-        const savedName = localStorage.getItem('lumenpax_user_name') || localStorage.getItem('user_name');
+        const savedName = safeGetItem('lumenpax_user_name') || safeGetItem('user_name');
         if (savedName) {
           setUserName(savedName);
         }
-        const rawGranted = localStorage.getItem('lumenpax_granted_intentions');
+        const rawGranted = safeGetItem('lumenpax_granted_intentions');
         if (rawGranted) {
           const parsedGranted = JSON.parse(rawGranted);
           if (Array.isArray(parsedGranted)) setGrantedIds(parsedGranted);
         }
-        const rawReports = localStorage.getItem('lumenpax_intention_reports');
+        const rawReports = safeGetItem('lumenpax_intention_reports');
         if (rawReports) {
           const parsedReports = JSON.parse(rawReports);
           if (parsedReports && typeof parsedReports === 'object' && !Array.isArray(parsedReports)) {
@@ -979,6 +978,8 @@ export default function ComunidadClient({
               }
             }, 250);
           }
+        }, () => {
+          // Offline / fallo de red silencioso
         });
     }
 
@@ -992,10 +993,8 @@ export default function ComunidadClient({
     e.preventDefault();
     const clean = userName.trim();
     if (clean) {
-      try {
-        localStorage.setItem('lumenpax_user_name', clean);
-        localStorage.setItem('user_name', clean);
-      } catch {}
+      safeSetItem('lumenpax_user_name', clean);
+      safeSetItem('user_name', clean);
       setIsEditingName(false);
     }
   };
@@ -1004,13 +1003,11 @@ export default function ComunidadClient({
     if (!activeIntention) return;
     
     const textToSave = activeIntention.description || activeIntention.title || 'Intención comunitaria';
-    try {
-      localStorage.setItem('dedicated_intention', JSON.stringify({
-        text: textToSave,
-        type: type,
-        date: new Date().toISOString()
-      }));
-    } catch {}
+    safeSetItem('dedicated_intention', JSON.stringify({
+      text: textToSave,
+      type: type,
+      date: new Date().toISOString()
+    }));
     
     if (type === 'cirio') {
       router.push(`/${locale}`);
@@ -1110,9 +1107,7 @@ export default function ComunidadClient({
 
     setReportsMap((prev) => {
       const updated = { ...prev, [id]: nextCount };
-      try {
-        localStorage.setItem('lumenpax_intention_reports', JSON.stringify(updated));
-      } catch {}
+      safeSetItem('lumenpax_intention_reports', JSON.stringify(updated));
       return updated;
     });
 
@@ -1215,14 +1210,15 @@ export default function ComunidadClient({
           </div>
         </form>
       ) : (
-        <div 
-          onClick={() => setIsEditingName(true)}
-          className="mb-6 flex justify-center"
-        >
-          <div className="bg-surface dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/15 rounded-full px-4 py-2 flex items-center gap-2.5 cursor-pointer transition-all shadow-sm">
+        <div className="mb-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setIsEditingName(true)}
+            className="bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 rounded-full px-4 py-2 flex items-center gap-2.5 cursor-pointer transition-all shadow-sm"
+          >
             <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7]">Identificado como: <strong className="text-[#111113] dark:text-[#F4F4F5] font-semibold">{userName || "Invitado"}</strong></span>
             <span className="text-sm text-[#78530D] dark:text-[#E5C158] uppercase font-bold tracking-wider underline">Editar</span>
-          </div>
+          </button>
         </div>
       )}
 
@@ -1468,40 +1464,47 @@ export default function ComunidadClient({
       {isCreating && (
         <div className="fixed inset-0 z-[110] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
           <div className="absolute inset-0" onClick={() => { setIsCreating(false); setModerationAlert(null); }} />
-          <div className="relative bg-[#F3EFE6] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 sm:p-7 w-full max-w-md border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col overflow-y-auto z-10">
-            <button 
-              onClick={() => { setIsCreating(false); setModerationAlert(null); }} 
-              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
-              aria-label={dict?.Accessibility?.close_dialog || "Cerrar"}
-            >
-              <X size={18} />
-            </button>
-            
-            <h3 className="font-serif text-[#78540B] dark:text-[#D4AF37] text-2xl font-bold mb-3">
-              {dict.Community?.new_petition || "Nueva Petición Pública"}
-            </h3>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="comunidad-create-title"
+            className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 sm:p-7 w-full max-w-md border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col overflow-y-auto z-10"
+          >
+            <div className="flex items-center justify-between gap-3 w-full mb-4">
+              <h3 id="comunidad-create-title" className="font-serif text-[#78530D] dark:text-[#E5C158] text-2xl font-bold break-words">
+                {dict.Community?.new_petition || "Nueva Petición Pública"}
+              </h3>
+              <button 
+                type="button"
+                onClick={() => { setIsCreating(false); setModerationAlert(null); }} 
+                className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] text-[#111113] dark:text-[#F4F4F5] transition-colors cursor-pointer"
+                aria-label={dict?.Accessibility?.close_dialog || "Cerrar"}
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
 
-            {/* Alerta Litúrgica de Moderación (fondo #27272A, texto #F4F4F5, borde #D4AF37) */}
+            {/* Alerta Litúrgica de Moderación */}
             {moderationAlert && (
-              <div className="bg-[#27272A] border border-[#D4AF37] text-[#F4F4F5] rounded-2xl p-4 mb-4 shadow-xl flex items-start gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
-                <div className="p-1.5 rounded-lg bg-[#D4AF37]/15 text-[#E5C158] shrink-0 mt-0.5">
-                  <ShieldAlert size={18} />
+              <div role="alert" className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D4AF37] text-[#111113] dark:text-[#F4F4F5] rounded-2xl p-4 mb-4 shadow-xl flex items-start gap-3 animate-in fade-in slide-in-from-top-2 duration-300">
+                <div className="p-1.5 rounded-lg bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] shrink-0 mt-0.5">
+                  <ShieldAlert size={18} aria-hidden="true" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#E5C158] mb-1">
+                  <h4 className="text-xs sm:text-sm uppercase tracking-wider font-bold text-[#78530D] dark:text-[#E5C158] mb-1">
                     Aviso de Caridad Litúrgica
                   </h4>
-                  <p className="text-sm text-[#F4F4F5] leading-relaxed break-words">
+                  <p className="text-sm text-[#111113] dark:text-[#F4F4F5] leading-relaxed break-words">
                     {moderationAlert}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setModerationAlert(null)}
-                  className="text-[#E4E4E7] hover:text-white p-1 rounded-lg transition-colors cursor-pointer shrink-0"
-                  title="Cerrar aviso"
+                  className="shrink-0 w-8 h-8 inline-flex items-center justify-center rounded-full bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] transition-colors cursor-pointer"
+                  aria-label={dict?.Accessibility?.close_dialog || "Cerrar aviso"}
                 >
-                  <X size={16} />
+                  <X size={16} aria-hidden="true" />
                 </button>
               </div>
             )}
@@ -1598,23 +1601,30 @@ export default function ComunidadClient({
       {activeIntention && (
         <div className="fixed inset-0 z-[120] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
           <div className="absolute inset-0" onClick={() => setActiveIntention(null)} />
-          <div className="relative bg-[#F3EFE6] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 sm:p-7 w-full max-w-md border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col overflow-y-auto z-10">
-            <button 
-              onClick={() => setActiveIntention(null)} 
-              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
-              aria-label={dict?.Accessibility?.close_dialog || "Cerrar"}
-            >
-              <X size={18} />
-            </button>
-            
-            <h3 className="font-serif text-[#78530D] dark:text-[#E5C158] text-xl font-bold mb-1">
-              {dict.Community?.join_prayer || "Me uno en oración"}
-            </h3>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="comunidad-join-title"
+            className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 sm:p-7 w-full max-w-md border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col overflow-y-auto z-10"
+          >
+            <div className="flex items-center justify-between gap-3 w-full mb-4">
+              <h3 id="comunidad-join-title" className="font-serif text-[#78530D] dark:text-[#E5C158] text-xl font-bold break-words">
+                {dict.Community?.join_prayer || "Me uno en oración"}
+              </h3>
+              <button 
+                type="button"
+                onClick={() => setActiveIntention(null)} 
+                className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] text-[#111113] dark:text-[#F4F4F5] transition-colors cursor-pointer"
+                aria-label={dict?.Accessibility?.close_dialog || "Cerrar"}
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
             <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] mb-4 leading-relaxed">
               {dict.Community?.choose_action || "¿Cómo deseas acompañar esta intención?"}
             </p>
 
-            <div className="bg-[#EAE4D7] dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-4 mb-5">
+            <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-4 mb-5">
               <p className="text-sm italic text-[#111113] dark:text-[#F4F4F5] leading-relaxed font-serif break-words">
                 &quot;{activeIntention.description || activeIntention.title}&quot;
               </p>

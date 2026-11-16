@@ -126,40 +126,43 @@ export default function ReminderConsentModal({
     <div 
       className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
     >
       <div 
-        className="w-full max-w-md bg-[#F4EFE6] dark:bg-[#18181B] text-[#1C1917] dark:text-[#F4F4F5] rounded-3xl p-5 sm:p-6 border border-[#D4AF37]/40 shadow-2xl relative overflow-hidden animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200"
+        className="w-full max-w-md bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-5 sm:p-6 border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl relative overflow-hidden animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Resplandor decorativo */}
         <div className="absolute top-0 right-0 w-36 h-36 bg-[#D4AF37]/10 rounded-full blur-2xl pointer-events-none" />
 
-        {/* Botón de Cierre */}
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
-          aria-label="Cerrar"
-        >
-          <X size={18} />
-        </button>
+        {/* Cabecera Flexbox con Botón de Cierre */}
+        <div className="flex items-start justify-between gap-3 w-full mb-4 relative z-10">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-11 h-11 rounded-2xl bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] shrink-0 shadow-sm">
+              <Bell size={20} className="animate-bounce" />
+            </div>
+            <div className="min-w-0">
+              <h3 className="font-serif text-lg font-bold text-[#111113] dark:text-[#F4F4F5]">
+                {rDict.modal_title || "Recordatorio de Oración"}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#78530D] dark:text-[#E5C158] font-medium font-serif">
+                {title}
+              </p>
+            </div>
+          </div>
 
-        {/* Icono y Título */}
-        <div className="flex items-center gap-3 mb-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37] shrink-0 shadow-sm">
-            <Bell size={20} className="animate-bounce" />
-          </div>
-          <div>
-            <h3 className="font-serif text-lg font-bold text-[#111113] dark:text-[#F4F4F5]">
-              {rDict.modal_title || "Recordatorio de Oración"}
-            </h3>
-            <p className="text-xs sm:text-sm text-[#78530D] dark:text-[#E5C158] font-medium font-serif">
-              {title}
-            </p>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
+            aria-label="Cerrar"
+          >
+            <X size={18} />
+          </button>
         </div>
 
-        <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-serif leading-relaxed mb-4">
+        <p className="text-sm text-[#4A463F] dark:text-[#D4D4D8] font-serif leading-relaxed mb-4">
           {rDict.modal_subtitle || "Elige la hora en que deseas recibir tu llamado diario de recogimiento y oración en la app:"}
         </p>
 
@@ -171,7 +174,7 @@ export default function ReminderConsentModal({
             className={`py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
               selectedPreset === 'morning'
                 ? 'bg-[#D4AF37] text-[#111113] border-[#D4AF37] font-bold shadow-md scale-[1.02]'
-                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-[#111113] dark:text-[#E4E4E7] hover:border-[#D4AF37]/40'
+                : 'bg-[#F3EFE6] dark:bg-[#27272A] border-[#D6CFC2] dark:border-zinc-700 text-[#111113] dark:text-[#F4F4F5] hover:border-[#D4AF37]/40'
             }`}
           >
             <span className="text-base">☀️</span>
@@ -185,7 +188,7 @@ export default function ReminderConsentModal({
             className={`py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
               selectedPreset === 'noon'
                 ? 'bg-[#D4AF37] text-[#111113] border-[#D4AF37] font-bold shadow-md scale-[1.02]'
-                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-[#111113] dark:text-[#E4E4E7] hover:border-[#D4AF37]/40'
+                : 'bg-[#F3EFE6] dark:bg-[#27272A] border-[#D6CFC2] dark:border-zinc-700 text-[#111113] dark:text-[#F4F4F5] hover:border-[#D4AF37]/40'
             }`}
           >
             <span className="text-base">🕊️</span>
@@ -199,7 +202,7 @@ export default function ReminderConsentModal({
             className={`py-3 px-2 rounded-2xl border text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
               selectedPreset === 'evening'
                 ? 'bg-[#D4AF37] text-[#111113] border-[#D4AF37] font-bold shadow-md scale-[1.02]'
-                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-[#111113] dark:text-[#E4E4E7] hover:border-[#D4AF37]/40'
+                : 'bg-[#F3EFE6] dark:bg-[#27272A] border-[#D6CFC2] dark:border-zinc-700 text-[#111113] dark:text-[#F4F4F5] hover:border-[#D4AF37]/40'
             }`}
           >
             <span className="text-base">🌙</span>
@@ -214,12 +217,12 @@ export default function ReminderConsentModal({
             onClick={() => setSelectedPreset('custom')}
             className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
               selectedPreset === 'custom'
-                ? 'bg-[#EAE4D7] dark:bg-[#27272A] border-[#D4AF37] shadow-sm'
-                : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10'
+                ? 'bg-[#F3EFE6] dark:bg-[#27272A] border-[#78530D] dark:border-[#D4AF37] shadow-sm'
+                : 'bg-[#F3EFE6] dark:bg-[#27272A] border-[#D6CFC2] dark:border-zinc-700'
             }`}
           >
             <div className="flex items-center gap-2">
-              <Clock size={16} className={selectedPreset === 'custom' ? 'text-[#78530D] dark:text-[#D4AF37]' : 'text-[#3F3F46] dark:text-[#E4E4E7]'} />
+              <Clock size={16} className={selectedPreset === 'custom' ? 'text-[#78530D] dark:text-[#D4AF37]' : 'text-[#4A463F] dark:text-[#D4D4D8]'} />
               <span className="text-xs sm:text-sm font-serif font-semibold text-[#111113] dark:text-[#F4F4F5]">
                 {rDict.time_custom || "Elegir hora exacta:"}
               </span>
@@ -231,14 +234,14 @@ export default function ReminderConsentModal({
                 setCustomTime(e.target.value);
                 setSelectedPreset('custom');
               }}
-              className="bg-surface dark:bg-[#18181B] border border-black/10 dark:border-white/10 rounded-xl px-2.5 py-1 text-xs font-mono font-bold text-text-main outline-none focus:border-[#D4AF37]"
+              className="bg-[#FDFBF7] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl px-2.5 py-1 text-xs font-mono font-bold text-[#111113] dark:text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
             />
           </div>
         </div>
 
         {/* Detección Especial para iPhone (iOS Safari en navegador no instalado) */}
         {isIPhoneBrowser && (
-          <div className="mb-4 p-3 rounded-2xl bg-[#D4AF37]/10 border border-[#78530D]/25 dark:border-[#D4AF37]/30 text-sm font-serif text-[#111113] dark:text-[#E4E4E7] leading-relaxed flex items-start gap-2.5">
+          <div className="mb-4 p-3 rounded-2xl bg-[#D4AF37]/10 border border-[#78530D]/25 dark:border-[#D4AF37]/30 text-sm font-serif text-[#4A463F] dark:text-[#D4D4D8] leading-relaxed flex items-start gap-2.5">
             <Smartphone size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0 mt-0.5" />
             <p>
               {rDict.ios_notice || "En iPhone (iOS): tu recordatorio estará activo en tu Altar. Si deseas recibir la notificación con la pantalla bloqueada, toca el botón Compartir de Safari y selecciona «Agregar a pantalla de inicio»."}
@@ -259,7 +262,7 @@ export default function ReminderConsentModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-3 px-3 rounded-2xl border border-black/10 dark:border-white/10 text-xs sm:text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] hover:text-black dark:hover:text-white transition-colors cursor-pointer"
+            className="flex-1 py-3 px-3 rounded-2xl bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
           >
             {rDict.cancel_btn || "Ahora no"}
           </button>
@@ -268,7 +271,7 @@ export default function ReminderConsentModal({
             type="button"
             disabled={isActivating || showSuccessToast}
             onClick={handleConfirm}
-            className="flex-[2] py-3 px-4 rounded-2xl bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            className="flex-[2] py-3 px-4 rounded-2xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold text-xs uppercase tracking-wider transition-all shadow-md active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
             <Check size={16} />
             <span>{rDict.confirm_btn || "Confirmar y Activar"}</span>

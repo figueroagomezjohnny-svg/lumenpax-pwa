@@ -1,10 +1,9 @@
-const CACHE_NAME = 'lumenpax-v3.3-single-source';
+const CACHE_NAME = 'lumenpax-v3.5-cert-20261116';
 const SACRED_ART_CACHE = 'lumenpax-sacred-art-cache';
 
 const STATIC_PRECACHE = [
   '/offline.html',
   '/manifest.json',
-  '/favicon.ico',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',
@@ -26,7 +25,7 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     Promise.all([
       caches.open(CACHE_NAME).then((cache) => {
-        return cache.addAll(STATIC_PRECACHE).then(() =>
+        return Promise.all(STATIC_PRECACHE.map((asset) => cache.add(asset).catch(() => {}))).then(() =>
           Promise.all(ROUTE_PRECACHE.map((route) => cache.add(route).catch(() => {})))
         );
       }),
@@ -167,13 +166,15 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response.status === 200 && url.pathname.match(/\.(png|jpg|jpeg|svg|webp|woff2|ico|mp3)$/)) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      });
+      return fetch(request)
+        .then((response) => {
+          if (response.status === 200 && url.pathname.match(/\.(png|jpg|jpeg|svg|webp|woff2|ico|mp3)$/)) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => Response.error());
     })
   );
 });

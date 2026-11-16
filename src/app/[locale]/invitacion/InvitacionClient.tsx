@@ -5,19 +5,23 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Flame, RefreshCw, AlertCircle } from "lucide-react";
 import { getClientUserToken } from "@/lib/altarSync";
+import { safeSetItem } from "@/lib/safeStorage";
 
 export default function InvitacionClient({
   locale,
   invitationKey,
+  targetHref,
   dict = {},
 }: {
   locale: string;
   invitationKey: string;
+  targetHref?: string;
   dict?: Record<string, string>;
 }) {
   const router = useRouter();
   const [isRedeeming, setIsRedeeming] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const destinationHref = targetHref || `/${locale}`;
 
   const isValidFormat =
     (invitationKey.startsWith("LP-") ||
@@ -39,15 +43,15 @@ export default function InvitacionClient({
 
       // Acceso fraterno ilimitado para custodiar y compartir el santuario
       try {
-        localStorage.setItem("lumenpax_custodio_key", invitationKey);
-        localStorage.setItem("lumenpax_is_custodio", "true");
-        localStorage.setItem("lumenpax_custody_role", "invitado");
-        localStorage.setItem("lumenpax_max_keys", "999999");
+        safeSetItem("lumenpax_custodio_key", invitationKey);
+        safeSetItem("lumenpax_is_custodio", "true");
+        safeSetItem("lumenpax_custody_role", "invitado");
+        safeSetItem("lumenpax_max_keys", "999999");
       } catch {
         // Almacenamiento no disponible en navegación privada estricta
       }
 
-      router.push(`/${locale}`);
+      router.push(destinationHref);
     } catch (err) {
       setError(err instanceof Error ? err.message : (dict.invalid_or_expired || "Error redeeming key."));
       setIsRedeeming(false);
@@ -55,7 +59,7 @@ export default function InvitacionClient({
   };
 
   return (
-    <main className="min-h-[100dvh] bg-background text-text-main flex items-center justify-center px-5 py-12 font-sans transition-colors duration-300">
+    <main className="min-h-[100dvh] bg-background text-text-main flex items-center justify-center px-5 py-12 font-sans transition-colors duration-300 overflow-x-hidden">
       <div className="w-full max-w-md bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] rounded-3xl p-8 sm:p-10 text-center shadow-xl dark:shadow-2xl relative overflow-hidden transition-colors">
         <div
           aria-hidden
@@ -97,7 +101,7 @@ export default function InvitacionClient({
               disabled={isRedeeming}
               className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-4 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-95 disabled:opacity-60 cursor-pointer inline-flex items-center justify-center text-center gap-2 shadow-[0_4px_24px_rgba(212,175,55,0.25)]"
             >
-              {isRedeeming ? <RefreshCw size={16} className="animate-spin shrink-0" /> : <Flame size={16} className="shrink-0" />}
+              {isRedeeming ? <RefreshCw size={16} aria-hidden="true" className="animate-spin shrink-0" /> : <Flame size={16} aria-hidden="true" className="shrink-0" />}
               <span>{isRedeeming ? (dict.redeeming || "Activando...") : (dict.accept_btn || "Aceptar Llave y Entrar al Altar")}</span>
             </button>
           </>
@@ -108,14 +112,14 @@ export default function InvitacionClient({
         )}
 
         {error && (
-          <div className="mt-5 p-4 rounded-xl bg-red-500/10 dark:bg-[#27272A] border border-red-500/30 dark:border-[#D4AF37]/40 text-red-700 dark:text-[#F4F4F5] text-sm leading-relaxed flex items-start gap-2.5 text-left break-words">
-            <AlertCircle size={16} className="text-red-700 dark:text-[#E5C158] shrink-0 mt-0.5" />
+          <div role="alert" className="mt-5 p-4 rounded-xl bg-red-500/10 dark:bg-[#27272A] border border-red-500/30 dark:border-[#D4AF37]/40 text-red-700 dark:text-[#F4F4F5] text-sm leading-relaxed flex items-start gap-2.5 text-left break-words">
+            <AlertCircle size={16} aria-hidden="true" className="text-red-700 dark:text-[#E5C158] shrink-0 mt-0.5" />
             <span>{error}</span>
           </div>
         )}
 
         <Link
-          href={`/${locale}`}
+          href={destinationHref}
           className="inline-block mt-8 text-sm text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors"
         >
           {dict.enter_sanctuary_btn || "Entrar al Santuario"}

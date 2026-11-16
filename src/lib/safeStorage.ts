@@ -31,3 +31,17 @@ export function safeRemoveItem(key: string): void {
     // Almacenamiento bloqueado
   }
 }
+
+export function safeRemoveByPrefix(prefix: string): void {
+  try {
+    if (typeof window === 'undefined') return;
+    for (let i = window.localStorage.length - 1; i >= 0; i--) {
+      const k = window.localStorage.key(i);
+      if (k && k.startsWith(prefix)) {
+        window.localStorage.removeItem(k);
+      }
+    }
+  } catch {
+    // Almacenamiento bloqueado
+  }
+}

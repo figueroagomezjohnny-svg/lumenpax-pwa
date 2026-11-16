@@ -26,6 +26,7 @@ const GOSPEL_BOOKS = {
     sw: 'Injili kulingana na Mtakatifu Mathayo',
     hr: 'Evanđelje po Mateju',
     ht: 'Levanjil dapre Sen Matye',
+    la: 'Evangelium secundum Matthaeum',
   },
   luke: {
     es: 'Evangelio según San Lucas',
@@ -43,6 +44,7 @@ const GOSPEL_BOOKS = {
     sw: 'Injili kulingana na Mtakatifu Luka',
     hr: 'Evanđelje po Luki',
     ht: 'Levanjil dapre Sen Lik',
+    la: 'Evangelium secundum Lucam',
   },
   john: {
     es: 'Evangelio según San Juan',
@@ -60,6 +62,7 @@ const GOSPEL_BOOKS = {
     sw: 'Injili kulingana na Mtakatifu Yohana',
     hr: 'Evanđelje po Ivanu',
     ht: 'Levanjil dapre Sen Jan',
+    la: 'Evangelium secundum Ioannem',
   },
 };
 
@@ -86,6 +89,7 @@ export const DAILY_GOSPELS_CALENDAR: Record<string, DailyGospelVerse> = {
       sw: 'Kwa maana kila anayejikweza atashushwa, na anayejishusha atakwezwa.',
       hr: 'Jer svaki koji se uzvisuje, bit će ponižen, a koji se ponizuje, bit će uzvišen.',
       ht: 'Paske tout moun ki vle leve tèt yo, y\'a bese yo; men moun ki bese tèt yo, y\'a leve yo.',
+      la: 'Quia omnis, qui se exaltat, humiliabitur; et, qui se humiliat, exaltabitur.',
     },
   },
   // 11-01: Solemnidad de Todos los Santos (San Mateo 5, 1-12a)
@@ -108,6 +112,7 @@ export const DAILY_GOSPELS_CALENDAR: Record<string, DailyGospelVerse> = {
       sw: 'Heri wenye moyo safi, maana watamwona Mungu. Furahini na kushangilia, kwa kuwa tuzo yenu ni kubwa mbinguni.',
       hr: 'Blago onima čista srca, jer će Boga gledati! Radujte se i kličite, jer velika je plaća vaša na nebesima.',
       ht: 'Benediksyon pou moun ki gen kè yo pwòp, paske y\'a wè Bondye. Fè kè nou kontan, fè fèt, paske yon gwo rekonpans ap tann nou nan syèl la.',
+      la: 'Beati mundo corde, quoniam ipsi Deum videbunt. Gaudete et exsultate, quoniam merces vestra copiosa est in caelis.',
     },
   },
   // 11-02: Conmemoración de Todos los Fieles Difuntos (San Juan 6, 37-40)
@@ -130,6 +135,7 @@ export const DAILY_GOSPELS_CALENDAR: Record<string, DailyGospelVerse> = {
       sw: 'Wote anipao Baba watakuja kwangu, wala yeyote ajaye kwangu sitamtupa kamwe. Na mapenzi yake aliyenituma ni kwamba nisimpoteze hata mmoja kati ya wale alionipa, bali nimfufue siku ya mwisho.',
       hr: 'Sve što mi daje Otac, doći će k meni, i onoga tko dođe k meni, neću izbaciti. A ovo je volja onoga koji me posla: da ne izgubim ništa od onoga što mi je dao, nego da to uskrisim u posljednji dan.',
       ht: 'Tout moun Papa a ban mwen, y\'ap vin jwenn mwen. Mwen p\'ap janm mete moun ki vin jwenn mwen yo deyò. Men volonte moun ki voye m\' lan: se pou m\' pa pèdi pèsonn nan moun li ban mwen yo, men se pou m\' resisite yo nan dènye jou a.',
+      la: 'Omne, quod dat mihi Pater, ad me veniet; et eum, qui venit ad me, non eiciam foras. Haec est autem voluntas eius, qui misit me, ut omne, quod dedit mihi, non perdam ex eo, sed resuscitem illud in novissimo die.',
     },
   },
   // 11-03: San Martín de Porres (San Lucas 14, 12-14)
@@ -152,6 +158,7 @@ export const DAILY_GOSPELS_CALENDAR: Record<string, DailyGospelVerse> = {
       sw: 'Unapofanya karamu, waalike maskini, vilema, viwete, na vipofu; nawe utakuwa mwenye heri, kwa kuwa hawana cha kukulipa.',
       hr: 'Kada priređuješ gozbu, pozovi siromahe, sakate, hrome, slijepe. I blago tebi jer oni nemaju čime uzvratiti!',
       ht: 'Lè w\'ap fè yon fèt, envite pòv yo, enfim yo, bwete yo, avèg yo; konsa wa beni, paske yo p\'ap ka rann ou sa.',
+      la: 'Cum facis convivium, voca pauperes, debiles, claudos, caecos; et beatus eris, quia non habent retribuere tibi.',
     },
   },
 };
@@ -178,6 +185,7 @@ export const FALLBACK_WEEKDAY_GOSPELS: DailyGospelVerse[] = [
       sw: 'Na tazama, mimi nipo pamoja nanyi siku zote, hata mwisho wa nyakati.',
       hr: 'I evo, ja sam s vama u sve dane do svršetka svijeta.',
       ht: 'Epi sonje sa: mwen la avèk nou chak jou, jouk sa kaba.',
+      la: 'Et ecce ego vobiscum sum omnibus diebus usque ad consummationem saeculi.',
     },
   },
   // Lunes (Jn 14, 6)
@@ -200,6 +208,7 @@ export const FALLBACK_WEEKDAY_GOSPELS: DailyGospelVerse[] = [
       sw: 'Mimi ndimi njia, na kweli, na uzima; mtu haji kwa Baba ila kwa njia ya mimi.',
       hr: 'Ja sam Put i Istina i Život: nitko ne dolazi Ocu osim po meni.',
       ht: 'Mwen se chemen an, verite a ak lavi a; pèsonn pa ka vin jwenn Papa a si li pa pase nan mwen.',
+      la: 'Ego sum via et veritas et vita; nemo venit ad Patrem nisi per me.',
     },
   },
   // Martes (Jn 8, 12)
@@ -222,6 +231,7 @@ export const FALLBACK_WEEKDAY_GOSPELS: DailyGospelVerse[] = [
       sw: 'Mimi ndimi nuru ya ulimwengu; yeye anifuataye hatakwenda gizani kamwe, bali atakuwa na nuru ya uzima.',
       hr: 'Ja sam svjetlost svijeta; tko ide za mnom, neće hoditi u tami, nego će imati svjetlost života.',
       ht: 'Mwen se limyè lemonn; moun ki swiv mwen p\'ap janm mache nan fènwa, men l\'a gen limyè ki bay lavi a.',
+      la: 'Ego sum lux mundi; qui sequitur me, non ambulabit in tenebris, sed habebit lucem vitae.',
     },
   },
   // Miércoles (Mt 11, 28)
@@ -244,6 +254,7 @@ export const FALLBACK_WEEKDAY_GOSPELS: DailyGospelVerse[] = [
       sw: 'Njooni kwangu, ninyi nyote mnaosumbuka na kulemewa na mizigo, nami nitawapumzisha.',
       hr: 'Dođite k meni svi koji ste izmoreni i opterećeni i ja ću vas odmoriti.',
       ht: 'Vini jwenn mwen, nou tout ki bouke pote chay lou, m\'a ba nou repo.',
+      la: 'Venite ad me, omnes qui laboratis et onerati estis, et ego reficiam vos.',
     },
   },
   // Jueves (Jn 15, 5)
@@ -266,6 +277,7 @@ export const FALLBACK_WEEKDAY_GOSPELS: DailyGospelVerse[] = [
       sw: 'Mimi ni mzabibu, nanyi ni matawi; akaaye ndani yangu nami ndani yake, huyo huzaa matunda mengi; maana pasipo mimi ninyi hamwezi kufanya neno lo lote.',
       hr: 'Ja sam trs, vi loze. Tko ostaje u meni i ja u njemu, taj donosi mnogo roda. Uistinu, bez mene ne možete učiniti ništa.',
       ht: 'Mwen se pye rezen an, nou se branch yo. Moun ki rete nan mwen, epi mwen nan li, se li k\'ap donnen anpil; paske san mwen, nou pa ka fè anyen.',
+      la: 'Ego sum vitis, vos palmites. Qui manet in me, et ego in eo, hic fert fructum multum, quia sine me nihil potestis facere.',
     },
   },
   // Viernes (Mt 16, 24)
@@ -288,6 +300,7 @@ export const FALLBACK_WEEKDAY_GOSPELS: DailyGospelVerse[] = [
       sw: 'Mtu ye yote akitaka kunifuata, na ajikane mwenyewe, ajitwike msalaba wake, anifuate.',
       hr: 'Hoće li tko za mnom, neka se odrekne samoga sebe, neka uzme svoj križ i neka ide za mnom.',
       ht: 'Si yon moun vle vin disip mwen, se pou l\' bliye tèt li, se pou l\' chaje kwa l\' sou zepòl li, epi swiv mwen.',
+      la: 'Si quis vult post me venire, abneget semetipsum et tollat crucem suam et sequatur me.',
     },
   },
   // Sábado (Lc 14, 11)
@@ -310,6 +323,7 @@ export const FALLBACK_WEEKDAY_GOSPELS: DailyGospelVerse[] = [
       sw: 'Kwa maana kila anayejikweza atashushwa, na anayejishusha atakwezwa.',
       hr: 'Jer svaki koji se uzvisuje, bit će ponižen, a koji se ponizuje, bit će uzvišen.',
       ht: 'Paske tout moun ki vle leve tèt yo, y\'a bese yo; men moun ki bese tèt yo, y\'a leve yo.',
+      la: 'Quia omnis, qui se exaltat, humiliabitur; et, qui se humiliat, exaltabitur.',
     },
   },
 ];
@@ -359,11 +373,12 @@ export function getDailyGospel(date: Date | string = new Date(), locale: string 
   }
 
   const match = DAILY_GOSPELS_CALENDAR[mmDd] || FALLBACK_WEEKDAY_GOSPELS[dayOfWeek] || FALLBACK_WEEKDAY_GOSPELS[0];
-  const langKey = match.verse[locale] ? locale : 'es';
+  const normalizedLocale = locale.toLowerCase().split('-')[0];
+  const langKey = match.verse[normalizedLocale] ? normalizedLocale : 'en';
 
   return {
     citation: match.citation,
-    book: match.book[langKey] || match.book.es,
-    verse: match.verse[langKey] || match.verse.es,
+    book: match.book[langKey] || match.book.en,
+    verse: match.verse[langKey] || match.verse.en,
   };
 }

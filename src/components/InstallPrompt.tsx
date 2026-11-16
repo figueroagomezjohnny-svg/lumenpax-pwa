@@ -340,17 +340,17 @@ export default function InstallPrompt({
   };
 
   const content = (
-    <div className="flex flex-col gap-5 text-[#F4F4F5] animate-in fade-in duration-300">
+    <div className="flex flex-col gap-5 text-[#111113] dark:text-[#F4F4F5] animate-in fade-in duration-300">
       {/* Icono de Cabecera Sacramental */}
       <div className="text-center">
-        <div className="relative inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#27272A] border-2 border-[#D4AF37]/50 shadow-[0_0_30px_rgba(212,175,55,0.25)] mb-3">
+        <div className="relative inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A] border-2 border-[#78530D]/40 dark:border-[#D4AF37]/50 shadow-[0_0_30px_rgba(212,175,55,0.25)] mb-3">
           <div className="absolute inset-0 rounded-2xl bg-[#D4AF37]/10 animate-pulse" />
-          <Flame size={32} className="text-[#D4AF37] relative z-10" />
+          <Flame size={32} className="text-[#78530D] dark:text-[#D4AF37] relative z-10" />
         </div>
-        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#F4F4F5]">
+        <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#111113] dark:text-[#F4F4F5]">
           {t.title}
         </h2>
-        <p className="text-xs sm:text-sm font-serif text-zinc-300 leading-relaxed mt-2 max-w-md mx-auto">
+        <p className="text-xs sm:text-sm font-serif text-[#4A463F] dark:text-zinc-300 leading-relaxed mt-2 max-w-md mx-auto">
           {t.text}
         </p>
       </div>
@@ -358,35 +358,35 @@ export default function InstallPrompt({
       {/* DISPOSITIVO: iOS (Safari) */}
       {isIOS ? (
         <div className="flex flex-col gap-3">
-          <div className="bg-[#27272A] border border-[#D4AF37]/35 rounded-2xl p-4 sm:p-5 shadow-inner">
+          <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-4 sm:p-5 shadow-inner">
             <div className="flex items-center gap-2 mb-3">
               <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
-              <span className="text-xs font-serif uppercase tracking-wider font-bold text-[#E5C158]">
+              <span className="text-xs font-serif uppercase tracking-wider font-bold text-[#78530D] dark:text-[#E5C158]">
                 {t.ios_badge}
               </span>
             </div>
 
-            <p className="font-serif text-xs sm:text-sm text-[#F4F4F5] font-semibold mb-3 leading-relaxed">
+            <p className="font-serif text-xs sm:text-sm text-[#111113] dark:text-[#F4F4F5] font-semibold mb-3 leading-relaxed">
               &laquo;{t.ios_instruction}&raquo;
             </p>
 
-            <div className="space-y-2.5 text-xs font-sans text-zinc-300">
-              <div className="flex items-start gap-2.5 bg-black/30 p-2.5 rounded-xl border border-white/5">
-                <div className="w-6 h-6 rounded-lg bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="space-y-2.5 text-xs font-sans text-[#4A463F] dark:text-zinc-300">
+              <div className="flex items-start gap-2.5 bg-[#FDFBF7] dark:bg-[#18181B] p-2.5 rounded-xl border border-[#D6CFC2] dark:border-zinc-700">
+                <div className="w-6 h-6 rounded-lg bg-[#D4AF37]/20 text-[#78530D] dark:text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
                   <Share size={14} />
                 </div>
                 <span className="leading-snug">{t.ios_step1}</span>
               </div>
 
-              <div className="flex items-start gap-2.5 bg-black/30 p-2.5 rounded-xl border border-white/5">
-                <div className="w-6 h-6 rounded-lg bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start gap-2.5 bg-[#FDFBF7] dark:bg-[#18181B] p-2.5 rounded-xl border border-[#D6CFC2] dark:border-zinc-700">
+                <div className="w-6 h-6 rounded-lg bg-[#D4AF37]/20 text-[#78530D] dark:text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
                   <PlusSquare size={14} />
                 </div>
                 <span className="leading-snug">{t.ios_step2}</span>
               </div>
 
-              <div className="flex items-start gap-2.5 bg-black/30 p-2.5 rounded-xl border border-white/5">
-                <div className="w-6 h-6 rounded-lg bg-[#D4AF37]/20 text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="flex items-start gap-2.5 bg-[#FDFBF7] dark:bg-[#18181B] p-2.5 rounded-xl border border-[#D6CFC2] dark:border-zinc-700">
+                <div className="w-6 h-6 rounded-lg bg-[#D4AF37]/20 text-[#78530D] dark:text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
                   <Check size={14} />
                 </div>
                 <span className="leading-snug">{t.ios_step3}</span>
@@ -399,7 +399,7 @@ export default function InstallPrompt({
             <button
               type="button"
               onClick={onInstallSuccess || onContinueInBrowser}
-              className="w-full bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 font-bold font-serif py-3.5 px-6 rounded-xl transition-all active:scale-95 shadow-[0_4px_24px_rgba(212,175,55,0.4)] text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold font-serif py-3.5 px-6 rounded-xl transition-all active:scale-95 shadow-[0_4px_24px_rgba(212,175,55,0.4)] text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer"
             >
               <Check size={18} strokeWidth={2.5} />
               <span>{t.btn_ready}</span>
@@ -408,7 +408,7 @@ export default function InstallPrompt({
             <button
               type="button"
               onClick={onContinueInBrowser}
-              className="w-full py-2.5 text-xs sm:text-sm text-[#E4E4E7] hover:text-white transition-colors underline-offset-4 hover:underline text-center cursor-pointer"
+              className="w-full py-2.5 text-xs sm:text-sm text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white transition-colors underline-offset-4 hover:underline text-center cursor-pointer"
             >
               {t.btn_continue}
             </button>
@@ -417,11 +417,11 @@ export default function InstallPrompt({
       ) : (
         /* DISPOSITIVO: Android / Desktop / Chrome */
         <div className="flex flex-col gap-3">
-          <div className="bg-[#27272A] border border-[#D4AF37]/30 rounded-2xl p-4 sm:p-5 text-center flex flex-col items-center gap-2">
-            <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center mb-1">
+          <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-4 sm:p-5 text-center flex flex-col items-center gap-2">
+            <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 text-[#78530D] dark:text-[#D4AF37] flex items-center justify-center mb-1">
               <Smartphone size={22} />
             </div>
-            <p className="text-xs sm:text-sm font-serif text-[#E4E4E7] leading-relaxed max-w-sm">
+            <p className="text-xs sm:text-sm font-serif text-[#4A463F] dark:text-[#D4D4D8] leading-relaxed max-w-sm">
               LumenPax se instalará como una aplicación nativa de pleno derecho: acceso instantáneo desde tu pantalla de inicio, modo offline y sin barras de navegación.
             </p>
           </div>
@@ -432,7 +432,7 @@ export default function InstallPrompt({
               type="button"
               onClick={handleInstallClick}
               disabled={isInstalling || installed}
-              className="w-full bg-[#D4AF37] hover:bg-[#C59F2D] text-[#111113] font-bold font-serif py-3.5 px-6 rounded-xl transition-all active:scale-95 shadow-[0_4px_24px_rgba(212,175,55,0.4)] text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-70"
+              className="w-full bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold font-serif py-3.5 px-6 rounded-xl transition-all active:scale-95 shadow-[0_4px_24px_rgba(212,175,55,0.4)] text-sm sm:text-base flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-70"
             >
               <Download size={18} strokeWidth={2.5} />
               <span>{installed ? t.installed_msg : t.btn_install}</span>
@@ -441,7 +441,7 @@ export default function InstallPrompt({
             <button
               type="button"
               onClick={onContinueInBrowser}
-              className="w-full py-2.5 text-xs sm:text-sm text-[#E4E4E7] hover:text-white transition-colors underline-offset-4 hover:underline text-center cursor-pointer"
+              className="w-full py-2.5 text-xs sm:text-sm text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white transition-colors underline-offset-4 hover:underline text-center cursor-pointer"
             >
               {t.btn_continue}
             </button>
@@ -455,7 +455,7 @@ export default function InstallPrompt({
           <button
             type="button"
             onClick={onBack}
-            className="text-xs sm:text-sm text-[#E4E4E7] hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
+            className="text-xs sm:text-sm text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
           >
             <ChevronLeft size={14} />
             <span>{t.back_btn}</span>
@@ -467,7 +467,7 @@ export default function InstallPrompt({
 
   if (showAsCard) {
     return (
-      <div className="bg-[#27272A] border border-[#D4AF37]/35 rounded-3xl p-6 sm:p-8 shadow-2xl max-w-md w-full mx-auto">
+      <div className="bg-[#FDFBF7] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-6 sm:p-8 shadow-2xl max-w-md w-full mx-auto">
         {content}
       </div>
     );

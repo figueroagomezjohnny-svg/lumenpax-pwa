@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Flame, X, Share } from "lucide-react";
+import { safeGetItem, safeSetItem } from "@/lib/safeStorage";
 
 interface DelayedInstallToastProps {
   locale?: string;
@@ -139,15 +140,9 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
       document.referrer.includes("android-app://");
 
     // Condición b: Sesiones >= 3
-    let sessions = 0;
-    let dismissed = false;
-    try {
-      const parsedSessions = parseInt(localStorage.getItem("lumenpax_sessions") || "0", 10);
-      sessions = Number.isFinite(parsedSessions) ? parsedSessions : 0;
-      dismissed = localStorage.getItem("lumenpax_install_dismissed") === "true";
-    } catch {
-      // Safari Private Browsing o storage bloqueado
-    }
+    const parsedSessions = parseInt(safeGetItem("lumenpax_sessions") || "0", 10);
+    const sessions = Number.isFinite(parsedSessions) ? parsedSessions : 0;
+    const dismissed = safeGetItem("lumenpax_install_dismissed") === "true";
 
     // Detectar iOS
     const ua = window.navigator.userAgent || "";
@@ -189,11 +184,7 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
 
   const handleDismiss = () => {
     if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("lumenpax_install_dismissed", "true");
-      } catch {
-        // Storage bloqueado
-      }
+      safeSetItem("lumenpax_install_dismissed", "true");
     }
     setIsVisible(false);
   };
@@ -229,16 +220,16 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
       aria-label="Recordatorio de instalación"
       className="fixed bottom-20 sm:bottom-22 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-lg z-40 pointer-events-auto animate-in fade-in slide-in-from-bottom-3 duration-300"
     >
-      <div className="bg-[#18181B]/95 backdrop-blur-md border border-[#27272A] shadow-[0_8px_32px_rgba(0,0,0,0.6)] rounded-2xl p-3.5 sm:p-4 text-[#F4F4F5] transition-all">
-        <div className="flex items-center gap-3">
+      <div className="bg-[#FDFBF7] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl rounded-2xl p-3.5 sm:p-4 text-[#111113] dark:text-[#F4F4F5] transition-all">
+        <div className="flex items-center justify-between gap-3 w-full">
           {/* Pequeño destello sagrado */}
-          <div className="w-8 h-8 rounded-xl bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center shrink-0">
-            <Flame size={16} className="text-[#D4AF37]" />
+          <div className="w-8 h-8 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+            <Flame size={16} className="text-[#78530D] dark:text-[#D4AF37]" />
           </div>
 
           {/* Mensaje sutil */}
           <div className="flex-1 min-w-0">
-            <p className="text-xs sm:text-sm font-serif text-[#E4E4E7] leading-relaxed">
+            <p className="text-xs sm:text-sm font-serif text-[#4A463F] dark:text-[#D4D4D8] leading-relaxed">
               {t.message}
             </p>
           </div>
@@ -248,7 +239,7 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
             <button
               type="button"
               onClick={handleInstallClick}
-              className="text-[#E5C158] hover:text-[#ebd074] font-serif font-bold text-xs sm:text-sm tracking-wide transition-colors cursor-pointer active:scale-95 whitespace-nowrap"
+              className="text-[#78530D] dark:text-[#E5C158] hover:underline font-serif font-bold text-xs sm:text-sm tracking-wide transition-colors cursor-pointer active:scale-95 whitespace-nowrap"
             >
               {t.btn_install}
             </button>
@@ -258,24 +249,24 @@ export default function DelayedInstallToast({ locale = "es" }: DelayedInstallToa
               onClick={handleDismiss}
               title={t.close_label}
               aria-label={t.close_label}
-              className="text-[#E4E4E7] hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] transition-colors cursor-pointer"
             >
-              <X size={15} />
+              <X size={16} />
             </button>
           </div>
         </div>
 
         {/* Guía interactiva desplegable para iOS Safari */}
         {showIOSGuide && (
-          <div className="mt-3 pt-3 border-t border-white/5 flex items-start gap-2.5 text-xs font-sans text-zinc-300 animate-in fade-in duration-200">
-            <Share size={15} className="text-[#D4AF37] shrink-0 mt-0.5" />
-            <span className="leading-snug text-zinc-300 flex-1">
+          <div className="mt-3 pt-3 border-t border-[#D6CFC2] dark:border-zinc-700 flex items-start gap-2.5 text-xs font-sans text-[#4A463F] dark:text-zinc-300 animate-in fade-in duration-200">
+            <Share size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0 mt-0.5" />
+            <span className="leading-snug flex-1">
               {t.ios_guide}
             </span>
             <button
               type="button"
               onClick={handleDismiss}
-              className="text-xs font-serif font-semibold text-[#D4AF37] hover:underline shrink-0 ml-1 cursor-pointer"
+              className="text-xs font-serif font-semibold text-[#78530D] dark:text-[#E5C158] hover:underline shrink-0 ml-1 cursor-pointer"
             >
               {t.btn_understood}
             </button>

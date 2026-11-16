@@ -5,6 +5,8 @@
  * de oración y las pistas de audio disponibles para el locale activo.
  */
 
+import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
+
 export const SANCTUARY_CACHE_NAME = 'lumenpax-sanctuary-v2.7-i18n-pure';
 
 /** Lista canónica de pistas modulares requeridas por el Santuario */
@@ -88,7 +90,12 @@ export async function saveSanctuaryOffline(
   if (typeof window === 'undefined' || !('caches' in window)) return;
 
   const normLocale = (locale || 'es').toLowerCase().slice(0, 2);
-  const cache = await caches.open(SANCTUARY_CACHE_NAME);
+  let cache: Cache;
+  try {
+    cache = await caches.open(SANCTUARY_CACHE_NAME);
+  } catch {
+    return { success: false, cachedCount: 0, totalCount: 0 };
+  }
 
   // Rutas HTML de rezo, devocionario, intercesión y santoral
   const urls: string[] = [
@@ -133,10 +140,8 @@ export async function saveSanctuaryOffline(
     }
   }
 
-  try {
-    localStorage.setItem(`lumenpax_offline_sanctuary_${normLocale}`, 'true');
-    localStorage.setItem(`lumenpax_offline_sanctuary_ts_${normLocale}`, String(Date.now()));
-  } catch {}
+  safeSetItem(`lumenpax_offline_sanctuary_${normLocale}`, 'true');
+  safeSetItem(`lumenpax_offline_sanctuary_ts_${normLocale}`, String(Date.now()));
 
   return { success: true, cachedCount, totalCount: total };
 }
@@ -149,7 +154,7 @@ export async function checkSanctuaryOffline(locale: string): Promise<boolean> {
   const normLocale = (locale || 'es').toLowerCase().slice(0, 2);
 
   try {
-    const marked = localStorage.getItem(`lumenpax_offline_sanctuary_${normLocale}`) === 'true';
+    const marked = safeGetItem(`lumenpax_offline_sanctuary_${normLocale}`) === 'true';
     const cache = await caches.open(SANCTUARY_CACHE_NAME);
     const match = await cache.match(`/audio/rosario/${normLocale}/ave_maria.mp3`);
     return Boolean(match || marked);

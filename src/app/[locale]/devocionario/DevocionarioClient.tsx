@@ -29,7 +29,9 @@ import {
   getCatechismPrayerData
 } from "@/lib/catechismPrayers";
 import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from "@/lib/audioMap";
-import { markReminderDayCompleted } from "@/lib/PrayerReminders";
+import { markReminderDayCompleted, getReminders } from "@/lib/PrayerReminders";
+import { DEVOTIONAL_STATE_EVENT } from "@/lib/devotionalState";
+import { safeGetItem, safeSetItem } from "@/lib/safeStorage";
 import { useWakeLock } from "@/hooks/useWakeLock";
 import { formatSaintTitle } from "@/lib/saints";
 import { REFUGE_PSALMS, type RefugePsalm } from "@/lib/prayers";
@@ -215,7 +217,7 @@ const YOUTH_ROUTINE_LABELS: Record<string, { tab: string; title: string; subtitl
 };
 
 const DEVOCIONARIO_SPEECH_MAP: Record<string, string[]> = {
-  es: ["es-ES", "es-MX", "es-US", "es"],
+  es: ["es-MX", "es-419", "es-US", "es", "es-ES"],
   en: ["en-US", "en-GB", "en-CA", "en"],
   pt: ["pt-BR", "pt-PT", "pt"],
   it: ["it-IT", "it"],
@@ -699,16 +701,12 @@ export default function DevocionarioClient({
       setConfig(getDevocionarioConfig());
       setAltarDevotions(getActiveAltarDevotions(undefined, locale));
 
-      try {
-        const savedFont = localStorage.getItem("lumenpax_prayer_font_size");
-        if (savedFont !== null) {
-          const parsed = parseInt(savedFont, 10);
-          if (!isNaN(parsed) && parsed >= 0 && parsed <= 3) {
-            setFontSizeLevel(parsed);
-          }
+      const savedFont = safeGetItem("lumenpax_prayer_font_size");
+      if (savedFont !== null) {
+        const parsed = parseInt(savedFont, 10);
+        if (!isNaN(parsed) && parsed >= 0 && parsed <= 3) {
+          setFontSizeLevel(parsed);
         }
-      } catch {
-        // Ignorar fallos de modo incógnito
       }
     });
 
@@ -719,11 +717,13 @@ export default function DevocionarioClient({
 
     window.addEventListener(ALTAR_DEVOTIONS_CHANGED_EVENT, handleUpdate);
     window.addEventListener(ALTAR_RESTORED_EVENT, handleUpdate);
+    window.addEventListener(DEVOTIONAL_STATE_EVENT, handleUpdate);
     window.addEventListener("storage", handleUpdate);
 
     return () => {
       window.removeEventListener(ALTAR_DEVOTIONS_CHANGED_EVENT, handleUpdate);
       window.removeEventListener(ALTAR_RESTORED_EVENT, handleUpdate);
+      window.removeEventListener(DEVOTIONAL_STATE_EVENT, handleUpdate);
       window.removeEventListener("storage", handleUpdate);
     };
   }, [locale]);
@@ -749,7 +749,7 @@ export default function DevocionarioClient({
         setActiveRoutine("youth");
       } else if (turnoQuery === "noche" || turnoQuery === "night") {
         setActiveRoutine("night");
-      } else if (turnoQuery === "manana" || turnoQuery === "morning") {
+      } else if (turnoQuery === "manana" || turnoQuery === "mañana" || turnoQuery === "morning") {
         setActiveRoutine("morning");
       }
     });
@@ -771,9 +771,7 @@ export default function DevocionarioClient({
   const handleFontSizeChange = (delta: number) => {
     setFontSizeLevel((prev) => {
       const next = Math.max(0, Math.min(3, prev + delta));
-      try {
-        localStorage.setItem("lumenpax_prayer_font_size", String(next));
-      } catch {}
+      safeSetItem("lumenpax_prayer_font_size", String(next));
       return next;
     });
   };
@@ -969,7 +967,7 @@ export default function DevocionarioClient({
           utterance.voice = matchedVoice;
           utterance.lang = matchedVoice.lang;
         } else {
-          utterance.lang = targetLangTags[0] || "es-ES";
+          utterance.lang = targetLangTags[0] || "es-MX";
         }
         utterance.onend = () => {
           if (cancelled) return;
@@ -1004,11 +1002,13 @@ export default function DevocionarioClient({
       if (!src) return playTtsFallback();
 
       audio.onerror = () => {
+        if (cancelled) return;
         markAudioMissing(src);
         attempt();
       };
 
       audio.onended = () => {
+        if (cancelled) return;
         if (currentAudioIndex < activePrayers.length - 1) {
           setCurrentAudioIndex((prev) => prev + 1);
         } else {
@@ -1018,10 +1018,17 @@ export default function DevocionarioClient({
 
       audio.src = src;
       audio.play().then(() => {
+        if (cancelled) {
+          audio.pause();
+          return;
+        }
         if ("mediaSession" in navigator) {
-          navigator.mediaSession.playbackState = "playing";
+          try {
+            navigator.mediaSession.playbackState = "playing";
+          } catch {}
         }
       }).catch(() => {
+        if (cancelled) return;
         playTtsFallback();
       });
     };
@@ -1054,8 +1061,20 @@ export default function DevocionarioClient({
           ]
         });
 
-        navigator.mediaSession.setActionHandler("play", () => setIsPlayingAudio(true));
-        navigator.mediaSession.setActionHandler("pause", () => setIsPlayingAudio(false));
+        const safeSet = (action: MediaSessionAction, handler: MediaSessionActionHandler | null) => {
+          try {
+            navigator.mediaSession.setActionHandler(action, handler);
+          } catch {}
+        };
+        safeSet("play", () => setIsPlayingAudio(true));
+        safeSet("pause", () => setIsPlayingAudio(false));
+        safeSet("stop", () => setIsPlayingAudio(false));
+        safeSet("nexttrack", () => {
+          setCurrentAudioIndex((prev) => (prev < activePrayers.length - 1 ? prev + 1 : prev));
+        });
+        safeSet("previoustrack", () => {
+          setCurrentAudioIndex((prev) => (prev > 0 ? prev - 1 : 0));
+        });
       } catch {}
     }
 
@@ -1071,26 +1090,29 @@ export default function DevocionarioClient({
 
   // Limpieza total de audio y MediaSession al desmontar el Devocionario
   useEffect(() => {
+    const audio = audioRef.current;
     return () => {
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();
         } catch {}
       }
-      const audio = audioRef.current;
       if (audio) {
         audio.onended = null;
         audio.onerror = null;
         audio.pause();
         audio.removeAttribute("src");
-        audio.src = "";
+        audio.load();
       }
       if (typeof navigator !== "undefined" && "mediaSession" in navigator) {
         try {
           navigator.mediaSession.metadata = null;
           navigator.mediaSession.playbackState = "none";
-          navigator.mediaSession.setActionHandler("play", null);
-          navigator.mediaSession.setActionHandler("pause", null);
+          (["play", "pause", "stop", "nexttrack", "previoustrack"] as MediaSessionAction[]).forEach((action) => {
+            try {
+              navigator.mediaSession.setActionHandler(action, null);
+            } catch {}
+          });
         } catch {}
       }
     };
@@ -1112,8 +1134,23 @@ export default function DevocionarioClient({
   // Concluir oración
   const handleCompleteDevocionario = () => {
     setIsCompleted(true);
-    const reminderId = activeRoutine === "psalms" ? "devotional_psalms" : isMorning ? "devotional_morning" : "devotional_evening";
+    const reminderId =
+      activeRoutine === "psalms"
+        ? "devotional_psalms"
+        : activeRoutine === "youth"
+        ? "devotional_youth"
+        : activeRoutine === "morning"
+        ? "devotional_morning"
+        : "devotional_evening";
     markReminderDayCompleted(reminderId);
+    if (reminderId === "devotional_morning" || reminderId === "devotional_evening") {
+      getReminders()
+        .filter((r) => r.type === reminderId && r.id !== reminderId)
+        .forEach((r) => markReminderDayCompleted(r.id));
+    }
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent(DEVOTIONAL_STATE_EVENT));
+    }
     setToastMessage(
       activeRoutine === "psalms"
         ? extra.psalmsToast
@@ -1150,7 +1187,7 @@ export default function DevocionarioClient({
 
   return (
     <main className="min-h-[100dvh] supports-[-webkit-touch-callout:none]:min-h-[-webkit-fill-available] flex flex-col w-full bg-[#FDFBF7] dark:bg-[#121214] text-text-main font-sans transition-colors duration-300 pb-36 [-webkit-overflow-scrolling:touch]">
-      <audio ref={audioRef} preload="none" className="hidden" />
+      <audio ref={audioRef} preload="none" playsInline className="hidden" />
 
       {/* ══════════════════════════════════════════════════════════════════
           1. HEADER DESCONGESTIONADO (Regla de Oro: solo Volver/Altar, Conteo y Dropdown)
@@ -1750,34 +1787,34 @@ export default function DevocionarioClient({
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg bg-[#FAF8F5] dark:bg-[#18181B] border border-[#78530D]/35 dark:border-[#D4AF37]/35 rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in zoom-in-95">
-            <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
-              <div className="flex items-center gap-2 text-[#111113] dark:text-[#F4F4F5] font-serif font-bold text-base">
-                <Settings2 size={18} className="text-[#78530D] dark:text-[#D4AF37]" />
+          <div className="w-full max-w-lg bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-5 sm:p-6 shadow-2xl max-h-[85vh] flex flex-col overflow-hidden animate-in zoom-in-95">
+            <div className="flex items-center justify-between gap-3 w-full mb-4 pb-3 border-b border-[#D6CFC2] dark:border-zinc-800">
+              <div className="flex items-center gap-2 text-[#111113] dark:text-[#F4F4F5] font-serif font-bold text-base min-w-0">
+                <Settings2 size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                 <span>{isMorning ? extra.customizeMorningTitle : extra.customizeNightTitle}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setShowConfigModal(false)}
                 aria-label={aDict.close_dialog || "Cerrar ventana"}
-                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
+                className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-serif py-3 leading-relaxed">
+            <p className="text-sm text-[#4A463F] dark:text-[#D4D4D8] font-serif pb-3 leading-relaxed">
               {isMorning ? extra.customizeMorningDesc : extra.customizeNightDesc}
             </p>
 
             <div className="flex-1 overflow-y-auto space-y-4 pr-1">
               {/* Sección Destacada: Mis Devociones del Altar */}
-              <div className="bg-[#FAF8F5] dark:bg-[#27272A] border border-[#78530D]/35 dark:border-[#D4AF37]/40 rounded-2xl p-3.5 space-y-2.5 shadow-sm">
+              <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-3.5 space-y-2.5 shadow-sm">
                 <div className="flex items-center gap-1.5 text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158] uppercase tracking-wide">
                   <span>•</span>
                   <span>{texts.altarDevotionsTitle}</span>
                 </div>
-                <p className="text-sm font-serif text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
+                <p className="text-sm font-serif text-[#4A463F] dark:text-[#D4D4D8] leading-relaxed">
                   {texts.altarDevotionsSubtitle}
                 </p>
 
@@ -1894,11 +1931,11 @@ export default function DevocionarioClient({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-black/10 dark:border-white/10 flex justify-end">
+            <div className="pt-4 border-t border-[#D6CFC2] dark:border-zinc-800 flex justify-end">
               <button
                 type="button"
                 onClick={() => setShowConfigModal(false)}
-                className="px-5 py-2.5 rounded-xl bg-[#D4AF37] text-[#111113] font-serif font-bold text-sm uppercase tracking-wider cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-serif font-semibold text-sm uppercase tracking-wider cursor-pointer transition-colors"
               >
                 {dDict.save_routine || "Guardar Rutina"}
               </button>
@@ -1916,27 +1953,37 @@ export default function DevocionarioClient({
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-sm bg-[#18181B] border border-[#D4AF37]/40 rounded-3xl p-6 shadow-2xl text-center space-y-4 animate-in zoom-in-95">
-            <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] mx-auto">
+          <div className="w-full max-w-sm bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-6 shadow-2xl text-center space-y-4 animate-in zoom-in-95">
+            <div className="flex items-center justify-end w-full -mb-2">
+              <button
+                type="button"
+                onClick={() => setShowAccompaniedModal(false)}
+                aria-label={aDict.close_dialog || "Cerrar"}
+                className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/40 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] mx-auto">
               <Headphones size={24} />
             </div>
-            <h3 className="font-serif font-bold text-lg text-[#F4F4F5]">
+            <h3 className="font-serif font-bold text-lg text-[#111113] dark:text-[#F4F4F5]">
               {dDict.choral_accompanied_mode || "Modo Acompañado Coral"}
             </h3>
-            <p className="text-sm text-[#E4E4E7] font-serif leading-relaxed">
+            <p className="text-sm text-[#4A463F] dark:text-[#D4D4D8] font-serif leading-relaxed">
               {extra.choralModalDesc}
             </p>
             <div className="flex flex-col gap-2 pt-2">
               <Link
                 href={`/${locale}/ajustes`}
-                className="w-full py-2.5 rounded-xl bg-[#D4AF37] text-[#111113] font-serif font-bold text-sm uppercase tracking-wider text-center"
+                className="w-full py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-serif font-semibold text-sm uppercase tracking-wider text-center transition-colors"
               >
                 {dDict.know_custody || "Conocer la Custodia"}
               </Link>
               <button
                 type="button"
                 onClick={() => setShowAccompaniedModal(false)}
-                className="w-full py-2 rounded-xl text-sm text-[#E4E4E7] hover:text-white"
+                className="w-full py-2.5 rounded-xl bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 text-sm font-semibold transition-colors cursor-pointer"
               >
                 {aDict.close_dialog || "Cerrar"}
               </button>

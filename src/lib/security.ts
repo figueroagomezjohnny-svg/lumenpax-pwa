@@ -3,6 +3,8 @@
  * de Grado Producción para LumenPax.
  */
 
+import { safeGetItem, safeSetItem, safeRemoveItem } from '@/lib/safeStorage';
+
 // Regex canónicos
 export const KEY_FORMAT_REGEX = /^[A-Z0-9-]{6,25}$/;
 export const USER_TOKEN_REGEX = /^[a-zA-Z0-9_-]{8,128}$/;
@@ -254,30 +256,15 @@ export function safeJsonParse<T>(json: string | null | undefined, fallback: T): 
  * Helpers seguros para localStorage a prueba de Safari Private Browsing y cuotas excedidas.
  */
 export function safeLocalStorageGet(key: string, fallback: string | null = null): string | null {
-  if (typeof window === 'undefined') return fallback;
-  try {
-    return window.localStorage.getItem(key) ?? fallback;
-  } catch {
-    return fallback;
-  }
+  return safeGetItem(key) ?? fallback;
 }
 
 export function safeLocalStorageSet(key: string, value: string): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    window.localStorage.setItem(key, value);
-    return true;
-  } catch {
-    return false;
-  }
+  return safeSetItem(key, value);
 }
 
 export function safeLocalStorageRemove(key: string): boolean {
   if (typeof window === 'undefined') return false;
-  try {
-    window.localStorage.removeItem(key);
-    return true;
-  } catch {
-    return false;
-  }
+  safeRemoveItem(key);
+  return true;
 }

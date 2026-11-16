@@ -4,10 +4,12 @@ import {
   findSharedKey,
   findCustodianByCreatorToken,
   findCustodianByTokenOrKey,
+  getKeyPrefix,
+  isParishRole,
   normalizeKey,
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
-import { isValidKeyFormat, isValidUserToken } from '@/lib/security';
+import { isValidKeyFormat, isValidUserToken, validateAndSanitizePreferences } from '@/lib/security';
 import {
   getAdminMasterKey,
   createAdminSessionToken,
@@ -83,14 +85,18 @@ export async function POST(request: Request) {
 
       const effectiveKey = custodian?.restoration_key || targetKey || `LUMEN-${Date.now().toString(36).toUpperCase()}`;
       const effectiveRole = custodian?.role || 'custodio';
-      const effectivePrefs = custodian?.preferences_json || body.preferences || null;
+      // Zero-Knowledge: sanitizar preferencias para nunca almacenar ni transmitir nombres privados, intenciones o notas
+      const sanitizedBodyPrefs = body.preferences
+        ? (validateAndSanitizePreferences(body.preferences).sanitized as Record<string, unknown>)
+        : null;
+      const effectivePrefs: Record<string, unknown> | null = custodian?.preferences_json || sanitizedBodyPrefs || null;
 
       const magic = createMagicLink({
         restoration_key: effectiveKey,
         user_token: custodian?.user_token || targetUserToken,
         role: effectiveRole,
         preferences: effectivePrefs,
-        altar_name: body.altar_name || null,
+        altar_name: null,
       });
 
       return NextResponse.json({
@@ -127,9 +133,10 @@ export async function POST(request: Request) {
       return res;
     }
 
-    if (!key || !isValidKeyFormat(key)) {
+    const prefix = getKeyPrefix(key);
+    if (!key || !isValidKeyFormat(key) || !prefix) {
       return NextResponse.json(
-        { ok: false, error: 'Formato de llave inválido. Debe contener entre 6 y 25 caracteres alfanuméricos.' },
+        { ok: false, error: 'Formato de llave inválido. Debe contener entre 6 y 25 caracteres alfanuméricos y un prefijo oficial.' },
         { status: 400 }
       );
     }
@@ -141,10 +148,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // 1. LLAVE PARROQUIAL (PARROQ-)
-    if (key.startsWith('PARROQ-')) {
+    // 1. LLAVE PARROQUIAL / PASTORAL (PARROQ- / PASTOR-)
+    if (prefix === 'PARROQ-' || prefix === 'PASTOR-') {
       const parish = await findCustodianByKey(key);
-      if (!parish || (parish.role !== 'parish' && parish.role !== 'pastoral')) {
+      if (!parish || !isParishRole(parish.role)) {
         return NextResponse.json(
           { ok: false, error: 'Esta llave parroquial no ha sido emitida por los custodios de LumenPax.' },
           { status: 404 }
@@ -164,7 +171,7 @@ export async function POST(request: Request) {
     }
 
     // 2. LLAVE CUSTODIO MAESTRA (LUMEN-)
-    if (key.startsWith('LUMEN-')) {
+    if (prefix === 'LUMEN-') {
       const custodio = await findCustodianByKey(key);
       if (!custodio) {
         return NextResponse.json(
@@ -177,7 +184,7 @@ export async function POST(request: Request) {
         ok: true,
         type: 'master',
         key: custodio.restoration_key,
-        role: (custodio.role === 'parish' || custodio.role === 'pastoral') ? 'parish' : 'custodio',
+        role: isParishRole(custodio.role) ? 'parish' : 'custodio',
         is_active: custodio.is_active,
         max_keys: custodio.max_keys,
         redeemed_keys: custodio.redeemed_keys,
@@ -186,8 +193,32 @@ export async function POST(request: Request) {
       });
     }
 
-    // 3. LLAVE FAMILIAR / COMPARTIDA (LP-)
-    if (key.startsWith('LP-')) {
+    // 3. LLAVE DE KIT DE VIGILIA (VIGIL-)
+    if (prefix === 'VIGIL-') {
+      const vigil = await findCustodianByKey(key);
+      if (!vigil) {
+        return NextResponse.json(
+          { ok: false, error: 'Esta llave de vigilia no existe en el santuario.' },
+          { status: 404 }
+        );
+      }
+
+      return NextResponse.json({
+        ok: true,
+        type: 'master',
+        key: vigil.restoration_key,
+        role: vigil.role || 'vigil',
+        is_active: vigil.is_active,
+        valid_until: vigil.valid_until || null,
+        max_keys: vigil.max_keys,
+        redeemed_keys: vigil.redeemed_keys,
+        user_token: vigil.user_token,
+        preferences: vigil.preferences_json || {},
+      });
+    }
+
+    // 4. LLAVE FAMILIAR / COMPARTIDA (LP-)
+    if (prefix === 'LP-') {
       const shared = await findSharedKey(key);
       if (!shared) {
         return NextResponse.json(

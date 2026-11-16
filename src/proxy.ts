@@ -93,6 +93,22 @@ function getLocale(request: NextRequest): string {
   return DEFAULT_LOCALE;
 }
 
+function applySecurityHeaders(response: NextResponse, pathname: string): NextResponse {
+  response.headers.set('X-Content-Type-Options', 'nosniff');
+  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  response.headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(self), interest-cohort=()');
+
+  const isEmbedRoute = /^\/[a-z]{2}\/embed(\/|$)/.test(pathname);
+  if (isEmbedRoute) {
+    response.headers.delete('X-Frame-Options');
+    response.headers.set('Content-Security-Policy', 'frame-ancestors *');
+  } else {
+    response.headers.set('X-Frame-Options', 'SAMEORIGIN');
+  }
+
+  return response;
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -110,7 +126,7 @@ export function proxy(request: NextRequest) {
 
   // 2. Ignorar endpoints de API y archivos estáticos con extensión
   if (pathname.startsWith('/api') || pathname.includes('.')) {
-    return NextResponse.next();
+    return applySecurityHeaders(NextResponse.next(), pathname);
   }
 
   // 3. Lógica de Enrutamiento e Idiomas (i18n)
@@ -119,7 +135,7 @@ export function proxy(request: NextRequest) {
   );
 
   if (pathnameHasLocale) {
-    return NextResponse.next();
+    return applySecurityHeaders(NextResponse.next(), pathname);
   }
 
   const locale = getLocale(request);
@@ -127,7 +143,7 @@ export function proxy(request: NextRequest) {
   const cleanPath = pathname === '/la' || pathname.startsWith('/la/') ? pathname.slice(3) : pathname;
   request.nextUrl.pathname = `/${locale}${cleanPath}`;
 
-  return NextResponse.redirect(request.nextUrl);
+  return applySecurityHeaders(NextResponse.redirect(request.nextUrl), request.nextUrl.pathname);
 }
 
 // Compatibilidad de exportación para Next.js

@@ -4,12 +4,14 @@ import {
   findCustodianByKey,
   findCustodianByTokenOrKey,
   findSharedKey,
+  getKeyPrefix,
+  isParishRole,
   normalizeKey,
   UNLIMITED_KEYS,
   type CustodianRow,
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
-import { isValidUserToken, sanitizeOrCreateUserToken } from '@/lib/security';
+import { isValidKeyFormat, isValidUserToken, sanitizeOrCreateUserToken } from '@/lib/security';
 
 /**
  * POST /api/keys/status  { key, user_token? }
@@ -36,7 +38,8 @@ export async function POST(request: Request) {
         .from('shared_custodian_keys')
         .update({ last_active_at: new Date().toISOString() })
         .eq('redeemed_by_token', userToken)
-        .eq('is_redeemed', true);
+        .eq('is_redeemed', true)
+        .then(() => {}, () => {});
     }
 
     // Si no se proporcionó llave pero se envía el user_token del dispositivo
@@ -88,20 +91,27 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: false, error: 'Formato de llave inválido.' }, { status: 400 });
     }
 
-    if (key.startsWith('PARROQ-')) {
+    const prefix = getKeyPrefix(key);
+    if (!isValidKeyFormat(key) || !prefix) {
+      return NextResponse.json({ ok: false, error: 'Formato de llave no reconocido.' }, { status: 400 });
+    }
+
+    if (prefix === 'PARROQ-' || prefix === 'PASTOR-') {
       const parish = await findCustodianByKey(key);
-      if (!parish || (parish.role !== 'parish' && parish.role !== 'pastoral')) {
+      if (!parish || !isParishRole(parish.role)) {
         // Si no está en tabla custodians, verificar si está en shared_custodian_keys
-        const sharedParish = await findSharedKey(key);
-        if (sharedParish) {
-          return NextResponse.json({
-            ok: true,
-            key: sharedParish.key_code,
-            role: 'parish',
-            max_keys: UNLIMITED_KEYS,
-            redeemed_keys: 0,
-            is_unlimited: true,
-          });
+        if (prefix === 'PARROQ-') {
+          const sharedParish = await findSharedKey(key);
+          if (sharedParish) {
+            return NextResponse.json({
+              ok: true,
+              key: sharedParish.key_code,
+              role: 'parish',
+              max_keys: UNLIMITED_KEYS,
+              redeemed_keys: 0,
+              is_unlimited: true,
+            });
+          }
         }
 
         return NextResponse.json(
@@ -121,7 +131,7 @@ export async function POST(request: Request) {
       });
     }
 
-    if (key.startsWith('LUMEN-')) {
+    if (prefix === 'LUMEN-') {
       let custodio = await findCustodianByKey(key);
       if (!custodio) {
         const effectiveToken = sanitizeOrCreateUserToken(body.user_token);
@@ -144,7 +154,7 @@ export async function POST(request: Request) {
       return NextResponse.json({
         ok: true,
         key: custodio.restoration_key,
-        role: (custodio.role === 'parish' || custodio.role === 'pastoral') ? 'parish' : 'custodio',
+        role: isParishRole(custodio.role) ? 'parish' : 'custodio',
         max_keys: UNLIMITED_KEYS,
         redeemed_keys: custodio.redeemed_keys || 0,
         is_unlimited: true,
@@ -152,7 +162,27 @@ export async function POST(request: Request) {
       });
     }
 
-    if (key.startsWith('LP-')) {
+    if (prefix === 'VIGIL-') {
+      const vigil = await findCustodianByKey(key);
+      if (!vigil) {
+        return NextResponse.json(
+          { ok: false, error: 'Esta llave de vigilia no ha sido emitida por los custodios de LumenPax.' },
+          { status: 404 }
+        );
+      }
+
+      return NextResponse.json({
+        ok: true,
+        key: vigil.restoration_key,
+        role: vigil.role || 'vigil',
+        max_keys: vigil.max_keys ?? 0,
+        redeemed_keys: vigil.redeemed_keys || 0,
+        is_unlimited: true,
+        valid_until: vigil.valid_until || null,
+      });
+    }
+
+    if (prefix === 'LP-') {
       const shared = await findSharedKey(key);
       if (!shared || !shared.is_redeemed) {
         return NextResponse.json(
@@ -164,7 +194,8 @@ export async function POST(request: Request) {
       void supabaseAdmin
         .from('shared_custodian_keys')
         .update({ last_active_at: new Date().toISOString() })
-        .eq('id', shared.id);
+        .eq('id', shared.id)
+        .then(() => {}, () => {});
 
       return NextResponse.json({
         ok: true,

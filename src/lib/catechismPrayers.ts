@@ -128,6 +128,13 @@ export const CATECHISM_CATEGORY_LABELS: Record<string, CatechismCategoryLabels> 
     "eveningTitle": "Lapriyè Aswè (Solèy Kouche)",
     "anytimeTitle": "Lapriyè pou Tout Moman",
     "youthTitle": "Pastoral Jèn yo ak Lavi Etidyan"
+  },
+  "la": {
+    "catechismTitle": "Duodecim Orationes Fundamenta Catechismi",
+    "morningTitle": "Orationes Matutinae (Aurora)",
+    "eveningTitle": "Orationes Vespertinae (Occasus)",
+    "anytimeTitle": "Orationes pro Omni Tempore",
+    "youthTitle": "Pastoralis Iuventutis et Vita Studiosorum"
   }
 };
 
@@ -1562,7 +1569,7 @@ export const YOUTH_PASTORAL_PRAYERS: CatechismPrayer[] = [
 ];
 
 export function getCatechismCategoryLabels(locale: string = 'es'): CatechismCategoryLabels {
-  return CATECHISM_CATEGORY_LABELS[locale] || CATECHISM_CATEGORY_LABELS.es;
+  return CATECHISM_CATEGORY_LABELS[locale] || CATECHISM_CATEGORY_LABELS.en;
 }
 
 export function getCatechismPrayers(): CatechismPrayer[] {
@@ -1583,5 +1590,5 @@ export function getCatechismPrayerData(id: string, locale: string = 'es', useLat
   if (useLatin && prayer.translations.la) {
     return prayer.translations.la;
   }
-  return prayer.translations[locale] || prayer.translations.es || prayer.translations.la;
+  return prayer.translations[locale] || prayer.translations.en || prayer.translations.la;
 }

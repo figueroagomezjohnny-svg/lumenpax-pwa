@@ -13,7 +13,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex h-12 items-center justify-center rounded-lg bg-black/40 p-1 text-[#E4E4E7] border border-white/5",
+      "inline-flex min-h-12 h-auto items-center justify-center rounded-lg bg-[#F3EFE6] dark:bg-black/40 p-1 text-[#3F3F46] dark:text-[#E4E4E7] border border-black/10 dark:border-white/10",
       className
     )}
     {...props}
@@ -28,7 +28,7 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      "inline-flex items-center justify-center whitespace-nowrap rounded-md px-4 py-2.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-[#1a1a1c] data-[state=active]:text-[#D4AF37] data-[state=active]:shadow-sm data-[state=active]:border data-[state=active]:border-[#D4AF37]/30",
+      "inline-flex min-w-0 items-center justify-center whitespace-normal text-center leading-snug break-words lining-nums tabular-nums rounded-md px-3 sm:px-4 py-2.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158] focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-[#FDFBF7] dark:data-[state=active]:bg-[#1a1a1c] data-[state=active]:text-[#78530D] dark:data-[state=active]:text-[#E5C158] data-[state=active]:shadow-sm data-[state=active]:border data-[state=active]:border-[#78530D]/30 dark:data-[state=active]:border-[#D4AF37]/30",
       className
     )}
     {...props}
@@ -43,7 +43,7 @@ const TabsContent = React.forwardRef<
   <TabsPrimitive.Content
     ref={ref}
     className={cn(
-      "mt-4 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+      "mt-4 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158] focus-visible:ring-offset-2",
       className
     )}
     {...props}

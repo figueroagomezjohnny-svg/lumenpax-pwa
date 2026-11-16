@@ -5,6 +5,7 @@
  */
 
 import { supabase } from '@/lib/supabase/client';
+import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
 
 export type ReminderType = 
   | 'novena' 
@@ -32,6 +33,79 @@ export interface PrayerReminder {
 
 export const REMINDERS_STORAGE_KEY = 'lumenpax_reminders';
 export const REMINDERS_CHANGED_EVENT = 'lumenpax_reminders_changed';
+const DEVOTIONAL_STATE_CHANGED_EVENT = 'lumenpax:state-updated';
+
+const OUTER_QUOTE_PAIRS: ReadonlyArray<readonly [string, string]> = [
+  ['"', '"'],
+  ["'", "'"],
+  ['«', '»'],
+  ['“', '”'],
+  ['„', '“'],
+  ['‹', '›'],
+  ['‘', '’'],
+];
+
+function stripOuterQuotes(value: string): string {
+  let s = value.trim();
+  let changed = true;
+  while (changed && s.length > 0) {
+    changed = false;
+    for (const [open, close] of OUTER_QUOTE_PAIRS) {
+      if (s.length >= open.length + close.length && s.startsWith(open) && s.endsWith(close)) {
+        s = s.slice(open.length, s.length - close.length).trim();
+        changed = true;
+        break;
+      }
+    }
+    if (!changed && s.length > 0 && /^["'«»“”„‹›‘’]$/.test(s[0])) {
+      s = s.slice(1).trim();
+      changed = true;
+    }
+    if (!changed && s.length > 0 && /^["'«»“”„‹›‘’]$/.test(s[s.length - 1])) {
+      s = s.slice(0, -1).trim();
+      changed = true;
+    }
+  }
+  return s;
+}
+
+function sanitizeReminderTitle(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  let s = stripOuterQuotes(raw.replace(/\s+/g, ' '));
+  const prefixRegex = /^(?:novena|neuvaine|nowenna|novene|nobena|devetnica|tuần\s+cửu\s+nhật|novèn|nevenn|9일\s*기도|നൊവേന)\s*:\s*/i;
+  while (prefixRegex.test(s)) {
+    s = stripOuterQuotes(s.replace(prefixRegex, '').replace(/\s+/g, ' '));
+  }
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+function normalizeReminder(raw: unknown): PrayerReminder | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = raw as Partial<PrayerReminder>;
+  if (!r.id || !r.type) return null;
+
+  const isNineDay = r.type === 'novena' || r.type === 'candle';
+  const totalDays = isNineDay
+    ? 9
+    : (typeof r.totalDays === 'number' ? r.totalDays : 1);
+
+  return {
+    id: String(r.id),
+    type: r.type,
+    title: sanitizeReminderTitle(r.title ?? ''),
+    time: typeof r.time === 'string' && r.time ? r.time : '09:00',
+    startDate: typeof r.startDate === 'string' && r.startDate ? r.startDate : getTodayDateString(),
+    totalDays,
+    completedDays: Array.isArray(r.completedDays)
+      ? Array.from(new Set(r.completedDays.filter((d): d is string => typeof d === 'string')))
+      : [],
+    enabled: Boolean(r.enabled),
+    ...(r.intention !== undefined ? { intention: sanitizeReminderTitle(r.intention) } : {}),
+    ...(r.referenceId !== undefined ? { referenceId: r.referenceId } : {}),
+    ...(r.lastNotifiedDate !== undefined ? { lastNotifiedDate: r.lastNotifiedDate } : {}),
+    createdAt: typeof r.createdAt === 'number' ? r.createdAt : Date.now(),
+  };
+}
 
 export function getTodayDateString(): string {
   const now = new Date();
@@ -57,11 +131,12 @@ export interface DayProgress {
 
 export function calculateReminderProgress(reminder: PrayerReminder, todayStr?: string): DayProgress {
   const today = todayStr || getTodayDateString();
-  const isCompletedToday = reminder.completedDays.includes(today);
+  const uniqueCompletedDays = Array.from(new Set(reminder.completedDays));
+  const isCompletedToday = uniqueCompletedDays.includes(today);
 
   if (reminder.type === 'novena' || reminder.type === 'candle') {
-    const totalDays = reminder.totalDays > 0 ? reminder.totalDays : 9;
-    const completedCount = reminder.completedDays.length;
+    const totalDays = 9;
+    const completedCount = uniqueCompletedDays.length;
     const isExpired = completedCount >= totalDays;
     const currentDay = isExpired 
       ? totalDays 
@@ -76,7 +151,7 @@ export function calculateReminderProgress(reminder: PrayerReminder, todayStr?: s
   }
 
   if (reminder.type === 'rosary') {
-    const isExpired = reminder.completedDays.length >= 1;
+    const isExpired = uniqueCompletedDays.length >= 1;
     return {
       currentDay: 1,
       totalDays: 1,
@@ -86,7 +161,7 @@ export function calculateReminderProgress(reminder: PrayerReminder, todayStr?: s
   }
 
   if (reminder.type === 'patron_feast_prior' || reminder.type === 'patron_feast_day') {
-    const isCompleted = reminder.completedDays.includes(today) || !reminder.enabled;
+    const isCompleted = uniqueCompletedDays.includes(today) || !reminder.enabled;
     return {
       currentDay: 1,
       totalDays: 1,
@@ -107,10 +182,13 @@ export function calculateReminderProgress(reminder: PrayerReminder, todayStr?: s
 export function getReminders(): PrayerReminder[] {
   if (typeof window === 'undefined') return [];
   try {
-    const raw = localStorage.getItem(REMINDERS_STORAGE_KEY);
+    const raw = safeGetItem(REMINDERS_STORAGE_KEY);
     if (!raw) return [];
     const list = JSON.parse(raw);
-    return Array.isArray(list) ? list : [];
+    if (!Array.isArray(list)) return [];
+    return list
+      .map(normalizeReminder)
+      .filter((r): r is PrayerReminder => r !== null);
   } catch (err) {
     console.warn('[PrayerReminders] Error leyendo recordatorios:', err);
     return [];
@@ -120,8 +198,12 @@ export function getReminders(): PrayerReminder[] {
 export function saveReminders(reminders: PrayerReminder[]): void {
   if (typeof window === 'undefined') return;
   try {
-    localStorage.setItem(REMINDERS_STORAGE_KEY, JSON.stringify(reminders));
-    window.dispatchEvent(new CustomEvent(REMINDERS_CHANGED_EVENT, { detail: reminders }));
+    const normalized = reminders
+      .map(normalizeReminder)
+      .filter((r): r is PrayerReminder => r !== null);
+    safeSetItem(REMINDERS_STORAGE_KEY, JSON.stringify(normalized));
+    window.dispatchEvent(new CustomEvent(REMINDERS_CHANGED_EVENT, { detail: normalized }));
+    window.dispatchEvent(new CustomEvent(DEVOTIONAL_STATE_CHANGED_EVENT));
   } catch (err) {
     console.warn('[PrayerReminders] Error guardando recordatorios:', err);
   }
@@ -131,9 +213,16 @@ export function addOrUpdateReminder(data: Omit<PrayerReminder, 'createdAt'> & { 
   const current = getReminders();
   const index = current.findIndex(r => r.id === data.id);
   const now = Date.now();
+  const normalizedTotalDays =
+    data.type === 'novena' || data.type === 'candle'
+      ? 9
+      : data.totalDays;
 
   const reminder: PrayerReminder = {
     ...data,
+    title: sanitizeReminderTitle(data.title),
+    ...(data.intention !== undefined ? { intention: sanitizeReminderTitle(data.intention) } : {}),
+    totalDays: normalizedTotalDays,
     createdAt: data.createdAt || (index >= 0 ? current[index].createdAt : now),
     completedDays: data.completedDays || (index >= 0 ? current[index].completedDays : [])
   };
@@ -191,7 +280,8 @@ export function markReminderDayCompleted(id: string, dateStr?: string): void {
       
       // Auto-expiración para novenas y cirios si se alcanzan los 9 días
       let isEnabled = r.enabled;
-      if ((r.type === 'novena' || r.type === 'candle') && newCompleted.length >= (r.totalDays || 9)) {
+      const expectedTotalDays = (r.type === 'novena' || r.type === 'candle') ? 9 : (r.totalDays > 1 ? r.totalDays : 1);
+      if ((r.type === 'novena' || r.type === 'candle') && newCompleted.length >= expectedTotalDays) {
         isEnabled = false;
       }
 
@@ -768,7 +858,7 @@ export async function checkAndTriggerDueReminders(locale: string = 'es'): Promis
       switch (r.type) {
         case 'novena':
           notifPayload = msgs.novena(progress.currentDay, progress.totalDays, r.title);
-          targetUrl = `/${locale}/novena`;
+          targetUrl = `/${locale}/novena?step=prayer`;
           break;
         case 'candle':
           notifPayload = msgs.candle(progress.currentDay, progress.totalDays, r.title);
@@ -878,7 +968,7 @@ export function schedulePatronFeastReminders(
 
   try {
     const parseStorageItem = (key: string): { id?: string; title?: string } | null => {
-      const raw = localStorage.getItem(key);
+      const raw = safeGetItem(key);
       if (!raw) return null;
       try {
         const parsed = JSON.parse(raw);

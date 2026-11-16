@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 export interface LiturgicalImageProps {
   src?: string | null;
@@ -33,38 +33,30 @@ export default function LiturgicalImage({
 
   const defaultFallback = fallbackSrc || (isMarian ? '/images/marian_default.jpg' : '/images/saint_default.jpg');
 
-  const [imgSrc, setImgSrc] = useState<string>(src && src.trim().length > 0 ? src : defaultFallback);
-  const [hasError, setHasError] = useState(false);
+  const primarySrc = src && src.trim().length > 0 ? src : defaultFallback;
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const hasError = failedSrc === primarySrc;
+  const activeSrc = hasError ? defaultFallback : primarySrc;
 
-  useEffect(() => {
-    if (src && src.trim().length > 0) {
-      setImgSrc(src);
-      setHasError(false);
-    } else {
-      setImgSrc(defaultFallback);
-      setHasError(false);
-    }
-  }, [src, defaultFallback]);
-
-  // Blindaje visual: elimina preventivamente cualquier clase de filtro destructivo
+  // Blindaje visual: elimina preventivamente cualquier clase de filtro destructivo (incl. variantes con prefijo)
   const pureColorClassName = className
-    .replace(/\bgrayscale(-[0-9]+)?\b/g, '')
-    .replace(/\bcontrast-[0-9]+\b/g, '')
+    .replace(/(?:^|\s)(?:[a-z0-9-]+:)*(?:grayscale(?:-[0-9]+|-\[[^\]]+\])?|sepia|saturate-0|contrast-[0-9]+)(?=\s|$)/gi, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 
   return (
     <div className={`relative w-full h-full overflow-hidden ${containerClassName}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        key={imgSrc}
-        src={hasError ? defaultFallback : imgSrc}
+        key={activeSrc}
+        src={activeSrc}
         alt={alt}
         className={`object-cover object-top w-full h-full transition-transform duration-700 ${pureColorClassName}`}
+        style={{ filter: 'none' }}
         loading={priority ? 'eager' : 'lazy'}
         onError={() => {
           if (!hasError) {
-            setHasError(true);
-            setImgSrc(defaultFallback);
+            setFailedSrc(primarySrc);
           }
         }}
       />

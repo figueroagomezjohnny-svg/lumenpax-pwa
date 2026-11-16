@@ -367,6 +367,125 @@ const INVOCATIONS: Record<string, string> = {
   la: 'Ora pro nobis',
 };
 
+const FOOTER_TAGLINES: Record<string, string> = {
+  es: 'Altar Digital Católico',
+  en: 'Catholic Digital Altar',
+  pt: 'Altar Digital Católico',
+  it: 'Altare Digitale Cattolico',
+  fr: 'Autel Numérique Catholique',
+  pl: 'Katolicki Ołtarz Cyfrowy',
+  de: 'Katholischer Digitaler Altar',
+  tl: 'Katolikong Digital na Altar',
+  ml: 'കത്തോലിക്കാ ഡിജിറ്റൽ ബലിപീഠം',
+  id: 'Altar Digital Katolik',
+  vi: 'Bàn Thờ Công Giáo Kỹ Thuật Số',
+  ko: '가톨릭 디지털 제대',
+  sw: 'Altare ya Kidijitali ya Kikatoliki',
+  hr: 'Katolički Digitalni Oltar',
+  ht: 'Lotèl Dijital Katolik',
+  la: 'Altare Digitale Catholicum',
+};
+
+const CUSTOM_SUBTITLES: Record<string, string> = {
+  es: 'Altar Litúrgico Digital',
+  en: 'Digital Liturgical Altar',
+  pt: 'Altar Litúrgico Digital',
+  it: 'Altare Liturgico Digitale',
+  fr: 'Autel Liturgique Numérique',
+  pl: 'Cyfrowy Ołtarz Liturgiczny',
+  de: 'Digitaler Liturgischer Altar',
+  tl: 'Digital na Altar ng Liturhiya',
+  ml: 'ഡിജിറ്റൽ ആരാധനാക്രമ ബലിപീഠം',
+  id: 'Altar Liturgi Digital',
+  vi: 'Bàn Thờ Phụng Vụ Kỹ Thuật Số',
+  ko: '디지털 전례 제대',
+  sw: 'Altare ya Kiliturujia ya Kidijitali',
+  hr: 'Digitalni Liturgijski Oltar',
+  ht: 'Lotèl Litijik Dijital',
+  la: 'Altare Liturgicum Digitale',
+};
+
+const CUSTOM_PATRONAGES: Record<string, string> = {
+  es: 'Comunión de Oración',
+  en: 'Communion of Prayer',
+  pt: 'Comunhão de Oração',
+  it: 'Comunione di Preghiera',
+  fr: 'Communion de Prière',
+  pl: 'Wspólnota Modlitwy',
+  de: 'Gebetsgemeinschaft',
+  tl: 'Pakikiisa sa Panalangin',
+  ml: 'പ്രാർത്ഥനാ കൂട്ടായ്മ',
+  id: 'Persekutuan Doa',
+  vi: 'Hiệp Thông Cầu Nguyện',
+  ko: '기도의 친교',
+  sw: 'Ushirika wa Sala',
+  hr: 'Zajedništvo Molitve',
+  ht: 'Kominote Lapriyè',
+  la: 'Communio Orationis',
+};
+
+type ScriptProfile = 'ml' | 'ko' | 'vi' | 'de' | 'latin';
+
+function detectScriptProfile(text: string, locale: string): ScriptProfile {
+  if (locale === 'ml' || /[\u0D00-\u0D7F]/.test(text)) return 'ml';
+  if (locale === 'ko' || /[\uAC00-\uD7AF\u1100-\u11FF]/.test(text)) return 'ko';
+  if (locale === 'vi' || /[\u1EA0-\u1EF9]/.test(text)) return 'vi';
+  if (locale === 'de') return 'de';
+  return 'latin';
+}
+
+function getLineHeightForScript(profile: ScriptProfile, base: number): number {
+  if (profile === 'ml') return Math.max(base, 1.42);
+  if (profile === 'vi') return Math.max(base, 1.38);
+  if (profile === 'ko') return Math.max(base, 1.36);
+  return base;
+}
+
+function getResponsiveTitleMetrics(
+  title: string,
+  baseSize: number,
+  width: number,
+  locale: string
+): { fontSize: number; lineHeight: number } {
+  const profile = detectScriptProfile(title, locale);
+  let fontSize = baseSize;
+
+  if (title.length > 75) {
+    fontSize = Math.round(baseSize * 0.62);
+  } else if (title.length > 52) {
+    fontSize = Math.round(baseSize * 0.72);
+  } else if (title.length > 34) {
+    fontSize = Math.round(baseSize * 0.84);
+  }
+
+  if (profile === 'ml') {
+    fontSize = Math.round(fontSize * 0.82);
+  } else if (profile === 'ko') {
+    fontSize = Math.round(fontSize * 0.88);
+  } else if (profile === 'vi') {
+    fontSize = Math.round(fontSize * 0.9);
+  } else if (profile === 'de') {
+    fontSize = Math.round(fontSize * 0.92);
+  }
+
+  const longestWord = title
+    .trim()
+    .split(/\s+/)
+    .reduce((max, word) => Math.max(max, word.length), 0);
+
+  if (longestWord > 11) {
+    const availableWidth = Math.max(520, width - 220);
+    const charWidthFactor = profile === 'ml' || profile === 'ko' ? 0.86 : 0.6;
+    const maxFitting = Math.floor(availableWidth / (longestWord * charWidthFactor));
+    fontSize = Math.min(fontSize, maxFitting);
+  }
+
+  return {
+    fontSize: Math.max(32, fontSize),
+    lineHeight: getLineHeightForScript(profile, 1.12),
+  };
+}
+
 function clipText(text: string, max: number): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
@@ -428,6 +547,8 @@ interface DescargableElementProps {
   bgDataUrl: string | null;
   saint: SaintRecord;
   invocation: string;
+  footerTagline: string;
+  locale: string;
   clippedBody: string;
   isMarian: boolean;
   activeTitle: string;
@@ -438,12 +559,19 @@ function buildDescargableElement({
   bgDataUrl,
   saint,
   invocation,
+  footerTagline,
+  locale,
   clippedBody,
   isMarian,
   activeTitle,
 }: DescargableElementProps) {
   const dateLabel = saint.formattedDate || saint.feast_date;
   const isLockscreenHd = Boolean(fmt.isLockscreenHd);
+  const titleMetrics = getResponsiveTitleMetrics(activeTitle, fmt.titleSize, fmt.width, locale);
+  const dateProfile = detectScriptProfile(dateLabel, locale);
+  const bodyProfile = detectScriptProfile(clippedBody, locale);
+  const invocationProfile = detectScriptProfile(invocation, locale);
+  const footerProfile = detectScriptProfile(footerTagline, locale);
 
   return (
     <div
@@ -455,7 +583,7 @@ function buildDescargableElement({
         backgroundColor: '#121214',
         backgroundImage:
           'radial-gradient(circle at 50% 35%, rgba(212,175,55,0.18), rgba(18,18,20,1) 75%)',
-        fontFamily: 'Cormorant Garamond, Cinzel, serif',
+        fontFamily: 'Cormorant Garamond, Cinzel, sans-serif, serif',
         overflow: 'hidden',
       }}
     >
@@ -658,11 +786,15 @@ function buildDescargableElement({
         <div
           style={{
             display: 'flex',
+            justifyContent: 'center',
             color: '#F4F4F5',
-            fontSize: fmt.titleSize,
+            fontSize: titleMetrics.fontSize,
             fontWeight: 600,
-            lineHeight: 1.08,
+            lineHeight: titleMetrics.lineHeight,
             marginBottom: 12,
+            maxWidth: '100%',
+            wordBreak: 'break-word',
+            overflowWrap: 'break-word',
             textShadow: '0 4px 20px rgba(0,0,0,0.8)',
           }}
         >
@@ -673,11 +805,16 @@ function buildDescargableElement({
         <div
           style={{
             display: 'flex',
+            justifyContent: 'center',
             color: '#D4AF37',
-            fontSize: fmt.dateSize,
-            letterSpacing: 6,
-            textTransform: 'uppercase',
+            fontSize: dateProfile === 'ml' ? Math.round(fmt.dateSize * 0.85) : fmt.dateSize,
+            lineHeight: getLineHeightForScript(dateProfile, 1.3),
+            letterSpacing: dateProfile === 'ml' || dateProfile === 'ko' ? 0 : dateProfile === 'vi' ? 1 : 6,
+            textTransform: dateProfile === 'ml' || dateProfile === 'ko' ? 'none' : 'uppercase',
             marginBottom: isLockscreenHd ? 28 : 22,
+            maxWidth: '100%',
+            wordBreak: 'break-word',
+            overflowWrap: 'break-word',
             fontWeight: 600,
           }}
         >
@@ -689,12 +826,15 @@ function buildDescargableElement({
           <div
             style={{
               display: 'flex',
+              justifyContent: 'center',
               color: '#F4F4F5',
-              fontSize: fmt.bodySize,
-              fontStyle: 'italic',
-              lineHeight: 1.45,
+              fontSize: bodyProfile === 'ml' ? Math.round(fmt.bodySize * 0.86) : fmt.bodySize,
+              fontStyle: bodyProfile === 'ml' || bodyProfile === 'ko' ? 'normal' : 'italic',
+              lineHeight: getLineHeightForScript(bodyProfile, 1.45),
               opacity: 0.94,
               maxWidth: '92%',
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word',
               textShadow: '0 2px 10px rgba(0,0,0,0.9)',
             }}
           >
@@ -706,11 +846,16 @@ function buildDescargableElement({
         <div
           style={{
             display: 'flex',
+            justifyContent: 'center',
             marginTop: isLockscreenHd ? 32 : 24,
             color: '#D4AF37',
-            fontSize: 34,
+            fontSize: invocationProfile === 'ml' ? 28 : invocationProfile === 'ko' ? 30 : 34,
+            lineHeight: getLineHeightForScript(invocationProfile, 1.3),
             fontWeight: 600,
-            letterSpacing: 3,
+            letterSpacing: invocationProfile === 'ml' || invocationProfile === 'ko' ? 0 : invocationProfile === 'vi' ? 0.5 : 3,
+            maxWidth: '100%',
+            wordBreak: 'break-word',
+            overflowWrap: 'break-word',
             textShadow: '0 0 15px rgba(212,175,55,0.4)',
           }}
         >
@@ -725,9 +870,10 @@ function buildDescargableElement({
             justifyContent: 'center',
             marginTop: isLockscreenHd ? 28 : 20,
             gap: 12,
+            maxWidth: '100%',
           }}
         >
-          <div style={{ width: 36, height: 1, backgroundColor: 'rgba(212,175,55,0.5)' }} />
+          <div style={{ width: 36, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
           <span
             style={{
               color: '#D4AF37',
@@ -744,15 +890,18 @@ function buildDescargableElement({
           <span
             style={{
               color: '#A1A1AA',
-              fontSize: 16,
-              letterSpacing: 3,
-              textTransform: 'uppercase',
+              fontSize: footerProfile === 'ml' ? 14 : 16,
+              lineHeight: getLineHeightForScript(footerProfile, 1.3),
+              letterSpacing: footerProfile === 'ml' || footerProfile === 'ko' ? 0 : footerProfile === 'vi' ? 0.5 : 3,
+              textTransform: footerProfile === 'ml' || footerProfile === 'ko' ? 'none' : 'uppercase',
               opacity: 0.88,
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word',
             }}
           >
-            Altar Digital Católico
+            {footerTagline}
           </span>
-          <div style={{ width: 36, height: 1, backgroundColor: 'rgba(212,175,55,0.5)' }} />
+          <div style={{ width: 36, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
         </div>
       </div>
     </div>
@@ -770,8 +919,13 @@ export async function GET(request: Request) {
       tzParam || request.headers.get('x-vercel-ip-timezone'),
       request.headers.get('x-vercel-ip-country')
     );
-    const rawLocale = (searchParams.get('locale') || 'es').toLowerCase();
-    const locale = (ALL_OG_LOCALES as readonly string[]).includes(rawLocale) ? rawLocale : 'es';
+    const rawLocaleParam = searchParams.get('locale');
+    const normalizedLocale = (rawLocaleParam || 'es').toLowerCase().split('-')[0];
+    const locale = (ALL_OG_LOCALES as readonly string[]).includes(normalizedLocale)
+      ? normalizedLocale
+      : rawLocaleParam
+        ? 'en'
+        : 'es';
 
     const rawFormat = (
       searchParams.get('format') ||
@@ -826,10 +980,10 @@ export async function GET(request: Request) {
         canonical_name: customTitle,
         title: customTitle,
         feast_date: dateParam || getUserLocalDate(userTimezone).mmdd,
-        formattedDate: customSubtitle || 'Altar Litúrgico Digital',
+        formattedDate: customSubtitle || CUSTOM_SUBTITLES[locale] || CUSTOM_SUBTITLES.en,
         prayer: customText || '',
         biography: customText || '',
-        patronage: customSubtitle || 'Comunión de Oración',
+        patronage: customSubtitle || CUSTOM_PATRONAGES[locale] || CUSTOM_PATRONAGES.en,
         image_url: searchParams.get('image_url') || '',
         category: 'Intención',
         saints_translations: [],
@@ -854,7 +1008,7 @@ export async function GET(request: Request) {
     }
 
     // 3. Soporte para Latín ('la') o idioma litúrgico activo
-    const targetLocale = (searchParams.get('lang') || locale).toLowerCase();
+    const targetLocale = (searchParams.get('lang') || locale).toLowerCase().split('-')[0];
     let bodyText = '';
     let activeTitle = saint.title;
 
@@ -877,10 +1031,9 @@ export async function GET(request: Request) {
     }
 
     const clippedBody = clipText(bodyText, isMinimal ? 240 : fmt.maxChars);
-    const invocation =
-      targetLocale === 'la'
-        ? INVOCATIONS.la
-        : INVOCATIONS[locale] || INVOCATIONS.es;
+    const activeLocale = targetLocale === 'la' ? 'la' : locale;
+    const invocation = INVOCATIONS[activeLocale] || INVOCATIONS.en;
+    const footerTagline = FOOTER_TAGLINES[activeLocale] || FOOTER_TAGLINES.en;
 
     const isMarian =
       saint.category === 'mariana' ||
@@ -898,6 +1051,8 @@ export async function GET(request: Request) {
       bgDataUrl,
       saint,
       invocation,
+      footerTagline,
+      locale: activeLocale,
       clippedBody,
       isMarian,
       activeTitle,

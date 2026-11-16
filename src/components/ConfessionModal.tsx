@@ -53,40 +53,45 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
     >
       <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#1C1917] dark:text-[#F4F4F5] border-t md:border border-[#D4AF37]/35 rounded-t-3xl md:rounded-2xl w-full max-w-2xl md:mx-auto shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-0 md:zoom-in-95 duration-200">
+      <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border-t md:border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-t-3xl md:rounded-2xl w-full max-w-2xl md:mx-auto shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-0 md:zoom-in-95 duration-200">
         {/* Cabecera Litúrgica */}
-        <div className="p-5 sm:p-6 border-b border-[#E5DFD3] dark:border-[#27272A] relative bg-[#F3EFE6]/60 dark:bg-[#202024]/60">
-          <button
-            onClick={onClose}
-            className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center cursor-pointer transition-colors"
-            aria-label={cDict.close_aria || "Cerrar preparación para la confesión"}
-          >
-            <X size={18} />
-          </button>
+        <div className="p-5 sm:p-6 border-b border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/60 dark:bg-[#18181B]">
+          <div className="flex items-start justify-between gap-3 w-full mb-4">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className="text-xs uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#78530D]/25 dark:border-[#D4AF37]/30 inline-flex items-center justify-center gap-1 text-center leading-tight">
+                  <span>🕊️</span>
+                  <span>{cDict.badge || "Sacramento del Perdón"}</span>
+                </span>
+              </div>
 
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="text-xs uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2.5 py-1 rounded-full border border-[#78530D]/25 dark:border-[#D4AF37]/30 inline-flex items-center justify-center gap-1 text-center leading-tight">
-              <span>🕊️</span>
-              <span>{cDict.badge || "Sacramento del Perdón"}</span>
-            </span>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111113] dark:text-[#F4F4F5] leading-tight">
+                {guide.title}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#4A463F] dark:text-[#D4D4D8] font-serif italic mt-0.5 max-w-xl">
+                {guide.subtitle}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
+              aria-label={cDict.close_aria || "Cerrar preparación para la confesión"}
+            >
+              <X size={18} />
+            </button>
           </div>
 
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917] dark:text-[#F4F4F5] leading-tight">
-            {guide.title}
-          </h2>
-          <p className="text-xs sm:text-sm text-[#57534E] dark:text-[#D4D4D8] font-serif italic mt-0.5 max-w-xl">
-            {guide.subtitle}
-          </p>
-
           {/* Navegación interna tipo píldora */}
-          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#EAE4D7] dark:bg-[#121214] border border-black/5 dark:border-white/5 mt-4">
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
             <button
               type="button"
               onClick={() => setActiveTab("examination")}
               className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer break-words leading-tight inline-flex items-center justify-center text-center ${
                 activeTab === "examination"
-                  ? "bg-white dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] shadow-sm"
-                  : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-black dark:hover:text-white"
+                  ? "bg-[#FDFBF7] dark:bg-[#18181B] text-[#78530D] dark:text-[#E5C158] shadow-sm"
+                  : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white"
               }`}
             >
               {cDict.tab_commandments || "10 Mandamientos"}
@@ -96,8 +101,8 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
               onClick={() => setActiveTab("steps")}
               className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer break-words leading-tight inline-flex items-center justify-center text-center ${
                 activeTab === "steps"
-                  ? "bg-white dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] shadow-sm"
-                  : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-black dark:hover:text-white"
+                  ? "bg-[#FDFBF7] dark:bg-[#18181B] text-[#78530D] dark:text-[#E5C158] shadow-sm"
+                  : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white"
               }`}
             >
               {cDict.tab_steps || "Los 5 Pasos"}
@@ -107,8 +112,8 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
               onClick={() => setActiveTab("contrition")}
               className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer break-words leading-tight inline-flex items-center justify-center text-center ${
                 activeTab === "contrition"
-                  ? "bg-white dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] shadow-sm"
-                  : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-black dark:hover:text-white"
+                  ? "bg-[#FDFBF7] dark:bg-[#18181B] text-[#78530D] dark:text-[#E5C158] shadow-sm"
+                  : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white"
               }`}
             >
               {cDict.tab_contrition || "Acto de Contrición"}
@@ -122,14 +127,14 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
           {activeTab === "examination" && (
             <div className="space-y-4 animate-in fade-in duration-200">
               <div className="flex items-center justify-between text-xs sm:text-sm">
-                <span className="text-[#3F3F46] dark:text-[#E4E4E7] font-serif italic text-sm">
+                <span className="text-[#4A463F] dark:text-[#D4D4D8] font-serif italic text-sm">
                   {cDict.instruction || "Toca cada falta identificada para recordarla ante el confesor:"}
                 </span>
                 {Object.values(checkedPoints).some(Boolean) && (
                   <button
                     type="button"
                     onClick={clearChecked}
-                    className="text-xs text-[#78540B] dark:text-[#D4AF37] hover:underline cursor-pointer font-bold"
+                    className="text-xs text-[#78530D] dark:text-[#E5C158] hover:underline cursor-pointer font-bold"
                   >
                     {cDict.clear_selection || "Limpiar selección"}
                   </button>
@@ -140,10 +145,10 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
                 {guide.commandments.map((item) => (
                   <div
                     key={item.number}
-                    className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#202024] border border-[#E5DFD3] dark:border-white/5 space-y-3"
+                    className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 space-y-3"
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="w-6 h-6 rounded-full bg-[#D4AF37]/20 border border-[#D4AF37]/40 text-[#78540B] dark:text-[#D4AF37] font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-full bg-[#D4AF37]/20 border border-[#78530D]/30 dark:border-[#D4AF37]/40 text-[#78530D] dark:text-[#E5C158] font-mono text-xs font-bold flex items-center justify-center shrink-0">
                         {item.number}
                       </span>
                       <h4 className="font-serif font-bold text-base sm:text-lg text-[#111113] dark:text-[#F4F4F5]">
@@ -188,7 +193,7 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
                 <button
                   type="button"
                   onClick={() => setActiveTab("contrition")}
-                  className="w-full py-3.5 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-zinc-950 font-serif font-bold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-serif font-semibold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <span>{cDict.pray_contrition_btn || "Orar el Acto de Contrición"}</span>
                   <ChevronRight size={16} />
@@ -204,16 +209,16 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
                 {guide.steps.map((s) => (
                   <div
                     key={s.number}
-                    className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#202024] border border-[#E5DFD3] dark:border-white/5 flex items-start gap-3.5"
+                    className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 flex items-start gap-3.5"
                   >
-                    <div className="w-8 h-8 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#78540B] dark:text-[#D4AF37] font-mono text-sm font-bold flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 text-[#78530D] dark:text-[#E5C158] font-mono text-sm font-bold flex items-center justify-center shrink-0">
                       {s.number}
                     </div>
                     <div className="space-y-1">
                       <h4 className="font-serif font-bold text-base sm:text-lg text-[#111113] dark:text-[#F4F4F5]">
                         {s.title}
                       </h4>
-                      <p className="text-sm sm:text-base text-[#27272A] dark:text-[#E4E4E7] font-serif leading-relaxed">
+                      <p className="text-sm sm:text-base text-[#4A463F] dark:text-[#D4D4D8] font-serif leading-relaxed">
                         {s.desc}
                       </p>
                     </div>
@@ -226,10 +231,10 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
           {/* TAB 3: ACTO DE CONTRICIÓN */}
           {activeTab === "contrition" && (
             <div className="space-y-5 animate-in fade-in duration-200">
-              <div className="p-5 sm:p-7 rounded-2xl bg-[#F3EFE6] dark:bg-[#202024] border-2 border-[#D4AF37]/40 shadow-sm relative overflow-hidden">
+              <div className="p-5 sm:p-7 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A] border-2 border-[#D4AF37]/40 shadow-sm relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-2 h-full bg-[#D4AF37]" />
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#78540B] dark:text-[#D4AF37] mb-3 flex items-center gap-2">
-                  <Flame size={18} className="text-[#D4AF37] shrink-0" />
+                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#78530D] dark:text-[#E5C158] mb-3 flex items-center gap-2">
+                  <Flame size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                   <span>{guide.actOfContritionTitle}</span>
                 </h3>
                 <p className="font-serif italic text-lg leading-relaxed text-[#111113] dark:text-[#F4F4F5] whitespace-pre-line">
@@ -238,8 +243,8 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
               </div>
 
               {/* Mensaje pastoral de aliento */}
-              <div className="p-4 rounded-xl bg-black/5 dark:bg-[#121214] border border-black/5 dark:border-white/5 flex items-start gap-2.5 text-xs sm:text-sm text-[#27272A] dark:text-[#E4E4E7] leading-relaxed font-serif">
-                <Heart size={16} className="text-[#D4AF37] shrink-0 mt-0.5" />
+              <div className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 flex items-start gap-2.5 text-xs sm:text-sm text-[#4A463F] dark:text-[#D4D4D8] leading-relaxed font-serif">
+                <Heart size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0 mt-0.5" />
                 <p>{guide.absolutionNote}</p>
               </div>
             </div>
@@ -247,11 +252,11 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
         </div>
 
         {/* Pie con botón de cierre */}
-        <div className="p-4 border-t border-[#E5DFD3] dark:border-[#27272A] bg-[#F3EFE6]/80 dark:bg-[#202024]/80 flex justify-end">
+        <div className="p-4 border-t border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/60 dark:bg-[#18181B] flex justify-end">
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-zinc-800 dark:text-zinc-200 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
           >
             {guide.closeBtn}
           </button>

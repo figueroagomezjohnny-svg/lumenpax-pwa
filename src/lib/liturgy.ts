@@ -629,9 +629,62 @@ function normalizeLiturgyColor(raw?: string): LiturgicalColor {
   return 'green';
 }
 
-function formatLiturgicalDate(date: Date, locale: string, timeZone?: string): string {
+const MONTHS_MANUAL: Record<'ht' | 'la', readonly string[]> = {
+  ht: ['janvye', 'fevriye', 'mas', 'avril', 'me', 'jen', 'jiyè', 'out', 'septanm', 'oktòb', 'novanm', 'desanm'],
+  la: ['Ianuarii', 'Februarii', 'Martii', 'Aprilis', 'Maii', 'Iunii', 'Iulii', 'Augusti', 'Septembris', 'Octobris', 'Novembris', 'Decembris'],
+};
+
+const WEEKDAY_KEYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const;
+
+function getDatePartsForZone(date: Date, timeZone?: string): { year: number; monthIdx: number; day: number; weekdayIdx: number } {
+  if (timeZone === 'UTC') {
+    return {
+      year: date.getUTCFullYear(),
+      monthIdx: date.getUTCMonth(),
+      day: date.getUTCDate(),
+      weekdayIdx: date.getUTCDay(),
+    };
+  }
+  return {
+    year: date.getFullYear(),
+    monthIdx: date.getMonth(),
+    day: date.getDate(),
+    weekdayIdx: date.getDay(),
+  };
+}
+
+function formatLiturgicalWeekday(date: Date, locale: string, timeZone?: string): string {
+  if (locale === 'ht' || locale === 'la') {
+    const { weekdayIdx } = getDatePartsForZone(date, timeZone);
+    const key = WEEKDAY_KEYS[weekdayIdx] || 'sunday';
+    return LITURGICAL_WEEKDAYS[key]?.[locale] || LITURGICAL_WEEKDAYS[key].en;
+  }
+  const intlLocale = locale === 'tl' ? 'fil' : (locale || 'en');
   try {
-    const formatted = new Intl.DateTimeFormat(locale || 'es', {
+    return new Intl.DateTimeFormat(intlLocale, {
+      weekday: 'long',
+      ...(timeZone ? { timeZone } : {}),
+    }).format(date);
+  } catch {
+    const { weekdayIdx } = getDatePartsForZone(date, timeZone);
+    const key = WEEKDAY_KEYS[weekdayIdx] || 'sunday';
+    return LITURGICAL_WEEKDAYS[key]?.[locale] || LITURGICAL_WEEKDAYS[key].en;
+  }
+}
+
+function formatLiturgicalDate(date: Date, locale: string, timeZone?: string): string {
+  if (locale === 'ht' || locale === 'la') {
+    const { year, monthIdx, day, weekdayIdx } = getDatePartsForZone(date, timeZone);
+    const weekday = LITURGICAL_WEEKDAYS[WEEKDAY_KEYS[weekdayIdx]]?.[locale] || LITURGICAL_WEEKDAYS[WEEKDAY_KEYS[weekdayIdx]].en;
+    const monthName = MONTHS_MANUAL[locale][monthIdx] || '';
+    const formatted = locale === 'la'
+      ? `${weekday}, ${day} ${monthName} ${year}`
+      : `${weekday} ${day} ${monthName} ${year}`;
+    return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+  }
+  const intlLocale = locale === 'tl' ? 'fil' : (locale || 'en');
+  try {
+    const formatted = new Intl.DateTimeFormat(intlLocale, {
       weekday: 'long',
       day: 'numeric',
       month: 'long',
@@ -640,7 +693,7 @@ function formatLiturgicalDate(date: Date, locale: string, timeZone?: string): st
     }).format(date);
     return formatted.charAt(0).toUpperCase() + formatted.slice(1);
   } catch {
-    return date.toLocaleDateString();
+    return date.toISOString().slice(0, 10);
   }
 }
 
@@ -721,7 +774,7 @@ export function translateRank(rawRank: string | undefined, locale: string): stri
 
   const match = RANK_NAMES[mappedKey];
   if (match) {
-    return match[locale] || match.es || rawRank;
+    return match[locale] || match.en || rawRank;
   }
   return rawRank;
 }
@@ -1819,14 +1872,14 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
   const lower = clean.toLowerCase();
   const directMatch = FEASTS_TRANSLATIONS[lower];
   if (directMatch) {
-    return directMatch[locale] || directMatch.es || clean;
+    return directMatch[locale] || directMatch.en || clean;
   }
 
   // 2. Weekdays in Ordinary Time
   const ordWeekdayMatch = clean.match(/^(\w+)(?:,\s*|\s+of\s+the\s+)(\d+)(?:st|nd|rd|th)?\s+week\s+(?:in|of)\s+Ordinary\s+Time$/i);
   if (ordWeekdayMatch) {
     const rawDay = ordWeekdayMatch[1].toLowerCase();
-    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.es || ordWeekdayMatch[1];
+    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.en || ordWeekdayMatch[1];
     const n = ordWeekdayMatch[2];
     switch (locale) {
       case 'es': return `${day} de la ${n}ª semana del Tiempo Ordinario`;
@@ -1844,7 +1897,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
       case 'hr': return `${day}, ${n}. tjedan kroz godinu`;
       case 'ht': return `${day} nan ${n}yèm semèn Tan Òdinè`;
       case 'la': return `${day} Hebdomadae ${n} per Annum`;
-      default: return `${day} de la ${n}ª semana del Tiempo Ordinario`;
+      default: return clean;
     }
   }
 
@@ -1852,7 +1905,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
   const advWeekdayMatch = clean.match(/^(\w+)(?:,\s*|\s+of\s+the\s+)(\d+)(?:st|nd|rd|th)?\s+week\s+of\s+Advent$/i);
   if (advWeekdayMatch) {
     const rawDay = advWeekdayMatch[1].toLowerCase();
-    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.es || advWeekdayMatch[1];
+    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.en || advWeekdayMatch[1];
     const n = advWeekdayMatch[2];
     switch (locale) {
       case 'es': return `${day} de la ${n}ª semana de Adviento`;
@@ -1870,7 +1923,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
       case 'hr': return `${day}, ${n}. tjedan Došašća`;
       case 'ht': return `${day} nan ${n}yèm semèn Avan`;
       case 'la': return `${day} Hebdomadae ${n} Adventus`;
-      default: return `${day} de la ${n}ª semana de Adviento`;
+      default: return clean;
     }
   }
 
@@ -1878,7 +1931,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
   const lentWeekdayMatch = clean.match(/^(\w+)(?:,\s*|\s+of\s+the\s+)(\d+)(?:st|nd|rd|th)?\s+week\s+of\s+Lent$/i);
   if (lentWeekdayMatch) {
     const rawDay = lentWeekdayMatch[1].toLowerCase();
-    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.es || lentWeekdayMatch[1];
+    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.en || lentWeekdayMatch[1];
     const n = lentWeekdayMatch[2];
     switch (locale) {
       case 'es': return `${day} de la ${n}ª semana de Cuaresma`;
@@ -1896,7 +1949,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
       case 'hr': return `${day}, ${n}. korizmeni tjedan`;
       case 'ht': return `${day} nan ${n}yèm semèn Karèm`;
       case 'la': return `${day} Hebdomadae ${n} Quadragesimae`;
-      default: return `${day} de la ${n}ª semana de Cuaresma`;
+      default: return clean;
     }
   }
 
@@ -1904,7 +1957,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
   const easterWeekdayMatch = clean.match(/^(\w+)(?:,\s*|\s+of\s+the\s+)(\d+)(?:st|nd|rd|th)?\s+week\s+of\s+Easter$/i);
   if (easterWeekdayMatch) {
     const rawDay = easterWeekdayMatch[1].toLowerCase();
-    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.es || easterWeekdayMatch[1];
+    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.en || easterWeekdayMatch[1];
     const n = easterWeekdayMatch[2];
     switch (locale) {
       case 'es': return `${day} de la ${n}ª semana de Pascua`;
@@ -1922,7 +1975,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
       case 'hr': return `${day}, ${n}. vazmeni tjedan`;
       case 'ht': return `${day} nan ${n}yèm semèn Pak`;
       case 'la': return `${day} Hebdomadae ${n} Paschalis`;
-      default: return `${day} de la ${n}ª semana de Pascua`;
+      default: return clean;
     }
   }
 
@@ -1946,7 +1999,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
       case 'hr': return `${n}. nedjelja kroz godinu`;
       case 'ht': return `${n}yèm Dimanch nan Tan Òdinè`;
       case 'la': return `Dominica ${n} per Annum`;
-      default: return `${n}º Domingo del Tiempo Ordinario`;
+      default: return clean;
     }
   }
 
@@ -1969,7 +2022,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
       case 'hr': return `${n}. nedjelja Došašća`;
       case 'ht': return `${n}yèm Dimanch Avan`;
       case 'la': return `Dominica ${n} Adventus`;
-      default: return `${n}º Domingo de Adviento`;
+      default: return clean;
     }
   }
 
@@ -1992,7 +2045,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
       case 'hr': return `${n}. korizmena nedjelja`;
       case 'ht': return `${n}yèm Dimanch Karèm`;
       case 'la': return `Dominica ${n} Quadragesimae`;
-      default: return `${n}º Domingo de Cuaresma`;
+      default: return clean;
     }
   }
 
@@ -2015,7 +2068,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
       case 'hr': return `${n}. vazmena nedjelja`;
       case 'ht': return `${n}yèm Dimanch Pak`;
       case 'la': return `Dominica ${n} Paschae`;
-      default: return `${n}º Domingo de Pascua`;
+      default: return clean;
     }
   }
 
@@ -2023,7 +2076,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
   const afterAshMatch = clean.match(/^(\w+)\s+after\s+Ash\s+Wednesday$/i);
   if (afterAshMatch) {
     const rawDay = afterAshMatch[1].toLowerCase();
-    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.es || afterAshMatch[1];
+    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.en || afterAshMatch[1];
     switch (locale) {
       case 'es': return `${day} después de Ceniza`;
       case 'pt': return `${day} depois das Cinzas`;
@@ -2040,7 +2093,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
       case 'hr': return `${day} nakon Pepelnice`;
       case 'ht': return `${day} apre Mèkredi Sann`;
       case 'la': return `${day} post Cineres`;
-      default: return `${day} después de Ceniza`;
+      default: return clean;
     }
   }
 
@@ -2048,7 +2101,7 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
   const easterOctaveMatch = clean.match(/^Easter\s+(\w+)$/i);
   if (easterOctaveMatch) {
     const rawDay = easterOctaveMatch[1].toLowerCase();
-    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.es || easterOctaveMatch[1];
+    const day = LITURGICAL_WEEKDAYS[rawDay]?.[locale] || LITURGICAL_WEEKDAYS[rawDay]?.en || easterOctaveMatch[1];
     switch (locale) {
       case 'es': return `${day} de la Octava de Pascua`;
       case 'pt': return `${day} na Oitava da Páscoa`;
@@ -2065,48 +2118,48 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
       case 'hr': return `${day} u Vazmenoj osmini`;
       case 'ht': return `${day} nan Oktav Pak`;
       case 'la': return `${day} infra octavam Paschae`;
-      default: return `${day} de la Octava de Pascua`;
+      default: return clean;
     }
   }
 
   // 9. Prefixes like "Memorial of", "Feast of", "Solemnity of"
   let prefix = '';
   const prefixMemorialMap: Record<string, string> = {
-    es: 'Memoria de ', pt: 'Memória de ', it: 'Memoria di ', fr: 'Mémoire de ', pl: 'Wspomnienie ',
+    es: 'Memoria de ', en: 'Memorial of ', pt: 'Memória de ', it: 'Memoria di ', fr: 'Mémoire de ', pl: 'Wspomnienie ',
     de: 'Gedenktag ', tl: 'Paggunita kay ', ko: '기념일: ', vi: 'Lễ nhớ ', ml: 'ഓർമ്മത്തിരുനാൾ: ',
     id: 'Peringatan ', sw: 'Kumbukumbu ya ', hr: 'Spomendan: ', ht: 'Memwa ', la: 'Memoria '
   };
   const prefixFeastMap: Record<string, string> = {
-    es: 'Fiesta de ', pt: 'Festa de ', it: 'Festa di ', fr: 'Fête de ', pl: 'Święto ',
+    es: 'Fiesta de ', en: 'Feast of ', pt: 'Festa de ', it: 'Festa di ', fr: 'Fête de ', pl: 'Święto ',
     de: 'Fest ', tl: 'Kapistahan ni ', ko: '축일: ', vi: 'Lễ kính ', ml: 'തിരുനാൾ: ',
     id: 'Pesta ', sw: 'Sikukuu ya ', hr: 'Blagdan: ', ht: 'Fèt ', la: 'Festum '
   };
   const prefixSolemnityMap: Record<string, string> = {
-    es: 'Solemnidad de ', pt: 'Solenidade de ', it: 'Solennità di ', fr: 'Solennité de ', pl: 'Uroczystość ',
+    es: 'Solemnidad de ', en: 'Solemnity of ', pt: 'Solenidade de ', it: 'Solennità di ', fr: 'Solennité de ', pl: 'Uroczystość ',
     de: 'Hochfest ', tl: 'Dakilang Kapistahan ni ', ko: '대축일: ', vi: 'Lễ trọng ', ml: 'മഹാതിരുനാൾ: ',
     id: 'Hari Raya ', sw: 'Sherehe ya ', hr: 'Svetkovina: ', ht: 'Solanite ', la: 'Sollemnitas '
   };
 
   if (/^Memorial of /i.test(clean)) {
-    prefix = prefixMemorialMap[locale] || 'Memoria de ';
+    prefix = prefixMemorialMap[locale] || prefixMemorialMap.en;
     clean = clean.replace(/^Memorial of /i, '');
   } else if (/^Feast of /i.test(clean)) {
-    prefix = prefixFeastMap[locale] || 'Fiesta de ';
+    prefix = prefixFeastMap[locale] || prefixFeastMap.en;
     clean = clean.replace(/^Feast of /i, '');
   } else if (/^Solemnity of /i.test(clean)) {
-    prefix = prefixSolemnityMap[locale] || 'Solemnidad de ';
+    prefix = prefixSolemnityMap[locale] || prefixSolemnityMap.en;
     clean = clean.replace(/^Solemnity of /i, '');
   }
 
   // 10. Split compound celebrations with ", or "
   if (clean.includes(', or ')) {
     const orMap: Record<string, string> = {
-      es: ' o ', pt: ' ou ', it: ' o ', fr: ' ou ', pl: ' lub ',
+      es: ' o ', en: ' or ', pt: ' ou ', it: ' o ', fr: ' ou ', pl: ' lub ',
       de: ' oder ', tl: ' o ', ko: ' 또는 ', vi: ' hoặc ', ml: ' അല്ലെങ്കിൽ ',
       id: ' atau ', sw: ' au ', hr: ' ili ', ht: ' oswa ', la: ' vel '
     };
-    const separator = orMap[locale] || ' o ';
-    return clean.split(', or ').map(part => translateCelebrationTitle(part, locale)).join(separator);
+    const separator = orMap[locale] || orMap.en;
+    return prefix + clean.split(', or ').map(part => translateCelebrationTitle(part, locale)).join(separator);
   }
 
   // 11. Translate Saint names and Qualifiers
@@ -2253,8 +2306,15 @@ export function translateCelebrationTitle(title: string, locale: string = 'es'):
       .replace(/\bdoctor of the church\b/gi, 'doktè Legliz la')
       .replace(/\bdoctor\b/gi, 'doktè Legliz la');
   } else if (locale === 'la') {
-    trans = trans.replace(/\bSaint\s+/g, 'Sancti ')
-      .replace(/\bSaints\s+/g, 'Sanctorum ');
+    trans = trans.replace(/\b(?:Saint|St\.)\s+/g, 'Sancti ')
+      .replace(/\bSaints\s+/g, 'Sanctorum ')
+      .replace(/\bpope\b/gi, 'papa')
+      .replace(/\bbishop\b/gi, 'episcopus')
+      .replace(/\bpriest\b/gi, 'presbyter')
+      .replace(/\bvirgin\b/gi, 'virgo')
+      .replace(/\bmartyr\b/gi, 'martyr')
+      .replace(/\bdoctor of the church\b/gi, 'Ecclesiae doctor')
+      .replace(/\bdoctor\b/gi, 'doctor');
   }
 
   return prefix + trans;
@@ -2301,7 +2361,7 @@ async function fetchDailyLiturgyFromSource(
     const colorData = LITURGICAL_COLORS[colorKey];
     
     const seasonKey = (data.season || 'ordinary').toLowerCase();
-    const seasonName = SEASONS_MAP[seasonKey]?.[locale] || SEASONS_MAP[seasonKey]?.es || SEASONS_MAP.ordinary.es;
+    const seasonName = SEASONS_MAP[seasonKey]?.[locale] || SEASONS_MAP[seasonKey]?.en || SEASONS_MAP.ordinary.en;
     const rawTitle = celebration?.title || seasonName;
     const celebrationTitle = translateCelebrationTitle(rawTitle, locale);
     const celebrationRank = translateRank(celebration?.rank, locale);
@@ -2309,8 +2369,8 @@ async function fetchDailyLiturgyFromSource(
       ? translateCelebrationTitle(optionalCelebration.title, locale)
       : undefined;
 
-    const weekdayName = data.weekday 
-      ? (new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }).format(today))
+    const weekdayName = data.weekday
+      ? formatLiturgicalWeekday(today, locale, 'UTC')
       : '';
 
     return {
@@ -2345,10 +2405,10 @@ async function fetchDailyLiturgyFromSource(
     const fallbackSeason = computedSeason.season;
 
     const colorData = LITURGICAL_COLORS[fallbackColor];
-    const seasonName = SEASONS_MAP[fallbackSeason]?.[locale] || SEASONS_MAP[fallbackSeason]?.es || SEASONS_MAP.ordinary.es;
+    const seasonName = SEASONS_MAP[fallbackSeason]?.[locale] || SEASONS_MAP[fallbackSeason]?.en || SEASONS_MAP.ordinary.en;
     const isSunday = today.getUTCDay() === 0;
     const celebrationRank = translateRank(isSunday ? 'sunday' : 'weekday', locale);
-    const weekdayName = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' }).format(today);
+    const weekdayName = formatLiturgicalWeekday(today, locale, 'UTC');
     const weekdayCapitalized = weekdayName.charAt(0).toUpperCase() + weekdayName.slice(1);
     const celebrationTitle = isSunday ? seasonName : `${weekdayCapitalized} • ${seasonName}`;
 

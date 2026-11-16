@@ -1,16 +1,22 @@
 "use client";
 
-import { markPrayedToday, relightBoundCandle, clearCandleBond } from '@/lib/candleRitual';
-
-import React, { useState, useEffect, use } from 'react';
+import React, { useState, useEffect, useRef, use } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, ChevronLeft, ArrowRight, Flame, Bell } from 'lucide-react';
 import { trackNovenaStart } from '@/app/actions';
 import ReminderConsentModal from '@/components/ReminderConsentModal';
-import { getReminders, markReminderDayCompleted } from '@/lib/PrayerReminders';
 import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 import { CatholicScriptureBanner } from '@/components/CatholicScriptureBanner';
+import { useDevotionalState } from '@/hooks/useDevotionalState';
+import {
+  CANONICAL_NOVENA_SAINTS,
+  getLocalizedNovenaSaintName,
+  sanitizeIntentionTitle,
+  sanitizeNovenaTitle,
+} from '@/lib/devotionalState';
+import { safeGetItem } from '@/lib/safeStorage';
+import { todayLocalISO } from '@/lib/candleRitual';
 
 const SAINT_KEYS = [
   "Virgen del Carmen",
@@ -350,7 +356,7 @@ export const NOVENA_I18N: Record<string, NovenaLocaleData> = {
     reminderBtn: "I-enable ang araw-araw na paalala sa nobena",
     startBtn: (d) => `Simulan ang Araw ${d} ng 9`,
     novenaPrefix: "Nobena",
-    intentionLabel: "intensyon ng Nobena:",
+    intentionLabel: "Intensyon ng Nobena:",
     prayerBody: (saint, day) => `O Panginoong Diyos na Makapangyarihan sa lahat, sa pamamagitan ng pamamagitan ni ${saint}, na sa ika-${day} na araw ng nobenang ito ay nagpapaalala sa amin ng birtud ng pagtitiyaga, buhay na pananampalataya at pagtitiwala sa Iyong Banal na Kalooban: ipagkaloob Mo sa Iyong lingkod ang biyayang itaas ang puso at magkamit ng lakas sa pangangailangang ito na buong debosyon naming ipinagkakatiwala sa Iyo.`,
     dayMeditations: [
       "Araw 1 — Tinawag sa Pananampalataya: Panginoon, buksan Mo ang mga mata ng aming puso upang makilala ang Iyong mapagmahal na presensya sa gitna ng mga pagsubok.",
@@ -663,6 +669,47 @@ export const NOVENA_I18N: Record<string, NovenaLocaleData> = {
       "San Miguel Arcángel": "Sen Michèl Akanj",
       "Virgen de Guadalupe": "Lavyèj Gwadaloup"
     }
+  },
+  la: {
+    altar: "Altare",
+    title: "Sancta Novena",
+    dayOf9: (d) => `Dies ${d} ex 9`,
+    offeredFor: "Oblatum pro:",
+    step1Label: "1. Sanctus vel Devotio Mariana",
+    step2Label: "2. Quomodo singulis diebus orare vis?",
+    modeSoloTitle: "Sola Oratio Novenae",
+    modeSoloDesc: "Lectio directa meditationum et precum quotidianarum (circiter 5 min).",
+    modeRosaryTitle: "Sanctum Rosarium Officiale + Novena",
+    modeRosaryDesc: "Ora in corona 3D interactiva cum cantu chorali continuo, et oratione diei conclude.",
+    reminderBtn: "Commonitionem quotidianam novenae activare",
+    startBtn: (d) => `Inchoare Diem ${d} ex 9`,
+    novenaPrefix: "Novena",
+    intentionLabel: "Intentio Novenae:",
+    prayerBody: (saint, day) => `O Domine Deus Omnipotens, per intercessionem ${saint}, qui hoc die ${day} novenae nobis virtutem perseverantiae, fidei vivae ac fidentis deditionis Divinae Voluntati Tuae commemoras: concede servo Tuo gratiam elevandi cor et fortitudinem obtinendi in hac necessitate quam cum devotione Tibi commendamus.`,
+    dayMeditations: [
+      "Dies 1 — Vocati ad Fidem: Domine, aperi oculos cordis nostri ut praesentiam Tuam amantem in mediis probationibus agnoscamus, et da nobis fidem firmam.",
+      "Dies 2 — Humilitas Cordis: Concede nobis cor mite et humile sicut Tuum, capax audiendi vocem Tuam in silentio et gratiam Tuam sine mora excipiendi.",
+      "Dies 3 — Fiducia in Providentia: In manus Tuas sollicitudines nostras deponimus, scientes Patrem caelestem super omnem gressum nostrum vigilare.",
+      "Dies 4 — Fortitudo in Tribulatione: Spiritus Sanctus Tuus infirmitatem nostram sustineat et omnem crucem quotidianam in viam redemptionis ac spei convertat.",
+      "Dies 5 — Caritas Ardens: Accende in anima nostra ignem amoris Tui ut proximo cum liberalitate, compassione et sincera misericordia serviamus.",
+      "Dies 6 — Puritas Intentionis: Purifica cogitationes et desideria nostra ut in omnibus operibus primum quaeramus Regnum Dei et iustitiam Eius.",
+      "Dies 7 — Perseverantia in Oratione: Doce nos sine intermissione orare, lampadem vigilantiae et gratiarum actionis semper ardentem servantes.",
+      "Dies 8 — Pax Interior et Reconciliatio: Effunde pacem Tuam super familias et corda nostra, omne vulnus sanans et spiritum nostrum in venia renovans.",
+      "Dies 9 — Consecratio et Gratiarum Actio: Hoc sancto novenario absoluto, vitam nostram Tibi consecramus et pro paterna responsione Tua gratias agimus."
+    ],
+    amen: "Amen.",
+    markCompletedBtn: (d) => `Diem ${d} Completum Signare`,
+    dayCompletedTitle: (d) => `Dies ${d} Completus!`,
+    dayCompletedNextDesc: (next) => `Pax huius orationis hodie tecum sit. Cras redi ut cum Die ${next} pergas.`,
+    novenaFinishedDesc: "Omnes 9 dies Sanctae Novenae complevisti! Exaudiat Dominus supplicationem tuam.",
+    backToAltarBtn: "Ad Altare Redire",
+    saints: {
+      "Virgen del Carmen": "Beata Virgo Maria de Monte Carmelo",
+      "San Judas Tadeo": "Sanctus Iudas Thaddaeus",
+      "San Benito Abad": "Sanctus Benedictus Abbas",
+      "San Miguel Arcángel": "Sanctus Michael Archangelus",
+      "Virgen de Guadalupe": "Domina Nostra de Guadalupe"
+    }
   }
 };
 
@@ -670,7 +717,8 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   const params = use(props.params);
   const displayLocale = params.locale;
   const router = useRouter();
-  const t = NOVENA_I18N[displayLocale] || NOVENA_I18N.es;
+  const t = NOVENA_I18N[displayLocale] || NOVENA_I18N.en;
+  const { activeNovena, startNovena, completeNovenaDay, clearRosary } = useDevotionalState();
 
   // Flujo: 'setup' -> 'prayer' -> 'completed'
   // El Rosario se delega integralmente a /[locale]/rezo para evitar duplicidad de código
@@ -682,33 +730,43 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   const [currentDay, setCurrentDay] = useState<number>(1);
   const [activeIntention, setActiveIntention] = useState<string | null>(null);
   const [showReminderModal, setShowReminderModal] = useState(false);
+  const hasHydratedRef = useRef(false);
 
   useModalBackNavigation(showReminderModal, () => setShowReminderModal(false), 'novena-reminder');
 
   useEffect(() => {
+    if (hasHydratedRef.current) return;
+    hasHydratedRef.current = true;
+
     queueMicrotask(() => {
       try {
         const urlParams = new URLSearchParams(window.location.search);
         const stepParam = urlParams.get('step');
 
-        // Hidratar novena activa desde localStorage
-        const saved = localStorage.getItem('active_novena');
-        if (saved) {
-          const data = JSON.parse(saved);
-          if (data && typeof data === 'object') {
-            if (data.saint && (SAINT_KEYS as readonly string[]).includes(data.saint)) {
-              setSelectedSaint(data.saint as SaintKey);
-            }
-            if (data.mode) setNovenaMode(data.mode);
-            if (typeof data.day === 'number' && data.day >= 1 && data.day <= 9) {
-              setCurrentDay(data.day);
-            }
+        if (activeNovena) {
+          const matchedSaint = CANONICAL_NOVENA_SAINTS.find((s) => s.id === activeNovena.saintId);
+          if (matchedSaint && (SAINT_KEYS as readonly string[]).includes(matchedSaint.id)) {
+            setSelectedSaint(matchedSaint.id as SaintKey);
           }
+          setNovenaMode(activeNovena.mode === 'rosary_plus_novena' ? 'rosario' : 'solo');
+          const clampedDay = Math.min(9, Math.max(1, activeNovena.currentDay || 1));
+          setCurrentDay(clampedDay);
+
+          const cleanIntention = sanitizeIntentionTitle(activeNovena.intentionTitle || '');
+          setActiveIntention(cleanIntention || null);
+
+          if (stepParam === 'prayer' || stepParam !== 'setup') {
+            setFlowState('prayer');
+          }
+          return;
         }
 
-        const novenaIntention = localStorage.getItem('lumenpax_active_novena_intention');
+        const novenaIntention = safeGetItem('lumenpax_active_novena_intention');
         if (novenaIntention) {
-          setActiveIntention(novenaIntention);
+          const cleanIntention = sanitizeIntentionTitle(novenaIntention);
+          if (cleanIntention) {
+            setActiveIntention(cleanIntention);
+          }
         }
 
         // Si regresamos desde el Santo Rosario unificado
@@ -719,28 +777,36 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         // Ignorar fallos de acceso en navegación privada
       }
     });
-  }, []);
+  }, [activeNovena]);
 
-  const localizedSaintName = t.saints[selectedSaint] || selectedSaint;
-  const dayMeditationText = t.dayMeditations[Math.max(0, Math.min(8, currentDay - 1))];
+  const isCompletedToday = Boolean(activeNovena && activeNovena.lastPrayedDate === todayLocalISO());
+  const lastCompletedDay = activeNovena?.completedDays?.length
+    ? activeNovena.completedDays[activeNovena.completedDays.length - 1]
+    : Math.max(1, currentDay - 1);
+  const displayPrayerDay = isCompletedToday ? lastCompletedDay : currentDay;
+
+  const localizedSaintName = getLocalizedNovenaSaintName(selectedSaint, displayLocale) || t.saints[selectedSaint] || selectedSaint;
+  const sanitizedReminderTitle = sanitizeNovenaTitle(localizedSaintName, displayLocale);
+  const dayMeditationText = t.dayMeditations[Math.max(0, Math.min(8, displayPrayerDay - 1))];
 
   const handleStart = () => {
-    try {
-      localStorage.setItem('active_novena', JSON.stringify({ saint: selectedSaint, mode: novenaMode, day: currentDay }));
-      if (activeIntention) {
-        localStorage.setItem('lumenpax_active_novena_intention', activeIntention);
-      }
-    } catch {
-      // Almacenamiento no disponible
-    }
+    startNovena({
+      saintId: selectedSaint,
+      saintName: localizedSaintName,
+      intentionTitle: activeIntention || '',
+      mode: novenaMode === 'rosario' ? 'rosary_plus_novena' : 'prayer_only',
+    });
 
     // Petición silenciosa al Server Action para métricas cookieless
     trackNovenaStart(novenaMode).catch(() => {});
 
     if (novenaMode === 'rosario') {
+      // Limpiar cualquier rosario anterior para iniciar limpio el ciclo Novena + Rosario
+      clearRosary();
       // Redirección unificada al motor litúrgico oficial del Rosario en LumenPax
-      router.push(`/${displayLocale}/rezo?from=novena&day=${currentDay}&saint=${encodeURIComponent(localizedSaintName)}`);
+      router.push(`/${displayLocale}/rezo?from=novena&day=1&saint=${encodeURIComponent(localizedSaintName)}`);
     } else {
+      setCurrentDay(1);
       setFlowState('prayer');
     }
   };
@@ -763,7 +829,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
             <h1 className="text-base sm:text-lg font-serif text-[#78530D] dark:text-[#E5C158] tracking-wider uppercase font-bold text-center break-words">
               {t.title}
             </h1>
-            <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-mono">{t.dayOf9(currentDay)}</span>
+            <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-mono lining-nums tabular-nums">{t.dayOf9(currentDay)}</span>
           </div>
           <div className="w-10"></div>
         </header>
@@ -780,16 +846,17 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         <div className="space-y-6 flex-1">
           {/* Selector de Santo */}
           <div className="space-y-2">
-            <label className="text-sm uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] font-bold block">{t.step1Label}</label>
+            <label htmlFor="novena-saint-select" className="text-sm uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] font-bold block">{t.step1Label}</label>
             <div className="relative group bg-[#F3EFE6] dark:bg-[#1a1a1c] rounded-2xl border border-black/10 dark:border-white/10">
               <select 
+                id="novena-saint-select"
                 value={selectedSaint}
                 onChange={(e) => setSelectedSaint(e.target.value as SaintKey)}
-                className="bg-transparent text-[#111113] dark:text-[#F4F4F5] border-none outline-none cursor-pointer appearance-none px-4 py-4 pr-10 text-base font-serif w-full focus:ring-0"
+                className="bg-transparent text-[#111113] dark:text-[#F4F4F5] border-none outline-none cursor-pointer appearance-none px-4 py-4 pr-10 text-base font-serif w-full rounded-2xl focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158]"
               >
                 {SAINT_KEYS.map(s => <option key={s} value={s} className="bg-[#FDFBF7] dark:bg-[#121214] text-[#111113] dark:text-[#F4F4F5]">{t.saints[s]}</option>)}
               </select>
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#78530D] dark:text-[#D4AF37]">
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-[#78530D] dark:text-[#D4AF37]" aria-hidden="true">
                 <svg width="12" height="8" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
@@ -799,29 +866,35 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
 
           {/* Opciones de Oración */}
           <div className="space-y-2">
-            <label className="text-sm uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] font-bold block">{t.step2Label}</label>
-            <div className="grid grid-cols-1 gap-3">
-              <div 
+            <span id="novena-mode-label" className="text-sm uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] font-bold block">{t.step2Label}</span>
+            <div role="radiogroup" aria-labelledby="novena-mode-label" className="grid grid-cols-1 gap-3">
+              <button
+                type="button"
+                role="radio"
+                aria-checked={novenaMode === 'solo'}
                 onClick={() => setNovenaMode('solo')}
-                className={`p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all ${novenaMode === 'solo' ? 'bg-[#D4AF37]/15 border-[#78530D] dark:border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'bg-[#F3EFE6] dark:bg-[#1a1a1c] border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/25'}`}
+                className={`w-full text-left p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158] ${novenaMode === 'solo' ? 'bg-[#D4AF37]/15 border-[#78530D] dark:border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'bg-[#F3EFE6] dark:bg-[#1a1a1c] border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/25'}`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <h3 className={`font-serif text-base font-bold break-words ${novenaMode === 'solo' ? 'text-[#78530D] dark:text-[#E5C158]' : 'text-[#111113] dark:text-[#F4F4F5]'}`}>{t.modeSoloTitle}</h3>
-                  {novenaMode === 'solo' && <div className="w-4 h-4 rounded-full bg-[#D4AF37] flex items-center justify-center shrink-0"><div className="w-1.5 h-1.5 bg-[#FDFBF7] dark:bg-[#121214] rounded-full"></div></div>}
+                  {novenaMode === 'solo' && <div className="w-4 h-4 rounded-full bg-[#D4AF37] flex items-center justify-center shrink-0" aria-hidden="true"><div className="w-1.5 h-1.5 bg-[#FDFBF7] dark:bg-[#121214] rounded-full"></div></div>}
                 </div>
                 <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">{t.modeSoloDesc}</p>
-              </div>
+              </button>
 
-              <div 
+              <button
+                type="button"
+                role="radio"
+                aria-checked={novenaMode === 'rosario'}
                 onClick={() => setNovenaMode('rosario')}
-                className={`p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all ${novenaMode === 'rosario' ? 'bg-[#D4AF37]/15 border-[#78530D] dark:border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'bg-[#F3EFE6] dark:bg-[#1a1a1c] border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/25'}`}
+                className={`w-full text-left p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158] ${novenaMode === 'rosario' ? 'bg-[#D4AF37]/15 border-[#78530D] dark:border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'bg-[#F3EFE6] dark:bg-[#1a1a1c] border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/25'}`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <h3 className={`font-serif text-base font-bold break-words ${novenaMode === 'rosario' ? 'text-[#78530D] dark:text-[#E5C158]' : 'text-[#111113] dark:text-[#F4F4F5]'}`}>{t.modeRosaryTitle}</h3>
-                  {novenaMode === 'rosario' && <div className="w-4 h-4 rounded-full bg-[#D4AF37] flex items-center justify-center shrink-0"><div className="w-1.5 h-1.5 bg-[#FDFBF7] dark:bg-[#121214] rounded-full"></div></div>}
+                  {novenaMode === 'rosario' && <div className="w-4 h-4 rounded-full bg-[#D4AF37] flex items-center justify-center shrink-0" aria-hidden="true"><div className="w-1.5 h-1.5 bg-[#FDFBF7] dark:bg-[#121214] rounded-full"></div></div>}
                 </div>
                 <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed break-words">{t.modeRosaryDesc}</p>
-              </div>
+              </button>
             </div>
           </div>
         </div>
@@ -840,7 +913,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
           onClick={handleStart}
           className="mt-4 bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] px-6 py-4 rounded-2xl font-bold uppercase tracking-wider text-sm active:scale-95 transition-all shadow-[0_0_20px_rgba(212,175,55,0.25)] w-full inline-flex justify-center items-center text-center gap-2 min-h-[52px] cursor-pointer"
         >
-          <span>{t.startBtn(currentDay)}</span>
+          <span className="lining-nums tabular-nums">{t.startBtn(currentDay)}</span>
           <ArrowRight size={18} strokeWidth={2.5} className="shrink-0" />
         </button>
 
@@ -849,7 +922,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
             isOpen={showReminderModal}
             onClose={() => setShowReminderModal(false)}
             type="novena"
-            title={`${t.novenaPrefix}: ${localizedSaintName}`}
+            title={sanitizedReminderTitle}
             intention={activeIntention || undefined}
             locale={displayLocale}
           />
@@ -871,13 +944,25 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
               <span className="text-sm font-semibold">{t.altar}</span>
             </Link>
             <div className="min-w-0">
-              <span className="text-sm font-bold text-[#3F3F46] dark:text-[#E4E4E7] tracking-wider uppercase block">{t.dayOf9(currentDay)}</span>
+              <span className="text-sm font-bold text-[#3F3F46] dark:text-[#E4E4E7] tracking-wider uppercase block lining-nums tabular-nums">{t.dayOf9(displayPrayerDay)}</span>
               <h2 className="text-lg sm:text-xl font-serif text-[#78530D] dark:text-[#E5C158] font-bold leading-tight break-words">{localizedSaintName}</h2>
             </div>
           </div>
         </header>
 
         <CatholicScriptureBanner verseId="hch1_14" locale={displayLocale} className="mb-5" />
+
+        {isCompletedToday && (
+          <div className="mb-5 bg-emerald-500/10 border border-emerald-500/35 text-emerald-800 dark:text-emerald-200 px-4 py-3.5 rounded-2xl text-sm flex items-start gap-3 shadow-sm">
+            <CheckCircle2 size={18} className="shrink-0 text-emerald-600 dark:text-emerald-400 mt-0.5" />
+            <div className="space-y-0.5">
+              <p className="font-serif font-bold lining-nums tabular-nums">{t.dayCompletedTitle(lastCompletedDay)}</p>
+              <p className="font-serif italic leading-relaxed lining-nums tabular-nums">
+                {lastCompletedDay < 9 ? t.dayCompletedNextDesc(currentDay) : t.novenaFinishedDesc}
+              </p>
+            </div>
+          </div>
+        )}
 
         {activeIntention && (
           <div className="mb-5 bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 text-[#78530D] dark:text-[#E5C158] px-4 py-3 rounded-2xl text-sm font-medium flex items-center gap-2 shadow-sm break-words">
@@ -887,9 +972,9 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         )}
 
         <div className="flex-1 w-full space-y-4">
-          <div className="prose prose-zinc dark:prose-invert prose-p:font-serif prose-p:text-lg sm:prose-p:text-xl prose-p:leading-relaxed prose-p:text-[#111113] dark:prose-p:text-[#F4F4F5]">
+          <div className="prose prose-zinc dark:prose-invert prose-p:font-serif prose-p:text-lg sm:prose-p:text-xl prose-p:leading-relaxed prose-p:text-[#111113] dark:prose-p:text-[#F4F4F5] lining-nums tabular-nums">
             <p className="first-letter:text-5xl first-letter:font-bold first-letter:text-[#78530D] dark:first-letter:text-[#D4AF37] first-letter:mr-3 first-letter:float-left leading-relaxed">
-              {t.prayerBody(localizedSaintName, currentDay)}
+              {t.prayerBody(localizedSaintName, displayPrayerDay)}
             </p>
             <p className="mt-4 leading-relaxed">
               {dayMeditationText}
@@ -901,31 +986,26 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         </div>
 
         <div className="fixed bottom-0 left-0 w-full p-4 sm:p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] bg-gradient-to-t from-background via-background/95 to-transparent dark:from-[#121214] dark:via-[#121214]/95 dark:to-transparent flex justify-center z-40">
-          <button 
-            onClick={() => {
-              try {
-                const nextDay = currentDay < 9 ? currentDay + 1 : 1;
-                localStorage.setItem('active_novena', JSON.stringify({ saint: selectedSaint, mode: novenaMode, day: nextDay }));
-                const list = getReminders();
-                const novenas = list.filter(r => r.type === 'novena' && r.enabled);
-                novenas.forEach(r => markReminderDayCompleted(r.id));
-                // El rezo del día alimenta el Cirio: registra la fecha y reaviva la llama (o la libera al concluir la novena)
-                markPrayedToday();
-                if (currentDay >= 9) {
-                  clearCandleBond();
-                } else {
-                  relightBoundCandle();
-                }
-              } catch (e) {
-                console.warn(e);
-              }
-              setFlowState('completed');
-            }}
-            className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm active:scale-95 transition-all shadow-[0_0_25px_rgba(212,175,55,0.35)] inline-flex items-center justify-center text-center gap-2 min-h-[52px] cursor-pointer"
-          >
-            <CheckCircle2 size={18} className="shrink-0" />
-            <span>{t.markCompletedBtn(currentDay)}</span>
-          </button>
+          {isCompletedToday ? (
+            <Link
+              href={`/${displayLocale}`}
+              className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm active:scale-95 transition-all shadow-[0_0_25px_rgba(212,175,55,0.35)] inline-flex items-center justify-center text-center gap-2 min-h-[52px]"
+            >
+              <ChevronLeft size={18} className="shrink-0" />
+              <span>{t.backToAltarBtn}</span>
+            </Link>
+          ) : (
+            <button 
+              onClick={() => {
+                completeNovenaDay(currentDay);
+                setFlowState('completed');
+              }}
+              className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm active:scale-95 transition-all shadow-[0_0_25px_rgba(212,175,55,0.35)] inline-flex items-center justify-center text-center gap-2 min-h-[52px] cursor-pointer"
+            >
+              <CheckCircle2 size={18} className="shrink-0" />
+              <span className="lining-nums tabular-nums">{t.markCompletedBtn(currentDay)}</span>
+            </button>
+          )}
         </div>
       </main>
     );
@@ -939,8 +1019,8 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
           <div className="w-20 h-20 bg-[#D4AF37]/15 rounded-full flex items-center justify-center mb-6 border border-[#78530D]/30 dark:border-[#D4AF37]/30">
             <CheckCircle2 size={38} className="text-[#78530D] dark:text-[#D4AF37]" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-serif text-[#78530D] dark:text-[#E5C158] mb-2 font-bold break-words">{t.dayCompletedTitle(currentDay)}</h1>
-          <p className="text-[#3F3F46] dark:text-[#E4E4E7] font-serif italic text-base sm:text-lg mb-8 leading-relaxed break-words">
+          <h1 className="text-2xl sm:text-3xl font-serif text-[#78530D] dark:text-[#E5C158] mb-2 font-bold break-words lining-nums tabular-nums">{t.dayCompletedTitle(currentDay)}</h1>
+          <p className="text-[#3F3F46] dark:text-[#E4E4E7] font-serif italic text-base sm:text-lg mb-8 leading-relaxed break-words lining-nums tabular-nums">
             {currentDay < 9
               ? t.dayCompletedNextDesc(currentDay + 1)
               : t.novenaFinishedDesc}
@@ -963,7 +1043,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
             isOpen={showReminderModal}
             onClose={() => setShowReminderModal(false)}
             type="novena"
-            title={`${t.novenaPrefix}: ${localizedSaintName}`}
+            title={sanitizedReminderTitle}
             intention={activeIntention || undefined}
             locale={displayLocale}
           />
@@ -979,7 +1059,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
           isOpen={showReminderModal}
           onClose={() => setShowReminderModal(false)}
           type="novena"
-          title={`${t.novenaPrefix}: ${localizedSaintName}`}
+          title={sanitizedReminderTitle}
           intention={activeIntention || undefined}
           locale={displayLocale}
         />

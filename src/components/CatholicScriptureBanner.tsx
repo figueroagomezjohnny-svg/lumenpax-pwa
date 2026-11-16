@@ -25,7 +25,7 @@ export function CatholicScriptureBanner({
         {text}
       </blockquote>
       <figcaption className="mt-1.5 flex flex-col items-center gap-0.5">
-        <span className="text-[11px] sm:text-xs font-serif font-semibold tracking-wider uppercase text-[#8A6816] dark:text-[#D4AF37]">
+        <span className="text-[11px] sm:text-xs font-serif font-semibold tracking-wider uppercase text-[#78530D] dark:text-[#D4AF37] lining-nums tabular-nums">
           — {reference}
         </span>
         {showLatin && (

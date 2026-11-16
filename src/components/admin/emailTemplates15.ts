@@ -1869,40 +1869,40 @@ Direksyon Mesenat Enstitisyonèl · LumenPax`,
   },
 
   // --------------------------------------------------------------------------
-  // RESPUESTA 3: Resolver dudas sobre privacidad Zero-Knowledge y estado Beta
+  // RESPUESTA 3: Resolver dudas sobre privacidad Zero-Knowledge y Sostenimiento
   // --------------------------------------------------------------------------
   privacy_beta: {
     es: {
-      title: "Respuesta 3: Privacidad Zero-Knowledge y Versión Beta",
-      subject: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Respuesta 3: Privacidad Zero-Knowledge y Sostenimiento Abierto",
+      subject: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Estimados hermanos:
 
 Paz y bien.
 
 Con mucho gusto respondemos a sus consultas respecto a la arquitectura de seguridad y el modelo de sostenimiento de LumenPax (www.lumenpax.org):
 
-1. Privacidad Zero-Knowledge: LumenPax no solicita contraseñas, correos ni datos personales a los fieles para rezar. La restauración de preferencias se realiza mediante llaves criptográficas anónimas almacenadas localmente. Nadie puede rastrear las intenciones de oración de su comunidad.
-2. Versión Beta Fundacional: El 100% de las funciones del santuario son de libre acceso universal. La pasarela de aportes voluntarios está cerrada temporalmente hasta el lanzamiento de la Versión 1.0. No existe ningún cobro oculto.
+1. Privacidad Zero-Knowledge: LumenPax no solicita contraseñas, correos ni datos personales a los fieles para rezar. La restauración de preferencias se realiza mediante llaves criptográficas anónimas (LUMEN-XXXX, PARROQ-XXXX, LP-XXXX) almacenadas localmente. Nadie puede rastrear las intenciones de oración de su comunidad.
+2. Santuario Abierto y Sostenimiento Voluntario: La oración diaria, el cirio de 7 días, el Santo Rosario, el Devocionario y el Martirologio son siempre gratuitos y libres de publicidad. Para familias que desean herramientas adicionales (Audio Coral Offline, Arte Sacro 300 DPI o Salas Privadas de Vigilia) existen modalidades opcionales transparentes (Kit de Vigilia $4,99 pago único o Custodio Familiar $7,99/mes o $69/año), mientras el Ministerio Pastoral Parroquial permanece gratuito.
 
 Cualquier pregunta técnica o pastoral complementaria, quedamos enteramente a su disposición.
 
 Fraternalmente en Cristo,
 Comité de Ética Digital y Seguridad Pastoral · LumenPax`,
-      bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad y Beta]`
+      bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad y Sostenimiento]`
     },
     en: {
-      title: "Response 3: Zero-Knowledge Privacy & Beta Status Clarification",
-      subject: "Re: Clarification on Zero-Knowledge Privacy and Foundational Beta — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Response 3: Zero-Knowledge Privacy & Open Sanctuary Model",
+      subject: "Re: Clarification on Zero-Knowledge Privacy and Open Sanctuary Model — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Dear Brothers and Sisters:
 
 Peace and all good.
 
-We gladly address your questions regarding the data architecture and operating model of LumenPax (www.lumenpax.org):
+We gladly address your questions regarding the data architecture and sustainability model of LumenPax (www.lumenpax.org):
 
-1. Zero-Knowledge Privacy: LumenPax never collects passwords, emails, or personal identities from users to pray. Device preferences and anonymous keys reside strictly on the user's local keychain. Prayer intentions remain entirely private.
-2. Foundational Beta Version: 100% of sanctuary tools are freely accessible worldwide. The voluntary contribution channel remains closed until Version 1.0. There are zero hidden fees or commercial subscriptions.
+1. Zero-Knowledge Privacy: LumenPax never collects passwords, emails, or personal identities from users to pray. Device preferences and anonymous keys (LUMEN-XXXX, PARROQ-XXXX, LP-XXXX) reside strictly on the user's local device. Prayer intentions remain entirely private.
+2. Open Sanctuary & Voluntary Stewardship: Daily prayer, 7-day candles, the Holy Rosary, the Devotional, and the Martyrology are always free and ad-free. Families seeking extra tools (Offline Choral Audio, 300 DPI Sacred Art, or Private Vigil Rooms) may opt into transparent voluntary support (Family Vigil Kit $4.99 one-time or Family Custodian $7.99/mo or $69/yr), while the Parish Pastoral Ministry remains free.
 
 Please let us know if your pastoral or technical team requires any further details.
 
@@ -1911,208 +1911,208 @@ Committee for Digital Ethics & Pastoral Security · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Inglés]`
     },
     pt: {
-      title: "Resposta 3: Privacidade Zero-Knowledge e Versão Beta",
-      subject: "Re: Esclarecimento sobre Privacidade Zero-Knowledge e Versão Beta — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Resposta 3: Privacidade Zero-Knowledge e Santuário Aberto",
+      subject: "Re: Esclarecimento sobre Privacidade Zero-Knowledge e Sustentação — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Estimados irmãos:
 
 Paz e bem.
 
 Esclarecemos com satisfação as vossas dúvidas:
-1. Privacidade Absoluta: LumenPax não recolhe dados pessoais nem palavras-passe. O anonimato das orações é total.
-2. Versão Beta: Todas as ferramentas são 100% gratuitas. O módulo de donativos permanece fechado até à Versão 1.0.
+1. Privacidade Absoluta: LumenPax não recolhe dados pessoais nem palavras-passe. O anonimato das orações é total mediante chaves locais sem registo.
+2. Santuário Aberto: A oração diária, velas de 7 dias e o Santo Terço são sempre gratuitos e sem publicidade. O apoio voluntário (Kit de Vigília $4,99 pagamento único ou Custódio Familiar $7,99/mês ou $69/ano) é opcional, e o acesso pastoral paroquial é gratuito.
 
 À vossa inteira disposição,
 Comité de Ética Digital e Segurança Pastoral · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Portugués]`
     },
     it: {
-      title: "Risposta 3: Riservatezza Zero-Knowledge e Versione Beta",
-      subject: "Re: Chiarimento sulla Riservatezza Zero-Knowledge e Stato Beta — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Risposta 3: Riservatezza Zero-Knowledge e Santuario Aperto",
+      subject: "Re: Chiarimento sulla Riservatezza Zero-Knowledge e Sostenimento — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Carissimi:
 
 Pace e bene nel Signore.
 
 Rispondiamo volentieri alle vostre richieste:
-1. Zero-Knowledge: Nessun dato personale o indirizzo email viene richiesto per pregare. L'anonimato delle intenzioni è tutelato per progettazione.
-2. Versione Beta: Tutte le funzioni sono completamente gratuite; le donazioni rimangono chiuse fino alla Versione 1.0.
+1. Zero-Knowledge: Nessun dato personale o indirizzo email viene richiesto per pregare. L'anonimato delle intenzioni è tutelato per progettazione tramite chiavi anonime locali.
+2. Santuario Aperto: La preghiera quotidiana, i ceri di 7 giorni e il Santo Rosario sono sempre gratuiti e senza pubblicità. Le modalità di sostegno volontario (Kit di Veglia $4,99 o Custode Familiare $7,99/mese) sono facoltative; il Ministero Pastorale resta gratuito.
 
 Sempre al vostro servizio,
 Comitato di Etica Digitale e Sicurezza Pastorale · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Italiano]`
     },
     fr: {
-      title: "Réponse 3 : Confidentialité Zero-Knowledge et Version Bêta",
-      subject: "Re : Précisions sur la Confidentialité Zero-Knowledge et la Version Bêta — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Réponse 3 : Confidentialité Zero-Knowledge et Sanctuaire Ouvert",
+      subject: "Re : Précisions sur la Confidentialité Zero-Knowledge et le Soutien — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Chers Frères et Sœurs :
 
 Paix et salut dans le Christ.
 
 Voici les clarifications demandées :
-1. Confidentialité Zero-Knowledge : Aucun mot de passe ni identifiant personnel n'est requis pour prier. Les intentions des fidèles demeurent inviolables.
-2. Version Bêta Fondatrice : 100% du sanctuaire est d'accès universel et libre. Les dons sont suspendus jusqu'à la Version 1.0.
+1. Confidentialité Zero-Knowledge : Aucun mot de passe ni identifiant personnel n'est requis pour prier. Les intentions des fidèles demeurent inviolables grâce aux clés locales anonymes.
+2. Sanctuaire Ouvert : La prière quotidienne, les cierges de 7 jours et le Rosaire sont toujours gratuits et sans publicité. Le soutien volontaire (Kit de Veillée 4,99 $ ou Gardien Familial 7,99 $/mois) est optionnel, et le Ministère Pastoral Paroissial est gratuit.
 
 Fraternellement dévoués,
 Comité d'Éthique Numérique et de Sécurité Pastorale · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Francés]`
     },
     pl: {
-      title: "Odpowiedź 3: Prywatność Zero-Knowledge i Wersja Beta",
-      subject: "Re: Wyjaśnienie w Sprawie Prywatności Zero-Knowledge i Wersji Beta — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Odpowiedź 3: Prywatność Zero-Knowledge i Otwarte Sanktuarium",
+      subject: "Re: Wyjaśnienie w Sprawie Prywatności Zero-Knowledge i Utrzymania — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Drodzy Przyjaciele:
 
 Pokój i Dobro.
 
 Chętnie wyjaśniamy kwestie bezpieczeństwa:
-1. Pełna Anonimowość (Zero-Knowledge): Nie gromadzimy haseł ani danych osobowych. Intencje modlitewne pozostają nienaruszalną tajemnicą.
-2. Wersja Beta: Wszystkie funkcje są w 100% bezpłatne; moduł darowizn pozostaje zamknięty do Wersji 1.0.
+1. Pełna Anonimowość (Zero-Knowledge): Nie gromadzimy haseł ani danych osobowych. Intencje modlitewne pozostają nienaruszalną tajemnicą na urządzeniu wiernego.
+2. Otwarte Sanktuarium: Podstawowa modlitwa, 7-dniowe świece i Różaniec są zawsze bezpłatne i bez reklam. Dobrowolne wsparcie (Pakiet Czuwania $4,99 lub Opiekun Rodzinny $7,99/mies.) jest opcjonalne, a dostęp duszpasterski dla parafii pozostaje darmowy.
 
 Zawsze do Waszej dyspozycji,
 Komisja Etyki Cyfrowej i Bezpieczeństwa Duszpasterskiego · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Polaco]`
     },
     de: {
-      title: "Antwort 3: Zero-Knowledge-Datenschutz und Beta-Status",
-      subject: "Re: Klarstellung zu Zero-Knowledge-Datenschutz und Beta-Phase — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Antwort 3: Zero-Knowledge-Datenschutz und Offenes Heiligtum",
+      subject: "Re: Klarstellung zu Zero-Knowledge-Datenschutz und Unterstützung — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Liebe Geschwister:
 
 Friede und Heil im Herrn.
 
 Gerne beantworten wir Ihre Fragen:
-1. Zero-Knowledge-Datenschutz: Es werden weder E-Mail-Adressen noch Passwörter verlangt. Gebetsanliegen bleiben vollkommen vertraulich.
-2. Beta-Status: 100 % aller Inhalte sind frei zugänglich; Spendenkanäle bleiben bis Version 1.0 geschlossen.
+1. Zero-Knowledge-Datenschutz: Es werden weder E-Mail-Adressen noch Passwörter verlangt. Gebetsanliegen bleiben dank lokaler anonymer Schlüssel vollkommen vertraulich.
+2. Offenes Heiligtum: Das tägliche Gebet, 7-Tage-Kerzen und der Rosenkranz sind dauerhaft kostenlos und werbefrei. Freiwillige Unterstützung (Vigil-Paket $4,99 einmalig oder Familienhüter $7,99/Monat) ist optional; das Pfarr-Kit bleibt kostenfrei.
 
 Mit brüderlichen Grüßen,
 Komitee für digitale Ethik und Seelsorge-Sicherheit · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Alemán]`
     },
     tl: {
-      title: "Tugon 3: Kaligtasan ng Datos at Katayuang Beta",
-      subject: "Re: Paglilinaw ukol sa Lihim na Datos (Zero-Knowledge) at Beta — LumenPax",
-      subjectEs: "Re: Agradecimiento fraterno y coordinación de demostración pastoral — LumenPax",
+      title: "Tugon 3: Kaligtasan ng Datos (Zero-Knowledge) at Bukas na Santuwaryo",
+      subject: "Re: Paglilinaw ukol sa Lihim na Datos (Zero-Knowledge) at Pagtustos — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Minamahal naming kapatid:
 
 Kapayapaan at kabutihan.
 
 Ikinagagalak naming linawin ang inyong mga katanungan:
-1. Zero-Knowledge Privacy: Hindi kami humihingi ng email o password upang manalangin. Ligtas at lihim ang lahat ng panalangin.
-2. Bersyong Beta: 100% libre ang lahat ng bahagi ng santuwaryo. Walang anumang bayad hanggang sa Bersyon 1.0.
+1. Zero-Knowledge Privacy: Hindi kami humihingi ng email o password upang manalangin. Ligtas at lihim ang lahat ng panalangin sa inyong lokal na aparato.
+2. Bukas na Santuwaryo: Ang araw-araw na panalangin, 7-araw na kandila, at Rosaryo ay laging libre at walang ads. Ang kusang-loob na pagtulong (Vigil Kit $4.99 o Family Custodian $7.99/buwan) ay opsyonal lamang, at libre ang suportang pastoral para sa mga parokya.
 
 Sumasainyo kay Kristo,
 Lupon ng Etika at Seguridad Pastoral · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Tagalo]`
     },
     ml: {
-      title: "മറുപടി 3: സ്വകാര്യതയും ബീറ്റാ പതിപ്പും",
-      subject: "Re: ഡാറ്റാ സ്വകാര്യതയെയും ബീറ്റാ പതിപ്പിനെയും കുറിച്ചുള്ള വിവരങ്ങൾ",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "മറുപടി 3: സമ്പൂർണ്ണ സ്വകാര്യതയും തുറന്ന സങ്കേതവും",
+      subject: "Re: ഡാറ്റാ സ്വകാര്യതയെയും പിന്തുണാ മാതൃകയെയും കുറിച്ചുള്ള വിവരങ്ങൾ",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `പ്രിയ സുഹൃത്തുക്കളേ:
 
 സ്നേഹവും സമാധാനവും.
 
 നിങ്ങളുടെ സംശയങ്ങൾക്കുള്ള മറുപടി:
 1. സമ്പൂർണ്ണ സ്വകാര്യത (Zero-Knowledge): പാസ്‌വേഡോ ഇമെയിലോ ആവശ്യമില്ലാതെ തികച്ചും അജ്ഞാതമായി പ്രാർത്ഥിക്കാം.
-2. ബീറ്റാ പതിപ്പ്: എല്ലാ സംവിധാനങ്ങളും പൂർണ്ണമായും സൗജന്യമാണ്. വേർഷൻ 1.0 വരെ സംഭാവനകൾ സ്വീകരിക്കുന്നില്ല.
+2. തുറന്ന സങ്കേതം: ദൈനംദിന പ്രാർത്ഥനയും 7 ദിവസത്തെ തിരിയും ജപമാലയും എന്നും സൗജന്യവും പരസ്യരഹിതവുമാണ്. സ്വമേധയായുള്ള പിന്തുണ (വിജിൽ കിറ്റ് $4.99 അല്ലെങ്കിൽ ഫാമിലി കസ്റ്റോഡിയൻ $7.99/മാസം) ഐച്ഛികമാണ്; ഇടവകകൾക്കുള്ള സേവനം സൗജന്യമാണ്.
 
 സ്നേഹപൂർവ്വം,
 ഡിജിറ്റൽ എത്തിക്‌സ് കമ്മറ്റി · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Malayalam]`
     },
     id: {
-      title: "Tanggapan 3: Privasi Zero-Knowledge & Status Beta",
-      subject: "Re: Penjelasan Mengenai Privasi Zero-Knowledge & Versi Beta — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Tanggapan 3: Privasi Zero-Knowledge & Santuari Terbuka",
+      subject: "Re: Penjelasan Mengenai Privasi Zero-Knowledge & Model Dukungan — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Saudara-saudari terkasih:
 
 Salam damai.
 
 Berikut penjelasan mengenai komitmen kami:
-1. Privasi Zero-Knowledge: Tidak ada pengumpulan email atau kata sandi. Doa dan niat umat sepenuhnya rahasia.
-2. Versi Beta: 100% akses terbuka secara universal tanpa biaya apa pun hingga Versi 1.0.
+1. Privasi Zero-Knowledge: Tidak ada pengumpulan email atau kata sandi. Doa dan niat umat sepenuhnya rahasia di perangkat pengguna.
+2. Santuari Terbuka: Doa harian, lilin 7 hari, dan Rosario selalu gratis tanpa iklan. Dukungan sukarela (Kit Vigili $4,99 atau Penjaga Keluarga $7,99/bulan) bersifat opsional, dan layanan pastoral paroki tetap gratis.
 
 Dalam kasih persaudaraan,
 Komite Etika Digital & Keamanan Pastoral · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Indonesio]`
     },
     vi: {
-      title: "Hồi Đáp 3: Bảo Mật Zero-Knowledge & Bản Thử Nghiệm",
-      subject: "Re: Giải Đáp Về Bảo Mật Dữ Liệu Zero-Knowledge và Bản Beta — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Hồi Đáp 3: Bảo Mật Zero-Knowledge & Đền Thánh Mở",
+      subject: "Re: Giải Đáp Về Bảo Mật Zero-Knowledge và Mô Hình Đồng Hành — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Kính gửi quý anh chị em:
 
 Bình an trong Chúa Kitô.
 
 Chúng con xin giải đáp các thắc mắc của quý vị:
-1. Bảo Mật Zero-Knowledge: Không cần mật khẩu hay email cá nhân để cầu nguyện. Ý nguyện của giáo dân hoàn toàn được giữ kín.
-2. Bản Thử Nghiệm Beta: 100% chức năng đều miễn phí cho toàn cầu cho đến khi phát hành Bản 1.0.
+1. Bảo Mật Zero-Knowledge: Không cần mật khẩu hay email cá nhân để cầu nguyện. Ý nguyện của giáo dân hoàn toàn được giữ kín trên thiết bị cá nhân.
+2. Đền Thánh Mở: Kinh nguyện hằng ngày, nến 7 ngày và Kinh Mân Côi luôn miễn phí và không quảng cáo. Các gói đồng hành tự nguyện (Bộ Canh Thức $4,99 hoặc Bảo Trợ Gia Đình $7,99/tháng) là tùy chọn, và bộ mục vụ giáo xứ luôn miễn phí.
 
 Trân trọng trong Chúa,
 Ủy Ban Đạo Đức Kỹ Thuật Số & Mục Vụ · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Vietnamita]`
     },
     ko: {
-      title: "회신 3: 무지식 개인정보 보호 및 베타 버전 안내",
-      subject: "Re: 영지식(Zero-Knowledge) 개인정보 보호 및 베타 버전 정책 안내 — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "회신 3: 영지식(Zero-Knowledge) 개인정보 보호 및 열린 성소 안내",
+      subject: "Re: 영지식(Zero-Knowledge) 개인정보 보호 및 운영 정책 안내 — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `친애하는 형제자매 여러분:
 
 주님의 평화를 빕니다.
 
 보안 및 운영 정책에 대해 명확히 답변드립니다:
 1. 영지식(Zero-Knowledge) 원칙: 기도하기 위해 비밀번호나 이메일을 요구하지 않으며 기도 지향은 절대 추적되지 않습니다.
-2. 파운데이션 베타 단계: 100% 모든 기능이 전 세계에 무료로 개방되어 있으며 1.0 버전 출시 전까지 기부 기능은 비활성화되어 있습니다.
+2. 열린 성소 운영: 매일의 기도, 7일 초, 묵주기도는 언제나 무료·무광고로 개방됩니다. 자발적 후원(철야 키트 $4.99 또는 패밀리 커스토디언 $7.99/월)은 선택 사항이며 본당 사목 지원은 무상으로 제공됩니다.
 
 그리스도 안에서,
 디지털 윤리 및 사목 보안 위원회 · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Coreano]`
     },
     sw: {
-      title: "Jibu 3: Usalama wa Zero-Knowledge na Toleo la Beta",
-      subject: "Re: Ufafanuzi kuhusu Usalama wa Zero-Knowledge na Toleo la Beta — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Jibu 3: Usalama wa Zero-Knowledge na Patakatifu Wazi",
+      subject: "Re: Ufafanuzi kuhusu Usalama wa Zero-Knowledge na Uendelevu — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Wapendwa ndugu:
 
 Amani na wema.
 
 Tunajibu maswali yenu kwa furaha:
-1. Usiri wa Zero-Knowledge: Hatukusanyi barua pepe wala nywila. Maombi yenu yanabaki kuwa siri kabisa.
-2. Toleo la Beta: 100% ya huduma ni bure kwa wote mpaka Toleo la 1.0 litakapotolewa.
+1. Usiri wa Zero-Knowledge: Hatukusanyi barua pepe wala nywila. Maombi yenu yanabaki kuwa siri kabisa kwenye kifaa chenu.
+2. Patakatifu Wazi: Sala ya kila siku, mishumaa ya siku 7 na Rozari ni bure daima bila matangazo. Mchango wa hiari (Kifurushi cha Mkesha $4.99 au Mlezi wa Familia $7.99/mwezi) ni hiari, na huduma ya kichungaji kwa parokia ni bure.
 
 Wenu katika Kristo,
 Kamati ya Maadili ya Kidijitali na Usalama wa Kichungaji · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Suajili]`
     },
     hr: {
-      title: "Odgovor 3: Zero-Knowledge Privatnost i Beta Status",
-      subject: "Re: Pojašnjenje o Zero-Knowledge Privatnosti i Beta Verziji — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Odgovor 3: Zero-Knowledge Privatnost i Otvoreno Svetište",
+      subject: "Re: Pojašnjenje o Zero-Knowledge Privatnosti i Podršci — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Dragi prijatelji:
 
 Mir i dobro.
 
 Rado pojašnjavamo sigurnosni okvir:
-1. Zero-Knowledge Privatnost: Ne prikupljamo lozinke ni osobne podatke. Molitvene nakane ostaju u potpunosti zaštićene.
-2. Beta Verzija: 100% sadržaja je potpuno besplatno, a modul donacija ostaje zatvoren do Verzije 1.0.
+1. Zero-Knowledge Privatnost: Ne prikupljamo lozinke ni osobne podatke. Molitvene nakane ostaju u potpunosti zaštićene na uređaju vjernika.
+2. Otvoreno Svetište: Svakodnevna molitva, 7-dnevne svijeće i Krunica zauvijek su besplatni i bez reklama. Dobrovoljna podrška (Komplet za Bdijenje $4,99 ili Obiteljski Čuvar $7,99/mj) je neobavezna, a župni pastoralni pristup ostaje besplatan.
 
 Srdačno u Kristu,
 Odbor za Digitalnu Etiku i Pastoralnu Sigurnost · LumenPax`,
       bodyEs: `Estimados hermanos: Paz y bien... [Aclaratoria de Privacidad en Croata]`
     },
     ht: {
-      title: "Repons 3: Sekirite Zero-Knowledge ak Vèsyon Beta",
-      subject: "Re: Esplikasyon sou Sekirite Zero-Knowledge ak Vèsyon Beta — LumenPax",
-      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Estado Beta — LumenPax",
+      title: "Repons 3: Sekirite Zero-Knowledge ak Sanktwa Ouvri",
+      subject: "Re: Esplikasyon sou Sekirite Zero-Knowledge ak Modèl Soutni — LumenPax",
+      subjectEs: "Re: Aclaratoria sobre Privacidad Absoluta (Zero-Knowledge) y Modelo Abierto — LumenPax",
       body: `Chè frè ak sè:
 
 Lapè ak benediksyon.
 
 Nou kontan reponn kesyon nou yo:
-1. Sekirite Zero-Knowledge: Nou pa mande modpas ni imèl pèsonèl. Lapriyè fidèl yo rete an sekirite total.
-2. Vèsyon Beta: 100% zouti yo gratis nèt pou tout moun jiskaske nou soti Vèsyon 1.0 la.
+1. Sekirite Zero-Knowledge: Nou pa mande modpas ni imèl pèsonèl. Lapriyè fidèl yo rete an sekirite total sou aparèy pa yo.
+2. Sanktwa Ouvri: Lapriyè chak jou, bouji 7 jou ak Chaplè a toujou gratis san reklam. Soutni volontè (Twous Vèy $4,99 oswa Gadyen Fanmi $7,99/mwa) opsyonèl, epi sèvis pastoral pawas la rete gratis.
 
 Fratènèlman nan Kris la,
 Komite Etik Dijital ak Sekirite Pastoral · LumenPax`,

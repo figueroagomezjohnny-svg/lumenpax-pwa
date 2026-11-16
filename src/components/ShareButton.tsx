@@ -17,7 +17,7 @@ export interface ShareButtonProps {
 }
 
 const DEFAULT_BUTTON_CLASSES =
-  "flex items-center gap-1.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 hover:text-[#78540B] dark:hover:text-[#D4AF37] border border-black/10 dark:border-zinc-700/60 hover:border-[#D4AF37]/50 px-3 py-1.5 rounded-xl transition-all duration-200 font-medium min-h-[40px] hover:bg-[#D4AF37]/10 active:scale-95 cursor-pointer";
+  "flex items-center gap-1.5 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 hover:text-[#78530D] dark:hover:text-[#E5C158] border border-black/10 dark:border-zinc-700/60 hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50 px-3 py-1.5 rounded-xl transition-all duration-200 font-medium min-h-[40px] hover:bg-[#D4AF37]/10 active:scale-95 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158]";
 
 export default function ShareButton({
   title,
@@ -134,7 +134,7 @@ export default function ShareButton({
       >
         {children || (
           <>
-            <Share2 size={15} className="text-[#3F3F46] dark:text-[#E4E4E7] group-hover:text-[#78530D] dark:group-hover:text-[#D4AF37] transition-colors" />
+            <Share2 size={15} aria-hidden="true" className="text-[#3F3F46] dark:text-[#E4E4E7] group-hover:text-[#78530D] dark:group-hover:text-[#D4AF37] transition-colors shrink-0" />
             <span className="tracking-wide">{shareDict.share_cause || "Compartir Causa"}</span>
           </>
         )}
@@ -142,9 +142,13 @@ export default function ShareButton({
 
       {/* Toast sobrio flotante para confirmación en escritorio */}
       {toastMessage && (
-        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[160] flex items-center gap-2 bg-[#18181B] border border-[#D4AF37]/50 text-[#F4F4F5] px-4 py-2.5 rounded-xl shadow-[0_4px_25px_rgba(0,0,0,0.6)] animate-in fade-in slide-in-from-bottom-2 duration-200 text-xs font-serif pointer-events-none">
-          <Check size={16} className="text-[#D4AF37] shrink-0" />
-          <span>{toastMessage}</span>
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[160] flex items-center gap-2 bg-[#18181B] border border-[#D4AF37]/50 text-[#F4F4F5] px-4 py-2.5 rounded-xl shadow-[0_4px_25px_rgba(0,0,0,0.6)] animate-in fade-in slide-in-from-bottom-2 duration-200 text-xs font-serif pointer-events-none max-w-[90vw]"
+        >
+          <Check size={16} aria-hidden="true" className="text-[#D4AF37] shrink-0" />
+          <span className="break-words">{toastMessage}</span>
         </div>
       )}
     </>

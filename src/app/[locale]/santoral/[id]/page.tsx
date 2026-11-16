@@ -263,7 +263,7 @@ export default async function SaintDevotionPage({
         {/* Memoria local para acceso rápido de continuación */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{localStorage.setItem('lumenpax_last_viewed_saint',JSON.stringify({id:${JSON.stringify(saint.id)},title:${JSON.stringify(saintTitle)},date:${JSON.stringify(saint.feast_date)}}));}catch(e){}`
+            __html: `try{localStorage.setItem('lumenpax_last_viewed_saint',JSON.stringify({id:${JSON.stringify(saint.id).replace(/</g, '\\u003c')},title:${JSON.stringify(saintTitle).replace(/</g, '\\u003c')},date:${JSON.stringify(saint.feast_date).replace(/</g, '\\u003c')}}));}catch(e){}`
           }}
         />
       </article>

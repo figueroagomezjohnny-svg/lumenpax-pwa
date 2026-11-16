@@ -49,11 +49,11 @@ export function SearchFeedbackBar({
       <div className="flex items-center gap-2 flex-wrap min-w-0">
         <div className="flex items-center gap-1.5 font-serif font-bold text-[#78530D] dark:text-[#E5C158]">
           {isPending ? (
-            <Loader2 size={13} className="animate-spin text-[#D4AF37] shrink-0" />
+            <Loader2 size={13} aria-hidden="true" className="animate-spin text-[#D4AF37] shrink-0" />
           ) : (
-            <Sparkles size={13} className="text-[#D4AF37] shrink-0 animate-pulse" />
+            <Sparkles size={13} aria-hidden="true" className="text-[#D4AF37] shrink-0 animate-pulse" />
           )}
-          <span>
+          <span className="lining-nums tabular-nums">
             {isPending
               ? (sDict.searching || 'Buscando...')
               : `${totalResults} ${totalResults === 1 ? resolvedSingular : resolvedPlural}`}
@@ -77,11 +77,11 @@ export function SearchFeedbackBar({
         <button
           type="button"
           onClick={onClear}
-          className="text-xs font-sans font-semibold text-[#78530D] dark:text-[#E5C158] hover:text-[#523808] dark:hover:text-[#F0D57A] underline cursor-pointer inline-flex items-center gap-1 shrink-0 px-1 py-0.5 transition-colors"
+          className="text-xs font-sans font-semibold text-[#78530D] dark:text-[#E5C158] hover:text-[#523808] dark:hover:text-[#F0D57A] underline cursor-pointer inline-flex items-center gap-1 shrink-0 px-1 py-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158] rounded"
           title={sDict.clear_title || "Limpiar búsqueda y filtros"}
         >
           <span>{sDict.clear || "Limpiar"}</span>
-          <X size={12} />
+          <X size={12} aria-hidden="true" />
         </button>
       )}
     </div>

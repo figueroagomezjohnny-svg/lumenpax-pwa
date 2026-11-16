@@ -1,3 +1,5 @@
+import { safeGetItem, safeSetItem } from "@/lib/safeStorage";
+
 export interface DevocionarioRoutineConfig {
   signum_crucis?: boolean;
   morning_offering?: boolean;
@@ -17,6 +19,13 @@ export interface DevocionarioRoutineConfig {
   examination_conscience?: boolean;
   night_rest?: boolean;
   psalm_91?: boolean;
+  carlo_acutis_original?: boolean;
+  pier_giorgio_frassati?: boolean;
+  purity_inner_peace?: boolean;
+  jesus_jose_maria_family?: boolean;
+  children_morning_awakening?: boolean;
+  family_meal_blessing?: boolean;
+  first_communion_jesus_visit?: boolean;
   [key: string]: boolean | undefined;
 }
 
@@ -46,6 +55,13 @@ export const DEFAULT_DEVOCIONARIO_CONFIG: DevocionarioConfig = {
     oratio_ante_studium: false,
     nada_te_turbe: false,
     oratio_puritatis_acutis: false,
+    carlo_acutis_original: false,
+    pier_giorgio_frassati: false,
+    purity_inner_peace: false,
+    jesus_jose_maria_family: false,
+    children_morning_awakening: false,
+    family_meal_blessing: false,
+    first_communion_jesus_visit: false,
   },
   night: {
     signum_crucis: true,
@@ -68,12 +84,22 @@ export const DEFAULT_DEVOCIONARIO_CONFIG: DevocionarioConfig = {
     oratio_ante_studium: false,
     nada_te_turbe: false,
     oratio_puritatis_acutis: false,
+    carlo_acutis_original: false,
+    pier_giorgio_frassati: false,
+    purity_inner_peace: false,
+    jesus_jose_maria_family: false,
+    children_morning_awakening: false,
+    family_meal_blessing: false,
+    first_communion_jesus_visit: false,
   },
   youth: {
     signum_crucis: true,
     oratio_ante_studium: true,
     nada_te_turbe: true,
     oratio_puritatis_acutis: true,
+    carlo_acutis_original: true,
+    pier_giorgio_frassati: true,
+    purity_inner_peace: true,
     gloria_patri: true,
   },
 };
@@ -83,7 +109,7 @@ export const DEVOCIONARIO_STORAGE_KEY = "lumenpax_devocionario_config";
 export function getDevocionarioConfig(): DevocionarioConfig {
   if (typeof window === "undefined") return DEFAULT_DEVOCIONARIO_CONFIG;
   try {
-    const raw = localStorage.getItem(DEVOCIONARIO_STORAGE_KEY);
+    const raw = safeGetItem(DEVOCIONARIO_STORAGE_KEY);
     if (!raw) return DEFAULT_DEVOCIONARIO_CONFIG;
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
@@ -106,11 +132,7 @@ export function getDevocionarioConfig(): DevocionarioConfig {
 
 export function saveDevocionarioConfig(config: DevocionarioConfig): void {
   if (typeof window === "undefined") return;
-  try {
-    localStorage.setItem(DEVOCIONARIO_STORAGE_KEY, JSON.stringify(config));
-  } catch {
-    // Silencioso ante cuotas de almacenamiento o bloqueos en navegación privada
-  }
+  safeSetItem(DEVOCIONARIO_STORAGE_KEY, JSON.stringify(config));
 }
 
 export interface DevocionarioLocaleTexts {
@@ -1133,5 +1155,839 @@ export const DEVOCIONARIO_TEXTS: Record<string, DevocionarioLocaleTexts> = {
         defaultContent: "Anba pwoteksyon w nou vin kache, Sent Manman Bondye; pa meprize priyè nou yo nan nesesite nou yo, men delivre nou anba tout danje, o Vyèj glòryez ak beni."
       }
     }
+  },
+  la: {
+    morningTitle: "Oratio Matutina",
+    morningSubtitle: "Mane surgens",
+    nightTitle: "Oratio Vespertina",
+    nightSubtitle: "Ante somnum",
+    configureBtn: "Disponere",
+    manageTitle: "Ordinarium Orationum",
+    catechismTitle: "Orationes Catechismi",
+    catechismSubtitle: "XII orationes traditae Ecclesiae Catholicae",
+    morningRoutine: "Ordo Matutinus",
+    nightRoutine: "Ordo Vespertinus",
+    saveBtn: "Servare",
+    savedToast: "Ordinarium feliciter renovatum est",
+    closeBtn: "Claudere",
+    goToSaintsBtn: "Vide orationes in Martyrologio",
+    patronFallbackTitle: "Sanctus Patronus",
+    marianFallbackTitle: "Beata Virgo Maria",
+    amen: "Amen.",
+    latinSwitch: "Latina",
+    tabReader: "Lector",
+    tabCatechism: "Catechismus",
+    tabConfigure: "Disponere",
+    addMorningBtn: "+ Mane",
+    removeMorningBtn: "✓ In Matutino",
+    addNightBtn: "+ Vespere",
+    removeNightBtn: "✓ In Vespertino",
+    inMorningBadge: "In Matutino",
+    inNightBadge: "In Vespertino",
+    altarDevotionsTitle: "Devotiones Altaris Mei",
+    altarDevotionsSubtitle: "Duae devotiones tuae consecratae in Triptycho Altaris tui.",
+    patronDevotionLabel: "Sanctus Patronus",
+    marianDevotionLabel: "Devotio Mariana",
+    morningPrayers: {
+      morning_offering: {
+        title: "Oblatio Diei",
+        content: "Domine Deus meus, in silentio huius novi diei venio ad Te petens pacem, sapientiam et fortitudinem. Offero Tibi cogitationes, verba, opera, gaudia et dolores huius diei, in unione cum Sacrificio Christi in Sancta Missa."
+      },
+      guardian_angel: {
+        title: "Angele Dei",
+        content: "Angele Dei, qui custos es mei, me, tibi commissum pietate superna, illumina, custodi, rege et guberna hac die. Amen."
+      },
+      patron_saint: {
+        titleTemplate: "Oratio ad {name}",
+        defaultContent: "Gloriose intercessor, qui Dei vultum in caelis intueris: commendo tuae custodiae vocationem, familiam et laborem meum hodie. Impetra mihi gratiam imitandi fidem et humilitatem tuam."
+      }
+    },
+    nightPrayers: {
+      examination_conscience: {
+        title: "Breve Examen Conscientiae",
+        content: "Domine Iesu, Lux mundi, adveniente nocte in conspectu Tuo sto. Gratias Tibi ago pro vita et omnibus beneficiis huius diei, et veniam peto pro defectibus caritatis et patientiae."
+      },
+      night_rest: {
+        title: "Oratio pro Quiete Noctis",
+        content: "In manus Tuas, Domine, commendo spiritum meum; redemisti nos, Domine, Deus veritatis. Custodi nos vigilantes et protege dormientes, ut vigilemus cum Christo et requiescamus in pace."
+      },
+      psalm_91: {
+        title: "Psalmus 90 (91) — Qui habitat in adiutorio Altissimi",
+        content: "Qui habitat in adiutorio Altissimi, in protectione Dei caeli commorabitur. Dicet Domino: «Susceptor meus es Tu et refugium meum, Deus meus, sperabo in eum»."
+      },
+      marian_devotion: {
+        titleTemplate: "Oratio ad {name}",
+        defaultContent: "Sub tuum praesidium confugimus, Sancta Dei Genitrix; nostras deprecationes ne despicias in necessitatibus, sed a periculis cunctis libera nos semper, Virgo gloriosa et benedicta."
+      }
+    }
   }
 };
+
+export interface PastoralPrayerTranslation {
+  title: string;
+  subtitle: string;
+  content: string;
+}
+
+export interface PastoralPrayerItem {
+  id: string;
+  module: "youth" | "children_family";
+  canonical_name: string;
+  latin_name: string;
+  suggestedMoment: "morning" | "evening" | "anytime";
+  translations: Record<string, PastoralPrayerTranslation>;
+}
+
+export const EXTRA_YOUTH_PRAYERS: PastoralPrayerItem[] = [
+  {
+    id: "carlo_acutis_original",
+    module: "youth",
+    canonical_name: "Oración de San Carlo Acutis",
+    latin_name: "Oratio Sancti Caroli Acutis",
+    suggestedMoment: "morning",
+    translations: {
+      es: {
+        title: "Oración de San Carlo Acutis («Ser original, no una fotocopia»)",
+        subtitle: "Vocación, Mundo Digital y Eucaristía",
+        content:
+          "Señor Jesús, Tú que encendiste en el corazón joven de San Carlo Acutis un amor ardiente por la Eucaristía como autopista hacia el Cielo: concédeme la gracia de descubrir mi vocación siendo original y no una fotocopia.\n\nIlumina mi mente y mi voluntad en el mundo digital para usar la tecnología con sabiduría, templanza y caridad, buscando siempre lo eterno por encima de lo pasajero.\n\n℣. San Carlo Acutis, amigo de los jóvenes y apóstol de la Eucaristía.\n℟. Ruega por nosotros para que vivamos siempre unidos a Jesús. Amén."
+      },
+      en: {
+        title: "Prayer of St. Carlo Acutis («Be an Original, Not a Photocopy»)",
+        subtitle: "Vocation, Digital World & the Eucharist",
+        content:
+          "Lord Jesus, You who kindled in the young heart of St. Carlo Acutis an ardent love for the Eucharist as his highway to Heaven: grant me the grace to discover my vocation by being an original and not a photocopy.\n\nEnlighten my mind and will in the digital world so that I may use technology with wisdom, temperance, and charity, always seeking what is eternal above what passes away.\n\n℣. St. Carlo Acutis, friend of the young and apostle of the Eucharist.\n℟. Pray for us that we may always live united to Jesus. Amen."
+      },
+      pt: {
+        title: "Oração de São Carlo Acutis («Ser original, não uma fotocópia»)",
+        subtitle: "Vocação, Mundo Digital e Eucaristia",
+        content:
+          "Senhor Jesus, Vós que acendestes no jovem coração de São Carlo Acutis um amor ardente pela Eucaristia como autoestrada para o Céu: concedei-me a graça de descobrir a minha vocação sendo original e não uma fotocópia.\n\nIluminai a minha mente e vontade no mundo digital para usar a tecnologia com sabedoria, temperança e caridade, buscando sempre o eterno acima do passageiro.\n\n℣. São Carlo Acutis, amigo dos jovens e apóstolo da Eucaristia.\n℟. Rogai por nós para que vivamos sempre unidos a Jesus. Amém."
+      },
+      it: {
+        title: "Preghiera di San Carlo Acutis («Essere originali, non fotocopie»)",
+        subtitle: "Vocazione, Mondo Digitale ed Eucaristia",
+        content:
+          "Signore Gesù, Tu che hai acceso nel giovane cuore di San Carlo Acutis un amore ardente per l'Eucaristia come autostrada per il Cielo: concedimi la grazia di scoprire la mia vocazione restando originale e non una fotocopia.\n\nIllumina la mia mente e la mia volontà nel mondo digitale affinché usi la tecnologia con sapienza, temperanza e carità, cercando sempre ciò che è eterno sopra ciò che passa.\n\n℣. San Carlo Acutis, amico dei giovani e apostolo dell'Eucaristia.\n℟. Prega per noi affinché viviamo sempre uniti a Gesù. Amen."
+      },
+      fr: {
+        title: "Prière de Saint Carlo Acutis (« Être original, pas une photocopie »)",
+        subtitle: "Vocation, Monde Numérique et Eucharistie",
+        content:
+          "Seigneur Jésus, Toi qui as allumé dans le jeune cœur de Saint Carlo Acutis un amour ardent pour l'Eucharistie comme autoroute vers le Ciel : accorde-moi la grâce de découvrir ma vocation en étant un original et non une photocopie.\n\nÉclaire mon esprit et ma volonté dans le monde numérique afin d'user de la technologie avec sagesse, tempérance et charité, en cherchant toujours l'éternel au-dessus de l'éphémère.\n\n℣. Saint Carlo Acutis, ami des jeunes et apôtre de l'Eucharistie.\n℟. Priez pour nous afin que nous vivions toujours unis à Jésus. Amen."
+      },
+      pl: {
+        title: "Modlitwa św. Carla Acutisa («Być oryginałem, nie fotokopią»)",
+        subtitle: "Powołanie, Świat Cyfrowy i Eucharystia",
+        content:
+          "Panie Jezu, Ty, który w młodym sercu świętego Carla Acutisa rozpaliłeś żarliwą miłość do Eucharystii jako autostrady do Nieba: udziel mi łaski odkrycia mojego powołania, bym był oryginałem, a nie fotokopią.\n\nOświecaj mój umysł i wolę w świecie cyfrowym, abym korzystał z technologii z mądrością, umiarkowaniem i miłością, zawsze szukając tego, co wieczne, ponad tym, co przemija.\n\n℣. Święty Carlo Acutisie, przyjacielu młodych i apostole Eucharystii.\n℟. Módl się za nami, abyśmy zawsze żyli w zjednoczeniu z Jezusem. Amen."
+      },
+      de: {
+        title: "Gebet des hl. Carlo Acutis («Ein Original sein, keine Fotokopie»)",
+        subtitle: "Berufung, Digitale Welt & Eucharistie",
+        content:
+          "Herr Jesus, Du hast im jungen Herzen des heiligen Carlo Acutis eine brennende Liebe zur Eucharistie als Autobahn in den Himmel entfacht: Schenke mir die Gnade, meine Berufung zu entdecken, indem ich ein Original bin und keine Fotokopie.\n\nErleuchte meinen Geist und Willen in der digitalen Welt, damit ich die Technik mit Weisheit, Maß und Nächstenliebe nutze und stets das Ewige über das Vergängliche stelle.\n\n℣. Heiliger Carlo Acutis, Freund der Jugend und Apostel der Eucharistie.\n℟. Bitte für uns, damit wir allezeit mit Jesus verbunden leben. Amen."
+      },
+      tl: {
+        title: "Panalangin ni San Carlo Acutis («Maging Orihinal, Hindi Fotokopya»)",
+        subtitle: "Bokasyon, Mundong Digital at Eukaristiya",
+        content:
+          "Panginoong Hesus, Ikaw na nagpaalab sa batang puso ni San Carlo Acutis ng maalab na pag-ibig sa Eukaristiya bilang daan patungong Langit: ipagkaloob Mo sa akin ang biyayang matuklasan ang aking bokasyon bilang orihinal at hindi fotokopya.\n\nLiwanagan Mo ang aking isip at kalooban sa mundong digital upang magamit ko ang teknolohiya nang may karunungan, pagtitimpi at pag-ibig, na laging hinahanap ang walang hanggan.\n\n℣. San Carlo Acutis, kaibigan ng kabataan at apostol ng Eukaristiya.\n℟. Ipanalangin mo kami upang laging manatiling kaisa ni Hesus. Amen."
+      },
+      ko: {
+        title: "성 카를로 아쿠티스 기도 («복사본이 아닌 원본으로 살기»)",
+        subtitle: "성소 식별, 디지털 세계와 성체성사",
+        content:
+          "주 예수님, 성 카를로 아쿠티스의 젊은 마음 안에 천국으로 가는 고속도로인 성체성사에 대한 뜨거운 사랑을 불어넣어 주셨으니, 저도 복사본이 아니라 주님께서 만드신 원본으로서 제 성소를 발견할 은총을 주소서.\n\n디지털 세상에서도 지혜와 절제와 사랑으로 기술을 사용하여, 스러지는 것보다 영원한 것을 먼저 찾도록 제 마음과 의지를 비추어 주소서.\n\n℣. 젊은이들의 친구이며 성체성사의 사도인 성 카를로 아쿠티스여,\n℟. 저희가 언제나 예수님과 일치하여 살아가도록 빌어 주소서. 아멘."
+      },
+      vi: {
+        title: "Kinh Thánh Carlo Acutis («Sống Bản Gốc, Đừng Làm Bản Sao»)",
+        subtitle: "Ơn Gọi, Thế Giới Kỹ Thuật Số và Thánh Thể",
+        content:
+          "Lạy Chúa Giêsu, Đấng đã thắp lên trong tâm hồn trẻ trung của Thánh Carlo Acutis lòng yêu mến nồng nàn đối với Bí tích Thánh Thể như con đường cao tốc dẫn về Thiên Đàng: xin ban cho con ơn nhận ra ơn gọi của mình để sống như một bản gốc chứ không phải bản sao.\n\nXin soi sáng trí tuệ và ý chí con giữa thế giới kỹ thuật số, biết sử dụng công nghệ cách khôn ngoan, tiết độ và bác ái.\n\n℣. Lạy Thánh Carlo Acutis, bạn của giới trẻ và tông đồ Thánh Thể.\n℟. Xin cầu cho chúng con luôn sống kết hiệp với Chúa Giêsu. Amen."
+      },
+      ml: {
+        title: "വി. കാർലോ അക്യുട്ടിസിന്റെ പ്രാർത്ഥന («പകർപ്പല്ല, ഒറിജിനലായിരിക്കുക»)",
+        subtitle: "ദൈവവിളി, ഡിജിറ്റൽ ലോകം, ദിവ്യകാരുണ്യം",
+        content:
+          "കർത്താവായ യേശുവേ, സ്വർഗ്ഗത്തിലേക്കുള്ള രാജപാതയായി ദിവ്യകാരുണ്യത്തെ സ്നേഹിക്കാൻ വി. കാർലോ അക്യുട്ടിസിന്റെ യുവഹൃദയത്തിൽ തീക്ഷ്ണത നിറച്ചവനേ, ഒരു പകർപ്പാകാതെ അവിടുത്തെ യഥാർത്ഥ സൃഷ്ടിയായി എന്റെ ദൈവവിളി തിരിച്ചറിയാൻ കൃപ തരേണമേ.\n\nഡിജിറ്റൽ ലോകത്ത് വിവേകത്തോടും ആത്മസംയമനത്തോടും ഉപവിയോടും കൂടി സാങ്കേതികവിദ്യ ഉപയോഗിക്കാൻ എന്നെ നയിക്കേണമേ.\n\n℣. യുവജനങ്ങളുടെ സുഹൃത്തും ദിവ്യകാരുണ്യ പ്രേഷിതനുമായ വി. കാർലോ അക്യുട്ടിസേ,\n℟. ഞങ്ങൾ എപ്പോഴും യേശുവിനോട് ചേർന്നു ജീവിക്കാൻ ഞങ്ങൾക്കായി പ്രാർത്ഥിക്കേണമേ. ആമേൻ."
+      },
+      id: {
+        title: "Doa St. Carlo Acutis («Menjadi Asli, Bukan Fotokopi»)",
+        subtitle: "Panggilan Hidup, Dunia Digital & Ekaristi",
+        content:
+          "Tuhan Yesus, Engkau yang menyalakan cinta yang berkobar akan Ekaristi sebagai jalan tol menuju Surga dalam hati muda Santo Carlo Acutis: anugerahkanlah aku rahmat untuk menemukan panggilanku dengan menjadi pribadi yang asli dan bukan fotokopi.\n\nTerangilah akal budi dan kehendakku di dunia digital agar menggunakan teknologi dengan bijaksana, penguasaan diri, dan kasih.\n\n℣. Santo Carlo Acutis, sahabat kaum muda dan rasul Ekaristi.\n℟. Doakanlah kami agar selalu hidup bersatu dengan Yesus. Amin."
+      },
+      sw: {
+        title: "Sala ya Mt. Carlo Acutis («Kuwa Asili, Si Nakala»)",
+        subtitle: "Wito, Ulimwengu wa Kidijitali na Ekaristi",
+        content:
+          "Bwana Yesu, uliyewasha upendo mkuu wa Ekaristi kama barabara kuu ya kwenda Mbinguni ndani ya moyo wa kijana Mtakatifu Carlo Acutis: nijalie neema ya kutambua wito wangu kwa kuwa asili na si nakala.\n\nAngaza akili na utashi wangu katika ulimwengu wa kidijitali ili nitumie teknolojia kwa hekima, kiasi na upendo.\n\n℣. Mtakatifu Carlo Acutis, rafiki wa vijana na mtume wa Ekaristi.\n℟. Utuombee ili tuishi daima tukiwa tumeungana na Yesu. Amina."
+      },
+      hr: {
+        title: "Molitva sv. Carla Acutisa («Biti original, a ne fotokopija»)",
+        subtitle: "Poziv, Digitalni Svijet i Euharistija",
+        content:
+          "Gospodine Isuse, Ti koji si u mladom srcu svetog Carla Acutisa zapalio žarku ljubav prema Euharistiji kao autocesti prema Nebu: udijeli mi milost da otkrijem svoj poziv kao original, a ne fotokopija.\n\nProsvijetli moj um i volju u digitalnom svijetu da tehnologiju koristim mudro, umjereno i s ljubavlju, tražeći vječno iznad prolaznog.\n\n℣. Sveti Carlo Acutis, prijatelju mladih i apostole Euharistije.\n℟. Moli za nas da uvijek živimo sjedinjeni s Isusom. Amen."
+      },
+      ht: {
+        title: "Lapriyè Sen Carlo Acutis («Vin orijinal, pa yon fotokopi»)",
+        subtitle: "Vokasyon, Monn Dijital ak Ekaristi",
+        content:
+          "Granmèt Jezi, ou menm ki te limen nan jèn kè Sen Carlo Acutis yon gwo lanmou pou Ekaristi a kòm gran wout pou ale nan Syèl la: ban mwen gras pou m dekouvri vokasyon mwen kòm yon orijinal, pa yon fotokopi.\n\nKlere lespri mwen ak volonte mwen nan monn dijital la pou m sèvi ak teknoloji avèk sajès, metriz ak charite.\n\n℣. Sen Carlo Acutis, zanmi jèn yo ak apot Ekaristi a.\n℟. Lapriyè pou nou pou n toujou viv ini ak Jezi. Amèn."
+      },
+      la: {
+        title: "Oratio Sancti Caroli Acutis («Originalis, non Exemplar»)",
+        subtitle: "Vocatio, Mundus Digitalis et Eucharistia",
+        content:
+          "Domine Iesu, qui in iuvenili corde Sancti Caroli Acutis ardentem amorem erga Sanctissimam Eucharistiam velut viam rectam ad caelum accendisti: da mihi gratiam vocationem meam cognoscendi ut sim originalis, non exemplar.\n\nIllumina mentem et voluntatem meam in mundo digitali, ut instrumentis technicis cum sapientia, temperantia et caritate utar, semper aeterna prae caducis quaerens.\n\n℣. Sancte Carole Acutis, amice iuvenum et apostole Eucharistiae.\n℟. Ora pro nobis, ut semper cum Iesu coniuncti vivamus. Amen."
+      }
+    }
+  },
+  {
+    id: "pier_giorgio_frassati",
+    module: "youth",
+    canonical_name: "Oración de San Pier Giorgio Frassati",
+    latin_name: "Oratio Sancti Petri Georgii Frassati",
+    suggestedMoment: "anytime",
+    translations: {
+      es: {
+        title: "Oración de San Pier Giorgio Frassati («Verso l'alto — Hacia lo alto»)",
+        subtitle: "Amistad Verdadera, Caridad y Valentía Cristiana",
+        content:
+          "Señor y Dios nuestro, que diste a San Pier Giorgio Frassati un corazón alegre, fuerte y compasivo para servir a los pobres y mirar siempre hacia lo alto: fortalece nuestra amistad en la verdad y el bien.\n\nDanos valentía cristiana para defender nuestra fe sin respeto humano, alegría para escalar las cumbres de la santidad y manos generosas para socorrer a quien más lo necesita.\n\n℣. San Pier Giorgio Frassati, testigo de caridad y esperanza.\n℟. Alcánzanos la gracia de vivir con el alma orientada hacia lo alto. Amén."
+      },
+      en: {
+        title: "Prayer of St. Pier Giorgio Frassati («Verso l'alto — To the Heights»)",
+        subtitle: "True Friendship, Charity & Christian Courage",
+        content:
+          "Lord our God, who gave St. Pier Giorgio Frassati a joyful, strong, and compassionate heart to serve the poor and always look to the heights: strengthen our friendships in truth and goodness.\n\nGrant us Christian courage to profess our faith openly, joy to climb the peaks of holiness, and generous hands to assist all those in greatest need.\n\n℣. St. Pier Giorgio Frassati, witness of charity and hope.\n℟. Obtain for us the grace to live with our souls aimed ever higher. Amen."
+      },
+      pt: {
+        title: "Oração de São Pier Giorgio Frassati («Verso l'alto — Para o Alto»)",
+        subtitle: "Amizade Verdadeira, Caridade e Coragem Cristã",
+        content:
+          "Senhor nosso Deus, que destes a São Pier Giorgio Frassati um coração alegre, forte e compassivo para servir os pobres e olhar sempre para o alto: fortalecei a nossa amizade na verdade e no bem.\n\nDai-nos coragem cristã para testemunhar a nossa fé sem medo, alegria para escalar os cumes da santidade e mãos generosas para socorrer os mais necessitados.\n\n℣. São Pier Giorgio Frassati, testemunha de caridade e esperança.\n℟. Alcançai-nos a graça de viver com a alma voltada para o alto. Amém."
+      },
+      it: {
+        title: "Preghiera di San Pier Giorgio Frassati («Verso l'alto»)",
+        subtitle: "Amicizia Vera, Carità e Coraggio Cristiano",
+        content:
+          "Signore nostro Dio, che hai donato a San Pier Giorgio Frassati un cuore lieto, forte e compassionevole per servire i poveri e guardare sempre verso l'alto: fortifica la nostra amicizia nella verità e nel bene.\n\nDonaci coraggio cristiano per testimoniare la fede senza timore, gioia per scalare le vette della santità e mani generose per soccorrere i più bisognosi.\n\n℣. San Pier Giorgio Frassati, testimone di carità e speranza.\n℟. Ottienici la grazia di vivere con l'anima rivolta verso l'alto. Amen."
+      },
+      fr: {
+        title: "Prière de Saint Pier Giorgio Frassati (« Verso l'alto — Vers les sommets »)",
+        subtitle: "Amitié Véritable, Charité et Courage Chrétien",
+        content:
+          "Seigneur notre Dieu, qui as donné à Saint Pier Giorgio Frassati un cœur joyeux, fort et compatissant pour servir les pauvres et regarder toujours vers les sommets : affermis nos amitiés dans la vérité et le bien.\n\nDonne-nous le courage chrétien de témoigner de notre foi sans crainte, la joie de gravir les cimes de la sainteté et des mains généreuses pour secourir les plus démunis.\n\n℣. Saint Pier Giorgio Frassati, témoin de charité et d'espérance.\n℟. Obtiens-nous la grâce de vivre l'âme tournée vers les hauteurs. Amen."
+      },
+      pl: {
+        title: "Modlitwa św. Piotra Jerzego Frassatiego («Verso l'alto — Ku górze»)",
+        subtitle: "Prawdziwa Przyjaźń, Miłosierdzie i Odwaga Chrześcijańska",
+        content:
+          "Panie nasz Boże, który obdarzyłeś świętego Piotra Jerzego Frassatiego radosnym, silnym i współczującym sercem do służby ubogim i nieustannego patrzenia ku górze: umocnij naszą przyjaźń w prawdzie i dobru.\n\nDaj nam chrześcijańską odwagę do wyznawania wiary bez lęku, radość w zdobywaniu szczytów świętości oraz hojne dłonie do niesienia pomocy potrzebującym.\n\n℣. Święty Piotrze Jerzy Frassati, świadku miłości i nadziei.\n℟. Wyproś nam łaskę życia z duszą skierowaną ku górze. Amen."
+      },
+      de: {
+        title: "Gebet des hl. Pier Giorgio Frassati («Verso l'alto — Hinauf in die Höhe»)",
+        subtitle: "Wahre Freundschaft, Nächstenliebe & Christlicher Mut",
+        content:
+          "Herr, unser Gott, Du hast dem heiligen Pier Giorgio Frassati ein frohes, starkes und barmherziges Herz geschenkt, um den Armen zu dienen und stets nach oben zu blicken: Stärke unsere Freundschaften in Wahrheit und Güte.\n\nSchenke uns christlichen Mut, unseren Glauben offen zu bezeugen, Freude beim Aufstieg zu den Gipfeln der Heiligkeit und großzügige Hände für die Notleidenden.\n\n℣. Heiliger Pier Giorgio Frassati, Zeuge der Liebe und Hoffnung.\n℟. Erbitte uns die Gnade, mit nach oben gerichtetem Herzen zu leben. Amen."
+      },
+      tl: {
+        title: "Panalangin ni San Pier Giorgio Frassati («Verso l'alto — Paitaas»)",
+        subtitle: "Tunay na Pagkakaibigan, Pagkakawanggawa at Tapang",
+        content:
+          "Panginoon naming Diyos, na nagbigay kay San Pier Giorgio Frassati ng masaya, matatag at mahabaging puso upang maglingkod sa mga dukha at laging tumingin sa itaas: patibayin Mo ang aming pagkakaibigan sa katotohanan at kabutihan.\n\nPagkalooban Mo kami ng tapang na Kristiyano upang ipagtanggol ang aming pananampalataya, kagalakan sa pag-akyat sa kabanalan, at bukas-palad na pagtulong sa nangangailangan.\n\n℣. San Pier Giorgio Frassati, saksi ng pag-ibig at pag-asa.\n℟. Ipagtamo mo kami ng biyayang mamuhay nang nakatuon sa itaas. Amen."
+      },
+      ko: {
+        title: "성 피에르 조르조 프라사티 기도 («Verso l'alto — 높은 곳을 향하여»)",
+        subtitle: "참된 우정, 가난한 이들을 향한 사랑과 용기",
+        content:
+          "주 우리 하느님, 가난한 이들을 섬기고 언제나 높은 곳을 바라보도록 성 피에르 조르조 프라사티에게 기쁘고 강하며 자비로운 마음을 주셨으니, 진리와 선 안에서 저희의 우정을 굳건히 하소서.\n\n사람의 시선을 두려워하지 않고 신앙을 증언하는 용기와 성덕의 정상을 오르는 기쁨, 가장 어려운 이웃을 돕는 관대한 손을 주소서.\n\n℣. 사랑과 희망의 증인인 성 피에르 조르조 프라사티여,\n℟. 저희 영혼이 언제나 높은 곳을 향하여 살아가도록 빌어 주소서. 아멘."
+      },
+      vi: {
+        title: "Kinh Thánh Pier Giorgio Frassati («Verso l'alto — Hướng Về Đỉnh Cao»)",
+        subtitle: "Tình Bạn Chân Thành, Bác Ái và Can Đảm Kitô Giáo",
+        content:
+          "Lạy Chúa là Thiên Chúa chúng con, Đấng đã ban cho Thánh Pier Giorgio Frassati một trái tim vui tươi, mạnh mẽ và giàu lòng trắc ẩn để phục vụ người nghèo và luôn hướng lên cao: xin củng cố tình bạn của chúng con trong chân lý và điều thiện.\n\nXin ban cho chúng con lòng can đảm để làm chứng cho đức tin và đôi tay quảng đại biết nâng đỡ những ai thiếu thốn.\n\n℣. Lạy Thánh Pier Giorgio Frassati, chứng nhân của đức ái và niềm hy vọng.\n℟. Xin cầu cho chúng con biết sống với tâm hồn luôn hướng về đỉnh cao. Amen."
+      },
+      ml: {
+        title: "വി. പിയർ ജോർജിയോ ഫ്രസാത്തിയുടെ പ്രാർത്ഥന («Verso l'alto — ഉന്നതങ്ങളിലേക്ക്»)",
+        subtitle: "യഥാർത്ഥ സൗഹൃദം, കാരുണ്യം, ക്രൈസ്തവ ധൈര്യം",
+        content:
+          "ഞങ്ങളുടെ കർത്താവായ ദൈവമേ, ദരിദ്രരെ സേവിക്കാനും എപ്പോഴും ഉന്നതങ്ങളിലേക്ക് നോക്കാനും വി. പിയർ ജോർജിയോ ഫ്രസാത്തിക്ക് സന്തോഷവും ശക്തിയും കരുണയുമുള്ള ഹൃദയം നൽകിയവനേ, സത്യത്തിലും നന്മയിലും ഞങ്ങളുടെ സൗഹൃദങ്ങളെ ഉറപ്പിക്കേണമേ.\n\nവിശ്വാസം ധീരമായി പ്രഘോഷിക്കാനുള്ള ശക്തിയും ആവശ്യക്കാരെ സഹായിക്കാനുള്ള ഉദാരമായ കരങ്ങളും ഞങ്ങൾക്ക് നൽകേണമേ.\n\n℣. ഉപവിയുടെയും പ്രത്യാശയുടെയും സാക്ഷിയായ വി. പിയർ ജോർജിയോ ഫ്രസാത്തീ,\n℟. ഉന്നതങ്ങളിലേക്ക് മനസ്സുയർത്തി ജീവിക്കാൻ ഞങ്ങൾക്കായി പ്രാർത്ഥിക്കേണമേ. ആമേൻ."
+      },
+      id: {
+        title: "Doa St. Pier Giorgio Frassati («Verso l'alto — Menuju Ketinggian»)",
+        subtitle: "Persahabatan Sejati, Kasih & Keberanian Kristiani",
+        content:
+          "Tuhan Allah kami, yang menganugerahkan kepada Santo Pier Giorgio Frassati hati yang gembira, kuat, dan penuh belas kasih untuk melayani kaum miskin dan selalu memandang ke atas: kuatkanlah persahabatan kami dalam kebenaran dan kebaikan.\n\nBerilah kami keberanian Kristiani untuk bersaksi tentang iman serta tangan yang murah hati bagi mereka yang berkekurangan.\n\n℣. Santo Pier Giorgio Frassati, saksi kasih dan pengharapan.\n℟. Doakanlah kami agar hidup dengan jiwa yang selalu mengarah ke atas. Amin."
+      },
+      sw: {
+        title: "Sala ya Mt. Pier Giorgio Frassati («Verso l'alto — Kuelekea Juu»)",
+        subtitle: "Urafiki wa Kweli, Upendo na Ujasiri wa Kikristo",
+        content:
+          "Bwana Mungu wetu, uliyempa Mtakatifu Pier Giorgio Frassati moyo wa furaha, nguvu na huruma kuwahudumia maskini na kutazama juu daima: imarisha urafiki wetu katika kweli na wema.\n\nUtujalie ujasiri wa Kikristo wa kushuhudia imani yetu na mikono ya ukarimu kwa wale walio na uhitaji.\n\n℣. Mtakatifu Pier Giorgio Frassati, shahidi wa upendo na matumaini.\n℟. Utuombee tuishi tukiwa na roho zetu zikielekea juu. Amina."
+      },
+      hr: {
+        title: "Molitva sv. Piera Giorgia Frassatija («Verso l'alto — Prema visinama»)",
+        subtitle: "Pravo Prijateljstvo, Ljubav i Kršćanska Hrabrost",
+        content:
+          "Gospodine Bože naš, koji si svetom Pieru Giorgiu Frassatiju dao radosno, snažno i suosjećajno srce da služi siromasima i uvijek gleda prema visinama: učvrsti naša prijateljstva u istini i dobru.\n\nPodari nam kršćansku hrabrost za svjedočenje vjere, radost u usponu prema svetosti i velikodušne ruke za pomoć potrebitima.\n\n℣. Sveti Pier Giorgio Frassati, svjedoče ljubavi i nade.\n℟. Isprosi nam milost da živimo s dušom usmjerenom prema visinama. Amen."
+      },
+      ht: {
+        title: "Lapriyè Sen Pier Giorgio Frassati («Verso l'alto — Nan direksyon wotè yo»)",
+        subtitle: "Vrè Zanmitay, Charite ak Kouraj Kretyen",
+        content:
+          "Granmèt Bondye nou an, ou menm ki te bay Sen Pier Giorgio Frassati yon kè kontan, fò ak plen konpasyon pou sèvi pòv yo epi toujou gade anwo: fòtifye zanmitay nou nan laverite ak nan sa ki byen.\n\nBan nou kouraj kretyen pou nou temwaye lafwa nou san pè ak men jenere pou ede moun ki nan bezwen.\n\n℣. Sen Pier Giorgio Frassati, temwen charite ak esperans.\n℟. Jwenn gras pou nou viv ak nanm nou vire anwo nèt. Amèn."
+      },
+      la: {
+        title: "Oratio Sancti Petri Georgii Frassati («Verso l'alto — Ad Excelsa»)",
+        subtitle: "Vera Amicitia, Caritas et Fortitudo Christiana",
+        content:
+          "Domine Deus noster, qui Sancto Petro Georgio Frassati cor laetum, forte et misericors dedisti ad pauperes iuvandos et ad excelsa semper aspicienda: confirma amicitiam nostram in veritate et bono.\n\nDa nobis fortitudinem christianam ad fidem sine timore testificandam, gaudium in ascendendis sanctitatis culmine et manus largas ad egenos sublevandos.\n\n℣. Sancte Petre Georgi Frassati, testis caritatis et spei.\n℟. Impetra nobis gratiam vivendi animo ad excelsa intento. Amen."
+      }
+    }
+  },
+  {
+    id: "purity_inner_peace",
+    module: "youth",
+    canonical_name: "Oración por la Pureza del Corazón y la Paz Interior",
+    latin_name: "Oratio pro Puritate Cordis et Pace",
+    suggestedMoment: "evening",
+    translations: {
+      es: {
+        title: "Oración por la Pureza del Corazón y la Paz Interior",
+        subtitle: "Dominio Propio, Serenidad Digital y Alegría Sana",
+        content:
+          "Señor Jesús, manso y humilde de corazón, calma el ruido de mis pensamientos y apacigua mi alma ante la prisa, la comparación y la ansiedad digital.\n\nConcédeme un corazón puro, dominio propio en mis ojos y deseos, y la serenidad de quien sabe que es amado por Ti. Haz que mi descanso y mi alegría sean sanos, luminosos y fecundos.\n\n℣. Crea en mí, oh Dios, un corazón puro.\n℟. Y renueva dentro de mí un espíritu firme y sereno. Amén."
+      },
+      en: {
+        title: "Prayer for Purity of Heart and Inner Peace",
+        subtitle: "Self-Mastery, Digital Serenity & Wholesome Joy",
+        content:
+          "Lord Jesus, meek and humble of heart, quiet the noise of my thoughts and soothe my soul amid haste, comparison, and digital anxiety.\n\nGrant me a pure heart, self-mastery over my eyes and desires, and the serenity of one who knows he is loved by You. Keep my rest and my joy wholesome, bright, and fruitful.\n\n℣. Create in me a clean heart, O God.\n℟. And renew a steadfast, peaceful spirit within me. Amen."
+      },
+      pt: {
+        title: "Oração pela Pureza do Coração e Paz Interior",
+        subtitle: "Domínio Próprio, Serenidade Digital e Alegria Sadia",
+        content:
+          "Senhor Jesus, manso e humilde de coração, acalmai o ruído dos meus pensamentos e pacificai a minha alma diante da pressa, da comparação e da ansiedade digital.\n\nConcedei-me um coração puro, domínio próprio nos meus olhos e desejos, e a serenidade de quem se sabe amado por Vós. Fazei que o meu descanso e a minha alegria sejam sadios e luminosos.\n\n℣. Criai em mim, ó Deus, um coração puro.\n℟. E renovai em mim um espírito firme e sereno. Amém."
+      },
+      it: {
+        title: "Preghiera per la Purezza del Cuore e la Pace Interiore",
+        subtitle: "Dominio di Sé, Serenità Digitale e Gioia Sana",
+        content:
+          "Signore Gesù, mite e umile di cuore, placa il rumore dei miei pensieri e dona pace alla mia anima davanti alla fretta, al confronto e all'ansia digitale.\n\nConcedimi un cuore puro, dominio sui miei occhi e desideri, e la serenità di chi si sa amato da Te. Rendi sani e luminosi il mio riposo e la mia gioia.\n\n℣. Crea in me, o Dio, un cuore puro.\n℟. E rinnova in me uno spirito saldo e sereno. Amen."
+      },
+      fr: {
+        title: "Prière pour la Pureté du Cœur et la Paix Intérieure",
+        subtitle: "Maîtrise de Soi, Sérénité Numérique et Joie Saine",
+        content:
+          "Seigneur Jésus, doux et humble de cœur, apaise le bruit de mes pensées et calme mon âme face à la hâte, à la comparaison et à l'anxiété numérique.\n\nAccorde-moi un cœur pur, la maîtrise de mes yeux et de mes désirs, et la sérénité de celui qui se sait aimé de Toi. Rends mon repos et ma joie sains et lumineux.\n\n℣. Crée en moi un cœur pur, ô Dieu.\n℟. Et renouvelle en moi un esprit ferme et serein. Amen."
+      },
+      pl: {
+        title: "Modlitwa o Czystość Serca i Pokój Wewnętrzny",
+        subtitle: "Panowanie nad Sobą, Spokój Cyfrowy i Zdrowa Radość",
+        content:
+          "Panie Jezu, cichy i pokornego serca, wycisz zgiełk moich myśli i ukoj moją duszę wobec pośpiechu, porównań oraz cyfrowego niepokoju.\n\nUdziel mi czystego serca, panowania nad wzrokiem i pragnieniami oraz pogody ducha płynącej z pewności Twojej miłości. Spraw, by mój odpoczynek i radość były zdrowe i pełne światła.\n\n℣. Stwórz, o Boże, we mnie serce czyste.\n℟. I odnów we mnie ducha prawego i spokojnego. Amen."
+      },
+      de: {
+        title: "Gebet um Reinheit des Herzens und Inneren Frieden",
+        subtitle: "Selbstbeherrschung, Digitale Gelassenheit & Gesunde Freude",
+        content:
+          "Herr Jesus, sanftmütig und von Herzen demütig, stille den Lärm meiner Gedanken und beruhige meine Seele angesichts von Eile, Vergleich und digitaler Unruhe.\n\nSchenke mir ein reines Herz, Selbstbeherrschung über meine Augen und Wünsche sowie den Frieden dessen, der sich von Dir geliebt weiß.\n\n℣. Erschaffe mir, Gott, ein reines Herz.\n℟. Und gib mir neu einen festen, ruhigen Geist. Amen."
+      },
+      tl: {
+        title: "Panalangin para sa Kalinisan ng Puso at Kapayapaan",
+        subtitle: "Pagpipigil sa Sarili, Katahimikang Digital at Malusog na Galak",
+        content:
+          "Panginoong Hesus, maamo at mababang-loob, patahimikin Mo ang ingay ng aking mga iniisip at payapain ang aking kaluluwa sa gitna ng pagmamadali at pagkabalisa sa digital na mundo.\n\nBigyan Mo ako ng dalisay na puso, pagpipigil sa sarili sa aking paningin at hangarin, at ang kapanatagan ng taong alam niyang mahal Mo siya.\n\n℣. Likhain Mo sa akin ang isang pusong dalisay, O Diyos.\n℟. At baguhin Mo sa loob ko ang isang matatag at payapang espiritu. Amen."
+      },
+      ko: {
+        title: "마음의 순결과 내적 평화를 청하는 기도",
+        subtitle: "절제, 디지털 불안에서의 평온과 건강한 기쁨",
+        content:
+          "온유하고 겸손하신 주 예수님, 조급함과 비교 의식, 디지털 세상의 불안 속에서 제 생각의 소음을 잠재우시고 영혼을 고요하게 하소서.\n\n시선과 욕망을 다스리는 절제와 순결한 마음, 주님께 사랑받고 있음을 아는 평온함을 주시어 저의 쉼과 기쁨이 맑고 건강하게 하소서.\n\n℣. 하느님, 제 안에 깨끗한 마음을 창조하소서.\n℟. 제 안에 굳건하고 평온한 영을 새롭게 하소서. 아멘."
+      },
+      vi: {
+        title: "Kinh Cầu Xin Lòng Trong Sạch và Bình An Nội Tâm",
+        subtitle: "Làm Chủ Bản Thân, Bình Thản Trước Lo Âu Kỹ Thuật Số",
+        content:
+          "Lạy Chúa Giêsu hiền lành và khiêm nhường trong lòng, xin làm dịu đi những ồn ào trong tâm trí con và xoa dịu tâm hồn con trước sự vội vã, so sánh và lo âu nơi thế giới mạng.\n\nXin ban cho con trái tim tinh tuyền, biết làm chủ ánh nhìn và ước muốn, cùng niềm bình an của người biết mình được Chúa yêu thương.\n\n℣. Lạy Chúa, xin tạo dựng trong con một tấm lòng trong sạch.\n℟. Và đổi mới tinh thần vững vàng bình an trong con. Amen."
+      },
+      ml: {
+        title: "ഹൃദയശുദ്ധിക്കും ആന്തരിക സമാധാനത്തിനുമുള്ള പ്രാർത്ഥന",
+        subtitle: "ആത്മസംയമനം, ഡിജിറ്റൽ സമാധാനം, ആരോഗ്യകരമായ സന്തോഷം",
+        content:
+          "സൗമ്യനും വിനീതഹൃദയനുമായ കർത്താവായ യേശുവേ, തിരക്കിലും താരതമ്യപ്പെടുത്തലുകളിലും ഡിജിറ്റൽ ഉത്കണ്ഠകളിലും പെട്ട എന്റെ മനസ്സിന്റെ ബഹളത്തെ ശാന്തമാക്കേണമേ.\n\nകണ്ണുകളിലും ആഗ്രഹങ്ങളിലും ആത്മസംയമനവും നിർമ്മലമായ ഹൃദയവും അവിടുത്തെ സ്നേഹത്താലുള്ള സമാധാനവും എനിക്ക് നൽകേണമേ.\n\n℣. ദൈവമേ, നിർമ്മലമായ ഒരു ഹൃദയം എന്നിൽ സൃഷ്ടിക്കേണമേ.\n℟. സ്ഥിരവും ശാന്തവുമായ ഒരു ചൈതന്യം എന്നിൽ നവീകരിക്കേണമേ. ആമേൻ."
+      },
+      id: {
+        title: "Doa untuk Kemurnian Hati dan Kedamaian Batin",
+        subtitle: "Penguasaan Diri, Ketenangan Digital & Sukacita Sehat",
+        content:
+          "Tuhan Yesus yang lemah lembut dan rendah hati, tenangkanlah bising pikiranku dan damaikanlah jiwaku di tengah ketergesa-gesaan, perbandingan diri, dan kecemasan digital.\n\nAnugerahkanlah aku hati yang murni, penguasaan diri atas mata dan keinginanku, serta ketenangan karena tahu aku dikasihi oleh-Mu.\n\n℣. Ciptakanlah hati yang murni dalam diriku, ya Allah.\n℟. Dan perbaruilah batinku dengan roh yang teguh dan tenang. Amin."
+      },
+      sw: {
+        title: "Sala ya Usafi wa Moyo na Amani ya Ndani",
+        subtitle: "Kujitawala, Utulivu wa Kidijitali na Furaha Njema",
+        content:
+          "Bwana Yesu, mpole na mnyenyekevu wa moyo, tuliza kelele za mawazo yangu na utulize roho yangu katikati ya haraka na wasiwasi wa kidijitali.\n\nNijalie moyo safi, kujitawala katika macho na tamaa zangu, na amani ya kujua kuwa ninapendwa nawe.\n\n℣. Ee Mungu, uniumbie moyo safi.\n℟. Na uifanye upya roho iliyo imara na tulivu ndani yangu. Amina."
+      },
+      hr: {
+        title: "Molitva za Čistoću Srca i Unutarnji Mir",
+        subtitle: "Samokontrola, Digitalni Mir i Zdrava Radost",
+        content:
+          "Gospodine Isuse, blaga i ponizna srca, utišaj buku mojih misli i umiri moju dušu pred žurbom, uspoređivanjem i digitalnom tjeskobom.\n\nUdijeli mi čisto srce, vladanje nad očima i željama te vedrinu onoga tko zna da je ljubljen od Tebe. Neka moj odmor i radost budu zdravi i plodni.\n\n℣. Čisto srce stvori mi, Bože.\n℟. I duh postojan i miran obnovi u meni. Amen."
+      },
+      ht: {
+        title: "Lapriyè pou Pite Kè ak Lapè Anndan",
+        subtitle: "Metriz Tèt Ou, Trankilite Dijital ak Bon Kè Kontan",
+        content:
+          "Granmèt Jezi, ou menm ki dou ak kè pòv, kalme bri ki nan panse mwen yo epi apeze nanm mwen devan prese, konparezon ak enkyetid dijital la.\n\nBan mwen yon kè pwòp, metriz sou je mwen ak dezi mwen yo, ak lapè moun ki konnen ou renmen l. Fè repo mwen ak lajwa mwen sen e klere.\n\n℣. Kreye nan mwen yon kè pwòp, o Bondye.\n℟. Epi renouvle anndan mwen yon lespri fèm ak trankil. Amèn."
+      },
+      la: {
+        title: "Oratio pro Puritate Cordis et Pace Interna",
+        subtitle: "Continentia, Serenitas Digitalis et Gaudium Sanum",
+        content:
+          "Domine Iesu, mitis et humilis corde, seda strepitum cogitationum mearum et pacifica animam meam inter festinationem, comparationes et anxietatem digitalem.\n\nDa mihi cor mundum, continentiam in oculis et desideriis meis, ac serenitatem eius qui se a Te amari novit.\n\n℣. Cor mundum crea in me, Deus.\n℟. Et spiritum rectum et tranquillum innova in visceribus meis. Amen."
+      }
+    }
+  }
+];
+
+export const CHILDREN_FAMILY_PRAYERS: PastoralPrayerItem[] = [
+  {
+    id: "jesus_jose_maria_family",
+    module: "children_family",
+    canonical_name: "Jesús, José y María",
+    latin_name: "Iesu, Ioseph et Maria",
+    suggestedMoment: "evening",
+    translations: {
+      es: {
+        title: "Jesús, José y María (Jaculatoria de la Sagrada Familia antes de dormir)",
+        subtitle: "Sagrada Familia · Oración de la Noche",
+        content:
+          "Jesús, José y María,\nos doy el corazón y el alma mía.\nJesús, José y María,\nasistidme en mi última agonía.\nJesús, José y María,\ndescanse en paz con Vos el alma mía.\n\nSeñor, bendice esta noche a nuestra familia, guarda nuestro hogar bajo el manto de la Virgen María y la custodia de San José.\n\n℣. Sagrada Familia de Nazaret, modelo de amor y paz.\n℟. Velad sobre nuestro sueño y guardad nuestro hogar. Amén."
+      },
+      en: {
+        title: "Jesus, Joseph, and Mary (Holy Family Bedtime Aspiration)",
+        subtitle: "Holy Family · Nighttime Prayer",
+        content:
+          "Jesus, Joseph, and Mary,\nI give you my heart and my soul.\nJesus, Joseph, and Mary,\nassist me in my last agony.\nJesus, Joseph, and Mary,\nmay I breathe forth my soul in peace with you.\n\nLord, bless our family tonight and keep our home beneath the mantle of the Virgin Mary and the protection of St. Joseph.\n\n℣. Holy Family of Nazareth, model of love and peace.\n℟. Watch over our sleep and guard our home. Amen."
+      },
+      pt: {
+        title: "Jesus, José e Maria (Jaculatória da Sagrada Família antes de dormir)",
+        subtitle: "Sagrada Família · Oração da Noite",
+        content:
+          "Jesus, José e Maria,\neu vos dou o meu coração e a minha alma.\nJesus, José e Maria,\nassisti-me na minha última agonia.\nJesus, José e Maria,\ndescanse em paz convosco a minha alma.\n\nSenhor, abençoai esta noite a nossa família e guardai o nosso lar sob o manto de Maria e a guarda de São José.\n\n℣. Sagrada Família de Nazaré, modelo de amor e paz.\n℟. Velai pelo nosso sono e guardai a nossa casa. Amém."
+      },
+      it: {
+        title: "Gesù, Giuseppe e Maria (Giaculatoria della Santa Famiglia prima di dormire)",
+        subtitle: "Santa Famiglia · Preghiera della Notte",
+        content:
+          "Gesù, Giuseppe e Maria,\nvi dono il cuore e l'anima mia.\nGesù, Giuseppe e Maria,\nassistetemi nell'ultima mia agonia.\nGesù, Giuseppe e Maria,\nspiri in pace con voi l'anima mia.\n\nSignore, benedici stanotte la nostra famiglia e custodisci la nostra casa sotto il manto di Maria e la protezione di San Giuseppe.\n\n℣. Santa Famiglia di Nazareth, modello d'amore e di pace.\n℟. Vegliate sul nostro riposo e custodite la nostra casa. Amen."
+      },
+      fr: {
+        title: "Jésus, Joseph et Marie (Oraison jaculatoire avant le sommeil)",
+        subtitle: "Sainte Famille · Prière du Soir",
+        content:
+          "Jésus, Joseph et Marie,\nje vous donne mon cœur et mon âme.\nJésus, Joseph et Marie,\nassistez-moi dans ma dernière agonie.\nJésus, Joseph et Marie,\nque mon âme repose en paix avec vous.\n\nSeigneur, bénis notre famille cette nuit et garde notre foyer sous le manteau de la Vierge Marie et la garde de Saint Joseph.\n\n℣. Sainte Famille de Nazareth, modèle d'amour et de paix.\n℟. Veillez sur notre sommeil et gardez notre maison. Amen."
+      },
+      pl: {
+        title: "Jezu, Józefie i Maryjo (Akt strzelisty Świętej Rodziny przed snem)",
+        subtitle: "Święta Rodzina · Modlitwa Wieczorna",
+        content:
+          "Jezu, Józefie i Maryjo,\nofiaruję Wam serce i duszę moją.\nJezu, Józefie i Maryjo,\nwspomagajcie mnie w ostatniej godzinie.\nJezu, Józefie i Maryjo,\nniech z Wami w pokoju odpoczywa dusza moja.\n\nPanie, pobłogosław tej nocy naszą rodzinę i strzeż naszego domu pod opieką Maryi i świętego Józefa.\n\n℣. Święta Rodzino z Nazaretu, wzorze miłości i pokoju.\n℟. Czuwaj nad naszym snem i strzeż naszego domu. Amen."
+      },
+      de: {
+        title: "Jesus, Josef und Maria (Stoßgebet der Heiligen Familie zur Nacht)",
+        subtitle: "Heilige Familie · Abendgebet",
+        content:
+          "Jesus, Josef und Maria,\nEuch schenk ich mein Herz und meine Seele.\nJesus, Josef und Maria,\nsteht mir bei in meiner letzten Stunde.\nJesus, Josef und Maria,\nmit Euch möge meine Seele in Frieden ruhen.\n\nHerr, segne heute Nacht unsere Familie und behüte unser Heim unter dem Schutz Mariens und des heiligen Josef.\n\n℣. Heilige Familie von Nazaret, Vorbild der Liebe und des Friedens.\n℟. Wacht über unseren Schlaf und behütet unser Haus. Amen."
+      },
+      tl: {
+        title: "Hesus, Jose at Maria (Maikling Panalangin ng Banal na Pamilya sa Gabi)",
+        subtitle: "Banal na Pamilya · Bago Matulog",
+        content:
+          "Hesus, Jose at Maria,\niniaalay ko sa inyo ang aking puso at kaluluwa.\nHesus, Jose at Maria,\ntulungan ninyo ako sa aking huling sandali.\nHesus, Jose at Maria,\nmahimlay nawa sa kapayapaan ang aking kaluluwa kasama ninyo.\n\nPanginoon, pagpalain Mo ang aming pamilya ngayong gabi at ingatan ang aming tahanan.\n\n℣. Banal na Pamilya ng Nazaret, huwaran ng pag-ibig at kapayapaan.\n℟. Bantayan ninyo ang aming pagtulog at ingatan ang aming tahanan. Amen."
+      },
+      ko: {
+        title: "예수, 마리아, 요셉 (잠들기 전 성가정 화살기도)",
+        subtitle: "성가정 · 밤 기도",
+        content:
+          "예수, 마리아, 요셉이여,\n제 마음과 영혼을 당신께 바치나이다.\n예수, 마리아, 요셉이여,\n제 임종 때에 저를 도와주소서.\n예수, 마리아, 요셉이여,\n제 영혼이 당신과 함께 평안히 쉬게 하소서.\n\n주님, 오늘 밤 저희 가정을 축복하시고 성모 마리아와 성 요셉의 보호 아래 지켜 주소서.\n\n℣. 사랑과 평화의 모범이신 나자렛의 성가정이여,\n℟. 저희의 잠을 보살피시고 가정을 지켜 주소서. 아멘."
+      },
+      vi: {
+        title: "Giêsu, Giuse, Maria (Lời Nguyện Tắt Thánh Gia Trước Khi Ngủ)",
+        subtitle: "Thánh Gia Thất · Kinh Tối Gia Đình",
+        content:
+          "Lạy Chúa Giêsu, Đức Mẹ Maria và Thánh Cả Giuse,\ncon xin dâng trái tim và linh hồn con cho Ba Đấng.\nLạy Chúa Giêsu, Đức Mẹ Maria và Thánh Cả Giuse,\nxin nâng đỡ con trong giờ lâm tử.\nLạy Chúa Giêsu, Đức Mẹ Maria và Thánh Cả Giuse,\nxin cho linh hồn con được bình an trong tay Ba Đấng.\n\nLạy Chúa, xin chúc lành cho gia đình chúng con đêm nay.\n\n℣. Lạy Thánh Gia Thất Nadarét, gương mẫu yêu thương và bình an.\n℟. Xin gìn giữ giấc ngủ và che chở gia đình chúng con. Amen."
+      },
+      ml: {
+        title: "ഈശോ, മറിയം, യൗസേപ്പേ (ഉറങ്ങുന്നതിന് മുമ്പുള്ള തിരുക്കുടുംബ പ്രാർത്ഥന)",
+        subtitle: "തിരുക്കുടുംബം · രാത്രി പ്രാർത്ഥന",
+        content:
+          "ഈശോ, മറിയം, യൗസേപ്പേ,\nഎന്റെ ഹൃദയവും ആത്മാവും ഞാൻ അങ്ങേയ്ക്ക് സമർപ്പിക്കുന്നു.\nഈശോ, മറിയം, യൗസേപ്പേ,\nഎന്റെ അന്ത്യസമയത്ത് എന്നെ സഹായിക്കേണമേ.\nഈശോ, മറിയം, യൗസേപ്പേ,\nനിങ്ങളോടുകൂടെ എന്റെ ആത്മാവ് സമാധാനത്തിൽ വിശ്രമിക്കട്ടെ.\n\nകർത്താവേ, ഈ രാത്രിയിൽ ഞങ്ങളുടെ കുടുംബത്തെ അനുഗ്രഹിക്കേണമേ.\n\n℣. സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും മാതൃകയായ നസ്രത്തിലെ തിരുക്കുടുംബമേ,\n℟. ഞങ്ങളുടെ ഉറക്കത്തെ കാത്തുസൂക്ഷിക്കുകയും ഭവനത്തെ സംരക്ഷിക്കുകയും ചെയ്യേണമേ. ആമേൻ."
+      },
+      id: {
+        title: "Yesus, Yusuf, dan Maria (Doa Singkat Keluarga Kudus Sebelum Tidur)",
+        subtitle: "Keluarga Kudus · Doa Malam",
+        content:
+          "Yesus, Yusuf, dan Maria,\nkuserahkan hati dan jiwaku kepada-Mu.\nYesus, Yusuf, dan Maria,\ndampingilah aku pada saat ajalku.\nYesus, Yusuf, dan Maria,\nsemoga jiwaku beristirahat dalam damai bersama-Mu.\n\nTuhan, berkatilah keluarga kami malam ini dan jagalah rumah kami.\n\n℣. Keluarga Kudus Nazaret, teladan kasih dan damai.\n℟. Jagalah tidur kami dan lindungilah rumah kami. Amin."
+      },
+      sw: {
+        title: "Yesu, Yosefu na Maria (Sala Fupi ya Familia Takatifu Kabla ya Kulala)",
+        subtitle: "Familia Takatifu · Sala ya Usiku",
+        content:
+          "Yesu, Yosefu na Maria,\nnawatolea moyo wangu na roho yangu.\nYesu, Yosefu na Maria,\nnisaidieni katika saa yangu ya mwisho.\nYesu, Yosefu na Maria,\nroho yangu ipumzike kwa amani pamoja nanyi.\n\nBwana, ibariki familia yetu usiku huu na ulinde nyumba yetu.\n\n℣. Familia Takatifu ya Nazareti, kielelezo cha upendo na amani.\n℟. Lindeni usingizi wetu na mhifadhi nyumba yetu. Amina."
+      },
+      hr: {
+        title: "Isuse, Josipe i Marijo (Strelovita molitva Svete Obitelji prije spavanja)",
+        subtitle: "Sveta Obitelj · Večernja Molitva",
+        content:
+          "Isuse, Josipe i Marijo,\ndajem vam srce i dušu svoju.\nIsuse, Josipe i Marijo,\npomozite mi u zadnjem času mom.\nIsuse, Josipe i Marijo,\nu miru s vama nek otpočine duša moja.\n\nGospodine, blagoslovi noćas našu obitelj i čuvaj naš dom pod zaštitom Marije i svetog Josipa.\n\n℣. Sveta Obitelji iz Nazareta, uzore ljubavi i mira.\n℟. Bdijte nad našim snom i čuvajte naš dom. Amen."
+      },
+      ht: {
+        title: "Jezi, Jozèf ak Mari (Ti Lapriyè Sent Fanmi an Anvan Dòmi)",
+        subtitle: "Sent Fanmi · Lapriyè Aswè",
+        content:
+          "Jezi, Jozèf ak Mari,\nmwen ba nou kè mwen ak nanm mwen.\nJezi, Jozèf ak Mari,\nede mwen nan dènye moman mwen.\nJezi, Jozèf ak Mari,\nse pou nanm mwen repoze nan lapè avèk nou.\n\nGranmèt, beni fanmi nou aswè a epi pwoteje kay nou.\n\n℣. Sent Fanmi Nazarèt la, modèl lanmou ak lapè.\n℟. Veye sou dòmi nou epi pwoteje kay nou. Amèn."
+      },
+      la: {
+        title: "Iesu, Ioseph et Maria (Iaculatoria Sacrae Familiae ante somnum)",
+        subtitle: "Sacra Familia · Oratio Vespertina",
+        content:
+          "Iesu, Ioseph et Maria,\nvobis cor et animam meam dono.\nIesu, Ioseph et Maria,\nin extrema agonia mihi adstate.\nIesu, Ioseph et Maria,\nin pace vobiscum anima mea quiescat.\n\nDomine, benedic hac nocte familiam nostram et custodi domum nostram sub protectione Virginis Mariae et Sancti Ioseph.\n\n℣. Sacra Familia Nazarethana, exemplar amoris et pacis.\n℟. Vigila super somnum nostrum et custodi domum nostram. Amen."
+      }
+    }
+  },
+  {
+    id: "children_morning_awakening",
+    module: "children_family",
+    canonical_name: "Oración de los Niños al Despertar",
+    latin_name: "Oratio Puerorum Matutina",
+    suggestedMoment: "morning",
+    translations: {
+      es: {
+        title: "Oración de los Niños al Despertar («Buenos días, Señor Jesús»)",
+        subtitle: "Ofrecimiento Infantil de la Mañana",
+        content:
+          "Buenos días, Señor Jesús,\ngracias te doy por este nuevo sol y por mi familia.\nTe ofrezco mis juegos, mis estudios, mi alegría y mi obediencia de hoy.\n\nAyúdame a ser amable, decir siempre la verdad y compartir con los demás, tomado de la mano de mi Ángel de la Guarda y de Mamá María.\n\n℣. Señor Jesús, amigo de los niños.\n℟. Camina conmigo durante todo este día. Amén."
+      },
+      en: {
+        title: "Children's Morning Prayer upon Waking («Good Morning, Lord Jesus»)",
+        subtitle: "Children's Morning Offering",
+        content:
+          "Good morning, Lord Jesus,\nthank You for this bright new day and for my family.\nI offer You my play, my schoolwork, my joy, and my kindness today.\n\nHelp me to be gentle, always tell the truth, and share with others, holding the hand of my Guardian Angel and Mother Mary.\n\n℣. Lord Jesus, friend of little children.\n℟. Walk beside me all through this day. Amen."
+      },
+      pt: {
+        title: "Oração das Crianças ao Acordar («Bom dia, Senhor Jesus»)",
+        subtitle: "Oferecimento Infantil da Manhã",
+        content:
+          "Bom dia, Senhor Jesus,\nobrigado por este novo dia e pela minha família.\nOfereço-Vos as minhas brincadeiras, os meus estudos, a minha alegria e obediência de hoje.\n\nAjudai-me a ser gentil, dizer sempre a verdade e partilhar com os outros, de mãos dadas com o meu Anjo da Guarda e com Mamãe Maria.\n\n℣. Senhor Jesus, amigo das crianças.\n℟. Caminhai comigo durante todo este dia. Amém."
+      },
+      it: {
+        title: "Preghiera dei Bambini al Risveglio («Buongiorno, Signore Gesù»)",
+        subtitle: "Offerta del Mattino per i Bambini",
+        content:
+          "Buongiorno, Signore Gesù,\nti ringrazio per questo nuovo giorno e per la mia famiglia.\nTi offro i miei giochi, lo studio, la mia gioia e la mia bontà di oggi.\n\nAiutami a essere gentile, a dire sempre la verità e a condividere con gli altri, per mano con il mio Angelo Custode e Mamma Maria.\n\n℣. Signore Gesù, amico dei bambini.\n℟. Cammina con me per tutto questo giorno. Amen."
+      },
+      fr: {
+        title: "Prière des Enfants au Réveil (« Bonjour, Seigneur Jésus »)",
+        subtitle: "Offrande du Matin des Enfants",
+        content:
+          "Bonjour, Seigneur Jésus,\nmerci pour ce nouveau soleil et pour ma famille.\nJe t'offre aujourd'hui mes jeux, mon travail d'école, ma joie et mon obéissance.\n\nAide-moi à être gentil, à toujours dire la vérité et à partager avec les autres, la main dans celle de mon Ange Gardien et de Maman Marie.\n\n℣. Seigneur Jésus, ami des enfants.\n℟. Marche avec moi tout au long de cette journée. Amen."
+      },
+      pl: {
+        title: "Poranna Modlitwa Dzieci po Przebudzeniu («Dzień dobry, Panie Jezu»)",
+        subtitle: "Dziecięce Ofiarowanie Poranka",
+        content:
+          "Dzień dobry, Panie Jezu,\ndziękuję Ci za to nowe słońce i za moją rodzinę.\nOfiaruję Ci dzisiaj moje zabawy, naukę, radość i posłuszeństwo.\n\nPomóż mi być dobrym, zawsze mówić prawdę i dzielić się z innymi, idąc za rękę z moim Aniołem Stróżem i Matką Maryją.\n\n℣. Panie Jezu, przyjacielu dzieci.\n℟. Idź ze mną przez cały dzisiejszy dzień. Amen."
+      },
+      de: {
+        title: "Morgengebet der Kinder beim Aufwachen («Guten Morgen, Herr Jesus»)",
+        subtitle: "Morgenopfer für Kinder",
+        content:
+          "Guten Morgen, Herr Jesus,\nich danke Dir für diesen neuen Tag und für meine Familie.\nIch schenke Dir heute mein Spielen, mein Lernen, meine Freude und meinen Gehorsam.\n\nHilf mir, freundlich zu sein, immer die Wahrheit zu sagen und mit anderen zu teilen, an der Hand meines Schutzengels und der Mutter Maria.\n\n℣. Herr Jesus, Freund der Kinder.\n℟. Geh mit mir durch diesen ganzen Tag. Amen."
+      },
+      tl: {
+        title: "Panalangin ng mga Bata sa Paggising («Magandang Umaga, Panginoong Hesus»)",
+        subtitle: "Pag-aalay ng mga Bata sa Umaga",
+        content:
+          "Magandang umaga, Panginoong Hesus,\nsalamat po sa bagong araw na ito at sa aking pamilya.\nIniaalay ko po sa Iyo ang aking paglalaro, pag-aaral, kasiyahan at pagsunod ngayong araw.\n\nTulungan Mo akong maging mabait, laging magsabi ng totoo at magbahagi sa iba, kasama ang aking Anghel na Tagatanod at si Inang Maria.\n\n℣. Panginoong Hesus, kaibigan ng mga bata.\n℟. Samahan Mo ako sa buong araw na ito. Amen."
+      },
+      ko: {
+        title: "일어나며 바치는 어린이 아침 기도 («예수님, 좋은 아침이에요»)",
+        subtitle: "어린이 아침 봉헌 기도",
+        content:
+          "예수님, 좋은 아침이에요.\n새 아침의 햇살과 사랑하는 가족을 주셔서 감사합니다.\n오늘 저의 놀이와 공부와 기쁨과 순종을 예수님께 바칩니다.\n\n수호천사와 성모 마리아의 손을 잡고, 언제나 진실을 말하며 친구들과 나누는 착한 어린이가 되게 도와주세요.\n\n℣. 어린이들의 친구이신 주 예수님,\n℟. 오늘 하루 온종일 저와 함께 걸어 주세요. 아멘."
+      },
+      vi: {
+        title: "Kinh Thức Dậy Dành Cho Thiếu Nhi («Chào Buổi Sáng Chúa Giêsu»)",
+        subtitle: "Lời Dâng Ngày Mới Của Trẻ Em",
+        content:
+          "Chào buổi sáng Chúa Giêsu,\ncon cảm ơn Chúa vì ánh nắng mới và gia đình yêu thương của con.\nCon xin dâng lên Chúa giờ vui chơi, việc học, niềm vui và lòng vâng lời hôm nay.\n\nXin giúp con luôn hiền hòa, nói thật và biết sẻ chia, tay nắm tay cùng Thiên Thần Bản Mệnh và Mẹ Maria.\n\n℣. Lạy Chúa Giêsu, bạn hiền của trẻ nhỏ.\n℟. Xin đồng hành cùng con suốt ngày hôm nay. Amen."
+      },
+      ml: {
+        title: "കുട്ടികളുടെ പ്രഭാത പ്രാർത്ഥന («സുപ്രഭാതം, കർത്താവായ യേശുവേ»)",
+        subtitle: "കുട്ടികളുടെ പ്രഭാത സമർപ്പണം",
+        content:
+          "സുപ്രഭാതം, കർത്താവായ യേശുവേ,\nഈ പുതിയ പ്രഭാതത്തിനും എന്റെ കുടുംബത്തിനും നന്ദി പറയുന്നു.\nഇന്നത്തെ എന്റെ കളികളും പഠനവും സന്തോഷവും അനുസരണവും അങ്ങേയ്ക്ക് സമർപ്പിക്കുന്നു.\n\nഎന്റെ കാവൽ മാലാഖയുടെയും മാതാവായ മറിയത്തിന്റെയും കൈപിടിച്ച് എപ്പോഴും സത്യം പറയാനും സ്നേഹത്തോടെ പങ്കുവെക്കാനും എന്നെ സഹായിക്കേണമേ.\n\n℣. കുഞ്ഞുങ്ങളുടെ സ്നേഹിതനായ കർത്താവായ യേശുവേ,\n℟. ഈ ദിവസം മുഴുവൻ എന്നോടൊപ്പം നടക്കേണമേ. ആമേൻ."
+      },
+      id: {
+        title: "Doa Anak-Anak Saat Bangun Pagi («Selamat Pagi, Tuhan Yesus»)",
+        subtitle: "Persembahan Pagi Anak",
+        content:
+          "Selamat pagi, Tuhan Yesus,\nterima kasih atas hari baru yang cerah ini dan atas keluargaku.\nKupersembahkan kepada-Mu permainanku, belajarku, sukacitaku, dan ketaatanku hari ini.\n\nBantulah aku bersikap ramah, selalu berkata jujur, dan berbagi dengan sesama bersama Malaikat Pelindungku dan Bunda Maria.\n\n℣. Tuhan Yesus, sahabat anak-anak.\n℟. Berjalanlah bersamaku sepanjang hari ini. Amin."
+      },
+      sw: {
+        title: "Sala ya Watoto Wanapoamka («Habari za Asubuhi, Bwana Yesu»)",
+        subtitle: "Sadaka ya Asubuhi ya Watoto",
+        content:
+          "Habari za asubuhi, Bwana Yesu,\nnakushukuru kwa siku hii mpya na kwa familia yangu.\nNakutolea michezo yangu, masomo yangu, furaha yangu na utii wangu leo.\n\nNisaidie kuwa mpole, kusema kweli daima na kushirikiana na wengine, nikishikwa mkono na Malaika Mlinzi wangu na Mama Maria.\n\n℣. Bwana Yesu, rafiki wa watoto.\n℟. Tembea nami siku hii yote. Amina."
+      },
+      hr: {
+        title: "Dječja Jutarnja Molitva pri Buđenju («Dobro jutro, Gospodine Isuse»)",
+        subtitle: "Dječje Jutarnje Prikazanje",
+        content:
+          "Dobro jutro, Gospodine Isuse,\nhvala Ti za ovaj novi dan i za moju obitelj.\nPrikazujem Ti danas svoju igru, učenje, radost i poslušnost.\n\nPomozi mi biti dobar, uvijek govoriti istinu i dijeliti s drugima, držeći se za ruku svog Anđela Čuvara i Majke Marije.\n\n℣. Gospodine Isuse, prijatelju djece.\n℟. Hodaj sa mnom kroz cijeli ovaj dan. Amen."
+      },
+      ht: {
+        title: "Lapriyè Timoun yo Lè yo Reveye («Bonjou, Granmèt Jezi»)",
+        subtitle: "Ofrann Maten pou Timoun yo",
+        content:
+          "Bonjou, Granmèt Jezi,\nmèsi pou bèl nouvo jou sa a ak pou fanmi mwen.\nMwen ofri w jwèt mwen yo, etid mwen, lajwa mwen ak obeyisans mwen jodia.\n\nEde mwen pou m janti, toujou di laverite epi pataje ak lòt yo, men nan men ak Zanj Gadyen mwen ak Manman Mari.\n\n℣. Granmèt Jezi, zanmi timoun yo.\n℟. Mache avèk mwen pandan tout jounen sa a. Amèn."
+      },
+      la: {
+        title: "Oratio Puerorum Matutina («Bonum mane, Domine Iesu»)",
+        subtitle: "Oblatio Matutina Puerorum",
+        content:
+          "Bonum mane, Domine Iesu,\ngratias Tibi ago pro hoc novo die et pro familia mea.\nOffero Tibi ludos meos, studia, gaudium et oboedientiam hodiernam.\n\nAdiuva me ut sim benignus, semper veritatem dicam et cum aliis partiar, manu tenta ab Angelo Custode meo et Matre Maria.\n\n℣. Domine Iesu, amice parvulorum.\n℟. Ambula mecum per totum hunc diem. Amen."
+      }
+    }
+  },
+  {
+    id: "family_meal_blessing",
+    module: "children_family",
+    canonical_name: "Bendición de los Alimentos en Familia",
+    latin_name: "Benedictio Mensae",
+    suggestedMoment: "anytime",
+    translations: {
+      es: {
+        title: "Bendición de los Alimentos en Familia",
+        subtitle: "Acción de Gracias en la Mesa",
+        content:
+          "℣. Bendice, Señor, a nosotros y a estos alimentos que de tu generosidad vamos a recibir, por Cristo nuestro Señor.\n℟. Amén.\n\nGracias, Padre bueno, por el pan de cada día, por las manos que lo prepararon y por el amor que nos reúne en esta mesa. Acuérdate de las familias que hoy pasan necesidad y enséñanos a compartir con alegría. Amén."
+      },
+      en: {
+        title: "Family Blessing Before Meals",
+        subtitle: "Thanksgiving at the Table",
+        content:
+          "℣. Bless us, O Lord, and these Thy gifts, which we are about to receive from Thy bounty, through Christ our Lord.\n℟. Amen.\n\nThank You, loving Father, for our daily bread, for the hands that prepared it, and for the love that gathers us at this table. Remember families in need today and teach us to share joyfully. Amen."
+      },
+      pt: {
+        title: "Bênção dos Alimentos em Família",
+        subtitle: "Ação de Graças à Mesa",
+        content:
+          "℣. Abençoai, Senhor, a nós e a estes alimentos que da Vossa generosidade vamos receber, por Cristo nosso Senhor.\n℟. Amém.\n\nObrigado, Pai bondoso, pelo pão de cada dia, pelas mãos que o prepararam e pelo amor que nos reúne nesta mesa. Lembrai-Vos das famílias necessitadas e ensinai-nos a partilhar com alegria. Amém."
+      },
+      it: {
+        title: "Benedizione dei Cibi in Famiglia",
+        subtitle: "Ringraziamento a Tavola",
+        content:
+          "℣. Benedici, Signore, noi e questi doni che dalla Tua provvidenza stiamo per ricevere, per Cristo nostro Signore.\n℟. Amen.\n\nGrazie, Padre buono, per il pane quotidiano, per le mani che lo hanno preparato e per l'amore che ci riunisce a questa mensa. Ricordati di chi oggi è nel bisogno e insegnaci a condividere con gioia. Amen."
+      },
+      fr: {
+        title: "Bénédiction des Repas en Famille (Bénédicité)",
+        subtitle: "Action de Grâce à Table",
+        content:
+          "℣. Bénis-nous, Seigneur, et bénis ces aliments que nous allons recevoir de Ta bonté, par le Christ notre Seigneur.\n℟. Amen.\n\nMerci, Père très bon, pour le pain de chaque jour, pour les mains qui l'ont préparé et pour l'amour qui nous rassemble autour de cette table. Souviens-Toi des familles dans le besoin et apprends-nous à partager avec joie. Amen."
+      },
+      pl: {
+        title: "Rodzinne Błogosławieństwo Posiłku",
+        subtitle: "Dziękczynienie przy Stole",
+        content:
+          "℣. Pobłogosław, Panie, nas i te dary, które z Twej szczodrobliwości spożywać będziemy, przez Chrystusa, Pana naszego.\n℟. Amen.\n\nDziękujemy Ci, dobry Ojcze, za chleb powszedni, za ręce, które go przygotowały, i za miłość łączącą nas przy tym stole. Pamiętaj o potrzebujących rodzinach i naucz nas dzielić się z radością. Amen."
+      },
+      de: {
+        title: "Tischgebet der Familie",
+        subtitle: "Dank am Familientisch",
+        content:
+          "℣. Segne, o Herr, uns und diese Gaben, die wir von Deiner Güte empfangen werden, durch Christus, unseren Herrn.\n℟. Amen.\n\nDanke, gütiger Vater, für das tägliche Brot, für die Hände, die es bereitet haben, und für die Liebe, die uns an diesem Tisch vereint. Gedenke der notleidenden Familien und lehre uns, froh zu teilen. Amen."
+      },
+      tl: {
+        title: "Pagbabasbas ng Pagkain ng Pamilya",
+        subtitle: "Pasasalamat sa Hapag-kainan",
+        content:
+          "℣. Pagpalain Mo kami, Panginoon, at ang pagkaing ito na aming tatanggapin mula sa Iyong kabutihan, sa pamamagitan ni Kristo na aming Panginoon.\n℟. Amen.\n\nSalamat po, mabuting Ama, sa aming pang-araw-araw na tinapay, sa mga kamay na naghanda nito, at sa pag-ibig na nagbubuklod sa amin sa hapag na ito. Amen."
+      },
+      ko: {
+        title: "가족 식사 전 축복 기도",
+        subtitle: "식탁에서의 감사 기도",
+        content:
+          "℣. 주님, 은혜로이 저희에게 내려 주신 이 음식과 저희에게 강복하소서. 우리 주 그리스도를 통하여 비나이다.\n℟. 아멘.\n\n좋으신 아버지, 오늘의 일용할 양식과 음식을 정성껏 마련한 손길, 이 식탁에 모인 가족의 사랑에 감사드리며, 굶주린 이웃과 기꺼이 나누는 마음을 주소서. 아멘."
+      },
+      vi: {
+        title: "Kinh Làm Phép Bữa Ăn Trong Gia Đình",
+        subtitle: "Tạ Ơn Chúa Nơi Bàn Ăn",
+        content:
+          "℣. Lạy Chúa, xin chúc lành cho chúng con và những thực phẩm chúng con sắp dùng đây, nhờ Đức Kitô Chúa chúng con.\n℟. Amen.\n\nCảm tạ Cha nhân lành vì lương thực hằng ngày, vì đôi tay đã chuẩn bị và tình yêu quy tụ gia đình chúng con quanh bàn ăn này. Xin nhớ đến những gia đình túng thiếu hôm nay. Amen."
+      },
+      ml: {
+        title: "കുടുംബ ഭക്ഷണത്തിന് മുമ്പുള്ള ആശീർവാദ പ്രാർത്ഥന",
+        subtitle: "ഭക്ഷണമേശയിലെ കൃതജ്ഞത",
+        content:
+          "℣. കർത്താവേ, ഞങ്ങളെയും അങ്ങയുടെ ദാനമായി ഞങ്ങൾ സ്വീകരിക്കാൻ പോകുന്ന ഈ ഭക്ഷണത്തെയും ഞങ്ങളുടെ കർത്താവായ ക്രിസ്തു വഴി ആശീർവദിക്കേണമേ.\n℟. ആമേൻ.\n\nനല്ലവനായ പിതാവേ, ഇന്നത്തെ അപ്പത്തിനും ഇതു തയ്യാറാക്കിയ കൈകൾക്കും ഈ മേശയ്ക്ക് ചുറ്റും ഞങ്ങളെ ഒന്നിപ്പിക്കുന്ന സ്നേഹത്തിനും നന്ദി പറയുന്നു. ആമേൻ."
+      },
+      id: {
+        title: "Doa Berkat Makanan Keluarga",
+        subtitle: "Syukur di Meja Makan",
+        content:
+          "℣. Ya Tuhan, berkatilah kami dan makanan yang akan kami terima dari kemurahan-Mu ini, demi Kristus, Tuhan kami.\n℟. Amin.\n\nTerima kasih, Bapa yang baik, atas rezeki hari ini, atas tangan yang menyiapkannya, dan atas kasih yang mempersatukan kami di meja ini. Ingatlah keluarga yang berkekurangan dan ajarilah kami berbagi dengan sukacita. Amin."
+      },
+      sw: {
+        title: "Baraka ya Chakula cha Familia",
+        subtitle: "Shukrani Mezani",
+        content:
+          "℣. Utubariki, ee Bwana, sisi na chakula hiki tutakachopokea kwa ukarimu wako, kwa njia ya Kristo Bwana wetu.\n℟. Amina.\n\nAsante, Baba mwema, kwa mkate wetu wa kila siku, kwa mikono iliyouandaa na kwa upendo unaotukusanya mezani hapa. Kumbuka familia zenye uhitaji leo. Amina."
+      },
+      hr: {
+        title: "Obiteljski Blagoslov Jela",
+        subtitle: "Zahvala za Obiteljskim Stolom",
+        content:
+          "℣. Blagoslovi, Gospodine, nas i ove darove koje ćemo po Tvojoj dobroti blagovati, po Kristu Gospodinu našem.\n℟. Amen.\n\nHvala Ti, dobri Oče, za kruh svagdašnji, za ruke koje su ga pripremile i za ljubav koja nas okuplja za ovim stolom. Sjeti se potrebitih obitelji i nauči nas radosno dijeliti. Amen."
+      },
+      ht: {
+        title: "Benediksyon Manje an Fanmi",
+        subtitle: "Remèsiman sou Tab la",
+        content:
+          "℣. Beni nou, Granmèt, ak manje sa yo nou pral resevwa nan bonte ou la, pa Jezikri Granmèt nou an.\n℟. Amèn.\n\nMèsi, bon Papa, pou pen chak jou a, pou men ki prepare l yo ak pou lanmou ki rasanble nou sou tab sa a. Sonje fanmi ki nan bezwen yo jodia epi aprann nou pataje ak kè kontan. Amèn."
+      },
+      la: {
+        title: "Benedictio Mensae in Familia",
+        subtitle: "Gratiarum Actio ad Mensam",
+        content:
+          "℣. Benedic, Domine, nos et haec Tua dona, quae de Tua largitate sumus sumpturi, per Christum Dominum nostrum.\n℟. Amen.\n\nGratias Tibi agimus, Pater bone, pro pane cotidiano, pro manibus quae eum paraverunt et pro caritate quae nos ad hanc mensam congregat. Memento egenorum et doce nos cum gaudio partiri. Amen."
+      }
+    }
+  },
+  {
+    id: "first_communion_jesus_visit",
+    module: "children_family",
+    canonical_name: "Oración de Preparación para la Primera Comunión",
+    latin_name: "Praeparatio ad Primam Communionem",
+    suggestedMoment: "anytime",
+    translations: {
+      es: {
+        title: "Oración de Preparación para la Primera Comunión / Visita a Jesús",
+        subtitle: "Encuentro Eucarístico Infantil y Familiar",
+        content:
+          "Señor Jesús, creo con todo mi corazón que estás vivo y presente en el Sagrario y en la Santa Hostia, esperándome con amor.\n\nPrepara mi corazón para recibirte con pureza, humildad y alegría. Quédate conmigo, con mis padres y hermanos, y enséñame a amarte cada día más en la Santa Misa.\n\n℣. Oh Jesús, Pan de Vida y amigo fiel.\n℟. Ven a mi corazón y hazlo semejante al tuyo. Amén."
+      },
+      en: {
+        title: "Prayer of Preparation for First Communion / Visit to Jesus",
+        subtitle: "Children's & Family Eucharistic Encounter",
+        content:
+          "Lord Jesus, I believe with all my heart that You are alive and truly present in the Tabernacle and in the Sacred Host, waiting for me with love.\n\nPrepare my heart to receive You with purity, humility, and joy. Stay with me, my parents, and my family, and teach me to love You more each day at Holy Mass.\n\n℣. O Jesus, Bread of Life and faithful friend.\n℟. Come into my heart and make it like Yours. Amen."
+      },
+      pt: {
+        title: "Oração de Preparação para a Primeira Comunhão / Visita a Jesus",
+        subtitle: "Encontro Eucarístico Infantil e Familiar",
+        content:
+          "Senhor Jesus, creio com todo o meu coração que estais vivo e presente no Sacrário e na Hóstia Santa, esperando por mim com amor.\n\nPreparai o meu coração para Vos receber com pureza, humildade e alegria. Ficai comigo, com os meus pais e irmãos, e ensinai-me a amar-Vos cada dia mais na Santa Missa.\n\n℣. Ó Jesus, Pão da Vida e amigo fiel.\n℟. Vinde ao meu coração e tornai-o semelhante ao Vosso. Amém."
+      },
+      it: {
+        title: "Preghiera di Preparazione alla Prima Comunione / Visita a Gesù",
+        subtitle: "Incontro Eucaristico dei Bambini e della Famiglia",
+        content:
+          "Signore Gesù, credo con tutto il cuore che sei vivo e presente nel Tabernacolo e nell'Ostia Santa, e mi aspetti con amore.\n\nPrepara il mio cuore a riceverti con purezza, umiltà e gioia. Resta con me, con i miei genitori e fratelli, e insegnami ad amarti ogni giorno di più nella Santa Messa.\n\n℣. O Gesù, Pane di Vita e amico fedele.\n℟. Vieni nel mio cuore e rendilo simile al Tuo. Amen."
+      },
+      fr: {
+        title: "Prière de Préparation à la Première Communion / Visite à Jésus",
+        subtitle: "Rencontre Eucharistique des Enfants et de la Famille",
+        content:
+          "Seigneur Jésus, je crois de tout mon cœur que Tu es vivant et présent dans le Tabernacle et dans la Sainte Hostie, m'attendant avec amour.\n\nPrépare mon cœur à Te recevoir avec pureté, humilité et joie. Reste avec moi, mes parents et ma famille, et apprends-moi à T'aimer chaque jour davantage à la Sainte Messe.\n\n℣. Ô Jésus, Pain de Vie et ami fidèle.\n℟. Viens dans mon cœur et rends-le semblable au Tien. Amen."
+      },
+      pl: {
+        title: "Modlitwa Przygotowania do Pierwszej Komunii / Nawiedzenie Jezusa",
+        subtitle: "Dziecięce i Rodzinne Spotkanie Eucharystyczne",
+        content:
+          "Panie Jezu, wierzę z całego serca, że jesteś żywy i obecny w Tabernakulum oraz w Najświętszej Hostii, czekając na mnie z miłością.\n\nPrzygotuj moje serce na przyjęcie Ciebie w czystości, pokorze i radości. Zostań ze mną, moimi rodzicami i rodziną, i ucz mnie kochać Cię coraz bardziej na Mszy Świętej.\n\n℣. O Jezu, Chlebie Życia i wierny przyjacielu.\n℟. Przyjdź do mego serca i uczyń je podobnym do Twego. Amen."
+      },
+      de: {
+        title: "Gebet zur Vorbereitung auf die Erstkommunion / Besuch bei Jesus",
+        subtitle: "Eucharistische Begegnung für Kinder und Familie",
+        content:
+          "Herr Jesus, ich glaube von ganzem Herzen, dass Du lebendig und gegenwärtig bist im Tabernakel und in der Heiligen Hostie und voller Liebe auf mich wartest.\n\nBereite mein Herz darauf vor, Dich mit Reinheit, Demut und Freude zu empfangen. Bleibe bei mir, meinen Eltern und Geschwistern, und lehre mich, Dich in der Heiligen Messe täglich mehr zu lieben.\n\n℣. O Jesus, Brot des Lebens und treuer Freund.\n℟. Komm in mein Herz und mache es Deinem ähnlich. Amen."
+      },
+      tl: {
+        title: "Panalangin sa Paghahanda sa Unang Komunyon / Pagbisita kay Hesus",
+        subtitle: "Pakikipagtagpo kay Hesus sa Eukaristiya",
+        content:
+          "Panginoong Hesus, naniniwala ako nang buong puso na Ikaw ay buhay at naroroon sa Tabernakulo at sa Banal na Ostiya, naghihintay sa akin nang may pag-ibig.\n\nIhanda Mo ang aking puso upang tanggapin Ka nang may kalinisan, kababaang-loob at kagalakan. Manatili Ka sa akin at sa aking pamilya.\n\n℣. O Hesus, Tinapay ng Buhay at tapat na kaibigan.\n℟. Halika sa aking puso at gawin itong katulad ng sa Iyo. Amen."
+      },
+      ko: {
+        title: "첫영성체 준비와 예수님 방문 기도",
+        subtitle: "어린이와 가정을 위한 성체 만남 기도",
+        content:
+          "주 예수님, 감실과 거룩한 성체 안에 주님께서 살아 계시며 사랑으로 저를 기다리고 계심을 온 마음으로 믿습니다.\n\n깨끗하고 겸손하며 기쁜 마음으로 주님을 모실 수 있도록 제 마음을 준비시켜 주소서. 부모님과 가족 곁에 머무르시며 미사 안에서 주님을 날마다 더 사랑하게 하소서.\n\n℣. 생명의 빵이시며 충실한 친구이신 예수님,\n℟. 제 마음 안에 오시어 주님 마음을 닮게 하소서. 아멘."
+      },
+      vi: {
+        title: "Kinh Chuẩn Bị Rước Lễ Lần Đầu / Viếng Chúa Giêsu",
+        subtitle: "Cuộc Gặp Gỡ Thánh Thể Cho Thiếu Nhi và Gia Đình",
+        content:
+          "Lạy Chúa Giêsu, con hết lòng tin Chúa đang sống và hiện diện thật trong Nhà Tạm và trong Bánh Thánh, đang yêu thương chờ đợi con.\n\nXin chuẩn bị tâm hồn con để rước Chúa với lòng trong sạch, khiêm nhường và vui tươi. Xin ở lại với con cùng cha mẹ và gia đình con.\n\n℣. Lạy Chúa Giêsu là Bánh Hằng Sống và người bạn trung tín.\n℟. Xin ngự vào lòng con và biến đổi lòng con nên giống Chúa. Amen."
+      },
+      ml: {
+        title: "പ്രഥമ ദിവ്യകാരുണ്യ സ്വീകരണ ഒരുക്ക പ്രാർത്ഥന / ഈശോയെ സന്ദർശിക്കൽ",
+        subtitle: "കുട്ടികളുടെയും കുടുംബത്തിന്റെയും ദിവ്യകാരുണ്യ സംഗമം",
+        content:
+          "കർത്താവായ യേശുവേ, സക്രാരിയിലും തിരുവോസ്തിയിലും അങ്ങ് ജീവനോടെ സന്നിഹിതനാണെന്നും എന്നെ സ്നേഹത്തോടെ കാത്തിരിക്കുന്നുവെന്നും ഞാൻ പൂർണ്ണഹൃദയത്തോടെ വിശ്വസിക്കുന്നു.\n\nവിശുദ്ധിയോടും എളിമയോടും സന്തോഷത്തോടും കൂടെ അങ്ങയെ സ്വീകരിക്കാൻ എന്റെ ഹൃദയത്തെ ഒരുക്കേണമേ.\n\n℣. ജീവന്റെ അപ്പവും വിശ്വസ്ത സ്നേഹിതനുമായ ഈശോയേ,\n℟. എന്റെ ഹൃദയത്തിലേക്ക് വന്ന് അതിനെ അങ്ങയുടേതുപോലെയാക്കേണമേ. ആമേൻ."
+      },
+      id: {
+        title: "Doa Persiapan Komuni Pertama / Mengunjungi Yesus",
+        subtitle: "Perjumpaan Ekaristi Anak dan Keluarga",
+        content:
+          "Tuhan Yesus, aku percaya dengan segenap hatiku bahwa Engkau hidup dan hadir di dalam Tabernakel dan Hosti Kudus, menantiku dengan kasih.\n\nSiapkanlah hatiku untuk menyambut-Mu dengan kemurnian, kerendahan hati, dan sukacita. Tinggallah bersamaku dan keluargaku, dan ajarilah aku semakin mengasihi-Mu dalam Misa Kudus.\n\n℣. Ya Yesus, Roti Hidup dan sahabat setia.\n℟. Datanglah ke dalam hatiku dan jadikanlah hatiku seperti hati-Mu. Amin."
+      },
+      sw: {
+        title: "Sala ya Maandalizi ya Komunyo ya Kwanza / Kumtembelea Yesu",
+        subtitle: "Mkutano wa Ekaristi wa Watoto na Familia",
+        content:
+          "Bwana Yesu, naamini kwa moyo wangu wote kwamba upo hai na upo katika Tabernakulo na Hostia Takatifu, ukinisubiri kwa upendo.\n\nAndaa moyo wangu kukupokea kwa usafi, unyenyekevu na furaha. Kaa nami na wazazi wangu na familia yangu.\n\n℣. Ee Yesu, Mkate wa Uzima na rafiki mwaminifu.\n℟. Njoo moyoni mwangu na uufanye ufanane na wako. Amina."
+      },
+      hr: {
+        title: "Molitva Pripreme za Prvu Pričest / Pohod Isusu",
+        subtitle: "Euharistijski Susret Djece i Obitelji",
+        content:
+          "Gospodine Isuse, svim srcem vjerujem da si živ i prisutan u Svetohraništu i u Svetoj Hostiji te da me s ljubavlju čekaš.\n\nPripremi moje srce da Te primim u čistoći, poniznosti i radosti. Ostani sa mnom, s mojim roditeljima i obitelji i uči me ljubiti Te sve više na svetoj Misi.\n\n℣. O Isuse, Kruše Života i vjerni prijatelju.\n℟. Dođi u moje srce i učini ga sličnim Tvome. Amen."
+      },
+      ht: {
+        title: "Lapriyè Preparasyon pou Premye Kominyon / Vizit bay Jezi",
+        subtitle: "Rankont Ekaristik Timoun ak Fanmi yo",
+        content:
+          "Granmèt Jezi, mwen kwè ak tout kè mwen ou vivan e ou prezan nan Tabènak la ak nan Osti Sakre a, k ap tann mwen ak lanmou.\n\nPrepare kè mwen pou m resevwa ou ak pite, imilite ak lajwa. Rete avèk mwen, ak paran mwen ak fanmi mwen, epi aprann mwen renmen ou plis chak jou nan Lamès.\n\n℣. O Jezi, Pen Lavi ak zanmi fidèl.\n℟. Vini nan kè mwen epi fè l sanble ak pa ou la. Amèn."
+      },
+      la: {
+        title: "Oratio Praeparationis ad Primam Communionem / Visitatio ad Iesum",
+        subtitle: "Occursus Eucharisticus Puerorum et Familiae",
+        content:
+          "Domine Iesu, toto corde credo Te vivum et praesentem esse in Tabernaculo et in Sancta Hostia, me cum amore exspectantem.\n\nPraepara cor meum ut Te cum puritate, humilitate et gaudio accipiam. Mane mecum, cum parentibus et fratribus meis, et doce me Te in Sancta Missa cotidie magis amare.\n\n℣. O Iesu, Panis Vitae et amice fidelis.\n℟. Veni in cor meum et fac illud simile Tui. Amen."
+      }
+    }
+  }
+];
+
+export function getExtraPastoralPrayerData(
+  id: string,
+  locale: string = "es",
+  forceLatin: boolean = false
+): PastoralPrayerTranslation | null {
+  const item =
+    EXTRA_YOUTH_PRAYERS.find((p) => p.id === id) ||
+    CHILDREN_FAMILY_PRAYERS.find((p) => p.id === id);
+  if (!item) return null;
+  if (forceLatin) return item.translations.la || item.translations.es;
+  return item.translations[locale] || item.translations.es || null;
+}

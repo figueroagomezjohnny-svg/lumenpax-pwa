@@ -51,7 +51,7 @@ export default function LiturgyModal({
       aria-labelledby="liturgy-modal-title"
     >
       <div
-        className="relative w-full max-w-lg rounded-3xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#1C1917] dark:text-zinc-100 border border-[#E5DFD3] dark:border-zinc-800 shadow-2xl overflow-hidden transition-all duration-300 animate-scaleUp max-h-[90vh] flex flex-col"
+        className="relative w-full max-w-lg rounded-3xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl overflow-hidden transition-all duration-300 animate-scaleUp max-h-[90vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
         style={{
           boxShadow: `0 20px 50px rgba(0,0,0,0.3), 0 0 40px ${liturgy.hex}25`
@@ -64,28 +64,29 @@ export default function LiturgyModal({
         />
 
         {/* Header */}
-        <div className="flex items-center justify-between p-5 pb-3 border-b border-[#E5DFD3]/70 dark:border-zinc-800/80">
-          <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-between gap-3 w-full p-5 pb-3 border-b border-[#D6CFC2] dark:border-zinc-800">
+          <div className="flex items-center gap-2.5 min-w-0">
             <div
-              className="w-8 h-8 rounded-xl flex items-center justify-center"
+              className="w-8 h-8 rounded-xl flex items-center justify-center shrink-0"
               style={{ backgroundColor: `${liturgy.hex}18`, color: liturgy.hex }}
             >
               <Church size={18} />
             </div>
-            <div>
+            <div className="min-w-0">
               <h2 id="liturgy-modal-title" className="font-serif font-bold text-base sm:text-lg text-[#111113] dark:text-[#F4F4F5]">
                 {lDict.title || "Calendario Litúrgico"}
               </h2>
-              <p className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] flex items-center gap-1 font-sans">
-                <Calendar size={12} />
+              <p className="text-xs sm:text-sm text-[#4A463F] dark:text-[#D4D4D8] flex items-center gap-1 font-sans">
+                <Calendar size={12} className="shrink-0" />
                 <span>{liturgy.formattedDate}</span>
               </p>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+            className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
             aria-label={aDict.close_dialog || "Cerrar ventana"}
           >
             <X size={18} />
@@ -123,13 +124,13 @@ export default function LiturgyModal({
                 </span>
 
                 {liturgy.celebrationRank && (
-                  <span className="text-xs sm:text-sm font-serif italic text-[#3F3F46] dark:text-[#E4E4E7]">
+                  <span className="text-xs sm:text-sm font-serif italic text-[#4A463F] dark:text-[#D4D4D8]">
                     • {liturgy.celebrationRank}
                   </span>
                 )}
 
                 {liturgy.seasonWeek && (
-                  <span className="text-xs sm:text-sm font-medium text-[#3F3F46] dark:text-[#E4E4E7]">
+                  <span className="text-xs sm:text-sm font-medium text-[#4A463F] dark:text-[#D4D4D8]">
                     ({lDict.week_label || "Semana"} {liturgy.seasonWeek})
                   </span>
                 )}
@@ -140,7 +141,7 @@ export default function LiturgyModal({
               </h3>
 
               {liturgy.optionalCelebrationTitle && (
-                <p className="mt-1.5 text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-sans leading-relaxed">
+                <p className="mt-1.5 text-sm text-[#4A463F] dark:text-[#D4D4D8] font-sans leading-relaxed">
                   <span className="font-semibold text-[#111113] dark:text-[#F4F4F5]">
                     {lDict.optional_memorial || "Memoria libre:"}
                   </span>{' '}
@@ -149,8 +150,8 @@ export default function LiturgyModal({
               )}
 
               {liturgy.cycle && (
-                <div className="mt-2.5 flex items-center gap-2 text-xs text-[#3F3F46] dark:text-[#E4E4E7] font-sans">
-                  <span className="px-2.5 py-0.5 rounded-md bg-black/5 dark:bg-white/10 text-xs font-semibold text-[#111113] dark:text-[#F4F4F5]">
+                <div className="mt-2.5 flex items-center gap-2 text-xs text-[#4A463F] dark:text-[#D4D4D8] font-sans">
+                  <span className="px-2.5 py-0.5 rounded-md bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 text-xs font-semibold text-[#111113] dark:text-[#F4F4F5]">
                     {liturgy.cycle}
                   </span>
                 </div>
@@ -159,7 +160,7 @@ export default function LiturgyModal({
           </div>
 
           {/* Sección: Color Litúrgico & Significado Teológico */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-[#F4EFE6]/60 dark:bg-zinc-900/60 border border-[#E5DFD3] dark:border-zinc-800/80">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
             <div className="flex items-center gap-3 mb-3">
               <div className="relative flex items-center justify-center shrink-0 w-8 h-8">
                 <span
@@ -173,13 +174,13 @@ export default function LiturgyModal({
               </div>
 
               <div>
-                <p className="text-xs uppercase tracking-wider font-bold text-[#3F3F46] dark:text-[#E4E4E7]">
+                <p className="text-xs uppercase tracking-wider font-bold text-[#4A463F] dark:text-[#D4D4D8]">
                   {lDict.liturgical_color || "Color Litúrgico"}
                 </p>
                 <p className="text-sm sm:text-base font-serif font-bold text-[#111113] dark:text-[#F4F4F5]">
                   {colorDisplayName}
                   {liturgy.latinColorName && (
-                    <span className="text-xs sm:text-sm font-normal text-[#3F3F46] dark:text-[#E4E4E7] ml-1.5 italic">
+                    <span className="text-xs sm:text-sm font-normal text-[#4A463F] dark:text-[#D4D4D8] ml-1.5 italic">
                       ({liturgy.latinColorName})
                     </span>
                   )}
@@ -188,7 +189,7 @@ export default function LiturgyModal({
             </div>
 
             {theologicalMeaning && (
-              <p className="text-sm text-[#111113] dark:text-[#E4E4E7] leading-relaxed font-sans mt-2">
+              <p className="text-sm text-[#111113] dark:text-[#F4F4F5] leading-relaxed font-sans mt-2">
                 {theologicalMeaning}
               </p>
             )}
@@ -196,7 +197,7 @@ export default function LiturgyModal({
 
           {/* Sección: Para Vivir Hoy la Liturgia */}
           {spiritualAdvice && (
-            <div className="p-4 sm:p-5 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/5 border border-[#78530D]/25 dark:border-[#D4AF37]/30">
+            <div className="p-4 sm:p-5 rounded-2xl bg-[#D4AF37]/10 dark:bg-[#D4AF37]/10 border border-[#78530D]/25 dark:border-[#D4AF37]/30">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#78530D] dark:text-[#E5C158] mb-1.5">
                 <Flame size={14} />
                 <span>{lDict.live_liturgy_title || "Vivir la Liturgia en LumenPax"}</span>
@@ -208,7 +209,7 @@ export default function LiturgyModal({
           )}
 
           {/* Enlace y Comunión espiritual */}
-          <div className="flex items-center gap-2 text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] px-1 leading-relaxed">
+          <div className="flex items-center gap-2 text-xs sm:text-sm text-[#4A463F] dark:text-[#D4D4D8] px-1 leading-relaxed">
             <Heart size={12} className="text-red-500 shrink-0" />
             <span>
               {lDict.synced_note || "Sincronizado con el Calendario Romano de la Iglesia Católica universal."}
@@ -218,10 +219,11 @@ export default function LiturgyModal({
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-[#F4EFE6]/40 dark:bg-zinc-900/40 border-t border-[#E5DFD3] dark:border-zinc-800/80 flex justify-end">
+        <div className="p-4 bg-[#F3EFE6]/60 dark:bg-[#18181B] border-t border-[#D6CFC2] dark:border-zinc-800 flex justify-end">
           <button
+            type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-serif font-bold text-sm text-[#1C1917] bg-[#D4AF37] hover:bg-[#ebd074] transition-all duration-200 shadow-md cursor-pointer active:scale-95 text-center"
+            className="w-full sm:w-auto px-6 py-2.5 rounded-xl font-serif font-semibold text-sm text-[#111113] bg-[#D4AF37] hover:bg-[#C29B27] transition-all duration-200 shadow-md cursor-pointer active:scale-95 text-center"
           >
             {lDict.close_btn || "Amén • Cerrar"}
           </button>

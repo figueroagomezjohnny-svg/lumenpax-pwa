@@ -3,11 +3,12 @@ import {
   supabaseAdmin,
   findCustodianByTokenOrKey,
   generateLumenKey,
+  getKeyPrefix,
+  isValidCustodyKey,
   normalizeKey,
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
 import { 
-  isValidKeyFormat, 
   sanitizeOrCreateUserToken, 
   validateAndSanitizePreferences 
 } from '@/lib/security';
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
     const body = await request.json().catch(() => ({}));
     const userToken = sanitizeOrCreateUserToken(body.user_token);
     const rawKey = normalizeKey(body.restoration_key || body.key);
-    const key = rawKey && isValidKeyFormat(rawKey) ? rawKey : '';
+    const key = rawKey && isValidCustodyKey(rawKey) ? rawKey : '';
 
     const { isValid, sanitized: preferences, error: prefError } = validateAndSanitizePreferences(body.preferences);
     if (!isValid) {
@@ -66,7 +67,7 @@ export async function POST(request: Request) {
     }
 
     // Si aún es usuario gratuito y no existe en custodians, creamos el respaldo silencioso
-    let generatedKey = key && key.startsWith('LUMEN-') ? key : generateLumenKey();
+    let generatedKey = key && getKeyPrefix(key) === 'LUMEN-' ? key : generateLumenKey();
     
     // Garantizar unicidad de la llave LUMEN-
     for (let attempt = 0; attempt < 3; attempt++) {

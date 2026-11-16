@@ -203,12 +203,29 @@ a,
 button,
 [role="button"],
 [role="tab"],
+[role="switch"],
+[role="radio"],
 summary,
 label,
 input,
 select,
 textarea {
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Foco visible WCAG AA para navegación por teclado */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="switch"]:focus-visible,
+[role="radio"]:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-sacred);
+  outline-offset: 2px;
 }
 
 /* Evita el rebote elástico extremo preservando el scroll fluido nativo */
@@ -254,6 +271,82 @@ html {
 
 .search-status-bar {
   animation: searchResultEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Soporte tipográfico multi-alfabeto (de, ko, ml, vi) sin desbordes de 360px a 1440px */
+body,
+main {
+  overflow-wrap: break-word;
+}
+
+html[lang="de"] h1,
+html[lang="de"] h2,
+html[lang="de"] h3,
+html[lang="de"] h4,
+html[lang="de"] p,
+html[lang="de"] span,
+html[lang="de"] a,
+html[lang="de"] button,
+html[lang="de"] label,
+html[lang="de"] li {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+html[lang="ml"] h1,
+html[lang="ml"] h2,
+html[lang="ml"] h3,
+html[lang="ml"] h4,
+html[lang="ml"] p,
+html[lang="ml"] span,
+html[lang="ml"] a,
+html[lang="ml"] button,
+html[lang="ml"] label,
+html[lang="ml"] li,
+html[lang="vi"] h1,
+html[lang="vi"] h2,
+html[lang="vi"] h3,
+html[lang="vi"] h4,
+html[lang="vi"] p,
+html[lang="vi"] span,
+html[lang="vi"] a,
+html[lang="vi"] button,
+html[lang="vi"] label,
+html[lang="vi"] li {
+  overflow-wrap: break-word;
+}
+
+html[lang="ko"] h1,
+html[lang="ko"] h2,
+html[lang="ko"] h3,
+html[lang="ko"] h4,
+html[lang="ko"] p,
+html[lang="ko"] span,
+html[lang="ko"] a,
+html[lang="ko"] button,
+html[lang="ko"] label,
+html[lang="ko"] li {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+html[lang="ml"] body,
+html[lang="ko"] body,
+html[lang="vi"] body {
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.lining-nums {
+  font-variant-numeric: lining-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.lining-nums.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {

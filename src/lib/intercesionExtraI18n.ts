@@ -41,7 +41,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Tu nombre o rol familiar (opcional para encender cirio)",
     commitNamePlaceholder: "Tu nombre (ej. Carlos, Anna, 마리아)",
     commitRolePlaceholder: "Rol familiar (ej. Mamá, Abuelo, Tía)",
-    thanksgivingDeclaredToast: "✨ Acción de Gracias declarada en la Capilla",
+    thanksgivingDeclaredToast: "Acción de Gracias declarada en la Capilla",
     supplicationActiveToast: "Intención en súplica activa",
   },
   en: {
@@ -63,7 +63,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Your name or family role (optional to light candle)",
     commitNamePlaceholder: "Name (e.g. Anna, John, 마리아)",
     commitRolePlaceholder: "Role (e.g. Mom, Grandpa, Aunt)",
-    thanksgivingDeclaredToast: "✨ Thanksgiving declared in the Chapel",
+    thanksgivingDeclaredToast: "Thanksgiving declared in the Chapel",
     supplicationActiveToast: "Intention active in supplication",
   },
   pt: {
@@ -85,7 +85,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Seu nome ou papel familiar (opcional para acender vela)",
     commitNamePlaceholder: "Seu nome (ex.: Carlos, Ana, 마리아)",
     commitRolePlaceholder: "Papel familiar (ex.: Mãe, Avô, Tia)",
-    thanksgivingDeclaredToast: "✨ Ação de Graças declarada na Capela",
+    thanksgivingDeclaredToast: "Ação de Graças declarada na Capela",
     supplicationActiveToast: "Intenção em súplica ativa",
   },
   it: {
@@ -107,7 +107,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Il tuo nome o ruolo familiare (facoltativo per accendere un cero)",
     commitNamePlaceholder: "Il tuo nome (es. Carlo, Anna, 마리아)",
     commitRolePlaceholder: "Ruolo familiare (es. Mamma, Nonno, Zia)",
-    thanksgivingDeclaredToast: "✨ Ringraziamento dichiarato nella Cappella",
+    thanksgivingDeclaredToast: "Ringraziamento dichiarato nella Cappella",
     supplicationActiveToast: "Intenzione in supplica attiva",
   },
   fr: {
@@ -129,7 +129,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Votre prénom ou rôle familial (optionnel pour allumer un cierge)",
     commitNamePlaceholder: "Votre prénom (ex. Paul, Anne, 마리아)",
     commitRolePlaceholder: "Rôle familial (ex. Maman, Grand-père, Tante)",
-    thanksgivingDeclaredToast: "✨ Action de Grâce déclarée dans la Chapelle",
+    thanksgivingDeclaredToast: "Action de Grâce déclarée dans la Chapelle",
     supplicationActiveToast: "Intention en supplication active",
   },
   de: {
@@ -151,7 +151,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Dein Name oder deine Familienrolle (optional zum Entzünden)",
     commitNamePlaceholder: "Name (z. B. Anna, Lukas, 마리아)",
     commitRolePlaceholder: "Rolle (z. B. Mama, Opa, Tante)",
-    thanksgivingDeclaredToast: "✨ Danksagung in der Kapelle erklärt",
+    thanksgivingDeclaredToast: "Danksagung in der Kapelle erklärt",
     supplicationActiveToast: "Anliegen im aktiven Fürbittgebet",
   },
   pl: {
@@ -173,7 +173,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Twoje imię lub rola rodzinna (opcjonalnie przy zapaleniu świecy)",
     commitNamePlaceholder: "Imię (np. Anna, Piotr, 마리아)",
     commitRolePlaceholder: "Rola rodzinna (np. Mama, Dziadek, Ciocia)",
-    thanksgivingDeclaredToast: "✨ Ogłoszono Dziękczynienie w Kaplicy",
+    thanksgivingDeclaredToast: "Ogłoszono Dziękczynienie w Kaplicy",
     supplicationActiveToast: "Intencja w czynnej modlitwie",
   },
   hr: {
@@ -195,7 +195,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Tvoje ime ili obiteljska uloga (neobavezno za svijeću)",
     commitNamePlaceholder: "Ime (npr. Ana, Luka, 마리아)",
     commitRolePlaceholder: "Uloga (npr. Mama, Djed, Teta)",
-    thanksgivingDeclaredToast: "✨ Zahvalnost proglašena u Kapeli",
+    thanksgivingDeclaredToast: "Zahvalnost proglašena u Kapeli",
     supplicationActiveToast: "Nakana u aktivnoj molitvi",
   },
   tl: {
@@ -217,7 +217,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Iyong pangalan o papel sa pamilya (opsyonal sa pagtitirik ng kandila)",
     commitNamePlaceholder: "Pangalan (hal. Carlos, Anna, 마리아)",
     commitRolePlaceholder: "Papel (hal. Nanay, Lolo, Tita)",
-    thanksgivingDeclaredToast: "✨ Naghayag ng Pasasalamat sa Kapilya",
+    thanksgivingDeclaredToast: "Naghayag ng Pasasalamat sa Kapilya",
     supplicationActiveToast: "Aktibo ang kahilingan sa panalangin",
   },
   id: {
@@ -239,7 +239,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Nama atau peran keluarga Anda (opsional untuk menyalakan lilin)",
     commitNamePlaceholder: "Nama (mis. Anna, Yohanes, 마리아)",
     commitRolePlaceholder: "Peran (mis. Ibu, Kakek, Bibi)",
-    thanksgivingDeclaredToast: "✨ Pengucapan Syukur dinyatakan di Kapel",
+    thanksgivingDeclaredToast: "Pengucapan Syukur dinyatakan di Kapel",
     supplicationActiveToast: "Intensi aktif dalam doa",
   },
   vi: {
@@ -261,7 +261,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Tên hoặc vai trò gia đình (tùy chọn khi thắp nến)",
     commitNamePlaceholder: "Tên (vd: Anna, Minh, 마리아)",
     commitRolePlaceholder: "Vai trò (vd: Mẹ, Ông, Cô)",
-    thanksgivingDeclaredToast: "✨ Đã công bố Tạ Ơn tại Nguyện Đường",
+    thanksgivingDeclaredToast: "Đã công bố Tạ Ơn tại Nguyện Đường",
     supplicationActiveToast: "Ý chỉ đang được cầu nguyện",
   },
   ko: {
@@ -283,7 +283,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "이름 또는 가족 호칭 (초를 밝힐 때 선택 사항)",
     commitNamePlaceholder: "이름 (예: 안나, 요한, 마리아)",
     commitRolePlaceholder: "역할 (예: 엄마, 할아버지, 이모)",
-    thanksgivingDeclaredToast: "✨ 경당에 감사 기도가 선포되었습니다",
+    thanksgivingDeclaredToast: "경당에 감사 기도가 선포되었습니다",
     supplicationActiveToast: "기도 지향이 활성화되었습니다",
   },
   ml: {
@@ -305,7 +305,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "നിങ്ങളുടെ പേരോ കുടുംബ പങ്കോ (തിരി തെളിയിക്കാൻ ഐച്ഛികം)",
     commitNamePlaceholder: "പേര് (ഉദാ. അന്ന, ജോൺ, മറിയ)",
     commitRolePlaceholder: "പങ്ക് (ഉദാ. അമ്മ, അപ്പൂപ്പൻ, അമ്മായി)",
-    thanksgivingDeclaredToast: "✨ ചാപ്പലിൽ കൃതജ്ഞത പ്രഖ്യാപിച്ചു",
+    thanksgivingDeclaredToast: "ചാപ്പലിൽ കൃതജ്ഞത പ്രഖ്യാപിച്ചു",
     supplicationActiveToast: "നിയോഗം പ്രാർത്ഥനയിൽ സജീവമാണ്",
   },
   sw: {
@@ -327,7 +327,7 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Jina lako au nafasi katika familia (si lazima kwa mshumaa)",
     commitNamePlaceholder: "Jina (mf. Anna, Yohane, 마리아)",
     commitRolePlaceholder: "Nafasi (mf. Mama, Babu, Shangazi)",
-    thanksgivingDeclaredToast: "✨ Shukrani imetangazwa katika Kikanisa",
+    thanksgivingDeclaredToast: "Shukrani imetangazwa katika Kikanisa",
     supplicationActiveToast: "Nia ipo katika sala hai",
   },
   ht: {
@@ -349,8 +349,30 @@ const INTERCESION_EXTRA: Record<string, IntercesionExtraText> = {
     optionalCommitLabel: "Non ou oswa wòl ou nan fanmi an (opsyonèl pou limen bouji)",
     commitNamePlaceholder: "Non (egz. Anna, Pòl, 마리아)",
     commitRolePlaceholder: "Wòl (egz. Manman, Granpapa, Matant)",
-    thanksgivingDeclaredToast: "✨ Aksyon de Gras deklare nan Chapèl la",
+    thanksgivingDeclaredToast: "Aksyon de Gras deklare nan Chapèl la",
     supplicationActiveToast: "Entansyon an aktif nan lapriyè",
+  },
+  la: {
+    reportThanks: "Gratias tibi agimus pro pace sanctuarii custodienda. Moderatores hanc petitionem inspicient.",
+    reportRateLimit: "Limitem cotidianum duarum denuntiationum attigisti.",
+    linkCopied: "Nexus in tabula descriptus est",
+    msgLinkCopied: "Nuntius et nexus in tabula descripti sunt",
+    intimateChapel: "Sacellum Intimum",
+    qrScanSubtitle: "Telephono lege vel per WhatsApp/Telegram communica.",
+    shareChainTemplate: 'LumenPax — Catena Orationis: "{title}". Coniunge te nobiscum in oratione hic: {url}',
+    brotherInCommunion: "Frater in communione",
+    communionInPrayer: "Communio in oratione",
+    personSingular: "homo orans",
+    peoplePlural: "homines in communione orationis",
+    titleMinChars: "Titulum saltem trium litterarum insere",
+    createCircleError: "Circulus orationis creari non potuit.",
+    optionalAuthorLabel: "Nomen tuum vel munus familiare (ad libitum)",
+    optionalAuthorPlaceholder: "Ex. Pater, Maria, 할머니, Frater Ioannes",
+    optionalCommitLabel: "Nomen tuum vel munus familiare (ad libitum pro cereo accendendo)",
+    commitNamePlaceholder: "Nomen (ex. Anna, Paulus, 마리아)",
+    commitRolePlaceholder: "Munus (ex. Mater, Avus, Matertera)",
+    thanksgivingDeclaredToast: "Gratiarum Actio in Sacello declarata est",
+    supplicationActiveToast: "Intentio in supplicatione viget",
   },
 };
 

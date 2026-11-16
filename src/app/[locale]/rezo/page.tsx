@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, use } from 'react';
 import Link from 'next/link';
-import { PRAYERS, getMysteryOfTheDay, DIVINE_MERCY_PRAYERS } from './prayers';
+import { PRAYERS, DIVINE_MERCY_PRAYERS } from './prayers';
 import {
   RotateCcw,
   ChevronLeft,
@@ -15,6 +15,9 @@ import {
   BellOff,
   X,
   Settings2,
+  HelpCircle,
+  Calendar,
+  Cross,
 } from 'lucide-react';
 import RosaryIcon from '@/components/RosaryIcon';
 import { ui, type UiKey } from '@/lib/ui';
@@ -30,6 +33,14 @@ import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 import { useLocaleDict } from '@/components/DictionaryProvider';
 import { CatholicScriptureBanner } from '@/components/CatholicScriptureBanner';
 import { getRezoTexts } from '@/lib/rezoI18n';
+import { useDevotionalState } from '@/hooks/useDevotionalState';
+import {
+  sanitizeIntentionTitle,
+  getMysterySetForDate,
+  getMysteryNumberFromStep,
+} from '@/lib/devotionalState';
+import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
+import { todayLocalISO } from '@/lib/candleRitual';
 
 export type PrayerMode = 'rosary' | 'chaplet';
 export type RosaryViewMode = 'traditional' | 'guided';
@@ -44,7 +55,7 @@ interface SavedRosaryProgress {
   timestamp: number;
 }
 
-const ROSARY_PROGRESS_KEY = 'lumenpax_rosary_progress';
+const PREFERRED_VIEW_KEY = 'lumenpax_preferred_rosary_view';
 
 const PRAYER_MODE_LABELS: Record<SupportedLocale, { rosary: string; chaplet: string }> = {
   es: { rosary: 'Santo Rosario', chaplet: 'Divina Misericordia' },
@@ -180,29 +191,34 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const aDict = dict.Accessibility || {};
   const rezoTxt = getRezoTexts(activeLocale);
 
+  const { activeCandle, activeRosary, activeNovena, startRosary, updateRosaryStep, clearRosary } = useDevotionalState();
+
   const [displayLocale, setDisplayLocale] = useState(params.locale);
   const [prayerMode, setPrayerMode] = useState<PrayerMode>('rosary');
   const [viewMode, setViewMode] = useState<RosaryViewMode>('guided');
   const [rosaryTradition, setRosaryTradition] = useState<RosaryTradition>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem('lumenpax_rosary_tradition') as RosaryTradition | null;
-        if (saved === 'hispano' || saved === 'romano') return saved;
-      } catch {}
-    }
+    const saved = safeGetItem('lumenpax_rosary_tradition') as RosaryTradition | null;
+    if (saved === 'hispano' || saved === 'romano') return saved;
     return params.locale === 'es' ? 'hispano' : 'romano';
   });
   const [beadIndex, setBeadIndex] = useState(0);
+
+  const handleSelectViewMode = (nextMode: RosaryViewMode) => {
+    setViewMode(nextMode);
+    safeSetItem(
+      PREFERRED_VIEW_KEY,
+      nextMode === 'traditional' ? 'accounts' : 'guided'
+    );
+  };
 
   const handleSelectTradition = (trad: RosaryTradition) => {
     setRosaryTradition(trad);
     setBeadIndex(0);
     setIsCompleted(false);
-    try {
-      localStorage.setItem('lumenpax_rosary_tradition', trad);
-    } catch {}
+    setSavedProgressBanner(null);
+    safeSetItem('lumenpax_rosary_tradition', trad);
   };
-  const [mysteryType] = useState<'joyful' | 'sorrowful' | 'glorious' | 'luminous'>(() => getMysteryOfTheDay(new Date()));
+  const [mysteryType] = useState<'joyful' | 'sorrowful' | 'glorious' | 'luminous'>(() => getMysterySetForDate(new Date()));
   const [fontSizeLevel, setFontSizeLevel] = useState<number>(1); // 0: 18px, 1: 20px, 2: 22px, 3: 24px
   const [activeIntention, setActiveIntention] = useState<string | null>(null);
   const [novenaContext, setNovenaContext] = useState<{ day: number; saint: string } | null>(null);
@@ -211,6 +227,18 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   const [showOptionsDropdown, setShowOptionsDropdown] = useState<boolean>(false);
   const [showGuideModal, setShowGuideModal] = useState<boolean>(false);
   const [savedProgressBanner, setSavedProgressBanner] = useState<SavedRosaryProgress | null>(null);
+
+  const activeRosaryRef = useRef(activeRosary);
+  useEffect(() => {
+    activeRosaryRef.current = activeRosary;
+  }, [activeRosary]);
+
+  const activeIntentionRef = useRef(activeIntention);
+  useEffect(() => {
+    activeIntentionRef.current = activeIntention;
+  }, [activeIntention]);
+
+  const hasInitializedMountRef = useRef(false);
 
   // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back)
   useModalBackNavigation(showGuideModal, () => setShowGuideModal(false), 'rezo-guide');
@@ -233,118 +261,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     };
   }, [showOptionsDropdown]);
 
-  // Detectar parámetros de URL (?m=coronilla, ?from=novena) y leer progreso guardado en localStorage
-  useEffect(() => {
-    queueMicrotask(() => {
-      try {
-        const urlParams = new URLSearchParams(window.location.search);
-        const modeParam = urlParams.get('m');
-        if (modeParam === 'coronilla' || modeParam === 'chaplet') {
-          setPrayerMode('chaplet');
-        }
-
-        const fromParam = urlParams.get('from');
-        const dayParam = urlParams.get('day');
-        const saintParam = urlParams.get('saint');
-        if (fromParam === 'novena' && saintParam) {
-          setNovenaContext({
-            day: parseInt(dayParam || '1', 10),
-            saint: decodeURIComponent(saintParam),
-          });
-        }
-
-        const rawSaved = localStorage.getItem(ROSARY_PROGRESS_KEY);
-        if (rawSaved) {
-          const parsed = JSON.parse(rawSaved) as SavedRosaryProgress;
-          if (parsed && typeof parsed.beadIndex === 'number' && parsed.beadIndex > 0) {
-            setSavedProgressBanner(parsed);
-          }
-        }
-      } catch {}
-    });
-  }, []);
-
-  // Cargar preferencias de tamaño de fuente e intención activa en cascada unificada
-  useEffect(() => {
-    queueMicrotask(() => {
-      try {
-        const savedFontSize = localStorage.getItem('lumenpax_prayer_font_size');
-        if (savedFontSize !== null) {
-          const parsed = parseInt(savedFontSize, 10);
-          if (!isNaN(parsed) && parsed >= 0 && parsed <= 3) {
-            setFontSizeLevel(parsed);
-          }
-        }
-
-        const urlParams = new URLSearchParams(window.location.search);
-        const isFromNovena = urlParams.get('from') === 'novena';
-        const saintParam = urlParams.get('saint');
-        const dayParam = urlParams.get('day');
-
-        // 1. Si viene de Novena, buscar intención de novena
-        if (isFromNovena) {
-          const novenaIntention = localStorage.getItem('lumenpax_active_novena_intention');
-          if (novenaIntention) {
-            setActiveIntention(novenaIntention);
-            return;
-          }
-          if (saintParam) {
-            const tpl = rDict.novena_day_of_9 || 'Novena to {name} · Day {day}';
-            setActiveIntention(tpl.replace('{name}', decodeURIComponent(saintParam)).replace('{day}', dayParam || '1'));
-            return;
-          }
-        }
-
-        // 2. Intención directa de Rosario
-        const directIntention = localStorage.getItem('lumenpax_active_rosary_intention');
-        if (directIntention) {
-          setActiveIntention(directIntention);
-          return;
-        }
-
-        // 3. Intención de Comunidad / Intercesión
-        const dedicated = localStorage.getItem('dedicated_intention');
-        if (dedicated) {
-          try {
-            const parsed = JSON.parse(dedicated);
-            if (parsed && parsed.text && (parsed.type === 'rosario' || !parsed.type)) {
-              setActiveIntention(parsed.text);
-              return;
-            }
-          } catch {}
-        }
-
-        // 4. Intención del Cirio activo en el Altar si existe
-        try {
-          const rawIntentions = localStorage.getItem('personal_intentions');
-          if (rawIntentions) {
-            const list = JSON.parse(rawIntentions);
-            if (Array.isArray(list)) {
-              const candle = list.find((i: { type?: string; text?: string }) => i.type === 'cirio' && i.text);
-              if (candle && candle.text) {
-                setActiveIntention(candle.text);
-                return;
-              }
-            }
-          }
-        } catch {}
-
-        // 5. Intención de novena guardada previa si existe
-        const storedNovenaIntention = localStorage.getItem('lumenpax_active_novena_intention');
-        if (storedNovenaIntention) {
-          setActiveIntention(storedNovenaIntention);
-          return;
-        }
-      } catch {}
-    });
-  }, []);
-
   const changeFontSize = (delta: number) => {
     setFontSizeLevel(prev => {
       const next = Math.max(0, Math.min(3, prev + delta));
-      try {
-        localStorage.setItem('lumenpax_prayer_font_size', String(next));
-      } catch {}
+      safeSetItem('lumenpax_prayer_font_size', String(next));
       return next;
     });
   };
@@ -358,6 +278,8 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   // Secuencia canónica del Santo Rosario (Tradición Hispana / Popular vs Tradición Romana / Universal)
   type RosaryItem = {
     name: string;
+    shortName?: string;
+    isMysteryAnnouncement?: boolean;
     text: string;
     audioKey: PrayerAudioKey;
     decadeIndex?: number;
@@ -366,6 +288,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
   const rosarySequence = React.useMemo(() => {
     if (!texts || !texts.mysteries) return [];
+    const baseTexts = PRAYERS[params.locale] || PRAYERS.es;
     const seq: RosaryItem[] = [];
     const L = params.locale;
     const u = (k: UiKey) => ui(L, k);
@@ -402,6 +325,8 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       // Anuncio del Misterio
       seq.push({
         name: `${u('mystery')} ${num}: ${mystery.title}`,
+        shortName: `${u('mystery')} ${num}: ${mystery.title}`,
+        isMysteryAnnouncement: true,
         text: `${mystery.title}\n\n${u('mystery_fruit')}: ${mystery.fruit}`,
         audioKey: mysteryAudioKey(mysteryType, num),
         decadeIndex: i,
@@ -410,6 +335,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       // Padre Nuestro de la decena
       seq.push({
         name: `${u('our_father')} (${u('mystery')} ${num})`,
+        shortName: u('our_father'),
         text: texts.ourFather,
         audioKey: 'pater_noster',
         decadeIndex: i,
@@ -419,6 +345,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       for (let a = 1; a <= 10; a++) {
         seq.push({
           name: `${u('mystery')} ${num} • ${u('hail_mary')} (${a}/10)`,
+          shortName: u('hail_mary'),
           text: texts.hailMary,
           audioKey: 'ave_maria',
           decadeIndex: i,
@@ -428,6 +355,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       // Gloria al Padre de la decena
       seq.push({
         name: `${u('glory_be')} (${u('mystery')} ${num})`,
+        shortName: u('glory_be'),
         text: texts.gloryBe,
         audioKey: 'gloria',
         decadeIndex: i,
@@ -436,6 +364,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       // Jaculatoria de Fátima
       seq.push({
         name: `${u('fatima')} (${u('mystery')} ${num})`,
+        shortName: u('fatima'),
         text: texts.fatima,
         audioKey: 'fatima_jaculatory',
         decadeIndex: i,
@@ -463,10 +392,11 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
         audioKey: 'ave_maria',
         decadeIndex: 4,
       });
-      if (texts.purityPraise) {
+      const purityPraiseText = texts.purityPraise || baseTexts.purityPraise || PRAYERS.es.purityPraise;
+      if (purityPraiseText) {
         seq.push({
           name: u('purity_praise_title'),
-          text: texts.purityPraise,
+          text: purityPraiseText,
           audioKey: 'salve_regina',
           decadeIndex: 4,
         });
@@ -499,10 +429,11 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     });
 
     // Oración Conclusiva Litúrgica (Oremus)
-    if (texts.closingPrayer) {
+    const closingPrayerText = texts.closingPrayer || baseTexts.closingPrayer || PRAYERS.es.closingPrayer;
+    if (closingPrayerText) {
       seq.push({
         name: u('closing_prayer_title'),
-        text: texts.closingPrayer,
+        text: closingPrayerText,
         audioKey: 'salve_regina',
         decadeIndex: 4,
       });
@@ -531,13 +462,13 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       const num = i + 1;
       const decadeStr = `${dmTxt.chapletDecadeWord} ${num}`;
       const decadeName = dm.decades[i] || decadeStr;
-      seq.push({ name: decadeName, text: `${decadeName}\n\n"${dm.jesusITrustInYou}"`, audioKey: 'chaplet_eternal_father', decadeIndex: i, beadInDecade: 1 });
-      seq.push({ name: dmTxt.chapletLargeBeadFormat.replace('{decade}', decadeStr), text: dm.eternalFather, audioKey: 'chaplet_eternal_father', decadeIndex: i, beadInDecade: 1 });
+      seq.push({ name: decadeName, shortName: decadeName, isMysteryAnnouncement: true, text: `${decadeName}\n\n"${dm.jesusITrustInYou}"`, audioKey: 'chaplet_eternal_father', decadeIndex: i, beadInDecade: 1 });
+      seq.push({ name: dmTxt.chapletLargeBeadFormat.replace('{decade}', decadeStr), shortName: dmTxt.chapletEternalFatherShort, text: dm.eternalFather, audioKey: 'chaplet_eternal_father', decadeIndex: i, beadInDecade: 1 });
       for (let a = 1; a <= 10; a++) {
-        seq.push({ name: `${decadeStr} • ${dmTxt.chapletSorrowfulPassionShort} (${a}/10)`, text: dm.sorrowfulPassion, audioKey: 'chaplet_sorrowful_passion', decadeIndex: i, beadInDecade: a });
+        seq.push({ name: `${decadeStr} • ${dmTxt.chapletSorrowfulPassionShort} (${a}/10)`, shortName: dmTxt.chapletSorrowfulPassionShort, text: dm.sorrowfulPassion, audioKey: 'chaplet_sorrowful_passion', decadeIndex: i, beadInDecade: a });
       }
-      seq.push({ name: `${decadeStr} • ${u('glory_be')}`, text: texts.gloryBe, audioKey: 'gloria', decadeIndex: i, beadInDecade: 10 });
-      seq.push({ name: `${decadeStr} • ${dm.jesusITrustInYou}`, text: `${dm.bloodAndWater}\n\n${dm.jesusITrustInYou}`, audioKey: 'misericordia_blood_water', decadeIndex: i, beadInDecade: 10 });
+      seq.push({ name: `${decadeStr} • ${u('glory_be')}`, shortName: u('glory_be'), text: texts.gloryBe, audioKey: 'gloria', decadeIndex: i, beadInDecade: 10 });
+      seq.push({ name: `${decadeStr} • ${dm.jesusITrustInYou}`, shortName: dm.jesusITrustInYou, text: `${dm.bloodAndWater}\n\n${dm.jesusITrustInYou}`, audioKey: 'misericordia_blood_water', decadeIndex: i, beadInDecade: 10 });
     }
 
     seq.push({ name: dmTxt.chapletTrisagion, text: `${dm.holyGod}\n${dm.holyGod}\n${dm.holyGod}`, audioKey: 'chaplet_holy_god', decadeIndex: 4 });
@@ -547,6 +478,189 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   }, [displayLocale, params.locale, texts.gloryBe]);
 
   const activeSequence = prayerMode === 'chaplet' ? divineMercySequence : rosarySequence;
+
+  // Hidratación inicial: parámetros URL (?m=coronilla, ?from=novena, ?resume=1), tamaño de fuente e intención activa
+  useEffect(() => {
+    if (hasInitializedMountRef.current) return;
+    hasInitializedMountRef.current = true;
+
+    queueMicrotask(() => {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        const modeParam = urlParams.get('m');
+        const isChapletMode = modeParam === 'coronilla' || modeParam === 'chaplet';
+        if (isChapletMode) {
+          setPrayerMode('chaplet');
+        }
+
+        const fromParam = urlParams.get('from');
+        const dayParam = urlParams.get('day');
+        const saintParam = urlParams.get('saint');
+        const isFromNovena = fromParam === 'novena';
+        const isResume = urlParams.get('resume') === '1';
+
+        let decodedSaint = '';
+        if (saintParam) {
+          try {
+            decodedSaint = decodeURIComponent(saintParam);
+          } catch {
+            decodedSaint = saintParam;
+          }
+        }
+
+        if (isFromNovena) {
+          const resolvedDay = parseInt(dayParam || String(activeNovena?.currentDay || 1), 10) || 1;
+          const resolvedSaint = decodedSaint || activeNovena?.saintName || '';
+          if (resolvedSaint) {
+            setNovenaContext({
+              day: resolvedDay,
+              saint: resolvedSaint,
+            });
+          }
+        } else if (
+          isResume &&
+          activeNovena &&
+          activeNovena.mode === 'rosary_plus_novena' &&
+          activeNovena.lastPrayedDate !== todayLocalISO()
+        ) {
+          setNovenaContext({
+            day: activeNovena.currentDay,
+            saint: activeNovena.saintName,
+          });
+        }
+
+        const savedFontSize = safeGetItem('lumenpax_prayer_font_size');
+        if (savedFontSize !== null) {
+          const parsed = parseInt(savedFontSize, 10);
+          if (!isNaN(parsed) && parsed >= 0 && parsed <= 3) {
+            setFontSizeLevel(parsed);
+          }
+        }
+
+        if (isResume && activeRosary && activeRosary.currentStepIndex > 0) {
+          let maxIndex = activeSequence.length - 1;
+          if (!isChapletMode) {
+            if (activeRosary.totalSteps === 84) {
+              setRosaryTradition('romano');
+              maxIndex = 83;
+            } else if (activeRosary.totalSteps === 82) {
+              setRosaryTradition('hispano');
+              maxIndex = 81;
+            }
+          }
+          setBeadIndex(Math.min(activeRosary.currentStepIndex, maxIndex));
+          setViewMode(activeRosary.mode === 'traditional' ? 'traditional' : 'guided');
+          setSavedProgressBanner(null);
+        } else {
+          const savedPreferredView = safeGetItem(PREFERRED_VIEW_KEY);
+          if (savedPreferredView === 'accounts') {
+            setViewMode('traditional');
+          } else if (savedPreferredView === 'guided') {
+            setViewMode('guided');
+          }
+
+          if (!isFromNovena && activeRosary && activeRosary.currentStepIndex > 0) {
+            const inferredTradition: RosaryTradition =
+              activeRosary.totalSteps === 84 ? 'romano' : 'hispano';
+            setSavedProgressBanner({
+              mysteryIndex: Math.max(
+                0,
+                Math.min(4, getMysteryNumberFromStep(activeRosary.currentStepIndex, activeRosary.totalSteps) - 1)
+              ),
+              beadIndex: activeRosary.currentStepIndex,
+              mode: activeRosary.mode,
+              prayerType: 'rosary',
+              tradition: inferredTradition,
+              timestamp: Date.parse(activeRosary.updatedAt) || Date.now(),
+            });
+          }
+        }
+
+        // Cascada unificada de intención activa (priorizando useDevotionalState)
+        // 1. Si viene de Novena, priorizar activeNovena de useDevotionalState
+        if (isFromNovena) {
+          const cleanActiveNovena = activeNovena?.intentionTitle
+            ? sanitizeIntentionTitle(activeNovena.intentionTitle)
+            : '';
+          if (cleanActiveNovena) {
+            setActiveIntention(cleanActiveNovena);
+            return;
+          }
+          const novenaIntention = safeGetItem('lumenpax_active_novena_intention');
+          const cleanNovena = novenaIntention ? sanitizeIntentionTitle(novenaIntention) : '';
+          if (cleanNovena) {
+            setActiveIntention(cleanNovena);
+            return;
+          }
+          const fallbackSaint = decodedSaint || activeNovena?.saintName;
+          if (fallbackSaint) {
+            const tpl = rDict.novena_day_of_9 || 'Novena to {name} · Day {day}';
+            setActiveIntention(
+              tpl.replace('{name}', fallbackSaint).replace('{day}', dayParam || String(activeNovena?.currentDay || 1))
+            );
+            return;
+          }
+        }
+
+        // 2. Intención de activeRosary desde useDevotionalState
+        if (activeRosary?.intentionTitle) {
+          const cleanActiveRosary = sanitizeIntentionTitle(activeRosary.intentionTitle);
+          if (cleanActiveRosary) {
+            setActiveIntention(cleanActiveRosary);
+            return;
+          }
+        }
+
+        // 3. Intención directa de Rosario (legacy fallback seguro)
+        const directIntention = safeGetItem('lumenpax_active_rosary_intention');
+        const cleanDirect = directIntention ? sanitizeIntentionTitle(directIntention) : '';
+        if (cleanDirect) {
+          setActiveIntention(cleanDirect);
+          return;
+        }
+
+        // 4. Intención de Comunidad / Intercesión
+        const dedicated = safeGetItem('dedicated_intention');
+        if (dedicated) {
+          try {
+            const parsed = JSON.parse(dedicated);
+            if (parsed && parsed.text && (parsed.type === 'rosario' || !parsed.type)) {
+              const cleanDedicated = sanitizeIntentionTitle(parsed.text);
+              if (cleanDedicated) {
+                setActiveIntention(cleanDedicated);
+                return;
+              }
+            }
+          } catch {}
+        }
+
+        // 5. Intención del Cirio activo en el Altar desde useDevotionalState
+        if (activeCandle?.intentionTitle) {
+          const cleanCandle = sanitizeIntentionTitle(activeCandle.intentionTitle);
+          if (cleanCandle) {
+            setActiveIntention(cleanCandle);
+            return;
+          }
+        }
+
+        // 6. Intención de novena activa desde useDevotionalState o fallback seguro
+        if (activeNovena?.intentionTitle) {
+          const cleanNovenaState = sanitizeIntentionTitle(activeNovena.intentionTitle);
+          if (cleanNovenaState) {
+            setActiveIntention(cleanNovenaState);
+            return;
+          }
+        }
+
+        const storedNovenaIntention = safeGetItem('lumenpax_active_novena_intention');
+        const cleanStoredNovena = storedNovenaIntention ? sanitizeIntentionTitle(storedNovenaIntention) : '';
+        if (cleanStoredNovena) {
+          setActiveIntention(cleanStoredNovena);
+          return;
+        }
+      } catch {}
+    });
+  }, [activeCandle, activeNovena, activeRosary, activeSequence.length, rDict.novena_day_of_9]);
 
   // Cálculo dinámico del índice de Misterio activo (0 a 4) según la cuenta real
   const activeDecadeIndex = React.useMemo(() => {
@@ -575,33 +689,53 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     return getMysteryMeditation(mysteryType, activeDecadeIndex, activeLang);
   }, [activeDecadeIndex, mysteryType, activeLang]);
 
-  // Auto-guardado persistente en localStorage en cada avance de cuenta
+  // Auto-guardado en estado devocional unificado en cada avance de cuenta
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    try {
-      if (isCompleted) {
-        localStorage.removeItem(ROSARY_PROGRESS_KEY);
-        markReminderDayCompleted('rosary_daily');
-        return;
+    if (isCompleted) {
+      markReminderDayCompleted('rosary_daily');
+      clearRosary();
+      return;
+    }
+    if (beadIndex > 0) {
+      const nextMode: 'guided' | 'traditional' = viewMode === 'traditional' ? 'traditional' : 'guided';
+      const currentActive = activeRosaryRef.current;
+      const cleanIntention = activeIntentionRef.current ? sanitizeIntentionTitle(activeIntentionRef.current) : '';
+      if (
+        !currentActive ||
+        currentActive.currentStepIndex !== beadIndex ||
+        currentActive.totalSteps !== activeSequence.length ||
+        currentActive.mysterySet !== mysteryType ||
+        currentActive.mode !== nextMode
+      ) {
+        if (!currentActive || (cleanIntention && currentActive.intentionTitle !== cleanIntention)) {
+          startRosary({
+            intentionTitle: cleanIntention,
+            mysterySet: mysteryType,
+            currentStepIndex: beadIndex,
+            totalSteps: activeSequence.length,
+            mode: nextMode,
+          });
+        } else {
+          updateRosaryStep(beadIndex, activeSequence.length, mysteryType, nextMode);
+        }
       }
-      if (beadIndex > 0) {
-        const payload: SavedRosaryProgress = {
-          mysteryIndex: activeDecadeIndex,
-          beadIndex,
-          mode: viewMode,
-          prayerType: prayerMode,
-          tradition: rosaryTradition,
-          timestamp: Date.now(),
-        };
-        localStorage.setItem(ROSARY_PROGRESS_KEY, JSON.stringify(payload));
-      }
-    } catch {}
-  }, [beadIndex, activeDecadeIndex, viewMode, prayerMode, rosaryTradition, isCompleted]);
+    }
+  }, [
+    beadIndex,
+    viewMode,
+    isCompleted,
+    activeSequence.length,
+    mysteryType,
+    startRosary,
+    updateRosaryStep,
+    clearRosary,
+  ]);
 
   const handleResumeProgress = () => {
     if (!savedProgressBanner) return;
     setPrayerMode(savedProgressBanner.prayerType || 'rosary');
-    setViewMode(savedProgressBanner.mode || 'guided');
+    handleSelectViewMode(savedProgressBanner.mode || 'guided');
     if (savedProgressBanner.tradition) {
       setRosaryTradition(savedProgressBanner.tradition);
     }
@@ -613,9 +747,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     setSavedProgressBanner(null);
     setBeadIndex(0);
     setIsCompleted(false);
-    try {
-      localStorage.removeItem(ROSARY_PROGRESS_KEY);
-    } catch {}
+    clearRosary();
   };
 
   // Corona completa de 59 cuentas esféricas tridimensionales + Enlaces de transición + Medalla + Crucifijo
@@ -825,6 +957,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     beadIndex,
     totalBeads: activeSequence.length,
     onAdvance: () => {
+      setSavedProgressBanner(null);
       setBeadIndex(b => Math.min(b + 1, activeSequence.length - 1));
     },
     onPrevious: () => {
@@ -859,9 +992,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     setBeadIndex(0);
     setIsCompleted(false);
     setSavedProgressBanner(null);
-    try {
-      localStorage.removeItem(ROSARY_PROGRESS_KEY);
-    } catch {}
+    clearRosary();
   };
 
   // Escala tipográfica balanceada (18px a 20px+ con leading-relaxed 1.6)
@@ -937,7 +1068,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   };
 
   return (
-    <main className="fixed inset-0 z-[60] flex flex-col font-sans bg-background text-text-main overflow-hidden transition-colors duration-300">
+    <main className="fixed inset-0 z-[60] flex flex-col font-sans bg-[#FDFBF7] dark:bg-[#121214] text-[#111113] dark:text-[#F4F4F5] overflow-hidden transition-colors duration-300">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(rezoHowToJsonLd) }}
@@ -984,38 +1115,18 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       )}
 
       {/* HEADER SUPERIOR SERENO Y MONÁSTICO */}
-      <header className="relative w-full flex flex-col z-40 bg-background/95 dark:bg-[#121214]/95 border-b border-black/10 dark:border-white/10 backdrop-blur-md shrink-0 transition-colors">
-        <div className="w-full max-w-7xl mx-auto flex items-center justify-between px-3 sm:px-6 py-2 sm:py-2.5 gap-2">
+      <header className="relative w-full flex flex-col z-40 bg-[#FDFBF7]/95 dark:bg-[#121214]/95 border-b border-[#78530D]/15 dark:border-white/10 backdrop-blur-md shrink-0 transition-colors">
+        {/* Barra Superior Móvil/Escritorio sin Colisiones */}
+        <div className="w-full max-w-7xl mx-auto flex items-center justify-between px-3 sm:px-6 py-2 gap-1.5 sm:gap-2">
           {/* Izquierda: Retorno al Altar */}
-          <div className="flex items-center gap-2 shrink-0">
-            <Link
-              href={`/${params.locale}`}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-black/5 dark:bg-[#27272A] hover:bg-black/10 dark:hover:bg-[#323236] border border-black/10 dark:border-white/10 text-[#111113] dark:text-[#F4F4F5] transition-all shadow-xs active:scale-95 shrink-0 min-h-[40px] sm:min-h-[44px]"
-              title={t('back_to_altar')}
-            >
-              <ChevronLeft size={16} className="text-[#78530D] dark:text-[#D4AF37]" />
-              <span className="text-sm font-semibold">{t('altar_short')}</span>
-            </Link>
-          </div>
-
-          {/* Centro: Título Litúrgico y Misterio Activo */}
-          <div className="flex-1 min-w-0 text-center px-1">
-            <div className="flex flex-wrap items-center justify-center gap-1.5">
-              <h1 className="font-serif text-sm sm:text-base font-bold text-[#111113] dark:text-[#F4F4F5] leading-snug break-words">
-                {prayerMode === 'chaplet' ? modeLabels.chaplet : modeLabels.rosary}
-              </h1>
-              {prayerMode === 'rosary' && (
-                <span className="text-xs font-serif uppercase tracking-widest px-2 py-0.5 rounded-md bg-[#78530D]/10 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/30 dark:border-[#D4AF37]/30 shrink-0">
-                  {rosaryTradition === 'hispano' ? 'Hispano' : 'Romano'}
-                </span>
-              )}
-            </div>
-            <p className="text-xs sm:text-sm font-serif text-[#3F3F46] dark:text-[#E4E4E7] line-clamp-1 leading-snug">
-              {prayerMode === 'chaplet'
-                ? (rDict.decade_of_5 || 'Decade {current} of 5').replace('{current}', String(activeDecadeIndex + 1))
-                : (activeMystery ? `${activeMystery.title} · ${activeBeadInDecade}/10` : (MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es))}
-            </p>
-          </div>
+          <Link
+            href={`/${params.locale}`}
+            className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#EAE4D7] dark:hover:bg-[#323236] border border-[#78530D]/25 dark:border-white/10 text-[#111113] dark:text-[#F4F4F5] transition-all shadow-xs active:scale-95 whitespace-nowrap shrink-0 min-h-[38px] sm:min-h-[42px]"
+            title={t('back_to_altar')}
+          >
+            <ChevronLeft size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+            <span className="text-xs sm:text-sm font-semibold">{t('altar_short')}</span>
+          </Link>
 
           {/* Derecha: Conmutador de Vista [ Cuentas | Guiado ], Idioma [ LAT / ES ] y Ajustes */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -1023,16 +1134,16 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             <div
               role="tablist"
               aria-label={rezoTxt.displayModeAria}
-              className="inline-flex items-center p-0.5 rounded-xl bg-[#EAE4D7] dark:bg-[#18181B] border border-[#78530D]/30 dark:border-[#D4AF37]/35 shadow-inner min-h-[38px] sm:min-h-[42px]"
+              className="inline-flex items-center p-0.5 rounded-xl bg-[#F3EFE6] dark:bg-[#18181B] border border-[#78530D]/30 dark:border-[#D4AF37]/35 shadow-inner min-h-[38px] sm:min-h-[42px] shrink-0"
             >
               <button
                 type="button"
                 role="tab"
                 aria-selected={viewMode === 'traditional'}
-                onClick={() => setViewMode('traditional')}
-                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer min-h-[34px] sm:min-h-[38px] flex items-center ${
+                onClick={() => handleSelectViewMode('traditional')}
+                className={`px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer min-h-[34px] sm:min-h-[38px] flex items-center whitespace-nowrap ${
                   viewMode === 'traditional'
-                    ? 'bg-[#D4AF37] text-[#111113] shadow-xs'
+                    ? 'bg-[#78530D] text-[#FDFBF7] dark:bg-[#D4AF37] dark:text-[#121214] shadow-xs'
                     : 'text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
                 }`}
                 title={rezoTxt.traditionalTitle}
@@ -1043,10 +1154,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 type="button"
                 role="tab"
                 aria-selected={viewMode === 'guided'}
-                onClick={() => setViewMode('guided')}
-                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer min-h-[34px] sm:min-h-[38px] flex items-center ${
+                onClick={() => handleSelectViewMode('guided')}
+                className={`px-2 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-serif font-bold transition-all cursor-pointer min-h-[34px] sm:min-h-[38px] flex items-center whitespace-nowrap ${
                   viewMode === 'guided'
-                    ? 'bg-[#D4AF37] text-[#111113] shadow-xs'
+                    ? 'bg-[#78530D] text-[#FDFBF7] dark:bg-[#D4AF37] dark:text-[#121214] shadow-xs'
                     : 'text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
                 }`}
                 title={rezoTxt.guidedTitle}
@@ -1059,24 +1170,24 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             <button
               type="button"
               onClick={() => setDisplayLocale(l => (l === 'la' ? params.locale : 'la'))}
-              className="px-2.5 sm:px-3 py-2 rounded-xl bg-[#EAE4D7] dark:bg-[#27272A] border border-[#78530D]/30 dark:border-[#D4AF37]/35 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-0.5 shadow-xs min-h-[38px] sm:min-h-[42px]"
+              className="px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#78530D]/30 dark:border-[#D4AF37]/35 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer transition-colors flex items-center gap-0.5 shadow-xs min-h-[38px] sm:min-h-[42px] whitespace-nowrap shrink-0"
               title={rezoTxt.toggleLatinTitle}
             >
-              <span className={displayLocale === 'la' ? 'text-[#78530D] dark:text-[#E5C158]' : 'text-[#3F3F46] dark:text-[#E4E4E7]'}>
+              <span className={displayLocale === 'la' ? 'text-[#78530D] dark:text-[#D4AF37]' : 'text-[#3F3F46] dark:text-[#E4E4E7]'}>
                 LAT
               </span>
               <span className="text-[#3F3F46]/60 dark:text-[#E4E4E7]/60">/</span>
-              <span className={displayLocale !== 'la' ? 'text-[#78530D] dark:text-[#E5C158]' : 'text-[#3F3F46] dark:text-[#E4E4E7]'}>
+              <span className={displayLocale !== 'la' ? 'text-[#78530D] dark:text-[#D4AF37]' : 'text-[#3F3F46] dark:text-[#E4E4E7]'}>
                 {params.locale.toUpperCase()}
               </span>
             </button>
 
             {/* Menú de Ajustes / Opciones */}
-            <div className="relative" ref={optionsDropdownRef}>
+            <div className="relative shrink-0" ref={optionsDropdownRef}>
               <button
                 type="button"
                 onClick={() => setShowOptionsDropdown(prev => !prev)}
-                className="p-2 sm:p-2.5 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#D4AF37] border border-black/10 dark:border-white/10 transition-all cursor-pointer min-h-[38px] sm:min-h-[42px] min-w-[38px] sm:min-w-[42px] flex items-center justify-center"
+                className="p-2 sm:p-2.5 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#D4AF37] border border-[#78530D]/25 dark:border-white/10 transition-all cursor-pointer min-h-[38px] sm:min-h-[42px] min-w-[38px] sm:min-w-[42px] flex items-center justify-center"
                 aria-label={rDict.prayer_settings || "Prayer Settings"}
                 title={rDict.prayer_settings || "Prayer Settings"}
               >
@@ -1085,15 +1196,15 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
               {showOptionsDropdown && (
                 <div className="absolute right-0 top-full mt-2 w-64 rounded-2xl bg-[#FDFBF7] dark:bg-[#18181B] border border-[#78530D]/40 dark:border-[#D4AF37]/40 shadow-2xl p-3.5 z-50 flex flex-col gap-3 animate-in fade-in zoom-in-95 duration-150">
-                  <div className="flex items-center justify-between px-1 text-sm border-b border-black/10 dark:border-white/10 pb-2">
+                  <div className="flex items-center justify-between gap-3 w-full px-1 text-sm border-b border-[#D6CFC2] dark:border-zinc-800 pb-2">
                     <span className="text-[#78530D] dark:text-[#E5C158] font-serif font-bold">{rDict.prayer_settings || "Prayer Settings"}</span>
                     <button
                       type="button"
                       onClick={() => setShowOptionsDropdown(false)}
                       aria-label={aDict.close_dialog || "Close"}
-                      className="p-1 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#D4AF37]"
+                      className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
                     >
-                      <X size={15} />
+                      <X size={16} />
                     </button>
                   </div>
 
@@ -1214,9 +1325,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         setShowOptionsDropdown(false);
                         setShowGuideModal(true);
                       }}
-                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-sm font-serif font-bold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
+                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-sm font-serif font-bold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
                     >
-                      <span className="w-5 h-5 rounded-full bg-[#78530D]/15 dark:bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] inline-flex items-center justify-center text-xs shrink-0">?</span>
+                      <HelpCircle size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                       <span>{rezoTxt.pedagogicalGuideFull}</span>
                     </button>
 
@@ -1226,8 +1337,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         setShowOptionsDropdown(false);
                         downloadPrayerCalendarIcs(params.locale);
                       }}
-                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-sm font-serif text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
+                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-sm font-serif text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
                     >
+                      <Calendar size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                       <span className="break-words leading-snug">{CALENDAR_REMINDER_LABELS[params.locale]?.btn || CALENDAR_REMINDER_LABELS.es.btn}</span>
                     </button>
 
@@ -1237,7 +1349,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         setShowOptionsDropdown(false);
                         reset();
                       }}
-                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-sm font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
+                      className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-sm font-semibold text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#D4AF37] hover:bg-black/5 dark:hover:bg-[#27272A] transition-colors cursor-pointer text-left"
                     >
                       <RotateCcw size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                       <span>{t('restart')}</span>
@@ -1249,26 +1361,51 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           </div>
         </div>
 
-        {/* BANNER SUPERIOR DESTACADO EN BRONCE #D4AF37 SI HAY UN SANTO ROSARIO EN CURSO */}
+        {/* BLOQUE DE TÍTULO DEDICADO DEBAJO DE LA BARRA SUPERIOR */}
+        <div className="w-full border-t border-[#78530D]/10 dark:border-white/5 bg-[#F3EFE6]/70 dark:bg-[#18181B]/70 px-3 sm:px-6 py-1.5">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <h1 className="font-serif text-sm sm:text-base font-bold text-[#111113] dark:text-[#F4F4F5] leading-snug truncate">
+                {prayerMode === 'chaplet' ? modeLabels.chaplet : modeLabels.rosary}
+              </h1>
+              {prayerMode === 'rosary' && (
+                <span className="text-[11px] sm:text-xs font-serif font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#78530D]/10 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#D4AF37] border border-[#78530D]/30 dark:border-[#D4AF37]/30 whitespace-nowrap shrink-0">
+                  {rosaryTradition === 'hispano' ? (rDict.hispano || 'Hispano') : (rDict.romano || 'Romano')}
+                </span>
+              )}
+            </div>
+            <p className="text-xs sm:text-sm font-serif text-[#3F3F46] dark:text-[#E4E4E7] leading-snug truncate lining-nums tabular-nums shrink-0">
+              {prayerMode === 'chaplet'
+                ? (rDict.decade_of_5 || 'Decade {current} of 5').replace('{current}', String(activeDecadeIndex + 1))
+                : currentPrayer.beadInDecade
+                  ? `${rezoTxt.mysteryWord} ${activeDecadeIndex + 1}/5 · ${activeBeadInDecade} / 10`
+                  : (MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es)}
+            </p>
+          </div>
+        </div>
+
+        {/* BANNER COMPACTO Y NO DESTRUCTIVO SI HAY UN SANTO ROSARIO EN CURSO */}
         {savedProgressBanner && (
-          <div className="w-full bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border-t border-[#78530D] dark:border-[#D4AF37] px-4 py-2.5">
-            <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-              <p className="text-base font-serif font-medium text-[#111113] dark:text-[#F4F4F5]">
-                {rDict.resume_prompt || "You have a Holy Rosary in progress."} (<strong className="text-[#78530D] dark:text-[#E5C158]">{savedMysteryTitle} — {rezoTxt.beadOfTen.replace('{n}', String(savedBeadCount10))}</strong>)
+          <div className="w-full bg-[#F3EFE6] dark:bg-[#18181B] border-t border-[#78530D]/30 dark:border-[#D4AF37]/35 px-3 sm:px-6 py-1.5">
+            <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+              <p className="text-xs font-serif text-[#111113] dark:text-[#F4F4F5] truncate min-w-0 lining-nums tabular-nums">
+                <span className="font-medium">{rDict.resume_prompt || "You have a Holy Rosary in progress."}</span>{' '}
+                <strong className="text-[#78530D] dark:text-[#D4AF37]">
+                  ({savedMysteryTitle} · {savedBeadCount10} / 10)
+                </strong>
               </p>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={handleResumeProgress}
-                  className="px-3.5 py-1.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-serif font-bold text-xs uppercase tracking-wider cursor-pointer shadow-xs"
+                  className="px-2.5 py-1 rounded-lg bg-[#78530D] hover:bg-[#8D620E] text-[#FDFBF7] dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] font-serif font-bold text-[11px] uppercase tracking-wider cursor-pointer whitespace-nowrap shadow-xs"
                 >
-                  {rDict.resume_btn || "Resume where I left off"}
+                  {rDict.resume_btn || "Resume"}
                 </button>
-                <span className="text-[#78530D] dark:text-[#D4AF37] font-bold">|</span>
                 <button
                   type="button"
                   onClick={handleRestartProgress}
-                  className="px-3.5 py-1.5 rounded-xl bg-black/10 dark:bg-[#27272A] hover:bg-black/20 dark:hover:bg-[#323236] text-[#111113] dark:text-[#F4F4F5] font-serif font-semibold text-xs uppercase tracking-wider cursor-pointer border border-[#78530D]/40 dark:border-[#D4AF37]/40"
+                  className="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-[#27272A] hover:bg-black/10 dark:hover:bg-[#323236] text-[#111113] dark:text-[#F4F4F5] font-serif font-semibold text-[11px] uppercase tracking-wider cursor-pointer border border-[#78530D]/30 dark:border-[#D4AF37]/35 whitespace-nowrap"
                 >
                   {rDict.restart_btn || "Restart"}
                 </button>
@@ -1278,10 +1415,10 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
         )}
         {/* BANNER DE NOVENA ACTIVA EN ORACIÓN */}
         {novenaContext && (
-          <div className="w-full bg-[#78530D]/10 dark:bg-[#D4AF37]/10 border-t border-[#78530D]/35 dark:border-[#D4AF37]/40 px-4 py-2">
+          <div className="w-full bg-[#F3EFE6] dark:bg-[#18181B] border-t border-[#78530D]/30 dark:border-[#D4AF37]/35 px-3 sm:px-6 py-1.5">
             <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-2 text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158]">
-                <Flame size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+              <div className="flex items-center gap-1.5 text-xs sm:text-sm font-serif font-bold text-[#78530D] dark:text-[#D4AF37] lining-nums tabular-nums">
+                <Flame size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                 <span>{(rDict.novena_day_of_9 || 'Novena to {name} · Day {day} of 9').replace('{name}', novenaContext.saint).replace('{day}', String(novenaContext.day))}</span>
               </div>
               <span className="text-xs font-mono text-[#3F3F46] dark:text-[#E4E4E7]">
@@ -1292,7 +1429,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
         )}
       </header>
 
-      <div className="w-full max-w-3xl mx-auto px-4 pt-3">
+      <div className="w-full max-w-3xl mx-auto px-4 pt-2 shrink-0">
         <CatholicScriptureBanner
           verseId={prayerMode === 'chaplet' ? 'mt5_7' : 'lc1_28'}
           locale={activeLocale}
@@ -1311,15 +1448,16 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           Corona completa de 59 cuentas esféricas 3D + Medalla + Crucifijo + Tarjeta Central Sobria
          ═══════════════════════════════════════════════════════════════════════════ */}
       {viewMode === 'traditional' && (
-        <div className="flex-1 w-full max-w-7xl mx-auto overflow-y-auto px-4 py-4 sm:py-6 md:grid md:grid-cols-12 md:gap-8 md:items-center">
-          {/* Columna Corona Completa de 59 Cuentas con Tarjeta Central dentro del Arco */}
+        <div className="flex-1 min-h-0 w-full max-w-7xl mx-auto overflow-y-auto px-4 py-4 sm:py-6 md:grid md:grid-cols-12 md:gap-8 md:items-center">
+          {/* Columna Corona Completa de 59 Cuentas aislada sobre la Tarjeta Móvil */}
           <div className="md:col-span-6 lg:col-span-6 flex flex-col items-center justify-center relative">
             <div className="relative w-full max-w-[360px] sm:max-w-[400px] flex flex-col items-center justify-center">
-              <svg
-                viewBox="0 0 320 550"
-                className="w-full h-auto max-h-[68vh] drop-shadow-[0_12px_35px_rgba(0,0,0,0.65)] select-none"
-                aria-label="Corona completa de 59 cuentas del Santo Rosario"
-              >
+              <div className="w-full max-h-[250px] md:max-h-none overflow-hidden md:overflow-visible mb-3 md:mb-0 py-1 md:py-0 flex items-center justify-center">
+                <svg
+                  viewBox="0 0 320 550"
+                  className="h-full w-auto max-h-[240px] md:w-full md:h-auto md:max-w-[360px] md:max-h-[65vh] drop-shadow-[0_8px_20px_rgba(0,0,0,0.35)] dark:drop-shadow-[0_12px_35px_rgba(0,0,0,0.65)] select-none"
+                  aria-label="Corona completa de 59 cuentas del Santo Rosario"
+                >
                 <defs>
                   <filter id="gold-glow" x="-60%" y="-60%" width="220%" height="220%">
                     <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#D4AF37" floodOpacity="0.85" />
@@ -1356,6 +1494,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         className="cursor-pointer transition-transform duration-300"
                         onClick={() => {
                           triggerTactileFeedback(15);
+                          setSavedProgressBanner(null);
                           if (node.states.length > 0) setBeadIndex(node.states[0]);
                         }}
                       >
@@ -1372,6 +1511,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         className="cursor-pointer transition-transform duration-300"
                         onClick={() => {
                           triggerTactileFeedback(15);
+                          setSavedProgressBanner(null);
                           if (node.states.length > 0) setBeadIndex(node.states[0]);
                         }}
                       >
@@ -1387,6 +1527,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                         className="cursor-pointer transition-all duration-300"
                         onClick={() => {
                           triggerTactileFeedback(15);
+                          setSavedProgressBanner(null);
                           if (node.states.length > 0) setBeadIndex(node.states[0]);
                         }}
                       >
@@ -1424,7 +1565,8 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                       className="cursor-pointer transition-all duration-300"
                       onClick={() => {
                         triggerTactileFeedback(15);
-                        setBeadIndex(node.states[0]);
+                        setSavedProgressBanner(null);
+                        if (node.states.length > 0) setBeadIndex(node.states[0]);
                       }}
                     >
                       {(isActive || isPrayed) && (
@@ -1451,30 +1593,46 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     </g>
                   );
                 })}
-              </svg>
+                </svg>
+              </div>
 
-              {/* Tarjeta sobria en el centro del arco/corona (visible en móvil/compacto sobre el centro de la corona) */}
-              <div className="md:hidden w-full -mt-4 bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/50 rounded-2xl p-4 shadow-2xl text-center h-[360px] sm:h-[400px] flex flex-col justify-between overflow-hidden">
+              {/* Tarjeta sobria debajo del rosario en móvil (sin solapamiento ni recorte de texto) */}
+              <div className="md:hidden w-full bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#78530D]/35 dark:border-[#D4AF37]/50 rounded-2xl min-h-[230px] p-5 shadow-xl text-center flex flex-col justify-between gap-4">
                 {/* Zona Superior (Encabezado/Misterio): shrink-0 */}
-                <div className="shrink-0 space-y-1 pb-1">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-serif font-bold text-[#78530D] dark:text-[#E5C158] uppercase tracking-wider">
-                    <span>{activeMystery ? activeMystery.title : headerTitle(prayerMode, modeLabels)}</span>
-                    {currentPrayer.beadInDecade ? (
-                      <span className="font-mono px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 shrink-0 text-[#78530D] dark:text-[#E5C158]">
-                        {(rDict.bead_count || 'Bead {current}/10').replace('{current}', String(activeBeadInDecade))}
-                      </span>
-                    ) : (
-                      <span className="font-serif px-2 py-0.5 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-xs shrink-0 text-[#78530D] dark:text-[#E5C158]">
-                        {currentPrayer.name.split('•')[0].trim()}
-                      </span>
-                    )}
+                <div className="shrink-0 space-y-1.5 pb-1">
+                  <div className="flex items-center justify-between gap-2 text-xs font-serif font-bold text-[#78530D] dark:text-[#D4AF37] uppercase tracking-wider">
+                    <span className="truncate">
+                      {prayerMode === 'rosary' && currentPrayer.decadeIndex !== undefined
+                        ? (MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es)
+                        : headerTitle(prayerMode, modeLabels)}
+                    </span>
+                    <span className="font-mono px-2 py-0.5 rounded-full bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/25 dark:border-[#D4AF37]/30 shrink-0 text-[#78530D] dark:text-[#D4AF37] lining-nums tabular-nums whitespace-nowrap">
+                      {currentPrayer.beadInDecade
+                        ? `${activeBeadInDecade} / 10`
+                        : `${beadIndex + 1} / ${activeSequence.length}`}
+                    </span>
                   </div>
-                  <h2 className="font-serif text-base sm:text-lg font-bold text-[#111113] dark:text-[#F4F4F5] leading-snug">
-                    {currentPrayer.name}
-                  </h2>
+
+                  {currentPrayer.isMysteryAnnouncement && activeMystery && prayerMode === 'rosary' ? (
+                    <h2 className="font-serif text-lg font-bold text-[#111113] dark:text-[#F4F4F5] leading-snug lining-nums tabular-nums">
+                      {rezoTxt.mysteryWord} {activeDecadeIndex + 1}: {activeMystery.title}
+                    </h2>
+                  ) : (
+                    <>
+                      {activeMystery && currentPrayer.decadeIndex !== undefined && prayerMode === 'rosary' && (
+                        <p className="text-xs font-serif font-semibold text-[#78530D] dark:text-[#D4AF37] leading-snug">
+                          {activeMystery.title}
+                        </p>
+                      )}
+                      <h2 className="font-serif text-base sm:text-lg font-bold text-[#111113] dark:text-[#F4F4F5] leading-snug lining-nums tabular-nums">
+                        {currentPrayer.shortName || currentPrayer.name}
+                      </h2>
+                    </>
+                  )}
+
                   {activeIntention && (
-                    <div className="bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] px-2 py-0.5 rounded-lg text-xs font-serif flex items-center gap-1.5 shrink-0 justify-center">
-                      <Flame size={12} className="shrink-0 text-[#D4AF37]" />
+                    <div className="bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/35 text-[#78530D] dark:text-[#D4AF37] px-2.5 py-1 rounded-lg text-xs font-serif flex items-center gap-1.5 shrink-0 justify-center">
+                      <Flame size={12} className="shrink-0 text-[#78530D] dark:text-[#D4AF37]" />
                       <span>
                         {t('offered_for')} <strong>{activeIntention}</strong>
                       </span>
@@ -1482,22 +1640,24 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   )}
                 </div>
 
-                {/* Zona Central (Texto de la Oración): flex-1 overflow-y-auto py-3 px-1 flex flex-col justify-center */}
-                <div className="flex-1 overflow-y-auto py-3 px-1 flex flex-col justify-center">
-                  <p className="text-lg sm:text-xl leading-relaxed text-[#111113] dark:text-[#F4F4F5] font-serif italic whitespace-pre-line my-auto">
-                    {currentPrayer.text}
+                {/* Zona Central (Texto de la Oración): flujo natural sin recorte */}
+                <div className="py-1 flex flex-col justify-center">
+                  <p className={`${fontClasses} text-[#111113] dark:text-[#F4F4F5] font-serif italic whitespace-pre-line`}>
+                    {currentPrayer.isMysteryAnnouncement && activeMystery && prayerMode === 'rosary'
+                      ? `${ui(params.locale, 'mystery_fruit')}: ${activeMystery.fruit}`
+                      : currentPrayer.text}
                   </p>
                 </div>
 
-                {/* Zona Inferior (Barra de Controles): shrink-0 pt-3 border-t border-[#B8B0A0]/40 dark:border-[#3F3F46] */}
-                <div className="shrink-0 pt-3 border-t border-[#B8B0A0]/40 dark:border-[#3F3F46] flex items-center justify-between gap-2">
+                {/* Zona Inferior (Barra de Controles): shrink-0 pt-3 border-t */}
+                <div className="shrink-0 pt-3 border-t border-[#78530D]/20 dark:border-[#3F3F46] flex items-center justify-between gap-2">
                   <button
                     type="button"
                     onClick={toggleAudio}
-                    className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border flex items-center gap-1.5 cursor-pointer min-h-[42px] ${
+                    className={`px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold border flex items-center gap-1.5 cursor-pointer min-h-[42px] shrink-0 whitespace-nowrap ${
                       audioOn
-                        ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-[#121214] border-[#78530D] dark:border-[#D4AF37] shadow-sm'
-                        : 'bg-black/5 dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border-[#B8B0A0] dark:border-[#3F3F46]'
+                        ? 'bg-[#78530D] text-[#FDFBF7] dark:bg-[#D4AF37] dark:text-[#121214] border-[#78530D] dark:border-[#D4AF37] shadow-sm'
+                        : 'bg-[#FDFBF7] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border-[#78530D]/30 dark:border-[#3F3F46]'
                     }`}
                   >
                     {audioOn ? <Pause size={16} /> : <Headphones size={16} />}
@@ -1508,20 +1668,31 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                       <button
                         type="button"
                         onClick={prevBead}
-                        className="p-2.5 rounded-xl bg-black/5 dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border border-[#B8B0A0] dark:border-[#3F3F46] cursor-pointer min-h-[42px] min-w-[42px] flex items-center justify-center"
+                        className="p-2.5 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border border-[#78530D]/30 dark:border-[#3F3F46] cursor-pointer min-h-[42px] min-w-[42px] flex items-center justify-center shrink-0"
                         aria-label={t('prev_bead')}
                       >
                         <ArrowLeft size={16} />
                       </button>
                     )}
-                    <button
-                      type="button"
-                      onClick={nextBead}
-                      className="active:scale-95 transition-transform px-4 sm:px-5 py-2.5 rounded-xl bg-[#78530D] hover:bg-[#8D620E] text-white dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer shadow-md min-h-[42px]"
-                    >
-                      <span>{currentPrayer.beadInDecade ? `${rDict.next_btn || 'Next'} (${activeBeadInDecade}/10)` : (rDict.next_btn || 'Next')}</span>
-                      <ArrowRight size={16} />
-                    </button>
+                    {beadIndex < activeSequence.length - 1 ? (
+                      <button
+                        type="button"
+                        onClick={nextBead}
+                        className="active:scale-95 transition-transform px-4 sm:px-5 py-2.5 rounded-xl bg-[#78530D] hover:bg-[#8D620E] text-[#FDFBF7] dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer shadow-md min-h-[42px] whitespace-nowrap"
+                      >
+                        <span>{rezoTxt.nextShort}</span>
+                        <ArrowRight size={16} />
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setIsCompleted(true)}
+                        className="active:scale-95 transition-transform px-4 sm:px-5 py-2.5 rounded-xl bg-[#78530D] hover:bg-[#8D620E] text-[#FDFBF7] dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer shadow-md min-h-[42px] whitespace-nowrap"
+                      >
+                        <span>{prayerMode === 'chaplet' ? t('finish_chaplet') : t('finish_rosary')}</span>
+                        <CheckCircle2 size={16} />
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>
@@ -1531,33 +1702,35 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           {/* Tarjeta Sobria de Alto Contraste en Escritorio (Panel Derecho del Misal Abierto) */}
           <section
             aria-label={rezoTxt.mysteryCardAria}
-            className="hidden md:flex md:col-span-6 lg:col-span-6 flex-col justify-between bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/45 rounded-3xl p-7 lg:p-8 shadow-2xl h-[400px] lg:h-[440px] overflow-hidden"
+            className="hidden md:flex md:col-span-6 lg:col-span-6 flex-col justify-between bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#78530D]/35 dark:border-[#D4AF37]/45 rounded-3xl p-7 lg:p-8 shadow-2xl min-h-[380px] max-h-[72vh]"
           >
             {/* Zona Superior: shrink-0 */}
-            <div className="shrink-0 space-y-2 border-b border-[#B8B0A0]/40 dark:border-[#3F3F46] pb-3">
+            <div className="shrink-0 space-y-2 border-b border-[#78530D]/20 dark:border-[#3F3F46] pb-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs sm:text-sm font-serif font-bold uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
+                <span className="text-xs sm:text-sm font-serif font-bold uppercase tracking-widest text-[#78530D] dark:text-[#D4AF37] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/25 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
                   {MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es}
                 </span>
-                <span className="text-xs sm:text-sm font-mono font-bold text-[#78530D] dark:text-[#E5C158] bg-black/5 dark:bg-[#27272A] px-3 py-1 rounded-full border border-[#D4AF37]/30 inline-flex items-center justify-center text-center">
+                <span className="text-xs sm:text-sm font-mono font-bold text-[#78530D] dark:text-[#D4AF37] bg-[#FDFBF7] dark:bg-[#27272A] px-3 py-1 rounded-full border border-[#78530D]/25 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center lining-nums tabular-nums whitespace-nowrap">
                   {currentPrayer.beadInDecade
-                    ? `${rezoTxt.mysteryWord} ${activeDecadeIndex + 1}/5 · ${(rDict.bead_count || 'Bead {current}/10').replace('{current}', String(activeBeadInDecade))}`
-                    : currentPrayer.name.split('•')[0].trim()}
+                    ? `${rezoTxt.mysteryWord} ${activeDecadeIndex + 1}/5 · ${activeBeadInDecade} / 10`
+                    : `${beadIndex + 1} / ${activeSequence.length}`}
                 </span>
               </div>
 
               {activeMystery && (
-                <h2 className="font-serif text-lg lg:text-xl font-bold text-[#111113] dark:text-[#F4F4F5] line-clamp-1">
-                  {activeMystery.title}
+                <h2 className="font-serif text-lg lg:text-xl font-bold text-[#111113] dark:text-[#F4F4F5] line-clamp-1 lining-nums tabular-nums">
+                  {currentPrayer.isMysteryAnnouncement && prayerMode === 'rosary'
+                    ? `${rezoTxt.mysteryWord} ${activeDecadeIndex + 1}: ${activeMystery.title}`
+                    : activeMystery.title}
                 </h2>
               )}
               {activeMystery?.fruit && (
-                <p className="text-xs sm:text-sm font-serif text-[#78530D] dark:text-[#E5C158] font-semibold line-clamp-1">
+                <p className="text-xs sm:text-sm font-serif text-[#78530D] dark:text-[#D4AF37] font-semibold line-clamp-1">
                   {ui(params.locale, 'mystery_fruit')}: {activeMystery.fruit}
                 </p>
               )}
               {activeIntention && (
-                <div className="bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] px-3 py-1.5 rounded-xl text-sm font-serif flex items-center gap-2">
+                <div className="bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/35 text-[#78530D] dark:text-[#D4AF37] px-3 py-1.5 rounded-xl text-sm font-serif flex items-center gap-2">
                   <Flame size={14} className="shrink-0 text-[#78530D] dark:text-[#D4AF37]" />
                   <span className="break-words">
                     {t('offered_for')} <strong>{activeIntention}</strong>
@@ -1566,25 +1739,29 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               )}
             </div>
 
-            {/* Zona Central: flex-1 overflow-y-auto py-3 pr-1 flex flex-col justify-center space-y-2 */}
-            <div className="flex-1 overflow-y-auto py-3 pr-1 flex flex-col justify-center space-y-2">
-              <h3 className="font-serif text-base lg:text-lg font-bold text-[#78530D] dark:text-[#E5C158] uppercase tracking-wide">
-                {currentPrayer.name}
-              </h3>
-              <p className="text-lg sm:text-xl leading-relaxed text-[#111113] dark:text-[#F4F4F5] font-serif italic whitespace-pre-line leading-relaxed my-auto">
-                {currentPrayer.text}
+            {/* Zona Central: flujo limpio sin recorte superior */}
+            <div className="flex-1 min-h-0 overflow-y-auto py-3 pr-1 flex flex-col justify-start space-y-2">
+              {!(currentPrayer.isMysteryAnnouncement && prayerMode === 'rosary') && (
+                <h3 className="font-serif text-base lg:text-lg font-bold text-[#78530D] dark:text-[#D4AF37] uppercase tracking-wide lining-nums tabular-nums">
+                  {currentPrayer.shortName || currentPrayer.name}
+                </h3>
+              )}
+              <p className={`${fontClasses} text-[#111113] dark:text-[#F4F4F5] font-serif italic whitespace-pre-line`}>
+                {currentPrayer.isMysteryAnnouncement && prayerMode === 'rosary'
+                  ? (activeMeditation || `${ui(params.locale, 'mystery_fruit')}: ${activeMystery?.fruit || ''}`)
+                  : currentPrayer.text}
               </p>
             </div>
 
-            {/* Zona Inferior: shrink-0 pt-3 border-t border-[#B8B0A0]/40 dark:border-[#3F3F46] */}
-            <div className="shrink-0 pt-3 border-t border-[#B8B0A0]/40 dark:border-[#3F3F46] flex items-center justify-between gap-3 flex-wrap">
+            {/* Zona Inferior: shrink-0 pt-3 border-t */}
+            <div className="shrink-0 pt-3 border-t border-[#78530D]/20 dark:border-[#3F3F46] flex items-center justify-between gap-3 flex-wrap">
               <button
                 type="button"
                 onClick={toggleAudio}
                 className={`px-4 py-2.5 rounded-2xl text-sm font-serif font-bold border flex items-center gap-2 transition-all cursor-pointer min-h-[44px] ${
                   audioOn
-                    ? 'bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-[#121214] border-[#78530D] dark:border-[#D4AF37] shadow-sm'
-                    : 'bg-black/5 dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border-[#B8B0A0] dark:border-[#3F3F46] hover:border-[#78530D] dark:hover:border-[#E5C158]'
+                    ? 'bg-[#78530D] text-[#FDFBF7] dark:bg-[#D4AF37] dark:text-[#121214] border-[#78530D] dark:border-[#D4AF37] shadow-sm'
+                    : 'bg-[#FDFBF7] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border-[#78530D]/30 dark:border-[#3F3F46] hover:border-[#78530D] dark:hover:border-[#D4AF37]'
                 }`}
               >
                 {audioOn ? <Pause size={16} /> : <Headphones size={16} />}
@@ -1596,21 +1773,32 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                   <button
                     type="button"
                     onClick={prevBead}
-                    className="px-4 py-2.5 rounded-2xl bg-black/5 dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border border-[#B8B0A0] dark:border-[#3F3F46] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer min-h-[44px]"
+                    className="px-4 py-2.5 rounded-2xl bg-[#FDFBF7] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border border-[#78530D]/30 dark:border-[#3F3F46] font-serif font-bold text-sm flex items-center gap-1.5 cursor-pointer min-h-[44px]"
                   >
                     <ArrowLeft size={16} />
                     <span>{t('prev_bead')}</span>
                   </button>
                 )}
 
-                <button
-                  type="button"
-                  onClick={nextBead}
-                  className="active:scale-95 transition-transform px-6 py-2.5 rounded-2xl bg-[#78530D] hover:bg-[#8D620E] text-white dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] font-serif font-bold text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-md min-h-[44px]"
-                >
-                  <span>{currentPrayer.beadInDecade ? rezoTxt.nextBeadWithCount.replace('{n}', String(activeBeadInDecade)) : (rDict.next_btn || 'Next')}</span>
-                  <ArrowRight size={17} />
-                </button>
+                {beadIndex < activeSequence.length - 1 ? (
+                  <button
+                    type="button"
+                    onClick={nextBead}
+                    className="active:scale-95 transition-transform px-6 py-2.5 rounded-2xl bg-[#78530D] hover:bg-[#8D620E] text-[#FDFBF7] dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] font-serif font-bold text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-md min-h-[44px] whitespace-nowrap"
+                  >
+                    <span>{rezoTxt.nextShort}</span>
+                    <ArrowRight size={17} />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setIsCompleted(true)}
+                    className="active:scale-95 transition-transform px-6 py-2.5 rounded-2xl bg-[#78530D] hover:bg-[#8D620E] text-[#FDFBF7] dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] font-serif font-bold text-sm uppercase tracking-wider flex items-center gap-2 cursor-pointer shadow-md min-h-[44px] whitespace-nowrap"
+                  >
+                    <span>{prayerMode === 'chaplet' ? t('finish_chaplet') : t('finish_rosary')}</span>
+                    <CheckCircle2 size={17} />
+                  </button>
+                )}
               </div>
             </div>
           </section>
@@ -1621,123 +1809,152 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           MODO B — "ROSARIO GUIADO" (Fusión Hilo de Luz + Modo Contemplativo/Pedagógico)
          ═══════════════════════════════════════════════════════════════════════════ */}
       {viewMode === 'guided' && (
-        <div className="flex-1 w-full max-w-5xl mx-auto flex flex-col justify-between overflow-hidden px-4 sm:px-6 py-3 sm:py-5 gap-3">
-          {/* PARTE SUPERIOR: 5 barras horizontales de progreso (Misterios 1 al 5) + botón píldora [ ? Guía Pedagógica ] */}
-          <div className="w-full bg-[#F3EFE6] dark:bg-[#18181B] border border-[#D4AF37]/30 rounded-2xl p-3 sm:p-4 shadow-sm shrink-0 space-y-2.5">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-2">
-                <RosaryIcon size={16} />
-                <span className="text-xs sm:text-sm font-serif font-bold text-[#78540B] dark:text-[#D4AF37]">
-                  {MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es} · {(rDict.mystery_of_5 || 'Mystery {current} of 5').replace('{current}', String(activeDecadeIndex + 1))}
-                </span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setShowGuideModal(true)}
-                className="px-3.5 py-1 rounded-full bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/50 text-[#78540B] dark:text-[#D4AF37] text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer transition-all"
-              >
-                <span className="font-mono font-bold">?</span>
-                <span>{rezoTxt.pedagogicalGuide}</span>
-              </button>
-            </div>
-
-            {/* 5 Barras Horizontales de Progreso (Misterios 1 al 5) */}
-            <div className="grid grid-cols-5 gap-2" aria-label={rezoTxt.fiveMysteriesProgressAria}>
-              {[0, 1, 2, 3, 4].map(mIdx => {
-                const isCompletedMystery = mIdx < activeDecadeIndex || isCompleted;
-                const isCurrentMystery = mIdx === activeDecadeIndex && !isCompleted;
-                const pct = isCompletedMystery ? 100 : isCurrentMystery ? Math.round((activeBeadInDecade / 10) * 100) : 0;
-                return (
-                  <button
-                    key={mIdx}
-                    type="button"
-                    onClick={() => {
-                      const targetIdx = activeSequence.findIndex(s => s.decadeIndex === mIdx);
-                      if (targetIdx !== -1) setBeadIndex(targetIdx);
-                    }}
-                    className="group flex flex-col gap-1 text-left cursor-pointer"
-                    title={rezoTxt.goToMystery.replace('{n}', String(mIdx + 1))}
-                  >
-                    <div className="h-2.5 w-full rounded-full bg-black/10 dark:bg-[#27272A] overflow-hidden border border-black/10 dark:border-white/10">
-                      <div
-                        className="h-full bg-[#D4AF37] transition-all duration-300 shadow-[0_0_8px_#D4AF37]"
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                    <span className={`text-xs sm:text-sm font-mono ${isCurrentMystery ? 'text-[#78540B] dark:text-[#D4AF37] font-bold' : 'text-[#27272A] dark:text-[#D4D4D8]'}`}>
-                      {rezoTxt.mysteryWord} {mIdx + 1}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* CENTRO: Grabado sacro/imagen del Misterio con el "Fruto del Misterio", punto breve de meditación y texto íntegro de la oración actual */}
-          <div className="flex-1 overflow-y-auto bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/35 rounded-3xl p-5 sm:p-7 shadow-xl flex flex-col gap-4">
-            {/* Tarjeta de Grabado Sacro + Fruto del Misterio + Meditación */}
-            {activeMystery && (
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl bg-background/80 dark:bg-[#27272A]/90 border border-[#D4AF37]/30">
-                {/* Grabado Sacro / Medallón Contemplativo del Misterio */}
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-[#D4AF37]/25 via-[#27272A] to-[#121214] border-2 border-[#D4AF37]/60 flex flex-col items-center justify-center shrink-0 shadow-[0_0_20px_rgba(212,175,55,0.25)] text-[#D4AF37]">
-                  <RosaryIcon size={28} />
-                  <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest mt-0.5">
-                    M · {activeDecadeIndex + 1}
+        <div className="flex-1 min-h-0 w-full max-w-5xl mx-auto flex flex-col justify-between px-4 sm:px-6 py-2.5 sm:py-4 gap-2.5 sm:gap-3">
+          {/* ZONA DESPLAZABLE SIN RECORTE: Progreso de 5 Misterios + Tarjeta de Oración Limpia */}
+          <div className="flex-1 min-h-0 overflow-y-auto flex flex-col gap-3">
+            {/* PARTE SUPERIOR: 5 barras horizontales de progreso (Misterios 1 al 5) + botón píldora [ Guía Pedagógica ] */}
+            <div className="w-full bg-[#F3EFE6] dark:bg-[#18181B] border border-[#78530D]/25 dark:border-[#D4AF37]/30 rounded-2xl p-3 sm:p-4 shadow-sm shrink-0 space-y-2.5">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <RosaryIcon size={16} />
+                  <span className="text-xs sm:text-sm font-serif font-bold text-[#78530D] dark:text-[#D4AF37] lining-nums tabular-nums">
+                    {MYSTERY_NAMES[mysteryType]?.[activeLocale] || MYSTERY_NAMES[mysteryType]?.es} · {(rDict.mystery_of_5 || 'Mystery {current} of 5').replace('{current}', String(activeDecadeIndex + 1))}
                   </span>
                 </div>
 
-                <div className="space-y-1 min-w-0 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <h2 className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
-                      {activeMystery.title}
-                    </h2>
-                    <span className="text-xs font-serif font-bold px-2.5 py-0.5 rounded-full bg-[#D4AF37]/20 text-[#78540B] dark:text-[#D4AF37] border border-[#D4AF37]/40">
-                      {ui(params.locale, 'mystery_fruit')}: {activeMystery.fruit}
+                <button
+                  type="button"
+                  onClick={() => setShowGuideModal(true)}
+                  className="px-3 py-1 rounded-full bg-[#78530D]/10 hover:bg-[#78530D]/20 dark:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37]/25 border border-[#78530D]/35 dark:border-[#D4AF37]/50 text-[#78530D] dark:text-[#D4AF37] text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer transition-all"
+                >
+                  <HelpCircle size={14} className="shrink-0" />
+                  <span>{rezoTxt.pedagogicalGuide}</span>
+                </button>
+              </div>
+
+              {/* 5 Barras Horizontales de Progreso (Misterios 1 al 5) */}
+              <div className="grid grid-cols-5 gap-2" aria-label={rezoTxt.fiveMysteriesProgressAria}>
+                {[0, 1, 2, 3, 4].map(mIdx => {
+                  const isCompletedMystery = mIdx < activeDecadeIndex || isCompleted;
+                  const isCurrentMystery = mIdx === activeDecadeIndex && !isCompleted;
+                  const pct = isCompletedMystery ? 100 : isCurrentMystery ? Math.round((activeBeadInDecade / 10) * 100) : 0;
+                  return (
+                    <button
+                      key={mIdx}
+                      type="button"
+                      onClick={() => {
+                        const targetIdx = activeSequence.findIndex(s => s.decadeIndex === mIdx);
+                        if (targetIdx !== -1) {
+                          setSavedProgressBanner(null);
+                          setBeadIndex(targetIdx);
+                        }
+                      }}
+                      className="group flex flex-col gap-1 text-left cursor-pointer"
+                      title={rezoTxt.goToMystery.replace('{n}', String(mIdx + 1))}
+                    >
+                      <div
+                        role="progressbar"
+                        aria-valuenow={Math.round(pct)}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                        aria-label={`${rezoTxt.mysteryWord} ${mIdx + 1}`}
+                        className="h-2.5 w-full rounded-full bg-black/10 dark:bg-[#27272A] overflow-hidden border border-[#78530D]/20 dark:border-white/10"
+                      >
+                        <div
+                          className="h-full bg-[#78530D] dark:bg-[#D4AF37] transition-all duration-300 dark:shadow-[0_0_8px_#D4AF37]"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                      <span className={`text-xs sm:text-sm font-mono lining-nums tabular-nums ${isCurrentMystery ? 'text-[#78530D] dark:text-[#D4AF37] font-bold' : 'text-[#3F3F46] dark:text-[#D4D4D8]'}`}>
+                        {rezoTxt.mysteryWord} {mIdx + 1}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* CENTRO: Tarjeta de Oración Limpia (sin recorte interno ni overflow-hidden) */}
+            <div className="bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#78530D]/30 dark:border-[#D4AF37]/35 rounded-3xl min-h-[230px] p-5 sm:p-7 shadow-xl flex flex-col justify-between gap-4">
+              {/* Tarjeta de Grabado Sacro + Fruto del Misterio + Meditación */}
+              {activeMystery && (
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-2xl bg-[#FDFBF7] dark:bg-[#27272A]/90 border border-[#78530D]/20 dark:border-[#D4AF37]/30">
+                  {/* Grabado Sacro / Medallón Contemplativo del Misterio */}
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#F3EFE6] dark:bg-gradient-to-br dark:from-[#D4AF37]/25 dark:via-[#27272A] dark:to-[#121214] border-2 border-[#78530D]/45 dark:border-[#D4AF37]/60 flex flex-col items-center justify-center shrink-0 dark:shadow-[0_0_20px_rgba(212,175,55,0.25)] text-[#78530D] dark:text-[#D4AF37]">
+                    <RosaryIcon size={28} />
+                    <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest mt-0.5 lining-nums tabular-nums">
+                      M · {activeDecadeIndex + 1}
                     </span>
                   </div>
-                  {activeMeditation && (
-                    <p className="text-base text-[#27272A] dark:text-[#D4D4D8] font-serif italic leading-relaxed">
-                      {activeMeditation}
-                    </p>
-                  )}
+
+                  <div className="space-y-1 min-w-0 flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h2 className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5]">
+                        {activeMystery.title}
+                      </h2>
+                      <span className="text-xs font-serif font-bold px-2.5 py-0.5 rounded-full bg-[#78530D]/10 dark:bg-[#D4AF37]/20 text-[#78530D] dark:text-[#D4AF37] border border-[#78530D]/30 dark:border-[#D4AF37]/40">
+                        {ui(params.locale, 'mystery_fruit')}: {activeMystery.fruit}
+                      </span>
+                    </div>
+                    {activeMeditation && (
+                      <p className="text-base text-[#3F3F46] dark:text-[#D4D4D8] font-serif italic leading-relaxed">
+                        {activeMeditation}
+                      </p>
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* Intención dedicada si existe */}
-            {activeIntention && (
-              <div className="bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] px-4 py-2 rounded-xl text-sm font-serif flex items-center gap-2">
-                <Flame size={15} className="shrink-0 text-[#78530D] dark:text-[#D4AF37]" />
-                <span className="break-words">
-                  {t('offered_for')} <strong>{activeIntention}</strong>
-                </span>
-              </div>
-            )}
+              {/* Intención dedicada si existe */}
+              {activeIntention && (
+                <div className="bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/35 text-[#78530D] dark:text-[#D4AF37] px-4 py-2 rounded-xl text-sm font-serif flex items-center gap-2">
+                  <Flame size={15} className="shrink-0 text-[#78530D] dark:text-[#D4AF37]" />
+                  <span className="break-words">
+                    {t('offered_for')} <strong>{activeIntention}</strong>
+                  </span>
+                </div>
+              )}
 
-            {/* Texto íntegro de la oración actual (incluyendo el Credo de los Apóstoles completo) en tipografía amplia */}
-            <div className="my-auto space-y-2.5 py-2">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#78530D] dark:text-[#E5C158] uppercase tracking-wide break-words">
-                  {currentPrayer.name}
-                </h3>
-                <span className="text-sm font-mono text-[#111113] dark:text-[#F4F4F5] bg-black/5 dark:bg-[#27272A] px-2.5 py-1 rounded-full border border-black/15 dark:border-white/15 shrink-0">
-                  {(rDict.step_x_of_y || 'Step {current} / {total}').replace('{current}', String(beadIndex + 1)).replace('{total}', String(activeSequence.length))}
-                </span>
-              </div>
+              {/* Texto íntegro de la oración actual con flujo natural sin recorte */}
+              <div className="space-y-2.5 py-1">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-serif text-lg sm:text-xl font-bold text-[#78530D] dark:text-[#D4AF37] uppercase tracking-wide break-words lining-nums tabular-nums">
+                    {currentPrayer.isMysteryAnnouncement && prayerMode === 'rosary'
+                      ? `${rezoTxt.mysteryWord} ${activeDecadeIndex + 1} / 5`
+                      : (currentPrayer.shortName || currentPrayer.name)}
+                  </h3>
+                  <span className="text-xs sm:text-sm font-mono text-[#111113] dark:text-[#F4F4F5] bg-[#FDFBF7] dark:bg-[#27272A] px-2.5 py-1 rounded-full border border-[#78530D]/20 dark:border-white/15 shrink-0 lining-nums tabular-nums">
+                    {(rDict.step_x_of_y || 'Step {current} / {total}').replace('{current}', String(beadIndex + 1)).replace('{total}', String(activeSequence.length))}
+                  </span>
+                </div>
 
-              <p className={`${fontClasses} font-serif text-[#18181B] dark:text-[#F4F4F5] italic whitespace-pre-line select-text`}>
-                {currentPrayer.text}
-              </p>
+                {!(currentPrayer.isMysteryAnnouncement && prayerMode === 'rosary') && (
+                  <p className={`${fontClasses} font-serif text-[#111113] dark:text-[#F4F4F5] italic whitespace-pre-line select-text`}>
+                    {currentPrayer.text}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
 
-          {/* BASE INTERACTIVA: Cinta horizontal "Hilo de Luz" con las 10 perlas esféricas realistas de la decena actual + Audio Coral + Botón [ Siguiente Cuenta (X/10) ] */}
-          <div className="w-full bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/40 rounded-3xl p-4 sm:p-5 shadow-2xl shrink-0 space-y-3.5">
+          {/* BASE INTERACTIVA FIJA: Cinta horizontal "Hilo de Luz" + Contador 1/10 + Audio Coral + Botón fijo [ Siguiente → ] */}
+          <div className="w-full bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#78530D]/35 dark:border-[#D4AF37]/40 rounded-3xl p-3.5 sm:p-5 shadow-2xl shrink-0 space-y-3">
+            {/* Encabezado del Hilo de Luz con contador 1 / 10 siempre visible */}
+            <div className="flex items-center justify-between gap-2 px-1">
+              <span className="text-xs font-serif font-bold uppercase tracking-wider text-[#78530D] dark:text-[#D4AF37] truncate">
+                {activeMystery ? activeMystery.title : headerTitle(prayerMode, modeLabels)}
+              </span>
+              <span className="text-xs sm:text-sm font-mono font-bold text-[#78530D] dark:text-[#D4AF37] bg-[#FDFBF7] dark:bg-[#27272A] px-2.5 py-0.5 rounded-full border border-[#78530D]/25 dark:border-[#D4AF37]/30 lining-nums tabular-nums whitespace-nowrap shrink-0">
+                {currentPrayer.beadInDecade
+                  ? `${activeBeadInDecade} / 10`
+                  : `${beadIndex + 1} / ${activeSequence.length}`}
+              </span>
+            </div>
+
             {/* Cinta horizontal "Hilo de Luz": 10 perlas esféricas realistas */}
-            <div className="relative flex items-center justify-between px-2 sm:px-6 py-1.5" aria-label={rezoTxt.hiloDeLuzAria}>
+            <div className="relative flex items-center justify-between px-1 sm:px-6 py-1" aria-label={rezoTxt.hiloDeLuzAria}>
               {/* Hilo dorado central */}
-              <div className="absolute left-4 right-4 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#D4AF37]/20 via-[#D4AF37]/70 to-[#D4AF37]/20 pointer-events-none" />
+              <div className="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-[#78530D]/20 via-[#78530D]/60 to-[#78530D]/20 dark:from-[#D4AF37]/20 dark:via-[#D4AF37]/70 dark:to-[#D4AF37]/20 pointer-events-none" />
 
               {Array.from({ length: 10 }, (_, idx) => {
                 const pearlNum = idx + 1;
@@ -1751,13 +1968,16 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     type="button"
                     onClick={() => {
                       triggerTactileFeedback(15);
-                      if (targetIdx !== -1) setBeadIndex(targetIdx);
+                      if (targetIdx !== -1) {
+                        setSavedProgressBanner(null);
+                        setBeadIndex(targetIdx);
+                      }
                     }}
-                    className={`relative z-10 rounded-full transition-all duration-300 flex items-center justify-center font-mono text-xs sm:text-sm font-bold cursor-pointer ${
+                    className={`relative z-10 rounded-full transition-all duration-300 flex items-center justify-center font-mono text-xs sm:text-sm font-bold cursor-pointer lining-nums tabular-nums ${
                       isCurrent
-                        ? 'w-8 h-8 sm:w-9 sm:h-9 text-[#121214] scale-110 shadow-[0_0_12px_#D4AF37] border-2 border-white'
+                        ? 'w-7 h-7 sm:w-9 sm:h-9 text-[#121214] scale-110 shadow-[0_0_12px_#D4AF37] border-2 border-[#FDFBF7]'
                         : isPrayed
-                        ? 'w-6 h-6 sm:w-7 sm:h-7 text-[#121214] shadow-[0_0_12px_#D4AF37] border border-[#FFFBEB]/80'
+                        ? 'w-6 h-6 sm:w-7 sm:h-7 text-[#121214] shadow-[0_0_10px_#D4AF37] border border-[#FFFBEB]/80'
                         : 'w-6 h-6 sm:w-7 sm:h-7 text-[#D4D4D8] border border-white/20'
                     }`}
                     style={{
@@ -1775,15 +1995,15 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               })}
             </div>
 
-            {/* Controles de Audio Coral + Botón táctil amplio [ Siguiente Cuenta (X/10) ] */}
-            <div className="flex items-center justify-between gap-2.5">
+            {/* Controles fijos: Audio Coral + Retroceder + Botón compacto [ Siguiente → ] */}
+            <div className="flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={toggleAudio}
-                className={`px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-serif font-bold border flex items-center gap-2 transition-all cursor-pointer shrink-0 ${
+                className={`px-3 sm:px-4 py-3 rounded-2xl text-xs sm:text-sm font-serif font-bold border flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer shrink-0 whitespace-nowrap min-h-[46px] ${
                   audioOn
-                    ? 'bg-[#D4AF37] text-[#121214] border-[#D4AF37] shadow-[0_0_12px_#D4AF37]'
-                    : 'bg-black/5 dark:bg-[#27272A] text-[#18181B] dark:text-[#F4F4F5] border-[#D4AF37]/40 hover:border-[#D4AF37]'
+                    ? 'bg-[#78530D] text-[#FDFBF7] dark:bg-[#D4AF37] dark:text-[#121214] border-[#78530D] dark:border-[#D4AF37] shadow-sm'
+                    : 'bg-[#FDFBF7] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] border-[#78530D]/35 dark:border-[#D4AF37]/40 hover:border-[#78530D] dark:hover:border-[#D4AF37]'
                 }`}
                 title={audioOn ? t('rosary_audio_pause') : t('rosary_audio_play')}
               >
@@ -1795,8 +2015,9 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 <button
                   type="button"
                   onClick={prevBead}
-                  className="px-4 py-3.5 rounded-2xl bg-black/5 dark:bg-[#27272A] hover:bg-black/10 dark:hover:bg-[#323236] border border-black/10 dark:border-white/10 text-[#18181B] dark:text-[#F4F4F5] font-serif font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="px-3 sm:px-4 py-3 rounded-2xl bg-[#FDFBF7] dark:bg-[#27272A] hover:bg-[#EAE4D7] dark:hover:bg-[#323236] border border-[#78530D]/25 dark:border-white/10 text-[#111113] dark:text-[#F4F4F5] font-serif font-bold text-xs sm:text-sm flex items-center gap-1.5 cursor-pointer shrink-0 min-h-[46px]"
                   title={t('prev_bead')}
+                  aria-label={t('prev_bead')}
                 >
                   <ArrowLeft size={16} />
                   <span className="hidden sm:inline">{t('prev_bead')}</span>
@@ -1807,19 +2028,19 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                 <button
                   type="button"
                   onClick={nextBead}
-                  className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-3.5 rounded-2xl font-serif font-bold uppercase tracking-wider text-sm sm:text-base active:scale-95 transition-all shadow-[0_0_16px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2 min-h-[50px] cursor-pointer"
+                  className="flex-1 min-w-0 bg-[#78530D] hover:bg-[#8D620E] text-[#FDFBF7] dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] px-4 sm:px-6 py-3 rounded-2xl font-serif font-bold uppercase tracking-wider text-sm sm:text-base active:scale-95 transition-all shadow-md dark:shadow-[0_0_16px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2 min-h-[46px] cursor-pointer whitespace-nowrap"
                 >
-                  <span>{currentPrayer.beadInDecade ? rezoTxt.nextBeadWithCount.replace('{n}', String(activeBeadInDecade)) : (rDict.next_btn || 'Next')}</span>
-                  <ArrowRight size={18} strokeWidth={2.5} />
+                  <span>{rezoTxt.nextShort}</span>
+                  <ArrowRight size={18} strokeWidth={2.5} className="shrink-0" />
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={() => setIsCompleted(true)}
-                  className="flex-1 bg-[#D4AF37] hover:bg-[#ebd074] text-[#121214] px-6 py-3.5 rounded-2xl font-serif font-bold uppercase tracking-wider text-sm sm:text-base active:scale-95 transition-all shadow-[0_0_16px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2 min-h-[50px] cursor-pointer"
+                  className="flex-1 min-w-0 bg-[#78530D] hover:bg-[#8D620E] text-[#FDFBF7] dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] dark:text-[#121214] px-4 sm:px-6 py-3 rounded-2xl font-serif font-bold uppercase tracking-wider text-sm sm:text-base active:scale-95 transition-all shadow-md dark:shadow-[0_0_16px_rgba(212,175,55,0.4)] flex items-center justify-center gap-2 min-h-[46px] cursor-pointer whitespace-nowrap"
                 >
-                  <span>{prayerMode === 'chaplet' ? t('finish_chaplet') : t('finish_rosary')}</span>
-                  <CheckCircle2 size={18} />
+                  <span className="truncate">{prayerMode === 'chaplet' ? t('finish_chaplet') : t('finish_rosary')}</span>
+                  <CheckCircle2 size={18} className="shrink-0" />
                 </button>
               )}
             </div>
@@ -1829,8 +2050,12 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
       {/* Modal de Oración Completada */}
       {isCompleted && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-300">
-          <div className="bg-[#F3EFE6] dark:bg-[#1c1c1e] text-[#111113] dark:text-[#F4F4F5] border border-[#78530D]/40 dark:border-[#D4AF37]/40 rounded-3xl p-6 sm:p-8 max-w-md md:max-w-lg w-full text-center flex flex-col items-center shadow-2xl relative">
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-300"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-6 sm:p-8 max-w-md md:max-w-lg w-full text-center flex flex-col items-center shadow-2xl relative">
             <div className="w-20 h-20 bg-[#78530D]/10 dark:bg-[#D4AF37]/15 rounded-full flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] mb-5 border border-[#78530D]/30 dark:border-[#D4AF37]/30">
               <RosaryIcon size={40} />
             </div>
@@ -1839,14 +2064,14 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               {prayerMode === 'chaplet' ? t('chaplet_completed_title') : t('completed_title')}
             </h2>
 
-            <p className="text-[#3F3F46] dark:text-[#E4E4E7] text-base sm:text-lg leading-relaxed mb-4 font-serif italic">
+            <p className="text-[#4A463F] dark:text-[#D4D4D8] text-base sm:text-lg leading-relaxed mb-4 font-serif italic">
               {prayerMode === 'chaplet'
                 ? rezoTxt.chapletQuote
                 : rezoTxt.rosaryQuote}
             </p>
 
             {activeIntention && (
-              <div className="bg-[#EAE4D7] dark:bg-[#121214] border border-[#78530D]/25 dark:border-[#D4AF37]/20 p-3.5 rounded-2xl w-full mb-4 text-left">
+              <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 p-3.5 rounded-2xl w-full mb-4 text-left">
                 <span className="text-xs text-[#78530D] dark:text-[#E5C158] uppercase tracking-wider font-bold block mb-1">
                   {t('your_intention')}
                 </span>
@@ -1863,7 +2088,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               </p>
               <Link
                 href={`/${params.locale}/intercesion?create=circle${activeIntention ? `&title=${encodeURIComponent(activeIntention)}` : ''}`}
-                className="w-full py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold text-sm uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                className="w-full py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold text-sm uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-md"
               >
                 <Flame size={16} className="text-[#111113] fill-[#111113]" />
                 <span>{ui(params.locale, 'post_lighting_circle_btn')}</span>
@@ -1873,16 +2098,16 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             <div className="flex flex-col gap-3 w-full">
               {novenaContext ? (
                 <Link
-                  href={`/${params.locale}/novena?step=prayer`}
-                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
+                  href={`/${params.locale}/novena?step=prayer&from=rosary`}
+                  className="w-full bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
                 >
-                  <span>{rDict.continue_novena_btn || "Continue to Novena Prayer"} ({novenaContext.day}/9)</span>
+                  <span className="lining-nums tabular-nums">{rDict.continue_novena_btn || "Continue to Novena Prayer"} ({novenaContext.day}/9)</span>
                   <ArrowRight size={18} />
                 </Link>
               ) : (
                 <Link
                   href={`/${params.locale}`}
-                  className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
+                  className="w-full bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
                 >
                   <ChevronLeft size={18} />
                   {t('back_to_altar')}
@@ -1891,7 +2116,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
               <button
                 onClick={reset}
-                className="w-full bg-[#EAE4D7] dark:bg-[#27272a] hover:bg-[#DFD8C9] dark:hover:bg-[#323236] text-[#111113] dark:text-[#F4F4F5] font-semibold py-3 px-6 rounded-2xl text-sm uppercase tracking-wider border border-black/15 dark:border-white/15 transition-colors cursor-pointer"
+                className="w-full bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 font-semibold py-3 px-6 rounded-2xl text-sm uppercase tracking-wider transition-colors cursor-pointer"
               >
                 {t('prayer_again')}
               </button>
@@ -1909,37 +2134,39 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
         >
           <div className="absolute inset-0 bg-black/75 backdrop-blur-sm" onClick={() => setShowGuideModal(false)} />
 
-          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border-t md:border border-[#78530D]/35 dark:border-[#D4AF37]/35 rounded-t-3xl md:rounded-2xl w-full max-w-xl md:mx-auto shadow-2xl flex flex-col max-h-[88vh] overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-0 md:zoom-in-95 duration-200">
-            <div className="p-5 sm:p-6 border-b border-[#E5DFD3] dark:border-[#27272A] relative bg-[#F3EFE6]/60 dark:bg-[#202024]/60">
-              <button
-                onClick={() => setShowGuideModal(false)}
-                className="absolute top-4 right-4 text-[#3F3F46] hover:text-[#111113] dark:text-[#E4E4E7] dark:hover:text-[#F4F4F5] p-2 min-w-[40px] min-h-[40px] flex items-center justify-center cursor-pointer transition-colors"
-                aria-label={rDict.close_guide || aDict.close_dialog || "Close"}
-              >
-                <X size={20} />
-              </button>
-              <div className="flex items-center gap-3">
+          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border-t md:border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-t-3xl md:rounded-2xl w-full max-w-xl md:mx-auto shadow-2xl flex flex-col max-h-[88vh] overflow-hidden animate-in slide-in-from-bottom-full md:slide-in-from-bottom-0 md:zoom-in-95 duration-200">
+            <div className="p-5 sm:p-6 border-b border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/60 dark:bg-[#18181B] flex items-start justify-between gap-3 w-full">
+              <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-full bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/40 flex items-center justify-center text-[#78530D] dark:text-[#E5C158] shrink-0">
                   <RosaryIcon size={22} />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-serif text-lg sm:text-xl font-bold text-[#78530D] dark:text-[#E5C158] leading-tight">
                     {guideData.title}
                   </h3>
-                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] mt-0.5">
+                  <p className="text-sm text-[#4A463F] dark:text-[#D4D4D8] mt-0.5">
                     {guideData.subtitle}
                   </p>
                 </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => setShowGuideModal(false)}
+                className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
+                aria-label={rDict.close_guide || aDict.close_dialog || "Close"}
+              >
+                <X size={18} />
+              </button>
             </div>
 
             <div className="p-5 sm:p-6 overflow-y-auto space-y-4 max-h-[60vh]">
               {guideData.steps.map(st => (
                 <div
                   key={st.step}
-                  className="p-4 rounded-xl bg-white/70 dark:bg-[#202024]/80 border border-[#78530D]/25 dark:border-[#D4AF37]/25 shadow-xs flex gap-3.5 items-start"
+                  className="p-4 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 shadow-xs flex gap-3.5 items-start"
                 >
-                  <div className="w-7 h-7 rounded-full bg-[#D4AF37] text-[#111113] font-bold font-serif text-sm flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-7 h-7 rounded-full bg-[#78530D] dark:bg-[#D4AF37] text-[#FDFBF7] dark:text-[#111113] font-bold font-serif text-sm flex items-center justify-center shrink-0 shadow-xs lining-nums tabular-nums">
                     {st.step}
                   </div>
                   <div className="space-y-1 min-w-0 flex-1">
@@ -1949,19 +2176,20 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
                     <p className="text-base text-[#111113] dark:text-[#F4F4F5] leading-relaxed font-serif">
                       {st.desc}
                     </p>
-                    <div className="pt-1 text-xs font-mono text-[#78530D] dark:text-[#E5C158]">
-                      ☩ {st.prayers}
+                    <div className="pt-1 text-xs font-mono text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
+                      <Cross size={12} className="shrink-0" />
+                      <span>{st.prayers}</span>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="p-4 border-t border-[#E5DFD3] dark:border-[#27272A] bg-[#F3EFE6]/60 dark:bg-[#202024]/60">
+            <div className="p-4 border-t border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/60 dark:bg-[#18181B]">
               <button
                 type="button"
                 onClick={() => setShowGuideModal(false)}
-                className="w-full bg-[#D4AF37] hover:bg-[#C59F2D] text-[#111113] font-bold font-serif py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-center transition-all active:scale-98 shadow-sm cursor-pointer"
+                className="w-full bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold font-serif py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-center transition-all active:scale-98 shadow-sm cursor-pointer"
               >
                 {guideData.close}
               </button>

@@ -6,7 +6,7 @@ import {
 } from '@/lib/audioMap';
 
 const ROSARY_SPEECH_MAP: Record<string, string[]> = {
-  es: ['es-ES', 'es-MX', 'es-US', 'es'],
+  es: ['es-MX', 'es-419', 'es-US', 'es', 'es-ES'],
   en: ['en-US', 'en-GB', 'en-CA', 'en'],
   pt: ['pt-BR', 'pt-PT', 'pt'],
   it: ['it-IT', 'it'],
@@ -68,6 +68,8 @@ export function useRosaryAudio({
   const [audioError, setAudioError] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const unmountedRef = useRef(false);
   const currentSrcRef = useRef<string>('');
   const audioOnRef = useRef(audioOn);
   const beadIndexRef = useRef(beadIndex);
@@ -100,7 +102,7 @@ export function useRosaryAudio({
     audio.setAttribute('playsinline', '');
     audio.setAttribute('webkit-playsinline', '');
     audio.onended = () => {
-      if (!audioOnRef.current) return;
+      if (unmountedRef.current || !audioOnRef.current) return;
       if (beadIndexRef.current < totalBeadsRef.current - 1) {
         onAdvanceRef.current?.();
       } else {
@@ -115,9 +117,14 @@ export function useRosaryAudio({
   // Carga la pista actual en la instancia única y reproduce (sin recrear el objeto Audio)
   const loadAndPlay = useCallback((audio: HTMLAudioElement, isCancelled: () => boolean = () => false) => {
     const key = audioKeyRef.current as PrayerAudioKey | undefined;
-    if (!key) return;
+    if (!key || unmountedRef.current) return;
 
     // Detener cualquier síntesis de voz en curso antes de reproducir
+    if (utteranceRef.current) {
+      utteranceRef.current.onend = null;
+      utteranceRef.current.onerror = null;
+      utteranceRef.current = null;
+    }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
@@ -125,7 +132,7 @@ export function useRosaryAudio({
     }
 
     const speakFallback = () => {
-      if (isCancelled()) return;
+      if (unmountedRef.current || isCancelled()) return;
       audio.pause();
 
       if (typeof window !== 'undefined' && 'speechSynthesis' in window && prayerTextRef.current) {
@@ -133,6 +140,7 @@ export function useRosaryAudio({
           const cleanText = prayerTextRef.current.replace(/["«»]/g, '').replace(/\n+/g, '. ').trim();
           if (cleanText) {
             const utterance = new SpeechSynthesisUtterance(cleanText);
+            utteranceRef.current = utterance;
             utterance.rate = 0.92;
             utterance.pitch = 1.0;
             const targetLangTags = ROSARY_SPEECH_MAP[localeRef.current] || [localeRef.current];
@@ -148,11 +156,11 @@ export function useRosaryAudio({
               utterance.voice = matchedVoice;
               utterance.lang = matchedVoice.lang;
             } else {
-              utterance.lang = targetLangTags[0] || 'es-ES';
+              utterance.lang = targetLangTags[0] || 'es-MX';
             }
 
             utterance.onend = () => {
-              if (!audioOnRef.current || isCancelled()) return;
+              if (unmountedRef.current || !audioOnRef.current || isCancelled()) return;
               if (beadIndexRef.current < totalBeadsRef.current - 1) {
                 onAdvanceRef.current?.();
               } else {
@@ -177,11 +185,12 @@ export function useRosaryAudio({
     };
 
     const attempt = () => {
-      if (isCancelled()) return;
+      if (unmountedRef.current || isCancelled()) return;
       const src = nextAvailableAudio(localeRef.current, key);
       if (!src) return speakFallback();
 
       audio.onerror = () => {
+        if (unmountedRef.current || isCancelled()) return;
         markAudioMissing(src);
         currentSrcRef.current = '';
         attempt();
@@ -192,12 +201,16 @@ export function useRosaryAudio({
         audio.src = src;
       }
       audio.play().then(() => {
-        if (isCancelled()) return;
+        if (unmountedRef.current || isCancelled()) {
+          audio.pause();
+          return;
+        }
         setAudioError(false);
         try {
           if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
         } catch {}
       }).catch((err: unknown) => {
+        if (unmountedRef.current || isCancelled()) return;
         if ((err as DOMException)?.name === 'NotAllowedError') {
           // Bloqueo de auto-play por política de navegador
           audio.pause();
@@ -286,17 +299,28 @@ export function useRosaryAudio({
       audioRef.current?.pause();
       setAudioOn(false);
     });
+    safeSet('stop', () => {
+      audioRef.current?.pause();
+      setAudioOn(false);
+    });
     safeSet('nexttrack', () => onAdvanceRef.current?.());
     safeSet('previoustrack', () => onPreviousRef.current?.());
 
     return () => {
-      (['play', 'pause', 'nexttrack', 'previoustrack'] as const).forEach(a => safeSet(a, null));
+      (['play', 'pause', 'stop', 'nexttrack', 'previoustrack'] as const).forEach(a => safeSet(a, null));
     };
   }, [getAudio]);
 
   // Limpieza única al desmontar la página
   useEffect(() => {
+    unmountedRef.current = false;
     return () => {
+      unmountedRef.current = true;
+      if (utteranceRef.current) {
+        utteranceRef.current.onend = null;
+        utteranceRef.current.onerror = null;
+        utteranceRef.current = null;
+      }
       if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
         try {
           window.speechSynthesis.cancel();
@@ -306,9 +330,12 @@ export function useRosaryAudio({
       if (audio) {
         audio.onended = null;
         audio.onerror = null;
+        audio.oncanplay = null;
+        audio.onplay = null;
         audio.pause();
-        audio.removeAttribute('src');
         audio.src = '';
+        audio.removeAttribute('src');
+        audio.load();
       }
       audioRef.current = null;
       currentSrcRef.current = '';
@@ -316,9 +343,11 @@ export function useRosaryAudio({
         try {
           navigator.mediaSession.metadata = null;
           navigator.mediaSession.playbackState = 'none';
-          navigator.mediaSession.setActionHandler('play', null);
-          navigator.mediaSession.setActionHandler('pause', null);
-          navigator.mediaSession.setActionHandler('stop', null);
+          (['play', 'pause', 'stop', 'nexttrack', 'previoustrack'] as const).forEach((action) => {
+            try {
+              navigator.mediaSession.setActionHandler(action, null);
+            } catch {}
+          });
         } catch {}
       }
     };

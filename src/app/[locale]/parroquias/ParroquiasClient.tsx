@@ -626,9 +626,9 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#0C0C0E] text-[#F4F4F5] font-sans antialiased pb-28 pt-4 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div className="min-h-screen bg-[#0C0C0E] text-[#F4F4F5] font-sans antialiased pb-28 pt-4 px-4 sm:px-6 max-w-6xl mx-auto overflow-x-hidden">
       {/* Botón Superior de Regreso al Altar */}
-      <div className="flex items-center justify-between py-4 border-b border-[#27272A] mb-8 print:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 py-4 border-b border-[#27272A] mb-8 print:hidden">
         <Link
           href={`/${normLocale}`}
           className="inline-flex items-center gap-2 text-sm text-[#E4E4E7] hover:text-[#E5C158] transition-colors py-1.5 px-3 rounded-xl hover:bg-[#18181B]"
@@ -674,15 +674,15 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
             </p>
 
             {/* Vista previa en vivo del Widget */}
-            <div className="bg-[#09090B] border border-[#27272A] rounded-2xl p-3 flex flex-col items-center justify-center mb-5">
-              <span className="text-xs uppercase tracking-widest text-[#E4E4E7] font-mono mb-2 text-center">
-                Vista Previa en Vivo (340 × 196 px)
+            <div className="bg-[#09090B] border border-[#27272A] rounded-2xl p-3 flex flex-col items-center justify-center mb-5 w-full min-w-0">
+              <span className="text-xs uppercase tracking-widest text-[#E4E4E7] font-mono mb-2 text-center lining-nums tabular-nums">
+                {normLocale === "es" ? "Vista Previa en Vivo (340 × 196 px)" : "Live Preview (340 × 196 px)"}
               </span>
               <iframe
                 src={`https://www.lumenpax.org/${normLocale}/embed/altar`}
                 width="320"
                 height="190"
-                className="border-0 rounded-2xl shadow-xl pointer-events-auto"
+                className="w-full max-w-[320px] border-0 rounded-2xl shadow-xl pointer-events-auto"
                 title="LumenPax Widget Preview"
               />
             </div>
@@ -727,10 +727,11 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
             {/* Formulario rápido */}
             <div className="space-y-3 mb-5">
               <div>
-                <label className="block text-sm font-semibold text-[#E5C158] mb-1">
+                <label htmlFor="parish-name-input" className="block text-sm font-semibold text-[#E5C158] mb-1">
                   {t.labelParish}
                 </label>
                 <input
+                  id="parish-name-input"
                   type="text"
                   value={parishName}
                   onChange={(e) => setParishName(e.target.value)}
@@ -739,10 +740,11 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-[#E5C158] mb-1">
+                <label htmlFor="pastor-name-input" className="block text-sm font-semibold text-[#E5C158] mb-1">
                   {t.labelPastor}
                 </label>
                 <input
+                  id="pastor-name-input"
                   type="text"
                   value={pastorName}
                   onChange={(e) => setPastorName(e.target.value)}
@@ -755,11 +757,11 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
             {/* Mini preview de la cartelera */}
             <div className="bg-[#18181B] border border-[#D4AF37]/30 rounded-2xl p-4 flex flex-col items-center text-center mb-4">
               <div className="w-8 h-8 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#E5C158] mb-2">
-                <Church size={16} />
+                <Church size={16} aria-hidden="true" />
               </div>
-              <h4 className="font-serif font-bold text-base text-[#F4F4F5] leading-tight break-words">
+              <h3 className="font-serif font-bold text-base text-[#F4F4F5] leading-tight break-words">
                 {parishName || t.placeholderParish}
-              </h4>
+              </h3>
               <p className="text-sm text-[#E4E4E7] italic mb-3 break-words">
                 {t.posterWelcome} {pastorName || t.placeholderPastor}
               </p>

@@ -5,10 +5,11 @@ import {
   generateInvitationKey,
   generateParishKey,
   isParishRole,
+  isValidCustodyKey,
   findCustodianByKey,
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
-import { isValidKeyFormat, isValidUserToken } from '@/lib/security';
+import { isValidUserToken } from '@/lib/security';
 
 /**
  * POST /api/keys/generate  { owner_key?, user_token?, parish_mode?, parish_name?, priest_name? }
@@ -36,8 +37,8 @@ export async function POST(request: Request) {
       creatorToken = userToken;
     }
 
-    // Si se envía una owner_key con formato, validar su validez
-    if (rawOwnerKey && !isValidKeyFormat(rawOwnerKey)) {
+    // Si se envía una owner_key con formato, validar su validez y prefijo oficial
+    if (rawOwnerKey && !isValidCustodyKey(rawOwnerKey)) {
       return NextResponse.json(
         { ok: false, error: 'Formato de llave titular inválido.' },
         { status: 400 }

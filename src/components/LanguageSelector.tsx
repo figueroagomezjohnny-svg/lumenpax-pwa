@@ -6,9 +6,17 @@ import { useRouter, usePathname } from 'next/navigation';
 import { Globe, X, Check } from 'lucide-react';
 import { SUPPORTED_LOCALES, ORDERED_LOCALES, LOCALE_NAMES, LOCALE_FLAGS, LOCALE_SPANISH_NAMES, type SupportedLocale } from '@/i18n';
 import { useLocaleDict } from '@/components/DictionaryProvider';
+import { safeSetItem } from '@/lib/safeStorage';
 
 interface LanguageSelectorProps {
   currentLocale: string;
+}
+
+function persistLocaleCookie(locale: string): void {
+  if (typeof document === 'undefined') return;
+  try {
+    document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; SameSite=Lax`;
+  } catch {}
 }
 
 export default function LanguageSelector({ currentLocale }: LanguageSelectorProps) {
@@ -34,10 +42,8 @@ export default function LanguageSelector({ currentLocale }: LanguageSelectorProp
       segments.unshift(newLocale);
     }
     const newPath = `${segments.length > 0 ? '/' + segments.join('/') : '/' + newLocale}${typeof window !== 'undefined' ? window.location.search : ''}`;
-    try {
-      document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000; SameSite=Lax`;
-      localStorage.setItem('lumenpax_locale', newLocale);
-    } catch {}
+    persistLocaleCookie(newLocale);
+    safeSetItem('lumenpax_locale', newLocale);
     setIsOpen(false);
     router.push(newPath);
     router.refresh();
@@ -63,24 +69,27 @@ export default function LanguageSelector({ currentLocale }: LanguageSelectorProp
     >
       <div
         ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="language-selector-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[340px] sm:max-w-xl md:max-w-3xl max-h-[90vh] flex flex-col bg-[#F3EFE6] dark:bg-[#18181B] border-2 border-[#D4AF37]/60 rounded-2xl shadow-2xl overflow-hidden"
+        className="w-full max-w-[340px] sm:max-w-xl md:max-w-3xl max-h-[90vh] flex flex-col bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-2xl shadow-2xl overflow-hidden"
       >
         {/* Cabecera */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5">
-          <div className="flex items-center gap-2">
-            <Globe size={16} className="text-[#D4AF37]" />
-            <h3 className="font-serif text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100">
+        <div className="flex items-center justify-between gap-3 w-full px-4 py-3 border-b border-[#D6CFC2] dark:border-[#D4AF37]/20 bg-[#F3EFE6]/70 dark:bg-[#27272A]/60">
+          <div className="flex items-center gap-2 min-w-0">
+            <Globe size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" aria-hidden="true" />
+            <h3 id="language-selector-title" className="font-serif text-sm sm:text-base font-bold text-[#111113] dark:text-[#F4F4F5] break-words">
               {sDict.lang_interface_title || "Idioma del Santuario"} ({sDict.live_15_badge || "15 idiomas vivos"})
             </h3>
           </div>
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            className="p-1.5 rounded-lg text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+            className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] transition-colors cursor-pointer"
             aria-label={aDict.close_dialog || "Cerrar ventana"}
           >
-            <X size={16} />
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
 
@@ -142,6 +151,8 @@ export default function LanguageSelector({ currentLocale }: LanguageSelectorProp
       <button
         type="button"
         onClick={() => setIsOpen(true)}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
         aria-label={sDict.lang_interface_title || "Idioma del Santuario"}
         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-xs text-[#111113] dark:text-[#F4F4F5] font-bold transition-all shadow-2xs hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50 cursor-pointer max-w-[190px] sm:max-w-[220px] truncate min-h-[38px]"
       >

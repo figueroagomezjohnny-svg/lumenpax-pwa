@@ -1,5 +1,6 @@
 // Uso exclusivo en servidor (route handlers de /api/keys). Nunca importar desde componentes cliente.
 import { supabaseAdmin } from '@/lib/supabase/server';
+import { isValidKeyFormat } from '@/lib/security';
 
 export type KeyPool = 'invitacion' | 'pastoral' | 'family_fixed' | 'provisional_45d';
 
@@ -41,8 +42,40 @@ export const UNLIMITED_KEYS = 999999;
 
 export { supabaseAdmin };
 
+export const CUSTODY_KEY_PREFIXES = ['PARROQ-', 'LUMEN-', 'LP-', 'VIGIL-', 'PASTOR-'] as const;
+export type CustodyKeyPrefix = (typeof CUSTODY_KEY_PREFIXES)[number];
+
 export function normalizeKey(raw: unknown): string {
   return typeof raw === 'string' ? raw.trim().toUpperCase() : '';
+}
+
+/**
+ * Devuelve el prefijo canónico reconocido de una llave de custodia, o null si no coincide.
+ */
+export function getKeyPrefix(raw: unknown): CustodyKeyPrefix | null {
+  const clean = normalizeKey(raw);
+  if (!clean) return null;
+  for (const prefix of CUSTODY_KEY_PREFIXES) {
+    if (clean.startsWith(prefix)) {
+      return prefix;
+    }
+  }
+  return null;
+}
+
+/**
+ * Valida que una llave tenga un prefijo oficial reconocido (PARROQ-, LUMEN-, LP-, VIGIL-, PASTOR-).
+ */
+export function hasValidCustodyKeyPrefix(raw: unknown): boolean {
+  return getKeyPrefix(raw) !== null;
+}
+
+/**
+ * Valida conjuntamente el formato canónico [A-Z0-9-]{6,25} y uno de los prefijos oficiales.
+ */
+export function isValidCustodyKey(raw: unknown): boolean {
+  const clean = normalizeKey(raw);
+  return isValidKeyFormat(clean) && hasValidCustodyKeyPrefix(clean);
 }
 
 const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

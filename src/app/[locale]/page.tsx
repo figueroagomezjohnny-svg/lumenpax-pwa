@@ -18,10 +18,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     getSaintsCatalog(locale),
   ]);
 
-  const country = headersList.get('x-vercel-ip-country') || headersList.get('cf-ipcountry') || 'ES';
+  const rawCountry = headersList.get('x-vercel-ip-country') || headersList.get('cf-ipcountry');
+  const country = rawCountry || 'ES';
   const tzHeader = headersList.get('x-vercel-ip-timezone');
   const tzCookie = cookieStore.get(TIMEZONE_COOKIE)?.value;
-  const userTimezone = resolveTimezone(tzHeader, country, tzCookie);
+  const userTimezone = resolveTimezone(tzHeader, rawCountry, tzCookie);
   const localDateInfo = getUserLocalDate(userTimezone);
   const liturgy = await getDailyLiturgy(locale, localDateInfo.isoDate, userTimezone);
 

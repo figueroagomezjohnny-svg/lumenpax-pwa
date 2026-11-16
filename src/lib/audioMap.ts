@@ -8,8 +8,8 @@
  *
  * Las claves coinciden exactamente con las definidas en scripts/rosary-texts.json.
  * Cada oración se reproduce como un archivo corto y se encadena a la siguiente cuenta.
- * Si el archivo del idioma no existe, se intenta con la versión en latín (`la`);
- * si tampoco existe, el reproductor se silencia con elegancia sin detener la oración táctil.
+ * Cada uno de los 16 idiomas cuenta con paridad completa en disco; nunca se hace fallback
+ * silencioso hacia latín (`la`) ni inglés (`en`) cuando se reproduce otro idioma.
  */
 
 export const AUDIO_BASE_PATH = '/audio/rosario';
@@ -191,12 +191,14 @@ export function audioUrl(locale: string, key: PrayerAudioKey): string {
 }
 
 /**
- * Candidatos en orden de preferencia: idioma seleccionado → latín eclesiástico → inglés.
- * (Duplicados eliminados.)
+ * Candidatos de audio estrictamente para el idioma seleccionado.
+ * Nunca hace fallback silencioso a latín (`la`) ni a inglés (`en`).
  */
 export function audioCandidates(locale: string, key: PrayerAudioKey): string[] {
-  const list = locale === 'la' ? ['la', 'en'] : [locale, 'la', 'en'];
-  return Array.from(new Set(list)).map((l) => audioUrl(l, key));
+  if (!AUDIO_LOCALES.includes(locale as AudioLocale)) {
+    return [];
+  }
+  return [audioUrl(locale, key)];
 }
 
 // ── Registro de archivos inexistentes (en memoria) ─────────────────────────

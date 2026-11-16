@@ -129,7 +129,6 @@ async function fetchImagesFromArticle(articleTitle: string, lang: 'es' | 'en' = 
 
       const title = p.title || '';
       const lower = title.toLowerCase();
-      const mime = (info.mime || '').toLowerCase();
 
       // Filtrar medios irrelevantes (diagramas, audio, banderas, mapas, etc.)
       if (

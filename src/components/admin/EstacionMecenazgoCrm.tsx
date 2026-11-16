@@ -769,7 +769,7 @@ export default function EstacionMecenazgoCrm() {
               >
                 <option value="demo">1. Agradecer interés y agendar demostración</option>
                 <option value="confirm_mecenazgo">2. Confirmar alta en el programa de Mecenazgo</option>
-                <option value="privacy_beta">3. Resolver dudas sobre privacidad Zero-Knowledge y Beta</option>
+                <option value="privacy_beta">3. Resolver dudas sobre privacidad Zero-Knowledge y Sostenimiento</option>
                 <option value="parish_kit">4. Enviar Kit QR Parroquial y carteleras</option>
               </select>
             </div>
@@ -1080,24 +1080,30 @@ export default function EstacionMecenazgoCrm() {
       {/* MODAL: CARTELERA IMPRIMIBLE ADMINISTRATIVA CON QR */}
       {showAdminPosterModal && (
         <div className="fixed inset-0 z-[150] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-sm animate-in fade-in overflow-y-auto">
-          <div className="relative w-full max-w-xl bg-[#FAF7F0] text-zinc-900 border-2 border-[#D4AF37] rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col space-y-4 my-auto">
-            <div className="flex items-center justify-between border-b border-[#D6CFC2] pb-3">
-              <span className="text-xs uppercase font-bold tracking-widest text-[#78540B]">LumenPax • Afiche Oficial</span>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="LumenPax Afiche Oficial"
+            className="relative w-full max-w-xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-6 sm:p-8 shadow-2xl flex flex-col space-y-4 my-auto"
+          >
+            <div className="flex items-center justify-between gap-3 w-full mb-4 border-b border-[#D6CFC2] dark:border-zinc-800 pb-3">
+              <span className="text-xs uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158]">LumenPax • Afiche Oficial</span>
               <button
                 type="button"
                 onClick={() => setShowAdminPosterModal(false)}
-                className="w-8 h-8 rounded-full bg-black/10 hover:bg-black/20 text-zinc-800 flex items-center justify-center font-bold text-sm cursor-pointer"
+                className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] text-[#111113] dark:text-[#F4F4F5] font-bold text-sm cursor-pointer transition-colors"
+                aria-label="Cerrar"
               >
                 ✕
               </button>
             </div>
 
             <div className="text-center space-y-2 pt-2">
-              <h2 className="font-serif text-2xl font-bold text-zinc-900">{cleanAdminParish}</h2>
+              <h2 className="font-serif text-2xl font-bold text-[#111113] dark:text-[#F4F4F5]">{cleanAdminParish}</h2>
               {cleanAdminPriest && (
-                <p className="font-serif text-sm text-[#78540B] font-semibold">{cleanAdminPriest}</p>
+                <p className="font-serif text-sm text-[#78530D] dark:text-[#E5C158] font-semibold">{cleanAdminPriest}</p>
               )}
-              <p className="font-serif text-xs text-zinc-600 italic">
+              <p className="font-serif text-xs text-[#4A463F] dark:text-[#D4D4D8] italic">
                 &quot;Unidos en oración y comunión diaria con toda la Iglesia Universal&quot;
               </p>
             </div>
@@ -1106,15 +1112,15 @@ export default function EstacionMecenazgoCrm() {
               <LiturgicalQrCode value={adminPastoralInviteUrl} label="Escanear con tu móvil para ingresar al santuario" />
             </div>
 
-            <p className="text-xs text-[#3F3F46] font-sans text-center">
+            <p className="text-xs text-[#4A463F] dark:text-[#D4D4D8] font-sans text-center">
               Fija este afiche en la cartelera o entrada del templo parroquial para que los fieles ingresen directamente en comunidad.
             </p>
 
-            <div className="pt-2 flex justify-end gap-2 border-t border-[#D6CFC2]">
+            <div className="pt-2 flex justify-end gap-2 border-t border-[#D6CFC2] dark:border-zinc-800">
               <button
                 type="button"
                 onClick={() => setShowAdminPosterModal(false)}
-                className="py-2 px-4 rounded-xl bg-black/10 text-xs font-semibold text-zinc-800 cursor-pointer"
+                className="py-2 px-4 rounded-xl bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 text-xs font-semibold cursor-pointer transition-colors"
               >
                 Cerrar
               </button>
@@ -1123,9 +1129,9 @@ export default function EstacionMecenazgoCrm() {
                 onClick={() => {
                   if (typeof window !== "undefined") window.print();
                 }}
-                className="py-2 px-4 rounded-xl bg-[#D4AF37] text-xs font-bold text-black flex items-center gap-1.5 cursor-pointer shadow-md"
+                className="py-2 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-xs font-semibold text-[#111113] flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
               >
-                <Printer size={14} />
+                <Printer size={14} aria-hidden="true" />
                 <span>Imprimir Cartelera</span>
               </button>
             </div>
@@ -1136,16 +1142,22 @@ export default function EstacionMecenazgoCrm() {
       {/* MODAL: REGISTRO RÁPIDO DE INSTITUCIÓN */}
       {isRegisterOpen && (
         <div className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-          <div className="bg-[#18181B] border border-[#D4AF37]/40 rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
-              <h3 className="font-serif text-lg font-bold text-zinc-100 flex items-center gap-2">
-                <Building2 size={18} className="text-[#D4AF37]" />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="crm-register-title"
+            className="bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-2xl p-6 w-full max-w-lg space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between gap-3 w-full mb-4 border-b border-[#D6CFC2] dark:border-zinc-800 pb-3">
+              <h3 id="crm-register-title" className="font-serif text-lg font-bold text-[#111113] dark:text-[#F4F4F5] flex items-center gap-2 min-w-0">
+                <Building2 size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" aria-hidden="true" />
                 <span>Registrar Nueva Institución en CRM</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setIsRegisterOpen(false)}
-                className="text-[#E4E4E7] hover:text-white text-sm font-bold"
+                className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] text-[#111113] dark:text-[#F4F4F5] text-sm font-bold cursor-pointer transition-colors"
+                aria-label="Cerrar"
               >
                 ✕
               </button>
@@ -1153,24 +1165,24 @@ export default function EstacionMecenazgoCrm() {
 
             <form onSubmit={handleCreateLead} className="space-y-3 text-xs">
               <div>
-                <label className="block text-[#E4E4E7] font-semibold mb-1">Nombre de la Institución *</label>
+                <label className="block text-[#4A463F] dark:text-[#D4D4D8] font-semibold mb-1">Nombre de la Institución *</label>
                 <input
                   type="text"
                   required
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="Ej. Seminario Mayor Santo Toribio de Mogrovejo"
-                  className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-zinc-100 outline-none focus:border-[#D4AF37]"
+                  className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl p-2.5 text-[#111113] dark:text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block text-[#E4E4E7] font-semibold mb-1">Tipo</label>
+                  <label className="block text-[#4A463F] dark:text-[#D4D4D8] font-semibold mb-1">Tipo</label>
                   <select
                     value={formType}
                     onChange={(e) => setFormType(e.target.value as InstitutionalCrmRecord["institution_type"])}
-                    className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2 text-zinc-100 outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl p-2 text-[#111113] dark:text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                   >
                     <option value="seminary">Seminario</option>
                     <option value="university">Universidad</option>
@@ -1181,24 +1193,24 @@ export default function EstacionMecenazgoCrm() {
                 </div>
 
                 <div>
-                  <label className="block text-[#E4E4E7] font-semibold mb-1">País ISO</label>
+                  <label className="block text-[#4A463F] dark:text-[#D4D4D8] font-semibold mb-1">País ISO</label>
                   <input
                     type="text"
                     required
                     value={formCountry}
                     onChange={(e) => setFormCountry(e.target.value.toUpperCase())}
                     placeholder="PE"
-                    className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2 text-zinc-100 uppercase font-mono outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl p-2 text-[#111113] dark:text-[#F4F4F5] uppercase font-mono outline-none focus:border-[#D4AF37]"
                     maxLength={3}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#E4E4E7] font-semibold mb-1">Idioma</label>
+                  <label className="block text-[#4A463F] dark:text-[#D4D4D8] font-semibold mb-1">Idioma</label>
                   <select
                     value={formLang}
                     onChange={(e) => setFormLang(e.target.value as SupportedLocale)}
-                    className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2 text-zinc-100 outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl p-2 text-[#111113] dark:text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                   >
                     {SUPPORTED_LOCALES.map((l) => (
                       <option key={l} value={l}>{l.toUpperCase()}</option>
@@ -1209,75 +1221,75 @@ export default function EstacionMecenazgoCrm() {
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[#E4E4E7] font-semibold mb-1">Rol / Cargo</label>
+                  <label className="block text-[#4A463F] dark:text-[#D4D4D8] font-semibold mb-1">Rol / Cargo</label>
                   <input
                     type="text"
                     value={formContactRole}
                     onChange={(e) => setFormContactRole(e.target.value)}
                     placeholder="Ej. Rector / Canciller"
-                    className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2 text-zinc-100 outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl p-2 text-[#111113] dark:text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#E4E4E7] font-semibold mb-1">Nombre Contacto</label>
+                  <label className="block text-[#4A463F] dark:text-[#D4D4D8] font-semibold mb-1">Nombre Contacto</label>
                   <input
                     type="text"
                     value={formContactName}
                     onChange={(e) => setFormContactName(e.target.value)}
                     placeholder="Ej. Pbro. Juan Pérez"
-                    className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2 text-zinc-100 outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl p-2 text-[#111113] dark:text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-[#E4E4E7] font-semibold mb-1">Correo Electrónico</label>
+                  <label className="block text-[#4A463F] dark:text-[#D4D4D8] font-semibold mb-1">Correo Electrónico</label>
                   <input
                     type="email"
                     value={formContactEmail}
                     onChange={(e) => setFormContactEmail(e.target.value)}
                     placeholder="rectoria@seminario.edu"
-                    className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2 text-zinc-100 outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl p-2 text-[#111113] dark:text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[#E4E4E7] font-semibold mb-1">Sitio Web</label>
+                  <label className="block text-[#4A463F] dark:text-[#D4D4D8] font-semibold mb-1">Sitio Web</label>
                   <input
                     type="url"
                     value={formWebsite}
                     onChange={(e) => setFormWebsite(e.target.value)}
                     placeholder="https://..."
-                    className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2 text-zinc-100 outline-none focus:border-[#D4AF37]"
+                    className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl p-2 text-[#111113] dark:text-[#F4F4F5] outline-none focus:border-[#D4AF37]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[#E4E4E7] font-semibold mb-1">Notas Pastorales</label>
+                <label className="block text-[#4A463F] dark:text-[#D4D4D8] font-semibold mb-1">Notas Pastorales</label>
                 <textarea
                   rows={2}
                   value={formNotes}
                   onChange={(e) => setFormNotes(e.target.value)}
                   placeholder="Detalles formativos, número de seminaristas, etc."
-                  className="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2 text-zinc-100 outline-none focus:border-[#D4AF37] resize-none"
+                  className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl p-2 text-[#111113] dark:text-[#F4F4F5] outline-none focus:border-[#D4AF37] resize-none"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-zinc-800">
+              <div className="flex justify-end gap-2 pt-2 border-t border-[#D6CFC2] dark:border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setIsRegisterOpen(false)}
-                  className="py-2 px-3.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold cursor-pointer"
+                  className="py-2 px-3.5 rounded-xl bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 font-semibold cursor-pointer transition-colors"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={savingLead}
-                  className="py-2 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-black font-bold uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                  className="py-2 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold uppercase tracking-wider cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   {savingLead ? "Guardando..." : "Guardar Institución"}
                 </button>

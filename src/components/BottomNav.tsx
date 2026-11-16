@@ -31,7 +31,7 @@ function getMobileNavItemClassName(isActive: boolean): string {
     "text-[#78530D] dark:text-[#E5C158] font-bold bg-[#78530D]/15 dark:bg-[#D4AF37]/15";
   const inactiveStyles =
     "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]";
-  return `flex flex-col items-center gap-1 py-1.5 px-1 w-full min-h-[48px] justify-center rounded-xl transition-all ${
+  return `flex flex-col items-center gap-1 py-1.5 px-1 w-full min-w-0 min-h-[48px] justify-center rounded-xl transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158] ${
     isActive ? activeStyles : inactiveStyles
   }`;
 }
@@ -51,31 +51,36 @@ export default function BottomNav({
   children,
 }: AdaptiveNavProps) {
   const pathname = usePathname();
+  const currentPath = pathname || "";
 
   // Pantallas de inmersión completa (Oración guiada del Rosario, invitación y widgets embebidos)
   const isImmersive =
-    pathname.startsWith(`/${locale}/rezo`) ||
-    pathname.startsWith(`/${locale}/invitacion`) ||
-    pathname.includes("/embed");
+    currentPath.startsWith(`/${locale}/rezo`) ||
+    currentPath.startsWith(`/${locale}/invitacion`) ||
+    currentPath.includes("/embed");
 
   if (isImmersive) {
     return <>{children}</>;
   }
 
   // Determinar la ruta activa
-  const isAltar = pathname === `/${locale}` || pathname === "/";
+  const isAltar = currentPath === `/${locale}` || currentPath === `/${locale}/` || currentPath === "/";
   const isIntercesion =
-    pathname.startsWith(`/${locale}/intercesion`) ||
-    pathname.startsWith(`/${locale}/comunidad`);
-  const isSantoral = pathname.startsWith(`/${locale}/santoral`);
-  const isCustodios = pathname.startsWith(`/${locale}/ajustes`);
+    currentPath.startsWith(`/${locale}/intercesion`) ||
+    currentPath.startsWith(`/${locale}/comunidad`);
+  const isSantoral = currentPath.startsWith(`/${locale}/santoral`);
+  const isCustodios = currentPath.startsWith(`/${locale}/ajustes`);
 
   const intercessionLabel =
     dict?.intercession ||
-    (isSupportedLocale(locale) ? INTERCESSION_FALLBACKS[locale] : INTERCESSION_FALLBACKS.es);
-  const custodiansLabel = dict?.custodians || dict?.settings || "Custodios";
+    (isSupportedLocale(locale)
+      ? INTERCESSION_FALLBACKS[locale]
+      : locale === "es"
+        ? INTERCESSION_FALLBACKS.es
+        : INTERCESSION_FALLBACKS.en);
+  const custodiansLabel = dict?.custodians || dict?.settings || (locale === "es" ? "Custodios" : "Custodians");
   const altarLabel = dict?.altar || "Altar";
-  const santoralLabel = dict?.saints || dict?.santoral || "Santoral";
+  const santoralLabel = dict?.saints || dict?.santoral || (locale === "es" ? "Santoral" : "Saints");
 
   const navItems = [
     { href: `/${locale}`, label: altarLabel, icon: Church, isActive: isAltar },
@@ -94,7 +99,7 @@ export default function BottomNav({
       {/* ══════════════════════════════════════════════════════════════════
           2. LIENZO PRINCIPAL ADAPTATIVO (DESPLAZAMIENTO FLUIDO EN MD:)
          ══════════════════════════════════════════════════════════════════ */}
-      <div className="flex-1 w-full md:pl-56 lg:pl-64 min-h-screen flex flex-col">
+      <div className="flex-1 min-w-0 w-full md:pl-56 lg:pl-64 min-h-screen flex flex-col">
         {children}
       </div>
 
@@ -103,7 +108,7 @@ export default function BottomNav({
          ══════════════════════════════════════════════════════════════════ */}
       <nav
         className="fixed bottom-0 w-full pb-[max(0.75rem,env(safe-area-inset-bottom))] z-50 md:hidden bg-[#F3EFE6]/95 dark:bg-[#18181B]/95 backdrop-blur-md border-t border-[#E5DFD3] dark:border-[#27272A] shadow-[0_-5px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-5px_20px_rgba(0,0,0,0.5)] transition-colors duration-300"
-        aria-label={dict.mobile_nav_aria || "Navegación Móvil"}
+        aria-label={dict?.mobile_nav_aria || "Navegación Móvil"}
       >
         <div className="grid grid-cols-4 items-center py-2 px-2 max-w-lg mx-auto w-full">
           {navItems.map((item) => {
@@ -112,6 +117,7 @@ export default function BottomNav({
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 onClick={(e) => {
                   if (active && typeof window !== "undefined") {
                     e.preventDefault();
@@ -123,6 +129,7 @@ export default function BottomNav({
                 <item.icon
                   size={22}
                   strokeWidth={active ? 2.5 : 2}
+                  aria-hidden="true"
                   className={active ? "text-[#78530D] dark:text-[#E5C158]" : ""}
                 />
                 <span className="text-[clamp(11px,2.8vw,13px)] font-medium tracking-wide text-center leading-tight max-w-full w-full block px-0.5 break-words line-clamp-2">

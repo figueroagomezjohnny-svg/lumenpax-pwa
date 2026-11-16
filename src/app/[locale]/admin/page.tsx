@@ -14,6 +14,7 @@ import {
   incrementIntentionPrayersAction,
   generateParishKeyAction,
   generateCustodianKeyAction,
+  generateVigilKeyAction,
   getAdminTelemetryAction,
   resetAdminTelemetryAction,
   createSaintDevotionAction,
@@ -22,6 +23,7 @@ import {
   type TelemetryData,
 } from './actions';
 import { supabase } from '@/lib/supabase';
+import { safeSetItem, safeRemoveItem } from '@/lib/safeStorage';
 import { formatSaintTitle } from '@/lib/saints';
 import LiturgicalImage from '@/components/LiturgicalImage';
 import SearchHighlight from '@/components/SearchHighlight';
@@ -72,6 +74,7 @@ import {
 } from 'lucide-react';
 import EstacionMecenazgoCrm from '@/components/admin/EstacionMecenazgoCrm';
 import SaintImageCropperModal from '@/components/admin/SaintImageCropperModal';
+import { BrandKitHeaderBlock, SocialDiffusionFactory } from '@/components/admin/Station1BrandAndSocial';
 import type { WikipediaCandidateImage } from '@/lib/wikipediaExtractor';
 
 interface SaintAdminItem {
@@ -162,7 +165,7 @@ export default function BunkerAdminPage() {
   // Notificaciones Toast
   const [toast, setToast] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
 
-  // ESTACIÓN 1: DIFUSIÓN & CAUSAS EN 8 IDIOMAS
+  // ESTACIÓN 1: DIFUSIÓN & CAUSAS EN 15 IDIOMAS
   const [intentions, setIntentions] = useState<IntentionItemAdmin[]>([]);
   const [selectedCause, setSelectedCause] = useState<IntentionItemAdmin | null>(null);
   const [diffLocale, setDiffLocale] = useState<SupportedLocaleCode>('es');
@@ -188,7 +191,7 @@ export default function BunkerAdminPage() {
   // ESTACIÓN 3: EMISOR DE LLAVES
   const [generatedKeyResult, setGeneratedKeyResult] = useState<{
     key: string;
-    role: string;
+    role: 'custodian' | 'vigil' | 'parish';
     max_keys: number;
     emailTemplate: string;
   } | null>(null);
@@ -207,6 +210,7 @@ export default function BunkerAdminPage() {
   const [isBatchApproving, setIsBatchApproving] = useState(false);
   const [, setSaintsLoading] = useState(false);
   const [saintsSearch, setSaintsSearch] = useState('');
+  const [santoralAuditLocale, setSantoralAuditLocale] = useState<SupportedLocaleCode>('es');
   const [inputUrls, setInputUrls] = useState<Record<string, string>>({});
   const [savingStatus, setSavingStatus] = useState<Record<string, 'idle' | 'saving' | 'saved' | 'error'>>({});
   const [isSyncingAllMissing, setIsSyncingAllMissing] = useState(false);
@@ -422,9 +426,7 @@ export default function BunkerAdminPage() {
       const res = await loginAdminAction(cleanKey);
       if (res.success) {
         setIsUnlocked(true);
-        try {
-          localStorage.setItem('lumenpax_team_device', 'true');
-        } catch {}
+        safeSetItem('lumenpax_team_device', 'true');
         setAccessKeyInput('');
         setToast({ type: 'success', message: '🛡️ Sesión administrativa autenticada correctamente.' });
         loadAllData();
@@ -442,9 +444,7 @@ export default function BunkerAdminPage() {
   const handleLock = async () => {
     await logoutAdminAction();
     setIsUnlocked(false);
-    try {
-      localStorage.removeItem('lumenpax_team_device');
-    } catch {}
+    safeRemoveItem('lumenpax_team_device');
     setToast({ type: 'success', message: 'Sesión administrativa cerrada.' });
   };
 
@@ -468,79 +468,6 @@ export default function BunkerAdminPage() {
     const localized = cause.translations_json?.[lang]?.title;
     if (localized && localized.trim()) return localized.trim();
     return cause.title || '';
-  };
-
-  const getPost1Text = (title: string, lang: SupportedLocaleCode): string => {
-    switch (lang) {
-      case 'en':
-        return `We light a vigil candle for ${title}. For which loved one or family member are we praying today? Reply with their name below to join them in our community prayer.`;
-      case 'pt':
-        return `Acendemos uma vela em vigília por ${title}. Por qual irmão ou familiar pedimos hoje? Escreva o nome dele abaixo para somá-lo à nossa oração comunitária.`;
-      case 'it':
-        return `Accendiamo un cero in veglia per ${title}. Per quale fratello o familiare preghiamo oggi? Scrivi il suo nome qui sotto per unirlo alla nostra preghiera comunitaria.`;
-      case 'fr':
-        return `Nous allumons un cierge en veillée pour ${title}. Pour quel proche ou membre de la famille prions-nous aujourd'hui ? Écrivez son nom ci-dessous pour l'unir à notre prière communautaire.`;
-      case 'pl':
-        return `Zapalamy świecę na czuwaniu w intencji ${title}. Za którego brata lub członka rodziny modlimy się dzisiaj? Napisz jego imię poniżej, aby dołączyć go do naszej wspólnej modlitwy.`;
-      case 'de':
-        return `Wir zünden eine Kerze zur Wache für ${title} an. Für welchen Angehörigen oder welches Familienmitglied beten wir heute? Schreiben Sie den Namen unten, um sich unserem Gemeinschaftsgebet anzuschließen.`;
-      case 'tl':
-        return `Nagsisindi tayo ng kandila sa pagbabantay para sa ${title}. Para sa sinong kapatid o miyembro ng pamilya tayo nananalangin ngayon? Isulat ang kanilang pangalan sa ibaba upang makasama sa ating pananalangin ng komunidad.`;
-      case 'ko':
-        return `${title} 지향을 위해 철야 봉헌 초를 켭니다. 오늘 우리는 어느 형제자매나 가족을 위해 기도합니까? 아래에 이름을 남겨 공동체 기도에 함께해 주세요.`;
-      case 'vi':
-        return `Chúng ta thắp ngọn nến canh thức cầu nguyện cho ${title}. Hôm nay chúng ta cầu xin cho người anh chị em hay người thân nào? Hãy viết tên của họ bên dưới để cùng hiệp thông trong lời cầu nguyện cộng đoàn.`;
-      case 'ml':
-        return `${title} എന്ന നിയോഗത്തിനായി നാം ജാഗരണ മെഴുകുതിരി തെളിയിക്കുന്നു. ഇന്ന് ഏത് സഹോദരനും കുടുംബാംഗത്തിനും വേണ്ടിയാണ് നാം പ്രാർത്ഥിക്കുന്നത്? നമ്മുടെ സമൂഹ പ്രാർത്ഥനയിൽ ചേർക്കാൻ അവരുടെ പേര് താഴെ കുറിക്കുക.`;
-      case 'id':
-        return `Kita menyalakan lilin vigili untuk ${title}. Untuk saudara atau anggota keluarga mana kita berdoa hari ini? Tuliskan nama mereka di bawah ini untuk menyatukannya dalam doa komunitas kita.`;
-      case 'sw':
-        return `Tunawasha mshumaa wa mkesha kwa ajili ya ${title}. Ni ndugu au mwanafamilia yupi tunayemwombea leo? Andika jina lake hapa chini ili kumjumuisha katika sala yetu ya jumuiya.`;
-      case 'hr':
-        return `Palimo zavjetnu svijeću u bdijenju za ${title}. Za kojeg brata ili člana obitelji danas molimo? Napišite njegovo ime ispod kako bismo ga uključili u našu zajedničku molitvu.`;
-      case 'ht':
-        return `Nou limen yon balèn nan veye lapriyè pou ${title}. Pou ki frè oswa manm fanmi n ap priye jodi a? Ekri non li anba a pou ajoute l nan lapriyè kominotè nou an.`;
-      case 'es':
-      default:
-        return `Encendemos un cirio en oración por ${title}. ¿Por qué hermano o familiar pedimos hoy? Escribe su nombre abajo para sumarlo a nuestra oración comunitaria.`;
-    }
-  };
-
-  const getPost2Text = (causeId: string, lang: SupportedLocaleCode): string => {
-    const url = `https://www.lumenpax.org/${lang}/intercesion?id=${causeId}`;
-    switch (lang) {
-      case 'en':
-        return `Join in prayer and light your candle at the Community Altar: ${url}`;
-      case 'pt':
-        return `Junte-se em oração e acenda sua vela no Altar Comunitário: ${url}`;
-      case 'it':
-        return `Unisciti in preghiera e accendi il tuo cero all'Altare Comunitario: ${url}`;
-      case 'fr':
-        return `Rejoignez la prière et allumez votre cierge sur l'Autel Communautaire : ${url}`;
-      case 'pl':
-        return `Dołącz do modlitwy i zapal swoją świecę na Ołtarzu Wspólnotowym: ${url}`;
-      case 'de':
-        return `Schließen Sie sich dem Gebet an und zünden Sie Ihre Kerze am Gemeinschaftsaltar an: ${url}`;
-      case 'tl':
-        return `Makiisa sa panalangin at sindihan ang iyong kandila sa Altar ng Komunidad: ${url}`;
-      case 'ko':
-        return `공동체 제단에서 기도에 동참하고 봉헌 초를 켜세요: ${url}`;
-      case 'vi':
-        return `Hãy hiệp thông cầu nguyện và thắp nến tại Bàn Thờ Cộng Đoàn: ${url}`;
-      case 'ml':
-        return `പ്രാർത്ഥനയിൽ പങ്കുചേരൂ, കമ്മ്യൂണിറ്റി അൾത്താരയിൽ നിങ്ങളുടെ മെഴുകുതിരി തെളിയിക്കൂ: ${url}`;
-      case 'id':
-        return `Bergabunglah dalam doa dan nyalakan lilin Anda di Altar Komunitas: ${url}`;
-      case 'sw':
-        return `Ungana nasi katika sala na uwashe mshumaa wako kwenye Altare ya Jumuiya: ${url}`;
-      case 'hr':
-        return `Pridružite se molitvi i upalite svoju svijeću na Oltaru Zajednice: ${url}`;
-      case 'ht':
-        return `Rantre nan lapriyè epi limen balèn ou sou Lotèl Kominotè a: ${url}`;
-      case 'es':
-      default:
-        return `Únete en oración y enciende tu cirio en el Altar Comunitario: ${url}`;
-    }
   };
 
   const handleSaveNewGlobalCause = async (e: React.FormEvent) => {
@@ -619,17 +546,19 @@ export default function BunkerAdminPage() {
   // =========================================================================
   // HANDLERS ESTACIÓN 3: EMISOR DE LLAVES
   // =========================================================================
-  const handleGenerateKey = async (type: 'parish' | 'custodian') => {
+  const handleGenerateKey = async (type: 'custodian' | 'vigil' | 'parish') => {
     setIsGeneratingKey(true);
     let res;
     if (type === 'parish') {
       res = await generateParishKeyAction();
+    } else if (type === 'vigil') {
+      res = await generateVigilKeyAction();
     } else {
       res = await generateCustodianKeyAction();
     }
     setIsGeneratingKey(false);
 
-    if (res.success && res.key) {
+    if (res.success && res.key && res.role !== undefined && res.max_keys !== undefined) {
       setGeneratedKeyResult({
         key: res.key,
         role: res.role,
@@ -1130,12 +1059,12 @@ export default function BunkerAdminPage() {
         .maybeSingle();
 
       if (data) {
-        setTransTitle(data.title || saint.canonical_name);
+        setTransTitle(data.title || formatSaintTitle(saint.canonical_name, targetLang) || saint.canonical_name);
         setTransBio(data.biography || '');
         setTransPatronage(data.patronage || '');
         setTransPrayer(data.prayer || '');
       } else {
-        setTransTitle(saint.canonical_name);
+        setTransTitle(formatSaintTitle(saint.canonical_name, targetLang) || saint.canonical_name);
         setTransBio('');
         setTransPatronage('');
         setTransPrayer('');
@@ -1224,9 +1153,9 @@ export default function BunkerAdminPage() {
   // =========================================================================
   if (checkingAuth) {
     return (
-      <main className="min-h-screen bg-[#121214] flex items-center justify-center p-4">
-        <div className="flex flex-col items-center gap-3 text-[#E4E4E7]">
-          <RefreshCw size={24} className="animate-spin text-[#D4AF37]" />
+      <main className="min-h-screen bg-[#FDFBF7] dark:bg-[#121214] flex items-center justify-center p-4">
+        <div className="flex flex-col items-center gap-3 text-[#4A463F] dark:text-[#E4E4E7]">
+          <RefreshCw size={24} className="animate-spin text-[#78530D] dark:text-[#D4AF37]" aria-hidden="true" />
           <span className="text-sm font-serif tracking-wider">Verificando credenciales del búnker...</span>
         </div>
       </main>
@@ -1235,25 +1164,25 @@ export default function BunkerAdminPage() {
 
   if (!isUnlocked) {
     return (
-      <main className="min-h-screen bg-[#121214] text-[#F4F4F5] flex flex-col justify-center items-center p-4">
-        <div className="w-full max-w-md bg-[#18181B] border border-[#D4AF37]/40 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
+      <main className="min-h-screen bg-[#FDFBF7] dark:bg-[#121214] text-[#111113] dark:text-[#F4F4F5] flex flex-col justify-center items-center p-4">
+        <div className="w-full max-w-md bg-[#FDFBF7] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-[#D4AF37]/10 rounded-full blur-2xl pointer-events-none" />
 
           <div className="flex flex-col items-center text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37] mb-2 shadow-inner">
-              <Shield size={28} />
+            <div className="w-14 h-14 rounded-2xl bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] mb-2 shadow-inner">
+              <Shield size={28} aria-hidden="true" />
             </div>
-            <h1 className="text-xl sm:text-2xl font-serif font-bold text-[#F4F4F5]">
+            <h1 className="text-xl sm:text-2xl font-serif font-bold text-[#111113] dark:text-[#F4F4F5]">
               Búnker Administrativo
             </h1>
-            <p className="text-sm text-[#E4E4E7] max-w-xs leading-relaxed">
+            <p className="text-sm text-[#4A463F] dark:text-[#E4E4E7] max-w-xs leading-relaxed">
               Acceso restringido para el equipo de custodia y difusión de LumenPax.
             </p>
           </div>
 
           <form onSubmit={handleUnlock} className="space-y-4">
             <div>
-              <label htmlFor="adminKey" className="block text-xs sm:text-sm font-semibold text-[#E4E4E7] uppercase tracking-wider mb-2">
+              <label htmlFor="adminKey" className="block text-xs sm:text-sm font-semibold text-[#4A463F] dark:text-[#E4E4E7] uppercase tracking-wider mb-2">
                 Llave Maestra de Administración
               </label>
               <div className="relative">
@@ -1263,17 +1192,17 @@ export default function BunkerAdminPage() {
                   value={accessKeyInput}
                   onChange={(e) => setAccessKeyInput(e.target.value)}
                   placeholder="Introduce la ADMIN_MASTER_KEY..."
-                  className="w-full bg-[#121214] border border-zinc-700 focus:border-[#D4AF37] rounded-xl px-4 py-3 text-sm text-[#F4F4F5] outline-none transition-colors"
+                  className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 focus:border-[#D4AF37] rounded-xl px-4 py-3 text-sm text-[#111113] dark:text-[#F4F4F5] outline-none transition-colors"
                   autoComplete="off"
                   disabled={isLoggingIn}
                 />
-                <Lock size={16} className="absolute right-3.5 top-3.5 text-[#E4E4E7]" />
+                <Lock size={16} className="absolute right-3.5 top-3.5 text-[#4A463F] dark:text-[#E4E4E7]" aria-hidden="true" />
               </div>
             </div>
 
             {accessError && (
-              <div className="p-3 rounded-xl bg-red-950/40 border border-red-800/50 text-red-300 text-sm flex items-center gap-2">
-                <AlertCircle size={15} className="shrink-0" />
+              <div role="alert" className="p-3 rounded-xl bg-red-500/10 dark:bg-red-950/40 border border-red-500/40 dark:border-red-800/50 text-red-700 dark:text-red-300 text-sm flex items-center gap-2">
+                <AlertCircle size={15} className="shrink-0" aria-hidden="true" />
                 <span>{accessError}</span>
               </div>
             )}
@@ -1281,28 +1210,28 @@ export default function BunkerAdminPage() {
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-3 px-4 rounded-xl text-sm uppercase tracking-wider transition-all cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold py-3 px-4 rounded-xl text-sm uppercase tracking-wider transition-all cursor-pointer shadow-md flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isLoggingIn ? (
                 <>
-                  <RefreshCw size={14} className="animate-spin" />
+                  <RefreshCw size={14} className="animate-spin" aria-hidden="true" />
                   <span>Validando Búnker...</span>
                 </>
               ) : (
                 <>
-                  <Shield size={16} />
+                  <Shield size={16} aria-hidden="true" />
                   <span>Autenticar y Desbloquear</span>
                 </>
               )}
             </button>
           </form>
 
-          <div className="pt-4 border-t border-zinc-800 text-center">
+          <div className="pt-4 border-t border-[#D6CFC2] dark:border-zinc-800 text-center">
             <Link
               href={`/${locale}`}
-              className="text-sm text-[#E4E4E7] hover:text-white transition-colors inline-flex items-center gap-1"
+              className="text-sm text-[#78530D] dark:text-[#E5C158] hover:underline transition-colors inline-flex items-center gap-1 font-medium"
             >
-              <ArrowLeft size={14} />
+              <ArrowLeft size={14} aria-hidden="true" />
               <span>Volver al Altar</span>
             </Link>
           </div>
@@ -1315,9 +1244,10 @@ export default function BunkerAdminPage() {
   // VISTA PRINCIPAL DEL BÚNKER (4 ESTACIONES)
   // =========================================================================
   const activeTitle = getActiveCauseTitle(selectedCause, diffLocale);
-  const activeOgUrl = selectedCause
-    ? `/api/og/causa?title=${encodeURIComponent(activeTitle)}&category=${selectedCause.category_key || 'world_peace_wisdom'}&locale=${diffLocale}&prayers=${selectedCause.prayers_count || 0}&format=${previewFormat}`
+  const baseOgUrl = selectedCause
+    ? `/api/og/causa?title=${encodeURIComponent(activeTitle)}&category=${selectedCause.category_key || 'world_peace_wisdom'}&locale=${diffLocale}&prayers=${selectedCause.prayers_count ?? 0}`
     : '';
+  const activeOgUrl = baseOgUrl ? `${baseOgUrl}&format=${previewFormat}` : '';
 
   const filteredModerationIntentions = intentions.filter((i) => {
     const trans = i.translations_json as Record<string, unknown> | null;
@@ -1496,10 +1426,17 @@ export default function BunkerAdminPage() {
         </nav>
 
         {/* ================================================================= */}
-        {/* ESTACIÓN 1: DIFUSIÓN & CAUSAS EN 8 IDIOMAS                        */}
+        {/* ESTACIÓN 1: DIFUSIÓN & CAUSAS EN 15 IDIOMAS                       */}
         {/* ================================================================= */}
         {activeTab === 'difusion' && (
           <section className="space-y-6">
+            {/* Cabecera Plegable: Kit de Identidad Visual y Apertura de Perfiles */}
+            <BrandKitHeaderBlock
+              diffLocale={diffLocale}
+              onCopied={(message) => setToast({ type: 'success', message })}
+              onCopyError={(message) => setToast({ type: 'error', message })}
+            />
+
             {/* Barra de Herramientas de Causa */}
             <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex-1 max-w-md">
@@ -1541,7 +1478,7 @@ export default function BunkerAdminPage() {
             {selectedCause ? (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 {/* Panel Izquierdo: Vista Previa de la Tarjeta */}
-                <div className="lg:col-span-6 bg-[#18181B] border border-zinc-800 rounded-2xl p-6 space-y-4">
+                <div className="lg:col-span-5 bg-[#18181B] border border-zinc-800 rounded-2xl p-6 space-y-4 self-start">
                   <div className="flex items-center justify-between flex-wrap gap-2">
                     <h2 className="text-sm font-bold text-[#F4F4F5] uppercase tracking-wider flex items-center gap-2">
                       <Flame size={16} className="text-[#D4AF37]" />
@@ -1592,7 +1529,7 @@ export default function BunkerAdminPage() {
                   {/* Acciones de Descarga Directa */}
                   <div className="grid grid-cols-2 gap-2 pt-2">
                     <a
-                      href={`${activeOgUrl}&format=post&download=1`}
+                      href={`${baseOgUrl}&format=post&download=1`}
                       target="_blank"
                       rel="noreferrer"
                       className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold py-2.5 px-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5"
@@ -1601,7 +1538,7 @@ export default function BunkerAdminPage() {
                       <span>Descargar 4:5 (X)</span>
                     </a>
                     <a
-                      href={`${activeOgUrl}&format=story&download=1`}
+                      href={`${baseOgUrl}&format=story&download=1`}
                       target="_blank"
                       rel="noreferrer"
                       className="bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold py-2.5 px-3 rounded-xl text-xs transition-colors flex items-center justify-center gap-1.5"
@@ -1612,89 +1549,30 @@ export default function BunkerAdminPage() {
                   </div>
                 </div>
 
-                {/* Panel Derecho: Estrategia de Difusión en los 8 Idiomas */}
-                <div className="lg:col-span-6 bg-[#18181B] border border-zinc-800 rounded-2xl p-6 space-y-5">
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-sm font-bold text-[#F4F4F5] uppercase tracking-wider flex items-center gap-2">
-                      <Globe size={16} className="text-[#D4AF37]" />
-                      <span>Fábrica de Difusión Multilingüe</span>
-                    </h2>
-                  </div>
-
-                  {/* Conmutador de las 15 Banderas */}
-                  <div className="grid grid-cols-5 sm:grid-cols-5 gap-1.5 bg-[#121214] p-2 rounded-xl border border-zinc-800">
-                    {SUPPORTED_LOCALES.map(({ code, label, flag }) => (
-                      <button
-                        key={code}
-                        type="button"
-                        onClick={() => setDiffLocale(code)}
-                        className={`py-2 px-1 rounded-lg text-xs font-semibold transition-all flex flex-col items-center gap-0.5 cursor-pointer ${
-                          diffLocale === code
-                            ? 'bg-[#D4AF37] text-[#111113] font-bold shadow-md'
-                            : 'text-[#E4E4E7] hover:text-white hover:bg-zinc-800/60'
-                        }`}
-                        title={label}
-                      >
-                        <span className="text-base">{flag}</span>
-                        <span className="text-xs uppercase">{code}</span>
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Detalle de Título en el Idioma Activo */}
-                  <div className="p-3 rounded-xl bg-[#121214] border border-zinc-800/80 space-y-1">
-                    <div className="text-xs uppercase font-bold text-[#E5C158] tracking-wider">
-                      Título en {diffLocale.toUpperCase()}:
-                    </div>
-                    <div className="text-sm font-serif text-[#F4F4F5]">«{activeTitle}»</div>
-                  </div>
-
-                  {/* POST 1: Texto de Oración sin enlace (Optimizado para X) */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between flex-wrap gap-2">
-                      <label className="text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
-                        <span>Post 1 — Oración & Pregunta de Comunión</span>
-                        <span className="text-xs text-[#E4E4E7] opacity-80 font-normal">(Cero links / Anti-penalización)</span>
-                      </label>
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard(getPost1Text(activeTitle, diffLocale), 'post1')}
-                        className="text-xs sm:text-sm text-[#E5C158] hover:underline flex items-center gap-1 cursor-pointer font-semibold"
-                      >
-                        {copiedAction === 'post1' ? <Check size={13} /> : <Copy size={13} />}
-                        <span>{copiedAction === 'post1' ? '¡Copiado!' : 'Copiar Post 1'}</span>
-                      </button>
-                    </div>
-                    <div className="p-3.5 rounded-xl bg-[#121214] border border-zinc-800 text-xs sm:text-sm text-[#E4E4E7] font-sans leading-relaxed select-all">
-                      {getPost1Text(activeTitle, diffLocale)}
-                    </div>
-                  </div>
-
-                  {/* POST 2: Respuesta con Enlace Localizado */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between flex-wrap gap-2">
-                      <label className="text-xs font-semibold text-[#E4E4E7] uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
-                        <span>Post 2 — Primer Comentario con Link</span>
-                        <span className="text-xs text-[#E4E4E7] opacity-80 font-normal">(Pegar en el hilo)</span>
-                      </label>
-                      <button
-                        type="button"
-                        onClick={() => copyToClipboard(getPost2Text(selectedCause.id, diffLocale), 'post2')}
-                        className="text-xs sm:text-sm text-[#E5C158] hover:underline flex items-center gap-1 cursor-pointer font-semibold"
-                      >
-                        {copiedAction === 'post2' ? <Check size={13} /> : <Copy size={13} />}
-                        <span>{copiedAction === 'post2' ? '¡Copiado!' : 'Copiar Post 2'}</span>
-                      </button>
-                    </div>
-                    <div className="p-3.5 rounded-xl bg-[#121214] border border-zinc-800 text-xs sm:text-sm text-[#E4E4E7] font-sans leading-relaxed select-all">
-                      {getPost2Text(selectedCause.id, diffLocale)}
-                    </div>
-                  </div>
+                {/* Panel Derecho: Fábrica de Difusión Multilingüe (15 Idiomas, Ola Solar y 3 Ángulos) */}
+                <div className="lg:col-span-7">
+                  <SocialDiffusionFactory
+                    diffLocale={diffLocale}
+                    onChangeLocale={setDiffLocale}
+                    activeTitle={activeTitle}
+                    selectedCauseId={selectedCause.id}
+                    onCopied={(message) => setToast({ type: 'success', message })}
+                    onCopyError={(message) => setToast({ type: 'error', message })}
+                  />
                 </div>
               </div>
             ) : (
-              <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-12 text-center text-[#E4E4E7] text-sm">
-                No hay intenciones registradas para difundir.
+              <div className="space-y-4">
+                <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-6 text-center text-[#E4E4E7] text-sm">
+                  No hay intenciones registradas todavía para previsualizar tarjetas de causa, pero puedes difundir las campañas de Santuario Abierto, Kit de Vigilia y Custodio Familiar:
+                </div>
+                <SocialDiffusionFactory
+                  diffLocale={diffLocale}
+                  onChangeLocale={setDiffLocale}
+                  activeTitle=""
+                  onCopied={(message) => setToast({ type: 'success', message })}
+                  onCopyError={(message) => setToast({ type: 'error', message })}
+                />
               </div>
             )}
           </section>
@@ -1864,79 +1742,119 @@ export default function BunkerAdminPage() {
               <div>
                 <h2 className="text-lg font-serif font-bold text-[#F4F4F5] flex items-center gap-2">
                   <Key size={20} className="text-[#D4AF37]" />
-                  <span>Emisión Solemne de Llaves de Custodia</span>
+                  <span>Emisión de Llaves de Custodia y Gestión Pastoral</span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1 max-w-xl leading-relaxed">
-                  Genera llaves oficiales para sacerdotes de parroquia o bienhechores del santuario para responder formalmente desde buzon@lumenpax.org.
+                <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1 max-w-2xl leading-relaxed">
+                  Emisión manual de cortesía o soporte técnico para Custodio Familiar y Kit de Vigilia, concesión gratuita del Ministerio Pastoral Sacerdotal vía <span className="text-[#E5C158] font-mono">buzon@lumenpax.org</span> y canal de Alianzas e Instituciones vía <span className="text-[#E5C158] font-mono">alianzas@lumenpax.org</span>.
                 </p>
               </div>
 
-              {/* Función Principal de Emisión Manual: Llave Parroquial */}
-              <div className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
-                  <h3 className="text-xs font-bold text-[#F4F4F5] uppercase tracking-wider">
-                    Función Principal — Ministerio Sacerdotal (Validación Humana vía buzon@lumenpax.org)
-                  </h3>
-                </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* 1. Custodio Familiar (LUMEN-XXXX, max_keys = 10) */}
+                <button
+                  type="button"
+                  disabled={isGeneratingKey}
+                  onClick={() => handleGenerateKey('custodian')}
+                  className="bg-[#121214] hover:bg-black/50 border border-zinc-700 hover:border-[#D4AF37]/60 rounded-2xl p-5 text-left transition-all cursor-pointer group disabled:opacity-50"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-2xl">🕯️</span>
+                    <span className="text-xs font-bold uppercase bg-[#D4AF37]/20 text-[#E5C158] px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+                      LUMEN-XXXX • max_keys = 10
+                    </span>
+                  </div>
+                  <div className="font-serif font-bold text-base text-[#F4F4F5] group-hover:text-[#D4AF37] transition-colors">
+                    1. Custodio Familiar (Cortesía / Soporte)
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#E4E4E7] mt-2 leading-relaxed">
+                    Audio Coral Offline ilimitado, Lámpara Continua, Arte Sacro 300 DPI y 10 Llaves Fraternas sin registro para familiares. Pago regular: $7,99/mes o $69/año.
+                  </p>
+                </button>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <button
-                    type="button"
-                    disabled={isGeneratingKey}
-                    onClick={() => handleGenerateKey('parish')}
-                    className="bg-[#121214] hover:bg-black/60 border-2 border-[#D4AF37] rounded-2xl p-6 text-left transition-all cursor-pointer group shadow-xl"
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-3xl">⛪</span>
-                      <span className="text-xs font-bold uppercase bg-[#D4AF37] text-[#111113] px-3 py-1 rounded-full shadow-sm">
-                        50 Llaves Parroquiales
+                {/* 2. Kit de Vigilia 30 días (VIGIL-XXXX, max_keys = 0) */}
+                <button
+                  type="button"
+                  disabled={isGeneratingKey}
+                  onClick={() => handleGenerateKey('vigil')}
+                  className="bg-[#121214] hover:bg-black/50 border border-zinc-700 hover:border-[#D4AF37]/60 rounded-2xl p-5 text-left transition-all cursor-pointer group disabled:opacity-50"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-2xl">🕊️</span>
+                    <span className="text-xs font-bold uppercase bg-[#D4AF37]/20 text-[#E5C158] px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
+                      VIGIL-XXXX • max_keys = 0
+                    </span>
+                  </div>
+                  <div className="font-serif font-bold text-base text-[#F4F4F5] group-hover:text-[#D4AF37] transition-colors">
+                    2. Kit de Vigilia 30 días (Cortesía / Soporte)
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#E4E4E7] mt-2 leading-relaxed">
+                    Sala Privada familiar sin registro y Recordatorio Litúrgico 300 DPI con código QR vivo por 30 días. Pago regular: $4,99 pago único.
+                  </p>
+                </button>
+
+                {/* 3. Ministerio Pastoral Sacerdotal Gratuito (PARROQ-XXXX, max_keys = 50 + Kit QR Parroquial) */}
+                <button
+                  type="button"
+                  disabled={isGeneratingKey}
+                  onClick={() => handleGenerateKey('parish')}
+                  className="bg-[#121214] hover:bg-black/60 border-2 border-[#D4AF37] rounded-2xl p-5 text-left transition-all cursor-pointer group shadow-xl disabled:opacity-50"
+                >
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-2xl">⛪</span>
+                    <span className="text-xs font-bold uppercase bg-[#D4AF37] text-[#111113] px-3 py-0.5 rounded-full shadow-sm">
+                      PARROQ-XXXX • 50 Llaves + Kit QR
+                    </span>
+                  </div>
+                  <div className="font-serif font-bold text-base text-[#F4F4F5] group-hover:text-[#D4AF37] transition-colors">
+                    3. Ministerio Pastoral Sacerdotal Gratuito
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#E4E4E7] mt-2 leading-relaxed">
+                    Emite una llave oficial <code className="text-[#E5C158]">PARROQ-XXXX-XXXX</code> con 50 llaves de acompañamiento y Kit QR Parroquial, gestionado vía <span className="text-[#E5C158]">buzon@lumenpax.org</span>.
+                  </p>
+                </button>
+
+                {/* 4. Alianzas e Instituciones (alianzas@lumenpax.org) */}
+                <div className="bg-[#121214] border border-zinc-700 rounded-2xl p-5 text-left flex flex-col justify-between gap-4">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-2xl">🤝</span>
+                      <span className="text-xs font-bold uppercase bg-zinc-800 text-[#E4E4E7] px-2.5 py-0.5 rounded-full border border-zinc-700">
+                        Canal Institucional
                       </span>
                     </div>
-                    <div className="font-serif font-bold text-lg text-[#F4F4F5] group-hover:text-[#D4AF37] transition-colors">
-                      + Generar Llave Parroquial (Sacerdote — 50 llaves)
+                    <div className="font-serif font-bold text-base text-[#F4F4F5]">
+                      4. Alianzas e Instituciones
                     </div>
                     <p className="text-xs sm:text-sm text-[#E4E4E7] mt-2 leading-relaxed">
-                      Emite una llave oficial `PARROQ-XXXX-XXXX` para párrocos, vicarios o sacerdotes. Concede 50 llaves de acompañamiento para feligreses y enfermos de su comunidad con reciclaje automático por inactividad tras 21 días.
+                      Diócesis, seminarios, universidades, colegios y movimientos apostólicos gestionados directamente vía <span className="text-[#E5C158] font-mono">alianzas@lumenpax.org</span>.
                     </p>
-                  </button>
-                </div>
-              </div>
-
-              {/* Sección Secundaria: Emisión de Cortesía / Mecenazgo Especial */}
-              <div className="space-y-3 pt-6 border-t border-zinc-800">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-zinc-400" />
-                    <h3 className="text-xs font-bold text-[#E4E4E7] uppercase tracking-wider">
-                      Emisión Manual de Cortesía / Mecenazgo Especial (15 llaves)
-                    </h3>
                   </div>
-                  <span className="text-xs text-[#E5C158] font-medium">
-                    ⚡ Los Custodios regulares se activan automáticamente vía Webhook al confirmarse su pago de $10 USD.
-                  </span>
-                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <button
-                    type="button"
-                    disabled={isGeneratingKey}
-                    onClick={() => handleGenerateKey('custodian')}
-                    className="bg-[#121214] hover:bg-black/40 border border-zinc-700 hover:border-[#D4AF37]/50 rounded-2xl p-5 text-left transition-all cursor-pointer group"
-                  >
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-2xl">👑</span>
-                      <span className="text-xs font-bold uppercase bg-[#D4AF37]/20 text-[#E5C158] px-2.5 py-0.5 rounded-full border border-[#D4AF37]/30">
-                        15 Llaves de Acompañamiento
-                      </span>
-                    </div>
-                    <div className="font-serif font-bold text-base text-[#F4F4F5] group-hover:text-[#D4AF37] transition-colors">
-                      + Emitir Llave de Custodio Titular (Cortesía Especial)
-                    </div>
-                    <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1 leading-relaxed">
-                      Uso excepcional para bienhechores de cortesía manual o donaciones directas. Emite `LUMEN-XXXX-XXXX` con 15 llaves (Plan Único: 5 familiares fijas + 10 rotativas de 45 días).
-                    </p>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-zinc-800/80">
+                    <a
+                      href="mailto:alianzas@lumenpax.org"
+                      className="px-3 py-1.5 rounded-xl bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#E5C158] border border-[#D4AF37]/40 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                    >
+                      <Mail size={13} />
+                      <span>alianzas@lumenpax.org</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => copyToClipboard('alianzas@lumenpax.org', 'alianzas_email')}
+                      className="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      {copiedAction === 'alianzas_email' ? <Check size={13} /> : <Copy size={13} />}
+                      <span>{copiedAction === 'alianzas_email' ? 'Copiado' : 'Copiar Correo'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('mecenazgo_crm')}
+                      className="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    >
+                      <Handshake size={13} className="text-[#D4AF37]" />
+                      <span>Abrir Estación 5 CRM</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -1952,7 +1870,12 @@ export default function BunkerAdminPage() {
                         {generatedKeyResult.key}
                       </div>
                       <div className="text-xs text-[#E4E4E7] mt-0.5">
-                        Rol: {generatedKeyResult.role} • {generatedKeyResult.max_keys} llaves de acompañamiento
+                        {generatedKeyResult.role === 'custodian' &&
+                          `Custodio Familiar (role: custodian) • ${generatedKeyResult.max_keys} llaves fraternas`}
+                        {generatedKeyResult.role === 'vigil' &&
+                          'Kit de Vigilia 30 días (role: vigil) • max_keys = 0 (Sala Privada + Recordatorio QR 300 DPI)'}
+                        {generatedKeyResult.role === 'parish' &&
+                          `Ministerio Pastoral Sacerdotal Gratuito (role: parish) • ${generatedKeyResult.max_keys} llaves + Kit QR Parroquial`}
                       </div>
                     </div>
 
@@ -2095,20 +2018,90 @@ export default function BunkerAdminPage() {
                   </div>
                 </div>
 
-                {/* Distribución por País */}
+                {/* Distribución Real por País desde Supabase */}
                 <div className="bg-[#18181B] border border-zinc-800 rounded-2xl p-6 space-y-4">
-                  <h3 className="text-sm font-bold text-[#F4F4F5] uppercase tracking-wider flex items-center gap-2">
-                    <Globe size={16} className="text-[#D4AF37]" />
-                    <span>Distribución Estimada de Fieles por Región</span>
-                  </h3>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2">
-                    {telemetry?.countryDistribution &&
-                      Object.entries(telemetry.countryDistribution).map(([code, pct]) => (
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-sm font-bold text-[#F4F4F5] uppercase tracking-wider flex items-center gap-2">
+                      <Globe size={16} className="text-[#D4AF37]" />
+                      <span>Distribución Real de Actividad por País (Supabase)</span>
+                    </h3>
+                    <span className="text-[11px] font-mono text-zinc-400">
+                      Fuente: daily_metrics (agregación anónima sin cookies)
+                    </span>
+                  </div>
+                  {telemetry?.countryDistribution && Object.keys(telemetry.countryDistribution).length > 0 ? (
+                    <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-2">
+                      {Object.entries(telemetry.countryDistribution).map(([code, pct]) => (
                         <div key={code} className="p-3 rounded-xl bg-[#121214] border border-zinc-800 text-center">
                           <div className="text-xs font-bold text-[#D4AF37]">{code}</div>
-                          <div className="text-base font-serif font-bold text-[#F4F4F5] mt-0.5">{pct}%</div>
+                          <div className="text-base font-serif font-bold text-[#F4F4F5] mt-0.5 lining-nums tabular-nums">{pct}%</div>
                         </div>
                       ))}
+                    </div>
+                  ) : (
+                    <div className="p-4 rounded-xl bg-[#121214] border border-zinc-800 text-xs sm:text-sm text-[#E4E4E7] text-center">
+                      Sin registros reales por país en <code className="text-[#E5C158]">daily_metrics</code> todavía (0%). Se mostrará automáticamente al registrarse actividad real en el santuario.
+                    </div>
+                  )}
+                </div>
+
+                {/* Motores de Búsqueda e Indexación (Cero Cookies / Zero-Knowledge) */}
+                <div className="bg-[#18181B] border border-[#D4AF37]/35 rounded-2xl p-6 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-zinc-800 pb-4">
+                    <div className="space-y-1">
+                      <h3 className="text-sm font-bold text-[#F4F4F5] uppercase tracking-wider flex items-center gap-2">
+                        <Shield size={16} className="text-[#D4AF37]" />
+                        <span>Motores de Búsqueda e Indexación (Cero Cookies / Zero-Knowledge)</span>
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#E4E4E7] leading-relaxed max-w-3xl">
+                        La indexación orgánica de <code className="text-[#E5C158]">www.lumenpax.org</code> en sus 15 idiomas opera exclusivamente mediante verificación DNS y envío directo de rutas públicas (IndexNow), sin instalar scripts analíticos, cookies ni rastreadores sobre los fieles.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleTriggerIndexNow}
+                      disabled={indexNowLoading}
+                      className="px-4 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold text-xs uppercase tracking-wider transition-all flex items-center gap-1.5 cursor-pointer shadow-md disabled:opacity-50 shrink-0"
+                    >
+                      <Zap size={14} className={indexNowLoading ? 'animate-spin' : ''} />
+                      <span>{indexNowLoading ? 'Notificando...' : '⚡ Disparar IndexNow'}</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <a
+                      href="https://search.google.com/search-console"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 p-4 rounded-xl bg-[#121214] border border-zinc-800 hover:border-[#D4AF37]/60 transition-colors group"
+                    >
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="text-sm font-serif font-bold text-[#F4F4F5] group-hover:text-[#D4AF37] transition-colors">
+                          Google Search Console
+                        </div>
+                        <p className="text-xs text-[#E4E4E7]">
+                          Consola externa verificada vía registro DNS TXT (cero cookies en la app).
+                        </p>
+                      </div>
+                      <ExternalLink size={16} className="text-[#D4AF37] shrink-0" />
+                    </a>
+
+                    <a
+                      href="https://www.bing.com/webmasters"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 p-4 rounded-xl bg-[#121214] border border-zinc-800 hover:border-[#D4AF37]/60 transition-colors group"
+                    >
+                      <div className="space-y-0.5 min-w-0">
+                        <div className="text-sm font-serif font-bold text-[#F4F4F5] group-hover:text-[#D4AF37] transition-colors">
+                          Bing Webmaster Tools
+                        </div>
+                        <p className="text-xs text-[#E4E4E7]">
+                          Consola externa para Bing, Copilot y ChatGPT Search verificada por DNS / IndexNow.
+                        </p>
+                      </div>
+                      <ExternalLink size={16} className="text-[#D4AF37] shrink-0" />
+                    </a>
                   </div>
                 </div>
               </div>
@@ -2140,9 +2133,10 @@ export default function BunkerAdminPage() {
                 if (saintsSearch.trim()) {
                   const q = saintsSearch.toLowerCase();
                   const matchName = saint.canonical_name.toLowerCase().includes(q);
+                  const matchLocalized = formatSaintTitle(saint.canonical_name, santoralAuditLocale).toLowerCase().includes(q);
                   const matchDate = saint.feast_date.includes(q);
                   const matchCat = saint.category.toLowerCase().includes(q);
-                  if (!matchName && !matchDate && !matchCat) return false;
+                  if (!matchName && !matchLocalized && !matchDate && !matchCat) return false;
                 }
                 const hasCustomImg = Boolean(
                   saint.image_url && !saint.image_url.includes('_default.jpg') && saint.image_url.trim().length > 0
@@ -2489,6 +2483,20 @@ export default function BunkerAdminPage() {
                         <option value="contemporaneo">Contemporáneo</option>
                       </select>
 
+                      <select
+                        value={santoralAuditLocale}
+                        onChange={(e) => setSantoralAuditLocale(e.target.value as SupportedLocaleCode)}
+                        aria-label="Idioma de auditoría de títulos del Santoral (15 idiomas)"
+                        title="Previsualizar y auditar títulos del Santoral en cualquiera de los 15 idiomas"
+                        className="bg-[#121214] border border-[#D4AF37]/40 text-[#E5C158] font-semibold rounded-xl px-3 py-1.5 outline-none focus:border-[#D4AF37] cursor-pointer"
+                      >
+                        {SUPPORTED_LOCALES.map(({ code, label, flag }) => (
+                          <option key={code} value={code}>
+                            {flag} {code.toUpperCase()} — {label}
+                          </option>
+                        ))}
+                      </select>
+
                       <div className="ml-auto text-[#E4E4E7] text-xs">
                         Mostrando <span className="text-[#F4F4F5] font-bold">{filteredAdminSaints.length}</span> devociones
                       </div>
@@ -2568,8 +2576,20 @@ export default function BunkerAdminPage() {
                                 )}
                               </div>
                               <h4 className="text-sm font-serif font-bold text-[#F4F4F5] break-words mt-1">
-                                <SearchHighlight text={saint.title || formatSaintTitle(saint.canonical_name, locale)} query={saintsSearch} />
+                                <SearchHighlight
+                                  text={
+                                    santoralAuditLocale === 'es'
+                                      ? (saint.title || formatSaintTitle(saint.canonical_name, 'es'))
+                                      : formatSaintTitle(saint.canonical_name, santoralAuditLocale)
+                                  }
+                                  query={saintsSearch}
+                                />
                               </h4>
+                              {santoralAuditLocale !== 'es' && (
+                                <p className="text-[11px] text-[#E4E4E7]/75 truncate" title={saint.canonical_name}>
+                                  {santoralAuditLocale.toUpperCase()} • Base: {saint.canonical_name}
+                                </p>
+                              )}
                               {saint.patronage && (
                                 <p className="text-xs text-[#E4E4E7] italic line-clamp-2 mt-0.5 leading-relaxed" title={saint.patronage}>
                                   {saint.patronage}
@@ -2799,7 +2819,7 @@ export default function BunkerAdminPage() {
                             <div className="flex items-center gap-1.5 pt-1">
                               <button
                                 type="button"
-                                onClick={() => handleOpenTranslationDialog(saint, 'es')}
+                                onClick={() => handleOpenTranslationDialog(saint, santoralAuditLocale)}
                                 className="flex-1 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                               >
                                 <Languages size={13} className="text-[#D4AF37]" />
@@ -2851,13 +2871,23 @@ export default function BunkerAdminPage() {
       {/* DIÁLOGO: REGISTRAR INTENCIÓN DEL SANTO PADRE (ESTACIÓN 1)             */}
       {/* ===================================================================== */}
       <Dialog open={isNewCauseOpen} onOpenChange={setIsNewCauseOpen}>
-        <DialogContent className="max-w-xl bg-[#18181B] border border-[#D4AF37]/40 text-[#F4F4F5]">
-          <DialogHeader>
-            <DialogTitle className="font-serif text-xl font-bold flex items-center gap-2">
-              <Globe size={18} className="text-[#D4AF37]" />
-              <span>Registrar Intención del Santo Padre (15 Idiomas)</span>
-            </DialogTitle>
-            <DialogDescription className="text-xs sm:text-sm text-[#E4E4E7] leading-relaxed">
+        <DialogContent className="max-w-xl bg-[#FDFBF7] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#D4AF37]/40 text-[#111113] dark:text-[#F4F4F5] [&>button.absolute]:hidden">
+          <DialogHeader className="border-[#E5DFD3] dark:border-zinc-800">
+            <div className="flex items-center justify-between gap-3 w-full mb-4">
+              <DialogTitle className="font-serif text-xl font-bold flex items-center gap-2 text-[#111113] dark:text-[#F4F4F5]">
+                <Globe size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+                <span>Registrar Intención del Santo Padre (15 Idiomas)</span>
+              </DialogTitle>
+              <button
+                type="button"
+                onClick={() => setIsNewCauseOpen(false)}
+                className="shrink-0 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#111113] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Cerrar"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <DialogDescription className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed text-left">
               Registra una petición oficial de la Red Mundial de Oración del Papa León XIV o un llamado de urgencia pontificio (ej. Ángelus, X/Twitter), visible en todo el santuario y lista para difusión en 15 idiomas.
             </DialogDescription>
           </DialogHeader>
@@ -2984,13 +3014,23 @@ export default function BunkerAdminPage() {
       {/* DIÁLOGO: CREAR NUEVA DEVOCIÓN DEL SANTORAL (ESTACIÓN 4)               */}
       {/* ===================================================================== */}
       <Dialog open={isSaintDialogOpen} onOpenChange={setIsSaintDialogOpen}>
-        <DialogContent className="max-w-xl bg-[#18181B] border border-[#D4AF37]/40 text-[#F4F4F5]">
-          <DialogHeader>
-            <DialogTitle className="font-serif text-xl font-bold flex items-center gap-2">
-              <BookOpen size={18} className="text-[#D4AF37]" />
-              <span>Nueva Devoción en el Catálogo</span>
-            </DialogTitle>
-            <DialogDescription className="text-xs sm:text-sm text-[#E4E4E7] leading-relaxed">
+        <DialogContent className="max-w-xl bg-[#FDFBF7] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#D4AF37]/40 text-[#111113] dark:text-[#F4F4F5] [&>button.absolute]:hidden">
+          <DialogHeader className="border-[#E5DFD3] dark:border-zinc-800">
+            <div className="flex items-center justify-between gap-3 w-full mb-4">
+              <DialogTitle className="font-serif text-xl font-bold flex items-center gap-2 text-[#111113] dark:text-[#F4F4F5]">
+                <BookOpen size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+                <span>Nueva Devoción en el Catálogo</span>
+              </DialogTitle>
+              <button
+                type="button"
+                onClick={() => setIsSaintDialogOpen(false)}
+                className="shrink-0 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#111113] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Cerrar"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <DialogDescription className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed text-left">
               Registra una devoción sagrada en saints_catalog y sus traducciones oficiales.
             </DialogDescription>
           </DialogHeader>
@@ -3057,17 +3097,21 @@ export default function BunkerAdminPage() {
             <div className="pt-2 border-t border-zinc-800 space-y-2">
               <div className="flex flex-col gap-2">
                 <span className="text-xs font-semibold text-[#E4E4E7] uppercase">Textos Litúrgicos (15 Idiomas):</span>
-                <div className="flex flex-wrap gap-1">
-                  {SUPPORTED_LOCALES.map(({ code, flag }) => (
+                <div className="grid grid-cols-5 gap-1.5 bg-[#121214] p-2 rounded-xl border border-zinc-800">
+                  {SUPPORTED_LOCALES.map(({ code, label, flag }) => (
                     <button
                       key={code}
                       type="button"
                       onClick={() => setDevotionLangTab(code)}
-                      className={`px-2 py-0.5 rounded text-xs transition-colors ${
-                        devotionLangTab === code ? 'bg-[#D4AF37] text-[#111113] font-bold' : 'bg-zinc-800 text-[#E4E4E7]'
+                      title={label}
+                      className={`py-1.5 px-1 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer ${
+                        devotionLangTab === code
+                          ? 'bg-[#D4AF37] text-[#111113] font-bold shadow-md'
+                          : 'text-[#E4E4E7] hover:text-white hover:bg-zinc-800/60'
                       }`}
                     >
-                      {flag} {code.toUpperCase()}
+                      <span>{flag}</span>
+                      <span className="uppercase">{code}</span>
                     </button>
                   ))}
                 </div>
@@ -3123,30 +3167,43 @@ export default function BunkerAdminPage() {
       {/* DIÁLOGO: GESTIÓN DE TRADUCCIÓN DE SANTO (ESTACIÓN 4)                 */}
       {/* ===================================================================== */}
       <Dialog open={transDialogOpen} onOpenChange={setTransDialogOpen}>
-        <DialogContent className="max-w-xl bg-[#18181B] border border-[#D4AF37]/40 text-[#F4F4F5]">
-          <DialogHeader>
-            <DialogTitle className="font-serif text-xl font-bold flex items-center gap-2">
-              <Languages size={18} className="text-[#D4AF37]" />
-              <span>Traducción: {selectedSaintForTrans?.canonical_name}</span>
-            </DialogTitle>
-            <DialogDescription className="text-xs sm:text-sm text-[#E4E4E7] leading-relaxed">
-              Edita el título, patronazgo, biografía y oración oficial en el idioma seleccionado.
+        <DialogContent className="max-w-xl bg-[#FDFBF7] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#D4AF37]/40 text-[#111113] dark:text-[#F4F4F5] max-h-[90vh] overflow-y-auto [&>button.absolute]:hidden">
+          <DialogHeader className="border-[#E5DFD3] dark:border-zinc-800">
+            <div className="flex items-center justify-between gap-3 w-full mb-4">
+              <DialogTitle className="font-serif text-xl font-bold flex items-center gap-2 text-[#111113] dark:text-[#F4F4F5] min-w-0">
+                <Languages size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+                <span className="truncate">Traducción: {selectedSaintForTrans?.canonical_name}</span>
+              </DialogTitle>
+              <button
+                type="button"
+                onClick={() => setTransDialogOpen(false)}
+                className="shrink-0 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#111113] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+                aria-label="Cerrar"
+              >
+                <X size={18} />
+              </button>
+            </div>
+            <DialogDescription className="text-xs sm:text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed text-left">
+              Edita el título, patronazgo, biografía y oración oficial en el idioma seleccionado (15 idiomas).
             </DialogDescription>
           </DialogHeader>
 
           <form onSubmit={handleSaveTranslation} className="space-y-4 pt-2">
-            <div className="flex flex-wrap gap-1 bg-[#121214] p-1.5 rounded-xl border border-zinc-800">
-              {SUPPORTED_LOCALES.map(({ code, flag }) => (
+            <div className="grid grid-cols-5 gap-1.5 bg-[#121214] p-2 rounded-xl border border-zinc-800">
+              {SUPPORTED_LOCALES.map(({ code, label, flag }) => (
                 <button
                   key={code}
                   type="button"
+                  title={label}
                   onClick={() => {
                     if (selectedSaintForTrans) {
                       handleOpenTranslationDialog(selectedSaintForTrans, code);
                     }
                   }}
-                  className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1 ${
-                    transLang === code ? 'bg-[#D4AF37] text-[#111113] font-bold' : 'text-[#E4E4E7] hover:text-white'
+                  className={`py-1.5 px-1 rounded-lg text-xs font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer ${
+                    transLang === code
+                      ? 'bg-[#D4AF37] text-[#111113] font-bold shadow-md'
+                      : 'text-[#E4E4E7] hover:text-white hover:bg-zinc-800/60'
                   }`}
                 >
                   <span>{flag}</span>

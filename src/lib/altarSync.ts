@@ -3,10 +3,11 @@
  * Sincronización silenciosa en segundo plano, respaldo anónimo y restauración sin datos personales.
  */
 
-import { safeGetItem } from '@/lib/safeStorage';
+import { safeGetItem, safeSetItem, safeRemoveItem } from '@/lib/safeStorage';
 import { saveAltarCookie } from '@/lib/altarCookie';
 
 export interface AltarPreferencesPayload {
+  altarName?: string | null;
   patronSaintId?: string | null;
   patronTitle?: string | null;
   patronImageUrl?: string | null;
@@ -16,10 +17,16 @@ export interface AltarPreferencesPayload {
   morningPrayers?: Record<string, boolean> | null;
   eveningPrayers?: Record<string, boolean> | null;
   devocionarioConfig?: Record<string, Record<string, boolean>> | null;
+  personalIntentions?: unknown[] | null;
+  activeCandle?: Record<string, unknown> | null;
+  activeRosary?: Record<string, unknown> | null;
+  activeNovena?: Record<string, unknown> | null;
+  reminders?: unknown[] | null;
 }
 
 export const ALTAR_RESTORED_EVENT = 'lumenpax_altar_restored';
 export const ALTAR_DEVOTIONS_CHANGED_EVENT = 'lumenpax_altar_devotions_changed';
+export const DEVOTIONAL_STATE_UPDATED_EVENT = 'lumenpax:state-updated';
 
 export interface ActiveAltarDevotions {
   patronId: string | null;
@@ -39,21 +46,12 @@ let syncTimeout: NodeJS.Timeout | null = null;
  */
 export function getClientUserToken(): string {
   if (typeof window === 'undefined') return '';
-  let token = '';
-  try {
-    token = localStorage.getItem('lumenpax_user_token') || '';
-  } catch {
-    token = '';
-  }
+  let token = safeGetItem('lumenpax_user_token') || '';
   if (!token) {
     token = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
       ? crypto.randomUUID()
       : 'lumenpax_' + Math.random().toString(36).substring(2, 15) + '_' + Date.now().toString(36);
-    try {
-      localStorage.setItem('lumenpax_user_token', token);
-    } catch {
-      // Storage unavailable
-    }
+    safeSetItem('lumenpax_user_token', token);
   }
   return token;
 }
@@ -63,15 +61,11 @@ export function getClientUserToken(): string {
  */
 export function getClientRestorationKey(): string | null {
   if (typeof window === 'undefined') return null;
-  try {
-    return (
-      localStorage.getItem('lumenpax_custodio_key') ||
-      localStorage.getItem('lumenpax_restoration_key') ||
-      null
-    );
-  } catch {
-    return null;
-  }
+  return (
+    safeGetItem('lumenpax_custodio_key') ||
+    safeGetItem('lumenpax_restoration_key') ||
+    null
+  );
 }
 
 function safeParseJson<T>(raw: string | null): T | null {
@@ -141,8 +135,22 @@ export function getActiveAltarDevotions(catalog?: CatalogAltarEntry[], locale: s
     };
   }
 
-  const patronItem = parseSaintStorage(safeGetItem('patron_saint'));
-  const marianItem = parseSaintStorage(safeGetItem('marian_devotion'));
+  const rawPatron = safeGetItem('patron_saint');
+  const rawOrphanPatron = !rawPatron ? safeGetItem('lumenpax_patron_devotion') : null;
+  if (!rawPatron && rawOrphanPatron) {
+    safeSetItem('patron_saint', rawOrphanPatron);
+    safeRemoveItem('lumenpax_patron_devotion');
+  }
+
+  const rawMarian = safeGetItem('marian_devotion');
+  const rawOrphanMarian = !rawMarian ? safeGetItem('lumenpax_marian_devotion') : null;
+  if (!rawMarian && rawOrphanMarian) {
+    safeSetItem('marian_devotion', rawOrphanMarian);
+    safeRemoveItem('lumenpax_marian_devotion');
+  }
+
+  const patronItem = parseSaintStorage(rawPatron || rawOrphanPatron);
+  const marianItem = parseSaintStorage(rawMarian || rawOrphanMarian);
 
   const findInCatalog = (item: SaintStorageItem | null, fallbackTitle: string) => {
     if (!item) return { id: null, title: fallbackTitle, imageUrl: null, prayer: null };
@@ -191,7 +199,7 @@ export function getActiveAltarDevotions(catalog?: CatalogAltarEntry[], locale: s
 }
 
 /**
- * Guarda una devoción en localStorage y notifica a los componentes activos
+ * Guarda una devoción en almacenamiento unificado y notifica a los componentes activos
  */
 export function saveActiveAltarDevotions(
   type: 'patron' | 'marian',
@@ -200,13 +208,16 @@ export function saveActiveAltarDevotions(
   if (typeof window === 'undefined') return;
   try {
     const key = type === 'patron' ? 'patron_saint' : 'marian_devotion';
-    localStorage.setItem(key, JSON.stringify(devotion));
+    const orphanKey = type === 'patron' ? 'lumenpax_patron_devotion' : 'lumenpax_marian_devotion';
+    safeSetItem(key, JSON.stringify(devotion));
+    safeRemoveItem(orphanKey);
     if (type === 'patron') {
       saveAltarCookie({ patronTitle: devotion.title, patronImageUrl: devotion.image_url, patronId: devotion.id });
     } else {
       saveAltarCookie({ marianTitle: devotion.title, marianImageUrl: devotion.image_url, marianId: devotion.id });
     }
     window.dispatchEvent(new CustomEvent(ALTAR_DEVOTIONS_CHANGED_EVENT, { detail: { type, devotion } }));
+    window.dispatchEvent(new CustomEvent(DEVOTIONAL_STATE_UPDATED_EVENT));
     window.dispatchEvent(new Event('storage'));
   } catch {
     // Storage unavailable
@@ -214,13 +225,16 @@ export function saveActiveAltarDevotions(
 }
 
 /**
- * Lee el estado actual del Altar y Devocionario desde localStorage
+ * Lee el estado litúrgico actual del Altar y Devocionario desde almacenamiento seguro.
+ * Zero-Knowledge: excluye estrictamente nombre privado (lumenpax_user_name), intenciones y notas personales.
  */
 export function collectLocalPreferences(): AltarPreferencesPayload {
   if (typeof window === 'undefined') return {};
 
-  const patron = parseSaintStorage(safeGetItem('patron_saint'));
-  const marian = parseSaintStorage(safeGetItem('marian_devotion'));
+  const rawPatron = safeGetItem('patron_saint') || safeGetItem('lumenpax_patron_devotion');
+  const rawMarian = safeGetItem('marian_devotion') || safeGetItem('lumenpax_marian_devotion');
+  const patron = parseSaintStorage(rawPatron);
+  const marian = parseSaintStorage(rawMarian);
   const devocionarioConfig = safeParseJson<Record<string, Record<string, boolean>>>(
     safeGetItem('lumenpax_devocionario_config')
   );
@@ -238,6 +252,30 @@ export function collectLocalPreferences(): AltarPreferencesPayload {
   };
 }
 
+function buildCompactBackupPreferences(prefs: AltarPreferencesPayload): Record<string, unknown> {
+  const compact: Record<string, unknown> = {
+    patronSaintId: prefs.patronSaintId || null,
+    patronTitle: prefs.patronTitle || null,
+    patronImageUrl: prefs.patronImageUrl || null,
+    marianAdvocationId: prefs.marianAdvocationId || null,
+    marianTitle: prefs.marianTitle || null,
+    marianImageUrl: prefs.marianImageUrl || null,
+    morningPrayers: prefs.morningPrayers || null,
+    eveningPrayers: prefs.eveningPrayers || null,
+    devocionarioConfig: prefs.devocionarioConfig || null,
+  };
+
+  // Mantener siempre por debajo del límite de 4KB de /api/keys/backup (security.ts)
+  try {
+    if (new TextEncoder().encode(JSON.stringify(compact)).length > 3800) {
+      delete compact.devocionarioConfig;
+    }
+  } catch {
+    delete compact.devocionarioConfig;
+  }
+  return compact;
+}
+
 /**
  * Sincroniza silenciosamente en segundo plano el Altar con Supabase (/api/keys/backup).
  * Se ejecuta con debouncing para no saturar peticiones mientras el usuario explora.
@@ -253,7 +291,7 @@ export function triggerSilentPreferencesBackup(delayMs: number = 600): void {
     try {
       const userToken = getClientUserToken();
       const restorationKey = getClientRestorationKey();
-      const preferences = collectLocalPreferences();
+      const preferences = buildCompactBackupPreferences(collectLocalPreferences());
 
       const res = await fetch('/api/keys/backup', {
         method: 'POST',
@@ -270,11 +308,7 @@ export function triggerSilentPreferencesBackup(delayMs: number = 600): void {
 
       // Si el servidor asignó una nueva llave anónima para este usuario gratuito, la guardamos
       if (data && data.restoration_key && !restorationKey) {
-        try {
-          localStorage.setItem('lumenpax_restoration_key', data.restoration_key);
-        } catch {
-          // Storage unavailable
-        }
+        safeSetItem('lumenpax_restoration_key', data.restoration_key);
       }
     } catch {
       // Sincronización silenciosa: no bloquea ni muestra errores intrusivos al usuario
@@ -283,6 +317,9 @@ export function triggerSilentPreferencesBackup(delayMs: number = 600): void {
 }
 
 export interface RestoredPreferences {
+  altarName?: string | null;
+  altar_name?: string | null;
+  userName?: string | null;
   patronSaintId?: string | null;
   patron_saint_id?: string | null;
   patronTitle?: string | null;
@@ -298,66 +335,198 @@ export interface RestoredPreferences {
   devocionarioConfig?: Record<string, Record<string, boolean>> | null;
   morningPrayers?: Record<string, boolean> | null;
   eveningPrayers?: Record<string, boolean> | null;
+  personalIntentions?: unknown[] | null;
+  personal_intentions?: unknown[] | null;
+  activeCandle?: Record<string, unknown> | null;
+  lumenpax_active_candle_v2?: Record<string, unknown> | null;
+  activeRosary?: Record<string, unknown> | null;
+  lumenpax_active_rosary_v2?: Record<string, unknown> | null;
+  activeNovena?: Record<string, unknown> | null;
+  lumenpax_active_novena_v2?: Record<string, unknown> | null;
+  reminders?: unknown[] | null;
+  lumenpax_reminders?: unknown[] | null;
+  lumenpax_reminders_v1?: unknown[] | null;
   [key: string]: unknown;
 }
 
 /**
- * Aplica en localStorage las preferencias restauradas desde el backend
+ * Aplica en el almacenamiento unificado las preferencias restauradas desde el backend o QR
+ * y emite los eventos reactivos necesarios sin dejar llaves huérfanas.
  */
 export function applyRestoredPreferences(preferences: RestoredPreferences): void {
   if (typeof window === 'undefined' || !preferences) return;
 
   try {
-    // 1. Restaurar Santo Patrono
-    const patronTitle = preferences.patronTitle || preferences.patron_title;
+    const cookiePatch: {
+      userName?: string;
+      patronTitle?: string;
+      patronImageUrl?: string | null;
+      patronId?: string | null;
+      marianTitle?: string;
+      marianImageUrl?: string | null;
+      marianId?: string | null;
+      isCandleLit?: boolean;
+    } = {};
+
+    // 0. Restaurar Nombre de Altar si viene incluido
+    const rawAltarName = preferences.altarName || preferences.altar_name || preferences.userName;
+    if (typeof rawAltarName === 'string' && rawAltarName.trim()) {
+      const cleanName = rawAltarName.trim();
+      safeSetItem('lumenpax_user_name', cleanName);
+      safeSetItem('user_name', cleanName);
+      cookiePatch.userName = cleanName;
+    }
+
+    // 1. Restaurar Santo Patrono (incluso cuando /api/keys/backup solo preservó patronSaintId)
+    const patronTitle = preferences.patronTitle || preferences.patron_title || '';
     const patronId = preferences.patronSaintId || preferences.patron_saint_id || null;
     const patronImg = preferences.patronImageUrl || preferences.patron_image_url || null;
-    if (patronTitle) {
-      localStorage.setItem(
-        'patron_saint',
-        JSON.stringify({
-          id: patronId,
-          title: patronTitle,
-          image_url: patronImg,
-        })
-      );
+    let restoredPatron: { id: string | null; title: string; image_url: string | null } | null = null;
+
+    if (patronTitle || patronId) {
+      const existingPatron = parseSaintStorage(safeGetItem('patron_saint'));
+      const resolvedTitle =
+        patronTitle ||
+        (existingPatron && existingPatron.id === patronId ? existingPatron.title || '' : '');
+      const resolvedImg =
+        patronImg ||
+        (existingPatron && existingPatron.id === patronId ? existingPatron.image_url || null : null);
+      restoredPatron = {
+        id: patronId,
+        title: resolvedTitle,
+        image_url: resolvedImg,
+      };
+      safeSetItem('patron_saint', JSON.stringify(restoredPatron));
+      safeRemoveItem('lumenpax_patron_devotion');
+      if (resolvedTitle) cookiePatch.patronTitle = resolvedTitle;
+      if (resolvedImg !== undefined) cookiePatch.patronImageUrl = resolvedImg;
+      cookiePatch.patronId = patronId;
     }
 
     // 2. Restaurar Advocación Mariana
-    const marianTitle = preferences.marianTitle || preferences.marian_title;
+    const marianTitle = preferences.marianTitle || preferences.marian_title || '';
     const marianId = preferences.marianAdvocationId || preferences.marian_advocation_id || null;
     const marianImg = preferences.marianImageUrl || preferences.marian_image_url || null;
-    if (marianTitle) {
-      localStorage.setItem(
-        'marian_devotion',
-        JSON.stringify({
-          id: marianId,
-          title: marianTitle,
-          image_url: marianImg,
-        })
-      );
+    let restoredMarian: { id: string | null; title: string; image_url: string | null } | null = null;
+
+    if (marianTitle || marianId) {
+      const existingMarian = parseSaintStorage(safeGetItem('marian_devotion'));
+      const resolvedTitle =
+        marianTitle ||
+        (existingMarian && existingMarian.id === marianId ? existingMarian.title || '' : '');
+      const resolvedImg =
+        marianImg ||
+        (existingMarian && existingMarian.id === marianId ? existingMarian.image_url || null : null);
+      restoredMarian = {
+        id: marianId,
+        title: resolvedTitle,
+        image_url: resolvedImg,
+      };
+      safeSetItem('marian_devotion', JSON.stringify(restoredMarian));
+      safeRemoveItem('lumenpax_marian_devotion');
+      if (resolvedTitle) cookiePatch.marianTitle = resolvedTitle;
+      if (resolvedImg !== undefined) cookiePatch.marianImageUrl = resolvedImg;
+      cookiePatch.marianId = marianId;
     }
 
-    // 3. Restaurar Devocionario
-    if (preferences.devocionarioConfig) {
-      localStorage.setItem(
+    // 3. Restaurar Devocionario (preservando rutinas existentes como youth)
+    const existingDevocionario =
+      safeParseJson<Record<string, Record<string, boolean>>>(safeGetItem('lumenpax_devocionario_config')) || {};
+    if (preferences.devocionarioConfig && typeof preferences.devocionarioConfig === 'object') {
+      safeSetItem(
         'lumenpax_devocionario_config',
-        JSON.stringify(preferences.devocionarioConfig)
+        JSON.stringify({
+          ...existingDevocionario,
+          ...preferences.devocionarioConfig,
+        })
       );
     } else if (preferences.morningPrayers || preferences.eveningPrayers) {
       const config = {
-        morning: preferences.morningPrayers || {},
-        night: preferences.eveningPrayers || {},
+        ...existingDevocionario,
+        morning: {
+          ...(existingDevocionario.morning || {}),
+          ...(preferences.morningPrayers || {}),
+        },
+        night: {
+          ...(existingDevocionario.night || {}),
+          ...(preferences.eveningPrayers || {}),
+        },
       };
-      localStorage.setItem('lumenpax_devocionario_config', JSON.stringify(config));
+      safeSetItem('lumenpax_devocionario_config', JSON.stringify(config));
     }
 
-    // Notificar a componentes activos (Altar, Devocionario, etc.)
+    // 4. Restaurar Intenciones Personales (personal_intentions + espejo legado)
+    const restoredIntentions = preferences.personalIntentions || preferences.personal_intentions;
+    if (Array.isArray(restoredIntentions)) {
+      const serializedIntentions = JSON.stringify(restoredIntentions);
+      safeSetItem('personal_intentions', serializedIntentions);
+      safeSetItem('lumenpax_personal_intentions', serializedIntentions);
+    }
+
+    // 5. Restaurar Estado Devocional Unificado v2 (Cirio, Rosario, Novena)
+    const restoredCandle = preferences.activeCandle || preferences.lumenpax_active_candle_v2;
+    if (restoredCandle && typeof restoredCandle === 'object' && !Array.isArray(restoredCandle)) {
+      safeSetItem('lumenpax_active_candle_v2', JSON.stringify(restoredCandle));
+      cookiePatch.isCandleLit = true;
+    }
+
+    const restoredRosary = preferences.activeRosary || preferences.lumenpax_active_rosary_v2;
+    if (restoredRosary && typeof restoredRosary === 'object' && !Array.isArray(restoredRosary)) {
+      safeSetItem('lumenpax_active_rosary_v2', JSON.stringify(restoredRosary));
+    }
+
+    const restoredNovena = preferences.activeNovena || preferences.lumenpax_active_novena_v2;
+    if (restoredNovena && typeof restoredNovena === 'object' && !Array.isArray(restoredNovena)) {
+      safeSetItem('lumenpax_active_novena_v2', JSON.stringify(restoredNovena));
+    }
+
+    // 6. Restaurar Recordatorios y limpiar clave huérfana v1 si existiera
+    const restoredReminders =
+      preferences.reminders || preferences.lumenpax_reminders || preferences.lumenpax_reminders_v1;
+    let remindersRestored = false;
+    if (Array.isArray(restoredReminders)) {
+      safeSetItem('lumenpax_reminders', JSON.stringify(restoredReminders));
+      safeRemoveItem('lumenpax_reminders_v1');
+      remindersRestored = true;
+    }
+
+    if (Object.keys(cookiePatch).length > 0) {
+      saveAltarCookie(cookiePatch);
+    }
+
+    // 7. Notificar a todos los componentes activos (Altar, Devocionario, Santoral, Recordatorios, Estado v2)
     window.dispatchEvent(new CustomEvent(ALTAR_RESTORED_EVENT, { detail: preferences }));
+
+    if (restoredPatron && restoredPatron.title) {
+      window.dispatchEvent(
+        new CustomEvent(ALTAR_DEVOTIONS_CHANGED_EVENT, {
+          detail: { type: 'patron', devotion: restoredPatron },
+        })
+      );
+    }
+    if (restoredMarian && restoredMarian.title) {
+      window.dispatchEvent(
+        new CustomEvent(ALTAR_DEVOTIONS_CHANGED_EVENT, {
+          detail: { type: 'marian', devotion: restoredMarian },
+        })
+      );
+    }
+    if ((!restoredPatron || !restoredPatron.title) && (!restoredMarian || !restoredMarian.title)) {
+      window.dispatchEvent(new CustomEvent(ALTAR_DEVOTIONS_CHANGED_EVENT));
+    }
+
+    if (remindersRestored) {
+      window.dispatchEvent(new CustomEvent('lumenpax_reminders_changed', { detail: restoredReminders }));
+    }
+    window.dispatchEvent(new CustomEvent(DEVOTIONAL_STATE_UPDATED_EVENT));
+    window.dispatchEvent(new Event('storage'));
   } catch (err) {
     console.error('[altarSync] Error aplicando preferencias restauradas:', err);
   }
 }
+
+/** Alias canónico para restauración de preferencias del Altar */
+export const restoreAltarPreferences = applyRestoredPreferences;
 
 /**
  * Guarda la llave en el llavero nativo del teléfono (iOS iCloud Keychain / Android Google Password Manager)

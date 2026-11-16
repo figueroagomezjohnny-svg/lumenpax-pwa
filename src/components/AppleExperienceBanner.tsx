@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { X, Share, SquarePlus, ChevronDown, ChevronUp, Compass, Link2, Check } from "lucide-react";
 import { isIOSDevice } from "@/lib/haptics";
+import { safeGetItem, safeSetItem } from "@/lib/safeStorage";
 
 interface AppleExperienceBannerProps {
   locale?: string;
@@ -256,23 +257,14 @@ export default function AppleExperienceBanner({ locale = "es" }: AppleExperience
 
   useEffect(() => {
     const id = setTimeout(() => {
-      let dismissed = false;
-      try {
-        dismissed = localStorage.getItem(DISMISS_KEY) === "true";
-      } catch {
-        // Modo Incógnito de Safari: se muestra sin persistencia
-      }
+      const dismissed = safeGetItem(DISMISS_KEY) === "true";
       setKind(dismissed ? "none" : detectBannerKind());
     }, 1200);
     return () => clearTimeout(id);
   }, []);
 
   const handleDismiss = () => {
-    try {
-      localStorage.setItem(DISMISS_KEY, "true");
-    } catch {
-      // Storage bloqueado
-    }
+    safeSetItem(DISMISS_KEY, "true");
     setKind("none");
   };
 
@@ -305,16 +297,18 @@ export default function AppleExperienceBanner({ locale = "es" }: AppleExperience
       <div
         role="region"
         aria-label={t.title}
-        className="fixed top-0 inset-x-0 z-[70] bg-[#F3EFE6] dark:bg-[#18181B] border-b border-[#D4AF37]/50 text-[#18181B] dark:text-[#F4F4F5] pt-[env(safe-area-inset-top)] shadow-md"
+        className="fixed top-0 inset-x-0 z-[70] bg-[#FDFBF7] dark:bg-[#18181B] border-b border-[#D6CFC2] dark:border-[#D4AF37]/30 text-[#111113] dark:text-[#F4F4F5] pt-[env(safe-area-inset-top)] shadow-md"
       >
-        <div className="max-w-3xl mx-auto flex items-start gap-3 px-4 py-2.5">
-          <Compass size={20} className="text-[#D4AF37] shrink-0 mt-0.5" />
-          <p className="flex-1 text-base leading-snug font-sans">{t.inapp}</p>
+        <div className="max-w-3xl mx-auto flex items-start justify-between gap-3 px-4 py-2.5">
+          <div className="flex items-start gap-3 flex-1 min-w-0">
+            <Compass size={20} className="text-[#78530D] dark:text-[#D4AF37] shrink-0 mt-0.5" />
+            <p className="flex-1 text-base leading-snug font-sans">{t.inapp}</p>
+          </div>
           <button
             type="button"
             onClick={handleDismiss}
             aria-label={t.close}
-            className="p-1.5 rounded-lg active:scale-95 transition-transform text-[#27272A] dark:text-[#D4D4D8]"
+            className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -329,22 +323,22 @@ export default function AppleExperienceBanner({ locale = "es" }: AppleExperience
       aria-label={t.title}
       className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-lg z-40 animate-in fade-in slide-in-from-bottom-3 duration-300"
     >
-      <div className="bg-[#F3EFE6]/98 dark:bg-[#18181B]/98 backdrop-blur-md border border-[#D4AF37]/40 shadow-[0_8px_32px_rgba(0,0,0,0.35)] rounded-2xl text-[#18181B] dark:text-[#F4F4F5]">
-        <div className="flex items-center gap-2 px-4 py-3">
+      <div className="bg-[#FDFBF7] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl rounded-2xl text-[#111113] dark:text-[#F4F4F5]">
+        <div className="flex items-center justify-between gap-3 w-full px-4 py-3">
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
             aria-expanded={expanded}
-            className="flex-1 flex items-center justify-between gap-2 text-left font-serif font-bold text-lg active:scale-95 transition-transform"
+            className="flex-1 flex items-center justify-between gap-2 text-left font-serif font-bold text-lg active:scale-95 transition-transform min-w-0"
           >
-            <span>{t.title}</span>
-            {expanded ? <ChevronDown size={18} className="text-[#D4AF37]" /> : <ChevronUp size={18} className="text-[#D4AF37]" />}
+            <span className="truncate">{t.title}</span>
+            {expanded ? <ChevronDown size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" /> : <ChevronUp size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />}
           </button>
           <button
             type="button"
             onClick={handleDismiss}
             aria-label={t.close}
-            className="p-1.5 rounded-lg active:scale-95 transition-transform text-[#27272A] dark:text-[#D4D4D8]"
+            className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -352,7 +346,7 @@ export default function AppleExperienceBanner({ locale = "es" }: AppleExperience
 
         {expanded && (
           <div className="px-4 pb-4 space-y-3">
-            <div role="tablist" className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-black/5 dark:bg-[#121214]">
+            <div role="tablist" className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
               {(["phone", "mac"] as const).map((k) => (
                 <button
                   key={k}
@@ -361,7 +355,7 @@ export default function AppleExperienceBanner({ locale = "es" }: AppleExperience
                   aria-selected={tab === k}
                   onClick={() => setTab(k)}
                   className={`py-2 rounded-lg text-base font-semibold active:scale-95 transition-transform ${
-                    tab === k ? "bg-[#D4AF37] text-[#121214]" : "text-[#27272A] dark:text-[#D4D4D8]"
+                    tab === k ? "bg-[#D4AF37] text-[#111113]" : "text-[#4A463F] dark:text-[#D4D4D8]"
                   }`}
                 >
                   {k === "phone" ? t.tabPhone : t.tabMac}
@@ -372,25 +366,25 @@ export default function AppleExperienceBanner({ locale = "es" }: AppleExperience
             {tab === "phone" ? (
               <ol className="space-y-2 text-base">
                 <li className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/50 flex items-center justify-center shrink-0">
-                    <Share size={18} className="text-[#78540B] dark:text-[#D4AF37]" />
+                  <span className="w-9 h-9 rounded-xl bg-[#D4AF37]/20 border border-[#78530D]/40 dark:border-[#D4AF37]/50 flex items-center justify-center shrink-0">
+                    <Share size={18} className="text-[#78530D] dark:text-[#D4AF37]" />
                   </span>
                   <span>1. {t.step1} [↑]</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <span className="w-9 h-9 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/50 flex items-center justify-center shrink-0">
-                    <SquarePlus size={18} className="text-[#78540B] dark:text-[#D4AF37]" />
+                  <span className="w-9 h-9 rounded-xl bg-[#D4AF37]/20 border border-[#78530D]/40 dark:border-[#D4AF37]/50 flex items-center justify-center shrink-0">
+                    <SquarePlus size={18} className="text-[#78530D] dark:text-[#D4AF37]" />
                   </span>
                   <span>2. {t.step2} [+]</span>
                 </li>
               </ol>
             ) : (
               <div className="space-y-3">
-                <p className="text-base leading-relaxed">{t.macText}</p>
+                <p className="text-base leading-relaxed text-[#4A463F] dark:text-[#D4D4D8]">{t.macText}</p>
                 <button
                   type="button"
                   onClick={handleShareLink}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#D4AF37] text-[#121214] font-bold text-base active:scale-95 transition-transform"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold text-base active:scale-95 transition-transform cursor-pointer"
                 >
                   {copied ? <Check size={18} /> : <Link2 size={18} />}
                   <span>{copied ? t.copied : t.macBtn}</span>

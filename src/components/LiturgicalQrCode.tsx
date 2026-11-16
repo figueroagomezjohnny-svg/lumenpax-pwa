@@ -65,7 +65,7 @@ export default function LiturgicalQrCode({
   if (!value) return null;
 
   return (
-    <div className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[#EAE4D7] dark:bg-[#121214] border border-[#D4AF37]/35 shadow-inner space-y-3">
+    <div className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 shadow-inner space-y-3 w-full max-w-full">
       {/* Contenedor blanco nítido para máximo contraste de escaneo en cámaras de smartphones */}
       <div className="p-3 bg-white rounded-xl shadow-lg border border-[#D4AF37]/50 flex items-center justify-center">
         {svgContent ? (
@@ -75,25 +75,25 @@ export default function LiturgicalQrCode({
           />
         ) : (
           <div className="w-40 h-40 flex flex-col items-center justify-center text-[#3F3F46] gap-1.5">
-            <QrIcon size={28} className="text-[#78530D] animate-pulse" />
+            <QrIcon size={28} className="text-[#78530D] animate-pulse" aria-hidden="true" />
             <span className="text-xs uppercase tracking-wider font-semibold">Generando QR...</span>
           </div>
         )}
       </div>
 
-      <div className="text-center space-y-1">
-        <p className="text-xs text-[#111113] dark:text-[#E4E4E7] font-sans flex items-center justify-center gap-1.5 font-medium">
-          <QrIcon size={13} className="text-[#78530D] dark:text-[#E5C158]" />
-          <span>{label}</span>
+      <div className="text-center space-y-1 w-full min-w-0">
+        <p className="text-xs text-[#111113] dark:text-[#F4F4F5] font-sans flex items-center justify-center gap-1.5 font-medium">
+          <QrIcon size={13} className="text-[#78530D] dark:text-[#E5C158] shrink-0" aria-hidden="true" />
+          <span className="break-words">{label}</span>
         </p>
 
         <button
           type="button"
           onClick={handleCopyValue}
-          className="text-xs font-mono text-[#78530D] dark:text-[#E5C158] hover:underline flex items-center justify-center gap-1 mx-auto cursor-pointer font-bold"
+          className="text-xs font-mono text-[#78530D] dark:text-[#E5C158] hover:underline flex items-center justify-center gap-1 mx-auto cursor-pointer font-bold max-w-full break-all"
         >
-          {copied ? <Check size={12} /> : <Copy size={12} />}
-          <span>{copied ? "Llave copiada" : value}</span>
+          {copied ? <Check size={12} className="shrink-0" aria-hidden="true" /> : <Copy size={12} className="shrink-0" aria-hidden="true" />}
+          <span className="break-all">{copied ? "Llave copiada" : value}</span>
         </button>
       </div>
     </div>

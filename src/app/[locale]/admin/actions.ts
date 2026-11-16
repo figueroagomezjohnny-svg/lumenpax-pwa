@@ -6,11 +6,7 @@ import {
   authenticateAdminAttempt,
   clearAdminSessionCookie,
 } from '@/lib/adminAuth';
-import {
-  generateLumenKey,
-  generateParishKey,
-  UNLIMITED_KEYS,
-} from '@/lib/custodyKeys';
+import { generateLumenKey, generateParishKey } from '@/lib/custodyKeys';
 import { sanitizeText } from '@/lib/security';
 
 /**
@@ -145,8 +141,8 @@ export async function upsertGlobalCauseAction(input: GlobalCauseInput) {
         .from('intentions')
         .insert({
           ...payload,
-          prayers_count: 1,
-          candles_count: 1,
+          prayers_count: 0,
+          candles_count: 0,
         })
         .select()
         .single();
@@ -261,77 +257,27 @@ export async function incrementIntentionPrayersAction(id: string, amount: number
 }
 
 // =========================================================================
-// ESTACIÓN 3: EMISOR DE LLAVES (SACERDOTES Y CUSTODIOS)
+// ESTACIÓN 3: EMISOR DE LLAVES (CUSTODIO FAMILIAR, KIT VIGILIA, PASTORAL)
 // =========================================================================
 
 export interface GeneratedKeyResult {
   key: string;
-  role: 'parish' | 'custodian';
+  role: 'custodian' | 'vigil' | 'parish';
   max_keys: number;
   emailTemplate: string;
 }
 
-/**
- * Server Action para emitir una Llave Parroquial (Sacerdotes - 50 llaves).
- * Formato: PARROQ-XXXX-XXXX, role: 'parish', max_keys: 50.
- */
-export async function generateParishKeyAction() {
-  const isAuthorized = await verifyAdminSession();
-  if (!isAuthorized) {
-    return { success: false, error: 'Acceso no autorizado al búnker administrativo.' };
-  }
+const KEY_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
-  try {
-    const key = generateParishKey();
-
-    const { error } = await supabaseAdmin
-      .from('custodians')
-      .insert({
-        restoration_key: key,
-        role: 'parish',
-        max_keys: UNLIMITED_KEYS,
-        redeemed_keys: 0,
-        is_active: true,
-      });
-
-    if (error) {
-      console.error('[Admin] Error insertando llave parroquial:', error);
-      return { success: false, error: 'Error al registrar la llave parroquial en la base de datos' };
-    }
-
-    const emailTemplate = `Estimado Padre / Hermano en Cristo:
-
-Con alegría y gratitud por su ministerio sacerdotal y parroquial, le hacemos entrega de su Llave de Acceso Parroquial para LumenPax:
-
-LLAVE PARROQUIAL: ${key}
-Privilegio: Ministerio Sacerdotal & Parroquias (Invitaciones Fraternas Ilimitadas y Kit de Cartelera QR)
-
-Instrucciones para activar su Altar Parroquial:
-1. Ingrese desde su dispositivo a: https://www.lumenpax.org/es/ajustes
-2. En la sección «Restaurar mi Altar», introduzca su llave: ${key}
-3. Su Altar quedará respaldado anónimamente y dispondrá de invitaciones ilimitadas y afiches con código QR para bendecir a feligreses y enfermos de su comunidad.
-
-En comunión fraterna de oraciones,
-Equipo de Custodios de LumenPax
-buzon@lumenpax.org`;
-
-    return {
-      success: true,
-      key,
-      role: 'parish' as const,
-      max_keys: UNLIMITED_KEYS,
-      emailTemplate,
-    };
-  } catch (err: unknown) {
-    console.error('[Admin] Excepción en generateParishKeyAction:', err);
-    return { success: false, error: 'Error inesperado al emitir la llave parroquial' };
-  }
+function generatePrefixedAdminKey(prefix: 'VIGIL'): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  const chars = Array.from(bytes, (b) => KEY_ALPHABET[b % KEY_ALPHABET.length]).join('');
+  return `${prefix}-${chars.slice(0, 4)}-${chars.slice(4)}`;
 }
 
 /**
- * Server Action para emitir una Llave de Custodio Titular (Plan Único: 15 llaves de acompañamiento).
- * Reservado para cortesía o mecenazgo especial (los custodios regulares se aprueban automáticamente vía Webhook).
- * Formato: LUMEN-XXXX-XXXX, role: 'custodian', max_keys: 15.
+ * Server Action para emitir una Llave de Custodio Familiar (cortesía / soporte manual).
+ * Formato: LUMEN-XXXX-XXXX, role: 'custodian', max_keys: 10.
  */
 export async function generateCustodianKeyAction() {
   const isAuthorized = await verifyAdminSession();
@@ -347,42 +293,158 @@ export async function generateCustodianKeyAction() {
       .insert({
         restoration_key: key,
         role: 'custodian',
-        max_keys: UNLIMITED_KEYS,
+        max_keys: 10,
         redeemed_keys: 0,
         is_active: true,
       });
 
     if (error) {
       console.error('[Admin] Error insertando llave de custodio:', error);
-      return { success: false, error: 'Error al registrar la llave de custodio' };
+      return { success: false, error: 'Error al registrar la llave de Custodio Familiar' };
     }
 
-    const emailTemplate = `Paz y Bien, querido hermano/a en la fe:
+    const emailTemplate = `Paz y Bien:
 
-Agradecemos de corazón su generoso sostenimiento al santuario virtual y al Fondo Fraterno. Ponemos en sus manos su Llave de Custodio:
+Con gratitud por su cercanía y sostenimiento a LumenPax, ponemos en sus manos su llave de Custodio Familiar:
 
-LLAVE DE CUSTODIO: ${key}
-Privilegio: Custodio de Honor (Invitaciones Fraternas Ilimitadas)
+LLAVE DE CUSTODIO FAMILIAR: ${key}
+Modalidad: Custodio Familiar (Audio Coral Offline ilimitado, Lámpara Continua, Arte Sacro 300 DPI y 10 Llaves Fraternas sin registro para familiares)
 
 Instrucciones de activación:
-1. Ingrese a https://www.lumenpax.org/es/ajustes
+1. Ingrese desde su dispositivo a: https://www.lumenpax.org/es/ajustes
 2. En la sección «Restaurar mi Altar», introduzca su llave: ${key}
-3. Su Altar quedará respaldado y podrá crear Círculos Cerrados de Oración y compartir invitaciones sin límites con sus seres queridos.
+3. Su acceso quedará activo y podrá compartir hasta 10 Llaves Fraternas sin registro con sus familiares.
 
-En comunión de oraciones,
-Equipo de Custodios de LumenPax
+En comunión fraterna de oraciones,
+Equipo de Custodia de LumenPax
 buzon@lumenpax.org`;
 
     return {
       success: true,
       key,
       role: 'custodian' as const,
-      max_keys: UNLIMITED_KEYS,
+      max_keys: 10,
       emailTemplate,
     };
   } catch (err: unknown) {
     console.error('[Admin] Excepción en generateCustodianKeyAction:', err);
-    return { success: false, error: 'Error inesperado al emitir la llave de custodio' };
+    return { success: false, error: 'Error inesperado al emitir la llave de Custodio Familiar' };
+  }
+}
+
+/**
+ * Server Action para emitir una Llave de Kit de Vigilia 30 días (cortesía / soporte manual).
+ * Formato: VIGIL-XXXX-XXXX, role: 'vigil', max_keys: 0, valid_until: +30 días.
+ */
+export async function generateVigilKeyAction() {
+  const isAuthorized = await verifyAdminSession();
+  if (!isAuthorized) {
+    return { success: false, error: 'Acceso no autorizado al búnker administrativo.' };
+  }
+
+  try {
+    const key = generatePrefixedAdminKey('VIGIL');
+    const validUntil = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+
+    const { error } = await supabaseAdmin
+      .from('custodians')
+      .insert({
+        restoration_key: key,
+        role: 'vigil',
+        max_keys: 0,
+        redeemed_keys: 0,
+        is_active: true,
+        valid_until: validUntil,
+      });
+
+    if (error) {
+      console.error('[Admin] Error insertando llave de Kit de Vigilia:', error);
+      return { success: false, error: 'Error al registrar la llave del Kit de Vigilia en la base de datos' };
+    }
+
+    const emailTemplate = `Paz y Bien:
+
+Ponemos en sus manos su llave de acceso al Kit de Vigilia de 30 días en LumenPax para acompañar en oración a su familia y seres queridos:
+
+LLAVE KIT DE VIGILIA (30 DÍAS): ${key}
+Modalidad: Kit de Vigilia 30 días (Sala Privada familiar sin registro + Recordatorio Litúrgico 300 DPI con código QR vivo)
+
+Instrucciones de activación:
+1. Ingrese desde su dispositivo a: https://www.lumenpax.org/es/ajustes
+2. En la sección «Restaurar mi Altar», introduzca su llave: ${key}
+3. Su Sala Privada familiar y el Recordatorio Litúrgico 300 DPI con código QR vivo quedarán habilitados durante 30 días sin necesidad de registro previo para sus familiares.
+
+En comunión fraterna de oraciones,
+Equipo de Custodia de LumenPax
+buzon@lumenpax.org`;
+
+    return {
+      success: true,
+      key,
+      role: 'vigil' as const,
+      max_keys: 0,
+      emailTemplate,
+    };
+  } catch (err: unknown) {
+    console.error('[Admin] Excepción en generateVigilKeyAction:', err);
+    return { success: false, error: 'Error inesperado al emitir la llave del Kit de Vigilia' };
+  }
+}
+
+/**
+ * Server Action para emitir una Llave de Ministerio Pastoral Sacerdotal Gratuito.
+ * Formato: PARROQ-XXXX-XXXX, role: 'parish', max_keys: 50 + Kit QR Parroquial.
+ */
+export async function generateParishKeyAction() {
+  const isAuthorized = await verifyAdminSession();
+  if (!isAuthorized) {
+    return { success: false, error: 'Acceso no autorizado al búnker administrativo.' };
+  }
+
+  try {
+    const key = generateParishKey();
+
+    const { error } = await supabaseAdmin
+      .from('custodians')
+      .insert({
+        restoration_key: key,
+        role: 'parish',
+        max_keys: 50,
+        redeemed_keys: 0,
+        is_active: true,
+      });
+
+    if (error) {
+      console.error('[Admin] Error insertando llave pastoral:', error);
+      return { success: false, error: 'Error al registrar la llave pastoral en la base de datos' };
+    }
+
+    const emailTemplate = `Estimado Padre / Hermano en Cristo:
+
+Con gratitud por su ministerio sacerdotal y servicio parroquial, le hacemos entrega de su llave del Ministerio Pastoral Sacerdotal Gratuito en LumenPax:
+
+LLAVE PASTORAL: ${key}
+Modalidad: Ministerio Pastoral Sacerdotal Gratuito (50 llaves de acompañamiento + Kit QR Parroquial, gestionado vía buzon@lumenpax.org)
+
+Instrucciones para activar su Altar Parroquial:
+1. Ingrese desde su dispositivo a: https://www.lumenpax.org/es/ajustes
+2. En la sección «Restaurar mi Altar», introduzca su llave: ${key}
+3. Dispondrá de 50 llaves de acompañamiento y del Kit QR Parroquial para bendecir y acompañar a los feligreses y enfermos de su comunidad.
+
+En comunión fraterna de oraciones,
+Equipo de Custodia de LumenPax
+buzon@lumenpax.org`;
+
+    return {
+      success: true,
+      key,
+      role: 'parish' as const,
+      max_keys: 50,
+      emailTemplate,
+    };
+  } catch (err: unknown) {
+    console.error('[Admin] Excepción en generateParishKeyAction:', err);
+    return { success: false, error: 'Error inesperado al emitir la llave pastoral' };
   }
 }
 
@@ -397,10 +459,9 @@ export interface TelemetryData {
   pastoralCustodians: number;
   dailyMetrics: Array<{
     date: string;
-    candles_lit?: number;
-    prayers_said?: number;
-    intentions_created?: number;
-    unique_visitors?: number;
+    country_code?: string;
+    active_candles_count?: number;
+    prayers_joined_count?: number;
   }>;
   countryDistribution: Record<string, number>;
 }
@@ -447,24 +508,34 @@ export async function getAdminTelemetryAction(): Promise<{
     const pastoralCustodians =
       custodiansData?.filter((c) => c.role === 'parish' || c.role === 'pastoral').length || 0;
 
-    // 4. Métricas diarias (últimas 30)
+    // 4. Métricas diarias reales (últimos 90 registros para distribución por país)
     const { data: dailyMetricsData } = await supabaseAdmin
       .from('daily_metrics')
-      .select('*')
+      .select('date, country_code, active_candles_count, prayers_joined_count')
       .order('date', { ascending: false })
-      .limit(30);
+      .limit(90);
 
-    // 5. Distribución por países estimada
-    const countryDistribution: Record<string, number> = {
-      ES: 28,
-      MX: 24,
-      CO: 14,
-      BR: 12,
-      US: 9,
-      IT: 5,
-      PL: 4,
-      FR: 4,
-    };
+    // 5. Distribución real por países calculada desde daily_metrics (0 números ficticios)
+    const countryTotals: Record<string, number> = {};
+    for (const row of dailyMetricsData || []) {
+      const code = typeof row.country_code === 'string' ? row.country_code.trim().toUpperCase() : '';
+      if (!code || code === 'GLOBAL') continue;
+      const weight = (Number(row.active_candles_count) || 0) + (Number(row.prayers_joined_count) || 0);
+      if (weight > 0) {
+        countryTotals[code] = (countryTotals[code] || 0) + weight;
+      }
+    }
+
+    const totalCountryWeight = Object.values(countryTotals).reduce((sum, val) => sum + val, 0);
+    const countryDistribution: Record<string, number> = {};
+    if (totalCountryWeight > 0) {
+      const sorted = Object.entries(countryTotals)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8);
+      for (const [code, weight] of sorted) {
+        countryDistribution[code] = Math.round((weight / totalCountryWeight) * 100);
+      }
+    }
 
     return {
       success: true,
@@ -473,7 +544,7 @@ export async function getAdminTelemetryAction(): Promise<{
         totalPrayers,
         activeCustodians,
         pastoralCustodians,
-        dailyMetrics: dailyMetricsData || [],
+        dailyMetrics: (dailyMetricsData || []).slice(0, 30),
         countryDistribution,
       },
     };
@@ -517,10 +588,10 @@ export async function resetAdminTelemetryAction(): Promise<{
       console.error('[Admin] Error reseteando candles:', cErr);
     }
 
-    // 3. Resetear el contador de oraciones en las intenciones
+    // 3. Resetear los contadores de oraciones y cirios en las intenciones
     const { error: intErr } = await supabaseAdmin
       .from('intentions')
-      .update({ prayers_count: 0 })
+      .update({ prayers_count: 0, candles_count: 0 })
       .neq('id', '00000000-0000-0000-0000-000000000000');
 
     if (intErr) {

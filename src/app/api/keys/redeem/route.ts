@@ -3,6 +3,7 @@ import {
   supabaseAdmin,
   findSharedKey,
   generateInvitationKey,
+  getKeyPrefix,
   normalizeKey,
 } from '@/lib/custodyKeys';
 import { checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rateLimit';
@@ -107,7 +108,8 @@ export async function POST(request: Request) {
     // ══════════════════════════════════════════════════════════════
     // CASO 2: INVITACIÓN FRATERNA INDIVIDUAL / PARROQUIAL (LP- / PARROQ-)
     // ══════════════════════════════════════════════════════════════
-    if ((!key.startsWith('LP-') && !key.startsWith('PARROQ-')) || !isValidKeyFormat(key)) {
+    const prefix = getKeyPrefix(key);
+    if ((prefix !== 'LP-' && prefix !== 'PARROQ-') || !isValidKeyFormat(key)) {
       return NextResponse.json({ ok: false, error: 'Formato de invitación inválido.' }, { status: 400 });
     }
 

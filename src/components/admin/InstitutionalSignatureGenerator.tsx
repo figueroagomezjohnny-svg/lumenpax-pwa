@@ -2,13 +2,9 @@
 
 import React, { useState, useMemo } from "react";
 import { 
-  Mail, 
   Copy, 
   Check, 
   Flame, 
-  ExternalLink, 
-  Sparkles,
-  Church,
   Globe
 } from "lucide-react";
 import { SUPPORTED_LOCALES, LOCALE_NAMES, LOCALE_FLAGS, type SupportedLocale } from "@/i18n";

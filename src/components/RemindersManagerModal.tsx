@@ -66,22 +66,24 @@ export default function RemindersManagerModal({
     <div
       className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
     >
       <div
-        className="w-full max-w-xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#18181B] dark:text-[#F4F4F5] rounded-3xl p-5 sm:p-6 border border-[#D4AF37]/40 shadow-2xl relative overflow-hidden flex flex-col max-h-[88vh] animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200"
+        className="w-full max-w-xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-5 sm:p-6 border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl relative overflow-hidden flex flex-col max-h-[88vh] animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera */}
-        <div className="flex items-center justify-between pb-4 border-b border-black/10 dark:border-white/10 relative z-10">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#78540B] dark:text-[#D4AF37]">
+        <div className="flex items-start justify-between gap-3 w-full pb-4 border-b border-[#D6CFC2] dark:border-zinc-800 relative z-10">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-10 h-10 rounded-2xl bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] shrink-0">
               <Bell size={20} />
             </div>
-            <div>
-              <h2 className="font-serif text-lg sm:text-xl font-bold text-[#18181B] dark:text-[#F4F4F5]">
+            <div className="min-w-0">
+              <h2 className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5]">
                 {rDict.rule_title || "Mi Regla de Oración"}
               </h2>
-              <p className="text-sm text-[#27272A] dark:text-[#D4D4D8] font-serif">
+              <p className="text-sm text-[#4A463F] dark:text-[#D4D4D8] font-serif">
                 {rDict.rule_subtitle || "Configura tus avisos de la mañana, compromisos activos y oración de la noche."}
               </p>
             </div>
@@ -89,7 +91,7 @@ export default function RemindersManagerModal({
           <button
             type="button"
             onClick={onClose}
-            className="w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
+            className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
             aria-label={aDict.close_dialog || "Cerrar"}
           >
             <X size={18} />
@@ -103,8 +105,8 @@ export default function RemindersManagerModal({
 
         {/* Aviso de iPhone */}
         {isIPhoneBrowser && (
-          <div className="p-2.5 rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/25 text-xs font-serif text-[#27272A] dark:text-[#D4D4D8] flex items-start gap-2 mb-3">
-            <Smartphone size={14} className="text-[#D4AF37] shrink-0 mt-0.5" />
+          <div className="p-2.5 rounded-xl bg-[#D4AF37]/10 border border-[#78530D]/25 dark:border-[#D4AF37]/25 text-xs font-serif text-[#4A463F] dark:text-[#D4D4D8] flex items-start gap-2 mb-3">
+            <Smartphone size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0 mt-0.5" />
             <span>
               {rDict.iphone_notice || "En iPhone (Safari): para recibir alertas con pantalla bloqueada, agrega LumenPax a tu pantalla de inicio desde el botón Compartir."}
             </span>
@@ -112,20 +114,20 @@ export default function RemindersManagerModal({
         )}
 
         {/* Pie: Probar notificación */}
-        <div className="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-[#D6CFC2] dark:border-zinc-800 flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleTestNotification}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-sm font-serif font-medium text-[#18181B] dark:text-[#F4F4F5] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 text-sm font-serif font-medium transition-colors cursor-pointer"
           >
-            <Volume2 size={15} className="text-[#D4AF37]" />
+            <Volume2 size={15} className="shrink-0" />
             <span>{testSent ? (rDict.test_sent || "¡Aviso enviado!") : (rDict.test_notification || "Probar aviso")}</span>
           </button>
 
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 rounded-xl bg-[#D4AF37] text-black font-bold text-xs uppercase tracking-wider transition-transform active:scale-95 cursor-pointer inline-flex items-center justify-center text-center"
+            className="px-5 py-2 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold text-xs uppercase tracking-wider transition-transform active:scale-95 cursor-pointer inline-flex items-center justify-center text-center"
           >
             {rDict.ready_btn || dict?.Saints?.back || "Listo"}
           </button>

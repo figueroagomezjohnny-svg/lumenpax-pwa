@@ -24,6 +24,7 @@ import {
 } from "@/lib/devocionario";
 import { triggerSilentPreferencesBackup } from "@/lib/altarSync";
 import { schedulePatronFeastReminders } from "@/lib/PrayerReminders";
+import { safeGetItem, safeSetItem } from "@/lib/safeStorage";
 
 interface OnboardingProps {
   locale: string;
@@ -898,8 +899,8 @@ export default function Onboarding({
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
-      const existingP = localStorage.getItem('patron_saint');
-      const existingM = localStorage.getItem('marian_devotion');
+      const existingP = safeGetItem('patron_saint');
+      const existingM = safeGetItem('marian_devotion');
       let pTitle: string | null = null;
       let mTitle: string | null = null;
       if (existingP) {
@@ -963,12 +964,12 @@ export default function Onboarding({
 
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem("lumenpax_user_name", finalName);
-        localStorage.setItem("user_name", finalName);
-        localStorage.setItem("patron_saint", JSON.stringify(patronData));
-        localStorage.setItem("marian_devotion", JSON.stringify(marianData));
-        localStorage.setItem("lumenpax_onboarding_completed", "true");
-        localStorage.setItem("lastFreeAccessNoticeTimestamp", String(Date.now()));
+        safeSetItem("lumenpax_user_name", finalName);
+        safeSetItem("user_name", finalName);
+        safeSetItem("patron_saint", JSON.stringify(patronData));
+        safeSetItem("marian_devotion", JSON.stringify(marianData));
+        safeSetItem("lumenpax_onboarding_completed", "true");
+        safeSetItem("lastFreeAccessNoticeTimestamp", String(Date.now()));
         schedulePatronFeastReminders(initialSaints, locale);
       } catch {}
       triggerSilentPreferencesBackup(500);
@@ -1028,18 +1029,22 @@ export default function Onboarding({
   const displayTotalSteps = Math.max(step, totalSteps);
 
   return (
-    <div className="fixed inset-0 z-[150] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-in fade-in duration-300">
-      <div className="relative w-full max-w-lg bg-[#18181B] border border-[#D4AF37]/35 rounded-3xl shadow-[0_0_50px_rgba(212,175,55,0.18)] p-6 sm:p-8 flex flex-col justify-between max-h-[92vh] overflow-y-auto text-[#F4F4F5]">
+    <div
+      className="fixed inset-0 z-[150] flex items-center justify-center bg-black/85 backdrop-blur-md p-4 animate-in fade-in duration-300"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div className="relative w-full max-w-lg bg-[#FDFBF7] dark:bg-[#18181B] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl shadow-2xl p-6 sm:p-8 flex flex-col justify-between max-h-[92vh] overflow-y-auto text-[#111113] dark:text-[#F4F4F5]">
         
         {/* Cabecera / Indicador de Paso con separación perfecta entre punto y texto */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-6 gap-3">
+        <div className="flex items-center justify-between border-b border-[#D6CFC2] dark:border-zinc-800 pb-3 mb-6 gap-3 w-full">
           <div className="flex items-center gap-2 shrink-0">
             <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] animate-pulse shrink-0" />
-            <span className="text-xs font-serif uppercase tracking-widest text-[#D4AF37] font-bold whitespace-nowrap">
+            <span className="text-xs font-serif uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-bold whitespace-nowrap">
               LumenPax Sanctum
             </span>
           </div>
-          <span className="text-xs font-mono text-[#E4E4E7] shrink-0">
+          <span className="text-xs font-mono text-[#4A463F] dark:text-[#D4D4D8] shrink-0 lining-nums tabular-nums">
             {texts.step_indicator
               .replace("{current}", String(step))
               .replace("{total}", String(displayTotalSteps))}
@@ -1050,25 +1055,25 @@ export default function Onboarding({
         {step === 1 && (
           <div className="flex flex-col gap-5 animate-in fade-in slide-in-from-right-4 duration-200">
             <div className="text-center">
-              <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#D4AF37]/15 border border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37]">
+              <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/40 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37]">
                 <Shield size={28} />
               </div>
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#D4AF37]">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#78530D] dark:text-[#E5C158]">
                 {texts.welcome_title}
               </h2>
-              <div className="inline-flex items-center justify-center text-center gap-1.5 px-3 py-1 mt-2 rounded-full bg-white/5 border border-white/10 text-xs text-[#E4E4E7] font-sans">
-                <Shield size={12} className="text-[#D4AF37] shrink-0" />
+              <div className="inline-flex items-center justify-center text-center gap-1.5 px-3 py-1 mt-2 rounded-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 text-xs text-[#4A463F] dark:text-[#D4D4D8] font-sans">
+                <Shield size={12} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                 <span>{texts.privacy_badge}</span>
               </div>
             </div>
 
-            <p className="text-base font-serif leading-relaxed text-[#D4D4D8] text-center bg-white/5 border border-white/10 p-4 rounded-2xl shadow-inner">
+            <p className="text-base font-serif leading-relaxed text-[#4A463F] dark:text-[#D4D4D8] text-center bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 p-4 rounded-2xl shadow-inner">
               &quot;{texts.privacy_notice}&quot;
             </p>
 
             {/* Aviso Fraterno de Lanzamiento: Edición Fundacional de Acceso Libre */}
-            <div className="p-4 rounded-2xl bg-[#D4AF37]/10 border border-[#D4AF37]/40 text-left space-y-1.5">
-              <div className="flex items-center gap-2 text-[#D4AF37] font-serif font-bold text-base">
+            <div className="p-4 rounded-2xl bg-[#D4AF37]/10 border border-[#78530D]/30 dark:border-[#D4AF37]/40 text-left space-y-1.5">
+              <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-base">
                 <Flame size={16} className="shrink-0" />
                 <span>
                   {locale === 'en'
@@ -1102,7 +1107,7 @@ export default function Onboarding({
                     : 'Edición Fundacional de Acceso Libre'}
                 </span>
               </div>
-              <p className="text-base text-[#F4F4F5] font-serif leading-relaxed">
+              <p className="text-base text-[#111113] dark:text-[#F4F4F5] font-serif leading-relaxed">
                 {locale === 'en'
                   ? 'To accompany your prayer life in this time of grace, all contemplative tools of LumenPax (continuous active-screen Choral Audio, Perpetual Candle, and Sacred Downloads) are completely open and free for you until December 31. Starting in January, you may choose to sustain this work as a Custodian.'
                   : locale === 'pt'
@@ -1136,7 +1141,7 @@ export default function Onboarding({
             </div>
 
             <div className="flex flex-col gap-2 mt-2">
-              <label htmlFor="onboarding-user-name" className="text-xs uppercase tracking-wider font-bold text-[#D4AF37] font-serif">
+              <label htmlFor="onboarding-user-name" className="text-xs uppercase tracking-wider font-bold text-[#78530D] dark:text-[#E5C158] font-serif">
                 {texts.name_label}
               </label>
               <input
@@ -1145,7 +1150,7 @@ export default function Onboarding({
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
                 placeholder={texts.name_placeholder}
-                className="w-full bg-[#27272A] border border-[#D4AF37]/40 rounded-xl px-4 py-3.5 text-base text-[#F4F4F5] placeholder:text-zinc-500 outline-none focus:ring-2 focus:ring-[#D4AF37] transition-all font-serif"
+                className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl px-4 py-3.5 text-base text-[#111113] dark:text-[#F4F4F5] placeholder:text-[#5A5449] dark:placeholder:text-zinc-400 outline-none focus:ring-2 focus:ring-[#D4AF37] transition-all font-serif"
                 autoFocus
               />
             </div>
@@ -1153,7 +1158,7 @@ export default function Onboarding({
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="mt-4 w-full bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 font-bold py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+              className="mt-4 w-full bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg cursor-pointer"
             >
               <span>{texts.step1_btn}</span>
               <ChevronRight size={18} />
@@ -1165,17 +1170,17 @@ export default function Onboarding({
         {step === 2 && (
           <div className="flex flex-col gap-5 animate-in fade-in slide-in-from-right-4 duration-200">
             <div className="text-center">
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#D4AF37]">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#78530D] dark:text-[#E5C158]">
                 {texts.devotion_title}
               </h2>
-              <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1 font-serif leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4A463F] dark:text-[#D4D4D8] mt-1 font-serif leading-relaxed">
                 {texts.devotion_subtitle}
               </p>
             </div>
 
             {/* Selector 1: Santo Patrono */}
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="onboarding-patron" className="text-xs uppercase tracking-wider font-bold text-zinc-300 font-serif flex items-center gap-1.5">
+              <label htmlFor="onboarding-patron" className="text-xs uppercase tracking-wider font-bold text-[#4A463F] dark:text-zinc-300 font-serif flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                 {texts.patron_label}
               </label>
@@ -1183,14 +1188,14 @@ export default function Onboarding({
                 id="onboarding-patron"
                 value={patron}
                 onChange={(e) => setPatron(e.target.value)}
-                className="w-full bg-[#27272A] border border-white/15 focus:border-[#D4AF37] rounded-xl px-3.5 py-3 text-sm text-[#F4F4F5] outline-none font-serif cursor-pointer"
+                className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 focus:border-[#D4AF37] rounded-xl px-3.5 py-3 text-sm text-[#111113] dark:text-[#F4F4F5] outline-none font-serif cursor-pointer"
               >
                 {DEFAULT_PATRONS.map(p => (
-                  <option key={p} value={p} className="bg-[#27272A] text-white">
+                  <option key={p} value={p} className="bg-[#FDFBF7] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5]">
                     {p}
                   </option>
                 ))}
-                <option value="custom" className="bg-[#27272A] text-[#D4AF37]">
+                <option value="custom" className="bg-[#FDFBF7] dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158]">
                   + {texts.custom_choice}
                 </option>
               </select>
@@ -1200,14 +1205,14 @@ export default function Onboarding({
                   value={customPatron}
                   onChange={(e) => setCustomPatron(e.target.value)}
                   placeholder="Nombre de tu Santo Patrono..."
-                  className="w-full bg-[#27272A] border border-[#D4AF37]/50 rounded-xl px-3 py-2 text-sm text-[#F4F4F5] mt-1 outline-none"
+                  className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 focus:border-[#D4AF37] rounded-xl px-3 py-2 text-sm text-[#111113] dark:text-[#F4F4F5] mt-1 outline-none"
                 />
               )}
             </div>
 
             {/* Selector 2: Advocación Mariana */}
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="onboarding-marian" className="text-xs uppercase tracking-wider font-bold text-zinc-300 font-serif flex items-center gap-1.5">
+              <label htmlFor="onboarding-marian" className="text-xs uppercase tracking-wider font-bold text-[#4A463F] dark:text-zinc-300 font-serif flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                 {texts.marian_label}
               </label>
@@ -1215,14 +1220,14 @@ export default function Onboarding({
                 id="onboarding-marian"
                 value={marian}
                 onChange={(e) => setMarian(e.target.value)}
-                className="w-full bg-[#27272A] border border-white/15 focus:border-[#D4AF37] rounded-xl px-3.5 py-3 text-sm text-[#F4F4F5] outline-none font-serif cursor-pointer"
+                className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 focus:border-[#D4AF37] rounded-xl px-3.5 py-3 text-sm text-[#111113] dark:text-[#F4F4F5] outline-none font-serif cursor-pointer"
               >
                 {DEFAULT_MARIAN.map(m => (
-                  <option key={m} value={m} className="bg-[#27272A] text-white">
+                  <option key={m} value={m} className="bg-[#FDFBF7] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5]">
                     {m}
                   </option>
                 ))}
-                <option value="custom" className="bg-[#27272A] text-[#D4AF37]">
+                <option value="custom" className="bg-[#FDFBF7] dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158]">
                   + {texts.custom_choice}
                 </option>
               </select>
@@ -1232,34 +1237,34 @@ export default function Onboarding({
                   value={customMarian}
                   onChange={(e) => setCustomMarian(e.target.value)}
                   placeholder="Nombre de la Advocación Mariana..."
-                  className="w-full bg-[#27272A] border border-[#D4AF37]/50 rounded-xl px-3 py-2 text-sm text-[#F4F4F5] mt-1 outline-none"
+                  className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 focus:border-[#D4AF37] rounded-xl px-3 py-2 text-sm text-[#111113] dark:text-[#F4F4F5] mt-1 outline-none"
                 />
               )}
             </div>
 
             {/* Previsualización del Tríptico */}
-            <div className="bg-black/30 border border-white/5 rounded-2xl p-3 flex items-center justify-around text-center mt-1 gap-2">
+            <div className="bg-[#F3EFE6] dark:bg-[#27272A]/70 border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-3 flex items-center justify-around text-center mt-1 gap-2">
               <div className="flex flex-col items-center min-w-0">
-                <div className="w-8 h-12 rounded-t-full bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center text-xs text-[#E5C158]">
+                <div className="w-8 h-12 rounded-t-full bg-[#FDFBF7] dark:bg-[#18181B] border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center text-xs text-[#78530D] dark:text-[#E5C158]">
                   †
                 </div>
-                <span className="text-xs font-serif text-[#F4F4F5] mt-1 break-words text-center leading-snug max-w-[120px]">
+                <span className="text-xs font-serif text-[#111113] dark:text-[#F4F4F5] mt-1 break-words text-center leading-snug max-w-[120px]">
                   {effectivePatron}
                 </span>
               </div>
 
               <div className="flex flex-col items-center shrink-0">
-                <span className="text-lg text-[#D4AF37] font-serif font-bold">☩</span>
-                <span className="text-xs uppercase tracking-wider text-[#E4E4E7] font-serif">
+                <span className="text-lg text-[#78530D] dark:text-[#D4AF37] font-serif font-bold">☩</span>
+                <span className="text-xs uppercase tracking-wider text-[#4A463F] dark:text-[#D4D4D8] font-serif">
                   Crucifijo
                 </span>
               </div>
 
               <div className="flex flex-col items-center min-w-0">
-                <div className="w-8 h-12 rounded-t-full bg-[#27272A] border border-[#D4AF37]/30 flex items-center justify-center text-xs text-[#E5C158]">
+                <div className="w-8 h-12 rounded-t-full bg-[#FDFBF7] dark:bg-[#18181B] border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center text-xs text-[#78530D] dark:text-[#E5C158]">
                   M
                 </div>
-                <span className="text-xs font-serif text-[#F4F4F5] mt-1 break-words text-center leading-snug max-w-[120px]">
+                <span className="text-xs font-serif text-[#111113] dark:text-[#F4F4F5] mt-1 break-words text-center leading-snug max-w-[120px]">
                   {effectiveMarian}
                 </span>
               </div>
@@ -1270,7 +1275,7 @@ export default function Onboarding({
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="text-xs sm:text-sm font-serif text-[#E4E4E7] hover:text-[#D4AF37] underline underline-offset-4 transition-colors cursor-pointer"
+                className="text-xs sm:text-sm font-serif text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors cursor-pointer"
               >
                 {texts.configure_devotions_later}
               </button>
@@ -1280,7 +1285,7 @@ export default function Onboarding({
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="py-3 px-4 rounded-xl border border-white/10 text-zinc-300 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer"
+                className="py-3 px-4 rounded-xl bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 flex items-center gap-1.5 transition-all cursor-pointer"
               >
                 <ChevronLeft size={16} />
                 <span>{texts.back_btn}</span>
@@ -1288,7 +1293,7 @@ export default function Onboarding({
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="flex-1 bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 font-bold py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                className="flex-1 bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg cursor-pointer"
               >
                 <span>{texts.step2_btn}</span>
                 <ChevronRight size={18} />
@@ -1301,84 +1306,84 @@ export default function Onboarding({
         {step === 3 && (
           <div className="flex flex-col gap-3.5 animate-in fade-in slide-in-from-right-4 duration-200">
             <div className="text-center">
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#D4AF37]">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#78530D] dark:text-[#E5C158]">
                 {texts.formation_title}
               </h2>
-              <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1 font-serif leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4A463F] dark:text-[#D4D4D8] mt-1 font-serif leading-relaxed">
                 {texts.formation_subtitle}
               </p>
             </div>
 
             {/* Tarjeta 1: Cirio de Oración */}
-            <div className="bg-[#27272A] border border-[#D4AF37]/30 rounded-2xl p-3 flex items-start gap-3 shadow-sm">
-              <div className="w-8 h-8 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-3 flex items-start gap-3 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
                 <Flame size={18} className="fill-[#D4AF37]/20" />
               </div>
               <div className="text-left min-w-0">
-                <h4 className="text-sm font-serif font-bold text-[#D4AF37] leading-tight">
+                <h4 className="text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158] leading-tight">
                   {texts.candle_title}
                 </h4>
-                <p className="text-xs font-serif text-zinc-300 leading-snug mt-0.5">
+                <p className="text-xs font-serif text-[#4A463F] dark:text-zinc-300 leading-snug mt-0.5">
                   {texts.candle_desc}
                 </p>
               </div>
             </div>
 
             {/* Tarjeta 2: Santo Rosario */}
-            <div className="bg-[#27272A] border border-[#D4AF37]/30 rounded-2xl p-3 flex items-start gap-3 shadow-sm">
-              <div className="w-8 h-8 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-3 flex items-start gap-3 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
                 <RosaryIcon size={18} />
               </div>
               <div className="text-left min-w-0">
-                <h4 className="text-sm font-serif font-bold text-[#D4AF37] leading-tight">
+                <h4 className="text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158] leading-tight">
                   {texts.rosary_title}
                 </h4>
-                <p className="text-xs font-serif text-zinc-300 leading-snug mt-0.5">
+                <p className="text-xs font-serif text-[#4A463F] dark:text-zinc-300 leading-snug mt-0.5">
                   {texts.rosary_desc}
                 </p>
               </div>
             </div>
 
             {/* Tarjeta 3: La Novena */}
-            <div className="bg-[#27272A] border border-[#D4AF37]/30 rounded-2xl p-3 flex items-start gap-3 shadow-sm">
-              <div className="w-8 h-8 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-3 flex items-start gap-3 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
                 <CalendarClock size={18} />
               </div>
               <div className="text-left min-w-0">
-                <h4 className="text-sm font-serif font-bold text-[#D4AF37] leading-tight">
+                <h4 className="text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158] leading-tight">
                   {texts.novena_title}
                 </h4>
-                <p className="text-xs font-serif text-zinc-300 leading-snug mt-0.5">
+                <p className="text-xs font-serif text-[#4A463F] dark:text-zinc-300 leading-snug mt-0.5">
                   {texts.novena_desc}
                 </p>
               </div>
             </div>
 
             {/* Tarjeta 4: El Devocionario del Alba y del Ocaso */}
-            <div className="bg-[#27272A] border border-[#D4AF37]/30 rounded-2xl p-3 flex items-start gap-3 shadow-sm">
-              <div className="w-8 h-8 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-3 flex items-start gap-3 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
                 <BookOpen size={18} />
               </div>
               <div className="text-left min-w-0">
-                <h4 className="text-sm font-serif font-bold text-[#D4AF37] leading-tight">
+                <h4 className="text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158] leading-tight">
                   {texts.devotional_title}
                 </h4>
-                <p className="text-xs font-serif text-zinc-300 leading-snug mt-0.5">
+                <p className="text-xs font-serif text-[#4A463F] dark:text-zinc-300 leading-snug mt-0.5">
                   {texts.devotional_desc}
                 </p>
               </div>
             </div>
 
             {/* Tarjeta 5: Capilla Íntima */}
-            <div className="bg-[#27272A] border border-[#D4AF37]/30 rounded-2xl p-3 flex items-start gap-3 shadow-sm">
-              <div className="w-8 h-8 rounded-xl bg-[#D4AF37]/15 text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
+            <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-3 flex items-start gap-3 shadow-sm">
+              <div className="w-8 h-8 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#D4AF37] flex items-center justify-center shrink-0 mt-0.5">
                 <Users size={18} />
               </div>
               <div className="text-left min-w-0">
-                <h4 className="text-sm font-serif font-bold text-[#D4AF37] leading-tight">
+                <h4 className="text-sm font-serif font-bold text-[#78530D] dark:text-[#E5C158] leading-tight">
                   {texts.chapel_title}
                 </h4>
-                <p className="text-xs font-serif text-zinc-300 leading-snug mt-0.5">
+                <p className="text-xs font-serif text-[#4A463F] dark:text-zinc-300 leading-snug mt-0.5">
                   {texts.chapel_desc}
                 </p>
               </div>
@@ -1388,7 +1393,7 @@ export default function Onboarding({
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="py-3 px-4 rounded-xl border border-white/10 text-zinc-300 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer"
+                className="py-3 px-4 rounded-xl bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 flex items-center gap-1.5 transition-all cursor-pointer"
               >
                 <ChevronLeft size={16} />
                 <span>{texts.back_btn}</span>
@@ -1396,7 +1401,7 @@ export default function Onboarding({
               <button
                 type="button"
                 onClick={() => setStep(4)}
-                className="flex-1 bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 font-bold font-serif py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                className="flex-1 bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold font-serif py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg cursor-pointer"
               >
                 <span>{texts.step3_btn}</span>
                 <ChevronRight size={18} />
@@ -1409,90 +1414,90 @@ export default function Onboarding({
         {step === 4 && (
           <div className="flex flex-col gap-4 animate-in fade-in slide-in-from-right-4 duration-200">
             <div className="text-center">
-              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#D4AF37]">
+              <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#78530D] dark:text-[#E5C158]">
                 {texts.devocionario_title}
               </h2>
-              <p className="text-xs sm:text-sm text-[#E4E4E7] mt-1 font-serif leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#4A463F] dark:text-[#D4D4D8] mt-1 font-serif leading-relaxed">
                 {texts.devocionario_subtitle}
               </p>
             </div>
 
             {/* Rutina de la Mañana */}
-            <div className="bg-[#27272A]/80 border border-[#D4AF37]/30 rounded-2xl p-3.5 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-serif font-bold text-[#D4AF37] uppercase tracking-wider">
+            <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-3.5 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-serif font-bold text-[#78530D] dark:text-[#E5C158] uppercase tracking-wider">
                 <Sun size={14} />
                 <span>{texts.morning_heading}</span>
               </div>
               <div className="space-y-1.5 max-h-[140px] overflow-y-auto pr-1">
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.morning.signum_crucis)}
                     onChange={() => handleToggleMorning('signum_crucis')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_signum_crucis}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.morning.morning_offering)}
                     onChange={() => handleToggleMorning('morning_offering')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_morning_offering}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.morning.pater_noster)}
                     onChange={() => handleToggleMorning('pater_noster')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_pater_noster}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.morning.ave_maria)}
                     onChange={() => handleToggleMorning('ave_maria')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_ave_maria}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.morning.gloria_patri)}
                     onChange={() => handleToggleMorning('gloria_patri')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_gloria_patri}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.morning.guardian_angel)}
                     onChange={() => handleToggleMorning('guardian_angel')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_guardian_angel}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.morning.sub_tuum_praesidium)}
                     onChange={() => handleToggleMorning('sub_tuum_praesidium')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_sub_tuum}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-[#D4AF37] font-semibold">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#78530D] dark:text-[#E5C158] font-semibold">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.morning.patron_saint)}
                     onChange={() => handleToggleMorning('patron_saint')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_patron_saint.replace("{patron}", effectivePatron)}</span>
                 </label>
@@ -1500,81 +1505,81 @@ export default function Onboarding({
             </div>
 
             {/* Rutina de la Noche */}
-            <div className="bg-[#27272A]/80 border border-indigo-400/30 rounded-2xl p-3.5 space-y-2">
-              <div className="flex items-center gap-2 text-xs font-serif font-bold text-indigo-300 uppercase tracking-wider">
+            <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-indigo-400/30 rounded-2xl p-3.5 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-serif font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">
                 <Moon size={14} />
                 <span>{texts.night_heading}</span>
               </div>
               <div className="space-y-1.5 max-h-[140px] overflow-y-auto pr-1">
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.night.signum_crucis)}
                     onChange={() => handleToggleNight('signum_crucis')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_signum_crucis}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.night.act_of_contrition)}
                     onChange={() => handleToggleNight('act_of_contrition')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_act_of_contrition}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.night.pater_noster)}
                     onChange={() => handleToggleNight('pater_noster')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_pater_noster}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.night.ave_maria)}
                     onChange={() => handleToggleNight('ave_maria')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_ave_maria}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.night.gloria_patri)}
                     onChange={() => handleToggleNight('gloria_patri')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_gloria_patri}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.night.guardian_angel)}
                     onChange={() => handleToggleNight('guardian_angel')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_guardian_angel}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-zinc-200">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-[#111113] dark:text-[#F4F4F5]">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.night.salve_regina)}
                     onChange={() => handleToggleNight('salve_regina')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_salve_regina}</span>
                 </label>
-                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/20 cursor-pointer text-xs font-serif text-indigo-300 font-semibold">
+                <label className="flex items-center gap-2.5 p-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-serif text-indigo-700 dark:text-indigo-300 font-semibold">
                   <input
                     type="checkbox"
                     checked={Boolean(devConfig.night.marian_devotion)}
                     onChange={() => handleToggleNight('marian_devotion')}
-                    className="w-4 h-4 rounded text-[#D4AF37] accent-[#D4AF37] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#78530D] dark:accent-[#D4AF37] cursor-pointer"
                   />
                   <span>{texts.check_marian.replace("{marian}", effectiveMarian)}</span>
                 </label>
@@ -1587,7 +1592,7 @@ export default function Onboarding({
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="py-3 px-4 rounded-xl border border-white/10 text-zinc-300 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer"
+                  className="py-3 px-4 rounded-xl bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 flex items-center gap-1.5 transition-all cursor-pointer"
                 >
                   <ChevronLeft size={16} />
                   <span>{texts.back_btn}</span>
@@ -1595,7 +1600,7 @@ export default function Onboarding({
                 <button
                   type="button"
                   onClick={handleSaveDevocionarioAndContinue}
-                  className="flex-1 bg-[#D4AF37] hover:bg-[#C59F2D] text-zinc-950 font-bold font-serif py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg cursor-pointer"
+                  className="flex-1 bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold font-serif py-3.5 px-5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 shadow-lg cursor-pointer"
                 >
                   <Check size={18} strokeWidth={2.5} />
                   <span>{isStandalone ? texts.final_btn : texts.step4_save_btn}</span>
@@ -1606,7 +1611,7 @@ export default function Onboarding({
               <button
                 type="button"
                 onClick={handleSkipDevocionario}
-                className="w-full py-2.5 text-xs sm:text-sm font-serif text-[#E4E4E7] hover:text-[#D4AF37] text-center transition-colors cursor-pointer"
+                className="w-full py-2.5 text-xs sm:text-sm font-serif text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#78530D] dark:hover:text-[#E5C158] text-center transition-colors cursor-pointer"
               >
                 {texts.step4_skip_btn}
               </button>

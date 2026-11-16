@@ -302,7 +302,7 @@ export async function fetchAndProcessSaintImageCore(saintId, canonicalName, cust
         const commaIdx = targetUrl.indexOf(',');
         const base64Data = commaIdx !== -1 ? targetUrl.slice(commaIdx + 1) : targetUrl;
         rawBuffer = Buffer.from(base64Data, 'base64');
-      } catch (e) {
+      } catch {
         return { success: false, error: 'No se pudo decodificar el archivo de imagen local en memoria.' };
       }
     } else {

@@ -465,6 +465,7 @@ export function formatSaintTitle(title?: string | null, locale: string = 'es'): 
     const localized = matched[locale];
     if (localized) return localized;
     if (locale === 'es') return matched.es;
+    if (matched.en) return matched.en;
   }
 
   if (locale === 'es') return latinNormalized;
@@ -724,10 +725,10 @@ export function formatFeastDate(feast_date?: string | null, locale: string = 'es
     const intlLocale = locale === 'la' ? 'it' : (locale === 'tl' ? 'fil' : locale)
     return new Intl.DateTimeFormat(intlLocale, { month: 'long', day: 'numeric' }).format(d)
   } catch {
-    const months = MONTH_NAMES[locale] || MONTH_NAMES.es
+    const months = MONTH_NAMES[locale] || (locale === 'es' ? MONTH_NAMES.es : MONTH_NAMES.en)
     const monthName = months[mm - 1] || ''
 
-    if (locale === 'en' || locale === 'tl' || locale === 'ml') {
+    if (locale === 'en' || locale === 'tl' || locale === 'ml' || !MONTH_NAMES[locale]) {
       return `${monthName} ${dd}`
     }
     if (locale === 'ko') {
@@ -750,10 +751,11 @@ export function formatFeastDate(feast_date?: string | null, locale: string = 'es
  * Ordena un catálogo de santos cronológicamente a partir de la fecha de "hoy" ('MM-DD'):
  * 1. Festividades de "hoy" y días inmediatamente posteriores (orden ascendente MM-DD hasta fin de año).
  * 2. Festividades de los meses que ya transcurrieron en el año, desplazadas al fondo (orden ascendente desde enero).
+ * 3. En la misma fecha litúrgica, prioriza los pilares católicos (precedencia eclesial) antes del orden alfabético.
  */
-export function sortSaintsChronologically(saints: SaintRecord[], todayMMDD?: string): SaintRecord[] {
+export function sortSaintsChronologically(saints: SaintRecord[], todayMMDD?: string, timeZone?: string): SaintRecord[] {
   if (!saints || !Array.isArray(saints) || saints.length === 0) return []
-  const referenceMMDD = (todayMMDD || getTodayMMDD()).trim()
+  const referenceMMDD = (todayMMDD || getTodayMMDD(new Date(), timeZone)).trim()
   if (!referenceMMDD || !referenceMMDD.includes('-')) return [...saints]
 
   return [...saints].sort((a, b) => {
@@ -772,7 +774,13 @@ export function sortSaintsChronologically(saints: SaintRecord[], todayMMDD?: str
     const dateComparison = aDate.localeCompare(bDate)
     if (dateComparison !== 0) return dateComparison
 
-    // En caso de coincidencia en la misma fecha, ordenar alfabéticamente por título o nombre canónico
+    // En la misma fecha, priorizar pilares católicos universales
+    const precDiff =
+      getCatholicSaintPrecedence(b.canonical_name, b.title, b.category, b.patronage) -
+      getCatholicSaintPrecedence(a.canonical_name, a.title, a.category, a.patronage)
+    if (precDiff !== 0) return precDiff
+
+    // Tie-breaker alfabético por título o nombre canónico
     return (a.title || a.canonical_name).localeCompare(b.title || b.canonical_name)
   })
 }
@@ -816,8 +824,8 @@ export function normalizeCanonicalRoot(name: string): string {
     .replace(/\s+/g, ' ')
     .trim()
 
-  // 3. Eliminar prefijos honoríficos católicos
-  const honorificRegex = /^(san|santo|santa|santos|santas|beato|beata|saint|saints|st|ste|sao|swiety|swieta|sveti|sant|blessed|sanctus|sancta)\b\s*/i
+  // 3. Eliminar prefijos honoríficos católicos y títulos iniciales (papa/pope/padre/fray)
+  const honorificRegex = /^(pope|papa|bishop|archbishop|cardinal|father|padre|fray|sor|san|santo|santa|santos|santas|beato|beata|saint|saints|st|ste|sao|swiety|swieta|sveti|sant|blessed|sanctus|sancta)\b\s*/i
   while (honorificRegex.test(cleaned)) {
     cleaned = cleaned.replace(honorificRegex, '').trim()
   }
@@ -828,77 +836,117 @@ export function normalizeCanonicalRoot(name: string): string {
     cleaned = cleaned.replace(marianRegex, '').trim()
   }
 
-  // 5. Eliminar títulos eclesiales sufijos secundarios habituales (ej. ", papa", ", obispo", etc.)
+  // 5. Eliminar títulos eclesiales y preposiciones secundarias habituales
   cleaned = cleaned
-    .replace(/\b(papa|obispo|martir|martires|doctor|presbitero|virgen|religioso|apostol|confesor|evangelista|diacono|rey|reina|patriarca|padre|de|del|la|las|los|el|y)\b/gi, ' ')
+    .replace(/\b(pope|papa|obispo|bishop|martir|martyr|martires|doctor|presbitero|virgen|virgin|religioso|apostol|apostle|confesor|evangelista|evangelist|diacono|rey|reina|patriarca|padre|of|the|and|de|del|la|las|los|el|y)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim()
 
-  // 6. Mapeo fonético y etimológico de variantes latinas / universales a raíz canónica común
+  // 6. Mapeo fonético y etimológico de variantes latinas / inglesas / universales a raíz canónica común
   cleaned = cleaned
     .replace(/iosaphat/g, 'josafat')
-    .replace(/ioseph/g, 'jose')
-    .replace(/ioannes/g, 'juan')
-    .replace(/stephanus/g, 'esteban')
+    .replace(/ioseph|joseph/g, 'jose')
+    .replace(/ioannes|\bjohn\b/g, 'juan')
+    .replace(/stephanus|stephen/g, 'esteban')
     .replace(/thomas/g, 'tomas')
     .replace(/silvester/g, 'silvestre')
-    .replace(/franciscus/g, 'francisco')
-    .replace(/antonius/g, 'antonio')
+    .replace(/franciscus|francis/g, 'francisco')
+    .replace(/antonius|anthony/g, 'antonio')
     .replace(/marcellus/g, 'marcelo')
     .replace(/agnes/g, 'ines')
-    .replace(/vincentius/g, 'vicente')
-    .replace(/petrus/g, 'pedro')
-    .replace(/paulus/g, 'pablo')
-    .replace(/laurentius/g, 'lorenzo')
-    .replace(/hieronymus/g, 'jeronimo')
-    .replace(/ambrosius/g, 'ambrosio')
-    .replace(/augustinus/g, 'agustin')
+    .replace(/vincentius|vincent/g, 'vicente')
+    .replace(/petrus|\bpeter\b/g, 'pedro')
+    .replace(/paulus|\bpaul\b/g, 'pablo')
+    .replace(/laurentius|lawrence/g, 'lorenzo')
+    .replace(/hieronymus|jerome/g, 'jeronimo')
+    .replace(/ambrosius|ambrose/g, 'ambrosio')
+    .replace(/augustinus|augustine/g, 'agustin')
     .replace(/martinus/g, 'martin')
-    .replace(/benedictus/g, 'benito')
-    .replace(/gregorius/g, 'gregorio')
-    .replace(/basilius/g, 'basilio')
-    .replace(/nicolaus/g, 'nicolas')
-    .replace(/albertus/g, 'alberto')
-    .replace(/elisabeth/g, 'isabel')
-    .replace(/catharina/g, 'catalina')
+    .replace(/benedictus|benedict/g, 'benito')
+    .replace(/gregorius|gregory/g, 'gregorio')
+    .replace(/basilius|basil/g, 'basilio')
+    .replace(/nicolaus|nicholas/g, 'nicolas')
+    .replace(/albertus|albert/g, 'alberto')
+    .replace(/elisabeth|elizabeth/g, 'isabel')
+    .replace(/catharina|catherine/g, 'catalina')
     .replace(/theresia/g, 'teresa')
-    .replace(/polycarpus/g, 'policarpo')
+    .replace(/polycarpus|polycarp/g, 'policarpo')
     .replace(/ignatius/g, 'ignacio')
-    .replace(/cyrillus/g, 'cirilo')
+    .replace(/cyrillus|cyril/g, 'cirilo')
+    .replace(/andreas|\bandrew\b/g, 'andres')
+    .replace(/michael/g, 'miguel')
+    .replace(/dominic/g, 'domingo')
+    .replace(/clare/g, 'clara')
+    .replace(/mary/g, 'maria')
     .replace(/\s+/g, '')
     .trim()
 
   return cleaned
 }
 
+function scoreSaintRecordQuality(s: SaintRecord): number {
+  let score = getCatholicSaintPrecedence(s.canonical_name, s.title, s.category, s.patronage)
+  if (s.is_published !== false) score += 100000
+  if (s.image_url && s.image_url.trim().length > 0) score += 2000
+  if (s.biography && s.biography.trim().length > 20) score += 500
+  if (s.prayer && s.prayer.trim().length > 20) score += 500
+  if (s.patronage && s.patronage.trim().length > 5) score += 200
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(s.id || '')) score += 100
+  return score
+}
+
 /**
  * Deduplicación estricta y canónica de registros del Santoral.
- * Unifica por ID único y por raíz canónica normalizada del nombre.
- * PROHIBICIÓN ESTRICTA: Jamás fusionar ni descartar devociones por feast_date ('MM-DD').
- * Múltiples santos y advocaciones marianas conviven auténticamente en el mismo día del Martirologio Romano.
+ * Unifica por ID canónico (incluyendo alias conocidos en KNOWN_DEVOTION_SLUGS)
+ * y por raíz canónica normalizada del nombre + fecha litúrgica (tanto de canonical_name como de title).
+ * Cuando detecta un duplicado, conserva el registro con mayor calidad/precedencia.
+ * PROHIBICIÓN ESTRICTA: Jamás fusionar ni descartar devociones distintas que comparten feast_date ('MM-DD').
  */
 export function deduplicateSaintsStrict(saints: SaintRecord[]): SaintRecord[] {
-  const seenIds = new Set<string>()
-  const seenDateRoots = new Set<string>()
+  const indexById = new Map<string, number>()
+  const indexByDateRoot = new Map<string, number>()
   const result: SaintRecord[] = []
 
   for (const s of saints) {
     if (!s) continue
-    const id = (s.id || '').trim().toLowerCase()
-    const rawName = s.canonical_name || s.title || ''
-    const root = normalizeCanonicalRoot(rawName)
+    const rawId = (s.id || '').trim().toLowerCase()
+    const canonicalId = rawId ? (KNOWN_DEVOTION_SLUGS[rawId] || rawId) : ''
     const feastDate = (s.feast_date || '').trim()
-    const dateRootKey = root ? `${feastDate}::${root}` : ''
 
-    // Deduplicar por ID exacto o por misma raíz canónica dentro de la misma fecha litúrgica
-    // (evita dejar fechas vacías si hay advocaciones o memorias históricas relacionadas en días distintos).
-    if ((id && seenIds.has(id)) || (dateRootKey && seenDateRoots.has(dateRootKey))) {
+    const roots = new Set<string>()
+    const canonRoot = normalizeCanonicalRoot(s.canonical_name || '')
+    const titleRoot = normalizeCanonicalRoot(s.title || s.saints_translations?.[0]?.title || '')
+    if (canonRoot) roots.add(canonRoot)
+    if (titleRoot) roots.add(titleRoot)
+
+    const dateRootKeys = Array.from(roots).map((r) => `${feastDate}::${r}`)
+
+    let existingIdx: number | undefined
+    if (canonicalId && indexById.has(canonicalId)) {
+      existingIdx = indexById.get(canonicalId)
+    } else {
+      for (const k of dateRootKeys) {
+        if (indexByDateRoot.has(k)) {
+          existingIdx = indexByDateRoot.get(k)
+          break
+        }
+      }
+    }
+
+    if (existingIdx !== undefined) {
+      const existing = result[existingIdx]
+      if (scoreSaintRecordQuality(s) > scoreSaintRecordQuality(existing)) {
+        result[existingIdx] = s
+      }
+      if (canonicalId) indexById.set(canonicalId, existingIdx)
+      for (const k of dateRootKeys) indexByDateRoot.set(k, existingIdx)
       continue
     }
 
-    if (id) seenIds.add(id)
-    if (dateRootKey) seenDateRoots.add(dateRootKey)
+    const nextIdx = result.length
     result.push(s)
+    if (canonicalId) indexById.set(canonicalId, nextIdx)
+    for (const k of dateRootKeys) indexByDateRoot.set(k, nextIdx)
   }
 
   return result
@@ -1202,6 +1250,61 @@ export function getCatholicSaintPrecedence(
   }
 
   return 5000;
+}
+
+function pickLocalizedText(map: Record<string, string> | undefined, locale: string): string | undefined {
+  if (!map) return undefined;
+  if (map[locale]) return map[locale];
+  if (locale !== 'es' && map.en) return map.en;
+  return map.es;
+}
+
+/**
+ * Determina si un registro corresponde al santo patrono o advocación mariana regional del país activo.
+ */
+export function isRegionalSaint(saint: SaintRecord, country?: string | null): boolean {
+  if (!saint) return false;
+  const localDevotions = countryDevotionMap(country || 'ES');
+  const sCanon = (saint.canonical_name || '').trim();
+  const sTitle = (saint.title || saint.saints_translations?.[0]?.title || '').trim();
+  if (sCanon === localDevotions.s || sCanon === localDevotions.m) return true;
+
+  const targetRoots = [
+    normalizeCanonicalRoot(localDevotions.s),
+    normalizeCanonicalRoot(localDevotions.m),
+  ].filter(Boolean);
+  if (targetRoots.length === 0) return false;
+
+  const sRoots = [
+    normalizeCanonicalRoot(sCanon),
+    normalizeCanonicalRoot(sTitle),
+  ].filter(Boolean);
+
+  return sRoots.some((r) => targetRoots.includes(r));
+}
+
+/**
+ * Selecciona determinísticamente la celebración titular de un día entre múltiples candidatos,
+ * priorizando: advocación mariana -> santo regional del país -> precedencia de pilares católicos -> calidad visual.
+ */
+export function pickPrimaryFeastSaint(candidates: SaintRecord[], country?: string | null): SaintRecord | null {
+  if (!candidates || candidates.length === 0) return null;
+  if (candidates.length === 1) return candidates[0];
+
+  const scored = [...candidates].sort((a, b) => {
+    const scoreOf = (s: SaintRecord) => {
+      let score = getCatholicSaintPrecedence(s.canonical_name, s.title, s.category, s.patronage);
+      if (s.category === 'mariana') score += 1_000_000;
+      if (country && isRegionalSaint(s, country)) score += 500_000;
+      if (s.image_url && s.image_url.trim().length > 0) score += 500;
+      return score;
+    };
+    const diff = scoreOf(b) - scoreOf(a);
+    if (diff !== 0) return diff;
+    return (a.title || a.canonical_name || '').localeCompare(b.title || b.canonical_name || '');
+  });
+
+  return scored[0];
 }
 
 /**
@@ -1874,7 +1977,7 @@ export function formatSaintPatronage(
   };
 
   if (!patronage || !patronage.trim()) {
-    return defaultPatronages[locale] || defaultPatronages.es;
+    return pickLocalizedText(defaultPatronages, locale) || defaultPatronages.en;
   }
   const trimmed = patronage.trim()
   if (locale === 'es') return trimmed
@@ -1890,8 +1993,11 @@ export function formatSaintPatronage(
   }
 
   // If patronage is in Spanish and locale is one of the non-Romance/non-translated locales without specific match, return localized canonical patronage
-  if (['ko', 'vi', 'ml', 'id', 'sw', 'hr', 'ht', 'de', 'tl'].includes(locale) && /\b(Patrona|Patrono|Protector|Abogado|Intercesor|fieles|Iglesia)\b/i.test(trimmed)) {
-    return defaultPatronages[locale] || defaultPatronages.en;
+  if (
+    ['ko', 'vi', 'ml', 'id', 'sw', 'hr', 'ht', 'de', 'tl', 'la'].includes(locale) &&
+    /\b(Patrona|Patrono|Protector|Protectora|Abogado|Intercesor|fieles|Iglesia|de los|de las)\b/i.test(trimmed)
+  ) {
+    return pickLocalizedText(defaultPatronages, locale) || defaultPatronages.en;
   }
 
   let res = trimmed
@@ -1919,6 +2025,11 @@ export function formatSaintPatronage(
       .replace(/^Patrona de (las?|los?|la|l)?\s*/i, 'Patroness of ')
       .replace(/^Patrono de (las?|los?|la|l)?\s*/i, 'Patron of ')
       .replace(/^Protector(a)? de (las?|los?|la|l)?\s*/i, 'Protector of ')
+      .replace(/^Abogad[oa] de (las?|los?|la|l)?\s*/i, 'Advocate of ')
+      .replace(/^Intercesor(a)? (de|en) (las?|los?|la|l)?\s*/i, 'Intercessor for ')
+    if (/\b(de los|de las|y de|enfermos|afligidos|necesitados|fieles|Iglesia)\b/i.test(res)) {
+      return defaultPatronages.en;
+    }
   } else if (locale === 'pt') {
     res = res
       .replace(/^Patrona de las /i, 'Padroeira das ')
@@ -2788,43 +2899,58 @@ export function formatSaintPrayer(
 ): string {
   const lower = idOrName.toLowerCase();
 
-  // 1. Verificación en KNOWN_PRAYERS
-  if (KNOWN_PRAYERS[idOrName]?.[locale]) {
-    return KNOWN_PRAYERS[idOrName][locale];
+  // 1. Verificación en KNOWN_PRAYERS (nunca caer silenciosamente en 'es' para idiomas no españoles)
+  if (KNOWN_PRAYERS[idOrName]) {
+    const picked = pickLocalizedText(KNOWN_PRAYERS[idOrName], locale);
+    if (picked) return picked;
   }
-  if (lower.includes('guadalupe') && KNOWN_PRAYERS['s-guadalupe']?.[locale]) {
-    return KNOWN_PRAYERS['s-guadalupe'][locale];
+  if (lower.includes('guadalupe')) {
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-guadalupe'], locale);
+    if (picked) return picked;
   }
-  if ((lower.includes('juan pablo') || lower.includes('john paul') || lower.includes('jp2')) && KNOWN_PRAYERS['s-jp2']?.[locale]) {
-    return KNOWN_PRAYERS['s-jp2'][locale];
+  if (lower.includes('juan pablo') || lower.includes('john paul') || lower.includes('jp2')) {
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-jp2'], locale);
+    if (picked) return picked;
   }
-  if ((lower.includes('francisco') || lower.includes('francis')) && KNOWN_PRAYERS['s-francisco']?.[locale]) {
-    return KNOWN_PRAYERS['s-francisco'][locale];
+  if (lower.includes('francisco') || lower.includes('francis')) {
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-francisco'], locale);
+    if (picked) return picked;
   }
-  if ((lower.includes('teresita') || lower.includes('teresa de lisieux')) && KNOWN_PRAYERS['s-teresita']?.[locale]) {
-    return KNOWN_PRAYERS['s-teresita'][locale];
+  if (lower.includes('teresita') || lower.includes('teresa de lisieux')) {
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-teresita'], locale);
+    if (picked) return picked;
   }
-  if (lower.includes('coromoto') && KNOWN_PRAYERS['coromoto']?.[locale]) {
-    return KNOWN_PRAYERS['coromoto'][locale];
+  if (lower.includes('coromoto')) {
+    const picked = pickLocalizedText(KNOWN_PRAYERS['coromoto'], locale);
+    if (picked) return picked;
   }
-  if ((lower.includes('padre pio') || lower.includes('pietrelcina')) && KNOWN_PRAYERS['s-padrepio']?.[locale]) {
-    return KNOWN_PRAYERS['s-padrepio'][locale];
+  if (lower.includes('padre pio') || lower.includes('pietrelcina')) {
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-padrepio'], locale);
+    if (picked) return picked;
   }
-  if ((lower.includes('jose') || lower.includes('joseph') || lower.includes('giuseppe')) && KNOWN_PRAYERS['s-jose']?.[locale]) {
-    return KNOWN_PRAYERS['s-jose'][locale];
+  if (lower.includes('jose') || lower.includes('joseph') || lower.includes('giuseppe')) {
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-jose'], locale);
+    if (picked) return picked;
   }
-  if ((lower.includes('socorro') || idOrName === 's-socorro') && (KNOWN_PRAYERS['s-socorro']?.[locale] || KNOWN_PRAYERS['s-socorro']?.['es'])) {
-    return KNOWN_PRAYERS['s-socorro'][locale] || KNOWN_PRAYERS['s-socorro']['es'];
+  if (lower.includes('socorro') || idOrName === 's-socorro') {
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-socorro'], locale);
+    if (picked) return picked;
   }
-  if ((lower.includes('cabrini') || idOrName === 's-cabrini') && (KNOWN_PRAYERS['s-cabrini']?.[locale] || KNOWN_PRAYERS['s-cabrini']?.['es'])) {
-    return KNOWN_PRAYERS['s-cabrini'][locale] || KNOWN_PRAYERS['s-cabrini']['es'];
+  if (lower.includes('cabrini') || idOrName === 's-cabrini') {
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-cabrini'], locale);
+    if (picked) return picked;
   }
 
   // Si se provee una oración nativa válida y el idioma coincide con la fuente
   if (locale === 'es' && prayer && prayer.trim().length > 25) {
     return prayer.trim();
   }
-  if (locale !== 'es' && prayer && prayer.trim().length > 25 && !/\b(ruega por nosotros|Dios te salve|Virgen Santísima|Señor Dios|Señor Jesús|intercede por nosotros|glorioso|bienaventurado|alcánzanos|Amén|Bajo tu amparo|Quédate conmigo)\b/i.test(prayer)) {
+  if (
+    locale !== 'es' &&
+    prayer &&
+    prayer.trim().length > 25 &&
+    !/[¡¿ñ]|ruega por nosotros|Dios te salve|Virgen Santísima|Señor Dios|Señor Jesús|intercede por nosotros|bienaventurado|alcánzanos|Amén|Bajo tu amparo|Quédate conmigo|Por Jesucristo|nuestras familias|concédenos/i.test(prayer)
+  ) {
     return prayer.trim();
   }
 
@@ -2849,7 +2975,7 @@ export function formatSaintPrayer(
       hr: `Presveta Djevice Marijo, Majko Božja i Majko naša, čašćena pod nazivom ${formattedTitle}: tvojem majčinskom zagovoru povjeravamo svoje živote, obitelji i nakane. Moli za nas pred svojim božanskim Sinom Isusom Kristom,ogrni nas svojim plaštem milosti i vodi nas uvijek putem Evanđelja i mira. Po Kristu Gospodinu našemu. Amen.`,
       ht: `Trè Sent Vyèj Mari, Manman Bondye ak Manman nou, nou venere sou tit ${formattedTitle}: nan entèsesyon manman ou nou konfye lavi nou, fanmi nou ak entansyon nou yo. Priye pou nou devan Pitit diven ou a Jezikri, kouvri nou ak manto gras ou a, epi gide nou toujou sou chemen Levanjil la ak lapè a. Pa Jezikri Seyè nou an. Amèn.`
     };
-    return marianPrayers[locale] || marianPrayers.es;
+    return pickLocalizedText(marianPrayers, locale) || marianPrayers.en;
   }
 
   const saintPrayers: Record<string, string> = {
@@ -2870,7 +2996,7 @@ export function formatSaintPrayer(
     ht: `O gloriye entèsezè ${formattedTitle}, ou menm ki te bay lavi w nan sèvis Bondye ak pwochen w ak yon lafwa solid: monte priyè nou yo devan twòn Trè O a. Jwenn pou nou fòs nan tribilasyon yo, pèseverans nan charite ak gras pou nou swiv Kris la ak fidelite chak jou. Pa Jezikri Seyè nou an. Amèn.`
   };
 
-  return saintPrayers[locale] || saintPrayers.es;
+  return pickLocalizedText(saintPrayers, locale) || saintPrayers.en;
 }
 
 export function formatSaintBiography(
@@ -2900,7 +3026,8 @@ export function formatSaintBiography(
       hr: 'Grkokatolički nadbiskup Polocka i mučenik kršćanskog jedinstva u 17. stoljeću. Svoj je život posvetio obnovi zajedništva s Rimom i pomirenju Crkve.',
       ht: 'Achevèk grèk-katolik Polotsk ak mati inite kretyen nan 17yèm syèk la. Li te bay lavi l pou retabli kominyon ak Sen Syèj la ak lapè nan Legliz la.'
     };
-    if (bios[locale]) return bios[locale];
+    const localizedBio = pickLocalizedText(bios, locale);
+    if (localizedBio) return localizedBio;
   }
 
   if (lower.includes('jose gregorio') || lower.includes('josé gregorio') || lower.includes('gregorio hernandez') || lower.includes('gregorio hernández')) {
@@ -2921,7 +3048,8 @@ export function formatSaintBiography(
       hr: 'Sveti venecuelanski liječnik poznat kao Liječnik Siromašnih. Svoj je život i znanost posvetio besplatnom liječenju bolesnih i napuštenih u evanđeoskoj ljubavi.',
       ht: 'Doktè ak syantifik sen nan peyi Venezyela ke yo rekonèt kòm Doktè Pòv Yo. Li te dedye lavi l ak konesans li pou l te trete malad ki pi pòv yo gratis.'
     };
-    if (bios[locale]) return bios[locale];
+    const localizedBio = pickLocalizedText(bios, locale);
+    if (localizedBio) return localizedBio;
   }
 
   if (lower.includes('carlo acutis') || lower.includes('acutis')) {
@@ -2942,7 +3070,8 @@ export function formatSaintBiography(
       hr: 'Mladi apostol Euharistije u digitalnom dobu. Živio je u čistoj radosti pod geslom: „Euharistija je moja autocesta prema Nebu”, šireći ljubav prema Isusu.',
       ht: 'Jèn apòt Lekaristi nan epòk dijital la. Li te viv ak pite ak lanmou pou Jezi, li te kreye yon sit sou mirak ekaristik: "Lekaristi se gran wout mwen pou ale nan Syèl la".'
     };
-    if (bios[locale]) return bios[locale];
+    const localizedBio = pickLocalizedText(bios, locale);
+    if (localizedBio) return localizedBio;
   }
 
   if (lower.includes('guadalupe')) {
@@ -2963,7 +3092,8 @@ export function formatSaintBiography(
       hr: 'Carica Amerika. Ukazala se svetom Juanu Diegu na brdu Tepeyac 1531. godine, čudesno ostavivši svoj sveti lik utisnut na njegovom plaštu.',
       ht: 'Anperatris Amerik la. Li te parèt devan Sen Juan Diego sou mòn Tepeyac an 1531, li te kite imaj mirak li sou manto tilma li a.'
     };
-    if (bios[locale]) return bios[locale];
+    const localizedBio = pickLocalizedText(bios, locale);
+    if (localizedBio) return localizedBio;
   }
 
   if (lower.includes('juan pablo') || lower.includes('jp2') || lower.includes('john paul')) {
@@ -2984,7 +3114,8 @@ export function formatSaintBiography(
       hr: 'Papa hodočasnik. Vodio je Katoličku Crkvu 26 godina pod geslom Totus Tuus, noseći poruku Božjeg milosrđa i nade u sve krajeve svijeta.',
       ht: 'Pap pèlren an. Li te dirije Legliz Katolik la pandan 26 ane, li te pote mesaj Mizèrikòd Divin nan ak espwa nan tout kwen sou latè.'
     };
-    if (bios[locale]) return bios[locale];
+    const localizedBio = pickLocalizedText(bios, locale);
+    if (localizedBio) return localizedBio;
   }
 
   if (lower.includes('francisco') || lower.includes('francis')) {
@@ -3005,7 +3136,8 @@ export function formatSaintBiography(
       hr: 'Siromah iz Asiza. Prihvatio je evanđeosko siromaštvo, osnovao franjevački red te promicao mir, bratstvo i ljubav prema svemu stvorenom.',
       ht: 'Ti Pov Asiz la. Li te chwazi povrete levanjil la, li te fonde lòd fransisken an epi li te gaye lapè ak lanmou pou tout kreyasyon an.'
     };
-    if (bios[locale]) return bios[locale];
+    const localizedBio = pickLocalizedText(bios, locale);
+    if (localizedBio) return localizedBio;
   }
 
   if (lower.includes('teresita') || lower.includes('teresa de lisieux')) {
@@ -3026,7 +3158,8 @@ export function formatSaintBiography(
       hr: 'Crkvena naučiteljica. Njezin duhovni "mali put" uči činiti male stvari s velikom ljubavlju i potpunim djetinjim povjerenjem u Boga.',
       ht: 'Doktè Legliz la. "Ti chemen" espirityèl li a montre kijan pou nou fè ti bagay yo ak yon gwo lanmou epi yon konfyans total nan Bondye.'
     };
-    if (bios[locale]) return bios[locale];
+    const localizedBio = pickLocalizedText(bios, locale);
+    if (localizedBio) return localizedBio;
   }
 
   if (lower.includes('coromoto')) {
@@ -3047,7 +3180,8 @@ export function formatSaintBiography(
       hr: 'Zaštitnica Venezuele. Godine 1652. Majka Božja ukazala se poglavici Coromotu i njegovoj obitelji, pozivajući ih na krštenje i kršćansku vjeru.',
       ht: 'Patwòn Venezyela. An 1652, Manman Bondye te parèt devan chèf Coromoto ak fanmi l, li te envite yo resevwa batèm ak lafwa kretyen an.'
     };
-    if (bios[locale]) return bios[locale];
+    const localizedBio = pickLocalizedText(bios, locale);
+    if (localizedBio) return localizedBio;
   }
 
   if (lower.includes('padre pio') || lower.includes('pietrelcina')) {
@@ -3068,7 +3202,8 @@ export function formatSaintBiography(
       hr: 'Stigmatizirani kapucin. Živio je posvećen molitvi, pokori i svetoj misi, osnovavši Kuću za ublažavanje patnje i vodeći tisuće vjernika.',
       ht: 'Frè kapisen ki te pote stigmatism Pasyon Kris la. Li te konsakre lavi l nan lapriyè, konfesyon ak Lamès, epi li te gide anpil nanm.'
     };
-    if (bios[locale]) return bios[locale];
+    const localizedBio = pickLocalizedText(bios, locale);
+    if (localizedBio) return localizedBio;
   }
 
   if (lower.includes('jose') || lower.includes('joseph') || lower.includes('giuseppe')) {
@@ -3089,7 +3224,8 @@ export function formatSaintBiography(
       hr: 'Zaručnik Blažene Djevice Marije i Isusov poočim. Pravedan muž i brižni čuvar Utjelovljene Riječi, proglašen zaštitnikom opće Katoličke Crkve.',
       ht: 'Mari Vyèj Mari ak papa adoptif Jezi. Yon nonm jis ak gadyen fidèl Pawòl ki te fè chè a, li se Patwon Inivèsèl Legliz Katolik la.'
     };
-    if (bios[locale]) return bios[locale];
+    const localizedBio = pickLocalizedText(bios, locale);
+    if (localizedBio) return localizedBio;
   }
 
   // 2. Si se suministra biografía en la base de datos y el idioma coincide (con guarda estricta anti-Wikipedia y longitud <= 380)
@@ -3103,7 +3239,13 @@ export function formatSaintBiography(
   if (locale === 'es' && biography && biography.trim().length > 20 && !isCorrupted(biography)) {
     return biography.trim();
   }
-  if (locale !== 'es' && biography && biography.trim().length > 20 && !isCorrupted(biography) && !/\b(apareció|nació|murió|doctora de la iglesia|fundó|papa|orden|se celebra|Advocación mariana|sacerdote que dedicó)\b/i.test(biography)) {
+  if (
+    locale !== 'es' &&
+    biography &&
+    biography.trim().length > 20 &&
+    !isCorrupted(biography) &&
+    !/[¡¿ñ]|\b(apareció|nació|murió|doctora de la iglesia|fundó|se celebra|Advocación mariana|sacerdote que dedicó|Iglesia Católica|fue obispo|mártir de la|entregó su vida|patrona de|patrono de)\b/i.test(biography)
+  ) {
     return biography.trim();
   }
 
@@ -3128,7 +3270,7 @@ export function formatSaintBiography(
       hr: 'Majka Božja i Majka Crkve. Čašćena diljem kršćanskog svijeta kao pomoćnica, utjeha i posrednica svih milosti na hodočašću prema Kraljevstvu nebeskom.',
       ht: 'Manman Bondye ak Manman Legliz la. Tout pèp kretyen an venere l kòm sekou, konsolasyon ak medyatris tout gras nan pelerinaj nouيرشتعل nan direksyon Wayòm Syèl la.'.replace('يرشتعل ', '')
     };
-    return marianBios[locale] || marianBios.es;
+    return pickLocalizedText(marianBios, locale) || marianBios.en;
   }
 
   const saintBios: Record<string, string> = {
@@ -3149,18 +3291,21 @@ export function formatSaintBiography(
     ht: 'Temwen fidèl Levanjil la ak modèl sentete nan Legliz Katolik la. Temwayaj lafwa solid li, imilite li ak charite vivan li rete tankou yon flanbo limyè pou tout kwayan yo.'
   };
 
-  return saintBios[locale] || saintBios.es;
+  return pickLocalizedText(saintBios, locale) || saintBios.en;
 }
 
 export const TIMEZONE_COOKIE = 'lumenpax_tz';
 
 export function getTodayMMDD(date: Date = new Date(), timeZone?: string): string {
-  if (timeZone) {
+  if (timeZone && isValidIanaTimezone(timeZone)) {
     return getUserLocalDate(timeZone, date).mmdd
   }
-  const mm = String(date.getMonth() + 1).padStart(2, '0')
-  const dd = String(date.getDate()).padStart(2, '0')
-  return `${mm}-${dd}`
+  if (typeof window !== 'undefined') {
+    const mm = String(date.getMonth() + 1).padStart(2, '0')
+    const dd = String(date.getDate()).padStart(2, '0')
+    return `${mm}-${dd}`
+  }
+  return getUserLocalDate(resolveTimezone(), date).mmdd
 }
 
 export const COUNTRY_TIMEZONE_MAP: Record<string, string> = {
@@ -3237,8 +3382,9 @@ export function resolveTimezone(
 /**
  * Calcula la fecha actual en la zona horaria del usuario para evitar desfases con UTC.
  * Genera el identificador 'MM-DD', la fecha ISO y un objeto Date centrado a mediodía UTC.
+ * Nunca recurre silenciosamente a UTC sin resolver la zona del usuario o dispositivo.
  */
-export function getUserLocalDate(timeZone: string = 'UTC', baseDate: Date = new Date()): {
+export function getUserLocalDate(timeZone?: string, baseDate: Date = new Date()): {
   year: number;
   month: string;
   day: string;
@@ -3247,9 +3393,19 @@ export function getUserLocalDate(timeZone: string = 'UTC', baseDate: Date = new 
   dateObj: Date;
   timeZone: string;
 } {
+  const clientTz =
+    typeof window !== 'undefined'
+      ? Intl.DateTimeFormat().resolvedOptions().timeZone
+      : undefined
+  const effectiveTz = isValidIanaTimezone(timeZone)
+    ? timeZone.trim()
+    : isValidIanaTimezone(clientTz)
+      ? clientTz.trim()
+      : 'America/Mexico_City'
+
   try {
     const formatter = new Intl.DateTimeFormat('en-US', {
-      timeZone,
+      timeZone: effectiveTz,
       year: 'numeric',
       month: '2-digit',
       day: '2-digit',
@@ -3257,26 +3413,29 @@ export function getUserLocalDate(timeZone: string = 'UTC', baseDate: Date = new 
     })
     const parts = formatter.formatToParts(baseDate)
     const getPart = (type: string) => parts.find(p => p.type === type)?.value || ''
-    const year = parseInt(getPart('year'), 10) || baseDate.getUTCFullYear()
-    const month = getPart('month') || String(baseDate.getUTCMonth() + 1).padStart(2, '0')
-    const day = getPart('day') || String(baseDate.getUTCDate()).padStart(2, '0')
-    const mmdd = `${month}-${day}`
-    const isoDate = `${year}-${month}-${day}`
-    // Mediodía UTC para preservar el día sin corrimientos por horario de verano
-    const dateObj = new Date(Date.UTC(year, parseInt(month, 10) - 1, parseInt(day, 10), 12, 0, 0))
-    return { year, month, day, mmdd, isoDate, dateObj, timeZone }
+    const parsedYear = parseInt(getPart('year'), 10)
+    const parsedMonth = getPart('month')
+    const parsedDay = getPart('day')
+    if (!parsedYear || !parsedMonth || !parsedDay) {
+      throw new Error('Incomplete Intl date parts')
+    }
+    const mmdd = `${parsedMonth}-${parsedDay}`
+    const isoDate = `${parsedYear}-${parsedMonth}-${parsedDay}`
+    // Mediodía UTC para preservar el día calendario sin corrimientos por horario de verano
+    const dateObj = new Date(Date.UTC(parsedYear, parseInt(parsedMonth, 10) - 1, parseInt(parsedDay, 10), 12, 0, 0))
+    return { year: parsedYear, month: parsedMonth, day: parsedDay, mmdd, isoDate, dateObj, timeZone: effectiveTz }
   } catch {
-    const mm = String(baseDate.getUTCMonth() + 1).padStart(2, '0')
-    const dd = String(baseDate.getUTCDate()).padStart(2, '0')
-    const yyyy = baseDate.getUTCFullYear()
+    const yyyy = baseDate.getFullYear()
+    const mm = String(baseDate.getMonth() + 1).padStart(2, '0')
+    const dd = String(baseDate.getDate()).padStart(2, '0')
     return {
       year: yyyy,
       month: mm,
       day: dd,
       mmdd: `${mm}-${dd}`,
       isoDate: `${yyyy}-${mm}-${dd}`,
-      dateObj: baseDate,
-      timeZone: 'UTC',
+      dateObj: new Date(Date.UTC(yyyy, parseInt(mm, 10) - 1, parseInt(dd, 10), 12, 0, 0)),
+      timeZone: effectiveTz,
     }
   }
 }
@@ -3328,17 +3487,34 @@ function resolveSaintTranslation(
 
 function mapDbRowToSaintRecord(item: RawCatalogRow, locale: string): SaintRecord {
   const translation = resolveSaintTranslation(item.saints_translations, locale);
+  const isSameLanguage = translation?.language_code === locale;
+  const isSpanishLeak = locale !== 'es' && translation?.language_code === 'es';
   const rawTitle = translation?.title?.trim() || '';
-  const title = rawTitle || formatSaintTitle(item.canonical_name, locale);
+  const title = isSameLanguage && rawTitle
+    ? formatSaintTitle(rawTitle, locale)
+    : formatSaintTitle(rawTitle || item.canonical_name, locale);
+
   const rawPrayer = translation?.prayer?.trim() || '';
-  const prayer = rawPrayer || formatSaintPrayer(item.id, title, null, locale);
+  const prayer = isSpanishLeak || !isSameLanguage
+    ? formatSaintPrayer(item.id, title, null, locale)
+    : formatSaintPrayer(item.id, title, rawPrayer, locale);
+
   const rawBio = translation?.biography?.trim() || '';
-  const biography = rawBio || formatSaintBiography(item.id, title, null, locale);
+  const hasSpanishBioLeak =
+    locale !== 'es' &&
+    /[¡¿ñ]|\b(apareció|nació|murió|doctora de la iglesia|fundó|se celebra|Advocación mariana|sacerdote que dedicó|Iglesia Católica|fue obispo|mártir de la|entregó su vida|patrona de|patrono de)\b/i.test(rawBio);
+  const biography =
+    isSameLanguage && rawBio.length > 20 && !hasSpanishBioLeak && !/[\u0400-\u04FF]|wikipedia|\[cita requerida\]/i.test(rawBio)
+      ? rawBio
+      : formatSaintBiography(item.id, title, isSpanishLeak || !isSameLanguage ? null : rawBio, locale);
+
   const rawPat = translation?.patronage?.trim() || '';
-  const patronage = rawPat || formatSaintPatronage(item.id, title, null, locale);
+  const patronage = isSpanishLeak || !isSameLanguage
+    ? formatSaintPatronage(item.id, title, null, locale)
+    : (rawPat ? formatSaintPatronage(item.id, title, rawPat, locale) : formatSaintPatronage(item.id, title, null, locale));
 
   const translationRecord: SaintTranslationRecord = {
-    language_code: translation?.language_code || locale,
+    language_code: isSameLanguage ? (translation?.language_code || locale) : locale,
     title,
     biography,
     patronage,
@@ -3358,7 +3534,7 @@ function mapDbRowToSaintRecord(item: RawCatalogRow, locale: string): SaintRecord
     biography,
     patronage,
     prayer,
-    language_code: translation?.language_code || locale,
+    language_code: isSameLanguage ? (translation?.language_code || locale) : locale,
     formattedDate: formatFeastDate(item.feast_date, locale),
   };
 }
@@ -3368,7 +3544,7 @@ function mapDbRowToSaintRecord(item: RawCatalogRow, locale: string): SaintRecord
  * con fallback limpio de traducción (locale -> en -> es).
  * FUENTE ÚNICA DE VERDAD: Exclusivamente Supabase (sin listas estáticas locales).
  */
-async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRecord[]> {
+async function fetchSaintsCatalogFromDb(locale: string = 'es', timeZone?: string): Promise<SaintRecord[]> {
   const queryByLang = async (lang: string, withPublishedFilter: boolean) => {
     const selectCols = withPublishedFilter
       ? `
@@ -3453,14 +3629,14 @@ async function fetchSaintsCatalogFromDb(locale: string = 'es'): Promise<SaintRec
       (s) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction'
     );
 
-    return sortSaintsChronologically(publishedOnly, getTodayMMDD());
+    return sortSaintsChronologically(publishedOnly, getTodayMMDD(new Date(), timeZone), timeZone);
   } catch (err) {
     console.warn('[LumenPax] Error cargando santos desde Supabase:', err);
     return [];
   }
 }
 
-export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintRecord[]> {
+export async function getSaintsCatalog(locale: string = 'es', timeZoneOrMMDD?: string): Promise<SaintRecord[]> {
   try {
     const cachedFn = unstable_cache(
       async () => fetchSaintsCatalogFromDb(locale),
@@ -3471,7 +3647,9 @@ export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintReco
     const publishedOnly = records.filter(
       (s) => s.is_published !== false && s.curation_status !== 'pending_review' && s.curation_status !== 'needs_correction'
     );
-    return sortSaintsChronologically(publishedOnly, getTodayMMDD());
+    const isMMDD = Boolean(timeZoneOrMMDD && /^\d{2}-\d{2}$/.test(timeZoneOrMMDD.trim()));
+    const todayMMDD = isMMDD ? timeZoneOrMMDD!.trim() : getTodayMMDD(new Date(), timeZoneOrMMDD);
+    return sortSaintsChronologically(publishedOnly, todayMMDD, isMMDD ? undefined : timeZoneOrMMDD);
   } catch {
     return [];
   }
@@ -3481,21 +3659,27 @@ export async function getSaintsCatalog(locale: string = 'es'): Promise<SaintReco
  * Retorna el catálogo del santoral obtenido de Supabase y ordenado dinámicamente
  * a partir de la fecha de hoy ('MM-DD') en la zona horaria del usuario.
  */
-export async function getChronologicalSaintsCatalog(locale: string = 'es', todayMMDD?: string): Promise<SaintRecord[]> {
-  const catalog = await getSaintsCatalog(locale)
-  return sortSaintsChronologically(catalog, todayMMDD)
+export async function getChronologicalSaintsCatalog(
+  locale: string = 'es',
+  todayMMDD?: string,
+  timeZone?: string
+): Promise<SaintRecord[]> {
+  const catalog = await getSaintsCatalog(locale, todayMMDD || timeZone)
+  return sortSaintsChronologically(catalog, todayMMDD, timeZone)
 }
 
 /**
  * Consulta en la tabla saints_catalog de Supabase los santos cuya feast_date coincide con targetMMDD ('MM-DD').
- * Si hay múltiples coincidencias, prioriza la categoría mariana ('mariana') o selecciona uno al azar.
+ * Si hay múltiples coincidencias, prioriza la categoría mariana ('mariana'), patrono regional y pilares católicos.
  */
 export async function getFeastOfDayFromDb(
   dateMMDD: string,
-  locale: string = 'es'
+  locale: string = 'es',
+  timeZone?: string,
+  country?: string
 ): Promise<{ saint: SaintRecord | null; count: number }> {
   try {
-    const cleanMMDD = (dateMMDD || getTodayMMDD()).trim();
+    const cleanMMDD = (dateMMDD || getTodayMMDD(new Date(), timeZone)).trim();
     const runQuery = async (withPublishedFilter: boolean) => {
       const selectCols = withPublishedFilter
         ? `
@@ -3549,10 +3733,10 @@ export async function getFeastOfDayFromDb(
     }
 
     const rows = data as unknown as RawCatalogRow[];
-    const marian = rows.find(r => r.category === 'mariana');
-    const selected = marian || rows[Math.floor(Math.random() * rows.length)];
+    const mapped = rows.map(r => mapDbRowToSaintRecord(r, locale));
+    const selected = pickPrimaryFeastSaint(mapped, country) || mapped[0];
 
-    return { saint: mapDbRowToSaintRecord(selected, locale), count: rows.length };
+    return { saint: selected, count: rows.length };
   } catch (err) {
     console.warn('[LumenPax] Error consultando festividad del día en BD:', err);
     return { saint: null, count: 0 };
@@ -3589,17 +3773,55 @@ export interface HybridFeastResult {
  *   Extrae el nombre de la celebración principal de la API y lo formatea de forma digna.
  *   (Nota: Para los datos de la API externa, no habrá biografía ni oración propia, solo la mención solemne de la festividad).
  */
+const OFFICIAL_LITURGICAL_CALENDAR_LABELS: Record<string, string> = {
+  es: 'Calendario Litúrgico Oficial',
+  en: 'Official Liturgical Calendar',
+  pt: 'Calendário Litúrgico Oficial',
+  it: 'Calendario Liturgico Ufficiale',
+  fr: 'Calendrier Liturgique Officiel',
+  pl: 'Oficjalny Kalendarz Liturgiczny',
+  de: 'Offizieller Liturgischer Kalender',
+  tl: 'Opisyal na Kalendaryong Liturhiko',
+  ko: '공식 전례력',
+  vi: 'Lịch Phụng Vụ Chính Thức',
+  ml: 'ഔദ്യോഗിക ആരാധനാക്രമ കലണ്ടർ',
+  id: 'Kalender Liturgi Resmi',
+  sw: 'Kalenda Rasmi ya Liturujia',
+  hr: 'Službeni Liturgijski Kalendar',
+  ht: 'Kalandriye Litijik Ofisyèl',
+  la: 'Calendarium Liturgicum Officiale',
+};
+
 export async function getHybridFeastOfDay(
   locale: string = 'es',
   targetDate?: Date,
-  rawSaints?: SaintRecord[]
+  rawSaints?: SaintRecord[],
+  timeZone?: string,
+  country?: string
 ): Promise<HybridFeastResult> {
-  const dateObj = targetDate || new Date();
-  const year = dateObj.getFullYear();
-  const monthStr = String(dateObj.getMonth() + 1).padStart(2, '0');
-  const dayStr = String(dateObj.getDate()).padStart(2, '0');
-  const mmdd = `${monthStr}-${dayStr}`;
-  const dateIso = `${year}-${monthStr}-${dayStr}`;
+  const resolvedTz = resolveTimezone(timeZone, country);
+  const isNoonUtcCalendarDate = Boolean(
+    targetDate &&
+    targetDate.getUTCHours() === 12 &&
+    targetDate.getUTCMinutes() === 0 &&
+    targetDate.getUTCSeconds() === 0
+  );
+  const localInfo = isNoonUtcCalendarDate && targetDate
+    ? {
+        year: targetDate.getUTCFullYear(),
+        month: String(targetDate.getUTCMonth() + 1).padStart(2, '0'),
+        day: String(targetDate.getUTCDate()).padStart(2, '0'),
+        mmdd: `${String(targetDate.getUTCMonth() + 1).padStart(2, '0')}-${String(targetDate.getUTCDate()).padStart(2, '0')}`,
+        isoDate: `${targetDate.getUTCFullYear()}-${String(targetDate.getUTCMonth() + 1).padStart(2, '0')}-${String(targetDate.getUTCDate()).padStart(2, '0')}`,
+        dateObj: targetDate,
+      }
+    : getUserLocalDate(resolvedTz, targetDate || new Date());
+
+  const year = localInfo.year;
+  const monthStr = localInfo.month;
+  const dayStr = localInfo.day;
+  const mmdd = localInfo.mmdd;
+  const dateIso = localInfo.isoDate;
 
   // -------------------------------------------------------------
   // PASO A: Búsqueda Local en saints_catalog / rawSaints
@@ -3611,7 +3833,7 @@ export async function getHybridFeastOfDay(
 
   if (localMatches.length === 0) {
     try {
-      const dbRes = await getFeastOfDayFromDb(mmdd, locale);
+      const dbRes = await getFeastOfDayFromDb(mmdd, locale, resolvedTz, country);
       if (dbRes.saint) {
         return {
           saint: dbRes.saint,
@@ -3623,8 +3845,7 @@ export async function getHybridFeastOfDay(
       console.warn('[saints/hybrid] Error consultando Supabase:', err);
     }
   } else {
-    const marian = localMatches.find(s => s.category === 'mariana');
-    const picked = marian || localMatches[Math.floor(Math.random() * localMatches.length)];
+    const picked = pickPrimaryFeastSaint(localMatches, country) || localMatches[0];
     return {
       saint: picked,
       isExternal: false,
@@ -3687,7 +3908,7 @@ export async function getHybridFeastOfDay(
 
     // Intento 3: Liturgia diaria oficial ya traducida (Garantía de disponibilidad)
     if (!externalTitle) {
-      const dailyLiturgy = await getDailyLiturgy(locale, dateObj);
+      const dailyLiturgy = await getDailyLiturgy(locale, dateIso, resolvedTz);
       externalTitle = dailyLiturgy.celebrationTitle;
       celebrationRank = dailyLiturgy.celebrationRank || '';
       seasonName = dailyLiturgy.seasonName;
@@ -3704,7 +3925,7 @@ export async function getHybridFeastOfDay(
       saints_translations: [],
       title: externalTitle,
       biography: '', // Sin biografía propia (API externa)
-      patronage: celebrationRank || seasonName || 'Calendario Litúrgico Oficial',
+      patronage: celebrationRank || seasonName || pickLocalizedText(OFFICIAL_LITURGICAL_CALENDAR_LABELS, locale) || OFFICIAL_LITURGICAL_CALENDAR_LABELS.en,
       prayer: '',    // Sin oración propia (API externa)
       language_code: locale,
       formattedDate
@@ -3758,15 +3979,16 @@ export function selectFeastOfDaySaint(
     externalCelebrationTitle?: string | null;
     celebrationRank?: string | null;
     locale?: string;
+    country?: string | null;
+    timeZone?: string;
   }
 ): { todaySaint: SaintRecord; isExactToday: boolean; isPatronFallback: boolean; isExternal: boolean } {
-  const cleanMMDD = (targetMMDD || getTodayMMDD()).trim();
+  const cleanMMDD = (targetMMDD || getTodayMMDD(new Date(), options?.timeZone)).trim();
   const candidates = allSaints.filter(s => s.feast_date === cleanMMDD);
 
   // 1. Coincidencia en la base de datos de Supabase
   if (candidates.length > 0) {
-    const marian = candidates.find(s => s.category === 'mariana');
-    const picked = marian || candidates[0];
+    const picked = pickPrimaryFeastSaint(candidates, options?.country) || candidates[0];
     return { todaySaint: picked, isExactToday: true, isPatronFallback: false, isExternal: false };
   }
 
@@ -3781,9 +4003,9 @@ export function selectFeastOfDaySaint(
       saints_translations: [],
       title: options.externalCelebrationTitle,
       biography: '',
-      patronage: options.celebrationRank || 'Calendario Litúrgico Oficial',
+      patronage: options.celebrationRank || pickLocalizedText(OFFICIAL_LITURGICAL_CALENDAR_LABELS, options.locale || 'en') || OFFICIAL_LITURGICAL_CALENDAR_LABELS.en,
       prayer: '',
-      language_code: options.locale || 'es',
+      language_code: options.locale || 'en',
     };
     return { todaySaint: extRecord, isExactToday: true, isPatronFallback: false, isExternal: true };
   }

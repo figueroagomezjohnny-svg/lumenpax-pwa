@@ -7,7 +7,7 @@ import AppleExperienceBanner from "@/components/AppleExperienceBanner";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { DictionaryProvider } from "@/components/DictionaryProvider";
 import { getDictionary } from "./dictionaries";
-import { SUPPORTED_LOCALES, buildLocaleAlternates, isSupportedLocale, type SupportedLocale } from "@/i18n";
+import { buildLocaleAlternates, isSupportedLocale, type SupportedLocale } from "@/i18n";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -89,7 +89,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const meta = METADATA_BY_LOCALE[locale] || METADATA_BY_LOCALE.es;
+  const meta = METADATA_BY_LOCALE[locale] || (locale === "es" ? METADATA_BY_LOCALE.es : METADATA_BY_LOCALE.en);
   const alternates = buildLocaleAlternates(locale);
 
   return {
@@ -178,10 +178,10 @@ export default async function RootLayout({
     headers().catch(() => null),
     cookies().catch(() => null),
   ]);
-  const country = headersList?.get("x-vercel-ip-country") || headersList?.get("cf-ipcountry") || "ES";
+  const rawCountry = headersList?.get("x-vercel-ip-country") || headersList?.get("cf-ipcountry");
   const tzHeader = headersList?.get("x-vercel-ip-timezone");
   const tzCookie = cookieStore?.get(TIMEZONE_COOKIE)?.value;
-  const userTimezone = resolveTimezone(tzHeader, country, tzCookie);
+  const userTimezone = resolveTimezone(tzHeader, rawCountry, tzCookie);
   const localDateInfo = getUserLocalDate(userTimezone);
   const liturgy = await getDailyLiturgy(locale, localDateInfo.isoDate, userTimezone).catch(() => null);
 

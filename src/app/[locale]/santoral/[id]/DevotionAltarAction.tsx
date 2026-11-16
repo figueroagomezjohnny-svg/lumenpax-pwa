@@ -4,6 +4,9 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Shield } from 'lucide-react';
 import { saveActiveAltarDevotions, triggerSilentPreferencesBackup } from '@/lib/altarSync';
+import { DEVOTIONAL_STATE_EVENT } from '@/lib/devotionalState';
+import { schedulePatronFeastReminders } from '@/lib/PrayerReminders';
+import { safeSetItem } from '@/lib/safeStorage';
 
 export default function DevotionAltarAction({
   id,
@@ -36,9 +39,11 @@ export default function DevotionAltarAction({
         title,
         image_url: imageUrl || null,
       });
-      try {
-        localStorage.setItem('lumenpax_onboarding_completed', 'true');
-      } catch {}
+      safeSetItem('lumenpax_onboarding_completed', 'true');
+      schedulePatronFeastReminders(undefined, locale);
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent(DEVOTIONAL_STATE_EVENT));
+      }
       triggerSilentPreferencesBackup(500);
     } catch {
       // Navegación en modo incógnito estricto o almacenamiento bloqueado

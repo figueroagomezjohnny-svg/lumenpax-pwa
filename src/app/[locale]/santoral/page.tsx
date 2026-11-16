@@ -46,10 +46,11 @@ export default async function SantoralPage({ params }: { params?: Promise<{ loca
     getSaintsCatalog(locale),
   ]);
 
-  // Leer el país y zona horaria desde Vercel o cookie del dispositivo, o caer en MX por defecto
-  const country = headersList?.get('x-vercel-ip-country') || headersList?.get('cf-ipcountry') || 'MX';
+  // Leer el país y zona horaria desde Vercel o cookie del dispositivo sin forzar huso horario español por defecto
+  const rawCountry = headersList?.get('x-vercel-ip-country') || headersList?.get('cf-ipcountry') || null;
+  const country = rawCountry || 'MX';
   const tzHeader = headersList?.get('x-vercel-ip-timezone') || null;
-  const userTimezone = resolveTimezone(tzHeader, country, tzCookie);
+  const userTimezone = resolveTimezone(tzHeader, rawCountry, tzCookie);
   const localDateInfo = getUserLocalDate(userTimezone);
 
   // Obtener liturgia con la fecha exacta en la zona horaria del usuario

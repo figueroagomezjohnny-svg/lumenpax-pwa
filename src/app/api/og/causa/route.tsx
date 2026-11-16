@@ -5,7 +5,10 @@ import { join } from 'node:path';
 
 export const dynamic = 'force-dynamic';
 
-import { SUPPORTED_LOCALES } from '@/i18n';
+import { SUPPORTED_LOCALES, type SupportedLocale } from '@/i18n';
+
+const ALL_CAUSA_LOCALES = [...SUPPORTED_LOCALES, 'la'] as const;
+type CausaLocale = SupportedLocale | 'la';
 
 const FONT_DIR = join(process.cwd(), 'assets', 'fonts');
 const fontsPromise = Promise.all([
@@ -14,7 +17,26 @@ const fontsPromise = Promise.all([
   readFile(join(FONT_DIR, 'cormorant-garamond-latin-500-italic.woff')),
 ]).catch(() => null);
 
-const GRACE_BADGE_TEXTS: Record<string, string> = {
+const DEFAULT_CAUSE_TITLES: Record<CausaLocale, string> = {
+  es: 'Por la paz y el consuelo de los afligidos',
+  en: 'For peace and the consolation of the afflicted',
+  pt: 'Pela paz e pelo consolo dos aflitos',
+  it: 'Per la pace e la consolazione degli afflitti',
+  fr: 'Pour la paix et la consolation des affligés',
+  pl: 'O pokój i pocieszenie dla strapionych',
+  de: 'Für Frieden und Trost der Betrübten',
+  tl: 'Para sa kapayapaan at kaaliwan ng mga nagdurusa',
+  ml: 'ദുരിതമനുഭവിക്കുന്നവരുടെ സമാധാനത്തിനും ആശ്വാസത്തിനുമായി',
+  id: 'Demi perdamaian dan penghiburan bagi yang berduka',
+  vi: 'Cầu cho hòa bình và sự an ủi những người đau khổ',
+  ko: '고통받는 이들의 평화와 위로를 위하여',
+  sw: 'Kwa ajili ya amani na faraja ya wanaoteseka',
+  hr: 'Za mir i utjehu ožalošćenih',
+  ht: 'Pou lapè ak konsolasyon moun k ap soufri yo',
+  la: 'Pro pace et consolatione afflictorum',
+};
+
+const GRACE_BADGE_TEXTS: Record<CausaLocale, string> = {
   es: '🕊️ Acción de Gracias — Oración Escuchada',
   en: '🕊️ Thanksgiving — Prayer Answered',
   pt: '🕊️ Ação de Graças — Oração Ouvida',
@@ -30,9 +52,10 @@ const GRACE_BADGE_TEXTS: Record<string, string> = {
   sw: '🕊️ Shukrani — Sala Iliyosikilizwa',
   hr: '🕊️ Zahvalnica — Uslišana Molitva',
   ht: '🕊️ Aksyon de Gras — Lapriyè Egzose',
+  la: '🕊️ Gratiarum Actio — Oratio Exaudita',
 };
 
-const GRACE_SUBTITLE_TEXTS: Record<string, string> = {
+const GRACE_SUBTITLE_TEXTS: Record<CausaLocale, string> = {
   es: 'Testimonio de Fe en LumenPax',
   en: 'Testimony of Faith on LumenPax',
   pt: 'Testemunho de Fé no LumenPax',
@@ -48,9 +71,10 @@ const GRACE_SUBTITLE_TEXTS: Record<string, string> = {
   sw: 'Ushuhuda wa Imani ndani ya LumenPax',
   hr: 'Svjedočanstvo Vjere na LumenPaxu',
   ht: 'Temwayaj Lafwa sou LumenPax',
+  la: 'Testimonium Fidei in LumenPax',
 };
 
-const GRACE_FOOTER_TEXTS: Record<string, string> = {
+const GRACE_FOOTER_TEXTS: Record<CausaLocale, string> = {
   es: '🕊️ Damos gracias a Dios en LumenPax • Únete a nuestra alabanza',
   en: '🕊️ We give thanks to God on LumenPax • Join our praise',
   pt: '🕊️ Damos graças a Deus no LumenPax • Junte-se ao nosso louvor',
@@ -66,9 +90,10 @@ const GRACE_FOOTER_TEXTS: Record<string, string> = {
   sw: '🕊️ Tunamshukuru Mungu katika LumenPax • Ungana nasi kumsifu',
   hr: '🕊️ Zahvaljujemo Bogu na LumenPaxu • Pridružite se slavljenju',
   ht: '🕊️ Nou di Bondye mèsi sou LumenPax • Vin mete vwa w nan louwanj lan',
+  la: '🕊️ Deo gratias agimus in LumenPax • Adiunge te laudi nostrae',
 };
 
-const FOOTER_TEXTS: Record<string, string> = {
+const FOOTER_TEXTS: Record<CausaLocale, string> = {
   es: '🕯️ Cirio de Oración Activo en LumenPax • Únete en oración',
   en: '🕯️ Prayer Candle Burning on LumenPax • Join in prayer',
   pt: '🕯️ Círio de Oração Ativo no LumenPax • Junte-se em oração',
@@ -84,9 +109,10 @@ const FOOTER_TEXTS: Record<string, string> = {
   sw: '🕯️ Mshumaa wa Sala Unawaka LumenPax • Ungana katika sala',
   hr: '🕯️ Molitvena Svijeća Gori na LumenPaxu • Ujedinite se u molitvi',
   ht: '🕯️ Balenn Lapriyè Limen sou LumenPax • Fè yon sèl nan lapriyè',
+  la: '🕯️ Cereus Orationis Ardet in LumenPax • Uniamur in oratione',
 };
 
-const SUBTITLE_TEXTS: Record<string, string> = {
+const SUBTITLE_TEXTS: Record<CausaLocale, string> = {
   es: 'Intención del Santo Padre',
   en: "Holy Father's Intention",
   pt: 'Intenção do Santo Padre',
@@ -102,9 +128,10 @@ const SUBTITLE_TEXTS: Record<string, string> = {
   sw: 'Nia ya Baba Mtakatifu',
   hr: 'Nakana Svetoga Oca',
   ht: 'Entansyon Sen Papa a',
+  la: 'Intentio Sancti Patris',
 };
 
-const FAMILY_PEACE_NAMES: Record<string, string> = {
+const FAMILY_PEACE_NAMES: Record<CausaLocale, string> = {
   es: 'Paz en la Familia',
   en: 'Family Peace',
   pt: 'Paz na Família',
@@ -120,9 +147,10 @@ const FAMILY_PEACE_NAMES: Record<string, string> = {
   sw: 'Amani ya Familia',
   hr: 'Mir u Obitelji',
   ht: 'Lapè nan Fanmi',
+  la: 'Pax in Familia',
 };
 
-const CATEGORY_NAMES: Record<string, Record<string, string>> = {
+const CATEGORY_NAMES: Record<string, Record<CausaLocale, string>> = {
   health: {
     es: 'Salud y Sanación',
     en: 'Health & Healing',
@@ -139,6 +167,7 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     sw: 'Afya na Uponyaji',
     hr: 'Zdravlje i Ozdravljenje',
     ht: 'Sante ak Gerizon',
+    la: 'Salus et Sanatio',
   },
   world_peace_wisdom: {
     es: 'Paz en el Mundo',
@@ -156,6 +185,7 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     sw: 'Amani Ulimwenguni',
     hr: 'Mir u Svijetu',
     ht: 'Lapè nan Mond lan',
+    la: 'Pax Mundi',
   },
   church_mission: {
     es: 'Misión de la Iglesia',
@@ -173,6 +203,7 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     sw: 'Utume wa Kanisa',
     hr: 'Poslanje Crkve',
     ht: 'Misyon Legliz la',
+    la: 'Missio Ecclesiae',
   },
   family_peace: FAMILY_PEACE_NAMES,
   peace_family: FAMILY_PEACE_NAMES,
@@ -192,6 +223,7 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     sw: 'Kazi na Mahitaji',
     hr: 'Rad i Potrebe',
     ht: 'Travay ak Bezwen',
+    la: 'Labor et Necessitates',
   },
   departed: {
     es: 'Eterno Descanso',
@@ -209,6 +241,7 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     sw: 'Pumziko la Milele',
     hr: 'Vječni Pokoj',
     ht: 'Repo Etnèl',
+    la: 'Requies Aeterna',
   },
   thanksgiving: {
     es: 'Acción de Gracias',
@@ -226,6 +259,7 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     sw: 'Shukrani',
     hr: 'Zahvaljivanje',
     ht: 'Aksyon de Gras',
+    la: 'Gratiarum Actio',
   },
   vocations: {
     es: 'Vocaciones y Misión',
@@ -243,6 +277,7 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     sw: 'Wito na Utume',
     hr: 'Zvanja i Poslanje',
     ht: 'Vokasyon ak Misyon',
+    la: 'Vocationes et Missio',
   },
   special: {
     es: 'Causa y Emergencia Humanitaria',
@@ -260,10 +295,11 @@ const CATEGORY_NAMES: Record<string, Record<string, string>> = {
     sw: 'Dharura ya Kibinadamu',
     hr: 'Humanitarna Potreba',
     ht: 'Ijans Imanitè',
+    la: 'Causa et Necessitas Humanitaria',
   },
 };
 
-const PRAYERS_LABEL: Record<string, string> = {
+const PRAYERS_LABEL: Record<CausaLocale, string> = {
   es: 'fieles unidos en oración',
   en: 'faithful united in prayer',
   pt: 'fiéis unidos em oração',
@@ -279,6 +315,7 @@ const PRAYERS_LABEL: Record<string, string> = {
   sw: 'waamini walioungana katika sala',
   hr: 'vjernika ujedinjenih u molitvi',
   ht: 'fidèl ki ini nan lapriyè',
+  la: 'fideles in oratione uniti',
 };
 
 /**
@@ -339,14 +376,135 @@ function LiturgicalFlame({ size = 32 }: { size?: number }) {
   );
 }
 
+type ScriptProfile = 'ml' | 'ko' | 'vi' | 'de' | 'latin';
+
+function detectScriptProfile(text: string, locale: CausaLocale): ScriptProfile {
+  if (locale === 'ml' || /[\u0D00-\u0D7F]/.test(text)) return 'ml';
+  if (locale === 'ko' || /[\uAC00-\uD7AF\u1100-\u11FF]/.test(text)) return 'ko';
+  if (locale === 'vi' || /[\u1EA0-\u1EF9]/.test(text)) return 'vi';
+  if (locale === 'de') return 'de';
+  return 'latin';
+}
+
+function getLineHeightForScript(profile: ScriptProfile): number {
+  if (profile === 'ml') return 1.48;
+  if (profile === 'vi') return 1.44;
+  if (profile === 'ko') return 1.42;
+  return 1.32;
+}
+
+function getTitleTypography(
+  title: string,
+  locale: CausaLocale,
+  isStory: boolean
+): { fontSize: number; lineHeight: number } {
+  const profile = detectScriptProfile(title, locale);
+  const titleLength = title.length;
+  const longestWordLength = title
+    .trim()
+    .split(/\s+/)
+    .reduce((max, word) => Math.max(max, word.length), 0);
+
+  let fontSize = isStory ? 74 : 76;
+  if (titleLength > 180) {
+    fontSize = isStory ? 42 : 44;
+  } else if (titleLength > 130) {
+    fontSize = isStory ? 48 : 50;
+  } else if (titleLength > 90) {
+    fontSize = isStory ? 54 : 58;
+  } else if (titleLength > 60) {
+    fontSize = isStory ? 62 : 66;
+  }
+
+  if (profile === 'ml') {
+    fontSize = Math.round(fontSize * 0.84);
+  } else if (profile === 'ko') {
+    fontSize = Math.round(fontSize * 0.9);
+  } else if (profile === 'vi') {
+    fontSize = Math.round(fontSize * 0.92);
+  } else if (profile === 'de') {
+    fontSize = Math.round(fontSize * 0.94);
+  }
+
+  // Prevent long unspaced tokens (e.g., German compound words) from overflowing horizontally
+  if (longestWordLength > 12) {
+    const availableWidth = isStory ? 860 : 940;
+    const widthFactor = profile === 'ml' || profile === 'ko' ? 0.86 : 0.6;
+    const maxFittingFontSize = Math.floor(availableWidth / (longestWordLength * widthFactor));
+    fontSize = Math.min(fontSize, maxFittingFontSize);
+  }
+
+  return {
+    fontSize: Math.max(28, fontSize),
+    lineHeight: getLineHeightForScript(profile),
+  };
+}
+
+function getCategoryTypography(
+  categoryText: string,
+  locale: CausaLocale
+): { fontSize: number; lineHeight: number; letterSpacing: number } {
+  const profile = detectScriptProfile(categoryText, locale);
+  let fontSize = 18;
+  if (categoryText.length > 42) {
+    fontSize = 15;
+  } else if (categoryText.length > 30) {
+    fontSize = 16;
+  }
+
+  if (profile === 'ml') {
+    fontSize = Math.min(fontSize, 15);
+  } else if (profile === 'ko' || profile === 'vi') {
+    fontSize = Math.min(fontSize, 16);
+  }
+
+  return {
+    fontSize,
+    lineHeight: getLineHeightForScript(profile),
+    letterSpacing: profile === 'ml' || profile === 'ko' ? 0 : profile === 'vi' ? 0.5 : 1.8,
+  };
+}
+
+function getFooterTypography(
+  footerText: string,
+  locale: CausaLocale
+): { fontSize: number; lineHeight: number; letterSpacing: number } {
+  const profile = detectScriptProfile(footerText, locale);
+  let fontSize = 18;
+  if (footerText.length > 68) {
+    fontSize = 14;
+  } else if (footerText.length > 52) {
+    fontSize = 15;
+  } else if (footerText.length > 40) {
+    fontSize = 16;
+  }
+
+  if (profile === 'ml') {
+    fontSize = Math.min(fontSize, 15);
+  } else if (profile === 'ko' || profile === 'vi') {
+    fontSize = Math.min(fontSize, 16);
+  }
+
+  return {
+    fontSize,
+    lineHeight: getLineHeightForScript(profile),
+    letterSpacing: profile === 'ml' || profile === 'ko' ? 0 : profile === 'vi' ? 0.5 : 1.5,
+  };
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
 
-    const titleParam = searchParams.get('title') || 'Por la paz y el consuelo de los afligidos';
+    const rawLocaleParam = searchParams.get('locale');
+    const localeParam = (rawLocaleParam || 'es').toLowerCase().split('-')[0];
+    const locale: CausaLocale = (ALL_CAUSA_LOCALES as readonly string[]).includes(localeParam)
+      ? (localeParam as CausaLocale)
+      : rawLocaleParam
+        ? 'en'
+        : 'es';
+    const titleParam = searchParams.get('title') || DEFAULT_CAUSE_TITLES[locale];
     const categoryParam = (searchParams.get('category') || 'world_peace_wisdom').toLowerCase();
-    const localeParam = (searchParams.get('locale') || 'es').toLowerCase();
-    const locale = (SUPPORTED_LOCALES as readonly string[]).includes(localeParam) ? localeParam : 'es';
     const prayersParam = parseInt(searchParams.get('prayers') || '0', 10);
     const prayersCount = isNaN(prayersParam) || prayersParam < 0 ? 0 : prayersParam;
     const formatParam = (searchParams.get('format') || 'post').toLowerCase();
@@ -365,29 +523,37 @@ export async function GET(request: Request) {
     const fontData = await fontsPromise;
 
     const categoryText = isGrace
-      ? (GRACE_BADGE_TEXTS[locale] || GRACE_BADGE_TEXTS.es)
-      : (CATEGORY_NAMES[categoryParam]?.[locale] ||
-         CATEGORY_NAMES[categoryParam]?.es ||
-         CATEGORY_NAMES.world_peace_wisdom[locale]);
+      ? GRACE_BADGE_TEXTS[locale] || GRACE_BADGE_TEXTS.en
+      : CATEGORY_NAMES[categoryParam]?.[locale] ||
+        CATEGORY_NAMES[categoryParam]?.en ||
+        CATEGORY_NAMES.world_peace_wisdom[locale];
 
     const footerText = isGrace
-      ? (GRACE_FOOTER_TEXTS[locale] || GRACE_FOOTER_TEXTS.es)
-      : (FOOTER_TEXTS[locale] || FOOTER_TEXTS.es);
+      ? GRACE_FOOTER_TEXTS[locale] || GRACE_FOOTER_TEXTS.en
+      : FOOTER_TEXTS[locale] || FOOTER_TEXTS.en;
 
-    const prayersLabel = PRAYERS_LABEL[locale] || PRAYERS_LABEL.es;
+    const prayersLabel = PRAYERS_LABEL[locale] || PRAYERS_LABEL.en;
 
     const subtitleText = isGrace
-      ? (GRACE_SUBTITLE_TEXTS[locale] || GRACE_SUBTITLE_TEXTS.es)
-      : (SUBTITLE_TEXTS[locale] || 'Intención del Santo Padre');
+      ? GRACE_SUBTITLE_TEXTS[locale] || GRACE_SUBTITLE_TEXTS.en
+      : SUBTITLE_TEXTS[locale] || SUBTITLE_TEXTS.en;
 
-    // Calcular tamaño de fuente según longitud de título
-    const titleLength = titleParam.length;
-    let titleFontSize = isStory ? 74 : 76;
-    if (titleLength > 120) {
-      titleFontSize = isStory ? 48 : 52;
-    } else if (titleLength > 70) {
-      titleFontSize = isStory ? 58 : 62;
-    }
+    const titleTypography = getTitleTypography(titleParam, locale, isStory);
+    const categoryTypography = getCategoryTypography(categoryText, locale);
+    const footerTypography = getFooterTypography(footerText, locale);
+    const subtitleProfile = detectScriptProfile(subtitleText, locale);
+    const subtitleLineHeight = getLineHeightForScript(subtitleProfile);
+    const subtitleLetterSpacing =
+      subtitleProfile === 'ml' || subtitleProfile === 'ko'
+        ? 0.5
+        : subtitleProfile === 'vi'
+          ? 1
+          : 3.5;
+
+    const rootFontFamily = fontData
+      ? 'Cormorant Garamond, sans-serif, serif'
+      : 'sans-serif, serif';
+    const labelFontFamily = 'Cormorant Garamond, sans-serif, serif';
 
     const response = new ImageResponse(
       (
@@ -400,7 +566,7 @@ export async function GET(request: Request) {
             backgroundColor: '#121214',
             position: 'relative',
             overflow: 'hidden',
-            fontFamily: fontData ? 'Cormorant Garamond, serif' : 'serif',
+            fontFamily: rootFontFamily,
           }}
         >
           {/* Fondo gradiente radial litúrgico */}
@@ -456,8 +622,8 @@ export async function GET(request: Request) {
               justifyContent: 'space-between',
               width: '100%',
               height: '100%',
-              paddingTop: isStory ? 140 : 100,
-              paddingBottom: isStory ? 120 : 90,
+              paddingTop: isStory ? 130 : 92,
+              paddingBottom: isStory ? 110 : 84,
               paddingLeft: 80,
               paddingRight: 80,
               zIndex: 10,
@@ -470,6 +636,7 @@ export async function GET(request: Request) {
                 flexDirection: 'column',
                 alignItems: 'center',
                 gap: 16,
+                maxWidth: '100%',
               }}
             >
               <div
@@ -479,24 +646,24 @@ export async function GET(request: Request) {
                   gap: 14,
                 }}
               >
-                <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.4)' }} />
+                <div style={{ width: 44, height: 1, display: 'flex', backgroundColor: 'rgba(212,175,55,0.4)' }} />
                 <span
                   style={{
                     color: '#D4AF37',
                     fontSize: 20,
                     letterSpacing: 8,
                     textTransform: 'uppercase',
-                    fontFamily: 'sans-serif',
+                    fontFamily: 'sans-serif, serif',
                     fontWeight: 700,
                   }}
                 >
                   LUMEN PAX
                 </span>
-                <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.4)' }} />
+                <div style={{ width: 44, height: 1, display: 'flex', backgroundColor: 'rgba(212,175,55,0.4)' }} />
               </div>
 
               {/* Cruz Canónica */}
-              <div style={{ display: 'flex', marginTop: 12 }}>
+              <div style={{ display: 'flex', marginTop: 10 }}>
                 <AltarCross width={isStory ? 64 : 60} height={isStory ? 100 : 94} />
               </div>
 
@@ -504,31 +671,38 @@ export async function GET(request: Request) {
               <div
                 style={{
                   display: 'flex',
+                  flexWrap: 'wrap',
                   alignItems: 'center',
-                  gap: 8,
+                  justifyContent: 'center',
+                  gap: 10,
                   backgroundColor: isGrace ? 'rgba(212,175,55,0.18)' : '#18181B',
                   border: isGrace ? '1.5px solid #D4AF37' : '1px solid rgba(212,175,55,0.4)',
-                  paddingTop: 8,
-                  paddingBottom: 8,
-                  paddingLeft: 22,
-                  paddingRight: 22,
+                  paddingTop: 10,
+                  paddingBottom: 10,
+                  paddingLeft: 24,
+                  paddingRight: 24,
                   borderRadius: 9999,
-                  marginTop: 10,
+                  marginTop: 8,
+                  maxWidth: isStory ? 880 : 960,
                 }}
               >
                 {isGrace ? (
-                  <span style={{ fontSize: 20 }}>🕊️</span>
+                  <span style={{ fontSize: 20, flexShrink: 0 }}>🕊️</span>
                 ) : (
                   <LiturgicalFlame size={20} />
                 )}
                 <span
                   style={{
                     color: isGrace ? '#D4AF37' : '#E4E4E7',
-                    fontSize: 18,
-                    fontFamily: 'sans-serif',
+                    fontSize: categoryTypography.fontSize,
+                    lineHeight: categoryTypography.lineHeight,
+                    fontFamily: labelFontFamily,
                     fontWeight: 700,
-                    letterSpacing: 2,
+                    letterSpacing: categoryTypography.letterSpacing,
                     textTransform: 'uppercase',
+                    textAlign: 'center',
+                    wordBreak: 'break-word',
+                    overflowWrap: 'break-word',
                   }}
                 >
                   {categoryText}
@@ -544,6 +718,7 @@ export async function GET(request: Request) {
                 alignItems: 'center',
                 justifyContent: 'center',
                 textAlign: 'center',
+                width: '100%',
                 maxWidth: isStory ? 920 : 1000,
                 paddingLeft: 20,
                 paddingRight: 20,
@@ -551,12 +726,19 @@ export async function GET(request: Request) {
             >
               <div
                 style={{
-                  color: 'rgba(212,175,55,0.7)',
-                  fontSize: 24,
-                  fontFamily: 'sans-serif',
-                  letterSpacing: 4,
+                  display: 'flex',
+                  justifyContent: 'center',
+                  color: 'rgba(212,175,55,0.75)',
+                  fontSize: subtitleProfile === 'ml' ? 20 : 23,
+                  lineHeight: subtitleLineHeight,
+                  fontFamily: labelFontFamily,
+                  letterSpacing: subtitleLetterSpacing,
                   textTransform: 'uppercase',
+                  textAlign: 'center',
                   marginBottom: 16,
+                  maxWidth: '100%',
+                  wordBreak: 'break-word',
+                  overflowWrap: 'break-word',
                 }}
               >
                 {subtitleText}
@@ -564,32 +746,39 @@ export async function GET(request: Request) {
               <h1
                 style={{
                   color: '#F4F4F5',
-                  fontSize: titleFontSize,
-                  lineHeight: 1.25,
+                  fontSize: titleTypography.fontSize,
+                  lineHeight: titleTypography.lineHeight,
                   textAlign: 'center',
                   fontWeight: 600,
                   margin: 0,
+                  width: '100%',
+                  maxWidth: '100%',
+                  wordBreak: 'break-word',
+                  overflowWrap: 'break-word',
                   textShadow: '0 4px 20px rgba(0,0,0,0.8)',
                 }}
               >
-                «{titleParam}»
+                {`«${titleParam}»`}
               </h1>
             </div>
 
-            {/* Bloque Inferior: Contador de Fieles + Pie de Vigilia */}
+            {/* Bloque Inferior: Contador de Fieles + Pie de Vigilia + Dominio Canónico */}
             <div
               style={{
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
-                gap: 20,
+                gap: 16,
+                maxWidth: '100%',
               }}
             >
               {prayersCount > 0 && (
                 <div
                   style={{
                     display: 'flex',
+                    flexWrap: 'wrap',
                     alignItems: 'center',
+                    justifyContent: 'center',
                     gap: 10,
                     backgroundColor: 'rgba(212,175,55,0.12)',
                     border: '1px solid rgba(212,175,55,0.4)',
@@ -598,18 +787,26 @@ export async function GET(request: Request) {
                     paddingLeft: 24,
                     paddingRight: 24,
                     borderRadius: 9999,
+                    maxWidth: isStory ? 880 : 960,
                   }}
                 >
-                  <span style={{ fontSize: 20 }}>🙏</span>
+                  <span style={{ fontSize: 20, flexShrink: 0 }}>🙏</span>
                   <span
                     style={{
                       color: '#F4F4F5',
                       fontSize: 20,
-                      fontFamily: 'sans-serif',
+                      lineHeight: getLineHeightForScript(detectScriptProfile(prayersLabel, locale)),
+                      fontFamily: labelFontFamily,
                       fontWeight: 600,
+                      textAlign: 'center',
+                      wordBreak: 'break-word',
+                      overflowWrap: 'break-word',
                     }}
                   >
-                    <strong style={{ color: '#D4AF37' }}>{prayersCount.toLocaleString(locale)}</strong> {prayersLabel}
+                    <strong style={{ color: '#D4AF37', fontVariantNumeric: 'lining-nums tabular-nums' }}>
+                      {prayersCount.toLocaleString(locale === 'la' ? 'it' : locale === 'ht' ? 'fr' : locale === 'tl' ? 'fil' : locale)}
+                    </strong>{' '}
+                    {prayersLabel}
                   </span>
                 </div>
               )}
@@ -619,22 +816,69 @@ export async function GET(request: Request) {
                 style={{
                   display: 'flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   gap: 12,
+                  maxWidth: isStory ? 880 : 960,
                 }}
               >
-                <div style={{ width: 32, height: 1, backgroundColor: 'rgba(212,175,55,0.3)' }} />
+                <div
+                  style={{
+                    width: 28,
+                    height: 1,
+                    display: 'flex',
+                    flexShrink: 0,
+                    backgroundColor: 'rgba(212,175,55,0.3)',
+                  }}
+                />
                 <span
                   style={{
                     color: '#A1A1AA',
-                    fontSize: 18,
-                    letterSpacing: 2,
-                    fontFamily: 'sans-serif',
+                    fontSize: footerTypography.fontSize,
+                    lineHeight: footerTypography.lineHeight,
+                    letterSpacing: footerTypography.letterSpacing,
+                    fontFamily: labelFontFamily,
                     textTransform: 'uppercase',
+                    textAlign: 'center',
+                    flexShrink: 1,
+                    wordBreak: 'break-word',
+                    overflowWrap: 'break-word',
                   }}
                 >
                   {footerText}
                 </span>
-                <div style={{ width: 32, height: 1, backgroundColor: 'rgba(212,175,55,0.3)' }} />
+                <div
+                  style={{
+                    width: 28,
+                    height: 1,
+                    display: 'flex',
+                    flexShrink: 0,
+                    backgroundColor: 'rgba(212,175,55,0.3)',
+                  }}
+                />
+              </div>
+
+              {/* URL Canónica */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 12,
+                }}
+              >
+                <div style={{ width: 24, height: 1, display: 'flex', backgroundColor: 'rgba(212,175,55,0.45)' }} />
+                <span
+                  style={{
+                    color: '#D4AF37',
+                    fontSize: 18,
+                    letterSpacing: 4,
+                    fontFamily: 'sans-serif, serif',
+                    fontWeight: 600,
+                  }}
+                >
+                  www.lumenpax.org
+                </span>
+                <div style={{ width: 24, height: 1, display: 'flex', backgroundColor: 'rgba(212,175,55,0.45)' }} />
               </div>
             </div>
           </div>

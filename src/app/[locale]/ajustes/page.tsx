@@ -9,68 +9,68 @@ export const revalidate = 0;
 
 const CUSTODY_METADATA: Record<string, { title: string; description: string }> = {
   es: {
-    title: 'Custodia & Sostenimiento | LumenPax',
-    description: 'La misión, transparencia y sostenimiento del santuario digital LumenPax.',
+    title: 'Custodios & Sostenimiento | LumenPax',
+    description: 'Custodio Familiar, Kit de Vigilia, canje de llaves fraternas sin registro y transparencia del santuario LumenPax.',
   },
   en: {
-    title: 'Custody & Stewardship | LumenPax',
-    description: 'The mission, transparency, and stewardship of the LumenPax digital sanctuary.',
+    title: 'Custodians & Stewardship | LumenPax',
+    description: 'Family Custodian, Vigil Kit, registration-free fraternal key redemption, and stewardship transparency at LumenPax.',
   },
   pt: {
-    title: 'Custódia & Sustento | LumenPax',
-    description: 'A missão, transparência e sustento do santuário digital LumenPax.',
+    title: 'Custódios & Sustento | LumenPax',
+    description: 'Custódio Familiar, Kit de Vigília, resgate de chaves fraternas sem cadastro e transparência do santuário LumenPax.',
   },
   it: {
-    title: 'Custodia & Sostegno | LumenPax',
-    description: 'La missione, trasparenza e sostegno del santuario digitale LumenPax.',
+    title: 'Custodi & Sostegno | LumenPax',
+    description: 'Custode Familiare, Kit di Veglia, riscatto chiavi fraterne senza registrazione e trasparenza di LumenPax.',
   },
   fr: {
-    title: 'Custodie & Soutien | LumenPax',
-    description: 'La mission, transparence et soutien du sanctuaire numérique LumenPax.',
+    title: 'Gardiens & Soutien | LumenPax',
+    description: 'Gardien Familial, Kit de Veillée, échange de clés fraternelles sans inscription et transparence de LumenPax.',
   },
   pl: {
-    title: 'Kustodia & Wsparcie | LumenPax',
-    description: 'Misja, przejrzystość i podtrzymanie cyfrowego sanktuarium LumenPax.',
+    title: 'Kustosze & Wsparcie | LumenPax',
+    description: 'Kustosz Rodzinny, Pakiet Czuwania, klucze braterskie bez rejestracji i przejrzystość sanktuarium LumenPax.',
   },
   de: {
-    title: 'Kustodie & Unterstützung | LumenPax',
-    description: 'Die Mission, Transparenz und der Erhalt des digitalen Heiligtums LumenPax.',
+    title: 'Hüter & Unterstützung | LumenPax',
+    description: 'Familienhüter, Vigil-Paket, brüderliche Schlüssel ohne Registrierung und Transparenz des Heiligtums LumenPax.',
   },
   tl: {
-    title: 'Pangangalaga & Pagtataguyod | LumenPax',
-    description: 'Ang misyon, transparency, at pagpapanatili ng digital santuwaryo ng LumenPax.',
+    title: 'Mga Tagapangalaga & Pagtustos | LumenPax',
+    description: 'Tagapangalaga ng Pamilya, Kit ng Vigil, mga susing kapatiran nang walang pagpapatala at kalinawan ng LumenPax.',
   },
   ko: {
-    title: '관리 & 후원 | LumenPax',
-    description: '디지털 성역 LumenPax의 사명, 투명성 및 지속적인 후원.',
+    title: '수호자 & 후원 | LumenPax',
+    description: '가족 수호자, 철야 키트, 무가입 형제애 열쇠 등록 및 LumenPax 성소 투명성 안내.',
   },
   vi: {
-    title: 'Giám Hộ & Duy Trì | LumenPax',
-    description: 'Sứ mạng, tính minh bạch và sự duy trì của thánh đường kỹ thuật số LumenPax.',
+    title: 'Quản Thủ & Duy Trì | LumenPax',
+    description: 'Người Canh Giữ Gia Đình, Bộ Canh Thức, đổi khóa huynh đệ không cần đăng ký và tính minh bạch của LumenPax.',
   },
   ml: {
-    title: 'സംരക്ഷണവും പരിപാലനവും | LumenPax',
-    description: 'ലുമെൻപാക്സ് ഡിജിറ്റൽ സങ്കേതത്തിന്റെ ദൗത്യം, സുതാര്യത, പരിപാലനം.',
+    title: 'കാവൽക്കാരും പരിപാലനവും | LumenPax',
+    description: 'കുടുംബ കാവൽക്കാരൻ, ജാഗരണ കിറ്റ്, രജിസ്ട്രേഷൻ ഇല്ലാത്ത സഹോദര താക്കോലുകളും സുതാര്യതയും.',
   },
   id: {
-    title: 'Kustodi & Pemeliharaan | LumenPax',
-    description: 'Misi, transparansi, dan pemeliharaan tempat suci digital LumenPax.',
+    title: 'Penjaga & Dukungan | LumenPax',
+    description: 'Penjaga Keluarga, Kit Vigili, penukaran kunci persaudaraan tanpa registrasi dan transparansi LumenPax.',
   },
   sw: {
-    title: 'Ulinzi na Utunzaji | LumenPax',
-    description: 'Dhamira, uwazi na utunzaji wa patakatifu pa kidijitali pa LumenPax.',
+    title: 'Walinzi & Utunzaji | LumenPax',
+    description: 'Mlinzi wa Familia, Kifurushi cha Kesha, ukombozi wa funguo bila usajili na uwazi wa LumenPax.',
   },
   hr: {
-    title: 'Kustodija & Održavanje | LumenPax',
-    description: 'Misija, transparentnost i održavanje digitalnog svetišta LumenPax.',
+    title: 'Čuvari & Održavanje | LumenPax',
+    description: 'Obiteljski Čuvar, Paket Bdijenja, bratski ključevi bez registracije i transparentnost svetišta LumenPax.',
   },
   ht: {
-    title: 'Gadyen & Soutyen | LumenPax',
-    description: 'Misyon, transparans ak soutyen sanityè dijital LumenPax la.',
+    title: 'Koustòd & Soutyen | LumenPax',
+    description: 'Koustòd Fanmi, Twous Veye, echanj kle fratènèl san enskripsyon ak transparans sanktyè LumenPax.',
   },
   la: {
-    title: 'Custodia & Sustentatio | LumenPax',
-    description: 'Missio, perspicuitas et sustentatio sanctuarii digitalis LumenPax.',
+    title: 'Custodes & Sustentatio | LumenPax',
+    description: 'Custos Familiaris, Apparatus Vigiliarum, commutatio clavium sine inscriptione et perspicuitas LumenPax.',
   },
 };
 
