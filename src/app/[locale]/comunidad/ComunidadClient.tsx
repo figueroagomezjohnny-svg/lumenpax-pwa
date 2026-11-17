@@ -18,6 +18,7 @@ import { useModalBackNavigation } from '@/hooks/useModalBackNavigation'
 import SearchFeedbackBar from '@/components/SearchFeedbackBar'
 import SearchHighlight from '@/components/SearchHighlight'
 import { CatholicScriptureBanner } from '@/components/CatholicScriptureBanner'
+import { resolveDictionaryText, formatQuotedDevotionalText } from '@/lib/devotionalTextResolver'
 
 interface Intention {
   id: string;
@@ -1387,7 +1388,15 @@ export default function ComunidadClient({
           ) : sortedCommunityList.length === 0 ? (
             <div className="bg-surface dark:bg-[#1a1a1c] border border-black/10 dark:border-white/10 rounded-2xl p-8 text-center flex flex-col items-center gap-3 shadow-sm">
               <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] font-serif leading-relaxed">
-                Sé el primero en encomendar una intención al altar de la comunidad.
+                {resolveDictionaryText(
+                  dict?.Intercession,
+                  'first_community_intention',
+                  {
+                    es: 'Sé el primero en publicar una intención para la comunidad.',
+                    en: 'Be the first to share a prayer intention with the community.',
+                  },
+                  locale
+                )}
               </p>
               <button
                 onClick={() => setIsCreating(true)}
@@ -1518,7 +1527,9 @@ export default function ComunidadClient({
             
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5 relative">
-                <label className="text-xs sm:text-sm uppercase tracking-widest text-[#3F3F46] dark:text-[#E4E4E7] font-bold">1. Categoría</label>
+                <label className="text-xs sm:text-sm uppercase tracking-widest text-[#3F3F46] dark:text-[#E4E4E7] font-bold">
+                  1. {resolveDictionaryText(dict?.Intercession, 'form_category', { es: 'Categoría de la Petición', en: 'Petition Category' }, locale)}
+                </label>
                 <div className="relative">
                   <select 
                     value={newCat} 
@@ -1536,23 +1547,27 @@ export default function ComunidadClient({
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs sm:text-sm uppercase tracking-widest text-[#3F3F46] dark:text-[#E4E4E7] font-bold">2. Título Breve (Opcional)</label>
+                <label className="text-xs sm:text-sm uppercase tracking-widest text-[#3F3F46] dark:text-[#E4E4E7] font-bold">
+                  2. {resolveDictionaryText(dict?.Intercession, 'form_title_optional', { es: 'Título breve (opcional)', en: 'Brief title (optional)' }, locale)}
+                </label>
                 <input 
                   type="text" 
                   value={newTitle}
                   onChange={e => setNewTitle(e.target.value)}
-                  placeholder="Ej. Por la salud de mi abuela"
+                  placeholder={resolveDictionaryText(dict?.Intercession, 'form_title_optional', { es: 'Título breve (opcional)', en: 'Brief title (optional)' }, locale)}
                   maxLength={60}
                   className="bg-[#E5DFD3] dark:bg-black/60 border border-black/15 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-[#111113] dark:text-white focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37] w-full"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-xs sm:text-sm uppercase tracking-widest text-[#3F3F46] dark:text-[#E4E4E7] font-bold">3. Escribe tu Petición</label>
+                <label className="text-xs sm:text-sm uppercase tracking-widest text-[#3F3F46] dark:text-[#E4E4E7] font-bold">
+                  3. {resolveDictionaryText(dict?.Intercession, 'form_write_petition', { es: 'Escribe tu petición de oración...', en: 'Write your prayer petition...' }, locale)}
+                </label>
                 <textarea 
                   value={newText}
                   onChange={e => setNewText(e.target.value)}
-                  placeholder="Describe tu intención para que la comunidad interceda por ti..."
+                  placeholder={resolveDictionaryText(dict?.Intercession, 'form_write_petition', { es: 'Escribe tu petición de oración...', en: 'Write your prayer petition...' }, locale)}
                   className="bg-[#E5DFD3] dark:bg-black/60 border border-black/15 dark:border-white/15 rounded-xl px-4 py-3 text-sm text-[#111113] dark:text-white focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37] w-full resize-none h-28 leading-relaxed"
                   maxLength={300}
                 />
@@ -1567,10 +1582,10 @@ export default function ComunidadClient({
                 />
                 <div className="flex flex-col">
                   <span className="text-sm font-semibold text-[#111113] dark:text-[#F4F4F5]">
-                    Proponer para Novenario Comunitario
+                    {resolveDictionaryText(dict?.Intercession, 'form_propose_novena', { es: 'Proponer Novena Comunitaria (9 días)', en: 'Propose Community Novena (9 days)' }, locale)}
                   </span>
                   <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7]">
-                    9 días de intercesión conjunta con los fieles
+                    {resolveDictionaryText(dict?.Intercession, 'novena_9_days_desc', { es: 'Unión espiritual de 9 días continuos en comunión con la Iglesia.', en: '9 continuous days of spiritual union in communion with the Church.' }, locale)}
                   </span>
                 </div>
               </label>
@@ -1583,12 +1598,12 @@ export default function ComunidadClient({
                 {isSubmitting ? (
                   <>
                     <Loader2 className="animate-spin" size={18} />
-                    <span>Publicando...</span>
+                    <span>{resolveDictionaryText(dict?.Intercession, 'form_publishing', { es: 'Publicando en el altar...', en: 'Publishing to the altar...' }, locale)}</span>
                   </>
                 ) : (
                   <>
                     <Plus size={18} strokeWidth={3} />
-                    <span>Publicar en la Comunidad</span>
+                    <span>{resolveDictionaryText(dict?.Intercession, 'form_publish_btn', { es: 'Publicar Intención', en: 'Publish Intention' }, locale)}</span>
                   </>
                 )}
               </button>
@@ -1625,9 +1640,11 @@ export default function ComunidadClient({
             </p>
 
             <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-4 mb-5">
-              <p className="text-sm italic text-[#111113] dark:text-[#F4F4F5] leading-relaxed font-serif break-words">
-                &quot;{activeIntention.description || activeIntention.title}&quot;
-              </p>
+              {formatQuotedDevotionalText(activeIntention.description || activeIntention.title, '"', '"') && (
+                <p className="text-sm italic text-[#111113] dark:text-[#F4F4F5] leading-relaxed font-serif break-words">
+                  {formatQuotedDevotionalText(activeIntention.description || activeIntention.title, '"', '"')}
+                </p>
+              )}
               {activeIntention.author && (
                 <span className="block text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] mt-2">
                   — {activeIntention.author}
@@ -1648,16 +1665,18 @@ export default function ComunidadClient({
                         : (dict.Community?.start_novena || "Compromiso de Novenario")}
                     </h4>
                     <span className="text-sm text-[#3F3F46] dark:text-[#E4E4E7]">
-                      9 días de oración constante e intercesión litúrgica
+                      {resolveDictionaryText(dict?.Intercession, 'novena_9_days_desc', { es: 'Unión espiritual de 9 días continuos en comunión con la Iglesia.', en: '9 continuous days of spiritual union in communion with the Church.' }, locale)}
                     </span>
                   </div>
                 </div>
 
-                <div className="bg-[#EAE4D7] dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-4 my-2">
-                  <p className="text-sm italic text-[#111113] dark:text-[#F4F4F5] font-serif leading-relaxed break-words">
-                    &quot;{activeIntention.title || activeIntention.description}&quot;
-                  </p>
-                </div>
+                {formatQuotedDevotionalText(activeIntention.title || activeIntention.description, '"', '"') && (
+                  <div className="bg-[#EAE4D7] dark:bg-black/40 border border-black/10 dark:border-white/10 rounded-2xl p-4 my-2">
+                    <p className="text-sm italic text-[#111113] dark:text-[#F4F4F5] font-serif leading-relaxed break-words">
+                      {formatQuotedDevotionalText(activeIntention.title || activeIntention.description, '"', '"')}
+                    </p>
+                  </div>
+                )}
 
                 {/* Botón: Activar recordatorio en la app */}
                 <button
@@ -1718,7 +1737,9 @@ export default function ComunidadClient({
                   </div>
                   <div className="text-left min-w-0">
                     <div className="font-bold text-[#78530D] dark:text-[#E5C158]">{dict.Altar?.pray_rosary || "Santo Rosario"}</div>
-                    <div className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-normal break-words">Dedica esta oración a esta intención</div>
+                    <div className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-normal break-words">
+                      {resolveDictionaryText(dict?.Intercession, 'dedicate_prayer_desc', { es: 'Dedica una oración o Avemaría por esta intención comunitaria.', en: 'Dedicate a prayer or Hail Mary for this community intention.' }, locale)}
+                    </div>
                   </div>
                 </button>
 
@@ -1731,7 +1752,9 @@ export default function ComunidadClient({
                   </div>
                   <div className="text-left min-w-0">
                     <div className="font-bold text-[#78530D] dark:text-[#E5C158]">{dict.Community?.start_novena || "Iniciar Novenario"}</div>
-                    <div className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-normal break-words">9 días de oración constante</div>
+                    <div className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-normal break-words">
+                      {resolveDictionaryText(dict?.Intercession, 'novena_9_days_short', { es: 'Novena (9 días)', en: 'Novena (9 days)' }, locale)}
+                    </div>
                   </div>
                 </button>
 
@@ -1915,9 +1938,11 @@ function IntentionCard({
             </h4>
           )}
           
-          <p className="text-lg leading-relaxed italic text-[#18181B] dark:text-[#F4F4F5] font-serif">
-            &quot;<SearchHighlight text={text} query={searchQuery} />&quot;
-          </p>
+          {Boolean(text && text.trim()) && (
+            <p className="text-lg leading-relaxed italic text-[#18181B] dark:text-[#F4F4F5] font-serif">
+              &quot;<SearchHighlight text={text.trim()} query={searchQuery} />&quot;
+            </p>
+          )}
         </div>
 
         {/* Botón discreto para Declarar Gracia Concedida en peticiones del usuario */}

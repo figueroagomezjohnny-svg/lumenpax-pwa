@@ -65,7 +65,38 @@
     "novena_saint_label": "Saint ou Dévotion",
     "novena_mode_label": "Modalité de la Neuvaine",
     "novena_mode_prayer_only": "Prière de Neuvaine Seulement",
-    "novena_mode_rosary_plus": "Rosaire + Neuvaine"
+    "novena_mode_rosary_plus": "Rosaire + Neuvaine",
+    "save_name": "Enregistrer",
+    "cancel": "Annuler",
+    "close_welcome": "Fermer l'accueil",
+    "close_notice": "Fermer l'avis",
+    "close_menu": "Fermer le menu",
+    "change_devotion": "Changer de dévotion",
+    "intention_ready_candle": "Intention prête pour le Cierge",
+    "in_communion_with": "en communion avec",
+    "create_vertical_image_title": "Créer une image verticale à partager",
+    "search_saint_placeholder": "Rechercher un saint ou une sainte...",
+    "search_marian_placeholder": "Rechercher un vocable marial...",
+    "no_catalog_results": "Aucun résultat trouvé dans le catalogue.",
+    "press_choose_custom": "Appuyez pour choisir comme personnalisé",
+    "devotions_found_singular": "dévotion trouvée",
+    "devotions_found_plural": "dévotions trouvées",
+    "lit_candle_intention": "Vous avez allumé un cierge pour cette intention",
+    "pray_without_specific_intention": "Prier sans intention particulière",
+    "entrusted_intention": "Intention confiée",
+    "personal_petitions_title": "Mes Intentions Personnelles",
+    "personal_petitions_subtitle": "Privées • Enregistrées sur votre autel personnel",
+    "no_petitions_yet": "Vous n'avez pas encore d'intentions enregistrées. En allumant un cierge ou en priant avec une intention, elles seront sauvegardées ici.",
+    "candle_label": "Cierge",
+    "rosary_label": "Rosaire",
+    "novena_label": "Neuvaine",
+    "extinguished_label": "(Éteint)",
+    "mission_title": "Mission LumenPax",
+    "mission_close_aria": "Fermer la fenêtre de mission",
+    "mission_body_1": "« Lumière du Christ pour l'âme et paix pour le foyer. »",
+    "mission_body_2": "LumenPax est né comme un sanctuaire numérique pour préserver et raviver la dévotion catholique au quotidien.",
+    "mission_body_3": "Par l'autel domestique, l'allumage du cierge, la prière guidée du Saint Rosaire et l'intercession mutuelle, nous cherchons à unir les fidèles dans une communion de prière permanente.",
+    "completed_label": "Accompli"
   },
   "Nav": {
     "altar": "Autel",
@@ -144,7 +175,8 @@
     "peace_family": "Famille et Réconciliation",
     "work_needs": "Travail et Besoins",
     "departed": "Repos Éternel",
-    "special": "Intention Spéciale"
+    "special": "Intention Spéciale",
+    "vocations": "Vocations et Prêtres"
   },
   "Saints": {
     "title": "Santoral et Prières",
@@ -200,7 +232,24 @@
     "continue_reading": "Reprendre là où vous étiez",
     "report_saint_fix": "Une correction à apporter ou le saint patron de votre paroisse manque-t-il ? Écrivez-nous ici",
     "faq_section_title": "Questions Fréquentes et Réponses Canoniques",
-    "report_mailto_subject": "LumenPax · Correction du Sanctoral"
+    "report_mailto_subject": "LumenPax · Correction du Sanctoral",
+    "devotion_card": "Fiche de Dévotion",
+    "saints_tab": "Saints",
+    "prayers_and_psalms": "Prières et Psaumes",
+    "saint_singular": "saint",
+    "saint_plural": "saints",
+    "today_in_church": "Aujourd'hui dans l'Église Catholique",
+    "liturgical_color": "Couleur liturgique :",
+    "clear_search": "Effacer la recherche",
+    "search_prayers_placeholder": "Rechercher une prière, un psaume ou une jaculatoire...",
+    "liturgical_season_fallback": "Temps Liturgique",
+    "pray_full_psalm": "Prier le Psaume entier →",
+    "liturgical_antiphon": "Antienne Liturgique",
+    "pause_psalm_audio": "Mettre en pause l'audio du psaume",
+    "no_prayer_matches": "Aucune prière ni aucun psaume ne correspond à cette recherche.",
+    "prayer_formats_title": "Formats de Prière et de Contemplation Personnelle",
+    "lockscreen_hd": "Fond d'écran Verrouillé HD",
+    "lockscreen_hd_desc": "1080×2400px • Zone de l'horloge dégagée"
   },
   "Custody": {
     "title": "Custodie & Soutien",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Aller à la prière du jour",
     "evening_card_title": "Au Coucher (Prière du Soir)",
     "evening_card_desc": "Bref examen de conscience, action de grâce et remise sereine de la journée.",
-    "open_night_prayer": "Ouvrir la Prière du Soir →"
+    "open_night_prayer": "Ouvrir la Prière du Soir →",
+    "novena_completed_today": "✓ Prière d'aujourd'hui accomplie • Revenez demain pour le Jour {nextDay} sur 9"
   },
   "Devocionario": {
     "morning_title": "Prière du Matin",
@@ -501,7 +551,8 @@
     "theme_light_title": "Lumière Albâtre (Mode Clair)",
     "theme_dark_title": "Nuit Basalte (Mode Sombre)",
     "switch_to_light": "Passer à Lumière Albâtre",
-    "switch_to_dark": "Passer à Nuit Basalte"
+    "switch_to_dark": "Passer à Nuit Basalte",
+    "close": "Fermer"
   },
   "Search": {
     "searching": "Recherche...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Allumer un Cierge",
     "orar_rosario": "Saint Rosaire"
+  },
+  "Novena": {
+    "title": "Neuvaines Catholiques",
+    "subtitle": "Neuvaines guidées de neuf jours à la Vierge Marie et aux Saints dans LumenPax."
+  },
+  "Pray": {
+    "title": "Saint Rosaire et Chapelet en Audio",
+    "subtitle": "Priez le Saint Rosaire guidé et le Chapelet de la Miséricorde Divine sans distractions dans LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Soyez le premier à publier une intention pour la communauté.",
+    "form_category": "Catégorie de la Demande",
+    "form_title_optional": "Titre court (facultatif)",
+    "form_write_petition": "Écrivez votre demande de prière...",
+    "form_propose_novena": "Proposer une Neuvaine Communautaire (9 jours)",
+    "form_publishing": "Publication sur l'autel...",
+    "form_publish_btn": "Publier l'Intention",
+    "novena_9_days_desc": "Union spirituelle de 9 jours continus en communion avec l'Église.",
+    "dedicate_prayer_desc": "Offrez une prière ou un Je vous salue Marie pour cette intention communautaire.",
+    "novena_9_days_short": "Neuvaine (9 jours)"
+  },
+  "QR": {
+    "generating_qr": "Génération du QR..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Sanctuaire Numérique et Réseau Mondial de Prière Catholique"
   }
 }

@@ -331,7 +331,7 @@ export default function AppleExperienceBanner({ locale = "es" }: AppleExperience
             aria-expanded={expanded}
             className="flex-1 flex items-center justify-between gap-2 text-left font-serif font-bold text-lg active:scale-95 transition-transform min-w-0"
           >
-            <span className="truncate">{t.title}</span>
+            <span className="break-words leading-snug text-[clamp(1rem,3.6vw,1.125rem)]">{t.title}</span>
             {expanded ? <ChevronDown size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" /> : <ChevronUp size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />}
           </button>
           <button
@@ -354,7 +354,7 @@ export default function AppleExperienceBanner({ locale = "es" }: AppleExperience
                   role="tab"
                   aria-selected={tab === k}
                   onClick={() => setTab(k)}
-                  className={`py-2 rounded-lg text-base font-semibold active:scale-95 transition-transform ${
+                  className={`py-2 px-2 rounded-lg text-[clamp(0.85rem,3vw,1rem)] leading-snug break-words font-semibold active:scale-95 transition-transform ${
                     tab === k ? "bg-[#D4AF37] text-[#111113]" : "text-[#4A463F] dark:text-[#D4D4D8]"
                   }`}
                 >

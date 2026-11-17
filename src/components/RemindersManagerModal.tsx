@@ -114,7 +114,7 @@ export default function RemindersManagerModal({
         )}
 
         {/* Pie: Probar notificación */}
-        <div className="pt-3 border-t border-[#D6CFC2] dark:border-zinc-800 flex items-center justify-between gap-2">
+        <div className="pt-3 border-t border-[#D6CFC2] dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={handleTestNotification}

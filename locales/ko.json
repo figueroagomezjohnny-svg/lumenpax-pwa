@@ -65,7 +65,38 @@
     "novena_saint_label": "성인 또는 성모 호칭",
     "novena_mode_label": "9일 기도 방식",
     "novena_mode_prayer_only": "9일 기도만 바치기",
-    "novena_mode_rosary_plus": "묵주기도 + 9일 기도"
+    "novena_mode_rosary_plus": "묵주기도 + 9일 기도",
+    "save_name": "저장",
+    "cancel": "취소",
+    "close_welcome": "환영 메시지 닫기",
+    "close_notice": "알림 닫기",
+    "close_menu": "메뉴 닫기",
+    "change_devotion": "신심 변경",
+    "intention_ready_candle": "촛불을 위한 지향이 준비되었습니다",
+    "in_communion_with": "함께 친교하며",
+    "create_vertical_image_title": "공유용 세로 이미지 만들기",
+    "search_saint_placeholder": "성인 검색...",
+    "search_marian_placeholder": "성모 호칭 검색...",
+    "no_catalog_results": "목록에서 결과를 찾을 수 없습니다.",
+    "press_choose_custom": "사용자 지정으로 선택하려면 누르세요",
+    "devotions_found_singular": "개의 신심이 검색됨",
+    "devotions_found_plural": "개의 신심이 검색됨",
+    "lit_candle_intention": "이 지향을 위해 촛불을 켰습니다",
+    "pray_without_specific_intention": "특정 지향 없이 기도하기",
+    "entrusted_intention": "의탁된 지향",
+    "personal_petitions_title": "나의 개인 청원",
+    "personal_petitions_subtitle": "비공개 • 개인 제대에 저장됨",
+    "no_petitions_yet": "아직 기록된 청원이 없습니다. 촛불을 켜거나 지향을 두고 기도하면 여기에 저장됩니다.",
+    "candle_label": "촛불",
+    "rosary_label": "묵주기도",
+    "novena_label": "9일 기도",
+    "extinguished_label": "(꺼짐)",
+    "mission_title": "LumenPax 사명",
+    "mission_close_aria": "사명 창 닫기",
+    "mission_body_1": "«영혼을 위한 그리스도의 빛과 가정을 위한 평화.»",
+    "mission_body_2": "LumenPax는 일상 속에서 가톨릭 신심을 보존하고 다시 불태우기 위한 디지털 성지로 탄생했습니다.",
+    "mission_body_3": "가정 제대, 촛불 점화, 인도된 묵주기도, 그리고 상호 전구를 통해 신자들을 끊임없는 기도의 친교로 연결하고자 합니다.",
+    "completed_label": "완료됨"
   },
   "Nav": {
     "altar": "제대",
@@ -144,7 +175,8 @@
     "peace_family": "가정의 평화와 화해를 위하여",
     "work_needs": "일터와 생활의 필요를 위하여",
     "departed": "연옥 영혼과 세상을 떠난 이들을 위하여",
-    "special": "특별 기도 지향"
+    "special": "특별 기도 지향",
+    "vocations": "성소와 사제들"
   },
   "Saints": {
     "title": "가톨릭 성인록",
@@ -200,7 +232,24 @@
     "continue_reading": "마지막으로 읽던 곳 이어보기",
     "report_saint_fix": "수정할 부분이나 본당 주보성인이 빠져 있나요? 이곳으로 알려주세요",
     "faq_section_title": "자주 묻는 질문 및 교회법적 답변",
-    "report_mailto_subject": "LumenPax · 성인록 수정 요청"
+    "report_mailto_subject": "LumenPax · 성인록 수정 요청",
+    "devotion_card": "신심 카드",
+    "saints_tab": "성인 축일표",
+    "prayers_and_psalms": "기도문과 시편",
+    "saint_singular": "성인",
+    "saint_plural": "성인",
+    "today_in_church": "오늘의 가톨릭 교회 전례",
+    "liturgical_color": "전례 색상:",
+    "clear_search": "검색 지우기",
+    "search_prayers_placeholder": "기도문, 시편 또는 화살기도 검색...",
+    "liturgical_season_fallback": "전례 시기",
+    "pray_full_psalm": "시편 전체 기도하기 →",
+    "liturgical_antiphon": "전례 후렴",
+    "pause_psalm_audio": "시편 오디오 일시 중지",
+    "no_prayer_matches": "해당 검색어와 일치하는 기도문이나 시편이 없습니다.",
+    "prayer_formats_title": "개인 기도와 관상을 위한 형식",
+    "lockscreen_hd": "HD 잠금화면 배경",
+    "lockscreen_hd_desc": "1080×2400px • 시계 영역 여백 확보"
   },
   "Custody": {
     "title": "성소 수호 & 후원",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "오늘의 기도로 가기",
     "evening_card_title": "잠들기 전 (밤 기도)",
     "evening_card_desc": "짧은 양심 성찰, 감사, 그리고 평온한 하루의 봉헌.",
-    "open_night_prayer": "밤 기도 열기 →"
+    "open_night_prayer": "밤 기도 열기 →",
+    "novena_completed_today": "✓ 오늘의 기도를 마쳤습니다 • 내일 9일 중 {nextDay}일차를 이어가세요"
   },
   "Devocionario": {
     "morning_title": "아침 기도",
@@ -501,7 +551,8 @@
     "theme_light_title": "설화석고 빛 (라이트 모드)",
     "theme_dark_title": "현무암 밤 (다크 모드)",
     "switch_to_light": "라이트 모드로 전환",
-    "switch_to_dark": "다크 모드로 전환"
+    "switch_to_dark": "다크 모드로 전환",
+    "close": "닫기"
   },
   "Search": {
     "searching": "검색 중...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "기도 촛불 켜기",
     "orar_rosario": "거룩한 묵주기도"
+  },
+  "Novena": {
+    "title": "가톨릭 9일 기도",
+    "subtitle": "LumenPax에서 성모 마리아와 성인들과 함께하는 9일 인도 기도."
+  },
+  "Pray": {
+    "title": "오디오 묵주기도와 자비의 5단 기도",
+    "subtitle": "LumenPax에서 방해 없이 인도된 묵주기도와 하느님의 자비 기도를 바치세요."
+  },
+  "Intercession": {
+    "first_community_intention": "공동체를 위한 첫 번째 기도 지향을 올려보세요.",
+    "form_category": "청원 분류",
+    "form_title_optional": "짧은 제목 (선택 사항)",
+    "form_write_petition": "기도 청원을 작성하세요...",
+    "form_propose_novena": "공동체 9일 기도 제안하기 (9일)",
+    "form_publishing": "제대에 게시 중...",
+    "form_publish_btn": "지향 게시하기",
+    "novena_9_days_desc": "교회와 친교를 이루며 9일 동안 이어지는 영적 일치.",
+    "dedicate_prayer_desc": "이 공동체 지향을 위해 기도나 성모송 한 편을 바치세요.",
+    "novena_9_days_short": "9일 기도"
+  },
+  "QR": {
+    "generating_qr": "QR 생성 중..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "디지털 성지 및 글로벌 가톨릭 기도 네트워크"
   }
 }

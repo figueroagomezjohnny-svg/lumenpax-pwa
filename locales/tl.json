@@ -65,7 +65,38 @@
     "novena_saint_label": "Santo o Debosyon",
     "novena_mode_label": "Paraan ng Nobena",
     "novena_mode_prayer_only": "Panalangin ng Nobena Lamang",
-    "novena_mode_rosary_plus": "Rosaryo + Nobena"
+    "novena_mode_rosary_plus": "Rosaryo + Nobena",
+    "save_name": "I-save",
+    "cancel": "Kanselahin",
+    "close_welcome": "Isara ang pagbati",
+    "close_notice": "Isara ang abiso",
+    "close_menu": "Isara ang menu",
+    "change_devotion": "Palitan ang debosyon",
+    "intention_ready_candle": "Handa na ang intensyon para sa Kandila",
+    "in_communion_with": "kaisa ng",
+    "create_vertical_image_title": "Gumawa ng patayong larawan upang ibahagi",
+    "search_saint_placeholder": "Maghanap ng santo o santa...",
+    "search_marian_placeholder": "Maghanap ng titulo ni Maria...",
+    "no_catalog_results": "Walang nahanap na resulta sa katalogo.",
+    "press_choose_custom": "Pindutin upang piliin bilang sariling debosyon",
+    "devotions_found_singular": "debosyon ang nahanap",
+    "devotions_found_plural": "mga debosyon ang nahanap",
+    "lit_candle_intention": "Nagsindi ka ng kandila para sa intensyong ito",
+    "pray_without_specific_intention": "Manalangin nang walang tiyak na intensyon",
+    "entrusted_intention": "Ipinagkatiwalang intensyon",
+    "personal_petitions_title": "Aking mga Personal na Panalangin",
+    "personal_petitions_subtitle": "Pribado • Nakatago sa iyong personal na altar",
+    "no_petitions_yet": "Wala ka pang naitalang kahilingan. Kapag nagsindi ka ng kandila o nagdasal na may intensyon, mase-save dito.",
+    "candle_label": "Kandila",
+    "rosary_label": "Rosaryo",
+    "novena_label": "Nobena",
+    "extinguished_label": "(Napatay)",
+    "mission_title": "Misyon ng LumenPax",
+    "mission_close_aria": "Isara ang modal ng misyon",
+    "mission_body_1": "«Liwanag ni Kristo para sa kaluluwa at kapayapaan para sa tahanan.»",
+    "mission_body_2": "Itinatag ang LumenPax bilang isang digital na santuwaryo upang ingatan at pag-alabin ang debosyong Katoliko sa araw-araw.",
+    "mission_body_3": "Sa pamamagitan ng altar sa tahanan, pagsindi ng kandila, ginabayang Rosaryo, at pagdadasalan, hangad naming pag-isahin ang mga mananampalataya sa patuloy na panalangin.",
+    "completed_label": "Natapos"
   },
   "Nav": {
     "altar": "Dambana",
@@ -144,7 +175,8 @@
     "peace_family": "Pamilya at Pagkakasundo",
     "work_needs": "Hanapbuhay at mga Pangangailangan",
     "departed": "Walang-hanggang Kapahingahan",
-    "special": "Natatanging Intensiyon"
+    "special": "Natatanging Intensiyon",
+    "vocations": "Mga Bokasyon at Pari"
   },
   "Saints": {
     "title": "Mga Santo",
@@ -200,7 +232,24 @@
     "continue_reading": "Ipagpatuloy kung saan natigil",
     "report_saint_fix": "May napansing dapat itama o kulang ang patron ng inyong pamayanan? Sabihin sa amin dito",
     "faq_section_title": "Mga Madalas Itanong at Kanonikal na Sagot",
-    "report_mailto_subject": "LumenPax · Pagwawasto sa Santoral"
+    "report_mailto_subject": "LumenPax · Pagwawasto sa Santoral",
+    "devotion_card": "Card ng Debosyon",
+    "saints_tab": "Mga Banal",
+    "prayers_and_psalms": "Panalangin at Salmo",
+    "saint_singular": "banal",
+    "saint_plural": "mga banal",
+    "today_in_church": "Ngayon sa Simbahang Katolika",
+    "liturgical_color": "Kulay na liturhikal:",
+    "clear_search": "I-clear ang paghahanap",
+    "search_prayers_placeholder": "Maghanap ng panalangin, salmo, o maikling dasal...",
+    "liturgical_season_fallback": "Panahong Liturhikal",
+    "pray_full_psalm": "Dasalin ang buong Salmo →",
+    "liturgical_antiphon": "Antiponang Liturhikal",
+    "pause_psalm_audio": "I-pause ang audio ng salmo",
+    "no_prayer_matches": "Walang nahanap na panalangin o salmo para sa paghahanap na iyan.",
+    "prayer_formats_title": "Mga Format para sa Personal na Panalangin at Pagninilay",
+    "lockscreen_hd": "HD Lockscreen Wallpaper",
+    "lockscreen_hd_desc": "1080×2400px • Malinaw na espasyo ng orasan"
   },
   "Custody": {
     "title": "Pangangalaga at Pagpapanatili",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Pumunta sa panalangin ng araw",
     "evening_card_title": "Bago Matulog (Panalangin sa Gabi)",
     "evening_card_desc": "Maikling pagsusuri ng budhi, pasasalamat, at mapayapang pag-aalay ng araw.",
-    "open_night_prayer": "Buksan ang Panalangin sa Gabi →"
+    "open_night_prayer": "Buksan ang Panalangin sa Gabi →",
+    "novena_completed_today": "✓ Natapos na ang panalangin ngayon • Bumalik bukas para sa Araw {nextDay} ng 9"
   },
   "Devocionario": {
     "morning_title": "Panalangin sa Umaga",
@@ -501,7 +551,8 @@
     "theme_light_title": "Liwanag ng Alabastro (Light Mode)",
     "theme_dark_title": "Gabi ng Basalto (Dark Mode)",
     "switch_to_light": "Lumipat sa maliwanag na tema",
-    "switch_to_dark": "Lumipat sa madilim na tema"
+    "switch_to_dark": "Lumipat sa madilim na tema",
+    "close": "Isara"
   },
   "Search": {
     "searching": "Naghahanap...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Magsindi ng Kandila",
     "orar_rosario": "Banal na Rosaryo"
+  },
+  "Novena": {
+    "title": "Mga Katolikong Nobena",
+    "subtitle": "Siyam na araw na ginabayang nobena sa Mahal na Birhen at mga Santo sa LumenPax."
+  },
+  "Pray": {
+    "title": "Banal na Rosaryo at Koronilya sa Audio",
+    "subtitle": "Dasalin ang ginabayang Banal na Rosaryo at Koronilya ng Banal na Awa nang walang gambala sa LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Maging una sa pagbabahagi ng intensyon para sa komunidad.",
+    "form_category": "Kategorya ng Kahilingan",
+    "form_title_optional": "Maikling pamagat (opsyonal)",
+    "form_write_petition": "Isulat ang iyong kahilingan sa panalangin...",
+    "form_propose_novena": "Magmungkahi ng Pangkomunidad na Nobena (9 araw)",
+    "form_publishing": "Ipinapaskil sa altar...",
+    "form_publish_btn": "I-publish ang Intensyon",
+    "novena_9_days_desc": "Espirituwal na pagkakaisa sa loob ng 9 na sunod-sunod na araw kaisa ng Simbahan.",
+    "dedicate_prayer_desc": "Mag-alay ng isang panalangin o Aba Ginoong Maria para sa intensyong ito.",
+    "novena_9_days_short": "Nobena (9 araw)"
+  },
+  "QR": {
+    "generating_qr": "Ginagawa ang QR..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Digital na Santuwaryo at Pandaigdigang Katolikong Network ng Panalangin"
   }
 }

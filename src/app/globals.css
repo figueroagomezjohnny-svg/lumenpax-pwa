@@ -273,7 +273,7 @@ html {
   animation: searchResultEnter 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Soporte tipográfico multi-alfabeto (de, ko, ml, vi) sin desbordes de 360px a 1440px */
+/* Soporte tipográfico multi-alfabeto (de, ko, ml, vi, hr, ht, tl, sw, id, pl) sin desbordes de 360px a 1440px */
 body,
 main {
   overflow-wrap: break-word;
@@ -312,7 +312,67 @@ html[lang="vi"] span,
 html[lang="vi"] a,
 html[lang="vi"] button,
 html[lang="vi"] label,
-html[lang="vi"] li {
+html[lang="vi"] li,
+html[lang="hr"] h1,
+html[lang="hr"] h2,
+html[lang="hr"] h3,
+html[lang="hr"] h4,
+html[lang="hr"] p,
+html[lang="hr"] span,
+html[lang="hr"] a,
+html[lang="hr"] button,
+html[lang="hr"] label,
+html[lang="hr"] li,
+html[lang="ht"] h1,
+html[lang="ht"] h2,
+html[lang="ht"] h3,
+html[lang="ht"] h4,
+html[lang="ht"] p,
+html[lang="ht"] span,
+html[lang="ht"] a,
+html[lang="ht"] button,
+html[lang="ht"] label,
+html[lang="ht"] li,
+html[lang="tl"] h1,
+html[lang="tl"] h2,
+html[lang="tl"] h3,
+html[lang="tl"] h4,
+html[lang="tl"] p,
+html[lang="tl"] span,
+html[lang="tl"] a,
+html[lang="tl"] button,
+html[lang="tl"] label,
+html[lang="tl"] li,
+html[lang="sw"] h1,
+html[lang="sw"] h2,
+html[lang="sw"] h3,
+html[lang="sw"] h4,
+html[lang="sw"] p,
+html[lang="sw"] span,
+html[lang="sw"] a,
+html[lang="sw"] button,
+html[lang="sw"] label,
+html[lang="sw"] li,
+html[lang="id"] h1,
+html[lang="id"] h2,
+html[lang="id"] h3,
+html[lang="id"] h4,
+html[lang="id"] p,
+html[lang="id"] span,
+html[lang="id"] a,
+html[lang="id"] button,
+html[lang="id"] label,
+html[lang="id"] li,
+html[lang="pl"] h1,
+html[lang="pl"] h2,
+html[lang="pl"] h3,
+html[lang="pl"] h4,
+html[lang="pl"] p,
+html[lang="pl"] span,
+html[lang="pl"] a,
+html[lang="pl"] button,
+html[lang="pl"] label,
+html[lang="pl"] li {
   overflow-wrap: break-word;
 }
 
@@ -334,6 +394,15 @@ html[lang="ml"] body,
 html[lang="ko"] body,
 html[lang="vi"] body {
   line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+html[lang="hr"] body,
+html[lang="ht"] body,
+html[lang="tl"] body,
+html[lang="sw"] body,
+html[lang="id"] body,
+html[lang="pl"] body {
   overflow-wrap: break-word;
 }
 

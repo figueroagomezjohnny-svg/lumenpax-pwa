@@ -606,6 +606,35 @@ export const CONFESSION_GUIDES: Record<string, ConfessionGuideData> = {
     actOfContrition: "Bondye mwen, mwen gen gwo lapenn ak tout kè mwen poutèt tout peche mwen fè, epi mwen rayi yo paske lè mwen peche mwen ofanse ou, ou menm ki tou bon epi ki merite tout lanmou mwen. Mwen pran gwo rezolisyon, avèk sekou gras ou a, pou mwen pa peche ankò epi pou mwen kouri lwen tout okazyon peche. Amèn.",
     absolutionNote: "Pwoche bò konfesyonèl la ak konfyans yon pitit: Kris Bon Bèje a ap tann ou pou li anbrase ou ak mizèrikòd li ki pa gen finisman.",
     closeBtn: "Fèmen Egzamen an"
+  },
+  la: {
+    title: "Praeparatio ad Confessionem",
+    subtitle: "Sacramentum Paenitentiae et Reconciliationis (Catechismus Ecclesiae Catholicae)",
+    stepsTitle: "Quinque Gradus ad Bonam Confessionem",
+    steps: [
+      { number: 1, title: "Examen Conscientiae", desc: "Cum sincera humilitate et lumine Dei peccata ab ultima bona confessione commissa recognoscere." },
+      { number: 2, title: "Dolor Peccatorum (Contritio)", desc: "Verus animi dolor de Deo infinite bono offenso atque de proximis laesis." },
+      { number: 3, title: "Propositum Emendationis", desc: "Firma voluntas non amplius peccandi et proximas peccati occasiones vitandi." },
+      { number: 4, title: "Confessio Peccatorum Sacerdoti", desc: "Omnia peccata gravia humiliter, sincere et integre confessario manifestare." },
+      { number: 5, title: "Satisfactio Operis (Paenitentia)", desc: "Orationem vel opus satisfactionis a sacerdote impositum ad reparationem spiritualem implere." }
+    ],
+    examinationTitle: "Examen Conscientiae iuxta Decem Praecepta",
+    commandments: [
+      { number: 1, commandment: "Diliges Dominum Deum tuum super omnia", points: ["Num orationem cotidianam vel vitam gratiae neglexi?", "Num pecuniam, voluptatem, vanitatem aut potestatem loco Dei posui?", "Num superstitionibus, horoscopis aut divinationibus usus sum?"] },
+      { number: 2, commandment: "Non assumes nomen Domini Dei tui in vanum", points: ["Num sanctum nomen Dei vel sanctorum leviter, iracunde aut irrisorie protuli?", "Num falso iuravi vel promissa Deo facta fregi?"] },
+      { number: 3, commandment: "Memento ut diem sabbati sanctifices", points: ["Num Sanctam Missam diebus dominicis vel festis de praecepto sine gravi causa omisi?", "Num Missae cum voluntaria distractione vel irreverentia interfui?"] },
+      { number: 4, commandment: "Honora patrem tuum et matrem tuam", points: ["Num parentibus aut senioribus inoboedientiam, contemptum vel irreverentiam ostendi?", "Num familiam meam auxilio materiali vel spirituali adiuvare neglexi?"] },
+      { number: 5, commandment: "Non occides", points: ["Num odium, rancorem, vindictae cupiditatem aut iram in corde meo servavi?", "Num verbis, contumeliis aut vi corporali alios laesi, vel vitae innocenti nocui?"] },
+      { number: 6, commandment: "Non moechaberis", points: ["Num contra castitatem et puritatem in actibus peccavi?", "Num pornographiam adhibui vel alios ad peccatum induxi?"] },
+      { number: 7, commandment: "Non furtum facies", points: ["Num aliena abstuli, in opere aut studiis fraudavi, vel debita reddere neglexi?", "Num erga pauperes et egenos cor meum clausi?"] },
+      { number: 8, commandment: "Non loqueris contra proximum tuum falsum testimonium", points: ["Num scienter mentitus sum aut alios decepi?", "Num susurrationibus, calumniis, iudiciis temerariis aut detractione famam proximi laesi?"] },
+      { number: 9, commandment: "Non concupisces uxorem proximi tui", points: ["Num cogitationes, aspectus aut desideria impura in corde meo fovi?"] },
+      { number: 10, commandment: "Non concupisces rem proximi tui", points: ["Num invidiam, avaritiam aut cupiditatem bonorum alienorum alui?"] }
+    ],
+    actOfContritionTitle: "Actus Contritionis",
+    actOfContrition: "Deus meus, ex toto corde paenitet me omnium meorum peccatorum, eaque detestor, quia peccando, non solum poenas a Te iuste statutas promeritus sum, sed praesertim quia offendi Te, summum bonum, ac dignum qui super omnia diligaris. Ideo firmiter propono, adiuvante gratia tua, de cetero me non peccaturum peccandique occasiones proximas fugiturum. Amen.",
+    absolutionNote: "Accede ad tribunal paenitentiae cum fiducia filiali: Christus Bonus Pastor te exspectat ut infinita misericordia sua te amplectatur.",
+    closeBtn: "Claude Examen"
   }
 };
 

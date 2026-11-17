@@ -29,7 +29,7 @@ import { markReminderDayCompleted } from '@/lib/PrayerReminders';
 import { isSupportedLocale, type SupportedLocale } from '@/i18n';
 import { triggerTactileFeedback } from '@/lib/haptics';
 import { downloadPrayerCalendarIcs, CALENDAR_REMINDER_LABELS } from '@/lib/calendarReminder';
-import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
+import { useModalBackNavigation, setNavigatingState } from '@/hooks/useModalBackNavigation';
 import { useLocaleDict } from '@/components/DictionaryProvider';
 import { CatholicScriptureBanner } from '@/components/CatholicScriptureBanner';
 import { getRezoTexts } from '@/lib/rezoI18n';
@@ -39,12 +39,13 @@ import {
   getMysterySetForDate,
   getMysteryNumberFromStep,
 } from '@/lib/devotionalState';
-import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
+import { safeGetItem, safeSetItem, safeRemoveItem } from '@/lib/safeStorage';
 import { todayLocalISO } from '@/lib/candleRitual';
 
 export type PrayerMode = 'rosary' | 'chaplet';
 export type RosaryViewMode = 'traditional' | 'guided';
 export type RosaryTradition = 'hispano' | 'romano';
+export type MysterySetKey = 'joyful' | 'sorrowful' | 'glorious' | 'luminous';
 
 interface SavedRosaryProgress {
   mysteryIndex: number;
@@ -56,6 +57,26 @@ interface SavedRosaryProgress {
 }
 
 const PREFERRED_VIEW_KEY = 'lumenpax_preferred_rosary_view';
+const CHAPLET_PROGRESS_KEY = 'lumenpax_chaplet_progress_v1';
+
+function getExpectedSequenceMaxIndex(mode: PrayerMode, tradition: RosaryTradition): number {
+  if (mode === 'chaplet') return 78;
+  return tradition === 'romano' ? 83 : 81;
+}
+
+function buildRezoUrl(patch: Record<string, string | null>): string {
+  if (typeof window === 'undefined') return '';
+  const params = new URLSearchParams(window.location.search);
+  for (const [k, v] of Object.entries(patch)) {
+    if (v === null || v === '') {
+      params.delete(k);
+    } else {
+      params.set(k, v);
+    }
+  }
+  const qs = params.toString();
+  return `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+}
 
 const PRAYER_MODE_LABELS: Record<SupportedLocale, { rosary: string; chaplet: string }> = {
   es: { rosary: 'Santo Rosario', chaplet: 'Divina Misericordia' },
@@ -218,7 +239,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     setSavedProgressBanner(null);
     safeSetItem('lumenpax_rosary_tradition', trad);
   };
-  const [mysteryType] = useState<'joyful' | 'sorrowful' | 'glorious' | 'luminous'>(() => getMysterySetForDate(new Date()));
+  const [mysteryType, setMysteryType] = useState<MysterySetKey>(() => getMysterySetForDate(new Date()));
   const [fontSizeLevel, setFontSizeLevel] = useState<number>(1); // 0: 18px, 1: 20px, 2: 22px, 3: 24px
   const [activeIntention, setActiveIntention] = useState<string | null>(null);
   const [novenaContext, setNovenaContext] = useState<{ day: number; saint: string } | null>(null);
@@ -239,25 +260,32 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   }, [activeIntention]);
 
   const hasInitializedMountRef = useRef(false);
+  const hasHydratedUrlRef = useRef(false);
+  const skipNextUrlSyncRef = useRef(false);
+  const isResettingRef = useRef(false);
 
-  // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back)
+  // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back para modales)
   useModalBackNavigation(showGuideModal, () => setShowGuideModal(false), 'rezo-guide');
   useModalBackNavigation(isCompleted, () => setIsCompleted(false), 'rezo-completed');
-  useModalBackNavigation(showOptionsDropdown, () => setShowOptionsDropdown(false), 'rezo-options');
   const optionsDropdownRef = useRef<HTMLDivElement | null>(null);
 
-  // Cerrar dropdown al hacer clic fuera
+  // Cerrar dropdown al hacer clic fuera o pulsar Escape
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (optionsDropdownRef.current && !optionsDropdownRef.current.contains(e.target as Node)) {
         setShowOptionsDropdown(false);
       }
     };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowOptionsDropdown(false);
+    };
     if (showOptionsDropdown) {
       document.addEventListener('mousedown', handleClickOutside);
+      window.addEventListener('keydown', handleEscape);
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleEscape);
     };
   }, [showOptionsDropdown]);
 
@@ -479,25 +507,63 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
 
   const activeSequence = prayerMode === 'chaplet' ? divineMercySequence : rosarySequence;
 
-  // Hidratación inicial: parámetros URL (?m=coronilla, ?from=novena, ?resume=1), tamaño de fuente e intención activa
+  // Hidratación inicial y listener popstate para sincronización bidireccional con URL
   useEffect(() => {
-    if (hasInitializedMountRef.current) return;
-    hasInitializedMountRef.current = true;
+    if (typeof window === 'undefined') return;
 
-    queueMicrotask(() => {
+    const applyUrlParamsToState = (isInitialMount: boolean) => {
       try {
         const urlParams = new URLSearchParams(window.location.search);
-        const modeParam = urlParams.get('m');
-        const isChapletMode = modeParam === 'coronilla' || modeParam === 'chaplet';
-        if (isChapletMode) {
-          setPrayerMode('chaplet');
-        }
-
+        const modeParam = (urlParams.get('mode') || urlParams.get('m') || '').toLowerCase();
         const fromParam = urlParams.get('from');
         const dayParam = urlParams.get('day');
         const saintParam = urlParams.get('saint');
-        const isFromNovena = fromParam === 'novena';
+        const mysteryParam = urlParams.get('mystery');
+        const viewParam = urlParams.get('view');
+        const traditionParam = urlParams.get('tradition');
+        const latParam = urlParams.get('lat');
+        const stepParam = urlParams.get('step');
         const isResume = urlParams.get('resume') === '1';
+
+        const isChapletMode = modeParam === 'coronilla' || modeParam === 'chaplet';
+        const isNovenaMode = modeParam === 'novena' || fromParam === 'novena';
+        const resolvedMode: PrayerMode = isChapletMode ? 'chaplet' : 'rosary';
+        setPrayerMode(resolvedMode);
+
+        if (
+          mysteryParam === 'joyful' ||
+          mysteryParam === 'sorrowful' ||
+          mysteryParam === 'glorious' ||
+          mysteryParam === 'luminous'
+        ) {
+          setMysteryType(mysteryParam);
+        } else if (isInitialMount) {
+          setMysteryType(getMysterySetForDate(new Date()));
+        }
+
+        let resolvedTradition: RosaryTradition = rosaryTradition;
+        if (traditionParam === 'hispano' || traditionParam === 'romano') {
+          resolvedTradition = traditionParam;
+          setRosaryTradition(traditionParam);
+          safeSetItem('lumenpax_rosary_tradition', traditionParam);
+        }
+
+        if (viewParam === 'traditional' || viewParam === 'guided') {
+          setViewMode(viewParam);
+        } else if (isInitialMount) {
+          const savedPreferredView = safeGetItem(PREFERRED_VIEW_KEY);
+          if (savedPreferredView === 'accounts') {
+            setViewMode('traditional');
+          } else if (savedPreferredView === 'guided') {
+            setViewMode('guided');
+          }
+        }
+
+        if (latParam === '1') {
+          setDisplayLocale('la');
+        } else if (!isInitialMount || urlParams.has('lat')) {
+          setDisplayLocale(params.locale);
+        }
 
         let decodedSaint = '';
         if (saintParam) {
@@ -508,7 +574,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           }
         }
 
-        if (isFromNovena) {
+        if (isNovenaMode) {
           const resolvedDay = parseInt(dayParam || String(activeNovena?.currentDay || 1), 10) || 1;
           const resolvedSaint = decodedSaint || activeNovena?.saintName || '';
           if (resolvedSaint) {
@@ -518,6 +584,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             });
           }
         } else if (
+          isInitialMount &&
           isResume &&
           activeNovena &&
           activeNovena.mode === 'rosary_plus_novena' &&
@@ -527,39 +594,56 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
             day: activeNovena.currentDay,
             saint: activeNovena.saintName,
           });
+        } else if (!isInitialMount) {
+          setNovenaContext(null);
         }
 
-        const savedFontSize = safeGetItem('lumenpax_prayer_font_size');
-        if (savedFontSize !== null) {
-          const parsed = parseInt(savedFontSize, 10);
-          if (!isNaN(parsed) && parsed >= 0 && parsed <= 3) {
-            setFontSizeLevel(parsed);
-          }
-        }
+        const parsedStep =
+          stepParam !== null && stepParam !== '' && !isNaN(Number(stepParam))
+            ? parseInt(stepParam, 10)
+            : null;
+        const maxIndex = getExpectedSequenceMaxIndex(resolvedMode, resolvedTradition);
 
-        if (isResume && activeRosary && activeRosary.currentStepIndex > 0) {
-          let maxIndex = activeSequence.length - 1;
-          if (!isChapletMode) {
-            if (activeRosary.totalSteps === 84) {
-              setRosaryTradition('romano');
-              maxIndex = 83;
-            } else if (activeRosary.totalSteps === 82) {
-              setRosaryTradition('hispano');
-              maxIndex = 81;
-            }
-          }
-          setBeadIndex(Math.min(activeRosary.currentStepIndex, maxIndex));
-          setViewMode(activeRosary.mode === 'traditional' ? 'traditional' : 'guided');
+        if (parsedStep !== null) {
+          setBeadIndex(Math.max(0, Math.min(parsedStep, maxIndex)));
           setSavedProgressBanner(null);
-        } else {
-          const savedPreferredView = safeGetItem(PREFERRED_VIEW_KEY);
-          if (savedPreferredView === 'accounts') {
-            setViewMode('traditional');
-          } else if (savedPreferredView === 'guided') {
-            setViewMode('guided');
+        } else if (isChapletMode) {
+          let restoredChaplet = false;
+          try {
+            const rawChaplet = safeGetItem(CHAPLET_PROGRESS_KEY);
+            if (rawChaplet) {
+              const parsedChaplet = JSON.parse(rawChaplet) as { beadIndex?: number; mode?: RosaryViewMode };
+              if (typeof parsedChaplet?.beadIndex === 'number' && parsedChaplet.beadIndex > 0) {
+                setBeadIndex(Math.max(0, Math.min(parsedChaplet.beadIndex, 78)));
+                if (parsedChaplet.mode === 'traditional' || parsedChaplet.mode === 'guided') {
+                  setViewMode(parsedChaplet.mode);
+                }
+                setSavedProgressBanner(null);
+                restoredChaplet = true;
+              }
+            }
+          } catch {}
+          if (!restoredChaplet && !isInitialMount) {
+            setBeadIndex(0);
           }
-
-          if (!isFromNovena && activeRosary && activeRosary.currentStepIndex > 0) {
+        } else if (isInitialMount) {
+          if (isResume && activeRosary && activeRosary.currentStepIndex > 0) {
+            let resumeMax = maxIndex;
+            if (!traditionParam) {
+              if (activeRosary.totalSteps === 84) {
+                setRosaryTradition('romano');
+                resumeMax = 83;
+              } else if (activeRosary.totalSteps === 82) {
+                setRosaryTradition('hispano');
+                resumeMax = 81;
+              }
+            }
+            setBeadIndex(Math.min(activeRosary.currentStepIndex, resumeMax));
+            if (!viewParam) {
+              setViewMode(activeRosary.mode === 'traditional' ? 'traditional' : 'guided');
+            }
+            setSavedProgressBanner(null);
+          } else if (!isNovenaMode && activeRosary && activeRosary.currentStepIndex > 0) {
             const inferredTradition: RosaryTradition =
               activeRosary.totalSteps === 84 ? 'romano' : 'hispano';
             setSavedProgressBanner({
@@ -574,11 +658,22 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               timestamp: Date.parse(activeRosary.updatedAt) || Date.now(),
             });
           }
+        } else {
+          setBeadIndex(0);
+        }
+
+        if (!isInitialMount) return;
+
+        const savedFontSize = safeGetItem('lumenpax_prayer_font_size');
+        if (savedFontSize !== null) {
+          const parsed = parseInt(savedFontSize, 10);
+          if (!isNaN(parsed) && parsed >= 0 && parsed <= 3) {
+            setFontSizeLevel(parsed);
+          }
         }
 
         // Cascada unificada de intención activa (priorizando useDevotionalState)
-        // 1. Si viene de Novena, priorizar activeNovena de useDevotionalState
-        if (isFromNovena) {
+        if (isNovenaMode) {
           const cleanActiveNovena = activeNovena?.intentionTitle
             ? sanitizeIntentionTitle(activeNovena.intentionTitle)
             : '';
@@ -602,7 +697,6 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           }
         }
 
-        // 2. Intención de activeRosary desde useDevotionalState
         if (activeRosary?.intentionTitle) {
           const cleanActiveRosary = sanitizeIntentionTitle(activeRosary.intentionTitle);
           if (cleanActiveRosary) {
@@ -611,7 +705,6 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           }
         }
 
-        // 3. Intención directa de Rosario (legacy fallback seguro)
         const directIntention = safeGetItem('lumenpax_active_rosary_intention');
         const cleanDirect = directIntention ? sanitizeIntentionTitle(directIntention) : '';
         if (cleanDirect) {
@@ -619,7 +712,6 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           return;
         }
 
-        // 4. Intención de Comunidad / Intercesión
         const dedicated = safeGetItem('dedicated_intention');
         if (dedicated) {
           try {
@@ -634,7 +726,6 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           } catch {}
         }
 
-        // 5. Intención del Cirio activo en el Altar desde useDevotionalState
         if (activeCandle?.intentionTitle) {
           const cleanCandle = sanitizeIntentionTitle(activeCandle.intentionTitle);
           if (cleanCandle) {
@@ -643,7 +734,6 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           }
         }
 
-        // 6. Intención de novena activa desde useDevotionalState o fallback seguro
         if (activeNovena?.intentionTitle) {
           const cleanNovenaState = sanitizeIntentionTitle(activeNovena.intentionTitle);
           if (cleanNovenaState) {
@@ -659,8 +749,87 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
           return;
         }
       } catch {}
+    };
+
+    if (!hasInitializedMountRef.current) {
+      hasInitializedMountRef.current = true;
+      queueMicrotask(() => {
+        applyUrlParamsToState(true);
+        hasHydratedUrlRef.current = true;
+      });
+    }
+
+    const handlePopState = () => {
+      if (isResettingRef.current) {
+        isResettingRef.current = false;
+        const modeVal = prayerMode === 'chaplet' ? 'coronilla' : novenaContext ? 'novena' : 'rosario';
+        const resetUrl = buildRezoUrl({
+          mode: modeVal,
+          m: null,
+          mystery: mysteryType,
+          view: viewMode,
+          tradition: rosaryTradition,
+          lat: displayLocale === 'la' ? '1' : null,
+          step: '0',
+        });
+        window.history.replaceState(window.history.state, '', resetUrl);
+        return;
+      }
+      if (window.history.state?.modalId) {
+        return;
+      }
+      skipNextUrlSyncRef.current = true;
+      applyUrlParamsToState(false);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [
+    activeCandle,
+    activeNovena,
+    activeRosary,
+    displayLocale,
+    mysteryType,
+    novenaContext,
+    params.locale,
+    prayerMode,
+    rDict.novena_day_of_9,
+    rosaryTradition,
+    viewMode,
+  ]);
+
+  // Sincronización suave en URL (replaceState) para conservar cuenta, modo, misterio, vista, tradición y latín en F5
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!hasHydratedUrlRef.current) return;
+    if (skipNextUrlSyncRef.current) {
+      skipNextUrlSyncRef.current = false;
+      return;
+    }
+    if (showGuideModal || isCompleted || isResettingRef.current || window.history.state?.modalId) {
+      return;
+    }
+    const modeVal = prayerMode === 'chaplet' ? 'coronilla' : novenaContext ? 'novena' : 'rosario';
+    const nextUrl = buildRezoUrl({
+      mode: modeVal,
+      m: null,
+      mystery: mysteryType,
+      view: viewMode,
+      tradition: rosaryTradition,
+      lat: displayLocale === 'la' ? '1' : null,
+      step: String(beadIndex),
     });
-  }, [activeCandle, activeNovena, activeRosary, activeSequence.length, rDict.novena_day_of_9]);
+    window.history.replaceState(window.history.state, '', nextUrl);
+  }, [
+    prayerMode,
+    mysteryType,
+    viewMode,
+    rosaryTradition,
+    displayLocale,
+    beadIndex,
+    novenaContext,
+    showGuideModal,
+    isCompleted,
+  ]);
 
   // Cálculo dinámico del índice de Misterio activo (0 a 4) según la cuenta real
   const activeDecadeIndex = React.useMemo(() => {
@@ -689,9 +858,23 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     return getMysteryMeditation(mysteryType, activeDecadeIndex, activeLang);
   }, [activeDecadeIndex, mysteryType, activeLang]);
 
-  // Auto-guardado en estado devocional unificado en cada avance de cuenta
+  // Auto-guardado en estado devocional unificado (Rosario) y localStorage (Coronilla) en cada avance de cuenta
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (prayerMode === 'chaplet') {
+      if (isCompleted) {
+        safeRemoveItem(CHAPLET_PROGRESS_KEY);
+        return;
+      }
+      if (beadIndex > 0) {
+        const nextMode: 'guided' | 'traditional' = viewMode === 'traditional' ? 'traditional' : 'guided';
+        safeSetItem(
+          CHAPLET_PROGRESS_KEY,
+          JSON.stringify({ beadIndex, mode: nextMode, timestamp: Date.now() })
+        );
+      }
+      return;
+    }
     if (isCompleted) {
       markReminderDayCompleted('rosary_daily');
       clearRosary();
@@ -722,6 +905,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
       }
     }
   }, [
+    prayerMode,
     beadIndex,
     viewMode,
     isCompleted,
@@ -748,6 +932,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
     setBeadIndex(0);
     setIsCompleted(false);
     clearRosary();
+    safeRemoveItem(CHAPLET_PROGRESS_KEY);
   };
 
   // Corona completa de 59 cuentas esféricas tridimensionales + Enlaces de transición + Medalla + Crucifijo
@@ -989,10 +1174,14 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
   };
 
   const reset = () => {
+    if (isCompleted) {
+      isResettingRef.current = true;
+    }
     setBeadIndex(0);
     setIsCompleted(false);
     setSavedProgressBanner(null);
     clearRosary();
+    safeRemoveItem(CHAPLET_PROGRESS_KEY);
   };
 
   // Escala tipográfica balanceada (18px a 20px+ con leading-relaxed 1.6)
@@ -2088,6 +2277,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               </p>
               <Link
                 href={`/${params.locale}/intercesion?create=circle${activeIntention ? `&title=${encodeURIComponent(activeIntention)}` : ''}`}
+                onClick={() => setNavigatingState(true)}
                 className="w-full py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold text-sm uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-md"
               >
                 <Flame size={16} className="text-[#111113] fill-[#111113]" />
@@ -2099,6 +2289,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               {novenaContext ? (
                 <Link
                   href={`/${params.locale}/novena?step=prayer&from=rosary`}
+                  onClick={() => setNavigatingState(true)}
                   className="w-full bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
                 >
                   <span className="lining-nums tabular-nums">{rDict.continue_novena_btn || "Continue to Novena Prayer"} ({novenaContext.day}/9)</span>
@@ -2107,6 +2298,7 @@ export default function RezoPage(props: { params: Promise<{ locale: string }> })
               ) : (
                 <Link
                   href={`/${params.locale}`}
+                  onClick={() => setNavigatingState(true)}
                   className="w-full bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold py-4 px-6 rounded-2xl text-sm uppercase tracking-wider shadow-lg transition-transform active:scale-95 flex items-center justify-center gap-2"
                 >
                   <ChevronLeft size={18} />

@@ -20,6 +20,11 @@ import { type SupportedLocale, LOCALE_NAMES, isSupportedLocale } from "@/i18n";
 import { useLocaleDict } from "@/components/DictionaryProvider";
 import { DAILY_STATUS_TEXTS } from "@/lib/dailyStatusI18n";
 import { safeGetItem } from "@/lib/safeStorage";
+import {
+  formatQuotedDevotionalText,
+  normalizeDevotionalText,
+  resolveDevotionalText,
+} from "@/lib/devotionalTextResolver";
 
 export type DailyStatusMode = "evangelio" | "jaculatoria" | "vigilia" | "cirio" | "comunidad";
 export type GospelDesign = "monastico" | "luz";
@@ -903,11 +908,14 @@ export default function DailyStatusModal({
       const seasonText = cleanSeason;
       const colorText = cleanColor;
 
-      const quoteText =
-        liturgy?.spiritualAdvice?.[locale] ||
-        liturgy?.theologicalMeaning?.[locale] ||
-        liturgy?.celebrationTitle ||
-        canvasT.defaultGospelQuote;
+      const quoteText = resolveDevotionalText(
+        [
+          liturgy?.spiritualAdvice?.[locale],
+          liturgy?.theologicalMeaning?.[locale],
+          liturgy?.celebrationTitle,
+        ],
+        canvasT.defaultGospelQuote
+      );
 
       if (!isLight) {
         drawMonasticBackdrop(
@@ -967,7 +975,7 @@ export default function DailyStatusModal({
 
         const endQuoteY = drawResponsiveText(
           ctx,
-          `«${quoteText}»`,
+          formatQuotedDevotionalText(quoteText, "«", "»") || "",
           540,
           810,
           840,
@@ -1095,7 +1103,7 @@ export default function DailyStatusModal({
 
         const endQuoteY = drawResponsiveText(
           ctx,
-          `“${quoteText}”`,
+          formatQuotedDevotionalText(quoteText, "“", "”") || "",
           540,
           790,
           840,
@@ -1226,7 +1234,7 @@ export default function DailyStatusModal({
       // Frase en Latín litúrgico grande y solemne
       const endLatinY = drawResponsiveText(
         ctx,
-        `«${jac.latinTitle.toUpperCase()}»`,
+        formatQuotedDevotionalText(jac.latinTitle.toUpperCase(), "«", "»") || "",
         540,
         750,
         860,
@@ -1296,7 +1304,7 @@ export default function DailyStatusModal({
       // Traducción en el idioma activo del usuario con escalado dinámico
       const endTransY = drawResponsiveText(
         ctx,
-        `«${localTranslation}»`,
+        formatQuotedDevotionalText(localTranslation, "«", "»") || "",
         540,
         endLatinY + 185,
         840,
@@ -1380,9 +1388,12 @@ export default function DailyStatusModal({
       ctx.restore();
 
       const nextY = 720;
-      const headingLabel = isLit && intention ? canvasT.vigilForLabel : canvasT.vigilHomeTitle;
-      const mainQuote = isLit && intention ? `«${intention}»` : canvasT.vigilHomeQuote;
-      const inviteLabel = isLit && intention ? canvasT.vigilCandleInvite : canvasT.vigilJoin;
+      const cleanIntention = normalizeDevotionalText(intention);
+      const headingLabel = isLit && cleanIntention ? canvasT.vigilForLabel : canvasT.vigilHomeTitle;
+      const mainQuote =
+        (isLit && cleanIntention ? formatQuotedDevotionalText(cleanIntention, "«", "»") : null) ||
+        canvasT.vigilHomeQuote;
+      const inviteLabel = isLit && cleanIntention ? canvasT.vigilCandleInvite : canvasT.vigilJoin;
 
       drawFittedHeader(
         ctx,

@@ -1254,9 +1254,12 @@ export function getCatholicSaintPrecedence(
 
 function pickLocalizedText(map: Record<string, string> | undefined, locale: string): string | undefined {
   if (!map) return undefined;
+  if (locale === 'la' && map.la) return map.la;
   if (map[locale]) return map[locale];
+  const baseLocale = locale.split('-')[0];
+  if (baseLocale && map[baseLocale]) return map[baseLocale];
   if (locale !== 'es' && map.en) return map.en;
-  return map.es;
+  return map.es ?? map.en;
 }
 
 /**
@@ -2891,112 +2894,183 @@ pwoteje tout fanmi k ap vwayaje chèche lavi miyò, epi mete nan kè nou lanmou 
   }
 };
 
+type DevotionFormatMode = 'liturgia' | 'patron' | 'mariana';
+
+function resolveFormatterArgs(
+  idOrName: string,
+  formattedTitle: string,
+  existingText?: string | null,
+  locale: string = 'es'
+): {
+  mode: DevotionFormatMode | null;
+  idOrName: string;
+  formattedTitle: string;
+  existingText: string | null | undefined;
+  locale: string;
+} {
+  if (formattedTitle === 'liturgia' || formattedTitle === 'patron' || formattedTitle === 'mariana') {
+    const resolvedLocale = typeof existingText === 'string' && existingText.trim() ? existingText.trim() : locale;
+    return {
+      mode: formattedTitle,
+      idOrName,
+      formattedTitle: idOrName,
+      existingText: null,
+      locale: resolvedLocale,
+    };
+  }
+  const isLiturgyId =
+    idOrName === 'liturgia' ||
+    idOrName.startsWith('calapi-') ||
+    idOrName.startsWith('liturgy-') ||
+    idOrName.startsWith('empty-');
+  return {
+    mode: isLiturgyId ? 'liturgia' : null,
+    idOrName,
+    formattedTitle: formattedTitle || idOrName,
+    existingText,
+    locale,
+  };
+}
+
 export function formatSaintPrayer(
   idOrName: string,
   formattedTitle: string,
   prayer?: string | null,
   locale: string = 'es'
 ): string {
-  const lower = idOrName.toLowerCase();
+  const args = resolveFormatterArgs(idOrName, formattedTitle, prayer, locale);
+  const resolvedId = args.idOrName;
+  const resolvedTitle = args.formattedTitle;
+  const resolvedPrayer = args.existingText;
+  const resolvedLocale = args.locale;
+  const lower = resolvedId.toLowerCase();
+
+  // 0. Celebración litúrgica del día (evita tratar un tiempo o feria como santo individual)
+  if (args.mode === 'liturgia') {
+    const liturgyPrayers: Record<string, string> = {
+      es: `Señor Dios nuestro, al celebrar hoy en tu Iglesia «${resolvedTitle}», abre nuestros corazones a tu Palabra, renuévanos en la gracia de tu Espíritu y concédenos vivir este día en comunión de fe, esperanza y caridad. Por Jesucristo Nuestro Señor. Amén.`,
+      en: `Lord our God, as we celebrate «${resolvedTitle}» in your Church today, open our hearts to your Word, renew us in the grace of your Spirit, and grant that we may live this day in communion of faith, hope, and charity. Through Jesus Christ our Lord. Amen.`,
+      pt: `Senhor nosso Deus, ao celebrarmos hoje na vossa Igreja «${resolvedTitle}», abri os nossos corações à vossa Palavra, renovai-nos na graça do vosso Espírito e concedei-nos viver este dia em comunhão de fé, esperança e caridade. Por Cristo, nosso Senhor. Amém.`,
+      it: `Signore nostro Dio, celebrando oggi nella tua Chiesa «${resolvedTitle}», apri i nostri cuori alla tua Parola, rinnovaci nella grazia del tuo Spirito e concedici di vivere questo giorno in comunione di fede, speranza e carità. Per Cristo nostro Signore. Amen.`,
+      fr: `Seigneur notre Dieu, en célébrant aujourd'hui dans ton Église « ${resolvedTitle} », ouvre nos cœurs à ta Parole, renouvelle-nous dans la grâce de ton Esprit et accorde-nous de vivre ce jour dans la communion de foi, d'espérance et de charité. Par Jésus-Christ notre Seigneur. Amen.`,
+      pl: `Panie nasz Boże, obchodząc dziś w Twoim Kościele «${resolvedTitle}», otwórz nasze serca na Twoje Słowo, odnów nas łaską Twego Ducha i pozwól nam przeżyć ten dzień w jedności wiary, nadziei i miłości. Przez Chrystusa, Pana naszego. Amen.`,
+      de: `Herr, unser Gott, da wir heute in deiner Kirche «${resolvedTitle}» feiern, öffne unsere Herzen für dein Wort, erneuere uns durch die Gnade deines Geistes und schenke uns, diesen Tag in der Gemeinschaft des Glaubens, der Hoffnung und der Liebe zu leben. Durch Christus, unseren Herrn. Amen.`,
+      tl: `Panginoon naming Diyos, sa pagdiriwang namin ngayon sa iyong Simbahan ng «${resolvedTitle}», buksan mo ang aming mga puso sa iyong Salita, panariwain kami sa biyaya ng iyong Espiritu, at ipagkaloob na mamuhay kami ngayon sa pananampalataya, pag-asa, at pag-ibig. Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`,
+      ko: `저희 주 하느님, 오늘 교회에서 «${resolvedTitle}»을(를) 기념하며 주님의 말씀에 마음을 열고 성령의 은총으로 새롭게 하시어, 오늘 하루를 믿음과 희망과 사랑의 친교 안에서 살게 하소서. 우리 주 그리스도를 통하여 비나이다. 아멘.`,
+      vi: `Lạy Chúa là Thiên Chúa chúng con, khi cùng Hội Thánh cử hành «${resolvedTitle}» hôm nay, xin mở lòng chúng con đón nhận Lời Chúa, canh tân chúng con trong ân sủng Thánh Thần, và ban cho chúng con sống ngày hôm nay trong đức tin, đức cậy và đức mến. Nhờ Đức Kitô Chúa chúng con. Amen.`,
+      ml: `ഞങ്ങളുടെ കർത്താവായ ദൈവമേ, ഇന്ന് അങ്ങയുടെ സഭയിൽ «${resolvedTitle}» ആഘോഷിക്കുമ്പോൾ, അങ്ങയുടെ വചനത്തിനായി ഞങ്ങളുടെ ഹൃദയങ്ങൾ തുറക്കുകയും പരിശുദ്ധാത്മാവിന്റെ കൃപയാൽ ഞങ്ങളെ നവീകരിക്കുകയും വിശ്വാസത്തിലും പ്രത്യാശയിലും സ്നേഹത്തിലും ജീവിക്കാൻ അനുഗ്രഹിക്കുകയും ചെയ്യണമേ. ആമേൻ.`,
+      id: `Ya Tuhan Allah kami, saat kami merayakan «${resolvedTitle}» di dalam Gereja-Mu hari ini, bukalah hati kami bagi Sabda-Mu, perbaruilah kami dalam rahmat Roh-Mu, dan bimbinglah kami hidup dalam iman, harapan, dan kasih. Demi Kristus Tuhan kami. Amin.`,
+      sw: `Ee Bwana Mungu wetu, tunapoadhimisha leo katika Kanisa lako «${resolvedTitle}», fungua mioyo yetu kwa Neno lako, tufanye upya kwa neema ya Roho wako, na utujalie kuishi siku hii katika imani, tumaini na upendo. Kwa njia ya Kristo Bwana wetu. Amina.`,
+      hr: `Gospodine Bože naš, slaveći danas u tvojoj Crkvi «${resolvedTitle}», otvori naša srca svojoj Riječi, obnovi nas milošću svoga Duha i daj nam živjeti ovaj dan u zajedništvu vjere, nade i ljubavi. Po Kristu Gospodinu našemu. Amen.`,
+      ht: `Seyè Bondye nou an, pandan n ap selebre jodi a nan Legliz ou a «${resolvedTitle}», ouvri kè nou pou Pawòl ou a, renouvle nou nan gras Lespri ou a, epi fè nou viv jou sa a nan lafwa, esperans ak charite. Pa Jezikri Seyè nou an. Amèn.`,
+      la: `Domine Deus noster, dum hodie in Ecclesia tua «${resolvedTitle}» celebramus, aperi corda nostra Verbo tuo, renova nos in gratia Spiritus tui, et concede ut hunc diem in communione fidei, spei et caritatis vivamus. Per Christum Dominum nostrum. Amen.`
+    };
+    return pickLocalizedText(liturgyPrayers, resolvedLocale) || liturgyPrayers.en;
+  }
 
   // 1. Verificación en KNOWN_PRAYERS (nunca caer silenciosamente en 'es' para idiomas no españoles)
-  if (KNOWN_PRAYERS[idOrName]) {
-    const picked = pickLocalizedText(KNOWN_PRAYERS[idOrName], locale);
+  if (KNOWN_PRAYERS[resolvedId]) {
+    const picked = pickLocalizedText(KNOWN_PRAYERS[resolvedId], resolvedLocale);
     if (picked) return picked;
   }
   if (lower.includes('guadalupe')) {
-    const picked = pickLocalizedText(KNOWN_PRAYERS['s-guadalupe'], locale);
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-guadalupe'], resolvedLocale);
     if (picked) return picked;
   }
   if (lower.includes('juan pablo') || lower.includes('john paul') || lower.includes('jp2')) {
-    const picked = pickLocalizedText(KNOWN_PRAYERS['s-jp2'], locale);
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-jp2'], resolvedLocale);
     if (picked) return picked;
   }
   if (lower.includes('francisco') || lower.includes('francis')) {
-    const picked = pickLocalizedText(KNOWN_PRAYERS['s-francisco'], locale);
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-francisco'], resolvedLocale);
     if (picked) return picked;
   }
   if (lower.includes('teresita') || lower.includes('teresa de lisieux')) {
-    const picked = pickLocalizedText(KNOWN_PRAYERS['s-teresita'], locale);
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-teresita'], resolvedLocale);
     if (picked) return picked;
   }
   if (lower.includes('coromoto')) {
-    const picked = pickLocalizedText(KNOWN_PRAYERS['coromoto'], locale);
+    const picked = pickLocalizedText(KNOWN_PRAYERS['coromoto'], resolvedLocale);
     if (picked) return picked;
   }
   if (lower.includes('padre pio') || lower.includes('pietrelcina')) {
-    const picked = pickLocalizedText(KNOWN_PRAYERS['s-padrepio'], locale);
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-padrepio'], resolvedLocale);
     if (picked) return picked;
   }
   if (lower.includes('jose') || lower.includes('joseph') || lower.includes('giuseppe')) {
-    const picked = pickLocalizedText(KNOWN_PRAYERS['s-jose'], locale);
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-jose'], resolvedLocale);
     if (picked) return picked;
   }
-  if (lower.includes('socorro') || idOrName === 's-socorro') {
-    const picked = pickLocalizedText(KNOWN_PRAYERS['s-socorro'], locale);
+  if (lower.includes('socorro') || resolvedId === 's-socorro') {
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-socorro'], resolvedLocale);
     if (picked) return picked;
   }
-  if (lower.includes('cabrini') || idOrName === 's-cabrini') {
-    const picked = pickLocalizedText(KNOWN_PRAYERS['s-cabrini'], locale);
+  if (lower.includes('cabrini') || resolvedId === 's-cabrini') {
+    const picked = pickLocalizedText(KNOWN_PRAYERS['s-cabrini'], resolvedLocale);
     if (picked) return picked;
   }
 
   // Si se provee una oración nativa válida y el idioma coincide con la fuente
-  if (locale === 'es' && prayer && prayer.trim().length > 25) {
-    return prayer.trim();
+  if (resolvedLocale === 'es' && resolvedPrayer && resolvedPrayer.trim().length > 25) {
+    return resolvedPrayer.trim();
   }
   if (
-    locale !== 'es' &&
-    prayer &&
-    prayer.trim().length > 25 &&
-    !/[¡¿ñ]|ruega por nosotros|Dios te salve|Virgen Santísima|Señor Dios|Señor Jesús|intercede por nosotros|bienaventurado|alcánzanos|Amén|Bajo tu amparo|Quédate conmigo|Por Jesucristo|nuestras familias|concédenos/i.test(prayer)
+    resolvedLocale !== 'es' &&
+    resolvedPrayer &&
+    resolvedPrayer.trim().length > 25 &&
+    !/[¡¿ñ]|ruega por nosotros|Dios te salve|Virgen Santísima|Señor Dios|Señor Jesús|intercede por nosotros|bienaventurado|alcánzanos|Amén|Bajo tu amparo|Quédate conmigo|Por Jesucristo|nuestras familias|concédenos/i.test(resolvedPrayer)
   ) {
-    return prayer.trim();
+    return resolvedPrayer.trim();
   }
 
   // 2. Detección Canónica: ¿Es Advocación Mariana o Santo / Mártir / Doctor?
-  const isMarian = /virgen|mar[ií]a|madonna|our lady|notre-dame|nossa senhora|matka|carmen|fatima|lourdes|socorro|coromoto|guadalupe|pilar|chiquinquira|aparecida|gospa|bunda/i.test(`${idOrName} ${formattedTitle}`);
+  const isMarian =
+    args.mode === 'mariana' ||
+    (args.mode !== 'patron' &&
+      /virgen|mar[ií]a|madonna|our lady|notre-dame|nossa senhora|matka|carmen|fatima|lourdes|socorro|coromoto|guadalupe|pilar|chiquinquira|aparecida|gospa|bunda/i.test(`${resolvedId} ${resolvedTitle}`));
 
   if (isMarian) {
     const marianPrayers: Record<string, string> = {
-      es: `Santísima Virgen María, Madre de Dios y Madre nuestra, venerada bajo la advocación de ${formattedTitle}: a tu maternal intercesión confiamos nuestras vidas, familias e intenciones. Ruega por nosotros ante tu divino Hijo Jesucristo, cúbrenos con tu manto de gracia y guíanos siempre por el camino del Evangelio y de la paz. Por el mismo Jesucristo Nuestro Señor. Amén.`,
-      en: `Most Holy Virgin Mary, Mother of God and our Mother, venerated under the title of ${formattedTitle}: to your maternal intercession we entrust our lives, families, and intentions. Pray for us before your divine Son Jesus Christ, cover us with your mantle of grace, and lead us always along the path of the Gospel and peace. Through the same Jesus Christ our Lord. Amen.`,
-      pt: `Santíssima Virgem Maria, Mãe de Deus e nossa Mãe, venerada sob o título de ${formattedTitle}: à vossa maternal intercessão confiamos nossas vidas, famílias e intenções. Rogai por nós diante do vosso divino Filho Jesus Cristo, cobri-nos com o vosso manto de graça e guiai-nos sempre pelo caminho do Evangelho e da paz. Por Jesus Cristo, nosso Senhor. Amém.`,
-      it: `Santissima Vergine Maria, Madre di Dio e Madre nostra, venerata sotto il titolo di ${formattedTitle}: alla tua materna intercessione affidiamo le nostre vite, le famiglie e le nostre intenzioni. Prega per noi presso il tuo divin Figlio Gesù Cristo, avvolgici con il tuo manto di grazia e guidaci sempre sulla via del Vangelo e della pace. Per Cristo nostro Signore. Amen.`,
-      fr: `Très Sainte Vierge Marie, Mère de Dieu et notre Mère, vénérée sous le vocable de ${formattedTitle} : à votre maternelle intercession nous confions nos vies, nos familles et nos intentions. Priez pour nous auprès de votre divin Fils Jésus-Christ, couvrez-nous de votre manteau de grâce et guidez-nous toujours sur le chemin de l'Évangile et de la paix. Par Jésus-Christ notre Seigneur. Amen.`,
-      pl: `Najświętsza Maryjo Panno, Matko Boża i Matko nasza, czczona pod wezwaniem ${formattedTitle}: Twojemu macierzyńskiemu wstawiennictwu zawierzamy nasze życie, rodziny i intencje. Módl się za nami przed Twoim Boskim Synem Jezusem Chrystusem, okryj nas płaszczem swej łaski i prowadź zawsze drogą Ewangelii i pokoju. Przez Chrystusa, Pana naszego. Amen.`,
-      de: `Heiligste Jungfrau Maria, Mutter Gottes und unsere Mutter, verehrt unter dem Titel ${formattedTitle}: deiner mütterlichen Fürsprache vertrauen wir unser Leben, unsere Familien und unsere Anliegen an. Bitte für uns bei deinem göttlichen Sohn Jesus Christus, beschütze uns mit deinem Gnadenmantel und leite uns stets auf dem Weg des Evangeliums und des Friedens. Durch Christus, unsern Herrn. Amen.`,
-      tl: `Kabanal-banalang Birheng Maria, Ina ng Diyos at aming Ina, pinararangalan sa taguring ${formattedTitle}: sa iyong mapagkalingang pamamagitan ipinagkakatiwala namin ang aming buhay, mga pamilya, at mga panalangin. Ipanalangin mo kami sa iyong banal na Anak na si Hesukristo, balutin kami ng iyong mapagpalang balabal, at akayin kami lagi sa landas ng Ebanghelyo at kapayapaan. Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`,
-      ko: `하느님의 어머니이시며 저희의 어머니이신 지극히 거룩하신 동정 마리아님(${formattedTitle}), 성모님의 모성적 전구에 저희의 삶과 가정과 지향을 의탁하나이다. 성자 예수 그리스도께 저희를 위하여 빌어주시며, 은총의 망토로 저희를 덮어주시고 복음과 평화의 길로 항상 인도하소서. 우리 주 그리스도를 통하여 비나이다. 아멘.`,
-      vi: `Lạy Rất Thánh Trinh Nữ Maria, Mẹ Thiên Chúa và là Mẹ chúng con, được tôn kính dưới tước hiệu ${formattedTitle}: chúng con xin phó thác cuộc đời, gia đình và mọi ý nguyện cho lời chuyển cầu từ mẫu của Mẹ. Xin cầu bầu cho chúng con trước tòa Chúa Giêsu Kitô Con Mẹ, che chở chúng con dưới áo choàng ân sủng và dẫn đưa chúng con trên đường Tin Mừng và bình an. Nhờ Đức Kitô Chúa chúng con. Amen.`,
-      ml: `ദൈവമാതാവും ഞങ്ങളുടെ അമ്മയുമായ പരിശുദ്ധ കന്യാമറിയമേ (${formattedTitle}), അങ്ങയുടെ മാതൃസഹായത്തിനായി ഞങ്ങളുടെ ജീവിതത്തെയും കുടുംബങ്ങളെയും നിയോഗങ്ങളെയും ഞങ്ങൾ ഭരമേൽപ്പിക്കുന്നു. അങ്ങയുടെ തിരുക്കുമാരനായ യേശുക്രിസ്തുവിന്റെ സന്നിധിയിൽ ഞങ്ങൾക്കുവേണ്ടി അപേക്ഷിക്കണമേ, സുവിശേഷത്തിന്റെയും സമാധാനത്തിന്റെയും പാതയിലൂടെ ഞങ്ങളെ നയിക്കണമേ. ആമേൻ.`,
-      id: `Santa Perawan Maria yang Terkudus, Bunda Allah dan Bunda kami, yang dihormati dengan gelar ${formattedTitle}: kepada perantaraan keibuanmu kami mempercayakan hidup, keluarga, dan intensi kami. Doakanlah kami di hadapan Putramu yang ilahi Yesus Kristus, lindungilah kami dengan mantel rahmatmu, dan bimbinglah kami selalu di jalan Injil dan damai sejahtera. Demi Kristus Tuhan kami. Amin.`,
-      sw: `Bikira Maria Mtakatifu sana, Mama wa Mungu na Mama yetu, unayeheshimiwa kwa jina la ${formattedTitle}: tunakabidhi maisha yetu, familia zetu na nia zetu kwa maombezi yako ya kimama. Utuombee mbele ya Mwanao wa kimungu Yesu Kristo, utufunike kwa vazi lako la neema, na utuongoze daima katika njia ya Injili na amani. Kwa njia ya Kristo Bwana wetu. Amina.`,
-      hr: `Presveta Djevice Marijo, Majko Božja i Majko naša, čašćena pod nazivom ${formattedTitle}: tvojem majčinskom zagovoru povjeravamo svoje živote, obitelji i nakane. Moli za nas pred svojim božanskim Sinom Isusom Kristom,ogrni nas svojim plaštem milosti i vodi nas uvijek putem Evanđelja i mira. Po Kristu Gospodinu našemu. Amen.`,
-      ht: `Trè Sent Vyèj Mari, Manman Bondye ak Manman nou, nou venere sou tit ${formattedTitle}: nan entèsesyon manman ou nou konfye lavi nou, fanmi nou ak entansyon nou yo. Priye pou nou devan Pitit diven ou a Jezikri, kouvri nou ak manto gras ou a, epi gide nou toujou sou chemen Levanjil la ak lapè a. Pa Jezikri Seyè nou an. Amèn.`
+      es: `Santísima Virgen María, Madre de Dios y Madre nuestra, venerada bajo la advocación de ${resolvedTitle}: a tu maternal intercesión confiamos nuestras vidas, familias e intenciones. Ruega por nosotros ante tu divino Hijo Jesucristo, cúbrenos con tu manto de gracia y guíanos siempre por el camino del Evangelio y de la paz. Por el mismo Jesucristo Nuestro Señor. Amén.`,
+      en: `Most Holy Virgin Mary, Mother of God and our Mother, venerated under the title of ${resolvedTitle}: to your maternal intercession we entrust our lives, families, and intentions. Pray for us before your divine Son Jesus Christ, cover us with your mantle of grace, and lead us always along the path of the Gospel and peace. Through the same Jesus Christ our Lord. Amen.`,
+      pt: `Santíssima Virgem Maria, Mãe de Deus e nossa Mãe, venerada sob o título de ${resolvedTitle}: à vossa maternal intercessão confiamos nossas vidas, famílias e intenções. Rogai por nós diante do vosso divino Filho Jesus Cristo, cobri-nos com o vosso manto de graça e guiai-nos sempre pelo caminho do Evangelho e da paz. Por Jesus Cristo, nosso Senhor. Amém.`,
+      it: `Santissima Vergine Maria, Madre di Dio e Madre nostra, venerata sotto il titolo di ${resolvedTitle}: alla tua materna intercessione affidiamo le nostre vite, le famiglie e le nostre intenzioni. Prega per noi presso il tuo divin Figlio Gesù Cristo, avvolgici con il tuo manto di grazia e guidaci sempre sulla via del Vangelo e della pace. Per Cristo nostro Signore. Amen.`,
+      fr: `Très Sainte Vierge Marie, Mère de Dieu et notre Mère, vénérée sous le vocable de ${resolvedTitle} : à votre maternelle intercession nous confions nos vies, nos familles et nos intentions. Priez pour nous auprès de votre divin Fils Jésus-Christ, couvrez-nous de votre manteau de grâce et guidez-nous toujours sur le chemin de l'Évangile et de la paix. Par Jésus-Christ notre Seigneur. Amen.`,
+      pl: `Najświętsza Maryjo Panno, Matko Boża i Matko nasza, czczona pod wezwaniem ${resolvedTitle}: Twojemu macierzyńskiemu wstawiennictwu zawierzamy nasze życie, rodziny i intencje. Módl się za nami przed Twoim Boskim Synem Jezusem Chrystusem, okryj nas płaszczem swej łaski i prowadź zawsze drogą Ewangelii i pokoju. Przez Chrystusa, Pana naszego. Amen.`,
+      de: `Heiligste Jungfrau Maria, Mutter Gottes und unsere Mutter, verehrt unter dem Titel ${resolvedTitle}: deiner mütterlichen Fürsprache vertrauen wir unser Leben, unsere Familien und unsere Anliegen an. Bitte für uns bei deinem göttlichen Sohn Jesus Christus, beschütze uns mit deinem Gnadenmantel und leite uns stets auf dem Weg des Evangeliums und des Friedens. Durch Christus, unsern Herrn. Amen.`,
+      tl: `Kabanal-banalang Birheng Maria, Ina ng Diyos at aming Ina, pinararangalan sa taguring ${resolvedTitle}: sa iyong mapagkalingang pamamagitan ipinagkakatiwala namin ang aming buhay, mga pamilya, at mga panalangin. Ipanalangin mo kami sa iyong banal na Anak na si Hesukristo, balutin kami ng iyong mapagpalang balabal, at akayin kami lagi sa landas ng Ebanghelyo at kapayapaan. Sa pamamagitan ni Hesukristong aming Panginoon. Amen.`,
+      ko: `하느님의 어머니이시며 저희의 어머니이신 지극히 거룩하신 동정 마리아님(${resolvedTitle}), 성모님의 모성적 전구에 저희의 삶과 가정과 지향을 의탁하나이다. 성자 예수 그리스도께 저희를 위하여 빌어주시며, 은총의 망토로 저희를 덮어주시고 복음과 평화의 길로 항상 인도하소서. 우리 주 그리스도를 통하여 비나이다. 아멘.`,
+      vi: `Lạy Rất Thánh Trinh Nữ Maria, Mẹ Thiên Chúa và là Mẹ chúng con, được tôn kính dưới tước hiệu ${resolvedTitle}: chúng con xin phó thác cuộc đời, gia đình và mọi ý nguyện cho lời chuyển cầu từ mẫu của Mẹ. Xin cầu bầu cho chúng con trước tòa Chúa Giêsu Kitô Con Mẹ, che chở chúng con dưới áo choàng ân sủng và dẫn đưa chúng con trên đường Tin Mừng và bình an. Nhờ Đức Kitô Chúa chúng con. Amen.`,
+      ml: `ദൈവമാതാവും ഞങ്ങളുടെ അമ്മയുമായ പരിശുദ്ധ കന്യാമറിയമേ (${resolvedTitle}), അങ്ങയുടെ മാതൃസഹായത്തിനായി ഞങ്ങളുടെ ജീവിതത്തെയും കുടുംബങ്ങളെയും നിയോഗങ്ങളെയും ഞങ്ങൾ ഭരമേൽപ്പിക്കുന്നു. അങ്ങയുടെ തിരുക്കുമാരനായ യേശുക്രിസ്തുവിന്റെ സന്നിധിയിൽ ഞങ്ങൾക്കുവേണ്ടി അപേക്ഷിക്കണമേ, സുവിശേഷത്തിന്റെയും സമാധാനത്തിന്റെയും പാതയിലൂടെ ഞങ്ങളെ നയിക്കണമേ. ആമേൻ.`,
+      id: `Santa Perawan Maria yang Terkudus, Bunda Allah dan Bunda kami, yang dihormati dengan gelar ${resolvedTitle}: kepada perantaraan keibuanmu kami mempercayakan hidup, keluarga, dan intensi kami. Doakanlah kami di hadapan Putramu yang ilahi Yesus Kristus, lindungilah kami dengan mantel rahmatmu, dan bimbinglah kami selalu di jalan Injil dan damai sejahtera. Demi Kristus Tuhan kami. Amin.`,
+      sw: `Bikira Maria Mtakatifu sana, Mama wa Mungu na Mama yetu, unayeheshimiwa kwa jina la ${resolvedTitle}: tunakabidhi maisha yetu, familia zetu na nia zetu kwa maombezi yako ya kimama. Utuombee mbele ya Mwanao wa kimungu Yesu Kristo, utufunike kwa vazi lako la neema, na utuongoze daima katika njia ya Injili na amani. Kwa njia ya Kristo Bwana wetu. Amina.`,
+      hr: `Presveta Djevice Marijo, Majko Božja i Majko naša, čašćena pod nazivom ${resolvedTitle}: tvojem majčinskom zagovoru povjeravamo svoje živote, obitelji i nakane. Moli za nas pred svojim božanskim Sinom Isusom Kristom, ogrni nas svojim plaštem milosti i vodi nas uvijek putem Evanđelja i mira. Po Kristu Gospodinu našemu. Amen.`,
+      ht: `Trè Sent Vyèj Mari, Manman Bondye ak Manman nou, nou venere sou tit ${resolvedTitle}: nan entèsesyon manman ou nou konfye lavi nou, fanmi nou ak entansyon nou yo. Priye pou nou devan Pitit diven ou a Jezikri, kouvri nou ak manto gras ou a, epi gide nou toujou sou chemen Levanjil la ak lapè a. Pa Jezikri Seyè nou an. Amèn.`,
+      la: `Sanctissima Virgo Maria, Mater Dei et Mater nostra, sub titulo ${resolvedTitle} venerata: tuae maternae intercessioni vitam, familias et intentiones nostras committimus. Ora pro nobis apud divinum Filium tuum Iesum Christum, tege nos pallio gratiae tuae et dirige nos semper in via Evangelii et pacis. Per eundem Christum Dominum nostrum. Amen.`
     };
-    return pickLocalizedText(marianPrayers, locale) || marianPrayers.en;
+    return pickLocalizedText(marianPrayers, resolvedLocale) || marianPrayers.en;
   }
 
   const saintPrayers: Record<string, string> = {
-    es: `Glorioso intercesor ${formattedTitle}, que entregaste tu vida al servicio de Dios y del prójimo con inquebrantable fe: eleva nuestras súplicas ante el trono del Altísimo. Alcánzanos fortaleza en las tribulaciones, perseverancia en la caridad y la gracia de seguir fielmente a Cristo en nuestro caminar diario. Por Jesucristo Nuestro Señor. Amén.`,
-    en: `O glorious intercessor ${formattedTitle}, who dedicated your life to the service of God and neighbor with steadfast faith: lift our supplications before the throne of the Most High. Obtain for us strength in tribulations, perseverance in charity, and the grace to faithfully follow Christ in our daily walk. Through Christ our Lord. Amen.`,
-    pt: `Ó glorioso intercessor ${formattedTitle}, que dedicastes a vossa vida ao serviço de Deus e do próximo com inabalável fé: elevai nossas súplicas diante do trono do Altíssimo. Alcançai-nos fortaleza nas tribulações, perseverança na caridade e a graça de seguir fielmente a Cristo em nosso caminho diário. Por Cristo nosso Senhor. Amém.`,
-    it: `O glorioso intercessore ${formattedTitle}, che hai dedicato la tua vita al servizio di Dio e del prossimo con fede incrollabile: innalza le nostre suppliche davanti al trono dell'Altissimo. Ottienici fortezza nelle tribolazioni, perseveranza nella carità e la grazia di seguire fedelmente Cristo nel nostro cammino quotidiano. Per Cristo nostro Signore. Amen.`,
-    fr: `Ô glorieux intercesseur ${formattedTitle}, qui as consacré ta vie au service de Dieu et du prochain avec une foi inébranlable : élève nos supplications devant le trône du Très-Haut. Obtiens-nous la force dans les tribulations, la persévérance dans la charité et la grâce de suivre fidèlement le Christ sur notre chemin quotidien. Par le Christ notre Seigneur. Amen.`,
-    pl: `O chwalebny orędowniku ${formattedTitle}, który z niezłomną wiarą poświęciłeś swe życie służbie Bogu i bliźnim: wznieś nasze prośby przed tron Najwyższego. Uproś nam męstwo w utrapieniach, wytrwałość w miłości i łaskę wiernego naśladowania Chrystusa w codziennym życiu. Przez Chrystusa, Pana naszego. Amen.`,
-    de: `O ruhmreicher Fürsprecher ${formattedTitle}, der du dein Leben mit unerschütterlichem Glauben in den Dienst Gottes und des Nächsten gestellt hast: erhebe unser Flehen vor den Thron des Allerhöchsten. Erwirke uns Kraft in Prüfungen, Ausdauer in der Nächstenliebe und die Gnade, Christus auf unserem täglichen Weg treu nachzufolgen. Durch Christus, unsern Herrn. Amen.`,
-    tl: `O maluwalhating tagapamagitan ${formattedTitle}, na buong-buhay na naglingkod sa Diyos at sa kapwa nang may matatag na pananampalataya: itaas mo ang aming mga samo sa trono ng Kataas-taasang Diyos. Ipagkaloob mo sa amin ang lakas sa mga pagsubok, pagtitiyaga sa pag-ibig, at biyayang tapat na sumunod kay Kristo araw-araw. Sa pamamagitan ni Kristong aming Panginoon. Amen.`,
-    ko: `영광스러운 전구자이신 ${formattedTitle}님, 굳건한 믿음으로 하느님과 이웃을 위해 삶을 바치셨으니 지극히 높으신 분의 어좌 앞에 저희의 간구를 올려주소서. 시련 속에서 용기를 얻고 사랑 안에 항구하며 매일 그리스도를 충실히 따르는 은총을 얻게 하소서. 우리 주 그리스도를 통하여 비나이다. 아멘.`,
-    vi: `Lạy Đấng bầu cử vinh hiển ${formattedTitle}, người đã hiến dâng cuộc đời phục vụ Thiên Chúa và tha nhân với đức tin kiên vững: xin dâng lời nguyện cầu của chúng con lên trước tòa Đấng Tối Cao. Xin cầu cho chúng con ơn sức mạnh trong thử thách, lòng kiên trì trong đức ái và ơn trung thành bước theo Chúa Kitô mỗi ngày. Nhờ Đức Kitô Chúa chúng con. Amen.`,
-    ml: `മഹത്വമുള്ള മധ്യസ്ഥനായ ${formattedTitle}, അചഞ്ചലമായ വിശ്വാസത്തോടെ ദൈവത്തിനും സഹോദരങ്ങൾക്കും സേവനം ചെയ്യാൻ അങ്ങ് ജീവിതം സമർപ്പിച്ചുവല്ലോ: അത്യുന്നതന്റെ സിംഹാസനത്തിൻ മുമ്പാകെ ഞങ്ങളുടെ പ്രാർത്ഥനകൾ ഉയർത്തണമേ. ക്ലേശങ്ങളിൽ കരുത്തും സ്നേഹത്തിൽ സ്ഥിരതയും ക്രിസ്തുവിനെ വിശ്വസ്തതയോടെ അനുഗമിക്കാനുള്ള കൃപയും ഞങ്ങൾക്ക് നേടിത്തരണമേ. ആമേൻ.`,
-    id: `Wahai pendoa syafaat yang mulia ${formattedTitle}, yang telah mempersembahkan hidupmu untuk melayani Allah dan sesama dengan iman yang teguh: angkatlah permohonan kami ke hadapan takhta Yang Mahatinggi. Perolehkanlah bagi kami kekuatan dalam cobaan, ketekunan dalam kasih, dan rahmat untuk setia mengikuti Kristus setiap hari. Demi Kristus Tuhan kami. Amin.`,
-    sw: `Ee mwombezi mtukufu ${formattedTitle}, uliyetoa maisha yako kumtumikia Mungu na jirani kwa imani thabiti: peleka maombi yetu mbele ya kiti cha enzi cha Aliye Juu. Utuombee nguvu katika majaribu, uvumilivu katika upendo, na neema ya kumfuata Kristo kwa uaminifu kila siku. Kwa njia ya Kristo Bwana wetu. Amina.`,
-    hr: `O slavni zagovorniče ${formattedTitle}, koji si svoj život posvetio služenju Bogu i bližnjemu s nepokolebljivom vjerom: uzdigni naše prošnje pred prijestolje Svevišnjega. Isprosi nam snagu u kušnjama, ustrajnost u ljubavi i milost vjernog nasljedovanja Krista u svakodnevnom životu. Po Kristu Gospodinu našemu. Amen.`,
-    ht: `O gloriye entèsezè ${formattedTitle}, ou menm ki te bay lavi w nan sèvis Bondye ak pwochen w ak yon lafwa solid: monte priyè nou yo devan twòn Trè O a. Jwenn pou nou fòs nan tribilasyon yo, pèseverans nan charite ak gras pou nou swiv Kris la ak fidelite chak jou. Pa Jezikri Seyè nou an. Amèn.`
+    es: `Glorioso intercesor ${resolvedTitle}, que entregaste tu vida al servicio de Dios y del prójimo con inquebrantable fe: eleva nuestras súplicas ante el trono del Altísimo. Alcánzanos fortaleza en las tribulaciones, perseverancia en la caridad y la gracia de seguir fielmente a Cristo en nuestro caminar diario. Por Jesucristo Nuestro Señor. Amén.`,
+    en: `O glorious intercessor ${resolvedTitle}, who dedicated your life to the service of God and neighbor with steadfast faith: lift our supplications before the throne of the Most High. Obtain for us strength in tribulations, perseverance in charity, and the grace to faithfully follow Christ in our daily walk. Through Christ our Lord. Amen.`,
+    pt: `Ó glorioso intercessor ${resolvedTitle}, que dedicastes a vossa vida ao serviço de Deus e do próximo com inabalável fé: elevai nossas súplicas diante do trono do Altíssimo. Alcançai-nos fortaleza nas tribulações, perseverança na caridade e a graça de seguir fielmente a Cristo em nosso caminho diário. Por Cristo nosso Senhor. Amém.`,
+    it: `O glorioso intercessore ${resolvedTitle}, che hai dedicato la tua vita al servizio di Dio e del prossimo con fede incrollabile: innalza le nostre suppliche davanti al trono dell'Altissimo. Ottienici fortezza nelle tribolazioni, perseveranza nella carità e la grazia di seguire fedelmente Cristo nel nostro cammino quotidiano. Per Cristo nostro Signore. Amen.`,
+    fr: `Ô glorieux intercesseur ${resolvedTitle}, qui as consacré ta vie au service de Dieu et du prochain avec une foi inébranlable : élève nos supplications devant le trône du Très-Haut. Obtiens-nous la force dans les tribulations, la persévérance dans la charité et la grâce de suivre fidèlement le Christ sur notre chemin quotidien. Par le Christ notre Seigneur. Amen.`,
+    pl: `O chwalebny orędowniku ${resolvedTitle}, który z niezłomną wiarą poświęciłeś swe życie służbie Bogu i bliźnim: wznieś nasze prośby przed tron Najwyższego. Uproś nam męstwo w utrapieniach, wytrwałość w miłości i łaskę wiernego naśladowania Chrystusa w codziennym życiu. Przez Chrystusa, Pana naszego. Amen.`,
+    de: `O ruhmreicher Fürsprecher ${resolvedTitle}, der du dein Leben mit unerschütterlichem Glauben in den Dienst Gottes und des Nächsten gestellt hast: erhebe unser Flehen vor den Thron des Allerhöchsten. Erwirke uns Kraft in Prüfungen, Ausdauer in der Nächstenliebe und die Gnade, Christus auf unserem täglichen Weg treu nachzufolgen. Durch Christus, unsern Herrn. Amen.`,
+    tl: `O maluwalhating tagapamagitan ${resolvedTitle}, na buong-buhay na naglingkod sa Diyos at sa kapwa nang may matatag na pananampalataya: itaas mo ang aming mga samo sa trono ng Kataas-taasang Diyos. Ipagkaloob mo sa amin ang lakas sa mga pagsubok, pagtitiyaga sa pag-ibig, at biyayang tapat na sumunod kay Kristo araw-araw. Sa pamamagitan ni Kristong aming Panginoon. Amen.`,
+    ko: `영광스러운 전구자이신 ${resolvedTitle}님, 굳건한 믿음으로 하느님과 이웃을 위해 삶을 바치셨으니 지극히 높으신 분의 어좌 앞에 저희의 간구를 올려주소서. 시련 속에서 용기를 얻고 사랑 안에 항구하며 매일 그리스도를 충실히 따르는 은총을 얻게 하소서. 우리 주 그리스도를 통하여 비나이다. 아멘.`,
+    vi: `Lạy Đấng bầu cử vinh hiển ${resolvedTitle}, người đã hiến dâng cuộc đời phục vụ Thiên Chúa và tha nhân với đức tin kiên vững: xin dâng lời nguyện cầu của chúng con lên trước tòa Đấng Tối Cao. Xin cầu cho chúng con ơn sức mạnh trong thử thách, lòng kiên trì trong đức ái và ơn trung thành bước theo Chúa Kitô mỗi ngày. Nhờ Đức Kitô Chúa chúng con. Amen.`,
+    ml: `മഹത്വമുള്ള മധ്യസ്ഥനായ ${resolvedTitle}, അചഞ്ചലമായ വിശ്വാസത്തോടെ ദൈവത്തിനും സഹോദരങ്ങൾക്കും സേവനം ചെയ്യാൻ അങ്ങ് ജീവിതം സമർപ്പിച്ചുവല്ലോ: അത്യുന്നതന്റെ സിംഹാസനത്തിൻ മുമ്പാകെ ഞങ്ങളുടെ പ്രാർത്ഥനകൾ ഉയർത്തണമേ. ക്ലേശങ്ങളിൽ കരുത്തും സ്നേഹത്തിൽ സ്ഥിരതയും ക്രിസ്തുവിനെ വിശ്വസ്തതയോടെ അനുഗമിക്കാനുള്ള കൃപയും ഞങ്ങൾക്ക് നേടിത്തരണമേ. ആമേൻ.`,
+    id: `Wahai pendoa syafaat yang mulia ${resolvedTitle}, yang telah mempersembahkan hidupmu untuk melayani Allah dan sesama dengan iman yang teguh: angkatlah permohonan kami ke hadapan takhta Yang Mahatinggi. Perolehkanlah bagi kami kekuatan dalam cobaan, ketekunan dalam kasih, dan rahmat untuk setia mengikuti Kristus setiap hari. Demi Kristus Tuhan kami. Amin.`,
+    sw: `Ee mwombezi mtukufu ${resolvedTitle}, uliyetoa maisha yako kumtumikia Mungu na jirani kwa imani thabiti: peleka maombi yetu mbele ya kiti cha enzi cha Aliye Juu. Utuombee nguvu katika majaribu, uvumilivu katika upendo, na neema ya kumfuata Kristo kwa uaminifu kila siku. Kwa njia ya Kristo Bwana wetu. Amina.`,
+    hr: `O slavni zagovorniče ${resolvedTitle}, koji si svoj život posvetio služenju Bogu i bližnjemu s nepokolebljivom vjerom: uzdigni naše prošnje pred prijestolje Svevišnjega. Isprosi nam snagu u kušnjama, ustrajnost u ljubavi i milost vjernog nasljedovanja Krista u svakodnevnom životu. Po Kristu Gospodinu našemu. Amen.`,
+    ht: `O gloriye entèsezè ${resolvedTitle}, ou menm ki te bay lavi w nan sèvis Bondye ak pwochen w ak yon lafwa solid: monte priyè nou yo devan twòn Trè O a. Jwenn pou nou fòs nan tribilasyon yo, pèseverans nan charite ak gras pou nou swiv Kris la ak fidelite chak jou. Pa Jezikri Seyè nou an. Amèn.`,
+    la: `Gloriose intercessor ${resolvedTitle}, qui vitam tuam servitio Dei et proximi firma fide tradidisti: eleva supplicationes nostras ante thronum Altissimi. Obtine nobis fortitudinem in tribulationibus, perseverantiam in caritate et gratiam Christum fideliter sequendi in vita cotidiana. Per Christum Dominum nostrum. Amen.`
   };
 
-  return pickLocalizedText(saintPrayers, locale) || saintPrayers.en;
+  return pickLocalizedText(saintPrayers, resolvedLocale) || saintPrayers.en;
 }
 
 export function formatSaintBiography(
@@ -3005,7 +3079,35 @@ export function formatSaintBiography(
   biography?: string | null,
   locale: string = 'es'
 ): string {
-  const lower = idOrName.toLowerCase();
+  const args = resolveFormatterArgs(idOrName, formattedTitle, biography, locale);
+  const resolvedId = args.idOrName;
+  const resolvedTitle = args.formattedTitle;
+  const resolvedBio = args.existingText;
+  const resolvedLocale = args.locale;
+  const lower = resolvedId.toLowerCase();
+
+  // 0. Celebración litúrgica del día
+  if (args.mode === 'liturgia') {
+    const liturgyBios: Record<string, string> = {
+      es: `Celebración del calendario litúrgico universal de la Iglesia Católica: ${resolvedTitle}. Día de gracia, escucha de la Palabra y oración en comunión con toda la Iglesia.`,
+      en: `Celebration of the universal liturgical calendar of the Catholic Church: ${resolvedTitle}. A day of grace, listening to the Word, and prayer in communion with the whole Church.`,
+      pt: `Celebração do calendário litúrgico universal da Igreja Católica: ${resolvedTitle}. Dia de graça, escuta da Palavra e oração em comunhão com toda a Igreja.`,
+      it: `Celebrazione del calendario liturgico universale della Chiesa Cattolica: ${resolvedTitle}. Giorno di grazia, ascolto della Parola e preghiera in comunione con tutta la Chiesa.`,
+      fr: `Célébration du calendrier liturgique universel de l'Église catholique : ${resolvedTitle}. Jour de grâce, d'écoute de la Parole et de prière en communion avec toute l'Église.`,
+      pl: `Obchód powszechnego kalendarza liturgicznego Kościoła katolickiego: ${resolvedTitle}. Dzień łaski, słuchania Słowa Bożego i modlitwy w jedności z całym Kościołem.`,
+      de: `Feier des allgemeinen liturgischen Kalenders der katholischen Kirche: ${resolvedTitle}. Ein Tag der Gnade, des Hörens auf das Wort Gottes und des Gebets in Gemeinschaft mit der ganzen Kirche.`,
+      tl: `Pagdiriwang ng pangkalahatang kalendaryong liturhiko ng Simbahang Katolika: ${resolvedTitle}. Araw ng biyaya, pakikinig sa Salita, at panalangin kaisa ng buong Simbahan.`,
+      ko: `가톨릭 교회의 보편 전례력 기념일: ${resolvedTitle}. 온 교회와 친교를 이루며 말씀을 듣고 기도하는 은총의 날입니다.`,
+      vi: `Cử hành theo lịch phụng vụ phổ quát của Hội Thánh Công giáo: ${resolvedTitle}. Ngày ân sủng, lắng nghe Lời Chúa và cầu nguyện hiệp thông cùng toàn thể Hội Thánh.`,
+      ml: `കത്തോലിക്കാ സഭയുടെ സാർവത്രിക ആരാധനാക്രമ കലണ്ടർ ആഘോഷം: ${resolvedTitle}. കൃപയുടെയും വചനശ്രവണത്തിന്റെയും സഭയോടൊത്തുള്ള പ്രാർത്ഥനയുടെയും ദിനം.`,
+      id: `Perayaan kalender liturgi universal Gereja Katolik: ${resolvedTitle}. Hari rahmat, mendengarkan Sabda, dan doa dalam persekutuan dengan seluruh Gereja.`,
+      sw: `Adhimisho la kalenda ya liturujia ya Kanisa Katoliki la ulimwengu: ${resolvedTitle}. Siku ya neema, kusikiliza Neno na sala katika umoja na Kanisa lote.`,
+      hr: `Slavlje općeg liturgijskog kalendara Katoličke Crkve: ${resolvedTitle}. Dan milosti, slušanja Riječi Božje i molitve u zajedništvu sa svom Crkvom.`,
+      ht: `Selebrasyon kalandriye litijik inivèsèl Legliz Katolik la: ${resolvedTitle}. Jou gras, koute Pawòl la ak lapriyè nan kominyon ak tout Legliz la.`,
+      la: `Celebratio calendarii liturgici universalis Ecclesiae Catholicae: ${resolvedTitle}. Dies gratiae, auscultationis Verbi et orationis in communione cum tota Ecclesia.`
+    };
+    return pickLocalizedText(liturgyBios, resolvedLocale) || liturgyBios.en;
+  }
 
   // 1. Biografías específicas de los grandes patronos
   if (lower.includes('josafat') || lower.includes('kuncewicz') || lower.includes('iosaphat')) {
@@ -3026,7 +3128,7 @@ export function formatSaintBiography(
       hr: 'Grkokatolički nadbiskup Polocka i mučenik kršćanskog jedinstva u 17. stoljeću. Svoj je život posvetio obnovi zajedništva s Rimom i pomirenju Crkve.',
       ht: 'Achevèk grèk-katolik Polotsk ak mati inite kretyen nan 17yèm syèk la. Li te bay lavi l pou retabli kominyon ak Sen Syèj la ak lapè nan Legliz la.'
     };
-    const localizedBio = pickLocalizedText(bios, locale);
+    const localizedBio = pickLocalizedText(bios, resolvedLocale);
     if (localizedBio) return localizedBio;
   }
 
@@ -3048,7 +3150,7 @@ export function formatSaintBiography(
       hr: 'Sveti venecuelanski liječnik poznat kao Liječnik Siromašnih. Svoj je život i znanost posvetio besplatnom liječenju bolesnih i napuštenih u evanđeoskoj ljubavi.',
       ht: 'Doktè ak syantifik sen nan peyi Venezyela ke yo rekonèt kòm Doktè Pòv Yo. Li te dedye lavi l ak konesans li pou l te trete malad ki pi pòv yo gratis.'
     };
-    const localizedBio = pickLocalizedText(bios, locale);
+    const localizedBio = pickLocalizedText(bios, resolvedLocale);
     if (localizedBio) return localizedBio;
   }
 
@@ -3070,7 +3172,7 @@ export function formatSaintBiography(
       hr: 'Mladi apostol Euharistije u digitalnom dobu. Živio je u čistoj radosti pod geslom: „Euharistija je moja autocesta prema Nebu”, šireći ljubav prema Isusu.',
       ht: 'Jèn apòt Lekaristi nan epòk dijital la. Li te viv ak pite ak lanmou pou Jezi, li te kreye yon sit sou mirak ekaristik: "Lekaristi se gran wout mwen pou ale nan Syèl la".'
     };
-    const localizedBio = pickLocalizedText(bios, locale);
+    const localizedBio = pickLocalizedText(bios, resolvedLocale);
     if (localizedBio) return localizedBio;
   }
 
@@ -3092,7 +3194,7 @@ export function formatSaintBiography(
       hr: 'Carica Amerika. Ukazala se svetom Juanu Diegu na brdu Tepeyac 1531. godine, čudesno ostavivši svoj sveti lik utisnut na njegovom plaštu.',
       ht: 'Anperatris Amerik la. Li te parèt devan Sen Juan Diego sou mòn Tepeyac an 1531, li te kite imaj mirak li sou manto tilma li a.'
     };
-    const localizedBio = pickLocalizedText(bios, locale);
+    const localizedBio = pickLocalizedText(bios, resolvedLocale);
     if (localizedBio) return localizedBio;
   }
 
@@ -3114,7 +3216,7 @@ export function formatSaintBiography(
       hr: 'Papa hodočasnik. Vodio je Katoličku Crkvu 26 godina pod geslom Totus Tuus, noseći poruku Božjeg milosrđa i nade u sve krajeve svijeta.',
       ht: 'Pap pèlren an. Li te dirije Legliz Katolik la pandan 26 ane, li te pote mesaj Mizèrikòd Divin nan ak espwa nan tout kwen sou latè.'
     };
-    const localizedBio = pickLocalizedText(bios, locale);
+    const localizedBio = pickLocalizedText(bios, resolvedLocale);
     if (localizedBio) return localizedBio;
   }
 
@@ -3136,7 +3238,7 @@ export function formatSaintBiography(
       hr: 'Siromah iz Asiza. Prihvatio je evanđeosko siromaštvo, osnovao franjevački red te promicao mir, bratstvo i ljubav prema svemu stvorenom.',
       ht: 'Ti Pov Asiz la. Li te chwazi povrete levanjil la, li te fonde lòd fransisken an epi li te gaye lapè ak lanmou pou tout kreyasyon an.'
     };
-    const localizedBio = pickLocalizedText(bios, locale);
+    const localizedBio = pickLocalizedText(bios, resolvedLocale);
     if (localizedBio) return localizedBio;
   }
 
@@ -3158,7 +3260,7 @@ export function formatSaintBiography(
       hr: 'Crkvena naučiteljica. Njezin duhovni "mali put" uči činiti male stvari s velikom ljubavlju i potpunim djetinjim povjerenjem u Boga.',
       ht: 'Doktè Legliz la. "Ti chemen" espirityèl li a montre kijan pou nou fè ti bagay yo ak yon gwo lanmou epi yon konfyans total nan Bondye.'
     };
-    const localizedBio = pickLocalizedText(bios, locale);
+    const localizedBio = pickLocalizedText(bios, resolvedLocale);
     if (localizedBio) return localizedBio;
   }
 
@@ -3180,7 +3282,7 @@ export function formatSaintBiography(
       hr: 'Zaštitnica Venezuele. Godine 1652. Majka Božja ukazala se poglavici Coromotu i njegovoj obitelji, pozivajući ih na krštenje i kršćansku vjeru.',
       ht: 'Patwòn Venezyela. An 1652, Manman Bondye te parèt devan chèf Coromoto ak fanmi l, li te envite yo resevwa batèm ak lafwa kretyen an.'
     };
-    const localizedBio = pickLocalizedText(bios, locale);
+    const localizedBio = pickLocalizedText(bios, resolvedLocale);
     if (localizedBio) return localizedBio;
   }
 
@@ -3202,7 +3304,7 @@ export function formatSaintBiography(
       hr: 'Stigmatizirani kapucin. Živio je posvećen molitvi, pokori i svetoj misi, osnovavši Kuću za ublažavanje patnje i vodeći tisuće vjernika.',
       ht: 'Frè kapisen ki te pote stigmatism Pasyon Kris la. Li te konsakre lavi l nan lapriyè, konfesyon ak Lamès, epi li te gide anpil nanm.'
     };
-    const localizedBio = pickLocalizedText(bios, locale);
+    const localizedBio = pickLocalizedText(bios, resolvedLocale);
     if (localizedBio) return localizedBio;
   }
 
@@ -3224,7 +3326,7 @@ export function formatSaintBiography(
       hr: 'Zaručnik Blažene Djevice Marije i Isusov poočim. Pravedan muž i brižni čuvar Utjelovljene Riječi, proglašen zaštitnikom opće Katoličke Crkve.',
       ht: 'Mari Vyèj Mari ak papa adoptif Jezi. Yon nonm jis ak gadyen fidèl Pawòl ki te fè chè a, li se Patwon Inivèsèl Legliz Katolik la.'
     };
-    const localizedBio = pickLocalizedText(bios, locale);
+    const localizedBio = pickLocalizedText(bios, resolvedLocale);
     if (localizedBio) return localizedBio;
   }
 
@@ -3236,21 +3338,24 @@ export function formatSaintBiography(
     b.endsWith('...') ||
     b.endsWith('…');
 
-  if (locale === 'es' && biography && biography.trim().length > 20 && !isCorrupted(biography)) {
-    return biography.trim();
+  if (resolvedLocale === 'es' && resolvedBio && resolvedBio.trim().length > 20 && !isCorrupted(resolvedBio)) {
+    return resolvedBio.trim();
   }
   if (
-    locale !== 'es' &&
-    biography &&
-    biography.trim().length > 20 &&
-    !isCorrupted(biography) &&
-    !/[¡¿ñ]|\b(apareció|nació|murió|doctora de la iglesia|fundó|se celebra|Advocación mariana|sacerdote que dedicó|Iglesia Católica|fue obispo|mártir de la|entregó su vida|patrona de|patrono de)\b/i.test(biography)
+    resolvedLocale !== 'es' &&
+    resolvedBio &&
+    resolvedBio.trim().length > 20 &&
+    !isCorrupted(resolvedBio) &&
+    !/[¡¿ñ]|\b(apareció|nació|murió|doctora de la iglesia|fundó|se celebra|Advocación mariana|sacerdote que dedicó|Iglesia Católica|fue obispo|mártir de la|entregó su vida|patrona de|patrono de)\b/i.test(resolvedBio)
   ) {
-    return biography.trim();
+    return resolvedBio.trim();
   }
 
-  // 3. Fallbacks canónicos universales en los 15 idiomas (garantiza cero fichas vacías)
-  const isMarian = /virgen|mar[ií]a|madonna|our lady|notre-dame|nossa senhora|matka|carmen|fatima|lourdes|socorro|coromoto|guadalupe|pilar|chiquinquira|aparecida|gospa|bunda/i.test(`${idOrName} ${formattedTitle}`);
+  // 3. Fallbacks canónicos universales en los 15 idiomas + Latín (garantiza cero fichas vacías)
+  const isMarian =
+    args.mode === 'mariana' ||
+    (args.mode !== 'patron' &&
+      /virgen|mar[ií]a|madonna|our lady|notre-dame|nossa senhora|matka|carmen|fatima|lourdes|socorro|coromoto|guadalupe|pilar|chiquinquira|aparecida|gospa|bunda/i.test(`${resolvedId} ${resolvedTitle}`));
 
   if (isMarian) {
     const marianBios: Record<string, string> = {
@@ -3268,9 +3373,10 @@ export function formatSaintBiography(
       id: 'Bunda Allah dan Bunda Gereja. Dihormati di seluruh dunia Kristiani sebagai penolong, penghibur, dan pengantara segala rahmat dalam peziarahan menuju Kerajaan Surga.',
       sw: 'Mama wa Mungu na Mama wa Kanisa. Anaheshimiwa na waamini wote kama msaada, faraja na mpatanishi wa neema zote katika hija yetu kuelekea Ufalme wa Mbinguni.',
       hr: 'Majka Božja i Majka Crkve. Čašćena diljem kršćanskog svijeta kao pomoćnica, utjeha i posrednica svih milosti na hodočašću prema Kraljevstvu nebeskom.',
-      ht: 'Manman Bondye ak Manman Legliz la. Tout pèp kretyen an venere l kòm sekou, konsolasyon ak medyatris tout gras nan pelerinaj nouيرشتعل nan direksyon Wayòm Syèl la.'.replace('يرشتعل ', '')
+      ht: 'Manman Bondye ak Manman Legliz la. Tout pèp kretyen an venere l kòm sekou, konsolasyon ak medyatris tout gras nan pelerinaj nou nan direksyon Wayòm Syèl la.',
+      la: 'Mater Dei et Mater Ecclesiae. Universim a populo christiano venerata ut auxilium, solacium et mediatrix omnium gratiarum in peregrinatione nostra ad Regnum Caelorum.'
     };
-    return pickLocalizedText(marianBios, locale) || marianBios.en;
+    return pickLocalizedText(marianBios, resolvedLocale) || marianBios.en;
   }
 
   const saintBios: Record<string, string> = {
@@ -3288,10 +3394,11 @@ export function formatSaintBiography(
     id: 'Saksi Injil yang setia dan teladan kekudusan dalam Gereja Katolik. Kesaksian imannya yang teguh, kerendahan hati, dan kasih yang hidup bersinar sebagai pelita bagi semua orang beriman.',
     sw: 'Shahidi mwaminifu wa Injili na mfano wa utakatifu katika Kanisa Katoliki. Ushuhuda wake wa imani thabiti, unyenyekevu na upendo hai unang\'aa kama taa kwa waamini wote.',
     hr: 'Vjerni svjedok Evanđelja i uzor svetosti u Katoličkoj Crkvi. Njegovo svjedočanstvo čvrste vjere, poniznosti i djelotvorne ljubavi svijetli kao svjetionik svim vjernicima.',
-    ht: 'Temwen fidèl Levanjil la ak modèl sentete nan Legliz Katolik la. Temwayaj lafwa solid li, imilite li ak charite vivan li rete tankou yon flanbo limyè pou tout kwayan yo.'
+    ht: 'Temwen fidèl Levanjil la ak modèl sentete nan Legliz Katolik la. Temwayaj lafwa solid li, imilite li ak charite vivan li rete tankou yon flanbo limyè pou tout kwayan yo.',
+    la: 'Testis fidelis Evangelii et exemplar sanctitatis in Ecclesia Catholica. Testimonium eius firmae fidei, humilitatis et vivae caritatis tamquam lucerna omnibus fidelibus splendet.'
   };
 
-  return pickLocalizedText(saintBios, locale) || saintBios.en;
+  return pickLocalizedText(saintBios, resolvedLocale) || saintBios.en;
 }
 
 export const TIMEZONE_COOKIE = 'lumenpax_tz';
@@ -3915,18 +4022,22 @@ export async function getHybridFeastOfDay(
     }
 
     const formattedDate = formatFeastDate(mmdd, locale);
+    const resolvedTitle =
+      (externalTitle || '').trim() ||
+      pickLocalizedText(OFFICIAL_LITURGICAL_CALENDAR_LABELS, locale) ||
+      'Liturgia del Día';
 
     const externalRecord: SaintRecord = {
       id: `calapi-${dateIso}`,
-      canonical_name: externalTitle,
+      canonical_name: resolvedTitle,
       feast_date: mmdd,
       category: 'liturgia',
       image_url: null,
       saints_translations: [],
-      title: externalTitle,
-      biography: '', // Sin biografía propia (API externa)
+      title: resolvedTitle,
+      biography: formatSaintBiography(resolvedTitle, 'liturgia', locale),
       patronage: celebrationRank || seasonName || pickLocalizedText(OFFICIAL_LITURGICAL_CALENDAR_LABELS, locale) || OFFICIAL_LITURGICAL_CALENDAR_LABELS.en,
-      prayer: '',    // Sin oración propia (API externa)
+      prayer: formatSaintPrayer(resolvedTitle, 'liturgia', locale),
       language_code: locale,
       formattedDate
     };
@@ -3940,17 +4051,18 @@ export async function getHybridFeastOfDay(
     };
   } catch (err) {
     console.error('[saints/hybrid] Excepción en salvavidas litúrgico:', err);
+    const fallbackTitle = pickLocalizedText(OFFICIAL_LITURGICAL_CALENDAR_LABELS, locale) || 'Liturgia del Día';
     const fallback: SaintRecord = rawSaints?.[0] || {
       id: `liturgy-${mmdd}`,
-      canonical_name: '',
+      canonical_name: fallbackTitle,
       feast_date: mmdd,
       category: 'liturgia',
       image_url: null,
       saints_translations: [],
-      title: '',
-      biography: '',
-      patronage: '',
-      prayer: '',
+      title: fallbackTitle,
+      biography: formatSaintBiography(fallbackTitle, 'liturgia', locale),
+      patronage: fallbackTitle,
+      prayer: formatSaintPrayer(fallbackTitle, 'liturgia', locale),
       language_code: locale,
       formattedDate: formatFeastDate(mmdd, locale)
     };
@@ -3994,18 +4106,23 @@ export function selectFeastOfDaySaint(
 
   // 2. Celebración litúrgica externa obtenida de Calapi
   if (options?.externalCelebrationTitle) {
+    const extLocale = options.locale || 'en';
+    const resolvedTitle =
+      options.externalCelebrationTitle.trim() ||
+      pickLocalizedText(OFFICIAL_LITURGICAL_CALENDAR_LABELS, extLocale) ||
+      'Liturgia del Día';
     const extRecord: SaintRecord = {
       id: `calapi-${cleanMMDD}`,
-      canonical_name: options.externalCelebrationTitle,
+      canonical_name: resolvedTitle,
       feast_date: cleanMMDD,
       category: 'liturgia',
       image_url: null,
       saints_translations: [],
-      title: options.externalCelebrationTitle,
-      biography: '',
-      patronage: options.celebrationRank || pickLocalizedText(OFFICIAL_LITURGICAL_CALENDAR_LABELS, options.locale || 'en') || OFFICIAL_LITURGICAL_CALENDAR_LABELS.en,
-      prayer: '',
-      language_code: options.locale || 'en',
+      title: resolvedTitle,
+      biography: formatSaintBiography(resolvedTitle, 'liturgia', extLocale),
+      patronage: options.celebrationRank || pickLocalizedText(OFFICIAL_LITURGICAL_CALENDAR_LABELS, extLocale) || OFFICIAL_LITURGICAL_CALENDAR_LABELS.en,
+      prayer: formatSaintPrayer(resolvedTitle, 'liturgia', extLocale),
+      language_code: extLocale,
     };
     return { todaySaint: extRecord, isExactToday: true, isPatronFallback: false, isExternal: true };
   }
@@ -4041,19 +4158,21 @@ export function selectFeastOfDaySaint(
   }
 
   // 5. Fallback de resguardo (solo desde allSaints o vacío seguro)
+  const fallbackLocale = options?.locale || 'es';
+  const fallbackTitle = pickLocalizedText(OFFICIAL_LITURGICAL_CALENDAR_LABELS, fallbackLocale) || 'Liturgia del Día';
   const emptyRecord: SaintRecord = {
     id: `empty-${cleanMMDD}`,
-    canonical_name: '',
+    canonical_name: fallbackTitle,
     feast_date: cleanMMDD,
     category: 'liturgia',
     image_url: null,
     saints_translations: [],
-    title: '',
-    biography: '',
-    patronage: '',
-    prayer: '',
-    language_code: options?.locale || 'es',
-    formattedDate: formatFeastDate(cleanMMDD, options?.locale || 'es'),
+    title: fallbackTitle,
+    biography: formatSaintBiography(fallbackTitle, 'liturgia', fallbackLocale),
+    patronage: fallbackTitle,
+    prayer: formatSaintPrayer(fallbackTitle, 'liturgia', fallbackLocale),
+    language_code: fallbackLocale,
+    formattedDate: formatFeastDate(cleanMMDD, fallbackLocale),
   };
   return { todaySaint: allSaints[0] || emptyRecord, isExactToday: false, isPatronFallback: false, isExternal: !allSaints[0] };
 }

@@ -65,7 +65,38 @@
     "novena_saint_label": "Sen oswa Devosyon",
     "novena_mode_label": "Fòm Nèvenn lan",
     "novena_mode_prayer_only": "Lapriyè Nèvenn Sèlman",
-    "novena_mode_rosary_plus": "Rozè + Nèvenn"
+    "novena_mode_rosary_plus": "Rozè + Nèvenn",
+    "save_name": "Anrejistre",
+    "cancel": "Anile",
+    "close_welcome": "Fèmen mesaj byenvini an",
+    "close_notice": "Fèmen avi a",
+    "close_menu": "Fèmen meni an",
+    "change_devotion": "Chanje devosyon",
+    "intention_ready_candle": "Entansyon an pare pou Balèn nan",
+    "in_communion_with": "nan kominyon ak",
+    "create_vertical_image_title": "Kreye imaj vètikal pou pataje",
+    "search_saint_placeholder": "Chèche sen oswa sent...",
+    "search_marian_placeholder": "Chèche tit Mari...",
+    "no_catalog_results": "Pa gen okenn rezilta ki jwenn nan katalòg la.",
+    "press_choose_custom": "Peze pou chwazi kòm pèsonalize",
+    "devotions_found_singular": "devosyon jwenn",
+    "devotions_found_plural": "devosyon jwenn",
+    "lit_candle_intention": "Ou te limen yon balèn pou entansyon sa a",
+    "pray_without_specific_intention": "Priye san yon entansyon espesifik",
+    "entrusted_intention": "Entansyon ki konfye",
+    "personal_petitions_title": "Demann Pèsonèl Mwen Yo",
+    "personal_petitions_subtitle": "Prive • Sove sou lotèl pèsonèl ou",
+    "no_petitions_yet": "Ou poko gen okenn demann ki anrejistre. Lè ou limen yon balèn oswa priye ak yon entansyon, y ap sove isit la.",
+    "candle_label": "Balèn",
+    "rosary_label": "Wozè",
+    "novena_label": "Novèn",
+    "extinguished_label": "(Etenn)",
+    "mission_title": "Misyon LumenPax",
+    "mission_close_aria": "Fèmen fenèt misyon an",
+    "mission_body_1": "«Limyè Kris la pou nanm nan ak lapè pou kay la.»",
+    "mission_body_2": "LumenPax fèt kòm yon sanktyè dijital pou prezève ak reveye devosyon katolik nan lavi chak jou.",
+    "mission_body_3": "Atravè lotèl lakay la, limen balèn nan, priyè Sen Wozè gide a ak entèsesyon youn pou lòt, nou chèche konekte fidèl yo nan yon kominyon lapriyè pèmanan.",
+    "completed_label": "Fini"
   },
   "Nav": {
     "altar": "Lotèl",
@@ -144,7 +175,8 @@
     "peace_family": "Fanmi ak Rekonsilyasyon",
     "work_needs": "Travay ak Bezwen Lavi",
     "departed": "Repo Etènèl pou Defen yo",
-    "special": "Entansyon Espesyal"
+    "special": "Entansyon Espesyal",
+    "vocations": "Vokasyon ak Pè yo"
   },
   "Saints": {
     "title": "Kalandriye Sen yo",
@@ -200,7 +232,24 @@
     "continue_reading": "Kontinye kote w te rete a",
     "report_saint_fix": "Èske w remake yon detay pou korije oswa patwon kominote w la manke? Fè nou konnen sa isit la",
     "faq_section_title": "Kesyon yo Poze Souvan ak Repons Kanonik",
-    "report_mailto_subject": "LumenPax · Koreksyon nan Kalendriye Sen yo"
+    "report_mailto_subject": "LumenPax · Koreksyon nan Kalendriye Sen yo",
+    "devotion_card": "Fich Devosyon",
+    "saints_tab": "Sen yo",
+    "prayers_and_psalms": "Priyè ak Sòm",
+    "saint_singular": "sen",
+    "saint_plural": "sen yo",
+    "today_in_church": "Jodi a nan Legliz Katolik la",
+    "liturgical_color": "Koulè litijik:",
+    "clear_search": "Efase rechèch la",
+    "search_prayers_placeholder": "Chèche priyè, sòm oswa ti priyè...",
+    "liturgical_season_fallback": "Tan Litijik",
+    "pray_full_psalm": "Priye tout Sòm nan →",
+    "liturgical_antiphon": "Antifòn Litijik",
+    "pause_psalm_audio": "Poz odyo sòm nan",
+    "no_prayer_matches": "Pa gen okenn priyè oswa sòm ki jwenn pou rechèch sa a.",
+    "prayer_formats_title": "Fòma pou Lapriyè ak Kontanplasyon Pèsonèl",
+    "lockscreen_hd": "Fon Ekran Vewouye HD",
+    "lockscreen_hd_desc": "1080×2400px • Espas revèy lib"
   },
   "Custody": {
     "title": "Koustòd & Soutyen Sanktyè a",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Ale nan lapriyè jounen an",
     "evening_card_title": "Anvan w Dòmi (Lapriyè Aswè)",
     "evening_card_desc": "Kout egzamen konsyans, aksyon de gras ak remèt jounen an nan lapè.",
-    "open_night_prayer": "Ouvri Lapriyè Aswè a →"
+    "open_night_prayer": "Ouvri Lapriyè Aswè a →",
+    "novena_completed_today": "✓ Lapriyè jodi a fini • Tounen demen pou Jou {nextDay} sou 9"
   },
   "Devocionario": {
     "morning_title": "Lapriyè Maten",
@@ -501,7 +551,8 @@
     "theme_light_title": "Limyè Alabas (Mòd Klè)",
     "theme_dark_title": "Nwit Bazalt (Mòd Nwa)",
     "switch_to_light": "Chanje nan mòd klè",
-    "switch_to_dark": "Chanje nan mòd nwa"
+    "switch_to_dark": "Chanje nan mòd nwa",
+    "close": "Fèmen"
   },
   "Search": {
     "searching": "Ap chèche...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Limen Chandel Lapriyè",
     "orar_rosario": "Chaplè Sen"
+  },
+  "Novena": {
+    "title": "Novèn Katolik",
+    "subtitle": "Novèn nèf jou gide pou Vyèj Mari ak Sen yo sou LumenPax."
+  },
+  "Pray": {
+    "title": "Sen Wozè ak Chapelet Mizèrikòd nan Odyo",
+    "subtitle": "Priye Sen Wozè gide ak Chapelet Mizèrikòd Divin nan san distraksyon sou LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Se ou ki pou premye moun ki pibliye yon entansyon pou kominote a.",
+    "form_category": "Kategori Demann nan",
+    "form_title_optional": "Tit kout (opsyonèl)",
+    "form_write_petition": "Ekri demann lapriyè ou a...",
+    "form_propose_novena": "Pwopoze Novèn Kominotè (9 jou)",
+    "form_publishing": "Ap pibliye sou lotèl la...",
+    "form_publish_btn": "Pibliye Entansyon",
+    "novena_9_days_desc": "Inyon espirityèl pandan 9 jou konsekitif nan kominyon ak Legliz la.",
+    "dedicate_prayer_desc": "Ofri yon lapriyè oswa yon Bonjou Mari pou entansyon kominotè sa a.",
+    "novena_9_days_short": "Novèn (9 jou)"
+  },
+  "QR": {
+    "generating_qr": "Ap kreye QR..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Sanktyè Dijital ak Rezo Mondyal Lapriyè Katolik"
   }
 }

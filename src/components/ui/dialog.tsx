@@ -4,6 +4,27 @@ import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useLocaleDict } from "@/components/DictionaryProvider"
+import { normalizeDevotionalText, resolveLocalizedMap } from "@/lib/devotionalTextResolver"
+
+const DIALOG_CLOSE_FALLBACKS: Record<string, string> = {
+  es: "Cerrar",
+  en: "Close",
+  pt: "Fechar",
+  it: "Chiudi",
+  fr: "Fermer",
+  de: "Schließen",
+  pl: "Zamknij",
+  hr: "Zatvori",
+  tl: "Isara",
+  id: "Tutup",
+  vi: "Đóng",
+  ko: "닫기",
+  ml: "അടയ്ക്കുക",
+  sw: "Funga",
+  ht: "Fèmen",
+  la: "Claude",
+}
 
 const Dialog = DialogPrimitive.Root
 
@@ -32,8 +53,20 @@ const DialogContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
     hideCloseButton?: boolean
+    ariaLabel?: string
+    closeLabel?: string
   }
->(({ className, children, hideCloseButton = false, ...props }, ref) => (
+>(({ className, children, hideCloseButton = false, ariaLabel, closeLabel, ...props }, ref) => {
+  const { locale, dict } = useLocaleDict()
+  const resolvedCloseLabel =
+    normalizeDevotionalText(closeLabel) ||
+    normalizeDevotionalText(ariaLabel) ||
+    normalizeDevotionalText(dict?.Accessibility?.close) ||
+    normalizeDevotionalText(dict?.Accessibility?.close_dialog) ||
+    resolveLocalizedMap(DIALOG_CLOSE_FALLBACKS, locale) ||
+    "Close"
+
+  return (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
@@ -46,16 +79,20 @@ const DialogContent = React.forwardRef<
     >
       {!hideCloseButton && (
         <div className="flex items-center justify-end w-full -mb-2">
-          <DialogPrimitive.Close className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors focus:outline-none focus:ring-1 focus:ring-[#D4AF37] cursor-pointer">
+          <DialogPrimitive.Close
+            className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors focus:outline-none focus:ring-1 focus:ring-[#D4AF37] cursor-pointer"
+            aria-label={resolvedCloseLabel}
+          >
             <X className="h-4 w-4" />
-            <span className="sr-only">Cerrar</span>
+            <span className="sr-only">{resolvedCloseLabel}</span>
           </DialogPrimitive.Close>
         </div>
       )}
       {children}
     </DialogPrimitive.Content>
   </DialogPortal>
-))
+  )
+})
 DialogContent.displayName = DialogPrimitive.Content.displayName
 
 const DialogHeader = ({

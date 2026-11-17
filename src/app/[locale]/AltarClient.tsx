@@ -27,6 +27,7 @@ import { CatholicScriptureBanner } from '@/components/CatholicScriptureBanner';
 import SearchFeedbackBar from '@/components/SearchFeedbackBar';
 import SearchHighlight from '@/components/SearchHighlight';
 import { getCustodyTexts } from '@/lib/custody-i18n';
+import { resolveDictionaryText, formatQuotedDevotionalText } from '@/lib/devotionalTextResolver';
 import Onboarding from '@/components/Onboarding';
 import DelayedInstallToast from '@/components/DelayedInstallToast';
 import ToolsGuideModal from '@/components/ToolsGuideModal';
@@ -793,53 +794,192 @@ export default function AltarClient({
   const [sacredHour, setSacredHour] = useState<'angelus' | 'mercy' | null>(null);
   const [sacredHourDismissed, setSacredHourDismissed] = useState<string | null>(null);
 
-  // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back en Modales del Altar)
-  // Preservan estrictamente la posición de scroll del usuario sin saltos forzados a la cabecera
-  useModalBackNavigation(vigilModalOpen, () => {
-    setVigilModalOpen(false);
-  }, 'altar-vigil-modal');
+  // Blindaje de Historial PWA para modales efímeros sin parámetro URL
+  // (Los 11 modales principales y ?picker=patron|marian se sincronizan directamente vía searchParams + popstate sin doble pushState)
   useModalBackNavigation(novenaConflictModalOpen, () => {
     setNovenaConflictModalOpen(false);
   }, 'altar-novena-conflict-modal');
   useModalBackNavigation(rosaryResumeModalOpen, () => {
     setRosaryResumeModalOpen(false);
   }, 'altar-rosary-resume-modal');
-  useModalBackNavigation(capillaModalOpen, () => {
-    setCapillaModalOpen(false);
-  }, 'altar-capilla-modal');
-  useModalBackNavigation(intentionsSheetOpen, () => {
-    setIntentionsSheetOpen(false);
-  }, 'altar-intentions-sheet');
   useModalBackNavigation(Boolean(calendarConfirmation?.isOpen), () => {
     setCalendarConfirmation(null);
   }, 'altar-calendar-confirmation');
-  useModalBackNavigation(personalIntentionsSheetOpen, () => {
-    setPersonalIntentionsSheetOpen(false);
-  }, 'altar-personal-intentions');
-  useModalBackNavigation(Boolean(saintPickerType), () => {
-    setSaintPickerType(null);
-  }, 'altar-saint-picker');
   useModalBackNavigation(settingsMenuOpen, () => {
     setSettingsMenuOpen(false);
   }, 'altar-settings-menu');
-  useModalBackNavigation(remindersModalOpen, () => {
-    setRemindersModalOpen(false);
-  }, 'altar-reminders');
-  useModalBackNavigation(sanctuaryGuideOpen, () => {
-    setSanctuaryGuideOpen(false);
-  }, 'altar-sanctuary-guide');
-  useModalBackNavigation(dailyStatusModalOpen, () => {
-    setDailyStatusModalOpen(false);
-  }, 'altar-daily-status');
-  useModalBackNavigation(liturgyModalOpen, () => {
-    setLiturgyModalOpen(false);
-  }, 'altar-liturgy');
-  useModalBackNavigation(toolsGuideModalOpen, () => {
-    setToolsGuideModalOpen(false);
-  }, 'altar-tools-guide');
-  useModalBackNavigation(confessionModalOpen, () => {
-    setConfessionModalOpen(false);
-  }, 'altar-confession');
+
+  const hasHydratedAltarUrlRef = useRef(false);
+  const isApplyingAltarPopstateRef = useRef(false);
+  const prevAltarUrlStateRef = useRef<{
+    modal: string | null;
+    picker: 'patron' | 'marian' | null;
+    sheetTab: 'existing' | 'new';
+    group: 'global' | 'personal' | 'circles';
+  }>({
+    modal: null,
+    picker: null,
+    sheetTab: 'existing',
+    group: 'global',
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+
+    // Redirección continua desde ?devocionario=morning|evening|manana|noche a /[locale]/devocionario?turno=...
+    const devParam = params.get('devocionario')?.toLowerCase().trim();
+    if (devParam === 'morning' || devParam === 'evening' || devParam === 'manana' || devParam === 'noche') {
+      const targetTurno = devParam === 'evening' ? 'noche' : devParam;
+      setNavigatingState(true);
+      router.replace(`/${locale}/devocionario?turno=${encodeURIComponent(targetTurno)}`);
+      return;
+    }
+
+    const applyAltarUrlParams = (urlParams: URLSearchParams) => {
+      const modal = urlParams.get('modal');
+      const picker = urlParams.get('picker');
+      const sheetTab = urlParams.get('sheetTab');
+      const group = urlParams.get('group');
+
+      setConfessionModalOpen(modal === 'confesion');
+      setLiturgyModalOpen(modal === 'liturgia');
+      setRemindersModalOpen(modal === 'recordatorios');
+      setCapillaModalOpen(modal === 'capilla');
+      setDailyStatusModalOpen(modal === 'estado');
+      setToolsGuideModalOpen(modal === 'herramientas');
+      setSanctuaryGuideOpen(modal === 'guia');
+      setIntentionsSheetOpen(modal === 'intenciones');
+      setPersonalIntentionsSheetOpen(modal === 'peticiones');
+      setMissionOpen(modal === 'mision');
+      setVigilModalOpen(modal === 'vigilia');
+
+      const resolvedPicker = picker === 'patron' || picker === 'marian' ? picker : null;
+      setSaintPickerType(resolvedPicker);
+
+      const resolvedSheetTab = sheetTab === 'new' ? 'new' : 'existing';
+      const resolvedGroup = group === 'personal' || group === 'circles' ? group : 'global';
+      if (modal === 'intenciones') {
+        if (sheetTab === 'existing' || sheetTab === 'new') {
+          setAltarSheetTab(resolvedSheetTab);
+        }
+        if (group === 'global' || group === 'personal' || group === 'circles') {
+          setAltarGroupTab(resolvedGroup);
+        }
+      }
+
+      prevAltarUrlStateRef.current = {
+        modal,
+        picker: resolvedPicker,
+        sheetTab: resolvedSheetTab,
+        group: resolvedGroup,
+      };
+    };
+
+    queueMicrotask(() => {
+      applyAltarUrlParams(params);
+      hasHydratedAltarUrlRef.current = true;
+    });
+
+    const handlePopState = () => {
+      isApplyingAltarPopstateRef.current = true;
+      applyAltarUrlParams(new URLSearchParams(window.location.search));
+      queueMicrotask(() => {
+        isApplyingAltarPopstateRef.current = false;
+      });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [locale, router]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!hasHydratedAltarUrlRef.current || isApplyingAltarPopstateRef.current || window.__lumenpax_navigating) {
+      return;
+    }
+
+    const activeModal: string | null = confessionModalOpen
+      ? 'confesion'
+      : liturgyModalOpen
+      ? 'liturgia'
+      : remindersModalOpen
+      ? 'recordatorios'
+      : capillaModalOpen
+      ? 'capilla'
+      : dailyStatusModalOpen
+      ? 'estado'
+      : toolsGuideModalOpen
+      ? 'herramientas'
+      : sanctuaryGuideOpen
+      ? 'guia'
+      : intentionsSheetOpen
+      ? 'intenciones'
+      : personalIntentionsSheetOpen
+      ? 'peticiones'
+      : missionOpen
+      ? 'mision'
+      : vigilModalOpen
+      ? 'vigilia'
+      : null;
+
+    const activePicker: 'patron' | 'marian' | null = saintPickerType;
+    const prev = prevAltarUrlStateRef.current;
+
+    const modalChanged = activeModal !== prev.modal || activePicker !== prev.picker;
+    const subTabChanged =
+      activeModal === 'intenciones' &&
+      (altarSheetTab !== prev.sheetTab || altarGroupTab !== prev.group);
+
+    if (!modalChanged && !subTabChanged) return;
+
+    const url = new URL(window.location.href);
+    if (activeModal) url.searchParams.set('modal', activeModal);
+    else url.searchParams.delete('modal');
+
+    if (activePicker) url.searchParams.set('picker', activePicker);
+    else url.searchParams.delete('picker');
+
+    if (activeModal === 'intenciones') {
+      url.searchParams.set('sheetTab', altarSheetTab);
+      url.searchParams.set('group', altarGroupTab);
+    } else {
+      url.searchParams.delete('sheetTab');
+      url.searchParams.delete('group');
+    }
+
+    const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+    const wasOpen = prev.modal !== null || prev.picker !== null;
+    const isNowOpen = activeModal !== null || activePicker !== null;
+
+    prevAltarUrlStateRef.current = {
+      modal: activeModal,
+      picker: activePicker,
+      sheetTab: altarSheetTab,
+      group: altarGroupTab,
+    };
+
+    if (modalChanged && isNowOpen && (!wasOpen || activeModal !== prev.modal || activePicker !== prev.picker)) {
+      window.history.pushState(window.history.state, '', nextUrl);
+    } else {
+      window.history.replaceState(window.history.state, '', nextUrl);
+    }
+  }, [
+    confessionModalOpen,
+    liturgyModalOpen,
+    remindersModalOpen,
+    capillaModalOpen,
+    dailyStatusModalOpen,
+    toolsGuideModalOpen,
+    sanctuaryGuideOpen,
+    intentionsSheetOpen,
+    personalIntentionsSheetOpen,
+    missionOpen,
+    vigilModalOpen,
+    saintPickerType,
+    altarSheetTab,
+    altarGroupTab,
+  ]);
 
   useEffect(() => {
     const checkTime = () => {
@@ -1240,7 +1380,11 @@ export default function AltarClient({
 
         if (shouldCleanUrl) {
           triggerSilentPreferencesBackup();
-          window.history.replaceState({}, '', window.location.pathname);
+          const cleanedUrl = new URL(window.location.href);
+          ['altarName', 'patron', 'marian', 'key', 'magic', 'origen', 'parroquia', 'sacerdote'].forEach((paramKey) => {
+            cleanedUrl.searchParams.delete(paramKey);
+          });
+          window.history.replaceState(window.history.state, '', `${cleanedUrl.pathname}${cleanedUrl.search}${cleanedUrl.hash}`);
         }
       } catch {}
     }
@@ -1274,7 +1418,7 @@ export default function AltarClient({
       // Ping silencioso en cada apertura del Altar para registrar actividad pastoral y reciclaje fraterno
       const activeKey = safeGetItem('lumenpax_custodio_key') || safeGetItem('lumenpax_restoration_key');
       const userToken = safeGetItem('lumenpax_user_token');
-      if (activeKey || userToken) {
+      if (activeKey) {
         fetch('/api/keys/status', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1458,16 +1602,30 @@ export default function AltarClient({
       setNameInput(data.userName);
     }
     if (data.patronTitle) {
+      const matchedPatron = matchSaint(data.patronTitle, data.patronId);
+      const patronPrayer = matchedPatron?.prayer || matchedPatron?.saints_translations?.[0]?.prayer || null;
       setPatronTitle(data.patronTitle);
       setPatronImageUrl(data.patronImageUrl || null);
       setPatronId(data.patronId || null);
-      saveActiveAltarDevotions('patron', { id: data.patronId, title: data.patronTitle, image_url: data.patronImageUrl });
+      saveActiveAltarDevotions('patron', {
+        id: data.patronId,
+        title: data.patronTitle,
+        image_url: data.patronImageUrl,
+        prayer: patronPrayer,
+      });
     }
     if (data.marianTitle) {
+      const matchedMarian = matchSaint(data.marianTitle, data.marianId);
+      const marianPrayer = matchedMarian?.prayer || matchedMarian?.saints_translations?.[0]?.prayer || null;
       setMarianTitle(data.marianTitle);
       setMarianImageUrl(data.marianImageUrl || null);
       setMarianId(data.marianId || null);
-      saveActiveAltarDevotions('marian', { id: data.marianId, title: data.marianTitle, image_url: data.marianImageUrl });
+      saveActiveAltarDevotions('marian', {
+        id: data.marianId,
+        title: data.marianTitle,
+        image_url: data.marianImageUrl,
+        prayer: marianPrayer,
+      });
     }
     saveAltarCookie({
       userName: data.userName,
@@ -1490,12 +1648,14 @@ export default function AltarClient({
     let chosenTitle: string;
     let chosenImg: string | null = null;
     let chosenId: string | null = null;
+    let chosenPrayer: string | null = null;
 
     if (typeof item === 'object') {
       // Selección directa desde el catálogo: fidelidad canónica absoluta (sin reemplazos)
       chosenTitle = formatSaintTitle(item.saints_translations?.[0]?.title || item.title, locale);
       chosenImg = item.image_url || null;
       chosenId = item.id;
+      chosenPrayer = item.prayer || item.saints_translations?.[0]?.prayer || null;
     } else {
       // Texto personalizado ingresado por el usuario
       chosenTitle = item.trim();
@@ -1504,6 +1664,7 @@ export default function AltarClient({
         chosenTitle = formatSaintTitle(matched.saints_translations?.[0]?.title || matched.title, locale);
         chosenImg = matched.image_url || null;
         chosenId = matched.id;
+        chosenPrayer = matched.prayer || matched.saints_translations?.[0]?.prayer || null;
       }
     }
 
@@ -1513,14 +1674,14 @@ export default function AltarClient({
       setPatronTitle(chosenTitle);
       setPatronImageUrl(chosenImg);
       setPatronId(chosenId);
-      saveActiveAltarDevotions('patron', { id: chosenId, title: chosenTitle, image_url: chosenImg });
+      saveActiveAltarDevotions('patron', { id: chosenId, title: chosenTitle, image_url: chosenImg, prayer: chosenPrayer });
       saveAltarCookie({ patronTitle: chosenTitle, patronImageUrl: chosenImg, patronId: chosenId });
       triggerSilentPreferencesBackup();
     } else if (saintPickerType === 'marian') {
       setMarianTitle(chosenTitle);
       setMarianImageUrl(chosenImg);
       setMarianId(chosenId);
-      saveActiveAltarDevotions('marian', { id: chosenId, title: chosenTitle, image_url: chosenImg });
+      saveActiveAltarDevotions('marian', { id: chosenId, title: chosenTitle, image_url: chosenImg, prayer: chosenPrayer });
       saveAltarCookie({ marianTitle: chosenTitle, marianImageUrl: chosenImg, marianId: chosenId });
       triggerSilentPreferencesBackup();
     }
@@ -1810,8 +1971,8 @@ export default function AltarClient({
                   <button 
                     type="submit" 
                     className="bg-[#D4AF37] text-[#111113] p-1.5 rounded-lg hover:bg-[#ebd074] transition-colors cursor-pointer shrink-0"
-                    title="Guardar nombre"
-                    aria-label="Guardar nombre"
+                    title={resolveDictionaryText(dict.Altar, 'save_name', 'Guardar', locale)}
+                    aria-label={resolveDictionaryText(dict.Altar, 'save_name', 'Guardar', locale)}
                   >
                     <Check size={16} strokeWidth={2.5} aria-hidden="true" />
                   </button>
@@ -1819,15 +1980,15 @@ export default function AltarClient({
                     type="button" 
                     onClick={handleCancelName}
                     className="bg-surface dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 p-1.5 rounded-lg hover:bg-black/10 dark:hover:bg-zinc-700 transition-colors cursor-pointer shrink-0"
-                    title="Cancelar"
-                    aria-label="Cancelar"
+                    title={resolveDictionaryText(dict.Altar, 'cancel', 'Cancelar', locale)}
+                    aria-label={resolveDictionaryText(dict.Altar, 'cancel', 'Cancelar', locale)}
                   >
                     <X size={16} aria-hidden="true" />
                   </button>
                </form>
              ) : (
                <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
-                 <h1 className="text-lg sm:text-xl font-serif tracking-wider text-[#1C1917] dark:text-[#D4AF37] font-bold leading-tight whitespace-nowrap truncate max-w-[190px] sm:max-w-[260px]">
+                 <h1 className="text-[clamp(1rem,3.6vw,1.25rem)] font-serif tracking-wider text-[#1C1917] dark:text-[#D4AF37] font-bold leading-snug break-words">
                    {dict.Altar?.unnamed_altar || "Altar de"} {userName || "Mi Hogar"}
                  </h1>
                  <button
@@ -1885,7 +2046,7 @@ export default function AltarClient({
               type="button"
               onClick={() => setParishWelcome(null)}
               className="p-1.5 rounded-lg text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer shrink-0"
-              aria-label="Cerrar bienvenida"
+              aria-label={resolveDictionaryText(dict.Altar, 'close_welcome', 'Cerrar bienvenida', locale)}
             >
               <X size={18} />
             </button>
@@ -1933,7 +2094,7 @@ export default function AltarClient({
                         setSacredHour(null);
                       }}
                       className="p-1 rounded-lg text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5] transition-colors"
-                      aria-label="Cerrar aviso"
+                      aria-label={resolveDictionaryText(dict.Altar, 'close_notice', 'Cerrar aviso', locale)}
                     >
                       <X size={14} />
                     </button>
@@ -1985,7 +2146,7 @@ export default function AltarClient({
                       type="button"
                       onClick={handleDismissFreeAccessNotice}
                       className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
-                      aria-label="Cerrar aviso"
+                      aria-label={resolveDictionaryText(dict.Altar, 'close_notice', 'Cerrar aviso', locale)}
                     >
                       <X size={16} />
                     </button>
@@ -2223,7 +2384,7 @@ export default function AltarClient({
                     {/* Micro-icono minimalista en dorado */}
                     <div 
                       className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-black/70 border border-[#D4AF37]/60 text-[#D4AF37] flex items-center justify-center shadow-md backdrop-blur-xs pointer-events-none group-hover:scale-110 transition-transform"
-                      title="Cambiar devoción"
+                      title={resolveDictionaryText(dict.Altar, 'change_devotion', 'Cambiar devoción', locale)}
                     >
                       <Pencil size={11} className="text-[#D4AF37]" />
                     </div>
@@ -2334,7 +2495,7 @@ export default function AltarClient({
                     {/* Micro-icono minimalista en dorado */}
                     <div 
                       className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-black/70 border border-[#D4AF37]/60 text-[#D4AF37] flex items-center justify-center shadow-md backdrop-blur-xs pointer-events-none group-hover:scale-110 transition-transform"
-                      title="Cambiar devoción"
+                      title={resolveDictionaryText(dict.Altar, 'change_devotion', 'Cambiar devoción', locale)}
                     >
                       <Pencil size={11} className="text-[#D4AF37]" />
                     </div>
@@ -2383,7 +2544,7 @@ export default function AltarClient({
                   {candleLinked && !candleLitVisual && !candleEmber && (
                     <div className="w-full text-center py-2 px-3 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/35 dark:border-[#D4AF37]/40 text-sm font-serif font-semibold text-[#78530D] dark:text-[#E5C158] animate-in fade-in duration-200 shadow-2xs inline-flex items-center justify-center gap-1.5">
                       <Sparkles size={15} className="shrink-0" />
-                      <span>Tu intención está lista. Toca el botón para encender tu Cirio en el Altar.</span>
+                      <span>{resolveDictionaryText(dict.Altar, 'intention_ready_candle', 'Intención lista para el Cirio', locale)}</span>
                     </div>
                   )}
 
@@ -2645,7 +2806,7 @@ export default function AltarClient({
                         ) : (
                           <span className="text-emerald-700 dark:text-emerald-300 font-serif text-xs font-bold flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-xl">
                             <Check size={13} />
-                            <span className="hidden sm:inline">Completado</span>
+                            <span className="hidden sm:inline">{resolveDictionaryText(dict.Altar, 'completed_label', 'Completado', locale)}</span>
                           </span>
                         )}
                       </div>
@@ -2726,7 +2887,7 @@ export default function AltarClient({
                       ) : (
                         <span className="text-emerald-700 dark:text-emerald-300 font-serif text-xs font-bold flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-xl">
                           <Check size={13} />
-                          <span className="hidden sm:inline">Completado</span>
+                          <span className="hidden sm:inline">{resolveDictionaryText(dict.Altar, 'completed_label', 'Completado', locale)}</span>
                         </span>
                       )}
                     </div>
@@ -2738,7 +2899,11 @@ export default function AltarClient({
             {linkedParish && (
               <div className="w-full max-w-sm sm:max-w-md lg:max-w-lg mx-auto flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-sm text-[#3F3F46] dark:text-[#E4E4E7] font-serif">
                 <Church size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
-                <span>En comunión con la comunidad de <strong className="text-[#111113] dark:text-[#F4F4F5] font-semibold">{linkedParish}</strong>{linkedPriest ? ` (${linkedPriest})` : ''}</span>
+                <span>
+                  {resolveDictionaryText(dict.Altar, 'in_communion_with', 'En comunión con', locale)}{' '}
+                  <strong className="text-[#111113] dark:text-[#F4F4F5] font-semibold">{linkedParish}</strong>
+                  {linkedPriest ? ` (${linkedPriest})` : ''}
+                </span>
               </div>
             )}
           </div>
@@ -2865,9 +3030,11 @@ export default function AltarClient({
                 </div>
 
                 {/* Versículo del Evangelio en Tipografía Serif Amplia e Itálica */}
-                <p className="font-serif italic text-lg sm:text-xl text-[#111113] dark:text-[#F4F4F5] leading-relaxed">
-                  &quot;{dailyGospel.verse}&quot;
-                </p>
+                {formatQuotedDevotionalText(dailyGospel.verse, '"', '"') && (
+                  <p className="font-serif italic text-lg sm:text-xl text-[#111113] dark:text-[#F4F4F5] leading-relaxed">
+                    {formatQuotedDevotionalText(dailyGospel.verse, '"', '"')}
+                  </p>
+                )}
 
                 {/* Pie con Referencia Bíblica y Botón Estado del Día */}
                 <div className="flex items-center justify-between gap-2 pt-2 border-t border-black/10 dark:border-white/10 flex-wrap">
@@ -2879,7 +3046,7 @@ export default function AltarClient({
                     type="button"
                     onClick={() => setDailyStatusModalOpen(true)}
                     className="min-h-[44px] flex items-center justify-center gap-2 py-2 px-3.5 rounded-xl border border-[#78530D]/50 dark:border-[#D4AF37]/50 bg-[#78530D]/10 hover:bg-[#78530D]/20 text-[#78530D] dark:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37]/25 dark:text-[#E5C158] font-serif text-sm sm:text-[15px] font-semibold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs"
-                    title="Crear y descargar imagen vertical 9:16 (1080x2400) para compartir en estados e historias"
+                    title={resolveDictionaryText(dict.Altar, 'create_vertical_image_title', 'Crear imagen vertical para compartir', locale)}
                   >
                     <Smartphone size={15} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
                     <span className="lining-nums tabular-nums">{stripLeadingEmoji(dict.Altar?.daily_status_btn) || "Estado del Día (9:16)"}</span>
@@ -2994,7 +3161,11 @@ export default function AltarClient({
                       setSaintSearchQuery(val);
                     });
                   }}
-                  placeholder={saintPickerType === 'patron' ? "Buscar o escribir santo..." : "Buscar o escribir advocación..."}
+                  placeholder={
+                    saintPickerType === 'patron'
+                      ? resolveDictionaryText(dict.Altar, 'search_saint_placeholder', 'Buscar santo o santa...', locale)
+                      : resolveDictionaryText(dict.Altar, 'search_marian_placeholder', 'Buscar advocación mariana...', locale)
+                  }
                   className="w-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-xl pl-9 pr-9 py-2.5 text-sm text-[#111113] dark:text-[#F4F4F5] placeholder:text-[#5A5449] dark:placeholder:text-zinc-400 focus:outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37]"
                   autoFocus
                 />
@@ -3055,25 +3226,25 @@ export default function AltarClient({
                                 setCustomSaintText('');
                                 startSaintSearchTransition(() => setSaintSearchQuery(''));
                               }}
-                              labelSingular="devoción encontrada"
-                              labelPlural="devociones encontradas"
+                              labelSingular={resolveDictionaryText(dict.Altar, 'devotions_found_singular', 'devoción encontrada', locale)}
+                              labelPlural={resolveDictionaryText(dict.Altar, 'devotions_found_plural', 'devociones encontradas', locale)}
                             />
                           </div>
                         )}
                         {filteredDb.length === 0 ? (
                           <div className="col-span-1 sm:col-span-2 text-center py-6 px-3 text-sm text-[#3F3F46] dark:text-[#E4E4E7] bg-black/5 dark:bg-white/5 rounded-2xl border border-dashed border-black/15 dark:border-white/15 search-result-item">
                             <p className="mb-1 font-serif text-base font-bold text-[#111113] dark:text-[#F4F4F5]">
-                              No se encontraron resultados en el catálogo
+                              {resolveDictionaryText(dict.Altar, 'no_catalog_results', 'No se encontraron resultados en el catálogo.', locale)}
                             </p>
                             <p className="mb-3 leading-relaxed">
-                              Pulsa &ldquo;Elegir&rdquo; para colocar &ldquo;{customSaintText}&rdquo; como devoción en tu altar.
+                              {resolveDictionaryText(dict.Altar, 'press_choose_custom', 'Presiona para elegir como personalizado', locale)}: &ldquo;{customSaintText.trim()}&rdquo;
                             </p>
                             <button
                               type="button"
                               onClick={() => selectSaint(customSaintText.trim())}
                               className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] px-4 py-2 rounded-xl text-xs uppercase tracking-wider font-bold transition-all active:scale-95 cursor-pointer shadow-sm"
                             >
-                              Elegir &ldquo;{customSaintText.trim()}&rdquo;
+                              {t('choose_btn') || resolveDictionaryText(dict.Altar, 'save_name', 'Elegir', locale)} &ldquo;{customSaintText.trim()}&rdquo;
                             </button>
                           </div>
                         ) : (
@@ -3117,8 +3288,12 @@ export default function AltarClient({
                   if (filteredPopular.length === 0) {
                     return (
                       <div className="col-span-1 sm:col-span-2 text-center py-6 text-sm text-[#3F3F46] dark:text-[#E4E4E7] search-result-item">
-                        <p className="mb-1 font-medium text-[#111113] dark:text-[#F4F4F5]">No se encontraron resultados</p>
-                        <p>Pulsa &ldquo;Elegir&rdquo; para colocar &ldquo;{customSaintText}&rdquo; como devoción en tu altar.</p>
+                        <p className="mb-1 font-medium text-[#111113] dark:text-[#F4F4F5]">
+                          {resolveDictionaryText(dict.Altar, 'no_catalog_results', 'No se encontraron resultados en el catálogo.', locale)}
+                        </p>
+                        <p>
+                          {resolveDictionaryText(dict.Altar, 'press_choose_custom', 'Presiona para elegir como personalizado', locale)}: &ldquo;{customSaintText.trim()}&rdquo;
+                        </p>
                       </div>
                     );
                   }
@@ -3135,8 +3310,8 @@ export default function AltarClient({
                               setCustomSaintText('');
                               startSaintSearchTransition(() => setSaintSearchQuery(''));
                             }}
-                            labelSingular="devoción encontrada"
-                            labelPlural="devociones encontradas"
+                            labelSingular={resolveDictionaryText(dict.Altar, 'devotions_found_singular', 'devoción encontrada', locale)}
+                            labelPlural={resolveDictionaryText(dict.Altar, 'devotions_found_plural', 'devociones encontradas', locale)}
                           />
                         </div>
                       )}
@@ -3213,7 +3388,7 @@ export default function AltarClient({
               <div className="mb-3 p-3 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/40 text-sm flex flex-col gap-1.5">
                 <span className="font-serif font-bold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
                   <Flame size={14} className="text-amber-600 dark:text-amber-400 fill-amber-500" />
-                  <span>Intención de tu Cirio encendido</span>
+                  <span>{resolveDictionaryText(dict.Altar, 'lit_candle_intention', 'Encendiste un cirio por esta intención', locale)}</span>
                 </span>
                 <p className="text-[#111113] dark:text-[#F4F4F5] italic text-sm leading-relaxed">
                   {activeCandleText}
@@ -3320,11 +3495,11 @@ export default function AltarClient({
               {altarSheetTab === 'existing' ? (
                 <div className="space-y-3">
                   {/* Pestañas de grupo */}
-                  <div className="grid grid-cols-3 gap-1 border-b border-black/10 dark:border-white/10 text-xs sm:text-sm font-bold">
+                  <div className="grid grid-cols-3 gap-1 border-b border-black/10 dark:border-white/10 text-[clamp(11px,2.8vw,13px)] font-bold">
                     <button
                       type="button"
                       onClick={() => setAltarGroupTab('global')}
-                      className={`pb-2 px-1.5 transition-all cursor-pointer border-b-2 text-center truncate min-w-0 ${
+                      className={`pb-2 px-1.5 transition-all cursor-pointer border-b-2 text-center break-words leading-snug flex items-center justify-center flex-wrap min-w-0 ${
                         altarGroupTab === 'global'
                           ? 'border-[#78530D] dark:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158]'
                           : 'border-transparent text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
@@ -3336,7 +3511,7 @@ export default function AltarClient({
                     <button
                       type="button"
                       onClick={() => setAltarGroupTab('personal')}
-                      className={`pb-2 px-1.5 transition-all cursor-pointer border-b-2 text-center truncate min-w-0 lining-nums tabular-nums ${
+                      className={`pb-2 px-1.5 transition-all cursor-pointer border-b-2 text-center break-words leading-snug flex items-center justify-center flex-wrap min-w-0 lining-nums tabular-nums ${
                         altarGroupTab === 'personal'
                           ? 'border-[#78530D] dark:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158]'
                           : 'border-transparent text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
@@ -3348,7 +3523,7 @@ export default function AltarClient({
                     <button
                       type="button"
                       onClick={() => setAltarGroupTab('circles')}
-                      className={`pb-2 px-1.5 transition-all cursor-pointer border-b-2 text-center truncate min-w-0 lining-nums tabular-nums ${
+                      className={`pb-2 px-1.5 transition-all cursor-pointer border-b-2 text-center break-words leading-snug flex items-center justify-center flex-wrap min-w-0 lining-nums tabular-nums ${
                         altarGroupTab === 'circles'
                           ? 'border-[#78530D] dark:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158]'
                           : 'border-transparent text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
@@ -3484,6 +3659,7 @@ export default function AltarClient({
                         <button
                           type="button"
                           onClick={() => {
+                            setNavigatingState(true);
                             setIntentionsSheetOpen(false);
                             router.push(`/${locale}/intercesion?create=circle${newText ? `&title=${encodeURIComponent(newText)}` : ''}`);
                           }}
@@ -3558,7 +3734,7 @@ export default function AltarClient({
                     }}
                     className="text-sm text-[#78530D] dark:text-[#E5C158] hover:underline font-serif font-semibold cursor-pointer inline-flex items-center gap-1"
                   >
-                    <span>Rezar sin intención específica (por las intenciones de la Iglesia) →</span>
+                    <span>{resolveDictionaryText(dict.Altar, 'pray_without_specific_intention', 'Orar sin intención específica', locale)} →</span>
                   </button>
                 </div>
               ) : (
@@ -3641,6 +3817,7 @@ export default function AltarClient({
                 type="button"
                 onClick={() => {
                   if (calendarConfirmation.type === 'novena') {
+                    setNavigatingState(true);
                     router.push(`/${locale}/novena?step=prayer`);
                   }
                   setCalendarConfirmation(null);
@@ -3652,13 +3829,13 @@ export default function AltarClient({
               </button>
             </div>
 
-            {calendarConfirmation.description && (
+            {formatQuotedDevotionalText(calendarConfirmation.description, '"', '"') && (
               <div className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-4 my-4">
                 <span className="text-sm uppercase font-bold tracking-wider text-[#78530D] dark:text-[#E5C158] block mb-1">
-                  Intención Encomendada:
+                  {resolveDictionaryText(dict.Altar, 'entrusted_intention', 'Intención encomendada', locale)}:
                 </span>
                 <p className="text-sm italic text-[#111113] dark:text-[#F4F4F5] font-serif leading-relaxed">
-                  &quot;{calendarConfirmation.description}&quot;
+                  {formatQuotedDevotionalText(calendarConfirmation.description, '"', '"')}
                 </p>
               </div>
             )}
@@ -3693,6 +3870,7 @@ export default function AltarClient({
                   if (calendarConfirmation.type === 'cirio') {
                     setCalendarConfirmation(null);
                   } else if (calendarConfirmation.type === 'novena') {
+                    setNavigatingState(true);
                     router.push(`/${locale}/novena?step=prayer`);
                     setCalendarConfirmation(null);
                   }
@@ -3717,10 +3895,12 @@ export default function AltarClient({
           <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 sm:p-7 w-full max-w-md md:max-w-lg border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col z-10">
             <div className="flex items-start justify-between gap-3 w-full mb-4">
               <div className="min-w-0">
-                <h3 className="font-serif text-[#78530D] dark:text-[#E5C158] text-2xl font-bold mb-1">Mis Peticiones Personales</h3>
+                <h3 className="font-serif text-[#78530D] dark:text-[#E5C158] text-2xl font-bold mb-1">
+                  {resolveDictionaryText(dict.Altar, 'personal_petitions_title', 'Mis Peticiones Personales', locale)}
+                </h3>
                 <p className="text-[#4A463F] dark:text-[#D4D4D8] text-sm flex items-center gap-1.5 leading-relaxed">
                   <Shield size={15} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
-                  <span>Privadas • Guardadas en tu altar personal</span>
+                  <span>{resolveDictionaryText(dict.Altar, 'personal_petitions_subtitle', 'Privadas • Guardadas en tu altar personal', locale)}</span>
                 </p>
               </div>
               <button 
@@ -3736,26 +3916,28 @@ export default function AltarClient({
             <div className="flex flex-col gap-3 overflow-y-auto pr-1">
                {personalIntentions.length === 0 ? (
                  <div className="text-center text-[#4A463F] dark:text-[#D4D4D8] text-sm py-10 bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl border border-[#D6CFC2] dark:border-zinc-700 p-6">
-                   <p className="font-medium text-[#111113] dark:text-[#F4F4F5] mb-1">No tienes peticiones registradas aún.</p>
-                   <p className="text-sm text-[#4A463F] dark:text-[#D4D4D8]">Al encender un cirio u orar con intención, se guardarán aquí.</p>
+                   <p className="font-medium text-[#111113] dark:text-[#F4F4F5] leading-relaxed">
+                     {resolveDictionaryText(dict.Altar, 'no_petitions_yet', 'No tienes peticiones registradas aún. Al encender un cirio u orar con intención, se guardarán aquí.', locale)}
+                   </p>
                  </div>
                ) : (
                  personalIntentions.slice().reverse().map(intent => {
                    const catLabel = categories.find(c => c.id === intent.category)?.label || 'Especial';
                    
                    let icon = null;
-                   let typeLabel = "Oración";
-                   if(intent.type === 'cirio') { icon = <Flame size={18} className="text-[#78530D] dark:text-[#D4AF37]"/>; typeLabel = "Cirio"; }
-                   if(intent.type === 'rosario') { icon = <RosaryIcon size={18} className="text-[#78530D] dark:text-[#D4AF37]"/>; typeLabel = "Rosario"; }
-                   if(intent.type === 'novena') { icon = <CalendarClock size={18} className="text-[#78530D] dark:text-[#D4AF37]"/>; typeLabel = "Novena"; }
+                   let typeLabel = resolveDictionaryText(dict.Altar, 'candle_label', 'Cirio', locale);
+                   if(intent.type === 'cirio') { icon = <Flame size={18} className="text-[#78530D] dark:text-[#D4AF37]"/>; typeLabel = resolveDictionaryText(dict.Altar, 'candle_label', 'Cirio', locale); }
+                   if(intent.type === 'rosario') { icon = <RosaryIcon size={18} className="text-[#78530D] dark:text-[#D4AF37]"/>; typeLabel = resolveDictionaryText(dict.Altar, 'rosary_label', 'Rosario', locale); }
+                   if(intent.type === 'novena') { icon = <CalendarClock size={18} className="text-[#78530D] dark:text-[#D4AF37]"/>; typeLabel = resolveDictionaryText(dict.Altar, 'novena_label', 'Novena', locale); }
 
                    const isExpired = intent.type === 'cirio' && Boolean(intent.expiresAt && new Date(intent.expiresAt) <= new Date());
+                   const extinguishedLabel = resolveDictionaryText(dict.Altar, 'extinguished_label', '(Apagado)', locale);
 
                    return (
                      <div key={intent.id} className="bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 rounded-2xl p-4 flex flex-col gap-2 relative shadow-sm">
                         <div className="flex items-center justify-between">
                           <span className="text-xs uppercase tracking-wider text-[#78530D] dark:text-[#E5C158] font-bold flex items-center gap-1.5">
-                            {icon} {typeLabel} {isExpired && intent.type === 'cirio' ? '(Apagado)' : ''}
+                            {icon} {typeLabel} {isExpired && intent.type === 'cirio' ? extinguishedLabel : ''}
                           </span>
                           <span className="text-xs text-[#4A463F] dark:text-[#D4D4D8]">
                              {new Date(intent.date).toLocaleDateString()}
@@ -3783,37 +3965,42 @@ export default function AltarClient({
             <div className="flex items-center justify-between gap-3 w-full mb-4">
               <div className="flex items-center gap-2.5 min-w-0">
                 <Sprout size={22} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
-                <h3 className="font-serif text-[#78530D] dark:text-[#E5C158] text-2xl font-bold">Misión LumenPax</h3>
+                <h3 className="font-serif text-[#78530D] dark:text-[#E5C158] text-2xl font-bold break-words">
+                  {resolveDictionaryText(dict.Altar, 'mission_title', 'Misión LumenPax', locale)}
+                </h3>
               </div>
               <button 
                 type="button"
                 onClick={() => setMissionOpen(false)} 
                 className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
-                aria-label="Cerrar modal de misión"
+                aria-label={resolveDictionaryText(dict.Altar, 'mission_close_aria', 'Cerrar modal de misión', locale)}
               >
                 <X size={18} />
               </button>
             </div>
 
             <p className="font-serif italic text-base sm:text-lg text-[#111113] dark:text-[#F4F4F5] leading-relaxed mb-4">
-              &quot;Luz de Cristo para el alma y paz para el hogar.&quot;
+              {resolveDictionaryText(dict.Altar, 'mission_body_1', '«Luz de Cristo para el alma y paz para el hogar.»', locale)}
             </p>
 
             <div className="text-sm sm:text-base text-[#4A463F] dark:text-[#D4D4D8] space-y-3 leading-relaxed mb-6 font-sans">
               <p>
-                LumenPax nace como un santuario digital para preservar y avivar la devoción católica en la vida cotidiana.
+                {resolveDictionaryText(dict.Altar, 'mission_body_2', 'LumenPax nace como un santuario digital para preservar y avivar la devoción católica en la vida cotidiana.', locale)}
               </p>
               <p>
-                A través del altar doméstico, el encendido del cirio, la oración guiada del Santo Rosario y la intercesión mutua, buscamos conectar a los fieles en comunión de plegaria permanente.
+                {resolveDictionaryText(dict.Altar, 'mission_body_3', 'A través del altar doméstico, el encendido del cirio, la oración guiada del Santo Rosario y la intercesión mutua, buscamos conectar a los fieles en comunión de plegaria permanente.', locale)}
               </p>
             </div>
 
             <Link
               href={`/${locale}/ajustes`}
-              onClick={() => setMissionOpen(false)}
+              onClick={() => {
+                setNavigatingState(true);
+                setMissionOpen(false);
+              }}
               className="block w-full text-center bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 font-semibold py-3 px-4 rounded-2xl text-sm uppercase tracking-wider mb-3 transition-colors cursor-pointer"
             >
-              • Sostener el Santuario Digital
+              • {dict?.Nav?.custodians || custodyTexts.dualModel.custodio.badge || 'Custodios'}
             </Link>
 
             {/* Acordeón para Parroquias y Sitios Web: Integra el Altar del Día */}
@@ -3873,7 +4060,7 @@ export default function AltarClient({
               onClick={() => setMissionOpen(false)}
               className="w-full bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold py-3.5 px-6 rounded-2xl text-sm uppercase tracking-wider transition-transform active:scale-95 shadow-md cursor-pointer"
             >
-              Cerrar
+              {resolveDictionaryText(dict.Accessibility, 'close_dialog', 'Cerrar', locale)}
             </button>
           </div>
         </div>
@@ -3899,9 +4086,11 @@ export default function AltarClient({
               {custodyTexts.altarModal.title}
             </h3>
 
-            <p className="font-serif text-base sm:text-lg italic text-[#4A463F] dark:text-[#D4D4D8] leading-relaxed mb-6 px-2">
-              &laquo;{custodyTexts.altarModal.message.replace(/^«|»$/g, '')}&raquo;
-            </p>
+            {formatQuotedDevotionalText(custodyTexts.altarModal.message.replace(/^«|»$/g, ''), '«', '»') && (
+              <p className="font-serif text-base sm:text-lg italic text-[#4A463F] dark:text-[#D4D4D8] leading-relaxed mb-6 px-2">
+                {formatQuotedDevotionalText(custodyTexts.altarModal.message.replace(/^«|»$/g, ''), '«', '»')}
+              </p>
+            )}
 
             <button
               onClick={() => {
@@ -4021,6 +4210,7 @@ export default function AltarClient({
         altarName={userName}
         dict={dict.Altar}
         onOpenCircle={() => {
+          setNavigatingState(true);
           setCapillaModalOpen(false);
           router.push(`/${locale}/intercesion?create=circle${activeCandleText ? `&title=${encodeURIComponent(activeCandleText)}` : ''}`);
         }}
@@ -4120,7 +4310,7 @@ export default function AltarClient({
                   type="button"
                   onClick={() => setSettingsMenuOpen(false)}
                   className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
-                  aria-label="Cerrar menú"
+                  aria-label={resolveDictionaryText(dict.Altar, 'close_menu', 'Cerrar menú', locale)}
                 >
                   <X size={16} />
                 </button>

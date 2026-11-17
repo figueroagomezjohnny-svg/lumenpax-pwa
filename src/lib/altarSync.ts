@@ -5,6 +5,46 @@
 
 import { safeGetItem, safeSetItem, safeRemoveItem } from '@/lib/safeStorage';
 import { saveAltarCookie } from '@/lib/altarCookie';
+import { formatSaintPrayer } from '@/lib/saints';
+import { normalizeDevotionalText, resolveLocalizedMap } from '@/lib/devotionalTextResolver';
+
+const PATRON_FALLBACK_TITLES: Record<string, string> = {
+  es: 'Santo Patrono',
+  en: 'Patron Saint',
+  pt: 'Santo Padroeiro',
+  it: 'Santo Patrono',
+  fr: 'Saint Patron',
+  pl: 'Święty Patron',
+  de: 'Schutzpatron',
+  tl: 'Patrong Santo',
+  hr: 'Svetac Zaštitnik',
+  id: 'Santo Pelindung',
+  vi: 'Thánh Bổn Mạng',
+  ko: '수호성인',
+  ml: 'മധ്യസ്ഥ വിശുദ്ധൻ',
+  sw: 'Mtakatifu Msimamizi',
+  ht: 'Sen Patwon',
+  la: 'Sanctus Patronus',
+};
+
+const MARIAN_FALLBACK_TITLES: Record<string, string> = {
+  es: 'Nuestra Señora del Socorro',
+  en: 'Our Lady of Socorro',
+  pt: 'Nossa Senhora do Socorro',
+  it: 'Nostra Signora del Soccorso',
+  fr: 'Notre-Dame du Secours',
+  pl: 'Matka Boża z Socorro',
+  de: 'Unsere Liebe Frau vom Socorro',
+  tl: 'Mahal na Birhen ng Socorro',
+  hr: 'Gospa od Pomoći',
+  id: 'Bunda Maria Penolong',
+  vi: 'Đức Mẹ Phù Hộ',
+  ko: '도움의 성모 마리아',
+  ml: 'സഹായ മാതാവ്',
+  sw: 'Bikira Maria wa Msaada',
+  ht: 'Nòtre-Dam de Sekou',
+  la: 'Sancta Maria de Succursu',
+};
 
 export interface AltarPreferencesPayload {
   altarName?: string | null;
@@ -121,17 +161,19 @@ export function parseSaintStorage(raw: string | null): SaintStorageItem | null {
  * configurados por el usuario en su Altar, cruzándolos con el catálogo cargado.
  */
 export function getActiveAltarDevotions(catalog?: CatalogAltarEntry[], locale: string = 'es'): ActiveAltarDevotions {
-  void locale;
+  const patronFallbackTitle = resolveLocalizedMap(PATRON_FALLBACK_TITLES, locale) || PATRON_FALLBACK_TITLES.es;
+  const marianFallbackTitle = resolveLocalizedMap(MARIAN_FALLBACK_TITLES, locale) || MARIAN_FALLBACK_TITLES.es;
+
   if (typeof window === 'undefined') {
     return {
       patronId: null,
-      patronTitle: 'Santo Patrono',
+      patronTitle: patronFallbackTitle,
       patronImageUrl: null,
-      patronPrayer: null,
+      patronPrayer: formatSaintPrayer(patronFallbackTitle, 'patron', locale),
       marianId: null,
-      marianTitle: 'Nuestra Señora del Socorro',
+      marianTitle: marianFallbackTitle,
       marianImageUrl: null,
-      marianPrayer: null,
+      marianPrayer: formatSaintPrayer(marianFallbackTitle, 'mariana', locale),
     };
   }
 
@@ -168,33 +210,36 @@ export function getActiveAltarDevotions(catalog?: CatalogAltarEntry[], locale: s
         const trans = match.saints_translations?.[0];
         return {
           id: match.id || cleanId || null,
-          title: trans?.title || match.title || item.title || fallbackTitle,
+          title: normalizeDevotionalText(trans?.title) || normalizeDevotionalText(match.title) || normalizeDevotionalText(item.title) || fallbackTitle,
           imageUrl: match.image_url || item.image_url || null,
-          prayer: trans?.prayer || match.prayer || item.prayer || null,
+          prayer: normalizeDevotionalText(trans?.prayer) || normalizeDevotionalText(match.prayer) || normalizeDevotionalText(item.prayer) || null,
         };
       }
     }
 
     return {
       id: item.id || null,
-      title: item.title || fallbackTitle,
+      title: normalizeDevotionalText(item.title) || fallbackTitle,
       imageUrl: item.image_url || null,
-      prayer: item.prayer || null,
+      prayer: normalizeDevotionalText(item.prayer) || null,
     };
   };
 
-  const p = findInCatalog(patronItem, 'Santo Patrono');
-  const m = findInCatalog(marianItem, 'Nuestra Señora del Socorro');
+  const p = findInCatalog(patronItem, patronFallbackTitle);
+  const m = findInCatalog(marianItem, marianFallbackTitle);
+
+  const patronPrayer = p.prayer || formatSaintPrayer(p.title, 'patron', locale);
+  const marianPrayer = m.prayer || formatSaintPrayer(m.title, 'mariana', locale);
 
   return {
     patronId: p.id,
     patronTitle: p.title,
     patronImageUrl: p.imageUrl,
-    patronPrayer: p.prayer,
+    patronPrayer,
     marianId: m.id,
     marianTitle: m.title,
     marianImageUrl: m.imageUrl,
-    marianPrayer: m.prayer,
+    marianPrayer,
   };
 }
 
@@ -326,12 +371,16 @@ export interface RestoredPreferences {
   patron_title?: string | null;
   patronImageUrl?: string | null;
   patron_image_url?: string | null;
+  patronPrayer?: string | null;
+  patron_prayer?: string | null;
   marianAdvocationId?: string | null;
   marian_advocation_id?: string | null;
   marianTitle?: string | null;
   marian_title?: string | null;
   marianImageUrl?: string | null;
   marian_image_url?: string | null;
+  marianPrayer?: string | null;
+  marian_prayer?: string | null;
   devocionarioConfig?: Record<string, Record<string, boolean>> | null;
   morningPrayers?: Record<string, boolean> | null;
   eveningPrayers?: Record<string, boolean> | null;
@@ -381,20 +430,30 @@ export function applyRestoredPreferences(preferences: RestoredPreferences): void
     const patronTitle = preferences.patronTitle || preferences.patron_title || '';
     const patronId = preferences.patronSaintId || preferences.patron_saint_id || null;
     const patronImg = preferences.patronImageUrl || preferences.patron_image_url || null;
-    let restoredPatron: { id: string | null; title: string; image_url: string | null } | null = null;
+    const patronPrefPrayer = normalizeDevotionalText(preferences.patronPrayer || preferences.patron_prayer);
+    let restoredPatron: { id: string | null; title: string; image_url: string | null; prayer?: string | null } | null = null;
 
     if (patronTitle || patronId) {
       const existingPatron = parseSaintStorage(safeGetItem('patron_saint'));
+      const patronMatchesExisting = Boolean(
+        existingPatron &&
+          ((patronId && existingPatron.id === patronId) ||
+            (patronTitle && existingPatron.title?.trim().toLowerCase() === patronTitle.trim().toLowerCase()))
+      );
       const resolvedTitle =
         patronTitle ||
-        (existingPatron && existingPatron.id === patronId ? existingPatron.title || '' : '');
+        (patronMatchesExisting ? existingPatron?.title || '' : '');
       const resolvedImg =
         patronImg ||
-        (existingPatron && existingPatron.id === patronId ? existingPatron.image_url || null : null);
+        (patronMatchesExisting ? existingPatron?.image_url || null : null);
+      const resolvedPrayer =
+        patronPrefPrayer ||
+        (patronMatchesExisting ? normalizeDevotionalText(existingPatron?.prayer) : null);
       restoredPatron = {
         id: patronId,
         title: resolvedTitle,
         image_url: resolvedImg,
+        ...(resolvedPrayer ? { prayer: resolvedPrayer } : {}),
       };
       safeSetItem('patron_saint', JSON.stringify(restoredPatron));
       safeRemoveItem('lumenpax_patron_devotion');
@@ -407,20 +466,30 @@ export function applyRestoredPreferences(preferences: RestoredPreferences): void
     const marianTitle = preferences.marianTitle || preferences.marian_title || '';
     const marianId = preferences.marianAdvocationId || preferences.marian_advocation_id || null;
     const marianImg = preferences.marianImageUrl || preferences.marian_image_url || null;
-    let restoredMarian: { id: string | null; title: string; image_url: string | null } | null = null;
+    const marianPrefPrayer = normalizeDevotionalText(preferences.marianPrayer || preferences.marian_prayer);
+    let restoredMarian: { id: string | null; title: string; image_url: string | null; prayer?: string | null } | null = null;
 
     if (marianTitle || marianId) {
       const existingMarian = parseSaintStorage(safeGetItem('marian_devotion'));
+      const marianMatchesExisting = Boolean(
+        existingMarian &&
+          ((marianId && existingMarian.id === marianId) ||
+            (marianTitle && existingMarian.title?.trim().toLowerCase() === marianTitle.trim().toLowerCase()))
+      );
       const resolvedTitle =
         marianTitle ||
-        (existingMarian && existingMarian.id === marianId ? existingMarian.title || '' : '');
+        (marianMatchesExisting ? existingMarian?.title || '' : '');
       const resolvedImg =
         marianImg ||
-        (existingMarian && existingMarian.id === marianId ? existingMarian.image_url || null : null);
+        (marianMatchesExisting ? existingMarian?.image_url || null : null);
+      const resolvedPrayer =
+        marianPrefPrayer ||
+        (marianMatchesExisting ? normalizeDevotionalText(existingMarian?.prayer) : null);
       restoredMarian = {
         id: marianId,
         title: resolvedTitle,
         image_url: resolvedImg,
+        ...(resolvedPrayer ? { prayer: resolvedPrayer } : {}),
       };
       safeSetItem('marian_devotion', JSON.stringify(restoredMarian));
       safeRemoveItem('lumenpax_marian_devotion');

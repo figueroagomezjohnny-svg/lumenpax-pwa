@@ -65,7 +65,38 @@
     "novena_saint_label": "Mtakatifu au Ibada",
     "novena_mode_label": "Mtindo wa Novena",
     "novena_mode_prayer_only": "Sala ya Novena Pekee",
-    "novena_mode_rosary_plus": "Rozari + Novena"
+    "novena_mode_rosary_plus": "Rozari + Novena",
+    "save_name": "Hifadhi",
+    "cancel": "Ghairi",
+    "close_welcome": "Funga ujumbe wa karibu",
+    "close_notice": "Funga taarifa",
+    "close_menu": "Funga menyu",
+    "change_devotion": "Badilisha ibada",
+    "intention_ready_candle": "Nia iko tayari kwa Mshumaa",
+    "in_communion_with": "katika ushirika na",
+    "create_vertical_image_title": "Tengeneza picha wima ya kushiriki",
+    "search_saint_placeholder": "Tafuta mtakatifu...",
+    "search_marian_placeholder": "Tafuta jina la Bikira Maria...",
+    "no_catalog_results": "Hakuna matokeo yaliyopatikana katika orodha.",
+    "press_choose_custom": "Gusa ili kuchagua kama maalum",
+    "devotions_found_singular": "ibada imepatikana",
+    "devotions_found_plural": "ibada zimepatikana",
+    "lit_candle_intention": "Umewasha mshumaa kwa nia hii",
+    "pray_without_specific_intention": "Sali bila nia maalumu",
+    "entrusted_intention": "Nia iliyokabidhiwa",
+    "personal_petitions_title": "Maombi Yangu Binafsi",
+    "personal_petitions_subtitle": "Binafsi • Zimehifadhiwa kwenye altare yako",
+    "no_petitions_yet": "Bado huna maombi yaliyohifadhiwa. Unapowasha mshumaa au kusali kwa nia, yatahifadhiwa hapa.",
+    "candle_label": "Mshumaa",
+    "rosary_label": "Rosari",
+    "novena_label": "Novena",
+    "extinguished_label": "(Imezimika)",
+    "mission_title": "Utume wa LumenPax",
+    "mission_close_aria": "Funga dirisha la utume",
+    "mission_body_1": "«Mwanga wa Kristo kwa roho na amani kwa nyumba.»",
+    "mission_body_2": "LumenPax ilizaliwa kama patakatifu pa kidijitali ili kuhifadhi na kuwasha upya ibada ya Kikatoliki katika maisha ya kila siku.",
+    "mission_body_3": "Kupitia altare ya nyumbani, kuwasha mshumaa, Rosari Takatifu inayoongozwa na maombezi ya pamoja, tunalenga kuwaunganisha waamini katika ushirika wa kudumu wa sala.",
+    "completed_label": "Imekamilika"
   },
   "Nav": {
     "altar": "Madhabahu",
@@ -144,7 +175,8 @@
     "peace_family": "Familia na Upatanisho",
     "work_needs": "Kazi na Mahitaji",
     "departed": "Pumziko la Milele kwa Marehemu",
-    "special": "Nia Maalum"
+    "special": "Nia Maalum",
+    "vocations": "Miito na Mapadri"
   },
   "Saints": {
     "title": "Kalenda ya Watakatifu",
@@ -200,7 +232,24 @@
     "continue_reading": "Endelea pale ulipoachia",
     "report_saint_fix": "Je, umeona jambo la kurekebisha au mtakatifu msimamizi wa jumuiya yako hayupo? Tujulishe hapa",
     "faq_section_title": "Maswali Yanayoulizwa Mara kwa Mara",
-    "report_mailto_subject": "LumenPax · Marekebisho ya Kalenda ya Watakatifu"
+    "report_mailto_subject": "LumenPax · Marekebisho ya Kalenda ya Watakatifu",
+    "devotion_card": "Kadi ya Ibada",
+    "saints_tab": "Watakatifu",
+    "prayers_and_psalms": "Sala na Zaburi",
+    "saint_singular": "mtakatifu",
+    "saint_plural": "watakatifu",
+    "today_in_church": "Leo katika Kanisa Katoliki",
+    "liturgical_color": "Rangi ya liturujia:",
+    "clear_search": "Futa utafutaji",
+    "search_prayers_placeholder": "Tafuta sala, zaburi au sala fupi...",
+    "liturgical_season_fallback": "Majira ya Liturujia",
+    "pray_full_psalm": "Sali Zaburi yote →",
+    "liturgical_antiphon": "Antifona ya Liturujia",
+    "pause_psalm_audio": "Simamisha sauti ya zaburi",
+    "no_prayer_matches": "Hakuna sala au zaburi zilizopatikana kwa utafutaji huo.",
+    "prayer_formats_title": "Miundo ya Sala Binafsi na Tafakari",
+    "lockscreen_hd": "Mandhari ya Lockscreen HD",
+    "lockscreen_hd_desc": "1080×2400px • Eneo la saa wazi"
   },
   "Custody": {
     "title": "Ulinzi & Uategemezi wa Patakatifu",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Nenda kwenye sala ya leo",
     "evening_card_title": "Kabla ya Kupumzika (Sala ya Usiku)",
     "evening_card_desc": "Uchunguzi mfupi wa dhamiri, shukrani, na kukabidhi siku kwa amani.",
-    "open_night_prayer": "Fungua Sala ya Usiku →"
+    "open_night_prayer": "Fungua Sala ya Usiku →",
+    "novena_completed_today": "✓ Sala ya leo imekamilika • Rudi kesho kwa Siku ya {nextDay} kati ya 9"
   },
   "Devocionario": {
     "morning_title": "Sala ya Asubuhi",
@@ -501,7 +551,8 @@
     "theme_light_title": "Nuru ya Alabasta (Hali ya Mwanga)",
     "theme_dark_title": "Usiku wa Basalt (Hali ya Giza)",
     "switch_to_light": "Badili kwenda hali ya mwanga",
-    "switch_to_dark": "Badili kwenda hali ya giza"
+    "switch_to_dark": "Badili kwenda hali ya giza",
+    "close": "Funga"
   },
   "Search": {
     "searching": "Inatafuta...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Washa Mshumaa wa Sala",
     "orar_rosario": "Rozari Takatifu"
+  },
+  "Novena": {
+    "title": "Novena za Kikatoliki",
+    "subtitle": "Novena za siku tisa zinazoongozwa kwa Bikira Maria na Watakatifu katika LumenPax."
+  },
+  "Pray": {
+    "title": "Rosari Takatifu na Taji la Huruma kwa Sauti",
+    "subtitle": "Sali Rosari Takatifu inayoongozwa na Taji la Huruma ya Mungu bila usumbufu katika LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Kuwa wa kwanza kushiriki nia ya sala kwa ajili ya jumuiya.",
+    "form_category": "Aina ya Ombi",
+    "form_title_optional": "Kichwa kifupi (hiari)",
+    "form_write_petition": "Andika ombi lako la sala...",
+    "form_propose_novena": "Pendekeza Novena ya Jumuiya (siku 9)",
+    "form_publishing": "Inachapisha kwenye altare...",
+    "form_publish_btn": "Chapisha Nia",
+    "novena_9_days_desc": "Muungano wa kiroho wa siku 9 mfululizo katika ushirika na Kanisa.",
+    "dedicate_prayer_desc": "Toa sala au Salamu Maria kwa ajili ya nia hii ya jumuiya.",
+    "novena_9_days_short": "Novena (siku 9)"
+  },
+  "QR": {
+    "generating_qr": "Inatengeneza QR..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Patakatifu pa Kidijitali na Mtandao wa Kimataifa wa Sala za Kikatoliki"
   }
 }

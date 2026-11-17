@@ -12,6 +12,26 @@ import {
   getTodayDateString
 } from '@/lib/PrayerReminders';
 import { useScrollLock } from '@/lib/scrollLock';
+import { resolveDictionaryText } from '@/lib/devotionalTextResolver';
+
+const CLOSE_LABEL_FALLBACKS: Record<string, string> = {
+  es: 'Cerrar',
+  en: 'Close',
+  pt: 'Fechar',
+  it: 'Chiudi',
+  fr: 'Fermer',
+  de: 'Schließen',
+  pl: 'Zamknij',
+  hr: 'Zatvori',
+  tl: 'Isara',
+  id: 'Tutup',
+  vi: 'Đóng',
+  ko: '닫기',
+  ml: 'അടയ്ക്കുക',
+  sw: 'Funga',
+  ht: 'Fèmen',
+  la: 'Claude',
+};
 
 interface ReminderConsentModalProps {
   isOpen: boolean;
@@ -40,10 +60,12 @@ export default function ReminderConsentModal({
   defaultTime,
   totalDays = 9,
   intention,
+  locale = 'es',
   dict,
   onSuccess
 }: ReminderConsentModalProps) {
   const rDict = dict?.Reminders || {};
+  const closeAriaLabel = resolveDictionaryText(dict?.Accessibility, 'close', CLOSE_LABEL_FALLBACKS, locale);
   const [selectedPreset, setSelectedPreset] = useState<'morning' | 'noon' | 'evening' | 'custom'>('evening');
   const [customTime, setCustomTime] = useState<string>(defaultTime || '20:30');
   const [isActivating, setIsActivating] = useState(false);
@@ -156,7 +178,7 @@ export default function ReminderConsentModal({
             type="button"
             onClick={onClose}
             className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
-            aria-label="Cerrar"
+            aria-label={closeAriaLabel}
           >
             <X size={18} />
           </button>

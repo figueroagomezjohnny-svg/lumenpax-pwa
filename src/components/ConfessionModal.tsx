@@ -5,20 +5,42 @@ import { X, Heart, ChevronRight, Flame } from "lucide-react";
 import { getConfessionGuide } from "@/lib/confession";
 import { useScrollLock } from "@/lib/scrollLock";
 import { useLocaleDict } from "@/components/DictionaryProvider";
+import { formatQuotedDevotionalText } from "@/lib/devotionalTextResolver";
+
+export type ConfessionTab = "examination" | "steps" | "contrition";
 
 interface ConfessionModalProps {
   isOpen: boolean;
   onClose: () => void;
   locale: string;
+  initialTab?: ConfessionTab;
+  onTabChange?: (tab: ConfessionTab) => void;
 }
 
-export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionModalProps) {
+export default function ConfessionModal({
+  isOpen,
+  onClose,
+  locale,
+  initialTab,
+  onTabChange,
+}: ConfessionModalProps) {
   useScrollLock(isOpen);
   const { dict } = useLocaleDict();
   const cDict = dict.Confession || {};
   const guide = getConfessionGuide(locale);
-  const [activeTab, setActiveTab] = useState<"examination" | "steps" | "contrition">("examination");
+  const [activeTab, setActiveTab] = useState<ConfessionTab>(initialTab || "examination");
   const [checkedPoints, setCheckedPoints] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (initialTab) {
+      queueMicrotask(() => setActiveTab(initialTab));
+    }
+  }, [initialTab]);
+
+  const handleSelectTab = (tab: ConfessionTab) => {
+    setActiveTab(tab);
+    onTabChange?.(tab);
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -87,7 +109,7 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
           <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
             <button
               type="button"
-              onClick={() => setActiveTab("examination")}
+              onClick={() => handleSelectTab("examination")}
               className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer break-words leading-tight inline-flex items-center justify-center text-center ${
                 activeTab === "examination"
                   ? "bg-[#FDFBF7] dark:bg-[#18181B] text-[#78530D] dark:text-[#E5C158] shadow-sm"
@@ -98,7 +120,7 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab("steps")}
+              onClick={() => handleSelectTab("steps")}
               className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer break-words leading-tight inline-flex items-center justify-center text-center ${
                 activeTab === "steps"
                   ? "bg-[#FDFBF7] dark:bg-[#18181B] text-[#78530D] dark:text-[#E5C158] shadow-sm"
@@ -109,7 +131,7 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
             </button>
             <button
               type="button"
-              onClick={() => setActiveTab("contrition")}
+              onClick={() => handleSelectTab("contrition")}
               className={`py-1.5 px-2 rounded-lg text-xs font-serif font-bold transition-all cursor-pointer break-words leading-tight inline-flex items-center justify-center text-center ${
                 activeTab === "contrition"
                   ? "bg-[#FDFBF7] dark:bg-[#18181B] text-[#78530D] dark:text-[#E5C158] shadow-sm"
@@ -192,7 +214,7 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
               <div className="pt-2">
                 <button
                   type="button"
-                  onClick={() => setActiveTab("contrition")}
+                  onClick={() => handleSelectTab("contrition")}
                   className="w-full py-3.5 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-serif font-semibold text-sm uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
                 >
                   <span>{cDict.pray_contrition_btn || "Orar el Acto de Contrición"}</span>
@@ -237,9 +259,11 @@ export default function ConfessionModal({ isOpen, onClose, locale }: ConfessionM
                   <Flame size={18} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
                   <span>{guide.actOfContritionTitle}</span>
                 </h3>
-                <p className="font-serif italic text-lg leading-relaxed text-[#111113] dark:text-[#F4F4F5] whitespace-pre-line">
-                  «{guide.actOfContrition}»
-                </p>
+                {formatQuotedDevotionalText(guide.actOfContrition) && (
+                  <p className="font-serif italic text-lg leading-relaxed text-[#111113] dark:text-[#F4F4F5] whitespace-pre-line">
+                    {formatQuotedDevotionalText(guide.actOfContrition)}
+                  </p>
+                )}
               </div>
 
               {/* Mensaje pastoral de aliento */}

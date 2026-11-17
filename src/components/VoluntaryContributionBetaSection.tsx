@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   Check,
   ChevronUp,
@@ -36,6 +37,25 @@ interface VoluntaryContributionBetaSectionProps {
 
 type SelectedPlan = "custodio_monthly" | "custodio_annual" | "vigil_kit" | null;
 
+const VALID_PLANS: readonly Exclude<SelectedPlan, null>[] = [
+  "custodio_monthly",
+  "custodio_annual",
+  "vigil_kit",
+];
+
+function parsePlanParam(raw: string | null): SelectedPlan {
+  if (!raw) return null;
+  return (VALID_PLANS as readonly string[]).includes(raw) ? (raw as SelectedPlan) : null;
+}
+
+function CustodyUrlWatcher({ onSync }: { onSync: (params: URLSearchParams) => void }) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    onSync(new URLSearchParams(searchParams.toString()));
+  }, [searchParams, onSync]);
+  return null;
+}
+
 export default function VoluntaryContributionBetaSection({
   locale = "es",
   onJumpToKeyRedemption,
@@ -46,6 +66,64 @@ export default function VoluntaryContributionBetaSection({
   const [isSupportOpen, setIsSupportOpen] = useState(false);
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
   const [selectedPlan, setSelectedPlan] = useState<SelectedPlan>(null);
+
+  const applyUrlParams = useCallback((params: URLSearchParams) => {
+    const custodyParam = params.get("custody");
+    const billingParam = params.get("billing");
+    const planParam = parsePlanParam(params.get("plan"));
+
+    if (billingParam === "annual" || billingParam === "monthly") {
+      setBillingCycle(billingParam);
+    } else if (planParam === "custodio_annual") {
+      setBillingCycle("annual");
+    } else if (planParam === "custodio_monthly") {
+      setBillingCycle("monthly");
+    }
+
+    setSelectedPlan(planParam);
+    setIsSupportOpen(custodyParam === "open" || planParam !== null);
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    queueMicrotask(() => applyUrlParams(new URLSearchParams(window.location.search)));
+    const handlePopState = () => {
+      applyUrlParams(new URLSearchParams(window.location.search));
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [applyUrlParams]);
+
+  const updateCustodyUrl = useCallback(
+    (
+      nextOpen: boolean,
+      nextBilling: "monthly" | "annual",
+      nextPlan: SelectedPlan,
+      push = false
+    ) => {
+      if (typeof window === "undefined") return;
+      const url = new URL(window.location.href);
+      if (nextOpen || nextPlan) {
+        url.searchParams.set("custody", "open");
+        url.searchParams.set("billing", nextBilling);
+      } else {
+        url.searchParams.delete("custody");
+        url.searchParams.delete("billing");
+      }
+      if (nextPlan) {
+        url.searchParams.set("plan", nextPlan);
+      } else {
+        url.searchParams.delete("plan");
+      }
+      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+      if (push) {
+        window.history.pushState(window.history.state, "", nextUrl);
+      } else {
+        window.history.replaceState(window.history.state, "", nextUrl);
+      }
+    },
+    []
+  );
 
   const custodioIcons = [
     Headphones,
@@ -63,16 +141,42 @@ export default function VoluntaryContributionBetaSection({
     Headphones,
   ];
 
+  const handleOpenSupport = () => {
+    setIsSupportOpen(true);
+    updateCustodyUrl(true, billingCycle, selectedPlan, true);
+  };
+
+  const handleCloseSupport = () => {
+    setIsSupportOpen(false);
+    setSelectedPlan(null);
+    updateCustodyUrl(false, billingCycle, null, false);
+  };
+
+  const handleChangeBilling = (nextCycle: "monthly" | "annual") => {
+    setBillingCycle(nextCycle);
+    updateCustodyUrl(isSupportOpen, nextCycle, selectedPlan, false);
+  };
+
   const handleOpenCustodio = () => {
-    setSelectedPlan(billingCycle === "monthly" ? "custodio_monthly" : "custodio_annual");
+    const plan = billingCycle === "monthly" ? "custodio_monthly" : "custodio_annual";
+    setIsSupportOpen(true);
+    setSelectedPlan(plan);
+    updateCustodyUrl(true, billingCycle, plan, true);
   };
 
   const handleOpenVigil = () => {
+    setIsSupportOpen(true);
     setSelectedPlan("vigil_kit");
+    updateCustodyUrl(true, billingCycle, "vigil_kit", true);
+  };
+
+  const handleClosePlanModal = () => {
+    setSelectedPlan(null);
+    updateCustodyUrl(isSupportOpen, billingCycle, null, false);
   };
 
   const handleJumpToKey = () => {
-    setSelectedPlan(null);
+    handleClosePlanModal();
     if (onJumpToKeyRedemption) {
       onJumpToKeyRedemption();
       return;
@@ -90,14 +194,21 @@ export default function VoluntaryContributionBetaSection({
       ? dm.checkout.custodioAnnualSummary
       : dm.checkout.vigilSummary;
 
+  const urlWatcher = (
+    <Suspense fallback={null}>
+      <CustodyUrlWatcher onSync={applyUrlParams} />
+    </Suspense>
+  );
+
   if (!isSupportOpen) {
     return (
       <section className="flex flex-col items-center justify-center py-2">
+        {urlWatcher}
         <button
           type="button"
-          onClick={() => setIsSupportOpen(true)}
+          onClick={handleOpenSupport}
           aria-expanded={false}
-          className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] hover:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37]/15 border border-[#78530D]/40 dark:border-[#D4AF37]/45 text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-sm sm:text-base transition-all active:scale-98 cursor-pointer shadow-xs text-center"
+          className="inline-flex flex-wrap items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-[#F3EFE6] dark:bg-[#18181B] hover:bg-[#D4AF37]/15 dark:hover:bg-[#D4AF37]/15 border border-[#78530D]/40 dark:border-[#D4AF37]/45 text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-sm sm:text-base transition-all active:scale-98 cursor-pointer shadow-xs text-center leading-snug break-words"
         >
           <HeartHandshake size={18} className="shrink-0" />
           <span>{dm.voluntaryGateBtn}</span>
@@ -108,6 +219,7 @@ export default function VoluntaryContributionBetaSection({
 
   return (
     <section className="space-y-6 animate-in fade-in duration-200">
+      {urlWatcher}
       {/* Encabezado del Modelo Dual */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
         <div className="space-y-1.5">
@@ -124,9 +236,9 @@ export default function VoluntaryContributionBetaSection({
         </div>
         <button
           type="button"
-          onClick={() => setIsSupportOpen(false)}
+          onClick={handleCloseSupport}
           aria-expanded={true}
-          className="self-start sm:self-end inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E5DFD3] dark:border-[#3F3F46] bg-[#F3EFE6] dark:bg-[#18181B] hover:border-[#78530D] dark:hover:border-[#D4AF37] text-xs sm:text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors cursor-pointer shrink-0"
+          className="self-start sm:self-end inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E5DFD3] dark:border-[#3F3F46] bg-[#F3EFE6] dark:bg-[#18181B] hover:border-[#78530D] dark:hover:border-[#D4AF37] text-xs sm:text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors cursor-pointer shrink-0 leading-snug"
         >
           <ChevronUp size={15} className="shrink-0" />
           <span>{dm.voluntaryGateHideBtn}</span>
@@ -161,8 +273,8 @@ export default function VoluntaryContributionBetaSection({
               <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#3F3F46]">
                 <button
                   type="button"
-                  onClick={() => setBillingCycle("monthly")}
-                  className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer lining-nums tabular-nums ${
+                  onClick={() => handleChangeBilling("monthly")}
+                  className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer lining-nums tabular-nums leading-snug break-words flex items-center justify-center text-center ${
                     billingCycle === "monthly"
                       ? "bg-[#78530D] dark:bg-[#D4AF37] text-[#FDFBF7] dark:text-[#111113] shadow-xs"
                       : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158]"
@@ -172,8 +284,8 @@ export default function VoluntaryContributionBetaSection({
                 </button>
                 <button
                   type="button"
-                  onClick={() => setBillingCycle("annual")}
-                  className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer lining-nums tabular-nums ${
+                  onClick={() => handleChangeBilling("annual")}
+                  className={`py-2 px-3 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer lining-nums tabular-nums leading-snug break-words flex items-center justify-center text-center ${
                     billingCycle === "annual"
                       ? "bg-[#78530D] dark:bg-[#D4AF37] text-[#FDFBF7] dark:text-[#111113] shadow-xs"
                       : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158]"
@@ -183,7 +295,7 @@ export default function VoluntaryContributionBetaSection({
                 </button>
               </div>
 
-              <div className="flex items-baseline gap-2 pt-1 lining-nums tabular-nums">
+              <div className="flex flex-wrap items-baseline gap-2 pt-1 lining-nums tabular-nums">
                 <span className="font-serif text-3xl sm:text-4xl font-bold text-[#78530D] dark:text-[#E5C158]">
                   {billingCycle === "monthly" ? dm.custodio.monthlyPrice : dm.custodio.annualPrice}
                 </span>
@@ -284,7 +396,7 @@ export default function VoluntaryContributionBetaSection({
       </div>
 
       {/* Modal transparente de resumen de activación y métodos de aporte */}
-      <Dialog open={selectedPlan !== null} onOpenChange={(open) => !open && setSelectedPlan(null)}>
+      <Dialog open={selectedPlan !== null} onOpenChange={(open) => !open && handleClosePlanModal()}>
         <DialogContent className="max-w-lg bg-[#FDFBF7] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#27272A] text-[#111113] dark:text-[#F4F4F5] p-6 sm:p-7 rounded-2xl shadow-2xl">
           <DialogHeader className="text-left space-y-2">
             <div className="inline-flex items-center gap-1.5 text-xs uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 w-fit">
@@ -346,17 +458,17 @@ export default function VoluntaryContributionBetaSection({
               </a>
             </div>
 
-            <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E5DFD3] dark:border-[#27272A]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E5DFD3] dark:border-[#27272A]">
               <Link
-                href={`/${locale}/legales#sostenimiento`}
-                onClick={() => setSelectedPlan(null)}
+                href={`/${locale}/legales?tab=sostenimiento#sostenimiento`}
+                onClick={handleClosePlanModal}
                 className="text-xs sm:text-sm font-semibold text-[#78530D] dark:text-[#E5C158] hover:underline underline-offset-4"
               >
                 {dm.checkout.legalLink}
               </Link>
               <button
                 type="button"
-                onClick={() => setSelectedPlan(null)}
+                onClick={handleClosePlanModal}
                 className="text-xs sm:text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white cursor-pointer px-2 py-1"
               >
                 {dm.checkout.closeBtn}

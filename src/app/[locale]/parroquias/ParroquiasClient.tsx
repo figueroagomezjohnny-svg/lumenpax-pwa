@@ -17,6 +17,8 @@ import {
   ArrowLeft
 } from "lucide-react";
 import LiturgicalQrCode from "@/components/LiturgicalQrCode";
+import { useLocaleDict } from "@/components/DictionaryProvider";
+import { resolveDictionaryText } from "@/lib/devotionalTextResolver";
 
 interface ParroquiasClientProps {
   locale: string;
@@ -592,6 +594,16 @@ const TEXTS: Record<string, I18nParroquias> = {
 export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
   const normLocale = (locale || "es").toLowerCase().slice(0, 2);
   const t = TEXTS[normLocale] || TEXTS.es;
+  const { dict } = useLocaleDict();
+  const sanctuaryTagline = resolveDictionaryText(
+    dict?.Parishes,
+    "digital_sanctuary_tagline",
+    {
+      es: "Santuario Digital y Red Global de Oración Católica",
+      en: "Digital Sanctuary & Global Catholic Prayer Network",
+    },
+    normLocale
+  );
 
   // Estados del generador de cartelera
   const [parishName, setParishName] = useState("Parroquia San Juan Bautista");
@@ -916,8 +928,8 @@ export default function ParroquiasClient({ locale }: ParroquiasClientProps) {
           </div>
 
           {/* Pie Canónico */}
-          <div className="pt-6 border-t border-zinc-300 w-full text-sm text-[#3F3F46] font-sans flex justify-between items-center">
-            <span>Santuario Litúrgico Católico Digital</span>
+          <div className="pt-6 border-t border-zinc-300 w-full text-sm text-[#3F3F46] font-sans flex flex-wrap justify-between items-center gap-2">
+            <span>{sanctuaryTagline}</span>
             <span>www.lumenpax.org</span>
             <span>100% Libre de Publicidad</span>
           </div>

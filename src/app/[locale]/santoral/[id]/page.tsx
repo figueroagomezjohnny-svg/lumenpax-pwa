@@ -13,6 +13,7 @@ import LiturgicalImage from '@/components/LiturgicalImage'
 import { getDictionary } from '../../dictionaries'
 import { buildLocaleAlternates } from '@/i18n'
 import { getSeoPageTexts } from '@/lib/seoPagesI18n'
+import { formatDevotionalExcerpt } from '@/lib/devotionalTextResolver'
 
 export async function generateMetadata({
   params
@@ -78,6 +79,9 @@ export default async function SaintDevotionPage({
   const catLabel = CATEGORY_LABELS[saint.category]?.[locale] || saint.category
   const seoTxt = getSeoPageTexts(locale)
 
+  const bioExcerpt = formatDevotionalExcerpt(saintBiography, 240);
+  const prayerExcerpt = formatDevotionalExcerpt(saintPrayer, 240);
+
   // 3 Preguntas Clave para Motores de Búsqueda y Modelos de Lenguaje (GEO / AEO)
   const faqList = [
     {
@@ -85,7 +89,7 @@ export default async function SaintDevotionPage({
       a: seoTxt.saintFaqA1
         .replace('{title}', saintTitle)
         .replace('{date}', saint.formattedDate || saint.feast_date)
-        .replace('{bio}', saintBiography ? ` ${saintBiography.slice(0, 240)}...` : ''),
+        .replace('{bio}', bioExcerpt ? ` ${bioExcerpt}` : ''),
     },
     {
       q: seoTxt.saintFaqQ2.replace('{title}', saintTitle),
@@ -95,8 +99,8 @@ export default async function SaintDevotionPage({
     },
     {
       q: seoTxt.saintFaqQ3.replace('{title}', saintTitle),
-      a: saintPrayer
-        ? seoTxt.saintFaqA3WithPrayer.replace('{prayer}', saintPrayer.slice(0, 240))
+      a: prayerExcerpt
+        ? seoTxt.saintFaqA3WithPrayer.replace('{prayer}', prayerExcerpt)
         : seoTxt.saintFaqA3Default,
     },
   ];
@@ -164,6 +168,7 @@ export default async function SaintDevotionPage({
             title={saintTitle} 
             category={saint.category} 
             imageUrl={saint.image_url || null}
+            prayer={saintPrayer || null}
             locale={locale} 
             dict={{
               placed_on_altar: sDict.placed_on_altar,

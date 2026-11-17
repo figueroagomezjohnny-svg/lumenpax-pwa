@@ -503,7 +503,8 @@ export async function GET(request: Request) {
       : rawLocaleParam
         ? 'en'
         : 'es';
-    const titleParam = searchParams.get('title') || DEFAULT_CAUSE_TITLES[locale];
+    const rawTitleParam = (searchParams.get('title') || '').trim();
+    const titleParam = rawTitleParam || DEFAULT_CAUSE_TITLES[locale];
     const categoryParam = (searchParams.get('category') || 'world_peace_wisdom').toLowerCase();
     const prayersParam = parseInt(searchParams.get('prayers') || '0', 10);
     const prayersCount = isNaN(prayersParam) || prayersParam < 0 ? 0 : prayersParam;

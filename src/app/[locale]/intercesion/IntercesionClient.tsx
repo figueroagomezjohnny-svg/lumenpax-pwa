@@ -43,6 +43,7 @@ import { useScrollLock } from '@/lib/scrollLock';
 import { triggerTactileFeedback } from '@/lib/haptics';
 import { getClientUserToken } from '@/lib/altarSync';
 import { getIntercesionExtra } from '@/lib/intercesionExtraI18n';
+import { resolveDictionaryText } from '@/lib/devotionalTextResolver';
 import {
   GlobalCauseItem,
   ClosedCircleItem,
@@ -1856,7 +1857,7 @@ const OFFICIAL_GLOBAL_CAUSES_I18N: Record<string, Record<string, { title: string
       description: 'We pray for ceasefires, reconciliation among peoples wounded by hatred, and relief for refugees and orphans.',
     },
     pt: {
-      title: 'Pela paz nas nações em guerra e o consolo das víctimas',
+      title: 'Pela paz nas nações em guerra e o consolo das vítimas',
       description: 'Suplicamos pelo cessar-fogo, reconciliação entre os povos feridos pelo ódio e alívio para os refugiados e órfãos.',
     },
     it: {
@@ -2382,6 +2383,14 @@ const DEVOTIONAL_CONFLICT_I18N: Record<string, DevotionalConflictStrings> = {
   },
 };
 
+type NewModalStep = 'choose' | 'personal_form' | 'circle_form' | 'non_custodian_notice';
+const VALID_NEW_MODAL_STEPS: readonly NewModalStep[] = [
+  'choose',
+  'personal_form',
+  'circle_form',
+  'non_custodian_notice',
+];
+
 export default function IntercesionClient({
   locale,
   dict,
@@ -2406,7 +2415,21 @@ export default function IntercesionClient({
   const accessibilityDict = dict?.Accessibility || {};
   const locFallback = INTERCESSION_FALLBACKS[locale] || INTERCESSION_FALLBACKS.es;
   const conflictTxt = DEVOTIONAL_CONFLICT_I18N[locale] || DEVOTIONAL_CONFLICT_I18N.es;
-  const t = useCallback((key: string, dictVal?: string) => dictVal || locFallback[key] || '', [locFallback]);
+  const t = useCallback(
+    (key: string, dictVal?: string) => {
+      const fallbackText =
+        locFallback[key] ||
+        INTERCESSION_FALLBACKS.en[key] ||
+        key.replace(/_/g, ' ');
+      return resolveDictionaryText(
+        dictVal !== undefined ? { [key]: dictVal } : undefined,
+        key,
+        fallbackText,
+        locale
+      );
+    },
+    [locFallback, locale]
+  );
   const ui = INTERCESSION_UI_STRINGS[locale] || INTERCESSION_UI_STRINGS.es;
 
   // Tab activo: 'global' (Causas del Mundo) o 'personal' (Mis Intenciones & Círculos)
@@ -2529,14 +2552,85 @@ export default function IntercesionClient({
     }
   }, [pendingCommitTarget]);
 
-  // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back en Intercesión)
-  useModalBackNavigation(newModalOpen, () => setNewModalOpen(false), 'intercesion-new-modal');
+  // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back en sub-modales sin URL propia;
+  // newModalOpen y commitmentSheetOpen se sincronizan directamente vía searchParams + popstate)
   useModalBackNavigation(qrModalData.isOpen, () => setQrModalData((prev) => ({ ...prev, isOpen: false })), 'intercesion-qr-modal');
-  useModalBackNavigation(commitmentSheetOpen, () => setCommitmentSheetOpen(false), 'intercesion-commitment-modal');
   useModalBackNavigation(candleConflictOpen, handleReturnToCommitmentSheet, 'intercesion-candle-conflict');
   useModalBackNavigation(rosaryConflictOpen, handleReturnToCommitmentSheet, 'intercesion-rosary-conflict');
   useModalBackNavigation(novenaConflictOpen, handleReturnToCommitmentSheet, 'intercesion-novena-conflict');
   useModalBackNavigation(novenaSetupOpen, handleReturnToCommitmentSheet, 'intercesion-novena-setup');
+
+  const updateIntercesionUrl = useCallback(
+    (updates: Record<string, string | null>, push = false) => {
+      if (typeof window === 'undefined') return;
+      const url = new URL(window.location.href);
+      for (const [key, val] of Object.entries(updates)) {
+        if (val !== null && val !== '') {
+          url.searchParams.set(key, val);
+        } else {
+          url.searchParams.delete(key);
+        }
+      }
+      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+      if (push) {
+        window.history.pushState(window.history.state, '', nextUrl);
+      } else {
+        window.history.replaceState(window.history.state, '', nextUrl);
+      }
+    },
+    []
+  );
+
+  const openCommitmentTarget = useCallback(
+    (target: {
+      id: string;
+      title: string;
+      category: string;
+      description?: string;
+      isCircle?: boolean;
+    }) => {
+      setSelectedTarget(target);
+      setCommitmentSheetOpen(true);
+      updateIntercesionUrl({ cause: target.id }, true);
+    },
+    [updateIntercesionUrl]
+  );
+
+  const closeCommitmentTarget = useCallback(() => {
+    setCommitmentSheetOpen(false);
+    updateIntercesionUrl({ cause: null, id: null, circle: null }, false);
+  }, [updateIntercesionUrl]);
+
+  const openNewModal = useCallback(
+    (step: NewModalStep = 'choose', push = true) => {
+      setNewModalStep(step);
+      setNewModalOpen(true);
+      updateIntercesionUrl({ modal: 'nueva', step }, push);
+    },
+    [updateIntercesionUrl]
+  );
+
+  const changeNewModalStep = useCallback(
+    (step: NewModalStep) => {
+      setNewModalStep(step);
+      updateIntercesionUrl({ modal: 'nueva', step }, false);
+    },
+    [updateIntercesionUrl]
+  );
+
+  const closeNewModal = useCallback(() => {
+    setNewModalOpen(false);
+    updateIntercesionUrl({ modal: null, step: null, create: null, title: null }, false);
+  }, [updateIntercesionUrl]);
+
+  const handleSelectTab = useCallback(
+    (nextTab: 'global' | 'personal', explicitUrlTab?: 'muro' | 'papa' | 'mias' | 'circulos') => {
+      setActiveTab(nextTab);
+      const urlTab = explicitUrlTab || (nextTab === 'global' ? 'papa' : 'mias');
+      updateIntercesionUrl({ tab: urlTab }, true);
+    },
+    [updateIntercesionUrl]
+  );
   useScrollLock(
     newModalOpen ||
       qrModalData.isOpen ||
@@ -2656,8 +2750,34 @@ export default function IntercesionClient({
 
       const urlParams = new URLSearchParams(window.location.search);
 
-      // Si viene viralId o ?circle= o ?id= en la URL, localizar/unir, resaltar y abrir compromiso
-      const targetCircleId = viralId || urlParams.get('circle') || urlParams.get('id');
+      // Sincronizar pestaña inicial (?tab=muro|papa|mias|circulos|global|personal)
+      const initialTabParam = urlParams.get('tab')?.toLowerCase();
+      if (initialTabParam === 'mias' || initialTabParam === 'circulos' || initialTabParam === 'personal') {
+        setActiveTab('personal');
+        if (initialTabParam === 'circulos') {
+          setTimeout(() => {
+            document.getElementById('intercesion-circulos-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 120);
+        }
+      } else if (initialTabParam === 'muro' || initialTabParam === 'papa' || initialTabParam === 'global') {
+        setActiveTab('global');
+      }
+
+      // Sincronizar búsqueda (?q=) y categoría (?cat=)
+      const initialQuery = urlParams.get('q');
+      if (initialQuery !== null) {
+        setIntercessionSearch(initialQuery);
+      }
+      const initialCatParam = urlParams.get('cat');
+      if (initialCatParam) {
+        const resolvedFilterCat = resolveCategoryKey(initialCatParam);
+        if (resolvedFilterCat) {
+          setIntercessionCategory(resolvedFilterCat);
+        }
+      }
+
+      // Si viene viralId o ?cause= / ?circle= / ?id= en la URL, localizar/unir, resaltar y abrir compromiso
+      const targetCircleId = viralId || urlParams.get('cause') || urlParams.get('circle') || urlParams.get('id');
       if (targetCircleId) {
         const openResolvedTarget = (res: {
           id: string;
@@ -2758,9 +2878,11 @@ export default function IntercesionClient({
         }
       }
 
-      // Si viene solicitud de creación de círculo (?create=circle o initialCreateCircle)
+      // Si viene solicitud de creación de círculo (?create=circle) o modal (?modal=nueva&step=...)
       const shouldCreate = initialCreateCircle || urlParams.get('create') === 'circle';
       const urlTitle = initialCircleTitle || urlParams.get('title') || '';
+      const modalParam = urlParams.get('modal');
+      const stepParam = urlParams.get('step');
 
       if (shouldCreate) {
         setActiveTab('personal');
@@ -2770,6 +2892,12 @@ export default function IntercesionClient({
           setCircleDesc(urlTitle);
         }
         setNewModalOpen(true);
+      } else if (modalParam === 'nueva') {
+        const resolvedStep = (VALID_NEW_MODAL_STEPS as readonly string[]).includes(stepParam || '')
+          ? (stepParam as NewModalStep)
+          : 'choose';
+        setNewModalStep(resolvedStep);
+        setNewModalOpen(true);
       }
     });
 
@@ -2777,6 +2905,95 @@ export default function IntercesionClient({
       cancelled = true;
     };
   }, [locale, viralCat, viralId, initialCreateCircle, initialCircleTitle, initialGlobalCauses, resolveCategoryKey]);
+
+  // Sincronización reactiva con popstate (Botón Atrás móvil / navegador sin salir de /intercesion)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const handlePopState = () => {
+      const params = new URLSearchParams(window.location.search);
+
+      const tabParam = params.get('tab')?.toLowerCase();
+      if (tabParam === 'mias' || tabParam === 'circulos' || tabParam === 'personal') {
+        setActiveTab('personal');
+      } else if (tabParam === 'muro' || tabParam === 'papa' || tabParam === 'global' || !tabParam) {
+        if (!params.get('cause') && !params.get('circle') && !params.get('id')) {
+          setActiveTab('global');
+        }
+      }
+
+      setIntercessionSearch(params.get('q') || '');
+      const catParam = params.get('cat');
+      const resolvedCat = catParam ? resolveCategoryKey(catParam) : null;
+      setIntercessionCategory(resolvedCat || 'all');
+
+      const causeId = params.get('cause') || params.get('circle') || params.get('id');
+      if (causeId) {
+        const globalMatch = globalCauses.find((c) => c.id === causeId);
+        if (globalMatch) {
+          const localized = getLocalizedOfficialCause(globalMatch, locale);
+          setSelectedTarget({
+            id: globalMatch.id,
+            title: localized.title,
+            category: globalMatch.category_key,
+            description: localized.description,
+          });
+          setCommitmentSheetOpen(true);
+        } else {
+          const circleMatch = joinedCircles.find((c) => c.id === causeId);
+          if (circleMatch) {
+            setSelectedTarget({
+              id: circleMatch.id,
+              title: circleMatch.title,
+              category: circleMatch.category_key,
+              description: circleMatch.description,
+              isCircle: true,
+            });
+            setCommitmentSheetOpen(true);
+          } else {
+            getIntentionByIdAction(causeId, locale)
+              .then((res) => {
+                if (!res) return;
+                const isCircle = !res.is_global_cause;
+                const localized = isCircle
+                  ? { title: res.title, description: res.description }
+                  : getLocalizedOfficialCause(res, locale);
+                setSelectedTarget({
+                  id: res.id,
+                  title: localized.title,
+                  category: res.category_key,
+                  description: localized.description,
+                  isCircle,
+                });
+                setCommitmentSheetOpen(true);
+              })
+              .catch(() => {});
+          }
+        }
+      } else {
+        setCommitmentSheetOpen(false);
+      }
+
+      const modalParam = params.get('modal');
+      const createParam = params.get('create');
+      const stepParam = params.get('step');
+      if (createParam === 'circle') {
+        setNewModalStep('circle_form');
+        setNewModalOpen(true);
+      } else if (modalParam === 'nueva') {
+        const resolvedStep = (VALID_NEW_MODAL_STEPS as readonly string[]).includes(stepParam || '')
+          ? (stepParam as NewModalStep)
+          : 'choose';
+        setNewModalStep(resolvedStep);
+        setNewModalOpen(true);
+      } else {
+        setNewModalOpen(false);
+      }
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [globalCauses, joinedCircles, locale, resolveCategoryKey]);
 
   // Cargar datos en vivo de los Círculos Cerrados
   useEffect(() => {
@@ -3125,6 +3342,7 @@ export default function IntercesionClient({
     setPersonalText('');
     setNewModalOpen(false);
     setActiveTab('personal');
+    updateIntercesionUrl({ modal: null, step: null, create: null, title: null, tab: 'mias' }, false);
   };
 
   // Crear Círculo Cerrado de Oración (Solo Custodios)
@@ -3202,6 +3420,7 @@ export default function IntercesionClient({
         isCircle: true,
       });
       setCommitmentSheetOpen(true);
+      updateIntercesionUrl({ modal: null, step: null, create: null, title: null, tab: 'circulos', cause: newId }, true);
     } catch (err: unknown) {
       setCircleError(err instanceof Error ? err.message : 'Error inesperado.');
     } finally {
@@ -3450,10 +3669,7 @@ export default function IntercesionClient({
         {/* Botón Principal: Nueva Intención */}
         <button
           type="button"
-          onClick={() => {
-            setNewModalStep('choose');
-            setNewModalOpen(true);
-          }}
+          onClick={() => openNewModal('choose', true)}
           className="self-start sm:self-auto bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-2.5 px-4 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-95 shadow-md inline-flex items-center justify-center text-center gap-2 cursor-pointer shrink-0 max-w-full"
         >
           <Plus size={16} strokeWidth={3} className="shrink-0" aria-hidden="true" />
@@ -3511,7 +3727,7 @@ export default function IntercesionClient({
           type="button"
           role="tab"
           aria-selected={activeTab === 'global'}
-          onClick={() => setActiveTab('global')}
+          onClick={() => handleSelectTab('global', 'papa')}
           className={`min-w-0 pb-3 px-2 text-xs sm:text-sm uppercase tracking-wider font-bold inline-flex flex-wrap items-center justify-center text-center gap-1.5 sm:gap-2 border-b-2 transition-all cursor-pointer ${activeTab === 'global'
               ? 'border-[#78530D] dark:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158]'
               : 'border-transparent text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
@@ -3528,7 +3744,7 @@ export default function IntercesionClient({
           type="button"
           role="tab"
           aria-selected={activeTab === 'personal'}
-          onClick={() => setActiveTab('personal')}
+          onClick={() => handleSelectTab('personal', 'mias')}
           className={`min-w-0 pb-3 px-2 text-xs sm:text-sm uppercase tracking-wider font-bold inline-flex flex-wrap items-center justify-center text-center gap-1.5 sm:gap-2 border-b-2 transition-all cursor-pointer ${activeTab === 'personal'
               ? 'border-[#78530D] dark:border-[#D4AF37] text-[#78530D] dark:text-[#E5C158]'
               : 'border-transparent text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]'
@@ -3559,14 +3775,21 @@ export default function IntercesionClient({
               <input
                 type="text"
                 value={intercessionSearch}
-                onChange={(e) => setIntercessionSearch(e.target.value)}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setIntercessionSearch(val);
+                  updateIntercesionUrl({ q: val.trim() ? val : null }, false);
+                }}
                 placeholder={SEARCH_PLACEHOLDER[locale] || SEARCH_PLACEHOLDER.es}
                 className="w-full bg-[#EAE4D7] dark:bg-[#1E1E22] text-[#1C1917] dark:text-[#F4F4F5] text-sm border border-[#E5DFD3] dark:border-[#3F3F46] rounded-xl pl-10 pr-10 py-2.5 outline-none focus:border-[#78530D] dark:focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20 transition-all placeholder:text-[#52525B] dark:placeholder:text-[#D4D4D8] font-sans"
               />
               {intercessionSearch && (
                 <button
                   type="button"
-                  onClick={() => setIntercessionSearch('')}
+                  onClick={() => {
+                    setIntercessionSearch('');
+                    updateIntercesionUrl({ q: null }, false);
+                  }}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white p-1 rounded-md transition-colors cursor-pointer"
                   aria-label={CLEAR_SEARCH_LABEL[locale] || CLEAR_SEARCH_LABEL.es}
                 >
@@ -3580,7 +3803,10 @@ export default function IntercesionClient({
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs sm:text-sm">
                 <button
                   type="button"
-                  onClick={() => setIntercessionCategory('all')}
+                  onClick={() => {
+                    setIntercessionCategory('all');
+                    updateIntercesionUrl({ cat: null }, false);
+                  }}
                   className={`px-3 py-1.5 rounded-full font-medium transition-all shrink-0 cursor-pointer inline-flex items-center justify-center text-center ${
                     intercessionCategory === 'all'
                       ? 'bg-[#D4AF37] text-[#111113] font-semibold shadow-sm'
@@ -3596,7 +3822,10 @@ export default function IntercesionClient({
                     <button
                       key={catKey}
                       type="button"
-                      onClick={() => setIntercessionCategory(catKey)}
+                      onClick={() => {
+                        setIntercessionCategory(catKey);
+                        updateIntercesionUrl({ cat: catKey }, false);
+                      }}
                       className={`px-3 py-1.5 rounded-full font-medium transition-all shrink-0 cursor-pointer inline-flex items-center justify-center text-center ${
                         isSelected
                           ? 'bg-[#D4AF37] text-[#111113] font-semibold shadow-sm'
@@ -3617,6 +3846,7 @@ export default function IntercesionClient({
               onClear={() => {
                 setIntercessionSearch('');
                 setIntercessionCategory('all');
+                updateIntercesionUrl({ q: null, cat: null }, false);
               }}
               labelSingular={CAUSES_SEARCH_SINGULAR[locale] || CAUSES_SEARCH_SINGULAR.es}
               labelPlural={CAUSES_SEARCH_PLURAL[locale] || CAUSES_SEARCH_PLURAL.es}
@@ -3633,7 +3863,11 @@ export default function IntercesionClient({
               </p>
               <button
                 type="button"
-                onClick={() => { setIntercessionSearch(''); setIntercessionCategory('all'); }}
+                onClick={() => {
+                  setIntercessionSearch('');
+                  setIntercessionCategory('all');
+                  updateIntercesionUrl({ q: null, cat: null }, false);
+                }}
                 className="px-4 py-2 rounded-xl text-sm font-semibold uppercase tracking-wider bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[#3F3F46] dark:text-[#E4E4E7] border border-black/10 dark:border-white/15 transition-colors cursor-pointer"
               >
                 {CLEAR_SEARCH_LABEL[locale] || CLEAR_SEARCH_LABEL.es}
@@ -3691,15 +3925,14 @@ export default function IntercesionClient({
                     <div className="mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#3F3F46]/40 space-y-2">
                       <button
                         type="button"
-                        onClick={() => {
-                          setSelectedTarget({
+                        onClick={() =>
+                          openCommitmentTarget({
                             id: cause.id,
                             title: localized.title,
                             category: cause.category_key,
                             description: localized.description,
-                          });
-                          setCommitmentSheetOpen(true);
-                        }}
+                          })
+                        }
                         className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-2.5 px-3 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-98 shadow-sm inline-flex items-center justify-center text-center gap-2 cursor-pointer"
                       >
                         <Flame size={15} className="shrink-0 text-[#111113]" />
@@ -3749,7 +3982,7 @@ export default function IntercesionClient({
       {activeTab === 'personal' && (
         <div className="space-y-8">
           {/* SECCIÓN A: INTENCIONES PERSONALES (En mi Altar - localStorage) */}
-          <section className="space-y-4">
+          <section id="intercesion-mias-section" className="space-y-4">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="font-serif text-xl font-bold text-[#111113] dark:text-[#F4F4F5] flex items-center gap-2">
@@ -3767,10 +4000,7 @@ export default function IntercesionClient({
                 <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">{commDict.no_personal_intentions}</p>
                 <button
                   type="button"
-                  onClick={() => {
-                    setNewModalStep('personal_form');
-                    setNewModalOpen(true);
-                  }}
+                  onClick={() => openNewModal('personal_form', true)}
                   className="text-sm text-[#78530D] dark:text-[#E5C158] font-bold uppercase tracking-wider hover:underline inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Plus size={14} className="shrink-0" />
@@ -3863,7 +4093,7 @@ export default function IntercesionClient({
           </section>
 
           {/* SECCIÓN B: CÍRCULOS CERRADOS DE ORACIÓN (Custodios & Invitaciones) */}
-          <section className="space-y-4 pt-2 border-t border-[#E5DFD3] dark:border-[#27272A]">
+          <section id="intercesion-circulos-section" className="space-y-4 pt-2 border-t border-[#E5DFD3] dark:border-[#27272A]">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
                 <h2 className="font-serif text-xl font-bold text-[#111113] dark:text-[#F4F4F5] flex items-center gap-2">
@@ -3878,10 +4108,7 @@ export default function IntercesionClient({
               {isCustodio && joinedCircles.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => {
-                    setNewModalStep('circle_form');
-                    setNewModalOpen(true);
-                  }}
+                  onClick={() => openNewModal('circle_form', true)}
                   className="bg-[#EAE4D7] dark:bg-[#27272A] hover:bg-[#DDD6C8] dark:hover:bg-[#323238] border border-[#78530D]/40 dark:border-[#D4AF37]/40 text-[#78530D] dark:text-[#E5C158] font-bold text-sm uppercase tracking-wider py-1.5 px-3 rounded-lg inline-flex items-center justify-center text-center gap-2 cursor-pointer"
                 >
                   <Plus size={14} className="shrink-0" />
@@ -3898,10 +4125,7 @@ export default function IntercesionClient({
                 {isCustodio ? (
                   <button
                     type="button"
-                    onClick={() => {
-                      setNewModalStep('circle_form');
-                      setNewModalOpen(true);
-                    }}
+                    onClick={() => openNewModal('circle_form', true)}
                     className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-2.5 px-4 rounded-xl text-sm uppercase tracking-wider transition-all cursor-pointer inline-flex items-center justify-center text-center gap-2"
                   >
                     <Plus size={14} strokeWidth={3} className="shrink-0" />
@@ -4006,16 +4230,15 @@ export default function IntercesionClient({
                       <div className="mt-4 pt-3 border-t border-[#E5DFD3] dark:border-[#3F3F46]/40 space-y-2">
                         <button
                           type="button"
-                          onClick={() => {
-                            setSelectedTarget({
+                          onClick={() =>
+                            openCommitmentTarget({
                               id: circle.id,
                               title: circle.title,
                               category: circle.category_key,
                               description: circle.description,
                               isCircle: true,
-                            });
-                            setCommitmentSheetOpen(true);
-                          }}
+                            })
+                          }
                           className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-2.5 px-3 rounded-xl text-sm uppercase tracking-wider transition-all active:scale-98 shadow-sm inline-flex items-center justify-center text-center gap-2 cursor-pointer"
                         >
                           <Flame size={15} className="shrink-0 text-[#111113]" />
@@ -4102,7 +4325,7 @@ export default function IntercesionClient({
                   </div>
                   <button
                     type="button"
-                    onClick={() => setNewModalOpen(false)}
+                    onClick={closeNewModal}
                     className="shrink-0 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
                     aria-label={accessibilityDict.close_dialog || 'Cerrar'}
                   >
@@ -4117,7 +4340,7 @@ export default function IntercesionClient({
                   {/* Opción A: Intención Personal */}
                   <button
                     type="button"
-                    onClick={() => setNewModalStep('personal_form')}
+                    onClick={() => changeNewModalStep('personal_form')}
                     className="text-left bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#EAE4D7] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-[#3F3F46] hover:border-[#78530D] dark:hover:border-[#D4AF37]/50 rounded-xl p-4 transition-all space-y-1.5 cursor-pointer group"
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -4139,9 +4362,9 @@ export default function IntercesionClient({
                     type="button"
                     onClick={() => {
                       if (isCustodio) {
-                        setNewModalStep('circle_form');
+                        changeNewModalStep('circle_form');
                       } else {
-                        setNewModalStep('non_custodian_notice');
+                        changeNewModalStep('non_custodian_notice');
                       }
                     }}
                     className="text-left bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#EAE4D7] dark:hover:bg-[#323238] border-2 border-[#78530D]/40 dark:border-[#D4AF37]/50 hover:border-[#78530D] dark:hover:border-[#D4AF37] rounded-xl p-4 transition-all space-y-1.5 cursor-pointer group relative shadow-sm"
@@ -4170,7 +4393,7 @@ export default function IntercesionClient({
                   <div className="min-w-0">
                     <button
                       type="button"
-                      onClick={() => setNewModalStep('choose')}
+                      onClick={() => changeNewModalStep('choose')}
                       className="text-sm text-[#78530D] dark:text-[#E5C158] hover:underline mb-1 inline-flex items-center gap-1 cursor-pointer"
                     >
                       {ui.back_btn}
@@ -4181,7 +4404,7 @@ export default function IntercesionClient({
                   </div>
                   <button
                     type="button"
-                    onClick={() => setNewModalOpen(false)}
+                    onClick={closeNewModal}
                     className="shrink-0 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
                     aria-label={accessibilityDict.close_dialog || 'Cerrar'}
                   >
@@ -4244,7 +4467,7 @@ export default function IntercesionClient({
                   <div className="min-w-0">
                     <button
                       type="button"
-                      onClick={() => setNewModalStep('choose')}
+                      onClick={() => changeNewModalStep('choose')}
                       className="text-sm text-[#78530D] dark:text-[#E5C158] hover:underline mb-1 inline-flex items-center gap-1 cursor-pointer"
                     >
                       {ui.back_btn}
@@ -4256,7 +4479,7 @@ export default function IntercesionClient({
                   </div>
                   <button
                     type="button"
-                    onClick={() => setNewModalOpen(false)}
+                    onClick={closeNewModal}
                     className="shrink-0 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
                     aria-label={accessibilityDict.close_dialog || 'Cerrar'}
                   >
@@ -4365,7 +4588,7 @@ export default function IntercesionClient({
                   </div>
                   <button
                     type="button"
-                    onClick={() => setNewModalOpen(false)}
+                    onClick={closeNewModal}
                     className="shrink-0 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
                     aria-label={accessibilityDict.close_dialog || 'Cerrar'}
                   >
@@ -4380,7 +4603,7 @@ export default function IntercesionClient({
                 <div className="pt-2 flex flex-col gap-2.5">
                   <button
                     type="button"
-                    onClick={() => setNewModalStep('circle_form')}
+                    onClick={() => changeNewModalStep('circle_form')}
                     className="w-full bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] font-bold py-3 px-4 rounded-xl text-sm uppercase tracking-wider text-center transition-all active:scale-98 shadow-md inline-flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <Flame size={15} className="shrink-0" />
@@ -4397,7 +4620,7 @@ export default function IntercesionClient({
 
                   <button
                     type="button"
-                    onClick={() => setNewModalStep('personal_form')}
+                    onClick={() => changeNewModalStep('personal_form')}
                     className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white underline pt-1 text-center cursor-pointer"
                   >
                     {ui.continue_personal_btn}
@@ -4414,13 +4637,13 @@ export default function IntercesionClient({
         <div className="fixed inset-0 z-[130] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-[#FDFBF7] dark:bg-[#18181B] text-[#1C1917] dark:text-[#F4F4F5] border border-[#E5DFD3] dark:border-[#27272A] w-full max-w-md md:max-w-lg rounded-t-3xl md:rounded-2xl p-6 sm:p-7 relative shadow-2xl space-y-5 animate-in slide-in-from-bottom-6 duration-200 max-h-[92vh] overflow-y-auto">
             <div className="flex items-center justify-between gap-3 w-full mb-4">
-              <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5 min-w-0">
+              <span className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5 min-w-0 flex-wrap">
                 <Flame size={13} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
-                <span className="truncate">{categoryLabels[selectedTarget.category] || ui.prayer_intention}</span>
+                <span className="break-words leading-snug">{categoryLabels[selectedTarget.category] || ui.prayer_intention}</span>
               </span>
               <button
                 type="button"
-                onClick={() => setCommitmentSheetOpen(false)}
+                onClick={closeCommitmentTarget}
                 className="shrink-0 w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 hover:bg-black/20 dark:hover:bg-white/20 text-[#1C1917] dark:text-[#F4F4F5] border border-black/10 dark:border-white/10 flex items-center justify-center transition-colors cursor-pointer"
                 aria-label={accessibilityDict.close_dialog || 'Cerrar'}
               >
@@ -4432,9 +4655,9 @@ export default function IntercesionClient({
               <h3 className="font-serif text-2xl font-bold text-[#111113] dark:text-[#F4F4F5] leading-snug break-words">
                 {selectedTarget.title}
               </h3>
-              {selectedTarget.description && (
+              {Boolean(selectedTarget.description && selectedTarget.description.trim()) && (
                 <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed italic font-serif break-words">
-                  &quot;{selectedTarget.description}&quot;
+                  &quot;{selectedTarget.description?.trim()}&quot;
                 </p>
               )}
             </div>

@@ -107,9 +107,9 @@ export default function LiturgicalQrModal({
       <div className="relative z-10 w-full max-w-sm sm:max-w-md bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5 text-center animate-in zoom-in-95 duration-200">
         {/* Cabecera */}
         <div className="flex items-center justify-between gap-3 w-full mb-4 pb-3 border-b border-[#D6CFC2] dark:border-[#D4AF37]/20">
-          <span className="text-xs uppercase font-mono font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center gap-1.5 min-w-0">
+          <span className="text-xs uppercase font-mono font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center gap-1.5 min-w-0 flex-wrap">
             <QrIcon size={12} className="shrink-0" />
-            <span className="truncate">{resolvedBadge}</span>
+            <span className="break-words leading-snug">{resolvedBadge}</span>
           </span>
 
           <button
@@ -151,7 +151,7 @@ export default function LiturgicalQrModal({
 
         {/* Enlace en texto y botón copiar */}
         <div className="p-2.5 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 text-[#111113] dark:text-[#F4F4F5] flex items-center justify-between gap-2 text-left">
-          <span className="text-xs font-mono text-[#111113] dark:text-[#F4F4F5] truncate min-w-0 flex-1">
+          <span className="text-xs font-mono text-[#111113] dark:text-[#F4F4F5] break-all leading-snug min-w-0 flex-1">
             {url}
           </span>
           <button

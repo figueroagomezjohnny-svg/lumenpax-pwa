@@ -65,7 +65,38 @@
     "novena_saint_label": "Orang Kudus atau Devosi",
     "novena_mode_label": "Mode Novena",
     "novena_mode_prayer_only": "Hanya Doa Novena",
-    "novena_mode_rosary_plus": "Rosario + Novena"
+    "novena_mode_rosary_plus": "Rosario + Novena",
+    "save_name": "Simpan",
+    "cancel": "Batal",
+    "close_welcome": "Tutup sambutan",
+    "close_notice": "Tutup pemberitahuan",
+    "close_menu": "Tutup menu",
+    "change_devotion": "Ubah devosi",
+    "intention_ready_candle": "Intensi siap untuk Lilin",
+    "in_communion_with": "dalam persekutuan dengan",
+    "create_vertical_image_title": "Buat gambar vertikal untuk dibagikan",
+    "search_saint_placeholder": "Cari santo atau santa...",
+    "search_marian_placeholder": "Cari gelar Maria...",
+    "no_catalog_results": "Tidak ada hasil yang ditemukan dalam katalog.",
+    "press_choose_custom": "Ketuk untuk memilih sebagai kustom",
+    "devotions_found_singular": "devosi ditemukan",
+    "devotions_found_plural": "devosi ditemukan",
+    "lit_candle_intention": "Anda menyalakan lilin untuk intensi ini",
+    "pray_without_specific_intention": "Berdoa tanpa intensi khusus",
+    "entrusted_intention": "Intensi yang dipercayakan",
+    "personal_petitions_title": "Permohonan Pribadi Saya",
+    "personal_petitions_subtitle": "Pribadi • Tersimpan di altar pribadi Anda",
+    "no_petitions_yet": "Anda belum memiliki permohonan yang tercatat. Saat menyalakan lilin atau berdoa dengan intensi, permohonan akan tersimpan di sini.",
+    "candle_label": "Lilin",
+    "rosary_label": "Rosario",
+    "novena_label": "Novena",
+    "extinguished_label": "(Padam)",
+    "mission_title": "Misi LumenPax",
+    "mission_close_aria": "Tutup jendela misi",
+    "mission_body_1": "«Terang Kristus bagi jiwa dan damai bagi rumah tangga.»",
+    "mission_body_2": "LumenPax hadir sebagai tempat kudus digital untuk menjaga dan menyalakan kembali devosi Katolik dalam hidup sehari-hari.",
+    "mission_body_3": "Melalui altar keluarga, penyalaan lilin, doa Rosario Suci terbimbing, dan saling mendoakan, kami ingin mempersatukan umat beriman dalam persekutuan doa yang lestari.",
+    "completed_label": "Selesai"
   },
   "Nav": {
     "altar": "Altar",
@@ -144,7 +175,8 @@
     "peace_family": "Kedamaian Keluarga dan Rekonsiliasi",
     "work_needs": "Pekerjaan dan Kebutuhan Hidup",
     "departed": "Istirahat Kekal bagi Jiwa-jiwa",
-    "special": "Intensi Khusus"
+    "special": "Intensi Khusus",
+    "vocations": "Panggilan & Para Imam"
   },
   "Saints": {
     "title": "Kalender Para Kudus",
@@ -200,7 +232,24 @@
     "continue_reading": "Lanjutkan dari terakhir dibaca",
     "report_saint_fix": "Ada detail yang perlu diperbaiki atau pelindung komunitas Anda belum ada? Beritahu kami di sini",
     "faq_section_title": "Pertanyaan Umum & Jawaban Kanonik",
-    "report_mailto_subject": "LumenPax · Koreksi Kalender Santo"
+    "report_mailto_subject": "LumenPax · Koreksi Kalender Santo",
+    "devotion_card": "Kartu Devosi",
+    "saints_tab": "Para Kudus",
+    "prayers_and_psalms": "Doa & Mazmur",
+    "saint_singular": "kudus",
+    "saint_plural": "para kudus",
+    "today_in_church": "Hari ini dalam Gereja Katolik",
+    "liturgical_color": "Warna liturgi:",
+    "clear_search": "Hapus pencarian",
+    "search_prayers_placeholder": "Cari doa, mazmur, atau doa singkat...",
+    "liturgical_season_fallback": "Masa Liturgi",
+    "pray_full_psalm": "Doakan Mazmur lengkap →",
+    "liturgical_antiphon": "Antifon Liturgi",
+    "pause_psalm_audio": "Jeda audio mazmur",
+    "no_prayer_matches": "Tidak ada doa atau mazmur yang cocok dengan pencarian tersebut.",
+    "prayer_formats_title": "Format Doa & Kontemplasi Pribadi",
+    "lockscreen_hd": "Wallpaper Layar Kunci HD",
+    "lockscreen_hd_desc": "1080×2400px • Area jam bebas"
   },
   "Custody": {
     "title": "Penjagaan & Dukungan Tempat Suci",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Buka doa hari ini",
     "evening_card_title": "Sebelum Tidur (Doa Malam)",
     "evening_card_desc": "Pemeriksaan batin singkat, syukur, dan penyerahan hari yang tenang.",
-    "open_night_prayer": "Buka Doa Malam →"
+    "open_night_prayer": "Buka Doa Malam →",
+    "novena_completed_today": "✓ Doa hari ini selesai • Kembali besok untuk Hari {nextDay} dari 9"
   },
   "Devocionario": {
     "morning_title": "Doa Pagi",
@@ -501,7 +551,8 @@
     "theme_light_title": "Cahaya Pualam (Mode Terang)",
     "theme_dark_title": "Malam Basal (Mode Gelap)",
     "switch_to_light": "Ubah ke mode terang",
-    "switch_to_dark": "Ubah ke mode gelap"
+    "switch_to_dark": "Ubah ke mode gelap",
+    "close": "Tutup"
   },
   "Search": {
     "searching": "Mencari...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Nyalakan Lilin Doa",
     "orar_rosario": "Rosario Suci"
+  },
+  "Novena": {
+    "title": "Novena Katolik",
+    "subtitle": "Novena sembilan hari terbimbing kepada Bunda Maria dan Para Kudus di LumenPax."
+  },
+  "Pray": {
+    "title": "Rosario Suci & Koronka dalam Audio",
+    "subtitle": "Doakan Rosario Suci terbimbing dan Koronka Kerahiman Ilahi tanpa gangguan di LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Jadilah yang pertama membagikan intensi untuk komunitas.",
+    "form_category": "Kategori Permohonan",
+    "form_title_optional": "Judul singkat (opsional)",
+    "form_write_petition": "Tulis permohonan doa Anda...",
+    "form_propose_novena": "Usulkan Novena Komunitas (9 hari)",
+    "form_publishing": "Menerbitkan ke altar...",
+    "form_publish_btn": "Terbitkan Intensi",
+    "novena_9_days_desc": "Persatuan rohani selama 9 hari berturut-turut dalam persekutuan dengan Gereja.",
+    "dedicate_prayer_desc": "Persembahkan satu doa atau Salam Maria untuk intensi komunitas ini.",
+    "novena_9_days_short": "Novena (9 hari)"
+  },
+  "QR": {
+    "generating_qr": "Membuat QR..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Tempat Kudus Digital & Jaringan Doa Katolik Global"
   }
 }

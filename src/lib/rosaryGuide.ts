@@ -28,6 +28,7 @@ export const GUIDE_BUTTON_LABELS: Record<string, string> = {
   ml: "വഴികാട്ടി",
   sw: "Mwongozo",
   ht: "Gid",
+  la: "Dux",
 };
 
 export const ROSARY_ANATOMY_GUIDE: Record<string, RosaryGuideData> = {
@@ -495,6 +496,37 @@ export const ROSARY_ANATOMY_GUIDE: Record<string, RosaryGuideData> = {
         prayers: "Salye Rèn nan + Litani + Siy Lakwa"
       }
     ]
+  },
+  la: {
+    title: "Structura Sanctissimi Rosarii",
+    subtitle: "Dux gradatim ad Mysteria Christi cum Maria oranda et contemplanda",
+    close: "Intellexi, incipe orare",
+    steps: [
+      {
+        step: 1,
+        title: "Initium et Professio Fidei",
+        desc: "Tene Crucifixum reverenter, signa te Signo Crucis et recita Symbolum Apostolorum. Deinde dic unum Pater Noster, tres Ave Maria pro augmento Fidei, Spei et Caritatis, ac Gloria Patri.",
+        prayers: "Signum Crucis + Credo + 1 Pater Noster + 3 Ave Maria + Gloria Patri"
+      },
+      {
+        step: 2,
+        title: "Annuntiatio Mysterii",
+        desc: "Ante unamquamque decadem annuntia Mysterium diei (Gaudii, Lucis, Doloris vel Gloriae) eiusque fructum spiritualem, intentionem cordis tui Deo offerens.",
+        prayers: "1 Mysterium Evangelii + Oblatio"
+      },
+      {
+        step: 3,
+        title: "Decas Contemplativa",
+        desc: "In grano maiore recita Pater Noster; in decem granis minoribus recita decem Ave Maria scaenam evangelicam meditando. Conclude cum Gloria Patri et Oratione Fatimae.",
+        prayers: "1 Pater Noster + 10 Ave Maria + Gloria Patri + Oratio Fatimae"
+      },
+      {
+        step: 4,
+        title: "Corona et Salve Regina",
+        desc: "Post quinque decades (quinquaginta Ave Maria), corona orationem tuam per Salve Regina et Litanias Lauretanas, vitam tuam materno tutelae Virginis Mariae committens.",
+        prayers: "Salve Regina + Litaniae + Signum Crucis"
+      }
+    ]
   }
 };
 
@@ -515,7 +547,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "루카 1,38: «보십시오, 저는 주님의 종입니다. 말씀하신 대로 저에게 이루어지기를 바랍니다». 마리아는 침묵과 겸손으로 아버지의 뜻을 받아들입니다.",
       ml: "ലൂക്കാ 1:38: «ഇതാ കർത്താവിന്റെ ദാസി; നിന്റെ വാക്ക് എന്നിൽ നിറവേറട്ടെ». മറിയം എളിമയോടെ ദൈവഹിതം സ്വീകരിക്കുന്നു.",
       sw: "Lk 1:38: «Tazama, mimi ni mjakazi wa Bwana; na iwe kwangu kama ulivyosema». Maria anapokea mapenzi ya Baba kwa unyenyekevu.",
-      ht: "Lik 1:38: «Men sèvant Granmèt la; se pou sa fèt pou mwen jan ou di a». Mari aksepte volonte Papa a ak imilite."
+      ht: "Lik 1:38: «Men sèvant Granmèt la; se pou sa fèt pou mwen jan ou di a». Mari aksepte volonte Papa a ak imilite.",
+      la: "Lc 1, 38: «Ecce ancilla Domini; fiat mihi secundum verbum tuum». Maria voluntatem Patris in silentio et humilitate suscipit."
     },
     {
       es: "Lc 1, 41: «Al oír Isabel el saludo de María, la criatura saltó en su vientre». La caridad fraterna sale con prontitud al encuentro del prójimo.",
@@ -532,7 +565,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "루카 1,41: «엘리사벳이 마리아의 인사말을 들었을 때 그 태아 안에서 아기가 뛰놀았다». 사랑은 서둘러 이웃을 섬기러 갑니다.",
       ml: "ലൂക്കാ 1:41: «മറിയത്തിന്റെ അഭിവാദനം കേട്ടപ്പോൾ എലിസബത്തിന്റെ ഉദരത്തിലെ ശിശു കുതിച്ചുചാടി». പരസ്നേഹം ശുശ്രൂഷയ്ക്കായി വേഗത്തിൽ പുറപ്പെടുന്നു.",
       sw: "Lk 1:41: «Elisabeti aliposikia salamu ya Maria, mtoto aliruka tumboni mwake». Upendo wa kindugu unaharakisha kumhudumia jirani.",
-      ht: "Lik 1:41: «Lè Elizabèt tande Mari salye l, ti bebe a sote nan vant li». Charite frè ak sè kouri al ede moun ki nan bezwen."
+      ht: "Lik 1:41: «Lè Elizabèt tande Mari salye l, ti bebe a sote nan vant li». Charite frè ak sè kouri al ede moun ki nan bezwen.",
+      la: "Lc 1, 41: «Ut audivit salutationem Mariae Elisabeth, exsultavit infans in utero eius». Caritas fraterna cum festinatione ad proximum ministrandum properat."
     },
     {
       es: "Lc 2, 7: «Lo envolvió en pañales y lo acostó en un pesebre». Dios se despoja de su gloria terrenal para nacer en la pobreza de nuestro corazón.",
@@ -549,7 +583,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "루카 2,7: «아기를 포대기에 싸서 구유에 뉘었다». 하느님께서는 우리 마음에 은총을 채우시려고 가난을 택하십니다.",
       ml: "ലൂക്കാ 2:7: «അവൾ ശിശുവിനെ പിള്ളത്തുണിയിൽ പൊതിഞ്ഞ് പുൽത്തൊട്ടിയിൽ കിടത്തി». നമ്മെ കൃപയാൽ സമ്പന്നരാക്കാൻ ദൈവം ദാരിദ്ര്യം തിരഞ്ഞെടുക്കുന്നു.",
       sw: "Lk 2:7: «Akamvika nguo za kitoto, akamlaza horini». Mungu anashiriki umaskini ili atutajirishe kwa neema yake.",
-      ht: "Lik 2:7: «Li vlope l nan twal, li mete l kouche nan yon manjwa». Bondye vin pòv pou l ka ranpli kè nou ak gras li."
+      ht: "Lik 2:7: «Li vlope l nan twal, li mete l kouche nan yon manjwa». Bondye vin pòv pou l ka ranpli kè nou ak gras li.",
+      la: "Lc 2, 7: «Pannis eum involvit et reclinavit eum in praesepio». Deus paupertatem eligit ut nos gratia sua ditemus."
     },
     {
       es: "Lc 2, 22: «Llevaron a Jesús a Jerusalén para presentarlo al Señor». Consagración, obediencia filial y pureza de vida ofrecida al Padre.",
@@ -566,7 +601,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "루카 2,22: «예수님을 주님께 바치려고 예루살렘으로 데리고 올라갔다». 온전한 봉헌과 자녀다운 순명, 마음의 순결을 바칩니다.",
       ml: "ലൂക്കാ 2:22: «കർത്താവിന് സമർപ്പിക്കാനായി അവർ യേശുവിനെ ജറുസലേമിലേക്ക് കൊണ്ടുപോയി». പൂർണ്ണ സമർപ്പണവും അനുസരണയും ഹൃദയശുദ്ധിയും.",
       sw: "Lk 2:22: «Wakamleta Yesu Yerusalemu ili wamweke wakfu kwa Bwana». Kujitoa kikamilifu, utii wa mwana, na usafi wa moyo.",
-      ht: "Lik 2:22: «Yo mennen Jezi Jerizalèm pou prezante l bay Granmèt la». Konsakrasyon total, obeyisans ak kè pwòp pou Bondye."
+      ht: "Lik 2:22: «Yo mennen Jezi Jerizalèm pou prezante l bay Granmèt la». Konsakrasyon total, obeyisans ak kè pwòp pou Bondye.",
+      la: "Lc 2, 22: «Tulerunt Iesum in Ierusalem, ut sisterent eum Domino». Consecratio totalis, oboedientia filialis et puritas cordis Patri oblata."
     },
     {
       es: "Lc 2, 49: «¿No sabíais que debo ocuparme de las cosas de mi Padre?». Buscar la comunión con Cristo por encima de cualquier afán temporal.",
@@ -583,7 +619,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "루카 2,49: «저는 제 아버지의 집에 있어야 하는 줄을 모르셨습니까?». 세상의 모든 염려보다 그리스도를 먼저 찾습니다.",
       ml: "ലൂക്കാ 2:49: «ഞാൻ എന്റെ പിതാവിന്റെ കാര്യങ്ങളിൽ വ്യാപൃതനായിരിക്കേണ്ടതാണെന്ന് നിങ്ങൾ അറിഞ്ഞില്ലേ?». എല്ലാ ലൗകിക ചിന്തകൾക്കും ഉപരിയായി ക്രിസ്തുവിനെ തേടുക.",
       sw: "Lk 2:49: «Hamkujua ya kuwa imenipasa kuwamo katika nyumba ya Baba yangu?». Kumtafuta Kristo kuliko mahangaiko yote ya dunia.",
-      ht: "Lik 2:49: «Èske nou pa t konnen mwen dwe okipe zafè Papa mwen?». Chèche Jezi anvan tout sousi ki nan lemonn."
+      ht: "Lik 2:49: «Èske nou pa t konnen mwen dwe okipe zafè Papa mwen?». Chèche Jezi anvan tout sousi ki nan lemonn.",
+      la: "Lc 2, 49: «Nesciebatis quia in his quae Patris mei sunt oportet me esse?». Communionem cum Christo super omnes curas saeculi quaerere."
     }
   ],
   sorrowful: [
@@ -602,7 +639,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "루카 22,42: «아버지, 원하시면 이 잔을 저에게서 거두어 주십시오. 그러나 제 뜻이 아니라 아버지의 뜻이 이루어지게 하십시오». 진심 어린 통회와 의탁.",
       ml: "ലൂക്കാ 22:42: «പിതാവേ, അങ്ങേയ്ക്ക് ഇഷ്ടമാണെങ്കിൽ ഈ പാനപാത്രം എന്നിൽ നിന്ന് അകറ്റണമേ; എങ്കിലും എന്റെ ഇഷ്ടമല്ല, അങ്ങയുടെ ഇഷ്ടം നിറവേറട്ടെ». ആത്മാർത്ഥമായ അനുതാപം.",
       sw: "Lk 22:42: «Baba, ikiwa ni mapenzi yako, uniondolee kikombe hiki; walakini si mapenzi yangu, bali yako yatendeke». Toba ya kweli na kumtumaini Mungu.",
-      ht: "Lik 22:42: «Papa, si ou vle, wete kalis sa a lwen mwen; men se pa volonte pa m pou ki fèt, se pa w la». Repantans sensè ak konfyans."
+      ht: "Lik 22:42: «Papa, si ou vle, wete kalis sa a lwen mwen; men se pa volonte pa m pou ki fèt, se pa w la». Repantans sensè ak konfyans.",
+      la: "Lc 22, 42: «Pater, si vis, transfer calicem istum a me; verumtamen non mea voluntas, sed tua fiat». Sincera contritio et fidentia in tentatione."
     },
     {
       es: "Jn 19, 1: «Pilato tomó entonces a Jesús y mandó azotarlo». Mortificación interior, pureza y fortaleza ante los dolores del cuerpo.",
@@ -619,7 +657,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "요한 19,1: «그때 빌라도는 예수님을 데려다가 채찍질을 하게 하였다». 마음의 극기와 정결, 육체의 고통을 견디는 인내.",
       ml: "യോഹ 19:1: «പീലാത്തോസ് യേശുവിനെ പിടിച്ച് ചമ്മട്ടികൊണ്ട് അടിപ്പിച്ചു». ആത്മസംയമനവും വിശുദ്ധിയും സഹനത്തിലെ ക്ഷമയും.",
       sw: "Yn 19:1: «Ndipo Pilato akamtwaa Yesu, akampiga mijeledi». Kujikana nafsini, usafi wa moyo, na uvumilivu katika mateso.",
-      ht: "Jan 19:1: «Lè sa a Pilat pran Jezi, li fè bat li ak fwèt». Mortifikasyon, pite kè ak pasyans nan soufrans."
+      ht: "Jan 19:1: «Lè sa a Pilat pran Jezi, li fè bat li ak fwèt». Mortifikasyon, pite kè ak pasyans nan soufrans.",
+      la: "Io 19, 1: «Tunc ergo apprehendit Pilatus Iesum et flagellavit». Mortificatio interior, puritas et fortitudo in doloribus corporis."
     },
     {
       es: "Mt 27, 29: «Trenzaron una corona de espinas y se la pusieron en la cabeza». Humildad de pensamiento frente a las burlas y el orgullo humano.",
@@ -636,7 +675,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "마태 27,29: «가시나무로 관을 엮어 그분 머리에 씌웠다». 세상의 조롱과 교만 앞에서의 겸손과 영적 용기.",
       ml: "മത്താ 27:29: «അവർ മുൾക്കിരീടം മെടഞ്ഞ് അവിടുത്തെ ശിരസ്സിൽ വച്ചു». അഹങ്കാരത്തിനും പരിഹാസത്തിനും എതിരെയുള്ള വിനയം.",
       sw: "Mt 27:29: «Wakasokota taji ya miiba, wakaiweka juu ya kichwa chake». Unyenyekevu wa akili mbele ya dhihaka na kiburi.",
-      ht: "Mat 27:29: «Yo trese yon kouwòn pikan, yo mete l sou tèt li». Imilite lespri devan mokri ak ògèy lèzòm."
+      ht: "Mat 27:29: «Yo trese yon kouwòn pikan, yo mete l sou tèt li». Imilite lespri devan mokri ak ògèy lèzòm.",
+      la: "Mt 27, 29: «Plectentes coronam de spinis posuerunt super caput eius». Humilitas mentis contra irrisiones et superbiam humanam."
     },
     {
       es: "Jn 19, 17: «Cargando con su cruz, salió hacia el Calvario». Paciencia cotidiana para abrazar nuestras fatigas y sufrimientos con Cristo.",
@@ -653,7 +693,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "요한 19,17: «예수님께서는 몸소 십자가를 지시고 골고타로 나가셨다». 그리스도와 함께 매일의 십자가를 지는 인내.",
       ml: "യോഹ 19:17: «തന്റെ കുരിശും ചുമന്നുകൊണ്ട് അവിടുന്ന് കാൽവരിയിലേക്ക് പുറപ്പെട്ടു». ക്രിസ്തുവിനോട് ചേർന്ന് അനുദിന കുരിശുകൾ വഹിക്കാനുള്ള ക്ഷമ.",
       sw: "Yn 19:17: «Akatoka hali akijichukulia msalaba wake mpaka Kalvari». Uvumilivu wa kila siku wa kubeba msalaba pamoja na Kristo.",
-      ht: "Jan 19:17: «Li pran kwa l, li soti pou l ale nan Kalvè». Pasyans chak jou pou pote kwa nou yo ansanm ak Jezi."
+      ht: "Jan 19:17: «Li pran kwa l, li soti pou l ale nan Kalvè». Pasyans chak jou pou pote kwa nou yo ansanm ak Jezi.",
+      la: "Io 19, 17: «Baiulans sibi crucem exivit in eum qui dicitur Calvariae locum». Patientia cotidiana ad cruces nostras cum Christo amplectendas."
     },
     {
       es: "Lc 23, 46: «Padre, en tus manos encomiendo mi espíritu». Amor sacrificial extremo, perdón a los enemigos y perseverancia final.",
@@ -670,7 +711,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "루카 23,46: «아버지, 제 영을 아버지 손에 맡깁니다». 끝없는 희생적 사랑과 용서, 마침내의 인내.",
       ml: "ലൂക്കാ 23:46: «പിതാവേ, അങ്ങയുടെ കരങ്ങളിൽ എന്റെ ആത്മാവിനെ ഞാൻ സമർപ്പിക്കുന്നു». ത്യാഗപൂർണ്ണമായ സ്നേഹവും ക്ഷമയും അന്ത്യം വരെയുള്ള വിശ്വസ്തതയും.",
       sw: "Lk 23:46: «Baba, mikononi mwako naiweka roho yangu». Upendo wa kujitoa mhanga, msamaha kwa maadui, na kudumu hadi mwisho.",
-      ht: "Lik 23:46: «Papa, mwen renmèt lespri m nan men ou». Lanmou sakrifis ki pi wo a, padon pou lènmi yo ak pèseverans jis nan fen."
+      ht: "Lik 23:46: «Papa, mwen renmèt lespri m nan men ou». Lanmou sakrifis ki pi wo a, padon pou lènmi yo ak pèseverans jis nan fen.",
+      la: "Lc 23, 46: «Pater, in manus tuas commendo spiritum meum». Caritas usque in finem, venia inimicorum et finalis perseverantia."
     }
   ],
   glorious: [
@@ -689,7 +731,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "마태 28,6: «그분께서는 여기에 계시지 않는다. 말씀하신 대로 되살아나셨다». 죽음을 이긴 생명의 승리에 대한 굳건한 믿음.",
       ml: "മത്താ 28:6: «അവിടുന്ന് ഇവിടെയില്ല; അവിടുന്ന് പറഞ്ഞതുപോലെ ഉയിർത്തെഴുന്നേറ്റു». മരണത്തിന്മേൽ ജീവന്റെ വിജയത്തിലുള്ള ഉറച്ച വിശ്വാസം.",
       sw: "Mt 28:6: «Hayupo hapa; kwani amefufuka kama alivyosema». Imani thabiti na furaha katika ushindi wa Uzima.",
-      ht: "Mat 28:6: «Li pa isit la; li leve vivan ankò jan li te di a». Lafwa fèm ak lajwa nan viktwa Lavi a sou lanmò."
+      ht: "Mat 28:6: «Li pa isit la; li leve vivan ankò jan li te di a». Lafwa fèm ak lajwa nan viktwa Lavi a sou lanmò.",
+      la: "Mt 28, 6: «Non est hic; surrexit enim, sicut dixit». Firmitas in Fide et gaudium de victoria Vitae super mortem."
     },
     {
       es: "Mc 16, 19: «Fue elevado al cielo y se sentó a la diestra de Dios». Esperanza anclada en nuestra patria celestial prometida.",
@@ -706,7 +749,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "마르 16,19: «주님께서는 승천하시어 하느님 오른쪽에 앉으셨다». 약속된 하늘 본향에 닻을 내린 희망.",
       ml: "മർക്കോ 16:19: «അവിടുന്ന് സ്വർഗ്ഗത്തിലേക്ക് എടുക്കപ്പെടുകയും ദൈവത്തിന്റെ വലതുഭാഗത്ത് ഉപവിഷ്ടനാകുകയും ചെയ്തു». സ്വർഗ്ഗീയ ഭവനത്തിലുള്ള അചഞ്ചലമായ പ്രത്യാശ.",
       sw: "Mk 16:19: «Alichukuliwa juu mbinguni, akaketi mkono wa kuume wa Mungu». Tumaini thabiti katika makao yetu ya mbinguni.",
-      ht: "Mak 16:19: «Li monte nan syèl la, li chita adwat Bondye». Esperans fèm nan peyi syèl la ki pwomèt nou an."
+      ht: "Mak 16:19: «Li monte nan syèl la, li chita adwat Bondye». Esperans fèm nan peyi syèl la ki pwomèt nou an.",
+      la: "Mc 16, 19: «Assumptus est in caelum et sedit a dextris Dei». Spes in patria caelesti nobis promissa firmiter innixa."
     },
     {
       es: "Hch 2, 4: «Se llenaron todos de Espíritu Santo». Fuego de la caridad divina, celo apostólico y docilidad a la gracia.",
@@ -723,7 +767,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "사도 2,4: «그들은 모두 성령으로 가득 찼다». 하느님 사랑의 불길과 사도적 열정, 은총에 대한 유순함.",
       ml: "അപ്പ 2:4: «അവരെല്ലാവരും പരിശുദ്ധാത്മാവിനാൽ നിറഞ്ഞു». ദൈവസ്നേഹത്തിന്റെ അഗ്നിയും പ്രേഷിത തീക്ഷ്ണതയും കൃപയോടുള്ള വിധേയത്വവും.",
       sw: "Mdo 2:4: «Wote wakajazwa Roho Mtakatifu». Moto wa upendo wa kimungu, bidii ya kitume, na utii kwa neema.",
-      ht: "Trav 2:4: «Yo tout te vin plen ak Sentespri». Dife lanmou Bondye, zèl apot ak dokilite devan gras li."
+      ht: "Trav 2:4: «Yo tout te vin plen ak Sentespri». Dife lanmou Bondye, zèl apot ak dokilite devan gras li.",
+      la: "Act 2, 4: «Repleti sunt omnes Spiritu Sancto». Ignis divinae caritatis, zelus apostolicus et docilitas gratiae."
     },
     {
       es: "Ap 12, 1: «Una mujer vestida del sol, con la luna bajo sus pies». Deseo de santidad y gracia de una santa y confiada muerte.",
@@ -740,7 +785,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "묵시 12,1: «태양을 입고 발 밑에 달을 둔 여인». 성덕에 대한 갈망과 거룩하고 평화로운 선종의 은총.",
       ml: "വെളി 12:1: «സൂര്യനെ ഉടയാടയാക്കിയ ഒരു സ്ത്രീ, അവളുടെ പാദങ്ങൾക്ക് കീഴിൽ ചന്ദ്രൻ». വിശുദ്ധിക്കുള്ള ആഗ്രഹവും സമാധാനപരമായ മരണത്തിന്റെ കൃപയും.",
       sw: "Ufu 12:1: «Mwanamke aliyevikwa jua, na mwezi chini ya miguu yake». Shauku ya utakatifu na neema ya kifo chema.",
-      ht: "Rev 12:1: «Yon fanm ki abiye ak solèy la, epi lalin nan anba pye l». Anvi pou sentete ak gras yon lanmò ki sen e ki nan lapè."
+      ht: "Rev 12:1: «Yon fanm ki abiye ak solèy la, epi lalin nan anba pye l». Anvi pou sentete ak gras yon lanmò ki sen e ki nan lapè.",
+      la: "Ap 12, 1: «Mulier amicta sole, et luna sub pedibus eius». Desiderium sanctitatis et gratia sanctae ac placidae mortis."
     },
     {
       es: "Sal 45, 10: «De pie a tu derecha está la reina». Confianza filial inquebrantable en la intercesión de María como Madre de la Iglesia.",
@@ -757,7 +803,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "시편 45,10: «오른편에 왕비가 서 있나이다». 교회의 어머니이신 마리아의 전구에 대한 흔들림 없는 신뢰.",
       ml: "സങ്കീ 45:9: «നിന്റെ വലതുഭാഗത്ത് രാജ്ഞി നിൽക്കുന്നു». സഭയുടെ അമ്മയായ മറിയത്തിന്റെ മധ്യസ്ഥതയിലുള്ള അചഞ്ചലമായ വിശ്വാസം.",
       sw: "Zab 45:9: «Mkono wako wa kuume amesimama malkia». Tumaini imara katika maombezi ya kimama ya Bikira Maria.",
-      ht: "Sòm 45:9: «Adwat ou a se larenn nan ki kanpe». Konfyans solid nan lapriyè Mari antanke Manman Legliz la."
+      ht: "Sòm 45:9: «Adwat ou a se larenn nan ki kanpe». Konfyans solid nan lapriyè Mari antanke Manman Legliz la.",
+      la: "Ps 45, 10: «Astitit regina a dextris tuis». Fiducia filialis inconcussa in intercessionem Mariae Matris Ecclesiae."
     }
   ],
   luminous: [
@@ -776,7 +823,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "마태 3,17: «이는 내가 사랑하는 아들, 내 마음에 드는 아들이다». 세례 서약에 대한 충실함과 성령께 대한 열린 마음.",
       ml: "മത്താ 3:17: «ഇവൻ എന്റെ പ്രിയപുത്രൻ; ഇവനിൽ ഞാൻ പ്രസാദിച്ചിരിക്കുന്നു». മാമ്മോദീസ വ്രതങ്ങളോടുള്ള വിശ്വസ്തതയും പരിശുദ്ധാത്മാവിനോടുള്ള വിധേയത്വവും.",
       sw: "Mt 3:17: «Huyu ni Mwanangu, mpendwa wangu, ninayependezwa naye». Uaminifu kwa ahadi za ubatizo na utayari kwa Roho Mtakatifu.",
-      ht: "Mat 3:17: «Men Pitit gason mwen renmen anpil la, li fè kè m kontan». Fidelite ak pwomès batèm nou ak disponiblite pou Sentespri."
+      ht: "Mat 3:17: «Men Pitit gason mwen renmen anpil la, li fè kè m kontan». Fidelite ak pwomès batèm nou ak disponiblite pou Sentespri.",
+      la: "Mt 3, 17: «Hic est Filius meus dilectus, in quo mihi complacui». Fidelitas erga promissa baptismalia et docilitas Spiritui Sancto."
     },
     {
       es: "Jn 2, 5: «Haced lo que él os diga». Ir a Jesús por medio de María con confianza y obediencia incondicional.",
@@ -793,7 +841,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "요한 2,5: «무엇이든지 그가 시키는 대로 하여라». 신뢰와 순명으로 마리아를 통하여 예수님께 나아갑니다.",
       ml: "യോഹ 2:5: «അവൻ നിങ്ങളോട് പറയുന്നത് ചെയ്യുവിൻ». വിശ്വാസത്തോടും അനുസരണയോടും കൂടി മറിയം വഴി യേശുവിലേക്ക് പോകുക.",
       sw: "Yn 2:5: «Lo lote atakalowaambia, fanyeni». Kumwendea Yesu kupitia Maria kwa imani na utii kamili.",
-      ht: "Jan 2:5: «Fè tou sa li di nou fè». Ale jwenn Jezi pa mwayen Mari ak konfyans epi obeyisans total."
+      ht: "Jan 2:5: «Fè tou sa li di nou fè». Ale jwenn Jezi pa mwayen Mari ak konfyans epi obeyisans total.",
+      la: "Io 2, 5: «Quodcumque dixerit vobis, facite». Ad Iesum per Mariam accedere cum fiducia et plena oboedientia."
     },
     {
       es: "Mc 1, 15: «El Reino de Dios está cerca; convertíos y creed en el Evangelio». Deseo sincero de conversión continua del corazón.",
@@ -810,7 +859,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "마르 1,15: «하느님의 나라가 가까이 왔다. 회개하고 복음을 믿어라». 날마다 마음을 돌이키고자 하는 진실한 갈망.",
       ml: "മർക്കോ 1:15: «ദൈവരാജ്യം സമീപിച്ചിരിക്കുന്നു; അനുതപിച്ച് സുവിശേഷത്തിൽ വിശ്വസിക്കുവിൻ». അനുദിന മാനസാന്തരത്തിനായുള്ള ആത്മാർത്ഥമായ ആഗ്രഹം.",
       sw: "Mk 1:15: «Ufalme wa Mungu umekaribia; tubuni na kuiamini Injili». Nia ya kweli ya uongofu wa moyo kila siku.",
-      ht: "Mak 1:15: «Wayòm Bondye a toupre; tounen vin jwenn Bondye epi kwè nan Bòn Nouvèl la». Dezi sensè pou konvèsyon kè chak jou."
+      ht: "Mak 1:15: «Wayòm Bondye a toupre; tounen vin jwenn Bondye epi kwè nan Bòn Nouvèl la». Dezi sensè pou konvèsyon kè chak jou.",
+      la: "Mc 1, 15: «Appropinquavit regnum Dei; paenitemini et credite Evangelio». Sincerum desiderium conversionis cotidianae cordis."
     },
     {
       es: "Mt 17, 2: «Su rostro resplandeció como el sol y sus vestiduras se volvieron blancas como la luz». Anhelo profundo de santidad y contemplación.",
@@ -827,7 +877,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "마태 17,2: «그분의 얼굴은 해처럼 빛나고 그분의 겉옷은 빛처럼 하얘졌다». 거룩함과 관상 기도를 향한 깊은 열망.",
       ml: "മത്താ 17:2: «അവിടുത്തെ മുഖം സൂര്യനെപ്പോലെ പ്രകാശിച്ചു; വസ്ത്രങ്ങൾ പ്രകാശം പോലെ വെളുത്തു». വിശുദ്ധിക്കും ധ്യാനപ്രാർത്ഥനയ്ക്കുമുള്ള ആഴമായ ദാഹം.",
       sw: "Mt 17:2: «Uso wake ukang'aa kama jua, mavazi yake yakawa meupe kama nuru». Shauku kubwa ya utakatifu na sala ya kutafakari.",
-      ht: "Mat 17:2: «Figi l klere tankou solèy la, rad li vin blan tankou limyè». Dezi pwofon pou sentete ak lapriyè kontanplatif."
+      ht: "Mat 17:2: «Figi l klere tankou solèy la, rad li vin blan tankou limyè». Dezi pwofon pou sentete ak lapriyè kontanplatif.",
+      la: "Mt 17, 2: «Resplenduit facies eius sicut sol, vestimenta autem eius facta sunt alba sicut lux». Profundum desiderium sanctitatis et contemplationis."
     },
     {
       es: "Lc 22, 19: «Esto es mi cuerpo, que por vosotros es dado; haced esto en memoria mía». Adoración reverente y gratitud por la Sagrada Eucaristía.",
@@ -844,7 +895,8 @@ export const MYSTERY_MEDITATIONS: Record<string, Array<Record<string, string>>> 
       ko: "루카 22,19: «이는 너희를 위하여 내어 주는 내 몸이다. 너희는 나를 기억하여 이를 행하여라». 지극히 거룩한 성체성사에 대한 경건한 흠숭과 감사.",
       ml: "ലൂക്കാ 22:19: «ഇത് നിങ്ങൾക്കുവേണ്ടി നൽകപ്പെടുന്ന എന്റെ ശരീരമാണ്; എന്റെ ഓർമ്മയ്ക്കായി ഇതു ചെയ്യുവിൻ». പരിശുദ്ധ കുർബാനയോടുള്ള ഭക്തിപൂർണ്ണമായ ആരാധനയും നന്ദിയും.",
       sw: "Lk 22:19: «Huu ndio mwili wangu unaotolewa kwa ajili yenu; fanyeni hivi kwa ukumbusho wangu». Kuabudu na kushukuru kwa ajili ya Ekaristi Takatifu.",
-      ht: "Lik 22:19: «Sa a se kò mwen ki bay pou nou an; fè sa pou nou chonje m». Adorasyon ak rekonesans pou Sen Ekaristi a."
+      ht: "Lik 22:19: «Sa a se kò mwen ki bay pou nou an; fè sa pou nou chonje m». Adorasyon ak rekonesans pou Sen Ekaristi a.",
+      la: "Lc 22, 19: «Hoc est corpus meum, quod pro vobis datur; hoc facite in meam commemorationem». Adoratio reverens et gratitudo pro Sanctissima Eucharistia."
     }
   ]
 };

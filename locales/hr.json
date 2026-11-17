@@ -65,7 +65,38 @@
     "novena_saint_label": "Svetac ili Pobožnost",
     "novena_mode_label": "Način Devetnice",
     "novena_mode_prayer_only": "Samo Molitva Devetnice",
-    "novena_mode_rosary_plus": "Krunica + Devetnica"
+    "novena_mode_rosary_plus": "Krunica + Devetnica",
+    "save_name": "Spremi",
+    "cancel": "Odustani",
+    "close_welcome": "Zatvori dobrodošlicu",
+    "close_notice": "Zatvori obavijest",
+    "close_menu": "Zatvori izbornik",
+    "change_devotion": "Promijeni pobožnost",
+    "intention_ready_candle": "Nakana spremna za Svijeću",
+    "in_communion_with": "u zajedništvu s",
+    "create_vertical_image_title": "Stvori okomitu sliku za dijeljenje",
+    "search_saint_placeholder": "Pretraži sveca ili sveticu...",
+    "search_marian_placeholder": "Pretraži marijanski naslov...",
+    "no_catalog_results": "Nisu pronađeni rezultati u katalogu.",
+    "press_choose_custom": "Dodirni za odabir kao prilagođeno",
+    "devotions_found_singular": "pobožnost pronađena",
+    "devotions_found_plural": "pobožnosti pronađene",
+    "lit_candle_intention": "Upalio si svijeću za ovu nakanu",
+    "pray_without_specific_intention": "Moli bez posebne nakane",
+    "entrusted_intention": "Povjerena nakana",
+    "personal_petitions_title": "Moje Osobne Prošnje",
+    "personal_petitions_subtitle": "Privatne • Spremljene na tvom osobnom oltaru",
+    "no_petitions_yet": "Još nemaš zabilježenih prošnji. Kada upališ svijeću ili moliš s nakanom, ovdje će biti spremljene.",
+    "candle_label": "Svijeća",
+    "rosary_label": "Krunica",
+    "novena_label": "Devetnica",
+    "extinguished_label": "(Ugašena)",
+    "mission_title": "Misija LumenPax",
+    "mission_close_aria": "Zatvori prozor misije",
+    "mission_body_1": "„Svjetlo Kristovo za dušu i mir za dom.”",
+    "mission_body_2": "LumenPax je nastao kao digitalno svetište za očuvanje i oživljavanje katoličke pobožnosti u svakodnevnom životu.",
+    "mission_body_3": "Kroz kućni oltar, paljenje svijeće, vođenu svetu krunicu i uzajamni zagovor nastojimo povezati vjernike u trajnom molitvenom zajedništvu.",
+    "completed_label": "Dovršeno"
   },
   "Nav": {
     "altar": "Oltar",
@@ -144,7 +175,8 @@
     "peace_family": "Obitelj i Pomirenje",
     "work_needs": "Posao i Životne Potrebe",
     "departed": "Pokoj Vječni Preminulima",
-    "special": "Posebna Nakana"
+    "special": "Posebna Nakana",
+    "vocations": "Zvanja i Svećenici"
   },
   "Saints": {
     "title": "Sveti Kalendar",
@@ -200,7 +232,24 @@
     "continue_reading": "Nastavi gdje si stao",
     "report_saint_fix": "Primjećujete detalj za ispravak ili nedostaje zaštitnik vaše zajednice? Javite nam ovdje",
     "faq_section_title": "Česta Pitanja i Kanonski Odgovori",
-    "report_mailto_subject": "LumenPax · Ispravak u Kalendaru Svetaca"
+    "report_mailto_subject": "LumenPax · Ispravak u Kalendaru Svetaca",
+    "devotion_card": "Kartica Pobožnosti",
+    "saints_tab": "Sveci",
+    "prayers_and_psalms": "Molitve i Psalmi",
+    "saint_singular": "svetac",
+    "saint_plural": "sveci",
+    "today_in_church": "Danas u Katoličkoj Crkvi",
+    "liturgical_color": "Liturgijska boja:",
+    "clear_search": "Očisti pretragu",
+    "search_prayers_placeholder": "Pretraži molitvu, psalam ili strelovitu molitvu...",
+    "liturgical_season_fallback": "Liturgijsko Vrijeme",
+    "pray_full_psalm": "Moli cijeli Psalam →",
+    "liturgical_antiphon": "Liturgijska Antifona",
+    "pause_psalm_audio": "Pauziraj zvuk psalma",
+    "no_prayer_matches": "Nisu pronađene molitve ni psalmi za taj upit.",
+    "prayer_formats_title": "Formati za Osobnu Molitvu i Kontemplaciju",
+    "lockscreen_hd": "HD Pozadina Zaključanog Zaslona",
+    "lockscreen_hd_desc": "1080×2400px • Slobodan prostor za sat"
   },
   "Custody": {
     "title": "Čuvanje i Uzdržavanje Svetišta",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Idi na molitvu dana",
     "evening_card_title": "Prije Počinka (Večernja Molitva)",
     "evening_card_desc": "Kratki ispit savjesti, zahvala i mirno predanje dana.",
-    "open_night_prayer": "Otvori Večernju Molitvu →"
+    "open_night_prayer": "Otvori Večernju Molitvu →",
+    "novena_completed_today": "✓ Današnja molitva dovršena • Vrati se sutra za Dan {nextDay} od 9"
   },
   "Devocionario": {
     "morning_title": "Jutarnja Molitva",
@@ -501,7 +551,8 @@
     "theme_light_title": "Alabastarno Svjetlo (Svijetli način)",
     "theme_dark_title": "Bazaltna Noć (Tamni način)",
     "switch_to_light": "Prebaci na svijetli način",
-    "switch_to_dark": "Prebaci na tamni način"
+    "switch_to_dark": "Prebaci na tamni način",
+    "close": "Zatvori"
   },
   "Search": {
     "searching": "Pretraživanje...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Upali Molitvenu Svijeću",
     "orar_rosario": "Sveta Krunica"
+  },
+  "Novena": {
+    "title": "Katoličke Devetnice",
+    "subtitle": "Devetodnevne vođene devetnice Djevici Mariji i svecima u LumenPaxu."
+  },
+  "Pray": {
+    "title": "Sveta Krunica i Krunica Božjeg Milosrđa u Zvuku",
+    "subtitle": "Moli vođenu svetu krunicu i Krunicu Božjeg milosrđa bez ometanja u LumenPaxu."
+  },
+  "Intercession": {
+    "first_community_intention": "Budi prvi koji će objaviti nakanu za zajednicu.",
+    "form_category": "Kategorija Prošnje",
+    "form_title_optional": "Kratki naslov (neobavezno)",
+    "form_write_petition": "Napiši svoju molitvenu prošnju...",
+    "form_propose_novena": "Predloži Zajedničku Devetnicu (9 dana)",
+    "form_publishing": "Objavljivanje na oltaru...",
+    "form_publish_btn": "Objavi Nakanu",
+    "novena_9_days_desc": "Duhovno zajedništvo kroz 9 uzastopnih dana u zajedništvu s Crkvom.",
+    "dedicate_prayer_desc": "Posveti molitvu ili Zdravo Marijo za ovu zajedničku nakanu.",
+    "novena_9_days_short": "Devetnica (9 dana)"
+  },
+  "QR": {
+    "generating_qr": "Generiranje QR-a..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Digitalno Svetište i Globalna Katolička Molitvena Mreža"
   }
 }

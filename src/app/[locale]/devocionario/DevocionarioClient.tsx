@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import {
   ChevronLeft,
   Sun,
@@ -36,10 +35,12 @@ import { useWakeLock } from "@/hooks/useWakeLock";
 import { formatSaintTitle } from "@/lib/saints";
 import { REFUGE_PSALMS, type RefugePsalm } from "@/lib/prayers";
 import { ui } from "@/lib/ui";
-import ConfessionModal from "@/components/ConfessionModal";
+import ConfessionModal, { type ConfessionTab } from "@/components/ConfessionModal";
 import { CatholicScriptureBanner } from "@/components/CatholicScriptureBanner";
 import { downloadPrayerCalendarIcs, CALENDAR_REMINDER_LABELS } from "@/lib/calendarReminder";
-import { useModalBackNavigation } from "@/hooks/useModalBackNavigation";
+import { useModalBackNavigation, setNavigatingState } from "@/hooks/useModalBackNavigation";
+import { formatQuotedDevotionalText } from "@/lib/devotionalTextResolver";
+import { todayLocalISO } from "@/lib/candleRitual";
 import { 
   getActiveAltarDevotions, 
   ALTAR_DEVOTIONS_CHANGED_EVENT, 
@@ -49,6 +50,49 @@ import {
 import { useScrollLock } from "@/lib/scrollLock";
 
 export type DevocionarioRoutine = "morning" | "night" | "youth" | "psalms";
+
+function resolveRoutineFromSearchParams(
+  params: URLSearchParams,
+  fallback: DevocionarioRoutine
+): DevocionarioRoutine {
+  const raw = (params.get("turno") || params.get("devocionario") || "").toLowerCase();
+  if (raw === "salmos" || raw === "psalms") return "psalms";
+  if (raw === "jovenes" || raw === "youth") return "youth";
+  if (raw === "noche" || raw === "night" || raw === "evening") return "night";
+  if (raw === "manana" || raw === "mañana" || raw === "morning") return "morning";
+  return fallback;
+}
+
+function routineToTurnoParam(routine: DevocionarioRoutine): string {
+  switch (routine) {
+    case "morning":
+      return "manana";
+    case "night":
+      return "noche";
+    case "youth":
+      return "jovenes";
+    case "psalms":
+      return "salmos";
+  }
+}
+
+function getRoutineCompletedStorageKey(routine: DevocionarioRoutine): string {
+  return `lumenpax_devocionario_completed_${todayLocalISO()}_${routine}`;
+}
+
+function buildDevocionarioUrl(patch: Record<string, string | null>): string {
+  if (typeof window === "undefined") return "";
+  const params = new URLSearchParams(window.location.search);
+  for (const [k, v] of Object.entries(patch)) {
+    if (v === null || v === "") {
+      params.delete(k);
+    } else {
+      params.set(k, v);
+    }
+  }
+  const qs = params.toString();
+  return `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+}
 
 const CONFESSION_BANNER_LABELS: Record<string, { title: string; subtitle: string; open: string }> = {
   es: {
@@ -646,18 +690,8 @@ export default function DevocionarioClient({
   const dDict = _dict?.Devocionario || {};
   const aDict = _dict?.Accessibility || {};
   const extra = DEVOCIONARIO_UI_EXTRA[locale] || DEVOCIONARIO_UI_EXTRA.es;
-  const searchParams = useSearchParams();
-  const turnoQuery = searchParams.get("turno");
 
-  const [activeRoutine, setActiveRoutine] = useState<DevocionarioRoutine>(
-    turnoQuery === "salmos" || turnoQuery === "psalms" || (!turnoQuery && initialMode === "psalms")
-      ? "psalms"
-      : turnoQuery === "jovenes" || turnoQuery === "youth" || (!turnoQuery && initialMode === "youth")
-      ? "youth"
-      : turnoQuery === "noche" || turnoQuery === "night" || (!turnoQuery && initialMode === "night")
-      ? "night"
-      : "morning"
-  );
+  const [activeRoutine, setActiveRoutine] = useState<DevocionarioRoutine>(initialMode);
 
   const [config, setConfig] = useState<DevocionarioConfig>(DEFAULT_DEVOCIONARIO_CONFIG);
   const [globalLatin, setGlobalLatin] = useState(false);
@@ -667,12 +701,12 @@ export default function DevocionarioClient({
   const [showConfigModal, setShowConfigModal] = useState(false);
   const [showAccompaniedModal, setShowAccompaniedModal] = useState(false);
   const [showConfessionModal, setShowConfessionModal] = useState(false);
+  const [confessionTab, setConfessionTab] = useState<ConfessionTab>("examination");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const pushedKeysRef = useRef<Set<string>>(new Set());
 
-  // Blindaje de Historial PWA (Gesto "Atrás" / Swipe Back cierra modales)
-  useModalBackNavigation(showConfigModal, () => setShowConfigModal(false), 'devocionario-config');
+  // Blindaje de Historial PWA solo para el modal informativo que no está en URL
   useModalBackNavigation(showAccompaniedModal, () => setShowAccompaniedModal(false), 'devocionario-accompanied');
-  useModalBackNavigation(showConfessionModal, () => setShowConfessionModal(false), 'devocionario-confession');
   useScrollLock(showConfigModal || showAccompaniedModal || showConfessionModal);
 
   // Menú desplegable superior de controles (A-/A+, LAT, Configurar)
@@ -740,32 +774,121 @@ export default function DevocionarioClient({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [showControlsDropdown]);
 
-  // Actualizar modo si cambia el query param externamente
-  useEffect(() => {
-    queueMicrotask(() => {
-      if (turnoQuery === "salmos" || turnoQuery === "psalms") {
-        setActiveRoutine("psalms");
-      } else if (turnoQuery === "jovenes" || turnoQuery === "youth") {
-        setActiveRoutine("youth");
-      } else if (turnoQuery === "noche" || turnoQuery === "night") {
-        setActiveRoutine("night");
-      } else if (turnoQuery === "manana" || turnoQuery === "mañana" || turnoQuery === "morning") {
-        setActiveRoutine("morning");
-      }
-    });
-  }, [turnoQuery]);
+  const pushUrlSync = useCallback((key: string, patch: Record<string, string | null>) => {
+    if (typeof window === "undefined") return;
+    const nextUrl = buildDevocionarioUrl(patch);
+    pushedKeysRef.current.add(key);
+    window.history.pushState({ lumenpaxUrlSync: key }, "", nextUrl);
+  }, []);
 
-  // Cambiar rutina y sincronizar URL
+  const replaceUrlSync = useCallback((patch: Record<string, string | null>, preserveState: boolean = true) => {
+    if (typeof window === "undefined") return;
+    const nextUrl = buildDevocionarioUrl(patch);
+    const nextState = preserveState ? window.history.state : null;
+    window.history.replaceState(nextState, "", nextUrl);
+  }, []);
+
+  const closeUrlSync = useCallback((key: string, cleanPatch: Record<string, string | null>, applyLocalClose: () => void) => {
+    if (
+      typeof window !== "undefined" &&
+      pushedKeysRef.current.has(key) &&
+      window.history.state?.lumenpaxUrlSync === key
+    ) {
+      pushedKeysRef.current.delete(key);
+      applyLocalClose();
+      window.history.back();
+      return;
+    }
+    pushedKeysRef.current.delete(key);
+    if (typeof window !== "undefined") {
+      const nextUrl = buildDevocionarioUrl(cleanPatch);
+      const nextState = window.history.state?.lumenpaxUrlSync ? window.history.state : null;
+      window.history.replaceState(nextState, "", nextUrl);
+    }
+    applyLocalClose();
+  }, []);
+
+  const syncFromWindowLocation = useCallback(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const nextRoutine = resolveRoutineFromSearchParams(params, initialMode);
+    const latParam = params.get("lat") === "1";
+    const modalParam = params.get("modal");
+    const cTabParam = params.get("confessionTab");
+
+    setActiveRoutine(nextRoutine);
+    setGlobalLatin(latParam);
+    setShowConfigModal(modalParam === "config");
+    setShowConfessionModal(modalParam === "confession");
+    if (cTabParam === "examination" || cTabParam === "steps" || cTabParam === "contrition") {
+      setConfessionTab(cTabParam);
+    } else if (modalParam !== "confession") {
+      setConfessionTab("examination");
+    }
+    setIsCompleted(safeGetItem(getRoutineCompletedStorageKey(nextRoutine)) === "1");
+  }, [initialMode]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    queueMicrotask(syncFromWindowLocation);
+    window.addEventListener("popstate", syncFromWindowLocation);
+    return () => {
+      window.removeEventListener("popstate", syncFromWindowLocation);
+    };
+  }, [syncFromWindowLocation]);
+
+  // Cambiar rutina y sincronizar URL con pushState (para que Atrás regrese al turno anterior)
   const switchRoutine = (newRoutine: DevocionarioRoutine) => {
+    if (newRoutine === activeRoutine) return;
     setActiveRoutine(newRoutine);
     setCurrentAudioIndex(0);
     setIsPlayingAudio(false);
-    setIsCompleted(false);
-    const paramVal = newRoutine === "morning" ? "manana" : newRoutine === "night" ? "noche" : newRoutine === "youth" ? "jovenes" : "salmos";
-    if (typeof window !== "undefined") {
-      const newUrl = `/${locale}/devocionario?turno=${paramVal}`;
-      window.history.replaceState({ ...window.history.state, as: newUrl, url: newUrl }, "", newUrl);
-    }
+    setIsCompleted(safeGetItem(getRoutineCompletedStorageKey(newRoutine)) === "1");
+    const paramVal = routineToTurnoParam(newRoutine);
+    pushUrlSync(`turno-${paramVal}`, {
+      turno: paramVal,
+      devocionario: null,
+      modal: null,
+      confessionTab: null,
+    });
+  };
+
+  const handleToggleGlobalLatin = () => {
+    const next = !globalLatin;
+    setGlobalLatin(next);
+    setLatinOverrides({});
+    replaceUrlSync({ lat: next ? "1" : null });
+  };
+
+  const handleOpenConfigModal = () => {
+    setShowConfigModal(true);
+    setShowControlsDropdown(false);
+    pushUrlSync("modal-config", { modal: "config", confessionTab: null });
+  };
+
+  const handleCloseConfigModal = () => {
+    closeUrlSync("modal-config", { modal: null }, () => setShowConfigModal(false));
+  };
+
+  const handleOpenConfessionModal = () => {
+    setShowConfessionModal(true);
+    pushUrlSync("modal-confession", {
+      modal: "confession",
+      confessionTab: confessionTab,
+    });
+  };
+
+  const handleCloseConfessionModal = () => {
+    closeUrlSync(
+      "modal-confession",
+      { modal: null, confessionTab: null },
+      () => setShowConfessionModal(false)
+    );
+  };
+
+  const handleConfessionTabChange = (tab: ConfessionTab) => {
+    setConfessionTab(tab);
+    replaceUrlSync({ modal: "confession", confessionTab: tab });
   };
 
   const handleFontSizeChange = (delta: number) => {
@@ -1044,7 +1167,7 @@ export default function DevocionarioClient({
           if (pData) prayerTitle = pData.title;
         } else if (currentItem.type === "psalm" && currentItem.psalm) {
           const pData = (isLatin ? REFUGE_PSALMS.la : (REFUGE_PSALMS[locale] || REFUGE_PSALMS.es))?.find(p => p.id === currentItem.id) || currentItem.psalm;
-          prayerTitle = `${pData.title} · «${pData.latinTitle}»`;
+          prayerTitle = pData.latinTitle ? `${pData.title} · «${pData.latinTitle}»` : pData.title;
         }
 
         const albumTitle = activeRoutine === "psalms"
@@ -1134,6 +1257,7 @@ export default function DevocionarioClient({
   // Concluir oración
   const handleCompleteDevocionario = () => {
     setIsCompleted(true);
+    safeSetItem(getRoutineCompletedStorageKey(activeRoutine), "1");
     const reminderId =
       activeRoutine === "psalms"
         ? "devotional_psalms"
@@ -1279,10 +1403,7 @@ export default function DevocionarioClient({
                   <span className="text-[#111113] dark:text-[#F4F4F5]">{dDict.prayer_lang_label || "Idioma Oraciones:"}</span>
                   <button
                     type="button"
-                    onClick={() => {
-                      setGlobalLatin(!globalLatin);
-                      setLatinOverrides({});
-                    }}
+                    onClick={handleToggleGlobalLatin}
                     className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold tracking-wider transition-all cursor-pointer border ${
                       globalLatin
                         ? "bg-[#D4AF37] text-[#111113] border-[#D4AF37]"
@@ -1297,10 +1418,7 @@ export default function DevocionarioClient({
                 {activeRoutine !== "psalms" && (
                   <button
                     type="button"
-                    onClick={() => {
-                      setShowConfigModal(true);
-                      setShowControlsDropdown(false);
-                    }}
+                    onClick={handleOpenConfigModal}
                     className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/15 hover:bg-[#78530D]/20 dark:hover:bg-[#D4AF37]/25 text-[#78530D] dark:text-[#E5C158] text-sm font-serif font-bold transition-all cursor-pointer"
                   >
                     <span>{texts.configureBtn}</span>
@@ -1411,7 +1529,7 @@ export default function DevocionarioClient({
       <div className="max-w-3xl lg:max-w-4xl mx-auto w-full px-4 pt-3">
         <button
           type="button"
-          onClick={() => setShowConfessionModal(true)}
+          onClick={handleOpenConfessionModal}
           className="w-full p-3.5 rounded-2xl bg-[#78530D]/10 dark:bg-[#D4AF37]/10 hover:bg-[#78530D]/15 dark:hover:bg-[#D4AF37]/20 border border-[#78530D]/30 dark:border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] transition-all flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 shadow-xs cursor-pointer active:scale-98"
         >
           <div className="flex items-center gap-2.5 text-left min-w-0">
@@ -1556,9 +1674,11 @@ export default function DevocionarioClient({
                 </div>
 
                 <div className="space-y-1">
-                  <h3 className="font-serif italic text-base text-[#78530D] dark:text-[#E5C158]">
-                    «{psalmData.latinTitle}»
-                  </h3>
+                  {formatQuotedDevotionalText(psalmData.latinTitle) && (
+                    <h3 className="font-serif italic text-base text-[#78530D] dark:text-[#E5C158]">
+                      {formatQuotedDevotionalText(psalmData.latinTitle)}
+                    </h3>
+                  )}
                   {psalmData.subtitle && (
                     <p className="text-sm font-serif text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
                       {psalmData.subtitle}
@@ -1795,7 +1915,7 @@ export default function DevocionarioClient({
               </div>
               <button
                 type="button"
-                onClick={() => setShowConfigModal(false)}
+                onClick={handleCloseConfigModal}
                 aria-label={aDict.close_dialog || "Cerrar ventana"}
                 className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
               >
@@ -1934,7 +2054,7 @@ export default function DevocionarioClient({
             <div className="pt-4 border-t border-[#D6CFC2] dark:border-zinc-800 flex justify-end">
               <button
                 type="button"
-                onClick={() => setShowConfigModal(false)}
+                onClick={handleCloseConfigModal}
                 className="px-5 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-serif font-semibold text-sm uppercase tracking-wider cursor-pointer transition-colors"
               >
                 {dDict.save_routine || "Guardar Rutina"}
@@ -1976,6 +2096,7 @@ export default function DevocionarioClient({
             <div className="flex flex-col gap-2 pt-2">
               <Link
                 href={`/${locale}/ajustes`}
+                onClick={() => setNavigatingState(true)}
                 className="w-full py-2.5 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-serif font-semibold text-sm uppercase tracking-wider text-center transition-colors"
               >
                 {dDict.know_custody || "Conocer la Custodia"}
@@ -1995,8 +2116,10 @@ export default function DevocionarioClient({
       {/* Preparación para la Confesión Modal */}
       <ConfessionModal
         isOpen={showConfessionModal}
-        onClose={() => setShowConfessionModal(false)}
+        onClose={handleCloseConfessionModal}
         locale={locale}
+        initialTab={confessionTab}
+        onTabChange={handleConfessionTabChange}
       />
     </main>
   );

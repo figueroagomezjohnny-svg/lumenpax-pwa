@@ -154,12 +154,12 @@ export default function LanguageSelector({ currentLocale }: LanguageSelectorProp
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-label={sDict.lang_interface_title || "Idioma del Santuario"}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-xs text-[#111113] dark:text-[#F4F4F5] font-bold transition-all shadow-2xs hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50 cursor-pointer max-w-[190px] sm:max-w-[220px] truncate min-h-[38px]"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-xs text-[#111113] dark:text-[#F4F4F5] font-bold transition-all shadow-2xs hover:border-[#78530D]/50 dark:hover:border-[#D4AF37]/50 cursor-pointer max-w-[190px] sm:max-w-[240px] min-h-[38px] leading-snug"
       >
         <span className="text-sm shrink-0">{LOCALE_FLAGS[activeLocale] || '🌐'}</span>
-        <span className="truncate uppercase font-mono tracking-wider">{activeLocale}</span>
-        <span className="hidden sm:inline text-[#3F3F46] dark:text-[#E4E4E7] font-normal">·</span>
-        <span className="hidden sm:inline truncate font-sans font-medium text-xs text-[#111113] dark:text-[#E4E4E7]">
+        <span className="uppercase font-mono tracking-wider shrink-0 leading-snug">{activeLocale}</span>
+        <span className="hidden sm:inline text-[#3F3F46] dark:text-[#E4E4E7] font-normal shrink-0">·</span>
+        <span className="hidden sm:inline font-sans font-medium text-xs text-[#111113] dark:text-[#E4E4E7] break-words leading-snug">
           {LOCALE_NAMES[activeLocale] || activeLocale}
         </span>
         <Globe size={13} className="text-[#D4AF37] shrink-0 ml-auto" />

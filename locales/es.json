@@ -65,7 +65,38 @@
     "novena_saint_label": "Santo o Advocación",
     "novena_mode_label": "Modalidad de la Novena",
     "novena_mode_prayer_only": "Solo Oración de Novena",
-    "novena_mode_rosary_plus": "Rosario + Novena"
+    "novena_mode_rosary_plus": "Rosario + Novena",
+    "save_name": "Guardar",
+    "cancel": "Cancelar",
+    "close_welcome": "Cerrar bienvenida",
+    "close_notice": "Cerrar aviso",
+    "close_menu": "Cerrar menú",
+    "change_devotion": "Cambiar devoción",
+    "intention_ready_candle": "Intención lista para el Cirio",
+    "in_communion_with": "en comunión con",
+    "create_vertical_image_title": "Crear imagen vertical para compartir",
+    "search_saint_placeholder": "Buscar santo o santa...",
+    "search_marian_placeholder": "Buscar advocación mariana...",
+    "no_catalog_results": "No se encontraron resultados en el catálogo.",
+    "press_choose_custom": "Presiona para elegir como personalizado",
+    "devotions_found_singular": "devoción encontrada",
+    "devotions_found_plural": "devociones encontradas",
+    "lit_candle_intention": "Encendiste un cirio por esta intención",
+    "pray_without_specific_intention": "Orar sin intención específica",
+    "entrusted_intention": "Intención encomendada",
+    "personal_petitions_title": "Mis Peticiones Personales",
+    "personal_petitions_subtitle": "Privadas • Guardadas en tu altar personal",
+    "no_petitions_yet": "No tienes peticiones registradas aún. Al encender un cirio u orar con intención, se guardarán aquí.",
+    "candle_label": "Cirio",
+    "rosary_label": "Rosario",
+    "novena_label": "Novena",
+    "extinguished_label": "(Apagado)",
+    "mission_title": "Misión LumenPax",
+    "mission_close_aria": "Cerrar modal de misión",
+    "mission_body_1": "«Luz de Cristo para el alma y paz para el hogar.»",
+    "mission_body_2": "LumenPax nace como un santuario digital para preservar y avivar la devoción católica en la vida cotidiana.",
+    "mission_body_3": "A través del altar doméstico, el encendido del cirio, la oración guiada del Santo Rosario y la intercesión mutua, buscamos conectar a los fieles en comunión de plegaria permanente.",
+    "completed_label": "Completado"
   },
   "Nav": {
     "altar": "Altar",
@@ -144,7 +175,8 @@
     "peace_family": "Familia y Reconciliación",
     "work_needs": "Trabajo y Necesidades",
     "departed": "Eterno Descanso",
-    "special": "Intención Especial"
+    "special": "Intención Especial",
+    "vocations": "Vocaciones y Sacerdotes"
   },
   "Saints": {
     "title": "Santoral y Oraciones",
@@ -200,7 +232,24 @@
     "continue_reading": "Continuar donde lo dejé",
     "report_saint_fix": "¿Notas algún detalle por corregir o falta el patrono de tu comunidad? Avísanos aquí",
     "faq_section_title": "Preguntas Frecuentes y Respuestas Canónicas",
-    "report_mailto_subject": "LumenPax · Corrección en Santoral"
+    "report_mailto_subject": "LumenPax · Corrección en Santoral",
+    "devotion_card": "Ficha de Devoción",
+    "saints_tab": "Santoral",
+    "prayers_and_psalms": "Oraciones y Salmos",
+    "saint_singular": "santo",
+    "saint_plural": "santos",
+    "today_in_church": "Hoy en la Iglesia Católica",
+    "liturgical_color": "Color litúrgico:",
+    "clear_search": "Limpiar búsqueda",
+    "search_prayers_placeholder": "Buscar oración, salmo o jaculatoria...",
+    "liturgical_season_fallback": "Tiempo Litúrgico",
+    "pray_full_psalm": "Rezar Salmo íntegro →",
+    "liturgical_antiphon": "Antífona Litúrgica",
+    "pause_psalm_audio": "Pausar audio del salmo",
+    "no_prayer_matches": "No se encontraron oraciones o salmos con ese criterio.",
+    "prayer_formats_title": "Formatos de Oración y Contemplación Personal",
+    "lockscreen_hd": "Fondo Lockscreen HD",
+    "lockscreen_hd_desc": "1080×2400px • Reloj despejado"
   },
   "Custody": {
     "title": "Custodia & Sostenimiento",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Ir a la oración del día",
     "evening_card_title": "Al Descansar (Oración de la Noche)",
     "evening_card_desc": "Examen de conciencia breve, acción de gracias y entrega serena del día.",
-    "open_night_prayer": "Abrir Oración de la Noche →"
+    "open_night_prayer": "Abrir Oración de la Noche →",
+    "novena_completed_today": "✓ Oración de hoy completada • Vuelve mañana para el Día {nextDay} de 9"
   },
   "Devocionario": {
     "morning_title": "Oración de la Mañana",
@@ -501,7 +551,8 @@
     "theme_light_title": "Luz Alabastro (Modo Claro)",
     "theme_dark_title": "Noche Basalto (Modo Oscuro)",
     "switch_to_light": "Cambiar a Luz Alabastro",
-    "switch_to_dark": "Cambiar a Noche Basalto"
+    "switch_to_dark": "Cambiar a Noche Basalto",
+    "close": "Cerrar"
   },
   "Search": {
     "searching": "Buscando...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Encender Cirio",
     "orar_rosario": "Santo Rosario"
+  },
+  "Novena": {
+    "title": "Novenas Católicas",
+    "subtitle": "Novenas de nueve días guiadas a la Virgen y los Santos en LumenPax."
+  },
+  "Pray": {
+    "title": "Santo Rosario y Coronilla en Audio",
+    "subtitle": "Reza el Santo Rosario guiado y la Coronilla de la Divina Misericordia sin distracciones en LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Sé el primero en publicar una intención para la comunidad.",
+    "form_category": "Categoría de la Petición",
+    "form_title_optional": "Título breve (opcional)",
+    "form_write_petition": "Escribe tu petición de oración...",
+    "form_propose_novena": "Proponer Novena Comunitaria (9 días)",
+    "form_publishing": "Publicando en el altar...",
+    "form_publish_btn": "Publicar Intención",
+    "novena_9_days_desc": "Unión espiritual de 9 días continuos en comunión con la Iglesia.",
+    "dedicate_prayer_desc": "Dedica una oración o Avemaría por esta intención comunitaria.",
+    "novena_9_days_short": "Novena (9 días)"
+  },
+  "QR": {
+    "generating_qr": "Generando QR..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Santuario Digital y Red Global de Oración Católica"
   }
 }

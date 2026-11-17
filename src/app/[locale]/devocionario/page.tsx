@@ -25,7 +25,7 @@ export default async function DevocionarioPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ turno?: string }>;
+  searchParams: Promise<{ turno?: string; devocionario?: string }>;
 }) {
   const [{ locale }, resolvedSearchParams] = await Promise.all([
     params,
@@ -33,10 +33,18 @@ export default async function DevocionarioPage({
   ]);
   const dict = await getDictionary(locale);
 
-  const initialMode: 'morning' | 'night' | 'psalms' =
-    resolvedSearchParams?.turno === 'salmos' || resolvedSearchParams?.turno === 'psalms'
+  const rawMode = (
+    resolvedSearchParams?.turno ||
+    resolvedSearchParams?.devocionario ||
+    ''
+  ).toLowerCase();
+
+  const initialMode: 'morning' | 'night' | 'youth' | 'psalms' =
+    rawMode === 'salmos' || rawMode === 'psalms'
       ? 'psalms'
-      : resolvedSearchParams?.turno === 'noche' || resolvedSearchParams?.turno === 'night'
+      : rawMode === 'jovenes' || rawMode === 'youth'
+      ? 'youth'
+      : rawMode === 'noche' || rawMode === 'night' || rawMode === 'evening'
       ? 'night'
       : 'morning';
 

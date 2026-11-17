@@ -65,7 +65,38 @@
     "novena_saint_label": "Saint or Devotion",
     "novena_mode_label": "Novena Mode",
     "novena_mode_prayer_only": "Novena Prayer Only",
-    "novena_mode_rosary_plus": "Rosary + Novena"
+    "novena_mode_rosary_plus": "Rosary + Novena",
+    "save_name": "Save",
+    "cancel": "Cancel",
+    "close_welcome": "Close welcome message",
+    "close_notice": "Close notice",
+    "close_menu": "Close menu",
+    "change_devotion": "Change devotion",
+    "intention_ready_candle": "Intention ready for the Candle",
+    "in_communion_with": "in communion with",
+    "create_vertical_image_title": "Create vertical image to share",
+    "search_saint_placeholder": "Search saint...",
+    "search_marian_placeholder": "Search Marian title...",
+    "no_catalog_results": "No results found in the catalog.",
+    "press_choose_custom": "Tap to set as custom devotion",
+    "devotions_found_singular": "devotion found",
+    "devotions_found_plural": "devotions found",
+    "lit_candle_intention": "You lit a candle for this intention",
+    "pray_without_specific_intention": "Pray without a specific intention",
+    "entrusted_intention": "Entrusted intention",
+    "personal_petitions_title": "My Personal Petitions",
+    "personal_petitions_subtitle": "Private • Saved on your personal altar",
+    "no_petitions_yet": "You have no recorded petitions yet. When you light a candle or pray with an intention, they will be saved here.",
+    "candle_label": "Candle",
+    "rosary_label": "Rosary",
+    "novena_label": "Novena",
+    "extinguished_label": "(Extinguished)",
+    "mission_title": "LumenPax Mission",
+    "mission_close_aria": "Close mission modal",
+    "mission_body_1": "“Light of Christ for the soul and peace for the home.”",
+    "mission_body_2": "LumenPax was born as a digital sanctuary to preserve and rekindle Catholic devotion in daily life.",
+    "mission_body_3": "Through the home altar, candle lighting, guided Holy Rosary, and mutual intercession, we seek to unite the faithful in a lasting communion of prayer.",
+    "completed_label": "Completed"
   },
   "Nav": {
     "altar": "Altar",
@@ -144,7 +175,8 @@
     "peace_family": "Family & Reconciliation",
     "work_needs": "Work & Needs",
     "departed": "Eternal Rest",
-    "special": "Special Intention"
+    "special": "Special Intention",
+    "vocations": "Vocations & Priests"
   },
   "Saints": {
     "title": "Saints and Prayers",
@@ -200,7 +232,24 @@
     "continue_reading": "Continue where you left off",
     "report_saint_fix": "Notice a detail to correct or is your community patron missing? Let us know here",
     "faq_section_title": "Frequently Asked Questions & Canonical Answers",
-    "report_mailto_subject": "LumenPax · Saints Catalog Correction"
+    "report_mailto_subject": "LumenPax · Saints Catalog Correction",
+    "devotion_card": "Devotion Card",
+    "saints_tab": "Saints",
+    "prayers_and_psalms": "Prayers & Psalms",
+    "saint_singular": "saint",
+    "saint_plural": "saints",
+    "today_in_church": "Today in the Catholic Church",
+    "liturgical_color": "Liturgical color:",
+    "clear_search": "Clear search",
+    "search_prayers_placeholder": "Search prayer, psalm, or ejaculatory prayer...",
+    "liturgical_season_fallback": "Liturgical Season",
+    "pray_full_psalm": "Pray full Psalm →",
+    "liturgical_antiphon": "Liturgical Antiphon",
+    "pause_psalm_audio": "Pause psalm audio",
+    "no_prayer_matches": "No prayers or psalms matched that search.",
+    "prayer_formats_title": "Formats for Personal Prayer & Contemplation",
+    "lockscreen_hd": "HD Lockscreen Wallpaper",
+    "lockscreen_hd_desc": "1080×2400px • Clear clock area"
   },
   "Custody": {
     "title": "Custody & Stewardship",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Go to today's prayer",
     "evening_card_title": "Before Resting (Night Prayer)",
     "evening_card_desc": "Brief examination of conscience, thanksgiving, and peaceful surrender of the day.",
-    "open_night_prayer": "Open Night Prayer →"
+    "open_night_prayer": "Open Night Prayer →",
+    "novena_completed_today": "✓ Today's prayer completed • Come back tomorrow for Day {nextDay} of 9"
   },
   "Devocionario": {
     "morning_title": "Morning Prayer",
@@ -501,7 +551,8 @@
     "theme_light_title": "Alabaster Light (Light Mode)",
     "theme_dark_title": "Basalt Night (Dark Mode)",
     "switch_to_light": "Switch to Alabaster Light",
-    "switch_to_dark": "Switch to Basalt Night"
+    "switch_to_dark": "Switch to Basalt Night",
+    "close": "Close"
   },
   "Search": {
     "searching": "Searching...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Light Candle",
     "orar_rosario": "Holy Rosary"
+  },
+  "Novena": {
+    "title": "Catholic Novenas",
+    "subtitle": "Nine-day guided novenas to the Virgin Mary and the Saints in LumenPax."
+  },
+  "Pray": {
+    "title": "Holy Rosary & Chaplet in Audio",
+    "subtitle": "Pray the guided Holy Rosary and the Chaplet of Divine Mercy without distractions in LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Be the first to share an intention for the community.",
+    "form_category": "Petition Category",
+    "form_title_optional": "Short title (optional)",
+    "form_write_petition": "Write your prayer petition...",
+    "form_propose_novena": "Propose Community Novena (9 days)",
+    "form_publishing": "Publishing to the altar...",
+    "form_publish_btn": "Publish Intention",
+    "novena_9_days_desc": "Spiritual union of 9 continuous days in communion with the Church.",
+    "dedicate_prayer_desc": "Dedicate a prayer or Hail Mary for this community intention.",
+    "novena_9_days_short": "Novena (9 days)"
+  },
+  "QR": {
+    "generating_qr": "Generating QR..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Digital Sanctuary & Global Catholic Prayer Network"
   }
 }

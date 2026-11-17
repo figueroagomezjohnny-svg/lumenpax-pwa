@@ -9,6 +9,9 @@ interface SantoralResourcesSectionProps {
     resources_header?: string;
     download_wallpaper?: string;
     download_stamp?: string;
+    prayer_formats_title?: string;
+    lockscreen_hd?: string;
+    lockscreen_hd_desc?: string;
   };
 }
 
@@ -65,7 +68,7 @@ export default function SantoralResourcesSection({
         <div className="flex items-center justify-center gap-1.5 mb-2.5">
           <Sparkles size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
           <h4 className="text-xs uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-center">
-            Formatos de Oración y Contemplación Personal
+            {dict?.prayer_formats_title || "Formatos de Oración y Contemplación Personal"}
           </h4>
         </div>
 
@@ -80,9 +83,9 @@ export default function SantoralResourcesSection({
           >
             <Smartphone size={16} className="text-[#78530D] dark:text-[#D4AF37] group-hover:scale-110 transition-transform shrink-0" />
             <div className="flex flex-col items-center">
-              <span>Fondo Lockscreen HD</span>
+              <span>{dict?.lockscreen_hd || "Fondo Lockscreen HD"}</span>
               <span className="text-xs text-[#3F3F46] dark:text-[#E4E4E7] font-mono normal-case">
-                1080×2400px • Reloj despejado
+                {dict?.lockscreen_hd_desc || "1080×2400px • Reloj despejado"}
               </span>
             </div>
           </a>

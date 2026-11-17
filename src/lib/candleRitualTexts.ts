@@ -176,6 +176,17 @@ const T: Record<string, CandleRitualTexts> = {
     lit: 'Balèn Limen • Ofrann Aktif',
     light: 'Limen Balèn nan',
   },
+  la: {
+    question: 'Pro qua intentione hanc orationem offerimus et hunc Cereum accendimus?',
+    chooseHint: 'Tange Cereum ut prius intentionem orationis tuae eligas.',
+    linked: (t) => `Intentio coniuncta: «${t}». Nunc preme globulum per 3.5 secundas dum supplicationem tuam elevas ad Cereum accendendum.`,
+    novenaNotice: 'In Novenis et cotidianis promissis, flamma Cerei tui ex perseverantia tua in oratione pendet. Quoque novo die, Cereus tuus orationem hodiernam exspectabit ut flamma eius viva maneat.',
+    emberTitle: 'Exspectans orationem tuam hodiernam (Pruna latens)',
+    emberButton: (d) => `🔥 Perge Diem ${d} Novenae ad Cereum rursus accendendum`,
+    holding: 'Accenditur...',
+    lit: 'Cereus Accensus • Oblatio Viva',
+    light: 'Accende Cereum',
+  },
 };
 
 export function getCandleRitualTexts(locale: string): CandleRitualTexts {

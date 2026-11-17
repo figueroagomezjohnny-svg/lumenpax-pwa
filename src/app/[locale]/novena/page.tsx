@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useRef, use } from 'react';
+import React, { useState, useEffect, useRef, use, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CheckCircle2, ChevronLeft, ArrowRight, Flame, Bell } from 'lucide-react';
 import { trackNovenaStart } from '@/app/actions';
 import ReminderConsentModal from '@/components/ReminderConsentModal';
-import { useModalBackNavigation } from '@/hooks/useModalBackNavigation';
 import { CatholicScriptureBanner } from '@/components/CatholicScriptureBanner';
 import { useDevotionalState } from '@/hooks/useDevotionalState';
 import {
@@ -713,6 +712,20 @@ export const NOVENA_I18N: Record<string, NovenaLocaleData> = {
   }
 };
 
+function buildNovenaUrl(patch: Record<string, string | null>): string {
+  if (typeof window === 'undefined') return '';
+  const params = new URLSearchParams(window.location.search);
+  for (const [k, v] of Object.entries(patch)) {
+    if (v === null || v === '') {
+      params.delete(k);
+    } else {
+      params.set(k, v);
+    }
+  }
+  const qs = params.toString();
+  return `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
+}
+
 export default function NovenaPage(props: { params: Promise<{ locale: string }> }) {
   const params = use(props.params);
   const displayLocale = params.locale;
@@ -731,53 +744,138 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   const [activeIntention, setActiveIntention] = useState<string | null>(null);
   const [showReminderModal, setShowReminderModal] = useState(false);
   const hasHydratedRef = useRef(false);
+  const pushedKeysRef = useRef<Set<string>>(new Set());
 
-  useModalBackNavigation(showReminderModal, () => setShowReminderModal(false), 'novena-reminder');
+  const pushUrlSync = useCallback((key: string, patch: Record<string, string | null>) => {
+    if (typeof window === 'undefined') return;
+    const nextUrl = buildNovenaUrl(patch);
+    pushedKeysRef.current.add(key);
+    window.history.pushState({ lumenpaxUrlSync: key }, '', nextUrl);
+  }, []);
+
+  const replaceUrlSync = useCallback((patch: Record<string, string | null>, preserveState: boolean = true) => {
+    if (typeof window === 'undefined') return;
+    const nextUrl = buildNovenaUrl(patch);
+    const nextState = preserveState ? window.history.state : null;
+    window.history.replaceState(nextState, '', nextUrl);
+  }, []);
+
+  const closeUrlSync = useCallback((key: string, cleanPatch: Record<string, string | null>, applyLocalClose: () => void) => {
+    if (
+      typeof window !== 'undefined' &&
+      pushedKeysRef.current.has(key) &&
+      window.history.state?.lumenpaxUrlSync === key
+    ) {
+      pushedKeysRef.current.delete(key);
+      applyLocalClose();
+      window.history.back();
+      return;
+    }
+    pushedKeysRef.current.delete(key);
+    if (typeof window !== 'undefined') {
+      const nextUrl = buildNovenaUrl(cleanPatch);
+      const nextState = window.history.state?.lumenpaxUrlSync ? window.history.state : null;
+      window.history.replaceState(nextState, '', nextUrl);
+    }
+    applyLocalClose();
+  }, []);
+
+  const syncFromWindowLocation = useCallback((isInitialMount: boolean) => {
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const stepParam = urlParams.get('step');
+      const saintParam = urlParams.get('saint');
+      const modeParam = urlParams.get('mode');
+      const reminderParam = urlParams.get('reminder') === '1';
+
+      setShowReminderModal(reminderParam);
+
+      if (modeParam === 'solo' || modeParam === 'rosario') {
+        setNovenaMode(modeParam);
+      } else if (isInitialMount && activeNovena) {
+        setNovenaMode(activeNovena.mode === 'rosary_plus_novena' ? 'rosario' : 'solo');
+      }
+
+      if (saintParam) {
+        const matchedKey = SAINT_KEYS.find(
+          (k) => k === saintParam || k.toLowerCase() === saintParam.toLowerCase()
+        );
+        if (matchedKey) {
+          setSelectedSaint(matchedKey);
+        }
+      } else if (isInitialMount && activeNovena) {
+        const matchedSaint = CANONICAL_NOVENA_SAINTS.find((s) => s.id === activeNovena.saintId);
+        if (matchedSaint && (SAINT_KEYS as readonly string[]).includes(matchedSaint.id)) {
+          setSelectedSaint(matchedSaint.id as SaintKey);
+        }
+      }
+
+      if (isInitialMount) {
+        if (activeNovena) {
+          const clampedDay = Math.min(9, Math.max(1, activeNovena.currentDay || 1));
+          setCurrentDay(clampedDay);
+          const cleanIntention = sanitizeIntentionTitle(activeNovena.intentionTitle || '');
+          setActiveIntention(cleanIntention || null);
+        } else {
+          const novenaIntention = safeGetItem('lumenpax_active_novena_intention');
+          if (novenaIntention) {
+            const cleanIntention = sanitizeIntentionTitle(novenaIntention);
+            if (cleanIntention) {
+              setActiveIntention(cleanIntention);
+            }
+          }
+        }
+      }
+
+      if (stepParam === 'completed') {
+        setFlowState('completed');
+      } else if (stepParam === 'prayer') {
+        setFlowState('prayer');
+      } else if (stepParam === 'setup') {
+        setFlowState('setup');
+      } else if (isInitialMount && activeNovena) {
+        setFlowState('prayer');
+      } else if (!isInitialMount) {
+        setFlowState('setup');
+      }
+    } catch {
+      // Ignorar fallos de acceso en navegación privada
+    }
+  }, [activeNovena]);
 
   useEffect(() => {
     if (hasHydratedRef.current) return;
     hasHydratedRef.current = true;
+    queueMicrotask(() => syncFromWindowLocation(true));
+  }, [syncFromWindowLocation]);
 
-    queueMicrotask(() => {
-      try {
-        const urlParams = new URLSearchParams(window.location.search);
-        const stepParam = urlParams.get('step');
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handlePopState = () => {
+      syncFromWindowLocation(false);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [syncFromWindowLocation]);
 
-        if (activeNovena) {
-          const matchedSaint = CANONICAL_NOVENA_SAINTS.find((s) => s.id === activeNovena.saintId);
-          if (matchedSaint && (SAINT_KEYS as readonly string[]).includes(matchedSaint.id)) {
-            setSelectedSaint(matchedSaint.id as SaintKey);
-          }
-          setNovenaMode(activeNovena.mode === 'rosary_plus_novena' ? 'rosario' : 'solo');
-          const clampedDay = Math.min(9, Math.max(1, activeNovena.currentDay || 1));
-          setCurrentDay(clampedDay);
+  const handleSelectSaint = (saint: SaintKey) => {
+    setSelectedSaint(saint);
+    replaceUrlSync({ saint });
+  };
 
-          const cleanIntention = sanitizeIntentionTitle(activeNovena.intentionTitle || '');
-          setActiveIntention(cleanIntention || null);
+  const handleSelectNovenaMode = (mode: 'solo' | 'rosario') => {
+    setNovenaMode(mode);
+    replaceUrlSync({ mode });
+  };
 
-          if (stepParam === 'prayer' || stepParam !== 'setup') {
-            setFlowState('prayer');
-          }
-          return;
-        }
+  const handleOpenReminderModal = () => {
+    setShowReminderModal(true);
+    pushUrlSync('reminder', { reminder: '1' });
+  };
 
-        const novenaIntention = safeGetItem('lumenpax_active_novena_intention');
-        if (novenaIntention) {
-          const cleanIntention = sanitizeIntentionTitle(novenaIntention);
-          if (cleanIntention) {
-            setActiveIntention(cleanIntention);
-          }
-        }
-
-        // Si regresamos desde el Santo Rosario unificado
-        if (stepParam === 'prayer') {
-          setFlowState('prayer');
-        }
-      } catch {
-        // Ignorar fallos de acceso en navegación privada
-      }
-    });
-  }, [activeNovena]);
+  const handleCloseReminderModal = () => {
+    closeUrlSync('reminder', { reminder: null }, () => setShowReminderModal(false));
+  };
 
   const isCompletedToday = Boolean(activeNovena && activeNovena.lastPrayedDate === todayLocalISO());
   const lastCompletedDay = activeNovena?.completedDays?.length
@@ -804,10 +902,16 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
       // Limpiar cualquier rosario anterior para iniciar limpio el ciclo Novena + Rosario
       clearRosary();
       // Redirección unificada al motor litúrgico oficial del Rosario en LumenPax
-      router.push(`/${displayLocale}/rezo?from=novena&day=1&saint=${encodeURIComponent(localizedSaintName)}`);
+      router.push(`/${displayLocale}/rezo?mode=novena&from=novena&day=1&saint=${encodeURIComponent(localizedSaintName)}`);
     } else {
       setCurrentDay(1);
       setFlowState('prayer');
+      pushUrlSync('prayer', {
+        step: 'prayer',
+        saint: selectedSaint,
+        mode: 'solo',
+        reminder: null,
+      });
     }
   };
 
@@ -851,7 +955,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
               <select 
                 id="novena-saint-select"
                 value={selectedSaint}
-                onChange={(e) => setSelectedSaint(e.target.value as SaintKey)}
+                onChange={(e) => handleSelectSaint(e.target.value as SaintKey)}
                 className="bg-transparent text-[#111113] dark:text-[#F4F4F5] border-none outline-none cursor-pointer appearance-none px-4 py-4 pr-10 text-base font-serif w-full rounded-2xl focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158]"
               >
                 {SAINT_KEYS.map(s => <option key={s} value={s} className="bg-[#FDFBF7] dark:bg-[#121214] text-[#111113] dark:text-[#F4F4F5]">{t.saints[s]}</option>)}
@@ -872,7 +976,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
                 type="button"
                 role="radio"
                 aria-checked={novenaMode === 'solo'}
-                onClick={() => setNovenaMode('solo')}
+                onClick={() => handleSelectNovenaMode('solo')}
                 className={`w-full text-left p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158] ${novenaMode === 'solo' ? 'bg-[#D4AF37]/15 border-[#78530D] dark:border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'bg-[#F3EFE6] dark:bg-[#1a1a1c] border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/25'}`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
@@ -886,7 +990,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
                 type="button"
                 role="radio"
                 aria-checked={novenaMode === 'rosario'}
-                onClick={() => setNovenaMode('rosario')}
+                onClick={() => handleSelectNovenaMode('rosario')}
                 className={`w-full text-left p-4 sm:p-5 rounded-2xl border cursor-pointer transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158] ${novenaMode === 'rosario' ? 'bg-[#D4AF37]/15 border-[#78530D] dark:border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.15)]' : 'bg-[#F3EFE6] dark:bg-[#1a1a1c] border-black/10 dark:border-white/10 hover:border-black/20 dark:hover:border-white/25'}`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1">
@@ -902,7 +1006,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         {/* Botón: Activar recordatorio en la app */}
         <button 
           type="button"
-          onClick={() => setShowReminderModal(true)}
+          onClick={handleOpenReminderModal}
           className="mt-6 w-full inline-flex items-center justify-center text-center gap-2 py-3 px-4 rounded-xl border border-black/15 dark:border-[#3F3F46] hover:border-[#78530D] dark:hover:border-[#D4AF37] text-sm font-semibold text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] bg-black/5 dark:bg-white/5 transition-all cursor-pointer active:scale-98 shadow-sm break-words"
         >
           <Bell size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
@@ -920,7 +1024,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         {showReminderModal && (
           <ReminderConsentModal
             isOpen={showReminderModal}
-            onClose={() => setShowReminderModal(false)}
+            onClose={handleCloseReminderModal}
             type="novena"
             title={sanitizedReminderTitle}
             intention={activeIntention || undefined}
@@ -999,6 +1103,12 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
               onClick={() => {
                 completeNovenaDay(currentDay);
                 setFlowState('completed');
+                replaceUrlSync({
+                  step: 'completed',
+                  saint: selectedSaint,
+                  mode: novenaMode,
+                  reminder: null,
+                });
               }}
               className="bg-[#D4AF37] hover:bg-[#ebd074] text-[#111113] px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm active:scale-95 transition-all shadow-[0_0_25px_rgba(212,175,55,0.35)] inline-flex items-center justify-center text-center gap-2 min-h-[52px] cursor-pointer"
             >
@@ -1012,6 +1122,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
   }
 
   if (flowState === 'completed') {
+    const completedDisplayDay = isCompletedToday ? lastCompletedDay : currentDay;
     return (
       <main className="min-h-screen flex flex-col items-center justify-center font-sans bg-background text-text-main p-6 relative transition-colors duration-300">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-[#D4AF37]/10 rounded-full blur-[100px] pointer-events-none"></div>
@@ -1019,10 +1130,10 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
           <div className="w-20 h-20 bg-[#D4AF37]/15 rounded-full flex items-center justify-center mb-6 border border-[#78530D]/30 dark:border-[#D4AF37]/30">
             <CheckCircle2 size={38} className="text-[#78530D] dark:text-[#D4AF37]" />
           </div>
-          <h1 className="text-2xl sm:text-3xl font-serif text-[#78530D] dark:text-[#E5C158] mb-2 font-bold break-words lining-nums tabular-nums">{t.dayCompletedTitle(currentDay)}</h1>
+          <h1 className="text-2xl sm:text-3xl font-serif text-[#78530D] dark:text-[#E5C158] mb-2 font-bold break-words lining-nums tabular-nums">{t.dayCompletedTitle(completedDisplayDay)}</h1>
           <p className="text-[#3F3F46] dark:text-[#E4E4E7] font-serif italic text-base sm:text-lg mb-8 leading-relaxed break-words lining-nums tabular-nums">
-            {currentDay < 9
-              ? t.dayCompletedNextDesc(currentDay + 1)
+            {completedDisplayDay < 9
+              ? t.dayCompletedNextDesc(completedDisplayDay + 1)
               : t.novenaFinishedDesc}
           </p>
 
@@ -1041,7 +1152,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
         {showReminderModal && (
           <ReminderConsentModal
             isOpen={showReminderModal}
-            onClose={() => setShowReminderModal(false)}
+            onClose={handleCloseReminderModal}
             type="novena"
             title={sanitizedReminderTitle}
             intention={activeIntention || undefined}
@@ -1057,7 +1168,7 @@ export default function NovenaPage(props: { params: Promise<{ locale: string }> 
       {showReminderModal && (
         <ReminderConsentModal
           isOpen={showReminderModal}
-          onClose={() => setShowReminderModal(false)}
+          onClose={handleCloseReminderModal}
           type="novena"
           title={sanitizedReminderTitle}
           intention={activeIntention || undefined}

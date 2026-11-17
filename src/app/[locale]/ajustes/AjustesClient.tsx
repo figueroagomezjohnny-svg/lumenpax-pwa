@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef, type FormEvent } from "react";
+import { Suspense, useCallback, useState, useEffect, useRef, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertCircle,
   Bug,
@@ -214,6 +214,14 @@ function OfflineSanctuaryRow({ t, locale }: { t: CustodyTexts; locale: string })
   );
 }
 
+function AjustesUrlWatcher({ onSync }: { onSync: (params: URLSearchParams) => void }) {
+  const searchParams = useSearchParams();
+  useEffect(() => {
+    onSync(new URLSearchParams(searchParams.toString()));
+  }, [searchParams, onSync]);
+  return null;
+}
+
 export default function AjustesClient({
   locale,
   dict,
@@ -342,6 +350,60 @@ export default function AjustesClient({
       keyInputRef.current?.focus();
     }, 60);
   };
+
+  const updateAjustesModalUrl = useCallback(
+    (modal: "guia" | "estado" | "sugerencia" | null, push = false) => {
+      if (typeof window === "undefined") return;
+      const url = new URL(window.location.href);
+      if (modal) {
+        url.searchParams.set("modal", modal);
+      } else {
+        url.searchParams.delete("modal");
+      }
+      const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+      if (push) {
+        window.history.pushState(window.history.state, "", nextUrl);
+      } else {
+        window.history.replaceState(window.history.state, "", nextUrl);
+      }
+    },
+    []
+  );
+
+  const syncAjustesFromParams = useCallback((params: URLSearchParams) => {
+    const modal = params.get("modal");
+    const action = params.get("action");
+
+    setSanctuaryGuideOpen(modal === "guia");
+    setStatusModalOpen(modal === "estado");
+    const isSuggestion = modal === "sugerencia";
+    setIsSuggestionBoxOpen(isSuggestion);
+
+    if (isSuggestion && typeof document !== "undefined") {
+      setTimeout(() => {
+        document.getElementById("buzon-sugerencias")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 90);
+    }
+
+    if (action === "restore" && typeof document !== "undefined") {
+      setShowAlternativeKeyForm(true);
+      setTimeout(() => {
+        const el = document.getElementById("canje-llave");
+        el?.scrollIntoView({ behavior: "smooth", block: "start" });
+        keyInputRef.current?.focus();
+      }, 90);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    queueMicrotask(() => syncAjustesFromParams(new URLSearchParams(window.location.search)));
+    const handlePopState = () => {
+      syncAjustesFromParams(new URLSearchParams(window.location.search));
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [syncAjustesFromParams]);
 
   const applyKeyData = (data: KeyStatusResponse) => {
     const normalizedRole = normalizeCustodyRole(data.role);
@@ -883,6 +945,9 @@ export default function AjustesClient({
 
   return (
     <main className="min-h-screen w-full max-w-[100vw] overflow-x-hidden bg-[#FDFBF7] dark:bg-[#121214] text-[#111113] dark:text-[#F4F4F5] pb-32 font-sans transition-colors duration-300 selection:bg-[#D4AF37]/30 overscroll-x-none">
+      <Suspense fallback={null}>
+        <AjustesUrlWatcher onSync={syncAjustesFromParams} />
+      </Suspense>
       {/* Barra Superior Litúrgica Adaptativa */}
       <nav className="sticky top-0 z-30 bg-[#FDFBF7]/95 dark:bg-[#121214]/95 backdrop-blur-md border-b border-[#E5DFD3] dark:border-[#27272A] px-3 sm:px-4 py-2 sm:py-2.5 transition-colors w-full max-w-full overflow-x-hidden">
         <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3 w-full min-w-0">
@@ -898,7 +963,10 @@ export default function AjustesClient({
           <div className="flex items-center gap-2 shrink-0 min-w-0">
             <button
               type="button"
-              onClick={() => setSanctuaryGuideOpen(true)}
+              onClick={() => {
+                setSanctuaryGuideOpen(true);
+                updateAjustesModalUrl("guia", true);
+              }}
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] px-2 sm:px-2.5 py-1 rounded-xl hover:bg-black/5 dark:hover:bg-[#27272A]/50 transition-colors cursor-pointer active:scale-95 shrink-0"
               title={t.misc.howItWorks}
             >
@@ -1194,7 +1262,10 @@ export default function AjustesClient({
                 <div className="pt-2 border-t border-black/10 dark:border-white/10">
                   <button
                     type="button"
-                    onClick={() => setStatusModalOpen(true)}
+                    onClick={() => {
+                      setStatusModalOpen(true);
+                      updateAjustesModalUrl("estado", true);
+                    }}
                     className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border border-[#78530D] dark:border-[#D4AF37] bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 text-[#78530D] dark:text-[#E5C158] font-serif text-xs sm:text-sm font-bold uppercase tracking-wider transition-all active:scale-98 cursor-pointer shadow-xs text-center"
                   >
                     <Download size={15} className="text-[#78530D] dark:text-[#D4AF37]" />
@@ -1740,11 +1811,15 @@ export default function AjustesClient({
         </section>
 
         {/* BUZÓN DE SUGERENCIAS & REPORTES (ACORDEÓN COMPACTO AL PIE) */}
-        <section className="rounded-2xl border border-[#E5DFD3] dark:border-[#27272A] bg-[#F3EFE6] dark:bg-[#18181B] shadow-sm overflow-hidden transition-colors">
+        <section id="buzon-sugerencias" className="rounded-2xl border border-[#E5DFD3] dark:border-[#27272A] bg-[#F3EFE6] dark:bg-[#18181B] shadow-sm overflow-hidden transition-colors">
           <button
             type="button"
             aria-expanded={isSuggestionBoxOpen}
-            onClick={() => setIsSuggestionBoxOpen((prev) => !prev)}
+            onClick={() => {
+              const next = !isSuggestionBoxOpen;
+              setIsSuggestionBoxOpen(next);
+              updateAjustesModalUrl(next ? "sugerencia" : null, next);
+            }}
             className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-3.5 min-w-0">
@@ -1870,21 +1945,21 @@ export default function AjustesClient({
           </p>
           <p className="text-sm text-[#27272A] dark:text-[#E4E4E7] font-sans max-w-xl mx-auto leading-relaxed">
             <Link
-              href={`/${locale}/legales#privacidad`}
+              href={`/${locale}/legales?tab=privacidad#privacidad`}
               className="text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors font-semibold"
             >
               {cDict.legal_privacy_link || "Privacidad"}
             </Link>{" "}
             <span className="opacity-60">•</span>{" "}
             <Link
-              href={`/${locale}/legales#terminos`}
+              href={`/${locale}/legales?tab=terminos#terminos`}
               className="text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors font-semibold"
             >
               {cDict.legal_terms_link || "Términos"}
             </Link>{" "}
             <span className="opacity-60">•</span>{" "}
             <Link
-              href={`/${locale}/legales#sostenimiento`}
+              href={`/${locale}/legales?tab=sostenimiento#sostenimiento`}
               className="text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#E5C158] underline underline-offset-4 transition-colors font-semibold"
             >
               {cDict.legal_stewardship_link || "Sostenimiento"}
@@ -1911,7 +1986,7 @@ export default function AjustesClient({
               </DialogTitle>
               <DialogClose
                 className="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-full bg-[#F3EFE6] dark:bg-[#27272A] text-[#111113] dark:text-[#F4F4F5] hover:bg-[#E7E0D2] dark:hover:bg-[#323236] border border-[#D6CFC2] dark:border-zinc-700 transition-colors cursor-pointer"
-                aria-label={cDict.close_dialog || "Cerrar"}
+                aria-label={dict?.Accessibility?.close_dialog || dict?.Accessibility?.close || "Cerrar"}
               >
                 <X size={18} />
               </DialogClose>
@@ -1933,7 +2008,7 @@ export default function AjustesClient({
                     <span className="text-xs sm:text-sm uppercase font-bold tracking-wider text-[#78530D] dark:text-[#E5C158]">
                       {t.keyRedemption.localBackupTitle}
                     </span>
-                    <span className="font-mono text-base font-bold text-[#111113] dark:text-[#F4F4F5] block truncate">
+                    <span className="font-mono text-base font-bold text-[#111113] dark:text-[#F4F4F5] block break-all leading-snug">
                       {activeCustodioKey || "LUMEN-CUSTODIO"}
                     </span>
                   </div>
@@ -1982,7 +2057,10 @@ export default function AjustesClient({
 
       <SanctuaryGuideModal
         isOpen={sanctuaryGuideOpen}
-        onClose={() => setSanctuaryGuideOpen(false)}
+        onClose={() => {
+          setSanctuaryGuideOpen(false);
+          updateAjustesModalUrl(null, false);
+        }}
         locale={locale}
       />
 
@@ -1996,7 +2074,10 @@ export default function AjustesClient({
 
       <DailyStatusModal
         isOpen={statusModalOpen}
-        onClose={() => setStatusModalOpen(false)}
+        onClose={() => {
+          setStatusModalOpen(false);
+          updateAjustesModalUrl(null, false);
+        }}
         locale={locale}
         dict={dict}
       />

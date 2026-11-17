@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Suspense } from 'react';
+import LegalTabsNav from './LegalTabsNav';
 import {
   ChevronLeft,
   ShieldCheck,
@@ -628,33 +630,41 @@ export default async function LegalesPage({
           </span>
         </div>
 
-        {/* 3 pestañas visibles en fila única (grid-cols-3) */}
-        <nav
-          aria-label={t.title}
-          className="max-w-3xl mx-auto pt-2.5 pb-1 grid grid-cols-3 gap-2"
+        {/* 3 pestañas visibles en fila única (grid-cols-3) con persistencia en URL (?tab= + #hash) */}
+        <Suspense
+          fallback={
+            <nav aria-label={t.title} className="max-w-3xl mx-auto pt-2.5 pb-1 grid grid-cols-3 gap-2">
+              <a
+                href="#privacidad"
+                className="min-w-0 min-h-[44px] px-2 sm:px-3 py-2 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#3F3F46] text-[#111113] dark:text-[#F4F4F5] flex flex-wrap items-center justify-center gap-1.5 text-[clamp(11px,2.9vw,14px)] font-semibold tracking-wide text-center leading-snug shadow-2xs lining-nums tabular-nums break-words"
+              >
+                <ShieldCheck size={15} aria-hidden="true" className="text-[#78530D] dark:text-[#D4AF37] shrink-0 hidden sm:inline" />
+                <span className="break-words leading-snug">{t.tabPrivacy}</span>
+              </a>
+              <a
+                href="#terminos"
+                className="min-w-0 min-h-[44px] px-2 sm:px-3 py-2 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#3F3F46] text-[#111113] dark:text-[#F4F4F5] flex flex-wrap items-center justify-center gap-1.5 text-[clamp(11px,2.9vw,14px)] font-semibold tracking-wide text-center leading-snug shadow-2xs lining-nums tabular-nums break-words"
+              >
+                <Scale size={15} aria-hidden="true" className="text-[#78530D] dark:text-[#D4AF37] shrink-0 hidden sm:inline" />
+                <span className="break-words leading-snug">{t.tabTerms}</span>
+              </a>
+              <a
+                href="#sostenimiento"
+                className="min-w-0 min-h-[44px] px-2 sm:px-3 py-2 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#E5DFD3] dark:border-[#3F3F46] text-[#111113] dark:text-[#F4F4F5] flex flex-wrap items-center justify-center gap-1.5 text-[clamp(11px,2.9vw,14px)] font-semibold tracking-wide text-center leading-snug shadow-2xs lining-nums tabular-nums break-words"
+              >
+                <HeartHandshake size={15} aria-hidden="true" className="text-[#78530D] dark:text-[#D4AF37] shrink-0 hidden sm:inline" />
+                <span className="break-words leading-snug">{t.tabStewardship}</span>
+              </a>
+            </nav>
+          }
         >
-          <a
-            href="#privacidad"
-            className="min-w-0 min-h-[42px] px-2 sm:px-3 py-2 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#EAE4D7] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-[#3F3F46] text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#D4AF37] transition-all flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold tracking-wide text-center shadow-2xs lining-nums tabular-nums"
-          >
-            <ShieldCheck size={15} aria-hidden="true" className="text-[#78530D] dark:text-[#D4AF37] shrink-0 hidden sm:inline" />
-            <span className="truncate">{t.tabPrivacy}</span>
-          </a>
-          <a
-            href="#terminos"
-            className="min-w-0 min-h-[42px] px-2 sm:px-3 py-2 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#EAE4D7] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-[#3F3F46] text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#D4AF37] transition-all flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold tracking-wide text-center shadow-2xs lining-nums tabular-nums"
-          >
-            <Scale size={15} aria-hidden="true" className="text-[#78530D] dark:text-[#D4AF37] shrink-0 hidden sm:inline" />
-            <span className="truncate">{t.tabTerms}</span>
-          </a>
-          <a
-            href="#sostenimiento"
-            className="min-w-0 min-h-[42px] px-2 sm:px-3 py-2 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#EAE4D7] dark:hover:bg-[#323238] border border-[#E5DFD3] dark:border-[#3F3F46] text-[#111113] dark:text-[#F4F4F5] hover:text-[#78530D] dark:hover:text-[#D4AF37] transition-all flex items-center justify-center gap-1.5 text-xs sm:text-sm font-semibold tracking-wide text-center shadow-2xs lining-nums tabular-nums"
-          >
-            <HeartHandshake size={15} aria-hidden="true" className="text-[#78530D] dark:text-[#D4AF37] shrink-0 hidden sm:inline" />
-            <span className="truncate">{t.tabStewardship}</span>
-          </a>
-        </nav>
+          <LegalTabsNav
+            title={t.title}
+            tabPrivacy={t.tabPrivacy}
+            tabTerms={t.tabTerms}
+            tabStewardship={t.tabStewardship}
+          />
+        </Suspense>
       </header>
 
       {/* 2. ENCABEZADO MONOLÍTICO */}

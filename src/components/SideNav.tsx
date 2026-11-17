@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useSyncExternalStore } from "react";
+import React, { Suspense, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Church, Users, BookOpen, Shield, Smartphone, QrCode } from "lucide-react";
 import { isSupportedLocale, type SupportedLocale } from "@/i18n";
 import LiturgicalQrModal from "@/components/LiturgicalQrModal";
@@ -58,6 +58,117 @@ export interface SideNavProps {
 }
 
 const emptySubscribe = () => () => {};
+
+export function normalizeNavPath(path: string): string {
+  if (!path) return "";
+  return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+}
+
+export function getNavRouteFlags(currentPath: string, locale: string) {
+  const normalized = normalizeNavPath(currentPath);
+  const isAltar = normalized === `/${locale}` || normalized === "/";
+  const isIntercesion =
+    normalized === `/${locale}/intercesion` ||
+    normalized.startsWith(`/${locale}/intercesion/`) ||
+    normalized === `/${locale}/comunidad` ||
+    normalized.startsWith(`/${locale}/comunidad/`);
+  const isSantoral =
+    normalized === `/${locale}/santoral` ||
+    normalized.startsWith(`/${locale}/santoral/`);
+  const isCustodios =
+    normalized === `/${locale}/ajustes` ||
+    normalized.startsWith(`/${locale}/ajustes/`) ||
+    normalized === `/${locale}/legales` ||
+    normalized.startsWith(`/${locale}/legales/`) ||
+    normalized === `/${locale}/privacidad` ||
+    normalized.startsWith(`/${locale}/privacidad/`);
+
+  return { normalized, isAltar, isIntercesion, isSantoral, isCustodios };
+}
+
+interface SideNavLinkItem {
+  href: string;
+  label: string;
+  icon: typeof Church;
+  isActive: boolean;
+}
+
+function SideNavLinksList({
+  navItems,
+  normalizedPath,
+  ariaLabel,
+  searchString,
+}: {
+  navItems: SideNavLinkItem[];
+  normalizedPath: string;
+  ariaLabel: string;
+  searchString?: string;
+}) {
+  return (
+    <nav className="px-3 py-4 flex flex-col gap-1.5" aria-label={ariaLabel}>
+      {navItems.map((item) => {
+        const active = item.isActive;
+        const effectiveSearch =
+          searchString !== undefined
+            ? searchString
+            : typeof window !== "undefined"
+              ? window.location.search.replace(/^\?/, "")
+              : "";
+        const isExactRootWithoutQuery =
+          normalizedPath === item.href && (!effectiveSearch || effectiveSearch === "");
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            onClick={(e) => {
+              if (isExactRootWithoutQuery && typeof window !== "undefined") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className={`group flex items-center gap-3.5 px-3.5 py-3 rounded-xl transition-all text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158] ${
+              active
+                ? "bg-[#78530D]/12 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] font-bold border border-[#78530D]/35 dark:border-[#D4AF37]/35 shadow-xs"
+                : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/5 border border-transparent"
+            }`}
+          >
+            <item.icon
+              size={20}
+              aria-hidden="true"
+              className={
+                active
+                  ? "text-[#78530D] dark:text-[#E5C158] shrink-0"
+                  : "text-[#3F3F46] dark:text-[#E4E4E7] group-hover:text-[#78530D] dark:group-hover:text-[#D4AF37] shrink-0 transition-colors"
+              }
+            />
+            <span className="leading-snug break-words">{item.label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+function SideNavLinksInner({
+  navItems,
+  normalizedPath,
+  ariaLabel,
+}: {
+  navItems: SideNavLinkItem[];
+  normalizedPath: string;
+  ariaLabel: string;
+}) {
+  const searchParams = useSearchParams();
+  return (
+    <SideNavLinksList
+      navItems={navItems}
+      normalizedPath={normalizedPath}
+      ariaLabel={ariaLabel}
+      searchString={searchParams.toString()}
+    />
+  );
+}
 
 export default function SideNav({ locale, dict, settingsDict }: SideNavProps) {
   const pathname = usePathname();
@@ -137,12 +248,8 @@ export default function SideNav({ locale, dict, settingsDict }: SideNavProps) {
   };
 
   const currentPath = pathname || "";
-  const isAltar = currentPath === `/${locale}` || currentPath === `/${locale}/` || currentPath === "/";
-  const isIntercesion =
-    currentPath.startsWith(`/${locale}/intercesion`) ||
-    currentPath.startsWith(`/${locale}/comunidad`);
-  const isSantoral = currentPath.startsWith(`/${locale}/santoral`);
-  const isCustodios = currentPath.startsWith(`/${locale}/ajustes`);
+  const { normalized: normalizedPath, isAltar, isIntercesion, isSantoral, isCustodios } =
+    getNavRouteFlags(currentPath, locale);
 
   const intercessionLabel =
     dict?.intercession ||
@@ -188,40 +295,21 @@ export default function SideNav({ locale, dict, settingsDict }: SideNavProps) {
           </Link>
 
           {/* Módulos alineados verticalmente */}
-          <nav className="px-3 py-4 flex flex-col gap-1.5" aria-label={dict?.desktop_nav_aria || "Módulos del Santuario"}>
-            {navItems.map((item) => {
-              const active = item.isActive;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  onClick={(e) => {
-                    if (active && typeof window !== "undefined") {
-                      e.preventDefault();
-                      window.scrollTo({ top: 0, behavior: "smooth" });
-                    }
-                  }}
-                  className={`group flex items-center gap-3.5 px-3.5 py-3 rounded-xl transition-all text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#78530D] dark:focus-visible:ring-[#E5C158] ${
-                    active
-                      ? "bg-[#78530D]/12 dark:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] font-bold border border-[#78530D]/35 dark:border-[#D4AF37]/35 shadow-xs"
-                      : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5] hover:bg-black/5 dark:hover:bg-white/5 border border-transparent"
-                  }`}
-                >
-                  <item.icon
-                    size={20}
-                    aria-hidden="true"
-                    className={
-                      active
-                        ? "text-[#78530D] dark:text-[#E5C158] shrink-0"
-                        : "text-[#3F3F46] dark:text-[#E4E4E7] group-hover:text-[#78530D] dark:group-hover:text-[#D4AF37] shrink-0 transition-colors"
-                    }
-                  />
-                  <span className="leading-snug break-words">{item.label}</span>
-                </Link>
-              );
-            })}
-          </nav>
+          <Suspense
+            fallback={
+              <SideNavLinksList
+                navItems={navItems}
+                normalizedPath={normalizedPath}
+                ariaLabel={dict?.desktop_nav_aria || "Módulos del Santuario"}
+              />
+            }
+          >
+            <SideNavLinksInner
+              navItems={navItems}
+              normalizedPath={normalizedPath}
+              ariaLabel={dict?.desktop_nav_aria || "Módulos del Santuario"}
+            />
+          </Suspense>
         </div>
 
         {/* Consola de Santuario Inferior Izquierda: Resguardo Local */}

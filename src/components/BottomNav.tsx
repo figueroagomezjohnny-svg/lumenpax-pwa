@@ -1,12 +1,12 @@
 "use client";
 
-import React from "react";
+import React, { Suspense } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Church, Users, BookOpen, Shield } from "lucide-react";
 import type { DailyLiturgy } from "@/lib/liturgy";
 import { isSupportedLocale, type SupportedLocale } from "@/i18n";
-import SideNav from "@/components/SideNav";
+import SideNav, { getNavRouteFlags } from "@/components/SideNav";
 
 const INTERCESSION_FALLBACKS: Record<SupportedLocale, string> = {
   en: "Intercession",
@@ -44,6 +44,80 @@ export interface AdaptiveNavProps {
   children?: React.ReactNode;
 }
 
+interface MobileNavItem {
+  href: string;
+  label: string;
+  icon: typeof Church;
+  isActive: boolean;
+}
+
+function MobileNavItemsGrid({
+  navItems,
+  normalizedPath,
+  searchString,
+}: {
+  navItems: MobileNavItem[];
+  normalizedPath: string;
+  searchString?: string;
+}) {
+  return (
+    <div className="grid grid-cols-4 items-center py-2 px-2 max-w-lg mx-auto w-full">
+      {navItems.map((item) => {
+        const active = item.isActive;
+        const effectiveSearch =
+          searchString !== undefined
+            ? searchString
+            : typeof window !== "undefined"
+              ? window.location.search.replace(/^\?/, "")
+              : "";
+        const isExactRootWithoutQuery =
+          normalizedPath === item.href && (!effectiveSearch || effectiveSearch === "");
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={active ? "page" : undefined}
+            onClick={(e) => {
+              if (isExactRootWithoutQuery && typeof window !== "undefined") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className={getMobileNavItemClassName(active)}
+          >
+            <item.icon
+              size={22}
+              strokeWidth={active ? 2.5 : 2}
+              aria-hidden="true"
+              className={active ? "text-[#78530D] dark:text-[#E5C158] shrink-0" : "shrink-0"}
+            />
+            <span className="text-[clamp(10.5px,2.7vw,12.5px)] font-medium tracking-wide text-center leading-snug max-w-full w-full block px-0.5 break-words">
+              {item.label}
+            </span>
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+function MobileNavItemsWithSearch({
+  navItems,
+  normalizedPath,
+}: {
+  navItems: MobileNavItem[];
+  normalizedPath: string;
+}) {
+  const searchParams = useSearchParams();
+  return (
+    <MobileNavItemsGrid
+      navItems={navItems}
+      normalizedPath={normalizedPath}
+      searchString={searchParams.toString()}
+    />
+  );
+}
+
 export default function BottomNav({
   locale,
   dict,
@@ -63,13 +137,9 @@ export default function BottomNav({
     return <>{children}</>;
   }
 
-  // Determinar la ruta activa
-  const isAltar = currentPath === `/${locale}` || currentPath === `/${locale}/` || currentPath === "/";
-  const isIntercesion =
-    currentPath.startsWith(`/${locale}/intercesion`) ||
-    currentPath.startsWith(`/${locale}/comunidad`);
-  const isSantoral = currentPath.startsWith(`/${locale}/santoral`);
-  const isCustodios = currentPath.startsWith(`/${locale}/ajustes`);
+  // Determinar la ruta activa con precisión sin falsos positivos entre módulos
+  const { normalized: normalizedPath, isAltar, isIntercesion, isSantoral, isCustodios } =
+    getNavRouteFlags(currentPath, locale);
 
   const intercessionLabel =
     dict?.intercession ||
@@ -110,35 +180,9 @@ export default function BottomNav({
         className="fixed bottom-0 w-full pb-[max(0.75rem,env(safe-area-inset-bottom))] z-50 md:hidden bg-[#F3EFE6]/95 dark:bg-[#18181B]/95 backdrop-blur-md border-t border-[#E5DFD3] dark:border-[#27272A] shadow-[0_-5px_20px_rgba(0,0,0,0.06)] dark:shadow-[0_-5px_20px_rgba(0,0,0,0.5)] transition-colors duration-300"
         aria-label={dict?.mobile_nav_aria || "Navegación Móvil"}
       >
-        <div className="grid grid-cols-4 items-center py-2 px-2 max-w-lg mx-auto w-full">
-          {navItems.map((item) => {
-            const active = item.isActive;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                onClick={(e) => {
-                  if (active && typeof window !== "undefined") {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }
-                }}
-                className={getMobileNavItemClassName(active)}
-              >
-                <item.icon
-                  size={22}
-                  strokeWidth={active ? 2.5 : 2}
-                  aria-hidden="true"
-                  className={active ? "text-[#78530D] dark:text-[#E5C158]" : ""}
-                />
-                <span className="text-[clamp(11px,2.8vw,13px)] font-medium tracking-wide text-center leading-tight max-w-full w-full block px-0.5 break-words line-clamp-2">
-                  {item.label}
-                </span>
-              </Link>
-            );
-          })}
-        </div>
+        <Suspense fallback={<MobileNavItemsGrid navItems={navItems} normalizedPath={normalizedPath} />}>
+          <MobileNavItemsWithSearch navItems={navItems} normalizedPath={normalizedPath} />
+        </Suspense>
       </nav>
     </div>
   );

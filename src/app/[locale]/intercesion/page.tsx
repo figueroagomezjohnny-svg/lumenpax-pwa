@@ -177,11 +177,11 @@ export async function generateMetadata({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams?: Promise<{ id?: string; cat?: string; grace?: string }>;
+  searchParams?: Promise<{ id?: string; cause?: string; circle?: string; cat?: string; grace?: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
   const resolved = searchParams ? await searchParams : {};
-  const intentionId = resolved.id;
+  const intentionId = resolved.cause || resolved.id || resolved.circle;
   const categoryKey = resolved.cat;
   const isGrace = resolved.grace === '1' || resolved.grace === 'true';
 
@@ -256,13 +256,43 @@ export default async function IntercesionPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams?: Promise<{ id?: string; circle?: string; cat?: string; grace?: string; create?: string; title?: string; commit?: string; urgent?: string }>;
+  searchParams?: Promise<{
+    id?: string;
+    cause?: string;
+    circle?: string;
+    cat?: string;
+    grace?: string;
+    create?: string;
+    title?: string;
+    commit?: string;
+    urgent?: string;
+    tab?: string;
+    q?: string;
+    modal?: string;
+    step?: string;
+  }>;
 }) {
   const { locale } = await params;
 
   // Carga concurrente para evitar efecto cascada en SSR
   const [resolvedSearchParams, dict, initialCauses] = await Promise.all([
-    searchParams ? searchParams : Promise.resolve({ id: undefined, circle: undefined, cat: undefined, grace: undefined, create: undefined, title: undefined, commit: undefined, urgent: undefined }),
+    searchParams
+      ? searchParams
+      : Promise.resolve({
+          id: undefined,
+          cause: undefined,
+          circle: undefined,
+          cat: undefined,
+          grace: undefined,
+          create: undefined,
+          title: undefined,
+          commit: undefined,
+          urgent: undefined,
+          tab: undefined,
+          q: undefined,
+          modal: undefined,
+          step: undefined,
+        }),
     getDictionary(locale),
     getGlobalCausesAction(locale),
   ]);
@@ -273,7 +303,7 @@ export default async function IntercesionPage({
       dict={dict}
       initialGlobalCauses={initialCauses}
       viralCat={resolvedSearchParams.cat}
-      viralId={resolvedSearchParams.id || resolvedSearchParams.circle}
+      viralId={resolvedSearchParams.cause || resolvedSearchParams.id || resolvedSearchParams.circle}
       initialCreateCircle={resolvedSearchParams.create === 'circle'}
       initialCircleTitle={resolvedSearchParams.title}
     />

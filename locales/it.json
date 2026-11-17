@@ -65,7 +65,38 @@
     "novena_saint_label": "Santo o Devozione",
     "novena_mode_label": "Modalità della Novena",
     "novena_mode_prayer_only": "Solo Preghiera della Novena",
-    "novena_mode_rosary_plus": "Rosario + Novena"
+    "novena_mode_rosary_plus": "Rosario + Novena",
+    "save_name": "Salva",
+    "cancel": "Annulla",
+    "close_welcome": "Chiudi benvenuto",
+    "close_notice": "Chiudi avviso",
+    "close_menu": "Chiudi menu",
+    "change_devotion": "Cambia devozione",
+    "intention_ready_candle": "Intenzione pronta per la Candela",
+    "in_communion_with": "in comunione con",
+    "create_vertical_image_title": "Crea immagine verticale da condividere",
+    "search_saint_placeholder": "Cerca santo o santa...",
+    "search_marian_placeholder": "Cerca titolo mariano...",
+    "no_catalog_results": "Nessun risultato trovato nel catalogo.",
+    "press_choose_custom": "Tocca per scegliere come personalizzato",
+    "devotions_found_singular": "devozione trovata",
+    "devotions_found_plural": "devozioni trovate",
+    "lit_candle_intention": "Hai acceso una candela per questa intenzione",
+    "pray_without_specific_intention": "Prega senza un'intenzione specifica",
+    "entrusted_intention": "Intenzione affidata",
+    "personal_petitions_title": "Le Mie Intenzioni Personali",
+    "personal_petitions_subtitle": "Private • Salvate sul tuo altare personale",
+    "no_petitions_yet": "Non hai ancora intenzioni registrate. Quando accenderai una candela o pregherai con un'intenzione, verranno salvate qui.",
+    "candle_label": "Candela",
+    "rosary_label": "Rosario",
+    "novena_label": "Novena",
+    "extinguished_label": "(Spenta)",
+    "mission_title": "Missione LumenPax",
+    "mission_close_aria": "Chiudi finestra della missione",
+    "mission_body_1": "«Luce di Cristo per l'anima e pace per la casa.»",
+    "mission_body_2": "LumenPax nasce come un santuario digitale per custodire e ravvivare la devozione cattolica nella vita quotidiana.",
+    "mission_body_3": "Attraverso l'altare domestico, l'accensione della candela, la preghiera guidata del Santo Rosario e l'intercessione reciproca, cerchiamo di unire i fedeli in comunione di preghiera permanente.",
+    "completed_label": "Completato"
   },
   "Nav": {
     "altar": "Altare",
@@ -144,7 +175,8 @@
     "peace_family": "Famiglia e Riconciliazione",
     "work_needs": "Lavoro e Bisogni",
     "departed": "Eterno Riposo",
-    "special": "Intenzione Speciale"
+    "special": "Intenzione Speciale",
+    "vocations": "Vocazioni e Sacerdoti"
   },
   "Saints": {
     "title": "Santorale e Preghiere",
@@ -200,7 +232,24 @@
     "continue_reading": "Riprendi da dove eri rimasto",
     "report_saint_fix": "Noti un dettaglio da correggere o manca il patrono della tua comunità? Segnalacelo qui",
     "faq_section_title": "Domande Frequenti e Risposte Canoniche",
-    "report_mailto_subject": "LumenPax · Correzione nel Santorale"
+    "report_mailto_subject": "LumenPax · Correzione nel Santorale",
+    "devotion_card": "Scheda di Devozione",
+    "saints_tab": "Santorale",
+    "prayers_and_psalms": "Preghiere e Salmi",
+    "saint_singular": "santo",
+    "saint_plural": "santi",
+    "today_in_church": "Oggi nella Chiesa Cattolica",
+    "liturgical_color": "Colore liturgico:",
+    "clear_search": "Cancella ricerca",
+    "search_prayers_placeholder": "Cerca preghiera, salmo o giaculatoria...",
+    "liturgical_season_fallback": "Tempo Liturgico",
+    "pray_full_psalm": "Prega il Salmo intero →",
+    "liturgical_antiphon": "Antifona Liturgica",
+    "pause_psalm_audio": "Metti in pausa l'audio del salmo",
+    "no_prayer_matches": "Nessuna preghiera o salmo trovato per questa ricerca.",
+    "prayer_formats_title": "Formati di Preghiera e Contemplazione Personale",
+    "lockscreen_hd": "Sfondo Lockscreen HD",
+    "lockscreen_hd_desc": "1080×2400px • Spazio orologio libero"
   },
   "Custody": {
     "title": "Custodia & Sostegno",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Vai alla preghiera del giorno",
     "evening_card_title": "Prima del Riposo (Preghiera della Notte)",
     "evening_card_desc": "Breve esame di coscienza, ringraziamento e consegna serena della giornata.",
-    "open_night_prayer": "Apri Preghiera della Notte →"
+    "open_night_prayer": "Apri Preghiera della Notte →",
+    "novena_completed_today": "✓ Preghiera di oggi completata • Torna domani per il Giorno {nextDay} di 9"
   },
   "Devocionario": {
     "morning_title": "Preghiera del Mattino",
@@ -501,7 +551,8 @@
     "theme_light_title": "Luce Alabastro (Modalità Chiara)",
     "theme_dark_title": "Notte Basalto (Modalità Scura)",
     "switch_to_light": "Passa a Luce Alabastro",
-    "switch_to_dark": "Passa a Notte Basalto"
+    "switch_to_dark": "Passa a Notte Basalto",
+    "close": "Chiudi"
   },
   "Search": {
     "searching": "Ricerca in corso...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Accendi Cero",
     "orar_rosario": "Il Santo Rosario"
+  },
+  "Novena": {
+    "title": "Novene Cattoliche",
+    "subtitle": "Novene guidate di nove giorni alla Vergine e ai Santi in LumenPax."
+  },
+  "Pray": {
+    "title": "Santo Rosario e Coroncina in Audio",
+    "subtitle": "Prega il Santo Rosario guidato e la Coroncina della Divina Misericordia senza distrazioni in LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Sii il primo a pubblicare un'intenzione per la comunità.",
+    "form_category": "Categoria della Richiesta",
+    "form_title_optional": "Titolo breve (opzionale)",
+    "form_write_petition": "Scrivi la tua richiesta di preghiera...",
+    "form_propose_novena": "Proponi Novena Comunitaria (9 giorni)",
+    "form_publishing": "Pubblicazione sull'altare...",
+    "form_publish_btn": "Pubblica Intenzione",
+    "novena_9_days_desc": "Unione spirituale di 9 giorni continui in comunione con la Chiesa.",
+    "dedicate_prayer_desc": "Dedica una preghiera o un'Ave Maria per questa intenzione comunitaria.",
+    "novena_9_days_short": "Novena (9 giorni)"
+  },
+  "QR": {
+    "generating_qr": "Generazione QR..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Santuario Digitale e Rete Globale di Preghiera Cattolica"
   }
 }

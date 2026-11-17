@@ -65,7 +65,38 @@
     "novena_saint_label": "Święty lub Nabożeństwo",
     "novena_mode_label": "Forma Nowenny",
     "novena_mode_prayer_only": "Tylko Modlitwa Nowenny",
-    "novena_mode_rosary_plus": "Różaniec + Nowenna"
+    "novena_mode_rosary_plus": "Różaniec + Nowenna",
+    "save_name": "Zapisz",
+    "cancel": "Anuluj",
+    "close_welcome": "Zamknij powitanie",
+    "close_notice": "Zamknij powiadomienie",
+    "close_menu": "Zamknij menu",
+    "change_devotion": "Zmień nabożeństwo",
+    "intention_ready_candle": "Intencja gotowa dla Świecy",
+    "in_communion_with": "w jedności z",
+    "create_vertical_image_title": "Utwórz pionowy obraz do udostępnienia",
+    "search_saint_placeholder": "Szukaj świętego lub świętej...",
+    "search_marian_placeholder": "Szukaj tytułu maryjnego...",
+    "no_catalog_results": "Nie znaleziono wyników w katalogu.",
+    "press_choose_custom": "Dotknij, aby ustawić jako własne",
+    "devotions_found_singular": "nabożeństwo znalezione",
+    "devotions_found_plural": "nabożeństwa znalezione",
+    "lit_candle_intention": "Zapaliłeś świecę w tej intencji",
+    "pray_without_specific_intention": "Módl się bez szczególnej intencji",
+    "entrusted_intention": "Powierzona intencja",
+    "personal_petitions_title": "Moje Osobiste Prośby",
+    "personal_petitions_subtitle": "Prywatne • Zapisane na Twoim osobistym ołtarzu",
+    "no_petitions_yet": "Nie masz jeszcze zapisanych próśb. Gdy zapalisz świecę lub pomodlisz się w jakiejś intencji, zostaną one zapisane tutaj.",
+    "candle_label": "Świeca",
+    "rosary_label": "Różaniec",
+    "novena_label": "Nowenna",
+    "extinguished_label": "(Zgaszona)",
+    "mission_title": "Misja LumenPax",
+    "mission_close_aria": "Zamknij okno misji",
+    "mission_body_1": "„Światło Chrystusa dla duszy i pokój dla domu.”",
+    "mission_body_2": "LumenPax powstał jako cyfrowe sanktuarium, aby chronić i ożywiać katolicką pobożność w codziennym życiu.",
+    "mission_body_3": "Poprzez domowy ołtarz, zapalanie świecy, prowadzony Różaniec Święty i wzajemne wstawiennictwo pragniemy łączyć wiernych w trwałej wspólnocie modlitwy.",
+    "completed_label": "Ukończono"
   },
   "Nav": {
     "altar": "Ołtarz",
@@ -144,7 +175,8 @@
     "peace_family": "Rodzina i Pojednanie",
     "work_needs": "Praca i Potrzeby",
     "departed": "Wieczny Odpoczynek",
-    "special": "Specjalna Intencja"
+    "special": "Specjalna Intencja",
+    "vocations": "Powołania i Kapłani"
   },
   "Saints": {
     "title": "Święci i Modlitwy",
@@ -200,7 +232,24 @@
     "continue_reading": "Kontynuuj tam, gdzie skończyłeś",
     "report_saint_fix": "Zauważyłeś błąd lub brakuje patrona twojej parafii? Daj nam znać tutaj",
     "faq_section_title": "Najczęstsze Pytania i Odpowiedzi Kanoniczne",
-    "report_mailto_subject": "LumenPax · Poprawka w Kalendarzu Świętych"
+    "report_mailto_subject": "LumenPax · Poprawka w Kalendarzu Świętych",
+    "devotion_card": "Karta Nabożeństwa",
+    "saints_tab": "Święci",
+    "prayers_and_psalms": "Modlitwy i Psalmy",
+    "saint_singular": "święty",
+    "saint_plural": "święci",
+    "today_in_church": "Dzisiaj w Kościele Katolickim",
+    "liturgical_color": "Kolor liturgiczny:",
+    "clear_search": "Wyczyść wyszukiwanie",
+    "search_prayers_placeholder": "Szukaj modlitwy, psalmu lub aktu strzelistego...",
+    "liturgical_season_fallback": "Okres Liturgiczny",
+    "pray_full_psalm": "Módl się całym Psalmem →",
+    "liturgical_antiphon": "Antyfona Liturgiczna",
+    "pause_psalm_audio": "Wstrzymaj dźwięk psalmu",
+    "no_prayer_matches": "Nie znaleziono modlitw ani psalmów spełniających kryteria.",
+    "prayer_formats_title": "Formaty Modlitwy i Osobistej Kontemplacji",
+    "lockscreen_hd": "Tapeta Ekranu Blokady HD",
+    "lockscreen_hd_desc": "1080×2400px • Wolne miejsce na zegar"
   },
   "Custody": {
     "title": "Kustodia & Wsparcie",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Przejdź do modlitwy dnia",
     "evening_card_title": "Przed Snem (Modlitwa Wieczorna)",
     "evening_card_desc": "Krótki rachunek sumienia, dziękczynienie i spokojne oddanie dnia.",
-    "open_night_prayer": "Otwórz Modlitwę Wieczorną →"
+    "open_night_prayer": "Otwórz Modlitwę Wieczorną →",
+    "novena_completed_today": "✓ Dzisiejsza modlitwa ukończona • Wróć jutro na Dzień {nextDay} z 9"
   },
   "Devocionario": {
     "morning_title": "Modlitwa Poranna",
@@ -501,7 +551,8 @@
     "theme_light_title": "Światło Alabastru (Tryb Jasny)",
     "theme_dark_title": "Noc Bazaltowa (Tryb Ciemny)",
     "switch_to_light": "Przełącz na tryb jasny",
-    "switch_to_dark": "Przełącz na tryb ciemny"
+    "switch_to_dark": "Przełącz na tryb ciemny",
+    "close": "Zamknij"
   },
   "Search": {
     "searching": "Wyszukiwanie...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Zapal Świecę",
     "orar_rosario": "Różaniec Święty"
+  },
+  "Novena": {
+    "title": "Nowenny Katolickie",
+    "subtitle": "Dziewięciodniowe nowenny prowadzone do Maryi i Świętych w LumenPax."
+  },
+  "Pray": {
+    "title": "Różaniec Święty i Koronka w Audio",
+    "subtitle": "Módl się prowadzonym Różańcem Świętym i Koronką do Bożego Miłosierdzia bez rozproszeń w LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Bądź pierwszy, kto opublikuje intencję dla wspólnoty.",
+    "form_category": "Kategoria Prośby",
+    "form_title_optional": "Krótki tytuł (opcjonalnie)",
+    "form_write_petition": "Napisz swoją prośbę o modlitwę...",
+    "form_propose_novena": "Zaproponuj Nowennę Wspólnotową (9 dni)",
+    "form_publishing": "Publikowanie na ołtarzu...",
+    "form_publish_btn": "Opublikuj Intencję",
+    "novena_9_days_desc": "Duchowa jedność przez 9 kolejnych dni w komunii z Kościołem.",
+    "dedicate_prayer_desc": "Ofiaruj modlitwę lub Zdrowaś Maryjo w tej wspólnotowej intencji.",
+    "novena_9_days_short": "Nowenna (9 dni)"
+  },
+  "QR": {
+    "generating_qr": "Generowanie QR..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Cyfrowe Sanktuarium i Globalna Sieć Modlitwy Katolickiej"
   }
 }

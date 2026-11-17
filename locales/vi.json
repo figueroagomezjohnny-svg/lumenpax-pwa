@@ -65,7 +65,38 @@
     "novena_saint_label": "Vị Thánh hoặc Lòng Sùng Kính",
     "novena_mode_label": "Hình thức Tuần Cửu Nhật",
     "novena_mode_prayer_only": "Chỉ Kinh Tuần Cửu Nhật",
-    "novena_mode_rosary_plus": "Mân Côi + Tuần Cửu Nhật"
+    "novena_mode_rosary_plus": "Mân Côi + Tuần Cửu Nhật",
+    "save_name": "Lưu",
+    "cancel": "Hủy",
+    "close_welcome": "Đóng lời chào",
+    "close_notice": "Đóng thông báo",
+    "close_menu": "Đóng menu",
+    "change_devotion": "Đổi lòng sùng kính",
+    "intention_ready_candle": "Ý chỉ đã sẵn sàng cho Ngọn Nến",
+    "in_communion_with": "hiệp thông cùng",
+    "create_vertical_image_title": "Tạo ảnh dọc để chia sẻ",
+    "search_saint_placeholder": "Tìm vị thánh...",
+    "search_marian_placeholder": "Tìm tước hiệu Đức Mẹ...",
+    "no_catalog_results": "Không tìm thấy kết quả nào trong danh mục.",
+    "press_choose_custom": "Chạm để chọn làm tùy chỉnh",
+    "devotions_found_singular": "lòng sùng kính được tìm thấy",
+    "devotions_found_plural": "lòng sùng kính được tìm thấy",
+    "lit_candle_intention": "Bạn đã thắp một ngọn nến vì ý chỉ này",
+    "pray_without_specific_intention": "Cầu nguyện không có ý chỉ riêng",
+    "entrusted_intention": "Ý chỉ được phó thác",
+    "personal_petitions_title": "Lời Nguyện Riêng Của Tôi",
+    "personal_petitions_subtitle": "Riêng tư • Lưu trên bàn thờ cá nhân của bạn",
+    "no_petitions_yet": "Bạn chưa có lời nguyện nào được ghi lại. Khi thắp nến hoặc cầu nguyện với một ý chỉ, chúng sẽ được lưu tại đây.",
+    "candle_label": "Nến",
+    "rosary_label": "Mân Côi",
+    "novena_label": "Tuần Cửu Nhật",
+    "extinguished_label": "(Đã tắt)",
+    "mission_title": "Sứ Mệnh LumenPax",
+    "mission_close_aria": "Đóng hộp thoại sứ mệnh",
+    "mission_body_1": "«Ánh sáng Chúa Kitô cho tâm hồn và bình an cho gia đình.»",
+    "mission_body_2": "LumenPax ra đời như một thánh đường kỹ thuật số nhằm gìn giữ và khơi dậy lòng sùng kính Công giáo trong đời sống hằng ngày.",
+    "mission_body_3": "Qua bàn thờ gia đình, việc thắp nến, Kinh Mân Côi có hướng dẫn và lời chuyển cầu cho nhau, chúng tôi mong muốn kết nối các tín hữu trong sự hiệp thông cầu nguyện bền bỉ.",
+    "completed_label": "Hoàn thành"
   },
   "Nav": {
     "altar": "Bàn Thờ",
@@ -144,7 +175,8 @@
     "peace_family": "Bình An Gia Đình và Hòa Giải",
     "work_needs": "Công Việc và Nhu Cầu Thiết Yếu",
     "departed": "Cầu Cho Các Tín Hữu Đã Qua Đời",
-    "special": "Ý Nguyện Đặc Biệt"
+    "special": "Ý Nguyện Đặc Biệt",
+    "vocations": "Ơn Gọi & Các Linh Mục"
   },
   "Saints": {
     "title": "Hạnh Các Thánh",
@@ -200,7 +232,24 @@
     "continue_reading": "Tiếp tục nơi bạn vừa dừng",
     "report_saint_fix": "Bạn thấy có chi tiết cần sửa đổi hoặc thiếu vị thánh bảo trợ của giáo xứ? Hãy báo cho chúng tôi tại đây",
     "faq_section_title": "Câu Hỏi Thường Gặp & Giải Đáp Giáo Luật",
-    "report_mailto_subject": "LumenPax · Đính Chính Lịch Các Thánh"
+    "report_mailto_subject": "LumenPax · Đính Chính Lịch Các Thánh",
+    "devotion_card": "Thẻ Sùng Kính",
+    "saints_tab": "Các Thánh",
+    "prayers_and_psalms": "Kinh Nguyện & Thánh Vịnh",
+    "saint_singular": "thánh",
+    "saint_plural": "các thánh",
+    "today_in_church": "Hôm nay trong Giáo hội Công giáo",
+    "liturgical_color": "Màu phụng vụ:",
+    "clear_search": "Xóa tìm kiếm",
+    "search_prayers_placeholder": "Tìm kinh nguyện, thánh vịnh hoặc lời nguyện tắt...",
+    "liturgical_season_fallback": "Mùa Phụng Vụ",
+    "pray_full_psalm": "Cầu nguyện trọn Thánh Vịnh →",
+    "liturgical_antiphon": "Điệp Ca Phụng Vụ",
+    "pause_psalm_audio": "Tạm dừng âm thanh thánh vịnh",
+    "no_prayer_matches": "Không tìm thấy kinh nguyện hoặc thánh vịnh nào phù hợp.",
+    "prayer_formats_title": "Định Dạng Cầu Nguyện & Chiêm Niệm Cá Nhân",
+    "lockscreen_hd": "Hình Nền Màn Hình Khóa HD",
+    "lockscreen_hd_desc": "1080×2400px • Chừa trống vùng đồng hồ"
   },
   "Custody": {
     "title": "Canh Giữ & Nâng Đỡ Linh Đài",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Đến kinh nguyện hôm nay",
     "evening_card_title": "Trước Khi Nghỉ Ngơi (Kinh Tối)",
     "evening_card_desc": "Xét mình ngắn gọn, tạ ơn và phó thác bình an cuối ngày.",
-    "open_night_prayer": "Mở Kinh Tối →"
+    "open_night_prayer": "Mở Kinh Tối →",
+    "novena_completed_today": "✓ Đã hoàn thành lời cầu hôm nay • Quay lại vào ngày mai cho Ngày {nextDay}/9"
   },
   "Devocionario": {
     "morning_title": "Kinh Sáng",
@@ -501,7 +551,8 @@
     "theme_light_title": "Ánh Sáng Thạch Cao (Chế độ Sáng)",
     "theme_dark_title": "Đêm Huyền Vũ (Chế độ Tối)",
     "switch_to_light": "Chuyển sang chế độ sáng",
-    "switch_to_dark": "Chuyển sang chế độ tối"
+    "switch_to_dark": "Chuyển sang chế độ tối",
+    "close": "Đóng"
   },
   "Search": {
     "searching": "Đang tìm kiếm...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Thắp Nến Cầu Nguyện",
     "orar_rosario": "Kinh Mân Côi"
+  },
+  "Novena": {
+    "title": "Tuần Cửu Nhật Công Giáo",
+    "subtitle": "Tuần cửu nhật chín ngày có hướng dẫn kính Đức Mẹ và Các Thánh tại LumenPax."
+  },
+  "Pray": {
+    "title": "Chuỗi Mân Côi & Chuỗi Lòng Thương Xót Âm Thanh",
+    "subtitle": "Lần hạt Mân Côi có hướng dẫn và Chuỗi Kinh Lòng Thương Xót không sao nhãng tại LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Hãy là người đầu tiên chia sẻ một ý chỉ cho cộng đoàn.",
+    "form_category": "Danh Mục Ý Nguyện",
+    "form_title_optional": "Tiêu đề ngắn (tùy chọn)",
+    "form_write_petition": "Viết lời cầu xin của bạn...",
+    "form_propose_novena": "Đề xuất Tuần Cửu Nhật Cộng Đoàn (9 ngày)",
+    "form_publishing": "Đang đăng lên bàn thờ...",
+    "form_publish_btn": "Đăng Ý Chỉ",
+    "novena_9_days_desc": "Sự hiệp nhất thiêng liêng suốt 9 ngày liên tiếp trong sự hiệp thông với Hội Thánh.",
+    "dedicate_prayer_desc": "Dâng một lời kinh hoặc Kinh Kính Mừng cho ý chỉ chung này.",
+    "novena_9_days_short": "Cửu Nhật (9 ngày)"
+  },
+  "QR": {
+    "generating_qr": "Đang tạo mã QR..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Thánh Đường Kỹ Thuật Số & Mạng Lưới Cầu Nguyện Công Giáo Toàn Cầu"
   }
 }

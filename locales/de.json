@@ -65,7 +65,38 @@
     "novena_saint_label": "Heiliger oder Andacht",
     "novena_mode_label": "Gebetsweise der Novene",
     "novena_mode_prayer_only": "Nur Novenengebet",
-    "novena_mode_rosary_plus": "Rosenkranz + Novene"
+    "novena_mode_rosary_plus": "Rosenkranz + Novene",
+    "save_name": "Speichern",
+    "cancel": "Abbrechen",
+    "close_welcome": "Begrüßung schließen",
+    "close_notice": "Hinweis schließen",
+    "close_menu": "Menü schließen",
+    "change_devotion": "Andacht ändern",
+    "intention_ready_candle": "Intention bereit für die Kerze",
+    "in_communion_with": "in Gemeinschaft mit",
+    "create_vertical_image_title": "Vertikales Bild zum Teilen erstellen",
+    "search_saint_placeholder": "Heiligen oder Heilige suchen...",
+    "search_marian_placeholder": "Marien-Titel suchen...",
+    "no_catalog_results": "Keine Ergebnisse im Katalog gefunden.",
+    "press_choose_custom": "Tippen, um benutzerdefiniert auszuwählen",
+    "devotions_found_singular": "Andacht gefunden",
+    "devotions_found_plural": "Andachten gefunden",
+    "lit_candle_intention": "Du hast eine Kerze für diese Intention entzündet",
+    "pray_without_specific_intention": "Ohne bestimmtes Anliegen beten",
+    "entrusted_intention": "Anvertraute Intention",
+    "personal_petitions_title": "Meine persönlichen Anliegen",
+    "personal_petitions_subtitle": "Privat • Auf deinem persönlichen Altar gespeichert",
+    "no_petitions_yet": "Du hast noch keine Anliegen gespeichert. Wenn du eine Kerze entzündest oder mit einer Intention betest, werden sie hier gesichert.",
+    "candle_label": "Kerze",
+    "rosary_label": "Rosenkranz",
+    "novena_label": "Novene",
+    "extinguished_label": "(Erloschen)",
+    "mission_title": "Mission LumenPax",
+    "mission_close_aria": "Missionsfenster schließen",
+    "mission_body_1": "„Licht Christi für die Seele und Frieden für das Zuhause.“",
+    "mission_body_2": "LumenPax entstand als digitales Heiligtum, um die katholische Frömmigkeit im Alltag zu bewahren und neu zu entfachen.",
+    "mission_body_3": "Durch den Hausaltar, das Entzünden der Kerze, den geführten Rosenkranz und die gegenseitige Fürbitte möchten wir Gläubige in beständiger Gebetsgemeinschaft verbinden.",
+    "completed_label": "Abgeschlossen"
   },
   "Nav": {
     "altar": "Altar",
@@ -144,7 +175,8 @@
     "peace_family": "Familie und Versöhnung",
     "work_needs": "Arbeit und Nöte",
     "departed": "Ewige Ruhe",
-    "special": "Besonderes Anliegen"
+    "special": "Besonderes Anliegen",
+    "vocations": "Berufungen & Priester"
   },
   "Saints": {
     "title": "Heiligenkalender",
@@ -200,7 +232,24 @@
     "continue_reading": "Dort fortsetzen, wo du aufgehört hast",
     "report_saint_fix": "Fehlt der Patron deiner Gemeinde oder ist ein Detail zu korrigieren? Teile es uns hier mit",
     "faq_section_title": "Häufige Fragen & Kanonische Antworten",
-    "report_mailto_subject": "LumenPax · Korrektur im Heiligenkalender"
+    "report_mailto_subject": "LumenPax · Korrektur im Heiligenkalender",
+    "devotion_card": "Andachtskarte",
+    "saints_tab": "Heilige",
+    "prayers_and_psalms": "Gebete & Psalmen",
+    "saint_singular": "Heiliger",
+    "saint_plural": "Heilige",
+    "today_in_church": "Heute in der Katholischen Kirche",
+    "liturgical_color": "Liturgische Farbe:",
+    "clear_search": "Suche leeren",
+    "search_prayers_placeholder": "Gebet, Psalm oder Stoßgebet suchen...",
+    "liturgical_season_fallback": "Liturgische Zeit",
+    "pray_full_psalm": "Ganzen Psalm beten →",
+    "liturgical_antiphon": "Liturgische Antiphon",
+    "pause_psalm_audio": "Psalmen-Audio pausieren",
+    "no_prayer_matches": "Keine Gebete oder Psalmen zu dieser Suche gefunden.",
+    "prayer_formats_title": "Formate für persönliches Gebet & Kontemplation",
+    "lockscreen_hd": "HD-Sperrbildschirm-Hintergrund",
+    "lockscreen_hd_desc": "1080×2400px • Freier Uhrbereich"
   },
   "Custody": {
     "title": "Hüterschaft & Sostenimiento",
@@ -380,7 +429,8 @@
     "go_to_daily_prayer": "Zum Tagesgebet gehen",
     "evening_card_title": "Zur Nachtruhe (Nachtgebet)",
     "evening_card_desc": "Kurze Gewissenserforschung, Danksagung und ruhige Hingabe des Tages.",
-    "open_night_prayer": "Nachtgebet öffnen →"
+    "open_night_prayer": "Nachtgebet öffnen →",
+    "novena_completed_today": "✓ Heutiges Gebet abgeschlossen • Komm morgen zurück für Tag {nextDay} von 9"
   },
   "Devocionario": {
     "morning_title": "Morgengebet",
@@ -501,7 +551,8 @@
     "theme_light_title": "Alabasterlicht (Heller Modus)",
     "theme_dark_title": "Basaltnacht (Dunkler Modus)",
     "switch_to_light": "Zu Alabasterlicht wechseln",
-    "switch_to_dark": "Zu Basaltnacht wechseln"
+    "switch_to_dark": "Zu Basaltnacht wechseln",
+    "close": "Schließen"
   },
   "Search": {
     "searching": "Suche...",
@@ -580,5 +631,31 @@
   "buttons": {
     "encender_cirio": "Opferkerze entzünden",
     "orar_rosario": "Heiliger Rosenkranz"
+  },
+  "Novena": {
+    "title": "Katholische Novenen",
+    "subtitle": "Neuntägige geführte Novenen zur Jungfrau Maria und den Heiligen in LumenPax."
+  },
+  "Pray": {
+    "title": "Heiliger Rosenkranz & Barmherzigkeitskranz im Audio",
+    "subtitle": "Bete den geführten Heiligen Rosenkranz und den Barmherzigkeitskranz ohne Ablenkung in LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Sei der Erste, der ein Anliegen für die Gemeinschaft teilt.",
+    "form_category": "Kategorie des Anliegens",
+    "form_title_optional": "Kurzer Titel (optional)",
+    "form_write_petition": "Schreibe dein Gebetsanliegen...",
+    "form_propose_novena": "Gemeinschafts-Novene vorschlagen (9 Tage)",
+    "form_publishing": "Wird auf dem Altar veröffentlicht...",
+    "form_publish_btn": "Intention veröffentlichen",
+    "novena_9_days_desc": "Geistige Verbundenheit an 9 aufeinanderfolgenden Tagen in Gemeinschaft mit der Kirche.",
+    "dedicate_prayer_desc": "Widme diesem Gemeinschaftsanliegen ein Gebet oder ein Gegrüßet seist du, Maria.",
+    "novena_9_days_short": "Novene (9 Tage)"
+  },
+  "QR": {
+    "generating_qr": "QR wird erstellt..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Digitales Heiligtum & Globales Katholisches Gebetsnetzwerk"
   }
 }

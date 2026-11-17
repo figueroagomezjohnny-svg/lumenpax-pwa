@@ -75,7 +75,38 @@
     "novena_saint_label": "Sanctus vel Devotio",
     "novena_mode_label": "Modus Novenae",
     "novena_mode_prayer_only": "Sola Oratio Novenae",
-    "novena_mode_rosary_plus": "Rosarium + Novena"
+    "novena_mode_rosary_plus": "Rosarium + Novena",
+    "save_name": "Serva",
+    "cancel": "Abroga",
+    "close_welcome": "Claude salutationem",
+    "close_notice": "Claude monitum",
+    "close_menu": "Claude indicem",
+    "change_devotion": "Muta devotionem",
+    "intention_ready_candle": "Intentio parata ad Cereum",
+    "in_communion_with": "in communione cum",
+    "create_vertical_image_title": "Crea imaginem verticalem ad communicandam",
+    "search_saint_placeholder": "Quaere sanctum vel sanctam...",
+    "search_marian_placeholder": "Quaere titulum marianum...",
+    "no_catalog_results": "Nulla inventa sunt in catalogo.",
+    "press_choose_custom": "Preme ut pro proprio eligas",
+    "devotions_found_singular": "devotio inventa",
+    "devotions_found_plural": "devotiones inventae",
+    "lit_candle_intention": "Cereum pro hac intentione accendisti",
+    "pray_without_specific_intention": "Ora sine intentione speciali",
+    "entrusted_intention": "Intentio commendata",
+    "personal_petitions_title": "Petitiones Meae Personales",
+    "personal_petitions_subtitle": "Privatae • In altari tuo personali servatae",
+    "no_petitions_yet": "Nondum petitiones scriptas habes. Cum cereum accenderis vel cum intentione oraveris, hic servabuntur.",
+    "candle_label": "Cereus",
+    "rosary_label": "Rosarium",
+    "novena_label": "Novena",
+    "extinguished_label": "(Exstinctus)",
+    "mission_title": "Missio LumenPax",
+    "mission_close_aria": "Claude fenestram missionis",
+    "mission_body_1": "«Lumen Christi animae et pax domui.»",
+    "mission_body_2": "LumenPax natum est tamquam sanctuarium digitale ad devotionem catholicam in vita cotidiana servandam et suscitandam.",
+    "mission_body_3": "Per altare domesticum, cerei accensionem, Sanctum Rosarium ductum et mutuam intercessionem, fideles in perpetua orationis communione coniungere quaerimus.",
+    "completed_label": "Completum"
   },
   "Nav": {
     "altar": "Altare",
@@ -154,7 +185,8 @@
     "peace_family": "Familia et Reconciliatio",
     "work_needs": "Labor et Necessitates",
     "departed": "Requies Aeterna",
-    "special": "Intentio Specialis"
+    "special": "Intentio Specialis",
+    "vocations": "Vocationes et Sacerdotes"
   },
   "Saints": {
     "title": "Sancti et Orationes",
@@ -210,7 +242,24 @@
     "continue_reading": "Perge ubi desisti",
     "report_saint_fix": "Animadvertisne aliquid corrigendum vel deest patronus communitatis tuae? Nuntia nobis hic",
     "faq_section_title": "Quaestiones Frequentes et Responsa Canonica",
-    "report_mailto_subject": "LumenPax · Emendatio Catalogi Sanctorum"
+    "report_mailto_subject": "LumenPax · Emendatio Catalogi Sanctorum",
+    "devotion_card": "Scheda Devotionis",
+    "saints_tab": "Sancti",
+    "prayers_and_psalms": "Orationes et Psalmi",
+    "saint_singular": "sanctus",
+    "saint_plural": "sancti",
+    "today_in_church": "Hodie in Ecclesia Catholica",
+    "liturgical_color": "Color liturgicus:",
+    "clear_search": "Purga quaestionem",
+    "search_prayers_placeholder": "Quaere orationem, psalmum vel iaculatoriam...",
+    "liturgical_season_fallback": "Tempus Liturgicum",
+    "pray_full_psalm": "Ora integrum Psalmum →",
+    "liturgical_antiphon": "Antiphona Liturgica",
+    "pause_psalm_audio": "Intermitte sonum psalmi",
+    "no_prayer_matches": "Nullae orationes nec psalmi hac quaestione inventi sunt.",
+    "prayer_formats_title": "Formae Orationis et Contemplationis Personalis",
+    "lockscreen_hd": "Imago Fundi HD",
+    "lockscreen_hd_desc": "1080×2400px • Spatium horologii liberum"
   },
   "Custody": {
     "title": "Custodia et Procuratio",
@@ -390,7 +439,8 @@
     "go_to_daily_prayer": "Ad orationem hodiernam ire",
     "evening_card_title": "Ante Quietem (Oratio Vespertina)",
     "evening_card_desc": "Breve examen conscientiae, gratiarum actio et placida commendatio diei.",
-    "open_night_prayer": "Orationem Vespertinam Aperire →"
+    "open_night_prayer": "Orationem Vespertinam Aperire →",
+    "novena_completed_today": "✓ Oratio hodierna completa • Redi cras pro Die {nextDay} ex 9"
   },
   "Devocionario": {
     "morning_title": "Oratio Matutina",
@@ -511,7 +561,8 @@
     "theme_light_title": "Lux Alabastri (Modus Clarus)",
     "theme_dark_title": "Nox Basaltis (Modus Obscurus)",
     "switch_to_light": "Mutare ad Modum Clarum",
-    "switch_to_dark": "Mutare ad Modum Obscurum"
+    "switch_to_dark": "Mutare ad Modum Obscurum",
+    "close": "Claude"
   },
   "Search": {
     "searching": "Quaeritur...",
@@ -580,5 +631,31 @@
     "redeeming": "Clavis in hoc Altari activatur...",
     "redeem_success": "Salve! Altare tuum nunc in communione coniunctum est.",
     "enter_sanctuary_btn": "Sanctuarium Intrare"
+  },
+  "Novena": {
+    "title": "Novenae Catholicae",
+    "subtitle": "Novenae novem dierum ad Virginem Mariam et Sanctos in LumenPax ductae."
+  },
+  "Pray": {
+    "title": "Sanctum Rosarium et Corona Divinae Misericordiae",
+    "subtitle": "Ora Sanctum Rosarium ductum et Coronam Divinae Misericordiae sine distractione in LumenPax."
+  },
+  "Intercession": {
+    "first_community_intention": "Esto primus qui intentionem pro communitate proferas.",
+    "form_category": "Categoria Petitionis",
+    "form_title_optional": "Titulus brevis (ad libitum)",
+    "form_write_petition": "Scribe petitionem tuam orationis...",
+    "form_propose_novena": "Propone Novenam Communitatis (9 dies)",
+    "form_publishing": "In altari publicatur...",
+    "form_publish_btn": "Publica Intentionem",
+    "novena_9_days_desc": "Unio spiritualis novem dierum continuorum in communione cum Ecclesia.",
+    "dedicate_prayer_desc": "Offere orationem vel Ave Maria pro hac intentione communitatis.",
+    "novena_9_days_short": "Novena (9 dies)"
+  },
+  "QR": {
+    "generating_qr": "QR generatur..."
+  },
+  "Parishes": {
+    "digital_sanctuary_tagline": "Sanctuarium Digitale et Rete Universale Orationis Catholicae"
   }
 }

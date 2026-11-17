@@ -491,12 +491,12 @@ export default function CapillaFamiliarModal({
                 {copied ? (
                   <>
                     <Check size={14} strokeWidth={2.5} className="shrink-0" />
-                    <span className="truncate">{linkCopiedLabel}</span>
+                    <span className="break-words leading-snug text-center">{linkCopiedLabel}</span>
                   </>
                 ) : (
                   <>
                     <Copy size={14} className="shrink-0" />
-                    <span className="truncate">{copyLinkLabel}</span>
+                    <span className="break-words leading-snug text-center">{copyLinkLabel}</span>
                   </>
                 )}
               </button>
@@ -513,12 +513,12 @@ export default function CapillaFamiliarModal({
                 {copiedMessage ? (
                   <>
                     <Check size={14} strokeWidth={2.5} className="shrink-0" />
-                    <span className="truncate">{messageCopiedLabel}</span>
+                    <span className="break-words leading-snug text-center">{messageCopiedLabel}</span>
                   </>
                 ) : (
                   <>
                     <Copy size={14} className="shrink-0" />
-                    <span className="truncate">{copyMessageLabel}</span>
+                    <span className="break-words leading-snug text-center">{copyMessageLabel}</span>
                   </>
                 )}
               </button>

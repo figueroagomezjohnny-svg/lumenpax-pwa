@@ -1,18 +1,19 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Shield } from 'lucide-react';
-import { saveActiveAltarDevotions, triggerSilentPreferencesBackup } from '@/lib/altarSync';
+import { getActiveAltarDevotions, saveActiveAltarDevotions, triggerSilentPreferencesBackup } from '@/lib/altarSync';
 import { DEVOTIONAL_STATE_EVENT } from '@/lib/devotionalState';
 import { schedulePatronFeastReminders } from '@/lib/PrayerReminders';
-import { safeSetItem } from '@/lib/safeStorage';
+import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
 
 export default function DevotionAltarAction({
   id,
   title,
   category,
   imageUrl,
+  prayer,
   locale,
   dict
 }: {
@@ -20,6 +21,7 @@ export default function DevotionAltarAction({
   title: string;
   category: string;
   imageUrl?: string | null;
+  prayer?: string | null;
   locale: string;
   dict?: {
     placed_on_altar?: string;
@@ -31,6 +33,29 @@ export default function DevotionAltarAction({
   const router = useRouter();
   const [assigned, setAssigned] = useState(false);
 
+  useEffect(() => {
+    try {
+      const devotions = getActiveAltarDevotions(undefined, locale);
+      const isMarian = category === 'mariana';
+      const activeId = isMarian ? devotions.marianId : devotions.patronId;
+      const activeTitle = isMarian ? devotions.marianTitle : devotions.patronTitle;
+      const normalizedTitle = title.trim().toLowerCase();
+      const normalizedActiveTitle = (activeTitle || '').trim().toLowerCase();
+      const matchesId = Boolean(id && activeId && activeId === id);
+      const hasStoredSelection = Boolean(safeGetItem(isMarian ? 'marian_devotion' : 'patron_saint'));
+      const matchesTitle = Boolean(
+        (activeId || hasStoredSelection) &&
+        normalizedActiveTitle &&
+        normalizedActiveTitle === normalizedTitle
+      );
+      if (matchesId || matchesTitle) {
+        queueMicrotask(() => setAssigned(true));
+      }
+    } catch {
+      // Almacenamiento bloqueado en navegación privada estricta
+    }
+  }, [id, title, category, locale]);
+
   const handlePlaceOnAltar = () => {
     try {
       const type = category === 'mariana' ? 'marian' : 'patron';
@@ -38,6 +63,7 @@ export default function DevotionAltarAction({
         id: id || null,
         title,
         image_url: imageUrl || null,
+        ...(prayer ? { prayer } : {}),
       });
       safeSetItem('lumenpax_onboarding_completed', 'true');
       schedulePatronFeastReminders(undefined, locale);
