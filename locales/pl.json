@@ -333,12 +333,12 @@
     "close": "Zamknij",
     "dialog_qr_label": "Zeskanuj, aby zapisać lub przenieść swój klucz",
     "dialog_privileges_active": "Ciche Przywileje aktywowane na tym ołtarzu:",
-    "beta_notice_title": "KOMUNIKAT O WERSJI BETA",
-    "beta_notice_desc": "LumenPax jest sanktuarium w 100% wolnym, bezpłatnym, bez reklam i z pełną prywatnością. Obecnie znajdujemy się w Wersji Beta 3.1, dopracowując każdy szczegół sanktuarium. Przyjmowanie dobrowolnych darowizn i ofiar na wsparcie tego dzieła zostanie wkrótce uruchomione w aplikacji, bez inwazyjnych pośredników i bez wyłącznych przywilejów. Jeśli chcesz przesłać sugestię lub zgłosić błąd, napisz bezpośrednio na buzon@lumenpax.org.",
+    "beta_notice_title": "Wersja 1.0 (Edycja Założycielska)",
+    "beta_notice_desc": "LumenPax jest sanktuarium w 100% wolnym, bezpłatnym, bez reklam i z pełną prywatnością. W tej Wersji 1.0 (Edycja Założycielska) wszystkie narzędzia Sanktuarium są w 100% wolne i bezpłatne do 31 grudnia 2026 roku. Od 1 stycznia 2027 roku zostaną udostępnione dobrowolne ofiary Kustodii na rzecz utrzymania dzieła, przy zachowaniu już dziś bezpłatnych kanałów Duszpasterstwa dla Kapłanów oraz Sojuszy Instytucjonalnych. Sugestie i pytania prosimy kierować na buzon@lumenpax.org.",
     "voluntary_contribution_title": "Wsparcie i Dobrowolne Ofiary",
     "voluntary_contribution_desc": "To sanktuarium jest otwarte dla każdego. Możesz złożyć dobrowolną ofiarę w dogodnej dla Ciebie częstotliwości.",
     "voluntary_contribution_clarification": "Dobrowolna ofiara nie daje dodatkowych funkcji, a jedynie Symboliczne Uznanie Kustosza.",
-    "voluntary_contribution_beta_btn": "[ Przyjmowanie Darowizn Zamknięte w Wersji Beta — Dostępne w Wersji 1.0 ]",
+    "voluntary_contribution_beta_btn": "Wolny Dostęp Założycielski do 31 grudnia 2026 · Ofiary Kustodii od 1 stycznia 2027",
     "mecenazgo_title": "Mecenat i Patronat nad Instytucjami Katolickimi",
     "mecenazgo_desc": "Mecenat to droga wsparcia LumenPax w Seminariach Duchownych, Uniwersytetach i Parafiach.",
     "mecenazgo_btn": "[ Poproś o Informacje lub Zgłoś Mecenat ]",
@@ -346,7 +346,7 @@
     "pastoral_kit_desc": "Wygeneruj link na WhatsApp oraz plakat do druku z kodem QR do gabloty parafialnej.",
     "pastoral_kit_btn": "Wyświetl Plakat do Druku",
     "voluntary_support_btn": "Chcę dobrowolnie wesprzeć to Sanktuarium",
-    "beta_foundational_notice": "LumenPax jest sanktuarium w 100% wolnym, bezpłatnym, bez reklam i z pełną prywatnością. Obecnie znajdujemy się w Wersji Beta 3.1, dopracowując każdy szczegół sanktuarium. Przyjmowanie dobrowolnych darowizn i ofiar na wsparcie tego dzieła zostanie wkrótce uruchomione w aplikacji, bez inwazyjnych pośredników i bez wyłącznych przywilejów. Jeśli chcesz przesłać sugestię lub zgłosić błąd, napisz bezpośrednio na buzon@lumenpax.org."
+    "beta_foundational_notice": "LumenPax jest sanktuarium w 100% wolnym, bezpłatnym, bez reklam i z pełną prywatnością. W tej Wersji 1.0 (Edycja Założycielska) wszystkie narzędzia Sanktuarium są w 100% wolne i bezpłatne do 31 grudnia 2026 roku. Od 1 stycznia 2027 roku zostaną udostępnione dobrowolne ofiary Kustodii na rzecz utrzymania dzieła, przy zachowaniu już dziś bezpłatnych kanałów Duszpasterstwa dla Kapłanów oraz Sojuszy Instytucjonalnych. Sugestie i pytania prosimy kierować na buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Odtwórz Różaniec w Audio Chóralnym",
@@ -476,7 +476,7 @@
   "Legal": {
     "title": "Warunki, Prywatność & Wsparcie",
     "subtitle": "Ramy etyczne, suwerenność danych i przejrzystość cyfrowego sanktuarium LumenPax.",
-    "last_updated": "Wersja 1.0 — Październik 2026",
+    "last_updated": "Wersja 1.0 (Edycja Założycielska) — Listopad 2026",
     "back_to_settings": "Powrót do Kustodii",
     "nav_privacy": "Prywatność Zero-Knowledge",
     "nav_terms": "Warunki Użytkowania",

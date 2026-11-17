@@ -14,13 +14,14 @@ Ninguna modificación de interfaz, navegación, estado, i18n o contenido en Lume
   - **Escritorio**: `1440x900` (con `SideNav` visible).
 - Registrar y exigir **`console.error === 0`** y **`pageerror === 0`** en cada ruta y transición probada.
 
-## 2. Cero Cadenas Fantasma en el DOM
-- Al inspeccionar el `innerText` renderizado en pantalla en cada módulo y sub-vista, queda prohibido encontrar:
+## 2. Cero Cadenas Fantasma y Cero Tarjetas Vacías
+- **Cero Cadenas Fantasma**: Al inspeccionar el `innerText` renderizado en pantalla en cada módulo y sub-vista, queda prohibido encontrar:
   - Comillas vacías o suspensivos fantasma: `“...”`, `""`, `«»`, `“ ”`, `« »`.
   - Valores sin resolver: `undefined`, `NaN`, `null`.
   - Signos o iconos duplicados por fallos de render/estado: `+ +`, `✓ ✓`.
   - Claves crudas de diccionario sin traducir (ej. `Saints.title`, `Altar.save_name`, `Intercession.*`, `Custody.*`).
   - Tarjetas o bloques devocionales con descripción, oración o extracto vacío donde corresponde contenido.
+- **Cero Tarjetas Vacías (Content Length Assertion)**: Toda oración, salmo, ficha de santo o intención abierta en un lector/visor o tarjeta devocional **debe** tener su cuerpo renderizado con **`innerText.trim().length >= 25` caracteres** en todos los idiomas soportados (15 idiomas vivos + Latín `la`). Un título visible con cuerpo vacío (`length < 25`) constituye un fallo crítico bloqueante.
 
 ## 3. Prueba Obligatoria de Recarga (`F5`) y Botón Atrás (`goBack`)
 - Todo modal principal, lector inmersivo, pestaña interna, ficha o filtro sincronizado debe conservar su ubicación exacta en la URL (`searchParams` / `pathname`):

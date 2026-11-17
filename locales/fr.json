@@ -333,12 +333,12 @@
     "close": "Fermer",
     "dialog_qr_label": "Scannez pour sauvegarder ou transférer votre clé",
     "dialog_privileges_active": "Privilèges Silencieux activés sur cet autel :",
-    "beta_notice_title": "AVIS DE VERSION BÊTA",
-    "beta_notice_desc": "LumenPax est un sanctuaire 100% libre, gratuit, sans publicité et de confidentialité totale. Nous sommes actuellement en Version Bêta 3.1, perfectionnant chaque détail du sanctuaire. La réception des dons et des collaborations volontaires pour soutenir cette œuvre sera bientôt activée dans l'application, sans intermédiaires invasifs ni privilèges exclusifs. Si vous souhaitez envoyer une suggestion ou signaler une erreur, écrivez-nous directement à buzon@lumenpax.org.",
+    "beta_notice_title": "Version 1.0 (Édition Fondatrice)",
+    "beta_notice_desc": "LumenPax est un sanctuaire 100% libre, gratuit, sans publicité et d’une confidentialité totale. Dans cette Version 1.0 (Édition Fondatrice), tous les outils du Sanctuaire sont 100% libres et gratuits jusqu’au 31 décembre 2026. À partir du 1er janvier 2027, les contributions volontaires de Custodie seront activées pour soutenir l’œuvre, tout en maintenant dès aujourd’hui les canaux gratuits de Ministère Pastoral pour les Prêtres et d’Alliances Institutionnelles. Pour toute suggestion ou aide, écrivez à buzon@lumenpax.org.",
     "voluntary_contribution_title": "Soutien et Dons Volontaires",
     "voluntary_contribution_desc": "Ce sanctuaire est libre et ouvert à tous. Vous pouvez apporter une contribution volontaire selon vos possibilités.",
     "voluntary_contribution_clarification": "Le don n'accorde aucun avantage fonctionnel, uniquement une Reconnaissance Symbolique de Custode.",
-    "voluntary_contribution_beta_btn": "[ Réception de Dons Fermée en Version Bêta — Disponible en Version 1.0 ]",
+    "voluntary_contribution_beta_btn": "Accès Fondateur Libre jusqu’au 31 décembre 2026 · Contributions de Custodie dès le 1er janvier 2027",
     "mecenazgo_title": "Mécénat et Parrainage d'Institutions Catholiques",
     "mecenazgo_desc": "Le Mécénat permet de parrainer la présence de LumenPax dans les Séminaires, Écoles et Paroisses.",
     "mecenazgo_btn": "[ Demander des Renseignements ou Proposer un Mécénat ]",
@@ -346,7 +346,7 @@
     "pastoral_kit_desc": "Générez un lien pour WhatsApp et une affiche imprimable avec QR Code pour l'église.",
     "pastoral_kit_btn": "Voir l'Affiche Imprimable",
     "voluntary_support_btn": "Je souhaite soutenir volontairement ce Sanctuaire",
-    "beta_foundational_notice": "LumenPax est un sanctuaire 100% libre, gratuit, sans publicité et de confidentialité totale. Nous sommes actuellement en Version Bêta 3.1, perfectionnant chaque détail du sanctuaire. La réception des dons et des collaborations volontaires pour soutenir cette œuvre sera bientôt activée dans l'application, sans intermédiaires invasifs ni privilèges exclusifs. Si vous souhaitez envoyer une suggestion ou signaler une erreur, écrivez-nous directement à buzon@lumenpax.org."
+    "beta_foundational_notice": "LumenPax est un sanctuaire 100% libre, gratuit, sans publicité et d’une confidentialité totale. Dans cette Version 1.0 (Édition Fondatrice), tous les outils du Sanctuaire sont 100% libres et gratuits jusqu’au 31 décembre 2026. À partir du 1er janvier 2027, les contributions volontaires de Custodie seront activées pour soutenir l’œuvre, tout en maintenant dès aujourd’hui les canaux gratuits de Ministère Pastoral pour les Prêtres et d’Alliances Institutionnelles. Pour toute suggestion ou aide, écrivez à buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Écouter le Rosaire en Audio Choral",
@@ -476,7 +476,7 @@
   "Legal": {
     "title": "Conditions, Confidentialité & Soutien",
     "subtitle": "Cadre éthique, souveraineté des données et transparence du sanctuaire numérique LumenPax.",
-    "last_updated": "Version 1.0 — Octobre 2026",
+    "last_updated": "Version 1.0 (Édition Fondatrice) — Novembre 2026",
     "back_to_settings": "Retour à la Custodie",
     "nav_privacy": "Confidentialité Zero-Knowledge",
     "nav_terms": "Conditions d'Utilisation",

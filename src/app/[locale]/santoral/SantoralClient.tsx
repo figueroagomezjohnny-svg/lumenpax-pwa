@@ -187,14 +187,14 @@ function buildUrlWithSearchPatch(patch: Record<string, string | null>): string {
 }
 
 function isPastoralPrayerItem(prayer: UnifiedPrayer): prayer is PastoralPrayerItem {
-  return 'translations' in prayer && typeof prayer.translations === 'object';
+  return 'module' in prayer && (prayer.module === 'youth' || prayer.module === 'children_family');
 }
 
 function resolvePrayerData(prayer: UnifiedPrayer, locale: string, forceLatin: boolean = false) {
   if (isPastoralPrayerItem(prayer)) {
-    return getExtraPastoralPrayerData(prayer.id, locale, forceLatin);
+    return getExtraPastoralPrayerData(prayer.id, locale, forceLatin) || getCatechismPrayerData(prayer.id, locale, forceLatin) || null;
   }
-  return getCatechismPrayerData(prayer.id, locale, forceLatin);
+  return getCatechismPrayerData(prayer.id, locale, forceLatin) || getExtraPastoralPrayerData(prayer.id, locale, forceLatin) || null;
 }
 
 function matchesSpiritualNeed(saint: SaintRecord, filter: SpiritualNeedFilter): boolean {
@@ -2667,7 +2667,7 @@ function CatechismPrayerDetail({
               </span>
             </div>
 
-            <div className="text-zinc-900 dark:text-[#F4F4F5] text-base sm:text-xl leading-relaxed sm:leading-loose font-serif whitespace-pre-line italic">
+            <div className="text-zinc-900 dark:text-[#F4F4F5] text-lg sm:text-xl leading-relaxed sm:leading-loose font-serif whitespace-pre-line italic">
               {renderLiturgicalText(activeContent)}
             </div>
           </div>

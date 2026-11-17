@@ -333,12 +333,12 @@
     "close": "Đóng",
     "dialog_qr_label": "Quét để sao lưu hoặc chuyển khóa của bạn",
     "dialog_privileges_active": "Các Đặc Quyền Thầm Lặng đang hoạt động trên bàn thờ này:",
-    "beta_notice_title": "THÔNG BÁO PHIÊN BẢN BETA",
-    "beta_notice_desc": "LumenPax là nguyện đường 100% tự do, miễn phí, không quảng cáo và bảo đảm quyền riêng tư tuyệt đối. Hiện tại chúng tôi đang ở Phiên bản Beta 3.1, tinh chỉnh từng chi tiết của nguyện đường. Tính năng tiếp nhận đóng góp và hỗ trợ tự nguyện để duy trì công trình này sẽ sớm được mở trong ứng dụng, không có trung gian phiền toái hay đặc quyền riêng biệt. Nếu quý vị muốn gửi góp ý hoặc báo cáo lỗi, xin vui lòng gửi trực tiếp về buzon@lumenpax.org.",
+    "beta_notice_title": "Phiên Bản 1.0 (Ấn Bản Nền Tảng)",
+    "beta_notice_desc": "LumenPax là nguyện đường 100% tự do, miễn phí, không quảng cáo và bảo mật tuyệt đối. Trong Phiên Bản 1.0 (Ấn Bản Nền Tảng) này, mọi công cụ của Nguyện Đường hoàn toàn miễn phí cho đến hết ngày 31 tháng 12 năm 2026. Từ ngày 1 tháng 1 năm 2027, các đóng góp tự nguyện của Người Canh Giữ sẽ được mở để nâng đỡ sứ vụ, đồng thời các kênh miễn phí dành cho Mục Vụ Linh Mục và Liên Minh Giáo Hội vẫn hoạt động ngay từ hôm nay. Mọi góp ý hoặc hỗ trợ xin gửi về buzon@lumenpax.org.",
     "voluntary_contribution_title": "Duy trì & Đóng góp Tự nguyện",
     "voluntary_contribution_desc": "Nơi cầu nguyện này hoàn toàn mở cho tất cả mọi người. Nếu bạn muốn chung tay duy trì, bạn có thể đóng góp tự nguyện theo khả năng của mình.",
     "voluntary_contribution_clarification": "Đóng góp tự nguyện không đem lại bất kỳ đặc quyền tính năng nào (mọi tín hữu đều dùng chung một trải nghiệm trọn vẹn), mà chỉ là Sự Tri Ân Tượng Trưng của Người Canh Giữ (Custodio).",
-    "voluntary_contribution_beta_btn": "[ Đang đóng nhận quyên góp trong Bản Beta — Sẽ mở ở Phiên bản 1.0 ]",
+    "voluntary_contribution_beta_btn": "Truy Cập Nền Tảng Miễn Phí đến 31/12/2026 · Đóng Góp Canh Giữ mở từ 01/01/2027",
     "mecenazgo_title": "Bảo trợ & Đỡ đầu Các Cơ sở Công giáo",
     "mecenazgo_desc": "Kênh kết nối trực tiếp để các ân nhân, gia đình hoặc tổ chức bảo trợ triển khai LumenPax tại các Đại Chủng viện, Trường Đại học và Giáo xứ.",
     "mecenazgo_btn": "[ Yêu cầu Thông tin hoặc Đăng ký Bảo trợ ]",
@@ -346,7 +346,7 @@
     "pastoral_kit_desc": "Tạo ngay liên kết tham gia cho nhóm Zalo/WhatsApp giáo xứ và áp-phích trang trọng có mã QR để dán bảng tin nhà thờ.",
     "pastoral_kit_btn": "Xem Áp-phích Bản In",
     "voluntary_support_btn": "Tôi muốn tự nguyện nâng đỡ Nguyện đường này",
-    "beta_foundational_notice": "LumenPax là nguyện đường 100% tự do, miễn phí, không quảng cáo và bảo đảm quyền riêng tư tuyệt đối. Hiện tại chúng tôi đang ở Phiên bản Beta 3.1, tinh chỉnh từng chi tiết của nguyện đường. Tính năng tiếp nhận đóng góp và hỗ trợ tự nguyện để duy trì công trình này sẽ sớm được mở trong ứng dụng, không có trung gian phiền toái hay đặc quyền riêng biệt. Nếu quý vị muốn gửi góp ý hoặc báo cáo lỗi, xin vui lòng gửi trực tiếp về buzon@lumenpax.org."
+    "beta_foundational_notice": "LumenPax là nguyện đường 100% tự do, miễn phí, không quảng cáo và bảo mật tuyệt đối. Trong Phiên Bản 1.0 (Ấn Bản Nền Tảng) này, mọi công cụ của Nguyện Đường hoàn toàn miễn phí cho đến hết ngày 31 tháng 12 năm 2026. Từ ngày 1 tháng 1 năm 2027, các đóng góp tự nguyện của Người Canh Giữ sẽ được mở để nâng đỡ sứ vụ, đồng thời các kênh miễn phí dành cho Mục Vụ Linh Mục và Liên Minh Giáo Hội vẫn hoạt động ngay từ hôm nay. Mọi góp ý hoặc hỗ trợ xin gửi về buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Phát Kinh Mân Côi Âm Thanh Hợp Xướng",
@@ -476,7 +476,7 @@
   "Legal": {
     "title": "Điều Khoản, Bảo Mật & Nâng Đỡ",
     "subtitle": "Khung đạo đức, chủ quyền dữ liệu và sự minh bạch của linh đài kỹ thuật số LumenPax.",
-    "last_updated": "Phiên bản 1.0 — Tháng 10/2026",
+    "last_updated": "Phiên Bản 1.0 (Ấn Bản Nền Tảng) — Tháng 11/2026",
     "back_to_settings": "Quay lại mục Canh Giữ",
     "nav_privacy": "Bảo Mật Zero-Knowledge",
     "nav_terms": "Điều Khoản Dịch Vụ",

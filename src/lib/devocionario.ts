@@ -1988,6 +1988,6 @@ export function getExtraPastoralPrayerData(
     EXTRA_YOUTH_PRAYERS.find((p) => p.id === id) ||
     CHILDREN_FAMILY_PRAYERS.find((p) => p.id === id);
   if (!item) return null;
-  if (forceLatin) return item.translations.la || item.translations.es;
-  return item.translations[locale] || item.translations.es || null;
+  if (forceLatin) return item.translations.la || item.translations.en || item.translations.es || null;
+  return item.translations[locale] || item.translations.en || item.translations.es || item.translations.la || null;
 }

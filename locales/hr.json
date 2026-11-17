@@ -333,12 +333,12 @@
     "close": "Zatvori",
     "dialog_qr_label": "Skeniraj za sigurnosnu kopiju ili prijenos ključa",
     "dialog_privileges_active": "Tihe Povlastice aktivirane na ovom oltaru:",
-    "beta_notice_title": "OBAVIJEST O BETA VERZIJI",
-    "beta_notice_desc": "LumenPax je svetište 100% slobodno, besplatno, bez reklama i s potpunom privatnošću. Trenutačno se nalazimo u Beta verziji 3.1, usavršavajući svaki detalj svetišta. Primanje dobrovoljnih donacija i doprinosa za održavanje ovog djela bit će uskoro omogućeno unutar aplikacije, bez nametljivih posrednika ili posebnih povlastica. Ako želite poslati prijedlog ili prijaviti pogrešku, pišite nam izravno na buzon@lumenpax.org.",
+    "beta_notice_title": "Verzija 1.0 (Osnivačko Izdanje)",
+    "beta_notice_desc": "LumenPax je svetište 100% slobodno, besplatno, bez reklama i s potpunom privatnošću. U ovoj Verziji 1.0 (Osnivačko Izdanje) svi alati Svetišta 100% su slobodni i besplatni do 31. prosinca 2026. Od 1. siječnja 2027. omogućit će se dobrovoljni prilozi Čuvara za podršku ovom djelu, dok besplatni kanali Pastoralnog Služenja za Svećenike i Institucionalnih Saveza ostaju aktivni već danas. Za prijedloge ili podršku pišite na buzon@lumenpax.org.",
     "voluntary_contribution_title": "Uzdržavanje i Dobrovoljni Prilozi",
     "voluntary_contribution_desc": "Ovo svetište je slobodno i otvoreno za sve. Ako želite pomoći u njegovu uzdržavanju, možete dati dobrovoljni prilog u skladu sa svojim mogućnostima.",
     "voluntary_contribution_clarification": "Dobrovoljni prilog ne donosi nikakve dodatne funkcionalne povlastice (svi vjernici imaju jednako dostupan cijeli sadržaj), već isključivo Simbolično Priznanje Čuvara (Custodio).",
-    "voluntary_contribution_beta_btn": "[ Prijem Donacija Zatvoren u Beta Verziji — Dostupno u Verziji 1.0 ]",
+    "voluntary_contribution_beta_btn": "Slobodni Osnivački Pristup do 31. prosinca 2026. · Prilozi Čuvara od 1. siječnja 2027.",
     "mecenazgo_title": "Mecenat i Kumstvo Katoličkih Institucija",
     "mecenazgo_desc": "Izravan način na koji dobročinitelji, obitelji ili zaklade mogu sponzorirati prisutnost LumenPaxa u Bogoslovijama, Katoličkim sveučilištima i Župama.",
     "mecenazgo_btn": "[ Zatražite Informacije ili Prijavite Mecenat ]",
@@ -346,7 +346,7 @@
     "pastoral_kit_desc": "Generirajte poveznicu za župne WhatsApp grupe i plakat za ispis s QR kodom za oglasnu ploču crkve.",
     "pastoral_kit_btn": "Prikaži Plakat za Ispis",
     "voluntary_support_btn": "Želim dobrovoljno podržati ovo Svetište",
-    "beta_foundational_notice": "LumenPax je svetište 100% slobodno, besplatno, bez reklama i s potpunom privatnošću. Trenutačno se nalazimo u Beta verziji 3.1, usavršavajući svaki detalj svetišta. Primanje dobrovoljnih donacija i doprinosa za održavanje ovog djela bit će uskoro omogućeno unutar aplikacije, bez nametljivih posrednika ili posebnih povlastica. Ako želite poslati prijedlog ili prijaviti pogrešku, pišite nam izravno na buzon@lumenpax.org."
+    "beta_foundational_notice": "LumenPax je svetište 100% slobodno, besplatno, bez reklama i s potpunom privatnošću. U ovoj Verziji 1.0 (Osnivačko Izdanje) svi alati Svetišta 100% su slobodni i besplatni do 31. prosinca 2026. Od 1. siječnja 2027. omogućit će se dobrovoljni prilozi Čuvara za podršku ovom djelu, dok besplatni kanali Pastoralnog Služenja za Svećenike i Institucionalnih Saveza ostaju aktivni već danas. Za prijedloge ili podršku pišite na buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Pokreni Krunicu uz Zborski Audio",
@@ -476,7 +476,7 @@
   "Legal": {
     "title": "Uvjeti, Privatnost i Uzdržavanje",
     "subtitle": "Etički okvir, suverenitet podataka i transparentnost digitalnog svetišta LumenPax.",
-    "last_updated": "Verzija 1.0 — Listopad 2026.",
+    "last_updated": "Verzija 1.0 (Osnivačko Izdanje) — Studeni 2026.",
     "back_to_settings": "Natrag na Čuvanje",
     "nav_privacy": "Zero-Knowledge Privatnost",
     "nav_terms": "Uvjeti Korištenja",

@@ -343,12 +343,12 @@
     "close": "Claudere",
     "dialog_qr_label": "Inspice ad clavem tuam servandam vel transferendam",
     "dialog_privileges_active": "Privilegia Silentes in hoc altari activata:",
-    "beta_notice_title": "NOTITIA EDITIONIS BETA",
-    "beta_notice_desc": "LumenPax est sanctuarium 100% liberum, gratuitum, sine praeconiis et omnino privatum. Nunc in Editione Beta 3.1 versamur, singula sanctuarii expolientes. Conlationes voluntariae mox intra applicationem aperientur sine mediatoribus aut privilegiis exclusivis. Si consilium mittere vel errorem indicare velis, scribe ad buzon@lumenpax.org.",
+    "beta_notice_title": "Editio 1.0 (Editio Fundationalis)",
+    "beta_notice_desc": "LumenPax est sanctuarium 100% liberum, gratuitum, sine praeconiis et omnino privatum. In hac Editione 1.0 (Editio Fundationalis), omnia Sanctuarii instrumenta 100% libera ac gratuita sunt usque ad diem 31 Decembris 2026. A die 1 Ianuarii 2027 spontanea Custodiae subsidia ad hoc opus sustinendum aperientur, dum canales gratuiti Ministerii Pastoralis Sacerdotum atque Foederum Institutionalium iam ab hodie activi manent. Ad consilia vel auxilium scribite ad buzon@lumenpax.org.",
     "voluntary_contribution_title": "Procuratio et Conlationes Voluntariae",
     "voluntary_contribution_desc": "Hoc sanctuarium liberum et omnibus apertum est. Si id sustentare vis, conlationem voluntariam — parvam vel magnam, pro facultate tua hodierna — eo intervallo quod tibi commodius sit facere potes. Quisque gestus hoc opus in mundo accensum servat.",
     "voluntary_contribution_clarification": "Conlationes voluntariae nullas praerogativas functionales additas conferunt (omnes omnia instrumenta sanctuarii universaliter accipiunt), sed solam Recognitionem Symbolicam Custodis.",
-    "voluntary_contribution_beta_btn": "[ Conlationes Voluntariae — Praesto in Editione 1.0 ]",
+    "voluntary_contribution_beta_btn": "Aditus Fundationalis Liber usque ad 31 Decembris 2026 · Subsidia Custodiae a 1 Ianuarii 2027",
     "mecenazgo_title": "Patrocinium et Mecenatus Institutionum Catholicarum",
     "mecenazgo_desc": "Patrocinium Institutionale est via directa per quam benefactores, familiae, societates vel fundationes praesentiam et usum formativum LumenPax in Seminariis, Universitatibus Catholicis, Scholis, Paroeciis et Motibus Iuvenum sustentare possunt.",
     "mecenazgo_btn": "[ Informationes Petere vel Patrocinium Postulare ]",
@@ -356,7 +356,7 @@
     "pastoral_kit_desc": "Statim genera vinculum fraternum pro coetibus WhatsApp paroeciae tuae et tabulam sacram imprimendam cum Signo QR proprio paratam pro tabula nuntiorum ecclesiae.",
     "pastoral_kit_btn": "Tabulam Imprimendam Videre",
     "voluntary_support_btn": "Hoc Sanctuarium sponte sustentare cupio",
-    "beta_foundational_notice": "LumenPax est sanctuarium 100% liberum, gratuitum, sine praeconiis et omnino privatum. Nunc in Editione Beta 3.1 versamur, singula sanctuarii expolientes. Conlationes voluntariae mox intra applicationem aperientur sine mediatoribus aut privilegiis exclusivis. Si consilium mittere vel errorem indicare velis, scribe ad buzon@lumenpax.org."
+    "beta_foundational_notice": "LumenPax est sanctuarium 100% liberum, gratuitum, sine praeconiis et omnino privatum. In hac Editione 1.0 (Editio Fundationalis), omnia Sanctuarii instrumenta 100% libera ac gratuita sunt usque ad diem 31 Decembris 2026. A die 1 Ianuarii 2027 spontanea Custodiae subsidia ad hoc opus sustinendum aperientur, dum canales gratuiti Ministerii Pastoralis Sacerdotum atque Foederum Institutionalium iam ab hodie activi manent. Ad consilia vel auxilium scribite ad buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Rosarium cum Cantu Chorali Audire",
@@ -486,7 +486,7 @@
   "Legal": {
     "title": "Condiciones, Secretum et Procuratio",
     "subtitle": "Forma ethica, dominium datorum et perspicuitas sanctuarii digitalis LumenPax.",
-    "last_updated": "Editio 1.0 — Octobris 2026",
+    "last_updated": "Editio 1.0 (Editio Fundationalis) — Novembris 2026",
     "back_to_settings": "Ad Custodes Redire",
     "nav_privacy": "Secretum Zero-Knowledge",
     "nav_terms": "Condiciones Usus",

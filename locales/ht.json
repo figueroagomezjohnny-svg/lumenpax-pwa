@@ -333,12 +333,12 @@
     "close": "Fèmen",
     "dialog_qr_label": "Eskane pou sovgade oswa transfere kle w la",
     "dialog_privileges_active": "Privilèj Silansye ki aktive sou lotèl sa a:",
-    "beta_notice_title": "AVI SOU VÈSYON BETA",
-    "beta_notice_desc": "LumenPax se yon sanktyè 100% lib, gratis, san piblisite ak vi prive total. Kounye a nou nan Vèsyon Beta 3.1, n ap amelyore chak detay nan sanktyè a. Resepsyon donasyon ak kolaborasyon volontè pou ede soutni travay sa a pral disponib byento nan aplikasyon an, san entèmedyè anvayisan ni privilèj eksklizif. Si w vle voye yon sijesyon oswa rapòte yon erè, ekri nou dirèkteman nan buzon@lumenpax.org.",
+    "beta_notice_title": "Vèsyon 1.0 (Edisyon Fondatris)",
+    "beta_notice_desc": "LumenPax se yon sanktyè 100% lib, gratis, san piblisite ak vi prive total. Nan Vèsyon 1.0 (Edisyon Fondatris) sa a, tout zouti Sanktyè a 100% lib epi gratis jiska 31 desanm 2026. Apati 1ye janvye 2027, kontribisyon volontè Koustòd yo ap louvri pou soutni zèv la, pandan kanal gratis Ministè Pastoral pou Pè yo ak Alyans Enstitisyonèl yo rete aktif depi jodi a. Pou sijesyon oswa sipò, ekri nou nan buzon@lumenpax.org.",
     "voluntary_contribution_title": "Soutyen ak Ofrann Volontè",
     "voluntary_contribution_desc": "Santuè sa a louvri pou tout moun gratis. Si ou vle ede soutni travay sa a, ou ka fè yon kontribisyon volontè selon posiblite ou.",
     "voluntary_contribution_clarification": "Kontribisyon volontè a pa bay okenn avantaj fonksyonèl anplis, men sèlman yon Rekonesans Senbolik Koustòd (Custodio).",
-    "voluntary_contribution_beta_btn": "[ Resepsyon Don Fèmen nan Vèsyon Beta — Ap Disponib nan Vèsyon 1.0 ]",
+    "voluntary_contribution_beta_btn": "Aksè Fondatè Gratis jiska 31 desanm 2026 · Kontribisyon Koustòd apati 1ye janvye 2027",
     "mecenazgo_title": "Mesenat ak Parennaj Enstitisyon Katolik",
     "mecenazgo_desc": "Yon fason dirèk pou byenfetè, fanmi oswa fondasyon parennen prezans LumenPax nan Gran Semenè, Inivèsite Katolik ak Pawas.",
     "mecenazgo_btn": "[ Mande Enfòmasyon oswa Aplike pou Mesenat ]",
@@ -346,7 +346,7 @@
     "pastoral_kit_desc": "Jenere yon lyen pou gwoup WhatsApp pawas la ak yon afich pou enprime avèk Kòd QR pou afiche nan legliz la.",
     "pastoral_kit_btn": "Gade Afich pou Enprime",
     "voluntary_support_btn": "Mwen ta renmen soutni Sanityè sa a volontèman",
-    "beta_foundational_notice": "LumenPax se yon sanktyè 100% lib, gratis, san piblisite ak vi prive total. Kounye a nou nan Vèsyon Beta 3.1, n ap amelyore chak detay nan sanktyè a. Resepsyon donasyon ak kolaborasyon volontè pou ede soutni travay sa a pral disponib byento nan aplikasyon an, san entèmedyè anvayisan ni privilèj eksklizif. Si w vle voye yon sijesyon oswa rapòte yon erè, ekri nou dirèkteman nan buzon@lumenpax.org."
+    "beta_foundational_notice": "LumenPax se yon sanktyè 100% lib, gratis, san piblisite ak vi prive total. Nan Vèsyon 1.0 (Edisyon Fondatris) sa a, tout zouti Sanktyè a 100% lib epi gratis jiska 31 desanm 2026. Apati 1ye janvye 2027, kontribisyon volontè Koustòd yo ap louvri pou soutni zèv la, pandan kanal gratis Ministè Pastoral pou Pè yo ak Alyans Enstitisyonèl yo rete aktif depi jodi a. Pou sijesyon oswa sipò, ekri nou nan buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Jwe Chaplè a an Odyo Koral",
@@ -476,7 +476,7 @@
   "Legal": {
     "title": "Kondisyon, Konfidansyalite & Soutyen",
     "subtitle": "Kad etik, souvrènte done ak transparans sanktyè dijital LumenPax la.",
-    "last_updated": "Vèsyon 1.0 — Oktòb 2026",
+    "last_updated": "Vèsyon 1.0 (Edisyon Fondatris) — Novanm 2026",
     "back_to_settings": "Retounen nan Koustòd",
     "nav_privacy": "Konfidansyalite Zero-Knowledge",
     "nav_terms": "Kondisyon Sèvis",

@@ -333,12 +333,12 @@
     "close": "Funga",
     "dialog_qr_label": "Changanua ili kuhifadhi nakala au kuhamisha ufunguo wako",
     "dialog_privileges_active": "Marupurupu ya Kimya yanayofanya kazi kwenye madhabahu hii:",
-    "beta_notice_title": "TAARIFA YA TOLEO LA BETA",
-    "beta_notice_desc": "LumenPax ni patakatifu pa 100% bila malipo, bila matangazo, na faragha kamili. Hivi sasa tuko kwenye Toleo la Beta 3.1, tukiboresha kila maelezo ya patakatifu. Upokeaji wa michango ya hiari kusaidia kudumisha kazi hii utawashwa hivi karibuni ndani ya programu, bila wapatanishi vamizi au haki za kipekee. Ikiwa ungependa kutuma maoni au kutoa taarifa ya hitilafu, tuandikie moja kwa moja kwa buzon@lumenpax.org.",
+    "beta_notice_title": "Toleo la 1.0 (Toleo la Msingi)",
+    "beta_notice_desc": "LumenPax ni patakatifu pa 100% huru, bure, bila matangazo na yenye faragha kamili. Katika Toleo hili la 1.0 (Toleo la Msingi), zana zote za Patakatifu ni 100% bure hadi tarehe 31 Desemba 2026. Kuanzia tarehe 1 Januari 2027, michango ya hiari ya Walinzi itafunguliwa ili kutegemeza kazi hii, huku njia za bure za Huduma ya Kichungaji kwa Mapadri na Ushirikiano wa Kitaasisi zikiendelea kufanya kazi kuanzia leo. Kwa mapendekezo au msaada, andika kwa buzon@lumenpax.org.",
     "voluntary_contribution_title": "Utegemezo na Michango ya Hiari",
     "voluntary_contribution_desc": "Patakatifu hapa ni bure na wazi kwa wote. Ukipenda kusaidia kutegemeza kazi hii, unaweza kutoa mchango wa hiari kadiri ya uwezo wako.",
     "voluntary_contribution_clarification": "Mchango wa hiari hautoi upendeleo wowote wa kiutendaji (waumini wote wanapata huduma kamili sawa), bali ni Utambuzi wa Kielelezo wa Mlinzi (Custodio).",
-    "voluntary_contribution_beta_btn": "[ Upokeaji wa Michango Umefungwa katika Beta — Itapatikana Toleo la 1.0 ]",
+    "voluntary_contribution_beta_btn": "Ufikiaji Huru wa Msingi hadi 31 Desemba 2026 · Michango ya Walinzi kuanzia 1 Januari 2027",
     "mecenazgo_title": "Ufadhili na Malezi ya Taasisi za Kikatoliki",
     "mecenazgo_desc": "Njia ya moja kwa moja kwa wafadhili, familia au taasisi kufadhili uwepo wa LumenPax katika Seminari Kuu, Vyuo Vikuu vya Kikatoliki na Parokia.",
     "mecenazgo_btn": "[ Omba Taarifa au Jiandikishe Kufadhili ]",
@@ -346,7 +346,7 @@
     "pastoral_kit_desc": "Tengeneza mara moja kiungo cha vikundi vya WhatsApp vya parokia na bango takatifu linaloweza kuchapishwa lenye QR Code kwa ajili ya ubao wa matangazo wa kanisa.",
     "pastoral_kit_btn": "Tazama Bango la Kuchapisha",
     "voluntary_support_btn": "Ninapenda kusaidia Patakatifu hapa kwa hiari",
-    "beta_foundational_notice": "LumenPax ni patakatifu pa 100% bila malipo, bila matangazo, na faragha kamili. Hivi sasa tuko kwenye Toleo la Beta 3.1, tukiboresha kila maelezo ya patakatifu. Upokeaji wa michango ya hiari kusaidia kudumisha kazi hii utawashwa hivi karibuni ndani ya programu, bila wapatanishi vamizi au haki za kipekee. Ikiwa ungependa kutuma maoni au kutoa taarifa ya hitilafu, tuandikie moja kwa moja kwa buzon@lumenpax.org."
+    "beta_foundational_notice": "LumenPax ni patakatifu pa 100% huru, bure, bila matangazo na yenye faragha kamili. Katika Toleo hili la 1.0 (Toleo la Msingi), zana zote za Patakatifu ni 100% bure hadi tarehe 31 Desemba 2026. Kuanzia tarehe 1 Januari 2027, michango ya hiari ya Walinzi itafunguliwa ili kutegemeza kazi hii, huku njia za bure za Huduma ya Kichungaji kwa Mapadri na Ushirikiano wa Kitaasisi zikiendelea kufanya kazi kuanzia leo. Kwa mapendekezo au msaada, andika kwa buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Cheza Rozari kwa Sauti ya Kwaya",
@@ -476,7 +476,7 @@
   "Legal": {
     "title": "Masharti, Faragha & Uategemezi",
     "subtitle": "Mfumo wa kimaadili, uhuru wa data na uwazi wa patakatifu pa kidijitali pa LumenPax.",
-    "last_updated": "Toleo la 1.0 — Oktoba 2026",
+    "last_updated": "Toleo la 1.0 (Toleo la Msingi) — Novemba 2026",
     "back_to_settings": "Rudi kwenye Ulinzi",
     "nav_privacy": "Faragha ya Zero-Knowledge",
     "nav_terms": "Masharti ya Huduma",

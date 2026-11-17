@@ -1,10 +1,10 @@
 {
   "name": "ssss",
-  "version": "0.3.1-beta",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/verify-content-contracts.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "audio:build": "node scripts/generate-rosary-audio.mjs",

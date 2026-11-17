@@ -333,12 +333,12 @@
     "close": "Cerrar",
     "dialog_qr_label": "Escanea para respaldar o transferir tu llave",
     "dialog_privileges_active": "Privilegios Silenciosos activados en este altar:",
-    "beta_notice_title": "AVISO DE VERSIÓN BETA",
-    "beta_notice_desc": "LumenPax es un santuario 100% libre, gratuito, sin publicidad y de privacidad total. Actualmente nos encontramos en la Versión Beta 3.1, afinando cada detalle del santuario. La recepción de donaciones y colaboraciones voluntarias para ayudar a sostener esta obra se habilitará próximamente dentro de la aplicación, sin intermediarios invasivos ni privilegios exclusivos. Si deseas enviar una sugerencia o reportar algún error, escríbenos directamente a buzon@lumenpax.org.",
+    "beta_notice_title": "Versión 1.0 (Edición Fundacional)",
+    "beta_notice_desc": "LumenPax es un santuario 100% libre, gratuito, sin publicidad y de privacidad total. En esta Versión 1.0 (Edición Fundacional), todas las herramientas del Santuario son 100% libres y gratuitas hasta el 31 de diciembre de 2026. A partir del 1 de enero de 2027 se habilitarán los aportes voluntarios de Custodia para sostener la obra, manteniendo activos desde hoy los canales gratuitos de Ministerio Pastoral para Sacerdotes y Alianzas Institucionales. Para sugerencias o asistencia, escríbenos a buzon@lumenpax.org.",
     "voluntary_contribution_title": "Sostenimiento y Aportes Voluntarios",
     "voluntary_contribution_desc": "Este santuario es libre y abierto para todos. Si deseas ayudar a sostenerlo, puedes hacer un aporte voluntario —pequeño o grande, según tus posibilidades de hoy— en la frecuencia que te resulte más cómoda. Cada gesto mantiene encendida esta obra en el mundo.",
     "voluntary_contribution_clarification": "El aporte voluntario no otorga beneficios funcionales adicionales (todo el mundo recibe las mismas funciones del santuario de forma universal), sino únicamente un Reconocimiento Simbólico de Custodio.",
-    "voluntary_contribution_beta_btn": "[ Colaboraciones Voluntarias — Disponibles en Versión 1.0 ]",
+    "voluntary_contribution_beta_btn": "Acceso Fundacional Libre hasta el 31 de diciembre de 2026 · Aportes de Custodia desde el 1 de enero de 2027",
     "mecenazgo_title": "Mecenazgo y Apadrinamiento de Instituciones Católicas",
     "mecenazgo_desc": "El Mecenazgo es una vía directa mediante la cual bienhechores, familias, empresas o fundaciones pueden apadrinar la presencia e implementación formativa de LumenPax en Seminarios, Universidades Católicas, Colegios, Parroquias y Movimientos Juveniles.",
     "mecenazgo_btn": "[ Solicitar Información o Postular Mecenazgo ]",
@@ -346,7 +346,7 @@
     "pastoral_kit_desc": "Genera al instante un enlace fraterno para los grupos de WhatsApp de tu parroquia y un afiche sagrado imprimible con Código QR personalizado para fijar en la cartelera del templo.",
     "pastoral_kit_btn": "Ver Cartelera Imprimible",
     "voluntary_support_btn": "Deseo apoyar voluntariamente este Santuario",
-    "beta_foundational_notice": "LumenPax es un santuario 100% libre, gratuito, sin publicidad y de privacidad total. Actualmente nos encontramos en la Versión Beta 3.1, afinando cada detalle del santuario. La recepción de donaciones y colaboraciones voluntarias para ayudar a sostener esta obra se habilitará próximamente dentro de la aplicación, sin intermediarios invasivos ni privilegios exclusivos. Si deseas enviar una sugerencia o reportar algún error, escríbenos directamente a buzon@lumenpax.org."
+    "beta_foundational_notice": "LumenPax es un santuario 100% libre, gratuito, sin publicidad y de privacidad total. En esta Versión 1.0 (Edición Fundacional), todas las herramientas del Santuario son 100% libres y gratuitas hasta el 31 de diciembre de 2026. A partir del 1 de enero de 2027 se habilitarán los aportes voluntarios de Custodia para sostener la obra, manteniendo activos desde hoy los canales gratuitos de Ministerio Pastoral para Sacerdotes y Alianzas Institucionales. Para sugerencias o asistencia, escríbenos a buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Reproducir Rosario en Audio Coral",
@@ -476,7 +476,7 @@
   "Legal": {
     "title": "Términos, Privacidad & Sostenimiento",
     "subtitle": "Marco ético, soberanía de datos y transparencia del santuario digital LumenPax.",
-    "last_updated": "Versión 1.0 — Octubre 2026",
+    "last_updated": "Versión 1.0 (Edición Fundacional) — Noviembre 2026",
     "back_to_settings": "Volver a Custodia",
     "nav_privacy": "Privacidad Zero-Knowledge",
     "nav_terms": "Términos de Servicio",

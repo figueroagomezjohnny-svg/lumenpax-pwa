@@ -333,12 +333,12 @@
     "close": "Tutup",
     "dialog_qr_label": "Pindai untuk mencadangkan atau mentransfer kunci Anda",
     "dialog_privileges_active": "Hak Istimewa Hening yang aktif di altar ini:",
-    "beta_notice_title": "PEMBERITAHUAN VERSI BETA",
-    "beta_notice_desc": "LumenPax adalah tempat suci yang 100% bebas, gratis, tanpa iklan, dan berprivasi total. Saat ini kami berada dalam Versi Beta 3.1, menyempurnakan setiap detail tempat suci. Penerimaan donasi dan dukungan sukarela untuk menopang karya ini akan segera diaktifkan di dalam aplikasi, tanpa perantara yang mengganggu atau hak istimewa eksklusif. Jika Anda ingin mengirimkan saran atau melaporkan kendala, silakan hubungi kami langsung di buzon@lumenpax.org.",
+    "beta_notice_title": "Versi 1.0 (Edisi Pendirian)",
+    "beta_notice_desc": "LumenPax adalah tempat suci yang 100% bebas, gratis, tanpa iklan, dan berprivasi penuh. Dalam Versi 1.0 (Edisi Pendirian) ini, seluruh sarana Tempat Suci 100% bebas dan gratis hingga 31 Desember 2026. Mulai 1 Januari 2027, kontribusi sukarela Penjaga akan dibuka untuk menopang karya ini, sementara kanal gratis Pelayanan Pastoral untuk Imam dan Aliansi Institusional tetap aktif mulai hari ini. Untuk saran atau bantuan, hubungi buzon@lumenpax.org.",
     "voluntary_contribution_title": "Dukungan & Persembahan Sukarela",
     "voluntary_contribution_desc": "Tempat doa ini bebas dan terbuka bagi semua orang. Jika Anda tergerak untuk mendukung karya ini, Anda dapat memberikan persembahan sukarela sesuai kemampuan Anda.",
     "voluntary_contribution_clarification": "Persembahan sukarela tidak memberikan manfaat fungsional tambahan (semua umat menerima sarana doa yang sama), melainkan Pengakuan Simbolis sebagai Penjaga (Custodio).",
-    "voluntary_contribution_beta_btn": "[ Penerimaan Donasi Ditutup pada Versi Beta — Tersedia pada Versi 1.0 ]",
+    "voluntary_contribution_beta_btn": "Akses Pendirian Gratis hingga 31 Desember 2026 · Kontribusi Penjaga dibuka 1 Januari 2027",
     "mecenazgo_title": "Perlindungan & Adopsi Lembaga-Lembaga Katolik",
     "mecenazgo_desc": "Sarana langsung bagi para dermawan, keluarga, atau yayasan untuk menjadi bapak angkat bagi Seminari, Universitas Katolik, Sekolah, dan Paroki.",
     "mecenazgo_btn": "[ Minta Informasi atau Ajukan Patronase ]",
@@ -346,7 +346,7 @@
     "pastoral_kit_desc": "Hasilkan tautan undangan WhatsApp paroki dan poster cetak ber-QR Code untuk papan pengumuman gereja.",
     "pastoral_kit_btn": "Lihat Poster Siap Cetak",
     "voluntary_support_btn": "Saya ingin mendukung Suaka ini secara sukarela",
-    "beta_foundational_notice": "LumenPax adalah tempat suci yang 100% bebas, gratis, tanpa iklan, dan berprivasi total. Saat ini kami berada dalam Versi Beta 3.1, menyempurnakan setiap detail tempat suci. Penerimaan donasi dan dukungan sukarela untuk menopang karya ini akan segera diaktifkan di dalam aplikasi, tanpa perantara yang mengganggu atau hak istimewa eksklusif. Jika Anda ingin mengirimkan saran atau melaporkan kendala, silakan hubungi kami langsung di buzon@lumenpax.org."
+    "beta_foundational_notice": "LumenPax adalah tempat suci yang 100% bebas, gratis, tanpa iklan, dan berprivasi penuh. Dalam Versi 1.0 (Edisi Pendirian) ini, seluruh sarana Tempat Suci 100% bebas dan gratis hingga 31 Desember 2026. Mulai 1 Januari 2027, kontribusi sukarela Penjaga akan dibuka untuk menopang karya ini, sementara kanal gratis Pelayanan Pastoral untuk Imam dan Aliansi Institusional tetap aktif mulai hari ini. Untuk saran atau bantuan, hubungi buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Putar Rosario dengan Audio Paduan Suara",
@@ -476,7 +476,7 @@
   "Legal": {
     "title": "Ketentuan, Privasi & Pemeliharaan",
     "subtitle": "Kerangka etis, kedaulatan data, dan transparansi tempat suci digital LumenPax.",
-    "last_updated": "Versi 1.0 — Oktober 2026",
+    "last_updated": "Versi 1.0 (Edisi Pendirian) — November 2026",
     "back_to_settings": "Kembali ke Penjagaan",
     "nav_privacy": "Privasi Zero-Knowledge",
     "nav_terms": "Ketentuan Layanan",

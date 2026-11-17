@@ -333,12 +333,12 @@
     "close": "Isara",
     "dialog_qr_label": "I-scan upang i-backup o ilipat ang iyong susi",
     "dialog_privileges_active": "Mga Tahimik na Pribilehiyo na aktibo sa dambanang ito:",
-    "beta_notice_title": "PAUNAWA SA BERSYONG BETA",
-    "beta_notice_desc": "Ang LumenPax ay isang santuwaryong 100% bukas, libre, walang patalastas at may ganap na privacy. Kasalukuyan tayong nasa Bersyon Beta 3.1, pinipino ang bawat detalye ng santuwaryo. Ang pagtanggap ng mga kusang-loob na donasyon at tulong upang itaguyod ang gawaing ito ay bubuksan sa loob ng app sa lalong madaling panahon, nang walang mapanghimasok na tagapamagitan o eksklusibong pribilehiyo. Kung nais mong magpadala ng mungkahi o mag-ulat ng aberya, sumulat nang direkta sa buzon@lumenpax.org.",
+    "beta_notice_title": "Bersyon 1.0 (Edisyong Pundasyonal)",
+    "beta_notice_desc": "Ang LumenPax ay isang santuwaryong 100% bukas, libre, walang patalastas at may ganap na privacy. Sa Bersyon 1.0 (Edisyong Pundasyonal), ang lahat ng kagamitan ng Santuwaryo ay 100% libre at bukas hanggang Disyembre 31, 2026. Simula Enero 1, 2027, bubuksan ang kusang-loob na ambag ng mga Tagapangalaga upang itaguyod ang gawaing ito, habang aktibo na mula ngayon ang libreng daluyan para sa Ministeryong Pastoral ng mga Pari at Kasunduang Pampananalig. Para sa mungkahi o tulong, sumulat sa buzon@lumenpax.org.",
     "voluntary_contribution_title": "Pangangalaga at Kusang-loob na Pag-aambag",
     "voluntary_contribution_desc": "Bukas ang santuwaryong ito para sa lahat. Maaari kang mag-ambag nang kusa ayon sa iyong kakayahan.",
     "voluntary_contribution_clarification": "Walang dagdag na pribilehiyo ang ambag kundi Simbolikong Pagkilala bilang Tagapangalaga.",
-    "voluntary_contribution_beta_btn": "[ Sarado ang Donasyon sa Bersyong Beta — Magagamit sa Bersyon 1.0 ]",
+    "voluntary_contribution_beta_btn": "Libreng Access hanggang Disyembre 31, 2026 · Ambag ng Tagapangalaga mula Enero 1, 2027",
     "mecenazgo_title": "Pagtangkilik sa mga Katolikong Institusyon",
     "mecenazgo_desc": "Pagtustos ng mga tagatangkilik sa mga Seminaryo, Kolehiyo, at Parokya.",
     "mecenazgo_btn": "[ Humiling ng Impormasyon ukol sa Pagtangkilik ]",
@@ -346,7 +346,7 @@
     "pastoral_kit_desc": "Lumikha ng link para sa WhatsApp at maiimprintang poster na may QR Code para sa pisara ng simbahan.",
     "pastoral_kit_btn": "Tingnan ang Maiimprintang Poster",
     "voluntary_support_btn": "Nais kong kusang sumuporta sa Santuwaryong ito",
-    "beta_foundational_notice": "Ang LumenPax ay isang santuwaryong 100% bukas, libre, walang patalastas at may ganap na privacy. Kasalukuyan tayong nasa Bersyon Beta 3.1, pinipino ang bawat detalye ng santuwaryo. Ang pagtanggap ng mga kusang-loob na donasyon at tulong upang itaguyod ang gawaing ito ay bubuksan sa loob ng app sa lalong madaling panahon, nang walang mapanghimasok na tagapamagitan o eksklusibong pribilehiyo. Kung nais mong magpadala ng mungkahi o mag-ulat ng aberya, sumulat nang direkta sa buzon@lumenpax.org."
+    "beta_foundational_notice": "Ang LumenPax ay isang santuwaryong 100% bukas, libre, walang patalastas at may ganap na privacy. Sa Bersyon 1.0 (Edisyong Pundasyonal), ang lahat ng kagamitan ng Santuwaryo ay 100% libre at bukas hanggang Disyembre 31, 2026. Simula Enero 1, 2027, bubuksan ang kusang-loob na ambag ng mga Tagapangalaga upang itaguyod ang gawaing ito, habang aktibo na mula ngayon ang libreng daluyan para sa Ministeryong Pastoral ng mga Pari at Kasunduang Pampananalig. Para sa mungkahi o tulong, sumulat sa buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "I-play ang Rosaryo na may Kasaliw na Koro",
@@ -476,7 +476,7 @@
   "Legal": {
     "title": "Mga Tuntunin, Pagkapribado at Pagpapanatili",
     "subtitle": "Katuruang etikal, pag-iingat ng datos, at katapatan ng digital na santuwaryong LumenPax.",
-    "last_updated": "Bersyon 1.0 — Oktubre 2026",
+    "last_updated": "Bersyon 1.0 (Edisyong Pundasyonal) — Nobyembre 2026",
     "back_to_settings": "Bumalik sa Tagapangalaga",
     "nav_privacy": "Zero-Knowledge na Pagkapribado",
     "nav_terms": "Mga Tuntunin ng Paggamit",

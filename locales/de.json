@@ -333,12 +333,12 @@
     "close": "Schließen",
     "dialog_qr_label": "Scannen, um deinen Schlüssel zu sichern oder zu übertragen",
     "dialog_privileges_active": "Stille Gnadenrechte auf diesem Altar aktiviert:",
-    "beta_notice_title": "HINWEIS ZUR BETA-VERSION",
-    "beta_notice_desc": "LumenPax ist ein zu 100 % freies, kostenloses, werbefreies und vollkommen privates Heiligtum. Wir befinden uns derzeit in der Beta-Version 3.1 und verfeinern jedes Detail des Heiligtums. Die Entgegennahme von freiwilligen Spenden und Unterstützungen zur Aufrechterhaltung dieses Werkes wird in Kürze innerhalb der App aktiviert, ohne invasive Zwischenhändler oder exklusive Vorrechte. Wenn Sie Anregungen senden oder einen Fehler melden möchten, schreiben Sie uns bitte direkt an buzon@lumenpax.org.",
+    "beta_notice_title": "Version 1.0 (Gründungsausgabe)",
+    "beta_notice_desc": "LumenPax ist ein zu 100 % freies, kostenloses, werbefreies und vollkommen privates Heiligtum. In dieser Version 1.0 (Gründungsausgabe) sind alle Werkzeuge des Heiligtums bis zum 31. Dezember 2026 zu 100 % frei und kostenlos. Ab dem 1. Januar 2027 werden die freiwilligen Hüter-Beiträge zur Unterstützung dieses Werkes freigeschaltet, während die kostenlosen Kanäle für den Pastoralen Dienst für Priester und Institutionelle Allianzen bereits ab heute aktiv bleiben. Für Anregungen oder Hilfe schreiben Sie an buzon@lumenpax.org.",
     "voluntary_contribution_title": "Förderung & Freiwillige Beiträge",
     "voluntary_contribution_desc": "Dieses Heiligtum ist für alle offen. Freiwillige Beiträge halten dieses Werk am Leben.",
     "voluntary_contribution_clarification": "Freiwillige Beiträge gewähren keine Funktionsvorteile, sondern symbolische Hüter-Anerkennung.",
-    "voluntary_contribution_beta_btn": "[ Spendenempfang in Beta geschlossen — Verfügbar ab Version 1.0 ]",
+    "voluntary_contribution_beta_btn": "Freier Gründungszugang bis 31. Dezember 2026 · Hüter-Beiträge ab 1. Januar 2027",
     "mecenazgo_title": "Mäzenatentum für Katholische Institutionen",
     "mecenazgo_desc": "Direkte Patenschaft für Priesterseminare, katholische Schulen und Pfarreien.",
     "mecenazgo_btn": "[ Informationen anfordern oder Patenschaft anmelden ]",
@@ -346,7 +346,7 @@
     "pastoral_kit_desc": "Erstellen Sie WhatsApp-Einladungslinks und druckbare Aushänge mit QR-Code für den Schaukasten.",
     "pastoral_kit_btn": "Druckfähigen Aushang ansehen",
     "voluntary_support_btn": "Ich möchte dieses Heiligtum freiwillig unterstützen",
-    "beta_foundational_notice": "LumenPax ist ein zu 100 % freies, kostenloses, werbefreies und vollkommen privates Heiligtum. Wir befinden uns derzeit in der Beta-Version 3.1 und verfeinern jedes Detail des Heiligtums. Die Entgegennahme von freiwilligen Spenden und Unterstützungen zur Aufrechterhaltung dieses Werkes wird in Kürze innerhalb der App aktiviert, ohne invasive Zwischenhändler oder exklusive Vorrechte. Wenn Sie Anregungen senden oder einen Fehler melden möchten, schreiben Sie uns bitte direkt an buzon@lumenpax.org."
+    "beta_foundational_notice": "LumenPax ist ein zu 100 % freies, kostenloses, werbefreies und vollkommen privates Heiligtum. In dieser Version 1.0 (Gründungsausgabe) sind alle Werkzeuge des Heiligtums bis zum 31. Dezember 2026 zu 100 % frei und kostenlos. Ab dem 1. Januar 2027 werden die freiwilligen Hüter-Beiträge zur Unterstützung dieses Werkes freigeschaltet, während die kostenlosen Kanäle für den Pastoralen Dienst für Priester und Institutionelle Allianzen bereits ab heute aktiv bleiben. Für Anregungen oder Hilfe schreiben Sie an buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Rosenkranz mit Chor-Audio abspielen",
@@ -476,7 +476,7 @@
   "Legal": {
     "title": "Bedingungen, Datenschutz & Hüterschaft",
     "subtitle": "Ethischer Rahmen, Datensouveränität und Transparenz des digitalen Heiligtums LumenPax.",
-    "last_updated": "Version 1.0 — Oktober 2026",
+    "last_updated": "Version 1.0 (Gründungsausgabe) — November 2026",
     "back_to_settings": "Zurück zur Hüterschaft",
     "nav_privacy": "Zero-Knowledge Datenschutz",
     "nav_terms": "Nutzungsbedingungen",

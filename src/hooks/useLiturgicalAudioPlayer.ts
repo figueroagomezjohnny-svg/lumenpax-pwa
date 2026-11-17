@@ -296,7 +296,7 @@ export function useLiturgicalAudioPlayer({
     }
   }, [title, album, startPlayback, stopAll]);
 
-  // Limpieza total al desmontar o cambiar de oración
+  // Limpieza total al desmontar o cambiar de oración o idioma litúrgico
   useEffect(() => {
     return () => {
       stopAll();
@@ -313,7 +313,7 @@ export function useLiturgicalAudioPlayer({
         } catch {}
       }
     };
-  }, [id, stopAll]);
+  }, [id, useLatin, stopAll]);
 
   return {
     isPlaying,

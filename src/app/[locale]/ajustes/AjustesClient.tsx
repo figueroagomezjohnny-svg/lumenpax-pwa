@@ -64,6 +64,9 @@ interface AjustesClientProps {
   isCrisisCountry?: boolean;
 }
 
+const CUSTODY_PAYMENTS_ENABLED =
+  process.env.NEXT_PUBLIC_CUSTODY_PAYMENTS_ENABLED === "true";
+
 const LIVING_LOCALES: readonly SupportedLocale[] = [
   "es",
   "en",
@@ -1023,9 +1026,15 @@ export default function AjustesClient({
         )}
 
         {/* Encabezado General */}
-        <header className="text-center space-y-2">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#78530D]/30 dark:border-[#D4AF37]/40 mb-2 shadow-inner">
+        <header className="text-center space-y-2.5">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#78530D]/30 dark:border-[#D4AF37]/40 mb-1 shadow-inner">
             <Shield size={22} className="text-[#78530D] dark:text-[#E5C158]" />
+          </div>
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30">
+              <Flame size={12} className="shrink-0" />
+              <span>{cDict.beta_notice_title || t.foundationalWindow.versionBadge}</span>
+            </span>
           </div>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#111113] dark:text-[#F4F4F5]">
             {t.misc.custodyBadge}
@@ -1034,6 +1043,104 @@ export default function AjustesClient({
             {t.misc.freeAccessSummary}
           </p>
         </header>
+
+        {/* Tarjeta Serena de Ventana Fundacional + Canales Gratuitos Activos */}
+        <section className="bg-[#F3EFE6] dark:bg-[#18181B] border border-[#78530D]/35 dark:border-[#D4AF37]/35 rounded-2xl p-5 sm:p-7 shadow-sm space-y-5 transition-colors">
+          {!CUSTODY_PAYMENTS_ENABLED && (
+            <div className="p-4 sm:p-5 rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/80 border border-[#78530D]/30 dark:border-[#D4AF37]/35 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2 text-sm sm:text-base font-serif font-bold text-[#78530D] dark:text-[#E5C158]">
+                  <Flame size={16} className="shrink-0" />
+                  <span>{t.foundationalWindow.windowTitle}</span>
+                </div>
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-2.5 py-0.5 rounded-full border border-[#78530D]/25 dark:border-[#D4AF37]/30">
+                  {cDict.beta_notice_title || t.foundationalWindow.versionBadge}
+                </span>
+              </div>
+              <p className="text-sm sm:text-base text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
+                {cDict.beta_notice_desc || t.foundationalWindow.windowDesc}
+              </p>
+              <div className="flex flex-wrap gap-2 pt-0.5 text-xs sm:text-sm font-medium text-[#78530D] dark:text-[#E5C158]">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#D4AF37]/10 border border-[#78530D]/20 dark:border-[#D4AF37]/25">
+                  <Check size={13} strokeWidth={3} className="shrink-0" />
+                  <span>{t.foundationalWindow.freeUntilLabel}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#F3EFE6] dark:bg-[#18181B] border border-[#E5DFD3] dark:border-[#3F3F46] text-[#3F3F46] dark:text-[#E4E4E7]">
+                  <Sparkles size={13} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+                  <span>{t.foundationalWindow.contributionsOpenLabel}</span>
+                </span>
+              </div>
+            </div>
+          )}
+
+          <div className="space-y-3">
+            <h2 className="text-xs sm:text-sm uppercase font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] px-0.5">
+              {t.foundationalWindow.activeChannelsTitle}
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Canal 1: Ministerio Pastoral para Sacerdotes */}
+              <div className="rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#3F3F46] p-5 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-lg bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+                      <Church size={17} className="text-[#78530D] dark:text-[#D4AF37]" />
+                    </div>
+                    <h3 className="font-serif text-lg font-bold text-[#111113] dark:text-[#F4F4F5] leading-snug">
+                      {cDict.pastoral_ministry || t.foundationalWindow.pastoralTitle}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
+                    {cDict.pastoral_desc || t.foundationalWindow.pastoralDesc}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Link
+                    href={`/${locale}/parroquias`}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#78530D] hover:bg-[#5f4109] dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] text-[#FDFBF7] dark:text-[#111113] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-98 shadow-2xs"
+                  >
+                    <Church size={14} className="shrink-0" />
+                    <span>{cDict.pastoral_btn || t.foundationalWindow.pastoralBtn}</span>
+                  </Link>
+                  <a
+                    href="mailto:buzon@lumenpax.org"
+                    className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-[#E5DFD3] dark:border-[#3F3F46] bg-[#F3EFE6] dark:bg-[#18181B] hover:border-[#78530D] dark:hover:border-[#D4AF37] text-xs sm:text-sm font-semibold text-[#78530D] dark:text-[#E5C158] transition-colors"
+                  >
+                    <Mail size={14} className="shrink-0" />
+                    <span>buzon@lumenpax.org</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Canal 2: Alianzas Institucionales */}
+              <div className="rounded-xl bg-[#FDFBF7] dark:bg-[#27272A]/70 border border-[#E5DFD3] dark:border-[#3F3F46] p-5 flex flex-col justify-between gap-4">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-lg bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+                      <HeartHandshake size={17} className="text-[#78530D] dark:text-[#D4AF37]" />
+                    </div>
+                    <h3 className="font-serif text-lg font-bold text-[#111113] dark:text-[#F4F4F5] leading-snug">
+                      {cDict.alliances_title || t.foundationalWindow.alliancesTitle}
+                    </h3>
+                  </div>
+                  <p className="text-sm text-[#3F3F46] dark:text-[#E4E4E7] leading-relaxed">
+                    {cDict.alliances_desc || t.foundationalWindow.alliancesDesc}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="mailto:alianzas@lumenpax.org"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border-2 border-[#78530D] dark:border-[#D4AF37] bg-[#F3EFE6] dark:bg-[#18181B] hover:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-98"
+                  >
+                    <Mail size={14} className="shrink-0" />
+                    <span>{cDict.alliances_btn || t.foundationalWindow.alliancesBtn}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* BLOQUES 1 Y 2: MODELO DUAL SIN REGISTRO (Custodio Familiar + Kit de Vigilia) */}
         <VoluntaryContributionBetaSection

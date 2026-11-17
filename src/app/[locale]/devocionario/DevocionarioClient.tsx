@@ -21,10 +21,14 @@ import {
   getDevocionarioConfig, 
   saveDevocionarioConfig, 
   DEVOCIONARIO_TEXTS,
-  DEFAULT_DEVOCIONARIO_CONFIG
+  DEFAULT_DEVOCIONARIO_CONFIG,
+  EXTRA_YOUTH_PRAYERS,
+  CHILDREN_FAMILY_PRAYERS,
+  getExtraPastoralPrayerData
 } from "@/lib/devocionario";
 import { 
   CATECHISM_PRAYERS, 
+  YOUTH_PASTORAL_PRAYERS,
   getCatechismPrayerData
 } from "@/lib/catechismPrayers";
 import { nextAvailableAudio, markAudioMissing, type PrayerAudioKey } from "@/lib/audioMap";
@@ -48,6 +52,17 @@ import {
   type ActiveAltarDevotions 
 } from "@/lib/altarSync";
 import { useScrollLock } from "@/lib/scrollLock";
+
+function resolveRoutinePrayerData(
+  id: string,
+  locale: string,
+  forceLatin: boolean = false
+) {
+  return (
+    getCatechismPrayerData(id, locale, forceLatin) ||
+    getExtraPastoralPrayerData(id, locale, forceLatin)
+  );
+}
 
 export type DevocionarioRoutine = "morning" | "night" | "youth" | "psalms";
 
@@ -980,7 +995,10 @@ export default function DevocionarioClient({
       { id: "veni_sancte_spiritus", audioKey: "veni_sancte_spiritus" },
       { id: "oratio_ante_studium" },
       { id: "nada_te_turbe" },
-      { id: "oratio_puritatis_acutis" }
+      { id: "oratio_puritatis_acutis" },
+      { id: "guia_confesion_juvenil" },
+      ...EXTRA_YOUTH_PRAYERS.map((p) => ({ id: p.id })),
+      ...CHILDREN_FAMILY_PRAYERS.map((p) => ({ id: p.id }))
     ];
 
     // 4. Mis Devociones del Altar (marcadas por defecto para ambas rutinas salvo !== false)
@@ -1030,7 +1048,7 @@ export default function DevocionarioClient({
     }
 
     const currentItem = activePrayers[currentAudioIndex];
-    if (!currentItem || !currentItem.audioKey) {
+    if (!currentItem || (!currentItem.audioKey && currentItem.type !== "catechism" && currentItem.type !== "psalm")) {
       queueMicrotask(() => {
         if (currentAudioIndex < activePrayers.length - 1) {
           setCurrentAudioIndex((prev) => prev + 1);
@@ -1059,7 +1077,7 @@ export default function DevocionarioClient({
         window.speechSynthesis.cancel();
         let text = "";
         if (currentItem.type === "catechism") {
-          const pData = getCatechismPrayerData(currentItem.id, locale, isLatin);
+          const pData = resolveRoutinePrayerData(currentItem.id, locale, isLatin);
           if (pData) text = pData.content;
         } else if (currentItem.type === "psalm" && currentItem.psalm) {
           const pData = (isLatin ? REFUGE_PSALMS.la : (REFUGE_PSALMS[locale] || REFUGE_PSALMS.es))?.find(p => p.id === currentItem.id) || currentItem.psalm;
@@ -1121,6 +1139,7 @@ export default function DevocionarioClient({
 
     const attempt = () => {
       if (cancelled || !audio) return;
+      if (!audioKey) return playTtsFallback();
       const src = nextAvailableAudio(audioLocale, audioKey);
       if (!src) return playTtsFallback();
 
@@ -1163,7 +1182,7 @@ export default function DevocionarioClient({
       try {
         let prayerTitle = currentItem.id;
         if (currentItem.type === "catechism") {
-          const pData = getCatechismPrayerData(currentItem.id, locale, isLatin);
+          const pData = resolveRoutinePrayerData(currentItem.id, locale, isLatin);
           if (pData) prayerTitle = pData.title;
         } else if (currentItem.type === "psalm" && currentItem.psalm) {
           const pData = (isLatin ? REFUGE_PSALMS.la : (REFUGE_PSALMS[locale] || REFUGE_PSALMS.es))?.find(p => p.id === currentItem.id) || currentItem.psalm;
@@ -1566,7 +1585,7 @@ export default function DevocionarioClient({
         {activePrayers.map((item, idx) => {
           if (item.type === "catechism") {
             const latinActive = isPrayerInLatin(item.id);
-            const prayerData = getCatechismPrayerData(item.id, locale, latinActive);
+            const prayerData = resolveRoutinePrayerData(item.id, locale, latinActive);
             if (!prayerData) return null;
 
             return (
@@ -1581,21 +1600,19 @@ export default function DevocionarioClient({
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    {item.audioKey && (
-                      <button
-                        type="button"
-                        onClick={() => handlePlaySinglePrayer(idx)}
-                        className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
-                          isPlayingAudio && currentAudioIndex === idx
-                            ? "bg-[#D4AF37] text-[#111113] border-[#D4AF37] shadow-sm animate-pulse"
-                            : "bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] border-black/15 dark:border-white/15 hover:text-[#78530D] dark:hover:text-[#E5C158]"
-                        }`}
-                        title={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
-                        aria-label={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
-                      >
-                        {isPlayingAudio && currentAudioIndex === idx ? <Pause size={13} /> : <Headphones size={13} />}
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => handlePlaySinglePrayer(idx)}
+                      className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
+                        isPlayingAudio && currentAudioIndex === idx
+                          ? "bg-[#D4AF37] text-[#111113] border-[#D4AF37] shadow-sm animate-pulse"
+                          : "bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] border-black/15 dark:border-white/15 hover:text-[#78530D] dark:hover:text-[#E5C158]"
+                      }`}
+                      title={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
+                      aria-label={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
+                    >
+                      {isPlayingAudio && currentAudioIndex === idx ? <Pause size={13} /> : <Headphones size={13} />}
+                    </button>
 
                     <button
                       type="button"
@@ -2013,8 +2030,8 @@ export default function DevocionarioClient({
                   {texts.catechismTitle}
                 </span>
 
-                {CATECHISM_PRAYERS.map((p) => {
-                  const data = getCatechismPrayerData(p.id, locale);
+                {[...CATECHISM_PRAYERS, ...YOUTH_PASTORAL_PRAYERS, ...EXTRA_YOUTH_PRAYERS, ...CHILDREN_FAMILY_PRAYERS].map((p) => {
+                  const data = resolveRoutinePrayerData(p.id, locale);
                   const routineKey: "morning" | "night" = activeRoutine === "night" ? "night" : "morning";
                   const isSelected = Boolean(config[routineKey]?.[p.id]);
 

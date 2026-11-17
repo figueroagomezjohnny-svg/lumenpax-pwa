@@ -4,6 +4,8 @@ import React, { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
+  AlertCircle,
+  ArrowRight,
   Check,
   ChevronUp,
   CreditCard,
@@ -15,6 +17,7 @@ import {
   Info,
   KeyRound,
   Mail,
+  RefreshCw,
   ShieldCheck,
   Sparkles,
   Users,
@@ -28,6 +31,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { getCustodyTexts } from "@/lib/custody-i18n";
+import { getClientUserToken } from "@/lib/altarSync";
+
+const CUSTODY_PAYMENTS_ENABLED =
+  process.env.NEXT_PUBLIC_CUSTODY_PAYMENTS_ENABLED === "true";
 
 interface VoluntaryContributionBetaSectionProps {
   country?: string;
@@ -62,10 +69,13 @@ export default function VoluntaryContributionBetaSection({
 }: VoluntaryContributionBetaSectionProps) {
   const t = getCustodyTexts(locale);
   const dm = t.dualModel;
+  const fw = t.foundationalWindow;
 
   const [isSupportOpen, setIsSupportOpen] = useState(false);
   const [billingCycle, setBillingCycle] = useState<"monthly" | "annual">("monthly");
   const [selectedPlan, setSelectedPlan] = useState<SelectedPlan>(null);
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   const applyUrlParams = useCallback((params: URLSearchParams) => {
     const custodyParam = params.get("custody");
@@ -172,7 +182,34 @@ export default function VoluntaryContributionBetaSection({
 
   const handleClosePlanModal = () => {
     setSelectedPlan(null);
+    setCheckoutError(null);
+    setIsCheckingOut(false);
     updateCustodyUrl(isSupportOpen, billingCycle, null, false);
+  };
+
+  const handleCheckout = async () => {
+    if (!CUSTODY_PAYMENTS_ENABLED || !selectedPlan || isCheckingOut) return;
+    setIsCheckingOut(true);
+    setCheckoutError(null);
+    try {
+      const res = await fetch("/api/payments/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          user_token: getClientUserToken(),
+          locale,
+          plan: selectedPlan,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.ok || !data?.checkout_url) {
+        throw new Error(data?.error || fw.checkoutError);
+      }
+      window.location.href = data.checkout_url;
+    } catch (err) {
+      setCheckoutError(err instanceof Error ? err.message : fw.checkoutError);
+      setIsCheckingOut(false);
+    }
   };
 
   const handleJumpToKey = () => {
@@ -223,9 +260,15 @@ export default function VoluntaryContributionBetaSection({
       {/* Encabezado del Modelo Dual */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30">
-            <ShieldCheck size={14} className="shrink-0" />
-            <span>{dm.noRegBadge}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30">
+              <ShieldCheck size={14} className="shrink-0" />
+              <span>{dm.noRegBadge}</span>
+            </div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#78530D] dark:text-[#E5C158] bg-[#F3EFE6] dark:bg-[#18181B] px-3 py-1 rounded-full border border-[#78530D]/25 dark:border-[#D4AF37]/30">
+              <Flame size={13} className="shrink-0" />
+              <span>{fw.versionBadge}</span>
+            </div>
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#111113] dark:text-[#F4F4F5] tracking-tight">
             {dm.sectionTitle}
@@ -439,11 +482,54 @@ export default function VoluntaryContributionBetaSection({
               {dm.checkout.contactNote}
             </p>
 
+            {!CUSTODY_PAYMENTS_ENABLED ? (
+              <div className="p-4 rounded-xl bg-[#D4AF37]/10 border border-[#78530D]/35 dark:border-[#D4AF37]/40 space-y-1.5">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#78530D] dark:text-[#E5C158]">
+                  <Flame size={14} className="shrink-0" />
+                  <span>{fw.versionBadge}</span>
+                </div>
+                <p className="text-xs sm:text-sm text-[#111113] dark:text-[#F4F4F5] leading-relaxed">
+                  {fw.foundationalPendingNotice}
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {checkoutError && (
+                  <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/40 text-red-700 dark:text-red-300 text-xs sm:text-sm flex items-start gap-2">
+                    <AlertCircle size={15} className="shrink-0 mt-0.5" />
+                    <span>{checkoutError}</span>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={handleCheckout}
+                  disabled={isCheckingOut}
+                  className="w-full py-3 px-4 rounded-xl bg-[#78530D] hover:bg-[#5f4109] dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] text-[#FDFBF7] dark:text-[#111113] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all active:scale-98 disabled:opacity-60 cursor-pointer inline-flex items-center justify-center gap-2 text-center shadow-sm"
+                >
+                  {isCheckingOut ? (
+                    <>
+                      <RefreshCw size={15} className="animate-spin shrink-0" />
+                      <span>{fw.processingCheckoutBtn}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>{fw.proceedCheckoutBtn}</span>
+                      <ArrowRight size={15} className="shrink-0" />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+
             <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={handleJumpToKey}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-[#78530D] hover:bg-[#5f4109] dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] text-[#FDFBF7] dark:text-[#111113] font-bold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer inline-flex items-center justify-center gap-2 text-center"
+                className={`flex-1 py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider transition-all cursor-pointer inline-flex items-center justify-center gap-2 text-center ${
+                  CUSTODY_PAYMENTS_ENABLED
+                    ? "border border-[#78530D]/40 dark:border-[#D4AF37]/45 bg-[#F3EFE6] dark:bg-[#27272A] hover:bg-[#D4AF37]/15 text-[#78530D] dark:text-[#E5C158]"
+                    : "bg-[#78530D] hover:bg-[#5f4109] dark:bg-[#D4AF37] dark:hover:bg-[#ebd074] text-[#FDFBF7] dark:text-[#111113]"
+                }`}
               >
                 <KeyRound size={15} className="shrink-0" />
                 <span>{dm.checkout.haveKeyBtn}</span>

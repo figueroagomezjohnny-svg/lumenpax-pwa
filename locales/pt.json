@@ -333,12 +333,12 @@
     "close": "Fechar",
     "dialog_qr_label": "Digitalize para salvar ou transferir sua chave",
     "dialog_privileges_active": "Privilégios Silenciosos ativados neste altar:",
-    "beta_notice_title": "AVISO DE VERSÃO BETA",
-    "beta_notice_desc": "O LumenPax é um santuário 100% livre, gratuito, sem anúncios e de privacidade total. Atualmente estamos na Versão Beta 3.1, aperfeiçoando cada detalhe do santuário. A recepção de doações e colaborações voluntárias para ajudar a sustentar esta obra será habilitada em breve dentro do aplicativo, sem intermediários invasivos nem privilégios exclusivos. Se desejar enviar sugestões ou relatar algum problema, escreva diretamente para buzon@lumenpax.org.",
+    "beta_notice_title": "Versão 1.0 (Edição Fundacional)",
+    "beta_notice_desc": "O LumenPax é um santuário 100% livre, gratuito, sem anúncios e de privacidade total. Nesta Versão 1.0 (Edição Fundacional), todas as ferramentas do Santuário são 100% livres e gratuitas até 31 de dezembro de 2026. A partir de 1º de janeiro de 2027 serão habilitadas as contribuições voluntárias de Custódia para sustentar a obra, mantendo ativos desde hoje os canais gratuitos de Ministério Pastoral para Sacerdotes e Alianças Institucionais. Para sugestões ou apoio, escreva para buzon@lumenpax.org.",
     "voluntary_contribution_title": "Sustento e Contribuições Voluntárias",
     "voluntary_contribution_desc": "Este santuário é livre e aberto para todos. Se desejas ajudar a sustentá-lo, podes fazer uma contribuição voluntária na frequência mais confortável.",
     "voluntary_contribution_clarification": "A contribuição voluntária não concede benefícios funcionais adicionais, apenas um Reconhecimento Simbólico de Custódio.",
-    "voluntary_contribution_beta_btn": "[ Recepção de Doações Fechada na Versão Beta — Disponível na Versão 1.0 ]",
+    "voluntary_contribution_beta_btn": "Acesso Fundacional Livre até 31 de dezembro de 2026 · Contribuições de Custódia a partir de 1º de janeiro de 2027",
     "mecenazgo_title": "Mecenato e Acolhimento de Instituições Católicas",
     "mecenazgo_desc": "O Mecenato é uma via direta pela qual benfeitores podem apadrinhar a presença de LumenPax em Seminários, Universidades e Paróquias.",
     "mecenazgo_btn": "[ Solicitar Informações ou Candidatar Mecenato ]",
@@ -346,7 +346,7 @@
     "pastoral_kit_desc": "Gera um link para grupos de WhatsApp e um cartaz imprimível com QR Code para o mural do templo.",
     "pastoral_kit_btn": "Ver Cartaz Imprimível",
     "voluntary_support_btn": "Desejo apoiar voluntariamente este Santuário",
-    "beta_foundational_notice": "O LumenPax é um santuário 100% livre, gratuito, sem anúncios e de privacidade total. Atualmente estamos na Versão Beta 3.1, aperfeiçoando cada detalhe do santuário. A recepção de doações e colaborações voluntárias para ajudar a sustentar esta obra será habilitada em breve dentro do aplicativo, sem intermediários invasivos nem privilégios exclusivos. Se desejar enviar sugestões ou relatar algum problema, escreva diretamente para buzon@lumenpax.org."
+    "beta_foundational_notice": "O LumenPax é um santuário 100% livre, gratuito, sem anúncios e de privacidade total. Nesta Versão 1.0 (Edição Fundacional), todas as ferramentas do Santuário são 100% livres e gratuitas até 31 de dezembro de 2026. A partir de 1º de janeiro de 2027 serão habilitadas as contribuições voluntárias de Custódia para sustentar a obra, mantendo ativos desde hoje os canais gratuitos de Ministério Pastoral para Sacerdotes e Alianças Institucionais. Para sugestões ou apoio, escreva para buzon@lumenpax.org."
   },
   "Rosary": {
     "play_choral": "Reproduzir Rosário em Áudio Coral",
@@ -476,7 +476,7 @@
   "Legal": {
     "title": "Termos, Privacidade & Sustento",
     "subtitle": "Marco ético, soberania de dados e transparência do santuário digital LumenPax.",
-    "last_updated": "Versão 1.0 — Outubro de 2026",
+    "last_updated": "Versão 1.0 (Edição Fundacional) — Novembro de 2026",
     "back_to_settings": "Voltar à Custódia",
     "nav_privacy": "Privacidade Zero-Knowledge",
     "nav_terms": "Termos de Uso",

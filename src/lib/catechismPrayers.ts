@@ -184,47 +184,47 @@ export const CATECHISM_PRAYERS: CatechismPrayer[] = [
       "de": {
         "title": "Kreuzzeichen",
         "subtitle": "Trinitarische Anrufung",
-        "content": "Im Namen des Vaters und des Sohnes und des Heiligen Geistes. Amen."
+        "content": "Durch das Zeichen des Heiligen Kreuzes erlöse uns von unseren Feinden, Herr, unser Gott.\n\nIm Namen des Vaters und des Sohnes und des Heiligen Geistes. Amen."
       },
       "tl": {
         "title": "Antanda ng Krus",
         "subtitle": "Panalangin sa Santisima Trinidad",
-        "content": "Sa ngalan ng Ama, at ng Anak, at ng Espiritu Santo. Amen."
+        "content": "Sa tanda ng Santa Krus, ipagadya Mo kami, Panginoon naming Diyos, sa mga kaaway namin.\n\nSa ngalan ng Ama, at ng Anak, at ng Espiritu Santo. Amen."
       },
       "ko": {
         "title": "십자성호",
         "subtitle": "삼위일체 기원",
-        "content": "성부와 성자와 성령의 이름으로. 아멘."
+        "content": "거룩한 십자가의 표징으로, 저희 원수들에게서 저희를 구하소서, 우리 주 하느님.\n\n성부와 성자와 성령의 이름으로. 아멘."
       },
       "vi": {
         "title": "Dấu Thánh Giá",
         "subtitle": "Lời Cầu Nguyện Chúa Ba Ngôi",
-        "content": "Nhân danh Cha và Con và Thánh Thần. Amen."
+        "content": "Vì dấu Thánh Giá, xin Chúa chúng con cứu chúng con khỏi kẻ thù.\n\nNhân danh Cha và Con và Thánh Thần. Amen."
       },
       "ml": {
         "title": "കുരിശടയാളം",
         "subtitle": "ത്രിത്വസ്തുതി",
-        "content": "പിതാവിന്റെയും പുത്രന്റെയും പരിശുദ്ധാത്മാവിന്റെയും നാമത്തിൽ. ആമ്മേൻ."
+        "content": "വിശുദ്ധ കുരിശിന്റെ അടയാളത്താൽ, ഞങ്ങളുടെ ദൈവമായ കർത്താവേ, ഞങ്ങളുടെ ശത്രുക്കളിൽ നിന്ന് ഞങ്ങളെ രക്ഷിക്കണമേ.\n\nപിതാവിന്റെയും പുത്രന്റെയും പരിശുദ്ധാത്മാവിന്റെയും നാമത്തിൽ. ആമ്മേൻ."
       },
       "id": {
         "title": "Tanda Salib",
         "subtitle": "Seruan Trinitaris",
-        "content": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+        "content": "Demi tanda Salib Suci, bebaskanlah kami dari musuh-musuh kami, ya Tuhan Allah kami.\n\nDalam nama Bapa dan Putra dan Roh Kudus. Amin."
       },
       "sw": {
         "title": "Ishara ya Msalaba",
         "subtitle": "Sala ya Utatu Mtakatifu",
-        "content": "Kwa jina la Baba, na la Mwana, na la Roho Mtakatifu. Amina."
+        "content": "Kwa ishara ya Msalaba Mtakatifu, utuopoe na adui zetu, ee Bwana Mungu wetu.\n\nKwa jina la Baba, na la Mwana, na la Roho Mtakatifu. Amina."
       },
       "hr": {
         "title": "Znak Križa",
         "subtitle": "Trojstveni zaziv",
-        "content": "U ime Oca i Sina i Duha Svetoga. Amen."
+        "content": "Po znaku svetoga Križa oslobodi nas, Bože naš, od neprijatelja naših.\n\nU ime Oca i Sina i Duha Svetoga. Amen."
       },
       "ht": {
         "title": "Siy Kwa a",
         "subtitle": "Envokasyon Trinite a",
-        "content": "Nan non Papa a, ak Pitit la, ak Sentespri a. Amèn."
+        "content": "Pa siy Lakwa Sen an, delivre nou anba lènmi nou yo, Granmèt Bondye nou an.\n\nNan non Papa a, ak Pitit la, ak Sentespri a. Amèn."
       }
     }
   },
@@ -861,37 +861,37 @@ export const CATECHISM_PRAYERS: CatechismPrayer[] = [
       "la": {
         "title": "Angelus Domini",
         "subtitle": "Incarnationis Mysterium",
-        "content": "℣. Angelus Domini nuntiavit Mariae.\n℟. Et concepit de Spiritu Sancto.\n\nAve Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.\n\n℣. Ecce ancilla Domini.\n℟. Fiat mihi secundum verbum tuum.\n\nAve Maria...\n\n℣. Et Verbum caro factum est.\n℟. Et habitavit in nobis.\n\nAve Maria...\n\n℣. Ora pro nobis, Sancta Dei Genetrix.\n℟. Ut digni efficiamur promissionibus Christi.\n\nOremus:\nGratiam tuam, quaesumus, Domine, mentibus nostris infunde; ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem eius et crucem, ad resurrectionis gloriam perducamur. Per eundem Christum Dominum nostrum. Amen."
+        "content": "℣. Angelus Domini nuntiavit Mariae.\n℟. Et concepit de Spiritu Sancto.\n\nAve Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.\n\n℣. Ecce ancilla Domini.\n℟. Fiat mihi secundum verbum tuum.\n\nAve Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.\n\n℣. Et Verbum caro factum est.\n℟. Et habitavit in nobis.\n\nAve Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus. Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.\n\n℣. Ora pro nobis, Sancta Dei Genetrix.\n℟. Ut digni efficiamur promissionibus Christi.\n\nOremus:\nGratiam tuam, quaesumus, Domine, mentibus nostris infunde; ut qui, Angelo nuntiante, Christi Filii tui incarnationem cognovimus, per passionem eius et crucem, ad resurrectionis gloriam perducamur. Per eundem Christum Dominum nostrum. Amen."
       },
       "es": {
         "title": "El Ángelus",
         "subtitle": "Misterio de la Encarnación",
-        "content": "℣. El Ángel del Señor anunció a María.\n℟. Y concibió por obra y gracia del Espíritu Santo.\n\nDios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.\n\n℣. He aquí la esclava del Señor.\n℟. Hágase en mí según tu palabra.\n\nDios te salve, María...\n\n℣. Y el Verbo se hizo carne.\n℟. Y habitó entre nosotros.\n\nDios te salve, María...\n\n℣. Ruega por nosotros, Santa Madre de Dios.\n℟. Para que seamos dignos de alcanzar las promesas de Nuestro Señor Jesucristo.\n\nOremos:\nDerrama, Señor, tu gracia sobre nuestros corazones; para que habiendo conocido por el anuncio del Ángel la encarnación de tu Hijo Jesucristo, seamos conducidos por su pasión y su cruz a la gloria de la resurrección. Por Jesucristo Nuestro Señor. Amén."
+        "content": "℣. El Ángel del Señor anunció a María.\n℟. Y concibió por obra y gracia del Espíritu Santo.\n\nDios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.\n\n℣. He aquí la esclava del Señor.\n℟. Hágase en mí según tu palabra.\n\nDios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.\n\n℣. Y el Verbo se hizo carne.\n℟. Y habitó entre nosotros.\n\nDios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.\n\n℣. Ruega por nosotros, Santa Madre de Dios.\n℟. Para que seamos dignos de alcanzar las promesas de Nuestro Señor Jesucristo.\n\nOremos:\nDerrama, Señor, tu gracia sobre nuestros corazones; para que habiendo conocido por el anuncio del Ángel la encarnación de tu Hijo Jesucristo, seamos conducidos por su pasión y su cruz a la gloria de la resurrección. Por Jesucristo Nuestro Señor. Amén."
       },
       "en": {
         "title": "The Angelus",
         "subtitle": "Mystery of the Incarnation",
-        "content": "℣. The Angel of the Lord declared unto Mary.\n℟. And she conceived of the Holy Spirit.\n\nHail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.\n\n℣. Behold the handmaid of the Lord.\n℟. Be it done unto me according to thy word.\n\nHail Mary...\n\n℣. And the Word was made flesh.\n℟. And dwelt among us.\n\nHail Mary...\n\n℣. Pray for us, O Holy Mother of God.\n℟. That we may be made worthy of the promises of Christ.\n\nLet us pray:\nPour forth, we beseech Thee, O Lord, Thy grace into our hearts; that we, to whom the Incarnation of Christ, Thy Son, was made known by the message of an Angel, may by His Passion and Cross be brought to the glory of His Resurrection. Through the same Christ our Lord. Amen."
+        "content": "℣. The Angel of the Lord declared unto Mary.\n℟. And she conceived of the Holy Spirit.\n\nHail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.\n\n℣. Behold the handmaid of the Lord.\n℟. Be it done unto me according to thy word.\n\nHail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.\n\n℣. And the Word was made flesh.\n℟. And dwelt among us.\n\nHail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.\n\n℣. Pray for us, O Holy Mother of God.\n℟. That we may be made worthy of the promises of Christ.\n\nLet us pray:\nPour forth, we beseech Thee, O Lord, Thy grace into our hearts; that we, to whom the Incarnation of Christ, Thy Son, was made known by the message of an Angel, may by His Passion and Cross be brought to the glory of His Resurrection. Through the same Christ our Lord. Amen."
       },
       "pt": {
         "title": "O Ângelus",
         "subtitle": "Mistério da Encarnação",
-        "content": "℣. O Anjo do Senhor anunciou a Maria.\n℟. E ela concebeu do Espírito Santo.\n\nAve Maria, cheia de graça, o Senhor é convosco, bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.\n\n℣. Eis aqui a serva do Senhor.\n℟. Faça-se em mim segundo a vossa palavra.\n\nAve Maria...\n\n℣. E o Verbo se fez carne.\n℟. E habitou entre nós.\n\nAve Maria...\n\n℣. Rogai por nós, Santa Mãe de Deus.\n℟. Para que sejamos dignos das promessas de Cristo.\n\nOremos:\nInfundi, Senhor, a vossa graça em nossas almas, para que nós, que pela anunciação do Anjo conhecemos a encarnação de Cristo, vosso Filho, pela sua paixão e cruz cheguemos à glória da ressurreição. Por Cristo, Nosso Senhor. Amém."
+        "content": "℣. O Anjo do Senhor anunciou a Maria.\n℟. E ela concebeu do Espírito Santo.\n\nAve Maria, cheia de graça, o Senhor é convosco, bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.\n\n℣. Eis aqui a serva do Senhor.\n℟. Faça-se em mim segundo a vossa palavra.\n\nAve Maria, cheia de graça, o Senhor é convosco, bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.\n\n℣. E o Verbo se fez carne.\n℟. E habitou entre nós.\n\nAve Maria, cheia de graça, o Senhor é convosco, bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.\n\n℣. Rogai por nós, Santa Mãe de Deus.\n℟. Para que sejamos dignos das promessas de Cristo.\n\nOremos:\nInfundi, Senhor, a vossa graça em nossas almas, para que nós, que pela anunciação do Anjo conhecemos a encarnação de Cristo, vosso Filho, pela sua paixão e cruz cheguemos à glória da ressurreição. Por Cristo, Nosso Senhor. Amém."
       },
       "it": {
         "title": "L'Angelus",
         "subtitle": "Mistero dell'Incarnazione",
-        "content": "℣. L'Angelo del Signore portò l'annunzio a Maria.\n℟. Ed ella concepì per opera dello Spirito Santo.\n\nAve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.\n\n℣. Ecco l'ancella del Signore.\n℟. Si faccia di me secondo la tua parola.\n\nAve Maria...\n\n℣. E il Verbo si è fatto carne.\n℟. E ha abitato fra noi.\n\nAve Maria...\n\n℣. Prega per noi, Santa Madre di Dio.\n℟. Perché siamo resi degni delle promesse di Cristo.\n\nPreghiamo:\nInfondi nel nostro spirito la tua grazia, o Padre; tu che all'annunzio dell'Angelo ci hai rivelato l'incarnazione del tuo Figlio, per la sua passione e la sua croce guidaci alla gloria della risurrezione. Per Cristo nostro Signore. Amen."
+        "content": "℣. L'Angelo del Signore portò l'annunzio a Maria.\n℟. Ed ella concepì per opera dello Spirito Santo.\n\nAve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.\n\n℣. Ecco l'ancella del Signore.\n℟. Si faccia di me secondo la tua parola.\n\nAve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.\n\n℣. E il Verbo si è fatto carne.\n℟. E ha abitato fra noi.\n\nAve, o Maria, piena di grazia, il Signore è con te. Tu sei benedetta fra le donne e benedetto è il frutto del tuo seno, Gesù. Santa Maria, Madre di Dio, prega per noi peccatori, adesso e nell'ora della nostra morte. Amen.\n\n℣. Prega per noi, Santa Madre di Dio.\n℟. Perché siamo resi degni delle promesse di Cristo.\n\nPreghiamo:\nInfondi nel nostro spirito la tua grazia, o Padre; tu che all'annunzio dell'Angelo ci hai rivelato l'incarnazione del tuo Figlio, per la sua passione e la sua croce guidaci alla gloria della risurrezione. Per Cristo nostro Signore. Amen."
       },
       "fr": {
         "title": "L'Angélus",
         "subtitle": "Mystère de l'Incarnation",
-        "content": "℣. L'Ange du Seigneur apporta l'annonce à Marie.\n℟. Et elle conçut du Saint-Esprit.\n\nJe vous salue Marie, comblée de grâce; le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous pauvres pécheurs, maintenant et à l'heure de notre mort. Amen.\n\n℣. Voici la servante du Seigneur.\n℟. Qu'il me soit fait selon ta parole.\n\nJe vous salue Marie...\n\n℣. Et le Verbe s'est fait chair.\n℟. Et il a habité parmi nous.\n\nJe vous salue Marie...\n\n℣. Priez pour nous, Sainte Mère de Dieu.\n℟. Afin que nous devenions dignes des promesses du Christ.\n\nPrions :\nRépands, Seigneur, ta grâce dans nos cœurs ; par le message de l'Ange, tu nous as fait connaître l'incarnation de ton Fils bien-aimé : conduis-nous, par sa passion et par sa croix, jusqu'à la gloire de la résurrection. Par le Christ, notre Seigneur. Amen."
+        "content": "℣. L'Ange du Seigneur apporta l'annonce à Marie.\n℟. Et elle conçut du Saint-Esprit.\n\nJe vous salue Marie, comblée de grâce; le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous pauvres pécheurs, maintenant et à l'heure de notre mort. Amen.\n\n℣. Voici la servante du Seigneur.\n℟. Qu'il me soit fait selon ta parole.\n\nJe vous salue Marie, comblée de grâce; le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous pauvres pécheurs, maintenant et à l'heure de notre mort. Amen.\n\n℣. Et le Verbe s'est fait chair.\n℟. Et il a habité parmi nous.\n\nJe vous salue Marie, comblée de grâce; le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous pauvres pécheurs, maintenant et à l'heure de notre mort. Amen.\n\n℣. Priez pour nous, Sainte Mère de Dieu.\n℟. Afin que nous devenions dignes des promesses du Christ.\n\nPrions :\nRépands, Seigneur, ta grâce dans nos cœurs ; par le message de l'Ange, tu nous as fait connaître l'incarnation de ton Fils bien-aimé : conduis-nous, par sa passion et par sa croix, jusqu'à la gloire de la résurrection. Par le Christ, notre Seigneur. Amen."
       },
       "pl": {
         "title": "Anioł Pański",
         "subtitle": "Tajemnica Wcielenia",
-        "content": "℣. Anioł Pański zwiastował Pannie Maryi.\n℟. I poczęła z Ducha Świętego.\n\nZdrowaś Maryjo, łaski pełna, Pan z Tobą, błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego, Jezus. Święta Maryjo, Matko Boża, módl się za nami grzesznymi teraz i w godzinę śmierci naszej. Amen.\n\n℣. Oto ja służebnica Pańska.\n℟. Niech mi się stanie według słowa Twego.\n\nZdrowaś Maryjo...\n\n℣. A Słowo Ciałem się stało.\n℟. I mieszkało między nami.\n\nZdrowaś Maryjo...\n\n℣. Módl się za nami, Święta Boża Rodzicielko.\n℟. Abyśmy się stali godnymi obietnic Chrystusowych.\n\nMódlmy się:\nŁaskę Twoją, prosimy Cię, Panie, wlej w serca nasze, abyśmy poznawszy za zwiastowaniem anielskim Wcielenie Chrystusa, Syna Twego, przez mękę Jego i krzyż do chwały zmartwychwstania byli doprowadzeni. Przez Chrystusa, Pana naszego. Amen."
+        "content": "℣. Anioł Pański zwiastował Pannie Maryi.\n℟. I poczęła z Ducha Świętego.\n\nZdrowaś Maryjo, łaski pełna, Pan z Tobą, błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego, Jezus. Święta Maryjo, Matko Boża, módl się za nami grzesznymi teraz i w godzinę śmierci naszej. Amen.\n\n℣. Oto ja służebnica Pańska.\n℟. Niech mi się stanie według słowa Twego.\n\nZdrowaś Maryjo, łaski pełna, Pan z Tobą, błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego, Jezus. Święta Maryjo, Matko Boża, módl się za nami grzesznymi teraz i w godzinę śmierci naszej. Amen.\n\n℣. A Słowo Ciałem się stało.\n℟. I mieszkało między nami.\n\nZdrowaś Maryjo, łaski pełna, Pan z Tobą, błogosławionaś Ty między niewiastami i błogosławiony owoc żywota Twojego, Jezus. Święta Maryjo, Matko Boża, módl się za nami grzesznymi teraz i w godzinę śmierci naszej. Amen.\n\n℣. Módl się za nami, Święta Boża Rodzicielko.\n℟. Abyśmy się stali godnymi obietnic Chrystusowych.\n\nMódlmy się:\nŁaskę Twoją, prosimy Cię, Panie, wlej w serca nasze, abyśmy poznawszy za zwiastowaniem anielskim Wcielenie Chrystusa, Syna Twego, przez mękę Jego i krzyż do chwały zmartwychwstania byli doprowadzeni. Przez Chrystusa, Pana naszego. Amen."
       },
       "de": {
         "title": "Der Engel des Herrn (Angelus)",
@@ -1590,5 +1590,5 @@ export function getCatechismPrayerData(id: string, locale: string = 'es', useLat
   if (useLatin && prayer.translations.la) {
     return prayer.translations.la;
   }
-  return prayer.translations[locale] || prayer.translations.en || prayer.translations.la;
+  return prayer.translations[locale] || prayer.translations.en || prayer.translations.es || prayer.translations.la;
 }
