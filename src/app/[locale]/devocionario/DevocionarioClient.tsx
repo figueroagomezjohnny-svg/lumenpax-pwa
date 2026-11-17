@@ -52,6 +52,7 @@ import {
   type ActiveAltarDevotions 
 } from "@/lib/altarSync";
 import { useScrollLock } from "@/lib/scrollLock";
+import { useScrollPreservation } from "@/hooks/useScrollPreservation";
 
 function resolveRoutinePrayerData(
   id: string,
@@ -723,6 +724,13 @@ export default function DevocionarioClient({
   // Blindaje de Historial PWA solo para el modal informativo que no está en URL
   useModalBackNavigation(showAccompaniedModal, () => setShowAccompaniedModal(false), 'devocionario-accompanied');
   useScrollLock(showConfigModal || showAccompaniedModal || showConfessionModal);
+  const {
+    captureScroll,
+    restoreScroll,
+    preserveScrollAcrossTransition,
+  } = useScrollPreservation({
+    isOverlayOpen: showConfigModal || showAccompaniedModal || showConfessionModal,
+  });
 
   // Menú desplegable superior de controles (A-/A+, LAT, Configurar)
   const [showControlsDropdown, setShowControlsDropdown] = useState(false);
@@ -855,16 +863,18 @@ export default function DevocionarioClient({
   // Cambiar rutina y sincronizar URL con pushState (para que Atrás regrese al turno anterior)
   const switchRoutine = (newRoutine: DevocionarioRoutine) => {
     if (newRoutine === activeRoutine) return;
-    setActiveRoutine(newRoutine);
-    setCurrentAudioIndex(0);
-    setIsPlayingAudio(false);
-    setIsCompleted(safeGetItem(getRoutineCompletedStorageKey(newRoutine)) === "1");
-    const paramVal = routineToTurnoParam(newRoutine);
-    pushUrlSync(`turno-${paramVal}`, {
-      turno: paramVal,
-      devocionario: null,
-      modal: null,
-      confessionTab: null,
+    preserveScrollAcrossTransition(() => {
+      setActiveRoutine(newRoutine);
+      setCurrentAudioIndex(0);
+      setIsPlayingAudio(false);
+      setIsCompleted(safeGetItem(getRoutineCompletedStorageKey(newRoutine)) === "1");
+      const paramVal = routineToTurnoParam(newRoutine);
+      pushUrlSync(`turno-${paramVal}`, {
+        turno: paramVal,
+        devocionario: null,
+        modal: null,
+        confessionTab: null,
+      });
     });
   };
 
@@ -876,16 +886,21 @@ export default function DevocionarioClient({
   };
 
   const handleOpenConfigModal = () => {
+    captureScroll();
     setShowConfigModal(true);
     setShowControlsDropdown(false);
     pushUrlSync("modal-config", { modal: "config", confessionTab: null });
   };
 
   const handleCloseConfigModal = () => {
-    closeUrlSync("modal-config", { modal: null }, () => setShowConfigModal(false));
+    closeUrlSync("modal-config", { modal: null }, () => {
+      setShowConfigModal(false);
+      restoreScroll();
+    });
   };
 
   const handleOpenConfessionModal = () => {
+    captureScroll();
     setShowConfessionModal(true);
     pushUrlSync("modal-confession", {
       modal: "confession",
@@ -897,7 +912,10 @@ export default function DevocionarioClient({
     closeUrlSync(
       "modal-confession",
       { modal: null, confessionTab: null },
-      () => setShowConfessionModal(false)
+      () => {
+        setShowConfessionModal(false);
+        restoreScroll();
+      }
     );
   };
 

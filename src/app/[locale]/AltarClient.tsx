@@ -17,6 +17,8 @@ import { getDailyGospel } from '@/lib/dailyGospels';
 import ConfessionModal from '@/components/ConfessionModal';
 import SanctuaryGuideModal from '@/components/SanctuaryGuideModal';
 import { useModalBackNavigation, setNavigatingState } from '@/hooks/useModalBackNavigation';
+import { useScrollLock } from '@/lib/scrollLock';
+import { useScrollPreservation } from '@/hooks/useScrollPreservation';
 import { countryDevotionMap, type SaintRecord, formatSaintTitle, applyPinnedSaintsOrder, fuzzySearchSaints, fuzzySearchStrings } from '@/lib/saints';
 import { lightCandleAction } from '@/app/actions';
 import { supabase } from '@/lib/supabase/client';
@@ -809,8 +811,33 @@ export default function AltarClient({
     setSettingsMenuOpen(false);
   }, 'altar-settings-menu');
 
+  const isAnyAltarOverlayOpen = Boolean(
+    confessionModalOpen ||
+      liturgyModalOpen ||
+      remindersModalOpen ||
+      capillaModalOpen ||
+      dailyStatusModalOpen ||
+      toolsGuideModalOpen ||
+      sanctuaryGuideOpen ||
+      intentionsSheetOpen ||
+      personalIntentionsSheetOpen ||
+      missionOpen ||
+      vigilModalOpen ||
+      saintPickerType ||
+      novenaConflictModalOpen ||
+      rosaryResumeModalOpen ||
+      calendarConfirmation?.isOpen ||
+      settingsMenuOpen ||
+      showMissionaryNotice
+  );
+  useScrollLock(isAnyAltarOverlayOpen);
+  const { restoreScroll } = useScrollPreservation({
+    isOverlayOpen: isAnyAltarOverlayOpen,
+  });
+
   const hasHydratedAltarUrlRef = useRef(false);
   const isApplyingAltarPopstateRef = useRef(false);
+  const pushedAltarModalRef = useRef<string | null>(null);
   const prevAltarUrlStateRef = useRef<{
     modal: string | null;
     picker: 'patron' | 'marian' | null;
@@ -832,7 +859,7 @@ export default function AltarClient({
     if (devParam === 'morning' || devParam === 'evening' || devParam === 'manana' || devParam === 'noche') {
       const targetTurno = devParam === 'evening' ? 'noche' : devParam;
       setNavigatingState(true);
-      router.replace(`/${locale}/devocionario?turno=${encodeURIComponent(targetTurno)}`);
+      router.replace(`/${locale}/devocionario?turno=${encodeURIComponent(targetTurno)}`, { scroll: false });
       return;
     }
 
@@ -883,7 +910,11 @@ export default function AltarClient({
 
     const handlePopState = () => {
       isApplyingAltarPopstateRef.current = true;
-      applyAltarUrlParams(new URLSearchParams(window.location.search));
+      const nextParams = new URLSearchParams(window.location.search);
+      if (!nextParams.get('modal') && !nextParams.get('picker')) {
+        pushedAltarModalRef.current = null;
+      }
+      applyAltarUrlParams(nextParams);
       queueMicrotask(() => {
         isApplyingAltarPopstateRef.current = false;
       });
@@ -951,6 +982,7 @@ export default function AltarClient({
     const nextUrl = `${url.pathname}${url.search}${url.hash}`;
     const wasOpen = prev.modal !== null || prev.picker !== null;
     const isNowOpen = activeModal !== null || activePicker !== null;
+    const currentKey = activeModal || activePicker;
 
     prevAltarUrlStateRef.current = {
       modal: activeModal,
@@ -960,7 +992,28 @@ export default function AltarClient({
     };
 
     if (modalChanged && isNowOpen && (!wasOpen || activeModal !== prev.modal || activePicker !== prev.picker)) {
-      window.history.pushState(window.history.state, '', nextUrl);
+      pushedAltarModalRef.current = currentKey;
+      window.history.pushState(
+        { ...(window.history.state || {}), lumenpaxAltarModal: currentKey },
+        '',
+        nextUrl
+      );
+    } else if (modalChanged && !isNowOpen && wasOpen) {
+      const prevKey = prev.modal || prev.picker;
+      if (
+        pushedAltarModalRef.current &&
+        pushedAltarModalRef.current === prevKey &&
+        window.history.state?.lumenpaxAltarModal === prevKey &&
+        !window.__lumenpax_navigating
+      ) {
+        pushedAltarModalRef.current = null;
+        window.history.back();
+        restoreScroll();
+      } else {
+        pushedAltarModalRef.current = null;
+        window.history.replaceState(window.history.state, '', nextUrl);
+        restoreScroll();
+      }
     } else {
       window.history.replaceState(window.history.state, '', nextUrl);
     }
@@ -979,6 +1032,7 @@ export default function AltarClient({
     saintPickerType,
     altarSheetTab,
     altarGroupTab,
+    restoreScroll,
   ]);
 
   useEffect(() => {

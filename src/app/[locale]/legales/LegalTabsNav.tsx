@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ShieldCheck, Scale, HeartHandshake } from "lucide-react";
+import { useScrollPreservation } from "@/hooks/useScrollPreservation";
 
 export type LegalTabId = "privacidad" | "terminos" | "sostenimiento";
 
@@ -31,6 +32,8 @@ export default function LegalTabsNav({
   const queryTab = parseLegalTab(searchParams.get("tab"));
   const [hashTab, setHashTab] = useState<LegalTabId | null>(null);
   const [clickedTab, setClickedTab] = useState<LegalTabId | null>(null);
+  const hasHandledInitialDeepLinkRef = useRef(false);
+  const { preserveScrollAcrossTransition } = useScrollPreservation();
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -62,11 +65,12 @@ export default function LegalTabsNav({
     return queryTab || clickedTab || hashTab || "privacidad";
   }, [queryTab, clickedTab, hashTab]);
 
-  // Al cargar con ?tab= o #hash, desplazar suavemente a la sección correspondiente
+  // Solo al aterrizar inicialmente por URL directa (?tab= o #hash) sin scroll previo, desplazar a la sección
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || hasHandledInitialDeepLinkRef.current) return;
+    hasHandledInitialDeepLinkRef.current = true;
     const target = queryTab || parseLegalTab(window.location.hash);
-    if (!target) return;
+    if (!target || window.scrollY > 40) return;
     const timer = setTimeout(() => {
       const el = document.getElementById(target);
       if (el) {
@@ -78,18 +82,16 @@ export default function LegalTabsNav({
 
   const handleSelectTab = (e: React.MouseEvent<HTMLAnchorElement>, tabId: LegalTabId) => {
     e.preventDefault();
-    setClickedTab(tabId);
-    setHashTab(tabId);
-    if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("tab", tabId);
-      url.hash = `#${tabId}`;
-      window.history.pushState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
-      const el = document.getElementById(tabId);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+    preserveScrollAcrossTransition(() => {
+      setClickedTab(tabId);
+      setHashTab(tabId);
+      if (typeof window !== "undefined") {
+        const url = new URL(window.location.href);
+        url.searchParams.set("tab", tabId);
+        url.hash = `#${tabId}`;
+        window.history.pushState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
       }
-    }
+    });
   };
 
   const tabs: { id: LegalTabId; label: string; icon: typeof ShieldCheck }[] = [

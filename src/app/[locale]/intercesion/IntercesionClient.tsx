@@ -1,7 +1,7 @@
 "use client";
 
 import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -40,6 +40,7 @@ import {
   sanitizeIntentionTitle,
 } from '@/lib/devotionalState';
 import { useScrollLock } from '@/lib/scrollLock';
+import { useScrollPreservation } from '@/hooks/useScrollPreservation';
 import { triggerTactileFeedback } from '@/lib/haptics';
 import { getClientUserToken } from '@/lib/altarSync';
 import { getIntercesionExtra } from '@/lib/intercesionExtraI18n';
@@ -2560,8 +2561,20 @@ export default function IntercesionClient({
   useModalBackNavigation(novenaConflictOpen, handleReturnToCommitmentSheet, 'intercesion-novena-conflict');
   useModalBackNavigation(novenaSetupOpen, handleReturnToCommitmentSheet, 'intercesion-novena-setup');
 
+  const pushedKeysRef = useRef<Set<string>>(new Set());
+  const { captureScroll, restoreScroll, preserveScrollAcrossTransition } = useScrollPreservation({
+    isOverlayOpen:
+      newModalOpen ||
+      qrModalData.isOpen ||
+      commitmentSheetOpen ||
+      candleConflictOpen ||
+      rosaryConflictOpen ||
+      novenaConflictOpen ||
+      novenaSetupOpen,
+  });
+
   const updateIntercesionUrl = useCallback(
-    (updates: Record<string, string | null>, push = false) => {
+    (updates: Record<string, string | null>, push = false, syncKey?: string) => {
       if (typeof window === 'undefined') return;
       const url = new URL(window.location.href);
       for (const [key, val] of Object.entries(updates)) {
@@ -2573,7 +2586,11 @@ export default function IntercesionClient({
       }
       const nextUrl = `${url.pathname}${url.search}${url.hash}`;
       if (push) {
-        window.history.pushState(window.history.state, '', nextUrl);
+        if (syncKey) pushedKeysRef.current.add(syncKey);
+        const nextState = syncKey
+          ? { ...(window.history.state || {}), lumenpaxUrlSync: syncKey }
+          : window.history.state;
+        window.history.pushState(nextState, '', nextUrl);
       } else {
         window.history.replaceState(window.history.state, '', nextUrl);
       }
@@ -2589,25 +2606,40 @@ export default function IntercesionClient({
       description?: string;
       isCircle?: boolean;
     }) => {
+      captureScroll();
       setSelectedTarget(target);
       setCommitmentSheetOpen(true);
-      updateIntercesionUrl({ cause: target.id }, true);
+      updateIntercesionUrl({ cause: target.id }, true, 'cause');
     },
-    [updateIntercesionUrl]
+    [captureScroll, updateIntercesionUrl]
   );
 
   const closeCommitmentTarget = useCallback(() => {
+    if (
+      typeof window !== 'undefined' &&
+      pushedKeysRef.current.has('cause') &&
+      window.history.state?.lumenpaxUrlSync === 'cause'
+    ) {
+      pushedKeysRef.current.delete('cause');
+      setCommitmentSheetOpen(false);
+      window.history.back();
+      restoreScroll();
+      return;
+    }
+    pushedKeysRef.current.delete('cause');
     setCommitmentSheetOpen(false);
     updateIntercesionUrl({ cause: null, id: null, circle: null }, false);
-  }, [updateIntercesionUrl]);
+    restoreScroll();
+  }, [restoreScroll, updateIntercesionUrl]);
 
   const openNewModal = useCallback(
     (step: NewModalStep = 'choose', push = true) => {
+      captureScroll();
       setNewModalStep(step);
       setNewModalOpen(true);
-      updateIntercesionUrl({ modal: 'nueva', step }, push);
+      updateIntercesionUrl({ modal: 'nueva', step }, push, push ? 'nueva' : undefined);
     },
-    [updateIntercesionUrl]
+    [captureScroll, updateIntercesionUrl]
   );
 
   const changeNewModalStep = useCallback(
@@ -2619,17 +2651,32 @@ export default function IntercesionClient({
   );
 
   const closeNewModal = useCallback(() => {
+    if (
+      typeof window !== 'undefined' &&
+      pushedKeysRef.current.has('nueva') &&
+      window.history.state?.lumenpaxUrlSync === 'nueva'
+    ) {
+      pushedKeysRef.current.delete('nueva');
+      setNewModalOpen(false);
+      window.history.back();
+      restoreScroll();
+      return;
+    }
+    pushedKeysRef.current.delete('nueva');
     setNewModalOpen(false);
     updateIntercesionUrl({ modal: null, step: null, create: null, title: null }, false);
-  }, [updateIntercesionUrl]);
+    restoreScroll();
+  }, [restoreScroll, updateIntercesionUrl]);
 
   const handleSelectTab = useCallback(
     (nextTab: 'global' | 'personal', explicitUrlTab?: 'muro' | 'papa' | 'mias' | 'circulos') => {
-      setActiveTab(nextTab);
-      const urlTab = explicitUrlTab || (nextTab === 'global' ? 'papa' : 'mias');
-      updateIntercesionUrl({ tab: urlTab }, true);
+      preserveScrollAcrossTransition(() => {
+        setActiveTab(nextTab);
+        const urlTab = explicitUrlTab || (nextTab === 'global' ? 'papa' : 'mias');
+        updateIntercesionUrl({ tab: urlTab }, true);
+      });
     },
-    [updateIntercesionUrl]
+    [preserveScrollAcrossTransition, updateIntercesionUrl]
   );
   useScrollLock(
     newModalOpen ||
@@ -2971,6 +3018,7 @@ export default function IntercesionClient({
           }
         }
       } else {
+        pushedKeysRef.current.delete('cause');
         setCommitmentSheetOpen(false);
       }
 
@@ -2987,6 +3035,7 @@ export default function IntercesionClient({
         setNewModalStep(resolvedStep);
         setNewModalOpen(true);
       } else {
+        pushedKeysRef.current.delete('nueva');
         setNewModalOpen(false);
       }
     };

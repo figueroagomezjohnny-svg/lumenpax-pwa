@@ -1,8 +1,9 @@
 "use client";
 
-import React, { Suspense, useCallback, useEffect, useState } from "react";
+import React, { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useScrollPreservation } from "@/hooks/useScrollPreservation";
 import {
   AlertCircle,
   ArrowRight,
@@ -76,6 +77,10 @@ export default function VoluntaryContributionBetaSection({
   const [selectedPlan, setSelectedPlan] = useState<SelectedPlan>(null);
   const [isCheckingOut, setIsCheckingOut] = useState(false);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const pushedPlanRef = useRef(false);
+  const { captureScroll, restoreScroll, preserveScrollAcrossTransition } = useScrollPreservation({
+    isOverlayOpen: selectedPlan !== null,
+  });
 
   const applyUrlParams = useCallback((params: URLSearchParams) => {
     const custodyParam = params.get("custody");
@@ -91,6 +96,9 @@ export default function VoluntaryContributionBetaSection({
     }
 
     setSelectedPlan(planParam);
+    if (!planParam) {
+      pushedPlanRef.current = false;
+    }
     setIsSupportOpen(custodyParam === "open" || planParam !== null);
   }, []);
 
@@ -152,29 +160,39 @@ export default function VoluntaryContributionBetaSection({
   ];
 
   const handleOpenSupport = () => {
-    setIsSupportOpen(true);
-    updateCustodyUrl(true, billingCycle, selectedPlan, true);
+    preserveScrollAcrossTransition(() => {
+      setIsSupportOpen(true);
+      updateCustodyUrl(true, billingCycle, selectedPlan, true);
+    });
   };
 
   const handleCloseSupport = () => {
-    setIsSupportOpen(false);
-    setSelectedPlan(null);
-    updateCustodyUrl(false, billingCycle, null, false);
+    preserveScrollAcrossTransition(() => {
+      setIsSupportOpen(false);
+      setSelectedPlan(null);
+      updateCustodyUrl(false, billingCycle, null, false);
+    });
   };
 
   const handleChangeBilling = (nextCycle: "monthly" | "annual") => {
-    setBillingCycle(nextCycle);
-    updateCustodyUrl(isSupportOpen, nextCycle, selectedPlan, false);
+    preserveScrollAcrossTransition(() => {
+      setBillingCycle(nextCycle);
+      updateCustodyUrl(isSupportOpen, nextCycle, selectedPlan, false);
+    });
   };
 
   const handleOpenCustodio = () => {
+    captureScroll();
     const plan = billingCycle === "monthly" ? "custodio_monthly" : "custodio_annual";
+    pushedPlanRef.current = true;
     setIsSupportOpen(true);
     setSelectedPlan(plan);
     updateCustodyUrl(true, billingCycle, plan, true);
   };
 
   const handleOpenVigil = () => {
+    captureScroll();
+    pushedPlanRef.current = true;
     setIsSupportOpen(true);
     setSelectedPlan("vigil_kit");
     updateCustodyUrl(true, billingCycle, "vigil_kit", true);
@@ -184,7 +202,14 @@ export default function VoluntaryContributionBetaSection({
     setSelectedPlan(null);
     setCheckoutError(null);
     setIsCheckingOut(false);
+    if (pushedPlanRef.current && typeof window !== "undefined") {
+      pushedPlanRef.current = false;
+      window.history.back();
+      restoreScroll();
+      return;
+    }
     updateCustodyUrl(isSupportOpen, billingCycle, null, false);
+    restoreScroll();
   };
 
   const handleCheckout = async () => {

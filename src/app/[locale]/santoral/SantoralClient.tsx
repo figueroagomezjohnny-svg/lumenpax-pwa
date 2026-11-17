@@ -64,6 +64,7 @@ import { DEVOTIONAL_STATE_EVENT } from '@/lib/devotionalState'
 import { safeGetItem, safeSetItem, safeRemoveByPrefix } from '@/lib/safeStorage'
 import { useLiturgicalAudioPlayer } from '@/hooks/useLiturgicalAudioPlayer'
 import { useScrollLock } from '@/lib/scrollLock'
+import { useScrollPreservation } from '@/hooks/useScrollPreservation'
 import {
   formatDevotionalExcerpt,
   formatQuotedDevotionalText,
@@ -686,6 +687,19 @@ export default function SantoralClient({
 
   const [liturgyModalOpen, setLiturgyModalOpen] = useState(false);
 
+  const {
+    captureScroll,
+    restoreScroll,
+    saveRouteScroll,
+    consumeRouteScroll,
+    savedScrollRef,
+  } = useScrollPreservation({
+    isOverlayOpen: Boolean(selectedCatechismPrayer || selectedPsalm || liturgyModalOpen),
+  });
+  const hasCompletedInitialSyncRef = useRef(false);
+  const pendingRestoredScrollRef = useRef<number | null>(null);
+  const prevFilterKeyRef = useRef<string>("");
+
   const pushUrlSync = useCallback((key: string, patch: Record<string, string | null>) => {
     if (typeof window === 'undefined') return;
     const nextUrl = buildUrlWithSearchPatch(patch);
@@ -723,6 +737,7 @@ export default function SantoralClient({
 
   const handleOpenCatechismTab = useCallback((section: PrayerSectionKey = 'catecismo') => {
     if (activeTab !== 'catecismo') {
+      captureScroll();
       setActiveTab('catecismo');
       pushUrlSync('catecismo', {
         section,
@@ -736,9 +751,10 @@ export default function SantoralClient({
       replaceUrlSync({ section, tab: null });
     }
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeTab, pushUrlSync, replaceUrlSync]);
+  }, [activeTab, captureScroll, pushUrlSync, replaceUrlSync]);
 
   const handleCloseCatecismoTab = useCallback(() => {
+    savedScrollRef.current = null;
     closeUrlSync(
       'catecismo',
       { tab: null, section: null, prayer: null, psalm: null, pq: null, lat: null },
@@ -750,20 +766,23 @@ export default function SantoralClient({
         setHighlightedSection(null);
       }
     );
-  }, [closeUrlSync]);
+  }, [closeUrlSync, savedScrollRef]);
 
   const handleOpenCatechismPrayer = useCallback((prayer: UnifiedPrayer) => {
+    captureScroll();
+    const currentSection =
+      typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('section') : null;
     setSelectedPsalm(null);
     setSelectedCatechismPrayer(prayer);
     setDetailInLatin(false);
     pushUrlSync('prayer', {
-      section: 'catecismo',
+      section: currentSection || 'catecismo',
       tab: null,
       prayer: prayer.id,
       psalm: null,
       lat: null,
     });
-  }, [pushUrlSync]);
+  }, [captureScroll, pushUrlSync]);
 
   const handleCloseCatechismPrayer = useCallback(() => {
     closeUrlSync(
@@ -772,22 +791,26 @@ export default function SantoralClient({
       () => {
         setSelectedCatechismPrayer(null);
         setDetailInLatin(false);
+        restoreScroll();
       }
     );
-  }, [closeUrlSync]);
+  }, [closeUrlSync, restoreScroll]);
 
   const handleOpenPsalm = useCallback((psalm: RefugePsalm) => {
+    captureScroll();
+    const currentSection =
+      typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('section') : null;
     setSelectedCatechismPrayer(null);
     setSelectedPsalm(psalm);
     setDetailInLatin(false);
     pushUrlSync('psalm', {
-      section: 'catecismo',
+      section: currentSection || 'catecismo',
       tab: null,
       psalm: psalm.id,
       prayer: null,
       lat: null,
     });
-  }, [pushUrlSync]);
+  }, [captureScroll, pushUrlSync]);
 
   const handleClosePsalm = useCallback(() => {
     closeUrlSync(
@@ -796,9 +819,10 @@ export default function SantoralClient({
       () => {
         setSelectedPsalm(null);
         setDetailInLatin(false);
+        restoreScroll();
       }
     );
-  }, [closeUrlSync]);
+  }, [closeUrlSync, restoreScroll]);
 
   const handleToggleDetailLatin = useCallback(() => {
     setDetailInLatin((prev) => {
@@ -809,15 +833,17 @@ export default function SantoralClient({
   }, [replaceUrlSync]);
 
   const handleOpenLiturgyModal = useCallback(() => {
+    captureScroll();
     setLiturgyModalOpen(true);
     pushUrlSync('liturgy', { liturgy: '1' });
-  }, [pushUrlSync]);
+  }, [captureScroll, pushUrlSync]);
 
   const handleCloseLiturgyModal = useCallback(() => {
     closeUrlSync('liturgy', { liturgy: null }, () => {
       setLiturgyModalOpen(false);
+      restoreScroll();
     });
-  }, [closeUrlSync]);
+  }, [closeUrlSync, restoreScroll]);
   const [devConfig, setDevConfig] = useState<DevocionarioConfig | null>(null);
   const [deviceTodayMMDD, setDeviceTodayMMDD] = useState<string>(todayMMDD || getTodayMMDD());
   const [liveLiturgy, setLiveLiturgy] = useState<DailyLiturgy | undefined>(liturgy);
@@ -960,21 +986,45 @@ export default function SantoralClient({
 
     if (shouldOpenCatecismo && validSection && !matchedPrayer && !matchedPsalm) {
       setHighlightedSection(validSection);
-      const headingId = SECTION_HEADING_IDS[validSection];
-      setTimeout(() => {
-        const el = document.getElementById(headingId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 90);
+      if (!hasCompletedInitialSyncRef.current) {
+        const headingId = SECTION_HEADING_IDS[validSection];
+        setTimeout(() => {
+          const el = document.getElementById(headingId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 90);
+      }
     } else {
       setHighlightedSection(null);
     }
+    hasCompletedInitialSyncRef.current = true;
   }, [locale]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    queueMicrotask(syncFromWindowLocation);
+    queueMicrotask(() => {
+      const params = new URLSearchParams(window.location.search);
+      const hasDeepTarget = Boolean(
+        params.get('saint') ||
+        params.get('prayer') ||
+        params.get('psalm') ||
+        params.get('liturgy')
+      );
+      const restored = !hasDeepTarget
+        ? consumeRouteScroll<{ visibleCount?: number }>()
+        : null;
+
+      syncFromWindowLocation();
+
+      if (restored) {
+        if (typeof restored.extra?.visibleCount === 'number' && restored.extra.visibleCount > 24) {
+          setVisibleCount(restored.extra.visibleCount);
+        }
+        pendingRestoredScrollRef.current = restored.scrollY;
+        restoreScroll(restored.scrollY);
+      }
+    });
     const onPopState = () => {
       syncFromWindowLocation();
     };
@@ -982,11 +1032,27 @@ export default function SantoralClient({
     return () => {
       window.removeEventListener('popstate', onPopState);
     };
-  }, [syncFromWindowLocation]);
+  }, [syncFromWindowLocation, consumeRouteScroll, restoreScroll]);
 
-  // Reset del cursor de paginación al cambiar búsqueda o categoría
+  // Reforzar restauración tras re-renderizar visibleCount al volver de ficha de Santo
   useEffect(() => {
-    queueMicrotask(() => setVisibleCount(24));
+    if (pendingRestoredScrollRef.current === null) return;
+    const targetY = pendingRestoredScrollRef.current;
+    pendingRestoredScrollRef.current = null;
+    restoreScroll(targetY);
+  }, [visibleCount, restoreScroll]);
+
+  // Reset del cursor de paginación solo cuando el usuario cambia búsqueda o categoría
+  useEffect(() => {
+    const nextKey = `${search}|${category}`;
+    if (!prevFilterKeyRef.current) {
+      prevFilterKeyRef.current = nextKey;
+      return;
+    }
+    if (prevFilterKeyRef.current !== nextKey) {
+      prevFilterKeyRef.current = nextKey;
+      queueMicrotask(() => setVisibleCount(24));
+    }
   }, [search, category]);
 
   const toggleDevocionarioRoutine = (prayerId: string, routine: 'morning' | 'night', e?: React.MouseEvent) => {
@@ -1449,7 +1515,10 @@ export default function SantoralClient({
                 </div>
                 <Link
                   href={`/${locale}/santoral/${lastViewedSaint.id}`}
-                  onClick={() => recordLastViewedSaint(lastViewedSaint.id, lastViewedSaint.title, lastViewedSaint.date)}
+                  onClick={() => {
+                    saveRouteScroll({ visibleCount });
+                    recordLastViewedSaint(lastViewedSaint.id, lastViewedSaint.title, lastViewedSaint.date);
+                  }}
                   className="shrink-0 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#78530D] text-white dark:bg-[#D4AF37] dark:text-[#111113] hover:opacity-90 transition-opacity inline-flex items-center gap-1 shadow-xs cursor-pointer"
                 >
                   <span>{sDict.read_prayer || "Rezar"}</span>
@@ -1616,7 +1685,10 @@ export default function SantoralClient({
                       <Link
                         id="today-saint-card"
                         href={`/${locale}/santoral/${todaySaint.id}`}
-                        onClick={() => recordLastViewedSaint(todaySaint.id, todayTitle, todaySaint.feast_date)}
+                        onClick={() => {
+                          saveRouteScroll({ visibleCount });
+                          recordLastViewedSaint(todaySaint.id, todayTitle, todaySaint.feast_date);
+                        }}
                         className={`group relative p-5 sm:p-6 rounded-2xl bg-[#F3EFE6] dark:bg-[#1a1a1c] cursor-pointer hover:scale-[1.01] active:scale-[0.99] transition-all overflow-hidden border block ${
                           highlightedSaintId === todaySaint.id
                             ? 'border-[#D4AF37] ring-2 ring-[#D4AF37]/60'
@@ -1709,7 +1781,10 @@ export default function SantoralClient({
                   key={s.id}
                   id={`saint-card-${s.id}`}
                   href={`/${locale}/santoral/${s.id}`}
-                  onClick={() => recordLastViewedSaint(s.id, title, s.feast_date)}
+                  onClick={() => {
+                    saveRouteScroll({ visibleCount });
+                    recordLastViewedSaint(s.id, title, s.feast_date);
+                  }}
                   style={{ animationDelay: `${Math.min(index * 25, 250)}ms` }}
                   className={`search-result-item group flex items-start justify-between p-4 rounded-xl cursor-pointer hover:bg-black/5 dark:hover:bg-[#1c1c1e] transition-all active:scale-[0.99] ${isLocal
                     ? 'bg-gradient-to-r from-[#EAE4D7] dark:from-[#1c1c1e] to-background dark:to-[#121214] border-l-2 border-l-[#D4AF37] border-y border-r border-black/5 dark:border-white/5 shadow-md'

@@ -45,7 +45,7 @@ export default function LanguageSelector({ currentLocale }: LanguageSelectorProp
     persistLocaleCookie(newLocale);
     safeSetItem('lumenpax_locale', newLocale);
     setIsOpen(false);
-    router.push(newPath);
+    router.push(newPath, { scroll: false });
     router.refresh();
   };
 

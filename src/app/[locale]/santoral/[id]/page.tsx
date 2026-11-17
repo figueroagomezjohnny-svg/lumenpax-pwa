@@ -1,14 +1,13 @@
 import React from 'react'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { 
-  ChevronLeft, 
   Calendar 
 } from 'lucide-react'
 import { getSaintById, CATEGORY_LABELS, formatSaintTitle } from '@/lib/saints'
 import DevotionAltarAction from './DevotionAltarAction'
 import SantoralResourcesSection from './SantoralResourcesSection'
+import SantoralBackLink from './SantoralBackLink'
 import LiturgicalImage from '@/components/LiturgicalImage'
 import { getDictionary } from '../../dictionaries'
 import { buildLocaleAlternates } from '@/i18n'
@@ -127,13 +126,10 @@ export default async function SaintDevotionPage({
       {/* Barra Superior con Navegación hacia el Santoral y zona segura de notch */}
       <nav className="sticky top-0 z-30 bg-background/90 backdrop-blur-md border-b border-black/5 dark:border-white/5 px-4 pt-[max(env(safe-area-inset-top),14px)] pb-3.5 transition-colors">
         <div className="max-w-5xl mx-auto flex items-center justify-between">
-          <Link
-            href={`/${locale}/santoral`}
-            className="flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#78530D] dark:hover:text-[#E5C158] transition-colors py-1.5 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 active:scale-95 min-h-[42px]"
-          >
-            <ChevronLeft size={18} className="text-[#78530D] dark:text-[#E5C158]" />
-            <span>{sDict.back_to_saints || "Volver al Santoral"}</span>
-          </Link>
+          <SantoralBackLink
+            locale={locale}
+            label={sDict.back_to_saints || "Volver al Santoral"}
+          />
 
           <span className="text-sm uppercase tracking-widest font-semibold text-[#78530D] dark:text-[#E5C158] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-4 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center leading-snug shrink-0 min-h-[36px]">
             {catLabel}

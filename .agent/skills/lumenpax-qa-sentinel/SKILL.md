@@ -27,6 +27,8 @@ Ninguna modificación de interfaz, navegación, estado, i18n o contenido en Lume
 - Todo modal principal, lector inmersivo, pestaña interna, ficha o filtro sincronizado debe conservar su ubicación exacta en la URL (`searchParams` / `pathname`):
   - **Tras `page.reload()`**: la URL y la sub-vista abierta (ej. Devocionario mañana/noche, Capilla Íntima, pestañas de Intercesión e intención abierta, Catecismo/Pastoral Juvenil/Salmos/Niños, lector en Latín `la`, Custodios/Legales) deben restaurarse idénticamente sin expulsar al usuario al inicio ni cambiar el ítem activo de `BottomNav`/`SideNav`.
   - **Tras `page.goBack()`**: debe retroceder exactamente un paso lógico (cerrar el modal o lector, o volver a la pestaña/ruta anterior dentro del mismo módulo) sin provocar saltos dobles ni expulsar prematuramente al usuario fuera del módulo o de la PWA.
+- **Invarianza de Scroll al Cerrar Overlays (Scroll Preservation Assertion)**:
+  - En todo test de apertura/cierre de modal, lector inmersivo, oración, causa, ficha de santo o cambio de pestaña interna tras hacer `window.scrollTo(0, 600)` (o el máximo disponible si la página es menor), al cerrar tanto por UI (`X` / `< Volver`) como por `page.goBack()`, **`Math.abs(window.scrollY - 600) <= 20`** es obligatorio (tolerancia máxima `20px`) y debe conservarse la pestaña/sección activa sin saltar jamás a `scrollY = 0`.
 
 ## 4. Prueba Multi-Alfabeto y Tema Dual
 - Verificar todas las vistas críticas bajo ambos modos visuales del sistema dual:

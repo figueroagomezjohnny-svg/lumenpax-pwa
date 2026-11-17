@@ -56,6 +56,9 @@ import {
   DEVOTIONAL_STATE_UPDATED_EVENT,
 } from "@/lib/altarSync";
 import { checkAdminSessionAction, logoutAdminAction } from "../admin/actions";
+import { useScrollLock } from "@/lib/scrollLock";
+import { useModalBackNavigation } from "@/hooks/useModalBackNavigation";
+import { useScrollPreservation } from "@/hooks/useScrollPreservation";
 
 interface AjustesClientProps {
   locale: string;
@@ -305,6 +308,18 @@ export default function AjustesClient({
     url: "",
   });
 
+  useModalBackNavigation(
+    qrModalData.isOpen,
+    () => setQrModalData((prev) => ({ ...prev, isOpen: false })),
+    "ajustes-qr-modal"
+  );
+  useScrollLock(sanctuaryGuideOpen || statusModalOpen || qrModalData.isOpen);
+  const { captureScroll, restoreScroll, preserveScrollAcrossTransition } = useScrollPreservation({
+    isOverlayOpen: sanctuaryGuideOpen || statusModalOpen || qrModalData.isOpen || dialogOpen,
+  });
+  const hasHydratedAjustesUrlRef = useRef(false);
+  const pushedAjustesModalRef = useRef<string | null>(null);
+
   const reportAreaItems: { id: keyof CustodyTexts["suggestionBox"]["areas"]; label: string }[] = [
     { id: "altar", label: t.suggestionBox.areas.altar },
     { id: "rosary", label: t.suggestionBox.areas.rosary },
@@ -364,9 +379,18 @@ export default function AjustesClient({
         url.searchParams.delete("modal");
       }
       const nextUrl = `${url.pathname}${url.search}${url.hash}`;
-      if (push) {
-        window.history.pushState(window.history.state, "", nextUrl);
+      if (push && modal) {
+        pushedAjustesModalRef.current = modal;
+        window.history.pushState(
+          { ...(window.history.state || {}), lumenpaxAjustesModal: modal },
+          "",
+          nextUrl
+        );
+      } else if (!modal && pushedAjustesModalRef.current && window.history.state?.lumenpaxAjustesModal === pushedAjustesModalRef.current) {
+        pushedAjustesModalRef.current = null;
+        window.history.back();
       } else {
+        if (!modal) pushedAjustesModalRef.current = null;
         window.history.replaceState(window.history.state, "", nextUrl);
       }
     },
@@ -382,19 +406,26 @@ export default function AjustesClient({
     const isSuggestion = modal === "sugerencia";
     setIsSuggestionBoxOpen(isSuggestion);
 
-    if (isSuggestion && typeof document !== "undefined") {
-      setTimeout(() => {
-        document.getElementById("buzon-sugerencias")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 90);
+    if (!modal) {
+      pushedAjustesModalRef.current = null;
     }
 
-    if (action === "restore" && typeof document !== "undefined") {
-      setShowAlternativeKeyForm(true);
-      setTimeout(() => {
-        const el = document.getElementById("canje-llave");
-        el?.scrollIntoView({ behavior: "smooth", block: "start" });
-        keyInputRef.current?.focus();
-      }, 90);
+    if (!hasHydratedAjustesUrlRef.current) {
+      if (isSuggestion && typeof document !== "undefined") {
+        setTimeout(() => {
+          document.getElementById("buzon-sugerencias")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 90);
+      }
+
+      if (action === "restore" && typeof document !== "undefined") {
+        setShowAlternativeKeyForm(true);
+        setTimeout(() => {
+          const el = document.getElementById("canje-llave");
+          el?.scrollIntoView({ behavior: "smooth", block: "start" });
+          keyInputRef.current?.focus();
+        }, 90);
+      }
+      hasHydratedAjustesUrlRef.current = true;
     }
   }, []);
 
@@ -967,6 +998,7 @@ export default function AjustesClient({
             <button
               type="button"
               onClick={() => {
+                captureScroll();
                 setSanctuaryGuideOpen(true);
                 updateAjustesModalUrl("guia", true);
               }}
@@ -1370,6 +1402,7 @@ export default function AjustesClient({
                   <button
                     type="button"
                     onClick={() => {
+                      captureScroll();
                       setStatusModalOpen(true);
                       updateAjustesModalUrl("estado", true);
                     }}
@@ -1837,7 +1870,7 @@ export default function AjustesClient({
                     } else {
                       segments.unshift(loc);
                     }
-                    router.push(`/${segments.join("/")}`);
+                    router.push(`/${segments.join("/")}`, { scroll: false });
                     router.refresh();
                   }}
                   className={`group relative p-3.5 rounded-xl border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between gap-2.5 ${
@@ -1924,8 +1957,17 @@ export default function AjustesClient({
             aria-expanded={isSuggestionBoxOpen}
             onClick={() => {
               const next = !isSuggestionBoxOpen;
-              setIsSuggestionBoxOpen(next);
-              updateAjustesModalUrl(next ? "sugerencia" : null, next);
+              if (next) {
+                captureScroll();
+                preserveScrollAcrossTransition(() => {
+                  setIsSuggestionBoxOpen(true);
+                  updateAjustesModalUrl("sugerencia", true);
+                });
+              } else {
+                setIsSuggestionBoxOpen(false);
+                updateAjustesModalUrl(null, false);
+                restoreScroll();
+              }
             }}
             className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-colors cursor-pointer"
           >
@@ -2167,13 +2209,17 @@ export default function AjustesClient({
         onClose={() => {
           setSanctuaryGuideOpen(false);
           updateAjustesModalUrl(null, false);
+          restoreScroll();
         }}
         locale={locale}
       />
 
       <LiturgicalQrModal
         isOpen={qrModalData.isOpen}
-        onClose={() => setQrModalData((prev) => ({ ...prev, isOpen: false }))}
+        onClose={() => {
+          setQrModalData((prev) => ({ ...prev, isOpen: false }));
+          restoreScroll();
+        }}
         title={qrModalData.title}
         subtitle={qrModalData.subtitle}
         url={qrModalData.url}
@@ -2184,6 +2230,7 @@ export default function AjustesClient({
         onClose={() => {
           setStatusModalOpen(false);
           updateAjustesModalUrl(null, false);
+          restoreScroll();
         }}
         locale={locale}
         dict={dict}
