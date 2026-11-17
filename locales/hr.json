@@ -471,7 +471,10 @@
     "conclude_psalms": "Završi Psalme Utočišta",
     "conclude_liturgy": "Završi Liturgijsku Molitvu",
     "back_to_altar": "Povratak na Oltar",
-    "explore_saints_link": "Istraži više molitvi u Kalendaru Svetaca →"
+    "explore_saints_link": "Istraži više molitvi u Kalendaru Svetaca →",
+    "children_tab": "Djeca i Obitelj",
+    "children_title": "Molitve za Djecu i Obitelj",
+    "children_subtitle": "Jednostavne i tople molitve za djecu i obitelji pri buđenju, prije jela, prije spavanja i u pripremi za Prvu Pričest."
   },
   "Legal": {
     "title": "Uvjeti, Privatnost i Uzdržavanje",

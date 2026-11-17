@@ -55,6 +55,7 @@ import {
   DEVOCIONARIO_TEXTS,
   EXTRA_YOUTH_PRAYERS,
   CHILDREN_FAMILY_PRAYERS,
+  CHILDREN_FAMILY_MODULE_LABELS,
   getExtraPastoralPrayerData,
   type DevocionarioConfig,
   type PastoralPrayerItem
@@ -2187,15 +2188,15 @@ export default function SantoralClient({
                 <div className="flex items-center gap-2">
                   <Users size={20} className="text-[#78530D] dark:text-[#E5C158] shrink-0" />
                   <h2 id="children-family-heading" className="font-serif text-lg sm:text-xl font-bold text-[#111113] dark:text-[#F4F4F5] lining-nums tabular-nums">
-                    {`${moduleWord} 4 — ${MODULE_TITLES[locale]?.mod4 || MODULE_TITLES.es.mod4}`}
+                    {`${moduleWord} 4 — ${CHILDREN_FAMILY_MODULE_LABELS[locale]?.title || MODULE_TITLES[locale]?.mod4 || MODULE_TITLES.es.mod4}`}
                   </h2>
                 </div>
                 <span className="text-sm font-semibold tracking-wider text-[#78530D] dark:text-[#E5C158] bg-[#78530D]/10 dark:bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 max-w-full whitespace-normal break-words text-center leading-snug">
-                  {MODULE_TITLES[locale]?.mod4 || MODULE_TITLES.es.mod4}
+                  {CHILDREN_FAMILY_MODULE_LABELS[locale]?.title || MODULE_TITLES[locale]?.mod4 || MODULE_TITLES.es.mod4}
                 </span>
               </div>
               <p className="text-base text-[#27272A] dark:text-[#E4E4E7] font-serif leading-relaxed">
-                {CHILDREN_FAMILY_DESCRIPTIONS[locale] || CHILDREN_FAMILY_DESCRIPTIONS.es}
+                {CHILDREN_FAMILY_MODULE_LABELS[locale]?.subtitle || CHILDREN_FAMILY_DESCRIPTIONS[locale] || CHILDREN_FAMILY_DESCRIPTIONS.es}
               </p>
             </div>
 

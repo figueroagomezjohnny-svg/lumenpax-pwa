@@ -471,7 +471,10 @@
     "conclude_psalms": "Conclure les Psaumes de Refuge",
     "conclude_liturgy": "Conclure la Prière Liturgique",
     "back_to_altar": "Retourner à l'Autel",
-    "explore_saints_link": "Explorer plus de prières dans le Sanctoral →"
+    "explore_saints_link": "Explorer plus de prières dans le Sanctoral →",
+    "children_tab": "Enfants et Famille",
+    "children_title": "Prières des Enfants et de la Famille",
+    "children_subtitle": "Prières simples et touchantes pour prier en famille au réveil, avant les repas, avant de dormir et en préparation à la Première Communion."
   },
   "Legal": {
     "title": "Conditions, Confidentialité & Soutien",

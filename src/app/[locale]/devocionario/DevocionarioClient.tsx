@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ChevronLeft,
   Sun,
@@ -15,6 +16,8 @@ import {
   X,
   ArrowRight,
   Shield,
+  Heart,
+  Feather,
 } from "lucide-react";
 import { 
   DevocionarioConfig, 
@@ -24,6 +27,7 @@ import {
   DEFAULT_DEVOCIONARIO_CONFIG,
   EXTRA_YOUTH_PRAYERS,
   CHILDREN_FAMILY_PRAYERS,
+  CHILDREN_FAMILY_MODULE_LABELS,
   getExtraPastoralPrayerData
 } from "@/lib/devocionario";
 import { 
@@ -65,13 +69,14 @@ function resolveRoutinePrayerData(
   );
 }
 
-export type DevocionarioRoutine = "morning" | "night" | "youth" | "psalms";
+export type DevocionarioRoutine = "morning" | "night" | "youth" | "psalms" | "children";
 
 function resolveRoutineFromSearchParams(
   params: URLSearchParams,
   fallback: DevocionarioRoutine
 ): DevocionarioRoutine {
   const raw = (params.get("turno") || params.get("devocionario") || "").toLowerCase();
+  if (raw === "ninos" || raw === "niños" || raw === "children" || raw === "familia") return "children";
   if (raw === "salmos" || raw === "psalms") return "psalms";
   if (raw === "jovenes" || raw === "youth") return "youth";
   if (raw === "noche" || raw === "night" || raw === "evening") return "night";
@@ -89,6 +94,8 @@ function routineToTurnoParam(routine: DevocionarioRoutine): string {
       return "jovenes";
     case "psalms":
       return "salmos";
+    case "children":
+      return "ninos";
   }
 }
 
@@ -706,6 +713,7 @@ export default function DevocionarioClient({
   const dDict = _dict?.Devocionario || {};
   const aDict = _dict?.Accessibility || {};
   const extra = DEVOCIONARIO_UI_EXTRA[locale] || DEVOCIONARIO_UI_EXTRA.es;
+  const router = useRouter();
 
   const [activeRoutine, setActiveRoutine] = useState<DevocionarioRoutine>(initialMode);
 
@@ -736,8 +744,9 @@ export default function DevocionarioClient({
   const [showControlsDropdown, setShowControlsDropdown] = useState(false);
   const optionsDropdownRef = useRef<HTMLDivElement | null>(null);
 
-  // Audio choral acompañado
+  // Audio choral acompañado (secuencial global vs. individual por tarjeta)
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [audioMode, setAudioMode] = useState<"sequence" | "single">("sequence");
   const [currentAudioIndex, setCurrentAudioIndex] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -860,21 +869,40 @@ export default function DevocionarioClient({
     };
   }, [syncFromWindowLocation]);
 
-  // Cambiar rutina y sincronizar URL con pushState (para que Atrás regrese al turno anterior)
+  const stopActiveAudio = useCallback(() => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.onended = null;
+      audio.onerror = null;
+      audio.pause();
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {}
+    }
+  }, []);
+
+  // Cambiar rutina y sincronizar URL con router.replace(..., { scroll: false })
   const switchRoutine = (newRoutine: DevocionarioRoutine) => {
     if (newRoutine === activeRoutine) return;
+    stopActiveAudio();
+    setIsPlayingAudio(false);
+    setAudioMode("sequence");
+    setCurrentAudioIndex(0);
     preserveScrollAcrossTransition(() => {
       setActiveRoutine(newRoutine);
-      setCurrentAudioIndex(0);
-      setIsPlayingAudio(false);
       setIsCompleted(safeGetItem(getRoutineCompletedStorageKey(newRoutine)) === "1");
       const paramVal = routineToTurnoParam(newRoutine);
-      pushUrlSync(`turno-${paramVal}`, {
+      const nextUrl = buildDevocionarioUrl({
         turno: paramVal,
         devocionario: null,
         modal: null,
         confessionTab: null,
       });
+      if (nextUrl) {
+        router.replace(nextUrl, { scroll: false });
+      }
     });
   };
 
@@ -902,26 +930,33 @@ export default function DevocionarioClient({
   const handleOpenConfessionModal = () => {
     captureScroll();
     setShowConfessionModal(true);
-    pushUrlSync("modal-confession", {
+    const nextUrl = buildDevocionarioUrl({
       modal: "confession",
       confessionTab: confessionTab,
     });
+    if (nextUrl) {
+      router.replace(nextUrl, { scroll: false });
+    }
   };
 
   const handleCloseConfessionModal = () => {
-    closeUrlSync(
-      "modal-confession",
-      { modal: null, confessionTab: null },
-      () => {
-        setShowConfessionModal(false);
-        restoreScroll();
-      }
-    );
+    setShowConfessionModal(false);
+    const nextUrl = buildDevocionarioUrl({
+      modal: null,
+      confessionTab: null,
+    });
+    if (nextUrl) {
+      router.replace(nextUrl, { scroll: false });
+    }
+    restoreScroll();
   };
 
   const handleConfessionTabChange = (tab: ConfessionTab) => {
     setConfessionTab(tab);
-    replaceUrlSync({ modal: "confession", confessionTab: tab });
+    const nextUrl = buildDevocionarioUrl({ modal: "confession", confessionTab: tab });
+    if (nextUrl) {
+      router.replace(nextUrl, { scroll: false });
+    }
   };
 
   const handleFontSizeChange = (delta: number) => {
@@ -975,6 +1010,13 @@ export default function DevocionarioClient({
         { id: "guia_confesion_juvenil", type: "catechism" as const },
         { id: "gloria_patri", type: "catechism" as const, audioKey: "gloria_patri" as PrayerAudioKey },
       ];
+    }
+
+    if (activeRoutine === "children") {
+      return CHILDREN_FAMILY_PRAYERS.map((p) => ({
+        id: p.id,
+        type: "catechism" as const,
+      }));
     }
 
     const routine = config[activeRoutine] || DEFAULT_DEVOCIONARIO_CONFIG[activeRoutine];
@@ -1046,17 +1088,23 @@ export default function DevocionarioClient({
     return list;
   }, [config, activeRoutine, isMorning, locale]);
 
-  // Manejo de Audio Choral
+  // Manejo de Audio Choral (secuencia completa vs. tarjeta individual)
   useEffect(() => {
     let cancelled = false;
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (!isPlayingAudio) {
-      audio.pause();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    // Detener siempre cualquier reproducción previa antes de iniciar o pausar
+    audio.onended = null;
+    audio.onerror = null;
+    audio.pause();
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try {
         window.speechSynthesis.cancel();
-      }
+      } catch {}
+    }
+
+    if (!isPlayingAudio) {
       if (typeof navigator !== "undefined" && "mediaSession" in navigator) {
         try {
           navigator.mediaSession.playbackState = "paused";
@@ -1065,15 +1113,20 @@ export default function DevocionarioClient({
       return;
     }
 
+    const advanceOrStop = () => {
+      if (cancelled) return;
+      if (audioMode === "single") {
+        setIsPlayingAudio(false);
+      } else if (currentAudioIndex < activePrayers.length - 1) {
+        setCurrentAudioIndex((prev) => prev + 1);
+      } else {
+        setIsPlayingAudio(false);
+      }
+    };
+
     const currentItem = activePrayers[currentAudioIndex];
-    if (!currentItem || (!currentItem.audioKey && currentItem.type !== "catechism" && currentItem.type !== "psalm")) {
-      queueMicrotask(() => {
-        if (currentAudioIndex < activePrayers.length - 1) {
-          setCurrentAudioIndex((prev) => prev + 1);
-        } else {
-          setIsPlayingAudio(false);
-        }
-      });
+    if (!currentItem) {
+      queueMicrotask(advanceOrStop);
       return;
     }
 
@@ -1081,14 +1134,20 @@ export default function DevocionarioClient({
     const audioLocale = isLatin ? "la" : locale;
     const audioKey = currentItem.audioKey;
 
+    const resolveBuiltinSpeech = (id: string): string => {
+      if (id === "morning_offering") return texts.morningPrayers.morning_offering.content;
+      if (id === "examination_conscience") return texts.nightPrayers.examination_conscience.content;
+      if (id === "patron_saint") return altarDevotions.patronPrayer || texts.morningPrayers.patron_saint.defaultContent;
+      if (id === "marian_devotion") return altarDevotions.marianPrayer || texts.nightPrayers.marian_devotion.defaultContent;
+      if (id === "psalm_91") return texts.nightPrayers.psalm_91.content;
+      if (id === "night_rest") return texts.nightPrayers.night_rest.content;
+      return "";
+    };
+
     const playTtsFallback = () => {
       if (cancelled) return;
       if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-        if (currentAudioIndex < activePrayers.length - 1) {
-          setCurrentAudioIndex((prev) => prev + 1);
-        } else {
-          setIsPlayingAudio(false);
-        }
+        advanceOrStop();
         return;
       }
       try {
@@ -1100,14 +1159,12 @@ export default function DevocionarioClient({
         } else if (currentItem.type === "psalm" && currentItem.psalm) {
           const pData = (isLatin ? REFUGE_PSALMS.la : (REFUGE_PSALMS[locale] || REFUGE_PSALMS.es))?.find(p => p.id === currentItem.id) || currentItem.psalm;
           text = pData?.verses?.map(v => v.text).join(". ") || "";
+        } else if (currentItem.type === "builtin") {
+          text = resolveBuiltinSpeech(currentItem.id);
         }
         const clean = text.replace(/["«»]/g, "").replace(/\n+/g, ". ").trim();
         if (!clean) {
-          if (currentAudioIndex < activePrayers.length - 1) {
-            setCurrentAudioIndex((prev) => prev + 1);
-          } else {
-            setIsPlayingAudio(false);
-          }
+          advanceOrStop();
           return;
         }
         const utterance = new SpeechSynthesisUtterance(clean);
@@ -1128,30 +1185,15 @@ export default function DevocionarioClient({
         } else {
           utterance.lang = targetLangTags[0] || "es-MX";
         }
-        utterance.onend = () => {
-          if (cancelled) return;
-          if (currentAudioIndex < activePrayers.length - 1) {
-            setCurrentAudioIndex((prev) => prev + 1);
-          } else {
-            setIsPlayingAudio(false);
-          }
-        };
+        utterance.onend = advanceOrStop;
         utterance.onerror = (e) => {
           if ((e as SpeechSynthesisErrorEvent).error !== "canceled") {
-            if (currentAudioIndex < activePrayers.length - 1) {
-              setCurrentAudioIndex((prev) => prev + 1);
-            } else {
-              setIsPlayingAudio(false);
-            }
+            advanceOrStop();
           }
         };
         window.speechSynthesis.speak(utterance);
       } catch {
-        if (currentAudioIndex < activePrayers.length - 1) {
-          setCurrentAudioIndex((prev) => prev + 1);
-        } else {
-          setIsPlayingAudio(false);
-        }
+        advanceOrStop();
       }
     };
 
@@ -1167,14 +1209,7 @@ export default function DevocionarioClient({
         attempt();
       };
 
-      audio.onended = () => {
-        if (cancelled) return;
-        if (currentAudioIndex < activePrayers.length - 1) {
-          setCurrentAudioIndex((prev) => prev + 1);
-        } else {
-          setIsPlayingAudio(false);
-        }
-      };
+      audio.onended = advanceOrStop;
 
       audio.src = src;
       audio.play().then(() => {
@@ -1209,6 +1244,8 @@ export default function DevocionarioClient({
 
         const albumTitle = activeRoutine === "psalms"
           ? `${ui(locale, 'refuge_psalms')} · ${currentAudioIndex + 1}/${activePrayers.length}`
+          : activeRoutine === "children"
+          ? `${dDict.children_title || CHILDREN_FAMILY_MODULE_LABELS[locale]?.title || CHILDREN_FAMILY_MODULE_LABELS.es.title}`
           : `${isMorning ? texts.morningTitle : texts.nightTitle} · ${currentAudioIndex + 1}/${activePrayers.length}`;
 
         navigator.mediaSession.metadata = new MediaMetadata({
@@ -1230,9 +1267,11 @@ export default function DevocionarioClient({
         safeSet("pause", () => setIsPlayingAudio(false));
         safeSet("stop", () => setIsPlayingAudio(false));
         safeSet("nexttrack", () => {
+          setAudioMode("sequence");
           setCurrentAudioIndex((prev) => (prev < activePrayers.length - 1 ? prev + 1 : prev));
         });
         safeSet("previoustrack", () => {
+          setAudioMode("sequence");
           setCurrentAudioIndex((prev) => (prev > 0 ? prev - 1 : 0));
         });
       } catch {}
@@ -1240,13 +1279,16 @@ export default function DevocionarioClient({
 
     return () => {
       cancelled = true;
+      audio.onended = null;
+      audio.onerror = null;
+      audio.pause();
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         try {
           window.speechSynthesis.cancel();
         } catch {}
       }
     };
-  }, [isPlayingAudio, currentAudioIndex, activePrayers, locale, globalLatin, latinOverrides, isMorning, texts, activeRoutine, isPrayerInLatin]);
+  }, [isPlayingAudio, audioMode, currentAudioIndex, activePrayers, locale, globalLatin, latinOverrides, isMorning, texts, activeRoutine, isPrayerInLatin, altarDevotions, dDict.children_title]);
 
   // Limpieza total de audio y MediaSession al desmontar el Devocionario
   useEffect(() => {
@@ -1279,14 +1321,25 @@ export default function DevocionarioClient({
   }, []);
 
   const handleToggleAccompanied = () => {
-    setIsPlayingAudio((prev) => !prev);
-  };
-
-  const handlePlaySinglePrayer = (idx: number) => {
-    if (isPlayingAudio && currentAudioIndex === idx) {
+    if (isPlayingAudio && audioMode === "sequence") {
       setIsPlayingAudio(false);
       return;
     }
+    stopActiveAudio();
+    if (audioMode !== "sequence") {
+      setCurrentAudioIndex(0);
+    }
+    setAudioMode("sequence");
+    setIsPlayingAudio(true);
+  };
+
+  const handlePlaySinglePrayer = (idx: number) => {
+    if (isPlayingAudio && audioMode === "single" && currentAudioIndex === idx) {
+      setIsPlayingAudio(false);
+      return;
+    }
+    stopActiveAudio();
+    setAudioMode("single");
     setCurrentAudioIndex(idx);
     setIsPlayingAudio(true);
   };
@@ -1300,6 +1353,8 @@ export default function DevocionarioClient({
         ? "devotional_psalms"
         : activeRoutine === "youth"
         ? "devotional_youth"
+        : activeRoutine === "children"
+        ? "devotional_family"
         : activeRoutine === "morning"
         ? "devotional_morning"
         : "devotional_evening";
@@ -1322,7 +1377,7 @@ export default function DevocionarioClient({
 
   // Guardar configuración modificada (respetando valores por defecto para patron_saint y marian_devotion)
   const togglePrayerInConfig = (prayerId: string) => {
-    if (activeRoutine === "psalms" || activeRoutine === "youth") return;
+    if (activeRoutine === "psalms" || activeRoutine === "youth" || activeRoutine === "children") return;
     const routineKey: "morning" | "night" = activeRoutine;
     const current = config[routineKey] || {};
     const isCurrentlyActive = (prayerId === 'patron_saint' || prayerId === 'marian_devotion')
@@ -1351,7 +1406,7 @@ export default function DevocionarioClient({
       <audio ref={audioRef} preload="none" playsInline className="hidden" />
 
       {/* ══════════════════════════════════════════════════════════════════
-          1. HEADER DESCONGESTIONADO (Regla de Oro: solo Volver/Altar, Conteo y Dropdown)
+          1. HEADER DESCONGESTIONADO (Solo regreso a Altar y controles a la derecha)
          ══════════════════════════════════════════════════════════════════ */}
       <header className="sticky top-0 z-30 bg-[#FDFBF7]/90 dark:bg-[#121214]/90 backdrop-blur-md border-b border-black/5 dark:border-white/5 px-4 py-2.5 transition-colors">
         <div className="max-w-3xl lg:max-w-4xl mx-auto flex items-center justify-between gap-2">
@@ -1364,30 +1419,21 @@ export default function DevocionarioClient({
             <span>{dDict.altar_btn || "Altar"}</span>
           </Link>
 
-          {/* Centro: Indicador numérico mínimo */}
-          <div className="flex items-center justify-center">
-            {activePrayers.length > 0 && (
-              <span className="text-sm font-mono font-bold text-[#78530D] dark:text-[#E5C158] px-3 py-0.5 rounded-full bg-[#78530D]/10 dark:bg-[#D4AF37]/10 border border-[#78530D]/30 dark:border-[#D4AF37]/25 inline-flex items-center justify-center text-center leading-none">
-                {currentAudioIndex + 1} / {activePrayers.length}
-              </span>
-            )}
-          </div>
-
-          {/* Derecha: Máximo 2 elementos: [ 🎧 Audio ] y [ ⚙️ Opciones ] */}
+          {/* Derecha: Máximo 2 elementos: [ 🎧 Audio Secuencial ] y [ ⚙️ Opciones ] */}
           <div className="flex items-center gap-1.5 shrink-0 relative" ref={optionsDropdownRef}>
-            {/* 1. Botón Modo Acompañado Choral */}
+            {/* 1. Botón Modo Acompañado Choral (Secuencia Completa) */}
             <button
               type="button"
               onClick={handleToggleAccompanied}
               className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
-                isPlayingAudio
+                isPlayingAudio && audioMode === "sequence"
                   ? "bg-[#D4AF37] text-[#111113] border-[#D4AF37] animate-pulse shadow-sm"
                   : "bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] border-black/15 dark:border-white/15 hover:text-[#78530D] dark:hover:text-[#E5C158]"
               }`}
-              title={isPlayingAudio ? extra.pauseChoralAudio : extra.prayChoralMode}
-              aria-label={isPlayingAudio ? extra.pauseChoralAudio : extra.prayChoralMode}
+              title={isPlayingAudio && audioMode === "sequence" ? extra.pauseChoralAudio : extra.prayChoralMode}
+              aria-label={isPlayingAudio && audioMode === "sequence" ? extra.pauseChoralAudio : extra.prayChoralMode}
             >
-              {isPlayingAudio ? <Pause size={14} /> : <Headphones size={14} />}
+              {isPlayingAudio && audioMode === "sequence" ? <Pause size={14} /> : <Headphones size={14} />}
             </button>
 
             {/* 2. Botón desplegable [ ⚙️ Opciones ] */}
@@ -1451,8 +1497,8 @@ export default function DevocionarioClient({
                   </button>
                 </div>
 
-                {/* Configurar oraciones de la rutina (si no es salmos) */}
-                {activeRoutine !== "psalms" && (
+                {/* Configurar oraciones de la rutina (solo Alba/Ocaso) */}
+                {activeRoutine !== "psalms" && activeRoutine !== "youth" && activeRoutine !== "children" && (
                   <button
                     type="button"
                     onClick={handleOpenConfigModal}
@@ -1487,6 +1533,10 @@ export default function DevocionarioClient({
             ? ui(locale, 'refuge_psalms')
             : activeRoutine === "youth"
             ? (YOUTH_ROUTINE_LABELS[locale]?.title || YOUTH_ROUTINE_LABELS.es.title)
+            : activeRoutine === "children"
+            ? (locale === "la"
+                ? CHILDREN_FAMILY_MODULE_LABELS.la.title
+                : (dDict.children_title || CHILDREN_FAMILY_MODULE_LABELS[locale]?.title || CHILDREN_FAMILY_MODULE_LABELS.es.title))
             : isMorning ? texts.morningTitle : texts.nightTitle}
         </h1>
         <p className="text-sm sm:text-base font-serif text-[#3F3F46] dark:text-[#E4E4E7] mt-1 leading-relaxed">
@@ -1494,20 +1544,24 @@ export default function DevocionarioClient({
             ? (locale === 'la' ? "Psalmi ad tutelam et fiduciam in Deo" : (dDict.psalms_refuge_title || "5 Salmos de Consuelo, Amparo y Protección"))
             : activeRoutine === "youth"
             ? (YOUTH_ROUTINE_LABELS[locale]?.subtitle || YOUTH_ROUTINE_LABELS.es.subtitle)
+            : activeRoutine === "children"
+            ? (locale === "la"
+                ? CHILDREN_FAMILY_MODULE_LABELS.la.subtitle
+                : (dDict.children_subtitle || CHILDREN_FAMILY_MODULE_LABELS[locale]?.subtitle || CHILDREN_FAMILY_MODULE_LABELS.es.subtitle))
             : isMorning ? texts.morningSubtitle : texts.nightSubtitle}
         </p>
         <CatholicScriptureBanner verseId="1ts5_17_18" locale={locale} className="mt-3" />
       </div>
 
       {/* ══════════════════════════════════════════════════════════════════
-          2. SELECTOR DE TURNO (MAÑANA / NOCHE / JÓVENES / SALMOS)
+          2. SELECTOR DE TURNO (MAÑANA / NOCHE / JÓVENES / SALMOS / NIÑOS Y FAMILIA)
          ══════════════════════════════════════════════════════════════════ */}
       <div className="max-w-3xl lg:max-w-4xl mx-auto w-full px-4 pt-4">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl bg-[#EAE4D7]/70 dark:bg-[#1c1c1f] border border-black/5 dark:border-white/5 shadow-inner">
+        <div className="flex flex-wrap items-stretch justify-center gap-1.5 p-1 rounded-2xl bg-[#EAE4D7]/70 dark:bg-[#1c1c1f] border border-black/5 dark:border-white/5 shadow-inner">
           <button
             type="button"
             onClick={() => switchRoutine("morning")}
-            className={`py-2.5 px-2 sm:px-3 rounded-xl inline-flex items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug ${
+            className={`flex-1 min-w-[130px] py-2.5 px-2.5 sm:px-3 rounded-xl flex flex-wrap items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug break-words ${
               activeRoutine === "morning"
                 ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/40 dark:border-[#D4AF37]/50 shadow-sm"
                 : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
@@ -1521,7 +1575,7 @@ export default function DevocionarioClient({
           <button
             type="button"
             onClick={() => switchRoutine("night")}
-            className={`py-2.5 px-2 sm:px-3 rounded-xl inline-flex items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug ${
+            className={`flex-1 min-w-[130px] py-2.5 px-2.5 sm:px-3 rounded-xl flex flex-wrap items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug break-words ${
               activeRoutine === "night"
                 ? "bg-[#FAF8F5] dark:bg-[#27272A] text-indigo-800 dark:text-indigo-300 border border-indigo-400/40 shadow-sm"
                 : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
@@ -1535,7 +1589,7 @@ export default function DevocionarioClient({
           <button
             type="button"
             onClick={() => switchRoutine("youth")}
-            className={`py-2.5 px-2 sm:px-3 rounded-xl inline-flex items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug ${
+            className={`flex-1 min-w-[130px] py-2.5 px-2.5 sm:px-3 rounded-xl flex flex-wrap items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug break-words ${
               activeRoutine === "youth"
                 ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/40 dark:border-[#D4AF37]/50 shadow-sm"
                 : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
@@ -1549,7 +1603,7 @@ export default function DevocionarioClient({
           <button
             type="button"
             onClick={() => switchRoutine("psalms")}
-            className={`py-2.5 px-2 sm:px-3 rounded-xl inline-flex items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug ${
+            className={`flex-1 min-w-[130px] py-2.5 px-2.5 sm:px-3 rounded-xl flex flex-wrap items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug break-words ${
               activeRoutine === "psalms"
                 ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/40 dark:border-[#D4AF37]/50 shadow-sm"
                 : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
@@ -1558,6 +1612,23 @@ export default function DevocionarioClient({
             <Shield size={15} className={activeRoutine === "psalms" ? "text-[#78530D] dark:text-[#D4AF37] fill-[#D4AF37]/20 shrink-0" : "shrink-0"} />
             <span className="hidden sm:inline break-words">{ui(locale, 'refuge_psalms')}</span>
             <span className="sm:hidden break-words">{(ROUTINE_SHORT_LABELS[locale] || ROUTINE_SHORT_LABELS.es).psalms}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => switchRoutine("children")}
+            className={`flex-1 min-w-[140px] py-2.5 px-2.5 sm:px-3 rounded-xl flex flex-wrap items-center justify-center text-center gap-1.5 font-serif font-bold text-sm transition-all cursor-pointer leading-snug break-words ${
+              activeRoutine === "children"
+                ? "bg-[#FAF8F5] dark:bg-[#27272A] text-[#78530D] dark:text-[#E5C158] border border-[#78530D]/40 dark:border-[#D4AF37]/50 shadow-sm"
+                : "text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-[#F4F4F5]"
+            }`}
+          >
+            <Heart size={15} className={activeRoutine === "children" ? "text-[#78530D] dark:text-[#D4AF37] fill-[#D4AF37]/20 shrink-0" : "shrink-0"} />
+            <span className="break-words">
+              {locale === "la"
+                ? CHILDREN_FAMILY_MODULE_LABELS.la.tab
+                : (dDict.children_tab || CHILDREN_FAMILY_MODULE_LABELS[locale]?.tab || CHILDREN_FAMILY_MODULE_LABELS.es.tab)}
+            </span>
           </button>
         </div>
       </div>
@@ -1569,8 +1640,10 @@ export default function DevocionarioClient({
           onClick={handleOpenConfessionModal}
           className="w-full p-3.5 rounded-2xl bg-[#78530D]/10 dark:bg-[#D4AF37]/10 hover:bg-[#78530D]/15 dark:hover:bg-[#D4AF37]/20 border border-[#78530D]/30 dark:border-[#D4AF37]/35 text-[#78530D] dark:text-[#E5C158] transition-all flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 shadow-xs cursor-pointer active:scale-98"
         >
-          <div className="flex items-center gap-2.5 text-left min-w-0">
-            <span className="text-xl shrink-0">🕊️</span>
+          <div className="flex items-center gap-3 text-left min-w-0">
+            <div className="w-10 h-10 rounded-full bg-[#78530D]/15 dark:bg-[#D4AF37]/15 border border-[#78530D]/30 dark:border-[#D4AF37]/30 flex items-center justify-center shrink-0">
+              <Feather size={18} className="text-[#78530D] dark:text-[#D4AF37]" aria-hidden="true" />
+            </div>
             <div className="min-w-0">
               <h4 className="font-serif font-bold text-sm sm:text-base text-[#78530D] dark:text-[#E5C158] leading-snug">
                 {CONFESSION_BANNER_LABELS[locale]?.title || CONFESSION_BANNER_LABELS.es.title}
@@ -1622,14 +1695,14 @@ export default function DevocionarioClient({
                       type="button"
                       onClick={() => handlePlaySinglePrayer(idx)}
                       className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
-                        isPlayingAudio && currentAudioIndex === idx
+                        isPlayingAudio && audioMode === "single" && currentAudioIndex === idx
                           ? "bg-[#D4AF37] text-[#111113] border-[#D4AF37] shadow-sm animate-pulse"
                           : "bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] border-black/15 dark:border-white/15 hover:text-[#78530D] dark:hover:text-[#E5C158]"
                       }`}
-                      title={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
-                      aria-label={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
+                      title={isPlayingAudio && audioMode === "single" && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
+                      aria-label={isPlayingAudio && audioMode === "single" && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
                     >
-                      {isPlayingAudio && currentAudioIndex === idx ? <Pause size={13} /> : <Headphones size={13} />}
+                      {isPlayingAudio && audioMode === "single" && currentAudioIndex === idx ? <Pause size={13} /> : <Headphones size={13} />}
                     </button>
 
                     <button
@@ -1672,7 +1745,7 @@ export default function DevocionarioClient({
               >
                 <div className="flex items-center justify-between gap-2 border-b border-black/5 dark:border-white/5 pb-2.5">
                   <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158] font-serif font-bold text-base uppercase tracking-wider">
-                    <span>🛡️</span>
+                    <Shield size={16} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" aria-hidden="true" />
                     <h2>{psalmData.title}</h2>
                   </div>
 
@@ -1682,14 +1755,14 @@ export default function DevocionarioClient({
                         type="button"
                         onClick={() => handlePlaySinglePrayer(idx)}
                         className={`p-1.5 rounded-lg border transition-all cursor-pointer ${
-                          isPlayingAudio && currentAudioIndex === idx
+                          isPlayingAudio && audioMode === "single" && currentAudioIndex === idx
                             ? "bg-[#D4AF37] text-[#111113] border-[#D4AF37] shadow-sm animate-pulse"
                             : "bg-black/5 dark:bg-white/5 text-[#3F3F46] dark:text-[#E4E4E7] border-black/15 dark:border-white/15 hover:text-[#78530D] dark:hover:text-[#E5C158]"
                         }`}
-                        title={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
-                        aria-label={isPlayingAudio && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
+                        title={isPlayingAudio && audioMode === "single" && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
+                        aria-label={isPlayingAudio && audioMode === "single" && currentAudioIndex === idx ? extra.pauseAudio : extra.playAudio}
                       >
-                        {isPlayingAudio && currentAudioIndex === idx ? <Pause size={13} /> : <Headphones size={13} />}
+                        {isPlayingAudio && audioMode === "single" && currentAudioIndex === idx ? <Pause size={13} /> : <Headphones size={13} />}
                       </button>
                     )}
 

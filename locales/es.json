@@ -471,7 +471,10 @@
     "conclude_psalms": "Concluir Salmos de Refugio",
     "conclude_liturgy": "Concluir Oración Litúrgica",
     "back_to_altar": "Volver al Altar",
-    "explore_saints_link": "Explorar más oraciones en el Santoral →"
+    "explore_saints_link": "Explorar más oraciones en el Santoral →",
+    "children_tab": "Niños y Familia",
+    "children_title": "Oraciones de Niños y Familia",
+    "children_subtitle": "Oraciones sencillas y entrañables para rezar en familia al despertar, antes de los alimentos, antes de dormir y en la preparación para la Primera Comunión."
   },
   "Legal": {
     "title": "Términos, Privacidad & Sostenimiento",

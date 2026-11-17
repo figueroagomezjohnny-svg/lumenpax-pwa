@@ -471,7 +471,10 @@
     "conclude_psalms": "피난처의 시편 마치기",
     "conclude_liturgy": "전례 기도 마치기",
     "back_to_altar": "제대로 돌아가기",
-    "explore_saints_link": "성인록에서 더 많은 기도 살펴보기 →"
+    "explore_saints_link": "성인록에서 더 많은 기도 살펴보기 →",
+    "children_tab": "어린이와 가정",
+    "children_title": "어린이와 가정을 위한 기도",
+    "children_subtitle": "기상 후, 식사 전, 잠들기 전, 그리고 첫영성체를 준비하며 온 가족이 함께 바치는 따뜻하고 소박한 기도입니다."
   },
   "Legal": {
     "title": "이용약관, 개인정보 보호 & 성소 유지",

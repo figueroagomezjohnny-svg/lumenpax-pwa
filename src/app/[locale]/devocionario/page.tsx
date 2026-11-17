@@ -39,8 +39,10 @@ export default async function DevocionarioPage({
     ''
   ).toLowerCase();
 
-  const initialMode: 'morning' | 'night' | 'youth' | 'psalms' =
-    rawMode === 'salmos' || rawMode === 'psalms'
+  const initialMode: 'morning' | 'night' | 'youth' | 'psalms' | 'children' =
+    rawMode === 'ninos' || rawMode === 'niños' || rawMode === 'children' || rawMode === 'familia'
+      ? 'children'
+      : rawMode === 'salmos' || rawMode === 'psalms'
       ? 'psalms'
       : rawMode === 'jovenes' || rawMode === 'youth'
       ? 'youth'

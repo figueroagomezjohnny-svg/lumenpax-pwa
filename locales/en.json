@@ -471,7 +471,10 @@
     "conclude_psalms": "Conclude Psalms of Refuge",
     "conclude_liturgy": "Conclude Liturgical Prayer",
     "back_to_altar": "Return to Altar",
-    "explore_saints_link": "Explore more prayers in the Saints Catalog →"
+    "explore_saints_link": "Explore more prayers in the Saints Catalog →",
+    "children_tab": "Children & Family",
+    "children_title": "Children & Family Prayers",
+    "children_subtitle": "Simple, heartfelt prayers for families and children upon waking, before meals, at bedtime, and in preparation for First Holy Communion."
   },
   "Legal": {
     "title": "Terms, Privacy & Stewardship",

@@ -481,7 +481,10 @@
     "conclude_psalms": "Psalmos Refugii Concludere",
     "conclude_liturgy": "Orationem Liturgicam Concludere",
     "back_to_altar": "Ad Altare Redire",
-    "explore_saints_link": "Plures orationes in Catalogo Sanctorum explorare →"
+    "explore_saints_link": "Plures orationes in Catalogo Sanctorum explorare →",
+    "children_tab": "Pueri et Familia",
+    "children_title": "Orationes Puerorum et Familiae",
+    "children_subtitle": "Simplices et tenerae orationes pro pueris et familiis mane, ante mensam, ante somnum et in praeparatione ad Primam Communionem."
   },
   "Legal": {
     "title": "Condiciones, Secretum et Procuratio",

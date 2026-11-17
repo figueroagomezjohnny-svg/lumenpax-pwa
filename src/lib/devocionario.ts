@@ -1979,6 +1979,92 @@ export const CHILDREN_FAMILY_PRAYERS: PastoralPrayerItem[] = [
   }
 ];
 
+export const CHILDREN_FAMILY_MODULE_LABELS: Record<
+  string,
+  { tab: string; title: string; subtitle: string }
+> = {
+  es: {
+    tab: "Niños y Familia",
+    title: "Oraciones de Niños y Familia",
+    subtitle: "Oraciones sencillas y entrañables para rezar en familia al despertar, antes de los alimentos, antes de dormir y en la preparación para la Primera Comunión.",
+  },
+  en: {
+    tab: "Children & Family",
+    title: "Children & Family Prayers",
+    subtitle: "Simple, heartfelt prayers for families and children upon waking, before meals, at bedtime, and in preparation for First Holy Communion.",
+  },
+  pt: {
+    tab: "Crianças e Família",
+    title: "Orações de Crianças e Família",
+    subtitle: "Orações simples e acolhedoras para rezar em família ao acordar, antes das refeições, antes de dormir e na preparação para a Primeira Comunhão.",
+  },
+  it: {
+    tab: "Bambini e Famiglia",
+    title: "Preghiere per Bambini e Famiglia",
+    subtitle: "Preghiere semplici e affettuose per pregare in famiglia al risveglio, prima dei pasti, prima di dormire e in preparazione alla Prima Comunione.",
+  },
+  fr: {
+    tab: "Enfants et Famille",
+    title: "Prières des Enfants et de la Famille",
+    subtitle: "Prières simples et touchantes pour prier en famille au réveil, avant les repas, avant de dormir et en préparation à la Première Communion.",
+  },
+  pl: {
+    tab: "Dzieci i Rodzina",
+    title: "Modlitwy Dzieci i Rodziny",
+    subtitle: "Proste i serdeczne modlitwy dla dzieci i rodzin na przebudzenie, przed posiłkiem, przed snem oraz w przygotowaniu do Pierwszej Komunii Świętej.",
+  },
+  de: {
+    tab: "Kinder & Familie",
+    title: "Kinder- und Familiengebete",
+    subtitle: "Einfache, herzliche Gebete für Kinder und Familien beim Aufwachen, vor dem Essen, vor dem Schlafengehen und zur Vorbereitung auf die Erstkommunion.",
+  },
+  tl: {
+    tab: "Mga Bata at Pamilya",
+    title: "Panalangin ng mga Bata at Pamilya",
+    subtitle: "Mga simple at taos-pusong panalangin para sa mga bata at pamilya sa paggising, bago kumain, bago matulog at sa paghahanda sa Unang Komunyon.",
+  },
+  ko: {
+    tab: "어린이와 가정",
+    title: "어린이와 가정을 위한 기도",
+    subtitle: "기상 후, 식사 전, 잠들기 전, 그리고 첫영성체를 준비하며 온 가족이 함께 바치는 따뜻하고 소박한 기도입니다.",
+  },
+  vi: {
+    tab: "Thiếu Nhi & Gia Đình",
+    title: "Kinh Nguyện Thiếu Nhi và Gia Đình",
+    subtitle: "Những lời kinh đơn sơ và ấm áp để gia đình và thiếu nhi cùng cầu nguyện khi thức dậy, trước bữa ăn, trước khi ngủ và chuẩn bị Rước Lễ Lần Đầu.",
+  },
+  ml: {
+    tab: "കുട്ടികളും കുടുംബവും",
+    title: "കുട്ടികളുടെയും കുടുംബത്തിന്റെയും പ്രാർത്ഥനകൾ",
+    subtitle: "ഉണരുമ്പോഴും ഭക്ഷണത്തിന് മുമ്പും ഉറങ്ങുന്നതിന് മുമ്പും പ്രഥമ ദിവ്യകാരുണ്യ സ്വീകരണ ഒരുക്കത്തിലും കുടുംബത്തോടൊപ്പം ചൊല്ലാവുന്ന ലളിതമായ പ്രാർത്ഥനകൾ.",
+  },
+  id: {
+    tab: "Anak & Keluarga",
+    title: "Doa Anak dan Keluarga",
+    subtitle: "Doa-doa sederhana dan hangat bagi anak dan keluarga saat bangun tidur, sebelum makan, sebelum tidur, dan persiapan Komuni Pertama.",
+  },
+  sw: {
+    tab: "Watoto na Familia",
+    title: "Sala za Watoto na Familia",
+    subtitle: "Sala rahisi na za dhati kwa watoto na familia wanapoamka, kabla ya chakula, kabla ya kulala na katika maandalizi ya Komunyo ya Kwanza.",
+  },
+  hr: {
+    tab: "Djeca i Obitelj",
+    title: "Molitve za Djecu i Obitelj",
+    subtitle: "Jednostavne i tople molitve za djecu i obitelji pri buđenju, prije jela, prije spavanja i u pripremi za Prvu Pričest.",
+  },
+  ht: {
+    tab: "Timoun ak Fanmi",
+    title: "Lapriyè pou Timoun ak Fanmi yo",
+    subtitle: "Lapriyè senp epi plen lanmou pou fanmi ak timoun yo lè yo leve, anvan yo manje, anvan yo dòmi ak nan preparasyon pou Premye Kominyon.",
+  },
+  la: {
+    tab: "Pueri et Familia",
+    title: "Orationes Puerorum et Familiae",
+    subtitle: "Simplices et tenerae orationes pro pueris et familiis mane, ante mensam, ante somnum et in praeparatione ad Primam Communionem.",
+  },
+};
+
 export function getExtraPastoralPrayerData(
   id: string,
   locale: string = "es",
