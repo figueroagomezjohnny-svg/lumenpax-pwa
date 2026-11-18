@@ -1656,6 +1656,7 @@ export default function DailyStatusModal({
 
   // Descarga del archivo PNG 9:16
   const handleDownload = async () => {
+    if (isGenerating) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -1696,6 +1697,7 @@ export default function DailyStatusModal({
 
   // Compartir mediante Web Share API / Universal Image Download
   const handleShare = async () => {
+    if (isGenerating) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -1738,20 +1740,20 @@ export default function DailyStatusModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 overscroll-contain"
+      className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 overscroll-contain"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="daily-status-modal-title"
     >
       <div
-        className="relative w-full max-w-xl max-h-[94dvh] flex flex-col rounded-2xl sm:rounded-3xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl overflow-hidden overscroll-contain transition-all"
+        className="relative w-full max-w-xl h-[92dvh] max-h-[92dvh] flex flex-col rounded-2xl sm:rounded-3xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl overflow-hidden overscroll-contain transition-all"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Barra superior en oro litúrgico */}
         <div className="h-1.5 w-full bg-gradient-to-r from-transparent via-[#78530D] dark:via-[#D4AF37] to-transparent opacity-90 shrink-0" />
 
-        {/* Encabezado del modal */}
+        {/* Zona 1: Encabezado del modal (Header fijo) */}
         <div className="p-4 sm:p-5 pb-3 border-b border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/70 dark:bg-[#18181B] flex items-center justify-between gap-3 w-full shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-[#78530D]/10 dark:bg-[#D4AF37]/20 border border-[#78530D]/30 dark:border-[#D4AF37]/40 flex items-center justify-center shrink-0">
@@ -1778,8 +1780,9 @@ export default function DailyStatusModal({
           </button>
         </div>
 
-        {/* Selector principal de los 4 modos litúrgicos */}
-        <div className="px-4 sm:px-5 pt-3 pb-1 shrink-0">
+        {/* Zona 2: Cuerpo desplazable con selectores, canvas compacto y feedback */}
+        <div className="flex-1 overflow-y-auto overscroll-contain px-3 sm:px-5 py-3 space-y-3 min-h-0">
+          {/* Selector principal de los 4 modos litúrgicos */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
             {/* Opción 1: Palabra y Pausa (Evangelio) */}
             <button
@@ -1865,145 +1868,145 @@ export default function DailyStatusModal({
               <span className="break-words leading-tight text-center">{labelCommunity}</span>
             </button>
           </div>
-        </div>
 
-        {/* Sub-selectores: Estilo Editorial (siempre activo para los 4 modos) + opciones de modo */}
-        <div className="px-4 sm:px-5 py-1.5 space-y-1.5 shrink-0">
-          {/* Selector de Estilo: Clásico Monástico vs Juvenil Editorial */}
-          <div className="flex items-center justify-center gap-2 p-1 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
-            <button
-              type="button"
-              onClick={() => setGospelDesign("monastico")}
-              className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                gospelDesign === "monastico"
-                  ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
-                  : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white"
-              }`}
-            >
-              <Moon size={13} className={gospelDesign === "monastico" ? "text-[#111113]" : "text-[#78530D] dark:text-[#D4AF37]"} />
-              <span>{labelDesignMonastic}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setGospelDesign("luz")}
-              className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                gospelDesign === "luz"
-                  ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
-                  : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white"
-              }`}
-            >
-              <Sun size={13} className={gospelDesign === "luz" ? "text-[#111113]" : "text-[#78530D] dark:text-amber-400"} />
-              <span>{labelDesignModern}</span>
-            </button>
-          </div>
-
-          {/* Sub-selector para Jaculatorias: 4 frases canónicas */}
-          {mode === "jaculatoria" && (
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
+          {/* Sub-selectores: Estilo Editorial (siempre activo para los 4 modos) + opciones de modo */}
+          <div className="space-y-1.5">
+            {/* Selector de Estilo: Clásico Monástico vs Juvenil Editorial */}
+            <div className="flex items-center justify-center gap-2 p-1 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
               <button
                 type="button"
-                onClick={() => setSelectedJaculatoria("nihil_te_turbet")}
-                className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
-                  selectedJaculatoria === "nihil_te_turbet"
-                    ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
-                    : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
+                onClick={() => setGospelDesign("monastico")}
+                className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  gospelDesign === "monastico"
+                    ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                    : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white"
                 }`}
               >
-                «Nihil te turbet»
+                <Moon size={13} className={gospelDesign === "monastico" ? "text-[#111113]" : "text-[#78530D] dark:text-[#D4AF37]"} />
+                <span>{labelDesignMonastic}</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => setSelectedJaculatoria("dominus_illuminatio")}
-                className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
-                  selectedJaculatoria === "dominus_illuminatio"
-                    ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
-                    : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
+                onClick={() => setGospelDesign("luz")}
+                className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-semibold tracking-wide transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  gospelDesign === "luz"
+                    ? "bg-[#D4AF37] text-[#111113] font-bold shadow-sm"
+                    : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white"
                 }`}
               >
-                «Dominus illuminatio»
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSelectedJaculatoria("verso_l_alto")}
-                className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
-                  selectedJaculatoria === "verso_l_alto"
-                    ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
-                    : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
-                }`}
-              >
-                «Verso l&apos;alto»
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setSelectedJaculatoria("ad_maiorem_dei_gloriam")}
-                className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
-                  selectedJaculatoria === "ad_maiorem_dei_gloriam"
-                    ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
-                    : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
-                }`}
-              >
-                «AMDG»
+                <Sun size={13} className={gospelDesign === "luz" ? "text-[#111113]" : "text-[#78530D] dark:text-amber-400"} />
+                <span>{labelDesignModern}</span>
               </button>
             </div>
-          )}
 
-          {/* Sub-banner para Vigilia Activa: Estado del cirio del usuario */}
-          {(mode === "vigilia" || mode === "cirio") && (
-            <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 text-xs">
-              <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158] min-w-0">
-                <Flame size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
-                <span className="break-words">
-                  {candle?.isLit
-                    ? candle?.intention
-                      ? canvasT.bannerActiveCandleFor.replace("{intention}", candle.intention)
-                      : canvasT.bannerActiveCandle
-                    : canvasT.bannerUniversalVigil}
+            {/* Sub-selector para Jaculatorias: 4 frases canónicas */}
+            {mode === "jaculatoria" && (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700">
+                <button
+                  type="button"
+                  onClick={() => setSelectedJaculatoria("nihil_te_turbet")}
+                  className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
+                    selectedJaculatoria === "nihil_te_turbet"
+                      ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
+                      : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
+                  }`}
+                >
+                  «Nihil te turbet»
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedJaculatoria("dominus_illuminatio")}
+                  className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
+                    selectedJaculatoria === "dominus_illuminatio"
+                      ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
+                      : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
+                  }`}
+                >
+                  «Dominus illuminatio»
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedJaculatoria("verso_l_alto")}
+                  className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
+                    selectedJaculatoria === "verso_l_alto"
+                      ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
+                      : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
+                  }`}
+                >
+                  «Verso l&apos;alto»
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedJaculatoria("ad_maiorem_dei_gloriam")}
+                  className={`py-1.5 px-2 rounded-lg text-xs font-medium tracking-wide transition-all inline-flex items-center justify-center text-center break-words cursor-pointer ${
+                    selectedJaculatoria === "ad_maiorem_dei_gloriam"
+                      ? "bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] border border-[#78530D] dark:border-[#D4AF37] font-bold"
+                      : "text-[#4A463F] dark:text-[#D4D4D8] hover:text-[#111113] dark:hover:text-white bg-[#FDFBF7] dark:bg-[#18181B]"
+                  }`}
+                >
+                  «AMDG»
+                </button>
+              </div>
+            )}
+
+            {/* Sub-banner para Vigilia Activa: Estado del cirio del usuario */}
+            {(mode === "vigilia" || mode === "cirio") && (
+              <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 text-xs">
+                <div className="flex items-center gap-2 text-[#78530D] dark:text-[#E5C158] min-w-0">
+                  <Flame size={14} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
+                  <span className="break-words">
+                    {candle?.isLit
+                      ? candle?.intention
+                        ? canvasT.bannerActiveCandleFor.replace("{intention}", candle.intention)
+                        : canvasT.bannerActiveCandle
+                      : canvasT.bannerUniversalVigil}
+                  </span>
+                </div>
+                <span className="text-xs text-[#78530D] dark:text-[#E5C158] font-mono shrink-0 ml-2">
+                  www.lumenpax.org
                 </span>
               </div>
-              <span className="text-xs text-[#78530D] dark:text-[#E5C158] font-mono shrink-0 ml-2">
-                www.lumenpax.org
-              </span>
+            )}
+          </div>
+
+          {/* Previsualización compacta en pantalla del Estado del Día */}
+          <div className="flex flex-col items-center justify-center py-1">
+            <canvas
+              ref={canvasRef}
+              width={1080}
+              height={1920}
+              className={`max-h-[34dvh] sm:max-h-[42dvh] w-auto aspect-[9/16] object-contain mx-auto rounded-xl border border-[#D4AF37]/40 shadow-xl my-auto block transition-all ${
+                gospelDesign === "luz" ? "bg-[#FDFBF7]" : "bg-[#121214]"
+              }`}
+            />
+          </div>
+
+          {/* Mensaje de feedback / confirmación */}
+          {feedback && (
+            <div
+              className={`p-2.5 rounded-xl text-xs flex items-center gap-2 shrink-0 ${
+                feedback.type === "success"
+                  ? "bg-[#F3EFE6] dark:bg-[#D4AF37]/15 border border-[#78530D]/40 dark:border-[#D4AF37]/40 text-[#78530D] dark:text-[#E5C158]"
+                  : "bg-red-50 dark:bg-red-500/15 border border-red-300 dark:border-red-500/40 text-red-700 dark:text-red-300"
+              }`}
+            >
+              {feedback.type === "success" ? <Check size={14} /> : <AlertCircle size={14} />}
+              <span>{feedback.text}</span>
             </div>
           )}
         </div>
 
-        {/* Previsualización en pantalla del Estado del Día */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-2 flex flex-col items-center justify-center min-h-0">
-          <canvas
-            ref={canvasRef}
-            width={1080}
-            height={1920}
-            className={`max-h-[54dvh] w-auto max-w-[82vw] object-contain mx-auto rounded-xl border border-[#D4AF37]/40 shadow-2xl my-auto block transition-all ${
-              gospelDesign === "luz" ? "bg-[#FDFBF7]" : "bg-[#121214]"
-            }`}
-          />
-        </div>
-
-        {/* Mensaje de feedback / confirmación */}
-        {feedback && (
-          <div
-            className={`mx-4 sm:mx-6 my-1 p-2.5 rounded-xl text-xs flex items-center gap-2 shrink-0 ${
-              feedback.type === "success"
-                ? "bg-[#F3EFE6] dark:bg-[#D4AF37]/15 border border-[#78530D]/40 dark:border-[#D4AF37]/40 text-[#78530D] dark:text-[#E5C158]"
-                : "bg-red-50 dark:bg-red-500/15 border border-red-300 dark:border-red-500/40 text-red-700 dark:text-red-300"
-            }`}
-          >
-            {feedback.type === "success" ? <Check size={14} /> : <AlertCircle size={14} />}
-            <span>{feedback.text}</span>
-          </div>
-        )}
-
-        {/* Botones inferiores de acción centrados */}
-        <div className="p-4 sm:p-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/70 dark:bg-[#18181B] flex flex-row items-center justify-center gap-2.5 shrink-0">
+        {/* Zona 3: Footer fijo siempre visible con safe-area */}
+        <div className="p-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-[#D4AF37]/30 bg-[#FDFBF7] dark:bg-[#18181B] flex flex-row items-center justify-center gap-2.5 shrink-0 sticky bottom-0 z-10">
           <button
             type="button"
             onClick={handleDownload}
             disabled={isGenerating}
-            className="flex-1 py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#121214] font-semibold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm lining-nums tabular-nums"
+            className="flex-1 py-3 px-4 min-h-[48px] rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#121214] font-semibold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm lining-nums tabular-nums"
           >
             <Download size={16} className="shrink-0" />
             <span>{labelDownload}</span>
@@ -2013,7 +2016,7 @@ export default function DailyStatusModal({
             type="button"
             onClick={handleShare}
             disabled={isGenerating}
-            className="flex-1 py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#121214] font-semibold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm lining-nums tabular-nums"
+            className="flex-1 py-3 px-4 min-h-[48px] rounded-xl bg-transparent hover:bg-[#D4AF37]/15 text-[#111113] dark:text-[#F4F4F5] border border-[#D4AF37]/60 font-semibold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm lining-nums tabular-nums"
           >
             <Share2 size={16} className="shrink-0" />
             <span>{labelShare}</span>
