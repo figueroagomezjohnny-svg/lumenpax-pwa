@@ -72,8 +72,10 @@
 }
 
 html {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
   min-height: 100dvh;
-  overscroll-behavior-y: auto;
+  overscroll-behavior-y: none;
   -webkit-tap-highlight-color: transparent;
   font-size: 16px;
   line-height: 1.6;
@@ -87,6 +89,8 @@ html {
 }
 
 body {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
   min-height: 100dvh;
   overscroll-behavior-y: none;
   -webkit-tap-highlight-color: transparent;
@@ -98,6 +102,19 @@ body {
   max-width: 100vw;
   width: 100%;
   position: relative;
+}
+
+/* Geometría Dinámica WebKit (100dvh con fallback 100vh / -webkit-fill-available para Safari iOS) */
+.min-h-screen {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+  min-height: 100dvh;
+}
+
+.h-screen {
+  height: 100vh;
+  height: -webkit-fill-available;
+  height: 100dvh;
 }
 
 /* Rescate automático de contraste en Modo Pergamino (WCAG 2.2 AA: > 6.2:1) */
@@ -183,14 +200,23 @@ html:not(.dark) .text-\[\#E5C158\] {
 
 /* iOS Safari Momentum Scrolling & Viewport Fill */
 @supports (-webkit-touch-callout: none) {
-  html {
+  html,
+  body {
     min-height: -webkit-fill-available;
+    min-height: 100dvh;
   }
 }
 
 main,
 .overflow-y-auto,
-.overflow-x-auto {
+.overflow-x-auto,
+.overscroll-contain {
+  -webkit-overflow-scrolling: touch;
+}
+
+[role="dialog"] .overflow-y-auto,
+[aria-modal="true"] .overflow-y-auto {
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -228,18 +254,17 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Evita el rebote elástico extremo preservando el scroll fluido nativo */
-html {
-  overscroll-behavior-y: auto;
+/* Evita el rebote elástico extremo preservando el scroll fluido nativo en contenedores internos */
+html,
+body {
+  overscroll-behavior-y: none;
 }
 
-/* Evita el auto-zoom de iOS Safari al enfocar campos de texto (mínimo 16px) */
-@media (max-width: 767px) {
-  input,
-  select,
-  textarea {
-    font-size: 16px !important;
-  }
+/* Evita el auto-zoom de iOS/iPadOS Safari al enfocar campos de texto (mínimo 16px en todos los viewports) */
+input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="range"]),
+select,
+textarea {
+  font-size: max(16px, 1rem) !important;
 }
 
 /* Hojas inferiores (bottom sheets / modales): respetan la barra horizontal de inicio del iPhone */

@@ -868,14 +868,35 @@ export default function SantoralClient({
     queueMicrotask(() => setDeviceTodayMMDD(localMmdd));
 
     // Conectar en vivo con la API del Calendario Litúrgico Católico (Calapi) + fallback local
-    fetch(`/api/liturgy?locale=${encodeURIComponent(locale)}&date=${localIso}&tz=${encodeURIComponent(tz)}`)
-      .then(res => (res.ok ? res.json() : null))
-      .then((data: DailyLiturgy | null) => {
-        if (data) {
-          setLiveLiturgy(data);
+    const cacheKey = `lumenpax_liturgy_v1_${locale}_${localIso}_${tz}`;
+    const controller = new AbortController();
+    let cachedHit = false;
+    try {
+      const cachedRaw = window.sessionStorage.getItem(cacheKey);
+      if (cachedRaw) {
+        const parsed = JSON.parse(cachedRaw) as DailyLiturgy;
+        if (parsed && parsed.seasonName) {
+          cachedHit = true;
+          queueMicrotask(() => setLiveLiturgy(parsed));
         }
+      }
+    } catch {}
+
+    if (!cachedHit) {
+      fetch(`/api/liturgy?locale=${encodeURIComponent(locale)}&date=${localIso}&tz=${encodeURIComponent(tz)}`, {
+        signal: controller.signal,
       })
-      .catch(() => { });
+        .then(res => (res.ok ? res.json() : null))
+        .then((data: DailyLiturgy | null) => {
+          if (data && !controller.signal.aborted) {
+            try {
+              window.sessionStorage.setItem(cacheKey, JSON.stringify(data));
+            } catch {}
+            setLiveLiturgy(data);
+          }
+        })
+        .catch(() => { });
+    }
 
     // Leer el Santo Patrono o la Advocación Mariana seleccionada en el Altar de forma reactiva
     const readPatron = () => {
@@ -900,6 +921,7 @@ export default function SantoralClient({
     window.addEventListener(DEVOTIONAL_STATE_EVENT, readPatron);
     window.addEventListener('storage', readPatron);
     return () => {
+      controller.abort();
       window.removeEventListener(ALTAR_DEVOTIONS_CHANGED_EVENT, readPatron);
       window.removeEventListener(ALTAR_RESTORED_EVENT, readPatron);
       window.removeEventListener(DEVOTIONAL_STATE_EVENT, readPatron);
@@ -2426,7 +2448,7 @@ function PsalmDetailModal({
 
   const psalmText = `${activePsalmData.antiphon ? activePsalmData.antiphon + '. ' : ''}${activePsalmData.verses.map(v => v.text).join(' ')}`;
 
-  const { isPlaying: isPlayingAudio, toggleAudio } = useLiturgicalAudioPlayer({
+  const { isPlaying: isPlayingAudio, toggleAudio, stopAudio } = useLiturgicalAudioPlayer({
     id: activePsalmData.id,
     title: activePsalmData.title,
     album: moduleTitle,
@@ -2435,13 +2457,18 @@ function PsalmDetailModal({
     useLatin
   });
 
+  const handleCloseWithAudioStop = () => {
+    stopAudio();
+    onClose();
+  };
+
   return (
     <div role="dialog" aria-modal="true" aria-label={activePsalmData.title} className="fixed inset-0 z-[100] bg-background text-text-main flex flex-col overflow-hidden animate-in slide-in-from-right-8 duration-300">
       <header className="flex items-center justify-between p-4 border-b border-[#E5DFD3] dark:border-white/5 bg-background/95 dark:bg-[#121214] z-10">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleCloseWithAudioStop}
             className="px-3 py-2 -ml-1 text-[#111113] dark:text-[#F4F4F5] transition-colors flex items-center gap-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/15 min-h-[44px] cursor-pointer active:scale-95"
           >
             <ChevronLeft size={20} className="text-[#78530D] dark:text-[#D4AF37]" />
@@ -2607,7 +2634,7 @@ function CatechismPrayerDetail({
   const btnInMorning = stripRoutinePrefix(sDict.in_morning || devLocaleTexts.removeMorningBtn);
   const btnInNight = stripRoutinePrefix(sDict.in_night || devLocaleTexts.removeNightBtn);
 
-  const { isPlaying: isPlayingAudio, toggleAudio } = useLiturgicalAudioPlayer({
+  const { isPlaying: isPlayingAudio, toggleAudio, stopAudio } = useLiturgicalAudioPlayer({
     id: prayer.id,
     title: activeTitle,
     album: moduleTitle,
@@ -2616,13 +2643,18 @@ function CatechismPrayerDetail({
     useLatin
   });
 
+  const handleCloseWithAudioStop = () => {
+    stopAudio();
+    onClose();
+  };
+
   return (
     <div role="dialog" aria-modal="true" aria-label={activeTitle} className="fixed inset-0 z-[100] bg-background text-text-main flex flex-col overflow-hidden animate-in slide-in-from-right-8 duration-300">
       <header className="flex items-center justify-between p-4 border-b border-[#E5DFD3] dark:border-white/5 bg-background/95 dark:bg-[#121214] z-10">
         <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleCloseWithAudioStop}
             className="px-3 py-2 -ml-1 text-[#3F3F46] dark:text-[#E4E4E7] hover:text-[#111113] dark:hover:text-white transition-colors flex items-center gap-1.5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/15 min-h-[44px] active:scale-95 cursor-pointer"
           >
             <ChevronLeft size={20} className="text-[#78530D] dark:text-[#D4AF37]" />

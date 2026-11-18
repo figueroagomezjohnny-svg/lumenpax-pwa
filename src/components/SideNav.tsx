@@ -236,7 +236,7 @@ export default function SideNav({ locale, dict, settingsDict }: SideNavProps) {
             }
           }
         } catch (err) {
-          console.error("[SideNav] Error generando enlace de transferencia:", err);
+          console.warn("[SideNav] Enlace mágico no disponible en modo offline/local, usando enlace directo:", err);
         }
       }
 

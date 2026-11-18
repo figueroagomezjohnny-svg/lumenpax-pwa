@@ -64,13 +64,13 @@ export default function RemindersManagerModal({
 
   return (
     <div
-      className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200 overscroll-contain"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="w-full max-w-xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-5 sm:p-6 border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl relative overflow-hidden flex flex-col max-h-[88vh] animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200"
+        className="w-full max-w-xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl relative overflow-hidden overscroll-contain flex flex-col max-h-[88dvh] animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Cabecera */}
@@ -99,7 +99,7 @@ export default function RemindersManagerModal({
         </div>
 
         {/* Panel de 3 tarjetas: Mi Regla de Oración */}
-        <div className="flex-1 overflow-y-auto py-4 scrollbar-hide">
+        <div className="flex-1 overflow-y-auto overscroll-contain py-4 scrollbar-hide">
           <PrayerReminders locale={locale} onNavigate={onClose} />
         </div>
 

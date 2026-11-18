@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumenpax-v1.0.0-production';
+const CACHE_NAME = 'lumenpax-v3.6-webkit-certified';
 const SACRED_ART_CACHE = 'lumenpax-sacred-art-cache';
 
 const STATIC_PRECACHE = [
@@ -11,13 +11,9 @@ const STATIC_PRECACHE = [
   '/images/saint_default.jpg'
 ];
 
-// Rutas principales en los 15 idiomas vivos (se intentan cachear una a una; un fallo no aborta la instalación)
-const ROUTES = ['', '/rezo', '/santoral', '/comunidad', '/intercesion', '/devocionario', '/novena', '/ajustes'];
-const PRECACHE_LOCALES = [
-  'es', 'en', 'pt', 'it', 'fr',
-  'de', 'pl', 'hr', 'tl', 'id',
-  'vi', 'ko', 'ml', 'sw', 'ht'
-];
+// Rutas esenciales offline-first (evita tormenta de 120 fetches concurrentes en el evento install de WebKit)
+const ROUTES = ['', '/rezo'];
+const PRECACHE_LOCALES = ['es', 'en'];
 const ROUTE_PRECACHE = PRECACHE_LOCALES.flatMap((l) => ROUTES.map((r) => `/${l}${r}`));
 
 self.addEventListener('install', (event) => {

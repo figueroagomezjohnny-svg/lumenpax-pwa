@@ -835,9 +835,43 @@ export default function AltarClient({
     isOverlayOpen: isAnyAltarOverlayOpen,
   });
 
+  // Limpieza defensiva en Safari iOS (edge swipe back / bfcache pageshow) para evitar bloqueo de scroll residual
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    const handleBfcacheOrSwipeResume = (e?: PageTransitionEvent | PopStateEvent) => {
+      const params = new URLSearchParams(window.location.search);
+      const hasUrlOverlay = Boolean(params.get('modal') || params.get('picker'));
+      const isPersistedRestore = Boolean(e && 'persisted' in e && e.persisted);
+      if (isPersistedRestore || (!hasUrlOverlay && !isAnyAltarOverlayOpen)) {
+        if (document.body.style.overflow === 'hidden' || document.body.style.position === 'fixed') {
+          const topVal = parseInt(document.body.style.top || '0', 10);
+          document.body.style.overflow = '';
+          document.body.style.position = '';
+          document.body.style.top = '';
+          document.body.style.left = '';
+          document.body.style.right = '';
+          document.body.style.width = '';
+          if (!Number.isNaN(topVal) && topVal < 0) {
+            window.scrollTo({ top: Math.abs(topVal), behavior: 'instant' as ScrollBehavior });
+          }
+        }
+      }
+    };
+    window.addEventListener('pageshow', handleBfcacheOrSwipeResume);
+    window.addEventListener('popstate', handleBfcacheOrSwipeResume);
+    return () => {
+      window.removeEventListener('pageshow', handleBfcacheOrSwipeResume);
+      window.removeEventListener('popstate', handleBfcacheOrSwipeResume);
+    };
+  }, [isAnyAltarOverlayOpen]);
+
   const hasHydratedAltarUrlRef = useRef(false);
   const isApplyingAltarPopstateRef = useRef(false);
   const pushedAltarModalRef = useRef<string | null>(null);
+  const pendingAltarUrlSyncRef = useRef<{
+    modal: string | null;
+    picker: 'patron' | 'marian' | null;
+  } | null>(null);
   const prevAltarUrlStateRef = useRef<{
     modal: string | null;
     picker: 'patron' | 'marian' | null;
@@ -863,11 +897,35 @@ export default function AltarClient({
       return;
     }
 
+    const VALID_MODALS = new Set([
+      'confesion',
+      'liturgia',
+      'recordatorios',
+      'capilla',
+      'estado',
+      'herramientas',
+      'guia',
+      'intenciones',
+      'peticiones',
+      'mision',
+      'vigilia',
+    ]);
+
     const applyAltarUrlParams = (urlParams: URLSearchParams) => {
-      const modal = urlParams.get('modal');
+      const rawModal = urlParams.get('modal');
+      const modal = rawModal && VALID_MODALS.has(rawModal) ? rawModal : null;
       const picker = urlParams.get('picker');
       const sheetTab = urlParams.get('sheetTab');
       const group = urlParams.get('group');
+
+      const resolvedPicker = picker === 'patron' || picker === 'marian' ? picker : null;
+      const resolvedSheetTab = sheetTab === 'new' ? 'new' : 'existing';
+      const resolvedGroup = group === 'personal' || group === 'circles' ? group : 'global';
+
+      pendingAltarUrlSyncRef.current = {
+        modal,
+        picker: resolvedPicker,
+      };
 
       setConfessionModalOpen(modal === 'confesion');
       setLiturgyModalOpen(modal === 'liturgia');
@@ -880,12 +938,8 @@ export default function AltarClient({
       setPersonalIntentionsSheetOpen(modal === 'peticiones');
       setMissionOpen(modal === 'mision');
       setVigilModalOpen(modal === 'vigilia');
-
-      const resolvedPicker = picker === 'patron' || picker === 'marian' ? picker : null;
       setSaintPickerType(resolvedPicker);
 
-      const resolvedSheetTab = sheetTab === 'new' ? 'new' : 'existing';
-      const resolvedGroup = group === 'personal' || group === 'circles' ? group : 'global';
       if (modal === 'intenciones') {
         if (sheetTab === 'existing' || sheetTab === 'new') {
           setAltarSheetTab(resolvedSheetTab);
@@ -904,7 +958,7 @@ export default function AltarClient({
     };
 
     queueMicrotask(() => {
-      applyAltarUrlParams(params);
+      applyAltarUrlParams(new URLSearchParams(window.location.search));
       hasHydratedAltarUrlRef.current = true;
     });
 
@@ -955,6 +1009,23 @@ export default function AltarClient({
       : null;
 
     const activePicker: 'patron' | 'marian' | null = saintPickerType;
+
+    if (pendingAltarUrlSyncRef.current !== null) {
+      if (
+        activeModal === pendingAltarUrlSyncRef.current.modal &&
+        activePicker === pendingAltarUrlSyncRef.current.picker
+      ) {
+        pendingAltarUrlSyncRef.current = null;
+        prevAltarUrlStateRef.current = {
+          modal: activeModal,
+          picker: activePicker,
+          sheetTab: altarSheetTab,
+          group: altarGroupTab,
+        };
+      }
+      return;
+    }
+
     const prev = prevAltarUrlStateRef.current;
 
     const modalChanged = activeModal !== prev.modal || activePicker !== prev.picker;
@@ -1123,30 +1194,54 @@ export default function AltarClient({
       document.cookie = `lumenpax_tz=${encodeURIComponent(tz)}; path=/; max-age=31536000; SameSite=Lax`;
     }
 
-    fetch(`/api/liturgy?locale=${encodeURIComponent(locale)}&date=${localIso}&tz=${encodeURIComponent(tz)}`)
+    const applyLiturgyData = (data: DailyLiturgy) => {
+      const matches = safeSaints.filter(s => s.feast_date === localMmdd);
+      if (matches.length > 0) {
+        const marian = matches.find(s => s.category === 'mariana');
+        const primaryMatch = marian || matches[0];
+        const secondaryMatch = matches.find(s => s.id !== primaryMatch.id);
+
+        setLiveLiturgy({
+          ...data,
+          // Independencia canónica absoluta: el santo titular proviene de nuestro catálogo sagrado de 366 días
+          celebrationTitle: formatSaintTitle(primaryMatch.title, locale),
+          optionalCelebrationTitle: secondaryMatch
+            ? formatSaintTitle(secondaryMatch.title, locale)
+            : (data.celebrationTitle !== data.seasonName ? data.celebrationTitle : undefined)
+        });
+      } else {
+        setLiveLiturgy(data);
+      }
+    };
+
+    const cacheKey = `lumenpax_liturgy_v1_${locale}_${localIso}_${tz}`;
+    try {
+      const cachedRaw = window.sessionStorage.getItem(cacheKey);
+      if (cachedRaw) {
+        const parsed = JSON.parse(cachedRaw) as DailyLiturgy;
+        if (parsed && parsed.seasonName) {
+          queueMicrotask(() => applyLiturgyData(parsed));
+          return;
+        }
+      }
+    } catch {}
+
+    const controller = new AbortController();
+    fetch(`/api/liturgy?locale=${encodeURIComponent(locale)}&date=${localIso}&tz=${encodeURIComponent(tz)}`, {
+      signal: controller.signal,
+    })
       .then(res => (res.ok ? res.json() : null))
       .then((data: DailyLiturgy | null) => {
-        if (data) {
-          const matches = safeSaints.filter(s => s.feast_date === localMmdd);
-          if (matches.length > 0) {
-            const marian = matches.find(s => s.category === 'mariana');
-            const primaryMatch = marian || matches[0];
-            const secondaryMatch = matches.find(s => s.id !== primaryMatch.id);
-
-            setLiveLiturgy({
-              ...data,
-              // Independencia canónica absoluta: el santo titular proviene de nuestro catálogo sagrado de 366 días
-              celebrationTitle: formatSaintTitle(primaryMatch.title, locale),
-              optionalCelebrationTitle: secondaryMatch
-                ? formatSaintTitle(secondaryMatch.title, locale)
-                : (data.celebrationTitle !== data.seasonName ? data.celebrationTitle : undefined)
-            });
-          } else {
-            setLiveLiturgy(data);
-          }
+        if (data && !controller.signal.aborted) {
+          try {
+            window.sessionStorage.setItem(cacheKey, JSON.stringify(data));
+          } catch {}
+          applyLiturgyData(data);
         }
       })
       .catch(() => {});
+
+    return () => controller.abort();
   }, [locale, initialSaints]);
 
   // Offline-First: Respaldo limpio del santoral proveniente de Supabase e invalidación de cachés anteriores
@@ -1487,17 +1582,37 @@ export default function AltarClient({
     const defaultPatronName = devotions.s;
     const defaultMarianName = devotions.m;
 
-    // Consultar el contador real de cirios activos en Supabase
-    supabase
-      .from('candles')
-      .select('id', { count: 'exact', head: true })
-      .eq('is_active', true)
-      .limit(1)
-      .then((res: { count: number | null; error: unknown }) => {
-        if (!res.error && typeof res.count === 'number') {
-          setActiveCandlesCount(res.count);
+    // Consultar el contador real de cirios activos en Supabase (con caché de sesión para evitar abortos de red al navegar)
+    let hasCachedCandlesCount = false;
+    try {
+      const cachedCount = window.sessionStorage.getItem('lumenpax_active_candles_count');
+      if (cachedCount !== null) {
+        const parsedCount = Number(cachedCount);
+        if (Number.isFinite(parsedCount) && parsedCount >= 0) {
+          hasCachedCandlesCount = true;
+          queueMicrotask(() => setActiveCandlesCount(parsedCount));
         }
-      });
+      }
+    } catch {}
+
+    if (!hasCachedCandlesCount) {
+      Promise.resolve(
+        supabase
+          .from('candles')
+          .select('id', { count: 'exact', head: true })
+          .eq('is_active', true)
+          .limit(1)
+      )
+        .then((res: { count: number | null; error: unknown }) => {
+          if (!res.error && typeof res.count === 'number') {
+            try {
+              window.sessionStorage.setItem('lumenpax_active_candles_count', String(res.count));
+            } catch {}
+            setActiveCandlesCount(res.count);
+          }
+        })
+        .catch(() => {});
+    }
 
     // 1. Santo Patrono (desde Supabase, estado local o cookie de servidor)
     const savedPatronRaw = safeGetItem('patron_saint');
@@ -1609,14 +1724,20 @@ export default function AltarClient({
       }
 
       if (!isCustodio && country) {
+        const sessionChecked = window.sessionStorage.getItem('lumenpax_missionary_claim_checked') === 'true';
+        if (sessionChecked) return;
+        window.sessionStorage.setItem('lumenpax_missionary_claim_checked', 'true');
+
+        const controller = new AbortController();
         fetch('/api/custodians/claim-missionary', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ country, user_token: token }),
+          signal: controller.signal,
         })
-          .then((res) => res.json())
+          .then((res) => (res.ok ? res.json() : null))
           .then((data) => {
-            if (data.ok && data.granted && data.key) {
+            if (data && data.ok && data.granted && data.key) {
               safeSetItem('lumenpax_is_custodio', 'true');
               safeSetItem('lumenpax_custodio_key', data.key);
               safeSetItem('lumenpax_custody_role', 'custodian');
@@ -1625,6 +1746,7 @@ export default function AltarClient({
             }
           })
           .catch(() => {});
+        return () => controller.abort();
       }
     } catch {
       // Modo incógnito sin acceso a localStorage
@@ -2006,7 +2128,7 @@ export default function AltarClient({
   };
 
   return (
-    <div className="min-h-screen flex flex-col w-full font-sans bg-background text-text-main relative transition-colors duration-300">
+    <div className="min-h-[100dvh] flex flex-col w-full font-sans bg-background text-text-main relative transition-colors duration-300">
       {/* Header / Barra Superior */}
       <header className={`flex justify-between items-center px-4 py-2.5 sm:py-3.5 border-b border-[#E5DFD3] dark:border-white/5 relative shrink-0 transition-colors duration-300 ${settingsMenuOpen ? 'z-50 bg-[#FAF7F0] dark:bg-[#121214]' : 'z-30 backdrop-blur-md bg-background/95 dark:bg-[#121214]/95'}`}>
         <div className="flex flex-col min-w-0 flex-1 mr-2 sm:mr-4">
@@ -3174,10 +3296,10 @@ export default function AltarClient({
 
       {/* MODAL 2: SELECTOR VISUAL DE SANTOS Y ADVOCACIONES */}
       {saintPickerType && (
-        <div className="fixed inset-0 z-[130] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
+        <div className="fixed inset-0 z-[130] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto overscroll-contain pointer-events-auto">
           <div className="absolute inset-0" onClick={handleCloseSaintPicker}></div>
           
-          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 w-full max-w-md md:max-w-lg border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col z-10">
+          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] w-full max-w-md md:max-w-lg border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] overscroll-contain flex flex-col z-10">
             <div className="flex items-start justify-between gap-3 w-full mb-3">
               <div className="min-w-0">
                 <h3 className="font-serif text-[#78530D] dark:text-[#E5C158] text-2xl font-bold mb-1">
@@ -3252,7 +3374,7 @@ export default function AltarClient({
               </button>
             </form>
             
-            <div className="overflow-y-auto flex-1 pr-1 flex flex-col gap-2 mb-2">
+            <div className="overflow-y-auto overscroll-contain flex-1 pr-1 flex flex-col gap-2 mb-2">
               <div 
                 className={`grid grid-cols-1 sm:grid-cols-2 gap-2 transition-opacity ${
                   isSaintSearchPending ? 'opacity-50' : 'opacity-100'
@@ -3404,10 +3526,10 @@ export default function AltarClient({
       {/* MODAL 3: CREAR PETICIÓN DE ALTAR */}
       {/* MODAL 3: CREAR / SELECCIONAR PETICIÓN DE ALTAR */}
       {intentionsSheetOpen && (
-        <div className="fixed inset-0 z-[110] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
+        <div className="fixed inset-0 z-[110] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto overscroll-contain pointer-events-auto">
           <div className="absolute inset-0" onClick={() => setIntentionsSheetOpen(false)}></div>
           
-          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 sm:p-7 w-full max-w-md md:max-w-lg border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col z-10">
+          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 w-full max-w-md md:max-w-lg border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] overscroll-contain flex flex-col z-10">
             <div className="flex items-start justify-between gap-3 w-full mb-2">
               <div className="flex flex-col gap-0.5 min-w-0">
                 <span className="text-sm uppercase tracking-wider font-bold text-[#78530D] dark:text-[#E5C158] flex items-center gap-1.5">
@@ -3490,7 +3612,7 @@ export default function AltarClient({
               </button>
             </div>
             
-            <div className="flex-1 overflow-y-auto pr-1 pb-24">
+            <div className="flex-1 overflow-y-auto overscroll-contain pr-1 pb-24">
               {pendingAction === 'novena' && (
                 <div className="mb-4 p-3.5 rounded-2xl bg-[#F3EFE6] dark:bg-[#27272A] border border-[#D6CFC2] dark:border-zinc-700 flex flex-col gap-3.5">
                   <div className="flex flex-col gap-2">
@@ -3805,7 +3927,7 @@ export default function AltarClient({
             </div>
 
             {altarSheetTab === 'existing' && (
-              <div className="sticky bottom-0 bg-[#FDFBF7] dark:bg-[#18181B] border-t border-[#D6CFC2] dark:border-[#27272A] pt-3 pb-3 px-1 z-20">
+              <div className="sticky bottom-0 bg-[#FDFBF7] dark:bg-[#18181B] border-t border-[#D6CFC2] dark:border-[#27272A] pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] px-1 z-20">
                 <button
                   type="button"
                   onClick={() => executeAction()}
@@ -3836,7 +3958,7 @@ export default function AltarClient({
 
       {/* MODAL: CONFIRMACIÓN Y RECORDATORIO DE CALENDARIO (9 DÍAS) */}
       {calendarConfirmation && calendarConfirmation.isOpen && (
-        <div className="fixed inset-0 z-[125] flex flex-col justify-end md:justify-center md:items-center pointer-events-auto animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-[125] flex flex-col justify-end md:justify-center md:items-center pointer-events-auto animate-in fade-in duration-200 overscroll-contain">
           <div 
             className="absolute inset-0 bg-black/75 backdrop-blur-sm" 
             onClick={() => {
@@ -3847,7 +3969,7 @@ export default function AltarClient({
             }} 
           />
           
-          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-t-3xl md:rounded-2xl p-6 md:p-7 w-full max-w-md md:max-w-lg border-t md:border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl animate-in slide-in-from-bottom-full md:slide-in-from-bottom-0 md:zoom-in-95 duration-300">
+          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-t-3xl md:rounded-2xl p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:p-7 w-full max-w-md md:max-w-lg border-t md:border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain animate-in slide-in-from-bottom-full md:slide-in-from-bottom-0 md:zoom-in-95 duration-300">
             <div className="flex items-start justify-between gap-3 w-full mb-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-10 h-10 rounded-full bg-[#78530D]/10 dark:bg-[#D4AF37]/15 flex items-center justify-center text-[#78530D] dark:text-[#D4AF37] shrink-0">
@@ -3947,10 +4069,10 @@ export default function AltarClient({
 
       {/* MODAL 4: MIS PETICIONES PERSONALES */}
       {personalIntentionsSheetOpen && (
-        <div className="fixed inset-0 z-[110] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto pointer-events-auto">
+        <div className="fixed inset-0 z-[110] flex items-start pt-8 sm:items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto overscroll-contain pointer-events-auto">
           <div className="absolute inset-0" onClick={() => setPersonalIntentionsSheetOpen(false)}></div>
           
-          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 sm:p-7 w-full max-w-md md:max-w-lg border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] flex flex-col z-10">
+          <div className="relative bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 w-full max-w-md md:max-w-lg border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[85dvh] overscroll-contain flex flex-col z-10">
             <div className="flex items-start justify-between gap-3 w-full mb-4">
               <div className="min-w-0">
                 <h3 className="font-serif text-[#78530D] dark:text-[#E5C158] text-2xl font-bold mb-1">
@@ -3971,7 +4093,7 @@ export default function AltarClient({
               </button>
             </div>
             
-            <div className="flex flex-col gap-3 overflow-y-auto pr-1">
+            <div className="flex flex-col gap-3 overflow-y-auto overscroll-contain pr-1">
                {personalIntentions.length === 0 ? (
                  <div className="text-center text-[#4A463F] dark:text-[#D4D4D8] text-sm py-10 bg-[#F3EFE6] dark:bg-[#27272A] rounded-2xl border border-[#D6CFC2] dark:border-zinc-700 p-6">
                    <p className="font-medium text-[#111113] dark:text-[#F4F4F5] leading-relaxed">
@@ -4018,8 +4140,8 @@ export default function AltarClient({
 
       {/* MODAL 5: MISIÓN DE LUMENPAX */}
       {missionOpen && (
-        <div className="fixed inset-0 z-[140] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-6 sm:p-8 max-w-md md:max-w-lg w-full shadow-2xl relative max-h-[92vh] overflow-y-auto">
+        <div className="fixed inset-0 z-[140] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in duration-200 overscroll-contain">
+          <div className="bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 max-w-md md:max-w-lg w-full shadow-2xl relative max-h-[92dvh] overflow-y-auto overscroll-contain">
             <div className="flex items-center justify-between gap-3 w-full mb-4">
               <div className="flex items-center gap-2.5 min-w-0">
                 <Sprout size={22} className="text-[#78530D] dark:text-[#D4AF37] shrink-0" />
@@ -4127,11 +4249,11 @@ export default function AltarClient({
       {/* MODAL 6: AVISO SOLEMNE DE MECENAZGO MISIONERO / FONDO FRATERNO */}
       {showMissionaryNotice && (
         <div
-          className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-300"
+          className="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-300 overscroll-contain"
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-6 sm:p-8 max-w-md md:max-w-lg w-full shadow-2xl relative text-center">
+          <div className="bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 max-w-md md:max-w-lg w-full max-h-[92dvh] overflow-y-auto overscroll-contain shadow-2xl relative text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#F3EFE6] dark:bg-[#27272A] border border-[#78530D]/30 dark:border-[#D4AF37]/50 mb-4 shadow-inner">
               <Flame size={32} className="text-[#78530D] dark:text-[#D4AF37] animate-pulse" />
             </div>

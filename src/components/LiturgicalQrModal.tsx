@@ -98,13 +98,13 @@ export default function LiturgicalQrModal({
 
   return (
     <div
-      className="fixed inset-0 z-[160] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-[160] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200 overscroll-contain"
       role="dialog"
       aria-modal="true"
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
-      <div className="relative z-10 w-full max-w-sm sm:max-w-md bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5 text-center animate-in zoom-in-95 duration-200">
+      <div className="relative z-10 w-full max-w-sm sm:max-w-md max-h-[92dvh] overflow-y-auto overscroll-contain bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-7 shadow-2xl space-y-5 text-center animate-in zoom-in-95 duration-200">
         {/* Cabecera */}
         <div className="flex items-center justify-between gap-3 w-full mb-4 pb-3 border-b border-[#D6CFC2] dark:border-[#D4AF37]/20">
           <span className="text-xs uppercase font-mono font-bold tracking-widest text-[#78530D] dark:text-[#E5C158] bg-[#D4AF37]/15 px-3 py-1 rounded-full border border-[#78530D]/30 dark:border-[#D4AF37]/30 inline-flex items-center justify-center text-center gap-1.5 min-w-0 flex-wrap">

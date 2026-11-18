@@ -749,6 +749,49 @@ export default function DevocionarioClient({
   const [audioMode, setAudioMode] = useState<"sequence" | "single">("sequence");
   const [currentAudioIndex, setCurrentAudioIndex] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+
+  // Pre-cargar voces del sistema y escuchar onvoiceschanged (Safari WebKit devuelve [] en la primera invocación)
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    const loadVoices = () => {
+      try {
+        const list = synth.getVoices();
+        if (list && list.length > 0) {
+          voicesRef.current = list;
+        }
+      } catch {}
+    };
+    loadVoices();
+    try {
+      synth.addEventListener("voiceschanged", loadVoices);
+      return () => synth.removeEventListener("voiceschanged", loadVoices);
+    } catch {
+      synth.onvoiceschanged = loadVoices;
+      return () => {
+        if (synth.onvoiceschanged === loadVoices) synth.onvoiceschanged = null;
+      };
+    }
+  }, []);
+
+  const cancelSpeech = useCallback(() => {
+    if (utteranceRef.current) {
+      utteranceRef.current.onstart = null;
+      utteranceRef.current.onend = null;
+      utteranceRef.current.onerror = null;
+      utteranceRef.current = null;
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        window.speechSynthesis.cancel();
+      } catch {}
+    }
+  }, []);
 
   // Soporte oficial de primer plano con Screen Wake Lock API (v1.0)
   useWakeLock(isPlayingAudio);
@@ -876,12 +919,8 @@ export default function DevocionarioClient({
       audio.onerror = null;
       audio.pause();
     }
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {}
-    }
-  }, []);
+    cancelSpeech();
+  }, [cancelSpeech]);
 
   // Cambiar rutina y sincronizar URL con router.replace(..., { scroll: false })
   const switchRoutine = (newRoutine: DevocionarioRoutine) => {
@@ -1098,11 +1137,7 @@ export default function DevocionarioClient({
     audio.onended = null;
     audio.onerror = null;
     audio.pause();
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {}
-    }
+    cancelSpeech();
 
     if (!isPlayingAudio) {
       if (typeof navigator !== "undefined" && "mediaSession" in navigator) {
@@ -1151,7 +1186,7 @@ export default function DevocionarioClient({
         return;
       }
       try {
-        window.speechSynthesis.cancel();
+        cancelSpeech();
         let text = "";
         if (currentItem.type === "catechism") {
           const pData = resolveRoutinePrayerData(currentItem.id, locale, isLatin);
@@ -1168,10 +1203,14 @@ export default function DevocionarioClient({
           return;
         }
         const utterance = new SpeechSynthesisUtterance(clean);
+        utteranceRef.current = utterance;
         utterance.rate = 0.92;
         utterance.pitch = 1.0;
         const targetLangTags = DEVOCIONARIO_SPEECH_MAP[audioLocale] || [audioLocale];
-        const availableVoices = window.speechSynthesis.getVoices();
+        const liveVoices = window.speechSynthesis.getVoices();
+        const availableVoices = liveVoices.length > 0 ? liveVoices : voicesRef.current;
+        if (liveVoices.length > 0) voicesRef.current = liveVoices;
+
         let matchedVoice: SpeechSynthesisVoice | null = null;
         for (const tag of targetLangTags) {
           matchedVoice = availableVoices.find(
@@ -1185,9 +1224,18 @@ export default function DevocionarioClient({
         } else {
           utterance.lang = targetLangTags[0] || "es-MX";
         }
+        utterance.onstart = () => {
+          if (cancelled) return;
+          if ("mediaSession" in navigator) {
+            try {
+              navigator.mediaSession.playbackState = "playing";
+            } catch {}
+          }
+        };
         utterance.onend = advanceOrStop;
         utterance.onerror = (e) => {
-          if ((e as SpeechSynthesisErrorEvent).error !== "canceled") {
+          const errCode = (e as SpeechSynthesisErrorEvent).error;
+          if (errCode !== "canceled" && errCode !== "interrupted") {
             advanceOrStop();
           }
         };
@@ -1264,8 +1312,14 @@ export default function DevocionarioClient({
           } catch {}
         };
         safeSet("play", () => setIsPlayingAudio(true));
-        safeSet("pause", () => setIsPlayingAudio(false));
-        safeSet("stop", () => setIsPlayingAudio(false));
+        safeSet("pause", () => {
+          cancelSpeech();
+          setIsPlayingAudio(false);
+        });
+        safeSet("stop", () => {
+          cancelSpeech();
+          setIsPlayingAudio(false);
+        });
         safeSet("nexttrack", () => {
           setAudioMode("sequence");
           setCurrentAudioIndex((prev) => (prev < activePrayers.length - 1 ? prev + 1 : prev));
@@ -1282,27 +1336,20 @@ export default function DevocionarioClient({
       audio.onended = null;
       audio.onerror = null;
       audio.pause();
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {}
-      }
+      cancelSpeech();
     };
-  }, [isPlayingAudio, audioMode, currentAudioIndex, activePrayers, locale, globalLatin, latinOverrides, isMorning, texts, activeRoutine, isPrayerInLatin, altarDevotions, dDict.children_title]);
+  }, [isPlayingAudio, audioMode, currentAudioIndex, activePrayers, locale, globalLatin, latinOverrides, isMorning, texts, activeRoutine, isPrayerInLatin, altarDevotions, dDict.children_title, cancelSpeech]);
 
   // Limpieza total de audio y MediaSession al desmontar el Devocionario
   useEffect(() => {
     const audio = audioRef.current;
     return () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {}
-      }
+      cancelSpeech();
       if (audio) {
         audio.onended = null;
         audio.onerror = null;
         audio.pause();
+        audio.src = "";
         audio.removeAttribute("src");
         audio.load();
       }
@@ -1318,7 +1365,15 @@ export default function DevocionarioClient({
         } catch {}
       }
     };
-  }, []);
+  }, [cancelSpeech]);
+
+  const primeAudioForIOS = () => {
+    if (audioRef.current && !audioRef.current.src) {
+      try {
+        audioRef.current.load();
+      } catch {}
+    }
+  };
 
   const handleToggleAccompanied = () => {
     if (isPlayingAudio && audioMode === "sequence") {
@@ -1326,6 +1381,7 @@ export default function DevocionarioClient({
       return;
     }
     stopActiveAudio();
+    primeAudioForIOS();
     if (audioMode !== "sequence") {
       setCurrentAudioIndex(0);
     }
@@ -1339,6 +1395,7 @@ export default function DevocionarioClient({
       return;
     }
     stopActiveAudio();
+    primeAudioForIOS();
     setAudioMode("single");
     setCurrentAudioIndex(idx);
     setIsPlayingAudio(true);

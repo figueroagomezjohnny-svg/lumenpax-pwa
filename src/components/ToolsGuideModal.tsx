@@ -1093,12 +1093,12 @@ export default function ToolsGuideModal({
 
   return (
     <div
-      className="fixed inset-0 z-[140] flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[140] flex items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-4 animate-in fade-in duration-200 overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="tools-guide-title"
     >
-      <div className="relative w-full max-w-xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden animate-in zoom-in-95 duration-200">
+      <div className="relative w-full max-w-xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl shadow-2xl flex flex-col max-h-[90dvh] overflow-hidden overscroll-contain animate-in zoom-in-95 duration-200">
         {/* Cabecera */}
         <div className="flex items-start justify-between gap-3 w-full px-5 sm:px-6 py-4 border-b border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/60 dark:bg-[#18181B] shrink-0">
           <div className="min-w-0 pr-2">
@@ -1127,7 +1127,7 @@ export default function ToolsGuideModal({
         </div>
 
         {/* Lista de Herramientas y Recursos Sacros */}
-        <div className="flex-1 overflow-y-auto p-5 pb-24 sm:p-6 sm:pb-24 space-y-3.5 bg-[#FDFBF7] dark:bg-[#18181B]">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-5 pb-24 sm:p-6 sm:pb-24 space-y-3.5 bg-[#FDFBF7] dark:bg-[#18181B]">
           {t.tools.map((item, idx) => {
             const IconComponent = ICONS[idx] || BookOpen;
             return (
@@ -1167,7 +1167,7 @@ export default function ToolsGuideModal({
         </div>
 
         {/* Pie con botón de cierre solemne */}
-        <div className="p-4 sm:p-5 border-t border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/60 dark:bg-[#18181B] shrink-0">
+        <div className="p-4 sm:p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/60 dark:bg-[#18181B] shrink-0">
           <button
             type="button"
             onClick={onClose}

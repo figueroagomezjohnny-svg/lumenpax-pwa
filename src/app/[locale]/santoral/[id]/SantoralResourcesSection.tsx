@@ -1,6 +1,13 @@
 "use client";
 
+import { useState } from 'react';
 import { Smartphone, Sparkles, Crown } from 'lucide-react';
+import {
+  universalImageDownload,
+  isIOSWebKit,
+  isStandalonePWA,
+  isInAppWebView,
+} from '@/lib/universalImageDownload';
 
 interface SantoralResourcesSectionProps {
   saintId: string;
@@ -21,6 +28,34 @@ export default function SantoralResourcesSection({
   dict,
 }: SantoralResourcesSectionProps) {
   const encodedId = encodeURIComponent(saintId);
+  const [busyFormat, setBusyFormat] = useState<string | null>(null);
+
+  const handleResourceClick = async (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    url: string,
+    format: string,
+    title: string
+  ) => {
+    if (!isIOSWebKit() && !isStandalonePWA() && !isInAppWebView()) {
+      return;
+    }
+    e.preventDefault();
+    if (busyFormat) return;
+    setBusyFormat(format);
+    try {
+      await universalImageDownload({
+        url,
+        filename: `lumenpax-${saintId}-${format}.png`,
+        title,
+      });
+    } finally {
+      setBusyFormat(null);
+    }
+  };
+
+  const estampaUrl = `/api/og/descargable?id=${encodedId}&locale=${locale}&format=estampa&download=1`;
+  const wallpaperUrl = `/api/og/descargable?id=${encodedId}&locale=${locale}&format=wallpaper&download=1`;
+  const hdWallpaperUrl = `/api/og/descargable?id=${encodedId}&locale=${locale}&format=hd_wallpaper&isCustodian=true&download=1`;
 
   return (
     <section className="pt-2 space-y-4">
@@ -33,10 +68,18 @@ export default function SantoralResourcesSection({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {/* Estampa Devocional (2:3 — 1200x1800px) */}
           <a
-            href={`/api/og/descargable?id=${encodedId}&locale=${locale}&format=estampa&download=1`}
+            href={estampaUrl}
             target="_blank"
             rel="noopener noreferrer"
             download
+            onClick={(e) =>
+              handleResourceClick(
+                e,
+                estampaUrl,
+                'estampa-2x3',
+                dict?.download_stamp || 'Estampa Devocional'
+              )
+            }
             className="border-2 border-[#78530D]/55 dark:border-[#D4AF37]/60 hover:border-[#78530D] dark:hover:border-[#D4AF37] bg-transparent hover:bg-[#78530D]/10 dark:hover:bg-[#D4AF37]/10 text-[#78530D] dark:text-[#E5C158] rounded-2xl py-3.5 px-4 font-semibold text-sm tracking-wider uppercase transition-all inline-flex items-center justify-center gap-2.5 active:scale-98 shadow-sm cursor-pointer group text-center leading-snug"
           >
             <Crown size={16} className="text-[#78530D] dark:text-[#D4AF37] group-hover:scale-110 transition-transform shrink-0" />
@@ -48,10 +91,18 @@ export default function SantoralResourcesSection({
 
           {/* Estado / Fondo de Altar (9:16 — 1080x1920px) */}
           <a
-            href={`/api/og/descargable?id=${encodedId}&locale=${locale}&format=wallpaper&download=1`}
+            href={wallpaperUrl}
             target="_blank"
             rel="noopener noreferrer"
             download
+            onClick={(e) =>
+              handleResourceClick(
+                e,
+                wallpaperUrl,
+                'fondo-9x16',
+                dict?.download_wallpaper || 'Fondo de Altar'
+              )
+            }
             className="border-2 border-[#78530D]/55 dark:border-[#D4AF37]/60 hover:border-[#78530D] dark:hover:border-[#D4AF37] bg-transparent hover:bg-[#78530D]/10 dark:hover:bg-[#D4AF37]/10 text-[#78530D] dark:text-[#E5C158] rounded-2xl py-3.5 px-4 font-semibold text-sm tracking-wider uppercase transition-all inline-flex items-center justify-center gap-2.5 active:scale-98 shadow-sm cursor-pointer group text-center leading-snug"
           >
             <Smartphone size={16} className="text-[#78530D] dark:text-[#D4AF37] group-hover:scale-110 transition-transform shrink-0" />
@@ -75,10 +126,18 @@ export default function SantoralResourcesSection({
         <div className="max-w-md mx-auto">
           {/* Fondo Móvil Alta Definición (1080x2400px - 300px superiores despejados) */}
           <a
-            href={`/api/og/descargable?id=${encodedId}&locale=${locale}&format=hd_wallpaper&isCustodian=true&download=1`}
+            href={hdWallpaperUrl}
             target="_blank"
             rel="noopener noreferrer"
             download
+            onClick={(e) =>
+              handleResourceClick(
+                e,
+                hdWallpaperUrl,
+                'lockscreen-hd',
+                dict?.lockscreen_hd || 'Fondo Lockscreen HD'
+              )
+            }
             className="border-2 border-[#78530D] dark:border-[#D4AF37] bg-[#78530D]/10 dark:bg-[#D4AF37]/10 hover:bg-[#78530D]/20 dark:hover:bg-[#D4AF37]/20 text-[#78530D] dark:text-[#E5C158] rounded-2xl py-3 px-4 font-semibold text-sm tracking-wider uppercase transition-all flex items-center justify-center gap-2 active:scale-98 shadow-md cursor-pointer group text-center leading-snug"
           >
             <Smartphone size={16} className="text-[#78530D] dark:text-[#D4AF37] group-hover:scale-110 transition-transform shrink-0" />

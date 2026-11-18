@@ -7,6 +7,7 @@ import { safeGetItem, safeSetItem, safeRemoveItem } from '@/lib/safeStorage';
 import { saveAltarCookie } from '@/lib/altarCookie';
 import { formatSaintPrayer } from '@/lib/saints';
 import { normalizeDevotionalText, resolveLocalizedMap } from '@/lib/devotionalTextResolver';
+import { universalJsonBackupDownload, type UniversalDownloadResult } from '@/lib/universalImageDownload';
 
 const PATRON_FALLBACK_TITLES: Record<string, string> = {
   es: 'Santo Patrono',
@@ -337,6 +338,15 @@ export function triggerSilentPreferencesBackup(delayMs: number = 600): void {
       const userToken = getClientUserToken();
       const restorationKey = getClientRestorationKey();
       const preferences = buildCompactBackupPreferences(collectLocalPreferences());
+      const prefsSnapshot = JSON.stringify(preferences);
+
+      try {
+        const lastSnapshot = window.sessionStorage.getItem('lumenpax_last_backup_prefs_json');
+        if (lastSnapshot === prefsSnapshot && restorationKey) {
+          return;
+        }
+        window.sessionStorage.setItem('lumenpax_last_backup_prefs_json', prefsSnapshot);
+      } catch {}
 
       const res = await fetch('/api/keys/backup', {
         method: 'POST',
@@ -638,3 +648,30 @@ export async function saveKeyToDeviceKeychain(key: string): Promise<boolean> {
 
   return false;
 }
+
+/**
+ * Exporta un archivo JSON local con el respaldo anónimo del Altar y la llave de restauración,
+ * compatible con iOS Safari y PWA Standalone (usa navigator.share({ files }) sin colgar la pestaña).
+ */
+export async function exportAltarBackupJson(): Promise<UniversalDownloadResult> {
+  if (typeof window === 'undefined') {
+    return { ok: false, method: 'error' };
+  }
+
+  const key = getClientRestorationKey();
+  const preferences = collectLocalPreferences();
+  const payload = {
+    schema: 'lumenpax.altar.backup.v1',
+    exportedAt: new Date().toISOString(),
+    restorationKey: key,
+    preferences,
+  };
+
+  const datePart = new Date().toISOString().slice(0, 10);
+  return universalJsonBackupDownload({
+    data: payload,
+    filename: `lumenpax-altar-${datePart}.json`,
+    title: 'LumenPax — Respaldo del Altar',
+  });
+}
+

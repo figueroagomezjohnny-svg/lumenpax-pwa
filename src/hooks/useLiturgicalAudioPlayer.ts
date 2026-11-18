@@ -48,6 +48,7 @@ export function useLiturgicalAudioPlayer({
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const modeRef = useRef<"audio" | "tts" | null>(null);
   const sessionRef = useRef(0);
   const isPlayingRef = useRef(isPlaying);
@@ -56,15 +57,56 @@ export function useLiturgicalAudioPlayer({
     isPlayingRef.current = isPlaying;
   }, [isPlaying]);
 
+  // Pre-cargar voces y escuchar onvoiceschanged (Safari WebKit devuelve [] en la primera llamada)
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    const loadVoices = () => {
+      try {
+        const list = synth.getVoices();
+        if (list && list.length > 0) {
+          voicesRef.current = list;
+        }
+      } catch {}
+    };
+    loadVoices();
+    try {
+      synth.addEventListener("voiceschanged", loadVoices);
+      return () => synth.removeEventListener("voiceschanged", loadVoices);
+    } catch {
+      synth.onvoiceschanged = loadVoices;
+      return () => {
+        if (synth.onvoiceschanged === loadVoices) synth.onvoiceschanged = null;
+      };
+    }
+  }, []);
+
   const audioLocale = useLatin ? "la" : locale;
 
   // Screen Wake Lock API: Mantiene la pantalla encendida durante la reproducción litúrgica
   useWakeLock(isPlaying);
 
-  const stopAll = useCallback(() => {
+  const cancelSpeech = useCallback(() => {
+    if (utteranceRef.current) {
+      utteranceRef.current.onstart = null;
+      utteranceRef.current.onend = null;
+      utteranceRef.current.onerror = null;
+      utteranceRef.current = null;
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        window.speechSynthesis.cancel();
+      } catch {}
+    }
+  }, []);
+
+  const stopAll = useCallback((destroyAudio: boolean = false) => {
     sessionRef.current += 1;
 
-    // 1. Detener y limpiar elemento de audio HTML
+    // 1. Detener elemento de audio HTML (preservando la instancia en iOS salvo al desmontar)
     if (audioRef.current) {
       const audio = audioRef.current;
       audio.onended = null;
@@ -75,23 +117,15 @@ export function useLiturgicalAudioPlayer({
       try {
         audio.currentTime = 0;
       } catch {}
-      audio.src = "";
-      audio.removeAttribute("src");
-      audio.load();
+      if (destroyAudio) {
+        audio.src = "";
+        audio.removeAttribute("src");
+        audio.load();
+      }
     }
 
     // 2. Detener síntesis de voz del navegador
-    if (utteranceRef.current) {
-      utteranceRef.current.onstart = null;
-      utteranceRef.current.onend = null;
-      utteranceRef.current.onerror = null;
-      utteranceRef.current = null;
-    }
-    if (typeof window !== "undefined" && "speechSynthesis" in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {}
-    }
+    cancelSpeech();
 
     modeRef.current = null;
     setIsPlaying(false);
@@ -101,7 +135,7 @@ export function useLiturgicalAudioPlayer({
         navigator.mediaSession.playbackState = "none";
       } catch {}
     }
-  }, []);
+  }, [cancelSpeech]);
 
   // Función para reproducir vía SpeechSynthesis (Fallback de Calidad)
   const playSpeechSynthesis = useCallback(() => {
@@ -112,7 +146,7 @@ export function useLiturgicalAudioPlayer({
     }
 
     try {
-      window.speechSynthesis.cancel();
+      cancelSpeech();
 
       // Limpieza de texto litúrgico (eliminar citas o símbolos)
       const cleanText = textToSpeak
@@ -135,7 +169,9 @@ export function useLiturgicalAudioPlayer({
 
       // Selección de voz natural en el idioma activo
       const targetLangTags = LANGUAGE_SPEECH_MAP[audioLocale] || [audioLocale];
-      const availableVoices = window.speechSynthesis.getVoices();
+      const liveVoices = window.speechSynthesis.getVoices();
+      const availableVoices = liveVoices.length > 0 ? liveVoices : voicesRef.current;
+      if (liveVoices.length > 0) voicesRef.current = liveVoices;
       
       let matchedVoice: SpeechSynthesisVoice | null = null;
       for (const tag of targetLangTags) {
@@ -188,10 +224,17 @@ export function useLiturgicalAudioPlayer({
       console.error("[LiturgicalAudio] Error in SpeechSynthesis:", err);
       setIsPlaying(false);
     }
-  }, [audioLocale, textToSpeak]);
+  }, [audioLocale, textToSpeak, cancelSpeech]);
 
   const startPlayback = useCallback(() => {
     const session = ++sessionRef.current;
+    cancelSpeech();
+    if (audioRef.current) {
+      audioRef.current.onended = null;
+      audioRef.current.onerror = null;
+      audioRef.current.pause();
+    }
+
     const filename = AUDIO_FILES[id as PrayerAudioKey];
     if (!filename) {
       // Si no hay archivo estático mapeado, reproducir de inmediato por síntesis de voz dentro del gesto del usuario
@@ -258,11 +301,11 @@ export function useLiturgicalAudioPlayer({
     };
 
     attempt();
-  }, [audioLocale, id, playSpeechSynthesis]);
+  }, [audioLocale, id, playSpeechSynthesis, cancelSpeech]);
 
   const toggleAudio = useCallback(() => {
     if (isPlaying) {
-      stopAll();
+      stopAll(false);
     } else {
       setIsPlaying(true);
       startPlayback();
@@ -287,10 +330,10 @@ export function useLiturgicalAudioPlayer({
           if (!isPlayingRef.current) startPlayback();
         });
         navigator.mediaSession.setActionHandler("pause", () => {
-          stopAll();
+          stopAll(false);
         });
         navigator.mediaSession.setActionHandler("stop", () => {
-          stopAll();
+          stopAll(false);
         });
       } catch {}
     }
@@ -299,7 +342,7 @@ export function useLiturgicalAudioPlayer({
   // Limpieza total al desmontar o cambiar de oración o idioma litúrgico
   useEffect(() => {
     return () => {
-      stopAll();
+      stopAll(true);
       audioRef.current = null;
       if (typeof navigator !== "undefined" && "mediaSession" in navigator) {
         try {
@@ -318,7 +361,7 @@ export function useLiturgicalAudioPlayer({
   return {
     isPlaying,
     toggleAudio,
-    stopAudio: stopAll
+    stopAudio: () => stopAll(false)
   };
 }
 

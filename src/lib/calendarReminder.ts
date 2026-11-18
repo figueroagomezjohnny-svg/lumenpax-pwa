@@ -156,10 +156,16 @@ export function downloadPrayerCalendarIcs(locale: string = "es"): boolean {
     const link = document.createElement("a");
     link.href = url;
     link.setAttribute("download", "lumenpax-oracion.ics");
+    link.rel = "noopener noreferrer";
+    link.style.display = "none";
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(url);
+    setTimeout(() => {
+      try {
+        URL.revokeObjectURL(url);
+      } catch {}
+    }, 40000);
     return true;
   } catch (err) {
     console.error("[LumenPax Calendar] Error al generar archivo .ics:", err);

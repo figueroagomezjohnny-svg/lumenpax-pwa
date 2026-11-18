@@ -1054,7 +1054,7 @@ export default function SanctuaryGuideModal({
 
   return (
     <div
-      className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-[150] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200 overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-labelledby="sanctuary-guide-title"
@@ -1063,7 +1063,7 @@ export default function SanctuaryGuideModal({
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
       {/* Modal Card / Bottom Sheet Container */}
-      <div className="relative z-10 w-full sm:max-w-xl md:max-w-2xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border-t sm:border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] sm:max-h-[85vh] animate-in slide-in-from-bottom-6 duration-200">
+      <div className="relative z-10 w-full sm:max-w-xl md:max-w-2xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border-t sm:border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden overscroll-contain flex flex-col max-h-[90dvh] sm:max-h-[85dvh] animate-in slide-in-from-bottom-6 duration-200">
         {/* Cabecera Litúrgica */}
         <div className="px-5 pt-5 pb-3 border-b border-[#D6CFC2] dark:border-zinc-800 flex items-start justify-between gap-3 w-full shrink-0 bg-[#F3EFE6]/60 dark:bg-[#18181B]">
           <div className="space-y-1 min-w-0">
@@ -1129,7 +1129,7 @@ export default function SanctuaryGuideModal({
         </div>
 
         {/* Contenido scrolleable del Bloque Activo */}
-        <div className="p-5 pb-24 sm:p-6 sm:pb-24 overflow-y-auto space-y-4 flex-1 text-left text-sm">
+        <div className="p-5 pb-24 sm:p-6 sm:pb-24 overflow-y-auto overscroll-contain space-y-4 flex-1 text-left text-sm">
           {/* BLOQUE 1: CÓMO HABITAR TU ALTAR */}
           {activeTab === "altar" && (
             <div className="space-y-3.5 animate-in fade-in duration-150">
@@ -1242,7 +1242,7 @@ export default function SanctuaryGuideModal({
         </div>
 
         {/* Pie del Modal */}
-        <div className="p-4 border-t border-[#D6CFC2] dark:border-zinc-800 shrink-0 bg-[#F3EFE6]/60 dark:bg-[#18181B] flex justify-end">
+        <div className="p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#D6CFC2] dark:border-zinc-800 shrink-0 bg-[#F3EFE6]/60 dark:bg-[#18181B] flex justify-end">
           <button
             type="button"
             onClick={onClose}

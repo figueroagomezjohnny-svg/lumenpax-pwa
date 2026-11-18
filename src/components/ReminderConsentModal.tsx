@@ -146,13 +146,13 @@ export default function ReminderConsentModal({
 
   return (
     <div 
-      className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200 overscroll-contain"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div 
-        className="w-full max-w-md bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-5 sm:p-6 border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl relative overflow-hidden animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200"
+        className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] rounded-3xl p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6 border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl relative animate-in slide-in-from-bottom-4 sm:zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Resplandor decorativo */}

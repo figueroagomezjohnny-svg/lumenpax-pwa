@@ -44,14 +44,14 @@ export default function LiturgyModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-md animate-fadeIn overscroll-contain"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="liturgy-modal-title"
     >
       <div
-        className="relative w-full max-w-lg rounded-3xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl overflow-hidden transition-all duration-300 animate-scaleUp max-h-[90vh] flex flex-col"
+        className="relative w-full max-w-lg rounded-3xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl overflow-hidden overscroll-contain transition-all duration-300 animate-scaleUp max-h-[90dvh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
         style={{
           boxShadow: `0 20px 50px rgba(0,0,0,0.3), 0 0 40px ${liturgy.hex}25`
@@ -94,7 +94,7 @@ export default function LiturgyModal({
         </div>
 
         {/* Contenido scrolleable */}
-        <div className="p-5 sm:p-6 pb-24 overflow-y-auto space-y-4">
+        <div className="p-5 sm:p-6 pb-24 overflow-y-auto overscroll-contain space-y-4">
 
           {/* Tarjeta de Celebración del Día */}
           <div
@@ -219,7 +219,7 @@ export default function LiturgyModal({
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-[#F3EFE6]/60 dark:bg-[#18181B] border-t border-[#D6CFC2] dark:border-zinc-800 flex justify-end">
+        <div className="p-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] bg-[#F3EFE6]/60 dark:bg-[#18181B] border-t border-[#D6CFC2] dark:border-zinc-800 flex justify-end">
           <button
             type="button"
             onClick={onClose}

@@ -1691,14 +1691,14 @@ export default function DailyStatusModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 overscroll-contain"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="daily-status-modal-title"
     >
       <div
-        className="relative w-full max-w-xl max-h-[94vh] flex flex-col rounded-2xl sm:rounded-3xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl overflow-hidden transition-all"
+        className="relative w-full max-w-xl max-h-[94dvh] flex flex-col rounded-2xl sm:rounded-3xl bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 shadow-2xl overflow-hidden overscroll-contain transition-all"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Barra superior en oro litúrgico */}
@@ -1925,12 +1925,12 @@ export default function DailyStatusModal({
         </div>
 
         {/* Previsualización en pantalla del Canvas (1080x2400) */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-6 pt-2 pb-24 sm:pb-4 flex flex-col items-center min-h-[260px]">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 pt-2 pb-24 sm:pb-4 flex flex-col items-center min-h-[260px]">
           <canvas
             ref={canvasRef}
             width={1080}
             height={2400}
-            className={`w-auto max-h-[44vh] sm:max-h-[48vh] max-w-[86%] aspect-[9/20] rounded-xl shadow-2xl border border-[#D6CFC2] dark:border-[#D4AF37]/35 mx-auto my-auto object-contain block transition-all ${
+            className={`w-auto max-h-[44dvh] sm:max-h-[48dvh] max-w-[86%] aspect-[9/20] rounded-xl shadow-2xl border border-[#D6CFC2] dark:border-[#D4AF37]/35 mx-auto my-auto object-contain block transition-all ${
               gospelDesign === "luz" ? "bg-[#FDFBF7]" : "bg-[#121214]"
             }`}
           />
@@ -1951,7 +1951,7 @@ export default function DailyStatusModal({
         )}
 
         {/* Botones inferiores de acción centrados */}
-        <div className="p-4 sm:p-5 pt-3 border-t border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/70 dark:bg-[#18181B] flex flex-col sm:flex-row items-center justify-center gap-2.5 shrink-0">
+        <div className="p-4 sm:p-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/70 dark:bg-[#18181B] flex flex-col sm:flex-row items-center justify-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={handleDownload}

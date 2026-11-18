@@ -160,7 +160,7 @@ export default function BottomNav({
   ];
 
   return (
-    <div className="min-h-screen w-full flex flex-col md:flex-row bg-background text-text-main transition-colors duration-300">
+    <div className="min-h-[100dvh] w-full flex flex-col md:flex-row bg-background text-text-main transition-colors duration-300">
       {/* ══════════════════════════════════════════════════════════════════
           1. BARRA LATERAL IZQUIERDA DE ESCRITORIO (TABLET Y DESKTOP >= 768px)
          ══════════════════════════════════════════════════════════════════ */}
@@ -169,7 +169,7 @@ export default function BottomNav({
       {/* ══════════════════════════════════════════════════════════════════
           2. LIENZO PRINCIPAL ADAPTATIVO (DESPLAZAMIENTO FLUIDO EN MD:)
          ══════════════════════════════════════════════════════════════════ */}
-      <div className="flex-1 min-w-0 w-full md:pl-56 lg:pl-64 min-h-screen flex flex-col">
+      <div className="flex-1 min-w-0 w-full md:pl-56 lg:pl-64 min-h-[100dvh] flex flex-col">
         {children}
       </div>
 

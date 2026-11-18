@@ -381,13 +381,13 @@ export default function CapillaFamiliarModal({
 
   return (
     <div
-      className="fixed inset-0 z-[170] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[170] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 overscroll-contain"
       role="dialog"
       aria-modal="true"
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
-      <div className="relative z-10 w-full max-w-lg bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-5 pb-24 sm:p-7 sm:pb-8 shadow-2xl flex flex-col gap-4 sm:gap-5 max-h-[92vh] overflow-y-auto animate-in zoom-in-95 duration-200">
+      <div className="relative z-10 w-full max-w-lg bg-[#FDFBF7] dark:bg-[#18181B] text-[#111113] dark:text-[#F4F4F5] border border-[#D6CFC2] dark:border-[#D4AF37]/30 rounded-3xl p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 sm:pb-8 shadow-2xl flex flex-col gap-4 sm:gap-5 max-h-[92dvh] overflow-y-auto overscroll-contain animate-in zoom-in-95 duration-200">
         {/* Cabecera Solemne */}
         <div className="flex items-start justify-between gap-3 w-full border-b border-[#D6CFC2] dark:border-zinc-800 pb-3">
           <div className="flex items-start gap-3 text-left min-w-0">

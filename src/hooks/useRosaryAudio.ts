@@ -69,6 +69,8 @@ export function useRosaryAudio({
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+  const justPrimedRef = useRef(false);
   const unmountedRef = useRef(false);
   const currentSrcRef = useRef<string>('');
   const audioOnRef = useRef(audioOn);
@@ -92,6 +94,47 @@ export function useRosaryAudio({
     audioKeyRef.current = audioKey;
     prayerTextRef.current = prayerText;
   });
+
+  // Pre-cargar voces del sistema y escuchar onvoiceschanged (Safari WebKit devuelve [] en la primera invocación)
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    const synth = window.speechSynthesis;
+    const loadVoices = () => {
+      try {
+        const list = synth.getVoices();
+        if (list && list.length > 0) {
+          voicesRef.current = list;
+        }
+      } catch {}
+    };
+    loadVoices();
+    try {
+      synth.addEventListener('voiceschanged', loadVoices);
+      return () => synth.removeEventListener('voiceschanged', loadVoices);
+    } catch {
+      synth.onvoiceschanged = loadVoices;
+      return () => {
+        if (synth.onvoiceschanged === loadVoices) synth.onvoiceschanged = null;
+      };
+    }
+  }, []);
+
+  const cancelSpeech = useCallback(() => {
+    if (utteranceRef.current) {
+      utteranceRef.current.onstart = null;
+      utteranceRef.current.onend = null;
+      utteranceRef.current.onerror = null;
+      utteranceRef.current = null;
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+        }
+        window.speechSynthesis.cancel();
+      } catch {}
+    }
+  }, []);
 
   // Obtiene (o crea una única vez) la instancia persistente de audio
   const getAudio = useCallback((): HTMLAudioElement | null => {
@@ -120,16 +163,7 @@ export function useRosaryAudio({
     if (!key || unmountedRef.current) return;
 
     // Detener cualquier síntesis de voz en curso antes de reproducir
-    if (utteranceRef.current) {
-      utteranceRef.current.onend = null;
-      utteranceRef.current.onerror = null;
-      utteranceRef.current = null;
-    }
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {}
-    }
+    cancelSpeech();
 
     const speakFallback = () => {
       if (unmountedRef.current || isCancelled()) return;
@@ -137,6 +171,7 @@ export function useRosaryAudio({
 
       if (typeof window !== 'undefined' && 'speechSynthesis' in window && prayerTextRef.current) {
         try {
+          cancelSpeech();
           const cleanText = prayerTextRef.current.replace(/["«»]/g, '').replace(/\n+/g, '. ').trim();
           if (cleanText) {
             const utterance = new SpeechSynthesisUtterance(cleanText);
@@ -144,7 +179,10 @@ export function useRosaryAudio({
             utterance.rate = 0.92;
             utterance.pitch = 1.0;
             const targetLangTags = ROSARY_SPEECH_MAP[localeRef.current] || [localeRef.current];
-            const availableVoices = window.speechSynthesis.getVoices();
+            const liveVoices = window.speechSynthesis.getVoices();
+            const availableVoices = liveVoices.length > 0 ? liveVoices : voicesRef.current;
+            if (liveVoices.length > 0) voicesRef.current = liveVoices;
+
             let matchedVoice: SpeechSynthesisVoice | null = null;
             for (const tag of targetLangTags) {
               matchedVoice = availableVoices.find(
@@ -158,6 +196,13 @@ export function useRosaryAudio({
             } else {
               utterance.lang = targetLangTags[0] || 'es-MX';
             }
+
+            utterance.onstart = () => {
+              if (unmountedRef.current || isCancelled()) return;
+              try {
+                if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing';
+              } catch {}
+            };
 
             utterance.onend = () => {
               if (unmountedRef.current || !audioOnRef.current || isCancelled()) return;
@@ -199,6 +244,10 @@ export function useRosaryAudio({
       if (currentSrcRef.current !== src) {
         currentSrcRef.current = src;
         audio.src = src;
+      } else {
+        try {
+          audio.currentTime = 0;
+        } catch {}
       }
       audio.play().then(() => {
         if (unmountedRef.current || isCancelled()) {
@@ -222,12 +271,13 @@ export function useRosaryAudio({
     };
 
     attempt();
-  }, []);
+  }, [cancelSpeech]);
 
   // Alternar audio: primea el elemento dentro del gesto del usuario (requisito de iOS)
   const toggleAudio = useCallback(() => {
     const audio = getAudio();
     if (audio && !audioOnRef.current) {
+      justPrimedRef.current = true;
       loadAndPlay(audio);
     }
     setAudioOn(prev => !prev);
@@ -239,15 +289,17 @@ export function useRosaryAudio({
     if (!audio) return;
 
     if (!audioOn || !audioKey) {
+      justPrimedRef.current = false;
       audio.pause();
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {}
-      }
+      cancelSpeech();
       try {
         if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
       } catch {}
+      return;
+    }
+
+    if (justPrimedRef.current) {
+      justPrimedRef.current = false;
       return;
     }
 
@@ -256,8 +308,9 @@ export function useRosaryAudio({
 
     return () => {
       cancelled = true;
+      cancelSpeech();
     };
-  }, [audioOn, audioKey, locale, loadAndPlay, getAudio]);
+  }, [audioOn, audioKey, beadIndex, locale, loadAndPlay, getAudio, cancelSpeech]);
 
   // Metadatos de pantalla de bloqueo (título de oración, misterio e imagen sacra)
   useEffect(() => {
@@ -297,10 +350,12 @@ export function useRosaryAudio({
     });
     safeSet('pause', () => {
       audioRef.current?.pause();
+      cancelSpeech();
       setAudioOn(false);
     });
     safeSet('stop', () => {
       audioRef.current?.pause();
+      cancelSpeech();
       setAudioOn(false);
     });
     safeSet('nexttrack', () => onAdvanceRef.current?.());
@@ -309,23 +364,14 @@ export function useRosaryAudio({
     return () => {
       (['play', 'pause', 'stop', 'nexttrack', 'previoustrack'] as const).forEach(a => safeSet(a, null));
     };
-  }, [getAudio]);
+  }, [getAudio, cancelSpeech]);
 
   // Limpieza única al desmontar la página
   useEffect(() => {
     unmountedRef.current = false;
     return () => {
       unmountedRef.current = true;
-      if (utteranceRef.current) {
-        utteranceRef.current.onend = null;
-        utteranceRef.current.onerror = null;
-        utteranceRef.current = null;
-      }
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {}
-      }
+      cancelSpeech();
       const audio = audioRef.current;
       if (audio) {
         audio.onended = null;
@@ -351,7 +397,7 @@ export function useRosaryAudio({
         } catch {}
       }
     };
-  }, []);
+  }, [cancelSpeech]);
 
   return {
     audioOn,
