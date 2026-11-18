@@ -25,6 +25,7 @@ import {
   normalizeDevotionalText,
   resolveDevotionalText,
 } from "@/lib/devotionalTextResolver";
+import { universalImageDownload } from "@/lib/universalImageDownload";
 
 export type DailyStatusMode = "evangelio" | "jaculatoria" | "vigilia" | "cirio" | "comunidad";
 export type GospelDesign = "monastico" | "luz";
@@ -400,10 +401,10 @@ function drawMonasticBackdrop(
   const vignette = ctx.createRadialGradient(
     width / 2,
     height / 2,
-    400,
+    340,
     width / 2,
     height / 2,
-    1300
+    1150
   );
   vignette.addColorStop(0, "rgba(0, 0, 0, 0)");
   vignette.addColorStop(1, "rgba(0, 0, 0, 0.62)");
@@ -411,23 +412,28 @@ function drawMonasticBackdrop(
   ctx.fillRect(0, 0, width, height);
   ctx.restore();
 
+  const safeX = 108;
+  const safeY = 250;
+  const safeW = width - safeX * 2;
+  const safeH = height - safeY * 2;
+
   ctx.save();
-  const haloGrad = ctx.createRadialGradient(540, haloCenterY, 30, 540, haloCenterY, 680);
+  const haloGrad = ctx.createRadialGradient(540, haloCenterY, 30, 540, haloCenterY, 620);
   for (const [offset, stopColor] of haloColorStops) {
     haloGrad.addColorStop(offset, stopColor);
   }
   ctx.fillStyle = haloGrad;
-  ctx.fillRect(48, 48, width - 96, 1200);
+  ctx.fillRect(safeX, safeY, safeW, Math.min(1000, safeH));
   ctx.restore();
 
   ctx.save();
   ctx.strokeStyle = "#D4AF37";
   ctx.lineWidth = 2.5;
-  ctx.strokeRect(48, 48, width - 96, height - 96);
+  ctx.strokeRect(safeX, safeY, safeW, safeH);
 
   ctx.strokeStyle = "rgba(212, 175, 55, 0.45)";
   ctx.lineWidth = 1;
-  ctx.strokeRect(62, 62, width - 124, height - 124);
+  ctx.strokeRect(safeX + 12, safeY + 12, safeW - 24, safeH - 24);
 
   if (withCornerCrosses) {
     const drawCornerCross = (cx: number, cy: number) => {
@@ -442,10 +448,10 @@ function drawMonasticBackdrop(
       ctx.stroke();
       ctx.restore();
     };
-    drawCornerCross(86, 86);
-    drawCornerCross(width - 86, 86);
-    drawCornerCross(86, height - 86);
-    drawCornerCross(width - 86, height - 86);
+    drawCornerCross(safeX + 34, safeY + 34);
+    drawCornerCross(width - safeX - 34, safeY + 34);
+    drawCornerCross(safeX + 34, height - safeY - 34);
+    drawCornerCross(width - safeX - 34, height - safeY - 34);
   }
   ctx.restore();
 }
@@ -464,10 +470,10 @@ function drawEditorialBackdrop(
   const paperGrad = ctx.createRadialGradient(
     width / 2,
     height / 2,
-    300,
+    260,
     width / 2,
     height / 2,
-    1250
+    1100
   );
   paperGrad.addColorStop(0, "rgba(255, 255, 255, 0.9)");
   paperGrad.addColorStop(1, "rgba(238, 230, 218, 0.72)");
@@ -475,23 +481,28 @@ function drawEditorialBackdrop(
   ctx.fillRect(0, 0, width, height);
   ctx.restore();
 
+  const safeX = 108;
+  const safeY = 250;
+  const safeW = width - safeX * 2;
+  const safeH = height - safeY * 2;
+
   ctx.save();
-  const softHalo = ctx.createRadialGradient(540, haloCenterY, 20, 540, haloCenterY, 620);
+  const softHalo = ctx.createRadialGradient(540, haloCenterY, 20, 540, haloCenterY, 560);
   softHalo.addColorStop(0, `${accentColor}16`);
   softHalo.addColorStop(0.55, "rgba(243, 239, 230, 0.35)");
   softHalo.addColorStop(1, "rgba(253, 251, 247, 0)");
   ctx.fillStyle = softHalo;
-  ctx.fillRect(48, 48, width - 96, 1100);
+  ctx.fillRect(safeX, safeY, safeW, Math.min(960, safeH));
   ctx.restore();
 
   ctx.save();
   ctx.strokeStyle = "#1C1917";
   ctx.lineWidth = 2.5;
-  ctx.strokeRect(48, 48, width - 96, height - 96);
+  ctx.strokeRect(safeX, safeY, safeW, safeH);
 
   ctx.strokeStyle = "#D6CFC2";
   ctx.lineWidth = 1.5;
-  ctx.strokeRect(60, 60, width - 120, height - 120);
+  ctx.strokeRect(safeX + 12, safeY + 12, safeW - 24, safeH - 24);
 
   const drawModernCorner = (cx: number, cy: number) => {
     ctx.save();
@@ -499,10 +510,10 @@ function drawEditorialBackdrop(
     ctx.fillRect(cx - 5, cy - 5, 10, 10);
     ctx.restore();
   };
-  drawModernCorner(76, 76);
-  drawModernCorner(width - 76, 76);
-  drawModernCorner(76, height - 76);
-  drawModernCorner(width - 76, height - 76);
+  drawModernCorner(safeX + 26, safeY + 26);
+  drawModernCorner(width - safeX - 26, safeY + 26);
+  drawModernCorner(safeX + 26, height - safeY - 26);
+  drawModernCorner(width - safeX - 26, height - safeY - 26);
   ctx.restore();
 }
 
@@ -634,16 +645,16 @@ function drawConversionFooter(
   ctaLine2: string,
   footerEndText: string
 ) {
-  const cardX = 90;
-  const cardY = 1860;
-  const cardW = 900;
-  const cardH = 340;
-  const cardR = 28;
+  const cardX = 148;
+  const cardY = 1365;
+  const cardW = 784;
+  const cardH = 225;
+  const cardR = 24;
 
   ctx.save();
   ctx.fillStyle = isLight ? "#F3EFE6" : "#18181B";
   ctx.strokeStyle = isLight ? "#1C1917" : "#D4AF37";
-  ctx.lineWidth = 2.5;
+  ctx.lineWidth = 2.2;
   ctx.beginPath();
   ctx.roundRect(cardX, cardY, cardW, cardH, cardR);
   ctx.fill();
@@ -653,7 +664,7 @@ function drawConversionFooter(
     ctx.strokeStyle = "#D6CFC2";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.roundRect(cardX + 8, cardY + 8, cardW - 16, cardH - 16, cardR - 4);
+    ctx.roundRect(cardX + 7, cardY + 7, cardW - 14, cardH - 14, cardR - 4);
     ctx.stroke();
   }
   ctx.restore();
@@ -663,10 +674,10 @@ function drawConversionFooter(
     ctx,
     ctaLine1,
     540,
-    cardY + 75,
-    cardW - 64,
-    24,
-    14,
+    cardY + 46,
+    cardW - 56,
+    21,
+    13,
     MULTI_ALPHABET_SANS,
     "2px",
     isLight ? "#78530D" : "#D4AF37",
@@ -678,8 +689,8 @@ function drawConversionFooter(
   ctx.strokeStyle = isLight ? "rgba(28, 25, 23, 0.16)" : "rgba(212, 175, 55, 0.35)";
   ctx.lineWidth = 1;
   ctx.beginPath();
-  ctx.moveTo(320, cardY + 115);
-  ctx.lineTo(760, cardY + 115);
+  ctx.moveTo(330, cardY + 76);
+  ctx.lineTo(750, cardY + 76);
   ctx.stroke();
   ctx.restore();
 
@@ -688,10 +699,10 @@ function drawConversionFooter(
     ctx,
     ctaLine2,
     540,
-    cardY + 165,
-    cardW - 64,
-    26,
-    15,
+    cardY + 112,
+    cardW - 56,
+    22,
+    14,
     MULTI_ALPHABET_SERIF,
     "0px",
     isLight ? "#1C1917" : "#F4F4F5",
@@ -702,21 +713,21 @@ function drawConversionFooter(
   ctx.save();
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `bold 56px ${MULTI_ALPHABET_SANS}`;
-  ctx.letterSpacing = "8px";
+  ctx.font = `bold 44px ${MULTI_ALPHABET_SANS}`;
+  ctx.letterSpacing = "7px";
   ctx.fillStyle = isLight ? "#1C1917" : "#D4AF37";
-  ctx.fillText("LUMENPAX.ORG", 540, cardY + 240);
+  ctx.fillText("LUMENPAX.ORG", 540, cardY + 164);
 
-  ctx.font = `bold 22px ${MULTI_ALPHABET_SANS}`;
+  ctx.font = `bold 19px ${MULTI_ALPHABET_SANS}`;
   ctx.letterSpacing = "3px";
   ctx.fillStyle = isLight ? "#78530D" : "rgba(212, 175, 55, 0.85)";
-  ctx.fillText("www.lumenpax.org", 540, cardY + 292);
+  ctx.fillText("www.lumenpax.org", 540, cardY + 202);
 
-  // Leyenda de cierre al pie
-  ctx.font = `bold 18px ${MULTI_ALPHABET_SANS}`;
+  // Leyenda de cierre al pie dentro de la zona segura (height - 250 = 1670)
+  ctx.font = `bold 16px ${MULTI_ALPHABET_SANS}`;
   ctx.letterSpacing = "4px";
   ctx.fillStyle = isLight ? "#52525B" : "#71717A";
-  ctx.fillText(footerEndText, 540, height - 110);
+  ctx.fillText(footerEndText, 540, 1626);
   ctx.restore();
 }
 
@@ -866,7 +877,7 @@ export default function DailyStatusModal({
     };
   }, [isOpen, onClose]);
 
-  // Renderizador principal del Canvas (1080 x 2400 px, 9:16 vertical clásico editorial)
+  // Renderizador principal del Canvas (1080 x 1920 px, 9:16 exacto con Safe Zone anti-parallax)
   const drawCanvas = useCallback(async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -874,7 +885,7 @@ export default function DailyStatusModal({
     if (!ctx) return;
 
     const width = 1080;
-    const height = 2400;
+    const height = 1920;
     canvas.width = width;
     canvas.height = height;
 
@@ -977,25 +988,25 @@ export default function DailyStatusModal({
           ctx,
           formatQuotedDevotionalText(quoteText, "«", "»") || "",
           540,
-          810,
-          840,
-          560,
-          50,
-          26,
+          790,
+          780,
+          360,
+          44,
+          24,
           baseLineHeightMultiplier,
           MULTI_ALPHABET_SERIF,
           "normal",
           "italic",
           "#F4F4F5",
-          7
+          6
         );
 
         if (liturgy?.celebrationTitle) {
           ctx.save();
-          ctx.font = `bold 28px ${MULTI_ALPHABET_SERIF}`;
+          ctx.font = `bold 26px ${MULTI_ALPHABET_SERIF}`;
           ctx.fillStyle = "#D4AF37";
           ctx.textAlign = "center";
-          ctx.fillText(liturgy.celebrationTitle, 540, endQuoteY + 45);
+          ctx.fillText(liturgy.celebrationTitle, 540, endQuoteY + 35);
           ctx.restore();
         }
 
@@ -1003,8 +1014,8 @@ export default function DailyStatusModal({
         ctx.strokeStyle = "rgba(212, 175, 55, 0.4)";
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(420, endQuoteY + 95);
-        ctx.lineTo(660, endQuoteY + 95);
+        ctx.moveTo(420, endQuoteY + 72);
+        ctx.lineTo(660, endQuoteY + 72);
         ctx.stroke();
         ctx.restore();
 
@@ -1012,17 +1023,17 @@ export default function DailyStatusModal({
           ctx,
           canvasT.monasticInvite,
           540,
-          endQuoteY + 130,
-          820,
-          180,
-          32,
-          22,
+          endQuoteY + 102,
+          760,
+          120,
+          28,
+          20,
           baseLineHeightMultiplier,
           MULTI_ALPHABET_SERIF,
           "normal",
           "normal",
           "#D4D4D8",
-          3
+          2
         );
       } else {
         drawEditorialBackdrop(ctx, width, height, lightAccent, 430);
@@ -1105,31 +1116,31 @@ export default function DailyStatusModal({
           ctx,
           formatQuotedDevotionalText(quoteText, "“", "”") || "",
           540,
-          790,
-          840,
-          580,
-          52,
-          28,
+          775,
+          780,
+          360,
+          46,
+          25,
           baseLineHeightMultiplier,
           MULTI_ALPHABET_SERIF,
           "600",
           "normal",
           "#1C1917",
-          7
+          6
         );
 
         ctx.save();
         ctx.fillStyle = lightAccent;
-        ctx.fillRect(540 - 45, endQuoteY + 35, 90, 4);
+        ctx.fillRect(540 - 45, endQuoteY + 28, 90, 4);
         ctx.restore();
 
         if (liturgy?.celebrationTitle) {
           ctx.save();
-          ctx.font = `bold 26px ${MULTI_ALPHABET_SANS}`;
+          ctx.font = `bold 24px ${MULTI_ALPHABET_SANS}`;
           ctx.letterSpacing = "2px";
           ctx.fillStyle = lightAccent;
           ctx.textAlign = "center";
-          ctx.fillText(liturgy.celebrationTitle.toUpperCase(), 540, endQuoteY + 75);
+          ctx.fillText(liturgy.celebrationTitle.toUpperCase(), 540, endQuoteY + 62);
           ctx.restore();
         }
 
@@ -1137,17 +1148,17 @@ export default function DailyStatusModal({
           ctx,
           canvasT.luzInvite,
           540,
-          endQuoteY + 115,
-          820,
-          160,
-          30,
-          22,
+          endQuoteY + 95,
+          760,
+          120,
+          28,
+          20,
           baseLineHeightMultiplier,
           MULTI_ALPHABET_SANS,
           "normal",
           "normal",
           "#52525B",
-          3
+          2
         );
       }
     }
@@ -1236,12 +1247,12 @@ export default function DailyStatusModal({
         ctx,
         formatQuotedDevotionalText(jac.latinTitle.toUpperCase(), "«", "»") || "",
         540,
-        750,
-        860,
-        240,
-        64,
-        36,
-        1.35,
+        735,
+        780,
+        180,
+        54,
+        32,
+        1.32,
         MULTI_ALPHABET_SERIF,
         "bold",
         "normal",
@@ -1251,10 +1262,10 @@ export default function DailyStatusModal({
 
       // Autor / Cita canónica en latín
       ctx.save();
-      ctx.font = `italic 28px ${MULTI_ALPHABET_SERIF}`;
+      ctx.font = `italic 26px ${MULTI_ALPHABET_SERIF}`;
       ctx.fillStyle = accentColor;
       ctx.textAlign = "center";
-      ctx.fillText(`— ${jac.author} —`, 540, endLatinY + 35);
+      ctx.fillText(`— ${jac.author} —`, 540, endLatinY + 28);
       ctx.restore();
 
       // Separador central ornamental
@@ -1262,28 +1273,28 @@ export default function DailyStatusModal({
       ctx.strokeStyle = isLight ? "rgba(120, 83, 13, 0.35)" : "rgba(212, 175, 55, 0.4)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(360, endLatinY + 80);
-      ctx.lineTo(490, endLatinY + 80);
-      ctx.moveTo(590, endLatinY + 80);
-      ctx.lineTo(720, endLatinY + 80);
+      ctx.moveTo(360, endLatinY + 62);
+      ctx.lineTo(490, endLatinY + 62);
+      ctx.moveTo(590, endLatinY + 62);
+      ctx.lineTo(720, endLatinY + 62);
       ctx.stroke();
 
       ctx.font = `20px ${MULTI_ALPHABET_SERIF}`;
       ctx.fillStyle = accentColor;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("✦", 540, endLatinY + 80);
+      ctx.fillText("✦", 540, endLatinY + 62);
       ctx.restore();
 
       // Badge: Idioma Local del Usuario
       ctx.save();
       const transBadgeW = 400;
-      const transBadgeH = 38;
+      const transBadgeH = 36;
       ctx.fillStyle = isLight ? "#F3EFE6" : "rgba(255, 255, 255, 0.06)";
       ctx.strokeStyle = isLight ? "#D6CFC2" : "rgba(255, 255, 255, 0.25)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(540 - transBadgeW / 2, endLatinY + 115, transBadgeW, transBadgeH, 19);
+      ctx.roundRect(540 - transBadgeW / 2, endLatinY + 90, transBadgeW, transBadgeH, 18);
       ctx.fill();
       ctx.stroke();
       ctx.restore();
@@ -1292,9 +1303,9 @@ export default function DailyStatusModal({
         ctx,
         `${canvasT.langPrefix}: ${localeDisplayName.toUpperCase()}`,
         540,
-        endLatinY + 115 + transBadgeH / 2,
+        endLatinY + 90 + transBadgeH / 2,
         transBadgeW - 36,
-        18,
+        17,
         13,
         MULTI_ALPHABET_SANS,
         "3px",
@@ -1306,17 +1317,17 @@ export default function DailyStatusModal({
         ctx,
         formatQuotedDevotionalText(localTranslation, "«", "»") || "",
         540,
-        endLatinY + 185,
-        840,
-        480,
-        46,
-        24,
+        endLatinY + 150,
+        780,
+        210,
+        38,
+        22,
         baseLineHeightMultiplier,
         MULTI_ALPHABET_SERIF,
         "normal",
         "italic",
         bodyTextColor,
-        6
+        4
       );
 
       // Frase de meditación
@@ -1324,17 +1335,17 @@ export default function DailyStatusModal({
         ctx,
         canvasT.jacMeditate,
         540,
-        endTransY + 45,
-        820,
-        140,
-        30,
-        22,
+        endTransY + 30,
+        760,
+        95,
+        26,
+        19,
         baseLineHeightMultiplier,
         MULTI_ALPHABET_SERIF,
         "normal",
         "normal",
         mutedTextColor,
-        3
+        2
       );
     }
 
@@ -1387,7 +1398,7 @@ export default function DailyStatusModal({
       ctx.stroke();
       ctx.restore();
 
-      const nextY = 720;
+      const nextY = 690;
       const cleanIntention = normalizeDevotionalText(intention);
       const headingLabel = isLit && cleanIntention ? canvasT.vigilForLabel : canvasT.vigilHomeTitle;
       const mainQuote =
@@ -1400,9 +1411,9 @@ export default function DailyStatusModal({
         headingLabel,
         540,
         nextY,
-        width * 0.82,
-        32,
-        18,
+        width * 0.72,
+        30,
+        17,
         MULTI_ALPHABET_SANS,
         "5px",
         accentColor
@@ -1412,25 +1423,25 @@ export default function DailyStatusModal({
         ctx,
         mainQuote,
         540,
-        nextY + 70,
-        840,
-        480,
-        isLit && intention ? 52 : 48,
-        26,
+        nextY + 60,
+        780,
+        280,
+        isLit && intention ? 44 : 42,
+        24,
         baseLineHeightMultiplier,
         MULTI_ALPHABET_SERIF,
         "normal",
         "italic",
         mainTextColor,
-        6
+        5
       );
 
       ctx.save();
       ctx.strokeStyle = isLight ? "rgba(120, 83, 13, 0.35)" : "rgba(212, 175, 55, 0.4)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(420, endIntentionY + 40);
-      ctx.lineTo(660, endIntentionY + 40);
+      ctx.moveTo(420, endIntentionY + 32);
+      ctx.lineTo(660, endIntentionY + 32);
       ctx.stroke();
       ctx.restore();
 
@@ -1438,25 +1449,25 @@ export default function DailyStatusModal({
         ctx,
         inviteLabel,
         540,
-        endIntentionY + 80,
-        820,
-        160,
-        32,
-        22,
+        endIntentionY + 64,
+        760,
+        115,
+        28,
+        20,
         baseLineHeightMultiplier,
         MULTI_ALPHABET_SERIF,
         "normal",
         "normal",
         mutedTextColor,
-        3
+        2
       );
 
       // Tarjeta destacada invitando a orar en www.lumenpax.org
       ctx.save();
-      const vigilBoxW = 840;
-      const vigilBoxH = 175;
+      const vigilBoxW = 780;
+      const vigilBoxH = 140;
       const vigilBoxX = 540 - vigilBoxW / 2;
-      const vigilBoxY = 1540;
+      const vigilBoxY = 1200;
 
       ctx.fillStyle = isLight ? "#F3EFE6" : "rgba(212, 175, 55, 0.08)";
       ctx.strokeStyle = isLight ? "#D6CFC2" : "rgba(212, 175, 55, 0.38)";
@@ -1471,10 +1482,10 @@ export default function DailyStatusModal({
         ctx,
         canvasT.vigilAccompany,
         540,
-        vigilBoxY + 45,
+        vigilBoxY + 36,
         vigilBoxW - 64,
-        22,
-        14,
+        20,
+        13,
         MULTI_ALPHABET_SANS,
         "4px",
         accentColor
@@ -1483,14 +1494,14 @@ export default function DailyStatusModal({
       ctx.save();
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = `bold 42px ${MULTI_ALPHABET_SANS}`;
+      ctx.font = `bold 36px ${MULTI_ALPHABET_SANS}`;
       ctx.letterSpacing = "2px";
       ctx.fillStyle = mainTextColor;
-      ctx.fillText("www.lumenpax.org", 540, vigilBoxY + 100);
+      ctx.fillText("www.lumenpax.org", 540, vigilBoxY + 80);
 
-      ctx.font = `22px ${MULTI_ALPHABET_SERIF}`;
+      ctx.font = `20px ${MULTI_ALPHABET_SERIF}`;
       ctx.fillStyle = mutedTextColor;
-      ctx.fillText(canvasT.vigilCardSub, 540, vigilBoxY + 145);
+      ctx.fillText(canvasT.vigilCardSub, 540, vigilBoxY + 116);
       ctx.restore();
     }
 
@@ -1558,11 +1569,11 @@ export default function DailyStatusModal({
         ctx,
         canvasT.commQuote,
         540,
-        820,
-        840,
-        460,
-        50,
-        26,
+        795,
+        780,
+        330,
+        44,
+        24,
         baseLineHeightMultiplier,
         MULTI_ALPHABET_SERIF,
         "normal",
@@ -1575,8 +1586,8 @@ export default function DailyStatusModal({
       ctx.strokeStyle = isLight ? "rgba(120, 83, 13, 0.35)" : "rgba(212, 175, 55, 0.4)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(420, endQuoteY + 45);
-      ctx.lineTo(660, endQuoteY + 45);
+      ctx.moveTo(420, endQuoteY + 35);
+      ctx.lineTo(660, endQuoteY + 35);
       ctx.stroke();
       ctx.restore();
 
@@ -1584,17 +1595,17 @@ export default function DailyStatusModal({
         ctx,
         canvasT.commBody,
         540,
-        endQuoteY + 95,
-        820,
-        260,
-        34,
-        22,
+        endQuoteY + 75,
+        760,
+        190,
+        30,
+        20,
         baseLineHeightMultiplier,
         MULTI_ALPHABET_SERIF,
         "normal",
         "normal",
         mutedTextColor,
-        5
+        4
       );
     }
 
@@ -1628,27 +1639,62 @@ export default function DailyStatusModal({
     }
   }, [isOpen, mode, gospelDesign, selectedJaculatoria, drawCanvas]);
 
+  // URL canónica de respaldo OG con invalidación de caché v=3
+  const getDailyOgUrl = useCallback(() => {
+    const todayISO = liturgy?.date || getDeviceLocalIsoDate();
+    const params = new URLSearchParams({
+      locale: resolvedLocale,
+      format: "estado",
+      mode,
+      design: gospelDesign,
+      date: todayISO,
+      download: "1",
+      v: "3",
+    });
+    return `/api/og/descargable?${params.toString()}`;
+  }, [liturgy?.date, resolvedLocale, mode, gospelDesign]);
+
   // Descarga del archivo PNG 9:16
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    try {
-      const dataUrl = canvas.toDataURL("image/png");
-      const todayISO = liturgy?.date || getDeviceLocalIsoDate();
-      const link = document.createElement("a");
-      link.download = `lumenpax-estado-${mode}-${todayISO}.png`;
-      link.href = dataUrl;
-      link.click();
+    setIsGenerating(true);
+    setFeedback(null);
 
-      setFeedback({ type: "success", text: labelCopied });
-      setTimeout(() => setFeedback(null), 4000);
+    try {
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/png")
+      );
+      const todayISO = liturgy?.date || getDeviceLocalIsoDate();
+      const filename = `lumenpax-estado-${mode}-${todayISO}.png`;
+
+      const result = await universalImageDownload({
+        blob: blob || undefined,
+        url: getDailyOgUrl(),
+        filename,
+        title: "LumenPax · Digital Altar",
+        text: canvasT.shareText,
+        preferShareOnMobile: false,
+        locale: resolvedLocale,
+      });
+
+      if (result.ok) {
+        if (result.method !== "aborted") {
+          setFeedback({ type: "success", text: labelCopied });
+        }
+      } else {
+        setFeedback({ type: "error", text: canvasT.errorGen });
+      }
     } catch {
       setFeedback({ type: "error", text: canvasT.errorGen });
+    } finally {
+      setIsGenerating(false);
+      setTimeout(() => setFeedback(null), 4000);
     }
   };
 
-  // Compartir mediante Web Share API
+  // Compartir mediante Web Share API / Universal Image Download
   const handleShare = async () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -1660,27 +1706,28 @@ export default function DailyStatusModal({
       const blob = await new Promise<Blob | null>((resolve) =>
         canvas.toBlob(resolve, "image/png")
       );
-      if (!blob) throw new Error("Error generating image.");
-
       const todayISO = liturgy?.date || getDeviceLocalIsoDate();
-      const file = new File([blob], `lumenpax-estado-${mode}-${todayISO}.png`, {
-        type: "image/png",
+      const filename = `lumenpax-estado-${mode}-${todayISO}.png`;
+
+      const result = await universalImageDownload({
+        blob: blob || undefined,
+        url: getDailyOgUrl(),
+        filename,
+        title: "LumenPax · Digital Altar",
+        text: canvasT.shareText,
+        preferShareOnMobile: true,
+        locale: resolvedLocale,
       });
 
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: "LumenPax · Digital Altar",
-          text: canvasT.shareText,
-        });
-        setFeedback({ type: "success", text: labelCopied });
+      if (result.ok) {
+        if (result.method !== "aborted") {
+          setFeedback({ type: "success", text: labelCopied });
+        }
       } else {
-        handleDownload();
+        setFeedback({ type: "error", text: canvasT.errorGen });
       }
-    } catch (err) {
-      if (err instanceof Error && err.name !== "AbortError") {
-        handleDownload();
-      }
+    } catch {
+      setFeedback({ type: "error", text: canvasT.errorGen });
     } finally {
       setIsGenerating(false);
       setTimeout(() => setFeedback(null), 4000);
@@ -1924,13 +1971,13 @@ export default function DailyStatusModal({
           )}
         </div>
 
-        {/* Previsualización en pantalla del Canvas (1080x2400) */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 pt-2 pb-24 sm:pb-4 flex flex-col items-center min-h-[260px]">
+        {/* Previsualización en pantalla del Estado del Día */}
+        <div className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 py-2 flex flex-col items-center justify-center min-h-0">
           <canvas
             ref={canvasRef}
             width={1080}
-            height={2400}
-            className={`w-auto max-h-[44dvh] sm:max-h-[48dvh] max-w-[86%] aspect-[9/20] rounded-xl shadow-2xl border border-[#D6CFC2] dark:border-[#D4AF37]/35 mx-auto my-auto object-contain block transition-all ${
+            height={1920}
+            className={`max-h-[54dvh] w-auto max-w-[82vw] object-contain mx-auto rounded-xl border border-[#D4AF37]/40 shadow-2xl my-auto block transition-all ${
               gospelDesign === "luz" ? "bg-[#FDFBF7]" : "bg-[#121214]"
             }`}
           />
@@ -1951,11 +1998,12 @@ export default function DailyStatusModal({
         )}
 
         {/* Botones inferiores de acción centrados */}
-        <div className="p-4 sm:p-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/70 dark:bg-[#18181B] flex flex-col sm:flex-row items-center justify-center gap-2.5 shrink-0">
+        <div className="p-4 sm:p-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] border-t border-[#D6CFC2] dark:border-zinc-800 bg-[#F3EFE6]/70 dark:bg-[#18181B] flex flex-row items-center justify-center gap-2.5 shrink-0">
           <button
             type="button"
             onClick={handleDownload}
-            className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-[#F3EFE6] hover:bg-[#E7E0D2] text-[#78530D] border border-[#78530D]/40 dark:bg-[#27272A] dark:hover:bg-[#323236] dark:text-[#E5C158] dark:border-[#D4AF37]/40 font-semibold text-xs uppercase tracking-wider transition-all active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-xs lining-nums tabular-nums"
+            disabled={isGenerating}
+            className="flex-1 py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#121214] font-semibold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm lining-nums tabular-nums"
           >
             <Download size={16} className="shrink-0" />
             <span>{labelDownload}</span>
@@ -1965,7 +2013,7 @@ export default function DailyStatusModal({
             type="button"
             onClick={handleShare}
             disabled={isGenerating}
-            className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#111113] font-semibold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+            className="flex-1 py-3 px-4 rounded-xl bg-[#D4AF37] hover:bg-[#C29B27] text-[#121214] font-semibold text-xs uppercase tracking-wider transition-all active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 cursor-pointer shadow-sm lining-nums tabular-nums"
           >
             <Share2 size={16} className="shrink-0" />
             <span>{labelShare}</span>

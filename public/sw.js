@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumenpax-v3.6-webkit-certified';
+const CACHE_NAME = 'lumenpax-v3.8-og-calibrated';
 const SACRED_ART_CACHE = 'lumenpax-sacred-art-cache';
 
 const STATIC_PRECACHE = [

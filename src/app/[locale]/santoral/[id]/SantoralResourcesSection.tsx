@@ -53,9 +53,9 @@ export default function SantoralResourcesSection({
     }
   };
 
-  const estampaUrl = `/api/og/descargable?id=${encodedId}&locale=${locale}&format=estampa&download=1`;
-  const wallpaperUrl = `/api/og/descargable?id=${encodedId}&locale=${locale}&format=wallpaper&download=1`;
-  const hdWallpaperUrl = `/api/og/descargable?id=${encodedId}&locale=${locale}&format=hd_wallpaper&isCustodian=true&download=1`;
+  const estampaUrl = `/api/og/descargable?id=${encodedId}&slug=${encodedId}&locale=${locale}&format=estampa&download=1&v=3`;
+  const wallpaperUrl = `/api/og/descargable?id=${encodedId}&slug=${encodedId}&locale=${locale}&format=wallpaper&download=1&v=3`;
+  const hdWallpaperUrl = `/api/og/descargable?id=${encodedId}&slug=${encodedId}&locale=${locale}&format=hd_wallpaper&isCustodian=true&download=1&v=3`;
 
   return (
     <section className="pt-2 space-y-4">
@@ -66,7 +66,7 @@ export default function SantoralResourcesSection({
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {/* Estampa Devocional (2:3 — 1200x1800px) */}
+          {/* Estampa Devocional (2:3 — 1080x1620px) */}
           <a
             href={estampaUrl}
             target="_blank"
@@ -85,7 +85,7 @@ export default function SantoralResourcesSection({
             <Crown size={16} className="text-[#78530D] dark:text-[#D4AF37] group-hover:scale-110 transition-transform shrink-0" />
             <div className="flex flex-col items-center">
               <span>{dict?.download_stamp || "↓ Estampa Devocional"}</span>
-              <span className="text-xs text-[#3F3F46] dark:text-[#E4E4E7] font-mono normal-case">2:3 • 1200×1800px</span>
+              <span className="text-xs text-[#3F3F46] dark:text-[#E4E4E7] font-mono normal-case">2:3 • 1080×1620px</span>
             </div>
           </a>
 
@@ -124,7 +124,7 @@ export default function SantoralResourcesSection({
         </div>
 
         <div className="max-w-md mx-auto">
-          {/* Fondo Móvil Alta Definición (1080x2400px - 300px superiores despejados) */}
+          {/* Fondo Móvil Alta Definición (1080x1920px - Zona segura anti-parallax y reloj despejado) */}
           <a
             href={hdWallpaperUrl}
             target="_blank"
@@ -144,7 +144,7 @@ export default function SantoralResourcesSection({
             <div className="flex flex-col items-center">
               <span>{dict?.lockscreen_hd || "Fondo Lockscreen HD"}</span>
               <span className="text-xs text-[#3F3F46] dark:text-[#E4E4E7] font-mono normal-case">
-                {dict?.lockscreen_hd_desc || "1080×2400px • Reloj despejado"}
+                {(dict?.lockscreen_hd_desc || "1080×1920px • Reloj despejado").replace(/1080[x×]2400/gi, '1080×1920')}
               </span>
             </div>
           </a>

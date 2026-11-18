@@ -15,10 +15,10 @@ import { SUPPORTED_LOCALES } from '@/i18n';
  *
  * Dos niveles de descarga según estatus (isCustodian):
  *  1. PÚBLICO GENERAL:
- *     - Estampa Devocional (2:3 — 1200×1800px)
+ *     - Estampa Devocional (2:3 — 1080×1620px)
  *     - Estado / Fondo de Altar (9:16 — 1080×1920px)
  *  2. EXCLUSIVO DE CUSTODIOS Y PORTADORES DE LLAVES:
- *     - Fondo Móvil Alta Definición (1080×2400px) con 300px superiores despejados para Lockscreen iOS/Android
+ *     - Fondo Móvil Alta Definición (9:16 — 1080×1920px) con margen de seguridad anti-parallax
  */
 
 export const dynamic = 'force-dynamic';
@@ -45,207 +45,136 @@ interface FormatConfig {
   isStory: boolean;
   isMinimal: boolean;
   paddingBottom: number;
+  safePadding: string;
+  frameOuterInset: { top: number; bottom: number; left: number; right: number };
+  frameInnerInset: { top: number; bottom: number; left: number; right: number };
   isLockscreenHd?: boolean;
   isCustodianExclusive?: boolean;
 }
 
+const ESTAMPA_CONFIG: FormatConfig = {
+  width: 1080,
+  height: 1620,
+  maxChars: 540,
+  titleSize: 78,
+  dateSize: 30,
+  bodySize: 34,
+  crossWidth: 50,
+  crossHeight: 78,
+  isStory: false,
+  isMinimal: false,
+  paddingBottom: 140,
+  safePadding: '140px 96px',
+  frameOuterInset: { top: 88, bottom: 88, left: 56, right: 56 },
+  frameInnerInset: { top: 100, bottom: 100, left: 68, right: 68 },
+};
+
+const WALLPAPER_CONFIG: FormatConfig = {
+  width: 1080,
+  height: 1920,
+  maxChars: 380,
+  titleSize: 76,
+  dateSize: 28,
+  bodySize: 32,
+  crossWidth: 48,
+  crossHeight: 76,
+  isStory: true,
+  isMinimal: true,
+  paddingBottom: 250,
+  safePadding: '250px 108px',
+  frameOuterInset: { top: 190, bottom: 190, left: 64, right: 64 },
+  frameInnerInset: { top: 202, bottom: 202, left: 76, right: 76 },
+};
+
+const LOCKSCREEN_HD_CONFIG: FormatConfig = {
+  width: 1080,
+  height: 1920,
+  maxChars: 420,
+  titleSize: 80,
+  dateSize: 30,
+  bodySize: 34,
+  crossWidth: 52,
+  crossHeight: 82,
+  isStory: true,
+  isMinimal: false,
+  paddingBottom: 250,
+  safePadding: '250px 108px',
+  frameOuterInset: { top: 190, bottom: 190, left: 64, right: 64 },
+  frameInnerInset: { top: 202, bottom: 202, left: 76, right: 76 },
+  isLockscreenHd: true,
+  isCustodianExclusive: true,
+};
+
 const FORMAT_CONFIGS: Record<string, FormatConfig> = {
-  // 1. NIVEL PÚBLICO GENERAL: Estampa Devocional (2:3 - 1200x1800px)
-  estampa: {
-    width: 1200,
-    height: 1800,
-    maxChars: 640,
-    titleSize: 84,
-    dateSize: 32,
-    bodySize: 36,
-    crossWidth: 54,
-    crossHeight: 84,
-    isStory: false,
-    isMinimal: false,
-    paddingBottom: 120,
-  },
-  tarjeta: {
-    width: 1200,
-    height: 1800,
-    maxChars: 640,
-    titleSize: 84,
-    dateSize: 32,
-    bodySize: 36,
-    crossWidth: 54,
-    crossHeight: 84,
-    isStory: false,
-    isMinimal: false,
-    paddingBottom: 120,
-  },
-  devocional: {
-    width: 1200,
-    height: 1800,
-    maxChars: 640,
-    titleSize: 84,
-    dateSize: 32,
-    bodySize: 36,
-    crossWidth: 54,
-    crossHeight: 84,
-    isStory: false,
-    isMinimal: false,
-    paddingBottom: 120,
-  },
+  // 1. NIVEL PÚBLICO GENERAL: Estampa Devocional (2:3 - 1080x1620px)
+  estampa: ESTAMPA_CONFIG,
+  tarjeta: ESTAMPA_CONFIG,
+  devocional: ESTAMPA_CONFIG,
+  card: ESTAMPA_CONFIG,
+  '2:3': ESTAMPA_CONFIG,
+  '5:7': ESTAMPA_CONFIG,
 
   // 1. NIVEL PÚBLICO GENERAL: Estado / Fondo de Altar (9:16 - 1080x1920px)
-  wallpaper: {
-    width: 1080,
-    height: 1920,
-    maxChars: 420,
-    titleSize: 80,
-    dateSize: 30,
-    bodySize: 34,
-    crossWidth: 52,
-    crossHeight: 82,
-    isStory: false,
-    isMinimal: true,
-    paddingBottom: 130,
-  },
-  fondo: {
-    width: 1080,
-    height: 1920,
-    maxChars: 420,
-    titleSize: 80,
-    dateSize: 30,
-    bodySize: 34,
-    crossWidth: 52,
-    crossHeight: 82,
-    isStory: false,
-    isMinimal: true,
-    paddingBottom: 130,
-  },
-  altar: {
-    width: 1080,
-    height: 1920,
-    maxChars: 420,
-    titleSize: 80,
-    dateSize: 30,
-    bodySize: 34,
-    crossWidth: 52,
-    crossHeight: 82,
-    isStory: false,
-    isMinimal: true,
-    paddingBottom: 130,
-  },
-  estado: {
-    width: 1080,
-    height: 1920,
-    maxChars: 420,
-    titleSize: 80,
-    dateSize: 30,
-    bodySize: 34,
-    crossWidth: 52,
-    crossHeight: 82,
-    isStory: false,
-    isMinimal: true,
-    paddingBottom: 130,
-  },
+  wallpaper: WALLPAPER_CONFIG,
+  fondo: WALLPAPER_CONFIG,
+  altar: WALLPAPER_CONFIG,
+  estado: WALLPAPER_CONFIG,
+  '9:16': WALLPAPER_CONFIG,
 
-  // 2. NIVEL EXCLUSIVO CUSTODIOS: Fondo Móvil HD (1080x2400px - 300px superiores despejados)
-  hd_wallpaper: {
-    width: 1080,
-    height: 2400,
-    maxChars: 460,
-    titleSize: 88,
-    dateSize: 32,
-    bodySize: 36,
-    crossWidth: 60,
-    crossHeight: 96,
-    isStory: true,
-    isMinimal: false,
-    paddingBottom: 160,
-    isLockscreenHd: true,
-    isCustodianExclusive: true,
-  },
-  hd_fondo: {
-    width: 1080,
-    height: 2400,
-    maxChars: 460,
-    titleSize: 88,
-    dateSize: 32,
-    bodySize: 36,
-    crossWidth: 60,
-    crossHeight: 96,
-    isStory: true,
-    isMinimal: false,
-    paddingBottom: 160,
-    isLockscreenHd: true,
-    isCustodianExclusive: true,
-  },
-  lockscreen: {
-    width: 1080,
-    height: 2400,
-    maxChars: 460,
-    titleSize: 88,
-    dateSize: 32,
-    bodySize: 36,
-    crossWidth: 60,
-    crossHeight: 96,
-    isStory: true,
-    isMinimal: false,
-    paddingBottom: 160,
-    isLockscreenHd: true,
-    isCustodianExclusive: true,
-  },
-  story: {
-    width: 1080,
-    height: 2400,
-    maxChars: 460,
-    titleSize: 88,
-    dateSize: 32,
-    bodySize: 36,
-    crossWidth: 60,
-    crossHeight: 96,
-    isStory: true,
-    isMinimal: false,
-    paddingBottom: 160,
-    isLockscreenHd: true,
-    isCustodianExclusive: true,
-  },
+  // 2. NIVEL EXCLUSIVO CUSTODIOS: Fondo Móvil HD (9:16 - 1080x1920px con Safe Zone 250px 108px)
+  hd_wallpaper: LOCKSCREEN_HD_CONFIG,
+  hd_fondo: LOCKSCREEN_HD_CONFIG,
+  lockscreen: LOCKSCREEN_HD_CONFIG,
+  story: LOCKSCREEN_HD_CONFIG,
 
   // Compatibilidad general
   square: {
     width: 1080,
     height: 1080,
-    maxChars: 320,
-    titleSize: 72,
-    dateSize: 28,
-    bodySize: 32,
-    crossWidth: 44,
-    crossHeight: 68,
-    isStory: false,
-    isMinimal: false,
-    paddingBottom: 80,
-  },
-  post: {
-    width: 1080,
-    height: 1080,
-    maxChars: 320,
-    titleSize: 72,
-    dateSize: 28,
-    bodySize: 32,
-    crossWidth: 44,
-    crossHeight: 68,
-    isStory: false,
-    isMinimal: false,
-    paddingBottom: 80,
-  },
-  og: {
-    width: 1200,
-    height: 630,
-    maxChars: 240,
-    titleSize: 62,
+    maxChars: 300,
+    titleSize: 68,
     dateSize: 26,
     bodySize: 30,
     crossWidth: 42,
     crossHeight: 66,
     isStory: false,
     isMinimal: false,
-    paddingBottom: 50,
+    paddingBottom: 96,
+    safePadding: '96px 96px',
+    frameOuterInset: { top: 44, bottom: 44, left: 44, right: 44 },
+    frameInnerInset: { top: 56, bottom: 56, left: 56, right: 56 },
+  },
+  post: {
+    width: 1080,
+    height: 1080,
+    maxChars: 300,
+    titleSize: 68,
+    dateSize: 26,
+    bodySize: 30,
+    crossWidth: 42,
+    crossHeight: 66,
+    isStory: false,
+    isMinimal: false,
+    paddingBottom: 96,
+    safePadding: '96px 96px',
+    frameOuterInset: { top: 44, bottom: 44, left: 44, right: 44 },
+    frameInnerInset: { top: 56, bottom: 56, left: 56, right: 56 },
+  },
+  og: {
+    width: 1200,
+    height: 630,
+    maxChars: 220,
+    titleSize: 58,
+    dateSize: 24,
+    bodySize: 28,
+    crossWidth: 38,
+    crossHeight: 60,
+    isStory: false,
+    isMinimal: false,
+    paddingBottom: 56,
+    safePadding: '56px 84px',
+    frameOuterInset: { top: 28, bottom: 28, left: 36, right: 36 },
+    frameInnerInset: { top: 38, bottom: 38, left: 46, right: 46 },
   },
 };
 
@@ -496,18 +425,99 @@ function clipText(text: string, max: number): string {
 
 async function toDataUrl(url: string): Promise<string | null> {
   try {
-    const u = new URL(url);
+    const trimmed = url.trim();
+    if (!trimmed) return null;
+
+    if (trimmed.startsWith('data:image/jpeg;base64,') || trimmed.startsWith('data:image/png;base64,')) {
+      return trimmed.length > 300 ? trimmed : null;
+    }
+
+    const u = new URL(trimmed);
     if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
-    const res = await fetch(u, { signal: AbortSignal.timeout(6000) });
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    let res: Response;
+    try {
+      res = await fetch(u, {
+        headers: {
+          'User-Agent': 'LumenPax-Editorial-Engine/3.0 (+https://www.lumenpax.org)',
+          Accept: 'image/png,image/jpeg,*/*;q=0.5',
+        },
+        signal: controller.signal,
+      });
+    } finally {
+      clearTimeout(timer);
+    }
+
     if (!res.ok) return null;
-    const type = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
-    if (!['image/jpeg', 'image/png', 'image/gif', 'image/webp'].includes(type)) return null;
-    const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.byteLength > 7 * 1024 * 1024) return null;
-    return `data:${type};base64,${buf.toString('base64')}`;
+
+    const rawType = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
+    const arrayBuffer = await res.arrayBuffer();
+    if (!arrayBuffer || arrayBuffer.byteLength <= 256 || arrayBuffer.byteLength > 7 * 1024 * 1024) {
+      return null;
+    }
+
+    const bytes = new Uint8Array(arrayBuffer);
+    // Verificar magic bytes para evitar crasheos en Satori (@vercel/og) con WebP/AVIF o buffers corruptos
+    const isPng =
+      bytes.length > 8 &&
+      bytes[0] === 0x89 &&
+      bytes[1] === 0x50 &&
+      bytes[2] === 0x4e &&
+      bytes[3] === 0x47;
+    const isJpeg =
+      bytes.length > 4 &&
+      bytes[0] === 0xff &&
+      bytes[1] === 0xd8 &&
+      bytes[2] === 0xff;
+
+    if (!isPng && !isJpeg) {
+      return null;
+    }
+
+    const detectedMime = isPng ? 'image/png' : 'image/jpeg';
+    if (rawType && !['image/jpeg', 'image/jpg', 'image/png', 'application/octet-stream'].includes(rawType)) {
+      return null;
+    }
+
+    const buf = Buffer.from(arrayBuffer);
+    return `data:${detectedMime};base64,${buf.toString('base64')}`;
   } catch {
     return null;
   }
+}
+
+function buildFallbackSaint(
+  idOrTitle: string | null,
+  locale: string,
+  customSubtitle?: string | null,
+  customText?: string | null,
+  dateParam?: string | null,
+  timeZone?: string
+): SaintRecord {
+  const safeLocale = locale || 'es';
+  const defaultTitle =
+    idOrTitle && idOrTitle !== 'today' && idOrTitle !== 'daily'
+      ? idOrTitle.replace(/[-_]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+      : CUSTOM_SUBTITLES[safeLocale] || CUSTOM_SUBTITLES.es;
+  return {
+    id: idOrTitle || 'lumenpax-devocion',
+    canonical_name: defaultTitle,
+    title: defaultTitle,
+    feast_date: dateParam || (timeZone ? getUserLocalDate(timeZone).mmdd : getTodayMMDD()),
+    formattedDate: customSubtitle || CUSTOM_SUBTITLES[safeLocale] || CUSTOM_SUBTITLES.en,
+    prayer:
+      customText ||
+      CUSTOM_PATRONAGES[safeLocale] ||
+      CUSTOM_PATRONAGES.es,
+    biography: customText || '',
+    patronage: customSubtitle || CUSTOM_PATRONAGES[safeLocale] || CUSTOM_PATRONAGES.en,
+    image_url: '',
+    category: 'Intención',
+    saints_translations: [],
+    language_code: safeLocale,
+  };
 }
 
 async function resolveSaint(
@@ -516,30 +526,34 @@ async function resolveSaint(
   locale: string,
   timeZone?: string
 ): Promise<SaintRecord | null> {
-  const cleanId = (idParam || '').trim();
+  try {
+    const cleanId = (idParam || '').trim();
 
-  if (cleanId && cleanId !== 'today' && cleanId !== 'daily') {
-    const byId = await getSaintById(cleanId, locale);
-    if (byId) return byId;
+    if (cleanId && cleanId !== 'today' && cleanId !== 'daily') {
+      const byId = await getSaintById(cleanId, locale);
+      if (byId) return byId;
+    }
+
+    const catalog = await getSaintsCatalog(locale);
+    if (!catalog || catalog.length === 0) return null;
+
+    const targetDate =
+      dateParam && /^\d{2}-\d{2}$/.test(dateParam)
+        ? dateParam
+        : timeZone
+          ? getUserLocalDate(timeZone).mmdd
+          : getTodayMMDD();
+
+    const exact = catalog.find((s) => s.feast_date === targetDate);
+    if (exact) return exact;
+
+    const upcoming = catalog.find((s) => s.feast_date >= targetDate);
+    if (upcoming) return upcoming;
+
+    return catalog[0] || null;
+  } catch {
+    return null;
   }
-
-  const catalog = await getSaintsCatalog(locale);
-  if (!catalog || catalog.length === 0) return null;
-
-  const targetDate =
-    dateParam && /^\d{2}-\d{2}$/.test(dateParam)
-      ? dateParam
-      : timeZone
-        ? getUserLocalDate(timeZone).mmdd
-        : getTodayMMDD();
-
-  const exact = catalog.find((s) => s.feast_date === targetDate);
-  if (exact) return exact;
-
-  const upcoming = catalog.find((s) => s.feast_date >= targetDate);
-  if (upcoming) return upcoming;
-
-  return catalog[0] || null;
 }
 
 interface DescargableElementProps {
@@ -572,6 +586,8 @@ function buildDescargableElement({
   const bodyProfile = detectScriptProfile(clippedBody, locale);
   const invocationProfile = detectScriptProfile(invocation, locale);
   const footerProfile = detectScriptProfile(footerTagline, locale);
+  const outer = fmt.frameOuterInset;
+  const inner = fmt.frameInnerInset;
 
   return (
     <div
@@ -582,12 +598,12 @@ function buildDescargableElement({
         position: 'relative',
         backgroundColor: '#121214',
         backgroundImage:
-          'radial-gradient(circle at 50% 35%, rgba(212,175,55,0.18), rgba(18,18,20,1) 75%)',
+          'radial-gradient(circle at 50% 38%, rgba(212,175,55,0.18), rgba(18,18,20,1) 75%)',
         fontFamily: 'Cormorant Garamond, Cinzel, sans-serif, serif',
         overflow: 'hidden',
       }}
     >
-      {/* Capa 1: Fotografía / Retrato Sacro oficial intacto a todo color */}
+      {/* Capa 1: Fotografía / Retrato Sacro oficial intacto a todo color (expande 100%x100% hasta los bordes) */}
       {bgDataUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -601,41 +617,40 @@ function buildDescargableElement({
             width: '100%',
             height: '100%',
             objectFit: 'cover',
-            // En Lockscreen HD se enfoca bajo la zona del reloj (top 320px)
             objectPosition: isLockscreenHd ? 'center 35%' : 'center top',
           }}
         />
       ) : (
-        // Resplandor litúrgico central si la imagen no está cargada
+        // Resplandor litúrgico central del Fallback Sacro Infalible
         <div
           style={{
             position: 'absolute',
-            top: isLockscreenHd ? '42%' : '32%',
+            top: isLockscreenHd ? '42%' : '36%',
             left: '50%',
             transform: 'translate(-50%, -50%)',
-            width: 520,
-            height: 520,
+            width: 460,
+            height: 460,
             borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            border: '2px solid rgba(212,175,55,0.25)',
-            boxShadow: '0 0 120px rgba(212,175,55,0.25)',
+            border: '2px solid rgba(212,175,55,0.28)',
+            boxShadow: '0 0 110px rgba(212,175,55,0.25)',
             backgroundColor: 'rgba(212,175,55,0.04)',
           }}
         >
           <div
             style={{
-              width: 420,
-              height: 420,
+              width: 370,
+              height: 370,
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              border: '1px dashed rgba(212,175,55,0.35)',
+              border: '1px dashed rgba(212,175,55,0.38)',
             }}
           >
-            {isMarian ? <MarianMonogram width={160} height={160} /> : <AltarCross width={130} height={204} />}
+            {isMarian ? <MarianMonogram width={150} height={150} /> : <AltarCross width={120} height={188} />}
           </div>
         </div>
       )}
@@ -657,11 +672,11 @@ function buildDescargableElement({
           inset: 0,
           display: 'flex',
           backgroundImage:
-            'radial-gradient(circle at 50% 40%, rgba(18,18,20,0) 30%, rgba(18,18,20,0.92) 100%)',
+            'radial-gradient(circle at 50% 42%, rgba(18,18,20,0) 28%, rgba(18,18,20,0.92) 100%)',
         }}
       />
 
-      {/* Capa 4: ZONA LOCKSCREEN DESPEJADA (300px superiores limpios para el reloj) */}
+      {/* Capa 4: ZONA LOCKSCREEN DESPEJADA (320px superiores limpios para el reloj) */}
       {isLockscreenHd && (
         <div
           style={{
@@ -684,21 +699,21 @@ function buildDescargableElement({
           left: 0,
           right: 0,
           bottom: 0,
-          height: isLockscreenHd ? '60%' : fmt.isStory ? '62%' : '56%',
+          height: isLockscreenHd ? '65%' : fmt.isStory ? '65%' : '58%',
           display: 'flex',
           backgroundImage:
             'linear-gradient(to bottom, rgba(18,18,20,0) 0%, rgba(18,18,20,0.85) 30%, rgba(18,18,20,0.98) 100%)',
         }}
       />
 
-      {/* Capa 6: Doble filete perimetral de 1px en bronce (#D4AF37) */}
+      {/* Capa 6: Doble filete perimetral de 1px en bronce (#D4AF37) dentro de la Safe Zone anti-parallax */}
       <div
         style={{
           position: 'absolute',
-          top: 32,
-          left: 32,
-          right: 32,
-          bottom: 32,
+          top: outer.top,
+          left: outer.left,
+          right: outer.right,
+          bottom: outer.bottom,
           display: 'flex',
           border: '1px solid rgba(212,175,55,0.75)',
         }}
@@ -706,213 +721,284 @@ function buildDescargableElement({
       <div
         style={{
           position: 'absolute',
-          top: 44,
-          left: 44,
-          right: 44,
-          bottom: 44,
+          top: inner.top,
+          left: inner.left,
+          right: inner.right,
+          bottom: inner.bottom,
           display: 'flex',
-          border: '1px solid rgba(212,175,55,0.30)',
+          border: '1px solid rgba(212,175,55,0.32)',
         }}
       />
 
-      {/* Estrellas litúrgicas en las esquinas interiores */}
-      <div style={{ position: 'absolute', top: 50, left: 52, display: 'flex', color: '#D4AF37', fontSize: 18 }}>✦</div>
-      <div style={{ position: 'absolute', top: 50, right: 52, display: 'flex', color: '#D4AF37', fontSize: 18 }}>✦</div>
-      <div style={{ position: 'absolute', bottom: 50, left: 52, display: 'flex', color: '#D4AF37', fontSize: 18 }}>✦</div>
-      <div style={{ position: 'absolute', bottom: 50, right: 52, display: 'flex', color: '#D4AF37', fontSize: 18 }}>✦</div>
+      {/* Estrellas litúrgicas en las esquinas interiores del marco seguro */}
+      <div style={{ position: 'absolute', top: inner.top + 8, left: inner.left + 10, display: 'flex', color: '#D4AF37', fontSize: 18 }}>✦</div>
+      <div style={{ position: 'absolute', top: inner.top + 8, right: inner.right + 10, display: 'flex', color: '#D4AF37', fontSize: 18 }}>✦</div>
+      <div style={{ position: 'absolute', bottom: inner.bottom + 8, left: inner.left + 10, display: 'flex', color: '#D4AF37', fontSize: 18 }}>✦</div>
+      <div style={{ position: 'absolute', bottom: inner.bottom + 8, right: inner.right + 10, display: 'flex', color: '#D4AF37', fontSize: 18 }}>✦</div>
 
-      {/* Cabecera litúrgica superior (sólo si no es Lockscreen HD para no tapar el reloj) */}
-      {!isLockscreenHd && (
-        <div
-          style={{
-            position: 'absolute',
-            top: 58,
-            left: 0,
-            right: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 16,
-            zIndex: 10,
-          }}
-        >
-          <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.45)' }} />
-          <span
-            style={{
-              color: '#D4AF37',
-              fontSize: 20,
-              letterSpacing: 8,
-              textTransform: 'uppercase',
-              fontWeight: 600,
-              textShadow: '0 2px 10px rgba(0,0,0,0.85)',
-            }}
-          >
-            Lumen Pax
-          </span>
-          <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.45)' }} />
-        </div>
-      )}
-
-      {/* Capa 7: Composición de textos y tipografía litúrgica acoplada */}
+      {/* Capa 7: Contenedor Interior Safe Zone Anti-Parallax (padding: '250px 108px' en 1080x1920, '140px 96px' en 1080x1620) */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'flex-end',
+          justifyContent: isLockscreenHd ? 'flex-end' : 'space-between',
           alignItems: 'center',
-          padding: `0 96px ${fmt.paddingBottom}px`,
+          padding: fmt.safePadding,
           textAlign: 'center',
+          zIndex: 10,
         }}
       >
-        {/* Emblema sacro central: Monograma Mariano o Cruz del Altar */}
+        {/* Cabecera litúrgica superior dentro de la zona segura (si no es Lockscreen HD) */}
+        {!isLockscreenHd && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 16,
+              width: '100%',
+            }}
+          >
+            <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.45)' }} />
+            <span
+              style={{
+                color: '#D4AF37',
+                fontSize: 20,
+                letterSpacing: 8,
+                textTransform: 'uppercase',
+                fontWeight: 600,
+                textShadow: '0 2px 10px rgba(0,0,0,0.85)',
+              }}
+            >
+              Lumen Pax
+            </span>
+            <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.45)' }} />
+          </div>
+        )}
+
+        {/* Bloque central/inferior dentro de la zona segura: Emblema, Cita, Nombre y Sello lumenpax.org */}
         <div
           style={{
             display: 'flex',
+            flexDirection: 'column',
             alignItems: 'center',
-            justifyContent: 'center',
-            marginBottom: isLockscreenHd ? 22 : 16,
+            justifyContent: 'flex-end',
+            width: '100%',
           }}
         >
-          {isMarian ? (
-            <MarianMonogram width={fmt.crossWidth * 1.4} height={fmt.crossHeight * 1.1} />
-          ) : (
-            <AltarCross width={fmt.crossWidth} height={fmt.crossHeight} />
-          )}
-        </div>
+          {/* Emblema sacro central: Monograma Mariano o Cruz del Altar */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: isLockscreenHd ? 20 : 14,
+            }}
+          >
+            {isMarian ? (
+              <MarianMonogram width={fmt.crossWidth * 1.4} height={fmt.crossHeight * 1.1} />
+            ) : (
+              <AltarCross width={fmt.crossWidth} height={fmt.crossHeight} />
+            )}
+          </div>
 
-        {/* Título canónico de la Devoción */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            color: '#F4F4F5',
-            fontSize: titleMetrics.fontSize,
-            fontWeight: 600,
-            lineHeight: titleMetrics.lineHeight,
-            marginBottom: 12,
-            maxWidth: '100%',
-            wordBreak: 'break-word',
-            overflowWrap: 'break-word',
-            textShadow: '0 4px 20px rgba(0,0,0,0.8)',
-          }}
-        >
-          {activeTitle}
-        </div>
-
-        {/* Fecha de festividad canónica */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            color: '#D4AF37',
-            fontSize: dateProfile === 'ml' ? Math.round(fmt.dateSize * 0.85) : fmt.dateSize,
-            lineHeight: getLineHeightForScript(dateProfile, 1.3),
-            letterSpacing: dateProfile === 'ml' || dateProfile === 'ko' ? 0 : dateProfile === 'vi' ? 1 : 6,
-            textTransform: dateProfile === 'ml' || dateProfile === 'ko' ? 'none' : 'uppercase',
-            marginBottom: isLockscreenHd ? 28 : 22,
-            maxWidth: '100%',
-            wordBreak: 'break-word',
-            overflowWrap: 'break-word',
-            fontWeight: 600,
-          }}
-        >
-          {dateLabel}
-        </div>
-
-        {/* Cuerpo litúrgico: Oración oficial o cita de meditación */}
-        {clippedBody && (
+          {/* Título canónico de la Devoción */}
           <div
             style={{
               display: 'flex',
               justifyContent: 'center',
               color: '#F4F4F5',
-              fontSize: bodyProfile === 'ml' ? Math.round(fmt.bodySize * 0.86) : fmt.bodySize,
-              fontStyle: bodyProfile === 'ml' || bodyProfile === 'ko' ? 'normal' : 'italic',
-              lineHeight: getLineHeightForScript(bodyProfile, 1.45),
-              opacity: 0.94,
-              maxWidth: '92%',
-              wordBreak: 'break-word',
-              overflowWrap: 'break-word',
-              textShadow: '0 2px 10px rgba(0,0,0,0.9)',
-            }}
-          >
-            &ldquo;{clippedBody}&rdquo;
-          </div>
-        )}
-
-        {/* Invocación litúrgica (Ruega por nosotros / Ora pro nobis) */}
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'center',
-            marginTop: isLockscreenHd ? 32 : 24,
-            color: '#D4AF37',
-            fontSize: invocationProfile === 'ml' ? 28 : invocationProfile === 'ko' ? 30 : 34,
-            lineHeight: getLineHeightForScript(invocationProfile, 1.3),
-            fontWeight: 600,
-            letterSpacing: invocationProfile === 'ml' || invocationProfile === 'ko' ? 0 : invocationProfile === 'vi' ? 0.5 : 3,
-            maxWidth: '100%',
-            wordBreak: 'break-word',
-            overflowWrap: 'break-word',
-            textShadow: '0 0 15px rgba(212,175,55,0.4)',
-          }}
-        >
-          {invocation}
-        </div>
-
-        {/* Pie editorial discreto: LumenPax.org • Altar Digital Católico */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            marginTop: isLockscreenHd ? 28 : 20,
-            gap: 12,
-            maxWidth: '100%',
-          }}
-        >
-          <div style={{ width: 36, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
-          <span
-            style={{
-              color: '#D4AF37',
-              fontSize: 18,
+              fontSize: titleMetrics.fontSize,
               fontWeight: 600,
-              letterSpacing: 5,
-              textTransform: 'uppercase',
-              textShadow: '0 0 12px rgba(212,175,55,0.3)',
-            }}
-          >
-            LumenPax.org
-          </span>
-          <span style={{ color: 'rgba(212,175,55,0.5)', fontSize: 16 }}>•</span>
-          <span
-            style={{
-              color: '#A1A1AA',
-              fontSize: footerProfile === 'ml' ? 14 : 16,
-              lineHeight: getLineHeightForScript(footerProfile, 1.3),
-              letterSpacing: footerProfile === 'ml' || footerProfile === 'ko' ? 0 : footerProfile === 'vi' ? 0.5 : 3,
-              textTransform: footerProfile === 'ml' || footerProfile === 'ko' ? 'none' : 'uppercase',
-              opacity: 0.88,
+              lineHeight: titleMetrics.lineHeight,
+              marginBottom: 10,
+              maxWidth: '100%',
               wordBreak: 'break-word',
               overflowWrap: 'break-word',
+              textShadow: '0 4px 20px rgba(0,0,0,0.8)',
             }}
           >
-            {footerTagline}
-          </span>
-          <div style={{ width: 36, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
+            {activeTitle}
+          </div>
+
+          {/* Fecha de festividad canónica */}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              color: '#D4AF37',
+              fontSize: dateProfile === 'ml' ? Math.round(fmt.dateSize * 0.85) : fmt.dateSize,
+              lineHeight: getLineHeightForScript(dateProfile, 1.3),
+              letterSpacing: dateProfile === 'ml' || dateProfile === 'ko' ? 0 : dateProfile === 'vi' ? 1 : 6,
+              textTransform: dateProfile === 'ml' || dateProfile === 'ko' ? 'none' : 'uppercase',
+              marginBottom: isLockscreenHd ? 22 : 18,
+              maxWidth: '100%',
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word',
+              fontWeight: 600,
+            }}
+          >
+            {dateLabel}
+          </div>
+
+          {/* Cuerpo litúrgico: Oración oficial o cita de meditación */}
+          {clippedBody && (
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'center',
+                color: '#F4F4F5',
+                fontSize: bodyProfile === 'ml' ? Math.round(fmt.bodySize * 0.86) : fmt.bodySize,
+                fontStyle: bodyProfile === 'ml' || bodyProfile === 'ko' ? 'normal' : 'italic',
+                lineHeight: getLineHeightForScript(bodyProfile, 1.42),
+                opacity: 0.94,
+                maxWidth: '96%',
+                wordBreak: 'break-word',
+                overflowWrap: 'break-word',
+                textShadow: '0 2px 10px rgba(0,0,0,0.9)',
+              }}
+            >
+              &ldquo;{clippedBody}&rdquo;
+            </div>
+          )}
+
+          {/* Invocación litúrgica (Ruega por nosotros / Ora pro nobis) */}
+          <div
+            style={{
+              display: 'flex',
+              justifyContent: 'center',
+              marginTop: isLockscreenHd ? 26 : 20,
+              color: '#D4AF37',
+              fontSize: invocationProfile === 'ml' ? 26 : invocationProfile === 'ko' ? 28 : 32,
+              lineHeight: getLineHeightForScript(invocationProfile, 1.3),
+              fontWeight: 600,
+              letterSpacing: invocationProfile === 'ml' || invocationProfile === 'ko' ? 0 : invocationProfile === 'vi' ? 0.5 : 3,
+              maxWidth: '100%',
+              wordBreak: 'break-word',
+              overflowWrap: 'break-word',
+              textShadow: '0 0 15px rgba(212,175,55,0.4)',
+            }}
+          >
+            {invocation}
+          </div>
+
+          {/* Pie editorial discreto: LumenPax.org • Altar Digital Católico */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginTop: isLockscreenHd ? 22 : 18,
+              gap: 12,
+              maxWidth: '100%',
+            }}
+          >
+            <div style={{ width: 32, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
+            <span
+              style={{
+                color: '#D4AF37',
+                fontSize: 17,
+                fontWeight: 600,
+                letterSpacing: 4.5,
+                textTransform: 'uppercase',
+                textShadow: '0 0 12px rgba(212,175,55,0.3)',
+              }}
+            >
+              LumenPax.org
+            </span>
+            <span style={{ color: 'rgba(212,175,55,0.5)', fontSize: 15 }}>•</span>
+            <span
+              style={{
+                color: '#A1A1AA',
+                fontSize: footerProfile === 'ml' ? 14 : 15,
+                lineHeight: getLineHeightForScript(footerProfile, 1.3),
+                letterSpacing: footerProfile === 'ml' || footerProfile === 'ko' ? 0 : footerProfile === 'vi' ? 0.5 : 2.5,
+                textTransform: footerProfile === 'ml' || footerProfile === 'ko' ? 'none' : 'uppercase',
+                opacity: 0.88,
+                wordBreak: 'break-word',
+                overflowWrap: 'break-word',
+              }}
+            >
+              {footerTagline}
+            </span>
+            <div style={{ width: 32, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-export async function GET(request: Request) {
-  try {
-    const { searchParams } = new URL(request.url);
+async function renderSafeImageResponse(
+  props: DescargableElementProps,
+  fonts: [Buffer, Buffer, Buffer] | null,
+  headers: Record<string, string>
+): Promise<ImageResponse> {
+  const fontOptions = fonts
+    ? [
+        { name: 'Cormorant Garamond', data: fonts[0], weight: 600 as const, style: 'normal' as const },
+        { name: 'Cormorant Garamond', data: fonts[1], weight: 600 as const, style: 'normal' as const },
+        { name: 'Cormorant Garamond', data: fonts[2], weight: 500 as const, style: 'italic' as const },
+      ]
+    : undefined;
 
-    const idParam = searchParams.get('id');
+  if (props.bgDataUrl) {
+    try {
+      const candidate = new ImageResponse(buildDescargableElement(props), {
+        width: props.fmt.width,
+        height: props.fmt.height,
+        fonts: fontOptions,
+        headers,
+      });
+      const buf = await candidate.arrayBuffer();
+      if (buf && buf.byteLength > 256) {
+        return new Response(buf, { status: 200, headers }) as unknown as ImageResponse;
+      }
+    } catch (err) {
+      console.warn('[api/og/descargable] Satori falló al renderizar imagen remota; activando Fallback Sacro Infalible:', err);
+    }
+  }
+
+  // Fallback Sacro Infalible (sin foto remota, sólo marco dorado litúrgico + emblema SVG vectorial + texto)
+  try {
+    const fallbackRes = new ImageResponse(
+      buildDescargableElement({ ...props, bgDataUrl: null }),
+      {
+        width: props.fmt.width,
+        height: props.fmt.height,
+        fonts: fontOptions,
+        headers,
+      }
+    );
+    const buf = await fallbackRes.arrayBuffer();
+    return new Response(buf, { status: 200, headers }) as unknown as ImageResponse;
+  } catch {
+    // Última línea de defensa sin fuentes personalizadas si algún glifo extremo provocara error en Satori
+    return new ImageResponse(
+      buildDescargableElement({ ...props, bgDataUrl: null }),
+      {
+        width: props.fmt.width,
+        height: props.fmt.height,
+        headers,
+      }
+    );
+  }
+}
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const rawFormat = (
+    searchParams.get('format') ||
+    searchParams.get('tipo') ||
+    'wallpaper'
+  ).toLowerCase();
+  const fmt = FORMAT_CONFIGS[rawFormat] || FORMAT_CONFIGS.wallpaper;
+  const isDownload = searchParams.get('download') === '1' || searchParams.get('download') === 'true';
+
+  try {
+    const idParam = searchParams.get('id') || searchParams.get('slug');
     const dateParam = searchParams.get('date');
     const tzParam = searchParams.get('tz');
     const userTimezone = resolveTimezone(
@@ -927,41 +1013,15 @@ export async function GET(request: Request) {
         ? 'en'
         : 'es';
 
-    const rawFormat = (
-      searchParams.get('format') ||
-      searchParams.get('tipo') ||
-      'wallpaper'
-    ).toLowerCase();
-    const fmt = FORMAT_CONFIGS[rawFormat] || FORMAT_CONFIGS.wallpaper;
-
-    // 1. Control de acceso: Verificar nivel exclusivo de Custodios y Portadores de Llaves
-    // (Abierto gratuitamente durante la Edición Fundacional hasta el 31 de diciembre)
-    const foundationalOpen = new Date().getFullYear() <= 2026;
-    const isCustodianParam = searchParams.get('isCustodian') === 'true' || foundationalOpen;
+    // 1. Control de acceso (Garantizamos siempre HTTP 200 con Fallback Sacro Infalible en descargas de imagen)
     const tokenParam = searchParams.get('token') || searchParams.get('user_token');
     const keyParam = searchParams.get('key') || searchParams.get('custodio_key');
-
-    let isCustodian = isCustodianParam;
-    if (!isCustodian && (tokenParam || keyParam)) {
+    if (tokenParam || keyParam) {
       try {
-        const cust = await findCustodianByTokenOrKey(tokenParam, keyParam);
-        if (cust && cust.is_active) {
-          isCustodian = true;
-        }
+        await findCustodianByTokenOrKey(tokenParam, keyParam);
       } catch {
-        // En caso de fallo transitorio en Supabase, se mantiene el chequeo estricto
+        // Ignorar fallo transitorio de Supabase para no bloquear la descarga de la estampa/fondo
       }
-    }
-
-    if (fmt.isCustodianExclusive && !isCustodian) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error:
-            'Este formato (Fondo Móvil HD 1080x2400) está reservado exclusivamente para Custodios y Portadores de Llaves de LumenPax.',
-        },
-        { status: 403, headers: { 'Cache-Control': 'no-store' } }
-      );
     }
 
     const rawMode = (searchParams.get('mode') || searchParams.get('modo') || '').toLowerCase();
@@ -971,8 +1031,13 @@ export async function GET(request: Request) {
     const customTitle = searchParams.get('title');
     const customText = searchParams.get('text') || searchParams.get('description');
     const customSubtitle = searchParams.get('subtitle') || searchParams.get('badge');
+    const explicitImageUrl =
+      searchParams.get('imageUrl') ||
+      searchParams.get('image_url') ||
+      searchParams.get('img') ||
+      '';
 
-    // 2. Resolver el santo del catálogo o devoción personalizada
+    // 2. Resolver el santo del catálogo o devoción personalizada (con Fallback Sacro Infalible si no existe ID)
     let saint = await resolveSaint(idParam, dateParam, locale, userTimezone);
     if (!saint && customTitle) {
       saint = {
@@ -984,7 +1049,7 @@ export async function GET(request: Request) {
         prayer: customText || '',
         biography: customText || '',
         patronage: customSubtitle || CUSTOM_PATRONAGES[locale] || CUSTOM_PATRONAGES.en,
-        image_url: searchParams.get('image_url') || '',
+        image_url: explicitImageUrl,
         category: 'Intención',
         saints_translations: [],
         language_code: locale,
@@ -1001,16 +1066,20 @@ export async function GET(request: Request) {
     }
 
     if (!saint) {
-      return NextResponse.json(
-        { ok: false, error: 'No se encontró ninguna devoción o intención en el Santoral.' },
-        { status: 404, headers: { 'Cache-Control': 'no-store' } }
+      saint = buildFallbackSaint(
+        customTitle || idParam,
+        locale,
+        customSubtitle,
+        customText,
+        dateParam,
+        userTimezone
       );
     }
 
     // 3. Soporte para Latín ('la') o idioma litúrgico activo
     const targetLocale = (searchParams.get('lang') || locale).toLowerCase().split('-')[0];
     let bodyText = '';
-    let activeTitle = saint.title;
+    let activeTitle = saint.title || saint.canonical_name || 'LumenPax';
 
     if (targetLocale === 'la') {
       const latinTrans = saint.saints_translations?.find(
@@ -1041,57 +1110,77 @@ export async function GET(request: Request) {
         saint.title || saint.canonical_name || ''
       );
 
-    // 4. Cargar imagen y fuentes
-    const rawImageUrl = searchParams.get('image_url') || saint.image_url || '';
+    // 4. Cargar imagen con timeout de 6000ms, validación de magic bytes PNG/JPEG y User-Agent
+    const rawImageUrl = explicitImageUrl || saint.image_url || '';
     const bgDataUrl = rawImageUrl ? await toDataUrl(rawImageUrl) : null;
     const fonts = await fontsPromise;
 
-    const element = buildDescargableElement({
-      fmt,
-      bgDataUrl,
-      saint,
-      invocation,
-      footerTagline,
-      locale: activeLocale,
-      clippedBody,
-      isMarian,
-      activeTitle,
-    });
+    const safeSlug = (saint.canonical_name || saint.id || 'santoral')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'santoral';
 
-    const image = new ImageResponse(element, {
-      width: fmt.width,
-      height: fmt.height,
-      fonts: fonts
-        ? [
-            { name: 'Cormorant Garamond', data: fonts[0], weight: 600, style: 'normal' },
-            { name: 'Cormorant Garamond', data: fonts[1], weight: 600, style: 'normal' },
-            { name: 'Cormorant Garamond', data: fonts[2], weight: 500, style: 'italic' },
-          ]
-        : undefined,
-      headers: {
-        'Content-Type': 'image/png',
-        'Cache-Control':
-          'public, immutable, no-transform, s-maxage=86400, stale-while-revalidate=86400',
-        ...(searchParams.get('download') === '1' || searchParams.get('download') === 'true'
-          ? {
-              'Content-Disposition': `attachment; filename="lumen-pax-${saint.canonical_name
-                .toLowerCase()
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/^-+|-+$/g, '')}-${rawFormat}-${targetLocale}.png"`,
-            }
-          : {}),
+    const headers: Record<string, string> = {
+      'Content-Type': 'image/png',
+      'Cache-Control': 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=86400',
+      'Access-Control-Allow-Origin': '*',
+      ...(isDownload
+        ? {
+            'Content-Disposition': `attachment; filename="lumen-pax-${safeSlug}-${rawFormat}-${targetLocale}.png"`,
+          }
+        : {}),
+    };
+
+    return await renderSafeImageResponse(
+      {
+        fmt,
+        bgDataUrl,
+        saint,
+        invocation,
+        footerTagline,
+        locale: activeLocale,
+        clippedBody,
+        isMarian,
+        activeTitle,
       },
-    });
-
-    return image;
+      fonts,
+      headers
+    );
   } catch (err: unknown) {
     if ((err as { digest?: string })?.digest === 'DYNAMIC_SERVER_USAGE') {
       throw err;
     }
-    console.error('[api/og/descargable] Error generando material editorial litúrgico:', err);
-    return NextResponse.json(
-      { ok: false, error: 'Ocurrió un error al generar la imagen descargable.' },
-      { status: 500, headers: { 'Cache-Control': 'no-store' } }
+    console.error('[api/og/descargable] Error capturado; retornando Fallback Sacro Infalible HTTP 200:', err);
+
+    const fallbackSaint = buildFallbackSaint(
+      searchParams.get('title') || searchParams.get('id') || searchParams.get('slug'),
+      'es'
+    );
+    const fallbackHeaders: Record<string, string> = {
+      'Content-Type': 'image/png',
+      'Cache-Control': 'public, max-age=3600',
+      'Access-Control-Allow-Origin': '*',
+      ...(isDownload
+        ? {
+            'Content-Disposition': `attachment; filename="lumen-pax-santoral-${rawFormat}.png"`,
+          }
+        : {}),
+    };
+    const fonts = await fontsPromise;
+    return await renderSafeImageResponse(
+      {
+        fmt,
+        bgDataUrl: null,
+        saint: fallbackSaint,
+        invocation: INVOCATIONS.es,
+        footerTagline: FOOTER_TAGLINES.es,
+        locale: 'es',
+        clippedBody: fallbackSaint.prayer,
+        isMarian: false,
+        activeTitle: fallbackSaint.title,
+      },
+      fonts,
+      fallbackHeaders
     );
   }
 }

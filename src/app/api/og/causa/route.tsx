@@ -493,9 +493,15 @@ function getFooterTypography(
 }
 
 export async function GET(request: Request) {
-  try {
-    const { searchParams } = new URL(request.url);
+  const { searchParams } = new URL(request.url);
+  const formatParam = (searchParams.get('format') || 'post').toLowerCase();
+  const isStory = ['story', 'wallpaper', 'estado', 'lockscreen', '9:16'].includes(formatParam);
+  const isEstampa = ['estampa', 'card', '2:3', '5:7'].includes(formatParam);
+  const width = isStory || isEstampa ? 1080 : 1200;
+  const height = isStory ? 1920 : isEstampa ? 1620 : 1500;
+  const isDownload = searchParams.get('download') === '1' || searchParams.get('download') === 'true';
 
+  try {
     const rawLocaleParam = searchParams.get('locale');
     const localeParam = (rawLocaleParam || 'es').toLowerCase().split('-')[0];
     const locale: CausaLocale = (ALL_CAUSA_LOCALES as readonly string[]).includes(localeParam)
@@ -508,18 +514,12 @@ export async function GET(request: Request) {
     const categoryParam = (searchParams.get('category') || 'world_peace_wisdom').toLowerCase();
     const prayersParam = parseInt(searchParams.get('prayers') || '0', 10);
     const prayersCount = isNaN(prayersParam) || prayersParam < 0 ? 0 : prayersParam;
-    const formatParam = (searchParams.get('format') || 'post').toLowerCase();
-    const isDownload = searchParams.get('download') === '1' || searchParams.get('download') === 'true';
     const isGrace =
       searchParams.get('grace') === '1' ||
       searchParams.get('grace') === 'true' ||
       searchParams.get('gracia') === '1' ||
       searchParams.get('status') === 'gracia_concedida' ||
       categoryParam === 'thanksgiving';
-
-    const isStory = formatParam === 'story';
-    const width = isStory ? 1080 : 1200;
-    const height = isStory ? 1920 : 1500;
 
     const fontData = await fontsPromise;
 
@@ -556,6 +556,27 @@ export async function GET(request: Request) {
       : 'sans-serif, serif';
     const labelFontFamily = 'Cormorant Garamond, sans-serif, serif';
 
+    const outerTop = isStory ? 190 : isEstampa ? 88 : 36;
+    const outerSide = isStory ? 64 : isEstampa ? 56 : 36;
+    const innerTop = isStory ? 202 : isEstampa ? 100 : 48;
+    const innerSide = isStory ? 76 : isEstampa ? 68 : 48;
+    const safePadding = isStory
+      ? '250px 108px'
+      : isEstampa
+        ? '140px 96px'
+        : '92px 80px 84px 80px';
+
+    const headers: Record<string, string> = {
+      'Content-Type': 'image/png',
+      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+      'Access-Control-Allow-Origin': '*',
+      ...(isDownload
+        ? {
+            'Content-Disposition': `attachment; filename="oracion-${categoryParam}-${locale}.png"`,
+          }
+        : {}),
+    };
+
     const response = new ImageResponse(
       (
         <div
@@ -582,14 +603,14 @@ export async function GET(request: Request) {
             }}
           />
 
-          {/* Marco exterior litúrgico de oro (#D4AF37) */}
+          {/* Marco exterior litúrgico de oro (#D4AF37) dentro de la Safe Zone */}
           <div
             style={{
               position: 'absolute',
-              top: 36,
-              left: 36,
-              right: 36,
-              bottom: 36,
+              top: outerTop,
+              left: outerSide,
+              right: outerSide,
+              bottom: outerTop,
               display: 'flex',
               border: isGrace ? '2px solid rgba(212,175,55,0.75)' : '2px solid rgba(212,175,55,0.45)',
             }}
@@ -599,22 +620,22 @@ export async function GET(request: Request) {
           <div
             style={{
               position: 'absolute',
-              top: 48,
-              left: 48,
-              right: 48,
-              bottom: 48,
+              top: innerTop,
+              left: innerSide,
+              right: innerSide,
+              bottom: innerTop,
               display: 'flex',
               border: isGrace ? '1px solid rgba(212,175,55,0.40)' : '1px solid rgba(212,175,55,0.20)',
             }}
           />
 
           {/* Estrellas litúrgicas en las cuatro esquinas interiores */}
-          <div style={{ position: 'absolute', top: 54, left: 58, display: 'flex', color: '#D4AF37', fontSize: 24 }}>✦</div>
-          <div style={{ position: 'absolute', top: 54, right: 58, display: 'flex', color: '#D4AF37', fontSize: 24 }}>✦</div>
-          <div style={{ position: 'absolute', bottom: 54, left: 58, display: 'flex', color: '#D4AF37', fontSize: 24 }}>✦</div>
-          <div style={{ position: 'absolute', bottom: 54, right: 58, display: 'flex', color: '#D4AF37', fontSize: 24 }}>✦</div>
+          <div style={{ position: 'absolute', top: innerTop + 6, left: innerSide + 10, display: 'flex', color: '#D4AF37', fontSize: 22 }}>✦</div>
+          <div style={{ position: 'absolute', top: innerTop + 6, right: innerSide + 10, display: 'flex', color: '#D4AF37', fontSize: 22 }}>✦</div>
+          <div style={{ position: 'absolute', bottom: innerTop + 6, left: innerSide + 10, display: 'flex', color: '#D4AF37', fontSize: 22 }}>✦</div>
+          <div style={{ position: 'absolute', bottom: innerTop + 6, right: innerSide + 10, display: 'flex', color: '#D4AF37', fontSize: 22 }}>✦</div>
 
-          {/* Contenido Central */}
+          {/* Contenido Central con Safe Zone Anti-Parallax */}
           <div
             style={{
               display: 'flex',
@@ -623,10 +644,7 @@ export async function GET(request: Request) {
               justifyContent: 'space-between',
               width: '100%',
               height: '100%',
-              paddingTop: isStory ? 130 : 92,
-              paddingBottom: isStory ? 110 : 84,
-              paddingLeft: 80,
-              paddingRight: 80,
+              padding: safePadding,
               zIndex: 10,
             }}
           >
@@ -665,7 +683,7 @@ export async function GET(request: Request) {
 
               {/* Cruz Canónica */}
               <div style={{ display: 'flex', marginTop: 10 }}>
-                <AltarCross width={isStory ? 64 : 60} height={isStory ? 100 : 94} />
+                <AltarCross width={isStory ? 60 : 60} height={isStory ? 94 : 94} />
               </div>
 
               {/* Insignia de Categoría o Gracia Concedida */}
@@ -684,7 +702,7 @@ export async function GET(request: Request) {
                   paddingRight: 24,
                   borderRadius: 9999,
                   marginTop: 8,
-                  maxWidth: isStory ? 880 : 960,
+                  maxWidth: isStory ? 840 : 960,
                 }}
               >
                 {isGrace ? (
@@ -720,9 +738,9 @@ export async function GET(request: Request) {
                 justifyContent: 'center',
                 textAlign: 'center',
                 width: '100%',
-                maxWidth: isStory ? 920 : 1000,
-                paddingLeft: 20,
-                paddingRight: 20,
+                maxWidth: isStory ? 860 : 1000,
+                paddingLeft: 16,
+                paddingRight: 16,
               }}
             >
               <div
@@ -788,7 +806,7 @@ export async function GET(request: Request) {
                     paddingLeft: 24,
                     paddingRight: 24,
                     borderRadius: 9999,
-                    maxWidth: isStory ? 880 : 960,
+                    maxWidth: isStory ? 840 : 960,
                   }}
                 >
                   <span style={{ fontSize: 20, flexShrink: 0 }}>🙏</span>
@@ -819,7 +837,7 @@ export async function GET(request: Request) {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: 12,
-                  maxWidth: isStory ? 880 : 960,
+                  maxWidth: isStory ? 840 : 960,
                 }}
               >
                 <div
@@ -895,20 +913,49 @@ export async function GET(request: Request) {
               { name: 'Cormorant Garamond', data: fontData[2], weight: 500, style: 'italic' },
             ]
           : undefined,
-        headers: isDownload
-          ? {
-              'Content-Disposition': `attachment; filename="oracion-${categoryParam}-${locale}.png"`,
-              'Cache-Control': 'public, max-age=86400, s-maxage=86400',
-            }
-          : {
-              'Cache-Control': 'public, max-age=86400, s-maxage=86400',
-            },
+        headers,
       }
     );
 
     return response;
   } catch (err) {
-    console.error('Error generando tarjeta de causa comunitaria:', err);
-    return new NextResponse('Error interno al generar tarjeta OG de causa', { status: 500 });
+    console.error('Error generando tarjeta de causa comunitaria; retornando Fallback Sacro HTTP 200:', err);
+    return new ImageResponse(
+      (
+        <div
+          style={{
+            width,
+            height,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: '#121214',
+            color: '#F4F4F5',
+            padding: '140px 96px',
+            textAlign: 'center',
+          }}
+        >
+          <AltarCross width={70} height={110} />
+          <div style={{ color: '#D4AF37', fontSize: 28, letterSpacing: 6, marginTop: 28 }}>LUMEN PAX</div>
+          <div style={{ color: '#F4F4F5', fontSize: 44, marginTop: 20 }}>{DEFAULT_CAUSE_TITLES.es}</div>
+          <div style={{ color: '#D4AF37', fontSize: 20, letterSpacing: 4, marginTop: 32 }}>www.lumenpax.org</div>
+        </div>
+      ),
+      {
+        width,
+        height,
+        headers: {
+          'Content-Type': 'image/png',
+          'Cache-Control': 'public, max-age=3600',
+          'Access-Control-Allow-Origin': '*',
+          ...(isDownload
+            ? {
+                'Content-Disposition': 'attachment; filename="oracion-lumenpax.png"',
+              }
+            : {}),
+        },
+      }
+    );
   }
 }

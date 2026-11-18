@@ -633,12 +633,22 @@ export async function GET(request: Request) {
           ]
         : undefined,
       headers: {
+        'Content-Type': 'image/png',
         'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+        'Access-Control-Allow-Origin': '*',
         ...(isDownload ? { 'Content-Disposition': `attachment; filename="${filename}"` } : {}),
       },
     });
   } catch (err) {
-    console.error('[api/og/brand] Error generando activo visual de marca:', err);
-    return new NextResponse('Error interno al generar activo de marca LumenPax', { status: 500 });
+    console.error('[api/og/brand] Error generando activo visual de marca; retornando Fallback Sacro HTTP 200:', err);
+    return new ImageResponse(getBrandElement('avatar', 'es', false), {
+      width: 1080,
+      height: 1080,
+      headers: {
+        'Content-Type': 'image/png',
+        'Cache-Control': 'public, max-age=3600',
+        'Access-Control-Allow-Origin': '*',
+      },
+    });
   }
 }

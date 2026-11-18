@@ -3,7 +3,7 @@ import { GET as descargableGET } from '../descargable/route';
 /**
  * GET /api/og/estampa
  *
- * Alias canónico para la Estampa Devocional (2:3 — 1200×1800px).
+ * Alias canónico para la Estampa Devocional (2:3 — 1080×1620px).
  * Asegura que las peticiones a /api/og/estampa generen por defecto la estampa devocional clásica.
  */
 export async function GET(request: Request) {
