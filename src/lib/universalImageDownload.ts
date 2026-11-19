@@ -244,7 +244,14 @@ export function showVisualImageFallbackModal(
   extraOptions?: VisualFallbackModalExtraOptions
 ): void {
   if (typeof document === 'undefined') return;
-  if (!imageSrc || (!imageSrc.startsWith('data:image/') && !imageSrc.startsWith('blob:'))) {
+  if (
+    !imageSrc ||
+    (!imageSrc.startsWith('data:image/') &&
+      !imageSrc.startsWith('blob:') &&
+      !imageSrc.startsWith('http://') &&
+      !imageSrc.startsWith('https://') &&
+      !imageSrc.startsWith('/'))
+  ) {
     return;
   }
 
@@ -362,37 +369,44 @@ export function showVisualImageFallbackModal(
   actionBtn.appendChild(btnLabel);
 
   actionBtn.onclick = async () => {
-    try {
-      let shareFile = extraOptions?.file;
-      if (!shareFile && extraOptions?.blob && isValidImageBlob(extraOptions.blob)) {
-        shareFile = new File([extraOptions.blob], filename, {
-          type: extraOptions.blob.type || 'image/png',
-          lastModified: Date.now(),
-        });
-      }
+    const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
+    const isIOS =
+      /iPad|iPhone|iPod/.test(ua) ||
+      (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-      if (
-        shareFile &&
-        !isInAppWebView() &&
-        typeof navigator !== 'undefined' &&
-        typeof navigator.share === 'function' &&
-        typeof navigator.canShare === 'function' &&
-        navigator.canShare({ files: [shareFile] })
-      ) {
-        await navigator.share({
-          files: [shareFile],
-          title,
-          ...(extraOptions?.text ? { text: extraOptions.text } : {}),
-        });
-        return;
-      }
-    } catch (err) {
-      if (isAbortError(err)) {
-        return;
+    if (isIOS) {
+      try {
+        let shareFile = extraOptions?.file;
+        if (!shareFile && extraOptions?.blob && isValidImageBlob(extraOptions.blob)) {
+          shareFile = new File([extraOptions.blob], filename, {
+            type: extraOptions.blob.type || 'image/png',
+            lastModified: Date.now(),
+          });
+        }
+
+        if (
+          shareFile &&
+          !isInAppWebView() &&
+          typeof navigator !== 'undefined' &&
+          typeof navigator.share === 'function' &&
+          typeof navigator.canShare === 'function' &&
+          navigator.canShare({ files: [shareFile] })
+        ) {
+          await navigator.share({
+            files: [shareFile],
+            title,
+            ...(extraOptions?.text ? { text: extraOptions.text } : {}),
+          });
+          return;
+        }
+      } catch (err) {
+        if (isAbortError(err)) {
+          return;
+        }
       }
     }
 
-    // Fallback directo con <a download href={dataUrl}>
+    // Fallback directo con <a download href={imageSrc}> (Android / Escritorio / WebView)
     triggerAnchorDownload(imageSrc, filename);
   };
 
@@ -421,7 +435,6 @@ export async function universalImageDownload({
   title = 'LumenPax',
   text,
   mimeType = 'image/png',
-  preferShareOnMobile = true,
   fallbackHint,
   locale,
   onFallbackImage,
@@ -430,74 +443,99 @@ export async function universalImageDownload({
     return { ok: false, method: 'error' };
   }
 
-  const ios = isIOSWebKit();
-  const standalone = isStandalonePWA();
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (typeof navigator !== 'undefined' && navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const webview = isInAppWebView();
-  const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '');
-  const isTouchMobile =
-    typeof navigator !== 'undefined' &&
-    (/Mobi|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') ||
-      (typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 1)));
-  const isMobile = ios || standalone || isAndroid || webview || isTouchMobile;
+
+  const buildDirectDownloadUrl = (rawUrl: string): string =>
+    rawUrl.includes('download=')
+      ? rawUrl
+      : rawUrl + (rawUrl.includes('?') ? '&' : '?') + 'download=1';
 
   // ══════════════════════════════════════════════════════════════════════════
-  // ENTORNO 1: ESCRITORIO / LAPTOP (macOS Safari/Chrome, Windows, Linux)
-  // CERO menús de navigator.share molestos: Descarga directa a Descargas
+  // ENTORNO A: ANDROID Y ESCRITORIO (isIOS === false)
+  // PROHIBIDO llamar a navigator.share: Descarga directa de archivo real (.png)
   // ══════════════════════════════════════════════════════════════════════════
-  if (!isMobile) {
+  if (!isIOS) {
     try {
       let blob = inputBlob;
       if (!blob && url) {
-        try {
-          const response = await fetch(url, { credentials: 'same-origin' });
-          if (response.ok) {
-            blob = await response.blob();
-          }
-        } catch {
-          // Si el fetch directo falla o se bloquea, caer al enlace directo
+        const response = await fetch(url, { cache: 'no-store', credentials: 'same-origin' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
         }
+        blob = await response.blob();
       }
 
-      if (blob && isValidImageBlob(blob)) {
-        const objectUrl = URL.createObjectURL(blob);
-        triggerAnchorDownload(objectUrl, filename);
-        setTimeout(() => {
-          try {
-            URL.revokeObjectURL(objectUrl);
-          } catch {}
-        }, 40000);
-        return { ok: true, method: 'download' };
+      if (!isValidImageBlob(blob)) {
+        throw new Error('Invalid image blob');
       }
 
-      // Fallback directo a la URL de descarga del servidor con ?download=1
-      if (url) {
-        const downloadUrl = url.includes('download=')
-          ? url
-          : url + (url.includes('?') ? '&' : '?') + 'download=1';
-        triggerAnchorDownload(downloadUrl, filename);
-        return { ok: true, method: 'download' };
+      // En WebView restringido de Android (WhatsApp/Instagram), intentar descarga directa y abrir rescate base64
+      const blobUrl = URL.createObjectURL(blob);
+      triggerAnchorDownload(blobUrl, filename);
+
+      if (webview) {
+        const dataUrl = await blobToDataUrl(blob);
+        if (onFallbackImage) {
+          onFallbackImage(dataUrl);
+        } else {
+          showVisualImageFallbackModal(dataUrl, title, fallbackHint, {
+            blob,
+            filename,
+            text,
+            locale,
+            blobUrl,
+          });
+        }
+        return { ok: true, method: 'visual-fallback' };
       }
 
-      return { ok: false, method: 'error' };
-    } catch (desktopErr) {
-      if (isAbortError(desktopErr)) {
+      setTimeout(() => {
+        try {
+          URL.revokeObjectURL(blobUrl);
+        } catch {}
+      }, 40000);
+
+      return { ok: true, method: 'download' };
+    } catch (err) {
+      if (isAbortError(err)) {
         return { ok: true, method: 'aborted' };
       }
+
+      // Si fetch falla (por WebView restringido de WhatsApp/Instagram), abrir modal de rescate con enlace directo ?download=1
       if (url) {
-        triggerAnchorDownload(url, filename);
+        const directUrl = buildDirectDownloadUrl(url);
+        if (webview) {
+          if (onFallbackImage) {
+            onFallbackImage(directUrl);
+          } else {
+            showVisualImageFallbackModal(directUrl, title, fallbackHint, {
+              filename,
+              text,
+              locale,
+            });
+          }
+          return { ok: true, method: 'visual-fallback' };
+        }
+        triggerAnchorDownload(directUrl, filename);
         return { ok: true, method: 'download' };
       }
+
       return { ok: false, method: 'error' };
     }
   }
 
   // ══════════════════════════════════════════════════════════════════════════
-  // ENTORNOS 2, 3 Y 4: MÓVIL (iOS SAFARI/PWA, ANDROID Y WEBVIEWS)
+  // ENTORNO B: iOS / iPadOS (isIOS === true)
+  // Web Share API Level 2 (navigator.share({ files })) para guardar en Fotos
   // ══════════════════════════════════════════════════════════════════════════
   try {
     let blob = inputBlob;
     if (!blob && url) {
-      const response = await fetch(url, { credentials: 'same-origin' });
+      const response = await fetch(url, { cache: 'no-store', credentials: 'same-origin' });
       if (!response.ok) {
         throw new Error(`HTTP ${response.status}`);
       }
@@ -515,81 +553,57 @@ export async function universalImageDownload({
       lastModified: Date.now(),
     });
 
-    // 1. Intentar Web Share API Level 2 en móvil cuando el user-gesture sigue activo
-    const shouldTryFileShare =
-      (ios || standalone || (preferShareOnMobile && isAndroid)) &&
+    if (
       !webview &&
       typeof navigator.share === 'function' &&
-      typeof navigator.canShare === 'function';
-
-    let shareFailedWithGestureOrSupport = false;
-
-    if (shouldTryFileShare) {
+      typeof navigator.canShare === 'function' &&
+      navigator.canShare({ files: [file] })
+    ) {
       try {
-        if (navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title,
-            ...(text ? { text } : {}),
-          });
-          return { ok: true, method: 'share' };
-        } else {
-          shareFailedWithGestureOrSupport = true;
-        }
+        await navigator.share({
+          files: [file],
+          title,
+          ...(text ? { text } : {}),
+        });
+        return { ok: true, method: 'share' };
       } catch (shareErr) {
         if (isAbortError(shareErr)) {
           return { ok: true, method: 'aborted' };
         }
-        // NotAllowedError (expiración de user-gesture tras await fetch) u otro fallo de share
-        shareFailedWithGestureOrSupport = true;
+        // NotAllowedError (expiración de user-gesture tras await fetch) -> Modal de Rescate base64 con botón fresco
       }
     }
 
-    // 2. En navegadores móviles estándar (Android Chrome, iOS Safari no-WebView), si navigator.share no se ejecutó
-    //    o falló por expiración de user-gesture, intentar descarga directa con <a download={filename} href={blobUrl}>
-    const blobUrl = URL.createObjectURL(blob);
-
-    if (!webview && (!ios || !standalone)) {
-      triggerAnchorDownload(blobUrl, filename);
+    const dataUrl = await blobToDataUrl(blob);
+    if (onFallbackImage) {
+      onFallbackImage(dataUrl);
+    } else {
+      showVisualImageFallbackModal(dataUrl, title, fallbackHint, {
+        blob,
+        file,
+        filename,
+        text,
+        locale,
+      });
     }
-
-    // 3. Si estamos en WebView, iOS/Standalone o móvil donde navigator.share falló tras await fetch,
-    //    convertir a DataURL base64 garantizado y mostrar el Modal de Rescate con botón de user-gesture fresco
-    if (webview || ios || standalone || (isMobile && shareFailedWithGestureOrSupport)) {
-      const dataUrl = await blobToDataUrl(blob);
-      if (onFallbackImage) {
-        onFallbackImage(dataUrl);
-        setTimeout(() => {
-          try {
-            URL.revokeObjectURL(blobUrl);
-          } catch {}
-        }, 40000);
-      } else {
-        showVisualImageFallbackModal(dataUrl, title, fallbackHint, {
-          blob,
-          file,
-          filename,
-          text,
-          locale,
-          blobUrl,
-        });
-      }
-      return { ok: true, method: 'visual-fallback' };
-    }
-
-    // 4. Android estándar donde la descarga directa <a download> ya se disparó limpiamente
-    setTimeout(() => {
-      try {
-        URL.revokeObjectURL(blobUrl);
-      } catch {}
-    }, 40000);
-
-    return { ok: true, method: 'download' };
+    return { ok: true, method: 'visual-fallback' };
   } catch (err) {
     if (isAbortError(err)) {
       return { ok: true, method: 'aborted' };
     }
-    // Nunca abrir el modal de rescate con una imagen rota, blob vacío o JSON de error
+    if (url && webview) {
+      const directUrl = buildDirectDownloadUrl(url);
+      if (onFallbackImage) {
+        onFallbackImage(directUrl);
+      } else {
+        showVisualImageFallbackModal(directUrl, title, fallbackHint, {
+          filename,
+          text,
+          locale,
+        });
+      }
+      return { ok: true, method: 'visual-fallback' };
+    }
     return { ok: false, method: 'error' };
   }
 }

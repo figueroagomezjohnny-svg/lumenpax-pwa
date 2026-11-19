@@ -516,6 +516,8 @@ function buildDescargableElement({
   const footerProfile = detectScriptProfile(footerTagline, locale);
   const outer = fmt.frameOuterInset;
   const inner = fmt.frameInnerInset;
+  const contentWidth = Math.min(860, Math.max(480, fmt.width - 220));
+  const textMaxWidth = Math.min(820, contentWidth - 48);
 
   return (
     <div
@@ -664,11 +666,14 @@ function buildDescargableElement({
       <div style={{ position: 'absolute', bottom: inner.bottom + 8, left: inner.left + 10, display: 'flex', color: '#D4AF37', fontSize: 18 }}>✦</div>
       <div style={{ position: 'absolute', bottom: inner.bottom + 8, right: inner.right + 10, display: 'flex', color: '#D4AF37', fontSize: 18 }}>✦</div>
 
-      {/* Capa 7: Contenedor Interior Safe Zone Anti-Parallax (padding: '250px 108px' en 1080x1920, '140px 96px' en 1080x1620) */}
+      {/* Capa 7: Contenedor Interior Safe Zone Anti-Parallax con dimensiones explícitas para Satori */}
       <div
         style={{
           position: 'absolute',
-          inset: 0,
+          top: 0,
+          left: 0,
+          width: fmt.width,
+          height: fmt.height,
           display: 'flex',
           flexDirection: 'column',
           justifyContent: isLockscreenHd ? 'flex-end' : 'space-between',
@@ -685,11 +690,15 @@ function buildDescargableElement({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
+              textAlign: 'center',
               gap: 16,
-              width: '100%',
+              width: contentWidth,
+              maxWidth: contentWidth,
+              paddingLeft: 24,
+              paddingRight: 24,
             }}
           >
-            <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.45)' }} />
+            <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.45)', flexShrink: 0 }} />
             <span
               style={{
                 color: '#D4AF37',
@@ -697,16 +706,19 @@ function buildDescargableElement({
                 letterSpacing: 8,
                 textTransform: 'uppercase',
                 fontWeight: 600,
+                textAlign: 'center',
+                maxWidth: textMaxWidth,
+                overflowWrap: 'break-word',
                 textShadow: '0 2px 10px rgba(0,0,0,0.85)',
               }}
             >
               Lumen Pax
             </span>
-            <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.45)' }} />
+            <div style={{ width: 44, height: 1, backgroundColor: 'rgba(212,175,55,0.45)', flexShrink: 0 }} />
           </div>
         )}
 
-        {/* Bloque central/inferior dentro de la zona segura: Emblema, Cita, Nombre y Sello lumenpax.org */}
+        {/* Bloque central/inferior dentro de la zona segura: ancho numérico explícito menor al canvas (860px) */}
         <div
           style={{
             display: 'flex',
@@ -714,8 +726,10 @@ function buildDescargableElement({
             alignItems: 'center',
             justifyContent: 'flex-end',
             textAlign: 'center',
-            width: '100%',
-            maxWidth: '100%',
+            width: contentWidth,
+            maxWidth: contentWidth,
+            paddingLeft: 24,
+            paddingRight: 24,
           }}
         >
           {/* Emblema sacro central: Monograma Mariano o Cruz del Altar */}
@@ -743,7 +757,7 @@ function buildDescargableElement({
               justifyContent: 'center',
               textAlign: 'center',
               width: '100%',
-              maxWidth: '100%',
+              maxWidth: textMaxWidth,
               color: '#F4F4F5',
               fontSize: titleMetrics.fontSize,
               fontWeight: 600,
@@ -766,7 +780,7 @@ function buildDescargableElement({
               justifyContent: 'center',
               textAlign: 'center',
               width: '100%',
-              maxWidth: '100%',
+              maxWidth: textMaxWidth,
               color: '#D4AF37',
               fontSize: dateProfile === 'ml' ? Math.round(fmt.dateSize * 0.85) : fmt.dateSize,
               lineHeight: getLineHeightForScript(dateProfile, 1.25),
@@ -791,7 +805,7 @@ function buildDescargableElement({
                 justifyContent: 'center',
                 textAlign: 'center',
                 width: '100%',
-                maxWidth: '100%',
+                maxWidth: textMaxWidth,
                 color: '#F4F4F5',
                 fontSize: bodyProfile === 'ml' ? Math.round(fmt.bodySize * 0.86) : fmt.bodySize,
                 fontStyle: bodyProfile === 'ml' || bodyProfile === 'ko' ? 'normal' : 'italic',
@@ -815,7 +829,7 @@ function buildDescargableElement({
               justifyContent: 'center',
               textAlign: 'center',
               width: '100%',
-              maxWidth: '100%',
+              maxWidth: textMaxWidth,
               marginTop: isLockscreenHd ? 22 : 16,
               color: '#D4AF37',
               fontSize: invocationProfile === 'ml' ? 24 : invocationProfile === 'ko' ? 26 : 28,
@@ -835,16 +849,17 @@ function buildDescargableElement({
             style={{
               display: 'flex',
               flexDirection: 'row',
+              flexWrap: 'wrap',
               alignItems: 'center',
               justifyContent: 'center',
               textAlign: 'center',
               marginTop: isLockscreenHd ? 20 : 16,
-              gap: 12,
+              gap: 10,
               width: '100%',
-              maxWidth: '100%',
+              maxWidth: textMaxWidth,
             }}
           >
-            <div style={{ width: 28, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
+            <div style={{ width: 24, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
             <span
               style={{
                 color: '#D4AF37',
@@ -852,6 +867,9 @@ function buildDescargableElement({
                 fontWeight: 600,
                 letterSpacing: 4,
                 textTransform: 'uppercase',
+                textAlign: 'center',
+                maxWidth: textMaxWidth,
+                overflowWrap: 'break-word',
                 textShadow: '0 0 12px rgba(212,175,55,0.3)',
                 display: 'flex',
               }}
@@ -866,14 +884,17 @@ function buildDescargableElement({
                 lineHeight: getLineHeightForScript(footerProfile, 1.25),
                 letterSpacing: footerProfile === 'ml' || footerProfile === 'ko' ? 0 : footerProfile === 'vi' ? 0.5 : 2,
                 textTransform: footerProfile === 'ml' || footerProfile === 'ko' ? 'none' : 'uppercase',
+                textAlign: 'center',
+                maxWidth: textMaxWidth,
                 opacity: 0.88,
                 overflowWrap: 'break-word',
+                wordBreak: 'break-word',
                 display: 'flex',
               }}
             >
               {footerTagline}
             </span>
-            <div style={{ width: 28, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
+            <div style={{ width: 24, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
           </div>
         </div>
       </div>
