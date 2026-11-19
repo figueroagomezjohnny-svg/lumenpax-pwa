@@ -634,9 +634,15 @@ export async function GET(request: Request) {
         : undefined,
       headers: {
         'Content-Type': 'image/png',
-        'Cache-Control': 'public, max-age=86400, s-maxage=86400',
         'Access-Control-Allow-Origin': '*',
-        ...(isDownload ? { 'Content-Disposition': `attachment; filename="${filename}"` } : {}),
+        ...(isDownload
+          ? {
+              'Content-Disposition': `attachment; filename="${filename}"`,
+              'Cache-Control': 'no-store, max-age=0',
+            }
+          : {
+              'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+            }),
       },
     });
   } catch (err) {

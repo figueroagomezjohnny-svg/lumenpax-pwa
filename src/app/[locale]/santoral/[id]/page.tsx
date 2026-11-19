@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { 
   Calendar 
 } from 'lucide-react'
-import { getSaintById, CATEGORY_LABELS, formatSaintTitle } from '@/lib/saints'
+import { getSaintById, CATEGORY_LABELS, formatSaintTitle, resolveSacredImage } from '@/lib/saints'
 import DevotionAltarAction from './DevotionAltarAction'
 import SantoralResourcesSection from './SantoralResourcesSection'
 import SantoralBackLink from './SantoralBackLink'
@@ -163,7 +163,7 @@ export default async function SaintDevotionPage({
             id={saint.id}
             title={saintTitle} 
             category={saint.category} 
-            imageUrl={saint.image_url || null}
+            imageUrl={resolveSacredImage(saint)}
             prayer={saintPrayer || null}
             locale={locale} 
             dict={{
@@ -182,7 +182,7 @@ export default async function SaintDevotionPage({
             {/* 2. CONTENEDOR DE IMAGEN CON FILTRO LITÚRGICO */}
             <div className="relative w-full max-w-sm sm:max-w-md aspect-[4/5] mx-auto rounded-3xl overflow-hidden border border-[#78530D]/30 dark:border-[#D4AF37]/30 shadow-2xl bg-[#27272A] group">
               <LiturgicalImage 
-                src={saint.image_url || (saint.category === 'mariana' ? '/images/marian_default.jpg' : '/images/saint_default.jpg')} 
+                src={resolveSacredImage(saint)} 
                 alt={saintTitle}
                 containerClassName="rounded-3xl"
               />
@@ -191,6 +191,8 @@ export default async function SaintDevotionPage({
             {/* 4. BOTONES DE RECURSOS EDITORIALES LITÚRGICOS (2 NIVELES) */}
             <SantoralResourcesSection
               saintId={saint.id}
+              slug={saint.canonical_name ? saint.canonical_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') : saint.id}
+              imageUrl={resolveSacredImage(saint)}
               locale={locale}
               dict={sDict}
             />

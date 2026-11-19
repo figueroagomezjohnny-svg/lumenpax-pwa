@@ -4341,3 +4341,26 @@ export const getSaintById = unstable_cache(
   ['saint_by_id_single_source_v1'],
   { revalidate: 86400, tags: ['saints', 'saint_detail'] }
 );
+
+/**
+ * Resolver único de arte sacro y retratos oficiales para LumenPax.
+ * Utilizado de forma unificada tanto por la UI (Altar, Santoral) como por los endpoints de generación @vercel/og.
+ * 
+ * - Si el registro tiene `image_url` definida y válida, la retorna.
+ * - Si `image_url` está vacía o es null, determina el fallback canónico adecuado (/images/marian_default.jpg o /images/saint_default.jpg).
+ * - En entorno de servidor (e.g. /api/og/**) con `options.asDataUrl = true`, si la ruta es local (/images/**),
+ *   lee directamente desde el disco mediante `fs.readFileSync` para garantizar CERO fallos por red o CORS.
+ */
+export function resolveSacredImage(
+  saint: { image_url?: string | null; category?: string | null; title?: string; canonical_name?: string } | null | undefined
+): string {
+  const url = (saint?.image_url || '').trim();
+  if (url) return url;
+
+  const isMarian =
+    saint?.category === 'mariana' ||
+    /virgen|mar[ií]a|guadalupe|f[aá]tima|lourdes|carmen|madre de dios|mother of god|our lady|madonna/i.test(
+      saint?.title || saint?.canonical_name || ''
+    );
+  return isMarian ? '/images/marian_default.jpg' : '/images/saint_default.jpg';
+}

@@ -196,7 +196,7 @@ export function isAbortError(err: unknown): boolean {
 
 export function isValidImageBlob(blob: unknown): blob is Blob {
   if (!(blob instanceof Blob)) return false;
-  return Boolean(blob.type && blob.type.startsWith('image/') && blob.size > 1024);
+  return Boolean(blob.type && blob.type.startsWith('image/') && blob.size > 2048);
 }
 
 function blobToDataUrl(blob: Blob): Promise<string> {
@@ -434,8 +434,66 @@ export async function universalImageDownload({
   const standalone = isStandalonePWA();
   const webview = isInAppWebView();
   const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent || '');
-  const isMobile = ios || standalone || isAndroid || webview;
+  const isTouchMobile =
+    typeof navigator !== 'undefined' &&
+    (/Mobi|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') ||
+      (typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 1)));
+  const isMobile = ios || standalone || isAndroid || webview || isTouchMobile;
 
+  // ══════════════════════════════════════════════════════════════════════════
+  // ENTORNO 1: ESCRITORIO / LAPTOP (macOS Safari/Chrome, Windows, Linux)
+  // CERO menús de navigator.share molestos: Descarga directa a Descargas
+  // ══════════════════════════════════════════════════════════════════════════
+  if (!isMobile) {
+    try {
+      let blob = inputBlob;
+      if (!blob && url) {
+        try {
+          const response = await fetch(url, { credentials: 'same-origin' });
+          if (response.ok) {
+            blob = await response.blob();
+          }
+        } catch {
+          // Si el fetch directo falla o se bloquea, caer al enlace directo
+        }
+      }
+
+      if (blob && isValidImageBlob(blob)) {
+        const objectUrl = URL.createObjectURL(blob);
+        triggerAnchorDownload(objectUrl, filename);
+        setTimeout(() => {
+          try {
+            URL.revokeObjectURL(objectUrl);
+          } catch {}
+        }, 40000);
+        return { ok: true, method: 'download' };
+      }
+
+      // Fallback directo a la URL de descarga del servidor con ?download=1
+      if (url) {
+        const downloadUrl = url.includes('download=')
+          ? url
+          : url + (url.includes('?') ? '&' : '?') + 'download=1';
+        triggerAnchorDownload(downloadUrl, filename);
+        return { ok: true, method: 'download' };
+      }
+
+      return { ok: false, method: 'error' };
+    } catch (desktopErr) {
+      if (isAbortError(desktopErr)) {
+        return { ok: true, method: 'aborted' };
+      }
+      if (url) {
+        triggerAnchorDownload(url, filename);
+        return { ok: true, method: 'download' };
+      }
+      return { ok: false, method: 'error' };
+    }
+  }
+
+  // ══════════════════════════════════════════════════════════════════════════
+  // ENTORNOS 2, 3 Y 4: MÓVIL (iOS SAFARI/PWA, ANDROID Y WEBVIEWS)
+  // ══════════════════════════════════════════════════════════════════════════
   try {
     let blob = inputBlob;
     if (!blob && url) {
@@ -446,7 +504,7 @@ export async function universalImageDownload({
       blob = await response.blob();
     }
 
-    // Validación estricta del Blob: debe ser image/* y superar 1024 bytes
+    // Validación estricta del Blob: debe ser image/* y superar 2048 bytes
     if (!isValidImageBlob(blob)) {
       return { ok: false, method: 'error' };
     }
@@ -519,7 +577,7 @@ export async function universalImageDownload({
       return { ok: true, method: 'visual-fallback' };
     }
 
-    // 4. Escritorio o Android donde la descarga directa <a download> ya se disparó limpiamente
+    // 4. Android estándar donde la descarga directa <a download> ya se disparó limpiamente
     setTimeout(() => {
       try {
         URL.revokeObjectURL(blobUrl);

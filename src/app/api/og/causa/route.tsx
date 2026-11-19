@@ -568,13 +568,15 @@ export async function GET(request: Request) {
 
     const headers: Record<string, string> = {
       'Content-Type': 'image/png',
-      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
       'Access-Control-Allow-Origin': '*',
       ...(isDownload
         ? {
             'Content-Disposition': `attachment; filename="oracion-${categoryParam}-${locale}.png"`,
+            'Cache-Control': 'no-store, max-age=0',
           }
-        : {}),
+        : {
+            'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+          }),
     };
 
     const response = new ImageResponse(
@@ -947,13 +949,15 @@ export async function GET(request: Request) {
         height,
         headers: {
           'Content-Type': 'image/png',
-          'Cache-Control': 'public, max-age=3600',
           'Access-Control-Allow-Origin': '*',
           ...(isDownload
             ? {
                 'Content-Disposition': 'attachment; filename="oracion-lumenpax.png"',
+                'Cache-Control': 'no-store, max-age=0',
               }
-            : {}),
+            : {
+                'Cache-Control': 'public, max-age=3600',
+              }),
         },
       }
     );

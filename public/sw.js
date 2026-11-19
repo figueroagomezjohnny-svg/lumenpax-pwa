@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lumenpax-v3.8-og-calibrated';
+const CACHE_NAME = 'lumenpax-v4.0-unified-downloads';
 const SACRED_ART_CACHE = 'lumenpax-sacred-art-cache';
 
 const STATIC_PRECACHE = [
@@ -59,6 +59,15 @@ self.addEventListener('fetch', (event) => {
 
   // Ignorar extensiones de navegador y esquemas no http
   if (!url.protocol.startsWith('http')) return;
+
+  // Exclusión estricta de /api/og/** y cualquier URL con ?download=1 del SW (NetworkOnly)
+  if (
+    url.pathname.startsWith('/api/og/') ||
+    url.searchParams.get('download') === '1' ||
+    url.searchParams.get('download') === 'true'
+  ) {
+    return;
+  }
 
   // 1. Detección y Caché Permanente de Arte Sacro (Offline-First para zonas sin red)
   const isSacredArt =

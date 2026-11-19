@@ -85,7 +85,11 @@ export default function LiturgicalQrModal({
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    URL.revokeObjectURL(downloadUrl);
+    setTimeout(() => {
+      try {
+        URL.revokeObjectURL(downloadUrl);
+      } catch {}
+    }, 40000);
   };
 
   const handlePrint = () => {

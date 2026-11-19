@@ -1,8 +1,8 @@
 import { ImageResponse } from 'next/og';
-import { NextResponse } from 'next/server';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { getSaintById, getSaintsCatalog, getTodayMMDD, getUserLocalDate, resolveTimezone, type SaintRecord } from '@/lib/saints';
+import { resolveSacredImageDataUrl } from '@/lib/saintsServer';
 import { findCustodianByTokenOrKey } from '@/lib/custodyKeys';
 import { SUPPORTED_LOCALES } from '@/i18n';
 
@@ -55,16 +55,16 @@ interface FormatConfig {
 const ESTAMPA_CONFIG: FormatConfig = {
   width: 1080,
   height: 1620,
-  maxChars: 540,
-  titleSize: 78,
-  dateSize: 30,
-  bodySize: 34,
-  crossWidth: 50,
-  crossHeight: 78,
+  maxChars: 420,
+  titleSize: 58,
+  dateSize: 26,
+  bodySize: 28,
+  crossWidth: 46,
+  crossHeight: 72,
   isStory: false,
   isMinimal: false,
-  paddingBottom: 140,
-  safePadding: '140px 96px',
+  paddingBottom: 130,
+  safePadding: '130px 96px',
   frameOuterInset: { top: 88, bottom: 88, left: 56, right: 56 },
   frameInnerInset: { top: 100, bottom: 100, left: 68, right: 68 },
 };
@@ -72,35 +72,35 @@ const ESTAMPA_CONFIG: FormatConfig = {
 const WALLPAPER_CONFIG: FormatConfig = {
   width: 1080,
   height: 1920,
-  maxChars: 380,
-  titleSize: 76,
-  dateSize: 28,
-  bodySize: 32,
-  crossWidth: 48,
-  crossHeight: 76,
+  maxChars: 340,
+  titleSize: 58,
+  dateSize: 26,
+  bodySize: 28,
+  crossWidth: 46,
+  crossHeight: 72,
   isStory: true,
   isMinimal: true,
-  paddingBottom: 250,
-  safePadding: '250px 108px',
-  frameOuterInset: { top: 190, bottom: 190, left: 64, right: 64 },
-  frameInnerInset: { top: 202, bottom: 202, left: 76, right: 76 },
+  paddingBottom: 240,
+  safePadding: '240px 108px',
+  frameOuterInset: { top: 180, bottom: 180, left: 64, right: 64 },
+  frameInnerInset: { top: 192, bottom: 192, left: 76, right: 76 },
 };
 
 const LOCKSCREEN_HD_CONFIG: FormatConfig = {
   width: 1080,
   height: 1920,
-  maxChars: 420,
-  titleSize: 80,
-  dateSize: 30,
-  bodySize: 34,
-  crossWidth: 52,
-  crossHeight: 82,
+  maxChars: 380,
+  titleSize: 58,
+  dateSize: 26,
+  bodySize: 28,
+  crossWidth: 48,
+  crossHeight: 76,
   isStory: true,
   isMinimal: false,
-  paddingBottom: 250,
-  safePadding: '250px 108px',
-  frameOuterInset: { top: 190, bottom: 190, left: 64, right: 64 },
-  frameInnerInset: { top: 202, bottom: 202, left: 76, right: 76 },
+  paddingBottom: 240,
+  safePadding: '240px 108px',
+  frameOuterInset: { top: 180, bottom: 180, left: 64, right: 64 },
+  frameInnerInset: { top: 192, bottom: 192, left: 76, right: 76 },
   isLockscreenHd: true,
   isCustodianExclusive: true,
 };
@@ -377,22 +377,15 @@ function getResponsiveTitleMetrics(
   locale: string
 ): { fontSize: number; lineHeight: number } {
   const profile = detectScriptProfile(title, locale);
-  let fontSize = baseSize;
-
-  if (title.length > 75) {
-    fontSize = Math.round(baseSize * 0.62);
-  } else if (title.length > 52) {
-    fontSize = Math.round(baseSize * 0.72);
-  } else if (title.length > 34) {
-    fontSize = Math.round(baseSize * 0.84);
-  }
+  // Escala adaptativa estricta según longitud de caracteres para erradicar cualquier recorte
+  let fontSize = title.length > 30 ? 40 : title.length > 22 ? 48 : Math.min(baseSize, 58);
 
   if (profile === 'ml') {
     fontSize = Math.round(fontSize * 0.82);
   } else if (profile === 'ko') {
     fontSize = Math.round(fontSize * 0.88);
   } else if (profile === 'vi') {
-    fontSize = Math.round(fontSize * 0.9);
+    fontSize = Math.round(fontSize * 0.90);
   } else if (profile === 'de') {
     fontSize = Math.round(fontSize * 0.92);
   }
@@ -403,15 +396,15 @@ function getResponsiveTitleMetrics(
     .reduce((max, word) => Math.max(max, word.length), 0);
 
   if (longestWord > 11) {
-    const availableWidth = Math.max(520, width - 220);
-    const charWidthFactor = profile === 'ml' || profile === 'ko' ? 0.86 : 0.6;
+    const availableWidth = Math.max(480, width - 240);
+    const charWidthFactor = profile === 'ml' || profile === 'ko' ? 0.82 : 0.58;
     const maxFitting = Math.floor(availableWidth / (longestWord * charWidthFactor));
     fontSize = Math.min(fontSize, maxFitting);
   }
 
   return {
-    fontSize: Math.max(32, fontSize),
-    lineHeight: getLineHeightForScript(profile, 1.12),
+    fontSize: Math.max(28, fontSize),
+    lineHeight: getLineHeightForScript(profile, 1.15),
   };
 }
 
@@ -421,71 +414,6 @@ function clipText(text: string, max: number): string {
   const cut = clean.slice(0, max);
   const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('; '));
   return (end > max * 0.5 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + '…').trim();
-}
-
-async function toDataUrl(url: string): Promise<string | null> {
-  try {
-    const trimmed = url.trim();
-    if (!trimmed) return null;
-
-    if (trimmed.startsWith('data:image/jpeg;base64,') || trimmed.startsWith('data:image/png;base64,')) {
-      return trimmed.length > 300 ? trimmed : null;
-    }
-
-    const u = new URL(trimmed);
-    if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
-
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
-    let res: Response;
-    try {
-      res = await fetch(u, {
-        headers: {
-          'User-Agent': 'LumenPax-Editorial-Engine/3.0 (+https://www.lumenpax.org)',
-          Accept: 'image/png,image/jpeg,*/*;q=0.5',
-        },
-        signal: controller.signal,
-      });
-    } finally {
-      clearTimeout(timer);
-    }
-
-    if (!res.ok) return null;
-
-    const rawType = (res.headers.get('content-type') || '').split(';')[0].trim().toLowerCase();
-    const arrayBuffer = await res.arrayBuffer();
-    if (!arrayBuffer || arrayBuffer.byteLength <= 256 || arrayBuffer.byteLength > 7 * 1024 * 1024) {
-      return null;
-    }
-
-    const bytes = new Uint8Array(arrayBuffer);
-    // Verificar magic bytes para evitar crasheos en Satori (@vercel/og) con WebP/AVIF o buffers corruptos
-    const isPng =
-      bytes.length > 8 &&
-      bytes[0] === 0x89 &&
-      bytes[1] === 0x50 &&
-      bytes[2] === 0x4e &&
-      bytes[3] === 0x47;
-    const isJpeg =
-      bytes.length > 4 &&
-      bytes[0] === 0xff &&
-      bytes[1] === 0xd8 &&
-      bytes[2] === 0xff;
-
-    if (!isPng && !isJpeg) {
-      return null;
-    }
-
-    const detectedMime = isPng ? 'image/png' : 'image/jpeg';
-    if (rawType && !['image/jpeg', 'image/jpg', 'image/png', 'application/octet-stream'].includes(rawType)) {
-      return null;
-    }
-
-    const buf = Buffer.from(arrayBuffer);
-    return `data:${detectedMime};base64,${buf.toString('base64')}`;
-  } catch {
-    return null;
-  }
 }
 
 function buildFallbackSaint(
@@ -785,7 +713,9 @@ function buildDescargableElement({
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'flex-end',
+            textAlign: 'center',
             width: '100%',
+            maxWidth: '100%',
           }}
         >
           {/* Emblema sacro central: Monograma Mariano o Cruz del Altar */}
@@ -808,15 +738,19 @@ function buildDescargableElement({
           <div
             style={{
               display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
               justifyContent: 'center',
+              textAlign: 'center',
+              width: '100%',
+              maxWidth: '100%',
               color: '#F4F4F5',
               fontSize: titleMetrics.fontSize,
               fontWeight: 600,
               lineHeight: titleMetrics.lineHeight,
               marginBottom: 10,
-              maxWidth: '100%',
-              wordBreak: 'break-word',
               overflowWrap: 'break-word',
+              wordBreak: 'break-word',
               textShadow: '0 4px 20px rgba(0,0,0,0.8)',
             }}
           >
@@ -827,16 +761,20 @@ function buildDescargableElement({
           <div
             style={{
               display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
               justifyContent: 'center',
+              textAlign: 'center',
+              width: '100%',
+              maxWidth: '100%',
               color: '#D4AF37',
               fontSize: dateProfile === 'ml' ? Math.round(fmt.dateSize * 0.85) : fmt.dateSize,
-              lineHeight: getLineHeightForScript(dateProfile, 1.3),
-              letterSpacing: dateProfile === 'ml' || dateProfile === 'ko' ? 0 : dateProfile === 'vi' ? 1 : 6,
+              lineHeight: getLineHeightForScript(dateProfile, 1.25),
+              letterSpacing: dateProfile === 'ml' || dateProfile === 'ko' ? 0 : dateProfile === 'vi' ? 1 : 4,
               textTransform: dateProfile === 'ml' || dateProfile === 'ko' ? 'none' : 'uppercase',
-              marginBottom: isLockscreenHd ? 22 : 18,
-              maxWidth: '100%',
-              wordBreak: 'break-word',
+              marginBottom: isLockscreenHd ? 20 : 16,
               overflowWrap: 'break-word',
+              wordBreak: 'break-word',
               fontWeight: 600,
             }}
           >
@@ -848,15 +786,19 @@ function buildDescargableElement({
             <div
               style={{
                 display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
                 justifyContent: 'center',
+                textAlign: 'center',
+                width: '100%',
+                maxWidth: '100%',
                 color: '#F4F4F5',
                 fontSize: bodyProfile === 'ml' ? Math.round(fmt.bodySize * 0.86) : fmt.bodySize,
                 fontStyle: bodyProfile === 'ml' || bodyProfile === 'ko' ? 'normal' : 'italic',
-                lineHeight: getLineHeightForScript(bodyProfile, 1.42),
+                lineHeight: getLineHeightForScript(bodyProfile, 1.35),
                 opacity: 0.94,
-                maxWidth: '96%',
-                wordBreak: 'break-word',
                 overflowWrap: 'break-word',
+                wordBreak: 'break-word',
                 textShadow: '0 2px 10px rgba(0,0,0,0.9)',
               }}
             >
@@ -868,16 +810,20 @@ function buildDescargableElement({
           <div
             style={{
               display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
               justifyContent: 'center',
-              marginTop: isLockscreenHd ? 26 : 20,
-              color: '#D4AF37',
-              fontSize: invocationProfile === 'ml' ? 26 : invocationProfile === 'ko' ? 28 : 32,
-              lineHeight: getLineHeightForScript(invocationProfile, 1.3),
-              fontWeight: 600,
-              letterSpacing: invocationProfile === 'ml' || invocationProfile === 'ko' ? 0 : invocationProfile === 'vi' ? 0.5 : 3,
+              textAlign: 'center',
+              width: '100%',
               maxWidth: '100%',
-              wordBreak: 'break-word',
+              marginTop: isLockscreenHd ? 22 : 16,
+              color: '#D4AF37',
+              fontSize: invocationProfile === 'ml' ? 24 : invocationProfile === 'ko' ? 26 : 28,
+              lineHeight: getLineHeightForScript(invocationProfile, 1.25),
+              fontWeight: 600,
+              letterSpacing: invocationProfile === 'ml' || invocationProfile === 'ko' ? 0 : invocationProfile === 'vi' ? 0.5 : 2.5,
               overflowWrap: 'break-word',
+              wordBreak: 'break-word',
               textShadow: '0 0 15px rgba(212,175,55,0.4)',
             }}
           >
@@ -888,42 +834,46 @@ function buildDescargableElement({
           <div
             style={{
               display: 'flex',
+              flexDirection: 'row',
               alignItems: 'center',
               justifyContent: 'center',
-              marginTop: isLockscreenHd ? 22 : 18,
+              textAlign: 'center',
+              marginTop: isLockscreenHd ? 20 : 16,
               gap: 12,
+              width: '100%',
               maxWidth: '100%',
             }}
           >
-            <div style={{ width: 32, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
+            <div style={{ width: 28, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
             <span
               style={{
                 color: '#D4AF37',
-                fontSize: 17,
+                fontSize: 16,
                 fontWeight: 600,
-                letterSpacing: 4.5,
+                letterSpacing: 4,
                 textTransform: 'uppercase',
                 textShadow: '0 0 12px rgba(212,175,55,0.3)',
+                display: 'flex',
               }}
             >
-              LumenPax.org
+              LUMENPAX.ORG
             </span>
-            <span style={{ color: 'rgba(212,175,55,0.5)', fontSize: 15 }}>•</span>
+            <span style={{ color: 'rgba(212,175,55,0.5)', fontSize: 14, display: 'flex' }}>•</span>
             <span
               style={{
                 color: '#A1A1AA',
-                fontSize: footerProfile === 'ml' ? 14 : 15,
-                lineHeight: getLineHeightForScript(footerProfile, 1.3),
-                letterSpacing: footerProfile === 'ml' || footerProfile === 'ko' ? 0 : footerProfile === 'vi' ? 0.5 : 2.5,
+                fontSize: footerProfile === 'ml' ? 13 : 14,
+                lineHeight: getLineHeightForScript(footerProfile, 1.25),
+                letterSpacing: footerProfile === 'ml' || footerProfile === 'ko' ? 0 : footerProfile === 'vi' ? 0.5 : 2,
                 textTransform: footerProfile === 'ml' || footerProfile === 'ko' ? 'none' : 'uppercase',
                 opacity: 0.88,
-                wordBreak: 'break-word',
                 overflowWrap: 'break-word',
+                display: 'flex',
               }}
             >
               {footerTagline}
             </span>
-            <div style={{ width: 32, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
+            <div style={{ width: 28, height: 1, backgroundColor: 'rgba(212,175,55,0.5)', flexShrink: 0 }} />
           </div>
         </div>
       </div>
@@ -1110,9 +1060,9 @@ export async function GET(request: Request) {
         saint.title || saint.canonical_name || ''
       );
 
-    // 4. Cargar imagen con timeout de 6000ms, validación de magic bytes PNG/JPEG y User-Agent
-    const rawImageUrl = explicitImageUrl || saint.image_url || '';
-    const bgDataUrl = rawImageUrl ? await toDataUrl(rawImageUrl) : null;
+    // 4. Cargar imagen con resolver unificado: lectura directa desde disco para locales y conversión WebP->JPEG para Supabase
+    const saintForImage = explicitImageUrl ? { ...saint, image_url: explicitImageUrl } : saint;
+    const bgDataUrl = await resolveSacredImageDataUrl(saintForImage);
     const fonts = await fontsPromise;
 
     const safeSlug = (saint.canonical_name || saint.id || 'santoral')
@@ -1122,13 +1072,15 @@ export async function GET(request: Request) {
 
     const headers: Record<string, string> = {
       'Content-Type': 'image/png',
-      'Cache-Control': 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=86400',
       'Access-Control-Allow-Origin': '*',
       ...(isDownload
         ? {
-            'Content-Disposition': `attachment; filename="lumen-pax-${safeSlug}-${rawFormat}-${targetLocale}.png"`,
+            'Content-Disposition': `attachment; filename="lumenpax-${safeSlug}-${rawFormat}.png"`,
+            'Cache-Control': 'no-store, max-age=0',
           }
-        : {}),
+        : {
+            'Cache-Control': 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=86400',
+          }),
     };
 
     return await renderSafeImageResponse(
@@ -1158,13 +1110,15 @@ export async function GET(request: Request) {
     );
     const fallbackHeaders: Record<string, string> = {
       'Content-Type': 'image/png',
-      'Cache-Control': 'public, max-age=3600',
       'Access-Control-Allow-Origin': '*',
       ...(isDownload
         ? {
-            'Content-Disposition': `attachment; filename="lumen-pax-santoral-${rawFormat}.png"`,
+            'Content-Disposition': `attachment; filename="lumenpax-santoral-${rawFormat}.png"`,
+            'Cache-Control': 'no-store, max-age=0',
           }
-        : {}),
+        : {
+            'Cache-Control': 'public, max-age=3600',
+          }),
     };
     const fonts = await fontsPromise;
     return await renderSafeImageResponse(
